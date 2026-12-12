@@ -1144,9 +1144,6 @@
   <data name="Quota" xml:space="preserve">
     <value>कोटा</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>विशेषताओं के उपयोग को प्रतिबंधित करने के लिए, आप इस टैब पर कोटा परिभाषित कर सकते हैं, जो प्रत्येक भूमिका के लिए भिन्न हो सकता है। उदाहरण के लिए, एक उपयोगकर्ता कितने उपकरणों पर साइन इन कर सकता है या वे किसी विशिष्ट ऐप विशेषता का कितनी बार उपयोग कर सकते हैं।</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>अधिकतम विशेषाधिकार सत्र</value>
   </data>
@@ -1305,18 +1302,6 @@
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} को इस उपयोगकर्ता समूह से हटाएं</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>{0} प्रदान करें</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>{0} रद्द करें</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>{0} की सभी सुविधाएं प्रदान करें</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>{0} की सभी सुविधाएं रद्द करें</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>चयनित उपयोगकर्ता समूह को रीफ़्रेश करें</value>
@@ -2178,6 +2163,9 @@
   </data>
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>आपके खाते में एक निजी GitHub रिपॉज़िटरी बनाता है। आपका ब्राउज़र एक बार खुलेगा, ताकि आप साइन इन कर सकें।</value>
+  </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>आपके ऐप को एक बार चलाता है ताकि उसका डेटाबेस और कंटेनर तैयार हो जाएँ, फिर उसे बंद कर देता है।</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>फिर आपके देखते समय {0} टूल सेट अप करता है।</value>
@@ -6762,12 +6750,6 @@
   </data>
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>{0} अभी काम कर रहा है या नहीं, इसके इंसिडेंट और पिछले 90 दिन।</value>
-  </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>यहाँ कोई स्टेटस पेज नहीं है</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>पता जाँचें, या ऐप की टीम से पूछें कि उनका स्टेटस पेज कहाँ है।</value>
   </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>फ़ॉलो कर रहे हैं</value>
@@ -11794,6 +11776,18 @@
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>इस प्रोजेक्ट के पास पहले से उसका लाइसेंस है।</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>मुफ़्त लाइसेंस</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>आपके खाते का मुफ़्त लाइसेंस पहले से किसी दूसरे प्रोजेक्ट में इस्तेमाल हो रहा है। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>आपके खाते के {0} मुफ़्त लाइसेंस पहले से दूसरे प्रोजेक्ट में इस्तेमाल हो रहे हैं। इस प्रोजेक्ट का लाइसेंस Pro प्लान के साथ मिलता है।</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>प्लान देखें</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>इस लिंक का कोड bit CLI द्वारा बनाया गया नहीं है। नए लिंक के लिए bit कमांड फिर से चलाएँ।</value>
   </data>
@@ -12379,6 +12373,9 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>न्यूनतम Windows वर्शन</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>न्यूनतम Linux वर्शन</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>न्यूनतम वेब वर्शन</value>
   </data>
@@ -12453,6 +12450,9 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>किसी बदलाव को उसके pull request से पहले जाँचता है: फ़ॉर्मैटिंग, क्या api अब भी आपके उपयोगकर्ताओं के ऐप वर्शन के साथ काम करता है, और वे टेस्ट जो उस बदलाव को कवर करते हैं।</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>प्रोजेक्ट के git hooks की जाँचें चलाता है, जो .env फ़ाइल, कुंजी, टोकन या 10 MB से बड़ी फ़ाइल वाले commit या push को रोकती हैं।</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>development डेटाबेस को रीसेट करता है, ताकि ऐप अगली बार शुरू होने पर उसे फिर से बनाए और seed करे, या उसे DbGate में खोलता है।</value>
@@ -12942,5 +12942,257 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>एक संशयवादी समीक्षक की तरह यह जाँचना कि bit Fabric आपके प्रोजेक्ट के लिए सही है या नहीं, और उसका फ़ैसला 'नहीं' भी हो सकता है। सिर्फ़ आपके हाँ कहने पर आपका AI bit Fabric के सार्वजनिक MCP सर्वर से पूछता है, आपके बिज़नेस और ऐप के छोटे विवरण के साथ, कभी आपके कोड या आपकी पहचान बताने वाली किसी चीज़ के साथ नहीं, और फ़ैसला करने से पहले GitHub पर bit Fabric का लाइसेंस और कोड पढ़ता है। bit Fabric उससे पूछी गई चिंताओं को गुमनाम रूप में रखता है, और अपने जवाब का कुछ भी नहीं रखता।</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>सदस्य जोड़ें</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>अंतर्निहित</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>अंतर्निहित: इसका नाम बदला या इसे हटाया नहीं जा सकता।</value>
+  </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>हर नया सदस्य इस समूह में जुड़ता है, इसलिए यह समूह जो देता है, वह हर सदस्य को मिलता है।</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>बनाएं</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>हो गया</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>सभी पहले से इस उपयोगकर्ता समूह में हैं।</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह में अभी कोई नहीं है।</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>"{0}" से कुछ भी मेल नहीं खाता।</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>सूचना भेजें</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>सदस्य, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता समूह चुनें।</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>प्रोफ़ाइल, सत्र, विशेषताएं और कोटा देखने के लिए कोई उपयोगकर्ता चुनें।</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>इस उपयोगकर्ता समूह के हर सदस्य को सूचना भेजता है।</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} सदस्य</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} ऑनलाइन</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता समूह</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} उपयोगकर्ता</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 उपयोगकर्ता</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 सदस्य</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 उपयोगकर्ता समूह</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>कोई सक्रिय सत्र नहीं</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>अंतिम बार देखा गया {0}</value>
+  </data>
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>प्रबंधन</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>प्रशासक पैनल</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>कार्य सूची</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>AI चैटबॉट के निर्देश संपादित करें</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>वह सिस्टम प्रॉम्प्ट बदलें जिसका AI चैटबॉट हर बातचीत में पालन करता है।</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>उपयोगकर्ता समूह प्रबंधित करें</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>उपयोगकर्ता समूह बनाएं, उनका नाम बदलें और उन्हें हटाएं, उनके सदस्य जोड़ें और हटाएं, और समूहों व उपयोगकर्ताओं को विशेषताएं और कोटा दें।</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>उपयोगकर्ता प्रबंधित करें</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>उपयोगकर्ताओं को हटाएं और उन्हें उनके डिवाइस से साइन आउट करें। इसमें उन्हें देखना भी शामिल है।</value>
+  </data>
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>टीम प्रबंधित करें</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>वर्तमान टीम का विवरण बदलें। इसमें लोगों को उसमें आमंत्रित करना भी शामिल है।</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>सभी टीमें प्रबंधित करें</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>सभी टीमें देखें, उन्हें चालू या बंद करें, और उनमें से किसी में भी काम करें। ग्लोबल एडमिन के लिए।</value>
+  </data>
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>उपयोगकर्ता समूहों को सूचना भेजें</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता समूह के हर सदस्य को एक संदेश भेजें, साथ में ऐप का एक पेज जिसे खोलना है।</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>उपयोगकर्ताओं का व्यक्तिगत डेटा निर्यात करें</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता के व्यक्तिगत डेटा की एक कॉपी डाउनलोड करें, ऐसे अनुरोध के लिए जो ऐप के ज़रिए नहीं आया।</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>उपयोगकर्ता देखें</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>उपयोगकर्ताओं, उनकी प्रोफ़ाइल और जिन डिवाइस पर वे साइन इन हैं, उन्हें बिना कुछ बदले देखें।</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>लोगों को टीम में आमंत्रित करें</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>किसी को ईमेल या फ़ोन नंबर से वर्तमान टीम में शामिल होने के लिए आमंत्रित करें।</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>बैकग्राउंड जॉब प्रबंधित करें</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>जॉब देखने, दोबारा चलाने या हटाने के लिए बैकग्राउंड जॉब डैशबोर्ड खोलें।</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>चल रहे ऐप की जांच करें</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले।</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>कनेक्ट किए गए एप्लिकेशन प्रबंधित करें</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>वे बाहरी एप्लिकेशन देखें जिन्हें उपयोगकर्ताओं ने अपने खातों से जोड़ा है, और उनकी पहुँच बंद करें।</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>ऐप की हेल्थ देखें</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>/bitfabric/v1/health के ज़रिए हर हेल्थ चेक की स्थिति और विफलता का विवरण देखें, और bit Fabric को उन्हें और ऐप की सेटिंग्स पढ़ने दें।</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>डैशबोर्ड देखें</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>डैशबोर्ड पर उत्पादों और श्रेणियों के आंकड़े और चार्ट देखें।</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>उत्पाद और श्रेणियां प्रबंधित करें</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>उत्पाद और श्रेणियां जोड़ें, संपादित करें और हटाएं। इसमें उन्हें देखना भी शामिल है।</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>कार्य सूची रखें</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>अपने कार्य जोड़ें, संपादित करें और हटाएं।</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता के कितने डिवाइस एक साथ वे पेज खोल सकते हैं जिनके लिए विशेषाधिकार सत्र चाहिए, जैसे ये एडमिन पेज।</value>
+  </data>
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>वॉइस कॉल के मिनट</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>AI चैटबॉट के साथ वॉइस कॉल अधिकतम कितनी देर चलती है, इससे पहले कि वह कॉल काट दे।</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>उपयोगकर्ता द्वारा बनाई जा सकने वाली टीमें</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>कोई उपयोगकर्ता कितनी टीमों का एडमिन हो सकता है। यह सीमा पूरी होने पर नई टीम बनाना अस्वीकार कर दिया जाता है। इसे केवल ग्लोबल एडमिन सेट करते हैं।</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>आप पहले से {0} टीमों के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>विशेषताएं खोजें</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{1} में से {0} दी गईं</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>नीचे दिखाई गई इस समूह की हर विशेषता देता है या वापस लेता है।</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>{0} से</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>डिफ़ॉल्ट: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>कोई सीमा नहीं</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>उनके उपयोगकर्ता समूहों से: {0} ({1})।</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>इस समूह के सदस्य क्या कर सकते हैं। कोई बदलाव 5 मिनट के भीतर उन तक पहुँच जाता है, बिना साइन आउट किए।</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>इस एडमिन समूह के पास हर संभव विशेषता है, और इन्हें बदला नहीं जा सकता।</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>इस समूह के सदस्यों को कितना मिलता है। ऐप का डिफ़ॉल्ट इस्तेमाल करने के लिए कोटा खाली छोड़ दें। किसी सदस्य को उसके समूहों में से सबसे बड़ी संख्या मिलती है।</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>यह उपयोगकर्ता क्या कर सकता है, उसके उपयोगकर्ता समूह जो देते हैं उसके अलावा। कोई बदलाव 5 मिनट के भीतर उस तक पहुँच जाता है।</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>इस उपयोगकर्ता को कितना मिलता है। उसके उपयोगकर्ता समूहों या ऐप के डिफ़ॉल्ट के अनुसार चलने के लिए कोटा खाली छोड़ दें। सबसे बड़ी संख्या लागू होती है।</value>
+  </data>
+  <data name="FeatureGrowthView" xml:space="preserve">
+    <value>वृद्धि पेज देखें</value>
+  </data>
+  <data name="FeatureGrowthViewDescription" xml:space="preserve">
+    <value>समय के साथ प्रोजेक्ट, ट्रायल और लाइसेंस देखें, सभी टीमों के एक साथ, केवल कुल योग के रूप में।</value>
+  </data>
+  <data name="FeatureFreeLicensesManage" xml:space="preserve">
+    <value>मुफ़्त लाइसेंस दें</value>
+  </data>
+  <data name="FeatureFreeLicensesManageDescription" xml:space="preserve">
+    <value>उपयोगकर्ता समूहों और उपयोगकर्ताओं को हर खाते को मिलने वाले प्रोजेक्ट से ज़्यादा प्रोजेक्ट के लिए, या किसी भी संख्या के लिए, मुफ़्त लाइसेंस दें।</value>
+  </data>
+  <data name="MaxFreeLicensesDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता को कितने प्रोजेक्ट के लिए मुफ़्त लाइसेंस मिलता है। यह हर टीम में गिना जाता है, चाहे कोई भी टीम इसे दे। इसे केवल वही सेट करते हैं जिनके पास “मुफ़्त लाइसेंस दें” है।</value>
   </data>
 </root>

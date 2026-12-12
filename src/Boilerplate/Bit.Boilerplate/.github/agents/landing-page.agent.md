@@ -20,8 +20,8 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 - **A sample** is one folder, `Components/Pages/<Sample>/`: its `<Sample>Site.cs` (name, path, accent color, the
   platforms with their store links and launch state, the web app's address, the company the legal pages name), its
-  layout, pages, not-found page, logo, and its texts in `<Sample>Strings.resx` with `<Sample>Strings.fa.resx`, whose
-  `Card*` texts fill its gallery tile. Its look is `Styles/sites/_<sample>.scss`, imported from `Styles/landing.scss`,
+  layout, pages, not-found page, logo, and its texts in `<Sample>Strings.resx` with its translations
+  (`<Sample>Strings.fa.resx` and the rest), whose `Card*` texts fill its gallery tile. Its look is `Styles/sites/_<sample>.scss`, imported from `Styles/landing.scss`,
   and its tile's colors are copied into `$gallery-brands` in `Styles/_gallery.scss`. Its link preview is `wwwroot/images/og/<sample>.png` (1200 by 630), which `LandingHead` uses unless a page passes its
   own, and it has a web app manifest of its own at `/<sample>/manifest.webmanifest`.
 - **The samples' list** is `Infrastructure/LandingSites.cs`. The gallery, the smart download links and the not-found
@@ -29,7 +29,7 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 - **Shared parts** are in `Components/Common/`: the head tags (`LandingHead`: title, description, canonical and
   language links, social previews, structured data), navigation, footer, store badges, the download QR code, the
   App Store rating, the waitlist form, FAQ, countdown, announcement bar, share buttons, the consent banner and the
-  legal pages. Their texts are in `Resources/LandingStrings.resx` with its `.fa.resx`.
+  legal pages. Their texts are in `Resources/LandingStrings.resx` with its translations.
 - **The chat** is `Components/Chat/`, in three looks (bubble, inline, concierge) that the samples pick from, built on
   Bit.BlazorUI.AI with a WebSocket per question (`MapBitAiWebSocket` in
   `src/LandingPage/Boilerplate.LandingPage.Server/Features/Chat/LandingChatService.cs`). It loads only when a visitor
@@ -40,15 +40,16 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 - **The tour** of the samples is `Components/Tour/`, started from the gallery's button and rendered next to the router
   in `Components/Routes.razor`, so it survives the move from one sample's layout to another's. `LandingTourSteps.cs`
   lists its steps, each with the page it opens and the CSS class it points at, and `TourStrings.resx` with its
-  `.fa.resx` holds their texts. A step that acts on the page (opening the chat, pressing
+  translations holds their texts. A step that acts on the page (opening the chat, pressing
   a demo's buttons) does it through the small helpers in `wwwroot/scripts/landing.js`. Bit.Bonboarding runs it and, like the chat, is downloaded only when a visitor starts it;
   nothing outside `LandingTourHost` and `LandingTourSteps` may use Bonboarding's types.
 - **The server** (`src/LandingPage/Boilerplate.LandingPage.Server`): `Features/Waitlist` (join, confirm,
   unsubscribe, and where the list is kept), `Features/Email` (the Razor email templates), `Features/Seo` (sitemap,
   robots.txt, llms.txt, found from the pages' routes), `Features/Download` (the link that sends each phone to its own
   store, and its QR code), `Features/StoreListing` (the App Store rating) and `appsettings.json`.
-- **Languages**: English at `/...` and Persian at `/fa-IR/...` to begin with, set up in
-  `Infrastructure/LandingCultures.cs`, where one is added or dropped. The project's `InvariantGlobalization` switch
+- **Languages**: the app's, English at `/...` and each other one under its culture, such as Persian at `/fa-IR/...`, set
+  up in `Infrastructure/LandingCultures.cs`, where one is added or dropped, and switched from the navigation's language
+  menu. `bit translate` fills in its resx files with the app's (`Bit.ResxTranslator.json`). The project's `InvariantGlobalization` switch
   (`src/Directory.Build.props`) leaves it English only, like the app.
 
 ## 2. Ground rules
@@ -60,7 +61,7 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   sample's own text into its `<Sample>Strings`, shared text into `LandingStrings`, in every language the site has, in
   the same change. Bit.BlazorUI components first, code-behind files and scoped SCSS still apply. Keep the `[mirror]`
   comments in step.
-- **Both languages, both directions, both color schemes, phone to desktop**, for every change.
+- **Every language, both directions, both color schemes, phone to desktop**, for every change.
 - **What a crawler or a link preview should see is in the prerendered page**: no text that appears only after the
   app loads, every page with its own title, description and preview image through `LandingHead`, and one `h1`.
 - **Keep the download small.** The chat, the tour and their assets load on first use. Before adding a package, find out what it
@@ -94,7 +95,7 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 1. Agree with the user on the sample closest to the product, or pick one by the product's kind of business and say
    why. When the user wants parts of several samples, keep the one whose layout comes closest and bring the others'
-   pages, sections or features into it, each with its texts in both languages, its styles and its chat facts.
+   pages, sections or features into it, each with its texts in every language, its styles and its chat facts.
 2. In that sample's `<Sample>Site.cs`, set `Path` to an empty string, and give its home page the two routes the
    Gallery page has (`/` and `/{culture:nonfile}`) instead of the ones built from `Path`. Its other pages then answer
    at `/about`, `/fa-IR/about` and so on.
@@ -107,10 +108,10 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
    `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and the
    `Bit.Bonboarding` and `TourStrings` lines in the client's project file.
 4. Replace the sample's name, logo, texts, images (its link preview included), company details, store links and chat
-   facts with the product's, in both languages, and give it the product's brand, or the look of a site the user points
+   facts with the product's, in every language, and give it the product's brand, or the look of a site the user points
    to, through the palette, fonts and shapes in its `Styles/sites/_<sample>.scss`.
 5. Build, then check the home page, a few inner pages, a missing page, `/sitemap.xml`, `/robots.txt` and the download
-   link, in both languages.
+   link, in English and in a right-to-left language.
 
 ## 5. Launch and the waitlist
 

@@ -109,7 +109,7 @@ public sealed record ToolNeeds
 
     public Version? AspireVersion { get; init; }
 
-    public bool NeedsMaui => Platforms.Any(p => p is not Platform.Web);
+    public bool NeedsMaui => Templates.Platforms.BuildsSolution(Platforms);
 }
 
 public enum Elevation

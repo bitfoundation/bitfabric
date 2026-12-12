@@ -104,7 +104,7 @@ public partial class IdentityController
                 {
                     // External sign-in providers like Google, Facebook, Twitter etc. are typically used for consumer sign-ups.
                     // Therefore, we assign a role to these users by default.
-                    await userManager.CreateUserWithDemoRole(user);
+                    await userManager.CreateUserWithMembersRole(user);
                 }
             }
 

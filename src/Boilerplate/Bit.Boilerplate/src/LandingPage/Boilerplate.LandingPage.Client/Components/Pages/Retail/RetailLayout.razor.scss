@@ -9,7 +9,7 @@
     font-weight: 800;
     letter-spacing: -.01em;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
     }
 }

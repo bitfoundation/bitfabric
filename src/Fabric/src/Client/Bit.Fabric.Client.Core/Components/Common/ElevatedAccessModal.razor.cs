@@ -8,7 +8,6 @@ public partial class ElevatedAccessModal
 
     [AutoInject] private IUserController userController = default!;
     [AutoInject] private IWebAuthnService webAuthnService = default!;
-    [AutoInject] private ILocalHttpServer localHttpServer = default!;
     [AutoInject] private IIdentityController identityController = default!;
 
 
@@ -80,11 +79,6 @@ public partial class ElevatedAccessModal
     protected override async Task OnAfterFirstRenderAsync()
     {
         await base.OnAfterFirstRenderAsync();
-
-        if (AppPlatform.IsBlazorHybrid)
-        {
-            localHttpServer.EnsureStarted();
-        }
 
         passkeyAvailable = await webAuthnService.IsWebAuthnAvailable() && await webAuthnService.IsWebAuthnConfigured(userId);
 
@@ -187,9 +181,7 @@ public partial class ElevatedAccessModal
 
         try
         {
-            var options = await identityController
-                .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-                .GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, CurrentCancellationToken);
+            var options = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, CurrentCancellationToken);
 
             JsonElement assertion;
             try

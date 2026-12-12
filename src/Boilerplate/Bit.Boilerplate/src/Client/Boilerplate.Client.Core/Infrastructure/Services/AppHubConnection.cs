@@ -189,7 +189,7 @@ public partial class AppHubConnection : IAsyncDisposable
             var authManager = sp.GetRequiredService<AuthManager>();
             var absoluteServerAddressProvider = sp.GetRequiredService<AbsoluteServerAddressProvider>();
 
-            // The X-Origin is already has been set while Client.Web, Client.Maui, Client.Windows and Server.Web
+            // The X-Origin is already has been set while Client.Web, Client.Maui, Client.Windows, Client.Linux and Server.Web
             var xOrigin = sp.GetRequiredService<HttpClient>().DefaultRequestHeaders.Single(h => h.Key is "X-Origin").Value.Single();
 
             var hubConnection = new HubConnectionBuilder()

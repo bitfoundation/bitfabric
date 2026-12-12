@@ -201,6 +201,13 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
     public int MaxPrivilegedSessionsCount { get; set; }
+
+    //#if (multitenant == true)
+    /// <summary>
+    /// <inheritdoc cref="AppQuotas.MaxTenants"/>
+    /// </summary>
+    public int MaxTenantsCount { get; set; }
+    //#endif
 }
 
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
@@ -365,6 +372,8 @@ public class SupportedAppVersionsOptions
 
     public Version? MinimumSupportedWindowsAppVersion { get; set; }
 
+    public Version? MinimumSupportedLinuxAppVersion { get; set; }
+
     public Version? MinimumSupportedWebAppVersion { get; set; }
 
     public Version? GetMinimumSupportedAppVersion(AppPlatformType platformType)
@@ -376,7 +385,7 @@ public class SupportedAppVersionsOptions
             AppPlatformType.MacOS => MinimumSupportedMacOSAppVersion,
             AppPlatformType.Windows => MinimumSupportedWindowsAppVersion,
             AppPlatformType.Web => MinimumSupportedWebAppVersion,
-            AppPlatformType.Linux => null, // No Linux client ships a minimum version.
+            AppPlatformType.Linux => MinimumSupportedLinuxAppVersion,
             _ => throw new ArgumentOutOfRangeException(nameof(platformType), platformType, null)
         };
     }

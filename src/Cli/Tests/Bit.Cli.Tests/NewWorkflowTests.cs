@@ -28,6 +28,22 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    public async Task TheWorkbenchDemosSamples_Should_ReachDotnetNewWithoutBeingOffered()
+    {
+        var newCommand = CliApp.BuildRootCommand(() => throw new InvalidOperationException()).Subcommands.Single(c => c.Name is "new");
+        Assert.IsFalse(newCommand.Options.Any(o => o.Name is "--workbenchSamples"));
+
+        using var host = new TestHost(HostOs.Linux);
+        GeneratesProjects(host);
+
+        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--workbenchSamples", "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
+        Assert.DoesNotContain("Workbench samples", host.Output);
+
+        var create = host.Runner.Calls.Single(c => c.Arguments.Take(2).SequenceEqual(["new", "bit-bp"]));
+        Assert.Contains("--workbenchSamples", create.Arguments);
+    }
+
+    [TestMethod]
     public async Task AFolderBitCantWriteTo_Should_GiveWayToSourceReposInTheHomeFolder()
     {
         if (Environment.UserName is "root")
@@ -149,6 +165,35 @@ public class NewWorkflowTests
         Assert.IsFalse(host.Runner.Calls.Any(c => string.Join(' ', c.Arguments) is "build Contoso.slnx"), "The whole solution isn't built again: " + Calls(host));
         Assert.IsEmpty(host.Runner.Detached);
         StringAssert.Contains(host.FlatOutput, "WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, dotnet format, Android build support, restore and build the native apps");
+    }
+
+    [TestMethod]
+    public async Task TheLinuxAppOnItsOwn_Should_BeBuiltWithoutTheNativeAppsBuildSupport()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var package = FakeTemplatePackage(host);
+        host.Runner.On("dotnet", "new bit-bp", spec =>
+        {
+            var directory = spec.Arguments[spec.Arguments.ToList().IndexOf("--output") + 1];
+            WriteProject(directory, "Contoso");
+            var linux = Path.Combine(directory, Platforms.LinuxProject("Contoso"));
+            Directory.CreateDirectory(Path.GetDirectoryName(linux)!);
+            File.WriteAllText(linux, "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust", "--no-tools", "--no-run", "--platforms", "linux");
+
+        Assert.AreEqual(0, exitCode, host.Output);
+        AssertInOrder(host, [
+            "build Contoso.Web.slnf",
+            "format Contoso.slnx",
+            "restore src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj",
+            "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj"
+        ]);
+        Assert.IsFalse(host.Runner.Calls.Any(c => string.Join(' ', c.Arguments) is "workload install maui-android" or "restore Contoso.slnx" || c.Arguments.Contains("-t:InstallAndroidDependencies")), Calls(host));
+        StringAssert.Contains(host.FlatOutput, "Platforms Web, Linux");
+        StringAssert.Contains(host.FlatOutput, "dotnet format, restore and build the Linux app");
     }
 
     [TestMethod]
@@ -763,7 +808,7 @@ public class NewWorkflowTests
     internal static void WriteProject(string directory, string name)
     {
         string[] web = [$"src/Client/{name}.Client.Core/{name}.Client.Core.csproj", $"src/Client/{name}.Client.Web/{name}.Client.Web.csproj", $"src/Server/{name}.Server.Api/{name}.Server.Api.csproj", $"src/Server/{name}.Server.Web/{name}.Server.Web.csproj", $"src/Tests/{name}.Tests.csproj", $"src/Workbench/{name}.Workbench.csproj", $"src/LandingPage/{name}.LandingPage.Client/{name}.LandingPage.Client.csproj", $"src/LandingPage/{name}.LandingPage.Server/{name}.LandingPage.Server.csproj"];
-        string[] solution = [.. web, Platforms.MauiProject(name), Platforms.WindowsProject(name)];
+        string[] solution = [.. web, Platforms.MauiProject(name), Platforms.WindowsProject(name), Platforms.LinuxProject(name)];
 
         Directory.CreateDirectory(directory);
         File.WriteAllText(Path.Combine(directory, $"{name}.slnx"), $"<Solution>{string.Concat(solution.Select(p => $"<Project Path=\"{p}\" />"))}</Solution>");

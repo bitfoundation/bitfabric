@@ -17,6 +17,9 @@ public sealed record RelatedTests(string Project, IReadOnlyList<string> Classes)
 /// </summary>
 public sealed partial class ProjectCheck(CliServices cli, ProjectContext project)
 {
+    // https://aka.ms/testingplatform/exitcodes
+    private const int ZeroTestsRanExitCode = 8;
+
     private static readonly string[] testFrameworks = ["Microsoft.NET.Test.Sdk", "MSTest", "xunit", "NUnit", "TUnit"];
 
     private static readonly string[] testAttributes = ["[TestMethod", "[DataTestMethod", "[Fact", "[Theory", "[Test]", "[TestCase", "[Test("];
@@ -157,6 +160,9 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
 
         if (result.Succeeded)
             return StepResult.Succeeded($"{name} passed", summary);
+
+        if (result.ExitCode == ZeroTestsRanExitCode)
+            return StepResult.Skipped($"{name} has no test to run", filter is null ? "it has no tests" : "the filter selects none of its tests");
 
         if (result.TimedOut)
             return StepResult.Failed($"{name} took over an hour", "bit stopped it", followUp);

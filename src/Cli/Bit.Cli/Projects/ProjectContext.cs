@@ -69,9 +69,13 @@ public sealed partial class ProjectContext
 
     public string WindowsProject => Parts.Windows is { } given ? Relative(given) : FindWindowsProject(Directory, Name);
 
+    public string LinuxProject => Parts.Linux is { } given ? Relative(given) : FindLinuxProject(Directory, Name);
+
     public string TargetFrameworkVersion => (Parts.ClientCore is { } core ? ReadTargetFrameworkOf(ProjectFileIn(core)) : ReadTargetFramework(Directory, Name)) ?? $"net{Environment.Version.Major}.0";
 
-    public string? AppId => AppIdRegex().Match(ReadText(FullProjectPath(MauiProject))) is { Success: true } match ? match.Groups["id"].Value.Trim() : null;
+    public string? AppId => AppIdOf(MauiProject);
+
+    public string? AppIdOf(string project) => AppIdRegex().Match(ReadText(FullProjectPath(project))) is { Success: true } match ? match.Groups["id"].Value.Trim() : null;
 
     public IReadOnlyList<string> WebProjects => Parts.Web.Count > 0 ? Parts.Web : [.. FilesUnder(Path.Combine(Directory, "src", "Client"), "*.csproj").Where(IsWebProject)];
 
@@ -92,6 +96,8 @@ public sealed partial class ProjectContext
     public static string FindMauiProject(string directory, string name) => FindClientProject(directory, name, Templates.Platforms.MauiProject(name), ".Maui.csproj");
 
     public static string FindWindowsProject(string directory, string name) => FindClientProject(directory, name, Templates.Platforms.WindowsProject(name), ".Windows.csproj");
+
+    public static string FindLinuxProject(string directory, string name) => FindClientProject(directory, name, Templates.Platforms.LinuxProject(name), ".Linux.csproj");
 
     /// <summary>
     /// The path the template gives a client project, or, when a project has moved it, the one its solution lists:

@@ -32,7 +32,7 @@ public static class WorkbenchClaims
             return [];
 
         var user = WorkbenchDemoUsers.Find(scenario.User);
-        var features = user.Role is AppRoles.Demo ? AppFeatures.GetDemoFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role);
+        var features = user.Role is AppRoles.Members ? AppFeatures.GetMembersFeatures() : AppFeatures.GetRoleImpliedFeatures(role => role == user.Role);
 
         // The seeded admins have unlimited privileged sessions; anyone else gets the server's MaxPrivilegedSessionsCount.
         var maxPrivilegedSessions = user.Role is AppRoles.GlobalAdmin or AppRoles.TenantAdmin ? AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS : 3;

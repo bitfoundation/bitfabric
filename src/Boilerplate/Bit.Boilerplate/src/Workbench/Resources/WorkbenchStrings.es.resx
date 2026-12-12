@@ -120,15 +120,6 @@
     <data name="WorkbenchTitle" xml:space="preserve">
         <value>Banco de trabajo</value>
     </data>
-    <data name="CategoryDashboards" xml:space="preserve">
-        <value>Tableros</value>
-    </data>
-    <data name="PosDashboardTitle" xml:space="preserve">
-        <value>Tablero de ventas</value>
-    </data>
-    <data name="PosDashboardDescription" xml:space="preserve">
-        <value>Un tablero de punto de venta cuyos widgets se pueden reorganizar, cambiar de tamaño, ocultar y guardar.</value>
-    </data>
     <data name="DemoUserYas" xml:space="preserve">
         <value>Yas</value>
     </data>
@@ -399,116 +390,23 @@
     <data name="PosStockOatMilk" xml:space="preserve">
         <value>Leche de avena</value>
     </data>
-    <data name="PosStockCroissantDough" xml:space="preserve">
-        <value>Masa de croissant</value>
-    </data>
-    <data name="PosStockCoffeeBeans" xml:space="preserve">
-        <value>Granos de espresso</value>
-    </data>
-    <data name="PosStockCups" xml:space="preserve">
-        <value>Vasos para llevar</value>
-    </data>
-    <data name="PosNetSales" xml:space="preserve">
-        <value>Ventas netas</value>
-    </data>
-    <data name="PosTransactions" xml:space="preserve">
-        <value>Transacciones</value>
-    </data>
-    <data name="PosAverageSale" xml:space="preserve">
-        <value>Venta promedio</value>
-    </data>
-    <data name="PosRefunds" xml:space="preserve">
-        <value>Reembolsos</value>
-    </data>
-    <data name="PosSalesByHour" xml:space="preserve">
-        <value>Ventas por hora</value>
-    </data>
-    <data name="PosPaymentMethods" xml:space="preserve">
-        <value>Métodos de pago</value>
-    </data>
-    <data name="PosTopProducts" xml:space="preserve">
-        <value>Productos más vendidos</value>
-    </data>
-    <data name="PosDailyGoal" xml:space="preserve">
-        <value>Objetivo de ventas</value>
-    </data>
     <data name="PosRecentOrders" xml:space="preserve">
         <value>Pedidos recientes</value>
-    </data>
-    <data name="PosLowStock" xml:space="preserve">
-        <value>Stock bajo</value>
     </data>
     <data name="PosTeam" xml:space="preserve">
         <value>Equipo</value>
     </data>
-    <data name="PosPeakHours" xml:space="preserve">
-        <value>Horas pico</value>
+    <data name="BuildingsFailedDescription" xml:space="preserve">
+        <value>Vuelve a intentarlo en un momento.</value>
     </data>
-    <data name="PosDragWidget" xml:space="preserve">
-        <value>Arrastrar {0}</value>
-    </data>
-    <data name="PosWidgetOptions" xml:space="preserve">
-        <value>Opciones del widget</value>
-    </data>
-    <data name="PosLoadingWidget" xml:space="preserve">
-        <value>Cargando</value>
-    </data>
-    <data name="PosWidgetFailedTitle" xml:space="preserve">
-        <value>No se pudo cargar</value>
-    </data>
-    <data name="PosWidgetFailedDescription" xml:space="preserve">
-        <value>El resto del tablero funciona bien. Vuelve a intentarlo en un momento.</value>
-    </data>
-    <data name="PosRetry" xml:space="preserve">
+    <data name="ShowcaseRetry" xml:space="preserve">
         <value>Intentar de nuevo</value>
     </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Aún no hay nada</value>
     </data>
-    <data name="PosSizeSmall" xml:space="preserve">
-        <value>Pequeño</value>
-    </data>
-    <data name="PosSizeMedium" xml:space="preserve">
-        <value>Mediano</value>
-    </data>
-    <data name="PosSizeLarge" xml:space="preserve">
-        <value>Grande</value>
-    </data>
-    <data name="PosMoveEarlier" xml:space="preserve">
-        <value>Mover antes</value>
-    </data>
-    <data name="PosMoveLater" xml:space="preserve">
-        <value>Mover después</value>
-    </data>
-    <data name="PosHideWidget" xml:space="preserve">
-        <value>Ocultar</value>
-    </data>
-    <data name="PosNoSalesYet" xml:space="preserve">
-        <value>Aún no hay ventas</value>
-    </data>
-    <data name="PosNoSalesYetDescription" xml:space="preserve">
-        <value>Las cifras aparecen aquí en cuanto se paga el primer pedido.</value>
-    </data>
-    <data name="PosToday" xml:space="preserve">
-        <value>Hoy</value>
-    </data>
-    <data name="PosThisPeriod" xml:space="preserve">
-        <value>Este período</value>
-    </data>
-    <data name="PosLastWeek" xml:space="preserve">
-        <value>Mismo día de la semana pasada</value>
-    </data>
-    <data name="PosSalesByHourSubtitle" xml:space="preserve">
-        <value>Comparado con el mismo día de la semana pasada</value>
-    </data>
-    <data name="PosNoPaymentsYet" xml:space="preserve">
-        <value>Aún no hay pagos</value>
-    </data>
     <data name="PosTotal" xml:space="preserve">
         <value>Total</value>
-    </data>
-    <data name="PosUnitsSold" xml:space="preserve">
-        <value>{0} vendidos</value>
     </data>
     <data name="PosNoGoalSet" xml:space="preserve">
         <value>Sin objetivo definido</value>
@@ -516,32 +414,8 @@
     <data name="PosNoGoalSetDescription" xml:space="preserve">
         <value>Define un objetivo de ventas para ver cuánto le falta a la sucursal.</value>
     </data>
-    <data name="PosOfTarget" xml:space="preserve">
-        <value>de un objetivo de {0}</value>
-    </data>
-    <data name="PosRemainingToGoal" xml:space="preserve">
-        <value>Faltan {0} para alcanzar el objetivo</value>
-    </data>
-    <data name="PosRecentOrdersSubtitle" xml:space="preserve">
-        <value>Últimos pedidos de todas las cajas</value>
-    </data>
-    <data name="PosNoOrdersYet" xml:space="preserve">
-        <value>Aún no hay pedidos</value>
-    </data>
-    <data name="PosNoOrdersYetDescription" xml:space="preserve">
-        <value>Los pedidos aparecen aquí en cuanto una caja los registra.</value>
-    </data>
     <data name="PosOrder" xml:space="preserve">
         <value>Pedido</value>
-    </data>
-    <data name="PosTime" xml:space="preserve">
-        <value>Hora</value>
-    </data>
-    <data name="PosCashier" xml:space="preserve">
-        <value>Cajero</value>
-    </data>
-    <data name="PosItems" xml:space="preserve">
-        <value>Artículos</value>
     </data>
     <data name="PosPayment" xml:space="preserve">
         <value>Pago</value>
@@ -558,114 +432,27 @@
     <data name="PosOrderStatusPending" xml:space="preserve">
         <value>Pendiente</value>
     </data>
-    <data name="PosMinutesAgo" xml:space="preserve">
-        <value>hace {0} min</value>
-    </data>
-    <data name="PosLowStockSubtitle" xml:space="preserve">
-        <value>Artículos por debajo de su mínimo</value>
-    </data>
-    <data name="PosStockAllGood" xml:space="preserve">
-        <value>Todo está disponible</value>
-    </data>
-    <data name="PosStockAllGoodDescription" xml:space="preserve">
-        <value>Ahora mismo nada está por debajo de su mínimo.</value>
-    </data>
-    <data name="PosInStock" xml:space="preserve">
-        <value>Quedan {0} · mínimo {1}</value>
-    </data>
-    <data name="PosOutOfStock" xml:space="preserve">
-        <value>Agotado</value>
-    </data>
-    <data name="PosLowStockBadge" xml:space="preserve">
-        <value>Bajo</value>
-    </data>
     <data name="PosOrdered" xml:space="preserve">
         <value>Pedido</value>
-    </data>
-    <data name="PosReorder" xml:space="preserve">
-        <value>Reponer</value>
-    </data>
-    <data name="PosNoShiftsYet" xml:space="preserve">
-        <value>Nadie está de turno</value>
-    </data>
-    <data name="PosNoShiftsYetDescription" xml:space="preserve">
-        <value>Los resultados del equipo aparecen en cuanto alguien inicia su turno.</value>
     </data>
     <data name="PosOrdersCount" xml:space="preserve">
         <value>{0} pedidos</value>
     </data>
-    <data name="PosTopSeller" xml:space="preserve">
-        <value>Más ventas</value>
-    </data>
-    <data name="PosPeakHoursSubtitle" xml:space="preserve">
-        <value>Pedidos por hora en las últimas cuatro semanas</value>
-    </data>
-    <data name="PosQuiet" xml:space="preserve">
-        <value>Tranquilo</value>
-    </data>
     <data name="PosBusy" xml:space="preserve">
         <value>Concurrido</value>
-    </data>
-    <data name="PosGreeting" xml:space="preserve">
-        <value>Buenas tardes, {0}</value>
     </data>
     <data name="PosStore" xml:space="preserve">
         <value>Sucursal</value>
     </data>
-    <data name="PosPeriod" xml:space="preserve">
-        <value>Período</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 días</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 días</value>
-    </data>
-    <data name="PosDone" xml:space="preserve">
-        <value>Listo</value>
-    </data>
-    <data name="PosCustomize" xml:space="preserve">
-        <value>Personalizar</value>
-    </data>
-    <data name="PosEditHint" xml:space="preserve">
-        <value>Arrastra los widgets por su asa o usa su menú para cambiarles el tamaño, moverlos u ocultarlos. Tu diseño se guarda en este dispositivo.</value>
-    </data>
-    <data name="PosAddWidget" xml:space="preserve">
-        <value>Agregar widget ({0})</value>
-    </data>
-    <data name="PosResetLayout" xml:space="preserve">
-        <value>Restablecer diseño</value>
-    </data>
-    <data name="PosWidgetGallery" xml:space="preserve">
-        <value>Widgets ocultos</value>
-    </data>
-    <data name="PosAdd" xml:space="preserve">
-        <value>Agregar</value>
-    </data>
-    <data name="PosGalleryEmpty" xml:space="preserve">
-        <value>Todos los widgets ya están en el tablero.</value>
-    </data>
-    <data name="PosLast7Days" xml:space="preserve">
-        <value>Últimos 7 días</value>
-    </data>
-    <data name="PosLast30Days" xml:space="preserve">
-        <value>Últimos 30 días</value>
-    </data>
-    <data name="PosVsYesterday" xml:space="preserve">
-        <value>frente a ayer</value>
-    </data>
-    <data name="PosVsPrevious7Days" xml:space="preserve">
-        <value>frente a los 7 días anteriores</value>
-    </data>
-    <data name="PosVsPrevious30Days" xml:space="preserve">
-        <value>frente a los 30 días anteriores</value>
-    </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Datos y mapas</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Edificios</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Una cuadrícula de datos y un mapa que se mantienen sincronizados. Haz doble clic en el mapa para agregar un edificio, selecciona uno y presiona Supr para eliminarlo. También incluye funciones avanzadas del mapa, como limitar dónde se pueden elegir puntos.</value>
     </data>
@@ -684,9 +471,11 @@
     <data name="BuildingsListView" xml:space="preserve">
         <value>Lista</value>
     </data>
+    <!--#endif-->
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Mapa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>No se pudieron cargar los edificios</value>
     </data>
@@ -768,12 +557,14 @@
     <data name="BuildingsYearInvalid" xml:space="preserve">
         <value>Escribe un año entre 1000 y el año actual.</value>
     </data>
+    <!--#endif-->
     <data name="Cancel" xml:space="preserve">
         <value>Cancelar</value>
     </data>
     <data name="Save" xml:space="preserve">
         <value>Guardar</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museo</value>
     </data>
@@ -837,6 +628,7 @@
     <data name="ProvinceLimburg" xml:space="preserve">
         <value>Limburgo</value>
     </data>
+    <!--#endif-->
     <data name="HomeEyebrow" xml:space="preserve">
         <value>Parte de tu proyecto</value>
     </data>
@@ -901,7 +693,7 @@
         <value>Una ventaja inicial de bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>Viene con páginas listas para usar, como un tablero de punto de venta, un planificador de turnos y la propia página de configuración de tu app. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
+        <value>Viene con páginas listas para usar, como el tema y los componentes de tu app y su propia página de configuración. Reutiliza lo que te sirva, aprende del resto y luego agrega tus propias páginas junto a ellas.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Experimenta sin riesgos</value>
@@ -939,12 +731,11 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>El banco de trabajo forma parte de todo proyecto creado con la plantilla de proyectos de bit. Solo se ejecuta en tu equipo, a menos que decidas publicarlo.</value>
     </data>
-    <data name="PosDashboardCaption" xml:space="preserve">
-        <value>Cada venta, en vivo</value>
-    </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Tus edificios, un mapa</value>
     </data>
+    <!--#endif-->
     <data name="Backdrop" xml:space="preserve">
         <value>Fondo</value>
     </data>
@@ -1854,6 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planificación</value>
     </data>
@@ -1866,9 +1658,11 @@
     <data name="ShiftsCaption" xml:space="preserve">
         <value>La semana, en minutos</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Horario del personal</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} turnos y {1} horas esta semana</value>
     </data>
@@ -1878,15 +1672,18 @@
     <data name="ShiftsRoleLead" xml:space="preserve">
         <value>Jefe de turno</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Panadero</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Cajero</value>
     </data>
+    <!--#endif-->
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Apertura</value>
     </data>
@@ -1899,12 +1696,14 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Cierre</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventario, cafetería cerrada</value>
     </data>
     <data name="ShiftsTimeOff" xml:space="preserve">
         <value>Tiempo libre</value>
     </data>
+    <!--#endif-->
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Tu próxima página empieza aquí</value>
     </data>
@@ -1944,6 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Ejemplos</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nuevo turno</value>
     </data>
@@ -1989,18 +1789,21 @@
     <data name="ShiftsAllRoles" xml:space="preserve">
         <value>Todos los roles</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Personaliza el propio banco de trabajo con IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Puedes cambiar la propia herramienta, no solo sus páginas. Pide a tu agente de IA que cambie las funciones del banco de trabajo o que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Nadie</value>
     </data>
     <data name="ShiftsNoRoles" xml:space="preserve">
         <value>Ningún rol</value>
     </data>
+    <!--#endif-->
     <data name="SignedInAs" xml:space="preserve">
         <value>Sesión iniciada como</value>
     </data>
@@ -2010,8 +1813,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>Miembro</value>
     </data>
     <data name="ChecksTab" xml:space="preserve">
         <value>Pruebas</value>
@@ -2376,6 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabla</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Tarjetas</value>
     </data>
@@ -2400,6 +2204,7 @@
     <data name="BuildingsNamesLong" xml:space="preserve">
         <value>Muy largos</value>
     </data>
+    <!--#endif-->
     <data name="Width" xml:space="preserve">
         <value>Ancho</value>
     </data>
@@ -2481,6 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Aún no hay comentarios.</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Agregar un edificio</value>
     </data>
@@ -2493,6 +2299,7 @@
     <data name="SampleFlowBuildingsMap" xml:space="preserve">
         <value>«Mapa» muestra los mismos edificios en un mapa de los Países Bajos.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyLiveTitle" xml:space="preserve">
         <value>Revisa en vivo con tu agente de IA</value>
     </data>
@@ -2787,9 +2594,11 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosa</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Mostrar los edificios como</value>
     </data>
+    <!--#endif-->
     <data name="CopyFailed" xml:space="preserve">
         <value>El navegador no permitió copiar. Selecciona el texto y cópialo tú.</value>
     </data>
@@ -4593,6 +4402,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Cualquier componente se puede mostrar en una ventana modal desde el código, sin marcado en la página.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel lateral desde el servicio</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Abierto con BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Cualquier componente se puede mostrar en un panel lateral desde el código, sin marcado en la página.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>La escala tipográfica que dibuja BitText; luego, las fuentes, los tamaños y los pesos con los que se construye, y por último los tokens que dan estilo al texto dentro de ciertos componentes.</value>
     </data>
@@ -4667,6 +4485,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Desplaza el cuadro</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Volver arriba</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centrado, con 24rem de ancho como máximo</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Sin márgenes laterales</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Mapa de {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Desliza en el cuadro</value>
@@ -4796,6 +4629,12 @@
     </data>
     <data name="ProgressSamplesVisitorText" xml:space="preserve">
         <value>Las tareas de los agentes de este banco de trabajo solo se ven en el ordenador donde se ejecuta. Estos ejemplos muestran lo que verías allí.</value>
+    </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Aún no hay tareas. Cuando un agente trabaje en algo largo, como un despliegue o una nueva función, sus pasos y sus preguntas para ti aparecerán aquí.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo y para los revisores que invita.</value>
     </data>
     <data name="ProgressGroupNeedsYou" xml:space="preserve">
         <value>Te necesita</value>
@@ -5076,6 +4915,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>hace {0} h</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Desplegar en Test y Producción</value>
     </data>
@@ -5262,6 +5102,7 @@
     <data name="SampleFixFeed3" xml:space="preserve">
         <value>Fusionado y publicado. Producción está actualizada.</value>
     </data>
+    <!--#endif-->
     <data name="HomeWhyProgressTitle" xml:space="preserve">
         <value>Sigue las tareas largas y responde con un clic</value>
     </data>
@@ -5301,6 +5142,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Informe</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Causa:** el informe agrupaba las ventas por el día del servidor, que usa UTC, así que un reembolso hecho después de medianoche en la tienda contaba en el día anterior.
 
@@ -5312,6 +5154,7 @@
 | Un reembolso después de medianoche en Test | En el día correcto |
 | Production tras el merge | Actualizado |</value>
     </data>
+    <!--#endif-->
     <data name="Boards" xml:space="preserve">
         <value>Tableros</value>
     </data>
@@ -5372,6 +5215,10 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Primera versión: de tus cambios a tus usuarios, dibujado para este proyecto.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>Añade la app de Linux, un AppImage que se actualiza solo.</value>
+    </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Cobrar pagos</value>
     </data>
@@ -5384,6 +5231,7 @@
     <data name="PaymentsBoardVersion2" xml:space="preserve">
         <value>Se añadió una casilla en cada proveedor y un botón Enviar, porque pediste elegir qué proveedores configurar.</value>
     </data>
+    <!--#endif-->
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Tableros, no muros de texto</value>
     </data>
@@ -5569,6 +5417,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>Un instalador que se actualiza solo</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>Un AppImage que se actualiza solo</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>Lista para Google Play</value>
@@ -5763,7 +5614,7 @@
         <value>Una ventaja inicial</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Páginas listas para reutilizar o aprender de ellas, como un tablero de punto de venta y un planificador de turnos.</value>
+        <value>Páginas listas para reutilizar o aprender de ellas, como el tema y los componentes de tu app y su página de configuración.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Prueba sin riesgos</value>
@@ -5798,6 +5649,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Alejar</value>
     </data>
+    <!--#if (workbenchSamples == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>De la lista al formulario y al mapa: la página de edificios, paso a paso.</value>
     </data>
@@ -5807,6 +5659,7 @@
     <data name="AddBuildingBoardLead" xml:space="preserve">
         <value>Cómo alguien agrega un edificio emblemático, contado sobre la propia página.</value>
     </data>
+    <!--#endif-->
     <data name="ShareTitle" xml:space="preserve">
         <value>Compartir el banco de trabajo</value>
     </data>

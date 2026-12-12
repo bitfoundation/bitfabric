@@ -83,7 +83,7 @@ public static partial class LandingChatPrompts
             """,
         "crm" => """
             - Brightlane is a CRM for B2B sales teams of 5 to 50 people: a pipeline board with the team's own stages and probabilities, email and calendar sync, follow-up reminders, a weighted forecast that updates as deals move, reports and phone apps.
-            - It runs on the web, on Windows 10 and 11, on macOS 13 or later (from the App Store), on iPhone and iPad with iOS 17 or later, and on Android 10 or later. The phone apps work offline and sync later. One account works everywhere.
+            - It runs on the web, on Windows 10 and 11, on macOS 13 or later (from the App Store), on 64-bit Linux (an AppImage that updates itself), on iPhone and iPad with iOS 17 or later, and on Android 10 or later. The phone apps work offline and sync later. One account works everywhere.
             - Mailbox and calendar sync works with Google Workspace, Microsoft 365 or any IMAP server. Threads and meetings with a contact are filed on the right deal automatically.
             - The forecast is weighted by stage, can be adjusted by the seller who owns the deal on Team and above, and is compared with the last quarter every Monday at 08:00.
             - Plans, per seat a month: Starter 15 euros (up to 10 seats, 1 pipeline), Team 30 euros (up to 50 seats, 5 pipelines, products and price lists, forecast by seller, 20 workflow automations, email templates and scheduling links, API and webhooks), Business 50 euros (up to 50 seats, 20 pipelines, permissions by team, SAML single sign-on and SCIM, scheduled report emails, a sandbox, answers within 4 working hours). Enterprise is for 50 seats or more, priced by contract with yearly invoicing, with an audit log kept seven years, a 99.9% uptime SLA with service credits, a named success manager and answers within an hour around the clock.
@@ -106,7 +106,7 @@ public static partial class LandingChatPrompts
             - Contact: sales@brightlane.example for plans, trials and contracts; hello@brightlane.example for everything else; phone +353 1 555 0187. A person answers within a working day.
             """,
         "accounting" => """
-            - Sumwise is invoicing and bookkeeping software for freelancers and small businesses across the EU, the UK and Switzerland. It runs on the web, on Windows, on iPhone and on Android, with one account everywhere.
+            - Sumwise is invoicing and bookkeeping software for freelancers and small businesses across the EU, the UK and Switzerland. It runs on the web, on Windows, on Linux, on iPhone and on Android, with one account everywhere.
             - Sumwise gives no tax advice, and this assistant gives none either: never say what someone should declare, deduct or file, or which VAT scheme applies to them. Sumwise prepares the numbers and shows where each one comes from; the customer or their accountant decides and files. For tax questions, point to an accountant or the local tax office.
             - Invoices and quotes carry the customer's logo and numbering, a bank QR code that European banking apps can scan, and a card payment link. An invoice takes about a minute, also on the phone. When VAT is not charged, the invoice can carry a small business exemption note.
             - The bank feed connects to more than 2,500 European banks through open banking, syncs daily, and matches each payment to its invoice, even when a client pays two invoices at once.
@@ -128,7 +128,7 @@ public static partial class LandingChatPrompts
             """,
         "hotel-software" => """
             - Lodgeboard is a property management system for independent hotels (15 to 120 rooms), small groups of 2 to 10 properties, and B&Bs and guesthouses of up to 15 rooms. It keeps arrivals, departures, rooms, housekeeping, rates and booking channels on one board.
-            - It runs in the browser, as a Windows app for the front desk PC, and on iPad for housekeeping and check-in at the door. The iPad app keeps working offline for a while.
+            - It runs in the browser, as a Windows or Linux app for the front desk PC, and on iPad for housekeeping and check-in at the door. The iPad app keeps working offline for a while.
             - Front desk: check guests in and out, take payments, print invoices with city tax worked out, and send welcome and directions emails. Housekeeping sees each room in the order it's needed and marks it clean on the iPad.
             - Professional and above add two-way sync with more than 40 booking channels, a booking engine for the hotel's own website with no commission, revenue reports by room type and channel, online check-in with door codes sent by email, and rate changes that reach every channel within a minute.
             - Every night the day closes itself: payments reconciled, city tax counted and a report sent to the manager. Each morning the kitchen gets the breakfast list with allergies and early departures flagged.

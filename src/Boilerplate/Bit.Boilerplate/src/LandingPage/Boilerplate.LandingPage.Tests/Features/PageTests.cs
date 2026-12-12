@@ -25,6 +25,8 @@ public class PageTests
         //#endif
         ;
     private const string duckDuckGoBrowser = "Mozilla/5.0 (Linux; Android 13; K) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile DuckDuckGo/5 Safari/537.36";
+    private const string linuxBrowser = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0";
+    private const string chromeOsBrowser = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0; Linux) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
     private static LandingTestServer server = default!;
     private static HttpClient client = default!;
@@ -62,8 +64,8 @@ public class PageTests
 
             failures.AddRange(headTags.Where(tag => html.Contains(tag, StringComparison.Ordinal) is false).Select(tag => $"{url} has no {tag}"));
 
-            var persian = new Uri(url).AbsolutePath.StartsWith("/fa-IR", StringComparison.Ordinal);
-            if (html.Contains(persian ? "<html lang=\"fa-IR\" dir=\"rtl\"" : "<html lang=\"en-US\" dir=\"ltr\"", StringComparison.Ordinal) is false)
+            var (culture, _) = LandingCultures.Split(new Uri(url).AbsolutePath);
+            if (html.Contains($"<html lang=\"{culture.Name}\" dir=\"{(culture.TextInfo.IsRightToLeft ? "rtl" : "ltr")}\"", StringComparison.Ordinal) is false)
                 failures.Add($"{url} has the wrong language or direction");
 
             if (html.Contains(noIndexTag, StringComparison.Ordinal))
@@ -244,6 +246,24 @@ public class PageTests
 
         Assert.Contains(".lp-qr", styles);
         Assert.DoesNotMatchRegex(new Regex(@"\.lp-qr[^{,]*\{[^}]*display:\s*none"), styles);
+    }
+
+    [TestMethod]
+    [DataRow(linuxBrowser, LandingPlatform.Linux)]
+    [DataRow(duckDuckGoBrowser, LandingPlatform.Android)]
+    [DataRow(chromeOsBrowser, LandingPlatform.Web)]
+    public async Task TheDownloadLink_Should_SendEachDeviceToItsOwnApp(string userAgent, LandingPlatform platform)
+    {
+        foreach (var site in LandingSites.All)
+        {
+            if (site.Find(platform) is not { Status: LandingPlatformStatus.Live, Url: { } url })
+                continue;
+
+            using var response = await GetAs(client, userAgent, $"{site.Path}/download");
+
+            Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode, site.Key);
+            Assert.StartsWith(url, response.Headers.Location!.ToString(), site.Key);
+        }
     }
 
     [TestMethod]

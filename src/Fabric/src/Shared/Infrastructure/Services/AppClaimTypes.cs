@@ -27,7 +27,26 @@ public class AppClaimTypes
     /// The <see cref="MAX_PRIVILEGED_SESSIONS"/> value meaning "no limit": every session of the user is privileged,
     /// no matter how many devices she signs in from. It is what the built-in admin roles carry.
     /// </summary>
-    public const int UNLIMITED_PRIVILEGED_SESSIONS = -1;
+    public const int UNLIMITED_PRIVILEGED_SESSIONS = AppQuotas.UNLIMITED;
+
+    /// <summary>
+    /// Number: The longest a voice call with the AI chatbot lasts for the user, in minutes (See <see cref="AppQuotas.MaxVoiceCallMinutes"/>).
+    /// </summary>
+    public const string MAX_VOICE_CALL_MINUTES = "mx-v-c";
+
+    /// <summary>
+    /// Number: How many teams the user can be the admin of (See <see cref="AppQuotas.MaxTenants"/>).
+    /// </summary>
+    public const string MAX_TENANTS = "mx-t";
+
+    /// <summary>
+    /// Number: how many projects a User group's members get a free license for. Unlike <see cref="MAX_PRIVILEGED_SESSIONS"/>,
+    /// it is the account's in every team, so the highest of all its groups' counts, whichever team holds the group.
+    /// </summary>
+    public const string MAX_FREE_LICENSES = "mx-f-l";
+
+    /// <summary>The <see cref="MAX_FREE_LICENSES"/> value meaning "no limit".</summary>
+    public const int UNLIMITED_FREE_LICENSES = AppQuotas.UNLIMITED;
 
     /// <summary>
     /// Unix time seconds: the moment until which the session stays elevated (stored like the JWT's exp claim).

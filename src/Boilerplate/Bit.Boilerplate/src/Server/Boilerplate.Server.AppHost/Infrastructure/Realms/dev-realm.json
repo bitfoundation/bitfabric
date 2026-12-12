@@ -41,7 +41,7 @@
                 "uma_authorization"
             ],
             "notBefore": 0,
-            "groups": [ "/demo" ]
+            "groups": [ "/members" ]
         },
         {
             "id": "bob-user-id",
@@ -65,7 +65,7 @@
                 "uma_authorization"
             ],
             "notBefore": 0,
-            "groups": [ "/demo" ]
+            "groups": [ "/members" ]
         },
         {
             "id": "test-user-id",
@@ -134,9 +134,9 @@
             "subGroups": []
         },
         {
-            "id": "demo-group-id",
-            "name": "demo",
-            "path": "/demo",
+            "id": "members-group-id",
+            "name": "members",
+            "path": "/members",
             "attributes": {
                 "features": [ "3.0", "3.1", "4.0" ]
             },

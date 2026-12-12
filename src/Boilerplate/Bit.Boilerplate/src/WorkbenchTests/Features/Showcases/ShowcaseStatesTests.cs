@@ -22,9 +22,11 @@ public class ShowcaseStatesTests
 
     private static readonly TimeSpan timeout = TimeSpan.FromSeconds(10);
 
+    /// <summary>The buildings list's placeholders while it loads; its empty and error messages are centered instead.</summary>
+    private const string BuildingsPlaceholders = ".list-pane .state:not(.center)";
+
     [TestMethod]
     [DataRow("buildings", nameof(WorkbenchStrings.BuildingsFailedTitle))]
-    [DataRow("pos-dashboard", nameof(WorkbenchStrings.PosWidgetFailedTitle))]
     [DataRow("shifts", nameof(WorkbenchStrings.LoadFailed))]
     [DataRow("assistant", nameof(WorkbenchStrings.AssistantHistoryFailed))]
     public async Task Error_Should_ShowAMessageWithARetryThatWorks(string pageKey, string messageKey)
@@ -34,13 +36,9 @@ public class ShowcaseStatesTests
 
         var cut = Render(ctx, pageKey, new() { Data = WorkbenchDataState.Error });
 
-        cut.WaitForAssertion(() =>
-        {
-            Assert.Contains(message, cut.Markup);
-            Assert.IsEmpty(cut.FindAll(".widget-loading"), "A widget that is still loading can fail after the failures are counted.");
-        }, timeout);
+        cut.WaitForAssertion(() => Assert.Contains(message, cut.Markup), timeout);
 
-        var retries = cut.FindAll("button").Where(b => b.TextContent.Trim() is var text && (text == WorkbenchStrings.PosRetry || text == WorkbenchStrings.AssistantRetry)).ToArray();
+        var retries = cut.FindAll("button").Where(b => b.TextContent.Trim() is var text && (text == WorkbenchStrings.ShowcaseRetry || text == WorkbenchStrings.AssistantRetry)).ToArray();
 
         Assert.IsNotEmpty(retries, "Every error offers a retry.");
 
@@ -53,7 +51,6 @@ public class ShowcaseStatesTests
 
     [TestMethod]
     [DataRow("buildings", nameof(WorkbenchStrings.BuildingsEmptyTitle))]
-    [DataRow("pos-dashboard", nameof(WorkbenchStrings.PosNoSalesYet))]
     [DataRow("shifts", nameof(WorkbenchStrings.ShiftsEmpty))]
     [DataRow("assistant", nameof(WorkbenchStrings.AssistantNoHistory))]
     public async Task Empty_Should_SayThereIsNothingYet(string pageKey, string messageKey)
@@ -70,14 +67,14 @@ public class ShowcaseStatesTests
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = Render(ctx, "pos-dashboard", new() { Data = WorkbenchDataState.Loading });
+        var cut = Render(ctx, "buildings", new() { Data = WorkbenchDataState.Loading });
 
-        cut.WaitForAssertion(() => Assert.HasCount(PosWidgetCatalog.All.Count, cut.FindAll($"[role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']")), timeout);
+        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders)), timeout);
 
         await Task.Delay(1000);
 
-        Assert.HasCount(PosWidgetCatalog.All.Count, cut.FindAll($"[role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']"));
-        Assert.DoesNotContain(WorkbenchStrings.PosWidgetFailedTitle, cut.Markup);
+        Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders));
+        Assert.DoesNotContain(WorkbenchStrings.BuildingsFailedTitle, cut.Markup);
     }
 
     [TestMethod]
@@ -85,52 +82,16 @@ public class ShowcaseStatesTests
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = Render(ctx, "pos-dashboard", new() { Data = WorkbenchDataState.Slow });
+        var cut = Render(ctx, "buildings", new() { Data = WorkbenchDataState.Slow });
 
-        cut.WaitForAssertion(() => Assert.HasCount(PosWidgetCatalog.All.Count, cut.FindAll($"[role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']")), timeout);
-        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindAll($"[role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']")), timeout);
+        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders)), timeout);
+        cut.WaitForAssertion(() => Assert.Contains("Rijksmuseum", cut.Markup), timeout);
 
-        Assert.IsEmpty(cut.FindAll(".widget-state"));
-    }
-
-    [TestMethod]
-    public async Task Mixed_Should_GiveEachDashboardWidgetTheStateOfItsSource()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var mixed = new WorkbenchScenarioState();
-        mixed.Set(new() { Data = WorkbenchDataState.Mixed });
-
-        string[] sources = ["pos.net-sales", "pos.transactions", "pos.average-sale", "pos.refunds", "pos.sales-by-hour", "pos.payment-methods",
-                            "pos.top-products", "pos.low-stock", "pos.recent-orders", "pos.staff", "pos.daily-goal", "pos.peak-hours"];
-
-        var cut = Render(ctx, "pos-dashboard", new() { Data = WorkbenchDataState.Mixed });
-
-        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindAll($"[role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']")), timeout);
-
-        Assert.HasCount(sources.Count(s => mixed.ResolveState(s) is WorkbenchDataState.Empty), cut.FindAll(".widget-state.empty"));
-        Assert.HasCount(sources.Count(s => mixed.ResolveState(s) is WorkbenchDataState.Error), cut.FindAll(".widget-state.failed"));
-        Assert.IsGreaterThan(cut.FindAll(".widget-state").Count, cut.FindAll("section.widget").Count, "The other widgets show their data.");
-    }
-
-    [TestMethod]
-    public async Task Live_Should_ShowEveryDashboardWidgetWithItsData()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var cut = Render(ctx, "pos-dashboard", new());
-
-        cut.WaitForAssertion(() =>
-        {
-            Assert.HasCount(PosWidgetCatalog.All.Count, cut.FindAll("section.widget"));
-            Assert.IsEmpty(cut.FindAll($"section.widget [role='status'][aria-label='{WorkbenchStrings.PosLoadingWidget}']"));
-            Assert.IsEmpty(cut.FindAll(".widget-state"));
-        }, timeout);
+        Assert.IsEmpty(cut.FindAll(BuildingsPlaceholders));
     }
 
     [TestMethod]
     [DataRow("settings")]
-    [DataRow("pos-dashboard")]
     [DataRow("buildings")]
     [DataRow("assistant")]
     [DataRow("shifts")]

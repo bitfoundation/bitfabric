@@ -14,7 +14,7 @@ public class CommandTests
         var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
 
         CollectionAssert.AreEquivalent(
-            new[] { "new", "setup", "run", "codespace", "share", "diff", "doctor", "trust", "clean", "rename", "remove", "worktree", "migration", "api", "check", "db", "outdated", "translate", "decode", "keys", "pipeline", "aot-profile", "extension", "telemetry", "update", "license", "about", "admin-helper" },
+            new[] { "new", "setup", "run", "codespace", "share", "diff", "doctor", "trust", "clean", "rename", "remove", "worktree", "hook", "migration", "api", "check", "db", "outdated", "translate", "decode", "keys", "pipeline", "aot-profile", "extension", "telemetry", "update", "license", "about", "admin-helper" },
             root.Subcommands.Select(c => c.Name).ToArray());
     }
 
@@ -216,6 +216,19 @@ public class CommandTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "android", "--yes"), host.Output);
         StringAssert.Contains(host.FlatOutput, "the app id com.companyname.,");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task SetupOfTheLinuxAppAlone_Should_CheckTheLinuxAppsAppId()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        File.WriteAllText(Path.Combine(folder, "Shop.Web.slnf"), "{}");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Linux")).FullName, "Shop.Client.Linux.csproj"), "<Project><PropertyGroup><ApplicationId>com.companyname.1shop</ApplicationId></PropertyGroup></Project>");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "linux", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj gives the native apps the app id com.companyname.1shop,");
         Assert.IsEmpty(host.Runner.Calls);
     }
 

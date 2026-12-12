@@ -415,7 +415,7 @@
         <value>Een voorsprong van bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>De werkbank begint met kant-en-klare pagina's, zoals een kassadashboard, een roosterplanner en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
+        <value>De werkbank begint met kant-en-klare pagina's, zoals een AI-assistent en de instellingenpagina van je eigen app. Hergebruik wat past, leer van de rest en zet daarna je eigen pagina's ernaast.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Veilig om te experimenteren</value>
@@ -1374,6 +1374,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Voorbeelden</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>De eigen pagina's van de werkbank</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nieuwe dienst</value>
     </data>
@@ -1440,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>Lid</value>
     </data>
     <data name="Width" xml:space="preserve">
         <value>Breedte</value>
@@ -3633,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Elk component kan vanuit code in een modaal venster worden getoond, zonder markup op de pagina.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Paneel vanuit de service</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Geopend door BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Elk component kan vanuit code in een zijpaneel worden getoond, zonder markup op de pagina.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>De typografische schaal die BitText tekent, daarna de lettertypen, groottes en diktes waaruit die is opgebouwd, en tot slot de tokens die de tekst in bepaalde componenten opmaken.</value>
     </data>
@@ -3707,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Scrol in het vak</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Terug naar boven</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Gecentreerd, hooguit 24rem breed</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Zonder zijmarges</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Kaart van {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Veeg in het vak</value>
@@ -4419,6 +4446,15 @@
     <data name="BoardsLead" xml:space="preserve">
         <value>Wat je agent je laat zien als pagina in plaats van een lang antwoord: een getekende flow, opties naast elkaar, getallen om te proberen.</value>
     </data>
+    <data name="BoardsPromptFlow" xml:space="preserve">
+        <value>Teken hoe een licentie vanaf de checkout in het project van een klant terechtkomt.</value>
+    </data>
+    <data name="BoardsPromptCompare" xml:space="preserve">
+        <value>Vergelijk drie betaalproviders voor onze abonnementen, naast elkaar.</value>
+    </data>
+    <data name="BoardsPromptNumbers" xml:space="preserve">
+        <value>Maak een bord waarop ik prijzen voor de abonnementen kan uitproberen en zie wat een jaar oplevert.</value>
+    </data>
     <data name="BoardsEmpty" xml:space="preserve">
         <value>Nog geen borden. Vraag je agent om een bord, en het verschijnt hier.</value>
     </data>
@@ -4457,6 +4493,9 @@
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>Borden, geen muren van tekst</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>Vraag je agent iets uit te leggen, en hij bouwt hier een bord in plaats van een lang antwoord, met de eigen componenten en het thema van de app.</value>
     </data>
     <data name="HomeBoardsPointDiagram" xml:space="preserve">
         <value>Een flow of een architectuur, getekend en in beweging</value>
@@ -4603,7 +4642,7 @@
         <value>Een voorsprong</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals een kassadashboard en een roosterplanner.</value>
+        <value>Kant-en-klare pagina's om te hergebruiken of van te leren, zoals een AI-assistent en de instellingenpagina van je eigen app.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Veilig om te proberen</value>
@@ -4629,6 +4668,12 @@
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>Vraag je agent de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>Nog geen taken. Werkt een agent aan iets langs, zoals een deployment of een nieuwe functie, dan verschijnen zijn stappen en zijn vragen aan jou hier.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>De taken van de agents zijn alleen te zien op de computer waarop deze werkbank draait.</value>
+    </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Een proces op de eigen pagina's van je app, verbonden met pijlen</value>
     </data>
@@ -4637,6 +4682,657 @@
     </data>
     <data name="ZoomOut" xml:space="preserve">
         <value>Uitzoomen</value>
+    </data>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>Wat we deployen, en hoe</value>
+    </data>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>Elke demo, site, werkbank en app die bitfabric en bitplatform deployen, met waar elk op draait; kies kenmerken om de items op te laten lichten die ze allemaal hebben</value>
+    </data>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>Eerste versie: alles wat bitfabric en bitplatform deployen, met waar elk op draait.</value>
+    </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>Voegt AdminPanel voor Linux toe, een AppImage die zichzelf bijwerkt.</value>
+    </data>
+    <data name="TelemetryTitle" xml:space="preserve">
+        <value>Telemetrie</value>
+    </data>
+    <data name="TelemetryLead" xml:space="preserve">
+        <value>Wat je app verstuurt vanaf zijn server, zijn pagina's en zijn apps, als kaarten die iedereen kan lezen.</value>
+    </data>
+    <data name="TelemetryEnvironment" xml:space="preserve">
+        <value>Omgeving</value>
+    </data>
+    <data name="TelemetryPeriod" xml:space="preserve">
+        <value>Periode</value>
+    </data>
+    <data name="TelemetryRange1Hour" xml:space="preserve">
+        <value>1 uur</value>
+    </data>
+    <data name="TelemetryRange24Hours" xml:space="preserve">
+        <value>24 uur</value>
+    </data>
+    <data name="TelemetryRange7Days" xml:space="preserve">
+        <value>7 dagen</value>
+    </data>
+    <data name="TelemetryRange30Days" xml:space="preserve">
+        <value>30 dagen</value>
+    </data>
+    <data name="TelemetryArrange" xml:space="preserve">
+        <value>Indelen</value>
+    </data>
+    <data name="TelemetryDone" xml:space="preserve">
+        <value>Klaar</value>
+    </data>
+    <data name="TelemetryAddWithAi" xml:space="preserve">
+        <value>Toevoegen met je AI</value>
+    </data>
+    <data name="TelemetryAreas" xml:space="preserve">
+        <value>Onderdelen</value>
+    </data>
+    <data name="TelemetryAll" xml:space="preserve">
+        <value>Alle</value>
+    </data>
+    <data name="TelemetryAskTitle" xml:space="preserve">
+        <value>Nog een kaart of een waarschuwing nodig? Vraag het je AI.</value>
+    </data>
+    <data name="TelemetryAskLead" xml:space="preserve">
+        <value>Je AI-agent bereikt bit Fabric via MCP. Zeg in je eigen woorden wat je wilt zien of waarover je een seintje wilt, en hij zet het hier.</value>
+    </data>
+    <data name="TelemetryExamples" xml:space="preserve">
+        <value>Wat je kunt vragen</value>
+    </data>
+    <data name="TelemetryExampleCard" xml:space="preserve">
+        <value>Voeg een kaart toe met de vijf meest bezochte pagina's van deze week.</value>
+    </data>
+    <data name="TelemetryExampleCostAlert" xml:space="preserve">
+        <value>Laat het me weten als AI in 15 minuten meer dan $10 kost.</value>
+    </data>
+    <data name="TelemetryExampleJobsAlert" xml:space="preserve">
+        <value>Waarschuw me als er in een uur meer dan 5 achtergrondtaken mislukken.</value>
+    </data>
+    <data name="TelemetryConnect" xml:space="preserve">
+        <value>Verbind je AI</value>
+    </data>
+    <data name="TelemetryConnectNote" xml:space="preserve">
+        <value>In de app opent dit de uitleg over hoe je je AI-agent verbindt met de MCP van bit Fabric.</value>
+    </data>
+    <data name="TelemetryAskRemoveNote" xml:space="preserve">
+        <value>Wat hij ook toevoegt, je kunt het hier meteen verwijderen.</value>
+    </data>
+    <data name="TelemetryClose" xml:space="preserve">
+        <value>Sluiten</value>
+    </data>
+    <data name="TelemetryAllGood" xml:space="preserve">
+        <value>Alles in orde</value>
+    </data>
+    <data name="TelemetryAllGoodLine" xml:space="preserve">
+        <value>Elk getal is waar het hoort te zijn, en er gaat geen waarschuwing af.</value>
+    </data>
+    <data name="TelemetrySummaryWatch" xml:space="preserve">
+        <value>Alles werkt; {0} om in de gaten te houden</value>
+    </data>
+    <data name="TelemetrySummaryBad" xml:space="preserve">
+        <value>{0} vragen aandacht</value>
+    </data>
+    <data name="TelemetrySummaryBoth" xml:space="preserve">
+        <value>{0} vragen aandacht, {1} om in de gaten te houden</value>
+    </data>
+    <data name="TelemetryNeedsLook" xml:space="preserve">
+        <value>Vraagt aandacht</value>
+    </data>
+    <data name="TelemetryWorthWatching" xml:space="preserve">
+        <value>In de gaten houden</value>
+    </data>
+    <data name="TelemetryGood" xml:space="preserve">
+        <value>Goed</value>
+    </data>
+    <data name="TelemetryGroupYours" xml:space="preserve">
+        <value>Je eigen kaarten</value>
+    </data>
+    <data name="TelemetryGroupSpeed" xml:space="preserve">
+        <value>Snelheid</value>
+    </data>
+    <data name="TelemetryGroupPeople" xml:space="preserve">
+        <value>Mensen en aanmeldingen</value>
+    </data>
+    <data name="TelemetryGroupAi" xml:space="preserve">
+        <value>AI</value>
+    </data>
+    <data name="TelemetryGroupJobs" xml:space="preserve">
+        <value>Achtergrondtaken</value>
+    </data>
+    <data name="TelemetryGroupFiles" xml:space="preserve">
+        <value>Bestanden en afbeeldingen</value>
+    </data>
+    <data name="TelemetryGroupServer" xml:space="preserve">
+        <value>Server</value>
+    </data>
+    <data name="TelemetryMadeByAi" xml:space="preserve">
+        <value>Gemaakt door je AI</value>
+    </data>
+    <data name="TelemetryYoursEmptyTitle" xml:space="preserve">
+        <value>Nog geen eigen kaarten</value>
+    </data>
+    <data name="TelemetryYoursEmptyLine" xml:space="preserve">
+        <value>Vraag je AI om er een, in je eigen woorden.</value>
+    </data>
+    <data name="TelemetryAskedAs" xml:space="preserve">
+        <value>Je vroeg: “{0}”</value>
+    </data>
+    <data name="TelemetryAskedCostPerUser" xml:space="preserve">
+        <value>Laat me per dag zien wat AI kost per actieve gebruiker.</value>
+    </data>
+    <data name="TelemetryAskedSignUps" xml:space="preserve">
+        <value>Laat het me weten als zich 6 uur lang niemand registreert.</value>
+    </data>
+    <data name="TelemetryCardTopPages" xml:space="preserve">
+        <value>Meest bezochte pagina's</value>
+    </data>
+    <data name="TelemetryCardTopPagesLine" xml:space="preserve">
+        <value>Paginaweergaven deze week, van bezoekers die analytics hebben toegestaan.</value>
+    </data>
+    <data name="TelemetryCardCostPerUser" xml:space="preserve">
+        <value>AI-kosten per actieve gebruiker</value>
+    </data>
+    <data name="TelemetryCardCostPerUserLine" xml:space="preserve">
+        <value>De AI-kosten van vandaag, gedeeld door het aantal mensen dat zich vandaag heeft aangemeld.</value>
+    </data>
+    <data name="TelemetryCardAnswerTime" xml:space="preserve">
+        <value>Reactietijd</value>
+    </data>
+    <data name="TelemetryCardAnswerTimeLine" xml:space="preserve">
+        <value>95 van elke 100 verzoeken krijgen binnen deze tijd antwoord.</value>
+    </data>
+    <data name="TelemetryCardTypicalTime" xml:space="preserve">
+        <value>Gangbare reactietijd</value>
+    </data>
+    <data name="TelemetryCardTypicalTimeLine" xml:space="preserve">
+        <value>De helft van de verzoeken krijgt binnen deze tijd antwoord.</value>
+    </data>
+    <data name="TelemetryCardFailedRequests" xml:space="preserve">
+        <value>Mislukte verzoeken</value>
+    </data>
+    <data name="TelemetryCardFailedRequestsLine" xml:space="preserve">
+        <value>Verzoeken die de server niet kon beantwoorden.</value>
+    </data>
+    <data name="TelemetryCardRequests" xml:space="preserve">
+        <value>Verzoeken</value>
+    </data>
+    <data name="TelemetryCardRequestsLine" xml:space="preserve">
+        <value>Hoe druk het is in de app.</value>
+    </data>
+    <data name="TelemetryUnitPerMinute" xml:space="preserve">
+        <value>per minuut</value>
+    </data>
+    <data name="TelemetryCardSlowestPages" xml:space="preserve">
+        <value>Traagste pagina's</value>
+    </data>
+    <data name="TelemetryCardSlowestPagesLine" xml:space="preserve">
+        <value>De vijf waarop mensen het langst moeten wachten.</value>
+    </data>
+    <data name="TelemetryCardPageLoad" xml:space="preserve">
+        <value>Laadtijd in de browser</value>
+    </data>
+    <data name="TelemetryCardPageLoadLine" xml:space="preserve">
+        <value>Gemeten in de eigen browsers van je bezoekers (Web Vitals).</value>
+    </data>
+    <data name="TelemetryCardOutside" xml:space="preserve">
+        <value>Externe diensten</value>
+    </data>
+    <data name="TelemetryCardOutsideLine" xml:space="preserve">
+        <value>Hoe lang je app op elk ervan wacht, per host.</value>
+    </data>
+    <data name="TelemetryCardSlowQueries" xml:space="preserve">
+        <value>Traagste databasequery's</value>
+    </data>
+    <data name="TelemetryCardSlowQueriesLine" xml:space="preserve">
+        <value>De query's die het langst duren, en hoe lang.</value>
+    </data>
+    <data name="TelemetryCardCache" xml:space="preserve">
+        <value>Uit de cache gelezen</value>
+    </data>
+    <data name="TelemetryCardCacheLine" xml:space="preserve">
+        <value>Leesacties die werden afgehandeld zonder naar de database te gaan.</value>
+    </data>
+    <data name="TelemetryCardOnline" xml:space="preserve">
+        <value>Nu online</value>
+    </data>
+    <data name="TelemetryCardOnlineLine" xml:space="preserve">
+        <value>Live verbindingen; iemand met twee open tabbladen telt dubbel.</value>
+    </data>
+    <data name="TelemetryCardSignIns" xml:space="preserve">
+        <value>Aanmeldingen</value>
+    </data>
+    <data name="TelemetryCardSignInsLine" xml:space="preserve">
+        <value>Mensen die zich in deze periode hebben aangemeld.</value>
+    </data>
+    <data name="TelemetryCardFailedSignIns" xml:space="preserve">
+        <value>Mislukte aanmeldingen</value>
+    </data>
+    <data name="TelemetryCardFailedSignInsLine" xml:space="preserve">
+        <value>Verkeerde wachtwoorden en codes. Een plotselinge stijging kan betekenen dat iemand aan het gokken is.</value>
+    </data>
+    <data name="TelemetryCardSignUps" xml:space="preserve">
+        <value>Nieuwe accounts</value>
+    </data>
+    <data name="TelemetryCardSignUpsLine" xml:space="preserve">
+        <value>Mensen die zich hebben geregistreerd.</value>
+    </data>
+    <data name="TelemetryCardDenied" xml:space="preserve">
+        <value>Geweigerde toegang</value>
+    </data>
+    <data name="TelemetryCardDeniedLine" xml:space="preserve">
+        <value>Verzoeken om iets wat de gebruiker niet mag openen.</value>
+    </data>
+    <data name="TelemetryCardAiCost" xml:space="preserve">
+        <value>AI-kosten</value>
+    </data>
+    <data name="TelemetryCardAiCostLine" xml:space="preserve">
+        <value>Berekend uit de tokens die elk model gebruikte.</value>
+    </data>
+    <data name="TelemetryCardTokens" xml:space="preserve">
+        <value>Tokens per model</value>
+    </data>
+    <data name="TelemetryCardTokensLine" xml:space="preserve">
+        <value>Wat elk model las en schreef.</value>
+    </data>
+    <data name="TelemetryCardAiTime" xml:space="preserve">
+        <value>Reactietijd van AI</value>
+    </data>
+    <data name="TelemetryCardAiTimeLine" xml:space="preserve">
+        <value>95 van elke 100 antwoorden beginnen binnen deze tijd.</value>
+    </data>
+    <data name="TelemetryCardChats" xml:space="preserve">
+        <value>Chats op dit moment</value>
+    </data>
+    <data name="TelemetryCardChatsLine" xml:space="preserve">
+        <value>Antwoorden die de AI op dit moment schrijft.</value>
+    </data>
+    <data name="TelemetryCardFailedJobs" xml:space="preserve">
+        <value>Mislukte taken</value>
+    </data>
+    <data name="TelemetryCardFailedJobsLine" xml:space="preserve">
+        <value>Taken die het na hun nieuwe pogingen hebben opgegeven.</value>
+    </data>
+    <data name="TelemetryCardJobsDone" xml:space="preserve">
+        <value>Afgeronde taken</value>
+    </data>
+    <data name="TelemetryCardJobsDoneLine" xml:space="preserve">
+        <value>Achtergrondtaken die in deze periode klaar zijn.</value>
+    </data>
+    <data name="TelemetryCardJobTimes" xml:space="preserve">
+        <value>Duur per taak</value>
+    </data>
+    <data name="TelemetryCardJobTimesLine" xml:space="preserve">
+        <value>Een gewone run, daarna de langste, per taak.</value>
+    </data>
+    <data name="TelemetryCardResize" xml:space="preserve">
+        <value>Tijd om afbeeldingen te schalen</value>
+    </data>
+    <data name="TelemetryCardResizeLine" xml:space="preserve">
+        <value>95 van elke 100 afbeeldingen zijn binnen deze tijd klaar.</value>
+    </data>
+    <data name="TelemetryCardUploads" xml:space="preserve">
+        <value>Uploads</value>
+    </data>
+    <data name="TelemetryCardUploadsLine" xml:space="preserve">
+        <value>Afbeeldingen en bestanden die mensen hebben geüpload.</value>
+    </data>
+    <data name="TelemetryCardCpu" xml:space="preserve">
+        <value>CPU</value>
+    </data>
+    <data name="TelemetryCardCpuLine" xml:space="preserve">
+        <value>Hoe hard de server werkt.</value>
+    </data>
+    <data name="TelemetryCardMemory" xml:space="preserve">
+        <value>Geheugen</value>
+    </data>
+    <data name="TelemetryCardMemoryLine" xml:space="preserve">
+        <value>Wat de app in het geheugen houdt.</value>
+    </data>
+    <data name="TelemetryCardErrors" xml:space="preserve">
+        <value>Onverwachte fouten</value>
+    </data>
+    <data name="TelemetryCardErrorsLine" xml:space="preserve">
+        <value>Fouten die de code niet verwachtte; het bekijken waard.</value>
+    </data>
+    <data name="TelemetryCardInstances" xml:space="preserve">
+        <value>Draaiende exemplaren</value>
+    </data>
+    <data name="TelemetryCardInstancesLine" xml:space="preserve">
+        <value>Elk exemplaar van de server, en de versie waarop het draait.</value>
+    </data>
+    <data name="TelemetryNow" xml:space="preserve">
+        <value>Nu</value>
+    </data>
+    <data name="TelemetryEstimate" xml:space="preserve">
+        <value>Schatting</value>
+    </data>
+    <data name="TelemetryEstimateTip" xml:space="preserve">
+        <value>Berekend uit een steekproef van de traces, dus het komt in de buurt, maar is niet exact.</value>
+    </data>
+    <data name="TelemetryMore" xml:space="preserve">
+        <value>Meer</value>
+    </data>
+    <data name="TelemetryAskWhy" xml:space="preserve">
+        <value>Vraag je AI waarom</value>
+    </data>
+    <data name="TelemetryWhyPrompt" xml:space="preserve">
+        <value>Bekijk in bit Fabric de kaart “{0}” in de telemetrie van mijn app in {1} en vertel me waarom die in de afgelopen {2} is veranderd.</value>
+    </data>
+    <data name="TelemetryWhyCopied" xml:space="preserve">
+        <value>Vraag gekopieerd</value>
+    </data>
+    <data name="TelemetryWhyCopiedLine" xml:space="preserve">
+        <value>Plak hem bij je AI-agent.</value>
+    </data>
+    <data name="TelemetryHide" xml:space="preserve">
+        <value>Verbergen</value>
+    </data>
+    <data name="TelemetryDelete" xml:space="preserve">
+        <value>Verwijderen</value>
+    </data>
+    <data name="TelemetryCancel" xml:space="preserve">
+        <value>Annuleren</value>
+    </data>
+    <data name="TelemetryDeleteCardTitle" xml:space="preserve">
+        <value>Deze kaart verwijderen?</value>
+    </data>
+    <data name="TelemetryDeleteCardMessage" xml:space="preserve">
+        <value>Je AI kan hem altijd opnieuw toevoegen.</value>
+    </data>
+    <data name="TelemetryDragToMove" xml:space="preserve">
+        <value>Sleep om te verplaatsen</value>
+    </data>
+    <data name="TelemetrySize" xml:space="preserve">
+        <value>Grootte</value>
+    </data>
+    <data name="TelemetrySizeSmall" xml:space="preserve">
+        <value>Klein</value>
+    </data>
+    <data name="TelemetrySizeWide" xml:space="preserve">
+        <value>Breed</value>
+    </data>
+    <data name="TelemetrySizeFull" xml:space="preserve">
+        <value>Volle breedte</value>
+    </data>
+    <data name="TelemetryComparedWithBefore" xml:space="preserve">
+        <value>Vergeleken met de periode ervoor</value>
+    </data>
+    <data name="TelemetryOverThePeriod" xml:space="preserve">
+        <value>Over de periode</value>
+    </data>
+    <data name="TelemetryNotMeasured" xml:space="preserve">
+        <value>Nog niet gemeten: er kwam in deze periode niets binnen.</value>
+    </data>
+    <data name="TelemetryHiddenCards" xml:space="preserve">
+        <value>Verborgen kaarten</value>
+    </data>
+    <data name="TelemetryPutBack" xml:space="preserve">
+        <value>Alles terugzetten</value>
+    </data>
+    <data name="TelemetryNoneHidden" xml:space="preserve">
+        <value>Geen. Verberg een kaart via het menu ervan, dan wacht hij hier.</value>
+    </data>
+    <data name="TelemetryErrorTitle" xml:space="preserve">
+        <value>De cijfers konden niet worden gelezen</value>
+    </data>
+    <data name="TelemetryErrorLine" xml:space="preserve">
+        <value>bit Fabric blijft ze ontvangen; probeer het zo opnieuw.</value>
+    </data>
+    <data name="TelemetryTryAgain" xml:space="preserve">
+        <value>Opnieuw proberen</value>
+    </data>
+    <data name="TelemetryEmptyTitle" xml:space="preserve">
+        <value>Nog niets van {0}</value>
+    </data>
+    <data name="TelemetryEmptyLine" xml:space="preserve">
+        <value>Je app begint met versturen zodra deze omgeving haar telemetriesleutel heeft. Vraag je AI om die in te stellen:</value>
+    </data>
+    <data name="TelemetryEmptyPrompt" xml:space="preserve">
+        <value>Stuur de telemetrie van mijn app naar bit Fabric.</value>
+    </data>
+    <data name="TelemetryAlertsTitle" xml:space="preserve">
+        <value>Waarschuwingen</value>
+    </data>
+    <data name="TelemetryAlertsLead" xml:space="preserve">
+        <value>Je AI stelt ze in; bit Fabric controleert ze elke minuut en laat het je weten via de kanalen van je project.</value>
+    </data>
+    <data name="TelemetryAlertsEmptyTitle" xml:space="preserve">
+        <value>Nog geen waarschuwingen</value>
+    </data>
+    <data name="TelemetryAlertsEmptyLine" xml:space="preserve">
+        <value>Vraag je AI om er een, bijvoorbeeld:</value>
+    </data>
+    <data name="TelemetryAlertJobs" xml:space="preserve">
+        <value>Meer dan 5 achtergrondtaken mislukken in een uur</value>
+    </data>
+    <data name="TelemetryAlertCost" xml:space="preserve">
+        <value>AI kost meer dan $10 in 15 minuten</value>
+    </data>
+    <data name="TelemetryAlertSignUps" xml:space="preserve">
+        <value>6 uur lang registreert niemand zich</value>
+    </data>
+    <data name="TelemetryAlertFiring" xml:space="preserve">
+        <value>Gaat af</value>
+    </data>
+    <data name="TelemetryAlertQuiet" xml:space="preserve">
+        <value>Rustig</value>
+    </data>
+    <data name="TelemetryAlertPaused" xml:space="preserve">
+        <value>Gepauzeerd</value>
+    </data>
+    <data name="TelemetryAlertFiringFor" xml:space="preserve">
+        <value>Al {0} minuten: {1} taken mislukt</value>
+    </data>
+    <data name="TelemetryAlertLastFired" xml:space="preserve">
+        <value>Laatst afgegaan {0} dagen geleden</value>
+    </data>
+    <data name="TelemetryAlertNeverFired" xml:space="preserve">
+        <value>Nog nooit afgegaan</value>
+    </data>
+    <data name="TelemetryAlertWatching" xml:space="preserve">
+        <value>Deze waarschuwing controleren</value>
+    </data>
+    <data name="TelemetryChannelsEmailPush" xml:space="preserve">
+        <value>Via e-mail en push</value>
+    </data>
+    <data name="TelemetryChannelsEmail" xml:space="preserve">
+        <value>Via e-mail</value>
+    </data>
+    <data name="TelemetryDeleteAlertTitle" xml:space="preserve">
+        <value>Deze waarschuwing verwijderen?</value>
+    </data>
+    <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
+        <value>Je AI kan die altijd opnieuw instellen.</value>
+    </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>Van bezoeker tot klant</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>Gebruik van monitoring</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>Nieuw</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>Een kaart die mogelijk werd door de nieuwste metrics van de app.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>Nieuwe accounts per manier</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>Hoe elk nieuw account is aangemaakt.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>Aanmeldingen per methode</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>Hoe mensen zich aanmeldden, naar hun eerste stap.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>Calls-to-action</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>Klikken op de knoppen van de startpagina.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>Pagina Nieuw project</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>Bezoeken die elke stap bereikten, en de gekopieerde regels.</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>Gestarte proefperiodes</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>Projecten waarvoor bit new een proefperiode aanvroeg, zonder de runs vanuit CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>Uitgegeven licenties</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>Licenties die teams kregen, naar of het project eerst een proefperiode had.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>AI-evaluaties</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>AI-evaluaties van bit Fabric door bezoekers, naar of ze overtuigden.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>MCP-toolaanroepen</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>De tools die AI-agents het vaakst aanriepen.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>Weergaven van statuspagina's</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>Getoonde openbare statuspagina's.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>Verbonden apps</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>Afgeronde goedkeuringen: nieuwe projecten, nieuwe omgevingen en opnieuw verbonden apps.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>Verbroken verbindingen</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>Omgevingen die bit Fabric niet meer las, naar reden.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>Uitgevoerde scans</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>Afgeronde scans van beveiliging, SEO, domein en prestaties.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>Geopende incidenten</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>Incidenten die buiten onderhoud werden geopend.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>Uitgevoerde opdrachten</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>Runs van elke opdracht buiten CI, en het aandeel dat lukte.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>bit new gelukt</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>Aandeel van de runs van bit new buiten CI die het project hebben gemaakt.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>Waar runs mislukken</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>De stappen die het vaakst mislukten.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>Code bij aanmelden</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>Registratieformulier</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>Uitnodiging</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>E-mailcode</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google of GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>Passkey</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>Wachtwoord</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>Aan de slag</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>Bekijk het in actie</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>Prijzen</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>Vergelijken</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>Product</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>Wat het doet</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>Apparaten</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>Aan de slag</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>Regel gekopieerd</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>Na een proefperiode</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>Zonder proefperiode</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>Verlengd of verplaatst</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>Overtuigd</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>Niet overtuigd</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>Niet gezegd</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>Goedkeuring ingetrokken</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>Verbroken door het team</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>Rapport verdwenen</value>
     </data>
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>Zet een opmerking op elke plek van een pagina, getypt of ingesproken. Op je eigen computer krijgt je codeeragent hem terwijl je schrijft, past de pagina aan, antwoordt bij de opmerking en vinkt hem af. Werkt met Claude Code, Codex, Copilot, Gemini, Junie en Cursor.</value>

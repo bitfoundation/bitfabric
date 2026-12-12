@@ -43,8 +43,8 @@
         <Using Include="Boilerplate.Workbench.Infrastructure.Services" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings.Data" />
-        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.PosDashboard" />
-        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.PosDashboard.Data" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Shifts" />
         <Using Include="Boilerplate.WorkbenchTests.Infrastructure" />
     </ItemGroup>
 

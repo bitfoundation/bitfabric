@@ -8,7 +8,7 @@ namespace Boilerplate.Server.Api.Features.Identity;
     //#if (multitenant == true)
     Authorize(Policy = AuthPolicies.TENANT_SELECTED),
     //#endif
-    Authorize(Policy = AppFeatures.Management.Users_Manage)]
+    Authorize(Policy = AppFeatures.Management.Users_View)]
 public partial class UserManagementController : AppControllerBase, IUserManagementController
 {
     [AutoInject] private UserManager<User> userManager = default!;
@@ -91,7 +91,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     }
 
     [HttpPost("{userId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task Delete(Guid userId, CancellationToken cancellationToken)
     {
         if (User.GetUserId() == userId)
@@ -124,7 +124,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     }
 
     [HttpPost("{id}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task RevokeUserSession(Guid id, CancellationToken cancellationToken)
     {
         if (id == User.GetSessionId())
@@ -160,7 +160,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     }
 
     [HttpPost("{userId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task RevokeAllUserSessions(Guid userId, CancellationToken cancellationToken)
     {
         //#if (multitenant == true)

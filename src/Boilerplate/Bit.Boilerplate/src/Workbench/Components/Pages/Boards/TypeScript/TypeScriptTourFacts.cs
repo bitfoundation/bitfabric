@@ -18,7 +18,7 @@ public static class TypeScriptTourFacts
                 "MSBuild lists the project's files before any of them is generated, which is why the target adds them to `Content` itself.",
                 "The IDE's design-time builds, which only refresh IntelliSense, skip it.",
                 "It's a split pipeline: `tsc` only checks the types and writes nothing, `esbuild` bundles the `.ts` files straight into `app.js`, and `sass` turns SCSS into CSS. Each step is the next stops' subject."),
-            new GuideText($"Every app loads the same bundle, from `{TypeScriptFacts.AppJsUrl}`: Server.Web's `App.razor`, Client.Web's and Client.Maui's `index.html`; the Windows app uses Client.Maui's. The generated `app.js`, its `.map` and every `.css` are ignored by git: the build makes them.")
+            new GuideText($"Every app loads the same bundle, from `{TypeScriptFacts.AppJsUrl}`: Server.Web's `App.razor`, Client.Web's and Client.Maui's `index.html`; the Windows and Linux apps use Client.Maui's. The generated `app.js`, its `.map` and every `.css` are ignored by git: the build makes them.")
         ],
         new("typeerror", "A .ts file has a type error that esbuild alone would bundle without a word. What does dotnet build do?",
         [

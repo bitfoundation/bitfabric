@@ -23,6 +23,18 @@ public interface IUserManagementController : IAppController
     [HttpPost("{userId}")]
     Task RevokeAllUserSessions(Guid userId, CancellationToken cancellationToken);
 
+    [HttpGet("{userId}")]
+    Task<UserClaimsDto> GetClaims(Guid userId, CancellationToken cancellationToken);
+
+    [HttpPost("{userId}")]
+    Task AddClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken);
+
+    [HttpPost("{userId}")]
+    Task UpdateClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken);
+
+    [HttpPost("{userId}")]
+    Task DeleteClaims(Guid userId, List<ClaimDto> claims, CancellationToken cancellationToken);
+
     /// <summary>
     /// <inheritdoc cref="IUserController.ExportPersonalDataUri" path="/summary"/>
     /// <para>The user id is appended as a route segment.</para>

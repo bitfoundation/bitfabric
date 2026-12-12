@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Alder &amp; Salt: een hotel met 32 kamers in de duinen van Amrum</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Boek direct bij Alder &amp; Salt, een klein hotel aan de rustige noordkant van Amrum: de laagste prijs voor jouw data, ontbijt inbegrepen, inchecken op de veerboot en je kamersleutel op je telefoon.</value>
+    </data>
+    <data name="NavRooms" xml:space="preserve">
+        <value>Kamers</value>
+    </data>
+    <data name="NavDirect" xml:space="preserve">
+        <value>Direct boeken</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>De app</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>Reviews</value>
+    </data>
+    <data name="NavBook" xml:space="preserve">
+        <value>Kamer boeken</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Een hotel met 32 kamers in de duinen bij Norddorf, op het Noordzee-eiland Amrum.</value>
+    </data>
+    <data name="FooterStay" xml:space="preserve">
+        <value>Je verblijf</value>
+    </data>
+    <data name="FooterRooms" xml:space="preserve">
+        <value>Kamers en prijzen</value>
+    </data>
+    <data name="FooterDirect" xml:space="preserve">
+        <value>Direct boeken</value>
+    </data>
+    <data name="FooterGettingHere" xml:space="preserve">
+        <value>Hoe kom je hier</value>
+    </data>
+    <data name="FooterVouchers" xml:space="preserve">
+        <value>Cadeaubonnen</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Vraag het de receptie</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Hoe laat kan ik inchecken?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Mag mijn hond mee?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hoe kom ik op Amrum?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="HeroPlace" xml:space="preserve">
+        <value>Norddorf, Amrum, aan de Noordzee</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Tweeëndertig kamers aan de rustige kant van Amrum</value>
+    </data>
+    <data name="HeroSceneAlt" xml:space="preserve">
+        <value>Het rietgedekte huis van het hotel in de duinen, met de zee en de vuurtoren erachter</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Een hotel in de duinen achter een van de breedste stranden aan de Noordzee. Boek in onze app voor de laagste prijs, check in op de veerboot en laat je telefoon de deur openen.</value>
+    </data>
+    <data name="HeroPromise" xml:space="preserve">
+        <value>Laagsteprijsgarantie: boek direct en je betaalt de laagste prijs voor jouw data, met ontbijt voor twee inbegrepen.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>De verblijfsplanner uit de app. Probeer je eigen data.</value>
+    </data>
+    <data name="DemoBadge" xml:space="preserve">
+        <value>Directe prijs</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Plan je verblijf</value>
+    </data>
+    <data name="DemoDates" xml:space="preserve">
+        <value>Jouw data</value>
+    </data>
+    <data name="DemoDatesPlaceholder" xml:space="preserve">
+        <value>Aankomst en vertrek</value>
+    </data>
+    <data name="DemoDateFormat" xml:space="preserve">
+        <value>ddd d MMM</value>
+    </data>
+    <data name="DemoRangeFormat" xml:space="preserve">
+        <value>{0} tot {1}</value>
+    </data>
+    <data name="DemoCalendar" xml:space="preserve">
+        <value>Kies je data</value>
+    </data>
+    <data name="DemoPrevMonth" xml:space="preserve">
+        <value>Vorige maand</value>
+    </data>
+    <data name="DemoNextMonth" xml:space="preserve">
+        <value>Volgende maand</value>
+    </data>
+    <data name="DemoChangeMonth" xml:space="preserve">
+        <value>{0}, maand wijzigen</value>
+    </data>
+    <data name="DemoSelectedDates" xml:space="preserve">
+        <value>Jouw data: {0}</value>
+    </data>
+    <data name="DemoRoom" xml:space="preserve">
+        <value>Kamer</value>
+    </data>
+    <data name="DemoFrom" xml:space="preserve">
+        <value>vanaf {0}</value>
+    </data>
+    <data name="DemoNights" xml:space="preserve">
+        <value>{0} nachten, {1}</value>
+    </data>
+    <data name="DemoOneNight" xml:space="preserve">
+        <value>Eén nacht, {0}</value>
+    </data>
+    <data name="DemoPerNight" xml:space="preserve">
+        <value>{0} per nacht, ontbijt voor twee inbegrepen</value>
+    </data>
+    <data name="DemoPickDates" xml:space="preserve">
+        <value>Kies je aankomst- en vertrekdatum.</value>
+    </data>
+    <data name="DemoPerk1" xml:space="preserve">
+        <value>Elke ochtend ontbijt voor twee</value>
+    </data>
+    <data name="DemoPerk2" xml:space="preserve">
+        <value>Laat uitchecken tot 13:00</value>
+    </data>
+    <data name="DemoPerk3" xml:space="preserve">
+        <value>Gratis annuleren tot 3 dagen van tevoren</value>
+    </data>
+    <data name="DemoCheck" xml:space="preserve">
+        <value>Beschikbaarheid bekijken</value>
+    </data>
+    <data name="DemoAvailable" xml:space="preserve">
+        <value>{0}: {1} vrij voor jouw data. We houden er een 15 minuten voor je vast terwijl je de boeking in de app afrondt.</value>
+    </data>
+    <data name="RoomDuneName" xml:space="preserve">
+        <value>Duinkamer</value>
+    </data>
+    <data name="RoomSeaName" xml:space="preserve">
+        <value>Zeekamer</value>
+    </data>
+    <data name="RoomLoftName" xml:space="preserve">
+        <value>Lantaarnloft</value>
+    </data>
+    <data name="RoomSuiteName" xml:space="preserve">
+        <value>Zoutsuite</value>
+    </data>
+    <data name="RoomDuneBody" xml:space="preserve">
+        <value>Onze rustigste kamers, aan de duinkant. Een vensterbank om te lezen, een bed van elzenhout en het geluid van de wind in het helmgras.</value>
+    </data>
+    <data name="RoomSeaBody" xml:space="preserve">
+        <value>Een balkon op het westen, over de duinen naar zee, met de vuurtoren aan het eind van het strand. De beste plek van het eiland voor de zonsondergang.</value>
+    </data>
+    <data name="RoomLoftBody" xml:space="preserve">
+        <value>Twee verdiepingen onder het riet: beneden een bank en een tweepersoonsbed, boven een slaapzolder met twee eenpersoonsbedden, en een dakraam voor de sterren. Voor gezinnen en vrienden.</value>
+    </data>
+    <data name="RoomSuiteBody" xml:space="preserve">
+        <value>Onze twee hoeksuites: een bad bij het raam, een eigen sauna en de zee aan twee kanten.</value>
+    </data>
+    <data name="RoomDuneBed" xml:space="preserve">
+        <value>Queensize bed</value>
+    </data>
+    <data name="RoomSeaBed" xml:space="preserve">
+        <value>Kingsize bed</value>
+    </data>
+    <data name="RoomLoftBed" xml:space="preserve">
+        <value>Een tweepersoonsbed en twee eenpersoonsbedden</value>
+    </data>
+    <data name="RoomSuiteBed" xml:space="preserve">
+        <value>Kingsize bed</value>
+    </data>
+    <data name="RoomDuneView" xml:space="preserve">
+        <value>Uitzicht op de duinen</value>
+    </data>
+    <data name="RoomSeaView" xml:space="preserve">
+        <value>Zeezicht en balkon</value>
+    </data>
+    <data name="RoomLoftView" xml:space="preserve">
+        <value>Dakraam en uitzicht op de duinen</value>
+    </data>
+    <data name="RoomSuiteView" xml:space="preserve">
+        <value>Zeezicht aan twee kanten</value>
+    </data>
+    <data name="RoomSize" xml:space="preserve">
+        <value>{0} m²</value>
+    </data>
+    <data name="RoomCount" xml:space="preserve">
+        <value>{0} kamers zoals deze</value>
+    </data>
+    <data name="RoomFactSize" xml:space="preserve">
+        <value>Grootte</value>
+    </data>
+    <data name="RoomFactBed" xml:space="preserve">
+        <value>Bedden</value>
+    </data>
+    <data name="RoomFactView" xml:space="preserve">
+        <value>Uitzicht</value>
+    </data>
+    <data name="RoomFactSleeps" xml:space="preserve">
+        <value>Personen</value>
+    </data>
+    <data name="RoomRate" xml:space="preserve">
+        <value>Vanaf {0} per nacht, ontbijt voor twee inbegrepen</value>
+    </data>
+    <data name="RoomBook" xml:space="preserve">
+        <value>Bekijk je data</value>
+    </data>
+    <data name="RoomSceneAlt" xml:space="preserve">
+        <value>Tekening van de {0}</value>
+    </data>
+    <data name="DirectKicker" xml:space="preserve">
+        <value>Direct boeken</value>
+    </data>
+    <data name="DirectTitle" xml:space="preserve">
+        <value>Boek bij ons, niet via een boekingssite</value>
+    </data>
+    <data name="DirectLede" xml:space="preserve">
+        <value>Boekingssites houden tot een vijfde van de prijs van elke kamer zelf. Boek je bij ons, dan gaat dat geld naar je verblijf.</value>
+    </data>
+    <data name="DirectColUs" xml:space="preserve">
+        <value>Direct boeken</value>
+    </data>
+    <data name="DirectColThem" xml:space="preserve">
+        <value>Boekingssites</value>
+    </data>
+    <data name="DirectRow1" xml:space="preserve">
+        <value>Prijs</value>
+    </data>
+    <data name="DirectRow1Us" xml:space="preserve">
+        <value>De laagste prijs voor jouw data</value>
+    </data>
+    <data name="DirectRow1Them" xml:space="preserve">
+        <value>Meestal hoger</value>
+    </data>
+    <data name="DirectRow2" xml:space="preserve">
+        <value>Ontbijt voor twee</value>
+    </data>
+    <data name="DirectRow2Us" xml:space="preserve">
+        <value>Inbegrepen</value>
+    </data>
+    <data name="DirectRow2Them" xml:space="preserve">
+        <value>€24 per persoon</value>
+    </data>
+    <data name="DirectRow3" xml:space="preserve">
+        <value>Uitchecken</value>
+    </data>
+    <data name="DirectRow3Us" xml:space="preserve">
+        <value>13:00</value>
+    </data>
+    <data name="DirectRow3Them" xml:space="preserve">
+        <value>11:00</value>
+    </data>
+    <data name="DirectRow4" xml:space="preserve">
+        <value>Gratis annuleren</value>
+    </data>
+    <data name="DirectRow4Us" xml:space="preserve">
+        <value>Tot 3 dagen van tevoren</value>
+    </data>
+    <data name="DirectRow4Them" xml:space="preserve">
+        <value>Hangt af van de site</value>
+    </data>
+    <data name="DirectRow5" xml:space="preserve">
+        <value>Je kamer</value>
+    </data>
+    <data name="DirectRow5Us" xml:space="preserve">
+        <value>Kies je zelf in de app</value>
+    </data>
+    <data name="DirectRow5Them" xml:space="preserve">
+        <value>Krijg je bij aankomst</value>
+    </data>
+    <data name="DirectRow6" xml:space="preserve">
+        <value>Bij aankomst</value>
+    </data>
+    <data name="DirectRow6Us" xml:space="preserve">
+        <value>Een fles duindoornsap van Amrum</value>
+    </data>
+    <data name="DirectRow6Them" xml:space="preserve">
+        <value>Niets extra's</value>
+    </data>
+    <data name="PromiseTitle" xml:space="preserve">
+        <value>Onze laagsteprijsgarantie</value>
+    </data>
+    <data name="PromiseBody" xml:space="preserve">
+        <value>Binnen 24 uur na je boeking bij ons dezelfde kamer voor dezelfde data goedkoper gevonden? Stuur ons de link. We passen de prijs aan en geven je nog eens 10% korting.</value>
+    </data>
+    <data name="RoomsKicker" xml:space="preserve">
+        <value>Kamers</value>
+    </data>
+    <data name="RoomsTitle" xml:space="preserve">
+        <value>Vier soorten kamers, allemaal met uitzicht op de duinen of de zee</value>
+    </data>
+    <data name="RoomsCta" xml:space="preserve">
+        <value>Kamers en prijzen</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>De app</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Je verblijf, van de veerboot tot het laatste ontbijt</value>
+    </data>
+    <data name="App1Title" xml:space="preserve">
+        <value>Inchecken op de veerboot</value>
+    </data>
+    <data name="App1Body" xml:space="preserve">
+        <value>Vul het formulier in tijdens de overtocht. Als de veerboot aanlegt in Wittdün, staat je kamernummer op je telefoon en wacht onze chauffeur op de pier.</value>
+    </data>
+    <data name="App2Title" xml:space="preserve">
+        <value>Je telefoon is de sleutel</value>
+    </data>
+    <data name="App2Body" xml:space="preserve">
+        <value>De app opent je kamer, de sauna en de fietsenstalling. Hij werkt zonder bereik, en je reisgenoot kan ook een sleutel krijgen.</value>
+    </data>
+    <data name="App3Title" xml:space="preserve">
+        <value>De receptie, per bericht</value>
+    </data>
+    <data name="App3Body" xml:space="preserve">
+        <value>Een tafel voor het diner, een latere veerboot, meer handdoeken: stuur ons tussen 7:00 en 23:00 een bericht in de app en een echt mens antwoordt.</value>
+    </data>
+    <data name="App4Title" xml:space="preserve">
+        <value>Het eiland, van mensen die hier wonen</value>
+    </data>
+    <data name="App4Body" xml:space="preserve">
+        <value>Onze gids voor Amrum: de getijden voor de wadlooptocht naar Föhr, de openingstijden van de vuurtoren, de bakker in Nebel en waar de zeehonden liggen.</value>
+    </data>
+    <data name="StoriesKicker" xml:space="preserve">
+        <value>Gasten</value>
+    </data>
+    <data name="StoriesTitle" xml:space="preserve">
+        <value>Wat gasten ons schreven nadat ze vertrokken waren</value>
+    </data>
+    <data name="Story1Quote" xml:space="preserve">
+        <value>We kwamen voor drie nachten en bleven er zes. Het balkon van de Zeekamer kijkt uit op de zonsondergang, het brood bij het ontbijt is nog warm en niemand heeft ons ooit opgejaagd.</value>
+    </data>
+    <data name="Story1Name" xml:space="preserve">
+        <value>Lena en Tom</value>
+    </data>
+    <data name="Story1Detail" xml:space="preserve">
+        <value>Hamburg, Zeekamer in september</value>
+    </data>
+    <data name="Story2Quote" xml:space="preserve">
+        <value>Met twee kinderen en een hond was de Lantaarnloft perfect: de kinderen sliepen boven op de zolder, wij hadden de bank en het dakraam. In de app stonden de getijden voor de wadlooptocht.</value>
+    </data>
+    <data name="Story2Name" xml:space="preserve">
+        <value>Aylin K.</value>
+    </data>
+    <data name="Story2Detail" xml:space="preserve">
+        <value>Keulen, Lantaarnloft in juli</value>
+    </data>
+    <data name="Story3Quote" xml:space="preserve">
+        <value>Ik checkte in op de veerboot en liep zo door naar mijn kamer. De sauna in de duinen bij schemering is het mooiste uur van mijn jaar.</value>
+    </data>
+    <data name="Story3Name" xml:space="preserve">
+        <value>Mikkel S.</value>
+    </data>
+    <data name="Story3Detail" xml:space="preserve">
+        <value>Kopenhagen, Duinkamer in februari</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>Reviews</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Beoordeeld door de mensen die er logeerden</value>
+    </data>
+    <data name="TripLabel" xml:space="preserve">
+        <value>Uitstekend op Tripadvisor</value>
+    </data>
+    <data name="TripCount" xml:space="preserve">
+        <value>{0} reviews</value>
+    </data>
+    <data name="TripStarsAlt" xml:space="preserve">
+        <value>Beoordeeld met {0} van de 5 op Tripadvisor</value>
+    </data>
+    <data name="TripLink" xml:space="preserve">
+        <value>Lees de reviews op Tripadvisor</value>
+    </data>
+    <data name="TripLocation" xml:space="preserve">
+        <value>Locatie</value>
+    </data>
+    <data name="TripRooms" xml:space="preserve">
+        <value>Kamers</value>
+    </data>
+    <data name="TripService" xml:space="preserve">
+        <value>Service</value>
+    </data>
+    <data name="TripValue" xml:space="preserve">
+        <value>Prijs-kwaliteit</value>
+    </data>
+    <data name="TripCleanliness" xml:space="preserve">
+        <value>Netheid</value>
+    </data>
+    <data name="TripSleep" xml:space="preserve">
+        <value>Slaapkwaliteit</value>
+    </data>
+    <data name="AwardsTitle" xml:space="preserve">
+        <value>Erkenning</value>
+    </data>
+    <data name="Award1" xml:space="preserve">
+        <value>Klein hotel van het jaar, Noordzeekust</value>
+    </data>
+    <data name="Award1By" xml:space="preserve">
+        <value>Coast &amp; Quiet Guide</value>
+    </data>
+    <data name="Award2" xml:space="preserve">
+        <value>Ontbijt van het jaar</value>
+    </data>
+    <data name="Award2By" xml:space="preserve">
+        <value>Nordic Table Awards</value>
+    </data>
+    <data name="Award3" xml:space="preserve">
+        <value>Een van de twaalf eilandhotels om te kennen</value>
+    </data>
+    <data name="Award3By" xml:space="preserve">
+        <value>Slow Stay List</value>
+    </data>
+    <data name="AwardsNote" xml:space="preserve">
+        <value>Voorbeeldonderscheidingen. Vervang ze door je eigen.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Voordat je vertrekt</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Hoe kom ik op Amrum?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Neem de veerboot van Dagebüll naar Wittdün, ongeveer 90 minuten. Onze auto wacht bij elke veerboot en brengt je in 15 minuten naar Norddorf, dus je kunt je auto in Dagebüll laten staan.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Wanneer kan ik in- en uitchecken?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Kamers zijn klaar vanaf 15:00 en uitchecken is om 11:00. Boek je direct, dan kun je blijven tot 13:00. Met mobiel inchecken laat de app je weten zodra je kamer klaar is.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Mag mijn hond mee?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Ja, in de Duinkamers en de Lantaarnlofts, voor €15 per nacht. Honden zijn aangelijnd welkom op de duinpaden en op het strand ten noorden van de vuurtoren.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Is het ontbijt inbegrepen?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Altijd, als je direct boekt. Heb je ergens anders geboekt, dan kost het €24 per persoon. Het wordt van 7:30 tot 10:30 geserveerd in de Salt Kitchen.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Hoe werkt de laagsteprijsgarantie?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Vind je binnen 24 uur na je boeking bij ons dezelfde kamer voor dezelfde data goedkoper, stuur ons dan de link. We passen de prijs aan en geven je nog eens 10% korting.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Boek direct in de app</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>De laagste prijs voor jouw data, ontbijt inbegrepen, en je sleutel op je telefoon voordat de veerboot aanlegt.</value>
+    </data>
+    <data name="RoomsPageTitle" xml:space="preserve">
+        <value>Kamers en prijzen</value>
+    </data>
+    <data name="RoomsPageHeading" xml:space="preserve">
+        <value>Vier soorten kamers, tweeëndertig in totaal</value>
+    </data>
+    <data name="RoomsPageDescription" xml:space="preserve">
+        <value>De Duinkamers, Zeekamers, Lantaarnlofts en Zoutsuites van Alder &amp; Salt op Amrum, met hun grootte, bedden, uitzicht en prijzen voor elk seizoen.</value>
+    </data>
+    <data name="RoomsPageLede" xml:space="preserve">
+        <value>Elke kamer heeft een bed van elzenhout, linnen lakens en een raam op de duinen of de zee. Boek je direct, dan is ontbijt voor twee bij de prijs inbegrepen.</value>
+    </data>
+    <data name="RatesTitle" xml:space="preserve">
+        <value>Prijzen per nacht</value>
+    </data>
+    <data name="RatesLede" xml:space="preserve">
+        <value>Bij direct boeken is ontbijt voor twee bij de prijs inbegrepen. In april, mei, september en oktober komt er €30 per nacht bij, en van juni tot en met augustus €60 per nacht.</value>
+    </data>
+    <data name="RatesRoom" xml:space="preserve">
+        <value>Kamer</value>
+    </data>
+    <data name="RatesWinter" xml:space="preserve">
+        <value>November tot en met maart</value>
+    </data>
+    <data name="RatesMid" xml:space="preserve">
+        <value>April, mei, september, oktober</value>
+    </data>
+    <data name="RatesSummer" xml:space="preserve">
+        <value>Juni tot en met augustus</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>Rond het huis</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>Ontbijt in de Salt Kitchen, de sauna in de duinen en het strand aan het eind van het vlonderpad.</value>
+    </data>
+    <data name="GalleryDining" xml:space="preserve">
+        <value>De Salt Kitchen, waar het ontbijt van 7:30 tot 10:30 wordt geserveerd</value>
+    </data>
+    <data name="GallerySauna" xml:space="preserve">
+        <value>De sauna in de duinen, open van 16:00 tot 22:00</value>
+    </data>
+    <data name="GalleryBeach" xml:space="preserve">
+        <value>Het Kniepsand-strand, aan het eind van ons vlonderpad</value>
+    </data>
+    <data name="GalleryPrevious" xml:space="preserve">
+        <value>Vorige foto</value>
+    </data>
+    <data name="GalleryNext" xml:space="preserve">
+        <value>Volgende foto</value>
+    </data>
+    <data name="GalleryDots" xml:space="preserve">
+        <value>Kies een foto</value>
+    </data>
+    <data name="GalleryDot" xml:space="preserve">
+        <value>Foto</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Over Alder &amp; Salt</value>
+    </data>
+    <data name="AboutHeading" xml:space="preserve">
+        <value>Een oud pension, herbouwd in elzenhout</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Het verhaal van Alder &amp; Salt, een hotel met 32 kamers in een herbouwd pension uit 1934 in Norddorf op Amrum, de mensen die het runnen en hoe je er komt.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Freya Nielsen groeide op op Amrum, en Jonas Brodersen kookte twaalf jaar in Kopenhagen. In 2019 kochten ze het oude Haus Seeblick in Norddorf en bouwden het kamer voor kamer opnieuw op, in elzenhout.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Waarom els, en waarom zout</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>De els is de boom van het enige bos van het eiland, achter de duinen bij Norddorf. Het hout is zacht en warm en kleurt met de jaren goudbruin, dus gebruikten we het voor elk bed, elke deur en elke tafel.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Zout is al het andere: de wind, de zee aan drie kanten, en het brood dat Jonas elke ochtend bakt met zeezout van de Waddenkust. We hielden het rieten dak en de voordeur uit 1934, en zetten er een sauna in de duinen bij.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>De mensen die voor je zorgen</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freya Nielsen</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Eigenaar en gastvrouw</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Brodersen</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Eigenaar en chef-kok</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Malin Andersson</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Receptie en de app</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Huishouding en de sauna</value>
+    </data>
+    <data name="GettingTitle" xml:space="preserve">
+        <value>Hoe kom je hier</value>
+    </data>
+    <data name="GettingBody" xml:space="preserve">
+        <value>Amrum is een van de Noord-Friese eilanden, vlak bij de Deense grens. Laat de auto op het vasteland staan: het eiland is klein en onze auto wacht bij elke veerboot.</value>
+    </data>
+    <data name="Journey1Time" xml:space="preserve">
+        <value>Ongeveer 3 uur</value>
+    </data>
+    <data name="Journey1" xml:space="preserve">
+        <value>Met de trein van Hamburg naar Dagebüll Mole, bij de veerpier</value>
+    </data>
+    <data name="Journey2Time" xml:space="preserve">
+        <value>Ongeveer 90 minuten</value>
+    </data>
+    <data name="Journey2" xml:space="preserve">
+        <value>Met de veerboot van Dagebüll naar Wittdün, aan de zuidpunt van Amrum</value>
+    </data>
+    <data name="Journey3Time" xml:space="preserve">
+        <value>15 minuten</value>
+    </data>
+    <data name="Journey3" xml:space="preserve">
+        <value>Met onze auto van de pier naar Norddorf en je kamer</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>Kaart van Amrum, met Alder &amp; Salt bij Norddorf en de veerboot van Dagebüll naar Wittdün</value>
+    </data>
+    <data name="MapNorddorf" xml:space="preserve">
+        <value>Norddorf</value>
+    </data>
+    <data name="MapNebel" xml:space="preserve">
+        <value>Nebel</value>
+    </data>
+    <data name="MapWittdun" xml:space="preserve">
+        <value>Wittdün</value>
+    </data>
+    <data name="MapDagebull" xml:space="preserve">
+        <value>Dagebüll</value>
+    </data>
+    <data name="MapFohr" xml:space="preserve">
+        <value>Föhr</value>
+    </data>
+    <data name="MapAmrum" xml:space="preserve">
+        <value>Amrum</value>
+    </data>
+    <data name="MapFerry" xml:space="preserve">
+        <value>Veerboot, ongeveer 90 minuten</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Schrijf of bel ons</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>De receptie is open van 7:00 tot 23:00 en beantwoordt de telefoon, e-mail en berichten in de app.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Het bedrijf</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Deze pagina is met het tij meegegaan</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Misschien is het adres verkeerd getypt, of is de pagina verplaatst. Het strand ligt nog waar het lag.</value>
+    </data>
+    <data name="NotFoundRooms" xml:space="preserve">
+        <value>Bekijk de kamers</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Boetiekhotel</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>De app van een hotel met 32 kamers, live op iPhone, Android en het web: een verblijfsplanner die je met echte data kunt uitproberen, de argumenten om direct te boeken, kamers als getekende galerij en reviews in Tripadvisor-stijl.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Verblijfsplanner in de hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Voordelen van direct boeken</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Conciërgechat</value>
+    </data>
+</root>

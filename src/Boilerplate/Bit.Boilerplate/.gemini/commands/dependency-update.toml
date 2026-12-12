@@ -1,4 +1,4 @@
-description = "Update the project's own dependencies to their newest versions, skipping only the versions that failed."
+description = "Update the project's own dependencies to their newest versions published at least a week ago, skipping only the versions that failed."
 
 prompt = """
 Follow these instructions exactly:

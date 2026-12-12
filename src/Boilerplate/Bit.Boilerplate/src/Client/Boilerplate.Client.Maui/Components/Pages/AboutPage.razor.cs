@@ -16,7 +16,7 @@ public partial class AboutPage
     {
         await base.OnInitAsync();
 
-        // You have direct access to the Android, iOS, macOS, and Windows SDK features along with the ability to
+        // You have direct access to the Android, iOS, macOS, Windows and Linux (GTK) SDK features along with the ability to
         // call third-party Java, Kotlin, Swift, and Objective-C libraries.
         // https://stackoverflow.com/a/2941199/2720104
         appName = AppInfo.Name;

@@ -805,7 +805,7 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Events).ToHaveCountAsync(0);
         await Expect(AddEvent).ToHaveCountAsync(0);
 
-        await Press(ViewButton(WorkbenchStrings.PosRetry));
+        await Press(ViewButton(WorkbenchStrings.ShowcaseRetry));
 
         await Expect(Events).ToHaveCountAsync(ShiftsToday);
         await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToHaveCountAsync(0);
@@ -820,7 +820,7 @@ public class ShiftsUITests : ShowcaseUITest
 
         await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToBeVisibleAsync();
 
-        await Press(ViewButton(WorkbenchStrings.PosRetry));
+        await Press(ViewButton(WorkbenchStrings.ShowcaseRetry));
 
         await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToHaveCountAsync(0);
         await Expect(Events).ToHaveCountAsync(ShiftsToday);

@@ -21,6 +21,13 @@ public partial class UsersPage
     private BitSearchBox searchBox = default!;
     private BitVirtualize<UserDto> usersList = default!;
     private ButilSubscription[] searchShortcuts = [];
+    private bool canManageUsers;
+    private bool canManageRoles;
+    private bool canExportPersonalData;
+    private List<ClaimDto> quotaDefaults = [];
+    private UserClaimsDto userClaims = new();
+    private Guid? loadedClaimsUserId;
+    private CancellationTokenSource? loadUserClaimsCts;
 
 
     [AutoInject] HttpClient httpClient = default!;
@@ -28,12 +35,31 @@ public partial class UsersPage
     [AutoInject] FileSaveService fileSaveService = default!;
     [AutoInject] IUserManagementController userManagementController = default!;
     [AutoInject] Keyboard keyboard = default!;
+    [AutoInject] IRoleManagementController roleManagementController = default!;
 
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
 
-        await LoadOnlineUsersCount();
+        var user = (await AuthenticationStateTask).User;
+
+        canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
+        canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
+        // Under multitenancy an export spans every tenant of the account, so only a global admin may take one.
+        canExportPersonalData = user.HasFeature(AppFeatures.Management.Users_PersonalData_Export)
+            //#if (multitenant == true)
+            && user.HasFeature(AppFeatures.Management.Tenants_Manage_Global)
+            //#endif
+            ;
+
+        await Task.WhenAll(LoadOnlineUsersCount(), LoadQuotaDefaults());
+    }
+
+    private async Task LoadQuotaDefaults()
+    {
+        if (canManageRoles is false) return;
+
+        quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
     }
 
     protected override async Task OnAfterFirstRenderAsync()
@@ -76,7 +102,7 @@ public partial class UsersPage
     {
         await SelectUser(null);
 
-        await Task.WhenAll(usersList.RefreshDataAsync(() => usersCount), LoadOnlineUsersCount());
+        await Task.WhenAll(usersList.RefreshDataAsync(), LoadOnlineUsersCount());
     }
 
     private async Task LoadOnlineUsersCount()
@@ -92,7 +118,67 @@ public partial class UsersPage
         isIdCopied = false;
         sessionSearchText = null;
 
-        await LoadSessions(user);
+        await Task.WhenAll(LoadSessions(user), LoadClaims(user));
+    }
+
+    private bool IsSelectedUserClaimsLoaded => loadedClaimsUserId is not null && loadedClaimsUserId == selectedUser?.Id;
+
+    private async Task LoadClaims(UserDto? user)
+    {
+        if (loadUserClaimsCts is not null)
+        {
+            using var previousCts = loadUserClaimsCts;
+            loadUserClaimsCts = null;
+            await previousCts.TryCancel();
+        }
+
+        loadedClaimsUserId = null;
+        userClaims = new();
+
+        if (user is null || canManageRoles is false) return;
+
+        var loadCts = loadUserClaimsCts = new();
+
+        var claims = await userManagementController.GetClaims(user.Id, loadCts.Token);
+
+        if (ReferenceEquals(loadUserClaimsCts, loadCts) is false) return;
+
+        userClaims = claims;
+        loadedClaimsUserId = user.Id;
+    }
+
+    private async Task AddClaims(List<ClaimDto> claims)
+    {
+        if (selectedUser is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.AddClaims(selectedUser.Id, claims, CurrentCancellationToken);
+
+        userClaims.Claims.AddRange(claims);
+    }
+
+    private async Task UpdateClaims(List<ClaimDto> claims)
+    {
+        if (selectedUser is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.UpdateClaims(selectedUser.Id, claims, CurrentCancellationToken);
+
+        userClaims.Claims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
+        userClaims.Claims.AddRange(claims);
+    }
+
+    private async Task DeleteClaims(List<ClaimDto> claims)
+    {
+        if (selectedUser is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await userManagementController.DeleteClaims(selectedUser.Id, claims, CurrentCancellationToken);
+
+        userClaims.Claims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
     }
 
     private async Task LoadSessions(UserDto? user)
@@ -240,6 +326,12 @@ public partial class UsersPage
         {
             await loadUserSessionsCts.TryCancel();
             loadUserSessionsCts.Dispose();
+        }
+
+        if (loadUserClaimsCts is not null)
+        {
+            await loadUserClaimsCts.TryCancel();
+            loadUserClaimsCts.Dispose();
         }
 
         await base.DisposeAsync(disposing);

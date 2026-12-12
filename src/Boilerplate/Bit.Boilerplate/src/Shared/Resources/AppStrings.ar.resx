@@ -552,7 +552,7 @@
     <value>الانتقال إلى اليوم</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك. اجعله لك وانشره.</value>
+    <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك ولينكس. اجعله لك وانشره.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>الرئيسية</value>
@@ -591,7 +591,7 @@
       <value>الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS، وكل شيء فيه يعمل بالفعل.</value>
+    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS ولينكس، وكل شيء فيه يعمل بالفعل.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>كلمة المرور الجديدة</value>
@@ -1505,9 +1505,6 @@
   <data name="Quota" xml:space="preserve">
     <value>الحصة</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>لتقييد استخدام الميزات، يمكنك تحديد حصص في هذه التبويبة، والتي يمكن أن تختلف لكل دور. على سبيل المثال، عدد الأجهزة التي يمكن للمستخدم تسجيل الدخول إليها أو عدد المرات التي يمكنه استخدام ميزة تطبيق محددة بها.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>الحد الأقصى للجلسات المميزة</value>
   </data>
@@ -1668,18 +1665,6 @@
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>إزالة {0} من مجموعة المستخدمين هذه</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>منح {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>إلغاء {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>منح جميع خصائص {0}</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>إلغاء جميع خصائص {0}</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>تحديث مجموعة المستخدمين المحددة</value>
@@ -2344,6 +2329,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>مدمجة: لا يمكن إعادة تسميتها أو حذفها.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>ينضم كل عضو جديد إلى هذه المجموعة، لذا يحصل كل الأعضاء على ما تمنحه.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>إنشاء</value>
   </data>
@@ -2369,7 +2357,7 @@
     <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته.</value>
+    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته وميزاته وحصته.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>إعادة تسمية</value>
@@ -2546,6 +2534,186 @@
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>لك: الكود والبيانات والخادم</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>إدارة</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>لوحة الإدارة</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>قائمة المهام</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>تعديل تعليمات روبوت دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>تغيير تلقين النظام الذي يتبعه روبوت دردشة الذكاء الاصطناعي في كل محادثة.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>إدارة مجموعات المستخدمين</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>إنشاء مجموعات المستخدمين وإعادة تسميتها وحذفها، وإضافة أعضائها وإزالتهم، ومنح المجموعات والمستخدمين الميزات والحصص.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>إدارة المستخدمين</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>حذف المستخدمين وتسجيل خروجهم من أجهزتهم. يشمل عرضهم.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>تصدير البيانات الشخصية للمستخدمين</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>تنزيل نسخة من البيانات الشخصية لمستخدم، لطلب لم يصل عبر التطبيق.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>عرض المستخدمين</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>عرض المستخدمين وملفاتهم الشخصية والأجهزة المسجّلين الدخول عليها، دون تغيير أي شيء.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>إدارة المهام الخلفية</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>فتح لوحة تحكم المهام الخلفية لعرض المهام أو إعادة محاولتها أو حذفها.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>فحص التطبيق قيد التشغيل</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>إدارة التطبيقات المتصلة</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>عرض التطبيقات الخارجية التي ربطها المستخدمون بحساباتهم، وإلغاء وصولها.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>عرض حالة التطبيق</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>عرض حالة كل فحص سلامة وتفاصيل إخفاقه عبر /bitfabric/v1/health، والسماح لـ bit Fabric بقراءتها مع إعدادات التطبيق.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>عرض لوحة التحكم</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>عرض أرقام لوحة التحكم ومخططات المنتجات والفئات.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>إدارة المنتجات والفئات</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>إضافة المنتجات والفئات وتعديلها وحذفها. يشمل عرضها.</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>تخصيص لوحة التحكم</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>نقل بطاقات لوحة التحكم وتغيير حجمها وإخفاؤها. مثال على الوصول المبكر: امنح ميزة جديدة لمجموعة مثل early-adopters أولًا، ثم للجميع.</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>عرض المنتجات والفئات</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>عرض المنتجات والفئات دون تغييرها.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>الاحتفاظ بقائمة مهام</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>إضافة المهام الخاصة وتعديلها وحذفها.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>عدد أجهزة المستخدم التي يمكنها فتح الصفحات التي تتطلب جلسة مميزة، مثل صفحات الإدارة هذه، في الوقت نفسه.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>البحث في الميزات</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>تم منح {0} من {1}</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>يمنح أو يلغي كل ميزات هذه المجموعة المعروضة أدناه.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>من {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>الافتراضي: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>بلا حد</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>من مجموعات المستخدمين التي ينتمي إليها: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>ما يمكن لأعضاء هذه المجموعة فعله. يصل إليهم أي تغيير خلال 5 دقائق، دون تسجيل الخروج.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>تمتلك مجموعة الإدارة هذه كل الميزات الممكنة، ولا يمكن تغييرها.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>ما يحصل عليه أعضاء هذه المجموعة. اترك الحصة فارغة لاستخدام القيمة الافتراضية للتطبيق. يحصل العضو على أعلى رقم بين مجموعاته.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>ما يمكن لهذا المستخدم فعله، إضافةً إلى ما تمنحه له مجموعات المستخدمين التي ينتمي إليها. يصل إليه أي تغيير خلال 5 دقائق.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>ما يحصل عليه هذا المستخدم. اترك الحصة فارغة للاعتماد على مجموعات المستخدمين التي ينتمي إليها أو على القيمة الافتراضية للتطبيق. الرقم الأعلى هو المعتمد.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>إدارة المستأجر</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>تغيير تفاصيل المستأجر الحالي. يشمل دعوة الأشخاص إليه.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>إدارة جميع المستأجرين</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>عرض جميع مستأجري التطبيق، وتفعيلهم أو تعطيلهم، والعمل داخل أي منهم. للمسؤولين العامين.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>دعوة الأشخاص إلى المستأجر</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>دعوة شخص عبر البريد الإلكتروني أو رقم الهاتف للانضمام إلى المستأجر الحالي.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>المستأجرون الذين يمكن للمستخدم إنشاؤهم</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>عدد المستأجرين الذين يمكن للمستخدم أن يكون مسؤولًا عنهم. يُرفض إنشاء مستأجر آخر عند بلوغ هذا العدد. يحدده المسؤولون العامون فقط.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>إرسال إشعار إلى مجموعات المستخدمين</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>إرسال رسالة إلى كل أعضاء مجموعة مستخدمين، مع صفحة من التطبيق لفتحها.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>دقائق المكالمة الصوتية</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>أطول مدة تستمرها مكالمة صوتية مع روبوت دردشة الذكاء الاصطناعي قبل أن ينهيها.</value>
   </data>
     <!--#endif -->
 </root>

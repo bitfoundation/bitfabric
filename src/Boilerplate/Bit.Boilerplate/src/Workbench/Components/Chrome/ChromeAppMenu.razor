@@ -16,7 +16,7 @@
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.Info" Class="menu-chevron" />
             @if (Shell.IsSignedIn)
             {
-                <BitText Class="menu-displayname">@Localizer[Shell.ActiveUser.NameKey]</BitText>
+                <BitText Class="menu-displayname app-latin-digits">@Localizer[Shell.ActiveUser.NameKey]</BitText>
                 <BitPersona Class="persona"
                             ImageUrl="@WorkbenchPhotos.Find(Shell.ActiveUser.NameKey)"
                             Size="BitPersonaSize.Size32"
@@ -96,6 +96,7 @@
                                         Size="BitPersonaSize.Size48"
                                         PrimaryText="@Localizer[Shell.ActiveUser.NameKey]"
                                         SecondaryText="@Shell.ActiveUser.Email"
+                                        Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })"
                                         ImageOverlayText="@AppLocalizer[nameof(AppStrings.Edit)]"
                                         OnImageClick="GoToProfile"
                                         Presence="BitPersonaPresence.Online" />
@@ -106,7 +107,8 @@
                                     <BitPersona Size="BitPersonaSize.Size32"
                                                 ImageUrl="@WorkbenchPhotos.Find(account.NameKey)"
                                                 PrimaryText="@Localizer[account.NameKey]"
-                                                SecondaryText="@account.Email" />
+                                                SecondaryText="@account.Email"
+                                                Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })" />
                                 </BitActionButton>
                             }
 

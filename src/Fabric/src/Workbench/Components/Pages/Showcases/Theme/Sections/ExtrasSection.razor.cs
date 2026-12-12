@@ -70,6 +70,12 @@ public partial class ExtrasSection
     private BitResourceTimelineOptions timelineOptions = new();
     private BitResourceTimelineStrings timelineTexts = new();
     private BitErrorBoundary? failedBoundary;
+    private BitBlockDocument?[] blockDocuments = [];
+    private BitCommandPaletteCommand[] paletteCommands = [];
+    private IList<string>[] specialLists = [];
+    private string[] specialNames = [];
+    private string? keyboardText;
+    private string? keyboardPin;
     private bool isPhone;
     // The calendar view the user picked; until then the default for the screen.
     private BitFullCalendarView? pickedView;
@@ -83,6 +89,14 @@ public partial class ExtrasSection
     private string OkText => AppLocalizer[nameof(AppStrings.Ok)];
 
     private string DeleteText => AppLocalizer[nameof(AppStrings.Delete)];
+
+    private string CopyText => AppLocalizer[nameof(AppStrings.Copy)];
+
+    private string CopiedText => AppLocalizer[nameof(AppStrings.Copied)];
+
+    private string SpecialsLabel => Localizer[nameof(WorkbenchStrings.ThemeListsTodaySSpecials)];
+
+    private static string OrderNumber => ExtrasSamples.Orders[0].Number;
 
     private string NotificationsText => Localizer[nameof(WorkbenchStrings.ThemeNotifications)];
 
@@ -218,6 +232,34 @@ public partial class ExtrasSection
                  + $"<ul><li><strong>{Html(Localizer[nameof(WorkbenchStrings.PosProductColdBrew)])}</strong></li>"
                  + $"<li><em>{Html(Localizer[nameof(WorkbenchStrings.ThemeExtrasIcedOatMilkLatte)])}</em></li>"
                  + $"<li>{Html(Localizer[nameof(WorkbenchStrings.ThemeExtrasFreshLemonade)])}</li></ul>";
+
+        blockDocuments = [.. Enumerable.Range(0, 3).Select(_ => BitBlockDocument.FromMarkdown(markdownDraft))];
+
+        specialNames = [.. ExtrasSamples.Products.Take(4).Select(product => (string)Localizer[product.NameKey])];
+        specialLists = [.. Enumerable.Range(0, 3).Select(_ => specialNames.ToList())];
+
+        paletteCommands = CreatePaletteCommands();
+    }
+
+    /// <summary>
+    /// The commands both palettes list, which run nothing. Their shortcuts aren't global, so typing elsewhere on the page
+    /// never sets one off.
+    /// </summary>
+    private BitCommandPaletteCommand[] CreatePaletteCommands()
+    {
+        string navigation = Localizer[nameof(WorkbenchStrings.ThemeNavigation)];
+        string actions = Localizer[nameof(WorkbenchStrings.ThemeActions)];
+
+        return
+        [
+            BitCommandPaletteCmd.Action(AppLocalizer[nameof(AppStrings.Home)], () => { }).Id("home").Group(navigation).Kind(BitCommandPaletteCommandKind.Navigation).Shortcut("G H", global: false),
+            BitCommandPaletteCmd.Action(Localizer[nameof(WorkbenchStrings.ThemeExtrasTodaySOrders)], () => { }).Id("orders").Group(navigation).Kind(BitCommandPaletteCommandKind.Navigation).Shortcut("G O", global: false),
+            BitCommandPaletteCmd.Action(Localizer[nameof(WorkbenchStrings.ThemeExtrasTodaySSales)], () => { }).Id("sales").Group(navigation).Kind(BitCommandPaletteCommandKind.Navigation),
+            BitCommandPaletteCmd.Action(AppLocalizer[nameof(AppStrings.Settings)], () => { }).Id("settings").Group(navigation).Kind(BitCommandPaletteCommandKind.Navigation).Shortcut("G S", global: false),
+            BitCommandPaletteCmd.Action(Localizer[nameof(WorkbenchStrings.ThemeAiOrderTheOatMilk)], () => { }).Id("oat-milk").Group(actions).Subtitle(Localizer[nameof(WorkbenchStrings.PosStoreAmsterdam)]),
+            BitCommandPaletteCmd.Action(Localizer[nameof(WorkbenchStrings.ThemeAiDraftTheHolidayOpeningHours)], () => { }).Id("holiday-hours").Group(actions).Badge(Localizer[nameof(WorkbenchStrings.ThemeAi)]),
+            BitCommandPaletteCmd.Action(Localizer[nameof(WorkbenchStrings.ThemeAiSendTheOrderToThe)], () => { }).Id("send-order").Group(actions)
+        ];
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

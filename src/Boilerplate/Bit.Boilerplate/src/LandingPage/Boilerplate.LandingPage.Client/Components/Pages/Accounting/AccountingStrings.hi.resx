@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise: यूरोप के फ़्रीलांसरों के लिए इनवॉइसिंग और बहीखाता</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>एक मिनट में इनवॉइस भेजें, कार्ड या बैंक QR कोड से भुगतान पाएँ, और भुगतान मिलाने, रसीदें सँभालने और आपके VAT रिटर्न का ड्राफ़्ट बनाने का काम Sumwise पर छोड़ दें। हर महीने 3 इनवॉइस तक फ़्री।</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>यह कैसे काम करता है</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>बचा हुआ समय</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>सुरक्षा</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>कीमतें</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>मुफ़्त में शुरू करें</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>यूरोप के फ़्रीलांसरों और छोटे व्यवसायों के लिए इनवॉइसिंग और बहीखाता। 2021 से वियना में बना।</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>बचत कैलकुलेटर</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>30 दिन की मनी-बैक गारंटी</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Sumwise से पूछें</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>मैं जर्मनी में फ़्रीलांसर हूँ। क्या यह मेरे लिए काम करेगा?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>क्या मेरा अकाउंटेंट मेरा बहीखाता देख सकता है?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>मनी-बैक गारंटी कैसे काम करती है?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>फ़्रीलांसरों के लिए इनवॉइसिंग और बहीखाता</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>आप इनवॉइस भेजिए। बहीखाता Sumwise सँभालेगा।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>एक मिनट में इनवॉइस लिखें, कार्ड या बैंक ट्रांसफ़र से भुगतान पाएँ, और भुगतान मिलाने, रसीद सँभालने और आपका VAT रिटर्न तैयार करने का काम Sumwise पर छोड़ दें। EU, UK और स्विट्ज़रलैंड के फ़्रीलांसरों और छोटे व्यवसायों के लिए।</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>मुफ़्त में शुरू करें</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>कीमतें देखें</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>हर महीने 3 इनवॉइस तक फ़्री, कोई कार्ड नहीं चाहिए। पेड प्लान €9 प्रति माह से, VAT अलग।</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>ऐप से बना एक इनवॉइस। घंटे, रेट या VAT बदलें, फिर इसे भेजें।</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>इलस्ट्रेशन · वियना</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>इनवॉइस</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>बिल प्राप्तकर्ता</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>ग्राज़, Austria</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>जारी करने की तारीख़</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>देय तारीख़</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>विवरण</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>घंटे</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>रेट</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>राशि</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>पतझड़ कैटलॉग के लिए इलस्ट्रेशन</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>उप-योग</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>VAT 20%</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>VAT से छूट, छोटे व्यवसाय योजना के तहत</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>कोई VAT नहीं (छोटा व्यवसाय)</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>कुल</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>14 दिनों के भीतर देय</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>भेजा गया</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>इनवॉइस</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>नया इनवॉइस</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>रेट (€ प्रति घंटा)</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>VAT जोड़ें (20%)</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>इनवॉइस भेजें</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>इनवॉइस भेज दिया गया</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>प्राप्तकर्ता</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>{0} को देय। अगर भुगतान देर से हुआ, तो तीन दिन बाद क्लाइंट को एक विनम्र रिमाइंडर जाएगा।</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>अभी-अभी भेजा गया</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>क्लाइंट ने खोला</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>भुगतान हुआ और मिलान हो गया</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>जब भुगतान आपके बैंक में पहुँचेगा, Sumwise उसे अपने आप इस इनवॉइस से मिला देगा।</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>एक और इनवॉइस बनाएँ</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>CHF {0}</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} zł</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} kr</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>यह कैसे काम करता है</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>Sumwise के साथ एक महीना</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>हर महीने यही पाँच मौक़े आते हैं। आपके देखने से पहले ही Sumwise इनमें से हर एक का ज़्यादातर काम कर चुका होता है।</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>दिन 1</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>इनवॉइस भेजे जाते हैं</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>बार-बार जाने वाले इनवॉइस सुबह 08:00 बजे अपने आप चले जाते हैं। एक बार का इनवॉइस आपके फ़ोन पर एक मिनट में बन जाता है।</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>दिन 2 से 10</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>भुगतान अपने आप मिल जाते हैं</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>आपकी बैंक फ़ीड हर दिन सिंक होती है, और हर भुगतान अपना इनवॉइस ढूँढ लेता है, तब भी जब कोई क्लाइंट एक साथ दो इनवॉइस चुकाए।</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>किसी भी दिन</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>एक फ़ोटो में रसीद</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>काउंटर पर ही रसीद की फ़ोटो लें। Sumwise तारीख़, कुल राशि और VAT पढ़ लेता है, और उसे आपकी जाँच के लिए सहेज देता है।</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>VAT अवधि का अंत</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>जाँचने के लिए VAT ड्राफ़्ट</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>रिटर्न का ड्राफ़्ट तैयार है, और हर आँकड़े के पीछे उसका इनवॉइस या रसीद है। इसे आप या आपका अकाउंटेंट फ़ाइल करता है।</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>साल का अंत</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>ऐसा बहीखाता जिसे आपका अकाउंटेंट खोल सके</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>पूरे साल का डेटा एक फ़ाइल में एक्सपोर्ट करें, या अपने अकाउंटेंट को बिना किसी लागत के सिर्फ़ देखने की एक्सेस दें।</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>यह कितना समय लौटाता है</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>एक महीने का एडमिन काम असल में आपको कितना महँगा पड़ता है</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>आज आप हर महीने इनवॉइस, रसीदों और VAT पर कितने घंटे लगाते हैं</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>आपके काम का एक घंटा कितने का है</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>{0} घंटे प्रति माह</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>€{0} प्रति घंटा</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>1,120 ग्राहकों के हमारे 2026 के सर्वे पर आधारित, जो Sumwise के साथ तीन महीने बाद एडमिन काम पर 70% कम समय लगाते हैं।</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>Sumwise के साथ, यह लगभग इतना होता है</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>घंटे हर साल वापस</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>का आपका समय हर साल, Solo का भुगतान करने के बाद</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>{0} घंटे प्रति माह, 70% कम, 12 महीनों में: {1} घंटे। {2} की दर से {1} घंटे, Solo के {3} घटाकर: {4}।</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>इसमें क्या है</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>फ़्रीलांसर के बहीखाते की हर ज़रूरत, एक-एक करके</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>हर पेड प्लान में हर लाइन शामिल है। Free प्लान में पहली लाइन है, हर महीने तीन इनवॉइस के लिए।</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>रसीद 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>इनवॉइस और कोटेशन</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>आपका लोगो और नंबरिंग, एक बैंक QR कोड जिसे यूरोप के बैंकिंग ऐप स्कैन कर सकते हैं, और हर इनवॉइस पर कार्ड से भुगतान का लिंक।</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 मिनट</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>मिलान करने वाली बैंक फ़ीड</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>ओपन बैंकिंग के ज़रिए यूरोप के 2,500 से ज़्यादा बैंकों से जुड़ता है, और हर भुगतान को उसके इनवॉइस से मिलाता है।</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>रोज़</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>फ़ोटो से रसीदें</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>लगभग दो सेकंड में रसीद की तारीख़, कुल राशि और VAT पढ़ लेता है, और इमेज को एंट्री के साथ रखता है।</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 सेकंड</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>VAT, तैयार</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>हर VAT अवधि के लिए रिटर्न का ड्राफ़्ट, हर आँकड़े के पीछे उसके इनवॉइस या रसीद के साथ। इसे आप या आपका अकाउंटेंट फ़ाइल करता है।</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>हर अवधि</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>विनम्र रिमाइंडर</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>देय तारीख़ के तीन दिन बाद एक दोस्ताना रिमाइंडर, और चौदह दिन बाद थोड़ा सख़्त। या कोई भी नहीं, अगर आप चाहें।</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>अपने आप</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>आपका अकाउंटेंट, आमंत्रित</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>आपके अकाउंटेंट के लिए सिर्फ़ देखने की एक्सेस, हर पेड प्लान पर फ़्री, और उन्हीं फ़ॉर्मैट में एक्सपोर्ट जिनका वे पहले से इस्तेमाल करते हैं।</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>फ़्री</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>हर महीने आपके लिए बचा एडमिन काम</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>लगभग 1 घंटा</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>Sumwise पर फ़्रीलांसर</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>कागज़ी काम में कम रविवार</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>अनुवादक · पोर्टो</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>पहले मेरे VAT रिटर्न में पूरा रविवार लग जाता था। अब तिमाही ख़त्म होते ही ड्राफ़्ट तैयार होता है, और मेरा अकाउंटेंट उसे दस मिनट में जाँच लेता है।</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>फ़ोटोग्राफ़र · Kraków</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>जब से हर इनवॉइस पर बैंक QR कोड है, क्लाइंट जल्दी भुगतान करते हैं। अब उनमें से ज़्यादातर एक हफ़्ते के भीतर भुगतान कर देते हैं।</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>UX डिज़ाइनर · गेंट</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>मैं काउंटर पर ही रसीदों की फ़ोटो ले लेती हूँ और उन्हें भूल जाती हूँ। नौ साल में पहली बार, साल के अंत में छाँटने के लिए रसीदों से भरा कोई डिब्बा नहीं था।</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>सुरक्षा</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>ऐसी सुरक्षा जिसे आप अपने अकाउंटेंट को समझा सकें</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>आपका डेटा कहाँ रहता है, उसे कौन खोल सकता है और वह कितने समय तक रहता है, सीधे-सादे शब्दों में।</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>वियना और फ़्रैंकफ़र्ट में स्टोर</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>रास्ते में भी एन्क्रिप्टेड, स्टोरेज में भी</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>आपके डिवाइस और हमारे बीच TLS 1.3, हम जो कुछ भी स्टोर करते हैं उसके लिए AES-256, और बैकअप भी इसी तरह एन्क्रिप्टेड।</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>यह EU में ही रहता है</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>आपका बहीखाता वियना और फ़्रैंकफ़र्ट के डेटा सेंटर में स्टोर होता है और कभी यूरोपीय संघ से बाहर नहीं जाता।</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>दो-चरणों वाला साइन-इन</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>ऑथेंटिकेटर ऐप या पासकी के साथ। कौन-से डिवाइस साइन इन रहें, यह आप तय करते हैं।</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>उतने समय तक रखा जाता है जितना कानून कहता है</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>डिफ़ॉल्ट रूप से दस साल, जो हमारे किसी भी देश की सबसे लंबी शर्त है। जब चाहें सब कुछ एक्सपोर्ट करें।</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>सैंपल टेक्स्ट। यहाँ अपने सेटअप का वर्णन करें, और सिर्फ़ वही जो आप किसी ऑडिटर को दिखा सकें।</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>शुरुआत फ़्री, सब कुछ चाहिए तो €9</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>कीमतें प्रति माह, VAT के बिना। हर पेड प्लान के साथ 30 दिन की मनी-बैक गारंटी है, और आप किसी भी महीने रद्द कर सकते हैं।</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>प्लान की तुलना करें</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>Free</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>€0</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>हर महीने 3 इनवॉइस</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>€9</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>एक फ़्रीलांसर के लिए</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>€19</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>3 लोगों तक</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>10 लोगों तक</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>कीमतें | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise हर महीने 3 इनवॉइस तक फ़्री है। Solo €9, Studio €19 और Company €39 प्रति माह है, आपके देश के हिसाब से VAT के साथ या बिना दिखाया गया, 30 दिन की मनी-बैक गारंटी के साथ।</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>एक व्यक्ति या छोटी टीम के लिए प्लान, VAT के साथ या बिना</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>हर महीने तीन इनवॉइस के साथ मुफ़्त में शुरू करें। पेड प्लान का बिल हर महीने बनता है, किसी भी महीने रद्द किया जा सकता है, और उसके साथ 30 दिन की मनी-बैक गारंटी मिलती है।</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>प्लान</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>आपका व्यवसाय कहाँ है?</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>कीमतें VAT के साथ दिखाएँ</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}: VAT {1}%, कीमतें {2} में।</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>ऑस्ट्रिया</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>बेल्जियम</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>फ़्रांस</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>जर्मनी</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>आयरलैंड</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>इटली</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>नीदरलैंड्स</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>पोलैंड</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>पुर्तगाल</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>स्पेन</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>स्वीडन</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>स्विट्ज़रलैंड</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>यूनाइटेड किंगडम</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>यूरो</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>पाउंड स्टर्लिंग</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>स्विस फ़्रैंक</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>ज़्लॉटी</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>स्वीडिश क्रोना</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>ज़्यादातर फ़्रीलांसर यही चुनते हैं</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>प्रति माह</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>कोई कार्ड नहीं, और कोई समय सीमा नहीं।</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>{0}% VAT सहित। VAT के बिना {1}।</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>VAT के बिना। {1}% VAT के साथ {0}।</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>{0} चुनें</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>Sumwise को आज़माने के लिए, या कुछ क्लाइंट वाले साइड प्रोजेक्ट के लिए।</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>हर महीने 3 इनवॉइस</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>कोटेशन और भुगतान रिमाइंडर</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>बैंक QR कोड और कार्ड भुगतान लिंक</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>वेब और फ़ोन ऐप, 1 व्यक्ति</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>बहीखाता रखने के लिए एक फ़्रीलांसर को जो कुछ चाहिए।</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>असीमित इनवॉइस और कोटेशन</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>1 बैंक खाता, रोज़ सिंक</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>फ़ोटो से रसीदें</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>हर अवधि के लिए VAT रिटर्न का ड्राफ़्ट</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>आपके अकाउंटेंट के लिए फ़्री एक्सेस</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>ऐसे छोटे स्टूडियो के लिए जो काम और कागज़ी काम दोनों बाँटता है।</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>Solo में सब कुछ</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>3 लोगों तक</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 बैंक खाते</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>बार-बार जाने वाले इनवॉइस</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>किसी भी मुद्रा में इनवॉइस</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>स्टाफ़, कई खातों और पेरोल वाले छोटे व्यवसाय के लिए।</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>Studio में सब कुछ</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>10 लोगों तक</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>असीमित बैंक खाते</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>आपके अकाउंटेंट के लिए पेरोल एक्सपोर्ट</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>फ़ोन सपोर्ट</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>हम हर मुद्रा के लिए एक कीमत तय करते हैं, ताकि वह विनिमय दरों के साथ न बदले। दिखाया गया VAT आपके देश की मानक दर है। अगर आपके व्यवसाय का VAT नंबर ऑस्ट्रिया के अलावा किसी और EU देश में है, तो आप हमें कोई VAT नहीं देते: रिवर्स चार्ज लागू होता है।</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>दिन की मनी-बैक गारंटी</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>अपना मन बदलने के लिए 30 दिन</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>अगर Sumwise आपके लिए सही नहीं है, तो अपने पहले भुगतान के 30 दिनों के भीतर हमें लिखें और हम पूरी राशि लौटा देंगे।</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>कोई फ़ॉर्म भरना नहीं, और कोई सवाल नहीं कि क्यों।</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>रिफ़ंड 5 कार्यदिवसों के भीतर आपके कार्ड या खाते में पहुँच जाता है।</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>आपका बहीखाता आपका ही रहता है: जाने से पहले उसे एक्सपोर्ट कर लें।</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>बिलिंग</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>भुगतान से जुड़े सवाल</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>बाकी सवालों का जवाब इस पेज पर मौजूद सहायक देता है। वह बता सकता है कि Sumwise कैसे काम करता है, पर टैक्स से जुड़ी कोई सलाह नहीं देता।</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>क्या Free प्लान सच में फ़्री है?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>हाँ। हर महीने तीन इनवॉइस, कोटेशन और भुगतान रिमाइंडर, बिना कार्ड और बिना किसी समय सीमा के। जब आपको ज़्यादा चाहिए, तब पेड प्लान पर जाएँ।</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>क्या आप कीमत में VAT जोड़ते हैं?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>जब तक आप इसे चालू न करें, कीमतें VAT के बिना दिखाई जाती हैं। हम आपके देश की मानक दर से VAT लेते हैं। किसी दूसरे EU देश के VAT नंबर वाले व्यवसाय रिवर्स चार्ज के तहत कुछ नहीं देते; ऑस्ट्रिया के व्यवसाय 20% देते हैं।</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>क्या मैं अपना प्लान बदल या रद्द कर सकता हूँ?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>कभी भी, सेटिंग्स में। अपग्रेड तुरंत शुरू होता है और आप महीने के बाकी दिनों का सिर्फ़ अंतर चुकाते हैं। डाउनग्रेड या रद्द करना महीने के अंत में लागू होता है।</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>मनी-बैक गारंटी कैसे काम करती है?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>अपने पहले भुगतान के 30 दिनों के भीतर hello@sumwise.example पर लिखें। हम 5 कार्यदिवसों के भीतर पूरी राशि उसी कार्ड या खाते में लौटा देते हैं जिससे आपने भुगतान किया था।</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>अगर मैं छोड़ दूँ, तो मेरे बहीखाते का क्या होगा?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>वह आपका है। कभी भी सब कुछ PDF और CSV में एक्सपोर्ट करें। रद्द करने के बाद आपका खाता 12 महीनों तक पढ़ा जा सकता है, और फिर हम उसे हटा देते हैं।</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>क्या मुझे अपने सब्सक्रिप्शन का इनवॉइस मिलता है?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>हर महीने, ईमेल से और सेटिंग्स में। ज़ाहिर है, वह Sumwise में ही बनता है।</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Sumwise के बारे में</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Sumwise की शुरुआत 2021 में वियना में एक टैक्स अकाउंटेंट और एक फ़्रीलांस डेवलपर ने की थी। अब 31 लोग इस पर काम करते हैं, लगभग 48,000 फ़्रीलांसरों और छोटे व्यवसायों के लिए।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>हम उन लोगों के लिए इनवॉइसिंग और बहीखाता सॉफ़्टवेयर बनाते हैं जो अपना असली काम करना ज़्यादा पसंद करते हैं। वियना में हम 31 लोग, लगभग 48,000 फ़्रीलांसरों और छोटे व्यवसायों के लिए।</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>एक टैक्स अकाउंटेंट और एक फ़्रीलांसर</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Clara Weninger ने वियना में ग्यारह साल टैक्स अकाउंटेंट के रूप में काम किया। हर वसंत उनके फ़्रीलांसर क्लाइंट रसीदों से भरा वही डिब्बा और वही माफ़ी लेकर आते थे।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2021 में उन्होंने Jonas Petrović के साथ Sumwise शुरू किया, जो एक फ़्रीलांस डेवलपर और उन्हीं क्लाइंट में से एक थे। उनका विचार सीधा था: अगर इनवॉइस, भुगतान और रसीदें पहले से एक ही जगह हों, तो बहीखाता ज़्यादातर अपने आप लिख जाएगा, और अकाउंटेंट टाइप करने के बजाय सिर्फ़ जाँच कर सकेगा।</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>हम टैक्स की सलाह नहीं देते, और कभी नहीं देंगे। टाइपिंग हम करते हैं, ताकि सोचने का काम आप और आपका अकाउंटेंट कर सकें।</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger, सह-संस्थापक</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>हमारे तीन वादे</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>आपका बहीखाता आपका है</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>कभी भी सब कुछ ऐसे फ़ॉर्मैट में एक्सपोर्ट करें जिन्हें कोई भी अकाउंटेंट खोल सके। हमें छोड़ने में पाँच मिनट लगते हैं।</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>छिपे रूप में कोई टैक्स सलाह नहीं</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>Sumwise आँकड़े तैयार करता है और दिखाता है कि हर आँकड़ा कहाँ से आया। फ़ैसले आपके और आपके अकाउंटेंट के हाथ में रहते हैं।</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>कीमतें जो चुपके से नहीं बढ़तीं</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>हम कीमत में किसी भी बदलाव की सूचना 60 दिन पहले ईमेल से देते हैं, और जिस महीने का भुगतान आप कर चुके हैं उसकी कीमत कभी नहीं बदलते।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>इसके पीछे के कुछ लोग</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>सह-संस्थापक और CEO, पूर्व टैक्स अकाउंटेंट</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>सह-संस्थापक और CTO</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>सपोर्ट प्रमुख</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>प्रोडक्ट डिज़ाइनर</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमें लिखें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>आपके खाते, प्लान या अपने अकाउंटेंट के साथ काम करने के बारे में सवाल: एक कार्यदिवस के भीतर कोई व्यक्ति जवाब देता है।</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>सोमवार से शुक्रवार, वियना समय के अनुसार 08:00 से 18:00 तक, ईमेल और चैट से। Company प्लान पर फ़ोन सपोर्ट।</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>कंपनी का विवरण</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह पेज बहीखाते में नहीं है</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>हमने हर खाता-बही छान मारी, पर यह नहीं मिला। हो सकता है यह कहीं और चला गया हो, या पते में टाइपिंग की गलती हो।</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>गुम</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>फ़ाइनेंस सॉफ़्टवेयर</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>यूरोप के फ़्रीलांसरों के लिए इनवॉइसिंग और बहीखाता, वेब, iPhone, Android और Windows पर लाइव: एक इनवॉइस जिसे आप बनाकर भेज सकते हैं, एक बचत कैलकुलेटर और VAT के साथ या बिना कीमतें।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में इनवॉइस बिल्डर</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>बचत कैलकुलेटर</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>VAT के साथ या बिना कीमतें</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>14 दिनों के भीतर देय, बैंक QR कोड और कार्ड भुगतान लिंक के साथ।</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>एक घंटा ज़्यादा</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>एक घंटा कम</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>रेट बढ़ाएँ</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>रेट घटाएँ</value>
+    </data>
+</root>

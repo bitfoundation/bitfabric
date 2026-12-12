@@ -54,7 +54,7 @@ public static class BlazorModesFacts
     [
         new("App.razor", "Server.Web", "Blazor Server, WebAssembly, Auto and static SSR", "bit.blazor.web.es2019.js", BitIconName.Server),
         new("index.html", "Client.Web", "Blazor WebAssembly standalone, from any static host", "blazor.webassembly.js", BitIconName.Globe),
-        new("index.html", "Client.Maui", "Blazor Hybrid: the Android, iOS, macOS and Windows apps", "bit.blazor.webview.es2019.js", BitIconName.CellPhone)
+        new("index.html", "Client.Maui", "Blazor Hybrid: the Android, iOS, macOS, Windows and Linux apps", "bit.blazor.webview.es2019.js", BitIconName.CellPhone)
     ];
 
     /// <summary>A first load with pre-rendering off.</summary>

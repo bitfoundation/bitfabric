@@ -338,7 +338,8 @@ public static class TypeScriptFacts
         ["Server.Web", "Components/App.razor"],
         ["Client.Web", "wwwroot/index.html"],
         ["Client.Maui", "wwwroot/index.html"],
-        ["Client.Windows", "Client.Maui's index.html"]
+        ["Client.Windows", "Client.Maui's index.html"],
+        ["Client.Linux", "Client.Maui's index.html"]
     ];
 
     /// <summary>The calls between C# and the browser that the project makes.</summary>

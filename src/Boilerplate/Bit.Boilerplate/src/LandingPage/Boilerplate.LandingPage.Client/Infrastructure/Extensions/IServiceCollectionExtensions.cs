@@ -27,9 +27,18 @@ public static class IServiceCollectionExtensions
             // Errors are reported from the first moment, as a legitimate interest; everything else waits for consent
             options.Consent.Default = BelemetryFeatures.Errors;
 
+            // The server's and the browser's records, sampled the way the app's are.
+            options.AddProcessor(new LandingTelemetrySampler());
+            // Blazor's meters but Microsoft.AspNetCore.Components.Lifecycle, a series a minute for each component type.
+            options.Metrics.Meters.Remove("Microsoft.AspNetCore.Components*");
+            options.Metrics.Meters.AddRange(["Microsoft.AspNetCore.Components", "Microsoft.AspNetCore.Components.Server.Circuits"]);
+            options.Browser.DocumentLoad = false;
+            options.Browser.RecordSampleRatio = LandingTelemetrySampler.ExportEverything ? 1 : LandingTelemetrySampler.SamplingRatio;
+            options.Browser.SlowSpanThreshold = TimeSpan.FromSeconds(1);
+
             if (string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+                options.AddAzureMonitorExporter(exporter => configuration.GetRequiredSection("ApplicationInsights").Bind(exporter));
             }
 
             //#if (sentry == true)

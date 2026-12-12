@@ -85,7 +85,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             await userPhoneNumberStore.SetPhoneNumberAsync(userToAdd, request.PhoneNumber!, cancellationToken);
         }
 
-        await userManager.CreateUserWithDemoRole(userToAdd, request.Password!);
+        await userManager.CreateUserWithMembersRole(userToAdd, request.Password!);
 
         await SendConfirmationToken(userToAdd, request.ReturnUrl, cancellationToken);
     }
@@ -96,7 +96,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
         var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithDemoRole(request); // Check out SignInModalService for more details
+                    ?? await userManager.CreateUserWithMembersRole(request); // Check out SignInModalService for more details
 
         await SignIn(request, user, cancellationToken);
     }
@@ -511,7 +511,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
         var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithDemoRole(request); // Check out SignInModalService for more details
+                    ?? await userManager.CreateUserWithMembersRole(request); // Check out SignInModalService for more details
 
         if (await userConfirmation.IsConfirmedAsync(userManager, user) is false)
         {

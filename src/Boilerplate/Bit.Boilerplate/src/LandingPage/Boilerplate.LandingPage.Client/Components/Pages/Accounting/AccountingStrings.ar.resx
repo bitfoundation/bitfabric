@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise: الفوترة ومسك الدفاتر للمستقلين في أوروبا</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>أرسل فاتورة في دقيقة، واقبض ثمنها بالبطاقة أو برمز QR البنكي، ودع Sumwise يطابق الدفعات ويحفظ الإيصالات ويُعدّ مسودة إقرار ضريبة القيمة المضافة. مجاني لـ 3 فواتير في الشهر.</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>كيف يعمل</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>الوقت الذي توفّره</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>الأمان</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>الأسعار</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>ابدأ مجانًا</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>الفوترة ومسك الدفاتر للمستقلين والشركات الصغيرة في أوروبا. صُنع في فيينا منذ 2021.</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>حاسبة التوفير</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>ضمان استرداد المال لمدة 30 يومًا</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>اسأل Sumwise</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>أنا مستقل في ألمانيا. هل يناسبني؟</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>هل يستطيع محاسبي الاطلاع على دفاتري؟</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>كيف يعمل ضمان استرداد المال؟</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>الفوترة ومسك الدفاتر للمستقلين</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>أرسل الفاتورة، ودع الدفاتر لـ Sumwise.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>اكتب فاتورة في دقيقة، واقبض ثمنها بالبطاقة أو بالتحويل البنكي، ودع Sumwise يطابق الدفعة ويحفظ الإيصال ويُعدّ إقرار ضريبة القيمة المضافة. للمستقلين والشركات الصغيرة في الاتحاد الأوروبي والمملكة المتحدة وسويسرا.</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>ابدأ مجانًا</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>اطّلع على الأسعار</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>مجاني لـ 3 فواتير في الشهر، دون بطاقة. الخطط المدفوعة من €9 شهريًا، غير شاملة ضريبة القيمة المضافة.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>فاتورة من التطبيق. غيّر الساعات أو السعر أو ضريبة القيمة المضافة، ثم أرسلها.</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>رسوم توضيحية · فيينا</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>فاتورة</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>فاتورة إلى</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>غراتس، النمسا</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>تاريخ الإصدار</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>تاريخ الاستحقاق</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>الوصف</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>الساعات</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>السعر</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>المبلغ</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>رسوم توضيحية لكتالوج الخريف</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>المجموع الفرعي</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>ضريبة القيمة المضافة 20%</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>معفاة من ضريبة القيمة المضافة، نظام الشركات الصغيرة</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>دون ضريبة القيمة المضافة (شركة صغيرة)</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>الإجمالي</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>تُدفع خلال 14 يومًا</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>أُرسلت</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>الفواتير</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>فاتورة جديدة</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>السعر (€ للساعة)</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>إضافة ضريبة القيمة المضافة (20%)</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>إرسال الفاتورة</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>أُرسلت الفاتورة</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>إلى</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>تستحق في {0}. وإن تأخر الدفع، يتلقى العميل تذكيرًا لطيفًا بعد ثلاثة أيام.</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>أُرسلت للتو</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>فتحها العميل</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>مدفوعة ومُطابَقة</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>حين تصل الدفعة إلى حسابك البنكي، يطابقها Sumwise مع هذه الفاتورة من تلقاء نفسه.</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>ابدأ فاتورة أخرى</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>{0} فرنك سويسري</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} زلوتي</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} كرونة</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>كيف يعمل</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>شهر مع Sumwise</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>اللحظات الخمس نفسها تتكرر كل شهر، وقد أنجز Sumwise معظم كل منها قبل أن تلقي نظرة.</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>اليوم 1</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>الفواتير تنطلق</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>الفواتير المتكررة تُرسل نفسها الساعة 08:00. والفاتورة لمرة واحدة تستغرق دقيقة على هاتفك.</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>من اليوم 2 إلى 10</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>الدفعات تطابق نفسها</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>يُزامَن حسابك البنكي كل يوم، وتجد كل دفعة فاتورتها، حتى حين يدفع العميل فاتورتين معًا.</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>أي يوم</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>الإيصالات بصورة</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>صوّر الإيصال عند صندوق الدفع. يقرأ Sumwise التاريخ والإجمالي وضريبة القيمة المضافة، ويحفظه لتراجعه.</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>نهاية فترة ضريبة القيمة المضافة</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>مسودة إقرار ضريبي لتراجعها</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>مسودة الإقرار جاهزة، ووراء كل رقم فيها الفاتورة أو الإيصال الخاص به. تقدّمه أنت أو محاسبك.</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>نهاية السنة</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>دفاتر يستطيع محاسبك فتحها</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>صدّر السنة كاملة في ملف واحد، أو امنح محاسبك صلاحية اطلاع فقط دون أي تكلفة.</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>الوقت الذي يعيده إليك</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>كم يكلفك شهر من الأعمال الإدارية حقًا</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>الساعات التي تقضيها اليوم كل شهر على الفواتير والإيصالات وضريبة القيمة المضافة</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>قيمة ساعة من عملك</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>{0} ساعة شهريًا</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>€{0} للساعة</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>استنادًا إلى استطلاعنا لعام 2026 الذي شمل 1,120 عميلًا، يقضون في الأعمال الإدارية وقتًا أقل بنسبة 70% بعد ثلاثة أشهر مع Sumwise.</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>مع Sumwise، يصل ذلك إلى نحو</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>ساعة تستعيدها كل سنة</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>قيمة الوقت الذي تستعيده سنويًا، بعد دفع اشتراك Solo</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>{0} ساعة شهريًا، أقل بنسبة 70%، على مدى 12 شهرًا: {1} ساعة. {1} ساعة بسعر {2}، ناقص {3} لخطة Solo: {4}.</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>ما يتضمنه</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>كل ما تحتاجه دفاتر المستقل، بندًا بندًا</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>كل بند متاح في كل خطة مدفوعة. أما الخطة المجانية فتشمل البند الأول، لثلاث فواتير في الشهر.</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>إيصال 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>الفواتير وعروض الأسعار</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>شعارك وترقيمك، ورمز QR بنكي تقرؤه تطبيقات البنوك الأوروبية، ورابط دفع بالبطاقة على كل فاتورة.</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 دقيقة</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>حساب بنكي يطابق بنفسه</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>يتصل بأكثر من 2,500 بنك أوروبي عبر الخدمات المصرفية المفتوحة، ويطابق كل دفعة مع فاتورتها.</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>يوميًا</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>الإيصالات بالتصوير</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>يقرأ تاريخ الإيصال وإجماليه وضريبة القيمة المضافة فيه في نحو ثانيتين، ويحتفظ بالصورة مع القيد.</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 ث</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>ضريبة القيمة المضافة، جاهزة</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>مسودة إقرار لكل فترة ضريبية، ووراء كل رقم فيها الفاتورة أو الإيصال الخاص به. تقدّمه أنت أو محاسبك.</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>كل فترة</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>تذكيرات مهذبة</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>تذكير لطيف بعد ثلاثة أيام من تاريخ الاستحقاق، وآخر أكثر حزمًا بعد أربعة عشر يومًا. أو لا شيء، إن شئت.</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>تلقائي</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>محاسبك، مدعوًّا</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>صلاحية اطلاع فقط لمحاسبك، مجانًا في كل خطة مدفوعة، مع تصدير بالصيغ التي يستخدمها بالفعل.</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>مجاني</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>ما يتبقى لك من أعمال إدارية كل شهر</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>نحو ساعة</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>مستقلون يستخدمون Sumwise</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>أيام أحد أقل تضيع في الأوراق</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>مترجمة · بورتو</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>كان إقرار ضريبة القيمة المضافة يأخذ مني يوم أحد كاملًا. الآن تكون المسودة جاهزة حين ينتهي الربع، ويراجعها محاسبي في عشر دقائق.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>مصوّر · Kraków</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>صار العملاء يدفعون أسرع منذ أن حملت كل فاتورة رمز QR البنكي. معظمهم يدفع الآن خلال أسبوع.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>مصممة UX · غينت</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>أصوّر الإيصالات عند صندوق الدفع وأنساها. وفي نهاية السنة، لم يكن هناك صندوق مليء بالإيصالات عليّ أن أرتّبه، لأول مرة منذ تسع سنوات.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>الأمان</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>أمان يمكنك شرحه لمحاسبك</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>أين تُحفظ بياناتك، ومن يستطيع فتحها، وكم تبقى، بكلمات بسيطة.</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>محفوظة في فيينا وفرانكفورت</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>مشفّرة أثناء النقل وأثناء التخزين</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>TLS 1.3 بين جهازك وبيننا، وAES-256 لكل ما نخزّنه، ونسخ احتياطية مشفّرة بالطريقة نفسها.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>تبقى في الاتحاد الأوروبي</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>تُحفظ دفاترك في مراكز بيانات في فيينا وفرانكفورت ولا تغادر الاتحاد الأوروبي أبدًا.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>تسجيل الدخول بخطوتين</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>بتطبيق مصادقة أو بمفتاح مرور. وأنت تقرر أي الأجهزة تبقى مسجّلة الدخول.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>نحتفظ بها ما دام القانون يطلب ذلك</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>عشر سنوات افتراضيًا، وهي أطول مدة تشترطها أي دولة من دولنا. صدّر كل شيء متى شئت.</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>صياغة نموذجية. صف هنا إعداداتك الفعلية، ولا شيء غير ما يمكنك إثباته لمدقق الحسابات.</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>مجاني للبدء، و€9 حين تحتاج كل شيء</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>الأسعار شهرية، دون ضريبة القيمة المضافة. تأتي كل خطة مدفوعة بضمان استرداد المال لمدة 30 يومًا، ويمكنك الإلغاء في أي شهر.</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>قارن الخطط</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>مجانية</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>€0</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>3 فواتير في الشهر</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>€9</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>لمستقل واحد</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>€19</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>حتى 3 أشخاص</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>€39</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>حتى 10 أشخاص</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>الأسعار | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise مجاني لـ 3 فواتير في الشهر. Solo بسعر €9، وStudio بسعر €19، وCompany بسعر €39 شهريًا، معروضة مع ضريبة القيمة المضافة لبلدك أو بدونها، مع ضمان استرداد المال لمدة 30 يومًا.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>خطط لشخص واحد أو لفريق صغير، مع ضريبة القيمة المضافة أو بدونها</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>ابدأ مجانًا بثلاث فواتير في الشهر. تُحاسَب الخطط المدفوعة شهريًا، ويمكن إلغاؤها في أي شهر، وتأتي بضمان استرداد المال لمدة 30 يومًا.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>الخطط</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>أين يقع نشاطك التجاري؟</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>عرض الأسعار مع ضريبة القيمة المضافة</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}: ضريبة القيمة المضافة {1}%، والأسعار بعملة {2}.</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>النمسا</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>بلجيكا</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>فرنسا</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>ألمانيا</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>أيرلندا</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>إيطاليا</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>هولندا</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>بولندا</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>البرتغال</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>إسبانيا</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>السويد</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>سويسرا</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>المملكة المتحدة</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>اليورو</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>الجنيه الإسترليني</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>الفرنك السويسري</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>الزلوتي</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>الكرونة السويدية</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>اختيار معظم المستقلين</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>شهريًا</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>دون بطاقة، ودون حد زمني.</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>شاملًا ضريبة القيمة المضافة {0}%. {1} دون الضريبة.</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>دون ضريبة القيمة المضافة. {0} مع ضريبة {1}%.</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>اختر {0}</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>لتجربة Sumwise، أو لمشروع جانبي مع عدد قليل من العملاء.</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>3 فواتير في الشهر</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>عروض الأسعار وتذكيرات الدفع</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>رمز QR بنكي ورابط دفع بالبطاقة</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>تطبيقات الويب والهاتف، لشخص واحد</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>كل ما يحتاجه المستقل لمسك دفاتره.</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>فواتير وعروض أسعار بلا حدود</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>حساب بنكي واحد، يُزامَن يوميًا</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>الإيصالات بالتصوير</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>مسودة إقرار ضريبة القيمة المضافة لكل فترة</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>وصول مجاني لمحاسبك</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>لاستوديو صغير يتقاسم العمل والأوراق.</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>كل ما في Solo</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>حتى 3 أشخاص</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 حسابات بنكية</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>فواتير متكررة</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>فواتير بأي عملة</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>لشركة صغيرة لديها موظفون وعدة حسابات وكشف رواتب.</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>كل ما في Studio</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>حتى 10 أشخاص</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>حسابات بنكية بلا حدود</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>تصدير كشوف الرواتب لمحاسبك</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>دعم عبر الهاتف</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>نحدد سعرًا لكل عملة، فلا يتغير مع أسعار الصرف. وضريبة القيمة المضافة المعروضة هي النسبة القياسية في بلدك. وإذا كان لنشاطك التجاري رقم ضريبة قيمة مضافة في دولة من الاتحاد الأوروبي غير النمسا، فلا تدفع لنا ضريبة القيمة المضافة: إذ تُطبَّق آلية الاحتساب العكسي.</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>يومًا لاسترداد المال</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>30 يومًا لتغيّر رأيك</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>إن لم يكن Sumwise مناسبًا لك، فراسلنا خلال 30 يومًا من دفعتك الأولى ونردّها إليك كاملة.</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>لا نموذج لتملأه، ولا أسئلة عن السبب.</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>يصل المبلغ المسترد إلى بطاقتك أو حسابك خلال 5 أيام عمل.</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>دفاترك تبقى لك: صدّرها قبل أن تغادر.</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>الدفع</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>أسئلة عن الدفع</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>يجيب المساعد في هذه الصفحة عن الباقي. يمكنه أن يشرح لك كيف يعمل Sumwise، لكنه لا يقدم استشارات ضريبية.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>هل الخطة المجانية مجانية حقًا؟</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>نعم. ثلاث فواتير في الشهر، وعروض أسعار وتذكيرات دفع، دون بطاقة ودون حد زمني. انتقل إلى خطة مدفوعة حين تحتاج إلى المزيد.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>هل تضيفون ضريبة القيمة المضافة إلى السعر؟</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>تُعرض الأسعار دون ضريبة القيمة المضافة ما لم تفعّل عرضها. ونحتسب الضريبة بالنسبة القياسية في بلدك. والشركات التي لديها رقم ضريبة قيمة مضافة في دولة أخرى من الاتحاد الأوروبي لا تدفع شيئًا بموجب آلية الاحتساب العكسي؛ أما الشركات النمساوية فتدفع 20%.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>هل يمكنني تغيير خطتي أو إلغاؤها؟</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>في أي وقت، من الإعدادات. تبدأ الترقية فورًا ولا تدفع إلا الفرق عن بقية الشهر. أما الانتقال إلى خطة أدنى أو الإلغاء فيسري في نهاية الشهر.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>كيف يعمل ضمان استرداد المال؟</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>راسل hello@sumwise.example خلال 30 يومًا من دفعتك الأولى. نردّ المبلغ كاملًا إلى البطاقة أو الحساب الذي دفعت منه، خلال 5 أيام عمل.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>ماذا يحدث لدفاتري إذا غادرت؟</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>إنها لك. صدّر كل شيء بصيغتي PDF وCSV في أي وقت. وبعد الإلغاء، يبقى حسابك متاحًا للقراءة 12 شهرًا، ثم نحذفه.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>هل أحصل على فاتورة لاشتراكي؟</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>كل شهر، بالبريد الإلكتروني وفي الإعدادات. وهي مُعدّة في Sumwise بالطبع.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>عن Sumwise</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>أسّس Sumwise في فيينا عام 2021 محاسبةٌ ضريبية ومطوّرٌ مستقل. يعمل عليه الآن 31 شخصًا، لنحو 48,000 مستقل وشركة صغيرة.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>نصنع برنامجًا للفوترة ومسك الدفاتر لأشخاص يفضّلون الانشغال بعملهم الفعلي. نحن 31 شخصًا في فيينا، نخدم نحو 48,000 مستقل وشركة صغيرة.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>محاسبة ضريبية ومستقل</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>أمضت Clara Weninger أحد عشر عامًا محاسبةً ضريبية في فيينا. وفي كل ربيع كان عملاؤها المستقلون يأتونها بالصندوق نفسه المليء بالإيصالات والاعتذار نفسه.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>في 2021 أسست Sumwise مع Jonas Petrović، المطوّر المستقل وأحد أولئك العملاء. كانت فكرتهما بسيطة: إذا كانت الفواتير والدفعات والإيصالات في مكان واحد أصلًا، فستكتب الدفاتر نفسها في الغالب، ويستطيع المحاسب أن يراجع بدل أن يكتب.</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>لا نقدم استشارات ضريبية، ولن نفعل أبدًا. نحن نتولى الكتابة، لتتفرغ أنت ومحاسبك للتفكير.</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger، الشريكة المؤسسة</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>ثلاثة أشياء نعدك بها</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>دفاترك ملكك</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>صدّر كل شيء، في أي وقت، بصيغ يستطيع أي محاسب فتحها. ومغادرتنا تستغرق خمس دقائق.</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>لا استشارات ضريبية مقنّعة</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>يُعدّ Sumwise الأرقام ويبيّن من أين جاء كل منها. أما القرارات فتبقى لك ولمحاسبك.</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>أسعار لا ترتفع خلسة</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>نعلن عن أي تغيير في السعر قبل 60 يومًا، بالبريد الإلكتروني، ولا نغيّر أبدًا سعر شهر دفعت ثمنه بالفعل.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>بعض من يقفون وراءه</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>شريكة مؤسسة ومديرة تنفيذية، ومحاسبة ضريبية سابقًا</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>شريك مؤسس ومدير التكنولوجيا</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>رئيسة قسم الدعم</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>مصمم منتجات</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>راسلنا</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>أسئلة عن حسابك أو الخطط أو العمل مع محاسبك: يجيبك شخص حقيقي خلال يوم عمل.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>من الاثنين إلى الجمعة، من 08:00 إلى 18:00 بتوقيت فيينا، بالبريد الإلكتروني والمحادثة. الدعم عبر الهاتف في خطة Company.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>بيانات الشركة</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>هذه الصفحة ليست في الدفاتر</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>راجعنا كل دفتر أستاذ ولم نجدها. ربما نُقلت، أو في العنوان خطأ مطبعي.</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>مفقودة</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>برنامج مالي</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>الفوترة ومسك الدفاتر للمستقلين في أوروبا، متاح على الويب وiPhone وAndroid وWindows: فاتورة يمكنك إنشاؤها وإرسالها، وحاسبة توفير، وأسعار مع ضريبة القيمة المضافة أو بدونها.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>منشئ الفواتير في القسم الرئيسي</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>حاسبة التوفير</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>أسعار مع ضريبة القيمة المضافة أو بدونها</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>تُدفع خلال 14 يومًا، مع رمز QR بنكي ورابط دفع بالبطاقة.</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>ساعة إضافية</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>ساعة أقل</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>ارفع السعر</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>اخفض السعر</value>
+    </data>
+</root>

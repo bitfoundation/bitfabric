@@ -6,8 +6,11 @@ public partial class ButtonsSection
     private List<BitButtonGroupItem> periods = [];
     private List<BitButtonGroupItem> alignments = [];
     private List<BitMenuButtonItem> menuItems = [];
+    private string[] orders = [];
 
     private string SaveText => AppLocalizer[nameof(AppStrings.Save)];
+
+    private string BackToTopText => Localizer[nameof(WorkbenchStrings.ThemeButtonsBackToTop)];
 
     private string FavoriteText => Localizer[nameof(WorkbenchStrings.ThemeFavorite)];
 
@@ -35,5 +38,7 @@ public partial class ButtonsSection
             new() { Key = "share", Text = Localizer[nameof(WorkbenchStrings.ThemeButtonsShare)], IconName = BitIconName.Share },
             new() { Key = "delete", Text = AppLocalizer[nameof(AppStrings.Delete)], IconName = BitIconName.Delete }
         ];
+
+        orders = [.. Enumerable.Range(1, 8).Select(index => $"PO-{1040 + index} · {Localizer[nameof(WorkbenchStrings.ThemeListsBreakfastBox)]} × {index % 3 + 1}")];
     }
 }

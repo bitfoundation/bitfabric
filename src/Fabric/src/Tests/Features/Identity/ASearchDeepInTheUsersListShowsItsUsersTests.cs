@@ -1,6 +1,9 @@
 namespace Bit.Fabric.Tests.Features.Identity;
 
-/// <summary>A search typed while the Users list is scrolled far down shows the users it found, from the first.</summary>
+/// <summary>
+/// A search typed while the Users list is scrolled far down shows the users it found, from the first, and clearing a search
+/// that found one user loads every row the list shows again.
+/// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ASearchDeepInTheUsersListShowsItsUsersTests : AppPageTest
 {
@@ -22,14 +25,25 @@ public class ASearchDeepInTheUsersListShowsItsUsersTests : AppPageTest
             await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
             await Page.GoToInApp(PageUrls.Users);
 
-            var rows = Page.GetByRole(AriaRole.Listbox, new() { Name = AppStrings.Users, Exact = true }).GetByRole(AriaRole.Option);
+            var searchBox = Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder);
+            var list = Page.GetByRole(AriaRole.Listbox, new() { Name = AppStrings.Users, Exact = true });
+            var rows = list.GetByRole(AriaRole.Option);
 
             await Expect(rows.Nth(1)).ToHaveAttributeAsync("aria-selected", "false");
+
+            await searchBox.FillAsync($"{searched} 1");
+            await Expect(rows).ToHaveCountAsync(1);
+
+            await searchBox.ClearAsync();
+
+            await Expect(rows.Nth(1)).ToBeVisibleAsync();
+            await Expect(list.Locator(".row-placeholder")).ToHaveCountAsync(0);
+
             await rows.First.FocusAsync();
             await Page.Keyboard.PressAsync("End");
             await Expect(rows.Last).ToHaveAttributeAsync("aria-selected", "true");
 
-            await Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder).FillAsync(searched);
+            await searchBox.FillAsync(searched);
 
             await Expect(rows).ToHaveCountAsync(3);
             await Expect(rows.First).ToContainTextAsync($"{searched} 1");

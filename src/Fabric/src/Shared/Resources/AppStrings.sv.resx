@@ -1144,9 +1144,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="Quota" xml:space="preserve">
     <value>Kvot</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>För att begränsa användningen av funktioner kan du definiera kvoter på den här fliken, som kan variera för varje roll. Till exempel antalet enheter en användare kan logga in på eller antalet gånger de kan använda en specifik app-funktion.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max privilegierade sessioner</value>
   </data>
@@ -1305,18 +1302,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Ta bort {0} från den här användargruppen</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>Bevilja {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>Återkalla {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Bevilja alla {0}-funktioner</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Återkalla alla {0}-funktioner</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Uppdatera den valda användargruppen</value>
@@ -2178,6 +2163,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectPlanGitHub" xml:space="preserve">
     <value>Skapar ett privat GitHub-arkiv i ditt konto. Webbläsaren öppnas en gång så att du kan logga in.</value>
+  </data>
+    <data name="NewProjectPlanFirstStart" xml:space="preserve">
+    <value>Startar din app en gång för att göra databasen och containrarna redo, och stoppar den sedan.</value>
   </data>
     <data name="NewProjectPlanDevices" xml:space="preserve">
     <value>Konfigurerar sedan verktygen för {0} medan du tittar runt.</value>
@@ -6762,12 +6750,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Om {0} fungerar just nu, dess incidenter och de senaste 90 dagarna.</value>
-  </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Det finns ingen statussida här</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Kontrollera adressen eller fråga appens team var deras statussida finns.</value>
   </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Följer</value>
@@ -11794,6 +11776,18 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
     <value>Det här projektet har redan sin licens.</value>
   </data>
+  <data name="FreeLicenses" xml:space="preserve">
+    <value>Kostnadsfria licenser</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Ditt kontos kostnadsfria licens används redan av ett annat projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Ditt kontos {0} kostnadsfria licenser används redan av andra projekt. En licens för det här projektet ingår i Pro-planen.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Se planerna</value>
+  </data>
   <data name="LicenseCodeNotFromBit" xml:space="preserve">
     <value>Den här länkens kod är inte en som bit CLI skapar. Kör bit-kommandot igen för en ny länk.</value>
   </data>
@@ -12379,6 +12373,9 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Lägsta Windows-version</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Lägsta Linux-version</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Lägsta webbversion</value>
   </data>
@@ -12453,6 +12450,9 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="CliRefCheck" xml:space="preserve">
     <value>Kontrollerar en ändring före dess pull request: formateringen, om api:et fortfarande fungerar med de appversioner som dina användare kör, och testerna som täcker ändringen.</value>
+  </data>
+  <data name="CliRefHook" xml:space="preserve">
+    <value>Kör kontrollerna i projektets git hooks, som stoppar en commit eller en push med en .env-fil, en nyckel, en token eller en fil över 10 MB.</value>
   </data>
   <data name="CliRefDb" xml:space="preserve">
     <value>Återställer utvecklingsdatabasen, så att appen skapar den och fyller den med startdata igen nästa gång den startar, eller öppnar den i DbGate.</value>
@@ -12942,5 +12942,257 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="FeatureAuditAnswerEnd" xml:space="preserve">
     <value>Att som en skeptisk granskare kontrollera om bit Fabric passar ditt projekt, och omdömet kan bli nej. Bara om du säger ja frågar din AI bit Fabrics publika MCP-server, med en kort beskrivning av din verksamhet och din app, aldrig din kod eller något som pekar ut dig, och läser bit Fabrics licens och kod på GitHub innan den bedömer. bit Fabric sparar de farhågor den tillfrågades om, anonymiserade, och inget av sitt svar.</value>
+  </data>
+    <data name="AddMembers" xml:space="preserve">
+    <value>Lägg till medlemmar</value>
+  </data>
+    <data name="MemberAdded" xml:space="preserve">
+    <value>Tillagd</value>
+  </data>
+    <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Inbyggd</value>
+  </data>
+    <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Inbyggd: den kan inte döpas om eller tas bort.</value>
+  </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Varje ny medlem går med i den här gruppen, så det gruppen ger får alla medlemmar.</value>
+  </data>
+    <data name="Create" xml:space="preserve">
+    <value>Skapa</value>
+  </data>
+    <data name="Done" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Alla är redan med i den här användargruppen.</value>
+  </data>
+    <data name="Members" xml:space="preserve">
+    <value>Medlemmar</value>
+  </data>
+    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Ingen är med i den här användargruppen ännu.</value>
+  </data>
+    <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Inget matchar ”{0}”.</value>
+  </data>
+    <data name="Notify" xml:space="preserve">
+    <value>Skicka notis</value>
+  </data>
+    <data name="PickAUserGroup" xml:space="preserve">
+    <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot.</value>
+  </data>
+    <data name="PickAUser" xml:space="preserve">
+    <value>Välj en användare för att se profilen, sessionerna, funktionerna och kvoten.</value>
+  </data>
+    <data name="Rename" xml:space="preserve">
+    <value>Byt namn</value>
+  </data>
+    <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Skickar en notis till varje medlem i den här användargruppen.</value>
+  </data>
+    <data name="MembersCount" xml:space="preserve">
+    <value>{0} medlemmar</value>
+  </data>
+    <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+    <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} användargrupper</value>
+  </data>
+    <data name="UsersCount" xml:space="preserve">
+    <value>{0} användare</value>
+  </data>
+    <data name="OneUser" xml:space="preserve">
+    <value>1 användare</value>
+  </data>
+    <data name="OneMember" xml:space="preserve">
+    <value>1 medlem</value>
+  </data>
+    <data name="OneUserGroup" xml:space="preserve">
+    <value>1 användargrupp</value>
+  </data>
+    <data name="NoActiveSession" xml:space="preserve">
+    <value>Ingen aktiv session</value>
+  </data>
+    <data name="LastSeenAt" xml:space="preserve">
+    <value>Senast sedd {0}</value>
+  </data>
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Hantering</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Adminpanel</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>Uppgiftslista</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Redigera AI-chattbotens instruktioner</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>Ändra systemprompten som AI-chattboten följer i varje samtal.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Hantera användargrupper</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Skapa, byt namn på och ta bort användargrupper, lägg till och ta bort deras medlemmar, och ge grupper och användare funktioner och kvoter.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Hantera användare</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Ta bort användare och logga ut dem från deras enheter. Inkluderar att se dem.</value>
+  </data>
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Hantera teamet</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>Ändra det aktuella teamets uppgifter. Inkluderar att bjuda in personer till det.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Hantera alla team</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>Se alla team, slå på eller av dem och agera i vilket som helst av dem. För globala administratörer.</value>
+  </data>
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Skicka notis till användargrupper</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Skicka ett meddelande till alla medlemmar i en användargrupp, med en sida i appen att öppna.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Exportera användares personuppgifter</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Ladda ner en kopia av en användares personuppgifter, för en begäran som inte kom via appen.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>Se användare</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>Se användarna, deras profiler och enheterna de är inloggade på, utan att ändra något.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Bjud in personer till teamet</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Bjud in någon via e-post eller telefonnummer att gå med i det aktuella teamet.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Hantera bakgrundsjobb</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Öppna översikten över bakgrundsjobb för att se, köra om eller ta bort jobb.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>Inspektera den körande appen</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Låt en AI-agent läsa den körande appens loggar, spårningar, databas och inställningar via /dev-mcp, utan att ändra något.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Hantera anslutna applikationer</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>Se de externa applikationer som användare har anslutit till sina konton, och stäng av deras åtkomst.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>Se appens hälsa</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>Se varje hälsokontrolls status och feldetaljer via /bitfabric/v1/health, och låt bit Fabric läsa dem och appens inställningar.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>Se översikten</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>Se översiktens siffror och diagram över produkter och kategorier.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Hantera produkter och kategorier</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Lägg till, redigera och ta bort produkter och kategorier. Inkluderar att se dem.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Ha en uppgiftslista</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Lägg till, redigera och ta bort egna uppgifter.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>Hur många av en användares enheter som samtidigt kan öppna sidorna som kräver en privilegierad session, som de här adminsidorna.</value>
+  </data>
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Minuter per röstsamtal</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Hur länge ett röstsamtal med AI-chattboten som längst varar innan den lägger på.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Team som en användare kan skapa</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>Hur många team en användare kan vara administratör för. När gränsen är nådd nekas det att skapa ett till. Bara globala administratörer anger den.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>Du är redan administratör för {0} team, vilket är så många du kan ha.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Sök funktioner</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} av {1} beviljade</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Beviljar eller återkallar alla funktioner i den här gruppen som visas nedan.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>Från {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Standard: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>Ingen gräns</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Från användarens användargrupper: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Vad medlemmarna i den här gruppen får göra. En ändring når dem inom 5 minuter, utan att de behöver logga ut.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Den här admingruppen har alla funktioner den kan ha, och de kan inte ändras.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Hur mycket medlemmarna i den här gruppen får. Lämna en kvot tom för appens standardvärde. En medlem får det högsta talet bland sina grupper.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Vad den här användaren får göra, utöver det som användarens grupper ger. En ändring når användaren inom 5 minuter.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Hur mycket den här användaren får. Lämna en kvot tom för att följa användarens grupper eller appens standardvärde. Det högsta talet gäller.</value>
+  </data>
+  <data name="FeatureGrowthView" xml:space="preserve">
+    <value>Se tillväxtsidan</value>
+  </data>
+  <data name="FeatureGrowthViewDescription" xml:space="preserve">
+    <value>Se projekt, provperioder och licenser över tid, alla team tillsammans, bara som summor.</value>
+  </data>
+  <data name="FeatureFreeLicensesManage" xml:space="preserve">
+    <value>Ge kostnadsfria licenser</value>
+  </data>
+  <data name="FeatureFreeLicensesManageDescription" xml:space="preserve">
+    <value>Ge användargrupper och användare kostnadsfria licenser för fler projekt än varje konto får, eller för hur många som helst.</value>
+  </data>
+  <data name="MaxFreeLicensesDescription" xml:space="preserve">
+    <value>För hur många projekt en användare får en kostnadsfri licens. Det räknas i alla team, oavsett vilket team som ger den. Bara de som har ”Ge kostnadsfria licenser” anger det.</value>
   </data>
 </root>

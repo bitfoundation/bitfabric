@@ -13,6 +13,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 public partial class ProjectIncidentsService(AppDbContext dbContext,
     TimeProvider timeProvider,
     ProjectTexts texts,
+    StatusPageService statusPages,
     IStringLocalizer<AppStrings> localizer)
 {
     /// <summary>The periods, incidents, deployments and maintenance overlapping a span, for History.</summary>
@@ -170,6 +171,7 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
             });
 
             await dbContext.SaveChangesAsync(cancellationToken);
+            await statusPages.PurgePublicOf(incident.MonitoringId, cancellationToken);
         }
 
         return await Reload(incident, cancellationToken);
@@ -196,6 +198,7 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
         });
 
         await dbContext.SaveChangesAsync(cancellationToken);
+        await statusPages.PurgePublicOf(incident.MonitoringId, cancellationToken);
 
         return await Reload(incident, cancellationToken);
     }
@@ -240,6 +243,7 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
 
         await dbContext.ProjectMaintenanceWindows.AddAsync(added, cancellationToken);
         await dbContext.SaveChangesAsync(cancellationToken);
+        await statusPages.PurgePublicOf(project.Id, cancellationToken);
 
         window.Id = added.Id;
         window.Version = added.Version;

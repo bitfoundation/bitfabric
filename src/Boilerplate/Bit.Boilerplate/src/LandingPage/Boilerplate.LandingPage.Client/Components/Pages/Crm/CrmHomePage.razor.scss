@@ -27,7 +27,7 @@
         letter-spacing: -.04em;
         line-height: .98;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             font-size: clamp(2.3rem, 1.6rem + 3.2vw, 4.25rem);
             line-height: 1.25;
         }
@@ -101,7 +101,7 @@
         background: var(--lp-accent);
     }
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         font-size: .8125rem;
         letter-spacing: 0;
     }
@@ -289,7 +289,7 @@
         font-weight: 700;
         letter-spacing: -.03em;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             line-height: 1.35;
         }
     }
@@ -352,7 +352,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         font-size: .8125rem;
         letter-spacing: 0;
     }
@@ -392,7 +392,7 @@
         font-weight: 700;
         letter-spacing: -.03em;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             line-height: 1.35;
         }
     }
@@ -428,11 +428,11 @@
             color: var(--lp-accent);
         }
 
-        &:lang(fa)::before {
+        &:is(:lang(fa), :lang(ar))::before {
             content: "\00AB";
         }
 
-        &:lang(fa)::after {
+        &:is(:lang(fa), :lang(ar))::after {
             content: "\00BB";
         }
     }
@@ -811,7 +811,7 @@
     letter-spacing: .08em;
     text-transform: uppercase;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         letter-spacing: 0;
     }
 }
@@ -852,7 +852,7 @@
         letter-spacing: -.035em;
         line-height: 1;
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             line-height: 1.3;
         }
     }

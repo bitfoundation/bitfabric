@@ -474,8 +474,8 @@ public static partial class Program
 
         });
 
-        // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(), which honours a
-        // caller-supplied origin. Blazor Hybrid's passkeys belong to localhost, so any local page can use one once the user approves the device's prompt.
+        // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(): the web app's domain, for the browser
+        // and the Windows, Android and iOS apps alike, so a passkey made in one signs in to the others.
         services.AddScoped(sp =>
         {
             var webAppUrl = sp.GetRequiredService<IHttpContextAccessor>()
@@ -486,7 +486,7 @@ public static partial class Program
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
                 RPName = "Bit.Fabric WebAuthn",
-                Origins = new HashSet<string>([webAppUrl.AbsoluteUri]),
+                Origins = WebAuthnOrigins.For(webAppUrl, env.IsDevelopment()),
                 ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
             };
 
@@ -688,6 +688,7 @@ public static partial class Program
         services.Replace(ServiceDescriptor.Singleton<ILookupNormalizer, AppLookupNormalizer>());
 
         services.AddScoped<UserClaimsService>();
+        services.AddScoped<ClaimGrantRules>();
         services.AddSingleton<TenantProvider>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
         services.Replace(ServiceDescriptor.Scoped<IRoleValidator<Features.Identity.Models.Role>, AppRoleValidator>());
@@ -979,11 +980,17 @@ public static partial class Program
         healthChecksBuilder.TalksTo("cloudflare", "Cloudflare", "api.cloudflare.com");
 
 
-        AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false, "ApplicationInsights:ConnectionString",
-            sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
-        // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
-        healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
-            configuration["ApplicationInsights:ConnectionString"] is { Length: > 0 } appInsights ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsights, "IngestionEndpoint", "")) : null);
+        var appInsightsConnectionString = configuration["ApplicationInsights:ConnectionString"];
+
+        // Only Production sends to Application Insights, so elsewhere the entry is left out rather than reported as not configured.
+        if (string.IsNullOrWhiteSpace(appInsightsConnectionString) is false || builder.Environment.IsProduction())
+        {
+            AddCachedCheckIfConfigured("appInsights", HealthCheckCategories.Integrations, string.IsNullOrWhiteSpace(appInsightsConnectionString) is false, "ApplicationInsights:ConnectionString",
+                sp => ActivatorUtilities.CreateInstance<AppInsightsHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10), degradedWhenNotConfigured: true);
+            // The ingestion endpoint's host only: the connection string's instrumentation key stays out.
+            healthChecksBuilder.TalksTo("appInsights", "Azure Application Insights",
+                appInsightsConnectionString is { Length: > 0 } ? HealthCheckDependency.HostOf(GetConnectionStringValue(appInsightsConnectionString, "IngestionEndpoint", "")) : null);
+        }
 
         if (string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]) is false || string.IsNullOrWhiteSpace(configuration["OTEL_EXPORTER_OTLP_LOGS_ENDPOINT"]) is false
             || configuration.GetBelemetryOtlpEndpoint() is not null)

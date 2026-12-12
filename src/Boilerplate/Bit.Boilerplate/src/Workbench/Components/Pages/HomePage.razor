@@ -3,7 +3,7 @@
 
 <PageTitle>@Localizer[nameof(WorkbenchStrings.HomeAgentPageTitle)]</PageTitle>
 
-<div id="top" class="home @(areRevealsLive ? "reveals-live" : null)">
+<div id="top" class="home">
     <ShellHeader Section="WorkbenchSection.Home" />
 
     <section class="hero">
@@ -85,35 +85,33 @@
             <h2>@Localizer[nameof(WorkbenchStrings.HomeForWhoTitle)]</h2>
             <p>@Localizer[nameof(WorkbenchStrings.HomeForWhoSubtitle)]</p>
         </div>
-        <Bmotion Preset="BmotionPresets.Reveal(distance: 24)">
-            <div class="big-card">
-                <article class="big-part agent">
-                    <div class="agent-head">
-                        <span class="big-badge">@Localizer[nameof(WorkbenchStrings.HomeBigAgentBadge)]</span>
-                        <span class="big-icon"><BitIcon IconName="@BitIconName.Robot" /></span>
-                        <h3>@Localizer[nameof(WorkbenchStrings.HomeBigAgentTitle)]</h3>
-                    </div>
-                    <div class="agent-body">
-                        <p>@Localizer[nameof(WorkbenchStrings.HomeBigAgentText)]</p>
-                        <p class="big-note"><BitIcon IconName="@BitIconName.TestBeaker" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.HomeBigAgentNote)]</p>
-                    </div>
+        <div class="big-card wb-reveal">
+            <article class="big-part agent">
+                <div class="agent-head">
+                    <span class="big-badge">@Localizer[nameof(WorkbenchStrings.HomeBigAgentBadge)]</span>
+                    <span class="big-icon"><BitIcon IconName="@BitIconName.Robot" /></span>
+                    <h3>@Localizer[nameof(WorkbenchStrings.HomeBigAgentTitle)]</h3>
+                </div>
+                <div class="agent-body">
+                    <p>@Localizer[nameof(WorkbenchStrings.HomeBigAgentText)]</p>
+                    <p class="big-note"><BitIcon IconName="@BitIconName.TestBeaker" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.HomeBigAgentNote)]</p>
+                </div>
+            </article>
+            @foreach (var part in yourParts)
+            {
+                <article class="big-part">
+                    <span class="big-badge you">@Localizer[nameof(WorkbenchStrings.HomeBigYouBadge)]</span>
+                    <span class="big-icon"><BitIcon IconName="@part.IconName" /></span>
+                    <h3>@Localizer[part.TitleKey]</h3>
+                    <p>@Localizer[part.TextKey]</p>
                 </article>
-                @foreach (var part in yourParts)
-                {
-                    <article class="big-part">
-                        <span class="big-badge you">@Localizer[nameof(WorkbenchStrings.HomeBigYouBadge)]</span>
-                        <span class="big-icon"><BitIcon IconName="@part.IconName" /></span>
-                        <h3>@Localizer[part.TitleKey]</h3>
-                        <p>@Localizer[part.TextKey]</p>
-                    </article>
-                }
-            </div>
-        </Bmotion>
+            }
+        </div>
         <div class="small-cards">
             @foreach (var card in smallCards)
             {
-                <Bmotion Preset="BmotionPresets.Reveal(distance: 16)" WhileHover="Bm.To(y: -3)">
-                    <article class="small-card">
+                <Bmotion WhileHover="Bm.To(y: -3)">
+                    <article class="small-card wb-reveal">
                         <span class="small-icon"><BitIcon IconName="@card.IconName" Size="BitSize.Small" /></span>
                         <div class="small-body">
                             <h3>@Localizer[card.TitleKey]</h3>
@@ -156,8 +154,8 @@
                 }
                 @foreach (var board in WorkbenchBoardCatalog.Boards.Take(3))
                 {
-                    <Bmotion Preset="BmotionPresets.Reveal(distance: 24)" WhileHover="Bm.To(y: -6)">
-                        <a class="board-card tone-@board.Tone" href="@WorkbenchUrls.Board(board.Id)">
+                    <Bmotion WhileHover="Bm.To(y: -6)">
+                        <a class="board-card wb-reveal tone-@board.Tone" href="@WorkbenchUrls.Board(board.Id)">
                             <span class="board-art" aria-hidden="true"><span class="board-icon"><BitIcon IconName="@board.IconName" /></span></span>
                             <span class="board-body">
                                 <span class="board-title">@Localizer[board.TitleKey]</span>
@@ -170,7 +168,7 @@
         </div>
     </section>
 
-    @* The agents' long tasks as the Progress page lists them, or its samples until one starts. *@
+    @* The agents' long tasks as the Progress page lists them, or until one starts, its samples or a line on what shows here. *@
     <section id="progress" class="section agents">
         <div class="agents-grid">
             <div class="agents-text">
@@ -205,11 +203,16 @@
                 {
                     <span class="samples-badge"><BitIcon IconName="@BitIconName.Lightbulb" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.ProgressSamplesTitle)]</span>
                 }
+                else if (reviewSession.ShownTasks.Count == 0)
+                {
+                    <div class="agents-empty">
+                        <BitIcon IconName="@BitIconName.TimelineProgress" Color="BitColor.Primary" />
+                        <span>@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressEmptyText) : nameof(WorkbenchStrings.ProgressVisitorText)]</span>
+                    </div>
+                }
                 @foreach (var task in reviewSession.IsOpen || reviewSession.CanSeeTasks is false ? reviewSession.ShownTasks.OrderByDescending(t => t.NeedsYouCount > 0).ThenBy(t => t.IsFinished).ThenByDescending(t => t.UpdatedAt).Take(3) : [])
                 {
-                    <Bmotion @key="task.Id" Preset="BmotionPresets.Reveal(distance: 24)">
-                        <div class="agents-card"><ProgressTaskCard ProgressTask="task" /></div>
-                    </Bmotion>
+                    <div @key="task.Id" class="agents-card wb-reveal"><ProgressTaskCard ProgressTask="task" /></div>
                 }
             </div>
         </div>
@@ -224,13 +227,11 @@
             {
                 var step = steps[i];
                 var stepNumber = i + 1;
-                <Bmotion Preset="BmotionPresets.Reveal(distance: 24)">
-                    <li class="step">
-                        <span class="step-number">@stepNumber.ToString(CultureInfo.CurrentCulture)</span>
-                        <h3>@Localizer[step.TitleKey]</h3>
-                        <p>@Localizer[step.TextKey]</p>
-                    </li>
-                </Bmotion>
+                <li class="step wb-reveal">
+                    <span class="step-number">@stepNumber.ToString(CultureInfo.CurrentCulture)</span>
+                    <h3>@Localizer[step.TitleKey]</h3>
+                    <p>@Localizer[step.TextKey]</p>
+                </li>
             }
         </ol>
     </section>
@@ -248,8 +249,8 @@
                     <h3 class="catalog-group-title">@Localizer[group.Key]</h3>
                     @foreach (var entry in group)
                     {
-                        <Bmotion Preset="BmotionPresets.Reveal(distance: 24)" WhileHover="Bm.To(y: -6)">
-                            <a class="page-card" href="@WorkbenchUrls.Page(entry.Key)">
+                        <Bmotion WhileHover="Bm.To(y: -6)">
+                            <a class="page-card wb-reveal" href="@WorkbenchUrls.Page(entry.Key)">
                                 <span class="thumbnail">
                                     <img class="light-only" data-thumbnail="@($"api/thumbnails/{entry.Key}")" alt="" />
                                     <img class="dark-only" data-thumbnail="@($"api/thumbnails/{entry.Key}?theme=Dark")" alt="" />
@@ -286,31 +287,29 @@
     </section>
 
     <section class="section">
-        <Bmotion Preset="BmotionPresets.Reveal(distance: 24)">
-            <div class="cta">
-                <div class="cta-text">
-                    <h2>@Localizer[nameof(WorkbenchStrings.HomeCtaTitle)]</h2>
-                    <p>@Localizer[nameof(WorkbenchStrings.HomeCtaText)]</p>
-                    @if (WorkbenchPageCatalog.Pages.FirstOrDefault() is { } firstPage)
-                    {
-                        <div class="cta-actions">
-                            <BitButton Size="BitSize.Large" IconName="@BitIconName.Design" Href="@WorkbenchUrls.Page(firstPage.Key)">
-                                @Localizer[nameof(WorkbenchStrings.HomeCtaOpen)]
-                            </BitButton>
-                        </div>
-                    }
-                </div>
-                <figure class="prompt">
-                    <figcaption class="prompt-label"><BitIcon IconName="@BitIconName.Robot" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.HomeCtaPromptLabel)]</figcaption>
-                    <blockquote class="prompt-text">@Localizer[nameof(WorkbenchStrings.HomeCtaPrompt)]</blockquote>
-                    <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
-                               IconName="@(isPromptCopied ? BitIconName.CheckMark : BitIconName.Copy)"
-                               OnClick="CopyPrompt">
-                        @Localizer[isPromptCopied ? nameof(WorkbenchStrings.HomeCtaCopied) : nameof(WorkbenchStrings.HomeCtaCopy)]
-                    </BitButton>
-                </figure>
+        <div class="cta wb-reveal">
+            <div class="cta-text">
+                <h2>@Localizer[nameof(WorkbenchStrings.HomeCtaTitle)]</h2>
+                <p>@Localizer[nameof(WorkbenchStrings.HomeCtaText)]</p>
+                @if (WorkbenchPageCatalog.Pages.FirstOrDefault() is { } firstPage)
+                {
+                    <div class="cta-actions">
+                        <BitButton Size="BitSize.Large" IconName="@BitIconName.Design" Href="@WorkbenchUrls.Page(firstPage.Key)">
+                            @Localizer[nameof(WorkbenchStrings.HomeCtaOpen)]
+                        </BitButton>
+                    </div>
+                }
             </div>
-        </Bmotion>
+            <figure class="prompt">
+                <figcaption class="prompt-label"><BitIcon IconName="@BitIconName.Robot" Size="BitSize.Small" /> @Localizer[nameof(WorkbenchStrings.HomeCtaPromptLabel)]</figcaption>
+                <blockquote class="prompt-text">@Localizer[nameof(WorkbenchStrings.HomeCtaPrompt)]</blockquote>
+                <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
+                           IconName="@(isPromptCopied ? BitIconName.CheckMark : BitIconName.Copy)"
+                           OnClick="CopyPrompt">
+                    @Localizer[isPromptCopied ? nameof(WorkbenchStrings.HomeCtaCopied) : nameof(WorkbenchStrings.HomeCtaCopy)]
+                </BitButton>
+            </figure>
+        </div>
     </section>
 
     <footer class="home-footer">

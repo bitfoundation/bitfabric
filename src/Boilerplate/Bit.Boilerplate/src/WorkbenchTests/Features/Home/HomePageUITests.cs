@@ -62,12 +62,15 @@ public class HomePageUITests : WorkbenchPageTest
         await Page.WaitForFunctionAsync("() => window.Blazor === undefined && document.readyState === 'complete'");
         await Expect(Headline).ToHaveCSSAsync("opacity", "1");
         await Expect(Page.Locator(".hero-actions")).ToHaveCSSAsync("opacity", "1");
-        await Expect(Page.Locator(".big-card")).ToHaveCSSAsync("opacity", "1");
 
         if (IsPhone is false)
         {
             await Expect(Page.Locator(".laptop-holder")).ToHaveCSSAsync("opacity", "1");
         }
+
+        // A card further down slides in as it scrolls into view, which doesn't wait for the page to become interactive either.
+        await Page.Locator(".big-card").ScrollIntoViewIfNeededAsync();
+        await Expect(Page.Locator(".big-card")).ToHaveCSSAsync("opacity", "1");
     }
 
     [TestMethod, EverySurface]
@@ -139,9 +142,9 @@ public class HomePageUITests : WorkbenchPageTest
             """);
 
         await OpenHome();
-        await Expect(Page.Locator(".home.reveals-live")).ToBeAttachedAsync();
         await Page.WaitForTimeoutAsync(500);
 
+        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.__wasShown"), "The card in sight shows.");
         Assert.IsGreaterThanOrEqualTo(0.99, await Page.EvaluateAsync<double>("() => window.__lowestOpacity"));
     }
 
@@ -187,7 +190,7 @@ public class HomePageUITests : WorkbenchPageTest
 
         await Press(Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeStartHere, Exact = true }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/pos-dashboard"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await Expect(Page.Locator(".bit-bonboarding-popover").GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 

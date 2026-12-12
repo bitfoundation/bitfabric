@@ -1,0 +1,90 @@
+@inherits AppComponentBase
+
+<div class="features-editor">
+    <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem">
+        <BitSearchBox Value="@searchText"
+                      ValueChanged="@((string? text) => Search(text))"
+                      Immediate DebounceTime="200"
+                      Placeholder="@Localizer[nameof(AppStrings.SearchFeaturesPlaceholder)]"
+                      AriaLabel="@Localizer[nameof(AppStrings.SearchFeaturesPlaceholder)]"
+                      Styles="@(new() { Root = "flex:1 1 16rem;min-width:0" })" />
+        <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" aria-live="polite">
+            @Localizer[nameof(AppStrings.FeaturesGrantedCount), GrantedCount(), FeaturesCount()]
+        </BitText>
+    </BitStack>
+
+    @if (Hint is not null)
+    {
+        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Hint</BitText>
+    }
+
+    @{
+        var visibleGroups = VisibleGroups().ToArray();
+    }
+
+    @foreach (var (group, features) in visibleGroups)
+    {
+        var grantedCount = features.Count(IsGranted);
+        <BitAccordion @key="group.Key"
+                      Title="@group.Name"
+                      Description="@($"{grantedCount}/{features.Length}")"
+                      HeadingLevel="2"
+                      NoContentRegion
+                      Border="BitColorKind.Secondary"
+                      Expanded="@(collapsedGroups.Contains(group.Key) is false)"
+                      ExpandedChanged="@((bool expanded) => SetExpanded(group, expanded))"
+                      Classes="@(new() { Root = "group", Header = "group-header", Actions = "group-checkbox", Description = "app-latin-digits" })">
+            <Actions>
+                <BitCheckbox Value="@(grantedCount == features.Length)"
+                             Indeterminate="@(grantedCount > 0 && grantedCount < features.Length)"
+                             ValueChanged="WrapHandled(async (bool granted) => await SetGroup(features, granted))"
+                             AutoLoading
+                             Disabled="Disabled"
+                             AriaLabel="@group.Name"
+                             AriaDescription="@Localizer[nameof(AppStrings.FeatureGroupCheckboxHint)]"
+                             Title="@Localizer[nameof(AppStrings.FeatureGroupCheckboxHint)]" />
+            </Actions>
+            <ChildContent>
+                <div class="features" role="group" aria-label="@group.Name">
+                    @foreach (var feature in features)
+                    {
+                        var givingGroups = GivingGroups(feature);
+                        var onlyFromGroups = givingGroups.Length > 0 && HasOwn(feature) is false;
+                        <BitCheckbox @key="feature.Value"
+                                     Value="@IsGranted(feature)"
+                                     ValueChanged="WrapHandled(async (bool granted) => await SetFeature(feature, granted))"
+                                     AutoLoading
+                                     Disabled="@(Disabled || onlyFromGroups)"
+                                     Class="feature">
+                            <LabelTemplate>
+                                <BitText>@feature.Name</BitText>
+                            </LabelTemplate>
+                            <DescriptionTemplate>
+                                @if (feature.Description is not null)
+                                {
+                                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@feature.Description</BitText>
+                                }
+                                @if (givingGroups.Length > 0)
+                                {
+                                    <BitStack Horizontal Wrap AutoSize Gap="0.25rem" Class="giving-groups">
+                                        @foreach (var roleName in givingGroups)
+                                        {
+                                            <BitTag Size="BitSize.Small" Variant="BitVariant.Outline" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
+                                                @Localizer[nameof(AppStrings.FromUserGroup), roleName]
+                                            </BitTag>
+                                        }
+                                    </BitStack>
+                                }
+                            </DescriptionTemplate>
+                        </BitCheckbox>
+                    }
+                </div>
+            </ChildContent>
+        </BitAccordion>
+    }
+
+    @if (visibleGroups.Length == 0 && string.IsNullOrWhiteSpace(searchText) is false)
+    {
+        <BitEmptyState IconName="@BitIconName.SearchIssue" Title="@Localizer[nameof(AppStrings.NothingMatchesSearch), searchText.Trim()]" />
+    }
+</div>

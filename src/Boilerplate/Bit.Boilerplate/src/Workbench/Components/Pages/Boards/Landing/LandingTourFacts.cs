@@ -16,7 +16,7 @@ public static class LandingTourFacts
             new GuideText("It comes with sample landing pages for nine kinds of business, each under its own path (`/ecommerce`, `/ecommerce/about` and so on) with its own pages, look, texts and chat, and a gallery of all of them at `/`. You keep the sample closest to your product, or parts of several, make it your home page and delete the rest."),
             new GuideText("The server maps its own endpoints first, then the client's pages, which it prerenders:"),
             new GuideCode(LandingFacts.Endpoints),
-            new GuideCallout(false, "Its own conventions", "Texts are resx keys, in each sample's own `<Sample>Strings.resx` and `<Sample>Strings.fa.resx`, or in `LandingStrings.resx` for what the samples share. Components inherit `LandingComponentBase`, and pages `LandingPageBase`. The app's conventions that name its own types and files (`AppComponentBase`, `WrapHandled`, `AppBitParams`, `_bit-css-variables.scss`, `Localizer[\"...\"]` literals) don't apply here: the `landing-page` skill and the samples' own code show its ways.")
+            new GuideCallout(false, "Its own conventions", "Texts are resx keys, in each sample's own `<Sample>Strings.resx` and its translations (`<Sample>Strings.fa.resx` and the rest), or in `LandingStrings.resx` for what the samples share. Components inherit `LandingComponentBase`, and pages `LandingPageBase`. The app's conventions that name its own types and files (`AppComponentBase`, `WrapHandled`, `AppBitParams`, `_bit-css-variables.scss`, `Localizer[\"...\"]` literals) don't apply here: the `landing-page` skill and the samples' own code show its ways.")
         ],
         new("reuse", "You'd like the landing page to show a card the app's Client.Core already has. What fits the project?",
         [
@@ -129,8 +129,8 @@ public static class LandingTourFacts
             new("silent", "Nothing: it answers only questions its facts list", false, "It answers what the facts cover, and says it doesn't know the rest.")
         ]));
 
-    public static readonly GuideStop Found = new("found", "Search & languages", BitIconName.Search, "Found by search engines, read in two languages",
-        "Every page carries its own head for crawlers and link previews, in English and Persian.",
+    public static readonly GuideStop Found = new("found", "Search & languages", BitIconName.Search, "Found by search engines, read in every language",
+        "Every page carries its own head for crawlers and link previews, in every language the app has.",
         [
             new GuideText("Every page has its own title, description, canonical link, language alternates, preview image and structured data (the organization, the app, the FAQ), set with `LandingHead`. The server writes `sitemap.xml`, `robots.txt` and `llms.txt` from the pages' routes, so a new page needs no entry:"),
             new GuideCode(LandingFacts.SitemapPages),
@@ -139,9 +139,9 @@ public static class LandingTourFacts
                 "`Site:AllowIndexing` is on only in `appsettings.Production.json`. Everywhere else every response carries `X-Robots-Tag: noindex, nofollow`, so Development and Test stay out of search results.",
                 "`Site:GoogleSiteVerification` and `Site:BingSiteVerification` add the search consoles' verification tags.",
                 "The picture a shared link shows is `images/og/<sample>.png` under the client's `wwwroot`, 1200 by 630."),
-            new GuideText("Two languages, both directions: English at `/...` and Persian at `/fa-IR/...`, each with its own fonts, and a suggestion to switch when the browser prefers the other one. Only the page's language's data is downloaded, so a link into the other language reloads the page."),
+            new GuideText("The app's languages, both directions: English at `/...` and each other one under its culture, such as Persian at `/fa-IR/...`, each with its own fonts, a menu to switch, and a suggestion to switch when the browser prefers another one. Only the page's language's data is downloaded, so a link into another language reloads the page."),
             new GuideCode(LandingFacts.Cultures),
-            new GuideText("Setting the project's `InvariantGlobalization` to `true` (in `src/Directory.Build.props`, or `-p:InvariantGlobalization=true` on a build) leaves only English. Its English and Persian resx files are kept side by side by the `landing-page` skill, since `bit translate` doesn't read `src/LandingPage` until you add it. To add a language, add it to `LandingCultures.cs`, add `src/LandingPage` to `ResxPaths` in `Bit.ResxTranslator.json`, and run `bit translate` (the Localization board, `/boards/localization`)."),
+            new GuideText("Setting the project's `InvariantGlobalization` to `true` (in `src/Directory.Build.props`, or `-p:InvariantGlobalization=true` on a build) leaves only English. `src/LandingPage` is in `ResxPaths` of `Bit.ResxTranslator.json`, so `bit translate` fills in its resx files with the app's. To add a language, add it to `LandingCultures.cs` and run `bit translate` (the Localization board, `/boards/localization`)."),
             new GuideText("Light and dark follow the visitor's system until they choose.")
         ],
         new("sitemap", "You add a /crm/integrations page. What do you add to sitemap.xml?",

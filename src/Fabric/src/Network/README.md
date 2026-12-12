@@ -30,7 +30,9 @@ The Workers free plan sets them, and the code is written to them:
 | 6 connections waiting for headers at once | The timing | 5 targets at a time, so no request queues behind another and times the wait. |
 | 100,000 Durable Object requests a day | Every poke and every alarm | One alarm a minute per location is about 1,440 a day, and the pokes another 1,440. 50 apps per location: about (1 + 3) × 1,440 × 8 ≈ 46,000. |
 | 100,000 rows written a day | Every `setAlarm` | One per alarm: about 35,000. The minute's progress stays in memory, not in storage. |
-| 13,000 GB-s of duration a day | The time an object waits on its requests | About 8 seconds of waiting per location per minute. 50 apps answering in 300 ms, 5 at a time, take about 3. Apps that time out cost the most, which is why the timeout is short. |
+| 13,000 GB-s of duration a day | The time an object is active: waiting on its requests, and on any timer it left running | About 8 seconds of waiting per location per minute. 50 apps answering in 300 ms, 5 at a time, take about 3. Apps that time out cost the most, which is why the timeout is short. Each request's timeout is cleared once it is done (`withTimeout`): a pending timer would keep the object active until it fires, 10 seconds a minute in every location. |
+
+The limits are the account's, so `bit-fabric-network-test` and `bit-fabric-network-production` share them.
 
 An object that is evicted mid-minute starts that minute over, and what is left of a minute when the next one starts is dropped rather than timed late. Beyond 50 apps a location, or for more than 8 locations, move the Worker to the Workers paid plan and raise `Monitoring:NetworkTargetsPerLocation`.
 

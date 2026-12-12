@@ -183,25 +183,39 @@ public partial class FeatureGrantsTests : AppPageTest
 
         // A group that is always there leaving the list is what says the search ran; seeing it first is what makes its
         // absence mean anything, and a value typed before hydration is discarded.
-        var demoUserGroup = userGroupsCard.GetByText(AppRoles.Demo, new() { Exact = true });
+        var membersUserGroup = userGroupsCard.GetByText(AppRoles.Members, new() { Exact = true });
 
         await page.WaitForBlazorInteractive();
-        await Expect(demoUserGroup).ToBeVisibleAsync();
+        await Expect(membersUserGroup).ToBeVisibleAsync();
 
-        await userGroupsCard.GetByPlaceholder(AppStrings.SearchRolesPlaceholder).FillEnsuringStable(userGroupName, until: () => demoUserGroup.IsHiddenAsync());
-        await Expect(demoUserGroup).ToBeHiddenAsync();
+        // Selected, the members group says what it is, and another group doesn't.
+        var membersHint = page.GetByText(AppStrings.MembersUserGroupHint);
+        await membersUserGroup.ClickAsync();
+        await Expect(membersHint).ToBeVisibleAsync();
+
+        await userGroupsCard.GetByPlaceholder(AppStrings.SearchRolesPlaceholder).FillEnsuringStable(userGroupName, until: () => membersUserGroup.IsHiddenAsync());
+        await Expect(membersUserGroup).ToBeHiddenAsync();
 
         await userGroupsCard.GetByText(userGroupName, new() { Exact = true }).ClickAsync();
+        await Expect(membersHint).ToBeHiddenAsync();
         await page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Features, Exact = true }).ClickAsync();
 
-        // The toggle after the feature's label shows its state by its glyph: AddTo while unassigned, RemoveFrom once assigned.
-        var toggle = page.GetByText(nameof(AppFeatures.Management.Roles_Manage), new() { Exact = true }).Locator("xpath=following::button[1]");
+        // The tab's search narrows the list down to the feature, and leaves its group's other features out.
+        var featureCheckbox = page.GetByRole(AriaRole.Checkbox, new() { Name = AppStrings.FeatureRolesManage });
+        var otherFeature = page.GetByText(AppStrings.FeatureUsersManage, new() { Exact = true });
 
-        // Disabled, with an unassigned glyph, until the group's claims have loaded.
-        await Expect(toggle).ToBeEnabledAsync();
-        await Expect(toggle.Locator(granted ? ".bit-icon--AddTo" : ".bit-icon--RemoveFrom")).ToBeVisibleAsync();
+        // The header of a group of features closes it without changing a grant, and the search opens it again.
+        await page.Locator(".features-editor").GetByRole(AriaRole.Button, new() { Name = AppStrings.FeatureGroupManagement }).ClickAsync();
+        await Expect(featureCheckbox).ToBeHiddenAsync();
 
-        await toggle.ClickAsync();
+        await page.GetByPlaceholder(AppStrings.SearchFeaturesPlaceholder).FillAsync(AppStrings.FeatureRolesManage);
+
+        // Disabled, and unchecked, until the group's claims have loaded.
+        await Expect(featureCheckbox).ToBeEnabledAsync();
+        await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted is false });
+        await Expect(otherFeature).ToBeHiddenAsync();
+
+        await page.GetByText(AppStrings.FeatureRolesManage, new() { Exact = true }).ClickAsync();
 
         var otpPrompt = page.Locator(".bit-otp-inp").First;
         var elevationWasChallenged = true;
@@ -228,7 +242,7 @@ public partial class FeatureGrantsTests : AppPageTest
             await BitOtpInputUtils.FillOtpInputs(page, captured.Token!);
         }
 
-        // The change runs over the circuit, out of Playwright's sight, so its toggle flipping is what says it was saved.
-        await Expect(toggle.Locator(granted ? ".bit-icon--RemoveFrom" : ".bit-icon--AddTo")).ToBeVisibleAsync();
+        // The change runs over the circuit, out of Playwright's sight, so its checkbox flipping is what says it was saved.
+        await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted });
     }
 }

@@ -110,7 +110,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.1.0 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android -p:EnforceCodeStyleInBuild=true
 
@@ -187,7 +187,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.1.0 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --no-build
 
@@ -196,7 +196,7 @@ jobs:
         run: bit api check --release
         timeout-minutes: 10
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -213,8 +213,8 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
-          # Every app, the server and the clients alike: the clients read no setting at run time. Test and Production share
-          # one resource, and each shows as a cloud role of its own, such as [Production]/serverapi.
+          # Every app, the server and the clients alike: the clients read no setting at run time. Only the Production
+          # environment has this secret, so Test's apps send to its dashboard alone.
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
 
@@ -331,11 +331,11 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.1.0 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms windows --no-build
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -350,6 +350,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           WindowsUpdate.FilesUrl: ${{ vars.WINDOWS_UPDATE_FILES_URL }}
@@ -358,7 +359,7 @@ jobs:
       - name: Sign the app with Artifact Signing
         if: vars.CODE_SIGNING_ACCOUNT != ''
         timeout-minutes: 10
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0
         with:
           endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
           account: ${{ vars.CODE_SIGNING_ACCOUNT }}
@@ -377,10 +378,10 @@ jobs:
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
         run: |
           cd src\Client\Bit.Fabric.Client.Windows\
-          dotnet publish Bit.Fabric.Client.Windows.csproj -c Release -o .\publish-result -r win-x86 --self-contained -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ needs.code.outputs.sha }}
+          dotnet publish Bit.Fabric.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }} -p:GITHUB_SHA=${{ needs.code.outputs.sha }}
           $version = dotnet msbuild Bit.Fabric.Client.Windows.csproj -getProperty:Version
           if ($env:BUILD_NUMBER) { $version = "$version-build.$env:BUILD_NUMBER" }
-          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e Bit.Fabric.Client.Windows.exe -r win-x86 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
+          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e Bit.Fabric.Client.Windows.exe -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
 
       # The environment's bucket serves the installer the home page links to and the updates the installed app looks for.
       # vpk merges this release into the bucket's release feed and keeps the last few.
@@ -419,7 +420,7 @@ jobs:
     if: false
     needs: [code, ci]
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: read
       id-token: write
@@ -451,7 +452,7 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.1.0 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms android --no-build
 
@@ -475,7 +476,7 @@ jobs:
         if: env.GOOGLE_SERVICES_JSON_FILE_BASE64 == ''
         run: echo "::warning::GOOGLE_SERVICES_JSON_FILE_BASE64 is not set, so the Android app gets no push notifications."
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -490,11 +491,13 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
+      # Native AOT compiles the app once for each Android ABI.
       - name: Publish aab
-        timeout-minutes: 20
+        timeout-minutes: 45
         env:
           # Read from the environment, so no character of the title is read as part of the script, and passed to MSBuild in
           # quotes of its own, so a comma in it doesn't end the property.
@@ -560,11 +563,11 @@ jobs:
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $tools = Join-Path $env:RUNNER_TEMP 'bit-cli'
-          dotnet tool install Bit.Cli --version 11.1.0-pre-02 --tool-path $tools
+          dotnet tool install Bit.Cli --version 11.1.0 --tool-path $tools
           Add-Content $env:GITHUB_PATH $tools
           & (Join-Path $tools ($IsWindows ? 'bit.exe' : 'bit')) setup --yes --platforms ios --no-build
 
-      # English and Persian only for now (bitfabric-internal/specs/build-and-ship.md): the other languages are translated later, not by machine at deploy time.
+      # Every text comes in every language with the change that adds it (bitfabric-internal/specs/build-and-ship.md), so a deploy translates nothing.
       # - name: Translate .resx files
       #   env:
       #     OpenAI__ApiKey: ${{ secrets.OPENAI_APIKEY }}
@@ -579,6 +582,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 

@@ -246,10 +246,24 @@ public static class LandingFacts
     public static readonly GuideExcerpt Cultures = new(CulturesFile, """
         public static CultureInfo Default => field ??= new CultureInfo("en-US");
 
+        // The app's languages, named and ordered as its language picker has them (See CultureInfoManager.SupportedCultures)
         public static (string DisplayName, CultureInfo Culture)[] Supported => field ??= InvariantGlobalization
             ? [("English", Default)]
-            : [("English", Default), ("فارسی", CreatePersian())];
-        """, [3, 4, 5]);
+            :
+            [
+                ("English", Default),
+                ("Nederlands", Create("nl-NL")),
+                ("فارسی", CreatePersian()),
+                ("svenska", Create("sv-SE")),
+                ("हिन्दी", Create("hi-IN")),
+                ("中文", Create("zh-CN")),
+                ("español", Create("es-ES")),
+                ("français", Create("fr-FR")),
+                ("العربية", Create("ar-SA")),
+                ("Deutsch", Create("de-DE")),
+                ("dansk", Create("da-DK"))
+            ];
+        """, [4, 5, 6]);
 
     public static readonly GuideExcerpt OmitScripts = new(AppRazorCodeFile, """
         // Crawlers read the prerendered page and benchmarks measure it, so scripts only cost them
@@ -280,7 +294,7 @@ public static class LandingFacts
 
             if (string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
-                options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+                options.AddAzureMonitorExporter(exporter => configuration.GetRequiredSection("ApplicationInsights").Bind(exporter));
             }
             // ...
         });

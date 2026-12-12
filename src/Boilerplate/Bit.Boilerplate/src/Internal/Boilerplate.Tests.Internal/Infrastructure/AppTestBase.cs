@@ -237,7 +237,7 @@ public abstract class AppTestBase : AppPageTest
     /// code comes off the mail job, so the account ends up confirmed and signed in.
     /// <para>
     /// <paramref name="password"/> is what gets typed, not what the account ends up with: auto-provisioning calls
-    /// <c>CreateUserWithDemoRole</c> without it and gives the row a random one instead, so an account made this way has
+    /// <c>CreateUserWithMembersRole</c> without it and gives the row a random one instead, so an account made this way has
     /// no password its owner knows until she sets one through "forgot password".
     /// </para>
     /// </summary>

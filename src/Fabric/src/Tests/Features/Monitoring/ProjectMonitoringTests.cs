@@ -7,6 +7,7 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Tests.Features.Identity;
+using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
@@ -432,7 +433,8 @@ public partial class ProjectMonitoringTests
 
     /// <param name="customerApp">Answers every request bit Fabric makes to a customer's app.</param>
     /// <param name="networkSecret">The bitplatform Network's secret (See MonitoringNetworkController); null leaves its endpoints off, as by default.</param>
-    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null)
+    /// <param name="purges">Records the api's cache purges, with the CDN edge cache on, as deployed.</param>
+    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null, PurgedTags? purges = null)
     {
         lighthouse ??= new FakeLighthouse();
 
@@ -448,6 +450,12 @@ public partial class ProjectMonitoringTests
             services.Replace(ServiceDescriptor.Singleton<Hangfire.IBackgroundJobClient>(serviceProvider => new ScanJobsHeldBack((Hangfire.IBackgroundJobClient)(jobClient.ImplementationInstance
                 ?? jobClient.ImplementationFactory?.Invoke(serviceProvider)
                 ?? ActivatorUtilities.CreateInstance(serviceProvider, jobClient.ImplementationType!)), serviceProvider.GetRequiredService<HeldEmails>())));
+
+            if (purges is not null)
+            {
+                services.RemoveAll<IOutputCacheStore>();
+                services.AddSingleton<IOutputCacheStore>(purges);
+            }
         }, configureTestServices: services =>
         {
             // Last in the pipeline but the socket: every request to a customer's app is answered by the fake.
@@ -472,6 +480,12 @@ public partial class ProjectMonitoringTests
             // A deployment's scans start right away rather than a couple of minutes later.
             configuration["Monitoring:ScanAfterDeploymentDelay"] = "00:00:00";
             configuration["Monitoring:LighthouseUrl"] = FakeLighthouse.Address;
+
+            if (purges is not null)
+            {
+                // The Cache-Tag a purge is compared with is only written for an answer the edge may keep.
+                configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
+            }
         }).Start(TestContext.CancellationToken);
 
         return server;

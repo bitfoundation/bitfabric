@@ -25,7 +25,7 @@
                 <BitNavBarOption Text="@Localizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@UrlOf(PageUrls.Dashboard)" AdditionalUrls="@AddressesOf(PageUrls.Dashboard)" />
             </AuthorizeView>
         </AuthorizeView>
-        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
             <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
                 <BitNavBarOption Text="@Localizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@UrlOf(PageUrls.Categories)" AdditionalUrls="@AddressesOf(PageUrls.Categories)" />
                 <BitNavBarOption Text="@Localizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@UrlOf(PageUrls.Products)" AdditionalUrls="@AddressesOf(PageUrls.Products)" />
@@ -35,7 +35,7 @@
         <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
             <BitNavBarOption Text="@Localizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@UrlOf(PageUrls.Dashboard)" AdditionalUrls="@AddressesOf(PageUrls.Dashboard)" />
         </AuthorizeView>
-        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
             <BitNavBarOption Text="@Localizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@UrlOf(PageUrls.Categories)" AdditionalUrls="@AddressesOf(PageUrls.Categories)" />
             <BitNavBarOption Text="@Localizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@UrlOf(PageUrls.Products)" AdditionalUrls="@AddressesOf(PageUrls.Products)" />
         </AuthorizeView>

@@ -15,12 +15,13 @@ public static class ConfigurationTourFacts
             //#if (api == "Integrated")
             new GuideCallout(true, "Server.Web has no appsettings files of its own", "`Boilerplate.Server.Web.csproj` links Server.Api's `appsettings*.json` into its output folder, so those are the files it reads when it runs. Don't create `src/Server/Boilerplate.Server.Web/appsettings.json`: it would be copied to the same path in the output, and which of the two wins would depend on the build order."),
             //#endif
-            new GuideText("The client projects build their files into the app itself, as resources of its assemblies; the servers read theirs from disk, from the folder they run in.")
+            new GuideText("The client projects build their files into the app itself, as resources of its assemblies; the servers read theirs from disk, from the folder they run in."),
+            new GuideCallout(true, "The Linux app reads its own files", "Client.Linux builds Client.Maui's code, but its own `appsettings*.json`, not Client.Maui's. A setting the MAUI code reads on Linux too goes in both, as `WebAppUrl` does.")
         ],
         new("ship", "You need a setting only the MAUI app reads, on Android, iOS and the rest. Where do you put it?",
         [
-            new("maui", "Client.Maui/appsettings.json", true, "Only the MAUI app reads it, so the other apps never see it.", IsCode: true),
-            new("core", "Client.Core/appsettings.json", false, "Every client reads Client.Core's, and Server.Web too: the browser and Windows apps would get it."),
+            new("maui", "Client.Maui/appsettings.json", true, "Only the MAUI app reads it, so the other apps never see it, the Linux app included: it reads Client.Linux's.", IsCode: true),
+            new("core", "Client.Core/appsettings.json", false, "Every client reads Client.Core's, and Server.Web too: the browser, Windows and Linux apps would get it."),
             new("shared", "Shared/appsettings.json", false, "Every app and every server reads it.")
         ]));
 
@@ -29,7 +30,7 @@ public static class ConfigurationTourFacts
         [
             new GuideText("Pick an app or a server, and an environment: its sources, from the lowest priority at the top to the highest at the bottom. An environment's file is read only in that environment, and each file overrides only the keys it sets."),
             new GuideVisual(ConfigurationVisuals.Stack),
-            new GuideText("Two methods build the stack: `AddClientConfigurations` for Server.Web and the three clients, `AddSharedConfigurations` for Server.Api, which reads only Shared's files and its own. Server.Web passes `Boilerplate.Client.Web`, so it reads Client.Web's files too: Blazor Server and pre-rendering run the web client's code on the server."),
+            new GuideText("Two methods build the stack: `AddClientConfigurations` for Server.Web and the four clients, `AddSharedConfigurations` for Server.Api, which reads only Shared's files and its own. Server.Web passes `Boilerplate.Client.Web`, so it reads Client.Web's files too: Blazor Server and pre-rendering run the web client's code on the server."),
             new GuideCode(ConfigurationFacts.ClientBuilder),
             new GuideCode(ConfigurationFacts.ServerWebProgram),
             new GuideText("On a server, ASP.NET Core's own sources go above the files: user secrets in Development, environment variables and the command line. An environment variable names a nested key with `__` for `:`, so `ConnectionStrings__smtp` sets `ConnectionStrings:smtp`, and `OAuth__Clients__0__ClientId` the first client's id.")
@@ -38,7 +39,7 @@ public static class ConfigurationTourFacts
         [
             new("both", "The browser app and Server.Web", true, "Server.Web reads Client.Web's files for Blazor Server and pre-rendering, so they agree."),
             new("browser", "Only the browser app", false, "Server.Web passes Boilerplate.Client.Web to AddClientConfigurations, so it reads them too."),
-            new("all", "Every client", false, "The MAUI and Windows apps read Client.Core's and their own files, not Client.Web's.")
+            new("all", "Every client", false, "The MAUI, Windows and Linux apps read Client.Core's and their own files, not Client.Web's.")
         ]));
 
     public static readonly GuideStop Override = new("override", "Override", BitIconName.SettingsAdd, "Override a value, worked once",
@@ -53,7 +54,7 @@ public static class ConfigurationTourFacts
             new GuideCode(ConfigurationFacts.ClientCore),
             new GuideText("On Android, `localhost` is the emulator itself, so in Development the app swaps it for `10.0.2.2`, the emulator's name for your machine. No file overrides it for that:"),
             new GuideCode(ConfigurationFacts.AndroidAddress),
-            new GuideText("A setting only one app needs lives in that app's files alone. `WebAppUrl` is in the MAUI and Windows apps' files: it sets where the links in the emails the api sends, like an email confirmation, point to, when the api and the web app have different addresses. The browser app needs none: it already runs at the web app's address."),
+            new GuideText("A setting only one app needs lives in that app's files alone. `WebAppUrl` is in the MAUI, Windows and Linux apps' files: it sets where the links in the emails the api sends, like an email confirmation, point to, when the api and the web app have different addresses. The browser app needs none: it already runs at the web app's address."),
             new GuideCode(ConfigurationFacts.MauiWebAppUrl),
             new GuideText("Now you place one. Where each kind of setting goes:"),
             new GuideTable(["You want it for", "Put it in the file of"],
@@ -61,7 +62,7 @@ public static class ConfigurationTourFacts
                 ["every app and every server", "`Shared`"],
                 ["every client", "`Client.Core`"],
                 ["the browser app, Blazor Server and pre-rendering", "`Client.Web`"],
-                ["the MAUI app or the Windows app", "`Client.Maui` or `Client.Windows`"],
+                ["the MAUI, Windows or Linux app", "`Client.Maui`, `Client.Windows` or `Client.Linux`"],
                 //#if (api == "Integrated")
                 ["the server only, secrets included", "`Server.Api`"],
                 //#else
@@ -75,7 +76,7 @@ public static class ConfigurationTourFacts
                 //#endif
                 ["one environment only", "the same project, in its `.Development.json` or `.Production.json`; a `.Test.json` or `.Staging.json` you add is read there"]
             ]),
-            new GuideCallout(true, "Shared's and the clients' files ship inside the apps", "They're built into the assemblies the browser downloads and into the Android, iOS and Windows apps, where anyone can read them. A key, a password or a connection string belongs to the server: its `appsettings.json` names it and leaves it empty, and each environment sets the value (stop 4).")
+            new GuideCallout(true, "Shared's and the clients' files ship inside the apps", "They're built into the assemblies the browser downloads and into the native apps, where anyone can read them. A key, a password or a connection string belongs to the server: its `appsettings.json` names it and leaves it empty, and each environment sets the value (stop 4).")
         ],
         new("console", "You set Logging:LogLevel:Default to Error in Shared/appsettings.Development.json. The console still shows Information. Why?",
         [
@@ -158,7 +159,7 @@ public static class ConfigurationTourFacts
             new GuideCode(ConfigurationFacts.Validator),
             new GuideList(
                 "`ValidateOnStart()` runs it as the server starts, so a missing `[Required]` value stops the app with the setting's name, not later on the request that needs it.",
-                "The browser, MAUI and Windows apps don't start through ASP.NET Core's host, which is what runs `ValidateOnStart`, so their `Program.cs` runs the same startup validators itself, right after building."),
+                "The browser, MAUI, Windows and Linux apps don't start through ASP.NET Core's host, which is what runs `ValidateOnStart`, so their `Program.cs` runs the same startup validators itself, right after building."),
             new GuideCallout(true, "A nested object needs [ValidateObjectMembers]", "A settings object inside another is validated only when its property has `[ValidateObjectMembers]`, or `[ValidateEnumeratedItems]` for a collection, as `Identity` and `Email` do. The build warns, SYSLIB1212, when a nested type has validation attributes but its property is missing it.")
         ],
         new("nested", "You add a Payments object with a [Required] ApiKey to ServerApiSettings and leave it empty. The app starts. Why?",
@@ -178,7 +179,7 @@ public static class ConfigurationTourFacts
                 ["Staging", "a deployment that rehearses Production; reads `.Staging.json` files you add"],
                 ["Production", "the live app; reads the `.Production.json` files"]
             ]),
-            new GuideText("Android, iOS, Windows and macOS have no environment variable an app could take its environment from, so `AppEnvironment` gets it from the build: `-c Debug` is Development, `-c Release` is Production, and `-p:Environment=Test` or `Staging` names another."),
+            new GuideText("The native apps, on Android, iOS, macOS, Windows and Linux, get no environment variable from a deployment to take their environment from, so `AppEnvironment` gets it from the build: `-c Debug` is Development, `-c Release` is Production, and `-p:Environment=Test` or `Staging` names another."),
             new GuideCode(ConfigurationFacts.EnvironmentBuild),
             new GuideTable(["Build", "Starts as"],
             [
@@ -187,11 +188,11 @@ public static class ConfigurationTourFacts
                 ["`dotnet publish -c Release -p:Environment=Staging`", "Staging"],
                 ["`dotnet publish -c Release`", "Production"]
             ]),
-            new GuideText("The servers then set it from ASP.NET Core's environment as they start (`AppEnvironment.Set(builder.Environment.EnvironmentName)`, in the Server.Web code of stop 2): `ASPNETCORE_ENVIRONMENT`, which `launchSettings.json` sets to Development on your machine and the deployment sets elsewhere. The browser app does the same with the environment the server it's loaded from hands it. So there it's the deployment's; the MAUI and Windows apps keep the one they were built with.")
+            new GuideText("The servers then set it from ASP.NET Core's environment as they start (`AppEnvironment.Set(builder.Environment.EnvironmentName)`, in the Server.Web code of stop 2): `ASPNETCORE_ENVIRONMENT`, which `launchSettings.json` sets to Development on your machine and the deployment sets elsewhere. The browser app does the same with the environment the server it's loaded from hands it. So there it's the deployment's; the MAUI, Windows and Linux apps keep the one they were built with.")
         ],
         new("hybrid", "A Windows app built with -c Release reads appsettings.Production.json on a PC where ASPNETCORE_ENVIRONMENT is Test. Why?",
         [
-            new("build", "Its environment was set when it was built; build it with -p:Environment=Test", true, "The MAUI and Windows apps keep the environment of their build.", IsCode: false),
+            new("build", "Its environment was set when it was built; build it with -p:Environment=Test", true, "The MAUI, Windows and Linux apps keep the environment of their build.", IsCode: false),
             new("restart", "The PC needs a restart to pick up the variable", false, "A restart changes nothing: the app never reads ASPNETCORE_ENVIRONMENT."),
             new("missing", "It has no appsettings.Test.json", false, "It would still be Production, and read Production's files.")
         ]));
@@ -210,7 +211,7 @@ public static class ConfigurationTourFacts
         new(BitIconName.Comment, "A note on a setting is a Name_Comment key next to it."),
         new(BitIconName.Code, "Inject the settings class, ServerApiSettings or ClientCoreSettings; IConfiguration for a key no class carries."),
         new(BitIconName.Shield, "A generated validator checks every setting at start; a nested object needs [ValidateObjectMembers]."),
-        new(BitIconName.WebEnvironment, "Servers and the browser take the deployment's environment; the MAUI and Windows apps keep their build's.")
+        new(BitIconName.WebEnvironment, "Servers and the browser take the deployment's environment; the MAUI, Windows and Linux apps keep their build's.")
     ];
 }
 

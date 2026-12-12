@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Little Copper: pide con antelación en nuestras tres cafeterías de Copenhague</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>La app de Little Copper abre el 15 de enero de 2027: pide tu café de camino y sáltate la cola, acumula sellos sin tarjeta de papel y reserva mesa para el brunch. Únete a la lista de espera y tu primer café corre de nuestra cuenta.</value>
+    </data>
+    <data name="NavApp" xml:space="preserve">
+        <value>La app</value>
+    </data>
+    <data name="NavWaitlist" xml:space="preserve">
+        <value>Lista de espera</value>
+    </data>
+    <data name="NavCafes" xml:space="preserve">
+        <value>Cafeterías</value>
+    </data>
+    <data name="NavJoin" xml:space="preserve">
+        <value>Unirme a la lista de espera</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Café, pan y comidas en Nørrebro, Vesterbro y Christianshavn desde 2016.</value>
+    </data>
+    <data name="FooterCafes" xml:space="preserve">
+        <value>Nuestras cafeterías</value>
+    </data>
+    <data name="CafeNorrebro" xml:space="preserve">
+        <value>Nørrebro</value>
+    </data>
+    <data name="CafeVesterbro" xml:space="preserve">
+        <value>Vesterbro</value>
+    </data>
+    <data name="CafeChristianshavn" xml:space="preserve">
+        <value>Christianshavn</value>
+    </data>
+    <data name="CafeNorrebroNote" xml:space="preserve">
+        <value>La primera, desde 2016, con la máquina de cobre</value>
+    </data>
+    <data name="CafeVesterbroNote" xml:space="preserve">
+        <value>La más grande, con brunch los fines de semana</value>
+    </data>
+    <data name="CafeChristianshavnNote" xml:space="preserve">
+        <value>La más pequeña, junto al canal</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} kr.</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>La app abre el {0}</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>Tu café,</value>
+    </data>
+    <data name="HeroTitleEm" xml:space="preserve">
+        <value>listo</value>
+    </data>
+    <data name="HeroTitleEnd" xml:space="preserve">
+        <value>en cuanto entras.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Pide de camino a Nørrebro, Vesterbro o Christianshavn, y tu taza te estará esperando en la barra de cobre cuando llegues. Sin colas, sin tarjeta de sellos de papel y con mesa para el brunch cuando la quieras.</value>
+    </data>
+    <data name="CountdownTitle" xml:space="preserve">
+        <value>Hasta que abra la app</value>
+    </data>
+    <data name="CountdownLabel" xml:space="preserve">
+        <value>Tiempo que falta hasta que la app abra el {0}</value>
+    </data>
+    <data name="CountdownDays" xml:space="preserve">
+        <value>días</value>
+    </data>
+    <data name="CountdownHours" xml:space="preserve">
+        <value>horas</value>
+    </data>
+    <data name="CountdownMinutes" xml:space="preserve">
+        <value>min</value>
+    </data>
+    <data name="CountdownSeconds" xml:space="preserve">
+        <value>s</value>
+    </data>
+    <data name="HeroCta" xml:space="preserve">
+        <value>Unirme a la lista de espera</value>
+    </data>
+    <data name="HeroPerk" xml:space="preserve">
+        <value>Tu primer café en la app corre de nuestra cuenta</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Una vista previa de cómo se pide en la app. Pruébala.</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Pide con antelación</value>
+    </data>
+    <data name="DemoStampCount" xml:space="preserve">
+        <value>{0}/10 sellos</value>
+    </data>
+    <data name="DemoDrink" xml:space="preserve">
+        <value>Bebida</value>
+    </data>
+    <data name="DrinkFlatWhite" xml:space="preserve">
+        <value>Flat white</value>
+    </data>
+    <data name="DrinkCortado" xml:space="preserve">
+        <value>Cortado</value>
+    </data>
+    <data name="DrinkLatte" xml:space="preserve">
+        <value>Latte</value>
+    </data>
+    <data name="DrinkFilter" xml:space="preserve">
+        <value>Café de filtro</value>
+    </data>
+    <data name="DrinkChai" xml:space="preserve">
+        <value>Chai latte</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>Tamaño</value>
+    </data>
+    <data name="SizeSmall" xml:space="preserve">
+        <value>Pequeño</value>
+    </data>
+    <data name="SizeRegular" xml:space="preserve">
+        <value>Normal</value>
+    </data>
+    <data name="DemoMilk" xml:space="preserve">
+        <value>Leche</value>
+    </data>
+    <data name="MilkWhole" xml:space="preserve">
+        <value>Entera</value>
+    </data>
+    <data name="MilkOat" xml:space="preserve">
+        <value>Avena</value>
+    </data>
+    <data name="MilkNone" xml:space="preserve">
+        <value>Sin leche</value>
+    </data>
+    <data name="DemoShot" xml:space="preserve">
+        <value>Carga extra (+{0})</value>
+    </data>
+    <data name="DemoShotShort" xml:space="preserve">
+        <value>carga extra</value>
+    </data>
+    <data name="DemoCafe" xml:space="preserve">
+        <value>Recoger en</value>
+    </data>
+    <data name="DemoReadyAt" xml:space="preserve">
+        <value>Listo a las {0}</value>
+    </data>
+    <data name="DemoReadyIn" xml:space="preserve">
+        <value>en unos {0} minutos</value>
+    </data>
+    <data name="DemoReadyTomorrow" xml:space="preserve">
+        <value>Listo mañana a las {0}</value>
+    </data>
+    <data name="DemoAtOpening" xml:space="preserve">
+        <value>a primera hora, cuando abra la cafetería</value>
+    </data>
+    <data name="DemoClosedNow" xml:space="preserve">
+        <value>la cafetería ya ha cerrado por hoy</value>
+    </data>
+    <data name="DemoReadyLabelTomorrow" xml:space="preserve">
+        <value>Te espera mañana en la barra de cobre a las</value>
+    </data>
+    <data name="DemoPlace" xml:space="preserve">
+        <value>Pedir para recoger</value>
+    </data>
+    <data name="DemoReadyLabel" xml:space="preserve">
+        <value>Te espera en la barra de cobre a las</value>
+    </data>
+    <data name="DemoReadyWhere" xml:space="preserve">
+        <value>Little Copper {0}, pedido {1}</value>
+    </data>
+    <data name="DemoStampsNow" xml:space="preserve">
+        <value>{0} de 10 sellos. El décimo café corre de nuestra cuenta.</value>
+    </data>
+    <data name="DemoAgain" xml:space="preserve">
+        <value>Pedir otro</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>¿Tienes preguntas antes de enero?</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>Pregunta por la app, las cafeterías o el regalo de la lista de espera. Un asistente de IA responde a partir de lo que hay en esta página.</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>Pregunta por la app o las cafeterías</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>¿Cuándo sale la app?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>¿Cómo funciona la tarjeta de sellos?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>¿Qué cafetería abre antes el domingo?</value>
+    </data>
+    <data name="AppKicker" xml:space="preserve">
+        <value>Próximamente en la app</value>
+    </data>
+    <data name="AppTitle" xml:space="preserve">
+        <value>Todo lo que haces en la barra, antes de llegar</value>
+    </data>
+    <data name="AppLede" xml:space="preserve">
+        <value>Hemos creado la app con la gente que hace cola a las 8:15 cada mañana. Hace cuatro cosas, y las hace rápido.</value>
+    </data>
+    <data name="MenuHead" xml:space="preserve">
+        <value>En el menú de la app</value>
+    </data>
+    <data name="FeatureAtLaunch" xml:space="preserve">
+        <value>Desde el primer día</value>
+    </data>
+    <data name="FeatureSpring" xml:space="preserve">
+        <value>Primavera de 2027</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Pide con antelación</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Elige tu bebida y tu cafetería de camino. Empezamos a prepararla cuando estás cerca, y te espera en la barra de cobre con tu nombre en el vaso.</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>Tarjeta de sellos</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Cada café suma un sello, en la barra o en la app, y el décimo corre de nuestra cuenta. Trae tu tarjeta de papel y pasaremos sus sellos a la app.</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Lo de siempre, en dos toques</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Guarda el pedido que haces cada mañana y envíalo desde tu pantalla de inicio con dos toques.</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>Reserva de mesa</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Reserva mesa para el brunch del fin de semana en Vesterbro, que se sirve los sábados y domingos de 9:00 a 14:00.</value>
+    </data>
+    <data name="TicketKicker" xml:space="preserve">
+        <value>Para todos los de la lista de espera</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>Tu primer café corre de nuestra cuenta</value>
+    </data>
+    <data name="TicketBody" xml:space="preserve">
+        <value>Cualquier bebida, cualquier tamaño, cualquier leche, en cualquiera de nuestras tres cafeterías.</value>
+    </data>
+    <data name="TicketSmall" xml:space="preserve">
+        <value>Aparece en tu app el {0} y es válido hasta el {1}.</value>
+    </data>
+    <data name="WaitlistTitle" xml:space="preserve">
+        <value>Los primeros de la cola, sin hacer cola</value>
+    </data>
+    <data name="WaitlistBody" xml:space="preserve">
+        <value>Déjanos tu correo y te escribiremos una sola vez, el {0}, cuando salga la app. Dinos en qué teléfono la vas a usar.</value>
+    </data>
+    <data name="CafesKicker" xml:space="preserve">
+        <value>Tres cafeterías</value>
+    </data>
+    <data name="CafesTitle" xml:space="preserve">
+        <value>Abiertas todos los días, desde temprano</value>
+    </data>
+    <data name="CafesCta" xml:space="preserve">
+        <value>Sobre nosotros y las cafeterías</value>
+    </data>
+    <data name="HoursWeekdays" xml:space="preserve">
+        <value>De lunes a viernes</value>
+    </data>
+    <data name="HoursWeekends" xml:space="preserve">
+        <value>Sábado y domingo</value>
+    </data>
+    <data name="HoursCaption" xml:space="preserve">
+        <value>Horario de {0}</value>
+    </data>
+    <data name="HoursHolidays" xml:space="preserve">
+        <value>Los días festivos, las cafeterías tienen el horario del fin de semana. Las tres cierran el 24, el 25 y el 31 de diciembre y el 1 de enero.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Preguntas</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Antes de que abra la app</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>¿Cuándo puedo descargar la app?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>El {0}, a partir de las 8:00, para iPhone, Android y la web. En iPhone ya puedes reservarla, y se descargará sola esa mañana.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>¿Costará algo?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>No. La app es gratis, y también lo es el primer café para todos los de la lista de espera. Los precios en la app son los mismos que en la barra.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>¿Qué pasa con mi tarjeta de sellos de papel?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Tráela a cualquiera de nuestras cafeterías a partir del {0} y pasaremos sus sellos a la app. Las tarjetas de papel siguen funcionando hasta el {1}.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>¿Puedo pedir para un grupo?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Sí, hasta ocho bebidas en un mismo pedido. Para algo más grande, como un desayuno de oficina, escríbenos un correo con un día de antelación.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>¿Qué hacéis con mi correo?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Enviamos un correo el día del lanzamiento, y novedades del producto solo si marcaste la casilla. Cada correo incluye un enlace para salir de la lista.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Acerca de Little Copper</value>
+    </data>
+    <data name="AboutHeadingStart" xml:space="preserve">
+        <value>Tres cafeterías y una máquina llamada</value>
+    </data>
+    <data name="AboutHeadingEm" xml:space="preserve">
+        <value>Little Copper</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Cómo una cafetera espresso de palanca de cobre de 1961 dio nombre a tres cafeterías de Copenhague, quiénes están detrás y sus horarios.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Ida Mørch y Omar Haddad abrieron la primera cafetería en Elmegade, en Nørrebro, en 2016, en torno a una máquina de palanca de cobre de 1961 que el abuelo de Ida había guardado en su garaje.</value>
+    </data>
+    <data name="MachineAlt" xml:space="preserve">
+        <value>La cafetera espresso de palanca de cobre de 1961 en la barra de Nørrebro</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>De una barra a tres</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>La máquina necesitó seis meses de reparaciones y todavía pide mano suave. Saca unos 400 cafés un sábado de mucho trabajo, y cada barista nuevo aprende primero con ella.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Vesterbro llegó en 2019, con cocina para el brunch, y Christianshavn en 2022, lo bastante pequeña como para conocer a cada cliente habitual por su nombre. Las colas crecieron con ellas, y por eso estamos creando la app.</value>
+    </data>
+    <data name="AboutCafesTitle" xml:space="preserve">
+        <value>Nuestras tres cafeterías</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Las personas detrás de la barra</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Ida Mørch</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Cofundadora, tuesta el café</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>Tuesta dos veces por semana en un cobertizo de Valby, y sigue reparando la máquina ella misma.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Omar Haddad</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Cofundador, dirige las cafeterías</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>Abre Nørrebro a las siete casi todas las mañanas y se sabe los pedidos de los habituales antes que ellos.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Nanami Sato</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Jefa de baristas</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>Forma a cada barista nuevo en la máquina de 1961.</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Lukas Berg</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Desarrolla la app</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>Cronometró la cola de la mañana durante un mes antes de escribir una sola línea de código.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Di hej</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>¿Una pregunta sobre la app, un desayuno para tu oficina o una bufanda que te dejaste? Escríbenos o llámanos, de lunes a viernes de 9:00 a 16:00.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>La empresa</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Esta taza está vacía</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>No hemos encontrado esa página. Pero las cafeterías están abiertas y el café está caliente.</value>
+    </data>
+    <data name="NotFoundCafes" xml:space="preserve">
+        <value>Buscar una cafetería</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Cafetería y cocina</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>La app de una cadena de cafeterías antes del lanzamiento: una cuenta atrás hasta el día de apertura, una preventa en el App Store, una lista de espera con el primer café invita la casa, un configurador de pedidos que puedes probar y el chat justo debajo de la portada.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Cuenta atrás y preventa</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Configurador de pedidos en la portada</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Chat integrado</value>
+    </data>
+    <data name="ListSeparator" xml:space="preserve">
+        <value>, </value>
+    </data>
+    <data name="CardDate" xml:space="preserve">
+        <value>La app abre el {0}</value>
+    </data>
+</root>

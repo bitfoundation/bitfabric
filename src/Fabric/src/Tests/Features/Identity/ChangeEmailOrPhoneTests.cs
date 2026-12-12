@@ -71,12 +71,14 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await passwordPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
         var changeEmailCode = await server.WaitForCapturedEmail(newEmail, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
 
+        // The right code is then typed over a wrong one that starts with the same digit.
+        var rightCode = changeEmailCode.Token!;
+        var wrongCode = rightCode[0] + (rightCode[1..] == "00000" ? "11111" : "00000");
         var before = await ReadUser(server, user.Id);
-        await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token == "000000" ? "111111" : "000000");
+        await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), wrongCode);
         await Eventually(async () => (await ReadUser(server, user.Id)).AccessFailedCount == before.AccessFailedCount + 1, "A wrong code wasn't counted.");
 
-        // Pasted, as typing over the rejected code drops a digit (https://github.com/bitfoundation/bitplatform/issues/15691).
-        await PasteCode(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), changeEmailCode.Token!);
+        await BitOtpInputUtils.FillOtpInputs(FormOf(passwordPage, AppStrings.EmailTokenConfirmButtonText), rightCode);
         await Eventually(async () => (await ReadUser(server, user.Id)) is { EmailConfirmed: true } after
             && string.Equals(after.Email, newEmail, StringComparison.OrdinalIgnoreCase)
             && after.SecurityStamp != before.SecurityStamp, "The account didn't move onto the new address, or her devices stay signed in.");
@@ -114,26 +116,6 @@ public class ChangeEmailOrPhoneTests : AppPageTest
 
     /// <summary>The form whose button reads <paramref name="submitButtonText"/>: every code box on the page looks alike.</summary>
     private static ILocator FormOf(IPage page, string submitButtonText) => page.Locator("form", new() { Has = page.GetByRole(AriaRole.Button, new() { Name = submitButtonText }) });
-
-    /// <summary>Pastes <paramref name="code"/> into the first code box in <paramref name="scope"/>.</summary>
-    private async Task PasteCode(ILocator scope, string code)
-    {
-        var firstInput = scope.Locator(".bit-otp-inp").First;
-
-        // While the code before it is checked, the boxes are read-only and drop a paste.
-        await Expect(firstInput).ToBeEditableAsync();
-
-        await firstInput.EvaluateAsync("""
-            (input, code) => {
-                const data = new DataTransfer();
-                data.setData('text/plain', code);
-                const paste = new ClipboardEvent('paste', { bubbles: true, cancelable: true });
-                // Firefox gives an event constructed with clipboardData an empty one of its own.
-                Object.defineProperty(paste, 'clipboardData', { value: data });
-                input.dispatchEvent(paste);
-            }
-            """, code);
-    }
 
     private static async Task FillPhoneNumber(ILocator phoneInput, string phoneNumber)
     {

@@ -415,7 +415,7 @@
         <value>انطلاقة سريعة مع bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>تبدأ بصفحات جاهزة، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
+        <value>تبدأ بصفحات جاهزة، مثل مساعد ذكاء اصطناعي وصفحة الإعدادات الخاصة بتطبيقك. أعد استخدام ما يناسبك، وتعلّم من الباقي، ثم أضف صفحاتك بجانبها.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -1374,6 +1374,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نماذج</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>صفحات منضدة العمل نفسها</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>مناوبة جديدة</value>
     </data>
@@ -1440,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>عضو</value>
     </data>
     <data name="Width" xml:space="preserve">
         <value>العرض</value>
@@ -3633,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>يمكن عرض أي مكوّن في نافذة مشروطة من الشيفرة، دون ترميز في الصفحة.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>لوحة من الخدمة</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>فُتحت بواسطة BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>يمكن عرض أي مكوّن في لوحة جانبية من الكود، دون ترميز في الصفحة.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>سلّم الخطوط الذي يرسمه BitText، ثم الخطوط والأحجام والأوزان التي يُبنى منها، وأخيرًا رموز التصميم التي تنسّق النص داخل بعض المكونات.</value>
     </data>
@@ -3707,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>مرّر المربع</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>العودة إلى الأعلى</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>في المنتصف، بعرض 24rem على الأكثر</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون هوامش جانبية</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>الطرفية</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>خريطة {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>اسحب داخل المربع</value>
@@ -4419,6 +4446,15 @@
     <data name="BoardsLead" xml:space="preserve">
         <value>ما يعرضه عليك وكيلك في صفحة بدل جواب طويل: مسار مرسوم، وخيارات جنبًا إلى جنب، وأرقام تجرّبها.</value>
     </data>
+    <data name="BoardsPromptFlow" xml:space="preserve">
+        <value>ارسم كيف ينتقل الترخيص من صفحة الدفع إلى مشروع العميل.</value>
+    </data>
+    <data name="BoardsPromptCompare" xml:space="preserve">
+        <value>قارن ثلاثة مزوّدي دفع لخططنا، جنبًا إلى جنب.</value>
+    </data>
+    <data name="BoardsPromptNumbers" xml:space="preserve">
+        <value>اصنع لوحة أجرّب فيها أسعار الخطط وأرى ما تدرّه سنة كاملة.</value>
+    </data>
     <data name="BoardsEmpty" xml:space="preserve">
         <value>لا توجد لوحات بعد. اطلب واحدة من وكيلك، وستظهر هنا.</value>
     </data>
@@ -4457,6 +4493,9 @@
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>لوحات بدل جدران من النص</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>اطلب من وكيلك أن يشرح شيئًا، فيبني هنا لوحة بدل جواب طويل، بمكونات التطبيق نفسه ومظهره.</value>
     </data>
     <data name="HomeBoardsPointDiagram" xml:space="preserve">
         <value>مسار أو بنية، مرسومة ومتحركة</value>
@@ -4603,7 +4642,7 @@
         <value>انطلاقة سريعة</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل لوحة تحكم لنقاط البيع ومخطط للمناوبات.</value>
+        <value>صفحات جاهزة لتعيد استخدامها أو تتعلم منها، مثل مساعد ذكاء اصطناعي وصفحة الإعدادات الخاصة بتطبيقك.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>جرّب بأمان</value>
@@ -4629,6 +4668,12 @@
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>اطلب من وكيلك إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>لا توجد مهام بعد. حين يعمل وكيل على شيء طويل، مثل نشر أو ميزة جديدة، تظهر هنا خطواته وأسئلته لك.</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه.</value>
+    </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>مسار على صفحات تطبيقك نفسها، موصولة بأسهم</value>
     </data>
@@ -4637,6 +4682,657 @@
     </data>
     <data name="ZoomOut" xml:space="preserve">
         <value>تصغير</value>
+    </data>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>ما الذي ننشره، وكيف</value>
+    </data>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>كل عرض تجريبي وموقع ومنضدة عمل وتطبيق تنشره bitfabric وbitplatform، مع ما يعمل عليه كلٌّ منها؛ اختر العوامل لتُضيء تلك التي تجمعها كلها</value>
+    </data>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>الإصدار الأول: كل ما تنشره bitfabric وbitplatform، مع ما يعمل عليه كلٌّ منها.</value>
+    </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>يضيف AdminPanel لـ Linux، بصيغة AppImage تحدّث نفسها.</value>
+    </data>
+    <data name="TelemetryTitle" xml:space="preserve">
+        <value>القياس عن بُعد</value>
+    </data>
+    <data name="TelemetryLead" xml:space="preserve">
+        <value>ما يرسله تطبيقك من خادمه وصفحاته وتطبيقاته، في بطاقات يفهمها أي أحد.</value>
+    </data>
+    <data name="TelemetryEnvironment" xml:space="preserve">
+        <value>البيئة</value>
+    </data>
+    <data name="TelemetryPeriod" xml:space="preserve">
+        <value>الفترة</value>
+    </data>
+    <data name="TelemetryRange1Hour" xml:space="preserve">
+        <value>ساعة واحدة</value>
+    </data>
+    <data name="TelemetryRange24Hours" xml:space="preserve">
+        <value>24 ساعة</value>
+    </data>
+    <data name="TelemetryRange7Days" xml:space="preserve">
+        <value>7 أيام</value>
+    </data>
+    <data name="TelemetryRange30Days" xml:space="preserve">
+        <value>30 يومًا</value>
+    </data>
+    <data name="TelemetryArrange" xml:space="preserve">
+        <value>ترتيب</value>
+    </data>
+    <data name="TelemetryDone" xml:space="preserve">
+        <value>تم</value>
+    </data>
+    <data name="TelemetryAddWithAi" xml:space="preserve">
+        <value>أضِف بالذكاء الاصطناعي</value>
+    </data>
+    <data name="TelemetryAreas" xml:space="preserve">
+        <value>المجالات</value>
+    </data>
+    <data name="TelemetryAll" xml:space="preserve">
+        <value>الكل</value>
+    </data>
+    <data name="TelemetryAskTitle" xml:space="preserve">
+        <value>تريد بطاقة أخرى، أو تنبيهًا؟ اطلبه من الذكاء الاصطناعي لديك.</value>
+    </data>
+    <data name="TelemetryAskLead" xml:space="preserve">
+        <value>يصل وكيل الذكاء الاصطناعي لديك إلى bit Fabric عبر MCP. قل بكلماتك ما تريد أن تراه أو أن تُنبَّه إليه، فيضيفه هنا.</value>
+    </data>
+    <data name="TelemetryExamples" xml:space="preserve">
+        <value>أمثلة لما تطلبه</value>
+    </data>
+    <data name="TelemetryExampleCard" xml:space="preserve">
+        <value>أضف بطاقة بأكثر خمس صفحات زيارةً هذا الأسبوع.</value>
+    </data>
+    <data name="TelemetryExampleCostAlert" xml:space="preserve">
+        <value>أخبرني حين تتجاوز تكلفة الذكاء الاصطناعي 10 دولارات خلال 15 دقيقة.</value>
+    </data>
+    <data name="TelemetryExampleJobsAlert" xml:space="preserve">
+        <value>نبّهني حين تفشل أكثر من 5 مهام في الخلفية خلال ساعة.</value>
+    </data>
+    <data name="TelemetryConnect" xml:space="preserve">
+        <value>اربط الذكاء الاصطناعي لديك</value>
+    </data>
+    <data name="TelemetryConnectNote" xml:space="preserve">
+        <value>في التطبيق، يفتح هذا شرح طريقة ربط وكيل الذكاء الاصطناعي لديك بخادم MCP الخاص بـ bit Fabric.</value>
+    </data>
+    <data name="TelemetryAskRemoveNote" xml:space="preserve">
+        <value>كل ما يضيفه، يمكنك حذفه من هنا مباشرة.</value>
+    </data>
+    <data name="TelemetryClose" xml:space="preserve">
+        <value>إغلاق</value>
+    </data>
+    <data name="TelemetryAllGood" xml:space="preserve">
+        <value>كل شيء على ما يرام</value>
+    </data>
+    <data name="TelemetryAllGoodLine" xml:space="preserve">
+        <value>كل رقم حيث ينبغي أن يكون، ولا يوجد أي تنبيه نشط.</value>
+    </data>
+    <data name="TelemetrySummaryWatch" xml:space="preserve">
+        <value>كل شيء يعمل؛ {0} تستحق المتابعة</value>
+    </data>
+    <data name="TelemetrySummaryBad" xml:space="preserve">
+        <value>{0} تحتاج إلى نظرة</value>
+    </data>
+    <data name="TelemetrySummaryBoth" xml:space="preserve">
+        <value>{0} تحتاج إلى نظرة، و{1} تستحق المتابعة</value>
+    </data>
+    <data name="TelemetryNeedsLook" xml:space="preserve">
+        <value>تحتاج إلى نظرة</value>
+    </data>
+    <data name="TelemetryWorthWatching" xml:space="preserve">
+        <value>تستحق المتابعة</value>
+    </data>
+    <data name="TelemetryGood" xml:space="preserve">
+        <value>جيدة</value>
+    </data>
+    <data name="TelemetryGroupYours" xml:space="preserve">
+        <value>بطاقاتك</value>
+    </data>
+    <data name="TelemetryGroupSpeed" xml:space="preserve">
+        <value>السرعة</value>
+    </data>
+    <data name="TelemetryGroupPeople" xml:space="preserve">
+        <value>المستخدمون وتسجيلات الدخول</value>
+    </data>
+    <data name="TelemetryGroupAi" xml:space="preserve">
+        <value>الذكاء الاصطناعي</value>
+    </data>
+    <data name="TelemetryGroupJobs" xml:space="preserve">
+        <value>المهام في الخلفية</value>
+    </data>
+    <data name="TelemetryGroupFiles" xml:space="preserve">
+        <value>الملفات والصور</value>
+    </data>
+    <data name="TelemetryGroupServer" xml:space="preserve">
+        <value>الخادم</value>
+    </data>
+    <data name="TelemetryMadeByAi" xml:space="preserve">
+        <value>من صنع الذكاء الاصطناعي لديك</value>
+    </data>
+    <data name="TelemetryYoursEmptyTitle" xml:space="preserve">
+        <value>لا بطاقات خاصة بك بعد</value>
+    </data>
+    <data name="TelemetryYoursEmptyLine" xml:space="preserve">
+        <value>اطلب واحدة من الذكاء الاصطناعي لديك، بكلماتك.</value>
+    </data>
+    <data name="TelemetryAskedAs" xml:space="preserve">
+        <value>طلبت: «{0}»</value>
+    </data>
+    <data name="TelemetryAskedCostPerUser" xml:space="preserve">
+        <value>أرني تكلفة الذكاء الاصطناعي لكل مستخدم نشط يوميًا.</value>
+    </data>
+    <data name="TelemetryAskedSignUps" xml:space="preserve">
+        <value>أخبرني إن لم يسجّل أحد لمدة 6 ساعات.</value>
+    </data>
+    <data name="TelemetryCardTopPages" xml:space="preserve">
+        <value>الصفحات الأكثر زيارة</value>
+    </data>
+    <data name="TelemetryCardTopPagesLine" xml:space="preserve">
+        <value>مشاهدات الصفحات هذا الأسبوع، من الزوار الذين سمحوا بالتحليلات.</value>
+    </data>
+    <data name="TelemetryCardCostPerUser" xml:space="preserve">
+        <value>تكلفة الذكاء الاصطناعي لكل مستخدم نشط</value>
+    </data>
+    <data name="TelemetryCardCostPerUserLine" xml:space="preserve">
+        <value>تكلفة الذكاء الاصطناعي اليوم مقسومة على من سجّلوا الدخول اليوم.</value>
+    </data>
+    <data name="TelemetryCardAnswerTime" xml:space="preserve">
+        <value>زمن الاستجابة</value>
+    </data>
+    <data name="TelemetryCardAnswerTimeLine" xml:space="preserve">
+        <value>95 من كل 100 طلب تُجاب خلال هذا الزمن.</value>
+    </data>
+    <data name="TelemetryCardTypicalTime" xml:space="preserve">
+        <value>زمن الاستجابة المعتاد</value>
+    </data>
+    <data name="TelemetryCardTypicalTimeLine" xml:space="preserve">
+        <value>نصف الطلبات تُجاب خلال هذا الزمن.</value>
+    </data>
+    <data name="TelemetryCardFailedRequests" xml:space="preserve">
+        <value>الطلبات الفاشلة</value>
+    </data>
+    <data name="TelemetryCardFailedRequestsLine" xml:space="preserve">
+        <value>طلبات لم يستطع الخادم الإجابة عنها.</value>
+    </data>
+    <data name="TelemetryCardRequests" xml:space="preserve">
+        <value>الطلبات</value>
+    </data>
+    <data name="TelemetryCardRequestsLine" xml:space="preserve">
+        <value>مدى انشغال التطبيق.</value>
+    </data>
+    <data name="TelemetryUnitPerMinute" xml:space="preserve">
+        <value>في الدقيقة</value>
+    </data>
+    <data name="TelemetryCardSlowestPages" xml:space="preserve">
+        <value>أبطأ الصفحات</value>
+    </data>
+    <data name="TelemetryCardSlowestPagesLine" xml:space="preserve">
+        <value>الخمس التي تُبقي الناس منتظرين أطول وقت.</value>
+    </data>
+    <data name="TelemetryCardPageLoad" xml:space="preserve">
+        <value>تحميل الصفحة في المتصفح</value>
+    </data>
+    <data name="TelemetryCardPageLoadLine" xml:space="preserve">
+        <value>تُقاس في متصفحات زوارك أنفسهم (Web Vitals).</value>
+    </data>
+    <data name="TelemetryCardOutside" xml:space="preserve">
+        <value>الخدمات الخارجية</value>
+    </data>
+    <data name="TelemetryCardOutsideLine" xml:space="preserve">
+        <value>كم ينتظر تطبيقك كلًّا منها، حسب المضيف.</value>
+    </data>
+    <data name="TelemetryCardSlowQueries" xml:space="preserve">
+        <value>أبطأ استعلامات قاعدة البيانات</value>
+    </data>
+    <data name="TelemetryCardSlowQueriesLine" xml:space="preserve">
+        <value>الاستعلامات التي تستغرق أطول وقت، وكم تستغرق.</value>
+    </data>
+    <data name="TelemetryCardCache" xml:space="preserve">
+        <value>القراءة من ذاكرة التخزين المؤقت</value>
+    </data>
+    <data name="TelemetryCardCacheLine" xml:space="preserve">
+        <value>قراءات خُدمت دون الرجوع إلى قاعدة البيانات.</value>
+    </data>
+    <data name="TelemetryCardOnline" xml:space="preserve">
+        <value>متصلون الآن</value>
+    </data>
+    <data name="TelemetryCardOnlineLine" xml:space="preserve">
+        <value>اتصالات حية؛ الشخص الذي يفتح علامتي تبويب يُحتسب مرتين.</value>
+    </data>
+    <data name="TelemetryCardSignIns" xml:space="preserve">
+        <value>تسجيلات الدخول</value>
+    </data>
+    <data name="TelemetryCardSignInsLine" xml:space="preserve">
+        <value>الأشخاص الذين سجّلوا الدخول خلال هذه الفترة.</value>
+    </data>
+    <data name="TelemetryCardFailedSignIns" xml:space="preserve">
+        <value>تسجيلات الدخول الفاشلة</value>
+    </data>
+    <data name="TelemetryCardFailedSignInsLine" xml:space="preserve">
+        <value>كلمات مرور ورموز خاطئة. وقد تعني القفزة المفاجئة أن أحدًا يحاول التخمين.</value>
+    </data>
+    <data name="TelemetryCardSignUps" xml:space="preserve">
+        <value>الحسابات الجديدة</value>
+    </data>
+    <data name="TelemetryCardSignUpsLine" xml:space="preserve">
+        <value>الأشخاص الذين أنشؤوا حسابًا.</value>
+    </data>
+    <data name="TelemetryCardDenied" xml:space="preserve">
+        <value>وصول مرفوض</value>
+    </data>
+    <data name="TelemetryCardDeniedLine" xml:space="preserve">
+        <value>طلبات لشيء لا يُسمح للمستخدم بفتحه.</value>
+    </data>
+    <data name="TelemetryCardAiCost" xml:space="preserve">
+        <value>تكلفة الذكاء الاصطناعي</value>
+    </data>
+    <data name="TelemetryCardAiCostLine" xml:space="preserve">
+        <value>محسوبة من الرموز التي استهلكها كل نموذج.</value>
+    </data>
+    <data name="TelemetryCardTokens" xml:space="preserve">
+        <value>الرموز حسب النموذج</value>
+    </data>
+    <data name="TelemetryCardTokensLine" xml:space="preserve">
+        <value>ما قرأه كل نموذج وما كتبه.</value>
+    </data>
+    <data name="TelemetryCardAiTime" xml:space="preserve">
+        <value>زمن استجابة الذكاء الاصطناعي</value>
+    </data>
+    <data name="TelemetryCardAiTimeLine" xml:space="preserve">
+        <value>95 من كل 100 إجابة تبدأ خلال هذا الزمن.</value>
+    </data>
+    <data name="TelemetryCardChats" xml:space="preserve">
+        <value>المحادثات الجارية الآن</value>
+    </data>
+    <data name="TelemetryCardChatsLine" xml:space="preserve">
+        <value>إجابات يكتبها الذكاء الاصطناعي في هذه اللحظة.</value>
+    </data>
+    <data name="TelemetryCardFailedJobs" xml:space="preserve">
+        <value>المهام الفاشلة</value>
+    </data>
+    <data name="TelemetryCardFailedJobsLine" xml:space="preserve">
+        <value>مهام توقفت نهائيًا بعد محاولات الإعادة.</value>
+    </data>
+    <data name="TelemetryCardJobsDone" xml:space="preserve">
+        <value>المهام المنجزة</value>
+    </data>
+    <data name="TelemetryCardJobsDoneLine" xml:space="preserve">
+        <value>مهام في الخلفية اكتملت خلال هذه الفترة.</value>
+    </data>
+    <data name="TelemetryCardJobTimes" xml:space="preserve">
+        <value>مدة كل مهمة</value>
+    </data>
+    <data name="TelemetryCardJobTimesLine" xml:space="preserve">
+        <value>تشغيل معتاد، ثم الأطول، حسب المهمة.</value>
+    </data>
+    <data name="TelemetryCardResize" xml:space="preserve">
+        <value>زمن تغيير حجم الصور</value>
+    </data>
+    <data name="TelemetryCardResizeLine" xml:space="preserve">
+        <value>95 من كل 100 صورة تكون جاهزة خلال هذا الزمن.</value>
+    </data>
+    <data name="TelemetryCardUploads" xml:space="preserve">
+        <value>عمليات الرفع</value>
+    </data>
+    <data name="TelemetryCardUploadsLine" xml:space="preserve">
+        <value>صور وملفات رفعها المستخدمون.</value>
+    </data>
+    <data name="TelemetryCardCpu" xml:space="preserve">
+        <value>CPU</value>
+    </data>
+    <data name="TelemetryCardCpuLine" xml:space="preserve">
+        <value>مدى انشغال الخادم.</value>
+    </data>
+    <data name="TelemetryCardMemory" xml:space="preserve">
+        <value>الذاكرة</value>
+    </data>
+    <data name="TelemetryCardMemoryLine" xml:space="preserve">
+        <value>ما يحتفظ به التطبيق في الذاكرة.</value>
+    </data>
+    <data name="TelemetryCardErrors" xml:space="preserve">
+        <value>أخطاء غير متوقعة</value>
+    </data>
+    <data name="TelemetryCardErrorsLine" xml:space="preserve">
+        <value>أخطاء لم يتوقعها الكود، وتستحق نظرة.</value>
+    </data>
+    <data name="TelemetryCardInstances" xml:space="preserve">
+        <value>النسخ العاملة</value>
+    </data>
+    <data name="TelemetryCardInstancesLine" xml:space="preserve">
+        <value>كل نسخة من الخادم، والإصدار الذي تشغّله.</value>
+    </data>
+    <data name="TelemetryNow" xml:space="preserve">
+        <value>الآن</value>
+    </data>
+    <data name="TelemetryEstimate" xml:space="preserve">
+        <value>تقدير</value>
+    </data>
+    <data name="TelemetryEstimateTip" xml:space="preserve">
+        <value>محسوب من عينة من التتبعات، لذا فهو قريب لا دقيق.</value>
+    </data>
+    <data name="TelemetryMore" xml:space="preserve">
+        <value>المزيد</value>
+    </data>
+    <data name="TelemetryAskWhy" xml:space="preserve">
+        <value>اسأل الذكاء الاصطناعي لديك عن السبب</value>
+    </data>
+    <data name="TelemetryWhyPrompt" xml:space="preserve">
+        <value>انظر إلى بطاقة «{0}» في بيانات القياس عن بُعد لبيئة {1} الخاصة بتطبيقي في bit Fabric، وأخبرني لماذا تغيّرت خلال آخر {2}.</value>
+    </data>
+    <data name="TelemetryWhyCopied" xml:space="preserve">
+        <value>نُسخ السؤال</value>
+    </data>
+    <data name="TelemetryWhyCopiedLine" xml:space="preserve">
+        <value>الصقه في محادثة وكيل الذكاء الاصطناعي لديك.</value>
+    </data>
+    <data name="TelemetryHide" xml:space="preserve">
+        <value>إخفاء</value>
+    </data>
+    <data name="TelemetryDelete" xml:space="preserve">
+        <value>حذف</value>
+    </data>
+    <data name="TelemetryCancel" xml:space="preserve">
+        <value>إلغاء</value>
+    </data>
+    <data name="TelemetryDeleteCardTitle" xml:space="preserve">
+        <value>حذف هذه البطاقة؟</value>
+    </data>
+    <data name="TelemetryDeleteCardMessage" xml:space="preserve">
+        <value>يستطيع الذكاء الاصطناعي لديك إضافتها مجددًا في أي وقت.</value>
+    </data>
+    <data name="TelemetryDragToMove" xml:space="preserve">
+        <value>اسحب للنقل</value>
+    </data>
+    <data name="TelemetrySize" xml:space="preserve">
+        <value>الحجم</value>
+    </data>
+    <data name="TelemetrySizeSmall" xml:space="preserve">
+        <value>صغير</value>
+    </data>
+    <data name="TelemetrySizeWide" xml:space="preserve">
+        <value>عريض</value>
+    </data>
+    <data name="TelemetrySizeFull" xml:space="preserve">
+        <value>بعرض كامل</value>
+    </data>
+    <data name="TelemetryComparedWithBefore" xml:space="preserve">
+        <value>مقارنةً بالفترة السابقة</value>
+    </data>
+    <data name="TelemetryOverThePeriod" xml:space="preserve">
+        <value>على مدى الفترة</value>
+    </data>
+    <data name="TelemetryNotMeasured" xml:space="preserve">
+        <value>لم يُقس بعد: لم يصل شيء خلال هذه الفترة.</value>
+    </data>
+    <data name="TelemetryHiddenCards" xml:space="preserve">
+        <value>البطاقات المخفية</value>
+    </data>
+    <data name="TelemetryPutBack" xml:space="preserve">
+        <value>أعِد كل شيء</value>
+    </data>
+    <data name="TelemetryNoneHidden" xml:space="preserve">
+        <value>لا شيء. أخفِ بطاقة من قائمتها، فتنتظر هنا.</value>
+    </data>
+    <data name="TelemetryErrorTitle" xml:space="preserve">
+        <value>تعذّرت قراءة الأرقام</value>
+    </data>
+    <data name="TelemetryErrorLine" xml:space="preserve">
+        <value>ما زال bit Fabric يستقبلها؛ حاول مرة أخرى بعد لحظة.</value>
+    </data>
+    <data name="TelemetryTryAgain" xml:space="preserve">
+        <value>حاول مرة أخرى</value>
+    </data>
+    <data name="TelemetryEmptyTitle" xml:space="preserve">
+        <value>لا شيء من {0} بعد</value>
+    </data>
+    <data name="TelemetryEmptyLine" xml:space="preserve">
+        <value>يبدأ تطبيقك الإرسال حين يصبح لهذه البيئة مفتاح القياس عن بُعد الخاص بها. اطلب من الذكاء الاصطناعي لديك ضبطه:</value>
+    </data>
+    <data name="TelemetryEmptyPrompt" xml:space="preserve">
+        <value>أرسل بيانات القياس عن بُعد لتطبيقي إلى bit Fabric.</value>
+    </data>
+    <data name="TelemetryAlertsTitle" xml:space="preserve">
+        <value>التنبيهات</value>
+    </data>
+    <data name="TelemetryAlertsLead" xml:space="preserve">
+        <value>يُعدّها الذكاء الاصطناعي لديك؛ ويفحصها bit Fabric كل دقيقة ويُبلغك عبر قنوات مشروعك.</value>
+    </data>
+    <data name="TelemetryAlertsEmptyTitle" xml:space="preserve">
+        <value>لا تنبيهات بعد</value>
+    </data>
+    <data name="TelemetryAlertsEmptyLine" xml:space="preserve">
+        <value>اطلب واحدًا من الذكاء الاصطناعي لديك، مثلًا:</value>
+    </data>
+    <data name="TelemetryAlertJobs" xml:space="preserve">
+        <value>فشل أكثر من 5 مهام في الخلفية خلال ساعة</value>
+    </data>
+    <data name="TelemetryAlertCost" xml:space="preserve">
+        <value>تجاوز تكلفة الذكاء الاصطناعي 10 دولارات خلال 15 دقيقة</value>
+    </data>
+    <data name="TelemetryAlertSignUps" xml:space="preserve">
+        <value>لم يسجّل أحد لمدة 6 ساعات</value>
+    </data>
+    <data name="TelemetryAlertFiring" xml:space="preserve">
+        <value>نشط</value>
+    </data>
+    <data name="TelemetryAlertQuiet" xml:space="preserve">
+        <value>هادئ</value>
+    </data>
+    <data name="TelemetryAlertPaused" xml:space="preserve">
+        <value>متوقف مؤقتًا</value>
+    </data>
+    <data name="TelemetryAlertFiringFor" xml:space="preserve">
+        <value>منذ {0} دقيقة: فشلت {1} مهام</value>
+    </data>
+    <data name="TelemetryAlertLastFired" xml:space="preserve">
+        <value>آخر تنبيه قبل {0} أيام</value>
+    </data>
+    <data name="TelemetryAlertNeverFired" xml:space="preserve">
+        <value>لم يُطلق أي تنبيه بعد</value>
+    </data>
+    <data name="TelemetryAlertWatching" xml:space="preserve">
+        <value>افحص هذا التنبيه</value>
+    </data>
+    <data name="TelemetryChannelsEmailPush" xml:space="preserve">
+        <value>بالبريد الإلكتروني والإشعارات الفورية</value>
+    </data>
+    <data name="TelemetryChannelsEmail" xml:space="preserve">
+        <value>بالبريد الإلكتروني</value>
+    </data>
+    <data name="TelemetryDeleteAlertTitle" xml:space="preserve">
+        <value>حذف هذا التنبيه؟</value>
+    </data>
+    <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
+        <value>يستطيع الذكاء الاصطناعي لديك إعداده مجددًا في أي وقت.</value>
+    </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>من الزيارة إلى العميل</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>استخدام المراقبة</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>جديد</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>بطاقة أتاحتها أحدث مقاييس التطبيق.</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>الحسابات الجديدة حسب الطريقة</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>كيف أُنشئ كل حساب جديد.</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>تسجيلات الدخول حسب الطريقة</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>كيف سجّل الناس دخولهم، حسب خطوتهم الأولى.</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>أزرار الحث على الإجراء</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>النقرات على أزرار الصفحة الرئيسية.</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>صفحة المشروع الجديد</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>الزيارات التي بلغت كل خطوة، والأسطر التي نُسخت.</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>الفترات التجريبية التي بدأت</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>المشاريع التي طلب لها bit new فترة تجريبية، دون عمليات التشغيل من CI.</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>التراخيص الصادرة</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>التراخيص التي حصلت عليها الفرق، حسب ما إذا كان للمشروع فترة تجريبية قبلها.</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>تقييمات الذكاء الاصطناعي</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>تقييمات الذكاء الاصطناعي لدى الزوار لـ bit Fabric، حسب ما إذا كانت مقتنعة.</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>استدعاءات أدوات MCP</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>الأدوات التي استدعاها وكلاء الذكاء الاصطناعي أكثر من غيرها.</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>مشاهدات صفحة الحالة</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>صفحات الحالة العامة التي عُرضت.</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>التطبيقات المرتبطة</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>الموافقات المكتملة: مشاريع جديدة، وبيئات جديدة، وإعادات ربط.</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>الاتصالات المفقودة</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>البيئات التي توقف bit Fabric عن قراءتها، حسب السبب.</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>الفحوصات المنفّذة</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>فحوصات الأمان وSEO والنطاق والأداء التي اكتملت.</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>الحوادث المفتوحة</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>الحوادث التي فُتحت خارج فترات الصيانة.</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>الأوامر المنفّذة</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>مرات تشغيل كل أمر خارج CI، ونسبة ما نجح منها.</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>نجاح bit new</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>نسبة مرات تشغيل bit new خارج CI التي أنشأت المشروع.</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>أين يفشل التشغيل</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>الخطوات الأكثر فشلًا.</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>رمز عند تسجيل الدخول</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>نموذج إنشاء الحساب</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>دعوة</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>رمز بالبريد الإلكتروني</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google أو GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>مفتاح المرور</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>كلمة المرور</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>ابدأ الآن</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>شاهده يعمل</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>الأسعار</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>قارن</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>المنتج</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>ما يفعله</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>الأجهزة</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>احصل عليه</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>نُسخ السطر</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>بعد فترة تجريبية</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>دون فترة تجريبية</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>مجدَّد أو منقول</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>مقتنع</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>غير مقتنع</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>لم يحدّد</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>سُحبت الموافقة</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>فصله الفريق</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>التقرير لم يعد موجودًا</value>
     </data>
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>ثبّت تعليقًا على أي موضع في الصفحة، كتابةً أو صوتًا. على حاسوبك، يتلقاه وكيل البرمجة أثناء كتابتك، فيغيّر الصفحة ويرد على التعليق ويعلّمه منجزًا. يعمل مع Claude Code وCodex وCopilot وGemini وJunie وCursor.</value>

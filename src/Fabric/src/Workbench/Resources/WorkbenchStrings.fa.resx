@@ -415,7 +415,7 @@
         <value>یک قدم جلوتر با bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>با صفحه‌های آماده‌ای مثل داشبورد فروشگاه، برنامه‌ریز شیفت و صفحه تنظیمات خود برنامه‌تان شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
+        <value>با صفحه‌های آماده‌ای مثل دستیار AI و صفحه تنظیمات خود برنامه‌تان شروع می‌شود. هرچه به کارتان می‌آید را بردارید، از بقیه یاد بگیرید و صفحه‌های خودتان را کنارشان اضافه کنید.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>بی‌خطر برای آزمودن</value>
@@ -1443,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>عضو</value>
     </data>
     <data name="ChecksTab" xml:space="preserve">
         <value>بررسی‌ها</value>
@@ -3639,6 +3639,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>هر کامپوننتی را می‌شود از کد در یک مودال نشان داد، بدون نشانه‌گذاری در صفحه.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>پنل از سرویس</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>باز شده با BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>هر کامپوننتی را می‌شود از کد در یک پنل کناری نشان داد، بدون نشانه‌گذاری در صفحه.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>پلکان سبک‌های متنی که BitText می‌کشد، سپس قلم‌ها، اندازه‌ها و وزن‌هایی که از آن‌ها ساخته شده، و در آخر توکن‌هایی که ظاهر متن داخل برخی کامپوننت‌ها را تعیین می‌کنند.</value>
     </data>
@@ -3713,6 +3722,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>کادر را پیمایش کنید</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>بازگشت به بالا</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>وسط‌چین، با پهنای حداکثر 24rem</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>بدون فاصله کناری</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>ترمینال</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>نقشه {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>در کادر انگشت بکشید</value>
@@ -4498,7 +4522,7 @@
         <value>یک قدم جلوتر</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل داشبورد فروشگاه و برنامه‌ریز شیفت.</value>
+        <value>صفحه‌های آماده برای استفاده یا یاد گرفتن، مثل دستیار AI و صفحه تنظیمات خود برنامه‌تان.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>بی‌خطر برای امتحان</value>
@@ -4528,7 +4552,7 @@
         <value>هنوز کاری نیست. وقتی عاملی روی کار طولانی‌ای مثل یک استقرار یا یک قابلیت جدید کار کند، مرحله‌ها و سؤال‌هایش از شما اینجا نشان داده می‌شود.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این میز کار روی آن اجرا می‌شود.</value>
+        <value>کارهای عامل‌ها فقط روی کامپیوتری نشان داده می‌شود که این میز کار روی آن اجرا می‌شود، و به بازبین‌هایی که دعوت کرده است.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>تابلوها</value>
@@ -4670,6 +4694,9 @@
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>نسخهٔ اول: هر چیزی که bitfabric و bitplatform منتشر می‌کنند، با آنچه هرکدام رویش اجرا می‌شود.</value>
+    </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>AdminPanel برای Linux را اضافه می‌کند، یک AppImage که خودش به‌روز می‌شود.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>

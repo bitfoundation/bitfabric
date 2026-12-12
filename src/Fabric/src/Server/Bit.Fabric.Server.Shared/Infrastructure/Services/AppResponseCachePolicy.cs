@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.OutputCaching;
@@ -150,18 +151,25 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
             clientCacheTtl = -1;
         }
 
-        if (currentTenantId is not null || context.HttpContext.Request.Query.ContainsKey(AppResponseCacheAttribute.TenantQueryParameterName))
+        if (context.HttpContext.GetEndpoint()?.Metadata is { } endpointMetadata
+            && endpointMetadata.GetMetadata<IAuthorizeData>() is not null && endpointMetadata.GetMetadata<IAllowAnonymous>() is null)
         {
-            // The Tenant rule above is a VaryByValues entry, and that is an output cache concept: it never becomes a
-            // response header, so the output cache is the only cache that can see it. Every other cache keys on the
-            // URL, which for an authenticated caller is identical across tenants - a CDN would hand tenant A's body
-            // to tenant B, and the browser's own cache would replay it to whoever signs in next on that profile,
-            // across a restart.
-            // An anonymous caller's tenant comes from the host, so its answer may stay in those caches. A signed-in
-            // member of another tenant asks for the very same url though, and would be handed the host's rows from
-            // them, so the client puts its token's tenant in the url (See AuthDelegatingHandler). The tenant is not
-            // resolved from that parameter, so an anonymous caller sending it gets the host's rows, which must not be
-            // kept where that tenant's members look.
+            // The edge hands what it keeps to anyone who asks for the url, with no token and no authorization: only what
+            // an anonymous caller may read belongs there. The output cache runs after authorization, so it keeps the entry.
+            edgeCacheTtl = -1;
+        }
+
+        if (currentTenantId is not null
+            && context.HttpContext.Request.Query.ContainsKey(AppResponseCacheAttribute.TenantQueryParameterName) is false
+            && responseCacheAtt.TenantAgnostic is false)
+        {
+            // The Tenant rule above is an output cache concept; the edge and the browser key on the url alone, and the
+            // url of a signed-in caller who does not name its tenant in it is the one an anonymous visitor of the host
+            // asks for. Anyone can create a tenant of their own (See TenantController.Create): signed in to it, they
+            // ask https://store-a.com/api/v1/ProductView/Get with no _tenant and get their own products, which the edge
+            // would then hand to every visitor of store-a.com as store A's catalogue until it expires, again and again.
+            // The app names its tenant in the url of every GET (See AuthDelegatingHandler), and TenantInUrlMiddleware
+            // turns away a caller whose token's tenant is not that one, so such a url keeps its lifetimes.
             clientCacheTtl = -1;
             edgeCacheTtl = -1;
         }

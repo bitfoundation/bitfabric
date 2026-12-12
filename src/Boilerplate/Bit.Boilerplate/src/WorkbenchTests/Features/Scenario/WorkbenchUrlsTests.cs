@@ -92,7 +92,7 @@ public class WorkbenchUrlsTests
     [TestMethod]
     public void TheShellAndBoardAddresses_Should_BeTheOnesTheSkillsName()
     {
-        Assert.AreEqual("/pages/pos-dashboard", WorkbenchUrls.Page("pos-dashboard"));
+        Assert.AreEqual("/pages/buildings", WorkbenchUrls.Page("buildings"));
         Assert.AreEqual("/boards/abc", WorkbenchUrls.Board("abc"));
     }
 

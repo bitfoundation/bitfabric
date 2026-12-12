@@ -9,46 +9,25 @@ export class WebInteropApp {
             const urlParams = new URLSearchParams(location.search);
             const action = urlParams.get('actionName');
 
-            switch (action) {
-                case 'ExternalSignInCallback':
-                    await WebInteropApp.externalSignInCallback();
-                    break;
-                case 'GetWebAuthnCredential':
-                    await WebInteropApp.getWebAuthnCredential();
-                    break;
-                case 'CreateWebAuthnCredential':
-                    await WebInteropApp.createWebAuthnCredential();
-                    break;
+            if (action === 'ExternalSignInCallback') {
+                await WebInteropApp.externalSignInCallback();
             }
         }
         catch (err) {
-            // Report the failure back to the app. This is the ONLY path that faults the TaskCompletionSource the
-            // Hybrid app is awaiting, so it must run for the WebAuthn actions too - it used to bail out whenever
-            // `localHttpPort` was absent, and the WebAuthn interop URLs never carried it, so cancelling a biometric
-            // prompt left the sign-in UI spinning until the app was restarted.
-            const urlParams = new URLSearchParams(location.search);
-            const action = urlParams.get('actionName');
-            const localHttpPort = urlParams.get('localHttpPort')?.toString();
-
-            // The WebAuthn pages are served BY the local server, so a relative URL is correct for them. The
-            // external-sign-in page is served from the web-app origin, so it needs the absolute loopback URL.
-            const isServedByLocalHttpServer = action === 'GetWebAuthnCredential' || action === 'CreateWebAuthnCredential';
-            if (!isServedByLocalHttpServer && !localHttpPort) return; // Blazor WebAssembly, Auto or Server.
-
-            const logErrorUrl = isServedByLocalHttpServer
-                ? `api/LogError`
-                : `http://localhost:${localHttpPort}/api/LogError`;
+            // Report the failure back to the app, which shows it and comes back to the front.
+            const localHttpPort = new URLSearchParams(location.search).get('localHttpPort')?.toString();
+            if (!localHttpPort) return; // Blazor WebAssembly, Auto or Server.
 
             // Blazor Hybrid:
             // A promise can be rejected with null/undefined (or an unserializable value), and a throw here would
-            // skip the fetch below and leave the TaskCompletionSource pending, so never let building the message fail.
+            // skip the fetch below, leaving the user in the browser, so never let building the message fail.
             let errMsg = String(err);
             if (err != null) {
                 try {
                     errMsg = `${JSON.stringify(err, Object.getOwnPropertyNames(err))} ${errMsg}`;
                 } catch { }
             }
-            await fetch(logErrorUrl, {
+            await fetch(`http://localhost:${localHttpPort}/api/LogError`, {
                 method: 'POST',
                 credentials: 'omit',
                 body: errMsg
@@ -103,44 +82,5 @@ export class WebInteropApp {
         if (!response.ok) {
             throw new Error(`ExternalSignInCallback was refused with status ${response.status}.`);
         }
-    }
-
-    /// The per-process token the local HTTP server requires on every request. It is placed in the interop URL by
-    /// MauiWebAuthnService / WindowsWebAuthnService, so only the app itself can drive those endpoints.
-    private static sessionToken() {
-        return new URLSearchParams(location.search).get('token') ?? '';
-    }
-
-    private static async getWebAuthnCredential() {
-        // Blazor Hybrid:
-        const token = encodeURIComponent(WebInteropApp.sessionToken());
-        const webAuthnCredentialOptions = await (await fetch(`api/GetWebAuthnCredentialOptions?token=${token}`, { credentials: 'omit' })).json();
-        const webAuthnCredential = await BitButil.webAuthn.getCredential(webAuthnCredentialOptions);
-
-        await fetch(`api/WebAuthnCredential?token=${token}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(webAuthnCredential),
-            credentials: 'omit'
-        });
-
-    }
-
-    private static async createWebAuthnCredential() {
-        // Blazor Hybrid:
-        const token = encodeURIComponent(WebInteropApp.sessionToken());
-        const webAuthnCredentialOptions = await (await fetch(`api/GetCreateWebAuthnCredentialOptions?token=${token}`, { credentials: 'omit' })).json();
-        const webAuthnCredential = await BitButil.webAuthn.createCredential(webAuthnCredentialOptions);
-
-        await fetch(`api/CreateWebAuthnCredential?token=${token}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(webAuthnCredential),
-            credentials: 'omit'
-        });
     }
 }

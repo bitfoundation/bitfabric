@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207183419_FirstCommitIndexes";
+    public override string LastMigrationId => "20261211162339_RenameDemoGroupToMembers";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -180,8 +180,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
                         ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
-                        Name = "demo",
-                        NormalizedName = "DEMO",
+                        Name = "members",
+                        NormalizedName = "MEMBERS",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
                     });
             });

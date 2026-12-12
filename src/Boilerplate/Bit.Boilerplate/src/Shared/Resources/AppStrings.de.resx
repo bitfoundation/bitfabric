@@ -552,7 +552,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Zu heute gehen</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Alles, was Sie hier sehen, funktioniert bereits - im Web, auf Android, iOS, Windows und macOS. Machen Sie es zu Ihrem und veröffentlichen Sie es.</value>
+    <value>Alles, was Sie hier sehen, funktioniert bereits - im Web, auf Android, iOS, Windows, macOS und Linux. Machen Sie es zu Ihrem und veröffentlichen Sie es.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Startseite</value>
@@ -591,7 +591,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
       <value>Code, Datenbank und Server gehören Ihnen von Anfang an – es gibt nichts zu exportieren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate – im Web, auf Android, iOS, Windows und macOS, und alles funktioniert bereits.</value>
+    <value>Boilerplate – im Web, auf Android, iOS, Windows, macOS und Linux, und alles funktioniert bereits.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Neues Passwort</value>
@@ -1505,9 +1505,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="Quota" xml:space="preserve">
     <value>Quote</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>Um die Nutzung von Funktionen einzuschränken, können Sie auf dieser Registerkarte Quoten definieren, die für jede Rolle variieren können. Zum Beispiel die Anzahl der Geräte, auf die ein Benutzer sich anmelden kann, oder die Anzahl der Male, die sie eine bestimmte App-Funktion nutzen können.</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max. privilegierte Sitzungen</value>
   </data>
@@ -1668,18 +1665,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>{0} aus dieser Benutzergruppe entfernen</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>{0} gewähren</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>{0} entziehen</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Alle {0}-Funktionen gewähren</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Alle {0}-Funktionen entziehen</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Ausgewählte Benutzergruppe aktualisieren</value>
@@ -2344,6 +2329,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Integriert: kann weder umbenannt noch gelöscht werden.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Jedes neue Mitglied tritt dieser Gruppe bei, daher erhalten alle Mitglieder, was sie vergibt.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Erstellen</value>
   </data>
@@ -2369,7 +2357,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Wählen Sie eine Benutzergruppe, um ihre Mitglieder, Funktionen und Quote zu sehen.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Wählen Sie einen Benutzer, um sein Profil und seine Sitzungen zu sehen.</value>
+    <value>Wählen Sie einen Benutzer, um Profil, Sitzungen, Funktionen und Quote zu sehen.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Umbenennen</value>
@@ -2546,6 +2534,186 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>Ihres: der Code, die Daten und der Server</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Admin-Panel</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>Todo-Liste</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Anweisungen des KI-Chatbots bearbeiten</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>Den Systemprompt ändern, dem der KI-Chatbot in jedem Gespräch folgt.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Benutzergruppen verwalten</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Benutzergruppen erstellen, umbenennen und löschen, ihre Mitglieder hinzufügen und entfernen und Gruppen und Benutzern Funktionen und Quoten geben.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Benutzer verwalten</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Benutzer löschen und von ihren Geräten abmelden. Schließt das Ansehen ein.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Personenbezogene Daten von Benutzern exportieren</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Eine Kopie der personenbezogenen Daten eines Benutzers herunterladen, für eine Anfrage, die nicht über die App kam.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>Benutzer ansehen</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>Die Benutzer, ihre Profile und die Geräte, auf denen sie angemeldet sind, ansehen, ohne etwas zu ändern.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Hintergrundjobs verwalten</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>Die laufende App untersuchen</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Verbundene Anwendungen verwalten</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>Die externen Anwendungen sehen, die Benutzer mit ihren Konten verbunden haben, und ihnen den Zugriff entziehen.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>App-Zustand ansehen</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>Status und Fehlerdetails jeder Zustandsprüfung über /bitfabric/v1/health sehen und bit Fabric diese sowie die Einstellungen der App lesen lassen.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>Dashboard ansehen</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>Die Kennzahlen und Diagramme des Dashboards zu Produkten und Kategorien ansehen.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Produkte und Kategorien verwalten</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Produkte und Kategorien hinzufügen, bearbeiten und löschen. Schließt das Ansehen ein.</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>Dashboard anpassen</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>Die Karten des Dashboards verschieben, in der Größe ändern und ausblenden. Ein Beispiel für frühen Zugang: Geben Sie eine neue Funktion zuerst einer Gruppe wie early-adopters, dann allen.</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>Produkte und Kategorien ansehen</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>Die Produkte und Kategorien ansehen, ohne sie zu ändern.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Eine Todo-Liste führen</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Eigene Todos hinzufügen, bearbeiten und löschen.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>Wie viele Geräte eines Benutzers gleichzeitig die Seiten öffnen können, die eine privilegierte Sitzung erfordern, etwa diese Admin-Seiten.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Funktionen suchen</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} von {1} gewährt</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Gewährt oder entzieht alle unten angezeigten Funktionen dieser Gruppe.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>Über {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Standard: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>Kein Limit</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Aus den Benutzergruppen: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Was die Mitglieder dieser Gruppe tun dürfen. Eine Änderung erreicht sie innerhalb von 5 Minuten, ohne Abmelden.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Diese Admin-Gruppe hat alle Funktionen, die sie haben kann, und sie lassen sich nicht ändern.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Wie viel die Mitglieder dieser Gruppe bekommen. Lassen Sie eine Quote leer für den Standard der App. Ein Mitglied bekommt die höchste Zahl unter seinen Gruppen.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Was dieser Benutzer tun darf, zusätzlich zu dem, was ihm seine Benutzergruppen geben. Eine Änderung erreicht ihn innerhalb von 5 Minuten.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Wie viel dieser Benutzer bekommt. Lassen Sie eine Quote leer, damit seine Benutzergruppen oder der Standard der App gelten. Die höchste Zahl gilt.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Mandanten verwalten</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>Die Angaben des aktuellen Mandanten ändern. Schließt das Einladen von Personen ein.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Alle Mandanten verwalten</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>Alle Mandanten der App sehen, sie ein- oder ausschalten und in jedem von ihnen handeln. Für globale Admins.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Personen in den Mandanten einladen</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Jemanden per E-Mail oder Telefonnummer einladen, dem aktuellen Mandanten beizutreten.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Mandanten, die ein Benutzer erstellen kann</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>Für wie viele Mandanten ein Benutzer Admin sein kann. Ist die Zahl erreicht, wird das Erstellen eines weiteren abgelehnt. Nur globale Admins legen sie fest.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>Sie sind bereits Admin von {0} Mandanten, mehr können Sie nicht haben.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Benutzergruppen benachrichtigen</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Allen Mitgliedern einer Benutzergruppe eine Nachricht senden, mit einer Seite der App zum Öffnen.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Minuten pro Sprachanruf</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Wie lange ein Sprachanruf mit dem KI-Chatbot höchstens dauert, bevor er auflegt.</value>
   </data>
     <!--#endif -->
 </root>

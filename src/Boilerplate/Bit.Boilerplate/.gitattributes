@@ -5,6 +5,7 @@
 
 # Ensure shell scripts remain executable on Linux by enforcing LF line endings
 *.sh text eol=lf
+.githooks/* text eol=lf
 
 # cmd.exe mis-parses LF-only labels and multi-line blocks, so batch files keep CRLF
 *.bat text eol=crlf

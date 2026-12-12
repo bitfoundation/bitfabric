@@ -552,10 +552,10 @@
     <value>برو به امروز</value>
   </data>
     <data name="HomeMessage" xml:space="preserve">
-    <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز و مک. آن را از آنِ خود کنید و منتشر کنید.</value>
+    <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز، مک و لینوکس. آن را از آنِ خود کنید و منتشر کنید.</value>
   </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، روی وب، Android، iOS، Windows و macOS، که همه‌چیزش از همین حالا کار می‌کند.</value>
+    <value>Boilerplate، روی وب، Android، iOS، Windows، macOS و Linux، که همه‌چیزش از همین حالا کار می‌کند.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
     <value>خانه</value>
@@ -1505,9 +1505,6 @@
     <data name="Quota" xml:space="preserve">
     <value>ظرفیت</value>
   </data>
-    <data name="QuotaDescription" xml:space="preserve">
-    <value>برای محدود کردن استفاده از ویژگی‌ها، می‌توانید سهمیه‌هایی را در این تب تعیین کنید که می‌تواند برای هر نقش متفاوت باشد. به عنوان مثال، تعداد دستگاه‌هایی که یک کاربر می‌تواند وارد آن‌ها شود یا تعداد دفعاتی که می‌تواند از یک ویژگی خاص اپلیکیشن استفاده کند.</value>
-  </data>
     <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>حداکثر نشست‌های امتیازدار</value>
   </data>
@@ -1668,18 +1665,6 @@
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>حذف {0} از این گروه کاربری</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>اعطای {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>لغو {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>اعطای همهٔ ویژگی‌های {0}</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>لغو همهٔ ویژگی‌های {0}</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>به‌روزرسانی گروه کاربری انتخاب‌شده</value>
@@ -2344,6 +2329,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>پیش‌ساخته: نمی‌توان نامش را تغییر داد یا حذفش کرد.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>هر عضو تازه به این گروه می‌پیوندد، پس هرچه این گروه بدهد، همه‌ی اعضا می‌گیرند.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>ایجاد</value>
   </data>
@@ -2369,7 +2357,7 @@
     <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>یک کاربر انتخاب کنید تا پروفایل و نشست‌هایش را ببینید.</value>
+    <value>یک کاربر انتخاب کنید تا پروفایل، نشست‌ها، امکانات و ظرفیتش را ببینید.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>تغییر نام</value>
@@ -2546,6 +2534,186 @@
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>مال شما: کد، داده‌ها و سرور</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>مدیریت</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>سیستم</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>پنل ادمین</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>فهرست کارها</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>ویرایش دستورالعمل‌های چت‌بات AI</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>تغییر پرامپت سیستمی که چت‌بات AI در هر گفتگو از آن پیروی می‌کند.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>مدیریت گروه‌های کاربری</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>ساختن، تغییر نام و حذف گروه‌های کاربری، افزودن و برداشتن اعضای آن‌ها، و دادن امکانات و ظرفیت به گروه‌ها و کاربران.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>مدیریت کاربران</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>حذف کاربران و خارج کردن آن‌ها از دستگاه‌هایشان. مشاهده آن‌ها را هم در بر دارد.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>خروجی گرفتن از اطلاعات شخصی کاربران</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>دریافت نسخه‌ای از اطلاعات شخصی یک کاربر، برای درخواستی که از طریق برنامه نیامده است.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>مشاهده کاربران</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>مشاهده کاربران، پروفایل‌هایشان و دستگاه‌هایی که با آن‌ها وارد شده‌اند، بدون تغییر چیزی.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>مدیریت کارهای پس‌زمینه</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>باز کردن داشبورد کارهای پس‌زمینه برای دیدن، اجرای دوباره یا حذف کارها.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>بررسی برنامه در حال اجرا</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>مدیریت برنامه‌های متصل</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>مشاهده برنامه‌های بیرونی که کاربران به حساب‌هایشان متصل کرده‌اند، و قطع دسترسی آن‌ها.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>مشاهده سلامت برنامه</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>مشاهده وضعیت و جزئیات خطای هر Health Check از طریق /bitfabric/v1/health، و اجازه به bit Fabric برای خواندن آن‌ها و تنظیمات برنامه.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>مشاهده داشبورد</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>مشاهده اعداد و نمودارهای داشبورد درباره محصولات و دسته‌ها.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>مدیریت محصولات و دسته‌ها</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>افزودن، ویرایش و حذف محصولات و دسته‌ها. مشاهده آن‌ها را هم در بر دارد.</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>شخصی‌سازی داشبورد</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>جابه‌جا کردن، تغییر اندازه و پنهان کردن کارت‌های داشبورد. نمونه‌ای از دسترسی زودهنگام: یک امکان تازه را اول به گروهی مثل early-adopters بدهید، سپس به همه.</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>مشاهده محصولات و دسته‌ها</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>مشاهده محصولات و دسته‌ها بدون تغییر آن‌ها.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>نگه‌داری فهرست کارها</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>افزودن، ویرایش و حذف کارهای خود.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>چند دستگاه از یک کاربر می‌توانند هم‌زمان صفحه‌هایی را باز کنند که به نشست امتیازدار نیاز دارند، مثل همین صفحه‌های مدیریت.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>جستجوی امکانات</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} از {1} داده شده</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>همه امکانات این گروه را که در پایین نشان داده شده‌اند می‌دهد یا پس می‌گیرد.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>از {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>پیش‌فرض: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>بدون محدودیت</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>از گروه‌های کاربری این کاربر: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>کارهایی که اعضای این گروه مجازند انجام دهند. هر تغییر ظرف 5 دقیقه به آن‌ها می‌رسد، بی‌آنکه لازم باشد از حساب خارج شوند.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>این گروه مدیریت همه امکاناتی را که می‌تواند داشته باشد دارد، و قابل تغییر نیستند.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>اعضای این گروه چقدر دریافت می‌کنند. برای استفاده از مقدار پیش‌فرض برنامه، ظرفیت را خالی بگذارید. هر عضو بالاترین عدد را از میان گروه‌هایش می‌گیرد.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>کارهایی که این کاربر مجاز است انجام دهد، علاوه بر آنچه گروه‌های کاربری‌اش به او می‌دهند. هر تغییر ظرف 5 دقیقه به او می‌رسد.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>این کاربر چقدر دریافت می‌کند. ظرفیت را خالی بگذارید تا طبق گروه‌های کاربری‌اش یا پیش‌فرض برنامه باشد. بالاترین عدد اعمال می‌شود.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>مدیریت مستأجر</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>تغییر مشخصات مستأجر فعلی. دعوت افراد به آن را هم در بر دارد.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>مدیریت همه مستأجرها</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>مشاهده همه مستأجرهای برنامه، روشن یا خاموش کردن آن‌ها و کار کردن در هر کدام از آن‌ها. برای مدیران کل.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>دعوت افراد به مستأجر</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>دعوت از یک نفر با ایمیل یا شماره تلفن برای پیوستن به مستأجر فعلی.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>مستأجرهایی که کاربر می‌تواند بسازد</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>کاربر مدیر چند مستأجر می‌تواند باشد. وقتی به این عدد برسد، ساختن مستأجر دیگر پذیرفته نمی‌شود. فقط مدیران کل آن را تعیین می‌کنند.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>شما همین حالا مدیر {0} مستأجر هستید، که بیشترین تعداد مجاز برای شماست.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>ارسال اعلان به گروه‌های کاربری</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>فرستادن پیام به همه اعضای یک گروه کاربری، همراه با صفحه‌ای از برنامه برای باز کردن.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>دقیقه‌های تماس صوتی</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>بیشترین مدتی که یک تماس صوتی با چت‌بات AI طول می‌کشد، پیش از آن‌که تماس را قطع کند.</value>
   </data>
     <!--#endif -->
 </root>

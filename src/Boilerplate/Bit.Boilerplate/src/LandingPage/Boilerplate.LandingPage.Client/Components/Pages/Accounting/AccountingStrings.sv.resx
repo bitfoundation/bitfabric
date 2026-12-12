@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Sumwise: fakturering och bokföring för frilansare i Europa</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Skicka en faktura på en minut, få betalt med kort eller bank-QR-kod och låt Sumwise matcha betalningar, arkivera kvitton och ta fram ett utkast till din momsdeklaration. Gratis för 3 fakturor i månaden.</value>
+    </data>
+    <data name="NavMonth" xml:space="preserve">
+        <value>Så fungerar det</value>
+    </data>
+    <data name="NavSavings" xml:space="preserve">
+        <value>Sparad tid</value>
+    </data>
+    <data name="NavSecurity" xml:space="preserve">
+        <value>Säkerhet</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Priser</value>
+    </data>
+    <data name="NavStart" xml:space="preserve">
+        <value>Kom igång gratis</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Fakturering och bokföring för frilansare och småföretag i Europa. Gjort i Wien sedan 2021.</value>
+    </data>
+    <data name="FooterSavings" xml:space="preserve">
+        <value>Besparingskalkylator</value>
+    </data>
+    <data name="FooterGuarantee" xml:space="preserve">
+        <value>30 dagars pengarna-tillbaka-garanti</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Fråga Sumwise</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Jag är frilansare i Tyskland. Fungerar det för mig?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Kan min redovisningskonsult se min bokföring?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Hur fungerar pengarna-tillbaka-garantin?</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Fakturering och bokföring för frilansare</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Skicka fakturan. Sumwise sköter bokföringen.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Skriv en faktura på en minut, få betalt med kort eller banköverföring och låt Sumwise matcha betalningen, arkivera kvittot och förbereda din momsdeklaration. För frilansare och småföretag i hela EU, Storbritannien och Schweiz.</value>
+    </data>
+    <data name="HeroStart" xml:space="preserve">
+        <value>Kom igång gratis</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Se priser</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Gratis för 3 fakturor i månaden, inget kort. Betalplaner från 9 € i månaden, exkl. moms.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>En faktura från appen. Ändra timmarna, timpriset eller momsen och skicka den sedan.</value>
+    </data>
+    <data name="DemoFromTrade" xml:space="preserve">
+        <value>Illustration · Wien</value>
+    </data>
+    <data name="DemoInvoice" xml:space="preserve">
+        <value>Faktura</value>
+    </data>
+    <data name="DemoBilledTo" xml:space="preserve">
+        <value>Faktureras till</value>
+    </data>
+    <data name="DemoClientCity" xml:space="preserve">
+        <value>Graz, Österrike</value>
+    </data>
+    <data name="DemoIssued" xml:space="preserve">
+        <value>Utfärdad</value>
+    </data>
+    <data name="DemoDue" xml:space="preserve">
+        <value>Förfaller</value>
+    </data>
+    <data name="DemoDescription" xml:space="preserve">
+        <value>Beskrivning</value>
+    </data>
+    <data name="DemoHours" xml:space="preserve">
+        <value>Timmar</value>
+    </data>
+    <data name="DemoRateShort" xml:space="preserve">
+        <value>Timpris</value>
+    </data>
+    <data name="DemoAmount" xml:space="preserve">
+        <value>Belopp</value>
+    </data>
+    <data name="DemoItem" xml:space="preserve">
+        <value>Illustrationer till höstkatalogen</value>
+    </data>
+    <data name="DemoSubtotal" xml:space="preserve">
+        <value>Delsumma</value>
+    </data>
+    <data name="DemoVatLine" xml:space="preserve">
+        <value>Moms 20 %</value>
+    </data>
+    <data name="DemoVatExempt" xml:space="preserve">
+        <value>Momsbefriad enligt småföretagarundantaget</value>
+    </data>
+    <data name="DemoVatExemptShort" xml:space="preserve">
+        <value>Ingen moms (småföretag)</value>
+    </data>
+    <data name="DemoTotal" xml:space="preserve">
+        <value>Totalt</value>
+    </data>
+    <data name="DemoPayWithin" xml:space="preserve">
+        <value>Betalas inom 14 dagar</value>
+    </data>
+    <data name="DemoStamp" xml:space="preserve">
+        <value>Skickad</value>
+    </data>
+    <data name="DemoInvoices" xml:space="preserve">
+        <value>Fakturor</value>
+    </data>
+    <data name="DemoNewInvoice" xml:space="preserve">
+        <value>Ny faktura</value>
+    </data>
+    <data name="DemoRate" xml:space="preserve">
+        <value>Timpris (€ per timme)</value>
+    </data>
+    <data name="DemoAddVat" xml:space="preserve">
+        <value>Lägg till moms (20 %)</value>
+    </data>
+    <data name="DemoSend" xml:space="preserve">
+        <value>Skicka faktura</value>
+    </data>
+    <data name="DemoSentTitle" xml:space="preserve">
+        <value>Fakturan har skickats</value>
+    </data>
+    <data name="DemoSentTo" xml:space="preserve">
+        <value>Till</value>
+    </data>
+    <data name="DemoSentDue" xml:space="preserve">
+        <value>Förfaller den {0}. Om betalningen dröjer får kunden en vänlig påminnelse tre dagar senare.</value>
+    </data>
+    <data name="DemoStepSent" xml:space="preserve">
+        <value>Skickad nyss</value>
+    </data>
+    <data name="DemoStepOpened" xml:space="preserve">
+        <value>Öppnad av kunden</value>
+    </data>
+    <data name="DemoStepPaid" xml:space="preserve">
+        <value>Betald och matchad</value>
+    </data>
+    <data name="DemoSentNote" xml:space="preserve">
+        <value>När betalningen når din bank matchar Sumwise den mot den här fakturan av sig själv.</value>
+    </data>
+    <data name="DemoAnother" xml:space="preserve">
+        <value>Skapa en ny faktura</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="MoneyGBP" xml:space="preserve">
+        <value>{0} £</value>
+    </data>
+    <data name="MoneyCHF" xml:space="preserve">
+        <value>{0} CHF</value>
+    </data>
+    <data name="MoneyPLN" xml:space="preserve">
+        <value>{0} zł</value>
+    </data>
+    <data name="MoneySEK" xml:space="preserve">
+        <value>{0} kr</value>
+    </data>
+    <data name="MonthEyebrow" xml:space="preserve">
+        <value>Så fungerar det</value>
+    </data>
+    <data name="MonthTitle" xml:space="preserve">
+        <value>En månad med Sumwise</value>
+    </data>
+    <data name="MonthLede" xml:space="preserve">
+        <value>Samma fem moment återkommer varje månad. Sumwise har gjort det mesta av vart och ett innan du ens tittar.</value>
+    </data>
+    <data name="Month1When" xml:space="preserve">
+        <value>Dag 1</value>
+    </data>
+    <data name="Month1Title" xml:space="preserve">
+        <value>Fakturorna går ut</value>
+    </data>
+    <data name="Month1Body" xml:space="preserve">
+        <value>Återkommande fakturor skickar sig själva kl. 08:00. En engångsfaktura tar en minut i telefonen.</value>
+    </data>
+    <data name="Month2When" xml:space="preserve">
+        <value>Dag 2 till 10</value>
+    </data>
+    <data name="Month2Title" xml:space="preserve">
+        <value>Betalningarna matchas av sig själva</value>
+    </data>
+    <data name="Month2Body" xml:space="preserve">
+        <value>Bankkopplingen synkas varje dag, och varje betalning hittar sin faktura, även när en kund betalar två på en gång.</value>
+    </data>
+    <data name="Month3When" xml:space="preserve">
+        <value>Vilken dag som helst</value>
+    </data>
+    <data name="Month3Title" xml:space="preserve">
+        <value>Kvitton med ett foto</value>
+    </data>
+    <data name="Month3Body" xml:space="preserve">
+        <value>Fota kvittot vid kassan. Sumwise läser av datum, belopp och moms och arkiverar det så att du kan kontrollera det.</value>
+    </data>
+    <data name="Month4When" xml:space="preserve">
+        <value>När momsperioden tar slut</value>
+    </data>
+    <data name="Month4Title" xml:space="preserve">
+        <value>Ett momsutkast att granska</value>
+    </data>
+    <data name="Month4Body" xml:space="preserve">
+        <value>Utkastet till deklarationen är klart, med fakturan eller kvittot bakom varje siffra. Du eller din redovisningskonsult lämnar in den.</value>
+    </data>
+    <data name="Month5When" xml:space="preserve">
+        <value>Vid årets slut</value>
+    </data>
+    <data name="Month5Title" xml:space="preserve">
+        <value>Bokföring som din redovisningskonsult kan öppna</value>
+    </data>
+    <data name="Month5Body" xml:space="preserve">
+        <value>Exportera hela året i en fil, eller ge din redovisningskonsult läsbehörighet utan kostnad.</value>
+    </data>
+    <data name="SavingsEyebrow" xml:space="preserve">
+        <value>Tiden du får tillbaka</value>
+    </data>
+    <data name="SavingsTitle" xml:space="preserve">
+        <value>Vad en månads administration egentligen kostar dig</value>
+    </data>
+    <data name="SavingsHoursLabel" xml:space="preserve">
+        <value>Timmar i månaden som du i dag lägger på fakturor, kvitton och moms</value>
+    </data>
+    <data name="SavingsRateLabel" xml:space="preserve">
+        <value>Vad en timme av ditt arbete är värd</value>
+    </data>
+    <data name="SavingsHoursValue" xml:space="preserve">
+        <value>{0} h i månaden</value>
+    </data>
+    <data name="SavingsRateValue" xml:space="preserve">
+        <value>{0} € i timmen</value>
+    </data>
+    <data name="SavingsBasis" xml:space="preserve">
+        <value>Baserat på vår undersökning 2026 bland 1 120 kunder, som lägger 70 % mindre tid på administration efter tre månader med Sumwise.</value>
+    </data>
+    <data name="SavingsLead" xml:space="preserve">
+        <value>Med Sumwise blir det ungefär</value>
+    </data>
+    <data name="SavingsHoursBack" xml:space="preserve">
+        <value>timmar tillbaka varje år</value>
+    </data>
+    <data name="SavingsMoneyBack" xml:space="preserve">
+        <value>av din tid per år, efter att du har betalat för Solo</value>
+    </data>
+    <data name="SavingsMath" xml:space="preserve">
+        <value>{0} h i månaden, 70 % mindre, under 12 månader: {1} h. {1} h à {2}, minus {3} för Solo: {4}.</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Vad som ingår</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>Allt en frilansares bokföring behöver, specificerat</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>Varje rad ingår i alla betalplaner. Gratisplanen täcker den första, för tre fakturor i månaden.</value>
+    </data>
+    <data name="ReceiptHead" xml:space="preserve">
+        <value>Kvitto 0412</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>Fakturor och offerter</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>Din logotyp och din nummerserie, en bank-QR-kod som europeiska bankappar kan skanna och en länk för kortbetalning på varje faktura.</value>
+    </data>
+    <data name="Feature1Tag" xml:space="preserve">
+        <value>1 min</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>En bankkoppling som matchar</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>Ansluter till över 2 500 europeiska banker via open banking och matchar varje betalning mot rätt faktura.</value>
+    </data>
+    <data name="Feature2Tag" xml:space="preserve">
+        <value>dagligen</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>Kvitton med foto</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>Läser av datum, belopp och moms på ett kvitto på ungefär två sekunder och sparar bilden tillsammans med verifikationen.</value>
+    </data>
+    <data name="Feature3Tag" xml:space="preserve">
+        <value>2 s</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>Momsen, förberedd</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>Ett utkast till deklaration för varje momsperiod, med fakturan eller kvittot bakom varje siffra. Du eller din redovisningskonsult lämnar in den.</value>
+    </data>
+    <data name="Feature4Tag" xml:space="preserve">
+        <value>varje period</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>Artiga påminnelser</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>En vänlig påminnelse tre dagar efter förfallodagen och en bestämdare efter fjorton. Eller ingen alls, om du föredrar det.</value>
+    </data>
+    <data name="Feature5Tag" xml:space="preserve">
+        <value>automatiskt</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>Din redovisningskonsult, inbjuden</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>Läsbehörighet för din redovisningskonsult, gratis i alla betalplaner, med export i de format som konsulten redan använder.</value>
+    </data>
+    <data name="Feature6Tag" xml:space="preserve">
+        <value>gratis</value>
+    </data>
+    <data name="ReceiptTotal" xml:space="preserve">
+        <value>Administration kvar åt dig varje månad</value>
+    </data>
+    <data name="ReceiptTotalValue" xml:space="preserve">
+        <value>ungefär 1 h</value>
+    </data>
+    <data name="VoicesEyebrow" xml:space="preserve">
+        <value>Frilansare som använder Sumwise</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>Färre söndagar med pappersarbete</value>
+    </data>
+    <data name="Voice1Trade" xml:space="preserve">
+        <value>Översättare · Porto</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>Förr tog momsdeklarationen en hel söndag. Nu är utkastet klart när kvartalet tar slut, och min redovisningskonsult granskar det på tio minuter.</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Inês Carvalho</value>
+    </data>
+    <data name="Voice2Trade" xml:space="preserve">
+        <value>Fotograf · Kraków</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>Kunderna betalar snabbare sedan varje faktura har bank-QR-koden. De flesta betalar inom en vecka nu.</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Voice3Trade" xml:space="preserve">
+        <value>UX-designer · Gent</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>Jag fotar kvittona vid kassan och glömmer dem. Vid årets slut fanns det ingen skokartong att sortera, för första gången på nio år.</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Lotte Peeters</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Säkerhet</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Säkerhet som du kan förklara för din redovisningskonsult</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>Var dina data finns, vem som kan öppna dem och hur länge de sparas, med enkla ord.</value>
+    </data>
+    <data name="SecurityResidency" xml:space="preserve">
+        <value>Lagras i Wien och Frankfurt</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Krypterat under överföring och i vila</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>TLS 1.3 mellan din enhet och oss, AES-256 för allt vi lagrar och säkerhetskopior som krypteras på samma sätt.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Det stannar i EU</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>Din bokföring lagras i datacenter i Wien och Frankfurt och lämnar aldrig Europeiska unionen.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Inloggning i två steg</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Med en autentiseringsapp eller en lösenordsnyckel. Du bestämmer vilka enheter som förblir inloggade.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>Sparas så länge lagen kräver</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>Tio år som standard, det längsta som något av våra länder kräver. Exportera allt när du vill.</value>
+    </data>
+    <data name="SecuritySample" xml:space="preserve">
+        <value>Exempeltext. Beskriv din egen lösning här, och bara det du skulle kunna visa en revisor.</value>
+    </data>
+    <data name="PlansTeaserTitle" xml:space="preserve">
+        <value>Gratis att börja, 9 € när du behöver allt</value>
+    </data>
+    <data name="PlansTeaserBody" xml:space="preserve">
+        <value>Priser per månad, exkl. moms. Alla betalplaner har 30 dagars pengarna-tillbaka-garanti, och du kan säga upp dem från månad till månad.</value>
+    </data>
+    <data name="PlansTeaserCta" xml:space="preserve">
+        <value>Jämför planerna</value>
+    </data>
+    <data name="PlanFree" xml:space="preserve">
+        <value>Gratis</value>
+    </data>
+    <data name="PlanSolo" xml:space="preserve">
+        <value>Solo</value>
+    </data>
+    <data name="PlanStudio" xml:space="preserve">
+        <value>Studio</value>
+    </data>
+    <data name="PlanCompany" xml:space="preserve">
+        <value>Company</value>
+    </data>
+    <data name="TeaserFreePrice" xml:space="preserve">
+        <value>0 €</value>
+    </data>
+    <data name="TeaserFreeNote" xml:space="preserve">
+        <value>3 fakturor i månaden</value>
+    </data>
+    <data name="TeaserSoloPrice" xml:space="preserve">
+        <value>9 €</value>
+    </data>
+    <data name="TeaserSoloNote" xml:space="preserve">
+        <value>För en frilansare</value>
+    </data>
+    <data name="TeaserStudioPrice" xml:space="preserve">
+        <value>19 €</value>
+    </data>
+    <data name="TeaserStudioNote" xml:space="preserve">
+        <value>Upp till 3 personer</value>
+    </data>
+    <data name="TeaserCompanyPrice" xml:space="preserve">
+        <value>39 €</value>
+    </data>
+    <data name="TeaserCompanyNote" xml:space="preserve">
+        <value>Upp till 10 personer</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Priser | Sumwise</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Sumwise är gratis för 3 fakturor i månaden. Solo kostar 9 €, Studio 19 € och Company 39 € i månaden, visat med eller utan moms för ditt land och med 30 dagars pengarna-tillbaka-garanti.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Planer för en person eller ett litet team, med eller utan moms</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Börja gratis med tre fakturor i månaden. Betalplaner faktureras månadsvis, kan sägas upp varje månad och har 30 dagars pengarna-tillbaka-garanti.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Planer</value>
+    </data>
+    <data name="CountryLabel" xml:space="preserve">
+        <value>Var finns ditt företag?</value>
+    </data>
+    <data name="VatToggle" xml:space="preserve">
+        <value>Visa priser inkl. moms</value>
+    </data>
+    <data name="VatRateNote" xml:space="preserve">
+        <value>{0}: moms {1} %, priser i {2}.</value>
+    </data>
+    <data name="CountryAT" xml:space="preserve">
+        <value>Österrike</value>
+    </data>
+    <data name="CountryBE" xml:space="preserve">
+        <value>Belgien</value>
+    </data>
+    <data name="CountryFR" xml:space="preserve">
+        <value>Frankrike</value>
+    </data>
+    <data name="CountryDE" xml:space="preserve">
+        <value>Tyskland</value>
+    </data>
+    <data name="CountryIE" xml:space="preserve">
+        <value>Irland</value>
+    </data>
+    <data name="CountryIT" xml:space="preserve">
+        <value>Italien</value>
+    </data>
+    <data name="CountryNL" xml:space="preserve">
+        <value>Nederländerna</value>
+    </data>
+    <data name="CountryPL" xml:space="preserve">
+        <value>Polen</value>
+    </data>
+    <data name="CountryPT" xml:space="preserve">
+        <value>Portugal</value>
+    </data>
+    <data name="CountryES" xml:space="preserve">
+        <value>Spanien</value>
+    </data>
+    <data name="CountrySE" xml:space="preserve">
+        <value>Sverige</value>
+    </data>
+    <data name="CountryCH" xml:space="preserve">
+        <value>Schweiz</value>
+    </data>
+    <data name="CountryGB" xml:space="preserve">
+        <value>Storbritannien</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>euro</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>brittiska pund</value>
+    </data>
+    <data name="CurrencyCHF" xml:space="preserve">
+        <value>schweiziska franc</value>
+    </data>
+    <data name="CurrencyPLN" xml:space="preserve">
+        <value>złoty</value>
+    </data>
+    <data name="CurrencySEK" xml:space="preserve">
+        <value>svenska kronor</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>De flesta frilansare väljer den här</value>
+    </data>
+    <data name="PerMonth" xml:space="preserve">
+        <value>i månaden</value>
+    </data>
+    <data name="PlanFreeForever" xml:space="preserve">
+        <value>Inget kort och ingen tidsgräns.</value>
+    </data>
+    <data name="PriceWithVat" xml:space="preserve">
+        <value>Inklusive {0} % moms. {1} utan moms.</value>
+    </data>
+    <data name="PriceWithoutVat" xml:space="preserve">
+        <value>Utan moms. {0} med {1} % moms.</value>
+    </data>
+    <data name="PlanChoose" xml:space="preserve">
+        <value>Välj {0}</value>
+    </data>
+    <data name="PlanFreeSummary" xml:space="preserve">
+        <value>För att prova Sumwise, eller för ett sidoprojekt med några få kunder.</value>
+    </data>
+    <data name="PlanFreeFeature1" xml:space="preserve">
+        <value>3 fakturor i månaden</value>
+    </data>
+    <data name="PlanFreeFeature2" xml:space="preserve">
+        <value>Offerter och betalningspåminnelser</value>
+    </data>
+    <data name="PlanFreeFeature3" xml:space="preserve">
+        <value>Bank-QR-kod och länk för kortbetalning</value>
+    </data>
+    <data name="PlanFreeFeature4" xml:space="preserve">
+        <value>Webb- och mobilappar, 1 person</value>
+    </data>
+    <data name="PlanSoloSummary" xml:space="preserve">
+        <value>Allt en frilansare behöver för att sköta bokföringen.</value>
+    </data>
+    <data name="PlanSoloFeature1" xml:space="preserve">
+        <value>Obegränsat antal fakturor och offerter</value>
+    </data>
+    <data name="PlanSoloFeature2" xml:space="preserve">
+        <value>1 bankkonto, synkas dagligen</value>
+    </data>
+    <data name="PlanSoloFeature3" xml:space="preserve">
+        <value>Kvitton med foto</value>
+    </data>
+    <data name="PlanSoloFeature4" xml:space="preserve">
+        <value>Ett utkast till momsdeklaration varje period</value>
+    </data>
+    <data name="PlanSoloFeature5" xml:space="preserve">
+        <value>Gratis åtkomst för din redovisningskonsult</value>
+    </data>
+    <data name="PlanStudioSummary" xml:space="preserve">
+        <value>För en liten studio som delar på arbetet och pappersarbetet.</value>
+    </data>
+    <data name="PlanStudioFeature1" xml:space="preserve">
+        <value>Allt i Solo</value>
+    </data>
+    <data name="PlanStudioFeature2" xml:space="preserve">
+        <value>Upp till 3 personer</value>
+    </data>
+    <data name="PlanStudioFeature3" xml:space="preserve">
+        <value>3 bankkonton</value>
+    </data>
+    <data name="PlanStudioFeature4" xml:space="preserve">
+        <value>Återkommande fakturor</value>
+    </data>
+    <data name="PlanStudioFeature5" xml:space="preserve">
+        <value>Fakturor i valfri valuta</value>
+    </data>
+    <data name="PlanCompanySummary" xml:space="preserve">
+        <value>För ett litet företag med anställda, flera konton och löner.</value>
+    </data>
+    <data name="PlanCompanyFeature1" xml:space="preserve">
+        <value>Allt i Studio</value>
+    </data>
+    <data name="PlanCompanyFeature2" xml:space="preserve">
+        <value>Upp till 10 personer</value>
+    </data>
+    <data name="PlanCompanyFeature3" xml:space="preserve">
+        <value>Obegränsat antal bankkonton</value>
+    </data>
+    <data name="PlanCompanyFeature4" xml:space="preserve">
+        <value>Löneexport till din redovisningskonsult</value>
+    </data>
+    <data name="PlanCompanyFeature5" xml:space="preserve">
+        <value>Telefonsupport</value>
+    </data>
+    <data name="PricingNote" xml:space="preserve">
+        <value>Vi sätter ett eget pris för varje valuta, så det ändras inte med växelkurserna. Momsen som visas är ditt lands normalskattesats. Om ditt företag har ett momsregistreringsnummer i ett annat EU-land än Österrike betalar du ingen moms till oss: då gäller omvänd skattskyldighet.</value>
+    </data>
+    <data name="GuaranteeSealDays" xml:space="preserve">
+        <value>dagars pengarna-tillbaka-garanti</value>
+    </data>
+    <data name="GuaranteeTitle" xml:space="preserve">
+        <value>30 dagar att ångra dig</value>
+    </data>
+    <data name="GuaranteeBody" xml:space="preserve">
+        <value>Om Sumwise inte passar dig skriver du till oss inom 30 dagar från din första betalning, så återbetalar vi hela beloppet.</value>
+    </data>
+    <data name="Guarantee1" xml:space="preserve">
+        <value>Inget formulär att fylla i, och inga frågor om varför.</value>
+    </data>
+    <data name="Guarantee2" xml:space="preserve">
+        <value>Återbetalningen når ditt kort eller konto inom 5 arbetsdagar.</value>
+    </data>
+    <data name="Guarantee3" xml:space="preserve">
+        <value>Din bokföring förblir din: exportera den innan du går.</value>
+    </data>
+    <data name="BillingEyebrow" xml:space="preserve">
+        <value>Fakturering</value>
+    </data>
+    <data name="BillingTitle" xml:space="preserve">
+        <value>Frågor om betalning</value>
+    </data>
+    <data name="BillingLede" xml:space="preserve">
+        <value>Assistenten på den här sidan svarar på resten. Den kan berätta hur Sumwise fungerar, men ger ingen skatterådgivning.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>Är gratisplanen verkligen gratis?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Ja. Tre fakturor i månaden, offerter och betalningspåminnelser, utan kort och utan tidsgräns. Byt till en betalplan när du behöver mer.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>Lägger ni till moms på priset?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Priserna visas utan moms om du inte slår på det. Vi tar ut moms enligt ditt lands normalskattesats. Företag med momsregistreringsnummer i ett annat EU-land betalar ingen moms tack vare omvänd skattskyldighet; österrikiska företag betalar 20 %.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>Kan jag byta eller säga upp min plan?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>När som helst, under Inställningar. En uppgradering gäller direkt och du betalar bara mellanskillnaden för resten av månaden. En nedgradering eller uppsägning gäller från slutet av månaden.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>Hur fungerar pengarna-tillbaka-garantin?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Skriv till hello@sumwise.example inom 30 dagar från din första betalning. Vi återbetalar hela beloppet till kortet eller kontot du betalade med, inom 5 arbetsdagar.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>Vad händer med min bokföring om jag slutar?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Den är din. Exportera allt som PDF och CSV när som helst. När du har sagt upp dig går kontot att läsa i 12 månader till, och sedan raderar vi det.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>Får jag en faktura för mitt abonnemang?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Varje månad, via e-post och under Inställningar. Den är förstås gjord i Sumwise.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Om Sumwise</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Sumwise startades i Wien 2021 av en skatterådgivare och en frilansande utvecklare. I dag arbetar 31 personer med det, för ungefär 48 000 frilansare och småföretag.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Vi gör program för fakturering och bokföring åt människor som hellre ägnar sig åt sitt egentliga arbete. Vi är 31 personer i Wien, och vi arbetar för ungefär 48 000 frilansare och småföretag.</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>En skatterådgivare och en frilansare</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Clara Weninger arbetade i elva år som skatterådgivare i Wien. Varje vår kom hennes frilansande kunder med samma skokartong full av kvitton och samma ursäkt.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2021 startade hon Sumwise tillsammans med Jonas Petrović, en frilansande utvecklare och en av de kunderna. Idén var enkel: om fakturorna, betalningarna och kvittona redan fanns på ett ställe skulle bokföringen till största delen sköta sig själv, och en redovisningskonsult kunde granska i stället för att knappa in siffror.</value>
+    </data>
+    <data name="StoryQuote" xml:space="preserve">
+        <value>Vi ger ingen skatterådgivning, och det kommer vi aldrig att göra. Vi sköter inmatningen, så att du och din redovisningskonsult kan sköta tänkandet.</value>
+    </data>
+    <data name="StoryQuoteBy" xml:space="preserve">
+        <value>Clara Weninger, medgrundare</value>
+    </data>
+    <data name="PromisesTitle" xml:space="preserve">
+        <value>Tre saker vi lovar</value>
+    </data>
+    <data name="Promise1Title" xml:space="preserve">
+        <value>Din bokföring är din</value>
+    </data>
+    <data name="Promise1Body" xml:space="preserve">
+        <value>Exportera allt, när som helst, i format som alla redovisningskonsulter kan öppna. Att lämna oss tar fem minuter.</value>
+    </data>
+    <data name="Promise2Title" xml:space="preserve">
+        <value>Ingen förklädd skatterådgivning</value>
+    </data>
+    <data name="Promise2Body" xml:space="preserve">
+        <value>Sumwise tar fram siffrorna och visar var var och en kommer ifrån. Besluten ligger kvar hos dig och din redovisningskonsult.</value>
+    </data>
+    <data name="Promise3Title" xml:space="preserve">
+        <value>Priser som inte smyger uppåt</value>
+    </data>
+    <data name="Promise3Body" xml:space="preserve">
+        <value>Vi meddelar alla prisändringar 60 dagar i förväg via e-post och ändrar aldrig priset för en månad som du redan har betalat.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Några av människorna bakom Sumwise</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Clara Weninger</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Medgrundare och vd, tidigare skatterådgivare</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jonas Petrović</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Medgrundare och CTO</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Aylin Demir</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Supportchef</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Mattias Lund</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Produktdesigner</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Skriv till oss</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Frågor om ditt konto, planerna eller samarbetet med din redovisningskonsult: en person svarar inom en arbetsdag.</value>
+    </data>
+    <data name="ContactHours" xml:space="preserve">
+        <value>Måndag till fredag kl. 08:00–18:00 (tid i Wien), via e-post och chatt. Telefonsupport ingår i planen Company.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Företagsuppgifter</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Den här sidan finns inte i böckerna</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Vi gick igenom varenda huvudbok och kunde inte hitta den. Den kan ha flyttats, eller så har adressen ett stavfel.</value>
+    </data>
+    <data name="NotFoundStamp" xml:space="preserve">
+        <value>SAKNAS</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Ekonomiprogram</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Fakturering och bokföring för europeiska frilansare, live på webben, iPhone, Android och Windows: en faktura du kan skapa och skicka, en besparingskalkylator och priser med eller utan moms.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Fakturaverktyg i hero-ytan</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Besparingskalkylator</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Priser med eller utan moms</value>
+    </data>
+    <data name="DemoIncludes" xml:space="preserve">
+        <value>Betalas inom 14 dagar, med bank-QR-kod och länk för kortbetalning.</value>
+    </data>
+    <data name="DemoHoursUp" xml:space="preserve">
+        <value>En timme till</value>
+    </data>
+    <data name="DemoHoursDown" xml:space="preserve">
+        <value>En timme mindre</value>
+    </data>
+    <data name="DemoRateUp" xml:space="preserve">
+        <value>Höj timpriset</value>
+    </data>
+    <data name="DemoRateDown" xml:space="preserve">
+        <value>Sänk timpriset</value>
+    </data>
+</root>

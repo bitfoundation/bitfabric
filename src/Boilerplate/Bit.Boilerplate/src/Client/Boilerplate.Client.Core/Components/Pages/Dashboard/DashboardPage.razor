@@ -25,11 +25,14 @@
                         @Localizer[nameof(AppStrings.DashboardOtherFiguresAreSamples)]
                 </BitText>
             </BitStack>
-            <BitToggleButton @bind-Checked="isEditing"
-                             Variant="BitVariant.Text"
-                             Text="@Localizer[nameof(AppStrings.Edit)]"
-                             OnIconName="@BitIconName.CheckMark"
-                             OffIconName="@BitIconName.Edit" />
+            @if (canCustomize)
+            {
+                <BitToggleButton @bind-Checked="isEditing"
+                                 Variant="BitVariant.Text"
+                                 Text="@Localizer[nameof(AppStrings.Edit)]"
+                                 OnIconName="@BitIconName.CheckMark"
+                                 OffIconName="@BitIconName.Edit" />
+            }
         </BitStack>
 
         <BitSortable TItem="DashboardWidget"

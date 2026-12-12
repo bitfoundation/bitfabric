@@ -1367,6 +1367,7 @@ public class ToolTests
         Assert.IsFalse(maui.Single(c => c.Tool.Id == "developer-mode").Needed);
 
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Any(c => c.Tool.Id == "developer-mode"));
+        Assert.IsFalse((await CheckAsync(host, new ToolNeeds { Platforms = new HashSet<Platform> { Platform.Web, Platform.Linux } })).Any(c => c.Tool.Id == "developer-mode"), "The Linux app isn't a MAUI one.");
     }
 
     [TestMethod]
@@ -1382,6 +1383,50 @@ public class ToolTests
         Assert.AreEqual("apt-get install -y python3", python.Action!.Commands[1].CommandLine);
 
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Any(c => c.Tool.Id == "python"));
+    }
+
+    [TestMethod]
+    [DataRow("apt-get", "apt-get install -y libgtk-4-1 libwebkitgtk-6.0-4 libsecret-tools xdg-utils")]
+    [DataRow("dnf", "dnf install -y gtk4 webkitgtk6.0 libsecret xdg-utils")]
+    [DataRow("pacman", "pacman -Syu --noconfirm --needed gtk4 webkitgtk-6.0 libsecret xdg-utils")]
+    public async Task WhatTheLinuxAppRunsOn_Should_BeInstalledOnLinuxWithTheDistributionsPackages(string manager, string install)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        AllInstalled(host.Runner);
+        host.Runner.Executables[manager] = $"/usr/bin/{manager}";
+        host.Runner.Executables["xdg-open"] = "/usr/bin/xdg-open";
+        host.Runner.On("ldconfig", "-p", 0, "1543 libs found in cache `/etc/ld.so.cache'\n\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n");
+        var linux = new ToolNeeds { Platforms = new HashSet<Platform> { Platform.Web, Platform.Linux } };
+
+        var gtk = (await CheckAsync(host, linux)).Single(c => c.Tool.Id == "gtk");
+
+        Assert.IsTrue(gtk.Needed);
+        Assert.AreEqual("no WebKitGTK 6.0, secret-tool", gtk.Status.Detail);
+        Assert.AreEqual(Elevation.Sudo, gtk.Action!.Elevation);
+        Assert.AreEqual(install, gtk.Action.Commands[^1].CommandLine);
+
+        host.Runner.On("ldconfig", "-p", 0, "\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n\tlibwebkitgtk-6.0.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebkitgtk-6.0.so.4\n");
+        host.Runner.Executables["secret-tool"] = "/usr/bin/secret-tool";
+        Assert.IsTrue((await CheckAsync(host, linux)).Single(c => c.Tool.Id == "gtk").Status.IsSatisfied);
+
+        Assert.IsFalse((await CheckAsync(host, new ToolNeeds())).Any(c => c.Tool.Id == "gtk"));
+    }
+
+    [TestMethod]
+    public async Task WhatTheLinuxAppRunsOn_Should_BeLeftAloneElsewhereAndInCi()
+    {
+        var linux = new ToolNeeds { Platforms = new HashSet<Platform> { Platform.Web, Platform.Linux } };
+
+        foreach (var os in new[] { HostOs.Windows, HostOs.MacOS })
+        {
+            using var host = new TestHost(os);
+            AllInstalled(host.Runner);
+            Assert.IsFalse((await CheckAsync(host, linux)).Any(c => c.Tool.Id == "gtk"), os.ToString());
+        }
+
+        using var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
+        AllInstalled(ci.Runner);
+        Assert.IsFalse((await CheckAsync(ci, linux)).Any(c => c.Tool.Id == "gtk"), "CI builds the Linux app and never opens it.");
     }
 
     [TestMethod]

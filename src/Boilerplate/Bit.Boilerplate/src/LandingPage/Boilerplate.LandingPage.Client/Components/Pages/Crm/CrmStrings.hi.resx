@@ -1,0 +1,1464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Brightlane: 5 से 50 लोगों वाली B2B सेल्स टीमों के लिए CRM</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>पाइपलाइन, ईमेल, कैलेंडर और एक फ़ोरकास्ट, जो डील आगे बढ़ते ही अपडेट हो जाता है। अपनी स्प्रेडशीट से एक दोपहर में सेट अप करें, और 14 दिनों तक मुफ़्त इस्तेमाल करें।</value>
+    </data>
+    <data name="NavProduct" xml:space="preserve">
+        <value>प्रोडक्ट</value>
+    </data>
+    <data name="NavCustomers" xml:space="preserve">
+        <value>ग्राहक</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>कीमतें</value>
+    </data>
+    <data name="NavSpreadsheets" xml:space="preserve">
+        <value>स्प्रेडशीट से तुलना</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>फ़्री ट्रायल शुरू करें</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>5 से 50 लोगों वाली B2B सेल्स टीमों के लिए CRM। 2019 से डबलिन और लिस्बन में बनाया जा रहा है।</value>
+    </data>
+    <data name="FooterHours" xml:space="preserve">
+        <value>सपोर्ट टीम सोमवार से शुक्रवार, आयरलैंड के समय के अनुसार 08:00 से 18:00 तक जवाब देती है।</value>
+    </data>
+    <data name="FooterSpreadsheets" xml:space="preserve">
+        <value>Brightlane बनाम स्प्रेडशीट</value>
+    </data>
+    <data name="FooterSecurity" xml:space="preserve">
+        <value>सुरक्षा और गोपनीयता</value>
+    </data>
+    <data name="FooterApps" xml:space="preserve">
+        <value>डेस्कटॉप और फ़ोन ऐप</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>12 लोगों के लिए इसकी कीमत क्या है?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>क्या हम अपनी स्प्रेडशीट इंपोर्ट कर सकते हैं?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>हमारा डेटा कहाँ स्टोर होता है?</value>
+    </data>
+    <data name="ChatTrial" xml:space="preserve">
+        <value>फ़्री ट्रायल शुरू करें</value>
+    </data>
+    <data name="ChatPerson" xml:space="preserve">
+        <value>किसी व्यक्ति से बात करना पसंद करेंगे? ईमेल करें</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>5 से 50 लोगों वाली B2B टीमों के लिए CRM</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>डील आगे बढ़ाएँ। फ़ोरकास्ट साथ चलेगा।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Brightlane आपकी टीम की डील, ईमेल और मीटिंग एक ही बोर्ड पर रखता है, और ऐसे फ़ोरकास्ट का हिसाब लगाता है जिसका आप सोमवार सुबह पूरे भरोसे से बचाव कर सकें। लंच के बाद अपनी स्प्रेडशीट इंपोर्ट करें और उसी दोपहर उससे बिक्री शुरू करें।</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>14 दिन का फ़्री ट्रायल शुरू करें</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>कीमतें देखें</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>कोई कार्ड नहीं चाहिए। कभी भी सब कुछ CSV के रूप में एक्सपोर्ट करें।</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>ऐप की एक पाइपलाइन। किसी डील को उसके तीरों से आगे-पीछे करें, या किसी कार्ड पर फ़ोकस करके ऐरो कीज़ इस्तेमाल करें।</value>
+    </data>
+    <data name="DemoBoardTitle" xml:space="preserve">
+        <value>पाइपलाइन, इस तिमाही</value>
+    </data>
+    <data name="DemoOpenDeals" xml:space="preserve">
+        <value>{0} खुली डील · Benelux सेल्स टीम</value>
+    </data>
+    <data name="DemoForecast" xml:space="preserve">
+        <value>वेटेड फ़ोरकास्ट</value>
+    </data>
+    <data name="DemoTarget" xml:space="preserve">
+        <value>{1} के तिमाही लक्ष्य का {0}</value>
+    </data>
+    <data name="DemoMoney" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoStageQualified" xml:space="preserve">
+        <value>क्वालिफ़ाइड</value>
+    </data>
+    <data name="DemoStageDemo" xml:space="preserve">
+        <value>डेमो</value>
+    </data>
+    <data name="DemoStageProposal" xml:space="preserve">
+        <value>प्रस्ताव</value>
+    </data>
+    <data name="DemoStageNegotiation" xml:space="preserve">
+        <value>बातचीत</value>
+    </data>
+    <data name="DemoStageWon" xml:space="preserve">
+        <value>जीती गई</value>
+    </data>
+    <data name="DemoProbability" xml:space="preserve">
+        <value>फ़ोरकास्ट में {0}% गिनी जाती है</value>
+    </data>
+    <data name="DemoNext1" xml:space="preserve">
+        <value>डिस्कवरी कॉल, गुरुवार</value>
+    </data>
+    <data name="DemoNext2" xml:space="preserve">
+        <value>डेमो बुक हुआ, सोमवार 14:00</value>
+    </data>
+    <data name="DemoNext3" xml:space="preserve">
+        <value>रेस्टोरेंट की केस स्टडी भेजें</value>
+    </data>
+    <data name="DemoNext4" xml:space="preserve">
+        <value>प्रस्ताव कल दो बार खोला गया</value>
+    </data>
+    <data name="DemoNext5" xml:space="preserve">
+        <value>शुक्रवार को फ़ॉलो-अप करें</value>
+    </data>
+    <data name="DemoNext6" xml:space="preserve">
+        <value>कॉन्ट्रैक्ट उनके वकील के पास है</value>
+    </data>
+    <data name="DemoNext7" xml:space="preserve">
+        <value>28 अक्टूबर को साइन हुई</value>
+    </data>
+    <data name="DemoMoveBack" xml:space="preserve">
+        <value>{0} को वापस {1} में ले जाएँ</value>
+    </data>
+    <data name="DemoMoveForward" xml:space="preserve">
+        <value>{0} को {1} में ले जाएँ</value>
+    </data>
+    <data name="DemoEmptyStage" xml:space="preserve">
+        <value>यहाँ अभी कोई डील नहीं है</value>
+    </data>
+    <data name="DemoKeyboardHint" xml:space="preserve">
+        <value>टिप: किसी कार्ड पर फ़ोकस करें और उसे खिसकाने के लिए ← या → दबाएँ।</value>
+    </data>
+    <data name="DemoWonSoFar" xml:space="preserve">
+        <value>इस तिमाही अब तक {0} की डील जीतीं</value>
+    </data>
+    <data name="DemoStatusMoved" xml:space="preserve">
+        <value>{0} को {1} में ले जाया गया। फ़ोरकास्ट {2}।</value>
+    </data>
+    <data name="DemoStatusWon" xml:space="preserve">
+        <value>{0} जीत ली गई: तिमाही में {1} जुड़े।</value>
+    </data>
+    <data name="LogosTitle" xml:space="preserve">
+        <value>1,400 सेल्स टीमें Brightlane पर अपनी पाइपलाइन चलाती हैं</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>आँकड़ों में Brightlane</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>11</value>
+    </data>
+    <data name="Stat1Unit" xml:space="preserve">
+        <value>मिनट</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>किसी टीम की स्प्रेडशीट इंपोर्ट करने का मीडियन समय</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>4.6</value>
+    </data>
+    <data name="Stat2Unit" xml:space="preserve">
+        <value>घंटे</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>हर सेल्सपर्सन के लिए हर हफ़्ते बचा समय, हमारे ग्राहक सर्वे के अनुसार</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>38</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>देश, जहाँ Brightlane टीमें बिक्री करती हैं</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>99.95%</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>पिछले 12 महीनों में अपटाइम</value>
+    </data>
+    <data name="StatsNote" xml:space="preserve">
+        <value>बचाए गए समय का आँकड़ा सितंबर 2026 में 312 ग्राहक टीमों के सर्वे से लिया गया है। अपटाइम हर मिनट एक बाहरी मॉनिटर से मापा जाता है।</value>
+    </data>
+    <data name="ProductEyebrow" xml:space="preserve">
+        <value>इसमें क्या है</value>
+    </data>
+    <data name="ProductTitle" xml:space="preserve">
+        <value>छह काम जो आपके सेल्सपर्सन दिनभर करते हैं, हर एक अब कुछ क्लिक छोटा</value>
+    </data>
+    <data name="ProductLede" xml:space="preserve">
+        <value>न कोई मॉड्यूल ख़रीदना, न उन्हें सेट अप करने के लिए कोई कंसल्टेंट। नीचे दी गई हर चीज़ हर प्लान में है, जब तक कीमतों वाला पेज कुछ और न कहे।</value>
+    </data>
+    <data name="Cap1Tag" xml:space="preserve">
+        <value>पाइपलाइन</value>
+    </data>
+    <data name="Cap1Title" xml:space="preserve">
+        <value>ऐसे बोर्ड जो आपके बेचने के तरीके से मेल खाते हैं</value>
+    </data>
+    <data name="Cap1Body" xml:space="preserve">
+        <value>आपके स्टेज, आपकी संभावनाएँ, हर प्रोडक्ट लाइन के लिए एक बोर्ड। किसी डील को ड्रैग करें, या कीबोर्ड से खिसकाएँ।</value>
+    </data>
+    <data name="Cap1Detail" xml:space="preserve">
+        <value>Business पर 20 पाइपलाइन तक</value>
+    </data>
+    <data name="Cap2Tag" xml:space="preserve">
+        <value>इनबॉक्स</value>
+    </data>
+    <data name="Cap2Title" xml:space="preserve">
+        <value>ईमेल और मीटिंग, डील पर ही दर्ज</value>
+    </data>
+    <data name="Cap2Body" xml:space="preserve">
+        <value>अपने काम का मेलबॉक्स और कैलेंडर कनेक्ट करें। किसी संपर्क के साथ हर थ्रेड और मीटिंग सही डील पर पहुँच जाती है, बिना BCC की तरकीबों के।</value>
+    </data>
+    <data name="Cap2Detail" xml:space="preserve">
+        <value>Google Workspace, Microsoft 365 या कोई भी IMAP सर्वर</value>
+    </data>
+    <data name="Cap3Tag" xml:space="preserve">
+        <value>फ़ोरकास्ट</value>
+    </data>
+    <data name="Cap3Title" xml:space="preserve">
+        <value>ऐसा फ़ोरकास्ट जिसे किसी को दोबारा नहीं बनाना पड़ता</value>
+    </data>
+    <data name="Cap3Body" xml:space="preserve">
+        <value>स्टेज के हिसाब से वेटेड, डील संभालने वाले सेल्सपर्सन द्वारा एडजस्ट किया हुआ, और हर सोमवार 08:00 बजे पिछली तिमाही से तुलना के साथ।</value>
+    </data>
+    <data name="Cap3Detail" xml:space="preserve">
+        <value>डील आगे बढ़ते ही अपडेट होता है, किसी फ़ॉर्मूले से नहीं</value>
+    </data>
+    <data name="Cap4Tag" xml:space="preserve">
+        <value>फ़ॉलो-अप</value>
+    </data>
+    <data name="Cap4Title" xml:space="preserve">
+        <value>कुछ भी किसी के दिमाग़ में अटका नहीं रहता</value>
+    </data>
+    <data name="Cap4Body" xml:space="preserve">
+        <value>हर डील के साथ तारीख़ वाला एक अगला कदम होता है। जिन डील में यह नहीं होता, वे सोमवार की सूची में सबसे ऊपर आती हैं, ताकि स्टैंड-अप से पहले उनका अगला कदम तय हो जाए।</value>
+    </data>
+    <data name="Cap4Detail" xml:space="preserve">
+        <value>ईमेल, फ़ोन और डेस्कटॉप पर रिमाइंडर</value>
+    </data>
+    <data name="Cap5Tag" xml:space="preserve">
+        <value>रिपोर्ट</value>
+    </data>
+    <data name="Cap5Title" xml:space="preserve">
+        <value>ऐसी रिपोर्ट जिन्हें आपका बोर्ड सच में पढ़ेगा</value>
+    </data>
+    <data name="Cap5Body" xml:space="preserve">
+        <value>विन रेट, सेल्स साइकिल की लंबाई और हर सेल्सपर्सन का रेवेन्यू, तिमाही या टीम के हिसाब से फ़िल्टर करके, PDF या CSV के रूप में भेजा जाता है।</value>
+    </data>
+    <data name="Cap5Detail" xml:space="preserve">
+        <value>Business पर शेड्यूल्ड रिपोर्ट ईमेल</value>
+    </data>
+    <data name="Cap6Tag" xml:space="preserve">
+        <value>मोबाइल</value>
+    </data>
+    <data name="Cap6Title" xml:space="preserve">
+        <value>कार तक पहुँचने से पहले ही मीटिंग दर्ज करें</value>
+    </data>
+    <data name="Cap6Body" xml:space="preserve">
+        <value>फ़ोन ऐप दो टैप में कॉल नोट सहेज लेते हैं और बेसमेंट की कार पार्किंग में भी काम करते रहते हैं, फिर सिग्नल लौटते ही सिंक हो जाते हैं।</value>
+    </data>
+    <data name="Cap6Detail" xml:space="preserve">
+        <value>iPhone, iPad और Android, ऑफ़लाइन भी</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>ग्राहक की कहानी</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Nordvik का फ़ोरकास्ट पहले बस एक अंदाज़ा होता था। पिछली तिमाही में वह सिर्फ़ 6% चूका।</value>
+    </data>
+    <data name="CaseBody1" xml:space="preserve">
+        <value>Nordvik Industrial, गोथेनबर्ग और ओस्लो से शिपयार्ड को पंप और वाल्व बेचती है। इसके 22 सेल्सपर्सन अपनी पाइपलाइन 14 टैब वाली एक साझा स्प्रेडशीट में रखते थे, और शुक्रवार की दोपहर उसे अप-टू-डेट करने में निकल जाती थी।</value>
+    </data>
+    <data name="CaseBody2" xml:space="preserve">
+        <value>मार्च 2026 में वे एक हफ़्ते में Brightlane पर आ गए, और शुरुआत उसी स्प्रेडशीट से की। छह महीने बाद, सेल्स टीम लीडर अब अपने शुक्रवार ग्राहकों के साथ बिताते हैं।</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>सोमवार की मीटिंग अब आँकड़ों पर बहस नहीं, डील पर बातचीत होती है।</value>
+    </data>
+    <data name="CaseQuoteName" xml:space="preserve">
+        <value>Ingrid Saether</value>
+    </data>
+    <data name="CaseQuoteRole" xml:space="preserve">
+        <value>हेड ऑफ़ सेल्स, Nordvik Industrial</value>
+    </data>
+    <data name="CaseCompany" xml:space="preserve">
+        <value>औद्योगिक पंप और वाल्व · 22 सेल्सपर्सन</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>±6%</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>Q3 2026 में फ़ोरकास्ट की चूक; पहले यह ±27% थी</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>5</value>
+    </data>
+    <data name="CaseNumber2Unit" xml:space="preserve">
+        <value>घंटे</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>हर सेल्स टीम लीडर के लिए हर हफ़्ते बचे</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>21% → 30%</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>विन रेट, पहले की तिमाही और बाद की तिमाही में</value>
+    </data>
+    <data name="CasePeriod" xml:space="preserve">
+        <value>आँकड़े Nordvik की अपनी रिपोर्ट से, Q1 और Q3 2026।</value>
+    </data>
+    <data name="CompareEyebrow" xml:space="preserve">
+        <value>CRM चुनना</value>
+    </data>
+    <data name="CompareTitle" xml:space="preserve">
+        <value>स्प्रेडशीट, Brightlane, या कोई एंटरप्राइज़ सुइट?</value>
+    </data>
+    <data name="CompareSpreadsheet" xml:space="preserve">
+        <value>स्प्रेडशीट</value>
+    </data>
+    <data name="CompareSuite" xml:space="preserve">
+        <value>एंटरप्राइज़ सुइट</value>
+    </data>
+    <data name="CompareRow1" xml:space="preserve">
+        <value>इस्तेमाल के लिए तैयार</value>
+    </data>
+    <data name="CompareRow1Sheet" xml:space="preserve">
+        <value>आज ही, लेकिन हर हिस्सा आपको ख़ुद बनाना पड़ता है</value>
+    </data>
+    <data name="CompareRow1Us" xml:space="preserve">
+        <value>आज दोपहर तक, आपके अपने डेटा के साथ</value>
+    </data>
+    <data name="CompareRow1Suite" xml:space="preserve">
+        <value>दो से छह महीने के प्रोजेक्ट के बाद</value>
+    </data>
+    <data name="CompareRow2" xml:space="preserve">
+        <value>इसे अप-टू-डेट कौन रखता है</value>
+    </data>
+    <data name="CompareRow2Sheet" xml:space="preserve">
+        <value>जिसे याद रहे</value>
+    </data>
+    <data name="CompareRow2Us" xml:space="preserve">
+        <value>सेल्सपर्सन, ईमेल या फ़ोन से दो क्लिक में</value>
+    </data>
+    <data name="CompareRow2Suite" xml:space="preserve">
+        <value>सेल्सपर्सन, लंबे फ़ॉर्म भरकर</value>
+    </data>
+    <data name="CompareRow3" xml:space="preserve">
+        <value>फ़ोरकास्ट</value>
+    </data>
+    <data name="CompareRow3Sheet" xml:space="preserve">
+        <value>एक फ़ॉर्मूला, जिसे किसी को संभालना पड़ता है</value>
+    </data>
+    <data name="CompareRow3Us" xml:space="preserve">
+        <value>वेटेड, और डील आगे बढ़ते ही अपडेट</value>
+    </data>
+    <data name="CompareRow3Suite" xml:space="preserve">
+        <value>कॉन्फ़िगर किया जा सकता है, जब कोई इसे कॉन्फ़िगर करे</value>
+    </data>
+    <data name="CompareRow4" xml:space="preserve">
+        <value>ईमेल हिस्ट्री</value>
+    </data>
+    <data name="CompareRow4Sheet" xml:space="preserve">
+        <value>हाथ से पेस्ट की हुई, अगर की गई हो तो</value>
+    </data>
+    <data name="CompareRow4Us" xml:space="preserve">
+        <value>अपने आप डील पर दर्ज</value>
+    </data>
+    <data name="CompareRow4Suite" xml:space="preserve">
+        <value>एक ऐड-ऑन के ज़रिए</value>
+    </data>
+    <data name="CompareRow5" xml:space="preserve">
+        <value>एडमिन की ज़रूरत</value>
+    </data>
+    <data name="CompareRow5Sheet" xml:space="preserve">
+        <value>कोई नहीं, जब तक कुछ टूट न जाए</value>
+    </data>
+    <data name="CompareRow5Us" xml:space="preserve">
+        <value>50 से कम लोगों की टीमों के लिए कोई नहीं</value>
+    </data>
+    <data name="CompareRow5Suite" xml:space="preserve">
+        <value>अक्सर एक फ़ुल-टाइम एडमिन</value>
+    </data>
+    <data name="CompareMore" xml:space="preserve">
+        <value>स्प्रेडशीट से पूरी तुलना पढ़ें, यह भी कि वे कहाँ बेहतर हैं</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>सेल्स टीम लीडरों से</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>टीमें बिना कहे इसे खोलती हैं</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>चार साल में हमने तीन CRM आज़माए। Brightlane पहला है जिसे हमारे सेल्सपर्सन किसी के कहने से पहले ही खोल लेते हैं।</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Priya Raman</value>
+    </data>
+    <data name="Review1Role" xml:space="preserve">
+        <value>सेल्स डायरेक्टर, Tessera Labs, 14 सेल्सपर्सन</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>हमारी 6,000 पंक्तियों वाली शीट इंपोर्ट करने में बीस मिनट लगे, और इसने 340 डुप्लिकेट ढूँढ निकाले जिन्हें हम दो-दो बार कॉल कर रहे थे।</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Mateus Oliveira</value>
+    </data>
+    <data name="Review2Role" xml:space="preserve">
+        <value>संस्थापक, Okapi Freight, लिस्बन</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>मैं साइट विज़िट के बीच अपने फ़ोन पर फ़ोरकास्ट देखती हूँ, और यह वही संख्या होती है जो मेरी टीम देखती है।</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Hannah Becker</value>
+    </data>
+    <data name="Review3Role" xml:space="preserve">
+        <value>हेड ऑफ़ सेल्स, Vireo Solar, फ़्राइबर्ग</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>सुरक्षा और गोपनीयता</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>आपका डेटा कहाँ रहता है, और उसे कौन देख सकता है</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>वे बातें जो आपका IT प्रमुख पूछेगा, आसान शब्दों में।</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>EU में होस्ट किया गया</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>डेटा फ़्रैंकफ़र्ट और डबलिन के डेटा सेंटर में स्टोर होता है, और EU में ही रहता है, जब तक आप कोई ऐसा टूल कनेक्ट न करें जो उसे कहीं और ले जाए।</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>एन्क्रिप्टेड, और बैकअप के साथ</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>ट्रांज़िट में TLS 1.3, स्टोरेज में AES-256, और हर दिन एक बैकअप, जो 35 दिनों तक रखा जाता है।</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>साइन-इन आपके नियंत्रण में</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>हर प्लान पर टू-फ़ैक्टर साइन-इन। Business और Enterprise पर SAML सिंगल साइन-ऑन और SCIM प्रोविज़निंग।</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>GDPR, कागज़ पर भी</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>एक डेटा प्रोसेसिंग एग्रीमेंट, जिस पर आप ऑनलाइन साइन कर सकते हैं, और हमारे हर सबप्रोसेसर की एक सार्वजनिक सूची।</value>
+    </data>
+    <data name="SealSample" xml:space="preserve">
+        <value>सैंपल</value>
+    </data>
+    <data name="Seal1Name" xml:space="preserve">
+        <value>ISO/IEC 27001</value>
+    </data>
+    <data name="Seal1Detail" xml:space="preserve">
+        <value>सूचना सुरक्षा</value>
+    </data>
+    <data name="Seal2Name" xml:space="preserve">
+        <value>SOC 2 Type II</value>
+    </data>
+    <data name="Seal2Detail" xml:space="preserve">
+        <value>ऑडिट रिपोर्ट</value>
+    </data>
+    <data name="Seal3Name" xml:space="preserve">
+        <value>GDPR DPA</value>
+    </data>
+    <data name="Seal3Detail" xml:space="preserve">
+        <value>ऑनलाइन साइन किया गया</value>
+    </data>
+    <data name="SealsNote" xml:space="preserve">
+        <value>ये बैज सिर्फ़ प्लेसहोल्डर हैं। केवल वही सर्टिफ़िकेशन दिखाएँ जो आपकी कंपनी के पास हैं, हर एक के साथ उसके सर्टिफ़िकेट या रिपोर्ट का लिंक दें।</value>
+    </data>
+    <data name="AppsEyebrow" xml:space="preserve">
+        <value>ऐप</value>
+    </data>
+    <data name="AppsTitle" xml:space="preserve">
+        <value>डेस्क पर भी, जेब में भी</value>
+    </data>
+    <data name="AppsLede" xml:space="preserve">
+        <value>एक खाता और वही पाइपलाइन, ब्राउज़र में, Windows और Mac पर, और iPhone, iPad और Android पर।</value>
+    </data>
+    <data name="AppsWebDetail" xml:space="preserve">
+        <value>कोई भी मौजूदा ब्राउज़र। कुछ भी इंस्टॉल नहीं करना।</value>
+    </data>
+    <data name="AppsWindowsDetail" xml:space="preserve">
+        <value>Windows 10 और 11, डेस्कटॉप नोटिफ़िकेशन के साथ</value>
+    </data>
+    <data name="AppsMacDetail" xml:space="preserve">
+        <value>macOS 13 या उससे नया, App Store से</value>
+    </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>64-बिट Linux, एक AppImage जो ख़ुद को अपडेट करता है</value>
+    </data>
+    <data name="AppsIosDetail" xml:space="preserve">
+        <value>iOS 17 या उससे नया, ऑफ़लाइन काम करता है</value>
+    </data>
+    <data name="AppsAndroidDetail" xml:space="preserve">
+        <value>Android 10 या उससे नया, ऑफ़लाइन काम करता है</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>आपकी पाइपलाइन, आज दोपहर तक तैयार</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>Business के हर फ़ीचर के साथ 14 दिन का ट्रायल शुरू करें, अपनी स्प्रेडशीट इंपोर्ट करें और अपनी टीम को आमंत्रित करें। न कार्ड चाहिए, न कुछ इंस्टॉल करना है।</value>
+    </data>
+    <data name="TalkToSales" xml:space="preserve">
+        <value>सेल्स टीम से बात करें</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>कीमतें | Brightlane</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Brightlane के प्लान €12 प्रति सीट प्रति माह से, सालाना बिलिंग पर। कीमतें यूरो, डॉलर या पाउंड में, 14 दिन का फ़्री ट्रायल, और हर प्लान की आमने-सामने तुलना।</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>हर सीट की एक ही कीमत। हर महीने भुगतान करें, या सालाना भुगतान पर 20% बचाएँ।</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>हर प्लान में असीमित संपर्क और डील, डेस्कटॉप और फ़ोन ऐप, और ईमेल व कैलेंडर सिंक है। चुनने से पहले Business को 14 दिनों तक मुफ़्त आज़माएँ।</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>प्लान</value>
+    </data>
+    <data name="BillingLabel" xml:space="preserve">
+        <value>बिलिंग</value>
+    </data>
+    <data name="BillingMonthly" xml:space="preserve">
+        <value>मासिक</value>
+    </data>
+    <data name="BillingYearly" xml:space="preserve">
+        <value>सालाना</value>
+    </data>
+    <data name="BillingSave" xml:space="preserve">
+        <value>{0}% बचाएँ</value>
+    </data>
+    <data name="CurrencyLabel" xml:space="preserve">
+        <value>मुद्रा</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>यूरो</value>
+    </data>
+    <data name="CurrencyUSD" xml:space="preserve">
+        <value>अमेरिकी डॉलर</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>पाउंड स्टर्लिंग</value>
+    </data>
+    <data name="PriceEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="PriceUSD" xml:space="preserve">
+        <value>${0}</value>
+    </data>
+    <data name="PriceGBP" xml:space="preserve">
+        <value>£{0}</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>ज़्यादातर टीमें इसे चुनती हैं</value>
+    </data>
+    <data name="PlanCustom" xml:space="preserve">
+        <value>कस्टम</value>
+    </data>
+    <data name="PlanEnterpriseBilling" xml:space="preserve">
+        <value>50 सीटों से शुरू, इनवॉइस के साथ सालाना कॉन्ट्रैक्ट पर</value>
+    </data>
+    <data name="PerSeatMonth" xml:space="preserve">
+        <value>प्रति सीट प्रति माह</value>
+    </data>
+    <data name="BilledYearly" xml:space="preserve">
+        <value>{0} प्रति सीट, साल में एक बार बिल किया जाता है।</value>
+    </data>
+    <data name="YearSaving" xml:space="preserve">
+        <value>आप प्रति सीट {0} बचाते हैं ({1}%)।</value>
+    </data>
+    <data name="BilledMonthly" xml:space="preserve">
+        <value>हर महीने बिल किया जाता है। कभी भी रद्द करें।</value>
+    </data>
+    <data name="PlanTrial" xml:space="preserve">
+        <value>फ़्री ट्रायल शुरू करें</value>
+    </data>
+    <data name="CurrencyNote" xml:space="preserve">
+        <value>कीमतें यूरो में तय की जाती हैं। डॉलर और पाउंड की कीमतें एक तय दर पर निकाली जाती हैं (1 EUR = 1.16 USD = 0.84 GBP, जिसकी हर जनवरी में समीक्षा होती है) और निकटतम 50 सेंट या पेंस तक राउंड की जाती हैं। हर मुद्रा में सालाना कीमत, मासिक कीमत से 20% कम है। कीमतों में VAT और सेल्स टैक्स शामिल नहीं हैं, जो लागू होने पर जोड़े जाते हैं।</value>
+    </data>
+    <data name="PlanStarter" xml:space="preserve">
+        <value>Starter</value>
+    </data>
+    <data name="PlanStarterSummary" xml:space="preserve">
+        <value>10 लोगों तक की पहली सेल्स टीम के लिए।</value>
+    </data>
+    <data name="PlanStarterFeature1" xml:space="preserve">
+        <value>1 पाइपलाइन, असीमित डील</value>
+    </data>
+    <data name="PlanStarterFeature2" xml:space="preserve">
+        <value>ईमेल और कैलेंडर सिंक</value>
+    </data>
+    <data name="PlanStarterFeature3" xml:space="preserve">
+        <value>वेटेड फ़ोरकास्ट</value>
+    </data>
+    <data name="PlanStarterFeature4" xml:space="preserve">
+        <value>डेस्कटॉप और फ़ोन ऐप</value>
+    </data>
+    <data name="PlanTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PlanTeamSummary" xml:space="preserve">
+        <value>50 लोगों तक की ऐसी सेल्स टीम के लिए, जो एक से ज़्यादा चीज़ें बेचती है।</value>
+    </data>
+    <data name="PlanTeamFeature1" xml:space="preserve">
+        <value>5 पाइपलाइन, प्रोडक्ट और प्राइस लिस्ट</value>
+    </data>
+    <data name="PlanTeamFeature2" xml:space="preserve">
+        <value>सेल्सपर्सन के हिसाब से फ़ोरकास्ट, एडजस्टमेंट के साथ</value>
+    </data>
+    <data name="PlanTeamFeature3" xml:space="preserve">
+        <value>20 वर्कफ़्लो ऑटोमेशन</value>
+    </data>
+    <data name="PlanTeamFeature4" xml:space="preserve">
+        <value>ईमेल टेम्पलेट और शेड्यूलिंग लिंक</value>
+    </data>
+    <data name="PlanBusiness" xml:space="preserve">
+        <value>Business</value>
+    </data>
+    <data name="PlanBusinessSummary" xml:space="preserve">
+        <value>एक ही खाते में कई टीमों के लिए, 50 सीटों तक।</value>
+    </data>
+    <data name="PlanBusinessFeature1" xml:space="preserve">
+        <value>20 पाइपलाइन, टीम के हिसाब से अनुमतियाँ</value>
+    </data>
+    <data name="PlanBusinessFeature2" xml:space="preserve">
+        <value>SAML सिंगल साइन-ऑन और SCIM</value>
+    </data>
+    <data name="PlanBusinessFeature3" xml:space="preserve">
+        <value>शेड्यूल्ड रिपोर्ट और एक सैंडबॉक्स</value>
+    </data>
+    <data name="PlanBusinessFeature4" xml:space="preserve">
+        <value>4 कार्य-घंटों के भीतर जवाब</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>50 या उससे ज़्यादा सीटों के लिए, या ऐसे कॉन्ट्रैक्ट के लिए जो आपके वकीलों ने लिखा हो।</value>
+    </data>
+    <data name="PlanEnterpriseFeature1" xml:space="preserve">
+        <value>Business की हर चीज़</value>
+    </data>
+    <data name="PlanEnterpriseFeature2" xml:space="preserve">
+        <value>ऑडिट लॉग और 99.9% अपटाइम SLA</value>
+    </data>
+    <data name="PlanEnterpriseFeature3" xml:space="preserve">
+        <value>आपका अपना नामित सक्सेस मैनेजर</value>
+    </data>
+    <data name="PlanEnterpriseFeature4" xml:space="preserve">
+        <value>एक घंटे के भीतर जवाब, चौबीसों घंटे</value>
+    </data>
+    <data name="TrialEyebrow" xml:space="preserve">
+        <value>फ़्री ट्रायल</value>
+    </data>
+    <data name="TrialTitle" xml:space="preserve">
+        <value>Business के 14 दिन, और उसके बाद क्या होता है</value>
+    </data>
+    <data name="TrialLede" xml:space="preserve">
+        <value>पूरी टीम अपने असली डेटा के साथ सब कुछ आज़मा सकती है। न कार्ड, न सेल्स कॉल, और ट्रायल ख़त्म होने पर कोई सरप्राइज़ नहीं।</value>
+    </data>
+    <data name="Trial1Day" xml:space="preserve">
+        <value>दिन 1</value>
+    </data>
+    <data name="Trial1Title" xml:space="preserve">
+        <value>Business का सब कुछ, 50 लोगों तक के लिए</value>
+    </data>
+    <data name="Trial1Body" xml:space="preserve">
+        <value>अपनी स्प्रेडशीट इंपोर्ट करें, मेलबॉक्स कनेक्ट करें और टीम को आमंत्रित करें। कहीं भी कार्ड नहीं माँगा जाता।</value>
+    </data>
+    <data name="Trial2Day" xml:space="preserve">
+        <value>दिन 10</value>
+    </data>
+    <data name="Trial2Title" xml:space="preserve">
+        <value>एक रिमाइंडर, जिसमें दिखे कि आपने क्या बनाया है</value>
+    </data>
+    <data name="Trial2Body" xml:space="preserve">
+        <value>खाते के मालिक को एक ईमेल मिलता है: कितनी डील, लोग और पाइपलाइन सेट हो चुके हैं, और उनके लिए कौन-सा प्लान सही रहेगा।</value>
+    </data>
+    <data name="Trial3Day" xml:space="preserve">
+        <value>दिन 14</value>
+    </data>
+    <data name="Trial3Title" xml:space="preserve">
+        <value>प्लान चुनें, सब कुछ अपने पास रखें</value>
+    </data>
+    <data name="Trial3Body" xml:space="preserve">
+        <value>एक प्लान चुनें और कार्ड से भुगतान करें या इनवॉइस माँगें। आपका डेटा, सेटिंग्स और इतिहास बिल्कुल वैसे ही रहते हैं।</value>
+    </data>
+    <data name="Trial4Day" xml:space="preserve">
+        <value>दिन 15</value>
+    </data>
+    <data name="Trial4Title" xml:space="preserve">
+        <value>अभी तक प्लान नहीं चुना? सिर्फ़ देखने की अनुमति</value>
+    </data>
+    <data name="Trial4Body" xml:space="preserve">
+        <value>खाता रुक जाता है: हर कोई अब भी देख और एक्सपोर्ट कर सकता है, पर कोई बदलाव नहीं कर सकता। प्लान चुनते ही यह तुरंत फिर से चालू हो जाता है।</value>
+    </data>
+    <data name="Trial5Day" xml:space="preserve">
+        <value>दिन 75</value>
+    </data>
+    <data name="Trial5Title" xml:space="preserve">
+        <value>चेतावनी के बाद डिलीट</value>
+    </data>
+    <data name="Trial5Body" xml:space="preserve">
+        <value>साठ दिन बाद हम खाता और उसका डेटा डिलीट कर देते हैं। मालिक को एक हफ़्ता पहले एक ईमेल मिलता है, जिसमें सब कुछ एक्सपोर्ट करने का लिंक होता है।</value>
+    </data>
+    <data name="MatrixEyebrow" xml:space="preserve">
+        <value>प्लान की तुलना</value>
+    </data>
+    <data name="MatrixTitle" xml:space="preserve">
+        <value>हर प्लान, हर फ़ीचर</value>
+    </data>
+    <data name="MatrixPick" xml:space="preserve">
+        <value>प्लान दिखाएँ</value>
+    </data>
+    <data name="MatrixIncluded" xml:space="preserve">
+        <value>शामिल</value>
+    </data>
+    <data name="MatrixExcluded" xml:space="preserve">
+        <value>शामिल नहीं</value>
+    </data>
+    <data name="MatrixUnlimited" xml:space="preserve">
+        <value>असीमित</value>
+    </data>
+    <data name="MatrixGroupPipeline" xml:space="preserve">
+        <value>पाइपलाइन और डील</value>
+    </data>
+    <data name="MatrixPipelines" xml:space="preserve">
+        <value>पाइपलाइन</value>
+    </data>
+    <data name="MatrixContacts" xml:space="preserve">
+        <value>संपर्क और डील</value>
+    </data>
+    <data name="MatrixCustomFields" xml:space="preserve">
+        <value>कस्टम फ़ील्ड</value>
+    </data>
+    <data name="MatrixProducts" xml:space="preserve">
+        <value>प्रोडक्ट और प्राइस लिस्ट</value>
+    </data>
+    <data name="MatrixGroupEmail" xml:space="preserve">
+        <value>ईमेल और कैलेंडर</value>
+    </data>
+    <data name="MatrixSync" xml:space="preserve">
+        <value>ईमेल और कैलेंडर की दोतरफ़ा सिंक</value>
+    </data>
+    <data name="MatrixTemplates" xml:space="preserve">
+        <value>ईमेल टेम्पलेट</value>
+    </data>
+    <data name="MatrixScheduling" xml:space="preserve">
+        <value>शेड्यूलिंग लिंक</value>
+    </data>
+    <data name="MatrixGroupForecast" xml:space="preserve">
+        <value>फ़ोरकास्ट और रिपोर्ट</value>
+    </data>
+    <data name="MatrixWeighted" xml:space="preserve">
+        <value>वेटेड फ़ोरकास्ट</value>
+    </data>
+    <data name="MatrixAdjust" xml:space="preserve">
+        <value>सेल्सपर्सन के हिसाब से फ़ोरकास्ट, एडजस्टमेंट के साथ</value>
+    </data>
+    <data name="MatrixReports" xml:space="preserve">
+        <value>सहेजी गई रिपोर्ट</value>
+    </data>
+    <data name="MatrixScheduled" xml:space="preserve">
+        <value>शेड्यूल की गई रिपोर्ट ईमेल</value>
+    </data>
+    <data name="MatrixGroupAutomation" xml:space="preserve">
+        <value>ऑटोमेशन</value>
+    </data>
+    <data name="MatrixReminders" xml:space="preserve">
+        <value>फ़ॉलो-अप रिमाइंडर</value>
+    </data>
+    <data name="MatrixWorkflows" xml:space="preserve">
+        <value>वर्कफ़्लो ऑटोमेशन</value>
+    </data>
+    <data name="MatrixApi" xml:space="preserve">
+        <value>API और वेबहुक</value>
+    </data>
+    <data name="MatrixGroupAdmin" xml:space="preserve">
+        <value>एडमिन और सुरक्षा</value>
+    </data>
+    <data name="MatrixTwoFactor" xml:space="preserve">
+        <value>टू-फ़ैक्टर साइन-इन</value>
+    </data>
+    <data name="MatrixTeams" xml:space="preserve">
+        <value>टीम के हिसाब से अनुमतियाँ</value>
+    </data>
+    <data name="MatrixSso" xml:space="preserve">
+        <value>SAML सिंगल साइन-ऑन और SCIM</value>
+    </data>
+    <data name="MatrixSandbox" xml:space="preserve">
+        <value>सैंडबॉक्स खाता</value>
+    </data>
+    <data name="MatrixAudit" xml:space="preserve">
+        <value>ऑडिट लॉग</value>
+    </data>
+    <data name="MatrixGroupSupport" xml:space="preserve">
+        <value>सपोर्ट</value>
+    </data>
+    <data name="MatrixResponse" xml:space="preserve">
+        <value>इतने समय में जवाब</value>
+    </data>
+    <data name="MatrixResponseStarter" xml:space="preserve">
+        <value>2 कार्यदिवस</value>
+    </data>
+    <data name="MatrixResponseTeam" xml:space="preserve">
+        <value>1 कार्यदिवस</value>
+    </data>
+    <data name="MatrixResponseBusiness" xml:space="preserve">
+        <value>4 कामकाजी घंटे</value>
+    </data>
+    <data name="MatrixResponseEnterprise" xml:space="preserve">
+        <value>1 घंटा, चौबीसों घंटे</value>
+    </data>
+    <data name="MatrixOnboarding" xml:space="preserve">
+        <value>ऑनबोर्डिंग</value>
+    </data>
+    <data name="MatrixOnboardingSelf" xml:space="preserve">
+        <value>गाइड और वीडियो</value>
+    </data>
+    <data name="MatrixOnboardingSessions" xml:space="preserve">
+        <value>दो लाइव सेशन</value>
+    </data>
+    <data name="MatrixOnboardingManager" xml:space="preserve">
+        <value>आपका अपना सक्सेस मैनेजर</value>
+    </data>
+    <data name="MatrixSla" xml:space="preserve">
+        <value>अपटाइम की प्रतिबद्धता (SLA)</value>
+    </data>
+    <data name="EnterpriseTitle" xml:space="preserve">
+        <value>50 से ज़्यादा सीटें, या IT की लंबी सूची?</value>
+    </data>
+    <data name="EnterpriseBody" xml:space="preserve">
+        <value>Enterprise दरअसल Business ही है, उन कागज़ी ज़रूरतों के साथ जो बड़ी कंपनियों को चाहिए: एक कॉन्ट्रैक्ट जिस पर आप मोलभाव कर सकें, कार्ड की जगह इनवॉइस, और Brightlane में कोई ऐसा व्यक्ति जो आपके खाते को नाम से जानता हो।</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>SAML सिंगल साइन-ऑन, SCIM, और एक-एक फ़ील्ड तक की अनुमतियाँ</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>हर बदलाव का ऑडिट लॉग, सात साल तक सुरक्षित</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>आपकी कॉन्ट्रैक्ट शर्तें, DPA की समीक्षा और सालाना इनवॉइस</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>सर्विस क्रेडिट के साथ 99.9% अपटाइम SLA</value>
+    </data>
+    <data name="Enterprise5" xml:space="preserve">
+        <value>आपका अपना सक्सेस मैनेजर और एक घंटे के भीतर जवाब, दिन हो या रात</value>
+    </data>
+    <data name="BillingFaqEyebrow" xml:space="preserve">
+        <value>बिलिंग</value>
+    </data>
+    <data name="BillingFaqTitle" xml:space="preserve">
+        <value>भुगतान के बारे में सवाल</value>
+    </data>
+    <data name="BillingFaqLede" xml:space="preserve">
+        <value>कुछ और पूछना हो, तो चैट में पूछें या सेल्स टीम को लिखें।</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>सीट किसे गिना जाता है?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>हर वह व्यक्ति जो बदलाव करने के लिए साइन इन करता है: सेल्सपर्सन, मैनेजर और एडमिन। सिर्फ़ देखने वाले लोग मुफ़्त हैं, आपकी सीटों की संख्या के दोगुने तक।</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>क्या हम बाद में सीटें जोड़ या हटा सकते हैं?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>सीटें कभी भी जोड़ें और सिर्फ़ मौजूदा महीने या साल के बाकी समय का भुगतान करें। सीटें अपने अगले रिन्यूअल पर हटाएँ।</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>हम भुगतान कैसे कर सकते हैं?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>हर प्लान पर कार्ड से, और यूरो क्षेत्र में SEPA डायरेक्ट डेबिट से। 20 या उससे ज़्यादा सीटों वाले सालाना प्लान इनवॉइस पर बैंक ट्रांसफ़र से भुगतान कर सकते हैं।</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>क्या आपकी कीमतों में VAT शामिल है?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>नहीं। जहाँ लागू हो, वहाँ चेकआउट पर VAT या सेल्स टैक्स जोड़ा जाता है। जो EU व्यवसाय हमें वैध VAT नंबर देते हैं, उन्हें रिवर्स चार्ज के तहत बिना VAT के बिल किया जाता है।</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>अगर हम रद्द करें तो क्या होगा?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>मासिक प्लान उसी महीने के अंत में बंद हो जाते हैं जिसमें आप रद्द करते हैं। सालाना प्लान उस साल के अंत तक चलते हैं जिसका आपने भुगतान किया है। आप पहले और बाद में, कभी भी सब कुछ एक्सपोर्ट कर सकते हैं।</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>क्या आप नॉन-प्रॉफ़िट संस्थाओं को छूट देते हैं?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>हाँ: पंजीकृत नॉन-प्रॉफ़िट संस्थाओं और स्कूलों के लिए किसी भी प्लान पर 30% की छूट। अपने पंजीकरण के साथ sales@brightlane.example पर लिखें।</value>
+    </data>
+    <data name="SheetsPageTitle" xml:space="preserve">
+        <value>Brightlane या स्प्रेडशीट? एक ईमानदार तुलना | Brightlane</value>
+    </data>
+    <data name="SheetsDescription" xml:space="preserve">
+        <value>कहाँ आपकी पाइपलाइन के लिए स्प्रेडशीट अब भी बेहतर टूल है, कहाँ से वह आपकी डील गँवाने लगती है, और चार संकेत कि आपकी टीम उस मोड़ पर पहुँच गई है।</value>
+    </data>
+    <data name="SheetsEyebrow" xml:space="preserve">
+        <value>Brightlane बनाम स्प्रेडशीट</value>
+    </data>
+    <data name="SheetsTitle" xml:space="preserve">
+        <value>Brightlane या स्प्रेडशीट? एक ईमानदार तुलना।</value>
+    </data>
+    <data name="SheetsLede" xml:space="preserve">
+        <value>ज़्यादातर टीमें अपनी पाइपलाइन स्प्रेडशीट में शुरू करती हैं, और कुछ समय तक वही सही टूल होता है। यहाँ देखें कि कहाँ वह बेहतर विकल्प बनी रहती है, कहाँ से वह आपकी डील गँवाने लगती है, और कैसे पता करें कि आपकी टीम उस रेखा के किस ओर है।</value>
+    </data>
+    <data name="SheetsArtNote" xml:space="preserve">
+        <value>दो लोगों ने एक ही समय में पंक्ति 3 बदली। बचा सिर्फ़ एक का बदलाव।</value>
+    </data>
+    <data name="SheetsArtFriday" xml:space="preserve">
+        <value>शुक्र?</value>
+    </data>
+    <data name="SheetsWinsTitle" xml:space="preserve">
+        <value>जहाँ स्प्रेडशीट बाज़ी मारती है</value>
+    </data>
+    <data name="Win1Title" xml:space="preserve">
+        <value>इसका भुगतान पहले ही हो चुका है</value>
+    </data>
+    <data name="Win1Body" xml:space="preserve">
+        <value>यह आपके ऑफ़िस सॉफ़्टवेयर के साथ आती है, और किसी को नए लॉगिन की ज़रूरत नहीं।</value>
+    </data>
+    <data name="Win2Title" xml:space="preserve">
+        <value>जैसा चाहें, वैसा ढाँचा</value>
+    </data>
+    <data name="Win2Body" xml:space="preserve">
+        <value>नया कॉलम पाँच सेकंड में बन जाता है। Brightlane में कस्टम फ़ील्ड बनाने में एक मिनट लगता है, और एक एडमिन भी।</value>
+    </data>
+    <data name="Win3Title" xml:space="preserve">
+        <value>हर कोई इसे जानता है</value>
+    </data>
+    <data name="Win3Body" xml:space="preserve">
+        <value>कोई ट्रेनिंग नहीं चाहिए। Brightlane को समझने में ज़्यादातर सेल्सपर्सन को लगभग एक घंटा लगता है।</value>
+    </data>
+    <data name="Win4Title" xml:space="preserve">
+        <value>हर चीज़ के लिए फ़ॉर्मूले</value>
+    </data>
+    <data name="Win4Body" xml:space="preserve">
+        <value>अगर आपका कमीशन प्लान एक फ़ॉर्मूला है, तो स्प्रेडशीट उसे चला देगी। Brightlane की रिपोर्ट मनचाहा हिसाब-किताब नहीं करतीं।</value>
+    </data>
+    <data name="SheetsCostsTitle" xml:space="preserve">
+        <value>जहाँ से यह महँगी पड़ने लगती है</value>
+    </data>
+    <data name="Cost1Title" xml:space="preserve">
+        <value>दो लोग, एक पंक्ति</value>
+    </data>
+    <data name="Cost1Body" xml:space="preserve">
+        <value>जब दो सेल्सपर्सन एक ही डील बदलते हैं, तो आख़िर में सहेजने वाले का बदलाव ही बचता है। Brightlane हर बदलाव को नाम और समय के साथ रखता है।</value>
+    </data>
+    <data name="Cost2Title" xml:space="preserve">
+        <value>फ़ॉलो-अप दिमाग़ में रहते हैं</value>
+    </data>
+    <data name="Cost2Body" xml:space="preserve">
+        <value>स्प्रेडशीट किसी को याद नहीं दिलाती। Brightlane हर डील को एक अगला कदम देता है, और उन डील की सूची दिखाता है जिनमें यह नहीं है।</value>
+    </data>
+    <data name="Cost3Title" xml:space="preserve">
+        <value>फ़ोरकास्ट एक फ़ॉर्मूला है</value>
+    </data>
+    <data name="Cost3Body" xml:space="preserve">
+        <value>यह तब तक काम करता है जब तक कोई एक कॉलम को सॉर्ट न कर दे और बाकी को न करे, और तिमाही ख़त्म होने तक किसी का ध्यान नहीं जाता।</value>
+    </data>
+    <data name="Cost4Title" xml:space="preserve">
+        <value>ईमेल इनबॉक्स में ही रह जाते हैं</value>
+    </data>
+    <data name="Cost4Body" xml:space="preserve">
+        <value>किसी डील का इतिहास एक सेल्सपर्सन के मेलबॉक्स में पड़ा रहता है। जब वे जाते हैं, तो वह भी उनके साथ चला जाता है।</value>
+    </data>
+    <data name="Cost5Title" xml:space="preserve">
+        <value>फ़ोन पर, यह एक जद्दोजहद है</value>
+    </data>
+    <data name="Cost5Body" xml:space="preserve">
+        <value>मीटिंग के बाद फ़ोन पर 30 कॉलम वाली शीट अपडेट करना, वही अपडेट है जो शायद ही कभी होता है।</value>
+    </data>
+    <data name="SheetsTableEyebrow" xml:space="preserve">
+        <value>आमने-सामने</value>
+    </data>
+    <data name="SheetsTableTitle" xml:space="preserve">
+        <value>दस सवाल, दोनों के जवाब</value>
+    </data>
+    <data name="SheetsBetter" xml:space="preserve">
+        <value>यहाँ बेहतर</value>
+    </data>
+    <data name="Side1" xml:space="preserve">
+        <value>लागत</value>
+    </data>
+    <data name="Side1Sheet" xml:space="preserve">
+        <value>कुछ भी अतिरिक्त नहीं</value>
+    </data>
+    <data name="Side1Us" xml:space="preserve">
+        <value>€12 प्रति सीट प्रति माह से, सालाना बिलिंग</value>
+    </data>
+    <data name="Side2" xml:space="preserve">
+        <value>सेट अप करना</value>
+    </data>
+    <data name="Side2Sheet" xml:space="preserve">
+        <value>एक फ़ाइल खोलें</value>
+    </data>
+    <data name="Side2Us" xml:space="preserve">
+        <value>एक दोपहर: इंपोर्ट करें, आमंत्रित करें, ईमेल कनेक्ट करें</value>
+    </data>
+    <data name="Side3" xml:space="preserve">
+        <value>सीखना</value>
+    </data>
+    <data name="Side3Sheet" xml:space="preserve">
+        <value>हर कोई पहले से जानता है</value>
+    </data>
+    <data name="Side3Us" xml:space="preserve">
+        <value>प्रति सेल्सपर्सन लगभग एक घंटा</value>
+    </data>
+    <data name="Side4" xml:space="preserve">
+        <value>कई लोगों का एक साथ बदलाव करना</value>
+    </data>
+    <data name="Side4Sheet" xml:space="preserve">
+        <value>आख़िरी सेव ही बचता है</value>
+    </data>
+    <data name="Side4Us" xml:space="preserve">
+        <value>हर बदलाव सुरक्षित, किसने और कब के साथ</value>
+    </data>
+    <data name="Side5" xml:space="preserve">
+        <value>रिमाइंडर</value>
+    </data>
+    <data name="Side5Sheet" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
+    <data name="Side5Us" xml:space="preserve">
+        <value>हर डील पर अगला कदम, ईमेल और फ़ोन से</value>
+    </data>
+    <data name="Side6" xml:space="preserve">
+        <value>ईमेल और मीटिंग</value>
+    </data>
+    <data name="Side6Sheet" xml:space="preserve">
+        <value>हाथ से कॉपी करके</value>
+    </data>
+    <data name="Side6Us" xml:space="preserve">
+        <value>डील पर अपने आप दर्ज</value>
+    </data>
+    <data name="Side7" xml:space="preserve">
+        <value>फ़ोरकास्ट</value>
+    </data>
+    <data name="Side7Sheet" xml:space="preserve">
+        <value>एक फ़ॉर्मूला जिसे आप संभालते हैं</value>
+    </data>
+    <data name="Side7Us" xml:space="preserve">
+        <value>वेटेड, डील आगे बढ़ते ही अपडेट</value>
+    </data>
+    <data name="Side8" xml:space="preserve">
+        <value>कौन क्या देखता है</value>
+    </data>
+    <data name="Side8Sheet" xml:space="preserve">
+        <value>सब कुछ या कुछ भी नहीं</value>
+    </data>
+    <data name="Side8Us" xml:space="preserve">
+        <value>Business पर टीम के हिसाब से अनुमतियाँ</value>
+    </data>
+    <data name="Side9" xml:space="preserve">
+        <value>बिना कनेक्शन के</value>
+    </data>
+    <data name="Side9Sheet" xml:space="preserve">
+        <value>डेस्कटॉप ऐप में ऑफ़लाइन काम करती है</value>
+    </data>
+    <data name="Side9Us" xml:space="preserve">
+        <value>फ़ोन ऐप ऑफ़लाइन काम करते हैं और बाद में सिंक होते हैं</value>
+    </data>
+    <data name="Side10" xml:space="preserve">
+        <value>कस्टम कॉलम</value>
+    </data>
+    <data name="Side10Sheet" xml:space="preserve">
+        <value>कोई भी कॉलम, सेकंडों में</value>
+    </data>
+    <data name="Side10Us" xml:space="preserve">
+        <value>कस्टम फ़ील्ड, जिन्हें एडमिन सेट करता है</value>
+    </data>
+    <data name="TippingEyebrow" xml:space="preserve">
+        <value>निर्णायक मोड़</value>
+    </data>
+    <data name="TippingTitle" xml:space="preserve">
+        <value>चार संकेत कि अब बदलने का समय है</value>
+    </data>
+    <data name="TippingLede" xml:space="preserve">
+        <value>जो बातें आपकी टीम पर लागू होती हैं, उन पर टिक करें। अकेली एक होना सामान्य है। दो या ज़्यादा हों, तो स्प्रेडशीट जितना बचाती है, उससे ज़्यादा आपको महँगी पड़ रही है।</value>
+    </data>
+    <data name="TippingLegend" xml:space="preserve">
+        <value>हमारी टीम में</value>
+    </data>
+    <data name="Sign1" xml:space="preserve">
+        <value>तीन से ज़्यादा लोग पाइपलाइन अपडेट करते हैं</value>
+    </data>
+    <data name="Sign2" xml:space="preserve">
+        <value>हमारे पास एक समय में 50 से ज़्यादा खुली डील होती हैं</value>
+    </data>
+    <data name="Sign3" xml:space="preserve">
+        <value>किसी ने फ़ॉलो-अप नहीं किया, इसलिए एक डील ठंडी पड़ गई</value>
+    </data>
+    <data name="Sign4" xml:space="preserve">
+        <value>कोई हर हफ़्ते एक दोपहर शीट ठीक करने में लगाता है</value>
+    </data>
+    <data name="TippingCount" xml:space="preserve">
+        <value>{1} में से {0}</value>
+    </data>
+    <data name="TippingStay" xml:space="preserve">
+        <value>फ़िलहाल आपकी स्प्रेडशीट ठीक है। जब न रहे, तब लौट आइए।</value>
+    </data>
+    <data name="TippingTime" xml:space="preserve">
+        <value>शायद अब समय आ गया है। ट्रायल मुफ़्त है, और आपकी स्प्रेडशीट भी आपके साथ आती है।</value>
+    </data>
+    <data name="MoveEyebrow" xml:space="preserve">
+        <value>Brightlane पर आना</value>
+    </data>
+    <data name="MoveTitle" xml:space="preserve">
+        <value>लगभग दस मिनट में आपकी स्प्रेडशीट आपकी पाइपलाइन बन जाती है</value>
+    </data>
+    <data name="MoveLede" xml:space="preserve">
+        <value>यह 5,000 पंक्तियों वाली शीट का समय है। फ़ाइल ख़ुद बिल्कुल वैसी ही रहती है, इसलिए अगर आपका इरादा बदल जाए तो कुछ नहीं खोता।</value>
+    </data>
+    <data name="Move1Title" xml:space="preserve">
+        <value>फ़ाइल अपलोड करें</value>
+    </data>
+    <data name="Move1Body" xml:space="preserve">
+        <value>CSV या XLSX, सीधे आपकी ड्राइव से या आपकी शीट से एक्सपोर्ट की हुई।</value>
+    </data>
+    <data name="Move2Title" xml:space="preserve">
+        <value>कॉलम जाँचें</value>
+    </data>
+    <data name="Move2Body" xml:space="preserve">
+        <value>Brightlane अंदाज़ा लगाता है कि कौन-सा कॉलम क्या है। जो थोड़े-बहुत गलत हों, उन्हें आप ठीक कर दें।</value>
+    </data>
+    <data name="Move3Title" xml:space="preserve">
+        <value>डुप्लिकेट देखें, फिर इंपोर्ट करें</value>
+    </data>
+    <data name="Move3Body" xml:space="preserve">
+        <value>जो कंपनियाँ और लोग दो बार आते हैं, उन्हें आमने-सामने दिखाया जाता है, ताकि आप चुन सकें कि क्या रखना है।</value>
+    </data>
+    <data name="MappingLabel" xml:space="preserve">
+        <value>इंपोर्ट के दौरान कॉलम का मिलान: स्प्रेडशीट के पाँच कॉलम Brightlane फ़ील्ड से मिलाए गए, जिनमें से चार का अंदाज़ा अपने आप लगाया गया।</value>
+    </data>
+    <data name="MappingFrom" xml:space="preserve">
+        <value>आपका कॉलम</value>
+    </data>
+    <data name="MappingTo" xml:space="preserve">
+        <value>Brightlane फ़ील्ड</value>
+    </data>
+    <data name="MapFrom1" xml:space="preserve">
+        <value>कंपनी</value>
+    </data>
+    <data name="MapTo1" xml:space="preserve">
+        <value>संगठन</value>
+    </data>
+    <data name="MapFrom2" xml:space="preserve">
+        <value>राशि (€)</value>
+    </data>
+    <data name="MapTo2" xml:space="preserve">
+        <value>डील का मूल्य</value>
+    </data>
+    <data name="MapFrom3" xml:space="preserve">
+        <value>स्टेज</value>
+    </data>
+    <data name="MapTo3" xml:space="preserve">
+        <value>पाइपलाइन स्टेज</value>
+    </data>
+    <data name="MapFrom4" xml:space="preserve">
+        <value>वापस कॉल करें?</value>
+    </data>
+    <data name="MapTo4" xml:space="preserve">
+        <value>अगले कदम की तारीख़</value>
+    </data>
+    <data name="MapFrom5" xml:space="preserve">
+        <value>ओनर</value>
+    </data>
+    <data name="MapTo5" xml:space="preserve">
+        <value>डील ओनर</value>
+    </data>
+    <data name="MappingGuessed" xml:space="preserve">
+        <value>अनुमानित</value>
+    </data>
+    <data name="MappingDuplicates" xml:space="preserve">
+        <value>12 संभावित डुप्लिकेट मिले। इंपोर्ट करने से पहले उन्हें देख लें।</value>
+    </data>
+    <data name="SheetsCtaTitle" xml:space="preserve">
+        <value>स्प्रेडशीट साथ लाएँ। उसे रखें भी।</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Brightlane के बारे में</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Brightlane उन सेल्स टीमों के लिए CRM बनाता है जो स्प्रेडशीट के लिए बहुत बड़ी हैं और किसी CRM प्रोजेक्ट के लिए बहुत छोटी। डबलिन और लिस्बन में 46 लोग।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>हम उन सेल्स टीमों के लिए CRM बनाते हैं जो स्प्रेडशीट के लिए बहुत बड़ी हैं और किसी CRM प्रोजेक्ट के लिए बहुत छोटी। डबलिन और लिस्बन में हम 46 लोग, ऐसी 1,400 टीमों के लिए काम करते हैं।</value>
+    </data>
+    <data name="AboutFactsLabel" xml:space="preserve">
+        <value>एक नज़र में Brightlane</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>डबलिन में स्थापना</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>46</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>लोग, डबलिन और लिस्बन में</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>1,400</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>38 देशों में ग्राहक टीमें</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>से मुनाफ़े में, ग्राहकों के दम पर</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>हमने इसे क्यों बनाया</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Aoife Brennan एक लॉजिस्टिक्स सॉफ़्टवेयर कंपनी में 11 सेल्सपर्सन वाली सेल्स टीम संभालती थीं। उनका CRM 400 लोगों के सेल्स फ़्लोर के लिए ख़रीदा गया था। उसे चलाए रखने के लिए एक फ़ुल-टाइम एडमिन चाहिए था, और फिर भी टीम अपनी असली पाइपलाइन एक स्प्रेडशीट में ही रखती थी।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>2019 में उन्होंने और उसी कंपनी के इंजीनियर Tomás Ferreira ने वह टूल बनाया जो वे चाहते थे: एक बोर्ड, एक फ़ोरकास्ट जो अपना हिसाब ख़ुद करता है, और ऐसा कुछ भी नहीं जिसके लिए एडमिन चाहिए। Aoife के पुराने ग्राहकों में से छह टीमों ने इसे सबसे पहले आज़माया।</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>हम आज भी हर नई टीम से वही सवाल पूछते हैं जो हमने उन छह से पूछा था: आपकी स्प्रेडशीट ऐसा क्या करती थी जो हम नहीं करते? उनके जवाब हमारे रोडमैप पर हैं, और हमारे तुलना वाले पेज पर भी।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>इसके पीछे के कुछ लोग</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Aoife Brennan</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>सह-संस्थापक और CEO</value>
+    </data>
+    <data name="Team1Place" xml:space="preserve">
+        <value>डबलिन</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomás Ferreira</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>सह-संस्थापक और CTO</value>
+    </data>
+    <data name="Team2Place" xml:space="preserve">
+        <value>लिस्बन</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Funmi Adeyemi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>कस्टमर सक्सेस प्रमुख</value>
+    </data>
+    <data name="Team3Place" xml:space="preserve">
+        <value>डबलिन</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kenji Watanabe</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>लीड डिज़ाइनर</value>
+    </data>
+    <data name="Team4Place" xml:space="preserve">
+        <value>लिस्बन</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमसे बात करें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>प्लान, ट्रायल या कॉन्ट्रैक्ट से जुड़े सवाल सेल्स टीम को भेजें। बाकी सब कुछ सामान्य पते पर भेजें, और एक कार्यदिवस के भीतर कोई व्यक्ति जवाब देगा।</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>कंपनी का विवरण</value>
+    </data>
+    <data name="CompanyLisbon" xml:space="preserve">
+        <value>लिस्बन ऑफ़िस</value>
+    </data>
+    <data name="CompanyLisbonAddress" xml:space="preserve">
+        <value>Rua da Prata 80, 1100-420 Lisbon, Portugal</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह डील पाइपलाइन से बाहर गिर गई</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>यह पेज वहाँ नहीं है जहाँ लिंक ने बताया था। हो सकता है यह कहीं और चला गया हो, या पते में टाइपिंग की गलती हो। आपकी पाइपलाइन ठीक है।</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>कीमतें देखें</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>B2B सॉफ़्टवेयर</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>छोटी सेल्स टीमों के लिए एक CRM, जो वेब, Windows, Mac, iPhone और Android पर लाइव है: एक पाइपलाइन जिसमें डील आगे-पीछे की जा सकती हैं, तीन मुद्राओं में प्लान, और स्प्रेडशीट से एक ईमानदार तुलना।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में पाइपलाइन</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>3 मुद्राओं में कीमतें</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>तुलना वाला पेज</value>
+    </data>
+    <data name="Milestone1Year" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Milestone1" xml:space="preserve">
+        <value>छह टीमें पहला वर्ज़न आज़माती हैं</value>
+    </data>
+    <data name="Milestone2Year" xml:space="preserve">
+        <value>2021</value>
+    </data>
+    <data name="Milestone2" xml:space="preserve">
+        <value>लिस्बन ऑफ़िस खुलता है</value>
+    </data>
+    <data name="Milestone3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Milestone3" xml:space="preserve">
+        <value>बाहरी निवेशकों के बिना मुनाफ़े में</value>
+    </data>
+    <data name="Milestone4Year" xml:space="preserve">
+        <value>2026</value>
+    </data>
+    <data name="Milestone4" xml:space="preserve">
+        <value>38 देशों में 1,400 टीमें</value>
+    </data>
+</root>

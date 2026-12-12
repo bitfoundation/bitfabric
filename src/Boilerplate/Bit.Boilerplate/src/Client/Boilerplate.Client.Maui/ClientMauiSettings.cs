@@ -4,7 +4,7 @@ using Microsoft.Extensions.Options;
 
 namespace Boilerplate.Client.Maui;
 
-public class ClientMauiSettings : ClientCoreSettings
+public partial class ClientMauiSettings : ClientCoreSettings
 {
 
 }

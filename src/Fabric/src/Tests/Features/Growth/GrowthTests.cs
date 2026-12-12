@@ -141,14 +141,15 @@ public partial class GrowthTests
 
         Assert.Contains(AppFeatures.System.Growth_View, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
         Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());
-        Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetDemoFeatures().Select(feature => feature.Value).ToArray());
+        Assert.DoesNotContain(AppFeatures.System.Growth_View, AppFeatures.GetMembersFeatures().Select(feature => feature.Value).ToArray());
     }
 
     private async Task<AppTestServer> StartServer()
     {
         var server = new AppTestServer();
 
-        await server.Build().Start(TestContext.CancellationToken);
+        // The global admin's account licenses several projects of its own.
+        await server.Build(configureTestConfiguration: configuration => configuration["Licensing:FreeLicenses"] = "10").Start(TestContext.CancellationToken);
 
         return server;
     }

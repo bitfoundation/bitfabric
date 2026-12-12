@@ -37,7 +37,7 @@ public static partial class UserManagerExtensions
             return userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == phoneNumber);
         }
 
-        public async Task<User> CreateUserWithDemoRole(IdentityRequestDto request, string? password = null)
+        public async Task<User> CreateUserWithMembersRole(IdentityRequestDto request, string? password = null)
         {
             // Auto-provisioning needs an identifier the confirmation can be delivered to. A userName-only request
             // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that
@@ -49,7 +49,7 @@ public static partial class UserManagerExtensions
             if (string.IsNullOrWhiteSpace(request.Email) is false && string.IsNullOrWhiteSpace(request.PhoneNumber) is false)
                 throw new BadRequestException(nameof(AppStrings.EitherProvideEmailOrPhoneNumber));
 
-            return await userManager.CreateUserWithDemoRole(new User
+            return await userManager.CreateUserWithMembersRole(new User
             {
                 Email = request.Email,
                 PhoneNumber = request.PhoneNumber,
@@ -57,7 +57,7 @@ public static partial class UserManagerExtensions
             }, password);
         }
 
-        public async Task<User> CreateUserWithDemoRole(User userToAdd, string? password = null)
+        public async Task<User> CreateUserWithMembersRole(User userToAdd, string? password = null)
         {
             if (string.IsNullOrEmpty(password))
             {
@@ -76,40 +76,40 @@ public static partial class UserManagerExtensions
             if (result.Succeeded is false)
                 throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
 
-            // The freshly-created user gets the current tenant's demo role (See AssignDemoRole).
+            // The freshly-created user gets the current tenant's members role (See AssignMembersRole).
             var tenantId = userManager.ServiceProvider.GetRequiredService<TenantProvider>().GetCurrentTenantId();
-            await userManager.AssignDemoRole(userToAdd.Id, tenantId);
+            await userManager.AssignMembersRole(userToAdd.Id, tenantId);
 
             return userToAdd;
         }
 
         /// <summary>
-        /// Grants the given tenant's demo role to the user, unless she already has it or that tenant has no demo role.
-        /// Demo is a per-tenant role (See RoleConfiguration and TenantController.Create), so its name isn't globally
-        /// unique and userManager.AddToRoleAsync (which resolves the role by its name) can't be used; the tenant's demo
+        /// Grants the given tenant's members role to the user, unless she already has it or that tenant has no members role.
+        /// Members is a per-tenant role (See RoleConfiguration and TenantController.Create), so its name isn't globally
+        /// unique and userManager.AddToRoleAsync (which resolves the role by its name) can't be used; the tenant's members
         /// role is assigned directly instead (like RoleManagementController.ToggleUserRole manages UserRoles).
-        /// Both freshly-created users (See CreateUserWithDemoRole) and already-existing invitees (See
-        /// TenantController.InviteUser) go through here, so accepting an invitation actually unlocks the tenant's demo
-        /// features (e.g. the Dashboard). If that tenant happens to have no demo role, the user is simply left without one.
+        /// Both freshly-created users (See CreateUserWithMembersRole) and already-existing invitees (See
+        /// TenantController.InviteUser) go through here, so accepting an invitation actually unlocks the tenant's members
+        /// features (e.g. the Dashboard). If that tenant happens to have no members role, the user is simply left without one.
         /// </summary>
-        public async Task AssignDemoRole(Guid userId, Guid tenantId)
+        public async Task AssignMembersRole(Guid userId, Guid tenantId)
         {
             var dbContext = userManager.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            var demoRoleId = await dbContext.Roles
-                .Where(role => role.Name == AppRoles.Demo && role.TenantId == tenantId)
+            var membersRoleId = await dbContext.Roles
+                .Where(role => role.Name == AppRoles.Members && role.TenantId == tenantId)
                 .Select(role => (Guid?)role.Id)
                 .FirstOrDefaultAsync();
 
-            if (demoRoleId is null)
+            if (membersRoleId is null)
                 return;
 
             // Adding it twice would violate the UserRoles primary key, so skip if she already has it (e.g. she was just
             // created with it, then invited into the same tenant).
-            if (await dbContext.UserRoles.AnyAsync(ur => ur.UserId == userId && ur.RoleId == demoRoleId.Value))
+            if (await dbContext.UserRoles.AnyAsync(ur => ur.UserId == userId && ur.RoleId == membersRoleId.Value))
                 return;
 
-            await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = demoRoleId.Value, TenantId = tenantId });
+            await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = membersRoleId.Value, TenantId = tenantId });
             await dbContext.SaveChangesAsync();
         }
     }

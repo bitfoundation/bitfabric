@@ -342,7 +342,7 @@ public partial class DocsMcpTests
             Server.Api.ServerApiSettings settings = new() { DocsMcp = new() { CodeIndex = new() { DataDirectoryPath = directory.FullName } } };
 
             var tampered = new CodebaseMemoryCli(HttpClientFactoryOf(platform), settings, NullLogger<CodebaseMemoryCli>.Instance);
-            Assert.AreEqual("codebase-memory 0.12.1 could not be installed", await tampered.EnsureInstalled(TestContext.CancellationToken));
+            Assert.AreEqual("codebase-memory 0.13.0 could not be installed", await tampered.EnsureInstalled(TestContext.CancellationToken));
             Assert.IsNull(tampered.ExecutablePath);
             Assert.IsEmpty(Directory.EnumerateFiles(directory.FullName, "*", SearchOption.AllDirectories), "Nothing unchecked is kept, the download included.");
 
@@ -351,7 +351,7 @@ public partial class DocsMcpTests
             var installed = new CodebaseMemoryCli(HttpClientFactoryOf(platform), settings, NullLogger<CodebaseMemoryCli>.Instance);
             Assert.IsNull(await installed.EnsureInstalled(TestContext.CancellationToken));
             Assert.AreSequenceEqual(FakeBitPlatform.CliExecutable, File.ReadAllBytes(installed.ExecutablePath!));
-            Assert.AreEqual(Path.Combine(directory.FullName, "cli", "0.12.1"), Path.GetDirectoryName(installed.ExecutablePath));
+            Assert.AreEqual(Path.Combine(directory.FullName, "cli", "0.13.0"), Path.GetDirectoryName(installed.ExecutablePath));
 
             if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
             {
@@ -474,7 +474,7 @@ public partial class DocsMcpTests
 
             var result = await mcp.CallToolAsync("SearchBitPlatformCode", new Dictionary<string, object?> { ["pattern"] = "BitButton" }, cancellationToken: TestContext.CancellationToken);
             Assert.IsTrue(result.IsError);
-            Assert.Contains("codebase-memory 0.12.1 could not be installed", Text(result));
+            Assert.Contains("codebase-memory 0.13.0 could not be installed", Text(result));
 
             Assert.AreEqual("BlazorUI on BitButton.", await Call(mcp, "SearchBitBlazorUI", new() { ["query"] = "BitButton" }), "Every other tool answers.");
             Assert.IsEmpty(Directory.EnumerateFiles(dataDirectory.FullName, "codebase-memory-mcp*", SearchOption.AllDirectories), "Nothing unchecked is left to run.");

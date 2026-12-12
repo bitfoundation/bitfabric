@@ -57,6 +57,9 @@ public sealed class CliServices : IDisposable
     /// <summary>bit's VS Code extension, which bit's package carries (See <see cref="Extension.ExtensionInstaller"/>). The tests set it.</summary>
     public string VsCodeExtension { get; set; } = Path.Combine(AppContext.BaseDirectory, "vscode", "bit.vsix");
 
+    /// <summary>What bit was given on its standard input, such as the refs git gives a pre-push hook; empty from a terminal. The tests set it.</summary>
+    public Func<string> ReadStandardInput { get; set; } = () => System.Console.IsInputRedirected ? System.Console.In.ReadToEnd() : "";
+
     public IReadOnlyList<string> Arguments { get; set; } = [];
 
     public Tools.AdministratorSession? Administrator { get; set; }

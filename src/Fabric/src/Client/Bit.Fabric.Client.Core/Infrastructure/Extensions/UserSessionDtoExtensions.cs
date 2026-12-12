@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 
 namespace Bit.Fabric.Shared.Features.Identity.Dtos;
@@ -5,7 +6,7 @@ namespace Bit.Fabric.Shared.Features.Identity.Dtos;
 /// <summary>
 /// Session presentation, shared by <c>SessionsSection</c> (the user's own list) and <c>UsersPage</c> (the admin's).
 /// </summary>
-public static class UserSessionDtoExtensions
+public static partial class UserSessionDtoExtensions
 {
     private const string OsImagesUrl = "/_content/Bit.Fabric.Client.Core/images/os";
 
@@ -56,18 +57,36 @@ public static class UserSessionDtoExtensions
         }
     }
 
+    /// <summary>
+    /// The session's <see cref="UserSessionDto.DeviceInfo"/> is the platform its app reports: the MAUI app's
+    /// manufacturer, platform and version (Google Android 16, Apple iOS 26.1, Dell Inc. WinUI 10.0.26100), Client.Windows'
+    /// OS description (Microsoft Windows 10.0.26100) and, on the web, the manufacturer, OS and browser Butil reads off the
+    /// user agent, where a Linux is often only its distribution's name (Ubuntu Firefox browser).
+    /// </summary>
     private static string GetOsImage(string? deviceInfo)
     {
         if (string.IsNullOrWhiteSpace(deviceInfo)) return "unknown.png";
 
-        var d = deviceInfo.ToLowerInvariant();
+        if (AndroidRegex().IsMatch(deviceInfo)) return "android.png";
 
-        if (d.Contains("win") /*Windows, WinUI, Win32*/) return "windows.png";
+        if (WindowsRegex().IsMatch(deviceInfo)) return "windows.png";
 
-        if (d.Contains("android")) return "android.png";
+        if (AppleRegex().IsMatch(deviceInfo)) return "apple.png";
 
-        if (d.Contains("linux")) return "linux.png";
+        if (LinuxRegex().IsMatch(deviceInfo)) return "linux.png";
 
-        return "apple.png";
+        return "unknown.png";
     }
+
+    [GeneratedRegex(@"\bAndroid\b", RegexOptions.IgnoreCase)]
+    private static partial Regex AndroidRegex();
+
+    [GeneratedRegex(@"\b(Windows|WinUI|Win32|Win64)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex WindowsRegex();
+
+    [GeneratedRegex(@"\b(iOS|iPadOS|iPhone|iPad|macOS|Mac OS|MacCatalyst|Macintosh|Apple)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex AppleRegex();
+
+    [GeneratedRegex(@"\b(Linux|GNU|Ubuntu|Kubuntu|Xubuntu|Lubuntu|Mint|Debian|Fedora|CentOS|Red Hat|RHEL|SUSE|openSUSE|Gentoo|Manjaro|Arch|elementary|Pop!_OS|Zorin|Deepin|Mageia|Slackware|NixOS|Alpine|Rocky|AlmaLinux)\b", RegexOptions.IgnoreCase)]
+    private static partial Regex LinuxRegex();
 }

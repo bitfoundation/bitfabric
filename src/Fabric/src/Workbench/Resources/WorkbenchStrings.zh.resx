@@ -415,7 +415,7 @@
         <value>bitplatform 助您快人一步</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>工作台自带现成的页面，例如 POS 仪表板、排班表和您应用自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
+        <value>工作台自带现成的页面，例如 AI 助手和您应用自己的设置页面。合适的直接复用，其余的用来借鉴，然后在旁边添加您自己的页面。</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -1374,6 +1374,9 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>示例</value>
     </data>
+    <data name="NavShowcasesGives" xml:space="preserve">
+        <value>工作台自带的页面</value>
+    </data>
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>新建班次</value>
     </data>
@@ -1440,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>成员</value>
     </data>
     <data name="Width" xml:space="preserve">
         <value>宽度</value>
@@ -3633,6 +3636,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>任何组件都可以通过代码显示在模态框中，无需在页面上编写标记。</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>来自服务的面板</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>由 BitPanelService 打开</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>任何组件都可以通过代码显示在侧边面板中，无需在页面中编写标记。</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>BitText 绘制的字体层级，然后是构成它的字体、字号和字重，最后是为某些组件内文字设置样式的设计令牌。</value>
     </data>
@@ -3707,6 +3719,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>滚动方框</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>返回顶部</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>居中，最宽 24rem</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>无侧边距</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>终端</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>{0}的地图</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>在方框内滑动</value>
@@ -4419,6 +4446,15 @@
     <data name="BoardsLead" xml:space="preserve">
         <value>您的智能体不再给出长篇回答，而是用页面展示给您：画出来的流程、并排的选项、可以试算的数字。</value>
     </data>
+    <data name="BoardsPromptFlow" xml:space="preserve">
+        <value>画出许可证如何从结账一路进入客户的项目。</value>
+    </data>
+    <data name="BoardsPromptCompare" xml:space="preserve">
+        <value>针对我们的套餐，把三家支付服务商并排比较。</value>
+    </data>
+    <data name="BoardsPromptNumbers" xml:space="preserve">
+        <value>做一个展板，让我试算不同的套餐价格，看看一年能带来多少收入。</value>
+    </data>
     <data name="BoardsEmpty" xml:space="preserve">
         <value>还没有展板。请您的智能体做一个，它就会出现在这里。</value>
     </data>
@@ -4457,6 +4493,9 @@
     </data>
     <data name="HomeBoardsTitle" xml:space="preserve">
         <value>用展板，而不是大段文字</value>
+    </data>
+    <data name="HomeBoardsSubtitle" xml:space="preserve">
+        <value>请您的智能体解释某件事，它会在这里做一个展板，而不是给出长篇回答，并使用应用自己的组件和主题。</value>
     </data>
     <data name="HomeBoardsPointDiagram" xml:space="preserve">
         <value>流程或架构，画出来并动起来</value>
@@ -4603,7 +4642,7 @@
         <value>快人一步</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>可直接复用或借鉴的现成页面，例如 POS 仪表板和排班表。</value>
+        <value>可直接复用或借鉴的现成页面，例如 AI 助手和您应用自己的设置页面。</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>放心尝试</value>
@@ -4629,6 +4668,12 @@
     <data name="HomeCardCustomizeText" xml:space="preserve">
         <value>让您的智能体添加团队需要的工具、设备和状态。</value>
     </data>
+    <data name="ProgressEmptyText" xml:space="preserve">
+        <value>还没有任务。当智能体处理部署或新功能这类长任务时，它的步骤和要问您的问题会显示在这里。</value>
+    </data>
+    <data name="ProgressVisitorText" xml:space="preserve">
+        <value>智能体的任务只在运行此工作台的电脑上显示。</value>
+    </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>在应用自己的页面上展示流程，用箭头串联</value>
     </data>
@@ -4637,6 +4682,657 @@
     </data>
     <data name="ZoomOut" xml:space="preserve">
         <value>缩小</value>
+    </data>
+    <data name="DeploymentsBoardTitle" xml:space="preserve">
+        <value>我们部署什么，以及如何部署</value>
+    </data>
+    <data name="DeploymentsBoardSummary" xml:space="preserve">
+        <value>bitfabric 和 bitplatform 部署的每个演示、网站、工作台和应用，以及各自运行在什么之上；选择几个因素，即可高亮同时具备这些因素的项目</value>
+    </data>
+    <data name="DeploymentsBoardVersion1" xml:space="preserve">
+        <value>第一版：bitfabric 和 bitplatform 部署的所有内容，以及各自运行在什么之上。</value>
+    </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>新增 Linux 版 AdminPanel，一个可自动更新的 AppImage。</value>
+    </data>
+    <data name="TelemetryTitle" xml:space="preserve">
+        <value>遥测</value>
+    </data>
+    <data name="TelemetryLead" xml:space="preserve">
+        <value>你的应用从服务器、页面和各个应用发送的数据，以人人都能看懂的卡片呈现。</value>
+    </data>
+    <data name="TelemetryEnvironment" xml:space="preserve">
+        <value>环境</value>
+    </data>
+    <data name="TelemetryPeriod" xml:space="preserve">
+        <value>时间段</value>
+    </data>
+    <data name="TelemetryRange1Hour" xml:space="preserve">
+        <value>1 小时</value>
+    </data>
+    <data name="TelemetryRange24Hours" xml:space="preserve">
+        <value>24 小时</value>
+    </data>
+    <data name="TelemetryRange7Days" xml:space="preserve">
+        <value>7 天</value>
+    </data>
+    <data name="TelemetryRange30Days" xml:space="preserve">
+        <value>30 天</value>
+    </data>
+    <data name="TelemetryArrange" xml:space="preserve">
+        <value>调整布局</value>
+    </data>
+    <data name="TelemetryDone" xml:space="preserve">
+        <value>完成</value>
+    </data>
+    <data name="TelemetryAddWithAi" xml:space="preserve">
+        <value>用 AI 添加</value>
+    </data>
+    <data name="TelemetryAreas" xml:space="preserve">
+        <value>分区</value>
+    </data>
+    <data name="TelemetryAll" xml:space="preserve">
+        <value>全部</value>
+    </data>
+    <data name="TelemetryAskTitle" xml:space="preserve">
+        <value>想要另一张卡片或一条警报？问问你的 AI。</value>
+    </data>
+    <data name="TelemetryAskLead" xml:space="preserve">
+        <value>你的 AI 智能体通过 MCP 连接 bit Fabric。用你自己的话说出想看什么、想在什么情况下收到通知，它就会添加到这里。</value>
+    </data>
+    <data name="TelemetryExamples" xml:space="preserve">
+        <value>可以这样问</value>
+    </data>
+    <data name="TelemetryExampleCard" xml:space="preserve">
+        <value>添加一张卡片，显示本周访问量最高的五个页面。</value>
+    </data>
+    <data name="TelemetryExampleCostAlert" xml:space="preserve">
+        <value>如果 15 分钟内 AI 费用超过 10 美元，就通知我。</value>
+    </data>
+    <data name="TelemetryExampleJobsAlert" xml:space="preserve">
+        <value>一小时内有超过 5 个后台作业失败时提醒我。</value>
+    </data>
+    <data name="TelemetryConnect" xml:space="preserve">
+        <value>连接你的 AI</value>
+    </data>
+    <data name="TelemetryConnectNote" xml:space="preserve">
+        <value>在应用中，这里会打开如何将你的 AI 智能体连接到 bit Fabric 的 MCP 的说明。</value>
+    </data>
+    <data name="TelemetryAskRemoveNote" xml:space="preserve">
+        <value>它添加的任何内容，你都可以直接在这里删除。</value>
+    </data>
+    <data name="TelemetryClose" xml:space="preserve">
+        <value>关闭</value>
+    </data>
+    <data name="TelemetryAllGood" xml:space="preserve">
+        <value>一切正常</value>
+    </data>
+    <data name="TelemetryAllGoodLine" xml:space="preserve">
+        <value>每个数字都在正常范围内，没有正在触发的警报。</value>
+    </data>
+    <data name="TelemetrySummaryWatch" xml:space="preserve">
+        <value>一切正常；{0} 项值得关注</value>
+    </data>
+    <data name="TelemetrySummaryBad" xml:space="preserve">
+        <value>{0} 项需要查看</value>
+    </data>
+    <data name="TelemetrySummaryBoth" xml:space="preserve">
+        <value>{0} 项需要查看，{1} 项值得关注</value>
+    </data>
+    <data name="TelemetryNeedsLook" xml:space="preserve">
+        <value>需要查看</value>
+    </data>
+    <data name="TelemetryWorthWatching" xml:space="preserve">
+        <value>值得关注</value>
+    </data>
+    <data name="TelemetryGood" xml:space="preserve">
+        <value>良好</value>
+    </data>
+    <data name="TelemetryGroupYours" xml:space="preserve">
+        <value>你的卡片</value>
+    </data>
+    <data name="TelemetryGroupSpeed" xml:space="preserve">
+        <value>速度</value>
+    </data>
+    <data name="TelemetryGroupPeople" xml:space="preserve">
+        <value>用户与登录</value>
+    </data>
+    <data name="TelemetryGroupAi" xml:space="preserve">
+        <value>AI</value>
+    </data>
+    <data name="TelemetryGroupJobs" xml:space="preserve">
+        <value>后台作业</value>
+    </data>
+    <data name="TelemetryGroupFiles" xml:space="preserve">
+        <value>文件与图片</value>
+    </data>
+    <data name="TelemetryGroupServer" xml:space="preserve">
+        <value>服务器</value>
+    </data>
+    <data name="TelemetryMadeByAi" xml:space="preserve">
+        <value>由你的 AI 创建</value>
+    </data>
+    <data name="TelemetryYoursEmptyTitle" xml:space="preserve">
+        <value>还没有你自己的卡片</value>
+    </data>
+    <data name="TelemetryYoursEmptyLine" xml:space="preserve">
+        <value>用你自己的话，让你的 AI 做一张。</value>
+    </data>
+    <data name="TelemetryAskedAs" xml:space="preserve">
+        <value>你的要求：“{0}”</value>
+    </data>
+    <data name="TelemetryAskedCostPerUser" xml:space="preserve">
+        <value>显示每天每位活跃用户的 AI 费用。</value>
+    </data>
+    <data name="TelemetryAskedSignUps" xml:space="preserve">
+        <value>如果 6 小时内没有人注册，就告诉我。</value>
+    </data>
+    <data name="TelemetryCardTopPages" xml:space="preserve">
+        <value>访问最多的页面</value>
+    </data>
+    <data name="TelemetryCardTopPagesLine" xml:space="preserve">
+        <value>本周的页面浏览量，来自允许分析的访客。</value>
+    </data>
+    <data name="TelemetryCardCostPerUser" xml:space="preserve">
+        <value>每位活跃用户的 AI 费用</value>
+    </data>
+    <data name="TelemetryCardCostPerUserLine" xml:space="preserve">
+        <value>今天的 AI 费用除以今天登录的人数。</value>
+    </data>
+    <data name="TelemetryCardAnswerTime" xml:space="preserve">
+        <value>响应时间</value>
+    </data>
+    <data name="TelemetryCardAnswerTimeLine" xml:space="preserve">
+        <value>每 100 个请求中有 95 个在此时间内得到响应。</value>
+    </data>
+    <data name="TelemetryCardTypicalTime" xml:space="preserve">
+        <value>典型响应时间</value>
+    </data>
+    <data name="TelemetryCardTypicalTimeLine" xml:space="preserve">
+        <value>一半的请求在此时间内得到响应。</value>
+    </data>
+    <data name="TelemetryCardFailedRequests" xml:space="preserve">
+        <value>失败的请求</value>
+    </data>
+    <data name="TelemetryCardFailedRequestsLine" xml:space="preserve">
+        <value>服务器无法响应的请求。</value>
+    </data>
+    <data name="TelemetryCardRequests" xml:space="preserve">
+        <value>请求数</value>
+    </data>
+    <data name="TelemetryCardRequestsLine" xml:space="preserve">
+        <value>应用有多繁忙。</value>
+    </data>
+    <data name="TelemetryUnitPerMinute" xml:space="preserve">
+        <value>每分钟</value>
+    </data>
+    <data name="TelemetryCardSlowestPages" xml:space="preserve">
+        <value>最慢的页面</value>
+    </data>
+    <data name="TelemetryCardSlowestPagesLine" xml:space="preserve">
+        <value>让用户等待最久的五个页面。</value>
+    </data>
+    <data name="TelemetryCardPageLoad" xml:space="preserve">
+        <value>浏览器中的页面加载</value>
+    </data>
+    <data name="TelemetryCardPageLoadLine" xml:space="preserve">
+        <value>在访客自己的浏览器中测量（Web Vitals）。</value>
+    </data>
+    <data name="TelemetryCardOutside" xml:space="preserve">
+        <value>外部服务</value>
+    </data>
+    <data name="TelemetryCardOutsideLine" xml:space="preserve">
+        <value>你的应用在每个外部服务上等待多久，按主机划分。</value>
+    </data>
+    <data name="TelemetryCardSlowQueries" xml:space="preserve">
+        <value>最慢的数据库查询</value>
+    </data>
+    <data name="TelemetryCardSlowQueriesLine" xml:space="preserve">
+        <value>耗时最长的查询及其耗时。</value>
+    </data>
+    <data name="TelemetryCardCache" xml:space="preserve">
+        <value>从缓存读取</value>
+    </data>
+    <data name="TelemetryCardCacheLine" xml:space="preserve">
+        <value>无需访问数据库即可完成的读取。</value>
+    </data>
+    <data name="TelemetryCardOnline" xml:space="preserve">
+        <value>当前在线</value>
+    </data>
+    <data name="TelemetryCardOnlineLine" xml:space="preserve">
+        <value>实时连接；一个人打开两个标签页会计为两个。</value>
+    </data>
+    <data name="TelemetryCardSignIns" xml:space="preserve">
+        <value>登录</value>
+    </data>
+    <data name="TelemetryCardSignInsLine" xml:space="preserve">
+        <value>在此期间登录的人数。</value>
+    </data>
+    <data name="TelemetryCardFailedSignIns" xml:space="preserve">
+        <value>登录失败</value>
+    </data>
+    <data name="TelemetryCardFailedSignInsLine" xml:space="preserve">
+        <value>密码或验证码错误。数字突然上升可能意味着有人在猜测。</value>
+    </data>
+    <data name="TelemetryCardSignUps" xml:space="preserve">
+        <value>新账户</value>
+    </data>
+    <data name="TelemetryCardSignUpsLine" xml:space="preserve">
+        <value>注册的人数。</value>
+    </data>
+    <data name="TelemetryCardDenied" xml:space="preserve">
+        <value>拒绝访问</value>
+    </data>
+    <data name="TelemetryCardDeniedLine" xml:space="preserve">
+        <value>请求打开用户无权打开的内容。</value>
+    </data>
+    <data name="TelemetryCardAiCost" xml:space="preserve">
+        <value>AI 费用</value>
+    </data>
+    <data name="TelemetryCardAiCostLine" xml:space="preserve">
+        <value>根据每个模型使用的词元计算得出。</value>
+    </data>
+    <data name="TelemetryCardTokens" xml:space="preserve">
+        <value>各模型的词元</value>
+    </data>
+    <data name="TelemetryCardTokensLine" xml:space="preserve">
+        <value>每个模型读取和写入了多少。</value>
+    </data>
+    <data name="TelemetryCardAiTime" xml:space="preserve">
+        <value>AI 响应时间</value>
+    </data>
+    <data name="TelemetryCardAiTimeLine" xml:space="preserve">
+        <value>每 100 个回答中有 95 个在此时间内开始。</value>
+    </data>
+    <data name="TelemetryCardChats" xml:space="preserve">
+        <value>当前聊天</value>
+    </data>
+    <data name="TelemetryCardChatsLine" xml:space="preserve">
+        <value>AI 此刻正在撰写的回答。</value>
+    </data>
+    <data name="TelemetryCardFailedJobs" xml:space="preserve">
+        <value>失败的作业</value>
+    </data>
+    <data name="TelemetryCardFailedJobsLine" xml:space="preserve">
+        <value>重试后仍然放弃的作业。</value>
+    </data>
+    <data name="TelemetryCardJobsDone" xml:space="preserve">
+        <value>已完成的作业</value>
+    </data>
+    <data name="TelemetryCardJobsDoneLine" xml:space="preserve">
+        <value>在此期间完成的后台作业。</value>
+    </data>
+    <data name="TelemetryCardJobTimes" xml:space="preserve">
+        <value>每个作业的耗时</value>
+    </data>
+    <data name="TelemetryCardJobTimesLine" xml:space="preserve">
+        <value>按作业显示一次典型运行的耗时，以及最长耗时。</value>
+    </data>
+    <data name="TelemetryCardResize" xml:space="preserve">
+        <value>图片缩放耗时</value>
+    </data>
+    <data name="TelemetryCardResizeLine" xml:space="preserve">
+        <value>每 100 张图片中有 95 张在此时间内处理完成。</value>
+    </data>
+    <data name="TelemetryCardUploads" xml:space="preserve">
+        <value>上传</value>
+    </data>
+    <data name="TelemetryCardUploadsLine" xml:space="preserve">
+        <value>用户上传的图片和文件。</value>
+    </data>
+    <data name="TelemetryCardCpu" xml:space="preserve">
+        <value>CPU</value>
+    </data>
+    <data name="TelemetryCardCpuLine" xml:space="preserve">
+        <value>服务器的工作负荷。</value>
+    </data>
+    <data name="TelemetryCardMemory" xml:space="preserve">
+        <value>内存</value>
+    </data>
+    <data name="TelemetryCardMemoryLine" xml:space="preserve">
+        <value>应用占用的内存。</value>
+    </data>
+    <data name="TelemetryCardErrors" xml:space="preserve">
+        <value>意外错误</value>
+    </data>
+    <data name="TelemetryCardErrorsLine" xml:space="preserve">
+        <value>代码没有预料到的错误，值得查看。</value>
+    </data>
+    <data name="TelemetryCardInstances" xml:space="preserve">
+        <value>运行中的副本</value>
+    </data>
+    <data name="TelemetryCardInstancesLine" xml:space="preserve">
+        <value>服务器的每个副本，以及它运行的版本。</value>
+    </data>
+    <data name="TelemetryNow" xml:space="preserve">
+        <value>现在</value>
+    </data>
+    <data name="TelemetryEstimate" xml:space="preserve">
+        <value>估算</value>
+    </data>
+    <data name="TelemetryEstimateTip" xml:space="preserve">
+        <value>根据部分追踪样本计算得出，因此是近似值，并不精确。</value>
+    </data>
+    <data name="TelemetryMore" xml:space="preserve">
+        <value>更多</value>
+    </data>
+    <data name="TelemetryAskWhy" xml:space="preserve">
+        <value>问问 AI 原因</value>
+    </data>
+    <data name="TelemetryWhyPrompt" xml:space="preserve">
+        <value>在 bit Fabric 中查看我的应用 {1} 遥测里的“{0}”卡片，并告诉我它在过去 {2} 内为什么发生了变化。</value>
+    </data>
+    <data name="TelemetryWhyCopied" xml:space="preserve">
+        <value>问题已复制</value>
+    </data>
+    <data name="TelemetryWhyCopiedLine" xml:space="preserve">
+        <value>把它粘贴给你的 AI 智能体。</value>
+    </data>
+    <data name="TelemetryHide" xml:space="preserve">
+        <value>隐藏</value>
+    </data>
+    <data name="TelemetryDelete" xml:space="preserve">
+        <value>删除</value>
+    </data>
+    <data name="TelemetryCancel" xml:space="preserve">
+        <value>取消</value>
+    </data>
+    <data name="TelemetryDeleteCardTitle" xml:space="preserve">
+        <value>删除这张卡片？</value>
+    </data>
+    <data name="TelemetryDeleteCardMessage" xml:space="preserve">
+        <value>你的 AI 随时可以重新添加。</value>
+    </data>
+    <data name="TelemetryDragToMove" xml:space="preserve">
+        <value>拖动以移动</value>
+    </data>
+    <data name="TelemetrySize" xml:space="preserve">
+        <value>大小</value>
+    </data>
+    <data name="TelemetrySizeSmall" xml:space="preserve">
+        <value>小</value>
+    </data>
+    <data name="TelemetrySizeWide" xml:space="preserve">
+        <value>宽</value>
+    </data>
+    <data name="TelemetrySizeFull" xml:space="preserve">
+        <value>全宽</value>
+    </data>
+    <data name="TelemetryComparedWithBefore" xml:space="preserve">
+        <value>与上一时间段相比</value>
+    </data>
+    <data name="TelemetryOverThePeriod" xml:space="preserve">
+        <value>整个时间段内</value>
+    </data>
+    <data name="TelemetryNotMeasured" xml:space="preserve">
+        <value>尚未测量：此时间段内没有收到数据。</value>
+    </data>
+    <data name="TelemetryHiddenCards" xml:space="preserve">
+        <value>已隐藏的卡片</value>
+    </data>
+    <data name="TelemetryPutBack" xml:space="preserve">
+        <value>全部恢复</value>
+    </data>
+    <data name="TelemetryNoneHidden" xml:space="preserve">
+        <value>没有。从卡片的菜单中隐藏它，它就会在这里等着。</value>
+    </data>
+    <data name="TelemetryErrorTitle" xml:space="preserve">
+        <value>无法读取这些数字</value>
+    </data>
+    <data name="TelemetryErrorLine" xml:space="preserve">
+        <value>bit Fabric 仍在持续接收数据；请稍后重试。</value>
+    </data>
+    <data name="TelemetryTryAgain" xml:space="preserve">
+        <value>重试</value>
+    </data>
+    <data name="TelemetryEmptyTitle" xml:space="preserve">
+        <value>还没有来自 {0} 的数据</value>
+    </data>
+    <data name="TelemetryEmptyLine" xml:space="preserve">
+        <value>此环境配置好遥测密钥后，你的应用就会开始发送数据。让你的 AI 来设置：</value>
+    </data>
+    <data name="TelemetryEmptyPrompt" xml:space="preserve">
+        <value>把我的应用的遥测数据发送到 bit Fabric。</value>
+    </data>
+    <data name="TelemetryAlertsTitle" xml:space="preserve">
+        <value>警报</value>
+    </data>
+    <data name="TelemetryAlertsLead" xml:space="preserve">
+        <value>由你的 AI 设置；bit Fabric 每分钟检查一次，并通过你项目的通知渠道告诉你。</value>
+    </data>
+    <data name="TelemetryAlertsEmptyTitle" xml:space="preserve">
+        <value>还没有警报</value>
+    </data>
+    <data name="TelemetryAlertsEmptyLine" xml:space="preserve">
+        <value>让你的 AI 设置一个，例如：</value>
+    </data>
+    <data name="TelemetryAlertJobs" xml:space="preserve">
+        <value>一小时内超过 5 个后台作业失败</value>
+    </data>
+    <data name="TelemetryAlertCost" xml:space="preserve">
+        <value>15 分钟内 AI 费用超过 10 美元</value>
+    </data>
+    <data name="TelemetryAlertSignUps" xml:space="preserve">
+        <value>6 小时内无人注册</value>
+    </data>
+    <data name="TelemetryAlertFiring" xml:space="preserve">
+        <value>触发中</value>
+    </data>
+    <data name="TelemetryAlertQuiet" xml:space="preserve">
+        <value>未触发</value>
+    </data>
+    <data name="TelemetryAlertPaused" xml:space="preserve">
+        <value>已暂停</value>
+    </data>
+    <data name="TelemetryAlertFiringFor" xml:space="preserve">
+        <value>已持续 {0} 分钟：{1} 个作业失败</value>
+    </data>
+    <data name="TelemetryAlertLastFired" xml:space="preserve">
+        <value>上次触发于 {0} 天前</value>
+    </data>
+    <data name="TelemetryAlertNeverFired" xml:space="preserve">
+        <value>从未触发</value>
+    </data>
+    <data name="TelemetryAlertWatching" xml:space="preserve">
+        <value>查看此警报</value>
+    </data>
+    <data name="TelemetryChannelsEmailPush" xml:space="preserve">
+        <value>通过电子邮件和推送</value>
+    </data>
+    <data name="TelemetryChannelsEmail" xml:space="preserve">
+        <value>通过电子邮件</value>
+    </data>
+    <data name="TelemetryDeleteAlertTitle" xml:space="preserve">
+        <value>删除此警报？</value>
+    </data>
+    <data name="TelemetryDeleteAlertMessage" xml:space="preserve">
+        <value>你的 AI 随时可以重新设置。</value>
+    </data>
+    <data name="TelemetryGroupVisitors" xml:space="preserve">
+        <value>从访客到客户</value>
+    </data>
+    <data name="TelemetryGroupMonitoringUse" xml:space="preserve">
+        <value>监控使用情况</value>
+    </data>
+    <data name="TelemetryGroupCli" xml:space="preserve">
+        <value>bit CLI</value>
+    </data>
+    <data name="TelemetryNew" xml:space="preserve">
+        <value>新</value>
+    </data>
+    <data name="TelemetryNewTip" xml:space="preserve">
+        <value>应用最新的指标让这张卡片成为可能。</value>
+    </data>
+    <data name="TelemetryCardSignUpWays" xml:space="preserve">
+        <value>按方式划分的新账户</value>
+    </data>
+    <data name="TelemetryCardSignUpWaysLine" xml:space="preserve">
+        <value>每个新账户是通过什么方式创建的。</value>
+    </data>
+    <data name="TelemetryCardSignInMethods" xml:space="preserve">
+        <value>按方式划分的登录</value>
+    </data>
+    <data name="TelemetryCardSignInMethodsLine" xml:space="preserve">
+        <value>用户如何登录，按第一步划分。</value>
+    </data>
+    <data name="TelemetryCardCallsToAction" xml:space="preserve">
+        <value>行动号召</value>
+    </data>
+    <data name="TelemetryCardCallsToActionLine" xml:space="preserve">
+        <value>首页各按钮的点击次数。</value>
+    </data>
+    <data name="TelemetryCardNewProject" xml:space="preserve">
+        <value>新建项目页面</value>
+    </data>
+    <data name="TelemetryCardNewProjectLine" xml:space="preserve">
+        <value>到达每一步的访问次数，以及复制的命令行。</value>
+    </data>
+    <data name="TelemetryCardTrials" xml:space="preserve">
+        <value>已开始的试用</value>
+    </data>
+    <data name="TelemetryCardTrialsLine" xml:space="preserve">
+        <value>bit new 为其申请了试用的项目，不含来自 CI 的运行。</value>
+    </data>
+    <data name="TelemetryCardLicenses" xml:space="preserve">
+        <value>已签发的许可证</value>
+    </data>
+    <data name="TelemetryCardLicensesLine" xml:space="preserve">
+        <value>团队获得的许可证，按项目是否先经过试用划分。</value>
+    </data>
+    <data name="TelemetryCardEvaluations" xml:space="preserve">
+        <value>AI 评估</value>
+    </data>
+    <data name="TelemetryCardEvaluationsLine" xml:space="preserve">
+        <value>访客让 AI 对 bit Fabric 所做的评估，按是否被说服划分。</value>
+    </data>
+    <data name="TelemetryCardMcpTools" xml:space="preserve">
+        <value>MCP 工具调用</value>
+    </data>
+    <data name="TelemetryCardMcpToolsLine" xml:space="preserve">
+        <value>AI 智能体调用最多的工具。</value>
+    </data>
+    <data name="TelemetryCardStatusViews" xml:space="preserve">
+        <value>状态页浏览量</value>
+    </data>
+    <data name="TelemetryCardStatusViewsLine" xml:space="preserve">
+        <value>公开状态页的展示次数。</value>
+    </data>
+    <data name="TelemetryCardAppsConnected" xml:space="preserve">
+        <value>已连接的应用</value>
+    </data>
+    <data name="TelemetryCardAppsConnectedLine" xml:space="preserve">
+        <value>已完成的批准：新项目、新环境和重新连接。</value>
+    </data>
+    <data name="TelemetryCardConnectionsLost" xml:space="preserve">
+        <value>断开的连接</value>
+    </data>
+    <data name="TelemetryCardConnectionsLostLine" xml:space="preserve">
+        <value>bit Fabric 停止读取的环境，按原因划分。</value>
+    </data>
+    <data name="TelemetryCardScansRun" xml:space="preserve">
+        <value>已运行的扫描</value>
+    </data>
+    <data name="TelemetryCardScansRunLine" xml:space="preserve">
+        <value>已结束的安全、SEO、域名和性能扫描。</value>
+    </data>
+    <data name="TelemetryCardIncidents" xml:space="preserve">
+        <value>已创建的事件</value>
+    </data>
+    <data name="TelemetryCardIncidentsLine" xml:space="preserve">
+        <value>在维护时段之外创建的事件。</value>
+    </data>
+    <data name="TelemetryCardCliCommands" xml:space="preserve">
+        <value>运行的命令</value>
+    </data>
+    <data name="TelemetryCardCliCommandsLine" xml:space="preserve">
+        <value>每条命令在 CI 之外的运行次数，以及成功的比例。</value>
+    </data>
+    <data name="TelemetryCardCliNew" xml:space="preserve">
+        <value>bit new 成功率</value>
+    </data>
+    <data name="TelemetryCardCliNewLine" xml:space="preserve">
+        <value>在 CI 之外运行的 bit new 中，成功创建项目的比例。</value>
+    </data>
+    <data name="TelemetryCardCliFailing" xml:space="preserve">
+        <value>运行在哪里失败</value>
+    </data>
+    <data name="TelemetryCardCliFailingLine" xml:space="preserve">
+        <value>失败次数最多的步骤。</value>
+    </data>
+    <data name="TelemetryWayCode" xml:space="preserve">
+        <value>登录时的验证码</value>
+    </data>
+    <data name="TelemetryWayForm" xml:space="preserve">
+        <value>注册表单</value>
+    </data>
+    <data name="TelemetryWayInvitation" xml:space="preserve">
+        <value>邀请</value>
+    </data>
+    <data name="TelemetryMethodEmail" xml:space="preserve">
+        <value>电子邮件验证码</value>
+    </data>
+    <data name="TelemetryMethodExternal" xml:space="preserve">
+        <value>Google 或 GitHub</value>
+    </data>
+    <data name="TelemetryMethodPasskey" xml:space="preserve">
+        <value>通行密钥</value>
+    </data>
+    <data name="TelemetryMethodPassword" xml:space="preserve">
+        <value>密码</value>
+    </data>
+    <data name="TelemetryCtaGetStarted" xml:space="preserve">
+        <value>开始使用</value>
+    </data>
+    <data name="TelemetryCtaSeeItRunning" xml:space="preserve">
+        <value>查看运行效果</value>
+    </data>
+    <data name="TelemetryCtaPricing" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="TelemetryCtaCompare" xml:space="preserve">
+        <value>比较</value>
+    </data>
+    <data name="TelemetryStepProduct" xml:space="preserve">
+        <value>产品</value>
+    </data>
+    <data name="TelemetryStepWhatItDoes" xml:space="preserve">
+        <value>功能</value>
+    </data>
+    <data name="TelemetryStepDevices" xml:space="preserve">
+        <value>设备</value>
+    </data>
+    <data name="TelemetryStepGetIt" xml:space="preserve">
+        <value>获取</value>
+    </data>
+    <data name="TelemetryStepLineCopied" xml:space="preserve">
+        <value>已复制命令</value>
+    </data>
+    <data name="TelemetryLicenseAfterTrial" xml:space="preserve">
+        <value>试用之后</value>
+    </data>
+    <data name="TelemetryLicenseWithoutTrial" xml:space="preserve">
+        <value>未经试用</value>
+    </data>
+    <data name="TelemetryLicenseAgain" xml:space="preserve">
+        <value>续期或转移</value>
+    </data>
+    <data name="TelemetryConvinced" xml:space="preserve">
+        <value>已被说服</value>
+    </data>
+    <data name="TelemetryNotConvinced" xml:space="preserve">
+        <value>未被说服</value>
+    </data>
+    <data name="TelemetryDidNotSay" xml:space="preserve">
+        <value>未表态</value>
+    </data>
+    <data name="TelemetryLostWithdrawn" xml:space="preserve">
+        <value>批准已撤回</value>
+    </data>
+    <data name="TelemetryLostByTeam" xml:space="preserve">
+        <value>被团队断开</value>
+    </data>
+    <data name="TelemetryLostReportGone" xml:space="preserve">
+        <value>报告已不存在</value>
     </data>
     <data name="HomeWhyLiveText" xml:space="preserve">
         <value>在页面任意位置钉一条评论，可以打字也可以说话。在您自己的电脑上，编程智能体会在您输入时就收到它，修改页面，在评论里回复并勾掉它。支持 Claude Code、Codex、Copilot、Gemini、Junie 和 Cursor。</value>

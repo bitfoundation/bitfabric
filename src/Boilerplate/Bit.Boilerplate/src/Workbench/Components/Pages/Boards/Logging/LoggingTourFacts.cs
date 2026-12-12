@@ -62,10 +62,10 @@ public static class LoggingTourFacts
             [
                 ["`LogLevel`", "Warning", "Every provider without a section of its own"],
                 ["`Belemetry`", "Warning", $"The exporters: {string.Join(", ", LoggingFacts.ExporterNames)}"],
-                ["`Console`", "Warning", "Server.Web, Server.Api and Client.Maui's console, which is the device log, logcat on Android"],
+                ["`Console`", "Warning", "Server.Web, Server.Api, Client.Maui's and Client.Linux's console: the device log, logcat on Android, the terminal on Linux"],
                 ["`...WebAssemblyConsoleLoggerProvider`", "Warning", "Client.Web's browser console. The key is the provider's full type name: a short one matches nothing and the section is ignored"],
                 ["`EventLog`", "Warning", "Windows' event log: the servers, Client.Maui on Windows and Client.Windows"],
-                ["`EventSource`", "Warning", "Event source, for the servers, Client.Maui and Client.Windows"],
+                ["`EventSource`", "Warning", "Event source, for the servers, Client.Maui, Client.Windows and Client.Linux"],
                 ["`BevTools`", "Information", "The Logs panel of the in-app dev tools"],
                 ["`DiagnosticLogger`", "Information", "The recent entries a client keeps in memory"],
                 ["`Debug`", "None", "The debugger's output, off"]
@@ -94,12 +94,12 @@ public static class LoggingTourFacts
             new GuideCode(LoggingFacts.BevTools),
             new GuideText("In the browser outside Development, BevTools itself is downloaded the first time it's opened. `BevToolsAutoStart.Logs` keeps what was logged from the app's start all the same, so the panel shows what happened before the support session began."),
             //#if (signalR == true)
-            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes. The chatbot's `CheckLastError` tool reads the device's last error from it, over SignalR (`SharedAppMessages.UPLOAD_LAST_ERROR`).")
+            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows, Linux) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes. The chatbot's `CheckLastError` tool reads the device's last error from it, over SignalR (`SharedAppMessages.UPLOAD_LAST_ERROR`).")
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*
             //#endif
-            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes.")
+            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows, Linux) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes.")
             //#if (IsInsideProjectTemplate == true)
             */
             //#endif
@@ -125,10 +125,10 @@ public static class LoggingTourFacts
             new GuideTable(["Who", "What it sends"],
             [
                 ["Server.Api and Server.Web", "Requests, EF Core commands, Hangfire jobs, HttpClient calls and FusionCache, besides the app's own logs, activities and meters. Its metrics also carry what ASP.NET Core measures: request durations by route and status, live SignalR connections, Identity's sign-ins, sign-ups and token checks, authentication and authorization results, and the MCP servers' calls (`ConfigureTelemetry` in `WebApplicationBuilderExtensions.cs`)."],
-                ["Client.Web, Client.Windows and Client.Maui", "The page's own telemetry, page views, clicks, web vitals, JavaScript errors and fetch calls, besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (`ConsentService`)."]
+                ["Client.Web, Client.Windows, Client.Maui and Client.Linux", "The page's own telemetry, page views, clicks, web vitals, JavaScript errors and fetch calls, besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (`ConsentService`)."]
             ]),
             //#if (sentry == true)
-            new GuideCallout(false, "Sentry on a phone", "Client.Maui also runs `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects."),
+            new GuideCallout(false, "Sentry in the native apps", "Client.Maui and Client.Linux also run `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects."),
             //#endif
         ],
         new("datadog", "Your company watches everything in Datadog. What do you change to send it the app's telemetry?",
@@ -141,18 +141,18 @@ public static class LoggingTourFacts
     public static readonly GuideStop Sampling = new("sampling", "Sampling", BitIconName.CalculatorPercentage, "Sampling: every surprise, a few of the rest",
         "Outside Development, unexpected errors and slow spans are all kept, the rest at 5%.",
         [
-            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept, while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything is exported, for debugging."),
+            new GuideText("Sending everything a busy app logs and traces costs money and storage, and most of it says the same thing. So outside Development, every unexpected error and every span slower than a second is kept (a background job only when it fails, as minutes are its normal pace), while known and transient exceptions, warnings, information and the other spans are kept at 5%. In Development everything but the health checks is exported, for debugging."),
             new GuideVisual(LoggingVisuals.Sampling),
             new GuideCode(LoggingFacts.Sampling),
             new GuideList(
                 "It's decided on the trace id, so a kept request keeps its client and server spans and its logs together.",
                 "Each kept item carries its ratio, so OTLP backends and Application Insights count it for the ones dropped.",
                 "Sampling comes after the levels: an entry `Belemetry`'s level lets through is then kept at 5%, unless it's an unexpected error.",
-                "Metrics aren't sampled, and health check calls are never exported.",
+                "Metrics aren't sampled, but outside Development the ones nothing reads aren't exported: a component's renders and parameter updates, an event handler's duration, the router's match attempts, the HTTP client's connection pool, and the counters that help only while watching a problem live, such as the JIT's, Kestrel's, SignalR's, the cache's and sign-in's. Application Insights gets the rest every five minutes. Health check calls aren't exported either, nor the WebSockets of Blazor Server and SignalR, which last as long as a tab, though what fails within them is.",
                 "The servers sample their logs with `AppLoggingSampler` before any logger provider sees them, the console included; outside a trace, it keeps every 20th entry of each category.",
                 "The clients sample theirs in `AppBelemetryProcessor`, where they run on the device. Their in-app log viewers keep every entry.",
                 "A known or transient exception is marked so it's sampled: `ClientExceptionHandlerBase` marks the entry it logs, `ApiServerExceptionHandler` the request's span."),
-            new GuideCallout(false, "The page itself isn't sampled", "In the browser, the page's own telemetry (page views, clicks, web vitals, JavaScript errors, fetch calls) goes to the exporters whole. Belemetry could sample it only by whole sessions, which would drop their errors too, so it isn't ([bitplatform#15573](https://github.com/bitfoundation/bitplatform/issues/15573) asks for a sampler there that keeps errors). In the Windows, Android and iOS apps it passes through the processor like the rest.")
+            new GuideCallout(false, "The page samples its own", "In the browser, the page's own telemetry (page views, clicks, fetch calls) is kept at 5% too, by `Browser.RecordSampleRatio` in `ConfigureAppTelemetry`: a fetch call on its trace id, so a kept request keeps its page's span with its server's, and page views and clicks, which have no trace, on the session id, so one session in twenty keeps them all, while JavaScript errors, failed or slow calls and poor web vitals are always kept. The page load's navigation timings aren't recorded: the web vitals measure what a visitor waits for. In the Windows, Android and iOS apps it all passes through the processor like the rest.")
         ],
         new("sampling", "In Production, a user saw \"Product not found\", a known exception. You can't find it in the dashboard. Why?",
         [
@@ -174,7 +174,7 @@ public static class LoggingTourFacts
             new GuideTable(["Who", "How its telemetry reaches the dashboard"],
             [
                 ["The servers", "Over gRPC, inside the Compose network."],
-                ["The pages, the Windows, Android and iOS apps, the landing page", "They can't reach that endpoint, so they post over OTLP/HTTP to `Belemetry:OtlpEndpoint`. The CD workflow (`.github/workflows/cd-template.yml`) builds the apps with the web app's own address there, which Server.Web's pages, Blazor Server's included, get as Belemetry's `BrowserEndpoint`; the deploy job gives the landing page its own."],
+                ["The pages, the Windows, Linux, Android and iOS apps, the landing page", "They can't reach that endpoint, so they post over OTLP/HTTP to `Belemetry:OtlpEndpoint`. The CD workflow (`.github/workflows/cd-template.yml`) builds the apps with the web app's own address there, which Server.Web's pages, Blazor Server's included, get as Belemetry's `BrowserEndpoint`; the deploy job gives the landing page its own."],
                 //#if (cloudflare == true)
                 ["The Cloudflare tunnel", "Sends `/v1/traces`, `/v1/logs` and `/v1/metrics` on both hostnames, the web app's and the landing page's, to the dashboard's OTLP/HTTP port."]
                 //#else
@@ -379,7 +379,7 @@ public static class LoggingTourFacts
     public static readonly GuideStop Beyond = new("beyond", "Beyond the checks", BitIconName.Ringer, "Telling users, and proving a delivery",
         "A status page notice for users, the Hangfire dashboard, and test messages.",
         [
-            new GuideText("The app tells its own users when its status page reports a problem, on the web and in the Android, iOS and Windows apps alike. Put the address of the page's `summary.json` in `StatusPageSummaryUrl`, in Client.Core's `appsettings.json` or, for a deployment, in the environment's `STATUS_PAGE_SUMMARY_URL` variable, which the CD workflow writes into every app it builds. bit Fabric's status page serves one at `https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`, and other status page services in the same Atlassian Statuspage shape."),
+            new GuideText("The app tells its own users when its status page reports a problem, on the web and in the native apps alike. Put the address of the page's `summary.json` in `StatusPageSummaryUrl`, in Client.Core's `appsettings.json` or, for a deployment, in the environment's `STATUS_PAGE_SUMMARY_URL` variable, which the CD workflow writes into every app it builds. bit Fabric's status page serves one at `https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`, and other status page services in the same Atlassian Statuspage shape."),
             new GuideList(
                 "`StatusPageNotice` asks it five seconds after the app opens, off the startup path; again when the app comes back after five minutes or more in the background, and when a request to the app's own server fails. It doesn't poll.",
                 "It shows an unresolved incident with its latest update and step, or a planned maintenance under way or starting within a day, with a link to the page, until the user closes it; a closed notice comes back only for a new incident or update.",

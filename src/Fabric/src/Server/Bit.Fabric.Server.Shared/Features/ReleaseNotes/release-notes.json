@@ -1,5 +1,235 @@
 [
     {
+        "version": "11.1.0",
+        "releasedOn": "2026-12-10",
+        "stories": {
+            "title": { "en": "bit Fabric 11.1 has been released", "fa": "bit Fabric 11.1 منتشر شد" },
+            "lead": { "en": "What's new for you in this release, in short.", "fa": "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." },
+            "cta": { "text": { "en": "Start my project", "fa": "پروژه‌ام را شروع کنم" }, "url": "/new" }
+        },
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "Find out what your app is missing, free", "fa": "ببینید اپ‌تان چه کم دارد، رایگان" },
+                        "text": {
+                            "en": "Feature Audit is a skill your own AI agent, such as Claude Code, Codex or Cursor, runs on any project, in any language or stack, even one exported from Lovable or Bolt. It checks the code against a public list of nearly 500 features today's apps are expected to have, from two-step sign-in to GDPR rights, and leaves one report on your computer with what to add first. Nothing about the review is sent to bit Fabric. The fit check it offers at the end sends bit Fabric a short description of your app, never your code, and only if you say yes.",
+                            "fa": "Feature Audit یک skill است که AI agent خودتان، مثل Claude Code، Codex یا Cursor، روی هر پروژه‌ای با هر زبان و stackی اجرا می‌کند، حتی پروژه‌ای که از Lovable یا Bolt بیرون آمده. کد را با فهرستی عمومی از نزدیک به ۵۰۰ امکانی که از اپ‌های امروز انتظار می‌رود، از ورود دومرحله‌ای تا حقوق GDPR، می‌سنجد و یک گزارش روی کامپیوتر خودتان می‌گذارد که می‌گوید اول چه چیزی اضافه کنید. چیزی از این بررسی به bit Fabric فرستاده نمی‌شود. بررسی تناسبی که در پایان پیشنهاد می‌کند، فقط اگر بله بگویید، توضیح کوتاهی از اپ‌تان را به bit Fabric می‌فرستد، هرگز کدتان را."
+                        }
+                    },
+                    {
+                        "icon": "TextDocument",
+                        "title": { "en": "Your AI knows your app from day one", "fa": "AI شما از روز اول اپ‌تان را می‌شناسد" },
+                        "text": {
+                            "en": "Every new project starts with a written spec for each feature it ships, with its rules and the reasons behind them, so your AI builds on what is there instead of starting over. A test for each journey your users depend on says what they would lose if it broke.",
+                            "fa": "هر پروژهٔ تازه برای هر امکانی که دارد یک spec نوشته‌شده دارد، با قاعده‌هایش و دلیل هر کدام، تا AI شما روی آنچه هست بسازد، نه اینکه از نو شروع کند. برای هر مسیری که کاربرانتان به آن وابسته‌اند یک تست هست که می‌گوید اگر خراب شود چه چیزی را از دست می‌دهند."
+                        }
+                    },
+                    {
+                        "icon": "Share",
+                        "title": { "en": "The Workbench guides you and shares your pages", "fa": "Workbench راهنمایی‌تان می‌کند و صفحه‌هایتان را share می‌کند" },
+                        "text": {
+                            "en": "Your project's Workbench, on your own computer, shows your app's pages on sample data before they're built. Its guides are short tours of your own project, your AI offers to show a long answer there as a board, and its Share button gives a link that only the people you name can open.",
+                            "fa": "Workbench پروژهٔ شما، روی کامپیوتر خودتان، صفحه‌های اپ‌تان را پیش از ساخته شدن با دادهٔ نمونه نشان می‌دهد. راهنماهایش گشت‌های کوتاهی در پروژهٔ خودتان هستند، AI شما پیشنهاد می‌کند جواب بلند را آنجا به شکل یک board نشان دهد، و دکمهٔ Share آن لینکی می‌دهد که فقط کسانی که نام می‌برید می‌توانند بازش کنند."
+                        }
+                    },
+                    {
+                        "icon": "Rocket",
+                        "title": { "en": "A faster first run", "fa": "اجرای اول سریع‌تر" },
+                        "text": {
+                            "en": "Creating or setting up a project opens your editor and starts the project once, so every start after that is fast.",
+                            "fa": "ساختن یا آماده کردن یک پروژه editor شما را باز می‌کند و پروژه را یک بار اجرا می‌کند، تا هر اجرای بعدی سریع باشد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "Sync",
+                        "title": { "en": "Release while people use your app", "fa": "وقتی دیگران با اپ‌تان کار می‌کنند release کنید" },
+                        "text": {
+                            "en": "When you release a new version, a page someone has open carries on as it was, without a reload. This comes with the newer of the two platform versions a new project can pick.",
+                            "fa": "وقتی نسخهٔ تازه‌ای منتشر می‌کنید، صفحه‌ای که کسی باز کرده همان‌طور که بود ادامه می‌دهد، بی‌آنکه reload شود. این امکان با جدیدتر از دو نسخهٔ platform می‌آید که یک پروژهٔ تازه می‌تواند انتخاب کند."
+                        }
+                    },
+                    {
+                        "icon": "Money",
+                        "title": { "en": "Lower monitoring costs", "fa": "هزینهٔ monitoring کمتر" },
+                        "text": {
+                            "en": "Your app sends what you would read, every error, failed job and slow request, and leaves out routine noise, so watching it costs less.",
+                            "fa": "اپ شما آنچه را که می‌خوانید می‌فرستد، هر خطا، هر job ناموفق و هر request آهسته، و نویز روزمره را کنار می‌گذارد، تا زیر نظر داشتنش هزینهٔ کمتری داشته باشد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+                "highlights": [
+                    {
+                        "icon": "Lock",
+                        "title": { "en": "Safer by default", "fa": "امن‌تر از همان اول" },
+                        "text": {
+                            "en": "Every change is checked for keys, tokens and private files before it's saved to your project's history, settings used only on your computer never ship, and changing two-step sign-in settings asks you to confirm it's you again.",
+                            "fa": "هر تغییر پیش از ثبت در تاریخچهٔ پروژه‌تان از نظر کلید، token و فایل‌های خصوصی بررسی می‌شود، تنظیماتی که فقط روی کامپیوتر خودتان به کار می‌روند هرگز منتشر نمی‌شوند، و عوض کردن تنظیمات ورود دومرحله‌ای دوباره تأیید می‌خواهد که خودتان هستید."
+                        }
+                    },
+                    {
+                        "icon": "Hide",
+                        "title": { "en": "Less telemetry", "fa": "telemetry کمتر" },
+                        "text": {
+                            "en": "The tools bit installs for you, such as the GitHub CLI, Homebrew, VS Code and the Aspire CLI, have their telemetry turned off. Tools you already had are left as they were.",
+                            "fa": "ابزارهایی که bit برایتان نصب می‌کند، مثل GitHub CLI، Homebrew، VS Code و Aspire CLI، telemetry‌شان خاموش است. ابزارهایی که از قبل داشتید همان‌طور که بودند می‌مانند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "SpeedHigh",
+                        "title": { "en": "Fast from the first visit", "fa": "سریع از همان بازدید اول" },
+                        "text": {
+                            "en": "A visitor's first page shows at once while the app downloads in the background, and pages with live parts are cached like any other page.",
+                            "fa": "اولین صفحه‌ای که بازدیدکننده باز می‌کند فوراً نشان داده می‌شود، در حالی که اپ در پس‌زمینه دانلود می‌شود، و صفحه‌هایی که بخش‌های زنده دارند مثل هر صفحهٔ دیگری cache می‌شوند."
+                        }
+                    },
+                    {
+                        "icon": "People",
+                        "title": { "en": "A more polished app", "fa": "اپی پرداخته‌تر" },
+                        "text": {
+                            "en": "Long user lists stay fast, every email carries your logo and reads well right to left and in dark mode, and the landing page and the Workbench read in all 11 languages a new project ships with.",
+                            "fa": "فهرست‌های بلند کاربران سریع می‌مانند، هر ایمیل logo شما را دارد و راست‌به‌چپ و در dark mode هم خوب خوانده می‌شود، و landing page و Workbench به هر ۱۱ زبانی که یک پروژهٔ تازه دارد خوانده می‌شوند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "On bitfabric.co", "fa": "در bitfabric.co" },
+                "highlights": [
+                    {
+                        "icon": "View",
+                        "title": { "en": "Look around before you sign up", "fa": "پیش از ثبت‌نام نگاهی بیندازید" },
+                        "text": {
+                            "en": "The projects page shows a sample project with every tab, a failing Test database included, so you see how an incident, its history and its status pages read for your app.",
+                            "fa": "صفحهٔ projects یک پروژهٔ نمونه را با همهٔ tabهایش نشان می‌دهد، با یک database از کار افتادهٔ Test، تا ببینید یک incident، تاریخچه‌اش و status pageهایش برای اپ شما چطور خوانده می‌شوند."
+                        }
+                    },
+                    {
+                        "icon": "GlobalNavButton",
+                        "title": { "en": "Easier to find your way, in your language", "fa": "پیدا کردن راه آسان‌تر، به زبان خودتان" },
+                        "text": {
+                            "en": "A top bar replaces the side menu, and on a phone the menu rises from the bottom with a card for each section. bit Fabric reads in all 11 of its languages.",
+                            "fa": "یک نوار بالا جای منوی کناری را گرفته، و روی گوشی منو از پایین بالا می‌آید، با یک card برای هر بخش. bit Fabric به هر ۱۱ زبانش خوانده می‌شود."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "version": "11.1.0-pre-02",
+        "releasedOn": "2026-12-08",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Education",
+                        "title": { "en": "Guides that walk you through your own project", "fa": "راهنماهایی که شما را در پروژهٔ خودتان می‌گردانند" },
+                        "text": {
+                            "en": "Your project's guides are now guided tours in its Workbench, on your own computer: short stops on your own project, a question at each stop, and only the options you picked when you created it.",
+                            "fa": "راهنماهای پروژه‌تان حالا گشت‌هایی در Workbench آن هستند، روی کامپیوتر خودتان: توقف‌های کوتاه روی پروژهٔ خودتان، یک سؤال در هر توقف، و فقط گزینه‌هایی که هنگام ساختنش انتخاب کرده‌اید."
+                        }
+                    },
+                    {
+                        "icon": "ViewDashboard",
+                        "title": { "en": "Long answers you can see", "fa": "جواب‌های بلندی که می‌شود دید" },
+                        "text": {
+                            "en": "Your AI answers a long question briefly and offers to show the rest as a board, and builds one at once when you ask it to show, compare or diagram something.",
+                            "fa": "AI شما به سؤالی که جوابش بلند است کوتاه جواب می‌دهد و پیشنهاد می‌کند بقیه را روی یک board نشان دهد، و وقتی از آن بخواهید چیزی را نشان دهد، مقایسه کند یا نمودارش را بکشد، همان موقع یک board می‌سازد."
+                        }
+                    },
+                    {
+                        "icon": "Rocket",
+                        "title": { "en": "Your editor opens first", "fa": "اول editor شما باز می‌شود" },
+                        "text": {
+                            "en": "Creating or setting up a project opens your editor, then starts the project once to download what it needs and create its database, so every start after that is fast.",
+                            "fa": "ساختن یا آماده کردن یک پروژه editor شما را باز می‌کند، سپس پروژه را یک بار اجرا می‌کند تا آنچه لازم دارد دانلود و database آن ساخته شود، تا هر اجرای بعدی سریع باشد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "Sync",
+                        "title": { "en": "Release while people use your app", "fa": "وقتی دیگران با اپ‌تان کار می‌کنند release کنید" },
+                        "text": {
+                            "en": "When you release a new version, a page someone has open carries on as it was, without a reload. This comes with the newer of the two platform versions a new project can pick.",
+                            "fa": "وقتی نسخهٔ تازه‌ای منتشر می‌کنید، صفحه‌ای که کسی باز کرده همان‌طور که بود ادامه می‌دهد، بی‌آنکه reload شود. این امکان با جدیدتر از دو نسخهٔ platform می‌آید که یک پروژهٔ تازه می‌تواند انتخاب کند."
+                        }
+                    },
+                    {
+                        "icon": "TestBeaker",
+                        "title": { "en": "Tests that say what your users would lose", "fa": "تست‌هایی که می‌گویند کاربرانتان چه چیزی را از دست می‌دهند" },
+                        "text": {
+                            "en": "Every new project ships a test for each journey its users depend on, from two-step sign-in and push notifications to offline sync, and each one says what a user loses when it fails.",
+                            "fa": "هر پروژهٔ تازه برای هر مسیری که کاربرانش به آن وابسته‌اند یک تست دارد، از ورود دومرحله‌ای و push notification تا sync آفلاین، و هر کدام می‌گوید اگر fail شود کاربر چه چیزی را از دست می‌دهد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+                "highlights": [
+                    {
+                        "icon": "Lock",
+                        "title": { "en": "Safer security settings", "fa": "تنظیمات امنیتی امن‌تر" },
+                        "text": {
+                            "en": "Changing two-step sign-in settings asks you to confirm it's you again. Signing in with a one-time code, a passkey or another account already counts, so a change right after it asks for no second code.",
+                            "fa": "عوض کردن تنظیمات ورود دومرحله‌ای دوباره تأیید می‌خواهد که خودتان هستید. ورود با کد یک‌بارمصرف، passkey یا یک حساب دیگر همین تأیید به حساب می‌آید، پس تغییری که درست بعد از آن بدهید کد دومی نمی‌خواهد."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "SpeedHigh",
+                        "title": { "en": "Fast from the first visit", "fa": "سریع از همان بازدید اول" },
+                        "text": {
+                            "en": "A visitor's first page shows at once while the app downloads in the background, and pages with live parts are cached like any other page.",
+                            "fa": "اولین صفحه‌ای که بازدیدکننده باز می‌کند فوراً نشان داده می‌شود، در حالی که اپ در پس‌زمینه دانلود می‌شود، و صفحه‌هایی که بخش‌های زنده دارند مثل هر صفحهٔ دیگری cache می‌شوند."
+                        }
+                    },
+                    {
+                        "icon": "People",
+                        "title": { "en": "Lists that grow stay fast", "fa": "فهرست‌هایی که بزرگ می‌شوند سریع می‌مانند" },
+                        "text": {
+                            "en": "The lists of users and user groups load only the rows on screen, with search and the keyboard to move through them. Each user shows their picture, whether they are online and when they were last seen.",
+                            "fa": "فهرست کاربران و گروه‌های کاربری فقط ردیف‌های روی صفحه را بارگذاری می‌کند، با جستجو و صفحه‌کلید برای جابه‌جایی در آن‌ها. برای هر کاربر عکسش، آنلاین بودنش و آخرین باری که دیده شده نشان داده می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "Mail",
+                        "title": { "en": "Emails, dashboard and home page redone", "fa": "ایمیل‌ها، dashboard و صفحهٔ اصلی از نو" },
+                        "text": {
+                            "en": "Every email carries your logo, a clear heading and the code or button, and reads well right to left and in dark mode. The dashboard's chart comes from your own data and updates live.",
+                            "fa": "هر ایمیل logo شما، یک عنوان روشن و کد یا دکمه‌اش را دارد، و راست‌به‌چپ و در dark mode هم خوب خوانده می‌شود. نمودار dashboard از دادهٔ خودتان می‌آید و زنده به‌روز می‌شود."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.1.0-pre-01",
         "releasedOn": "2026-12-04",
         "groups": [

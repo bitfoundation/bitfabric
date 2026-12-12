@@ -39,7 +39,7 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
         });
 
         // store-user@bitfabric.co is an accepted member of the default store tenant, so a tenant gets selected for her
-        // at sign-in and her demo user-group's (tenant-scoped) feature claims flow into her token (See IdentityController.GetTenantId).
+        // at sign-in and her members user-group's (tenant-scoped) feature claims flow into her token (See IdentityController.GetTenantId).
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"),

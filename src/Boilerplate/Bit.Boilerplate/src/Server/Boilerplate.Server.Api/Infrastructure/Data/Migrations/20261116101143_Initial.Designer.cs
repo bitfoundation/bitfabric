@@ -198,6 +198,20 @@ partial class _20261116101143_Initial
                 b.HasData(
                     new
                     {
+                        Id = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea"),
+                        ConcurrencyStamp = "5ff71674-a1d5-4f97-abb7-d87d6b47d5ea",
+                        Name = "early-adopters",
+                        NormalizedName = "EARLY-ADOPTERS"
+                    },
+                    new
+                    {
+                        Id = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9"),
+                        ConcurrencyStamp = "6ff71673-a1d5-4f97-abb7-d87d6b47d5e9",
+                        Name = "premium",
+                        NormalizedName = "PREMIUM"
+                    },
+                    new
+                    {
                         Id = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),
                         ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6e9",
                         Name = "t-admin",
@@ -215,8 +229,8 @@ partial class _20261116101143_Initial
                     {
                         Id = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
                         ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
-                        Name = "demo",
-                        NormalizedName = "DEMO",
+                        Name = "members",
+                        NormalizedName = "MEMBERS",
                         TenantId = new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1")
                     });
             });
@@ -276,8 +290,57 @@ partial class _20261116101143_Initial
                     {
                         Id = -5,
                         ClaimType = "features",
+                        ClaimValue = "3.2",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
+                    },
+                    new
+                    {
+                        Id = -6,
+                        ClaimType = "features",
+                        ClaimValue = "3.3",
+                        RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
+                    },
+                    new
+                    {
+                        Id = -7,
+                        ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
+                    },
+                    new
+                    {
+                        Id = -8,
+                        ClaimType = "mx-p-s",
+                        ClaimValue = "5",
+                        RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -9,
+                        ClaimType = "mx-v-c",
+                        ClaimValue = "10",
+                        RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -10,
+                        ClaimType = "mx-t",
+                        ClaimValue = "-1",
+                        RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
+                    },
+                    new
+                    {
+                        Id = -11,
+                        ClaimType = "features",
+                        ClaimValue = "3.2",
+                        RoleId = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea")
+                    },
+                    new
+                    {
+                        Id = -12,
+                        ClaimType = "mx-t",
+                        ClaimValue = "-1",
+                        RoleId = new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7")
                     });
             });
 

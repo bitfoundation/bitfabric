@@ -51,14 +51,14 @@ public static class ProjectFilesTourFacts
         "Boilerplate.slnx loads every project; Boilerplate.Web.slnf only what the web needs, so it opens and builds faster.",
         [
             new GuideText("`Boilerplate.slnx` is the solution, in the XML format of current Visual Studio and the dotnet CLI: short, readable, and easy to merge. Besides the projects, its solution folders hold the root files this board shows, the guides, the skills, the workflows and `specs/`. A project `dotnet new` makes also has `Boilerplate.sln`, the same solution in the older format; `bit new` deletes it, keeping only the `.slnx`."),
-            new GuideText("`Boilerplate.Web.slnf` is a solution filter over the `.slnx`: it leaves out the two native apps, `Client.Maui` (the .NET MAUI app for Android, iOS, macOS and Windows) and `Client.Windows` (the Windows app), whose workloads are heavy to load and build. VS Code opens it by default (stop 8); open it in Visual Studio too unless you work on a native app."),
+            new GuideText("`Boilerplate.Web.slnf` is a solution filter over the `.slnx`: it leaves out the native apps, `Client.Maui` (the .NET MAUI app for Android, iOS, macOS and Windows), `Client.Windows` (the Windows app) and `Client.Linux` (the Linux app), which are heavy to load and build. VS Code opens it by default (stop 8); open it in Visual Studio too unless you work on a native app."),
             new GuideVisual(ProjectFilesVisuals.Solutions),
             new GuideText("The `.slnx` also has a third configuration, `DebugBlazorServer`, beside Debug and Release: it builds only what the server needs and runs the app as Blazor Server, for the fastest build while you work on the UI (the Blazor modes board, `/boards/blazor-modes-pwa`).")
         ],
         new("slow", "You only work on the web app, and Visual Studio takes minutes to load and build the solution. What do you do?",
         [
-            new("slnf", "Open Boilerplate.Web.slnf instead", true, "It loads every project but the native apps, whose workloads make the load and the build slow."),
-            new("unload", "Delete Client.Maui and Client.Windows from the .slnx", false, "The .slnx is the team's; the filter gives you the same without changing it."),
+            new("slnf", "Open Boilerplate.Web.slnf instead", true, "It loads every project but the native apps, which make the load and the build slow."),
+            new("unload", "Delete the native apps from the .slnx", false, "The .slnx is the team's; the filter gives you the same without changing it."),
             new("sln", "Open Boilerplate.sln instead", false, "It's the same solution in the older format, with the same projects.")
         ]));
 
@@ -76,6 +76,7 @@ public static class ProjectFilesTourFacts
                 ["`Development`, `Test`, `Staging`, `Production`", "the build's environment: Development in Debug, Production in Release, or the one `-p:Environment=` names"],
                 ["`Debug`, `Release`, `DebugBlazorServer`", "the configuration's own name"],
                 ["`Android`, `iOS`, `Windows`, `Mac`", "the target framework is that platform's, as in the .NET MAUI and Windows apps"],
+                ["`Linux`", "the Linux app: `Boilerplate.Client.Linux.csproj` defines it itself, as its target framework is plain `net11.0`"],
                 ["`InvariantGlobalization`", "the build is published with `-p:InvariantGlobalization=true`"]
             ]),
             new GuideText("`AppEnvironment` (`src/Shared/Infrastructure/Services/AppEnvironment.cs`) turns the environment constant into `AppEnvironment.IsDevelopment()`, `IsTest()`, `IsProduction()` and the rest, which read the same on the server and in every app: use them rather than the constant wherever the code doesn't need to be left out of a build."),
@@ -259,7 +260,7 @@ public static class ProjectFilesTourFacts
                 "In the project's folder, `bit` runs each command with the newest bit CLI that works with that version, so the whole team runs the same one: an older bit updates itself, and one too new for the project runs an older one until the project is upgraded.",
                 "A bit CLI that turns out not to work with the project: add `\"cli\": { \"maxVersion\": \"...\" }` with the newest that does. `bit update --lock <version>` holds the project on one bit CLI (`\"cli\": { \"version\": \"...\" }`), `bit update --unlock` lets it move again, and `BIT_CLI_VERSION=<version>` runs one command with another."),
             new GuideCallout(true, "Keep bit.json, and keep it true", "The bit CLI may keep more of what it needs there. When you change the project in a way that matches an option, such as removing .NET Aspire by hand, change that option's value, so the next upgrade compares the right templates."),
-            new GuideText("`specs/` holds what the product does and why, next to the code: a spec per feature area with its requirements, acceptance criteria, decisions and open questions, and a plan per larger change (`specs/README.md`). The whole team reads it, product people included, and so does every AI tool: `AGENTS.md` has agents read a feature's spec before changing it and write the decisions a conversation settles into it, and the ai-dlc skill keeps its plans there, so work can be resumed in another session or tool and reviewed with the code.")
+            new GuideText("`specs/` holds what the product does and why, next to the code: a spec per feature area with its requirements, acceptance criteria, decisions and open questions, and a plan per larger change (`specs/README.md`). A new project starts with the specs of the features it was made with, such as sign-in, sessions and user groups. The whole team reads it, product people included, and so does every AI tool: `AGENTS.md` has agents read a feature's spec before changing it and write the decisions a conversation settles into it, and the ai-dlc skill keeps its plans there, so work can be resumed in another session or tool and reviewed with the code.")
         ],
         new("aspire", "You removed .NET Aspire from the project by hand. What do you change in bit.json?",
         [

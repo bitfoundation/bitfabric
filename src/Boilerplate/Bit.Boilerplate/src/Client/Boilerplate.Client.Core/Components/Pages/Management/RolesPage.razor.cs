@@ -1,7 +1,5 @@
 //+:cnd:noEmit
 
-using System.ComponentModel;
-
 namespace Boilerplate.Client.Core.Components.Pages.Management;
 
 public partial class RolesPage
@@ -14,8 +12,8 @@ public partial class RolesPage
     private bool isNewRoleDialogOpen;
     private bool isRenameDialogOpen;
     private bool isAddMembersDialogOpen;
-    private int? maxPrivilegedSessions;
-    private List<BitNavItem> featureNavItems = [];
+    private bool canManageRoles;
+    private List<ClaimDto> quotaDefaults = [];
     private List<ClaimDto> selectedRoleClaims = [];
     private readonly SortedList<int, UserDto> addedUsers = new();
     private bool isRemoveRoleFromAllUsersDialogOpen;
@@ -41,20 +39,12 @@ public partial class RolesPage
     {
         await base.OnInitAsync();
 
-        // Only surface the features the current user actually holds
-        var authState = await AuthenticationStateTask;
-        var features = AppFeatures.GetGlobalAdminFeatures().Where(f => authState.User.HasFeature(f.Value));
+        canManageRoles = (await AuthenticationStateTask).User.HasFeature(AppFeatures.Management.Roles_Manage);
 
-        featureNavItems = [.. features.GroupBy(p => p.Group).Select(g => new BitNavItem
+        if (canManageRoles)
         {
-            Text = g.Key.Name,
-            ChildItems = [.. g.Select(p => new BitNavItem
-            {
-                Key = p.Value,
-                Text = p.Name,
-                Title = p.Group.GetField(p.Name)!.GetCustomAttribute<DescriptionAttribute>()?.Description
-            })]
-        })];
+            quotaDefaults = await roleManagementController.GetQuotaDefaults(CurrentCancellationToken);
+        }
     }
 
 
@@ -167,7 +157,7 @@ public partial class RolesPage
     {
         await SelectRole(null);
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
     }
 
     private async Task SelectRole(RoleDto? role)
@@ -193,15 +183,14 @@ public partial class RolesPage
         selectedRole = role;
         loadedRoleId = null;
         selectedRoleClaims = [];
-        SetClaimsToFeatureNavItems();
 
-        if (role is null) return;
+        if (role is null || canManageRoles is false) return;
 
         loadCts = loadRoleDataCts = new();
 
         if (isSameRole && membersList is not null)
         {
-            await membersList.RefreshDataAsync(() => membersCount);
+            await membersList.RefreshDataAsync();
         }
 
         var roleClaims = await roleManagementController.GetClaims(role.Id, loadCts.Token);
@@ -209,13 +198,6 @@ public partial class RolesPage
         if (ReferenceEquals(loadRoleDataCts, loadCts) is false) return;
 
         selectedRoleClaims = roleClaims;
-
-        var maxPrivilegedSessionsValue = selectedRoleClaims.FirstOrDefault(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS)?.ClaimValue;
-        maxPrivilegedSessions = maxPrivilegedSessionsValue is null
-                                ? null
-                                : int.Parse(maxPrivilegedSessionsValue, CultureInfo.InvariantCulture);
-
-        SetClaimsToFeatureNavItems();
 
         loadedRoleId = role.Id;
     }
@@ -232,7 +214,7 @@ public partial class RolesPage
 
         newRoleName = null;
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
         await SelectRole(role);
     }
 
@@ -246,7 +228,7 @@ public partial class RolesPage
 
         selectedRole.Name = role.Name;
 
-        await rolesList.RefreshDataAsync(() => rolesCount);
+        await rolesList.RefreshDataAsync();
     }
 
     private async Task DeleteRole()
@@ -261,83 +243,54 @@ public partial class RolesPage
         await RefreshData();
     }
 
-    private async Task AddFeatures(BitNavItem parent)
+    private static bool IsAdminRole(string? roleName)
     {
-        if (selectedRole is null) return;
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        var itemsToAdd = parent.ChildItems.Where(ci => IsFeatureAssigned(ci) is false);
-
-        var dtos = itemsToAdd.Select(i => new ClaimDto
-        {
-            ClaimValue = i.Key,
-            ClaimType = AppClaimTypes.FEATURES
-        }).ToList();
-
-        if (dtos.Count == 0) return;
-
-        await roleManagementController.AddClaims(selectedRole.Id, dtos, CurrentCancellationToken);
-
-        selectedRoleClaims.AddRange(dtos);
-
-        SetClaimsToFeatureNavItems();
+        return roleName is AppRoles.GlobalAdmin
+            //#if (multitenant == true)
+            or AppRoles.TenantAdmin
+            //#endif
+            ;
     }
 
-    private async Task DeleteFeatures(BitNavItem parent)
+    /// <summary>An admin group holds its features by its name rather than as claims, and they can't be changed.</summary>
+    private static List<ClaimDto> AdminRoleFeatures(string? roleName)
     {
-        if (selectedRole is null) return;
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        var itemsToDelete = parent.ChildItems.Where(IsFeatureAssigned)
-                                  .Select(i => i.Data)
-                                  .Where(d => d is ClaimDto)
-                                  .Select(d => (d as ClaimDto)!)
-                                  .ToList();
-
-        if (itemsToDelete.Count == 0) return;
-
-        await roleManagementController.DeleteClaims(selectedRole.Id, itemsToDelete, CurrentCancellationToken);
-
-        foreach (var claim in itemsToDelete)
-        {
-            selectedRoleClaims.Remove(claim);
-        }
-
-        SetClaimsToFeatureNavItems();
+        return [.. AppFeatures.GetRoleImpliedFeatures(name => name == roleName)
+                              .Select(f => new ClaimDto { ClaimType = AppClaimTypes.FEATURES, ClaimValue = f.Value })];
     }
 
-    private async Task ToggleFeature(BitNavItem item)
+    private async Task AddClaims(List<ClaimDto> claims)
     {
         if (selectedRole is null) return;
 
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        var roleId = selectedRole.Id;
+        await roleManagementController.AddClaims(selectedRole.Id, claims, CurrentCancellationToken);
 
-        if (IsFeatureAssigned(item))
-        {
-            if (item.Data is not ClaimDto claim) return;
+        selectedRoleClaims.AddRange(claims);
+    }
 
-            await roleManagementController.DeleteClaims(roleId, [new ClaimDto { ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }], CurrentCancellationToken);
+    private async Task UpdateClaims(List<ClaimDto> claims)
+    {
+        if (selectedRole is null) return;
 
-            selectedRoleClaims.Remove(claim);
-        }
-        else
-        {
-            ClaimDto dto = new()
-            {
-                ClaimValue = item.Key,
-                ClaimType = AppClaimTypes.FEATURES,
-            };
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-            await roleManagementController.AddClaims(roleId, [dto], CurrentCancellationToken);
+        await roleManagementController.UpdateClaims(selectedRole.Id, claims, CurrentCancellationToken);
 
-            selectedRoleClaims.Add(dto);
-        }
+        selectedRoleClaims.RemoveAll(c => claims.Any(n => n.ClaimType == c.ClaimType));
+        selectedRoleClaims.AddRange(claims);
+    }
 
-        SetClaimsToFeatureNavItems();
+    private async Task DeleteClaims(List<ClaimDto> claims)
+    {
+        if (selectedRole is null) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await roleManagementController.DeleteClaims(selectedRole.Id, claims, CurrentCancellationToken);
+
+        selectedRoleClaims.RemoveAll(c => claims.Any(d => d.ClaimType == c.ClaimType && d.ClaimValue == c.ClaimValue));
     }
 
     private async Task AddMember(UserDto user, int index)
@@ -356,7 +309,7 @@ public partial class RolesPage
         addedUsers.Clear();
         nonMembersSearchText = null;
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
     private async Task RemoveMember(UserDto user)
@@ -367,54 +320,7 @@ public partial class RolesPage
 
         await roleManagementController.ToggleUserRole(new() { UserId = user.Id, RoleId = selectedRole.Id }, CurrentCancellationToken);
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
-    }
-
-    private async Task SaveMaxPrivilegedSessions()
-    {
-        if (selectedRole is null) return;
-
-        var claim = selectedRoleClaims.SingleOrDefault(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS);
-
-        // An empty field means "no quota of its own, fall back to AppSettings.Identity.MaxPrivilegedSessionsCount", which
-        // is expressed by removing the claim. Without this the quota could be set but never taken back off a role.
-        if (maxPrivilegedSessions.HasValue is false)
-        {
-            if (claim is null) return;
-
-            if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-            await roleManagementController.DeleteClaims(selectedRole.Id,
-                                                        [new ClaimDto { ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }],
-                                                        CurrentCancellationToken);
-
-            selectedRoleClaims.Remove(claim);
-
-            return;
-        }
-
-        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
-
-        var roleId = selectedRole.Id;
-
-        ClaimDto dto = new()
-        {
-            ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS,
-            ClaimValue = maxPrivilegedSessions.Value.ToString(CultureInfo.InvariantCulture),
-        };
-
-        if (claim is not null)
-        {
-            await roleManagementController.UpdateClaims(roleId, [dto], CurrentCancellationToken);
-
-            claim.ClaimValue = dto.ClaimValue;
-        }
-        else
-        {
-            await roleManagementController.AddClaims(roleId, [dto], CurrentCancellationToken);
-
-            selectedRoleClaims.Add(dto);
-        }
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
     //#if (notification == true || signalR == true)
@@ -438,24 +344,6 @@ public partial class RolesPage
     }
     //#endif
 
-    private bool IsFeatureAssigned(BitNavItem item)
-    {
-        if (IsSelectedRoleLoaded is false) return false;
-
-        if (item.ChildItems.Count == 0)
-            return selectedRoleClaims.Any(p => p.ClaimValue == item.Key);
-
-        return item.ChildItems.Any(IsFeatureAssigned);
-    }
-
-    private void SetClaimsToFeatureNavItems()
-    {
-        foreach (var item in featureNavItems.SelectMany(i => i.ChildItems))
-        {
-            item.Data = selectedRoleClaims.FirstOrDefault(p => p.ClaimValue == item.Key);
-        }
-    }
-
     private async Task RemoveAllUsersFromRole()
     {
         if (selectedRole is null) return;
@@ -470,7 +358,7 @@ public partial class RolesPage
 
         await roleManagementController.RemoveAllUsersFromRole(selectedRole.Id, CurrentCancellationToken);
 
-        await (membersList?.RefreshDataAsync(() => membersCount) ?? Task.CompletedTask);
+        await (membersList?.RefreshDataAsync() ?? Task.CompletedTask);
     }
 
 

@@ -376,7 +376,7 @@ public static class ApiODataFacts
         [ApiVersion(1)]
         [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"),{{TenantSelectedLine}}
             Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
-            Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+            Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
         public partial class CategoryController : AppControllerBase, ICategoryController
         """, [3 + TenantSelectedLines, 4 + TenantSelectedLines]);
 
@@ -734,7 +734,7 @@ public static class ApiODataFacts
         [ApiVersion(1)]
         [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
         [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),{{TenantSelectedLine}}
-            Authorize(Policy = AppFeatures.Management.Users_Manage)]
+            Authorize(Policy = AppFeatures.Management.Users_View)]
         public partial class UserManagementController : AppControllerBase, IUserManagementController
         """, [3, 4 + TenantSelectedLines]);
 

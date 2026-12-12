@@ -28,6 +28,7 @@ public class ReshapedProjectTests
         Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.AppHost"), template.AppHostDirectory);
         Assert.AreEqual(Path.Combine(directory, "src", "Client", "Shop.Client.Core"), template.ClientCoreDirectory);
         Assert.AreEqual("src/Client/Shop.Client.Maui/Shop.Client.Maui.csproj", template.MauiProject);
+        Assert.AreEqual("src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj", template.LinuxProject);
 
         var api = Write(Path.Combine(directory, "backend", "Api", "Shop.Server.Api.csproj"), "<Project />");
         var appHost = Write(Path.Combine(directory, "hosting", "Shop.Server.AppHost.csproj"), "<Project />");
@@ -57,7 +58,7 @@ public class ReshapedProjectTests
         var template = ProjectContext.At(directory, "Boilerplate");
         var web = Path.Combine(directory, "src", "Client", "Boilerplate.Client.Web");
 
-        foreach (var project in new[] { template.ServerApiProject, template.ServerWebProjects.Single(), template.AppHostProject, Path.Combine(directory, template.MauiProject), Path.Combine(directory, template.WindowsProject) })
+        foreach (var project in new[] { template.ServerApiProject, template.ServerWebProjects.Single(), template.AppHostProject, Path.Combine(directory, template.MauiProject), Path.Combine(directory, template.WindowsProject), Path.Combine(directory, template.LinuxProject) })
         {
             Assert.IsTrue(File.Exists(project), project);
         }

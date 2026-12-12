@@ -53,6 +53,15 @@
                     </div>
                 </BoardBlock>
             }
+            else if (reviewSession.ShownTasks.Count == 0)
+            {
+                <BoardBlock Id="none">
+                    <div class="empty-note" role="note">
+                        <BitIcon IconName="@BitIconName.TimelineProgress" Color="BitColor.Primary" />
+                        <span>@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressEmptyText) : nameof(WorkbenchStrings.ProgressVisitorText)]</span>
+                    </div>
+                </BoardBlock>
+            }
             @foreach (var (titleKey, tasks) in Groups)
             {
                 <BoardBlock Id="@titleKey.ToLowerInvariant()" Title="@Localizer[titleKey]">

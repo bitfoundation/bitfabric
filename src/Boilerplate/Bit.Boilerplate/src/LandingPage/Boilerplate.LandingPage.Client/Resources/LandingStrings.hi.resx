@@ -1,0 +1,849 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="SkipToContent" xml:space="preserve">
+        <value>सामग्री पर जाएँ</value>
+    </data>
+    <data name="Menu" xml:space="preserve">
+        <value>मेनू</value>
+    </data>
+    <data name="CloseMenu" xml:space="preserve">
+        <value>मेनू बंद करें</value>
+    </data>
+    <data name="SignIn" xml:space="preserve">
+        <value>साइन इन करें</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>भाषा</value>
+    </data>
+    <data name="SwitchToDark" xml:space="preserve">
+        <value>डार्क मोड पर जाएँ</value>
+    </data>
+    <data name="SwitchToLight" xml:space="preserve">
+        <value>लाइट मोड पर जाएँ</value>
+    </data>
+    <data name="Dismiss" xml:space="preserve">
+        <value>बंद करें</value>
+    </data>
+    <data name="FooterProduct" xml:space="preserve">
+        <value>प्रोडक्ट</value>
+    </data>
+    <data name="FooterCompany" xml:space="preserve">
+        <value>कंपनी</value>
+    </data>
+    <data name="FooterLegal" xml:space="preserve">
+        <value>कानूनी</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>हमारे बारे में</value>
+    </data>
+    <data name="Contact" xml:space="preserve">
+        <value>संपर्क</value>
+    </data>
+    <data name="Privacy" xml:space="preserve">
+        <value>गोपनीयता</value>
+    </data>
+    <data name="Terms" xml:space="preserve">
+        <value>शर्तें</value>
+    </data>
+    <data name="Cookies" xml:space="preserve">
+        <value>कुकीज़</value>
+    </data>
+    <data name="Imprint" xml:space="preserve">
+        <value>इम्प्रिंट</value>
+    </data>
+    <data name="AccessibilityStatement" xml:space="preserve">
+        <value>सुलभता</value>
+    </data>
+    <data name="ServiceStatus" xml:space="preserve">
+        <value>सेवा की स्थिति</value>
+    </data>
+    <data name="PrivacySettings" xml:space="preserve">
+        <value>गोपनीयता सेटिंग्स</value>
+    </data>
+    <data name="Copyright" xml:space="preserve">
+        <value>© {0} {1}. सर्वाधिकार सुरक्षित।</value>
+    </data>
+    <data name="SampleSite" xml:space="preserve">
+        <value>यह एक सैंपल साइट है। इस पर दिखाए गए व्यवसाय, लोग और आँकड़े काल्पनिक हैं।</value>
+    </data>
+    <data name="ConsentTitle" xml:space="preserve">
+        <value>आपकी गोपनीयता</value>
+    </data>
+    <data name="ConsentBody" xml:space="preserve">
+        <value>हम मापना चाहेंगे कि यह साइट कितनी तेज़ है और इसका उपयोग कैसे होता है, ताकि हम इसे बेहतर बना सकें। आपकी सहमति के बिना इसमें से कुछ भी इकट्ठा नहीं किया जाता, और हम कोई कुकी इस्तेमाल नहीं करते। त्रुटियाँ हर हाल में रिपोर्ट की जाती हैं, यह बताए बिना कि आप कौन हैं।</value>
+    </data>
+    <data name="ConsentAccept" xml:space="preserve">
+        <value>स्वीकार करें</value>
+    </data>
+    <data name="ConsentReject" xml:space="preserve">
+        <value>नहीं, धन्यवाद</value>
+    </data>
+    <data name="ConsentChoose" xml:space="preserve">
+        <value>मुझे चुनने दें</value>
+    </data>
+    <data name="ConsentSave" xml:space="preserve">
+        <value>मेरे विकल्प सहेजें</value>
+    </data>
+    <data name="ConsentPerformance" xml:space="preserve">
+        <value>परफ़ॉर्मेंस और डायग्नोस्टिक्स</value>
+    </data>
+    <data name="ConsentPerformanceHint" xml:space="preserve">
+        <value>पेज कितनी तेज़ी से लोड होते हैं और प्रतिक्रिया देते हैं, और वे विवरण जो विज़िटरों के सामने आने वाली त्रुटियों को ठीक करने में मदद करते हैं।</value>
+    </data>
+    <data name="ConsentAnalytics" xml:space="preserve">
+        <value>उपयोग के आँकड़े</value>
+    </data>
+    <data name="ConsentAnalyticsHint" xml:space="preserve">
+        <value>कौन-से पेज पढ़े जाते हैं और कौन-से बटन दबाए जाते हैं, यह बताए बिना कि आप कौन हैं।</value>
+    </data>
+    <data name="PlatformiOS" xml:space="preserve">
+        <value>iPhone और iPad</value>
+    </data>
+    <data name="PlatformAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="PlatformWindows" xml:space="preserve">
+        <value>Windows</value>
+    </data>
+    <data name="PlatformmacOS" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="PlatformLinux" xml:space="preserve">
+        <value>Linux</value>
+    </data>
+    <data name="PlatformWeb" xml:space="preserve">
+        <value>वेब</value>
+    </data>
+    <data name="StatusLive" xml:space="preserve">
+        <value>अभी उपलब्ध</value>
+    </data>
+    <data name="StatusPreOrder" xml:space="preserve">
+        <value>प्री-ऑर्डर</value>
+    </data>
+    <data name="StatusComingSoon" xml:space="preserve">
+        <value>जल्द आ रहा है</value>
+    </data>
+    <data name="BadgeAppStore" xml:space="preserve">
+        <value>App Store से डाउनलोड करें</value>
+    </data>
+    <data name="BadgeGooglePlay" xml:space="preserve">
+        <value>इसे Google Play पर पाएँ</value>
+    </data>
+    <data name="BadgeMicrosoft" xml:space="preserve">
+        <value>इसे Microsoft से पाएँ</value>
+    </data>
+    <data name="DownloadForWindows" xml:space="preserve">
+        <value>Windows के लिए डाउनलोड करें</value>
+    </data>
+    <data name="DownloadForMac" xml:space="preserve">
+        <value>Mac के लिए डाउनलोड करें</value>
+    </data>
+    <data name="DownloadForLinux" xml:space="preserve">
+        <value>Linux के लिए डाउनलोड करें</value>
+    </data>
+    <data name="OpenWebApp" xml:space="preserve">
+        <value>अपने ब्राउज़र में खोलें</value>
+    </data>
+    <data name="InstallWebApp" xml:space="preserve">
+        <value>इस डिवाइस पर इंस्टॉल करें</value>
+    </data>
+    <data name="ScanToGetApp" xml:space="preserve">
+        <value>ऐप पाने के लिए अपने फ़ोन का कैमरा इस पर करें।</value>
+    </data>
+    <data name="QrAlt" xml:space="preserve">
+        <value>QR कोड, जो आपके फ़ोन के स्टोर में ऐप का पेज खोलता है</value>
+    </data>
+    <data name="YourDevice" xml:space="preserve">
+        <value>आपके डिवाइस के लिए</value>
+    </data>
+    <data name="AppStoreRating" xml:space="preserve">
+        <value>App Store पर {0}</value>
+    </data>
+    <data name="RatingsCount" xml:space="preserve">
+        <value>{0} रेटिंग</value>
+    </data>
+    <data name="RatingsCountOne" xml:space="preserve">
+        <value>{0} रेटिंग</value>
+    </data>
+    <data name="WaitlistEmailLabel" xml:space="preserve">
+        <value>ईमेल</value>
+    </data>
+    <data name="WaitlistNameLabel" xml:space="preserve">
+        <value>पहला नाम (वैकल्पिक)</value>
+    </data>
+    <data name="WaitlistPlatformsLabel" xml:space="preserve">
+        <value>मुझे बताएँ जब यह इन पर उपलब्ध हो</value>
+    </data>
+    <data name="WaitlistUpdatesLabel" xml:space="preserve">
+        <value>मुझे कभी-कभार प्रोडक्ट अपडेट भी भेजें</value>
+    </data>
+    <data name="WaitlistSubmit" xml:space="preserve">
+        <value>वेटलिस्ट में शामिल हों</value>
+    </data>
+    <data name="WaitlistSubmitting" xml:space="preserve">
+        <value>आपको जोड़ा जा रहा है…</value>
+    </data>
+    <data name="WaitlistPromise" xml:space="preserve">
+        <value>लॉन्च होने पर एक ईमेल। कोई स्पैम नहीं, और आप कभी भी सूची छोड़ सकते हैं।</value>
+    </data>
+    <data name="WaitlistDoneTitle" xml:space="preserve">
+        <value>अपना इनबॉक्स देखें</value>
+    </data>
+    <data name="WaitlistDoneBody" xml:space="preserve">
+        <value>हमने {0} पर पुष्टि लिंक भेजा है। अपनी जगह पक्की रखने के लिए इसे खोलें: नंबर {1}।</value>
+    </data>
+    <data name="WaitlistAlreadyJoined" xml:space="preserve">
+        <value>आप पहले से सूची में हैं, नंबर {0} पर।</value>
+    </data>
+    <data name="WaitlistSharePrompt" xml:space="preserve">
+        <value>किसी ऐसे व्यक्ति को जानते हैं जिसे यह भी पसंद आएगा?</value>
+    </data>
+    <data name="WaitlistConfirmTitle" xml:space="preserve">
+        <value>बस एक आख़िरी कदम</value>
+    </data>
+    <data name="WaitlistConfirmBody" xml:space="preserve">
+        <value>सूची में अपनी जगह बनाए रखने के लिए पुष्टि करें कि यह ईमेल पता आपका है।</value>
+    </data>
+    <data name="WaitlistConfirmButton" xml:space="preserve">
+        <value>मेरे ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistConfirmedTitle" xml:space="preserve">
+        <value>आप सूची में हैं</value>
+    </data>
+    <data name="WaitlistConfirmedBody" xml:space="preserve">
+        <value>पुष्टि करने के लिए धन्यवाद। आप नंबर {0} पर हैं, और लॉन्च के दिन आपको हमारी ओर से खबर मिलेगी।</value>
+    </data>
+    <data name="WaitlistUnsubscribeTitle" xml:space="preserve">
+        <value>वेटलिस्ट छोड़ें?</value>
+    </data>
+    <data name="WaitlistUnsubscribeBody" xml:space="preserve">
+        <value>इस बारे में आपको हमसे और कोई ईमेल नहीं मिलेगा।</value>
+    </data>
+    <data name="WaitlistUnsubscribeButton" xml:space="preserve">
+        <value>अनसब्सक्राइब करें</value>
+    </data>
+    <data name="WaitlistUnsubscribedTitle" xml:space="preserve">
+        <value>आप सूची से हट गए हैं</value>
+    </data>
+    <data name="WaitlistOffline" xml:space="preserve">
+        <value>लगता है आप ऑफ़लाइन हैं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</value>
+    </data>
+    <data name="WaitlistTooManyRequests" xml:space="preserve">
+        <value>बहुत सारी कोशिशें हो गईं। कृपया कुछ मिनट बाद फिर से कोशिश करें।</value>
+    </data>
+    <data name="WaitlistInvalidEmail" xml:space="preserve">
+        <value>यह ईमेल पता सही नहीं लगता।</value>
+    </data>
+    <data name="WaitlistLinkExpired" xml:space="preserve">
+        <value>यह लिंक अब मान्य नहीं है।</value>
+    </data>
+    <data name="WaitlistFailed" xml:space="preserve">
+        <value>हमारी ओर से कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।</value>
+    </data>
+    <data name="ShareCopyLink" xml:space="preserve">
+        <value>लिंक कॉपी करें</value>
+    </data>
+    <data name="ShareLinkCopied" xml:space="preserve">
+        <value>लिंक कॉपी हो गया</value>
+    </data>
+    <data name="ShareOn" xml:space="preserve">
+        <value>{0} पर शेयर करें</value>
+    </data>
+    <data name="ShareByEmail" xml:space="preserve">
+        <value>ईमेल से शेयर करें</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>होम पेज पर वापस जाएँ</value>
+    </data>
+    <data name="WaitlistEmailSubject" xml:space="preserve">
+        <value>{0} की वेटलिस्ट में अपनी जगह की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailPreview" xml:space="preserve">
+        <value>एक क्लिक, और आप {0} की सूची में हैं।</value>
+    </data>
+    <data name="WaitlistEmailTitle" xml:space="preserve">
+        <value>अपने ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailBody" xml:space="preserve">
+        <value>आपने कहा था कि {0} आने पर आपको बताया जाए। पुष्टि करें कि यह पता आपका है, और आप सूची में शामिल हो जाएँगे।</value>
+    </data>
+    <data name="WaitlistEmailButton" xml:space="preserve">
+        <value>मेरे ईमेल की पुष्टि करें</value>
+    </data>
+    <data name="WaitlistEmailPosition" xml:space="preserve">
+        <value>सूची में आप नंबर {0} पर हैं।</value>
+    </data>
+    <data name="WaitlistEmailIgnore" xml:space="preserve">
+        <value>आपने साइन अप नहीं किया? इस ईमेल को अनदेखा करें, कुछ नहीं होगा।</value>
+    </data>
+    <data name="LaunchEmailSubject" xml:space="preserve">
+        <value>{0} आ गया है</value>
+    </data>
+    <data name="LaunchEmailPreview" xml:space="preserve">
+        <value>इंतज़ार ख़त्म: {0} इंस्टॉल करने के लिए तैयार है।</value>
+    </data>
+    <data name="LaunchEmailTitle" xml:space="preserve">
+        <value>{0} लॉन्च हो गया है</value>
+    </data>
+    <data name="LaunchEmailBody" xml:space="preserve">
+        <value>इंतज़ार करने के लिए धन्यवाद। आप सूची में थे, इसलिए आप सबसे पहले जानने वालों में हैं: ऐप तैयार है।</value>
+    </data>
+    <data name="EmailFooter" xml:space="preserve">
+        <value>आपको यह ईमेल इसलिए मिला क्योंकि आप {0} की वेटलिस्ट में शामिल हुए थे।</value>
+    </data>
+    <data name="EmailUnsubscribe" xml:space="preserve">
+        <value>अनसब्सक्राइब करें</value>
+    </data>
+    <data name="ChatOpen" xml:space="preserve">
+        <value>सवाल पूछें</value>
+    </data>
+    <data name="ChatClose" xml:space="preserve">
+        <value>चैट बंद करें</value>
+    </data>
+    <data name="ChatTitle" xml:space="preserve">
+        <value>{0} से पूछें</value>
+    </data>
+    <data name="ChatAiNotice" xml:space="preserve">
+        <value>यहाँ एक AI सहायक जवाब देता है। इससे गलती हो सकती है, इसलिए कोई भी ज़रूरी बात टीम से पक्की कर लें।</value>
+    </data>
+    <data name="ChatPlaceholder" xml:space="preserve">
+        <value>अपना सवाल लिखें</value>
+    </data>
+    <data name="ChatLoading" xml:space="preserve">
+        <value>चैट खुल रही है…</value>
+    </data>
+    <data name="ChatHandoff" xml:space="preserve">
+        <value>किसी व्यक्ति से बात करें</value>
+    </data>
+    <data name="ChatSend" xml:space="preserve">
+        <value>पूछें</value>
+    </data>
+    <data name="ChatInvalidQuestion" xml:space="preserve">
+        <value>यह सवाल यहाँ जवाब देने के लिए बहुत लंबा है। कृपया इसे छोटा करके पूछें।</value>
+    </data>
+    <data name="ChatFailed" xml:space="preserve">
+        <value>सहायक अभी जवाब नहीं दे सका। थोड़ी देर में फिर से कोशिश करें।</value>
+    </data>
+    <data name="ChatTooManyQuestions" xml:space="preserve">
+        <value>कम समय में बहुत सारे सवाल हो गए। कृपया कुछ मिनट रुकें, या सीधे टीम से संपर्क करें।</value>
+    </data>
+    <data name="ChatNoModelAnswer" xml:space="preserve">
+        <value>पूछने के लिए धन्यवाद। इस चैट से अभी कोई AI मॉडल नहीं जुड़ा है, इसलिए यह एक सैंपल जवाब है। जैसे ही सर्वर को एक मॉडल मिल जाएगा (उसकी सेटिंग्स में AI:OpenAI:ChatApiKey), मैं {0} के बारे में सवालों के जवाब उसकी टीम के लिखे तथ्यों से दूँगा। तब तक, पेज पर मुख्य सवालों के जवाब मौजूद हैं।</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>यह पेज मौजूद नहीं है</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>हो सकता है पता गलत टाइप हुआ हो, या पेज कहीं और चला गया हो।</value>
+    </data>
+    <data name="LegalSampleNotice" xml:space="preserve">
+        <value>सैंपल टेक्स्ट। इसे अपने टेक्स्ट से बदलें, जिसे किसी वकील ने जाँचा हो।</value>
+    </data>
+    <data name="LastUpdated" xml:space="preserve">
+        <value>आख़िरी अपडेट {0}</value>
+    </data>
+    <data name="Share" xml:space="preserve">
+        <value>शेयर करें</value>
+    </data>
+    <data name="ChatStop" xml:space="preserve">
+        <value>रोकें</value>
+    </data>
+    <data name="ChatRetry" xml:space="preserve">
+        <value>फिर से कोशिश करें</value>
+    </data>
+    <data name="ChatCopy" xml:space="preserve">
+        <value>कॉपी करें</value>
+    </data>
+    <data name="ChatScrollToLatest" xml:space="preserve">
+        <value>नवीनतम संदेश पर जाएँ</value>
+    </data>
+    <data name="ChatThinking" xml:space="preserve">
+        <value>सोच रहा है…</value>
+    </data>
+    <data name="ChatReasoning" xml:space="preserve">
+        <value>तर्क</value>
+    </data>
+    <data name="ChatReasonedFor" xml:space="preserve">
+        <value>{0} तक सोचा</value>
+    </data>
+    <data name="ChatDurationSeconds" xml:space="preserve">
+        <value>{0} सेकंड</value>
+    </data>
+    <data name="ChatDurationMinutes" xml:space="preserve">
+        <value>{0} मिनट</value>
+    </data>
+    <data name="ChatStopped" xml:space="preserve">
+        <value>रोक दिया गया</value>
+    </data>
+    <data name="ChatEmptyTitle" xml:space="preserve">
+        <value>मैं कैसे मदद कर सकता हूँ?</value>
+    </data>
+    <data name="ChatEmptyBody" xml:space="preserve">
+        <value>{0} के बारे में कुछ भी पूछें: यह क्या करता है, इसकी कीमत क्या है, या इसे कैसे पाएँ।</value>
+    </data>
+    <data name="ChatGalleryTitle" xml:space="preserve">
+        <value>सैंपल के बारे में पूछें</value>
+    </data>
+    <data name="ChatGalleryEmptyBody" xml:space="preserve">
+        <value>मुझे बताएँ कि आपका प्रोडक्ट क्या करता है, और मैं आपको उसके सबसे करीबी सैंपल दिखा दूँगा।</value>
+    </data>
+    <data name="ChatGallerySuggestion1" xml:space="preserve">
+        <value>कैफ़े या रेस्टोरेंट के लिए कौन-सा सैंपल सही है?</value>
+    </data>
+    <data name="ChatGallerySuggestion2" xml:space="preserve">
+        <value>लॉन्च से पहले कौन-से सैंपल वेटलिस्ट लेते हैं?</value>
+    </data>
+    <data name="ChatGallerySuggestion3" xml:space="preserve">
+        <value>मैं किसी सैंपल को अपने प्रोडक्ट का होम पेज कैसे बनाऊँ?</value>
+    </data>
+    <data name="ChatOpenSample" xml:space="preserve">
+        <value>{0} सैंपल खोलें</value>
+    </data>
+    <data name="ChatOpenSampleShort" xml:space="preserve">
+        <value>खोलें</value>
+    </data>
+    <data name="ChatRegenerate" xml:space="preserve">
+        <value>फिर से जवाब दें</value>
+    </data>
+    <data name="ChatCopied" xml:space="preserve">
+        <value>कॉपी हो गया</value>
+    </data>
+    <data name="ChatEdit" xml:space="preserve">
+        <value>संपादित करें</value>
+    </data>
+    <data name="ChatSave" xml:space="preserve">
+        <value>फिर से पूछें</value>
+    </data>
+    <data name="ChatCancel" xml:space="preserve">
+        <value>रद्द करें</value>
+    </data>
+    <data name="ChatFollowUps" xml:space="preserve">
+        <value>आगे पूछने के लिए सवाल</value>
+    </data>
+    <data name="ChatStartDictation" xml:space="preserve">
+        <value>आवाज़ से पूछें</value>
+    </data>
+    <data name="ChatStopDictation" xml:space="preserve">
+        <value>सुनना बंद करें</value>
+    </data>
+    <data name="ChatListening" xml:space="preserve">
+        <value>सुन रहा है</value>
+    </data>
+    <data name="ChatDictationStopped" xml:space="preserve">
+        <value>सुनना बंद हो गया</value>
+    </data>
+    <data name="ChatDictationFailed" xml:space="preserve">
+        <value>ब्राउज़र आपकी आवाज़ नहीं सुन सका। जाँचें कि पेज माइक्रोफ़ोन इस्तेमाल कर सकता है, फिर से कोशिश करें।</value>
+    </data>
+    <data name="LegalPrivacyTitle" xml:space="preserve">
+        <value>गोपनीयता नीति</value>
+    </data>
+    <data name="LegalPrivacyLede" xml:space="preserve">
+        <value>इस साइट का उपयोग करते समय {3} क्या इकट्ठा करता है, क्यों, और आप इसके बारे में क्या कर सकते हैं।</value>
+    </data>
+    <data name="LegalPrivacy1Title" xml:space="preserve">
+        <value>हम कौन हैं</value>
+    </data>
+    <data name="LegalPrivacy1Body" xml:space="preserve">
+        <value>{0} ({2}) यह साइट चलाता है और तय करता है कि इस पर इकट्ठा किए गए डेटा का उपयोग कैसे हो। इस नीति की किसी भी बात के बारे में {1} पर लिखें।</value>
+    </data>
+    <data name="LegalPrivacy2Title" xml:space="preserve">
+        <value>हम क्या इकट्ठा करते हैं</value>
+    </data>
+    <data name="LegalPrivacy2Body" xml:space="preserve">
+        <value>जब आप वेटलिस्ट में शामिल होते हैं: आपका ईमेल पता, आपका पहला नाम अगर आप दें, आपके चुने हुए प्लेटफ़ॉर्म, आपकी भाषा और वह पेज जिससे आप यहाँ आए। जब आप चैट इस्तेमाल करते हैं: आपके सवाल, जो जवाब के लिए एक AI प्रदाता को भेजे जाते हैं और हमारी ओर से रखे नहीं जाते। टैब बंद करने तक बातचीत आपका ब्राउज़र रखता है। सिर्फ़ आपकी सहमति से: पेज कैसे लोड होते हैं और कौन-से पढ़े जाते हैं, बिना कुकीज़ के और यह बताए बिना कि आप कौन हैं। हमेशा: आपके ब्राउज़र में साइट के सामने आने वाली त्रुटियाँ, यह बताए बिना कि आप कौन हैं, और अनुरोधों के सर्वर लॉग, IP पतों सहित, जो सुरक्षा के लिए थोड़े समय तक रखे जाते हैं।</value>
+    </data>
+    <data name="LegalPrivacy3Title" xml:space="preserve">
+        <value>हम इसका उपयोग क्यों कर सकते हैं</value>
+    </data>
+    <data name="LegalPrivacy3Body" xml:space="preserve">
+        <value>वेटलिस्ट और उपयोग के आँकड़ों के लिए, आपकी सहमति। सर्वर लॉग और त्रुटि रिपोर्ट के लिए, साइट को सुरक्षित और चालू रखने में हमारा वैध हित।</value>
+    </data>
+    <data name="LegalPrivacy4Title" xml:space="preserve">
+        <value>इसे और कौन संभालता है</value>
+    </data>
+    <data name="LegalPrivacy4Body" xml:space="preserve">
+        <value>वे कंपनियाँ जो साइट होस्ट करती हैं, हमारे ईमेल भेजती हैं, चैट का जवाब देती हैं और उपयोग के आँकड़े संग्रहीत करती हैं, सिर्फ़ हमारे निर्देशों पर। हम किसी को कोई डेटा नहीं बेचते।</value>
+    </data>
+    <data name="LegalPrivacy5Title" xml:space="preserve">
+        <value>हम इसे कितने समय तक रखते हैं</value>
+    </data>
+    <data name="LegalPrivacy5Body" xml:space="preserve">
+        <value>वेटलिस्ट का विवरण तब तक, जब तक आप अनसब्सक्राइब न करें या हम लॉन्च करके आख़िरी ईमेल न भेज दें। सर्वर लॉग और त्रुटि रिपोर्ट 30 दिन तक। चैट के सवाल बिल्कुल नहीं: बातचीत सिर्फ़ आपका ब्राउज़र रखता है, जब तक आप टैब बंद न करें।</value>
+    </data>
+    <data name="LegalPrivacy6Title" xml:space="preserve">
+        <value>आपके अधिकार</value>
+    </data>
+    <data name="LegalPrivacy6Body" xml:space="preserve">
+        <value>आप अपने डेटा की कॉपी माँग सकते हैं, उसे सुधरवा या हटवा सकते हैं, उसके उपयोग पर आपत्ति कर सकते हैं, और फ़ुटर में गोपनीयता सेटिंग्स से कभी भी अपनी सहमति वापस ले सकते हैं। आप अपने डेटा सुरक्षा प्राधिकरण से शिकायत भी कर सकते हैं।</value>
+    </data>
+    <data name="LegalTermsTitle" xml:space="preserve">
+        <value>उपयोग की शर्तें</value>
+    </data>
+    <data name="LegalTermsLede" xml:space="preserve">
+        <value>इस वेबसाइट के उपयोग के नियम। ऐप की अपनी शर्तें हैं, जो इंस्टॉल करते समय दिखाई जाती हैं।</value>
+    </data>
+    <data name="LegalTerms1Title" xml:space="preserve">
+        <value>इस साइट का उपयोग</value>
+    </data>
+    <data name="LegalTerms1Body" xml:space="preserve">
+        <value>आप इस साइट को पढ़ सकते हैं, शेयर कर सकते हैं और इसका लिंक दे सकते हैं। इसे तोड़ने, इस पर ज़्यादा बोझ डालने या इसकी सीमाओं से बचने की कोशिश न करें, और चैट या वेटलिस्ट से कुछ भी गैरकानूनी न भेजें।</value>
+    </data>
+    <data name="LegalTerms2Title" xml:space="preserve">
+        <value>इस पर क्या है</value>
+    </data>
+    <data name="LegalTerms2Body" xml:space="preserve">
+        <value>हम इसे सटीक रखने की कोशिश करते हैं, लेकिन लॉन्च से पहले कीमतें, तारीख़ें और फ़ीचर बदल सकते हैं, और चैट के जवाब गलत हो सकते हैं। मान्य वही है जो ऐप के स्टोर पेज और उसकी अपनी शर्तों में लिखा है।</value>
+    </data>
+    <data name="LegalTerms3Title" xml:space="preserve">
+        <value>हमारा नाम और काम</value>
+    </data>
+    <data name="LegalTerms3Body" xml:space="preserve">
+        <value>{3} का नाम, लोगो, टेक्स्ट और इमेज {0} के हैं। स्टोर बैज उनके मालिकों के हैं और ऐप की ओर इशारा करने के लिए इस्तेमाल किए गए हैं।</value>
+    </data>
+    <data name="LegalTerms4Title" xml:space="preserve">
+        <value>दायित्व</value>
+    </data>
+    <data name="LegalTerms4Body" xml:space="preserve">
+        <value>यह साइट जैसी है वैसी ही दी जाती है। कानून जहाँ तक अनुमति देता है, {0} इसके उपयोग से या इससे लिंक की गई साइटों से होने वाले नुकसान के लिए ज़िम्मेदार नहीं है।</value>
+    </data>
+    <data name="LegalTerms5Title" xml:space="preserve">
+        <value>बदलाव और कानून</value>
+    </data>
+    <data name="LegalTerms5Body" xml:space="preserve">
+        <value>हम इन शर्तों को अपडेट कर सकते हैं, और सबसे ऊपर की तारीख़ बताती है कि कब। {2} जिस देश में है, वहाँ का कानून लागू होता है।</value>
+    </data>
+    <data name="LegalCookiesTitle" xml:space="preserve">
+        <value>कुकीज़ और लोकल स्टोरेज</value>
+    </data>
+    <data name="LegalCookiesLede" xml:space="preserve">
+        <value>यह साइट कोई कुकी सेट नहीं करती। इसके बजाय यह आपके ब्राउज़र में जो रखती है, वह यहाँ है।</value>
+    </data>
+    <data name="LegalCookies1Title" xml:space="preserve">
+        <value>आपके चुनाव</value>
+    </data>
+    <data name="LegalCookies1Body" xml:space="preserve">
+        <value>लाइट या डार्क मोड, गोपनीयता वाले सवाल का आपका जवाब, और आपके बंद किए गए नोटिस, ताकि वे फिर से पूछे या दिखाए न जाएँ। ये आपके डिवाइस पर रहते हैं और हमें कभी नहीं भेजे जाते।</value>
+    </data>
+    <data name="LegalCookies2Title" xml:space="preserve">
+        <value>उपयोग के आँकड़े</value>
+    </data>
+    <data name="LegalCookies2Body" xml:space="preserve">
+        <value>सिर्फ़ आपकी सहमति होने पर: मौजूदा विज़िट के लिए एक पहचानकर्ता, जो टैब बंद करने तक रखा जाता है, ताकि एक विज़िट के पेज व्यू साथ गिने जा सकें।</value>
+    </data>
+    <data name="LegalCookies3Title" xml:space="preserve">
+        <value>ऑफ़लाइन फ़ाइलें</value>
+    </data>
+    <data name="LegalCookies3Body" xml:space="preserve">
+        <value>जिन फ़ाइलों पर पेज चलता है, वे आपकी अगली विज़िट के लिए रखी जाती हैं, ताकि यह तेज़ी से खुले। जब चाहें, उन्हें अपने ब्राउज़र की साइट सेटिंग्स से साफ़ करें।</value>
+    </data>
+    <data name="LegalCookies4Title" xml:space="preserve">
+        <value>आपकी चैट</value>
+    </data>
+    <data name="LegalCookies4Body" xml:space="preserve">
+        <value>चैट के साथ आपकी बातचीत, ताकि रीलोड करने पर या उसी सैंपल के किसी दूसरे पेज पर वह जारी रहे। यह सिर्फ़ इसी टैब में रखी जाती है, टैब बंद करते ही मिट जाती है, और हम तक सिर्फ़ आपके अगले सवाल के हिस्से के रूप में पहुँचती है।</value>
+    </data>
+    <data name="LegalImprintTitle" xml:space="preserve">
+        <value>इम्प्रिंट</value>
+    </data>
+    <data name="LegalImprintLede" xml:space="preserve">
+        <value>इस साइट के पीछे की कंपनी का कानूनी विवरण।</value>
+    </data>
+    <data name="LegalImprintCompany" xml:space="preserve">
+        <value>कंपनी</value>
+    </data>
+    <data name="LegalImprintAddress" xml:space="preserve">
+        <value>पता</value>
+    </data>
+    <data name="LegalImprintRepresentative" xml:space="preserve">
+        <value>प्रतिनिधि</value>
+    </data>
+    <data name="LegalImprintRegistration" xml:space="preserve">
+        <value>पंजीकरण</value>
+    </data>
+    <data name="LegalImprintVat" xml:space="preserve">
+        <value>VAT ID</value>
+    </data>
+    <data name="LegalImprintEmail" xml:space="preserve">
+        <value>ईमेल</value>
+    </data>
+    <data name="LegalImprintPhone" xml:space="preserve">
+        <value>फ़ोन</value>
+    </data>
+    <data name="LegalAccessibilityTitle" xml:space="preserve">
+        <value>सुलभता विवरण</value>
+    </data>
+    <data name="LegalAccessibilityLede" xml:space="preserve">
+        <value>हम चाहते हैं कि हर कोई {3} का उपयोग कर सके, जिनमें स्क्रीन रीडर, कीबोर्ड या ज़ूम इस्तेमाल करने वाले लोग भी शामिल हैं।</value>
+    </data>
+    <data name="LegalAccessibility1Title" xml:space="preserve">
+        <value>हमारा लक्ष्य</value>
+    </data>
+    <data name="LegalAccessibility1Body" xml:space="preserve">
+        <value>इस साइट का लक्ष्य Web Content Accessibility Guidelines (WCAG) 2.2 के AA स्तर को पूरा करना है: पर्याप्त कंट्रास्ट, कीबोर्ड से हर ऐक्शन तक पहुँच, इमेज के लिए वैकल्पिक टेक्स्ट, और ऐसे पेज जो 400% ज़ूम पर और दाएँ से बाएँ लिखी जाने वाली भाषाओं में काम करें।</value>
+    </data>
+    <data name="LegalAccessibility2Title" xml:space="preserve">
+        <value>ज्ञात कमियाँ</value>
+    </data>
+    <data name="LegalAccessibility2Body" xml:space="preserve">
+        <value>ऐप के इंटरैक्टिव प्रीव्यू सरल की गई कॉपियाँ हैं, और स्क्रीन रीडर उन्हें खुद ऐप की तुलना में कम विस्तार से बताता है।</value>
+    </data>
+    <data name="LegalAccessibility3Title" xml:space="preserve">
+        <value>हमें बताएँ</value>
+    </data>
+    <data name="LegalAccessibility3Body" xml:space="preserve">
+        <value>अगर यहाँ कुछ भी इस्तेमाल करना मुश्किल है, तो {1} पर लिखें। हम पाँच कार्यदिवसों के भीतर जवाब देते हैं।</value>
+    </data>
+    <data name="GalleryTitle" xml:space="preserve">
+        <value>लैंडिंग पेज, आपके बनने के लिए तैयार</value>
+    </data>
+    <data name="GalleryDescription" xml:space="preserve">
+        <value>नौ तरह के प्रोडक्ट के लिए सैंपल लैंडिंग पेज: वेटलिस्ट और स्टोर लिंक, AI चैट, दो भाषाएँ, डार्क मोड और ऐसे पेज जिन्हें सर्च इंजन पढ़ सके।</value>
+    </data>
+    <data name="GalleryEyebrow" xml:space="preserve">
+        <value>लैंडिंग पेज सैंपल</value>
+    </data>
+    <data name="GalleryLede" xml:space="preserve">
+        <value>हर सैंपल एक अलग तरह के प्रोडक्ट के लिए एक पूरी साइट है, उसके लॉन्च से पहले या बाद। अपने प्रोडक्ट के सबसे करीबी सैंपल खोलें और हर एक से जो चाहिए वह लें।</value>
+    </data>
+    <data name="GalleryFilterAll" xml:space="preserve">
+        <value>सभी सैंपल</value>
+    </data>
+    <data name="GalleryFilterLaunched" xml:space="preserve">
+        <value>लॉन्च के बाद</value>
+    </data>
+    <data name="GalleryFilterPreLaunch" xml:space="preserve">
+        <value>लॉन्च से पहले</value>
+    </data>
+    <data name="GalleryModeLaunched" xml:space="preserve">
+        <value>लॉन्च हो चुका</value>
+    </data>
+    <data name="GalleryModePreLaunch" xml:space="preserve">
+        <value>वेटलिस्ट</value>
+    </data>
+    <data name="GalleryModeStaged" xml:space="preserve">
+        <value>चरणबद्ध लॉन्च</value>
+    </data>
+    <data name="GalleryHowTitle" xml:space="preserve">
+        <value>जो पसंद आए, कहीं से भी लें</value>
+    </data>
+    <data name="GalleryHowSamplesTitle" xml:space="preserve">
+        <value>सैंपल से</value>
+    </data>
+    <data name="GalleryHowSamples1" xml:space="preserve">
+        <value>पेज: कीमतें, शॉप, प्रेस, कानूनी</value>
+    </data>
+    <data name="GalleryHowSamples2" xml:space="preserve">
+        <value>लुक: नौ पैलेट, फ़ॉन्ट और आकार</value>
+    </data>
+    <data name="GalleryHowSamples3" xml:space="preserve">
+        <value>फ़ीचर: काउंटडाउन, वेटलिस्ट, चैट, कैलकुलेटर</value>
+    </data>
+    <data name="GalleryHowYouTitle" xml:space="preserve">
+        <value>आपसे</value>
+    </data>
+    <data name="GalleryHowYou1" xml:space="preserve">
+        <value>आपके प्रोडक्ट के तथ्य और स्टोर लिंक</value>
+    </data>
+    <data name="GalleryHowYou2" xml:space="preserve">
+        <value>आपका ब्रांड, या कोई साइट जिसकी स्टाइल आपको पसंद है</value>
+    </data>
+    <data name="GalleryHowYou3" xml:space="preserve">
+        <value>वे फ़ीचर जो सिर्फ़ आपके प्रोडक्ट में हैं</value>
+    </data>
+    <data name="GalleryHowResultTitle" xml:space="preserve">
+        <value>आपका लैंडिंग पेज</value>
+    </data>
+    <data name="GalleryHowResultBody" xml:space="preserve">
+        <value>आपका एजेंट इसे प्रोजेक्ट की एजेंट स्किल्स से, दोनों भाषाओं में, तैयार करता है, और यह प्रोजेक्ट के बाकी हिस्से के साथ डिप्लॉय होता है।</value>
+    </data>
+    <data name="GalleryScoresTitle" xml:space="preserve">
+        <value>फ़ोन पर, पूरे अंक</value>
+    </data>
+    <data name="GalleryScoreMobile" xml:space="preserve">
+        <value>मोबाइल</value>
+    </data>
+    <data name="GalleryScorePerformance" xml:space="preserve">
+        <value>परफ़ॉर्मेंस</value>
+    </data>
+    <data name="GalleryScoreAccessibility" xml:space="preserve">
+        <value>सुलभता</value>
+    </data>
+    <data name="GalleryScoreBestPractices" xml:space="preserve">
+        <value>सर्वोत्तम तरीके</value>
+    </data>
+    <data name="GalleryScoreSeo" xml:space="preserve">
+        <value>SEO</value>
+    </data>
+    <data name="GalleryScoreAgentic" xml:space="preserve">
+        <value>एजेंटिक ब्राउज़िंग</value>
+    </data>
+    <data name="GalleryScoreSource" xml:space="preserve">
+        <value>स्रोत:</value>
+    </data>
+    <data name="GalleryScoreTestYourself" xml:space="preserve">
+        <value>खुद जाँचें</value>
+    </data>
+    <data name="GalleryScoreTested" xml:space="preserve">
+        <value>, मोबाइल, {0} को जाँचा गया</value>
+    </data>
+    <data name="ErrorPageTitle" xml:space="preserve">
+        <value>हमारी ओर से कुछ गड़बड़ हो गई</value>
+    </data>
+    <data name="ErrorPageBody" xml:space="preserve">
+        <value>पेज को रीलोड करने से आमतौर पर यह ठीक हो जाता है।</value>
+    </data>
+    <data name="ErrorPageReload" xml:space="preserve">
+        <value>रीलोड करें</value>
+    </data>
+    <data name="GalleryFooter" xml:space="preserve">
+        <value>इन सैंपल में हर व्यवसाय, व्यक्ति और आँकड़ा काल्पनिक है।</value>
+    </data>
+    <data name="ReconnectConnectionLost" xml:space="preserve">
+        <value>कनेक्शन टूट गया</value>
+    </data>
+    <data name="ReconnectReconnecting" xml:space="preserve">
+        <value>फिर से कनेक्ट हो रहा है...</value>
+    </data>
+    <data name="ReconnectReconnectingAttempt" xml:space="preserve">
+        <value>फिर से कनेक्ट हो रहा है, प्रयास {0}...</value>
+    </data>
+    <data name="ReconnectFailed" xml:space="preserve">
+        <value>सर्वर तक नहीं पहुँच पा रहे</value>
+    </data>
+    <data name="ReconnectRejected" xml:space="preserve">
+        <value>सर्वर ने इस पेज का सेशन ख़त्म कर दिया</value>
+    </data>
+    <data name="ReconnectPaused" xml:space="preserve">
+        <value>कनेक्शन रुका हुआ है</value>
+    </data>
+    <data name="ReconnectResumeFailed" xml:space="preserve">
+        <value>कनेक्शन फिर से शुरू नहीं हो सका</value>
+    </data>
+    <data name="ReconnectTryAgain" xml:space="preserve">
+        <value>फिर से कोशिश करें</value>
+    </data>
+    <data name="ReconnectReload" xml:space="preserve">
+        <value>रीलोड करें</value>
+    </data>
+    <data name="ReconnectResume" xml:space="preserve">
+        <value>फिर से शुरू करें</value>
+    </data>
+</root>

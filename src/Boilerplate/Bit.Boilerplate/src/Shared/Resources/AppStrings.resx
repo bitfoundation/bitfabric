@@ -552,7 +552,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Go to today</value>
   </data>
     <data name="HomeMessage" xml:space="preserve">
-    <value>Everything you see already works, on web, Android, iOS, Windows and macOS. Make it yours and publish.</value>
+    <value>Everything you see already works, on web, Android, iOS, Windows, macOS and Linux. Make it yours and publish.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
     <value>Home</value>
@@ -591,7 +591,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
       <value>The code, the database and the server are yours from the start, so there is nothing to export.</value>
     </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, on web, Android, iOS, Windows and macOS, with everything already working.</value>
+    <value>Boilerplate, on web, Android, iOS, Windows, macOS and Linux, with everything already working.</value>
   </data>
     <data name="NewPassword" xml:space="preserve">
     <value>New Password</value>
@@ -1505,9 +1505,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="Quota" xml:space="preserve">
     <value>Quota</value>
   </data>
-    <data name="QuotaDescription" xml:space="preserve">
-    <value>To restrict the usage of features, you can define quotas on this tab, which can vary for each role. For example, the number of devices a user can sign in to or the number of times they can use a specific app feature.</value>
-  </data>
     <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max privileged sessions</value>
   </data>
@@ -1668,18 +1665,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>Remove {0} from this user group</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>Grant {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>Revoke {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Grant all {0} features</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>Revoke all {0} features</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>Refresh the selected user group</value>
@@ -2344,6 +2329,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>Built-in: it can't be renamed or deleted.</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Every new member joins this group, so what it gives, every member gets.</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>Create</value>
   </data>
@@ -2369,7 +2357,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Pick a user group to see its members, features and quota.</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>Pick a user to see their profile and sessions.</value>
+    <value>Pick a user to see their profile, sessions, features and quota.</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>Rename</value>
@@ -2546,6 +2534,186 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>yours: the code, the data and the server</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>To-do list</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>Edit the AI chatbot's instructions</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>Change the system prompt the AI chatbot follows in every conversation.</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>Manage user groups</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>Create, rename and delete user groups, add and remove their members, and give groups and users features and quotas.</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>Manage users</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>Delete users and sign them out of their devices. Includes seeing them.</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>Export users' personal data</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>Download a copy of a user's personal data, for a request that didn't come through the app.</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>See users</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>See the users, their profiles and the devices they're signed in on, without changing anything.</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>Manage background jobs</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>Open the background jobs dashboard to see, retry or delete jobs.</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>Inspect the running app</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>Let an AI agent read the running app's logs, traces, database and settings through /dev-mcp, without changing anything.</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>Manage connected apps</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>See the outside apps users connected to their accounts, and cut off their access.</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>See the app's health</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>See every health check's status and failure details through /bitfabric/v1/health, and let bit Fabric read them and the app's settings.</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>See the dashboard</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>See the dashboard's figures and charts of products and categories.</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>Manage products and categories</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>Add, edit and delete products and categories. Includes seeing them.</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>Customize the dashboard</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>Move, resize and hide the dashboard's cards. An example of early access: give a new feature to a group such as early-adopters first, then to everyone.</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>See products and categories</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>See the products and categories without changing them.</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>Keep a to-do list</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>Add, edit and delete one's own to-do items.</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>How many of a user's devices can open the pages that need a privileged session, such as these admin pages, at once.</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Search features</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} of {1} granted</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Grants or revokes every feature of this group shown below.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>From {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>Default: {0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>No limit</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>From their user groups: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>What the members of this group may do. A change reaches them within 5 minutes, without signing out.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>This admin group holds every feature it can, and they can't be changed.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>How much the members of this group get. Leave a quota blank for the app's default. A member gets the highest number among their groups.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>What this user may do, on top of what their user groups give them. A change reaches them within 5 minutes.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>How much this user gets. Leave a quota blank to go by their user groups or the app's default. The highest number wins.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>Manage the tenant</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>Change the current tenant's details. Includes inviting people into it.</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>Manage every tenant</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>See every tenant of the app, turn them on or off, and act in any of them. For global admins.</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>Invite people into the tenant</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>Invite someone by email or phone number to join the current tenant.</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>Tenants a user can create</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>How many tenants a user can be the admin of. Creating another is refused once they reach it. Only global admins set it.</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>You're already the admin of {0} tenants, which is as many as you can have.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>Notify user groups</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>Send a message to every member of a user group, with a page of the app to open.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>Voice call minutes</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>The longest a voice call with the AI chatbot lasts before it hangs up.</value>
   </data>
     <!--#endif -->
 </root>

@@ -303,20 +303,8 @@ h1 {
     }
 }
 
-.lp-lang {
-    padding: 8px 10px;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    border-radius: var(--lp-radius-control);
-    color: var(--lp-fg-muted);
-    font-size: .875rem;
-    text-decoration: none;
-
-    &:hover {
-        color: var(--lp-fg);
-        background: var(--lp-bg-alt);
-    }
+::deep .lp-lang {
+    --bit-MenuButton-font-size: .875rem;
 }
 
 ::deep .lp-nav-menu {
@@ -398,7 +386,7 @@ h1 {
         text-transform: uppercase;
         color: var(--lp-fg-muted);
 
-        &:lang(fa) {
+        &:is(:lang(fa), :lang(ar)) {
             letter-spacing: 0;
         }
     }

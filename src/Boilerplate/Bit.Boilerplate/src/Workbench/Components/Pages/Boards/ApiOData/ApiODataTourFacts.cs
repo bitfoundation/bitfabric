@@ -172,7 +172,7 @@ public static class ApiODataTourFacts
             new GuideCode(ApiODataFacts.Policies),
             new GuideList(
                 "`PRIVILEGED_ACCESS`: a privileged session; each user may hold only a few at once (3 by default).",
-                "A feature, such as the one on this controller: the user's roles must grant it.",
+                "A feature, such as the one on this controller: the user or one of their user groups must hold it. An action can need another on top, as this controller's writes need `ProductCatalog_Manage`.",
                 //#if (multitenant == true)
                 "`TENANT_SELECTED`: the access token names a tenant.",
                 //#endif

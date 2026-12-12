@@ -99,6 +99,12 @@ $breakpoint-lg: 1280px;
     --lp-stack-display: "Vazirmatn FD Digits", "Vazirmatn", var(--lp-font-display), system-ui, sans-serif;
 }
 
+// Arabic keeps 0 to 9 as they are
+@mixin stacks-ar {
+    --lp-stack-body: "Vazirmatn", var(--lp-font-body), system-ui, sans-serif;
+    --lp-stack-display: "Vazirmatn", var(--lp-font-display), system-ui, sans-serif;
+}
+
 @mixin gallery-theme {
     @include type(("Instrument Sans", system-ui, sans-serif), ("Instrument Sans", system-ui, sans-serif));
     @include shape(16px, 10px);

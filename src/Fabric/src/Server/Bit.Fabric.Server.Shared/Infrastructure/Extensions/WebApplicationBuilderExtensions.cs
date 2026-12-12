@@ -170,8 +170,10 @@ public static class WebApplicationBuilderExtensions
             builder.Services.AddBitBelemetryServices(options =>
             {
                 options.Server.CollectDotnetTelemetry = true;
-                // /_blazor is a Blazor Server circuit's WebSocket: one request as long as its tab stays open.
-                options.Server.IgnoredRequestPaths.AddRange(["/health", "/alive", "/_content", "/_framework", "/_blazor"]);
+                // /_blazor is a Blazor Server circuit's WebSocket and /app-hub the app's SignalR hub: one request as long as its tab
+                // stays open. What fails within them is still logged. The service worker's files are fetched on every update check.
+                // Health checks are dropped by their path (See AppBelemetryProcessor): these are prefixes, and /health would take /healthcare along.
+                options.Server.IgnoredRequestPaths.AddRange(["/_content", "/_framework", "/_blazor", "/app-hub", "/service-worker"]);
 
                 options.AddTraceSources("Experimental.Microsoft.Extensions.AI", "SmsBridge", FusionCacheDiagnostics.ActivitySourceName)
                     .AddMeters("Experimental.Microsoft.Extensions.AI", FusionCacheDiagnostics.MeterName);

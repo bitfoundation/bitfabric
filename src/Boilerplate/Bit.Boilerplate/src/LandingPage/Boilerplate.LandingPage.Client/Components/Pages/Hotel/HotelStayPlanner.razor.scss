@@ -38,7 +38,7 @@
     font-size: 1.5rem;
     line-height: 1.15;
 
-    &:lang(fa) {
+    &:is(:lang(fa), :lang(ar)) {
         font-weight: 700;
     }
 }

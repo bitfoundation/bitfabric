@@ -115,6 +115,17 @@ without one of them, knowing what it hides.
 - A problem seen in the Windows app is reproduced in the Windows app, an installed copy included. It opens no
   debugging port unless started with `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` set to `--remote-debugging-port=9222`;
   start it that way, then read and drive its page as the run-app skill's section 6 says.
+<!--#if (framework != 'net10.0')-->
+- A problem only the Android app has may come from Native AOT, which its Release builds use (`PublishAot` in Client.Maui)
+  and Development builds don't, so reproduce it in a Release build on an emulator. An exception saying a type "is
+  missing native code or metadata" names it: JS interop, or another serializer that uses reflection, reached an enum, a
+  struct or a collection of value types. Pass the value as a number or a string, make the struct a class or read it as
+  a `JsonElement`, as Bit.CodeAnalyzers' `JSInteropValueTypeAnalyzer` warns at build time. When the cause is outside the
+  project's code, or the fix can't wait, set `PublishAot` to `false`, which runs the app on CoreCLR, and tell the user.
+  The same builds trim every assembly but the project's own, so a page, a component or a member reached only through
+  reflection may be gone from them: a `MissingMethodException`, or a part that renders nothing. Name it with
+  `[DynamicDependency]`, or set `TrimMode` to `partial` until it's fixed, and tell the user.
+<!--#endif-->
 - The test that guards the fix is the one ai-dlc's short track writes first, on the fix's branch: an integration test
   under `src/Tests` for what the server does, a UI test for what the user saw, failing the way the environment does.
 - A problem seen on Test while it runs a branch that isn't merged yet belongs to that branch: fix it there, through the

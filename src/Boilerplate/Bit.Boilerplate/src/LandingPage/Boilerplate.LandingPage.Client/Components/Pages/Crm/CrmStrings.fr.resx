@@ -1,0 +1,1464 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Brightlane : le CRM des équipes commerciales B2B de 5 à 50 personnes</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Pipeline, e-mail, agenda et des prévisions qui se mettent à jour dès qu’une affaire avance. Configuré à partir de votre tableur en un après-midi, et gratuit pendant 14 jours.</value>
+    </data>
+    <data name="NavProduct" xml:space="preserve">
+        <value>Produit</value>
+    </data>
+    <data name="NavCustomers" xml:space="preserve">
+        <value>Clients</value>
+    </data>
+    <data name="NavPricing" xml:space="preserve">
+        <value>Tarifs</value>
+    </data>
+    <data name="NavSpreadsheets" xml:space="preserve">
+        <value>vs tableurs</value>
+    </data>
+    <data name="NavTrial" xml:space="preserve">
+        <value>Essai gratuit</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Le CRM des équipes commerciales B2B de 5 à 50 personnes. Conçu à Dublin et à Lisbonne depuis 2019.</value>
+    </data>
+    <data name="FooterHours" xml:space="preserve">
+        <value>Le support répond du lundi au vendredi, de 8 h à 18 h (heure irlandaise).</value>
+    </data>
+    <data name="FooterSpreadsheets" xml:space="preserve">
+        <value>Brightlane vs tableurs</value>
+    </data>
+    <data name="FooterSecurity" xml:space="preserve">
+        <value>Sécurité et confidentialité</value>
+    </data>
+    <data name="FooterApps" xml:space="preserve">
+        <value>Applications de bureau et mobiles</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Combien ça coûte pour 12 personnes ?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Pouvons-nous importer notre tableur ?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Où sont stockées nos données ?</value>
+    </data>
+    <data name="ChatTrial" xml:space="preserve">
+        <value>Commencer un essai gratuit</value>
+    </data>
+    <data name="ChatPerson" xml:space="preserve">
+        <value>Vous préférez parler à une personne ? Écrivez à</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Le CRM des équipes B2B de 5 à 50 personnes</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Faites avancer une affaire. Les prévisions suivent.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Brightlane réunit les affaires, les e-mails et les rendez-vous de votre équipe sur un seul tableau, et fait les calculs pour des prévisions que vous pouvez défendre le lundi matin. Importez votre tableur après le déjeuner et vendez avec dès l’après-midi.</value>
+    </data>
+    <data name="HeroTrial" xml:space="preserve">
+        <value>Commencer un essai gratuit de 14 jours</value>
+    </data>
+    <data name="HeroPricing" xml:space="preserve">
+        <value>Voir les tarifs</value>
+    </data>
+    <data name="HeroFine" xml:space="preserve">
+        <value>Aucune carte requise. Exportez tout en CSV, à tout moment.</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Un pipeline tiré de l’application. Déplacez une affaire avec ses flèches, ou sélectionnez une carte et utilisez les touches fléchées.</value>
+    </data>
+    <data name="DemoBoardTitle" xml:space="preserve">
+        <value>Pipeline, ce trimestre</value>
+    </data>
+    <data name="DemoOpenDeals" xml:space="preserve">
+        <value>{0} affaires en cours · Équipe commerciale Benelux</value>
+    </data>
+    <data name="DemoForecast" xml:space="preserve">
+        <value>Prévision pondérée</value>
+    </data>
+    <data name="DemoTarget" xml:space="preserve">
+        <value>{0} de l’objectif trimestriel de {1}</value>
+    </data>
+    <data name="DemoMoney" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="DemoStageQualified" xml:space="preserve">
+        <value>Qualifiée</value>
+    </data>
+    <data name="DemoStageDemo" xml:space="preserve">
+        <value>Démo</value>
+    </data>
+    <data name="DemoStageProposal" xml:space="preserve">
+        <value>Proposition</value>
+    </data>
+    <data name="DemoStageNegotiation" xml:space="preserve">
+        <value>Négociation</value>
+    </data>
+    <data name="DemoStageWon" xml:space="preserve">
+        <value>Gagnée</value>
+    </data>
+    <data name="DemoProbability" xml:space="preserve">
+        <value>Compte pour {0} % dans les prévisions</value>
+    </data>
+    <data name="DemoNext1" xml:space="preserve">
+        <value>Appel de découverte, jeudi</value>
+    </data>
+    <data name="DemoNext2" xml:space="preserve">
+        <value>Démo prévue, lundi 14 h</value>
+    </data>
+    <data name="DemoNext3" xml:space="preserve">
+        <value>Envoyer l’étude de cas restaurant</value>
+    </data>
+    <data name="DemoNext4" xml:space="preserve">
+        <value>Proposition ouverte deux fois hier</value>
+    </data>
+    <data name="DemoNext5" xml:space="preserve">
+        <value>Relancer vendredi</value>
+    </data>
+    <data name="DemoNext6" xml:space="preserve">
+        <value>Contrat chez leur avocat</value>
+    </data>
+    <data name="DemoNext7" xml:space="preserve">
+        <value>Signé le 28 octobre</value>
+    </data>
+    <data name="DemoMoveBack" xml:space="preserve">
+        <value>Ramener {0} à l’étape {1}</value>
+    </data>
+    <data name="DemoMoveForward" xml:space="preserve">
+        <value>Passer {0} à l’étape {1}</value>
+    </data>
+    <data name="DemoEmptyStage" xml:space="preserve">
+        <value>Aucune affaire ici pour l’instant</value>
+    </data>
+    <data name="DemoKeyboardHint" xml:space="preserve">
+        <value>Astuce : sélectionnez une carte et appuyez sur ← ou → pour la déplacer.</value>
+    </data>
+    <data name="DemoWonSoFar" xml:space="preserve">
+        <value>{0} gagnés ce trimestre jusqu’ici</value>
+    </data>
+    <data name="DemoStatusMoved" xml:space="preserve">
+        <value>{0} est passée à l’étape {1}. Prévisions : {2}.</value>
+    </data>
+    <data name="DemoStatusWon" xml:space="preserve">
+        <value>{0} est gagnée : {1} ajoutés au trimestre.</value>
+    </data>
+    <data name="LogosTitle" xml:space="preserve">
+        <value>1 400 équipes commerciales gèrent leur pipeline avec Brightlane</value>
+    </data>
+    <data name="StatsTitle" xml:space="preserve">
+        <value>Brightlane en chiffres</value>
+    </data>
+    <data name="Stat1Value" xml:space="preserve">
+        <value>11</value>
+    </data>
+    <data name="Stat1Unit" xml:space="preserve">
+        <value>min</value>
+    </data>
+    <data name="Stat1Label" xml:space="preserve">
+        <value>temps médian pour importer le tableur d’une équipe</value>
+    </data>
+    <data name="Stat2Value" xml:space="preserve">
+        <value>4,6</value>
+    </data>
+    <data name="Stat2Unit" xml:space="preserve">
+        <value>h</value>
+    </data>
+    <data name="Stat2Label" xml:space="preserve">
+        <value>regagnées chaque semaine par commercial, d’après notre enquête clients</value>
+    </data>
+    <data name="Stat3Value" xml:space="preserve">
+        <value>38</value>
+    </data>
+    <data name="Stat3Label" xml:space="preserve">
+        <value>pays où vendent les équipes Brightlane</value>
+    </data>
+    <data name="Stat4Value" xml:space="preserve">
+        <value>99,95 %</value>
+    </data>
+    <data name="Stat4Label" xml:space="preserve">
+        <value>de disponibilité sur les 12 derniers mois</value>
+    </data>
+    <data name="StatsNote" xml:space="preserve">
+        <value>Le temps gagné provient d’une enquête menée en septembre 2026 auprès de 312 équipes clientes. La disponibilité est mesurée chaque minute par un outil de surveillance externe.</value>
+    </data>
+    <data name="ProductEyebrow" xml:space="preserve">
+        <value>Ce qu’il contient</value>
+    </data>
+    <data name="ProductTitle" xml:space="preserve">
+        <value>Six tâches que vos commerciaux font toute la journée, chacune raccourcie de quelques clics</value>
+    </data>
+    <data name="ProductLede" xml:space="preserve">
+        <value>Aucun module à acheter, aucun consultant pour les configurer. Tout ce qui suit est inclus dans chaque forfait, sauf indication contraire sur la page des tarifs.</value>
+    </data>
+    <data name="Cap1Tag" xml:space="preserve">
+        <value>Pipeline</value>
+    </data>
+    <data name="Cap1Title" xml:space="preserve">
+        <value>Des tableaux qui collent à votre façon de vendre</value>
+    </data>
+    <data name="Cap1Body" xml:space="preserve">
+        <value>Vos étapes, vos probabilités, un tableau par gamme de produits. Faites glisser une affaire, ou déplacez-la au clavier.</value>
+    </data>
+    <data name="Cap1Detail" xml:space="preserve">
+        <value>Jusqu’à 20 pipelines avec Business</value>
+    </data>
+    <data name="Cap2Tag" xml:space="preserve">
+        <value>Boîte de réception</value>
+    </data>
+    <data name="Cap2Title" xml:space="preserve">
+        <value>E-mails et rendez-vous, classés dans l’affaire</value>
+    </data>
+    <data name="Cap2Body" xml:space="preserve">
+        <value>Connectez votre messagerie et votre agenda professionnels. Chaque échange et chaque rendez-vous avec un contact atterrit dans la bonne affaire, sans astuce de copie cachée.</value>
+    </data>
+    <data name="Cap2Detail" xml:space="preserve">
+        <value>Google Workspace, Microsoft 365 ou n’importe quel serveur IMAP</value>
+    </data>
+    <data name="Cap3Tag" xml:space="preserve">
+        <value>Prévisions</value>
+    </data>
+    <data name="Cap3Title" xml:space="preserve">
+        <value>Des prévisions que personne n’a à refaire</value>
+    </data>
+    <data name="Cap3Body" xml:space="preserve">
+        <value>Pondérées par étape, ajustées par le commercial responsable de l’affaire, et comparées au trimestre précédent chaque lundi à 8 h.</value>
+    </data>
+    <data name="Cap3Detail" xml:space="preserve">
+        <value>Mises à jour quand les affaires avancent, jamais par une formule</value>
+    </data>
+    <data name="Cap4Tag" xml:space="preserve">
+        <value>Relances</value>
+    </data>
+    <data name="Cap4Title" xml:space="preserve">
+        <value>Plus rien n’attend dans la tête de quelqu’un</value>
+    </data>
+    <data name="Cap4Body" xml:space="preserve">
+        <value>Chaque affaire a une prochaine étape datée. Celles qui n’en ont pas arrivent en tête de la liste du lundi, pour en recevoir une avant le point d’équipe.</value>
+    </data>
+    <data name="Cap4Detail" xml:space="preserve">
+        <value>Rappels par e-mail, sur téléphone et sur ordinateur</value>
+    </data>
+    <data name="Cap5Tag" xml:space="preserve">
+        <value>Rapports</value>
+    </data>
+    <data name="Cap5Title" xml:space="preserve">
+        <value>Des rapports que votre direction lira vraiment</value>
+    </data>
+    <data name="Cap5Body" xml:space="preserve">
+        <value>Taux de réussite, durée du cycle de vente et chiffre d’affaires par commercial, filtrés par trimestre ou par équipe, et envoyés en PDF ou en CSV.</value>
+    </data>
+    <data name="Cap5Detail" xml:space="preserve">
+        <value>Envoi programmé des rapports par e-mail avec Business</value>
+    </data>
+    <data name="Cap6Tag" xml:space="preserve">
+        <value>Mobile</value>
+    </data>
+    <data name="Cap6Title" xml:space="preserve">
+        <value>Notez le rendez-vous avant d’arriver à la voiture</value>
+    </data>
+    <data name="Cap6Body" xml:space="preserve">
+        <value>Les applications mobiles enregistrent une note d’appel en deux gestes et continuent de fonctionner au sous-sol d’un parking, puis se synchronisent dès que le réseau revient.</value>
+    </data>
+    <data name="Cap6Detail" xml:space="preserve">
+        <value>iPhone, iPad et Android, hors ligne compris</value>
+    </data>
+    <data name="CaseEyebrow" xml:space="preserve">
+        <value>Témoignage client</value>
+    </data>
+    <data name="CaseTitle" xml:space="preserve">
+        <value>Les prévisions de Nordvik relevaient de la devinette. Le trimestre dernier, elles se sont trompées de 6 %.</value>
+    </data>
+    <data name="CaseBody1" xml:space="preserve">
+        <value>Nordvik Industrial vend des pompes et des vannes aux chantiers navals depuis Göteborg et Oslo. Ses 22 commerciaux suivaient leur pipeline dans un tableur partagé de 14 onglets, et les vendredis après-midi servaient à le mettre à jour.</value>
+    </data>
+    <data name="CaseBody2" xml:space="preserve">
+        <value>L’équipe est passée à Brightlane en une semaine, en mars 2026, en partant de ce tableur. Six mois plus tard, les responsables commerciaux passent leurs vendredis avec les clients.</value>
+    </data>
+    <data name="CaseQuote" xml:space="preserve">
+        <value>La réunion du lundi est passée des disputes sur les chiffres aux discussions sur les affaires.</value>
+    </data>
+    <data name="CaseQuoteName" xml:space="preserve">
+        <value>Ingrid Saether</value>
+    </data>
+    <data name="CaseQuoteRole" xml:space="preserve">
+        <value>Directrice commerciale, Nordvik Industrial</value>
+    </data>
+    <data name="CaseCompany" xml:space="preserve">
+        <value>Pompes et vannes industrielles · 22 commerciaux</value>
+    </data>
+    <data name="CaseNumber1Value" xml:space="preserve">
+        <value>±6 %</value>
+    </data>
+    <data name="CaseNumber1Label" xml:space="preserve">
+        <value>d’écart de prévision au T3 2026, contre ±27 % auparavant</value>
+    </data>
+    <data name="CaseNumber2Value" xml:space="preserve">
+        <value>5</value>
+    </data>
+    <data name="CaseNumber2Unit" xml:space="preserve">
+        <value>h</value>
+    </data>
+    <data name="CaseNumber2Label" xml:space="preserve">
+        <value>regagnées chaque semaine par responsable commercial</value>
+    </data>
+    <data name="CaseNumber3Value" xml:space="preserve">
+        <value>21 % → 30 %</value>
+    </data>
+    <data name="CaseNumber3Label" xml:space="preserve">
+        <value>de taux de réussite, le trimestre d’avant et le trimestre d’après</value>
+    </data>
+    <data name="CasePeriod" xml:space="preserve">
+        <value>Chiffres issus des propres rapports de Nordvik, T1 et T3 2026.</value>
+    </data>
+    <data name="CompareEyebrow" xml:space="preserve">
+        <value>Choisir un CRM</value>
+    </data>
+    <data name="CompareTitle" xml:space="preserve">
+        <value>Un tableur, Brightlane ou une suite pour grandes entreprises ?</value>
+    </data>
+    <data name="CompareSpreadsheet" xml:space="preserve">
+        <value>Tableur</value>
+    </data>
+    <data name="CompareSuite" xml:space="preserve">
+        <value>Suite pour grandes entreprises</value>
+    </data>
+    <data name="CompareRow1" xml:space="preserve">
+        <value>Prêt à l’emploi</value>
+    </data>
+    <data name="CompareRow1Sheet" xml:space="preserve">
+        <value>Aujourd’hui, mais vous construisez tout vous-même</value>
+    </data>
+    <data name="CompareRow1Us" xml:space="preserve">
+        <value>Cet après-midi, avec vos propres données</value>
+    </data>
+    <data name="CompareRow1Suite" xml:space="preserve">
+        <value>Après un projet de deux à six mois</value>
+    </data>
+    <data name="CompareRow2" xml:space="preserve">
+        <value>Qui le tient à jour</value>
+    </data>
+    <data name="CompareRow2Sheet" xml:space="preserve">
+        <value>Celui qui y pense</value>
+    </data>
+    <data name="CompareRow2Us" xml:space="preserve">
+        <value>Les commerciaux, en deux clics depuis l’e-mail ou le téléphone</value>
+    </data>
+    <data name="CompareRow2Suite" xml:space="preserve">
+        <value>Les commerciaux, via de longs formulaires</value>
+    </data>
+    <data name="CompareRow3" xml:space="preserve">
+        <value>Prévisions</value>
+    </data>
+    <data name="CompareRow3Sheet" xml:space="preserve">
+        <value>Une formule que quelqu’un doit maintenir</value>
+    </data>
+    <data name="CompareRow3Us" xml:space="preserve">
+        <value>Pondérées, et mises à jour quand les affaires avancent</value>
+    </data>
+    <data name="CompareRow3Suite" xml:space="preserve">
+        <value>Configurables, une fois que quelqu’un les a configurées</value>
+    </data>
+    <data name="CompareRow4" xml:space="preserve">
+        <value>Historique des e-mails</value>
+    </data>
+    <data name="CompareRow4Sheet" xml:space="preserve">
+        <value>Collé à la main, si tant est qu’il le soit</value>
+    </data>
+    <data name="CompareRow4Us" xml:space="preserve">
+        <value>Classé automatiquement dans l’affaire</value>
+    </data>
+    <data name="CompareRow4Suite" xml:space="preserve">
+        <value>Via un module complémentaire</value>
+    </data>
+    <data name="CompareRow5" xml:space="preserve">
+        <value>Administrateur nécessaire</value>
+    </data>
+    <data name="CompareRow5Sheet" xml:space="preserve">
+        <value>Aucun, jusqu’à ce que ça casse</value>
+    </data>
+    <data name="CompareRow5Us" xml:space="preserve">
+        <value>Aucun pour les équipes de moins de 50 personnes</value>
+    </data>
+    <data name="CompareRow5Suite" xml:space="preserve">
+        <value>Souvent un à temps plein</value>
+    </data>
+    <data name="CompareMore" xml:space="preserve">
+        <value>Lire la comparaison complète avec les tableurs, y compris là où ils l’emportent</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>Des responsables commerciaux</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Les équipes l’ouvrent sans qu’on le leur demande</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>Nous avons eu trois CRM en quatre ans. Brightlane est le premier que nos commerciaux ouvrent avant qu’on le leur demande.</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Priya Raman</value>
+    </data>
+    <data name="Review1Role" xml:space="preserve">
+        <value>Directrice commerciale, Tessera Labs, 14 commerciaux</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>L’import de notre tableur de 6 000 lignes a pris vingt minutes, et il a trouvé 340 doublons que nous appelions deux fois.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Mateus Oliveira</value>
+    </data>
+    <data name="Review2Role" xml:space="preserve">
+        <value>Fondateur, Okapi Freight, Lisbonne</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>Je consulte les prévisions sur mon téléphone entre deux visites de chantier, et c’est le même chiffre que voit mon équipe.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Hannah Becker</value>
+    </data>
+    <data name="Review3Role" xml:space="preserve">
+        <value>Responsable commerciale, Vireo Solar, Fribourg-en-Brisgau</value>
+    </data>
+    <data name="SecurityEyebrow" xml:space="preserve">
+        <value>Sécurité et confidentialité</value>
+    </data>
+    <data name="SecurityTitle" xml:space="preserve">
+        <value>Où vivent vos données, et qui peut les voir</value>
+    </data>
+    <data name="SecurityLede" xml:space="preserve">
+        <value>Les détails que votre responsable informatique va demander, en termes simples.</value>
+    </data>
+    <data name="Security1Title" xml:space="preserve">
+        <value>Hébergé dans l’UE</value>
+    </data>
+    <data name="Security1Body" xml:space="preserve">
+        <value>Les données sont stockées dans des data centers à Francfort et à Dublin, et restent dans l’UE, sauf si vous connectez un outil qui les envoie ailleurs.</value>
+    </data>
+    <data name="Security2Title" xml:space="preserve">
+        <value>Chiffré et sauvegardé</value>
+    </data>
+    <data name="Security2Body" xml:space="preserve">
+        <value>TLS 1.3 en transit, AES-256 au repos, et une sauvegarde chaque jour, conservée 35 jours.</value>
+    </data>
+    <data name="Security3Title" xml:space="preserve">
+        <value>Une connexion que vous maîtrisez</value>
+    </data>
+    <data name="Security3Body" xml:space="preserve">
+        <value>Connexion à deux facteurs sur tous les forfaits. Authentification unique SAML et provisionnement SCIM avec Business et Enterprise.</value>
+    </data>
+    <data name="Security4Title" xml:space="preserve">
+        <value>Le RGPD, noir sur blanc</value>
+    </data>
+    <data name="Security4Body" xml:space="preserve">
+        <value>Un accord de traitement des données à signer en ligne, et une liste publique de tous nos sous-traitants.</value>
+    </data>
+    <data name="SealSample" xml:space="preserve">
+        <value>Exemple</value>
+    </data>
+    <data name="Seal1Name" xml:space="preserve">
+        <value>ISO/IEC 27001</value>
+    </data>
+    <data name="Seal1Detail" xml:space="preserve">
+        <value>Sécurité de l’information</value>
+    </data>
+    <data name="Seal2Name" xml:space="preserve">
+        <value>SOC 2 Type II</value>
+    </data>
+    <data name="Seal2Detail" xml:space="preserve">
+        <value>Rapport d’audit</value>
+    </data>
+    <data name="Seal3Name" xml:space="preserve">
+        <value>DPA RGPD</value>
+    </data>
+    <data name="Seal3Detail" xml:space="preserve">
+        <value>Signé en ligne</value>
+    </data>
+    <data name="SealsNote" xml:space="preserve">
+        <value>Ces badges sont des exemples. N’affichez que les certifications que votre entreprise détient, chacune avec un lien vers son certificat ou son rapport.</value>
+    </data>
+    <data name="AppsEyebrow" xml:space="preserve">
+        <value>Applications</value>
+    </data>
+    <data name="AppsTitle" xml:space="preserve">
+        <value>Sur le bureau et dans la poche</value>
+    </data>
+    <data name="AppsLede" xml:space="preserve">
+        <value>Un seul compte et le même pipeline dans le navigateur, sur Windows et Mac, et sur iPhone, iPad et Android.</value>
+    </data>
+    <data name="AppsWebDetail" xml:space="preserve">
+        <value>N’importe quel navigateur récent. Rien à installer.</value>
+    </data>
+    <data name="AppsWindowsDetail" xml:space="preserve">
+        <value>Windows 10 et 11, avec notifications sur le bureau</value>
+    </data>
+    <data name="AppsMacDetail" xml:space="preserve">
+        <value>macOS 13 ou version ultérieure, depuis l’App Store</value>
+    </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>Linux 64 bits, une AppImage qui se met à jour toute seule</value>
+    </data>
+    <data name="AppsIosDetail" xml:space="preserve">
+        <value>iOS 17 ou version ultérieure, fonctionne hors ligne</value>
+    </data>
+    <data name="AppsAndroidDetail" xml:space="preserve">
+        <value>Android 10 ou version ultérieure, fonctionne hors ligne</value>
+    </data>
+    <data name="CtaTitle" xml:space="preserve">
+        <value>Votre pipeline, prêt dès cet après-midi</value>
+    </data>
+    <data name="CtaBody" xml:space="preserve">
+        <value>Commencez un essai de 14 jours avec toutes les fonctionnalités de Business, importez votre tableur et invitez votre équipe. Sans carte, et rien à installer.</value>
+    </data>
+    <data name="TalkToSales" xml:space="preserve">
+        <value>Contacter les ventes</value>
+    </data>
+    <data name="PricingPageTitle" xml:space="preserve">
+        <value>Tarifs | Brightlane</value>
+    </data>
+    <data name="PricingDescription" xml:space="preserve">
+        <value>Forfaits Brightlane à partir de 12 € par siège et par mois, facturés à l’année. Prix en euros, en dollars ou en livres, essai gratuit de 14 jours, et tous les forfaits comparés côte à côte.</value>
+    </data>
+    <data name="PricingTitle" xml:space="preserve">
+        <value>Un prix par siège. Payez au mois, ou économisez 20 % à l’année.</value>
+    </data>
+    <data name="PricingLede" xml:space="preserve">
+        <value>Chaque forfait comprend des contacts et des affaires en illimité, les applications de bureau et mobiles, et la synchronisation de l’e-mail et de l’agenda. Essayez Business gratuitement pendant 14 jours avant de choisir.</value>
+    </data>
+    <data name="PlansTitle" xml:space="preserve">
+        <value>Forfaits</value>
+    </data>
+    <data name="BillingLabel" xml:space="preserve">
+        <value>Facturation</value>
+    </data>
+    <data name="BillingMonthly" xml:space="preserve">
+        <value>Mensuelle</value>
+    </data>
+    <data name="BillingYearly" xml:space="preserve">
+        <value>Annuelle</value>
+    </data>
+    <data name="BillingSave" xml:space="preserve">
+        <value>{0} % d’économie</value>
+    </data>
+    <data name="CurrencyLabel" xml:space="preserve">
+        <value>Devise</value>
+    </data>
+    <data name="CurrencyEUR" xml:space="preserve">
+        <value>Euro</value>
+    </data>
+    <data name="CurrencyUSD" xml:space="preserve">
+        <value>Dollar américain</value>
+    </data>
+    <data name="CurrencyGBP" xml:space="preserve">
+        <value>Livre sterling</value>
+    </data>
+    <data name="PriceEUR" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="PriceUSD" xml:space="preserve">
+        <value>{0} $</value>
+    </data>
+    <data name="PriceGBP" xml:space="preserve">
+        <value>{0} £</value>
+    </data>
+    <data name="PlanPopular" xml:space="preserve">
+        <value>Le choix de la plupart des équipes</value>
+    </data>
+    <data name="PlanCustom" xml:space="preserve">
+        <value>Sur mesure</value>
+    </data>
+    <data name="PlanEnterpriseBilling" xml:space="preserve">
+        <value>À partir de 50 sièges, avec un contrat annuel et paiement sur facture</value>
+    </data>
+    <data name="PerSeatMonth" xml:space="preserve">
+        <value>par siège et par mois</value>
+    </data>
+    <data name="BilledYearly" xml:space="preserve">
+        <value>{0} par siège, facturé une fois par an.</value>
+    </data>
+    <data name="YearSaving" xml:space="preserve">
+        <value>Vous économisez {0} par siège ({1} %).</value>
+    </data>
+    <data name="BilledMonthly" xml:space="preserve">
+        <value>Facturé chaque mois. Résiliable à tout moment.</value>
+    </data>
+    <data name="PlanTrial" xml:space="preserve">
+        <value>Essai gratuit</value>
+    </data>
+    <data name="CurrencyNote" xml:space="preserve">
+        <value>Les prix sont fixés en euros. Les prix en dollars et en livres suivent à un taux fixe (1 EUR = 1,16 USD = 0,84 GBP, révisé chaque janvier) et sont arrondis aux 50 cents ou pence les plus proches. Le prix annuel correspond au prix mensuel moins 20 %, dans chaque devise. Les prix s’entendent hors TVA et taxes sur les ventes, ajoutées là où elles s’appliquent.</value>
+    </data>
+    <data name="PlanStarter" xml:space="preserve">
+        <value>Starter</value>
+    </data>
+    <data name="PlanStarterSummary" xml:space="preserve">
+        <value>Pour une première équipe commerciale de 10 personnes maximum.</value>
+    </data>
+    <data name="PlanStarterFeature1" xml:space="preserve">
+        <value>1 pipeline, affaires illimitées</value>
+    </data>
+    <data name="PlanStarterFeature2" xml:space="preserve">
+        <value>Synchronisation de l’e-mail et de l’agenda</value>
+    </data>
+    <data name="PlanStarterFeature3" xml:space="preserve">
+        <value>Prévision pondérée</value>
+    </data>
+    <data name="PlanStarterFeature4" xml:space="preserve">
+        <value>Applications de bureau et mobiles</value>
+    </data>
+    <data name="PlanTeam" xml:space="preserve">
+        <value>Team</value>
+    </data>
+    <data name="PlanTeamSummary" xml:space="preserve">
+        <value>Pour une équipe commerciale de 50 personnes maximum qui vend plus d’un produit.</value>
+    </data>
+    <data name="PlanTeamFeature1" xml:space="preserve">
+        <value>5 pipelines, produits et listes de prix</value>
+    </data>
+    <data name="PlanTeamFeature2" xml:space="preserve">
+        <value>Prévisions par commercial, avec ajustements</value>
+    </data>
+    <data name="PlanTeamFeature3" xml:space="preserve">
+        <value>20 automatisations de workflow</value>
+    </data>
+    <data name="PlanTeamFeature4" xml:space="preserve">
+        <value>Modèles d’e-mail et liens de prise de rendez-vous</value>
+    </data>
+    <data name="PlanBusiness" xml:space="preserve">
+        <value>Business</value>
+    </data>
+    <data name="PlanBusinessSummary" xml:space="preserve">
+        <value>Pour plusieurs équipes sous un même compte, jusqu’à 50 sièges.</value>
+    </data>
+    <data name="PlanBusinessFeature1" xml:space="preserve">
+        <value>20 pipelines, autorisations par équipe</value>
+    </data>
+    <data name="PlanBusinessFeature2" xml:space="preserve">
+        <value>Authentification unique SAML et SCIM</value>
+    </data>
+    <data name="PlanBusinessFeature3" xml:space="preserve">
+        <value>Rapports programmés et un environnement de test</value>
+    </data>
+    <data name="PlanBusinessFeature4" xml:space="preserve">
+        <value>Réponse sous 4 heures ouvrées</value>
+    </data>
+    <data name="PlanEnterprise" xml:space="preserve">
+        <value>Enterprise</value>
+    </data>
+    <data name="PlanEnterpriseSummary" xml:space="preserve">
+        <value>Pour 50 sièges ou plus, ou un contrat rédigé par vos juristes.</value>
+    </data>
+    <data name="PlanEnterpriseFeature1" xml:space="preserve">
+        <value>Tout ce qu’offre Business</value>
+    </data>
+    <data name="PlanEnterpriseFeature2" xml:space="preserve">
+        <value>Journal d’audit et SLA de disponibilité de 99,9 %</value>
+    </data>
+    <data name="PlanEnterpriseFeature3" xml:space="preserve">
+        <value>Un responsable de la réussite client dédié</value>
+    </data>
+    <data name="PlanEnterpriseFeature4" xml:space="preserve">
+        <value>Réponse en moins d’une heure, 24 h/24</value>
+    </data>
+    <data name="TrialEyebrow" xml:space="preserve">
+        <value>L’essai gratuit</value>
+    </data>
+    <data name="TrialTitle" xml:space="preserve">
+        <value>14 jours de Business, et ce qui se passe ensuite</value>
+    </data>
+    <data name="TrialLede" xml:space="preserve">
+        <value>Toute l’équipe peut tout essayer, avec vos vraies données. Sans carte, sans appel commercial, et sans mauvaise surprise à la fin.</value>
+    </data>
+    <data name="Trial1Day" xml:space="preserve">
+        <value>Jour 1</value>
+    </data>
+    <data name="Trial1Title" xml:space="preserve">
+        <value>Tout Business, pour 50 personnes maximum</value>
+    </data>
+    <data name="Trial1Body" xml:space="preserve">
+        <value>Importez votre tableur, connectez les messageries et invitez l’équipe. Rien ne vous demande de carte.</value>
+    </data>
+    <data name="Trial2Day" xml:space="preserve">
+        <value>Jour 10</value>
+    </data>
+    <data name="Trial2Title" xml:space="preserve">
+        <value>Un rappel, avec ce que vous avez construit</value>
+    </data>
+    <data name="Trial2Body" xml:space="preserve">
+        <value>Le propriétaire du compte reçoit un seul e-mail : combien d’affaires, de personnes et de pipelines sont configurés, et quel forfait leur convient.</value>
+    </data>
+    <data name="Trial3Day" xml:space="preserve">
+        <value>Jour 14</value>
+    </data>
+    <data name="Trial3Title" xml:space="preserve">
+        <value>Choisissez un forfait, gardez tout</value>
+    </data>
+    <data name="Trial3Body" xml:space="preserve">
+        <value>Choisissez un forfait et payez par carte, ou demandez une facture. Vos données, vos réglages et votre historique restent exactement tels quels.</value>
+    </data>
+    <data name="Trial4Day" xml:space="preserve">
+        <value>Jour 15</value>
+    </data>
+    <data name="Trial4Title" xml:space="preserve">
+        <value>Toujours pas de forfait ? Lecture seule</value>
+    </data>
+    <data name="Trial4Body" xml:space="preserve">
+        <value>Le compte est suspendu : tout le monde peut encore consulter et exporter, personne ne peut modifier. Choisir un forfait le réactive immédiatement.</value>
+    </data>
+    <data name="Trial5Day" xml:space="preserve">
+        <value>Jour 75</value>
+    </data>
+    <data name="Trial5Title" xml:space="preserve">
+        <value>Supprimé, après un avertissement</value>
+    </data>
+    <data name="Trial5Body" xml:space="preserve">
+        <value>Soixante jours plus tard, nous supprimons le compte et ses données. Le propriétaire reçoit un e-mail une semaine avant, avec un lien pour tout exporter.</value>
+    </data>
+    <data name="MatrixEyebrow" xml:space="preserve">
+        <value>Comparaison des forfaits</value>
+    </data>
+    <data name="MatrixTitle" xml:space="preserve">
+        <value>Chaque forfait, chaque fonctionnalité</value>
+    </data>
+    <data name="MatrixPick" xml:space="preserve">
+        <value>Afficher le forfait</value>
+    </data>
+    <data name="MatrixIncluded" xml:space="preserve">
+        <value>Inclus</value>
+    </data>
+    <data name="MatrixExcluded" xml:space="preserve">
+        <value>Non inclus</value>
+    </data>
+    <data name="MatrixUnlimited" xml:space="preserve">
+        <value>Illimité</value>
+    </data>
+    <data name="MatrixGroupPipeline" xml:space="preserve">
+        <value>Pipeline et affaires</value>
+    </data>
+    <data name="MatrixPipelines" xml:space="preserve">
+        <value>Pipelines</value>
+    </data>
+    <data name="MatrixContacts" xml:space="preserve">
+        <value>Contacts et affaires</value>
+    </data>
+    <data name="MatrixCustomFields" xml:space="preserve">
+        <value>Champs personnalisés</value>
+    </data>
+    <data name="MatrixProducts" xml:space="preserve">
+        <value>Produits et listes de prix</value>
+    </data>
+    <data name="MatrixGroupEmail" xml:space="preserve">
+        <value>E-mail et agenda</value>
+    </data>
+    <data name="MatrixSync" xml:space="preserve">
+        <value>Synchronisation bidirectionnelle de l’e-mail et de l’agenda</value>
+    </data>
+    <data name="MatrixTemplates" xml:space="preserve">
+        <value>Modèles d’e-mail</value>
+    </data>
+    <data name="MatrixScheduling" xml:space="preserve">
+        <value>Liens de prise de rendez-vous</value>
+    </data>
+    <data name="MatrixGroupForecast" xml:space="preserve">
+        <value>Prévisions et rapports</value>
+    </data>
+    <data name="MatrixWeighted" xml:space="preserve">
+        <value>Prévision pondérée</value>
+    </data>
+    <data name="MatrixAdjust" xml:space="preserve">
+        <value>Prévisions par commercial, avec ajustements</value>
+    </data>
+    <data name="MatrixReports" xml:space="preserve">
+        <value>Rapports enregistrés</value>
+    </data>
+    <data name="MatrixScheduled" xml:space="preserve">
+        <value>Envoi programmé des rapports par e-mail</value>
+    </data>
+    <data name="MatrixGroupAutomation" xml:space="preserve">
+        <value>Automatisation</value>
+    </data>
+    <data name="MatrixReminders" xml:space="preserve">
+        <value>Rappels de relance</value>
+    </data>
+    <data name="MatrixWorkflows" xml:space="preserve">
+        <value>Automatisations de workflow</value>
+    </data>
+    <data name="MatrixApi" xml:space="preserve">
+        <value>API et webhooks</value>
+    </data>
+    <data name="MatrixGroupAdmin" xml:space="preserve">
+        <value>Administration et sécurité</value>
+    </data>
+    <data name="MatrixTwoFactor" xml:space="preserve">
+        <value>Connexion à deux facteurs</value>
+    </data>
+    <data name="MatrixTeams" xml:space="preserve">
+        <value>Autorisations par équipe</value>
+    </data>
+    <data name="MatrixSso" xml:space="preserve">
+        <value>Authentification unique SAML et SCIM</value>
+    </data>
+    <data name="MatrixSandbox" xml:space="preserve">
+        <value>Compte de test</value>
+    </data>
+    <data name="MatrixAudit" xml:space="preserve">
+        <value>Journal d’audit</value>
+    </data>
+    <data name="MatrixGroupSupport" xml:space="preserve">
+        <value>Support</value>
+    </data>
+    <data name="MatrixResponse" xml:space="preserve">
+        <value>Réponse sous</value>
+    </data>
+    <data name="MatrixResponseStarter" xml:space="preserve">
+        <value>2 jours ouvrés</value>
+    </data>
+    <data name="MatrixResponseTeam" xml:space="preserve">
+        <value>1 jour ouvré</value>
+    </data>
+    <data name="MatrixResponseBusiness" xml:space="preserve">
+        <value>4 heures ouvrées</value>
+    </data>
+    <data name="MatrixResponseEnterprise" xml:space="preserve">
+        <value>1 heure, 24 h/24</value>
+    </data>
+    <data name="MatrixOnboarding" xml:space="preserve">
+        <value>Prise en main</value>
+    </data>
+    <data name="MatrixOnboardingSelf" xml:space="preserve">
+        <value>Guides et vidéos</value>
+    </data>
+    <data name="MatrixOnboardingSessions" xml:space="preserve">
+        <value>Deux sessions en direct</value>
+    </data>
+    <data name="MatrixOnboardingManager" xml:space="preserve">
+        <value>Responsable de la réussite client dédié</value>
+    </data>
+    <data name="MatrixSla" xml:space="preserve">
+        <value>Engagement de disponibilité (SLA)</value>
+    </data>
+    <data name="EnterpriseTitle" xml:space="preserve">
+        <value>Plus de 50 sièges, ou une longue liste d’exigences de la DSI ?</value>
+    </data>
+    <data name="EnterpriseBody" xml:space="preserve">
+        <value>Enterprise, c’est Business avec les formalités dont les grandes entreprises ont besoin : un contrat négociable, des factures plutôt que des cartes, et quelqu’un chez Brightlane qui connaît votre compte personnellement.</value>
+    </data>
+    <data name="Enterprise1" xml:space="preserve">
+        <value>Authentification unique SAML, SCIM et autorisations jusqu’au niveau d’un seul champ</value>
+    </data>
+    <data name="Enterprise2" xml:space="preserve">
+        <value>Un journal d’audit de chaque modification, conservé sept ans</value>
+    </data>
+    <data name="Enterprise3" xml:space="preserve">
+        <value>Vos conditions contractuelles, une revue du DPA et une facturation annuelle</value>
+    </data>
+    <data name="Enterprise4" xml:space="preserve">
+        <value>Un SLA de disponibilité de 99,9 % avec avoirs de service</value>
+    </data>
+    <data name="Enterprise5" xml:space="preserve">
+        <value>Un responsable de la réussite client dédié et des réponses en moins d’une heure, jour et nuit</value>
+    </data>
+    <data name="BillingFaqEyebrow" xml:space="preserve">
+        <value>Facturation</value>
+    </data>
+    <data name="BillingFaqTitle" xml:space="preserve">
+        <value>Questions sur le paiement</value>
+    </data>
+    <data name="BillingFaqLede" xml:space="preserve">
+        <value>Pour toute autre question, demandez au chat ou écrivez à l’équipe commerciale.</value>
+    </data>
+    <data name="BillingFaq1Question" xml:space="preserve">
+        <value>Qu’est-ce qui compte comme un siège ?</value>
+    </data>
+    <data name="BillingFaq1Answer" xml:space="preserve">
+        <value>Toute personne qui se connecte pour modifier : commerciaux, managers et administrateurs. Les lecteurs en lecture seule sont gratuits, jusqu’à deux fois votre nombre de sièges.</value>
+    </data>
+    <data name="BillingFaq2Question" xml:space="preserve">
+        <value>Pouvons-nous ajouter ou retirer des sièges plus tard ?</value>
+    </data>
+    <data name="BillingFaq2Answer" xml:space="preserve">
+        <value>Ajoutez des sièges à tout moment, et ne payez que pour le reste du mois ou de l’année en cours. Retirez des sièges à votre prochain renouvellement.</value>
+    </data>
+    <data name="BillingFaq3Question" xml:space="preserve">
+        <value>Comment pouvons-nous payer ?</value>
+    </data>
+    <data name="BillingFaq3Answer" xml:space="preserve">
+        <value>Par carte sur tous les forfaits, et par prélèvement SEPA dans la zone euro. Les forfaits annuels de 20 sièges ou plus peuvent payer par virement sur facture.</value>
+    </data>
+    <data name="BillingFaq4Question" xml:space="preserve">
+        <value>Vos prix incluent-ils la TVA ?</value>
+    </data>
+    <data name="BillingFaq4Answer" xml:space="preserve">
+        <value>Non. La TVA ou la taxe sur les ventes est ajoutée au paiement là où elle s’applique. Les entreprises de l’UE qui nous fournissent un numéro de TVA valide sont facturées hors TVA, en autoliquidation.</value>
+    </data>
+    <data name="BillingFaq5Question" xml:space="preserve">
+        <value>Et si nous résilions ?</value>
+    </data>
+    <data name="BillingFaq5Answer" xml:space="preserve">
+        <value>Les forfaits mensuels s’arrêtent à la fin du mois de la résiliation. Les forfaits annuels courent jusqu’à la fin de l’année payée. Vous pouvez tout exporter à tout moment, avant comme après.</value>
+    </data>
+    <data name="BillingFaq6Question" xml:space="preserve">
+        <value>Proposez-vous des réductions pour les associations ?</value>
+    </data>
+    <data name="BillingFaq6Answer" xml:space="preserve">
+        <value>Oui : 30 % de réduction sur tous les forfaits pour les associations et les établissements scolaires enregistrés. Écrivez à sales@brightlane.example en joignant votre justificatif d’enregistrement.</value>
+    </data>
+    <data name="SheetsPageTitle" xml:space="preserve">
+        <value>Brightlane ou un tableur ? Une comparaison honnête | Brightlane</value>
+    </data>
+    <data name="SheetsDescription" xml:space="preserve">
+        <value>Là où un tableur reste le meilleur outil pour votre pipeline, là où il commence à vous coûter des affaires, et quatre signes que votre équipe a atteint le point de bascule.</value>
+    </data>
+    <data name="SheetsEyebrow" xml:space="preserve">
+        <value>Brightlane vs tableurs</value>
+    </data>
+    <data name="SheetsTitle" xml:space="preserve">
+        <value>Brightlane ou un tableur ? Une comparaison honnête.</value>
+    </data>
+    <data name="SheetsLede" xml:space="preserve">
+        <value>La plupart des équipes commencent leur pipeline dans un tableur, et pendant un temps, c’est le bon outil. Voici là où il reste le meilleur choix, là où il commence à vous coûter des affaires, et comment savoir de quel côté de la ligne se trouve votre équipe.</value>
+    </data>
+    <data name="SheetsArtNote" xml:space="preserve">
+        <value>Deux personnes ont modifié la ligne 3 en même temps. L’une d’elles l’a emporté.</value>
+    </data>
+    <data name="SheetsArtFriday" xml:space="preserve">
+        <value>Ven. ?</value>
+    </data>
+    <data name="SheetsWinsTitle" xml:space="preserve">
+        <value>Là où un tableur l’emporte</value>
+    </data>
+    <data name="Win1Title" xml:space="preserve">
+        <value>Il est déjà payé</value>
+    </data>
+    <data name="Win1Body" xml:space="preserve">
+        <value>Il est fourni avec votre suite bureautique, et personne n’a besoin d’un nouvel identifiant.</value>
+    </data>
+    <data name="Win2Title" xml:space="preserve">
+        <value>La forme que vous voulez</value>
+    </data>
+    <data name="Win2Body" xml:space="preserve">
+        <value>Une nouvelle colonne prend cinq secondes. Dans Brightlane, un champ personnalisé prend une minute, et un administrateur.</value>
+    </data>
+    <data name="Win3Title" xml:space="preserve">
+        <value>Tout le monde le connaît</value>
+    </data>
+    <data name="Win3Body" xml:space="preserve">
+        <value>Aucune formation. La plupart des commerciaux ont besoin d’environ une heure pour prendre leurs repères dans Brightlane.</value>
+    </data>
+    <data name="Win4Title" xml:space="preserve">
+        <value>Des formules pour tout</value>
+    </data>
+    <data name="Win4Body" xml:space="preserve">
+        <value>Si votre plan de commissionnement est une formule, un tableur saura le calculer. Les rapports de Brightlane ne font pas de calculs arbitraires.</value>
+    </data>
+    <data name="SheetsCostsTitle" xml:space="preserve">
+        <value>Là où il commence à vous coûter</value>
+    </data>
+    <data name="Cost1Title" xml:space="preserve">
+        <value>Deux personnes, une ligne</value>
+    </data>
+    <data name="Cost1Body" xml:space="preserve">
+        <value>Quand deux commerciaux modifient la même affaire, le dernier à enregistrer l’emporte. Brightlane conserve chaque modification, avec un nom et une heure.</value>
+    </data>
+    <data name="Cost2Title" xml:space="preserve">
+        <value>Les relances restent dans les têtes</value>
+    </data>
+    <data name="Cost2Body" xml:space="preserve">
+        <value>Un tableur ne rappelle rien à personne. Brightlane donne à chaque affaire une prochaine étape, et liste les affaires qui n’en ont pas.</value>
+    </data>
+    <data name="Cost3Title" xml:space="preserve">
+        <value>Les prévisions sont une formule</value>
+    </data>
+    <data name="Cost3Body" xml:space="preserve">
+        <value>Elle fonctionne jusqu’à ce que quelqu’un trie une colonne et pas les autres, et personne ne le remarque avant la fin du trimestre.</value>
+    </data>
+    <data name="Cost4Title" xml:space="preserve">
+        <value>Les e-mails restent dans les boîtes de réception</value>
+    </data>
+    <data name="Cost4Body" xml:space="preserve">
+        <value>L’historique d’une affaire se trouve dans la messagerie d’un seul commercial. Quand il part, l’historique part avec lui.</value>
+    </data>
+    <data name="Cost5Title" xml:space="preserve">
+        <value>Sur un téléphone, c’est laborieux</value>
+    </data>
+    <data name="Cost5Body" xml:space="preserve">
+        <value>Mettre à jour une feuille de 30 colonnes sur un téléphone après un rendez-vous, c’est la mise à jour qui n’a presque jamais lieu.</value>
+    </data>
+    <data name="SheetsTableEyebrow" xml:space="preserve">
+        <value>Côte à côte</value>
+    </data>
+    <data name="SheetsTableTitle" xml:space="preserve">
+        <value>Dix questions, avec la réponse pour les deux</value>
+    </data>
+    <data name="SheetsBetter" xml:space="preserve">
+        <value>Meilleur ici</value>
+    </data>
+    <data name="Side1" xml:space="preserve">
+        <value>Coût</value>
+    </data>
+    <data name="Side1Sheet" xml:space="preserve">
+        <value>Rien de plus</value>
+    </data>
+    <data name="Side1Us" xml:space="preserve">
+        <value>À partir de 12 € par siège et par mois, facturés à l’année</value>
+    </data>
+    <data name="Side2" xml:space="preserve">
+        <value>Mise en place</value>
+    </data>
+    <data name="Side2Sheet" xml:space="preserve">
+        <value>Ouvrir un fichier</value>
+    </data>
+    <data name="Side2Us" xml:space="preserve">
+        <value>Un après-midi : import, invitations, connexion de l’e-mail</value>
+    </data>
+    <data name="Side3" xml:space="preserve">
+        <value>Prise en main</value>
+    </data>
+    <data name="Side3Sheet" xml:space="preserve">
+        <value>Tout le monde le connaît déjà</value>
+    </data>
+    <data name="Side3Us" xml:space="preserve">
+        <value>Environ une heure par commercial</value>
+    </data>
+    <data name="Side4" xml:space="preserve">
+        <value>Modifications à plusieurs</value>
+    </data>
+    <data name="Side4Sheet" xml:space="preserve">
+        <value>Le dernier enregistrement l’emporte</value>
+    </data>
+    <data name="Side4Us" xml:space="preserve">
+        <value>Chaque modification conservée, avec qui et quand</value>
+    </data>
+    <data name="Side5" xml:space="preserve">
+        <value>Rappels</value>
+    </data>
+    <data name="Side5Sheet" xml:space="preserve">
+        <value>Aucun</value>
+    </data>
+    <data name="Side5Us" xml:space="preserve">
+        <value>Une prochaine étape sur chaque affaire, par e-mail et sur téléphone</value>
+    </data>
+    <data name="Side6" xml:space="preserve">
+        <value>E-mails et rendez-vous</value>
+    </data>
+    <data name="Side6Sheet" xml:space="preserve">
+        <value>Copiés à la main</value>
+    </data>
+    <data name="Side6Us" xml:space="preserve">
+        <value>Classés automatiquement dans l’affaire</value>
+    </data>
+    <data name="Side7" xml:space="preserve">
+        <value>Prévisions</value>
+    </data>
+    <data name="Side7Sheet" xml:space="preserve">
+        <value>Une formule que vous maintenez</value>
+    </data>
+    <data name="Side7Us" xml:space="preserve">
+        <value>Pondérées, mises à jour quand les affaires avancent</value>
+    </data>
+    <data name="Side8" xml:space="preserve">
+        <value>Qui voit quoi</value>
+    </data>
+    <data name="Side8Sheet" xml:space="preserve">
+        <value>Tout ou rien</value>
+    </data>
+    <data name="Side8Us" xml:space="preserve">
+        <value>Autorisations par équipe avec Business</value>
+    </data>
+    <data name="Side9" xml:space="preserve">
+        <value>Sans connexion</value>
+    </data>
+    <data name="Side9Sheet" xml:space="preserve">
+        <value>Fonctionne hors ligne dans une application de bureau</value>
+    </data>
+    <data name="Side9Us" xml:space="preserve">
+        <value>Les applications mobiles fonctionnent hors ligne et se synchronisent ensuite</value>
+    </data>
+    <data name="Side10" xml:space="preserve">
+        <value>Colonnes personnalisées</value>
+    </data>
+    <data name="Side10Sheet" xml:space="preserve">
+        <value>N’importe quelle colonne, en quelques secondes</value>
+    </data>
+    <data name="Side10Us" xml:space="preserve">
+        <value>Champs personnalisés, configurés par un administrateur</value>
+    </data>
+    <data name="TippingEyebrow" xml:space="preserve">
+        <value>Le point de bascule</value>
+    </data>
+    <data name="TippingTitle" xml:space="preserve">
+        <value>Quatre signes qu’il est temps de changer</value>
+    </data>
+    <data name="TippingLede" xml:space="preserve">
+        <value>Cochez ceux qui s’appliquent à votre équipe. Un seul, c’est normal. Deux ou plus, et le tableur vous coûte plus qu’il ne vous fait gagner.</value>
+    </data>
+    <data name="TippingLegend" xml:space="preserve">
+        <value>Dans notre équipe</value>
+    </data>
+    <data name="Sign1" xml:space="preserve">
+        <value>Plus de trois personnes mettent à jour le pipeline</value>
+    </data>
+    <data name="Sign2" xml:space="preserve">
+        <value>Nous avons plus de 50 affaires en cours en même temps</value>
+    </data>
+    <data name="Sign3" xml:space="preserve">
+        <value>Une affaire s’est refroidie parce que personne n’a relancé</value>
+    </data>
+    <data name="Sign4" xml:space="preserve">
+        <value>Quelqu’un passe un après-midi par semaine à réparer le tableur</value>
+    </data>
+    <data name="TippingCount" xml:space="preserve">
+        <value>{0} sur {1}</value>
+    </data>
+    <data name="TippingStay" xml:space="preserve">
+        <value>Votre tableur suffit pour l’instant. Revenez quand ce ne sera plus le cas.</value>
+    </data>
+    <data name="TippingTime" xml:space="preserve">
+        <value>Il est sans doute temps. L’essai est gratuit, et votre tableur vous suit.</value>
+    </data>
+    <data name="MoveEyebrow" xml:space="preserve">
+        <value>Le passage</value>
+    </data>
+    <data name="MoveTitle" xml:space="preserve">
+        <value>Votre tableur devient votre pipeline en dix minutes environ</value>
+    </data>
+    <data name="MoveLede" xml:space="preserve">
+        <value>C’est le temps pour une feuille de 5 000 lignes. Le fichier lui-même reste exactement tel quel, donc rien n’est perdu si vous changez d’avis.</value>
+    </data>
+    <data name="Move1Title" xml:space="preserve">
+        <value>Envoyez le fichier</value>
+    </data>
+    <data name="Move1Body" xml:space="preserve">
+        <value>CSV ou XLSX, directement depuis votre drive ou exporté depuis votre tableur.</value>
+    </data>
+    <data name="Move2Title" xml:space="preserve">
+        <value>Vérifiez les colonnes</value>
+    </data>
+    <data name="Move2Body" xml:space="preserve">
+        <value>Brightlane devine quelle colonne correspond à quoi. Vous corrigez les quelques erreurs.</value>
+    </data>
+    <data name="Move3Title" xml:space="preserve">
+        <value>Passez en revue les doublons, puis importez</value>
+    </data>
+    <data name="Move3Body" xml:space="preserve">
+        <value>Les entreprises et les personnes qui apparaissent deux fois sont affichées côte à côte, pour que vous choisissiez quoi garder.</value>
+    </data>
+    <data name="MappingLabel" xml:space="preserve">
+        <value>Correspondance des colonnes pendant un import : cinq colonnes du tableur associées à des champs Brightlane, dont quatre devinées automatiquement.</value>
+    </data>
+    <data name="MappingFrom" xml:space="preserve">
+        <value>Votre colonne</value>
+    </data>
+    <data name="MappingTo" xml:space="preserve">
+        <value>Champ Brightlane</value>
+    </data>
+    <data name="MapFrom1" xml:space="preserve">
+        <value>Entreprise</value>
+    </data>
+    <data name="MapTo1" xml:space="preserve">
+        <value>Organisation</value>
+    </data>
+    <data name="MapFrom2" xml:space="preserve">
+        <value>Montant (€)</value>
+    </data>
+    <data name="MapTo2" xml:space="preserve">
+        <value>Valeur de l’affaire</value>
+    </data>
+    <data name="MapFrom3" xml:space="preserve">
+        <value>Étape</value>
+    </data>
+    <data name="MapTo3" xml:space="preserve">
+        <value>Étape du pipeline</value>
+    </data>
+    <data name="MapFrom4" xml:space="preserve">
+        <value>Rappeler ?</value>
+    </data>
+    <data name="MapTo4" xml:space="preserve">
+        <value>Date de la prochaine étape</value>
+    </data>
+    <data name="MapFrom5" xml:space="preserve">
+        <value>Responsable</value>
+    </data>
+    <data name="MapTo5" xml:space="preserve">
+        <value>Responsable de l’affaire</value>
+    </data>
+    <data name="MappingGuessed" xml:space="preserve">
+        <value>deviné</value>
+    </data>
+    <data name="MappingDuplicates" xml:space="preserve">
+        <value>12 doublons possibles trouvés. Passez-les en revue avant l’import.</value>
+    </data>
+    <data name="SheetsCtaTitle" xml:space="preserve">
+        <value>Apportez votre tableur. Et gardez-le aussi.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>À propos de Brightlane</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Brightlane crée un CRM pour les équipes commerciales trop grandes pour un tableur et trop petites pour un projet CRM. 46 personnes à Dublin et à Lisbonne.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Nous créons un CRM pour les équipes commerciales trop grandes pour un tableur et trop petites pour un projet CRM. Nous sommes 46, à Dublin et à Lisbonne, au service de 1 400 de ces équipes.</value>
+    </data>
+    <data name="AboutFactsLabel" xml:space="preserve">
+        <value>Brightlane en bref</value>
+    </data>
+    <data name="Fact1Value" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Fact1Label" xml:space="preserve">
+        <value>création à Dublin</value>
+    </data>
+    <data name="Fact2Value" xml:space="preserve">
+        <value>46</value>
+    </data>
+    <data name="Fact2Label" xml:space="preserve">
+        <value>personnes, à Dublin et à Lisbonne</value>
+    </data>
+    <data name="Fact3Value" xml:space="preserve">
+        <value>1 400</value>
+    </data>
+    <data name="Fact3Label" xml:space="preserve">
+        <value>équipes clientes dans 38 pays</value>
+    </data>
+    <data name="Fact4Value" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Fact4Label" xml:space="preserve">
+        <value>rentable depuis, financé par ses clients</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Pourquoi nous l’avons créé</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Aoife Brennan dirigeait les ventes d’un éditeur de logiciels logistiques qui comptait 11 commerciaux. Leur CRM avait été acheté pour un plateau de 400 vendeurs. Il fallait un administrateur à temps plein pour le faire tourner, et l’équipe tenait de toute façon son vrai pipeline dans un tableur.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>En 2019, avec Tomás Ferreira, ingénieur dans la même entreprise, elle a créé l’outil qu’ils auraient voulu avoir : un seul tableau, des prévisions qui font leurs propres calculs, et rien qui nécessite un administrateur. Six équipes parmi les anciens clients d’Aoife l’ont essayé en premier.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Nous posons encore à chaque nouvelle équipe la question posée à ces six-là : que faisait votre tableur que nous ne faisons pas ? Les réponses figurent sur notre feuille de route, et sur notre page de comparaison.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Quelques-unes des personnes derrière Brightlane</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Aoife Brennan</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Cofondatrice et CEO</value>
+    </data>
+    <data name="Team1Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomás Ferreira</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Cofondateur et CTO</value>
+    </data>
+    <data name="Team2Place" xml:space="preserve">
+        <value>Lisbonne</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Funmi Adeyemi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Responsable de la réussite client</value>
+    </data>
+    <data name="Team3Place" xml:space="preserve">
+        <value>Dublin</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Kenji Watanabe</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>Lead designer</value>
+    </data>
+    <data name="Team4Place" xml:space="preserve">
+        <value>Lisbonne</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Parlez-nous</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Les questions sur les forfaits, un essai ou un contrat vont à l’équipe commerciale. Tout le reste va à l’adresse générale, et une personne vous répond sous un jour ouvré.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Informations sur l’entreprise</value>
+    </data>
+    <data name="CompanyLisbon" xml:space="preserve">
+        <value>Bureau de Lisbonne</value>
+    </data>
+    <data name="CompanyLisbonAddress" xml:space="preserve">
+        <value>Rua da Prata 80, 1100-420 Lisbon, Portugal</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Cette affaire est sortie du pipeline</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>La page n’est pas là où le lien l’annonçait. Elle a peut-être été déplacée, ou l’adresse contient une faute de frappe. Votre pipeline, lui, va bien.</value>
+    </data>
+    <data name="NotFoundPricing" xml:space="preserve">
+        <value>Voir les tarifs</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Logiciel B2B</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Un CRM pour les petites équipes commerciales, disponible sur le web, Windows, Mac, iPhone et Android : un pipeline à manipuler, des forfaits dans trois devises et une comparaison honnête avec les tableurs.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Pipeline dans la bannière</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Tarifs en 3 devises</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Page de comparaison</value>
+    </data>
+    <data name="Milestone1Year" xml:space="preserve">
+        <value>2019</value>
+    </data>
+    <data name="Milestone1" xml:space="preserve">
+        <value>Six équipes essaient la première version</value>
+    </data>
+    <data name="Milestone2Year" xml:space="preserve">
+        <value>2021</value>
+    </data>
+    <data name="Milestone2" xml:space="preserve">
+        <value>Ouverture du bureau de Lisbonne</value>
+    </data>
+    <data name="Milestone3Year" xml:space="preserve">
+        <value>2023</value>
+    </data>
+    <data name="Milestone3" xml:space="preserve">
+        <value>Rentable, sans investisseurs extérieurs</value>
+    </data>
+    <data name="Milestone4Year" xml:space="preserve">
+        <value>2026</value>
+    </data>
+    <data name="Milestone4" xml:space="preserve">
+        <value>1 400 équipes dans 38 pays</value>
+    </data>
+</root>

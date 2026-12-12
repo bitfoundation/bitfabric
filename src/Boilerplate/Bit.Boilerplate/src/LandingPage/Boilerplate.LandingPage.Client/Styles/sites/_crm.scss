@@ -42,7 +42,7 @@
     @include palette(dark, #FF7A5C, #1A0A05, #0B1222, #10192E, #141F37, #E8ECF4, #A3AEC4, #24304A);
 }
 
-:root:lang(fa):has(.lp-crm) {
+:root:is(:lang(fa), :lang(ar)):has(.lp-crm) {
     --lp-font-mono: var(--lp-stack-body);
     --crm-figures: var(--lp-stack-body);
 }

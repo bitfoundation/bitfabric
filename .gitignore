@@ -353,5 +353,11 @@ _book
 
 custom.aprof
 
+# This machine's keys and passwords, Playwright MCP's screenshots and page snapshots, and aspire publish's output, which
+# holds resolved secrets
+.env
+.playwright-mcp/
+aspire-output/
+
 # Written at the root of every release worktree by the Platform website's CodebaseMemoryCli.
 /.cbmignore

@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Northside Market: vorbestellen, im Laden um die Ecke abholen</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Bestellen Sie Ihre Lebensmittel in der Northside Market-App und holen Sie sie in einem von sechs Läden in Dublin ab, zu der Stunde, die Sie wählen. Die Angebote der Woche und die Northside Card finden Sie ebenfalls in der App.</value>
+    </data>
+    <data name="NavOffers" xml:space="preserve">
+        <value>Angebote</value>
+    </data>
+    <data name="NavCollect" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="NavCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="NavStores" xml:space="preserve">
+        <value>Läden</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>App holen</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>Ein Lebensmittelhändler in Familienhand mit sechs Läden auf Dublins Northside, seit 1998.</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>Einkaufen</value>
+    </data>
+    <data name="FooterOffers" xml:space="preserve">
+        <value>Angebote der Woche</value>
+    </data>
+    <data name="FooterCollect" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="FooterCard" xml:space="preserve">
+        <value>Northside Card</value>
+    </data>
+    <data name="FooterStores" xml:space="preserve">
+        <value>Laden finden</value>
+    </data>
+    <data name="ChatLabel" xml:space="preserve">
+        <value>Den Laden fragen</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Welcher Laden hat am längsten geöffnet?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Wie funktionieren die Abholzeitfenster?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>Wie funktionieren die Punkte der Northside Card?</value>
+    </data>
+    <data name="Money" xml:space="preserve">
+        <value>{0} €</value>
+    </data>
+    <data name="TimeRange" xml:space="preserve">
+        <value>{0}–{1}</value>
+    </data>
+    <data name="ShopPhibsborough" xml:space="preserve">
+        <value>Phibsborough</value>
+    </data>
+    <data name="ShopStoneybatter" xml:space="preserve">
+        <value>Stoneybatter</value>
+    </data>
+    <data name="ShopDrumcondra" xml:space="preserve">
+        <value>Drumcondra</value>
+    </data>
+    <data name="ShopGlasnevin" xml:space="preserve">
+        <value>Glasnevin</value>
+    </data>
+    <data name="ShopFairview" xml:space="preserve">
+        <value>Fairview</value>
+    </data>
+    <data name="ShopClontarf" xml:space="preserve">
+        <value>Clontarf</value>
+    </data>
+    <data name="ServiceCollect" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="ServiceBakery" xml:space="preserve">
+        <value>Bäckerei</value>
+    </data>
+    <data name="ServiceDeli" xml:space="preserve">
+        <value>Feinkosttheke</value>
+    </data>
+    <data name="ServiceFish" xml:space="preserve">
+        <value>Fischtheke</value>
+    </data>
+    <data name="ServiceParking" xml:space="preserve">
+        <value>Parkplätze</value>
+    </data>
+    <data name="ServiceFlowers" xml:space="preserve">
+        <value>Blumen</value>
+    </data>
+    <data name="OpenUntil" xml:space="preserve">
+        <value>Geöffnet bis {0}</value>
+    </data>
+    <data name="ClosesSoon" xml:space="preserve">
+        <value>Schließt bald, um {0}</value>
+    </data>
+    <data name="OpensAt" xml:space="preserve">
+        <value>Öffnet um {0}</value>
+    </data>
+    <data name="OpensTomorrow" xml:space="preserve">
+        <value>Öffnet morgen um {0}</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Click &amp; Collect in sechs Läden</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>Mittags einkaufen. Auf dem Heimweg abholen.</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Füllen Sie Ihren Warenkorb in der Northside Market-App, wählen Sie einen unserer sechs Läden und eine passende Stunde, und Ihr Einkauf wartet gepackt an der Theke. Die Angebote der Woche und Ihre Northside Card sind auch dabei.</value>
+    </data>
+    <data name="HeroFactSlots" xml:space="preserve">
+        <value>Stündliche Zeitfenster, 10:00 bis 21:00 Uhr</value>
+    </data>
+    <data name="HeroFactFree" xml:space="preserve">
+        <value>Kostenlose Abholung ab 40 €</value>
+    </data>
+    <data name="HeroFactRating" xml:space="preserve">
+        <value>{0} bei Google, aus {1} Bewertungen</value>
+    </data>
+    <data name="DemoCaption" xml:space="preserve">
+        <value>Die Auswahl der Abholzeit aus der App. Probieren Sie es aus.</value>
+    </data>
+    <data name="DemoTitle" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="DemoBasket" xml:space="preserve">
+        <value>Warenkorb: {0} Artikel, {1}</value>
+    </data>
+    <data name="DemoShop" xml:space="preserve">
+        <value>Abholen in</value>
+    </data>
+    <data name="DemoDay" xml:space="preserve">
+        <value>Tag</value>
+    </data>
+    <data name="DemoTime" xml:space="preserve">
+        <value>Abholzeit</value>
+    </data>
+    <data name="DemoToday" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="DemoTomorrow" xml:space="preserve">
+        <value>Morgen</value>
+    </data>
+    <data name="DemoFull" xml:space="preserve">
+        <value>Ausgebucht</value>
+    </data>
+    <data name="DemoSlotSummary" xml:space="preserve">
+        <value>{0}, {1} bis {2}</value>
+    </data>
+    <data name="DemoPickSlot" xml:space="preserve">
+        <value>Abholzeit wählen</value>
+    </data>
+    <data name="DemoFree" xml:space="preserve">
+        <value>Die Abholung ist kostenlos: Ihr Warenkorb liegt über 40 €.</value>
+    </data>
+    <data name="DemoBook" xml:space="preserve">
+        <value>Dieses Zeitfenster buchen</value>
+    </data>
+    <data name="DemoBooked" xml:space="preserve">
+        <value>Zeitfenster gebucht</value>
+    </data>
+    <data name="DemoCode" xml:space="preserve">
+        <value>Abholcode</value>
+    </data>
+    <data name="DemoTextYou" xml:space="preserve">
+        <value>Wir schicken Ihnen eine SMS, sobald alles gepackt ist. Nennen Sie den Code an der Theke.</value>
+    </data>
+    <data name="DemoChange" xml:space="preserve">
+        <value>Zeitfenster ändern</value>
+    </data>
+    <data name="DemoStepBooked" xml:space="preserve">
+        <value>Zeitfenster für Sie reserviert</value>
+    </data>
+    <data name="DemoStepPick" xml:space="preserve">
+        <value>Zusammenstellung beginnt um {0}</value>
+    </data>
+    <data name="DemoStepReady" xml:space="preserve">
+        <value>Ab {0} an der Theke abholbereit</value>
+    </data>
+    <data name="OffersKicker" xml:space="preserve">
+        <value>Donnerstag bis Mittwoch</value>
+    </data>
+    <data name="OffersTitle" xml:space="preserve">
+        <value>Angebote der Woche</value>
+    </data>
+    <data name="OffersLede" xml:space="preserve">
+        <value>Dieselben Preise in allen sechs Läden und in der App. Kartenpreise gelten für Inhaber der Northside Card, und die Karte ist kostenlos.</value>
+    </data>
+    <data name="OfferKindOffer" xml:space="preserve">
+        <value>Angebot</value>
+    </data>
+    <data name="OfferKindCard" xml:space="preserve">
+        <value>Kartenpreis</value>
+    </data>
+    <data name="OfferKindLocal" xml:space="preserve">
+        <value>Aus der Region</value>
+    </data>
+    <data name="OfferPotatoes" xml:space="preserve">
+        <value>Rooster-Kartoffeln</value>
+    </data>
+    <data name="OfferPotatoesPack" xml:space="preserve">
+        <value>2,5-kg-Beutel, Co. Meath</value>
+    </data>
+    <data name="OfferHake" xml:space="preserve">
+        <value>Seehechtfilets</value>
+    </data>
+    <data name="OfferHakePack" xml:space="preserve">
+        <value>300 g, angelandet in Howth</value>
+    </data>
+    <data name="OfferSourdough" xml:space="preserve">
+        <value>Sauerteigbrot</value>
+    </data>
+    <data name="OfferSourdoughPack" xml:space="preserve">
+        <value>800 g, heute Morgen in Phibsborough gebacken</value>
+    </data>
+    <data name="OfferEggs" xml:space="preserve">
+        <value>Eier aus Freilandhaltung</value>
+    </data>
+    <data name="OfferEggsPack" xml:space="preserve">
+        <value>12er-Packung, Co. Wicklow</value>
+    </data>
+    <data name="OfferApples" xml:space="preserve">
+        <value>Bramley-Kochäpfel</value>
+    </data>
+    <data name="OfferApplesPack" xml:space="preserve">
+        <value>1 kg, Co. Armagh</value>
+    </data>
+    <data name="OfferCoffee" xml:space="preserve">
+        <value>Kaffeebohnen aus eigener Röstung</value>
+    </data>
+    <data name="OfferCoffeePack" xml:space="preserve">
+        <value>250 g, geröstet in Smithfield</value>
+    </data>
+    <data name="OfferPerKg" xml:space="preserve">
+        <value>{0} pro kg</value>
+    </data>
+    <data name="OfferEach" xml:space="preserve">
+        <value>{0} pro Stück</value>
+    </data>
+    <data name="OfferWas" xml:space="preserve">
+        <value>Statt {0}</value>
+    </data>
+    <data name="CollectKicker" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="CollectTitle" xml:space="preserve">
+        <value>Gepackt in Ihrem Laden, von Leuten, die ihn kennen</value>
+    </data>
+    <data name="CollectLede" xml:space="preserve">
+        <value>Ihre Bestellung wird in dem Laden zusammengestellt, in dem Sie abholen, von Mitarbeitern, die wissen, wo alles steht. Gekühlte und tiefgekühlte Ware wartet im Kühlraum, bis Sie kommen, und Sie zahlen nur, was in den Tüten ist.</value>
+    </data>
+    <data name="CollectRule1" xml:space="preserve">
+        <value>Stündliche Abholzeitfenster, jeden Tag, in allen sechs Läden</value>
+    </data>
+    <data name="CollectRule2Key" xml:space="preserve">
+        <value>2 Stunden vorher</value>
+    </data>
+    <data name="CollectRule2" xml:space="preserve">
+        <value>Spätester Bestellzeitpunkt für ein Zeitfenster heute</value>
+    </data>
+    <data name="CollectRule3Key" xml:space="preserve">
+        <value>6 Tage</value>
+    </data>
+    <data name="CollectRule3" xml:space="preserve">
+        <value>So weit im Voraus können Sie ein Zeitfenster buchen</value>
+    </data>
+    <data name="CollectRule4" xml:space="preserve">
+        <value>Darüber ist die Abholung kostenlos, darunter kostet sie 2 €</value>
+    </data>
+    <data name="TicketTitle" xml:space="preserve">
+        <value>Die Bestellung vom Donnerstag</value>
+    </data>
+    <data name="Ticket1" xml:space="preserve">
+        <value>Sie bestellen in der Mittagspause: 23 Artikel, 64,80 €, bei zwei davon ist Ersatz erlaubt.</value>
+    </data>
+    <data name="Ticket2" xml:space="preserve">
+        <value>Kasia stellt sie im Laden in Phibsborough zusammen und tauscht den ausverkauften Haferdrink gegen den, den Sie erlaubt haben.</value>
+    </data>
+    <data name="Ticket3" xml:space="preserve">
+        <value>Gepackt. Gekühlte und tiefgekühlte Tüten kommen in den Kühlraum, und Sie bekommen eine SMS.</value>
+    </data>
+    <data name="Ticket4" xml:space="preserve">
+        <value>Sie nennen Ihren Code an der Theke und sind in zwei Minuten wieder draußen.</value>
+    </data>
+    <data name="CardKicker" xml:space="preserve">
+        <value>Die Northside Card</value>
+    </data>
+    <data name="CardTitle" xml:space="preserve">
+        <value>Ein Punkt pro Euro. 5 € zurück für je 500.</value>
+    </data>
+    <data name="CardLede" xml:space="preserve">
+        <value>Die Karte steckt in der App, also nie in der anderen Jacke. Scannen Sie sie an jeder Kasse oder lassen Sie Click &amp; Collect sie für Sie hinzufügen, und Ihre Gutscheine werden beim nächsten Einkauf automatisch abgezogen.</value>
+    </data>
+    <data name="CardSliderLabel" xml:space="preserve">
+        <value>Ihr Wocheneinkauf</value>
+    </data>
+    <data name="CardResultPoints" xml:space="preserve">
+        <value>Punkte pro Jahr</value>
+    </data>
+    <data name="CardResultVouchers" xml:space="preserve">
+        <value>Gutscheine zu 5 €</value>
+    </data>
+    <data name="CardResultBack" xml:space="preserve">
+        <value>Zurück pro Jahr</value>
+    </data>
+    <data name="CardTuesday" xml:space="preserve">
+        <value>Jeden Dienstag doppelte Punkte auf Obst und Gemüse.</value>
+    </data>
+    <data name="CardVisualAlt" xml:space="preserve">
+        <value>Eine Northside Card in der App, mit {0} Punkten</value>
+    </data>
+    <data name="CardPoints" xml:space="preserve">
+        <value>Punkte</value>
+    </data>
+    <data name="CardNext" xml:space="preserve">
+        <value>Noch {0} Punkte bis zu Ihrem nächsten Gutschein über {1}</value>
+    </data>
+    <data name="ShopsKicker" xml:space="preserve">
+        <value>Sechs Läden</value>
+    </data>
+    <data name="ShopsTitle" xml:space="preserve">
+        <value>Alle nördlich der Liffey, alle mit Click &amp; Collect</value>
+    </data>
+    <data name="ShopsCta" xml:space="preserve">
+        <value>Öffnungszeiten und Anfahrt</value>
+    </data>
+    <data name="MapAlt" xml:space="preserve">
+        <value>Karte von Dublins Northside mit unseren sechs Läden: Stoneybatter, Phibsborough, Glasnevin, Drumcondra, Fairview und Clontarf</value>
+    </data>
+    <data name="ReviewsKicker" xml:space="preserve">
+        <value>Bewertungen</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>Was die Nachbarn sagen</value>
+    </data>
+    <data name="ReviewsCount" xml:space="preserve">
+        <value>{0} Bewertungen bei Google</value>
+    </data>
+    <data name="ReviewsStarsAlt" xml:space="preserve">
+        <value>Mit {0} von 5 bewertet</value>
+    </data>
+    <data name="ReviewsBarAlt" xml:space="preserve">
+        <value>{0} Sterne: {1} % der Bewertungen</value>
+    </data>
+    <data name="ReviewsLink" xml:space="preserve">
+        <value>Alle bei Google lesen</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Darragh O.</value>
+    </data>
+    <data name="Review1When" xml:space="preserve">
+        <value>Vor 2 Wochen</value>
+    </data>
+    <data name="Review1Text" xml:space="preserve">
+        <value>Ich bestelle gegen eins am Schreibtisch und hole auf dem Rückweg von der Arbeit in Drumcondra ab. Jeden Donnerstag zwanzig Minuten gespart, und die Eier haben sie noch kein einziges Mal vergessen.</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Ewa K.</value>
+    </data>
+    <data name="Review2When" xml:space="preserve">
+        <value>Vor einem Monat</value>
+    </data>
+    <data name="Review2Text" xml:space="preserve">
+        <value>Allein das Sauerteigbrot ist den Weg nach Phibsborough wert. Das Personal kennt meinen Namen, und daran hat die App nichts geändert.</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Nkechi A.</value>
+    </data>
+    <data name="Review3When" xml:space="preserve">
+        <value>Vor 3 Tagen</value>
+    </data>
+    <data name="Review3Text" xml:space="preserve">
+        <value>Clontarf ist mein Laden um die Ecke, und die Zeitfenster sind immer pünktlich. Einen Stern Abzug, weil das Zeitfenster um 18:00 Uhr freitags schnell voll ist.</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>Fragen</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>Vor Ihrer ersten Bestellung</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>Was kostet Click &amp; Collect?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>Bei Bestellungen über 40 € nichts. Darunter kostet es 2 €. Die Preise sind dieselben wie im Regal.</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>Bis wann kann ich für heute bestellen?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>Bis zwei Stunden vor Ihrem Zeitfenster. Die Zeitfenster beginnen stündlich ab 10:00 Uhr, das letzte ist von 20:00 bis 21:00 Uhr.</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>Was passiert, wenn etwas ausverkauft ist?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>Sie entscheiden für jeden Artikel: ein ähnliches Produkt zum gleichen oder niedrigeren Preis oder gar nichts. Sie zahlen nur, was am Ende in Ihren Tüten ist.</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>Kann ich die Northside Card im Laden nutzen?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>Ja. Öffnen Sie die Karte in der App und scannen Sie sie an jeder Kasse. Punkte und Gutscheine funktionieren im Laden genauso wie bei Click &amp; Collect.</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>Brauche ich die App?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>Sie können auch im Web bestellen, mit denselben Zeitfenstern und Angeboten. Die Northside Card gibt es in der App.</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>Ihr Laden ist schon in der App</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>Wählen Sie Ihren Laden einmal aus, und seine Angebote, seine Zeitfenster und Ihre Northside Card kommen mit. Kostenlos für iPhone und Android.</value>
+    </data>
+    <data name="StoresTitle" xml:space="preserve">
+        <value>Finden Sie Ihren Laden</value>
+    </data>
+    <data name="StoresDescription" xml:space="preserve">
+        <value>Adressen, Öffnungszeiten und Anfahrt der sechs Läden von Northside Market in Dublin, alle mit Click &amp; Collect.</value>
+    </data>
+    <data name="StoresKicker" xml:space="preserve">
+        <value>Sechs Läden, Dublins Northside</value>
+    </data>
+    <data name="StoresLede" xml:space="preserve">
+        <value>Jeder Laden hat Click &amp; Collect, dieselben Preise wie die App und die Angebote der Woche. Das Brot kommt jeden Morgen aus unserer Bäckerei in Phibsborough.</value>
+    </data>
+    <data name="StoresMapTitle" xml:space="preserve">
+        <value>Karte: Northside Market {0}</value>
+    </data>
+    <data name="StoresMapLoading" xml:space="preserve">
+        <value>Die Karte erscheint gleich.</value>
+    </data>
+    <data name="StoresDirections" xml:space="preserve">
+        <value>Route</value>
+    </data>
+    <data name="StoresHoursCaption" xml:space="preserve">
+        <value>Öffnungszeiten von {0}</value>
+    </data>
+    <data name="StoresToday" xml:space="preserve">
+        <value>Heute</value>
+    </data>
+    <data name="StoresEveryDay" xml:space="preserve">
+        <value>Täglich</value>
+    </data>
+    <data name="StoresDayRange" xml:space="preserve">
+        <value>{0} bis {1}</value>
+    </data>
+    <data name="StoresShowOnMap" xml:space="preserve">
+        <value>Auf der Karte zeigen</value>
+    </data>
+    <data name="StoresHolidayTitle" xml:space="preserve">
+        <value>Feiertage und Weihnachten</value>
+    </data>
+    <data name="StoresHolidayBody" xml:space="preserve">
+        <value>An Feiertagen und über Weihnachten ändern sich die Öffnungszeiten. Die App zeigt die neuen Zeiten jedes Ladens zwei Wochen im Voraus, und diese Seite auch.</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Ein Lebensmittelhändler, der die Northside nie verlassen hat</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Wie aus einem Laden an der Phibsborough Road sechs wurden, mit derselben Bäckerei und denselben Erzeugern seit 1998.</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Northside Market begann 1998 als ein einzelner Laden an der Phibsborough Road. Heute sind es sechs Läden, alle nördlich der Liffey, und noch immer ein Familienunternehmen.</value>
+    </data>
+    <data name="FrontsTitle" xml:space="preserve">
+        <value>Unsere sechs Läden und das Jahr, in dem jeder eröffnete</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>Ein Ofen, dieselben Erzeuger</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Siobhán Byrne eröffnete den ersten Laden mit ihrem Bruder Ciarán, mit einem Brotofen im Hinterzimmer und Gemüse von Erzeugern aus Rush und Lusk, eine halbe Stunde die Küste hinauf.</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Der Ofen backt noch immer jeden Morgen vor sieben für alle sechs Läden, und die meisten Erzeuger sind dieselben Familien. Ein neuer Laden öffnet nur dort, wo die Bäckerei ihn erreicht, bevor die Türen aufgehen.</value>
+    </data>
+    <data name="StoryBody3" xml:space="preserve">
+        <value>Was sich geändert hat, ist die Schlange. Seit es 2024 die App gibt, bestellt etwa ein Drittel unserer Kundschaft vorab und holt auf dem Heimweg ab, und an den Kassen ist es für alle anderen ruhiger.</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>Die Menschen, die Sie treffen werden</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Siobhán Byrne</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>Gründerin und Geschäftsführerin</value>
+    </data>
+    <data name="Team1Note" xml:space="preserve">
+        <value>Sitzt samstagmorgens noch immer an der Kasse in Phibsborough.</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Tomasz Wójcik</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>Chefbäcker</value>
+    </data>
+    <data name="Team2Note" xml:space="preserve">
+        <value>Fängt um vier an. Das Sauerteigrezept stammt von seiner Großmutter.</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Adaeze Nwankwo</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>Click &amp; Collect</value>
+    </data>
+    <data name="Team3Note" xml:space="preserve">
+        <value>Leitet die Kommissionierer in allen sechs Läden und plant die Zeitfenster.</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Rui Costa</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>App und Northside Card</value>
+    </data>
+    <data name="Team4Note" xml:space="preserve">
+        <value>Liest jede Bewertung der App, auch die mit einem Stern.</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>Sprechen Sie mit uns</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>Eine Frage zu einer Bestellung, einem Laden oder Ihrer Karte? Schreiben Sie eine E-Mail oder rufen Sie im Büro über dem Laden in Phibsborough an, Montag bis Freitag von 9:00 bis 17:00 Uhr. Es antwortet ein Mensch.</value>
+    </data>
+    <data name="CompanyTitle" xml:space="preserve">
+        <value>Das Unternehmen</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>Diesen Gang gibt es nicht</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>Vielleicht ist die Seite umgezogen, oder der Link hat einen Tippfehler. Die Läden sind noch da, wo sie waren.</value>
+    </data>
+    <data name="NotFoundStores" xml:space="preserve">
+        <value>Laden finden</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>Lebensmittelhändler im Viertel</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>Die App einer Lebensmittelkette, live auf iPhone, Android und im Web: eine Auswahl der Abholzeitfenster zum Ausprobieren, ein Ladenfinder mit Karte und Öffnungszeiten und eine Kundenkarte.</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Abholzeitfenster im Hero</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>Ladenfinder und Karte</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>Concierge-Chat</value>
+    </data>
+</root>

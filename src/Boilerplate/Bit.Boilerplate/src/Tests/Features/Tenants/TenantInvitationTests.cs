@@ -48,8 +48,8 @@ public partial class TenantInvitationTests : AppPageTest
         var invitedUserId = await TestAccountUtils.ReadUserId(server, invitedEmail, cancellationToken);
         var adminAccessToken = await ReadAccessToken(Page);
 
-        // The invitation already gave her the store's demo role, which is the state in which gating on the role alone leaked her profile.
-        Assert.DoesNotContain(user => user.Id == invitedUserId, await RoleUsers(server, adminAccessToken, await ReadTenantDemoRoleId(server, tenantName)),
+        // The invitation already gave her the store's members role, which is the state in which gating on the role alone leaked her profile.
+        Assert.DoesNotContain(user => user.Id == invitedUserId, await RoleUsers(server, adminAccessToken, await ReadTenantMembersRoleId(server, tenantName)),
             "A store reads the e-mail, phone number and full name of anyone it merely typed into the invite box.");
 
         // ---- Browser 2: the invitee follows the mailed link, signed out ----
@@ -242,13 +242,13 @@ public partial class TenantInvitationTests : AppPageTest
         return (await response.Content.ReadFromJsonAsync(server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<PagedResponse<UserDto>>(), TestContext.CancellationToken))!.Items;
     }
 
-    private async Task<Guid> ReadTenantDemoRoleId(AppTestServer server, string tenantName)
+    private async Task<Guid> ReadTenantMembersRoleId(AppTestServer server, string tenantName)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
         return await dbContext.Roles
-            .Where(role => role.Tenant!.Name == tenantName && role.Name == AppRoles.Demo)
+            .Where(role => role.Tenant!.Name == tenantName && role.Name == AppRoles.Members)
             .Select(role => role.Id)
             .SingleAsync(TestContext.CancellationToken);
     }

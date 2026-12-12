@@ -415,7 +415,7 @@
         <value>A head start from bitplatform</value>
     </data>
     <data name="HomeWhyHeadStartText" xml:space="preserve">
-        <value>It starts with ready-made pages, like a point-of-sale dashboard, a shift planner and your app's own settings page. Reuse what fits, learn from the rest, then add your own pages next to them.</value>
+        <value>It starts with ready-made pages, like an AI assistant and your app's own settings page. Reuse what fits, learn from the rest, then add your own pages next to them.</value>
     </data>
     <data name="HomeWhySafeTitle" xml:space="preserve">
         <value>Safe to experiment</value>
@@ -1443,8 +1443,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>Member</value>
     </data>
     <data name="Width" xml:space="preserve">
         <value>Width</value>
@@ -3639,6 +3639,15 @@
     <data name="ThemeAnyComponentCanBeShown" xml:space="preserve">
         <value>Any component can be shown in a modal from code, without markup on the page.</value>
     </data>
+    <data name="ThemeSurfacesPanelFromTheService" xml:space="preserve">
+        <value>Panel from the service</value>
+    </data>
+    <data name="ThemeOpenedByBitPanelService" xml:space="preserve">
+        <value>Opened by BitPanelService</value>
+    </data>
+    <data name="ThemeAnyComponentCanBeShownInAPanel" xml:space="preserve">
+        <value>Any component can be shown in a side panel from code, without markup on the page.</value>
+    </data>
     <data name="ThemeTypographyTheTypeRampBitTextDraws" xml:space="preserve">
         <value>The type ramp BitText draws, then the fonts, sizes and weights it is built from, and last the tokens that style the text inside certain components.</value>
     </data>
@@ -3713,6 +3722,21 @@
     </data>
     <data name="ThemeUtilitiesScrollTheBox" xml:space="preserve">
         <value>Scroll the box</value>
+    </data>
+    <data name="ThemeButtonsBackToTop" xml:space="preserve">
+        <value>Back to top</value>
+    </data>
+    <data name="ThemeLayoutsContainerCentered" xml:space="preserve">
+        <value>Centered, at most 24rem wide</value>
+    </data>
+    <data name="ThemeLayoutsWithoutGutters" xml:space="preserve">
+        <value>Without gutters</value>
+    </data>
+    <data name="ThemeUtilitiesTerminal" xml:space="preserve">
+        <value>Terminal</value>
+    </data>
+    <data name="ThemeUtilitiesMapOf" xml:space="preserve">
+        <value>Map of {0}</value>
     </data>
     <data name="ThemeUtilitiesSwipeInTheBox" xml:space="preserve">
         <value>Swipe in the box</value>
@@ -4498,7 +4522,7 @@
         <value>A head start</value>
     </data>
     <data name="HomeCardHeadStartText" xml:space="preserve">
-        <value>Ready-made pages to reuse or learn from, like a point-of-sale dashboard and a shift planner.</value>
+        <value>Ready-made pages to reuse or learn from, like an AI assistant and your app's own settings page.</value>
     </data>
     <data name="HomeCardSafeTitle" xml:space="preserve">
         <value>Safe to try</value>
@@ -4528,7 +4552,7 @@
         <value>No task yet. When an agent works on something long, like a deployment or a new feature, its steps and its questions for you show up here.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>The agents' tasks show only on the computer this Workbench runs on.</value>
+        <value>The agents' tasks show only on the computer this Workbench runs on, and to the reviewers it invites.</value>
     </data>
     <data name="Boards" xml:space="preserve">
         <value>Boards</value>
@@ -4670,6 +4694,9 @@
     </data>
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>First version: everything bitfabric and bitplatform deploy, with what each runs on.</value>
+    </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>Adds AdminPanel for Linux, an AppImage that updates itself.</value>
     </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>Telemetry</value>

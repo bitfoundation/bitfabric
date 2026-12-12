@@ -21,9 +21,9 @@ public class ForbiddenUITests : AppViewPageTest
     {
         return new WorkbenchTestServer().Start(services => services.AddAuthorizationCore(options =>
         {
-            options.AddPolicy(AuthPolicies.PRIVILEGED_ACCESS, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Demo) is false));
+            options.AddPolicy(AuthPolicies.PRIVILEGED_ACCESS, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
             //#if (multitenant == true)
-            options.AddPolicy(AuthPolicies.TENANT_SELECTED, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Demo) is false));
+            options.AddPolicy(AuthPolicies.TENANT_SELECTED, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
             //#endif
         }), isDevMode);
     }

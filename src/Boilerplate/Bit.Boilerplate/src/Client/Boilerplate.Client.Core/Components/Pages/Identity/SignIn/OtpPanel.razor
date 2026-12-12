@@ -9,7 +9,7 @@
     <BitStack HorizontalAlign="BitAlignment.Center" FillContent Gap="2rem">
         <BitStack>
             <BitText Typography="BitTypography.H4">@(string.Format(Localizer[nameof(AppStrings.OtpPanelTitle)], emailOrPhone))</BitText>
-            <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
+            <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
                 @(string.Format(Localizer[nameof(AppStrings.OtpPanelSubtitle)], emailOrPhone, hasEmail ? Model.Email : Model.PhoneNumber))
             </BitText>
         </BitStack>

@@ -23,6 +23,7 @@ public static partial class ToolCatalog
         new HypervisorPlatformTool(),
         new DeveloperModeTool(),
         new PythonTool(),
+        new LinuxAppTool(),
         new XcodeTool(),
         new VsCodeTool(),
         new CloudflaredTool()
@@ -126,6 +127,24 @@ public static partial class ToolCatalog
             "podman" => DockerTool.FindPodman(runner, environment),
             _ => null
         };
+
+    /// <summary>
+    /// What this Linux machine lacks of what the Linux app runs on: the libraries it can't start without, then the commands its
+    /// secure storage and its links use.
+    /// </summary>
+    public static async Task<(IReadOnlyList<string> Libraries, IReadOnlyList<string> Commands)> MissingForLinuxAppAsync(IProcessRunner runner, CancellationToken cancellationToken)
+    {
+        var cache = await runner.RunAsync(new ProcessSpec { FileName = runner.FindExecutable("ldconfig") ?? "/sbin/ldconfig", Arguments = ["-p"], Timeout = TimeSpan.FromSeconds(30) }, cancellationToken);
+        var loadable = cache.OutputLines.Select(line => line.Trim().Split(' ', 2)[0]).ToHashSet(StringComparer.Ordinal);
+
+        return (
+            [.. LinuxAppLibraries.Where(library => loadable.Contains(library.File) is false).Select(library => library.Name)],
+            [.. LinuxAppCommands.Where(command => runner.FindExecutable(command) is null)]);
+    }
+
+    private static readonly (string Name, string File)[] LinuxAppLibraries = [("GTK 4", "libgtk-4.so.1"), ("WebKitGTK 6.0", "libwebkitgtk-6.0.so.4")];
+
+    private static readonly string[] LinuxAppCommands = ["secret-tool", "xdg-open"];
 
     internal const int DockerEngineDidntAnswer = 2;
 
@@ -1244,6 +1263,32 @@ public static partial class ToolCatalog
         public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => context.PackageManagers.LinuxInstall(Id, "Install Python 3", "python3", "python3", "python");
 
         public override string? ManualInstructions(ToolContext context) => "https://www.python.org/downloads/";
+    }
+
+    private sealed class LinuxAppTool : Tool
+    {
+        public override string Id => "gtk";
+
+        public override string Name => "GTK 4 and WebKitGTK 6.0";
+
+        public override bool AppliesTo(ToolContext context) => context.Environment.IsLinux && context.Needs.Platforms.Contains(Platform.Linux);
+
+        public override bool AppliesInCi(ToolContext context) => false;
+
+        public override string Why(ToolContext context) => "the Linux app runs on them, with libsecret's secret-tool for its secure storage and xdg-utils for opening links";
+
+        public override bool IsNeeded(ToolContext context) => true;
+
+        public override async Task<ToolStatus> DetectAsync(ToolContext context, CancellationToken cancellationToken)
+        {
+            var (libraries, commands) = await MissingForLinuxAppAsync(context.Runner, cancellationToken);
+            return libraries.Count + commands.Count == 0 ? ToolStatus.Installed() : ToolStatus.Missing($"no {string.Join(", ", libraries.Concat(commands))}");
+        }
+
+        public override ToolAction? PlanInstall(ToolContext context, ToolStatus status) => context.PackageManagers.LinuxInstall(Id, "Install GTK 4, WebKitGTK 6.0, secret-tool and xdg-utils",
+            "libgtk-4-1 libwebkitgtk-6.0-4 libsecret-tools xdg-utils", "gtk4 webkitgtk6.0 libsecret xdg-utils", "gtk4 webkitgtk-6.0 libsecret xdg-utils");
+
+        public override string? ManualInstructions(ToolContext context) => "Install GTK 4.12 or newer, WebKitGTK 6.0, libsecret's secret-tool and xdg-utils with your distribution's package manager.";
     }
 
     private sealed class XcodeTool : Tool

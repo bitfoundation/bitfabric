@@ -1,6 +1,6 @@
 namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme.Sections;
 
-/// <summary>The Layouts category: headers, footers, the grid, a whole layout, the spacer and the stack, each in a box of its own.</summary>
+/// <summary>The Layouts category: the container, headers, footers, the grid, a whole layout, the spacer and the stack, each in a box of its own.</summary>
 public partial class LayoutsSection
 {
     /// <summary>How many of the grid's twelve columns each item spans, row by row.</summary>

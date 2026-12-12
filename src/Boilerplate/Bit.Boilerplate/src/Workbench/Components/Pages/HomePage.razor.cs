@@ -57,15 +57,13 @@ public partial class HomePage
 
     private bool isPromptCopied;
     private bool isOpenFailed;
-    // Hands the cards over to their reveal, which by then has played for those in sight, so they don't blink.
-    private bool areRevealsLive;
 
     [AutoInject] private Clipboard clipboard = default!;
     [AutoInject] private WorkbenchReviewSession reviewSession = default!;
     [AutoInject] private ILogger<HomePage> logger = default!;
 
-    /// <summary>The page the hero opens and shows on the laptop: the POS dashboard, or the catalog's first page when a project removed it.</summary>
-    private static WorkbenchPageInfo? HeroPage => WorkbenchPageCatalog.Find("pos-dashboard") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
+    /// <summary>The page the hero opens and shows on the laptop: the assistant, or the catalog's first page when a project removed it.</summary>
+    private static WorkbenchPageInfo? HeroPage => WorkbenchPageCatalog.Find("assistant") ?? WorkbenchPageCatalog.Pages.FirstOrDefault();
 
     /// <summary>The page the hero shows on the phone: the buildings map, or another page of the catalog.</summary>
     private static WorkbenchPageInfo? PhonePage => WorkbenchPageCatalog.Find("buildings") ?? WorkbenchPageCatalog.Pages.FirstOrDefault(p => p.Key != HeroPage?.Key) ?? HeroPage;
@@ -101,11 +99,6 @@ public partial class HomePage
                 logger.LogError(exception, "The review document could not be opened for the home page.");
             }
 
-            StateHasChanged();
-
-            await Task.Delay(5000);
-
-            areRevealsLive = true;
             StateHasChanged();
         }
     }

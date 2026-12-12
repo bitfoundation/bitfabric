@@ -115,12 +115,13 @@
         max-width: 100%;
     }
 
+    // Each name reads in its own direction, yet all line up on the page's edge: under plaintext, start would follow the name's own.
     .user-text {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
         unicode-bidi: plaintext;
-        text-align: match-parent;
+        text-align: left;
     }
 
     .details-persona {
@@ -188,4 +189,9 @@
         margin-top: 0.5rem;
         border-top: 1px solid $bit-color-border-secondary;
     }
+}
+
+// The page's dir attribute, not :dir(), which Safari has only from 16.4 and the apps run on iOS 15.
+[dir="rtl"] * ::deep .user-text {
+    text-align: right;
 }

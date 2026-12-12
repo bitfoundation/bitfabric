@@ -119,7 +119,7 @@ public partial class ChromeShell
 
         //#if (module == "Admin")
         var dashboard = await AuthorizationService.IsAuthorized(authUser, AppFeatures.AdminPanel.Dashboard_View);
-        var manageProductCatalog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.AdminPanel.ProductCatalog_Manage);
+        var manageProductCatalog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.AdminPanel.ProductCatalog_View);
 
         //#if (multitenant == true)
         if (tenantIsSelected is false)
@@ -169,8 +169,8 @@ public partial class ChromeShell
         items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Terms)], IconName = BitIconName.EntityExtraction, Url = "#terms" });
         items.Add(new() { Text = AppLocalizer[nameof(AppStrings.About)], IconName = BitIconName.Info, Url = "#about" });
 
-        var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Roles_Manage);
-        var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_Manage);
+        var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
+        var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
 
         //#if (signalR == true)

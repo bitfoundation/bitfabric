@@ -112,11 +112,14 @@ public partial class AppMenu
     }
 
     //#if (signalR == true || notification == true)
+    /// <summary>Push is not implemented on Windows and Linux.</summary>
+    private static bool HasPush => AppPlatform.IsWindows is false && AppPlatform.IsLinux is false;
+
     private bool ShowNotificationsToggle
     {
         get
         {
-            var show = AppPlatform.IsWindows is false; // Push is not implemented on Windows.
+            var show = HasPush;
             //#if (signalR == true)
             show = true; // In-app messages reach every platform, and a signed out choice applies at the next sign-in.
             //#endif
@@ -137,7 +140,7 @@ public partial class AppMenu
         notificationsEnabled = await notificationPreferenceService.IsEnabled();
         //#if (notification == true)
         pushNotificationsBlocked = notificationsEnabled
-                                   && AppPlatform.IsWindows is false
+                                   && HasPush
                                    && await pushNotificationService.IsAvailable(CurrentCancellationToken) is false;
         //#endif
 
@@ -152,7 +155,7 @@ public partial class AppMenu
         {
             // Asked first, so the prompt is still tied to the click that got us here.
             //#if (notification == true)
-            if (AppPlatform.IsWindows is false)
+            if (HasPush)
             {
                 await pushNotificationService.RequestPermission(CurrentCancellationToken);
             }
@@ -200,8 +203,8 @@ public partial class AppMenu
 
         //#if (notification == true)
         // Signed out there is no session to store the choice on, and turning the switch off has just deleted the
-        // subscription, so only an enable the platform accepted has anything left to say. Windows has no push to test.
-        if (enabled is false || pushNotificationsBlocked || AppPlatform.IsWindows)
+        // subscription, so only an enable the platform accepted has anything left to say. Windows and Linux have no push to test.
+        if (enabled is false || pushNotificationsBlocked || HasPush is false)
             return;
 
         var subscription = await pushNotificationService.GetSubscription(CurrentCancellationToken);

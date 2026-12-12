@@ -601,7 +601,7 @@
         <value>دیدن قیمت‌ها</value>
     </data>
     <data name="AppsBody" xml:space="preserve">
-        <value>در مرورگر، روی کامپیوتر پذیرش با اپ ویندوز، و روی آیپد برای خانه‌داری و پذیرش دم در.</value>
+        <value>در مرورگر، روی کامپیوتر پذیرش با اپ ویندوز یا لینوکس، و روی آیپد برای خانه‌داری و پذیرش دم در.</value>
     </data>
     <data name="PricingPageTitle" xml:space="preserve">
         <value>قیمت‌ها | Lodgeboard</value>
@@ -1009,7 +1009,7 @@
         <value>نرم‌افزار هتل‌داری</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>سامانه‌ی مدیریت اقامتگاه برای هتل‌های مستقل که روی وب، ویندوز و آیپد منتشر شده: پذیرشی که می‌شود با آن کار کرد، ماشین‌حساب قیمت هر اتاق و بسته‌ی رسانه‌ای.</value>
+        <value>سامانه‌ی مدیریت اقامتگاه برای هتل‌های مستقل که روی وب، ویندوز، لینوکس و آیپد منتشر شده: پذیرشی که می‌شود با آن کار کرد، ماشین‌حساب قیمت هر اتاق و بسته‌ی رسانه‌ای.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>پذیرش در hero</value>

@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>获取应用</value>
+    </data>
+    <data name="NavScreens" xml:space="preserve">
+        <value>界面</value>
+    </data>
+    <data name="NavWhatsNew" xml:space="preserve">
+        <value>新功能</value>
+    </data>
+    <data name="NavDevices" xml:space="preserve">
+        <value>设备</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>为日程排得满满的人准备的十分钟训练，以及围绕训练的好习惯。哥本哈根出品。</value>
+    </data>
+    <data name="FooterNext" xml:space="preserve">
+        <value>即将推出</value>
+    </data>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Pulsepath：十分钟训练，加上让你坚持下去的习惯</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>一款为忙碌人群打造的训练与习惯教练。围绕你的一天安排的十分钟训练，以及内置休息日的连续打卡。现已登陆 iPhone 和网页，Android 版计划于 2027 年 1 月推出。</value>
+    </data>
+    <data name="HeroNewTag" xml:space="preserve">
+        <value>2.4 版新功能</value>
+    </data>
+    <data name="HeroNewText" xml:space="preserve">
+        <value>不会中断连续打卡的休息日</value>
+    </data>
+    <data name="HeroTitleStart" xml:space="preserve">
+        <value>每次十分钟，</value>
+    </data>
+    <data name="HeroTitleMark" xml:space="preserve">
+        <value>多数日子坚持。</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>Pulsepath 把一次简短的训练塞进你的一天，并帮你守住让训练坚持下去的小习惯：喝水、散步、按时睡觉。漏掉一天，你的连续打卡也会等你。</value>
+    </data>
+    <data name="HeroTry" xml:space="preserve">
+        <value>在手机上试试今天的训练：开始，跳过一个动作，看着圆环合拢。</value>
+    </data>
+    <data name="HeroGetTitle" xml:space="preserve">
+        <value>获取 Pulsepath</value>
+    </data>
+    <data name="HeroGetNote" xml:space="preserve">
+        <value>适用于 iOS 16 或更高版本的 iPhone。网页版应用可在任何主流浏览器中运行。</value>
+    </data>
+    <data name="HeroAndroid" xml:space="preserve">
+        <value>Android 版正在测试中，计划于 2027 年 1 月推出。</value>
+    </data>
+    <data name="HeroAndroidLink" xml:space="preserve">
+        <value>加入 Android 候补名单</value>
+    </data>
+    <data name="HeroPrice" xml:space="preserve">
+        <value>每周 3 次训练免费。Plus 包含全部训练，每月 {0} 或每年 {1}，前 14 天免费。</value>
+    </data>
+    <data name="SessionToday" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="SessionStreakDays" xml:space="preserve">
+        <value>天连续打卡</value>
+    </data>
+    <data name="SessionWeek" xml:space="preserve">
+        <value>本周</value>
+    </data>
+    <data name="SessionName" xml:space="preserve">
+        <value>工间力量训练</value>
+    </data>
+    <data name="SessionMeta" xml:space="preserve">
+        <value>10 分钟 · 6 个动作 · 无需器械</value>
+    </data>
+    <data name="SessionRingDone" xml:space="preserve">
+        <value>已完成</value>
+    </data>
+    <data name="SessionRingLeft" xml:space="preserve">
+        <value>剩余</value>
+    </data>
+    <data name="SessionRingPaused" xml:space="preserve">
+        <value>已暂停</value>
+    </data>
+    <data name="SessionRingReady" xml:space="preserve">
+        <value>准备好就开始</value>
+    </data>
+    <data name="SessionDoneTitle" xml:space="preserve">
+        <value>十分钟，完成。</value>
+    </data>
+    <data name="SessionDoneBody" xml:space="preserve">
+        <value>已经连续 {0} 天了。明天同一时间再见？</value>
+    </data>
+    <data name="SessionDoneAgain" xml:space="preserve">
+        <value>今天已经算过了。你的连续打卡保持在 {0} 天。</value>
+    </data>
+    <data name="SessionAgain" xml:space="preserve">
+        <value>再练一遍</value>
+    </data>
+    <data name="SessionNow" xml:space="preserve">
+        <value>当前</value>
+    </data>
+    <data name="SessionFirst" xml:space="preserve">
+        <value>第一个</value>
+    </data>
+    <data name="SessionNext" xml:space="preserve">
+        <value>下一个：</value>
+    </data>
+    <data name="SessionLastMove" xml:space="preserve">
+        <value>最后一个动作，马上就好。</value>
+    </data>
+    <data name="SessionPause" xml:space="preserve">
+        <value>暂停</value>
+    </data>
+    <data name="SessionResume" xml:space="preserve">
+        <value>继续</value>
+    </data>
+    <data name="SessionStart" xml:space="preserve">
+        <value>开始训练</value>
+    </data>
+    <data name="SessionSkip" xml:space="preserve">
+        <value>下一个动作</value>
+    </data>
+    <data name="SessionAnnounceMove" xml:space="preserve">
+        <value>{0}，{1}</value>
+    </data>
+    <data name="SessionAnnouncePaused" xml:space="preserve">
+        <value>已暂停</value>
+    </data>
+    <data name="Move1" xml:space="preserve">
+        <value>椅子深蹲</value>
+    </data>
+    <data name="Move1Cue" xml:space="preserve">
+        <value>向后坐到碰到椅面，然后站直。</value>
+    </data>
+    <data name="Move2" xml:space="preserve">
+        <value>靠墙俯卧撑</value>
+    </data>
+    <data name="Move2Cue" xml:space="preserve">
+        <value>双手与肩同高，身体保持一条直线。</value>
+    </data>
+    <data name="Move3" xml:space="preserve">
+        <value>前臂平板支撑</value>
+    </data>
+    <data name="Move3Cue" xml:space="preserve">
+        <value>膝盖着地也可以。保持呼吸。</value>
+    </data>
+    <data name="Move4" xml:space="preserve">
+        <value>后弓步</value>
+    </data>
+    <data name="Move4Cue" xml:space="preserve">
+        <value>向后迈步，缓慢下蹲，每次换腿。</value>
+    </data>
+    <data name="Move5" xml:space="preserve">
+        <value>平板触肩</value>
+    </data>
+    <data name="Move5Cue" xml:space="preserve">
+        <value>从高位平板支撑开始，交替触碰两侧肩膀，身体不要晃动。</value>
+    </data>
+    <data name="Move6" xml:space="preserve">
+        <value>门框扩胸拉伸</value>
+    </data>
+    <data name="Move6Cue" xml:space="preserve">
+        <value>前臂抵住门框，身体前倾，直到感觉到拉伸。</value>
+    </data>
+    <data name="DayRest" xml:space="preserve">
+        <value>休息日</value>
+    </data>
+    <data name="DayDone" xml:space="preserve">
+        <value>已完成训练</value>
+    </data>
+    <data name="DayToday" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="DayUpcoming" xml:space="preserve">
+        <value>即将到来</value>
+    </data>
+    <data name="InstallStandalone" xml:space="preserve">
+        <value>你正在使用已安装的应用。</value>
+    </data>
+    <data name="InstallDone" xml:space="preserve">
+        <value>已安装。Pulsepath 现在和你的其他应用在一起了。</value>
+    </data>
+    <data name="InstallPromptHint" xml:space="preserve">
+        <value>你的浏览器一步就能安装它。</value>
+    </data>
+    <data name="InstallDismissed" xml:space="preserve">
+        <value>没关系。你之后可以从浏览器菜单中安装。</value>
+    </data>
+    <data name="InstallHowTitle" xml:space="preserve">
+        <value>如何安装</value>
+    </data>
+    <data name="InstallIphone" xml:space="preserve">
+        <value>iPhone 和 iPad</value>
+    </data>
+    <data name="InstallIphoneSteps" xml:space="preserve">
+        <value>在 Safari 中，轻点“共享”，然后选择“添加到主屏幕”。在 iPhone 上，App Store 版应用功能更多：它可以从 Apple 健康读取你的步数。</value>
+    </data>
+    <data name="InstallAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="InstallAndroidSteps" xml:space="preserve">
+        <value>在 Chrome 中打开菜单（三个点），然后轻点“安装应用”或“添加到主屏幕”。在 Android 应用推出之前，这是在 Android 上使用 Pulsepath 的方式。</value>
+    </data>
+    <data name="InstallComputer" xml:space="preserve">
+        <value>Windows、Linux 和 ChromeOS</value>
+    </data>
+    <data name="InstallComputerSteps" xml:space="preserve">
+        <value>在 Chrome 或 Edge 中，点击地址栏末尾的安装图标，或在浏览器菜单中找到“安装”。</value>
+    </data>
+    <data name="InstallMac" xml:space="preserve">
+        <value>Mac</value>
+    </data>
+    <data name="InstallMacSteps" xml:space="preserve">
+        <value>在 Safari 中，选择“文件”，然后选择“添加到程序坞”。在 Chrome 或 Edge 中，使用地址栏中的安装图标。</value>
+    </data>
+    <data name="InstallFallback" xml:space="preserve">
+        <value>你的浏览器没有安装选项？把 Pulsepath 加入书签即可。在标签页中用起来完全一样。</value>
+    </data>
+    <data name="ScreensKicker" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="ScreensTitle" xml:space="preserve">
+        <value>三个界面承担了大部分工作</value>
+    </data>
+    <data name="ScreensLede" xml:space="preserve">
+        <value>Pulsepath 有意保持精简。这些是真实的界面，而且都能用：勾选一个习惯，安排一个休息日，切换视图。</value>
+    </data>
+    <data name="ScreenTodayTitle" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="ScreenTodayProgress" xml:space="preserve">
+        <value>已完成 {0}/{1}</value>
+    </data>
+    <data name="ScreenWater" xml:space="preserve">
+        <value>喝水</value>
+    </data>
+    <data name="ScreenWaterCount" xml:space="preserve">
+        <value>{0}/{1} 杯</value>
+    </data>
+    <data name="ScreenWaterAdd" xml:space="preserve">
+        <value>加一杯水</value>
+    </data>
+    <data name="ScreenTodayReminder" xml:space="preserve">
+        <value>下一个提醒：22:30 拉伸</value>
+    </data>
+    <data name="ScreenTodayCaption" xml:space="preserve">
+        <value>今天</value>
+    </data>
+    <data name="ScreenTodayBody" xml:space="preserve">
+        <value>你的训练和围绕它的几个习惯，都在一张清单上。随着一天过去逐一勾选。</value>
+    </data>
+    <data name="ScreenStreakKicker" xml:space="preserve">
+        <value>你的连续打卡</value>
+    </data>
+    <data name="ScreenStreakTitle" xml:space="preserve">
+        <value>连续打卡</value>
+    </data>
+    <data name="ScreenStreakDays" xml:space="preserve">
+        <value>{0} 天</value>
+    </data>
+    <data name="ScreenStreakLongest" xml:space="preserve">
+        <value>迄今最长：{0} 天</value>
+    </data>
+    <data name="ScreenStreakSummary" xml:space="preserve">
+        <value>过去四周的日历：除了每周一个休息日，每天都有训练。</value>
+    </data>
+    <data name="ScreenStreakToggle" xml:space="preserve">
+        <value>明天休息</value>
+    </data>
+    <data name="ScreenStreakPlanned" xml:space="preserve">
+        <value>明天是休息日。你的连续打卡会等你。</value>
+    </data>
+    <data name="ScreenStreakHint" xml:space="preserve">
+        <value>每周两个休息日可以让连续打卡不中断。你可以提前安排，或者在你漏掉一天时由 Pulsepath 自动使用一个。</value>
+    </data>
+    <data name="ScreenStreakCaption" xml:space="preserve">
+        <value>连续打卡</value>
+    </data>
+    <data name="ScreenStreakBody" xml:space="preserve">
+        <value>休息日是计划的一部分。漏掉一个周二，不会让一个月的努力付诸东流。</value>
+    </data>
+    <data name="ScreenProgressKicker" xml:space="preserve">
+        <value>算分钟，不算卡路里</value>
+    </data>
+    <data name="ScreenProgressTitle" xml:space="preserve">
+        <value>进度</value>
+    </data>
+    <data name="ScreenProgressWeek" xml:space="preserve">
+        <value>最近 7 天</value>
+    </data>
+    <data name="ScreenProgressWeeks" xml:space="preserve">
+        <value>8 周</value>
+    </data>
+    <data name="ScreenProgressMinutes" xml:space="preserve">
+        <value>{0} 分钟</value>
+    </data>
+    <data name="ScreenProgressGoal" xml:space="preserve">
+        <value>你的目标：每周 {0} 分钟</value>
+    </data>
+    <data name="ScreenProgressAverage" xml:space="preserve">
+        <value>每周 {0} 分钟</value>
+    </data>
+    <data name="ScreenProgressTrend" xml:space="preserve">
+        <value>最近 8 周的平均值</value>
+    </data>
+    <data name="ScreenProgressNote" xml:space="preserve">
+        <value>Pulsepath 只记录你坚持训练的分钟数。除非你主动要求，否则不涉及你的体重。</value>
+    </data>
+    <data name="ScreenProgressCaption" xml:space="preserve">
+        <value>进度</value>
+    </data>
+    <data name="ScreenProgressBody" xml:space="preserve">
+        <value>看着一周周累积起来。简短的训练会变成看得见的小时数。</value>
+    </data>
+    <data name="HabitSession" xml:space="preserve">
+        <value>十分钟训练</value>
+    </data>
+    <data name="HabitSessionDetail" xml:space="preserve">
+        <value>07:40 完成</value>
+    </data>
+    <data name="HabitWalk" xml:space="preserve">
+        <value>午饭后散步</value>
+    </data>
+    <data name="HabitWalkDetail" xml:space="preserve">
+        <value>15 分钟</value>
+    </data>
+    <data name="HabitStretch" xml:space="preserve">
+        <value>睡前拉伸</value>
+    </data>
+    <data name="HabitStretchDetail" xml:space="preserve">
+        <value>4 分钟，有引导</value>
+    </data>
+    <data name="HabitSleep" xml:space="preserve">
+        <value>23:30 前关灯</value>
+    </data>
+    <data name="HabitSleepDetail" xml:space="preserve">
+        <value>23:00 提醒</value>
+    </data>
+    <data name="NewsKicker" xml:space="preserve">
+        <value>更新说明</value>
+    </data>
+    <data name="NewsTitle" xml:space="preserve">
+        <value>新功能</value>
+    </data>
+    <data name="NewsLede" xml:space="preserve">
+        <value>我们每三到四周发布一次更新。以下是最近两次，用大白话说明。</value>
+    </data>
+    <data name="NewsVersion" xml:space="preserve">
+        <value>{0} 版</value>
+    </data>
+    <data name="NewsKindNew" xml:space="preserve">
+        <value>新增</value>
+    </data>
+    <data name="NewsKindBetter" xml:space="preserve">
+        <value>改进</value>
+    </data>
+    <data name="NewsKindFixed" xml:space="preserve">
+        <value>修复</value>
+    </data>
+    <data name="News24Title" xml:space="preserve">
+        <value>不会中断连续打卡的休息日</value>
+    </data>
+    <data name="News24Note1" xml:space="preserve">
+        <value>每周最多可安排两个休息日，或者在你漏掉一天时让 Pulsepath 自动使用一个。你的连续打卡会等你。</value>
+    </data>
+    <data name="News24Note2" xml:space="preserve">
+        <value>时间不够？现在每个训练都有五分钟版本。</value>
+    </data>
+    <data name="News24Note3" xml:space="preserve">
+        <value>每个动作的最后三秒会有轻柔的提示音，你不用一直盯着屏幕。</value>
+    </data>
+    <data name="News24Note4" xml:space="preserve">
+        <value>来电不会再让计时器彻底停止。训练会从你离开的地方继续。</value>
+    </data>
+    <data name="News23Title" xml:space="preserve">
+        <value>顺带养成的习惯</value>
+    </data>
+    <data name="News23Note1" xml:space="preserve">
+        <value>习惯叠加：把一个习惯和你的训练绑定，比如练完马上喝一杯水。</value>
+    </data>
+    <data name="News23Note2" xml:space="preserve">
+        <value>每周回顾，在你一周的最后一个晚上推送：训练分钟数、坚持的习惯，以及对下一周的一条建议。</value>
+    </data>
+    <data name="News23Note3" xml:space="preserve">
+        <value>在最大的辅助功能字号下，文字依然清晰可读。</value>
+    </data>
+    <data name="News23Note4" xml:space="preserve">
+        <value>跨时区旅行时，连续打卡不会再少算一天。</value>
+    </data>
+    <data name="DevicesKicker" xml:space="preserve">
+        <value>获取</value>
+    </data>
+    <data name="DevicesTitle" xml:space="preserve">
+        <value>适用于你的所有设备</value>
+    </data>
+    <data name="DevicesLede" xml:space="preserve">
+        <value>一个账户，一条连续打卡。在办公桌前用网页开始训练，之后再在手机上勾选习惯。</value>
+    </data>
+    <data name="DeviceIphone" xml:space="preserve">
+        <value>iPhone</value>
+    </data>
+    <data name="DeviceIphoneBody" xml:space="preserve">
+        <value>完整版应用：所有训练、习惯、提醒，以及来自 Apple 健康的步数。需要 iOS 16 或更高版本。</value>
+    </data>
+    <data name="DeviceWeb" xml:space="preserve">
+        <value>网页版应用</value>
+    </data>
+    <data name="DeviceWebBody" xml:space="preserve">
+        <value>所有训练和习惯都能在浏览器中使用，并与你的手机同步。安装后，打开方式和应用一样。</value>
+    </data>
+    <data name="DeviceAndroid" xml:space="preserve">
+        <value>Android</value>
+    </data>
+    <data name="DeviceAndroidStatus" xml:space="preserve">
+        <value>即将推出 · 2027 年 1 月</value>
+    </data>
+    <data name="DeviceAndroidBody" xml:space="preserve">
+        <value>Android 应用正在封闭测试中。留下你的电子邮件，我们只会在发布当天写一封信。在此之前，网页版应用可以在 Android 上的 Chrome 中使用。</value>
+    </data>
+    <data name="DeviceAndroidSubmit" xml:space="preserve">
+        <value>加入 Android 候补名单</value>
+    </data>
+    <data name="DeviceWatch" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="DeviceWatchStatus" xml:space="preserve">
+        <value>以后</value>
+    </data>
+    <data name="DeviceWatchBody" xml:space="preserve">
+        <value>在手腕上跟着计时器训练。我们会在 Android 之后开发它，进入测试后再公布日期。</value>
+    </data>
+    <data name="NextKicker" xml:space="preserve">
+        <value>路线图</value>
+    </data>
+    <data name="NextTitle" xml:space="preserve">
+        <value>即将推出</value>
+    </data>
+    <data name="NextLede" xml:space="preserve">
+        <value>有把握的给出日期，没把握的直说。</value>
+    </data>
+    <data name="NextStateTesting" xml:space="preserve">
+        <value>测试中</value>
+    </data>
+    <data name="NextStateBuilding" xml:space="preserve">
+        <value>开发中</value>
+    </data>
+    <data name="NextStateExploring" xml:space="preserve">
+        <value>探索中</value>
+    </data>
+    <data name="Next1Title" xml:space="preserve">
+        <value>Android 应用</value>
+    </data>
+    <data name="Next1When" xml:space="preserve">
+        <value>计划于 2027 年 1 月推出</value>
+    </data>
+    <data name="Next1Body" xml:space="preserve">
+        <value>目前有 400 人在测试。如果日期有变，候补名单上的人会最先知道。</value>
+    </data>
+    <data name="Next2Title" xml:space="preserve">
+        <value>Apple Watch</value>
+    </data>
+    <data name="Next2When" xml:space="preserve">
+        <value>暂无日期</value>
+    </data>
+    <data name="Next2Body" xml:space="preserve">
+        <value>开始训练，在手腕上跟着计时器。进入测试后我们会公布日期。</value>
+    </data>
+    <data name="Next3Title" xml:space="preserve">
+        <value>和朋友一起练</value>
+    </data>
+    <data name="Next3When" xml:space="preserve">
+        <value>也许在 2027 年</value>
+    </data>
+    <data name="Next3Body" xml:space="preserve">
+        <value>两个人共享的连续打卡。只有测试者一直呼吁，我们才会开发。</value>
+    </data>
+    <data name="VoicesKicker" xml:space="preserve">
+        <value>来自用户的声音</value>
+    </data>
+    <data name="VoicesTitle" xml:space="preserve">
+        <value>日程满满，打卡不断</value>
+    </data>
+    <data name="VoicesNote" xml:space="preserve">
+        <value>上面的评分直接来自 App Store 上的应用页面。</value>
+    </data>
+    <data name="Voice1Quote" xml:space="preserve">
+        <value>我在送完孩子上学和第一个电话会议之间练。十分钟我守得住，一小时绝对不行。</value>
+    </data>
+    <data name="Voice1Name" xml:space="preserve">
+        <value>Mateus Carvalho</value>
+    </data>
+    <data name="Voice1Who" xml:space="preserve">
+        <value>两个孩子的父亲，Braga</value>
+    </data>
+    <data name="Voice2Quote" xml:space="preserve">
+        <value>夜班毁掉了我开始过的每一次连续打卡。这一次能坚持下来，全靠休息日。</value>
+    </data>
+    <data name="Voice2Name" xml:space="preserve">
+        <value>Adaeze Nwosu</value>
+    </data>
+    <data name="Voice2Who" xml:space="preserve">
+        <value>ICU 护士，曼彻斯特</value>
+    </data>
+    <data name="Voice3Quote" xml:space="preserve">
+        <value>我的膝盖不喜欢弓步。我点了一次“简单一点”，它就记住了。</value>
+    </data>
+    <data name="Voice3Name" xml:space="preserve">
+        <value>Hana Kobayashi</value>
+    </data>
+    <data name="Voice3Who" xml:space="preserve">
+        <value>翻译，Osaka</value>
+    </data>
+    <data name="FaqKicker" xml:space="preserve">
+        <value>常见问题</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>大家开始之前常问的问题</value>
+    </data>
+    <data name="Faq1Q" xml:space="preserve">
+        <value>需要什么器械吗？</value>
+    </data>
+    <data name="Faq1A" xml:space="preserve">
+        <value>不需要。每个训练只要一把椅子和一面墙就够了。如果你有弹力带，少数训练会用到它，开始前都会提示。</value>
+    </data>
+    <data name="Faq2Q" xml:space="preserve">
+        <value>如果我漏掉一天，连续打卡会怎样？</value>
+    </data>
+    <data name="Faq2A" xml:space="preserve">
+        <value>一周内的前两次不会有任何影响。你每周有两个休息日：可以提前安排，或者在你漏掉一天时由 Pulsepath 自动使用一个。只有同一周内漏掉第三天，连续打卡才会重新开始。</value>
+    </data>
+    <data name="Faq3Q" xml:space="preserve">
+        <value>Android 应用什么时候推出？</value>
+    </data>
+    <data name="Faq3A" xml:space="preserve">
+        <value>我们计划于 2027 年 1 月发布。目前有 400 人在封闭测试。加入 Android 候补名单，我们会在发布当天发一封邮件。在此之前，网页版应用可以在 Android 上的 Chrome 中使用，你也可以把它安装到主屏幕上。</value>
+    </data>
+    <data name="Faq4Q" xml:space="preserve">
+        <value>费用是多少？</value>
+    </data>
+    <data name="Faq4A" xml:space="preserve">
+        <value>Pulsepath 每周 3 次训练免费，包含全部习惯追踪功能。Plus 包含所有训练、休息日安排和每周回顾，每月 {0} 或每年 {1}。Plus 前 14 天免费：在第 14 天之前取消就无需付费。在欧元区以外，App Store 会以你所在地的货币定价。</value>
+    </data>
+    <data name="Faq5Q" xml:space="preserve">
+        <value>网页版应用和 iPhone 应用一样吗？</value>
+    </data>
+    <data name="Faq5A" xml:space="preserve">
+        <value>训练、习惯和连续打卡都一样，通过你的账户同步。网页版应用无法从 Apple 健康读取步数，所以步数习惯仅限 iPhone。提醒会以浏览器通知的形式发送。</value>
+    </data>
+    <data name="Faq6Q" xml:space="preserve">
+        <value>我的健康数据会怎样处理？</value>
+    </data>
+    <data name="Faq6A" xml:space="preserve">
+        <value>你的训练和习惯数据存储在欧盟境内的法兰克福，绝不会出售或与广告商共享。Pulsepath 中没有广告。来自 Apple 健康的步数保留在你的 iPhone 上，“今天”页面只显示每日总数。你可以在“设置”中导出或删除所有数据。</value>
+    </data>
+    <data name="Faq7Q" xml:space="preserve">
+        <value>受伤了还能用吗？</value>
+    </data>
+    <data name="Faq7A" xml:space="preserve">
+        <value>每个动作都有更简单的版本，你还可以标记膝盖、背部或肩膀，让训练对这些部位更温和。Pulsepath 不提供医疗建议：如果你正在从伤病中恢复，请先咨询医生或物理治疗师。</value>
+    </data>
+    <data name="AskTitle" xml:space="preserve">
+        <value>关于 Pulsepath 的问题</value>
+    </data>
+    <data name="AskBody" xml:space="preserve">
+        <value>助手根据本网站上的资料回答。它不能提供医疗建议，遇到不知道的问题也会直说。</value>
+    </data>
+    <data name="AskPlaceholder" xml:space="preserve">
+        <value>例如：上夜班也能训练吗？</value>
+    </data>
+    <data name="AskMail" xml:space="preserve">
+        <value>更想写信给真人？</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>Android 版什么时候推出？</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>Plus 多少钱？</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>膝盖不好也能练吗？</value>
+    </data>
+    <data name="ChatSuggestion4" xml:space="preserve">
+        <value>Pulsepath 背后是谁？</value>
+    </data>
+    <data name="MoneyEUR" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>这个页面时间用完了</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>链接可能已过期或输错了。你的连续打卡安然无恙，今天的训练只需轻点一下。</value>
+    </data>
+    <data name="NotFoundTimer" xml:space="preserve">
+        <value>时间到</value>
+    </data>
+    <data name="NotFoundNews" xml:space="preserve">
+        <value>看看新功能</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>训练与习惯教练</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>iPhone 版已上线，Android 版开放候补名单，还有可安装的网页版应用，首屏就有一个能用的十分钟计时器。</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>Android 候补名单</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>安装到此设备</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>更新说明</value>
+    </data>
+    <data name="AboutPageTitle" xml:space="preserve">
+        <value>关于 Pulsepath</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>Pulsepath 是一支位于哥本哈根的 14 人团队，由一位物理治疗师和一位应用开发者于 2023 年创立。为什么是十分钟，为什么要有休息日，为什么先做 iPhone。</value>
+    </data>
+    <data name="AboutKicker" xml:space="preserve">
+        <value>关于我们</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>我们让十分钟发挥作用。</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>Pulsepath 起步于哥本哈根的一家物理治疗诊所，那里的病人很清楚该做什么，却永远抽不出一小时去做。</value>
+    </data>
+    <data name="AboutStoryTitle" xml:space="preserve">
+        <value>缘起</value>
+    </data>
+    <data name="AboutStory1" xml:space="preserve">
+        <value>Freja Holm 在 Nørrebro 做了九年物理治疗师。她的病人带着一张练习单离开，一个月后回来时只练过两次。那些好转的人有一个共同点：他们大多数日子都练一点点。</value>
+    </data>
+    <data name="AboutStory2" xml:space="preserve">
+        <value>2023 年，她开始在预约卡背面写十分钟的训练。Kofi Mensah 是一位肩膀不好、在银行应用领域工作的病人，他主动提出把这些训练做成手机应用。第一个版本有 40 个训练和一个计时器。</value>
+    </data>
+    <data name="AboutStory3" xml:space="preserve">
+        <value>一年后，研究人们为何放弃的 Inés Navarro 加入了团队。她的答案是：会因为一个糟糕的周二就惩罚你的连续打卡。所以 Pulsepath 有了休息日。</value>
+    </data>
+    <data name="AboutNumbersTitle" xml:space="preserve">
+        <value>数字里的 Pulsepath</value>
+    </data>
+    <data name="AboutNumber1Value" xml:space="preserve">
+        <value>240 万</value>
+    </data>
+    <data name="AboutNumber1Label" xml:space="preserve">
+        <value>次训练完成，自 2025 年 3 月以来</value>
+    </data>
+    <data name="AboutNumber2Value" xml:space="preserve">
+        <value>61%</value>
+    </data>
+    <data name="AboutNumber2Label" xml:space="preserve">
+        <value>的新用户八周后仍在训练</value>
+    </data>
+    <data name="AboutNumber3Value" xml:space="preserve">
+        <value>14</value>
+    </data>
+    <data name="AboutNumber3Label" xml:space="preserve">
+        <value>名团队成员，另有 3 位物理治疗师审核每个训练</value>
+    </data>
+    <data name="AboutNumber4Value" xml:space="preserve">
+        <value>0</value>
+    </data>
+    <data name="AboutNumber4Label" xml:space="preserve">
+        <value>条广告，现在没有，以后也不会。一切费用由 Plus 承担。</value>
+    </data>
+    <data name="AboutPrinciplesTitle" xml:space="preserve">
+        <value>我们坚持的原则</value>
+    </data>
+    <data name="Principle1Title" xml:space="preserve">
+        <value>简短胜过完美</value>
+    </data>
+    <data name="Principle1Body" xml:space="preserve">
+        <value>真正去做的训练，比计划中的训练更有价值。每个训练都有五分钟版本，留给状态不好的日子。</value>
+    </data>
+    <data name="Principle2Title" xml:space="preserve">
+        <value>休息是计划的一部分</value>
+    </data>
+    <data name="Principle2Body" xml:space="preserve">
+        <value>每周两个休息日，没有红叉。漏掉一天，不会让一个月的努力付诸东流。</value>
+    </data>
+    <data name="Principle3Title" xml:space="preserve">
+        <value>没有广告，不卖数据</value>
+    </data>
+    <data name="Principle3Body" xml:space="preserve">
+        <value>Pulsepath 靠 Plus 维持运营。你的数据存储在欧盟境内，绝不出售，而且你可以随时带走。</value>
+    </data>
+    <data name="Principle4Title" xml:space="preserve">
+        <value>每个动作都经过物理治疗师审核</value>
+    </data>
+    <data name="Principle4Body" xml:space="preserve">
+        <value>每个训练发布前都由三位物理治疗师审核，每个动作都有更简单的版本。</value>
+    </data>
+    <data name="AboutLaunchTitle" xml:space="preserve">
+        <value>为什么先做 iPhone</value>
+    </data>
+    <data name="AboutLaunchBody" xml:space="preserve">
+        <value>我们是一个小团队，宁愿把一个应用做好，也不愿把两个应用做一半。接下来做了网页版，因为大家想在办公桌前训练。Android 是大家问得最多的，而且已经很接近了。</value>
+    </data>
+    <data name="Launch1When" xml:space="preserve">
+        <value>2025 年 3 月</value>
+    </data>
+    <data name="Launch1What" xml:space="preserve">
+        <value>iPhone 应用登陆 App Store，包含 40 个训练</value>
+    </data>
+    <data name="Launch2When" xml:space="preserve">
+        <value>2026 年 6 月</value>
+    </data>
+    <data name="Launch2What" xml:space="preserve">
+        <value>网页版应用，为在办公桌前训练的人准备</value>
+    </data>
+    <data name="Launch3When" xml:space="preserve">
+        <value>2026 年 10 月</value>
+    </data>
+    <data name="Launch3What" xml:space="preserve">
+        <value>Android 版开始封闭测试，共 400 人参与</value>
+    </data>
+    <data name="Launch4When" xml:space="preserve">
+        <value>2027 年 1 月（计划）</value>
+    </data>
+    <data name="Launch4What" xml:space="preserve">
+        <value>Android 版登陆 Google Play</value>
+    </data>
+    <data name="Launch5When" xml:space="preserve">
+        <value>以后</value>
+    </data>
+    <data name="Launch5What" xml:space="preserve">
+        <value>Apple Watch。进入测试前暂无日期。</value>
+    </data>
+    <data name="AboutTeamTitle" xml:space="preserve">
+        <value>背后的人</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Freja Holm</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>联合创始人兼 CEO</value>
+    </data>
+    <data name="Team1Bio" xml:space="preserve">
+        <value>做了九年物理治疗师。至今仍亲自撰写每个新训练的初稿。</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Kofi Mensah</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>联合创始人兼 CTO</value>
+    </data>
+    <data name="Team2Bio" xml:space="preserve">
+        <value>曾在阿克拉和哥本哈根开发银行应用。负责计时器，他说这比看起来难得多。</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Inés Navarro</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>教练团队负责人</value>
+    </data>
+    <data name="Team3Bio" xml:space="preserve">
+        <value>行为科学家。研究了 3,000 次中断的连续打卡后，设计出了休息日。</value>
+    </data>
+    <data name="AboutContactTitle" xml:space="preserve">
+        <value>联系我们</value>
+    </data>
+    <data name="AboutContactBody" xml:space="preserve">
+        <value>每封邮件都会有真人在两个工作日内回复，通常会更快。</value>
+    </data>
+    <data name="AboutContactGeneral" xml:space="preserve">
+        <value>问题与反馈</value>
+    </data>
+    <data name="AboutContactPress" xml:space="preserve">
+        <value>媒体</value>
+    </data>
+    <data name="AboutContactAddress" xml:space="preserve">
+        <value>办公室</value>
+    </data>
+    <data name="AboutAddress" xml:space="preserve">
+        <value>Vesterbrogade 41, 1620 Copenhagen V, Denmark</value>
+    </data>
+</root>

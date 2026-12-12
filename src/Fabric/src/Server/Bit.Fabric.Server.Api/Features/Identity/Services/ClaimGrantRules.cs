@@ -1,0 +1,146 @@
+using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
+
+namespace Bit.Fabric.Server.Api.Features.Identity.Services;
+
+/// <summary>
+/// What may be given to a user group (<see cref="RoleManagementController"/>) or to one user (<see cref="UserManagementController"/>):
+/// features and quotas only, and nothing more than the caller has.
+/// </summary>
+public partial class ClaimGrantRules
+{
+    [AutoInject] private ServerApiSettings settings = default!;
+
+    /// <summary>
+    /// An allow-list rather than a block-list: these claims are copied verbatim into the access token
+    /// (AppUserClaimsPrincipalFactory.GenerateClaims), so a caller who could set ClaimType = ClaimTypes.Role,
+    /// ClaimValue = "g-admin" would be granted every feature at token-read time (See AppJwtSecureDataFormat.Unprotect).
+    /// </summary>
+    public static string[] GrantableClaimTypes { get; } = [AppClaimTypes.FEATURES, .. AppQuotas.All.Select(q => q.ClaimType)];
+
+    /// <summary>
+    /// A user or a group holds at most one number per quota, so UpdateClaims replaces it by type rather than by
+    /// (type, value). <see cref="AppClaimTypes.FEATURES"/> is absent: there is one row per feature.
+    /// </summary>
+    public static bool IsSingleValued(string? claimType) => AppQuotas.Find(claimType) is not null;
+
+    public int GetDefault(AppQuota quota)
+    {
+        return quota.ClaimType switch
+        {
+            AppClaimTypes.MAX_PRIVILEGED_SESSIONS => settings.Identity.MaxPrivilegedSessionsCount,
+            AppClaimTypes.MAX_VOICE_CALL_MINUTES => (int)Math.Ceiling(VoiceCallRunner.GetDefaultMaxCallDuration(settings).TotalMinutes),
+            AppClaimTypes.MAX_TENANTS => settings.Identity.MaxTenantsCount,
+            AppClaimTypes.MAX_FREE_LICENSES => settings.Licensing.FreeLicenses,
+            _ => throw new InvalidOperationException($"The quota '{quota.ClaimType}' has no default.")
+        };
+    }
+
+    public void EnsureCallerCanGrant(ClaimsPrincipal caller, IEnumerable<ClaimDto> claims)
+    {
+        foreach (var claim in claims)
+        {
+            if (GrantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)
+                throw new UnauthorizedException().WithData("Reason", $"The claim type '{claim.ClaimType}' cannot be granted.");
+
+            if (claim.ClaimType is AppClaimTypes.FEATURES)
+            {
+                if (caller.HasFeature(claim.ClaimValue) is false)
+                    throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature claim '{claim.ClaimValue}' and cannot grant it.");
+
+                continue;
+            }
+
+            var quota = AppQuotas.Find(claim.ClaimType)!;
+
+            if (quota.RequiredFeature is not null && caller.HasFeature(quota.RequiredFeature) is false)
+                throw new UnauthorizedException().WithData("Reason", $"Only the holders of '{quota.RequiredFeature}' may set '{quota.ClaimType}'.");
+
+            if (int.TryParse(claim.ClaimValue, CultureInfo.InvariantCulture, out var value) is false
+                || (value is AppQuotas.UNLIMITED ? quota.AllowsUnlimited is false : value < quota.Min || value > quota.MaxIn(settings)))
+                throw new BadRequestException().WithData("Reason", $"The claim '{quota.ClaimType}' must be from {quota.Min} to {quota.MaxIn(settings)?.ToString(CultureInfo.InvariantCulture) ?? "any number"}{(quota.AllowsUnlimited ? $", or {AppQuotas.UNLIMITED} (unlimited)" : "")}.");
+
+            // A global admin holds every feature, and the quotas go with them. A quota only a feature's holders set is
+            // theirs to give in any amount.
+            if (caller.IsInRole(AppRoles.GlobalAdmin) || quota.RequiredFeature is not null)
+                continue;
+
+            var callersValue = caller.GetQuota(quota) ?? GetDefault(quota);
+
+            if (callersValue is not AppQuotas.UNLIMITED && (value is AppQuotas.UNLIMITED || value > callersValue))
+                throw new UnauthorizedException().WithData("Reason", $"Caller cannot grant a '{quota.ClaimType}' value higher than their own.");
+        }
+    }
+
+    /// <summary>
+    /// Taking a claim away follows the same allow-list and needs what giving it does: the feature itself, and for a quota,
+    /// since its holder then gets the default back, a number of the caller's own at least as high as the default.
+    /// </summary>
+    public void EnsureCallerCanRevoke(ClaimsPrincipal caller, IEnumerable<ClaimDto> claims)
+    {
+        foreach (var claim in claims)
+        {
+            if (GrantableClaimTypes.Contains(claim.ClaimType) is false || claim.ClaimValue is null)
+                throw new BadRequestException().WithData("Reason", $"'{claim.ClaimType}' is not a claim type this endpoint manages.");
+
+            if (claim.ClaimType is AppClaimTypes.FEATURES)
+            {
+                if (caller.HasFeature(claim.ClaimValue) is false)
+                    throw new UnauthorizedException().WithData("Reason", $"Caller does not have the feature claim '{claim.ClaimValue}' and cannot remove it.");
+
+                continue;
+            }
+
+            var quota = AppQuotas.Find(claim.ClaimType)!;
+
+            if (quota.RequiredFeature is not null)
+            {
+                if (caller.HasFeature(quota.RequiredFeature) is false)
+                    throw new UnauthorizedException().WithData("Reason", $"Only the holders of '{quota.RequiredFeature}' may remove '{quota.ClaimType}'.");
+
+                continue;
+            }
+
+            if (caller.IsInRole(AppRoles.GlobalAdmin))
+                continue;
+
+            var defaultValue = GetDefault(quota);
+            var callersValue = caller.GetQuota(quota) ?? defaultValue;
+
+            if (callersValue is not AppQuotas.UNLIMITED && (defaultValue is AppQuotas.UNLIMITED || callersValue < defaultValue))
+                throw new UnauthorizedException().WithData("Reason", $"Removing '{quota.ClaimType}' gives back the default, which is higher than the caller's own.");
+        }
+    }
+
+    /// <summary>
+    /// A quota only a feature's holders set limits something beyond one tenant, so a user's own number of it is stored
+    /// without a tenant and holds in every tenant they sign into.
+    /// </summary>
+    public static bool HoldsInEveryTenant(string? claimType) => AppQuotas.Find(claimType)?.RequiredFeature is not null;
+
+    /// <summary>
+    /// One request may not carry the same quota twice - otherwise which of the two values ends up stored is decided by
+    /// the order they happen to appear in.
+    /// </summary>
+    public static void EnsureSingleValuedClaimsAreNotRepeated(List<ClaimDto> claims)
+    {
+        foreach (var claimType in SingleValuedClaimTypesIn(claims))
+        {
+            if (claims.Count(c => c.ClaimType == claimType) > 1)
+                throw new BadRequestException().WithData("Reason", $"'{claimType}' may only be sent once - it holds a single value.");
+        }
+    }
+
+    public static IEnumerable<string?> SingleValuedClaimTypesIn(List<ClaimDto> claims)
+    {
+        return claims.Where(c => IsSingleValued(c.ClaimType)).Select(c => c.ClaimType).Distinct();
+    }
+
+    /// <summary>The features and quotas a role gives its members, including the features its name implies.</summary>
+    public static IEnumerable<ClaimDto> ImpliedBy(string? roleName, IEnumerable<ClaimDto> roleClaims)
+    {
+        var impliedFeatures = AppFeatures.GetRoleImpliedFeatures(name => name == roleName)
+            .Select(feature => new ClaimDto { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature.Value });
+
+        return [.. roleClaims.Where(c => GrantableClaimTypes.Contains(c.ClaimType)), .. impliedFeatures];
+    }
+}

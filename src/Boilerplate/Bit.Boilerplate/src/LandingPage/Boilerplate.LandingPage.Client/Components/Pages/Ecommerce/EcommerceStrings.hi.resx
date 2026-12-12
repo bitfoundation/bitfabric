@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="HomeTitle" xml:space="preserve">
+        <value>Fernhouse: इनडोर पौधे, घर तक पहुँचाए और सँभाले हुए</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Fernhouse ऐप में 600 इनडोर पौधे और उनसे मेल खाते गमले ख़रीदें। हर डिलीवरी घंटे तक ट्रैक होती है, और देखभाल के रिमाइंडर आपके घर की रोशनी के हिसाब से लिखे जाते हैं।</value>
+    </data>
+    <data name="Announcement" xml:space="preserve">
+        <value>सिर्फ़ ऐप में: कोड FERN15 के साथ आपके पहले ऑर्डर पर 15% की छूट।</value>
+    </data>
+    <data name="AnnouncementLink" xml:space="preserve">
+        <value>ऐप पाएँ</value>
+    </data>
+    <data name="NavFeatures" xml:space="preserve">
+        <value>Fernhouse क्यों</value>
+    </data>
+    <data name="NavCare" xml:space="preserve">
+        <value>पौधों की देखभाल</value>
+    </data>
+    <data name="NavReviews" xml:space="preserve">
+        <value>रिव्यू</value>
+    </data>
+    <data name="NavFaq" xml:space="preserve">
+        <value>सवाल</value>
+    </data>
+    <data name="NavGetApp" xml:space="preserve">
+        <value>ऐप पाएँ</value>
+    </data>
+    <data name="HeroEyebrow" xml:space="preserve">
+        <value>Fernhouse ऐप</value>
+    </data>
+    <data name="HeroTitle" xml:space="preserve">
+        <value>ऐसे पौधे जो ख़ुश पहुँचें, और ख़ुश ही रहें।</value>
+    </data>
+    <data name="HeroLede" xml:space="preserve">
+        <value>600 इनडोर पौधे और उनसे मेल खाते गमले ख़रीदें, हर डिलीवरी को घंटे तक ट्रैक करें, और अपने घर की रोशनी के हिसाब से लिखे देखभाल के रिमाइंडर पाएँ।</value>
+    </data>
+    <data name="HeroDelivery" xml:space="preserve">
+        <value>€45 से ज़्यादा के ऑर्डर पर मुफ़्त डिलीवरी। नीदरलैंड्स और बेल्जियम में अगले दिन।</value>
+    </data>
+    <data name="DemoLabel" xml:space="preserve">
+        <value>ऐप का एक प्रोडक्ट पेज। इसे आज़माएँ।</value>
+    </data>
+    <data name="DemoProduct" xml:space="preserve">
+        <value>Monstera deliciosa</value>
+    </data>
+    <data name="DemoProductNote" xml:space="preserve">
+        <value>स्विस चीज़ प्लांट · आसान देखभाल</value>
+    </data>
+    <data name="DemoLight" xml:space="preserve">
+        <value>आपकी उत्तर की ओर खुलने वाली खिड़की के लिए सही</value>
+    </data>
+    <data name="DemoPot" xml:space="preserve">
+        <value>गमला</value>
+    </data>
+    <data name="DemoPotClay" xml:space="preserve">
+        <value>मिट्टी</value>
+    </data>
+    <data name="DemoPotSage" xml:space="preserve">
+        <value>सेज</value>
+    </data>
+    <data name="DemoPotCharcoal" xml:space="preserve">
+        <value>चारकोल</value>
+    </data>
+    <data name="DemoSize" xml:space="preserve">
+        <value>साइज़</value>
+    </data>
+    <data name="DemoSizeS" xml:space="preserve">
+        <value>40 सेमी</value>
+    </data>
+    <data name="DemoSizeM" xml:space="preserve">
+        <value>70 सेमी</value>
+    </data>
+    <data name="DemoSizeL" xml:space="preserve">
+        <value>110 सेमी</value>
+    </data>
+    <data name="DemoPrice" xml:space="preserve">
+        <value>€{0}</value>
+    </data>
+    <data name="DemoAdd" xml:space="preserve">
+        <value>बैग में डालें</value>
+    </data>
+    <data name="DemoAdded" xml:space="preserve">
+        <value>आपके बैग में है। गुरुवार को 9:00 से 13:00 के बीच पहुँचेगा।</value>
+    </data>
+    <data name="DemoBag" xml:space="preserve">
+        <value>बैग, {0} आइटम</value>
+    </data>
+    <data name="DemoGuarantee" xml:space="preserve">
+        <value>पौधे की 30 दिन की गारंटी</value>
+    </data>
+    <data name="PressLabel" xml:space="preserve">
+        <value>इनमें हमारे बारे में लिखा गया</value>
+    </data>
+    <data name="FeaturesEyebrow" xml:space="preserve">
+        <value>Fernhouse क्यों</value>
+    </data>
+    <data name="FeaturesTitle" xml:space="preserve">
+        <value>पौधे को जो चाहिए, उसके चाहने से पहले</value>
+    </data>
+    <data name="FeaturesLede" xml:space="preserve">
+        <value>ऐप आपके पौधों, आपकी खिड़कियों और आपके हफ़्ते को जानता है। याद रखने का काम वह करता है, ताकि आप बस आनंद लें।</value>
+    </data>
+    <data name="Feature1Title" xml:space="preserve">
+        <value>आपकी रोशनी के हिसाब से</value>
+    </data>
+    <data name="Feature1Body" xml:space="preserve">
+        <value>हमें बताएँ कि आपकी खिड़कियाँ किस दिशा में हैं, और शॉप सबसे पहले वे पौधे दिखाती है जो वहाँ ख़ूब फलेंगे-फूलेंगे।</value>
+    </data>
+    <data name="Feature2Title" xml:space="preserve">
+        <value>बदलते रिमाइंडर</value>
+    </data>
+    <data name="Feature2Body" xml:space="preserve">
+        <value>पानी देने, खाद डालने और गमला बदलने के रिमाइंडर, जो मौसम और आपके शहर के हालात के साथ बदलते हैं।</value>
+    </data>
+    <data name="Feature3Title" xml:space="preserve">
+        <value>घंटे तक की डिलीवरी</value>
+    </data>
+    <data name="Feature3Body" xml:space="preserve">
+        <value>एक दिन पहले दो घंटे का समय, और डिलीवरी वाले दिन लाइव ट्रैकिंग। पौधे सीधे खड़े होकर, कम्पोस्ट होने वाली पैकेजिंग में आते हैं।</value>
+    </data>
+    <data name="Feature4Title" xml:space="preserve">
+        <value>30 दिन की गारंटी</value>
+    </data>
+    <data name="Feature4Body" xml:space="preserve">
+        <value>अगर पहले महीने में किसी पौधे को दिक़्क़त हो, तो ऐप से एक फ़ोटो भेजें। हम उसे बदल देते हैं, और कोई नहीं पूछता कि पानी देना कौन भूल गया।</value>
+    </data>
+    <data name="Feature5Title" xml:space="preserve">
+        <value>सही नाप के गमले</value>
+    </data>
+    <data name="Feature5Body" xml:space="preserve">
+        <value>हर पौधे के साथ वे गमले लिखे होते हैं जिनमें वह फ़िट होता है, ताकि आप कभी ऐसा सुंदर गमला घर न ले आएँ जो दो सेंटीमीटर छोटा निकले।</value>
+    </data>
+    <data name="Feature6Title" xml:space="preserve">
+        <value>पौधों का डॉक्टर</value>
+    </data>
+    <data name="Feature6Body" xml:space="preserve">
+        <value>पत्तियाँ पीली पड़ रही हैं? एक फ़ोटो लें, और पौधों का एक विशेषज्ञ एक कार्यदिवस के भीतर ऐप में जवाब देता है।</value>
+    </data>
+    <data name="CareEyebrow" xml:space="preserve">
+        <value>पौधों की देखभाल</value>
+    </data>
+    <data name="CareTitle" xml:space="preserve">
+        <value>इस हफ़्ते के लिए देखभाल का प्लान, किसी किताब के पौधे के लिए नहीं</value>
+    </data>
+    <data name="CareBody" xml:space="preserve">
+        <value>Fernhouse हर पौधे का प्लान उसकी प्रजाति, उसके गमले और उस कमरे से बनाता है जिसमें वह रहता है। जब लू आती है, तो आपके पौधे को पता चलने से पहले ही प्लान बदल जाता है।</value>
+    </data>
+    <data name="CareWeek" xml:space="preserve">
+        <value>इस हफ़्ते</value>
+    </data>
+    <data name="CareItem1" xml:space="preserve">
+        <value>मॉन्स्टेरा को पानी दें</value>
+    </data>
+    <data name="CareItem1When" xml:space="preserve">
+        <value>कल</value>
+    </data>
+    <data name="CareItem2" xml:space="preserve">
+        <value>मनी प्लांट को खाद दें</value>
+    </data>
+    <data name="CareItem2When" xml:space="preserve">
+        <value>शनिवार</value>
+    </data>
+    <data name="CareItem3" xml:space="preserve">
+        <value>फ़िडल-लीफ़ फ़िग को रोशनी की ओर घुमाएँ</value>
+    </data>
+    <data name="CareItem3When" xml:space="preserve">
+        <value>रविवार</value>
+    </data>
+    <data name="CareNote" xml:space="preserve">
+        <value>शुक्रवार को लू है, इसलिए पानी देना एक दिन पहले कर दिया गया।</value>
+    </data>
+    <data name="StepsEyebrow" xml:space="preserve">
+        <value>यह कैसे काम करता है</value>
+    </data>
+    <data name="StepsTitle" xml:space="preserve">
+        <value>हमारे ग्रीनहाउस से आपकी खिड़की तक</value>
+    </data>
+    <data name="Step1Title" xml:space="preserve">
+        <value>चुनें</value>
+    </data>
+    <data name="Step1Body" xml:space="preserve">
+        <value>एक पौधा और उसमें फ़िट होने वाला गमला चुनें। रोशनी ऐप आपके लिए जाँच लेता है।</value>
+    </data>
+    <data name="Step2Title" xml:space="preserve">
+        <value>हम पैक करते हैं</value>
+    </data>
+    <data name="Step2Body" xml:space="preserve">
+        <value>हर पौधे को हाथ से जाँचा जाता है, फिर कम्पोस्ट होने वाली सामग्री में सीधा खड़ा करके पैक किया जाता है।</value>
+    </data>
+    <data name="Step3Title" xml:space="preserve">
+        <value>यह पहुँचता है</value>
+    </data>
+    <data name="Step3Body" xml:space="preserve">
+        <value>आपके चुने दो घंटे के भीतर, एक केयर कार्ड के साथ और पहला रिमाइंडर पहले से सेट करके।</value>
+    </data>
+    <data name="ReviewsEyebrow" xml:space="preserve">
+        <value>रिव्यू</value>
+    </data>
+    <data name="ReviewsTitle" xml:space="preserve">
+        <value>उन लोगों से, जिनसे कभी कैक्टस भी नहीं बचते थे</value>
+    </data>
+    <data name="Review1Quote" xml:space="preserve">
+        <value>रिमाइंडर सच में बदलते हैं। मेरा कैलेथिया अपनी पहली डच सर्दी झेल गया, पिछले तीन के बारे में तो मैं यह नहीं कह सकती।</value>
+    </data>
+    <data name="Review1Name" xml:space="preserve">
+        <value>Lotte B.</value>
+    </data>
+    <data name="Review1Place" xml:space="preserve">
+        <value>यूट्रेक्ट</value>
+    </data>
+    <data name="Review2Quote" xml:space="preserve">
+        <value>यह वादे के समय पर ही आया, एक ऐसे डिब्बे में सीधा खड़ा, जिसे मैं सीधे कम्पोस्ट में डाल सका।</value>
+    </data>
+    <data name="Review2Name" xml:space="preserve">
+        <value>Samir K.</value>
+    </data>
+    <data name="Review2Place" xml:space="preserve">
+        <value>एंटवर्प</value>
+    </data>
+    <data name="Review3Quote" xml:space="preserve">
+        <value>मैंने सोमवार को एक मुरझाए फ़िडल-लीफ़ फ़िग की फ़ोटो भेजी, और दोपहर के खाने तक मेरे पास जवाब भी था और प्लान भी।</value>
+    </data>
+    <data name="Review3Name" xml:space="preserve">
+        <value>Emma de V.</value>
+    </data>
+    <data name="Review3Place" xml:space="preserve">
+        <value>हार्लेम</value>
+    </data>
+    <data name="FaqEyebrow" xml:space="preserve">
+        <value>सवाल</value>
+    </data>
+    <data name="FaqTitle" xml:space="preserve">
+        <value>ऑर्डर करने से पहले</value>
+    </data>
+    <data name="Faq1Question" xml:space="preserve">
+        <value>आप कहाँ डिलीवरी करते हैं?</value>
+    </data>
+    <data name="Faq1Answer" xml:space="preserve">
+        <value>नीदरलैंड्स और बेल्जियम में अगले दिन, और जर्मनी, फ़्रांस और लक्ज़मबर्ग में तीन दिन के भीतर।</value>
+    </data>
+    <data name="Faq2Question" xml:space="preserve">
+        <value>कौन-से पौधे बिल्लियों और कुत्तों के लिए सुरक्षित हैं?</value>
+    </data>
+    <data name="Faq2Answer" xml:space="preserve">
+        <value>हर पौधे के पेज पर लिखा होता है कि वह पालतू जानवरों के लिए सुरक्षित है या नहीं, और ऐप असुरक्षित पौधों को छिपा सकता है। कैलेथिया, स्पाइडर प्लांट और बोस्टन फ़र्न लोकप्रिय सुरक्षित विकल्प हैं।</value>
+    </data>
+    <data name="Faq3Question" xml:space="preserve">
+        <value>30 दिन की गारंटी कैसे काम करती है?</value>
+    </data>
+    <data name="Faq3Answer" xml:space="preserve">
+        <value>अगर पहले 30 दिनों में किसी पौधे को दिक़्क़त हो, तो ऑर्डर पेज से एक फ़ोटो भेजें। हम बदले में नया पौधा भेजते हैं, या आप चाहें तो पैसे वापस करते हैं।</value>
+    </data>
+    <data name="Faq4Question" xml:space="preserve">
+        <value>क्या ऑर्डर करने के लिए मुझे ऐप चाहिए?</value>
+    </data>
+    <data name="Faq4Answer" xml:space="preserve">
+        <value>नहीं, आप वेब पर भी ऑर्डर कर सकते हैं। ऐप में देखभाल के रिमाइंडर, पौधों का डॉक्टर और पहले ऑर्डर की छूट अलग से मिलती है।</value>
+    </data>
+    <data name="Faq5Question" xml:space="preserve">
+        <value>मैं कोड FERN15 का इस्तेमाल कैसे करूँ?</value>
+    </data>
+    <data name="Faq5Answer" xml:space="preserve">
+        <value>ऐप इंस्टॉल करें, पौधे अपने बैग में डालें और चेकआउट पर FERN15 डालें। इससे आपके पहले ऑर्डर पर 15% की छूट मिलती है।</value>
+    </data>
+    <data name="DownloadTitle" xml:space="preserve">
+        <value>आपके पौधे आपको धन्यवाद देंगे</value>
+    </data>
+    <data name="DownloadBody" xml:space="preserve">
+        <value>देखभाल के रिमाइंडर, पौधों के डॉक्टर और पहले ऑर्डर पर 15% छूट के लिए ऐप पाएँ।</value>
+    </data>
+    <data name="CouponLabel" xml:space="preserve">
+        <value>आपके पहले ऑर्डर का कोड</value>
+    </data>
+    <data name="CouponCopy" xml:space="preserve">
+        <value>कोड कॉपी करें</value>
+    </data>
+    <data name="CouponCopied" xml:space="preserve">
+        <value>कॉपी हो गया</value>
+    </data>
+    <data name="ChatSuggestion1" xml:space="preserve">
+        <value>क्या आप जर्मनी में डिलीवरी करते हैं?</value>
+    </data>
+    <data name="ChatSuggestion2" xml:space="preserve">
+        <value>कौन-से पौधे बिल्लियों के लिए सुरक्षित हैं?</value>
+    </data>
+    <data name="ChatSuggestion3" xml:space="preserve">
+        <value>पौधों की गारंटी कैसे काम करती है?</value>
+    </data>
+    <data name="StickyCta" xml:space="preserve">
+        <value>ऐप पाएँ · 15% छूट</value>
+    </data>
+    <data name="FooterTagline" xml:space="preserve">
+        <value>इनडोर पौधे और उनसे मेल खाते गमले, 2019 से पूरे बेनेलक्स में डिलीवर किए जा रहे हैं।</value>
+    </data>
+    <data name="FooterShop" xml:space="preserve">
+        <value>शॉप</value>
+    </data>
+    <data name="FooterLowLight" xml:space="preserve">
+        <value>कम रोशनी के पौधे</value>
+    </data>
+    <data name="FooterPetSafe" xml:space="preserve">
+        <value>पालतू जानवरों के लिए सुरक्षित पौधे</value>
+    </data>
+    <data name="FooterPots" xml:space="preserve">
+        <value>गमले और प्लांटर</value>
+    </data>
+    <data name="FooterGiftCards" xml:space="preserve">
+        <value>गिफ़्ट कार्ड</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>Fernhouse के बारे में</value>
+    </data>
+    <data name="AboutDescription" xml:space="preserve">
+        <value>कैसे Aalsmeer के बाहर किराए का एक ग्रीनहाउस ऐसी प्लांट शॉप बना, जो सबसे पहले आपकी रोशनी के बारे में पूछती है।</value>
+    </data>
+    <data name="AboutLede" xml:space="preserve">
+        <value>हमने Fernhouse की शुरुआत Aalsmeer के बाहर किराए के एक ग्रीनहाउस में की, क्योंकि पौधा ख़रीदना जुए जैसा नहीं लगना चाहिए।</value>
+    </data>
+    <data name="StoryTitle" xml:space="preserve">
+        <value>हमने शुरुआत क्यों की</value>
+    </data>
+    <data name="StoryBody1" xml:space="preserve">
+        <value>Noor ने एक साल में चार पौधे खो दिए थे और एक माली से इसकी वजह पूछी। जवाब सीधा था: वे उसके फ़्लैट के लिए ग़लत पौधे थे, और किसी ने उससे रोशनी के बारे में पूछा ही नहीं था।</value>
+    </data>
+    <data name="StoryBody2" xml:space="preserve">
+        <value>Fernhouse पहले पूछता है। हमारा भेजा हर पौधा आपके जैसे घरों के लिए उगाया गया है, हाथ से जाँचा गया है, और उसे ज़िंदा रखने के प्लान के साथ आता है।</value>
+    </data>
+    <data name="TeamTitle" xml:space="preserve">
+        <value>पौधों के पीछे के लोग</value>
+    </data>
+    <data name="Team1Name" xml:space="preserve">
+        <value>Noor van Dijk</value>
+    </data>
+    <data name="Team1Role" xml:space="preserve">
+        <value>संस्थापक</value>
+    </data>
+    <data name="Team2Name" xml:space="preserve">
+        <value>Jesse Okafor</value>
+    </data>
+    <data name="Team2Role" xml:space="preserve">
+        <value>मुख्य माली</value>
+    </data>
+    <data name="Team3Name" xml:space="preserve">
+        <value>Mina Rahimi</value>
+    </data>
+    <data name="Team3Role" xml:space="preserve">
+        <value>पौधों की डॉक्टर</value>
+    </data>
+    <data name="Team4Name" xml:space="preserve">
+        <value>Tom Visser</value>
+    </data>
+    <data name="Team4Role" xml:space="preserve">
+        <value>डिलीवरी और पैकेजिंग</value>
+    </data>
+    <data name="ContactTitle" xml:space="preserve">
+        <value>हमसे बात करें</value>
+    </data>
+    <data name="ContactBody" xml:space="preserve">
+        <value>किसी ऑर्डर या पौधे के बारे में सवाल है? हमें लिखें, और एक कार्यदिवस के भीतर कोई व्यक्ति जवाब देगा।</value>
+    </data>
+    <data name="VisitTitle" xml:space="preserve">
+        <value>ग्रीनहाउस देखने आएँ</value>
+    </data>
+    <data name="VisitBody" xml:space="preserve">
+        <value>शनिवार को 10:00 से 16:00 तक खुला। Legmeerdijk 313, Aalsmeer।</value>
+    </data>
+    <data name="NotFoundTitle" xml:space="preserve">
+        <value>इस पेज का गमला बदल दिया गया है</value>
+    </data>
+    <data name="NotFoundBody" xml:space="preserve">
+        <value>यह हमें वहाँ नहीं मिला जहाँ पहले था। शॉप ठीक वहीं है जहाँ आपने उसे छोड़ा था।</value>
+    </data>
+    <data name="CardIndustry" xml:space="preserve">
+        <value>ऑनलाइन स्टोर</value>
+    </data>
+    <data name="CardSummary" xml:space="preserve">
+        <value>एक प्लांट शॉप का ऐप, iPhone, Android और वेब पर लॉन्च: एक प्रोडक्ट पेज जिसे आप आज़मा सकते हैं, पहले ऑर्डर का कोड और App Store की लाइव जानकारी।</value>
+    </data>
+    <data name="CardTag1" xml:space="preserve">
+        <value>हीरो में प्रोडक्ट पेज</value>
+    </data>
+    <data name="CardTag2" xml:space="preserve">
+        <value>डिस्काउंट कोड</value>
+    </data>
+    <data name="CardTag3" xml:space="preserve">
+        <value>चैट बबल</value>
+    </data>
+</root>
