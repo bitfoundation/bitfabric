@@ -11477,7 +11477,7 @@
     <value>它报告什么，以及绝不报告什么</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>每一步是否成功、耗时多久以及出现的错误，以便修复失败的运行。绝不报告项目的名称、路径、文件、提示词或密钥。以下命令可将其关闭：</value>
+    <value>每一步是否成功、耗时多久以及出现的错误，以便修复失败的运行，还有你选择的模板选项和工具。绝不报告你的路径、文件、提示词或密钥。</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>我需要学习这些命令吗？</value>

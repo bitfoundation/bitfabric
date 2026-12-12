@@ -1746,7 +1746,7 @@ public class ToolTests
             CollectionAssert.Contains(File.ReadAllLines(Path.Combine(host.Home, ".bashrc")), $"export {optOut}=1", "Microsoft's install script edits no profile, so bit makes one.");
             Assert.AreEqual("1", host.Environment.GetVariable(optOut), "The dotnet commands the rest of the run starts are covered too.");
             Assert.IsTrue(CliSettings.Load(host.Environment).DotnetTelemetryOptOutByBit);
-            Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "bit set the variable for the SDK, not for itself.");
+            Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "bit set the variable for the SDK, not for itself.");
         }
         finally
         {

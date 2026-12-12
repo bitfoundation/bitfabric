@@ -223,8 +223,8 @@
   <data name="Language of these pages" xml:space="preserve">
     <value>Sprog på disse sider</value>
   </data>
-  <data name="Send bit's error reports" xml:space="preserve">
-    <value>Send fejlrapporter fra bit</value>
+  <data name="Send bit's reports" xml:space="preserve">
+    <value>Send rapporter fra bit</value>
   </data>
   <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
     <value>Lavet med bit Fabric, gratis til dit første projekt.</value>
@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Fra: {0} slår det fra på denne computer.</value>
   </data>
-  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>Når noget i bit fejler, fortæller bit dem, der laver det, hvilket trin der fejlede og hvorfor: fejlkoder og versioner, aldrig din kode, dine data, navne eller stier. Når det er slået fra, bliver intet sendt fra dette projekt, hverken af disse sider eller af nogen bit-kommando, der køres i det.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
+    <value>bit fortæller dem, der laver det, hvilket trin der fejlede og hvorfor, og hvilke skabelonvalg og værktøjer du vælger: aldrig din kode, dine data, navne eller stier.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Fra: intet bliver sendt fra dette projekt, hverken af disse sider eller af nogen bit-kommando, der køres i det.</value>

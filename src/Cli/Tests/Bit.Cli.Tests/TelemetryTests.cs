@@ -14,12 +14,12 @@ public class TelemetryTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
-    public void TheDefault_Should_BeErrorReports()
+    public void TheDefault_Should_BeAll()
     {
         using var host = new TestHost();
         var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory);
 
-        Assert.AreEqual(TelemetryLevel.Errors, decision.Level);
+        Assert.AreEqual(TelemetryLevel.All, decision.Level);
         Assert.IsTrue(decision.IsDefault);
         Assert.IsTrue(decision.IsActive);
     }
@@ -30,7 +30,7 @@ public class TelemetryTests
         using var host = new TestHost();
         var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
 
-        Assert.AreEqual(TelemetryLevel.Errors, decision.Level);
+        Assert.AreEqual(TelemetryLevel.All, decision.Level);
         Assert.IsFalse(decision.IsActive);
     }
 
@@ -110,8 +110,8 @@ public class TelemetryTests
         SetForProject(host, clone, "off");
 
         Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherClone).Level);
-        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherProject).Level);
-        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory).Level);
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherProject).Level);
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory).Level);
     }
 
     /// <summary>
@@ -137,7 +137,7 @@ public class TelemetryTests
         Assert.AreEqual(ProjectKey.GitPrefix + ProjectKey.Normalize(gitDirectory), key.Git);
         Assert.AreEqual("shop", key.Name);
         Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, worktree).Level);
-        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherRepository).Level);
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherRepository).Level);
     }
 
     /// <summary>The git directory bit names a clone by is the one git itself reports, from the clone and from a worktree of it.</summary>

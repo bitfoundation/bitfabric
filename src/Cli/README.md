@@ -681,7 +681,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 
 ## Telemetry
 
-bit sends error reports to the bit platform team so failed runs get fixed: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the OS, .NET and bit versions, the bit version a run was handed over from, whether it runs in CI, through `dnx` or for a coding agent, and which hardware warnings it showed. A random ID, made on the first run, ties one machine's runs together.
+bit sends the bit platform team what it needs to fix failed runs and see how bit is used: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the OS, .NET and bit versions, the bit version a run was handed over from, whether it runs in CI, through `dnx` or for a coding agent, which hardware warnings it showed, and the template options, platforms, tools and IDE you pick, and translation volumes. A random ID, made on the first run, ties one machine's runs together. `bit telemetry errors` sends the error reports alone.
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
@@ -692,29 +692,26 @@ Each run is also counted in two metrics, which carry only fields of those error 
 
 Neither carries the random ID, so they count runs, not machines.
 
-With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
-
-A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
+A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
 Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in twenty is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
 
 | To | Do |
 |---|---|
 | see the setting and why | `bit telemetry` |
-| change it | `bit telemetry off`, `bit telemetry errors` or `bit telemetry all` |
-| change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
+| change it | `bit telemetry all`, `bit telemetry errors` or `bit telemetry off` |
+| change it for one project only | `bit telemetry <level> --project` in the project, or `--project <folder>` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
-| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
 | cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=off`, `errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
-When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off sends nothing, not even itself.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, all, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. bit doesn't count `DOTNET_CLI_TELEMETRY_OPTOUT` when it set that one itself, for a .NET SDK it installed. A run that turns telemetry off sends nothing, not even itself.
 
 The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ### A project's own setting
 
-`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's error reports" switch on bit's VS Code extension's page changes the same setting:
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's reports" switch on bit's VS Code extension's page changes the same setting:
 
 ```json
 {

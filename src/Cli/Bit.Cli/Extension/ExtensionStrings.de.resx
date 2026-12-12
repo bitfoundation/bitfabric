@@ -223,8 +223,8 @@
   <data name="Language of these pages" xml:space="preserve">
     <value>Sprache dieser Seiten</value>
   </data>
-  <data name="Send bit's error reports" xml:space="preserve">
-    <value>Fehlerberichte von bit senden</value>
+  <data name="Send bit's reports" xml:space="preserve">
+    <value>Berichte von bit senden</value>
   </data>
   <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
     <value>Mit bit Fabric erstellt, kostenlos für Ihr erstes Projekt.</value>
@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Aus: {0} schaltet es auf diesem Computer aus.</value>
   </data>
-  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>Wenn in bit etwas schiefgeht, sagt bit den Leuten, die es entwickeln, welcher Schritt fehlgeschlagen ist und warum: Fehlercodes und Versionen, nie Ihren Code, Ihre Daten, Namen oder Pfade. Ist es aus, wird nichts aus diesem Projekt gesendet, weder von diesen Seiten noch von einem bit-Befehl, der darin läuft.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
+    <value>bit sagt den Leuten, die es entwickeln, welcher Schritt fehlgeschlagen ist und warum und welche Vorlagenoptionen und Werkzeuge Sie wählen: nie Ihren Code, Ihre Daten, Namen oder Pfade.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Aus: Es wird nichts aus diesem Projekt gesendet, weder von diesen Seiten noch von einem bit-Befehl, der darin läuft.</value>

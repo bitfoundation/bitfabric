@@ -11477,7 +11477,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Ce qu’il transmet, et ce qu’il ne transmet jamais</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>Si chaque étape a fonctionné, combien de temps elle a pris et ses erreurs, pour que les exécutions en échec soient corrigées. Jamais les noms, chemins, fichiers, prompts ou clés de votre projet. Ceci le désactive :</value>
+    <value>Si chaque étape a fonctionné, combien de temps elle a pris et ses erreurs, pour que les exécutions en échec soient corrigées, ainsi que les options de modèle et les outils que vous choisissez. Jamais vos chemins, fichiers, prompts ou clés.</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>Dois-je apprendre ces commandes ?</value>

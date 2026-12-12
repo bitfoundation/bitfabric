@@ -574,21 +574,18 @@ public class LicenseTests
     }
 
     /// <summary>
-    /// The template options a project was made with go along with its trial while telemetry is on, as it is by default, unless
-    /// the user said no when bit new asked whether to share what they pick; never with telemetry off or a run that only logs,
-    /// and never a free-text option: an address could name the person behind it. The trial is the same either way.
+    /// The template options a project was made with go along with its trial unless telemetry is off or the run only logs, and
+    /// never a free-text option: an address could name the person behind it. The trial is the same either way.
     /// </summary>
     [TestMethod]
-    [DataRow(null, false, true)]
-    [DataRow(null, true, false)]
-    [DataRow("errors", false, true)]
-    [DataRow("all", true, true)]
-    [DataRow("off", false, false)]
-    [DataRow("log", false, false)]
-    public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOffOrDeclined(string? telemetry, bool askedAndDeclined, bool carries)
+    [DataRow(null, true)]
+    [DataRow("errors", true)]
+    [DataRow("all", true)]
+    [DataRow("off", false)]
+    [DataRow("log", false)]
+    public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
     {
         using var host = new TestHost(HostOs.Linux, variables: telemetry is null ? null : new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = telemetry });
-        host.Services.Settings.UsageQuestionAsked = askedAndDeclined;
         host.BitFabric.Online = true;
         host.Services.License.PublicKeys = [host.BitFabric.PublicKey];
 

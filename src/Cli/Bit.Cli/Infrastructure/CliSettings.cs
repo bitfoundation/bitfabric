@@ -93,12 +93,6 @@ public sealed class CliSettings
         set => root["telemetryNoticeVersion"] = value;
     }
 
-    public bool UsageQuestionAsked
-    {
-        get => root["usageQuestionAsked"]?.GetValueKind() is JsonValueKind.True;
-        set => root["usageQuestionAsked"] = value;
-    }
-
     /// <summary>
     /// Whether bit set DOTNET_CLI_TELEMETRY_OPTOUT itself, to turn off the telemetry of a .NET SDK it installed. Set that way, the variable
     /// says nothing about bit's own telemetry (TelemetryDecision).

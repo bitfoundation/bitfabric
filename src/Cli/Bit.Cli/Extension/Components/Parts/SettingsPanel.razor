@@ -42,7 +42,7 @@
             <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@L["Language of these pages"]" Items="Languages" Value="ExtensionLanguage.Current" ValueChanged="Project.SetLanguage" FitWidth />
 
             <div class="report">
-                <BitToggle Label="@L["Send bit's error reports"]" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />
+                <BitToggle Label="@L["Send bit's reports"]" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />
                 <p class="note">@Note</p>
             </div>
         </div>

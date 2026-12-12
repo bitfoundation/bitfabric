@@ -11477,7 +11477,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Vad det rapporterar, och vad det aldrig rapporterar</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>Om varje steg fungerade, hur lång tid det tog och dess fel, så att misslyckade körningar åtgärdas. Aldrig ditt projekts namn, sökvägar, filer, prompter eller nycklar. Det här stänger av det:</value>
+    <value>Om varje steg fungerade, hur lång tid det tog och dess fel, så att misslyckade körningar åtgärdas, samt de mallalternativ och verktyg du väljer. Aldrig dina sökvägar, filer, prompter eller nycklar.</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>Behöver jag lära mig de här kommandona?</value>

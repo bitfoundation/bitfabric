@@ -19,7 +19,7 @@ public class ExtensionTests
     [TestMethod]
     [DataRow("off", "all", TelemetryLevel.Off)]
     [DataRow("errors", "all", TelemetryLevel.Errors)]
-    [DataRow("all", null, TelemetryLevel.Errors)]
+    [DataRow("all", null, TelemetryLevel.All)]
     [DataRow("errors", "off", TelemetryLevel.Off)]
     public void VsCodesTelemetrySetting_Should_CapWhatTheProjectAllows(string cap, string? projectLevel, TelemetryLevel expected)
     {
