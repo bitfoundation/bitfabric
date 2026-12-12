@@ -51,9 +51,17 @@ Check the change against every rule in `AGENTS.md` section 5, `[mirror]` counter
 - [ ] Every event, timer or subscription a component takes is released when it is disposed
 - [ ] No JS interop runs before the component is interactive, such as while it prerenders
 - [ ] A list of components rendered from data has a `@key`
+- [ ] A background job does no harm when it runs again, since Hangfire retries a failed one and a one-off fix may be run twice: a job that sends, posts or charges something checks first whether it already did
+
+### Performance
 - [ ] A list of data that grows over time pages, scrolls in more or loads more, searching and sorting on the server; it never loads every row
 - [ ] No query per row (N+1), and no filtering or paging after `ToListAsync()` that the database should do
-- [ ] A background job does no harm when it runs again, since Hangfire retries a failed one and a one-off fix may be run twice: a job that sends, posts or charges something checks first whether it already did
+- [ ] What a query filters, sorts or joins on has an index in the entity's configuration, a filtered one (`HasFilter`) when the query reads only some of the rows
+- [ ] A GET whose answer is the same for everyone carries `[AppResponseCache]`, `UserAgnostic` when signed-in users get the same answer too, and the change that edits its data purges it (`ResponseCacheService`); nothing writes `Cache-Control` by hand
+<!--#if (multitenant == true)-->
+- [ ] `TenantAgnostic` is set only where the answer depends on nothing but the url: on one that reads the tenant, the edge hands one tenant's rows to another's visitors
+<!--#endif-->
+- [ ] Work the caller doesn't wait for, such as an email, a push or a call to another service, runs as a background job
 
 ### Reuse
 - [ ] The change doesn't write again what the project already has - a service, an extension, a component of its own, a Bit.BlazorUI component or a Bit.Butil API. Name the existing one

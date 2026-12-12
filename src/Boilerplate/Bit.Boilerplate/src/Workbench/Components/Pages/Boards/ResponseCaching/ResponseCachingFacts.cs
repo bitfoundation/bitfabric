@@ -8,7 +8,10 @@ public sealed record CacheLayer(string Name, string Where, string Speed, string 
 /// An endpoint of the project that carries [AppResponseCache], with its values as the code has them (-1 when unset), for the
 /// calculator that works out what the policy does with them.
 /// </summary>
-public sealed record CacheEndpoint(string Key, string Name, string Attribute, string Tag, bool IsPage, int MaxAge, int SharedMaxAge, bool UserAgnostic = false, bool SkipOutputCache = false);
+/// <param name="AskedWithTenant">Asked by the app, whose GETs name a signed-in member's tenant in the url, rather than by the browser itself.</param>
+/// <param name="TenantAgnostic">The answer depends on nothing but the url, whoever's tenant asks.</param>
+public sealed record CacheEndpoint(string Key, string Name, string Attribute, string Tag, bool IsPage, int MaxAge, int SharedMaxAge, bool UserAgnostic = false, bool SkipOutputCache = false,
+    bool AskedWithTenant = false, bool TenantAgnostic = false);
 
 /// <summary>A url a page is cached under, and why it is an entry of its own.</summary>
 public sealed record CacheTagVariant(string Url, string Why);
@@ -55,12 +58,12 @@ public static class ResponseCachingFacts
         new("home", "Home page", "[AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]", "/", IsPage: true, MaxAge: 300, SharedMaxAge: 86400),
         new("terms", "Terms page", "[AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]", "/terms", IsPage: true, MaxAge: 300, SharedMaxAge: 604800),
         new("sitemap", "/sitemap.xml", "[AppResponseCache(SharedMaxAge = 3600 * 24 * 7)]", "/sitemap.xml", IsPage: false, MaxAge: -1, SharedMaxAge: 604800),
-        new("stats", "StatisticsController.GetNugetStats", "[AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]", "/api/v1/statistics/getnugetstats/bit.blazorui", IsPage: false, MaxAge: 86400, SharedMaxAge: -1, UserAgnostic: true),
-        new("attachment", "AttachmentController.GetAttachment", "[AppResponseCache(MaxAge = 3600 * 24 * 7, UserAgnostic = true, SkipOutputCache = true, ...)]", "attachment-6f9619ff-8b86-d011-b42d-00c04fc964ff", IsPage: false, MaxAge: 604800, SharedMaxAge: -1, UserAgnostic: true, SkipOutputCache: true)
+        new("stats", "StatisticsController.GetNugetStats", "[AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]", "/api/v1/statistics/getnugetstats/bit.blazorui", IsPage: false, MaxAge: 86400, SharedMaxAge: -1, UserAgnostic: true, AskedWithTenant: true),
+        new("attachment", "AttachmentController.GetAttachment", "[AppResponseCache(MaxAge = 3600 * 24 * 7, UserAgnostic = true, SkipOutputCache = true, ...)]", "attachment-6f9619ff-8b86-d011-b42d-00c04fc964ff", IsPage: false, MaxAge: 604800, SharedMaxAge: -1, UserAgnostic: true, SkipOutputCache: true, TenantAgnostic: true)
     ];
 
     //#if (multitenant == true)
-    /// <summary>A signed-in caller of a multi-tenant project always carries its tenant, which keeps its answers out of the edge and the client caches.</summary>
+    /// <summary>A signed-in caller of a multi-tenant project always carries its tenant: a request of hers that doesn't name it in the url keeps no edge or client lifetime.</summary>
     public const bool SignedInCarriesTenant = true;
     //#else
     //#if (IsInsideProjectTemplate == true)
@@ -459,8 +462,9 @@ public static class ResponseCachingFacts
     //#if (multitenant == true)
     public const string AuthDelegatingHandlerFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/HttpMessageHandlers/AuthDelegatingHandler.cs";
 
+    public const string TenantInUrlMiddlewareFile = "src/Server/Boilerplate.Server.Api/Features/Tenants/TenantInUrlMiddleware.cs";
+
     public static readonly GuideExcerpt TenantRules = new(PolicyFile, """
-        // An authenticated request resolves its tenant from the user's claim rather than from the host.
         var currentTenantId = context.HttpContext.User.GetTenantId();
         if (currentTenantId is not null)
         {
@@ -469,28 +473,51 @@ public static class ResponseCachingFacts
 
         // ...
 
-        if (currentTenantId is not null || context.HttpContext.Request.Query.ContainsKey(AppResponseCacheAttribute.TenantQueryParameterName))
+        if (currentTenantId is not null
+            && context.HttpContext.Request.Query.ContainsKey(AppResponseCacheAttribute.TenantQueryParameterName) is false
+            && responseCacheAtt.TenantAgnostic is false)
         {
-            // ... it never becomes a response header, so the output cache is the only cache that can see it.
+            // ... the edge would hand every visitor of store-a.com someone's own products as store A's catalogue.
             clientCacheTtl = -1;
             edgeCacheTtl = -1;
         }
-        """, [5, 10, 13, 14]);
+        """, [4, 10, 11, 14, 15]);
 
     public static readonly GuideExcerpt TenantInUrl = new(AuthDelegatingHandlerFile, """
-        if (request.Method != HttpMethod.Get || request.RequestUri is not { IsAbsoluteUri: true } requestUri)
-            return;
+            if (isInternalRequest)
+            {
+                SetTenantInUrl(request);
+            }
 
-        if (IAuthTokenProvider.ParseAccessToken(request.Headers.Authorization?.Parameter, validateExpiry: false).GetTenantId() is not Guid tenantId)
-            return;
-
-        var query = requestUri.Query.TrimStart('?');
-
-        request.RequestUri = new UriBuilder(requestUri)
+            return await base.SendAsync(request, cancellationToken);
+        }
+        catch (KnownException _) when (_ is ForbiddenException or UnauthorizedException)
         {
-            Query = FormattableString.Invariant($"{query}{(query.Length is 0 ? "" : "&")}{AppResponseCacheAttribute.TenantQueryParameterName}={tenantId}")
-        }.Uri;
-        """, [11]);
+            // ... refresh the access token
+            var accessToken = await authManager.RefreshToken(requestedBy: nameof(AuthDelegatingHandler));
+
+            request.Headers.Authorization = accessToken is null ? null : new AuthenticationHeaderValue("Bearer", accessToken);
+            SetTenantInUrl(request); // The refreshed token may name another tenant, or none when the refresh failed.
+
+            return await base.SendAsync(request, cancellationToken);
+        }
+        """, [3, 13, 14]);
+
+    public static readonly GuideExcerpt TenantInUrlCheck = new(TenantInUrlMiddlewareFile, """
+        public class TenantInUrlMiddleware(RequestDelegate next)
+        {
+            public async Task InvokeAsync(HttpContext context)
+            {
+                if (context.Request.Query.TryGetValue(AppResponseCacheAttribute.TenantQueryParameterName, out var tenantInUrl)
+                    && (Guid.TryParse(tenantInUrl, out var tenantId) is false || context.User.GetTenantId() != tenantId))
+                {
+                    throw new UnauthorizedException().WithData("Reason", "The tenant in the url is not the one of the access token.");
+                }
+
+                await next(context);
+            }
+        }
+        """, [5, 6, 8]);
     //#endif
 
     //#if (cloudflare == true)
@@ -565,6 +592,7 @@ public static class ResponseCachingFacts
         //#endif
         //#if (multitenant == true)
         new(AuthDelegatingHandlerFile),
+        new(TenantInUrlMiddlewareFile),
         //#endif
         new(PrerenderStateFile),
         new(AppMemoryCacheFile),
