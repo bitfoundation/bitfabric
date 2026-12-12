@@ -19,8 +19,10 @@ public partial class HomePage
     /// WebSite, bit Fabric as a SoftwareApplication, and this page. Only what the page and the legal pages show: no rating,
     /// review or price, as there are none (a price of 0 would read as the whole thing being free, which the claims table of
     /// bitfabric-internal/.agents/product-marketing.md rules out), and the features are the page's own day-one cards, in the
-    /// page's language.
+    /// page's language. Built once a page, rather than on every render.
     /// </summary>
+    private string SiteJsonLd => field ??= BuildSiteJsonLd();
+
     private string BuildSiteJsonLd()
     {
         // The origin, not this page's url: the same nodes are the site's identity under every culture prefix.
@@ -80,7 +82,7 @@ public partial class HomePage
     }
 
     /// <summary>The three values of the hero.</summary>
-    private (string Icon, string Title)[] Pills =>
+    private (string Icon, string Title)[] Pills => field ??=
     [
         (BitIconName.Lock, Localizer[nameof(AppStrings.AppHomePrivacyFirst)]),
         (BitIconName.Savings, Localizer[nameof(AppStrings.AppHomeCostOptimized)]),
@@ -88,7 +90,7 @@ public partial class HomePage
     ];
 
     /// <summary>Where each piece lives. Every line stays within the say/don't-say table of bitfabric-internal/specs/product.md.</summary>
-    private AppHomeTile[] Owns =>
+    private AppHomeTile[] Owns => field ??=
     [
         new(BitIconName.Code, Localizer[nameof(AppStrings.AppHomeCompareYourCode)], Localizer[nameof(AppStrings.AppHomeOwnCodeText)]),
         new(BitIconName.People, Localizer[nameof(AppStrings.AppHomeCompareYourUsers)], Localizer[nameof(AppStrings.AppHomeOwnUsersText)]),
@@ -102,7 +104,7 @@ public partial class HomePage
     /// film, is on /features. Payments name Stripe, Google Play and the App Store with nothing beside them, as /features
     /// shows them (bitfabric-internal/specs/home-page.md, 2026-11-30).
     /// </summary>
-    private AppHomeFeature[] DayOne =>
+    private AppHomeFeature[] DayOne => field ??=
     [
         new("website", BitIconName.Globe, Localizer[nameof(AppStrings.AppHomeAFastWebsiteSearchEnginesLove)], Localizer[nameof(AppStrings.AppHomePagesThatOpenFastAndAreReadyFor)]),
         new("two-step", BitIconName.Fingerprint, Localizer[nameof(AppStrings.AppHomeDayOneIdentity)], Localizer[nameof(AppStrings.AppHomeDayOneIdentityText)]),
@@ -117,7 +119,7 @@ public partial class HomePage
     ];
 
     /// <summary>How it works, in the order of bitfabric-internal/specs/getting-started.md. "Paste one line", never "run a command".</summary>
-    private (string Title, string Text)[] HowSteps =>
+    private (string Title, string Text)[] HowSteps => field ??=
     [
         (Localizer[nameof(AppStrings.AppHomeHowAnswer)], Localizer[nameof(AppStrings.AppHomeHowAnswerText)]),
         (Localizer[nameof(AppStrings.AppHomeHowPaste)], Localizer[nameof(AppStrings.AppHomeHowPasteText)]),
@@ -129,7 +131,7 @@ public partial class HomePage
     /// What a visitor who doubts it asks first (bitfabric-internal/.agents/product-marketing.md, Objections). The price isn't
     /// among them: /pricing answers it, and the page leads there.
     /// </summary>
-    private (string Question, string Answer)[] Questions =>
+    private (string Question, string Answer)[] Questions => field ??=
     [
         (Localizer[nameof(AppStrings.AppHomeQuestionAISeesCode)],
          Localizer[nameof(AppStrings.AppHomeAnswerAISeesCode)]),

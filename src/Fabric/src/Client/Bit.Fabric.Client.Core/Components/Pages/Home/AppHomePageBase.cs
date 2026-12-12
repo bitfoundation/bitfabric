@@ -16,7 +16,7 @@ public abstract partial class AppHomePageBase : AppPageBase
     /// The hero's title, a sentence a line: it is two short sentences in every language, and a width that puts one
     /// language's on two lines breaks another's in the middle of one, as 18ch left the Persian «صاحب» on a line alone.
     /// </summary>
-    protected string[] HeroTitleSentences => [.. SentenceEnd().Split(Localizer[nameof(AppStrings.AppHomeBuildWithAIOwnEverything)]).Where(sentence => sentence.Length > 0)];
+    protected string[] HeroTitleSentences => field ??= [.. SentenceEnd().Split(Localizer[nameof(AppStrings.AppHomeBuildWithAIOwnEverything)]).Where(sentence => sentence.Length > 0)];
 
     /// <summary>The space after a sentence's full stop, in the scripts the app's languages use.</summary>
     [GeneratedRegex(@"(?<=[.!?。！？।])\s*")]
@@ -61,7 +61,7 @@ public abstract partial class AppHomePageBase : AppPageBase
     /// The status notice's card on the home page and /features: a few lines rather than a film, since the notice shows only
     /// while something is wrong (bitfabric-internal/specs/monitoring.md, "The app shows it while something is wrong").
     /// </summary>
-    protected AppHomeFeature StatusNoticeFeature => new("status-notice", BitIconName.Health,
+    protected AppHomeFeature StatusNoticeFeature => field ??= new("status-notice", BitIconName.Health,
         Localizer[nameof(AppStrings.AppHomeDayOneStatusNotice)], Localizer[nameof(AppStrings.AppHomeDayOneStatusNoticeText)],
         Note: new(Localizer[nameof(AppStrings.AppHomeStatusNoticeLead)],
         [

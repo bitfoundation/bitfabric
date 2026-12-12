@@ -18,8 +18,11 @@ public partial class FeaturesPage
 
     /// <summary>
     /// The page as JSON-LD: a WebPage about bit Fabric (the home page's SoftwareApplication, by its
-    /// @id), the way back to the home page, and its bands in their order, each by its address on the page.
+    /// @id), the way back to the home page, and its bands in their order, each by its address on the page. Built once a page,
+    /// rather than on every render.
     /// </summary>
+    private string FeaturesJsonLd => field ??= BuildFeaturesJsonLd();
+
     private string BuildFeaturesJsonLd()
     {
         var siteUrl = new Uri(NavigationManager.BaseUri).GetLeftPart(UriPartial.Authority);
@@ -75,7 +78,7 @@ public partial class FeaturesPage
     }
 
     /// <summary>The old home page's six values, the first three of them in its hero.</summary>
-    private (string Icon, string Title, string Text)[] Values =>
+    private (string Icon, string Title, string Text)[] Values => field ??=
     [
         (BitIconName.Lock, Localizer[nameof(AppStrings.AppHomePrivacyFirst)], Localizer[nameof(AppStrings.AppHomeBitFabricNeverSeesYourCodeDataOr)]),
         (BitIconName.Savings, Localizer[nameof(AppStrings.AppHomeCostOptimized)], Localizer[nameof(AppStrings.AppHomeCostOptimizedText)]),
@@ -94,11 +97,46 @@ public partial class FeaturesPage
 
     [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
+    /// <summary>How many of the bands the page's first render draws in the browser.</summary>
+    private const int FirstBands = 2;
+
+    private bool areAllBandsShown;
+
+    /// <summary>
+    /// The bands the page draws now. All of them make a render of hundreds of components, which a phone running WebAssembly
+    /// takes seconds over with the screen frozen, so the first render in the browser draws the first bands, more than a phone's
+    /// screen holds, and the rest come right after the browser has painted them (See <see cref="ShowAllBands"/>). The
+    /// prerendered page, which search engines read, has them all, and so does a page opened at a band's address, which has to
+    /// be there to be scrolled to.
+    /// </summary>
+    private IEnumerable<AppHomeSection> ShownSections => areAllBandsShown || InPrerenderSession ? Sections : Sections.Take(FirstBands);
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        areAllBandsShown = new Uri(NavigationManager.Uri).Fragment.Length > 1;
+    }
+
     protected override async Task OnAfterFirstRenderAsync()
     {
         await base.OnAfterFirstRenderAsync();
 
+        await ShowAllBands();
+
         await LoadPictures();
+    }
+
+    private async Task ShowAllBands()
+    {
+        if (areAllBandsShown)
+            return;
+
+        // A timer rather than Task.Yield, which WebAssembly runs on before the browser has painted anything
+        await Task.Delay(1);
+
+        areAllBandsShown = true;
+        StateHasChanged();
     }
 
     private bool arePicturesWanted;
@@ -155,7 +193,7 @@ public partial class FeaturesPage
     }
 
     /// <summary>What the AI-DLC picture says, as a list.</summary>
-    private (string Title, string? Text)[] AiDlcSteps =>
+    private (string Title, string? Text)[] AiDlcSteps => field ??=
     [
         (Localizer[nameof(AppStrings.AppHomeAiDlcAsk)], Localizer[nameof(AppStrings.AppHomeAiDlcAskText)]),
         (Localizer[nameof(AppStrings.AppHomeAiDlcQuestions)], Localizer[nameof(AppStrings.AppHomeAiDlcQuestionsText)]),
@@ -168,7 +206,7 @@ public partial class FeaturesPage
     ];
 
     /// <summary>What the going live picture says, as a list. It names no type of the pictures' library, so it's here before them.</summary>
-    private (string Title, string? Text)[] GoingLiveSteps =>
+    private (string Title, string? Text)[] GoingLiveSteps => field ??=
     [
         (Localizer[nameof(AppStrings.AppHomeGoingLiveServed)], Localizer[nameof(AppStrings.AppHomeGoingLiveServedText)]),
         (Localizer[nameof(AppStrings.AppHomeGoingLiveOld)], null),
@@ -179,7 +217,7 @@ public partial class FeaturesPage
     ];
 
     /// <summary>What the protection picture says, as a list.</summary>
-    private (string Title, string? Text)[] ProtectionSteps =>
+    private (string Title, string? Text)[] ProtectionSteps => field ??=
     [
         (Localizer[nameof(AppStrings.AppHomeProtectionVisitors)], null),
         (Localizer[nameof(AppStrings.AppHomeProtectionFront)], Localizer[nameof(AppStrings.AppHomeProtectionFrontText)]),
@@ -212,7 +250,7 @@ public partial class FeaturesPage
             yield return (section.Features[split..], false);
     }
 
-    private AppHomeSection[] Sections =>
+    private AppHomeSection[] Sections => field ??=
     [
         new("platforms", Localizer[nameof(AppStrings.AppHomeEveryPlatformFromOneProject)], Localizer[nameof(AppStrings.AppHomeOneCodebaseBecomesYourAppsYour)],
         [
@@ -364,7 +402,7 @@ public partial class FeaturesPage
     ];
 
     /// <summary>A few lines rather than a film.</summary>
-    private AppHomeNote DatabaseNote => new(
+    private AppHomeNote DatabaseNote => field ??= new(
         Localizer[nameof(AppStrings.AppHomeYourAppComesWithPostgreSQLFastProven)],
         [],
         Localizer[nameof(AppStrings.AppHomeIfAClientOfYoursWantsAnotherDatabase)]);
@@ -378,7 +416,7 @@ public partial class FeaturesPage
     /// AndroidMavenLibrary item in a binding project, and for Objective-C and Swift a binding library or Native Library Interop, as
     /// no package manager installs them straight.
     /// </summary>
-    private AppHomeNote LibrariesDetails => new(
+    private AppHomeNote LibrariesDetails => field ??= new(
         Localizer[nameof(AppStrings.AppHomeAnyLibraryLead)],
         [
             ("C# .NET", Localizer[nameof(AppStrings.AppHomeAnyLibraryCSharp)]),
@@ -389,7 +427,7 @@ public partial class FeaturesPage
         Localizer[nameof(AppStrings.AppHomeAddingALibraryTakesALittleSetup)]);
 
     /// <summary>Which apps each computer runs while you build, and that the pipeline builds them all anyway.</summary>
-    private AppHomeNote ComputersNote => new(
+    private AppHomeNote ComputersNote => field ??= new(
         Localizer[nameof(AppStrings.AppHomeBuildOnWhicheverComputerYouHaveWhile)],
         [
             ("Windows", Localizer[nameof(AppStrings.AppHomeAndroidWindowsAndTheWeb)]),
@@ -399,9 +437,9 @@ public partial class FeaturesPage
         Localizer[nameof(AppStrings.AppHomeThatSOnlyForTryingThemAsYouBuildYou)]);
 
     /// <summary>The landing page's scores, as the samples on landingpage.bitplatform.dev get them on a phone.</summary>
-    private string[] Scores => [Localizer[nameof(AppStrings.AppHomePerformance)], Localizer[nameof(AppStrings.Accessibility)], Localizer[nameof(AppStrings.AppHomeBestPractices)], Localizer[nameof(AppStrings.AppHomeSEO)]];
+    private string[] Scores => field ??= [Localizer[nameof(AppStrings.AppHomePerformance)], Localizer[nameof(AppStrings.Accessibility)], Localizer[nameof(AppStrings.AppHomeBestPractices)], Localizer[nameof(AppStrings.AppHomeSEO)]];
 
-    private (string Name, string Text, string Url)[] Customers =>
+    private (string Name, string Text, string Url)[] Customers => field ??=
     [
         ("Rigid Robotics", Localizer[nameof(AppStrings.AppHomeAnIoTAndMachineLearningPlatformFor)], "https://rigidrobotics.com/"),
         ("Antargyan", Localizer[nameof(AppStrings.AppHomeAppsForMoreThan500000Students)], "https://www.antargyan.ai/"),
@@ -415,7 +453,7 @@ public partial class FeaturesPage
     /// environment's installer (2026-11-10): Production's on bitfabric.co, Test's on Test. The admin panel's iOS app is
     /// its macOS one too.
     /// </summary>
-    private AppHomeTry[] Tries =>
+    private AppHomeTry[] Tries => field ??=
     [
         new("bit Fabric", Localizer[nameof(AppStrings.AppHomeBitFabricItselfIsBuiltWithBitFabric)],
             [(Localizer[nameof(AppStrings.AppHomeWeb)], "https://bitfabric.co"), ("Android", null), ("iOS", null), ("Windows", clientCoreSettings.WindowsDownloadUrl), ("macOS", null)]),
