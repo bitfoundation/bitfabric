@@ -1,5 +1,5 @@
 // What the home page and /features (and /contents), /pricing and /trust share: the page's frame, its hero, its bands, their questions,
-// the closing call to action and "Get started" on the screen's edge. Each page imports it into its own scoped styles.
+// the closing call to action. Each page imports it into its own scoped styles; "Get started" on the screen's edge has its own (AppHomeDock).
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
@@ -134,48 +134,4 @@
     border-radius: $bit-shape-radius-surface;
     background: $bit-color-background-secondary;
     text-align: center;
-}
-
-// "Get started" at hand down the page: a tab on the screen's edge, on the side the text reads towards, half-way down, the
-// way landingpage.bitplatform.dev/accounting keeps its own. The AI chatbot's floating button
-// keeps the bottom corner, on every page.
-.ah-dock {
-    position: fixed;
-    top: 50%;
-    inset-inline-end: 0;
-    z-index: $bit-zindex-callout;
-    transform: translateY(-50%);
-}
-
-.ah-dock-inner {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(100%);
-    transition: opacity $bit-motion-duration $bit-motion-easing, transform $bit-motion-duration $bit-motion-easing, visibility $bit-motion-duration;
-
-    &:dir(rtl) {
-        transform: translateX(-100%);
-    }
-
-    .is-shown > & {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        transition: none;
-    }
-}
-
-::deep .ah-dock-button {
-    --bit-Button-padding: 1rem .625rem;
-    writing-mode: vertical-rl;
-    white-space: nowrap;
-    border-radius: $bit-shape-radius-surface 0 0 $bit-shape-radius-surface;
-    box-shadow: $bit-box-shadow-callout;
-
-    &:dir(rtl) {
-        border-radius: 0 $bit-shape-radius-surface $bit-shape-radius-surface 0;
-    }
 }
