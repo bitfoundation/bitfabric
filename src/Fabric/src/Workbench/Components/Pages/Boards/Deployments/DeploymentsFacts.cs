@@ -23,7 +23,10 @@ public sealed record DeploymentGroup(string Title, string Line, Deployment[] Ite
 /// </summary>
 public static class DeploymentsFacts
 {
-    public const string ReadOn = "2026-12-08";
+    public const string ReadOn = "2026-12-12";
+
+    // The sources not read again on ReadOn: the demo server's own settings and Microsoft Learn.
+    private const string FirstReadOn = "2026-12-08";
 
     public static readonly DeployFactorGroup[] FactorGroups =
     [
@@ -62,6 +65,14 @@ public static class DeploymentsFacts
         [
             new("mono", "Mono"),
             new("coreclr", "CoreCLR"),
+            new("nativeAot", "Native AOT"),
+        ]),
+        new("Desktop build", BitIconName.Build,
+        [
+            new("x64", "64-bit"),
+            new("x86", "32-bit"),
+            new("r2r", "ReadyToRun"),
+            new("r2rComposite", "Composite ReadyToRun"),
         ]),
         new("Features", BitIconName.Puzzle,
         [
@@ -141,15 +152,15 @@ public static class DeploymentsFacts
                 ["static", "clientSide", "net10", "wasm", "interpreter", "mono", "appInsights", "sentry", "signalR", "multitenant", "admin", "swa"],
                 "Material theme. The browser runs everything."),
             new("adminpanel-windows", "AdminPanel for Windows", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "r2"],
+                ["windows", "net11", "hybrid", "coreclr", "x64", "r2rComposite", "appInsights", "signalR", "multitenant", "admin", "r2"],
                 Link: "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup.exe"),
             new("adminpanel-linux", "AdminPanel for Linux", "AppImage", BitIconName.TVMonitor,
-                ["linux", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "r2"],
-                "GTK 4 and WebKitGTK 6.0, through .NET MAUI's GTK 4 backend.",
+                ["linux", "net11", "hybrid", "coreclr", "x64", "r2r", "appInsights", "signalR", "multitenant", "admin", "r2"],
+                "GTK 4 and WebKitGTK 6.0, through .NET MAUI's GTK 4 backend. Its download address isn't live yet.",
                 Link: "https://linux-adminpanel.bitfabric.co/AdminPanel.Client.Linux.AppImage"),
             new("adminpanel-android", "AdminPanel for Android", "Google Play", BitIconName.CellPhone,
-                ["android", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "play"],
-                "No Sentry: Sentry won't build an Android app whose assemblies ship uncompressed, which keeps Google Play's updates small.",
+                ["android", "net11", "hybrid", "nativeAot", "appInsights", "signalR", "multitenant", "admin", "play"],
+                "On bit packages made for it, its first screen shows in about half the time. Its build puts back the app links Native AOT drops.",
                 Link: "https://play.google.com/store/apps/details?id=com.bitplatform.AdminPanel.Template"),
             new("adminpanel-ios", "AdminPanel for iOS", "App Store", BitIconName.Phone,
                 ["ios", "net11", "hybrid", "coreclr", "appInsights", "sentry", "signalR", "multitenant", "admin", "testflight"],
@@ -158,7 +169,7 @@ public static class DeploymentsFacts
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "multitenant", "sales", "iis"],
                 "The web app and its api in one site."),
             new("sales-windows", "Sales for Windows", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "sales", "r2"],
+                ["windows", "net11", "hybrid", "coreclr", "x64", "r2rComposite", "appInsights", "signalR", "multitenant", "sales", "r2"],
                 Link: "https://windows-sales.bitfabric.co/SalesModule.Client.Windows-win-Setup.exe"),
             new("todo-web", "Todo", "todo.bitfabric.co", BitIconName.Website,
                 ["web", "net10", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "noModule", "sample", "iis"]),
@@ -175,7 +186,8 @@ public static class DeploymentsFacts
                 ["static", "clientSide", "net10", "wasm", "interpreter", "mono", "noModule", "sample", "swa"],
                 "The smallest download: no SignalR, no Brouter."),
             new("todo-windows", "Todo for Windows", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net10", "hybrid", "coreclr", "appInsights", "signalR", "noModule", "sample", "r2"],
+                ["windows", "net10", "hybrid", "coreclr", "x86", "appInsights", "signalR", "noModule", "sample", "r2"],
+                "Its build keeps it 32-bit, without ReadyToRun.",
                 Link: "https://windows-todo.bitfabric.co/TodoSample.Client.Windows-win-Setup.exe"),
             new("todo-android", "Todo for Android", "Google Play", BitIconName.CellPhone,
                 ["android", "net10", "hybrid", "coreclr", "appInsights", "sentry", "signalR", "noModule", "sample", "play"],
@@ -203,7 +215,8 @@ public static class DeploymentsFacts
                 ["workbench", "serverSide", "net11", "server", "prerender", "coreclr", "noModule", "compose"],
                 "Behind Cloudflare Access; Blazor Server in Development and in Production."),
             new("fabric-test-windows", "Test Windows app", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "noModule", "r2"],
+                ["windows", "net11", "hybrid", "coreclr", "x64", "r2rComposite", "appInsights", "signalR", "multitenant", "noModule", "r2"],
+                "From its next build: today's 1.0.18-build.50 is 32-bit, without ReadyToRun.",
                 Link: "https://windows-test.bitfabric.co/co.bitfabric.app.test-win-Setup.exe"),
             new("fabric-prod-web", "Production web app", "bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
@@ -212,7 +225,8 @@ public static class DeploymentsFacts
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"],
                 Link: "https://api.bitfabric.co/health"),
             new("fabric-prod-windows", "Production Windows app", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "noModule", "r2"],
+                ["windows", "net11", "hybrid", "coreclr", "x64", "r2rComposite", "appInsights", "signalR", "multitenant", "noModule", "r2"],
+                "From the next release: today's 1.0.18 is 32-bit, without ReadyToRun.",
                 Link: "https://windows.bitfabric.co/co.bitfabric.app-win-Setup.exe"),
         ]),
         new("bitplatform", "bitplatform's sites, the BlazorUI demo's apps and every library's demo; the sites run on IIS behind Cloudflare.",
@@ -226,7 +240,7 @@ public static class DeploymentsFacts
                 ["web", "net11", "wasm", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "mcp", "iis"],
                 "Also the api of the BlazorUI demo's apps."),
             new("blazorui-windows", "BlazorUI demo for Windows", "Windows installer", BitIconName.WindowsLogo,
-                ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "r2"],
+                ["windows", "net11", "hybrid", "coreclr", "x86", "r2rComposite", "appInsights", "signalR", "r2"],
                 Link: "https://windows-components.bitplatform.dev/Bit.BlazorUI.Demo.Client.Windows-win-Setup.exe"),
             new("blazorui-android", "BlazorUI demo for Android", "Google Play", BitIconName.CellPhone,
                 ["android", "net11", "hybrid", "coreclr", "appInsights", "sentry", "signalR", "play"],
@@ -286,11 +300,13 @@ public static class DeploymentsFacts
     [
         new("bitfabric: cd-demo-adminpanel.yml, cd-demo-sales.yml, cd-demo-todo.yml, cd-demo-landingpage.yml and cd-demo-workbench.yml", "https://github.com/bitfoundation/bitfabric/tree/main/.github/workflows", ReadOn),
         new("bitfabric: cd-fabric.yml", "https://github.com/bitfoundation/bitfabric/blob/main/.github/workflows/cd-fabric.yml", ReadOn),
-        new("bit Boilerplate's template.json (option defaults) and Client.Maui csproj (Android and iOS runtimes)", "https://github.com/bitfoundation/bitfabric/tree/main/src/Boilerplate/Bit.Boilerplate", ReadOn),
-        new("The demo server's appsettings.json of each IIS site (BlazorMode and PrerenderEnabled only)", null, ReadOn),
+        new("bit Boilerplate's template.json (option defaults), Client.Maui csproj (Android and iOS runtimes, Native AOT) and Client.Windows csproj (64-bit, composite ReadyToRun)", "https://github.com/bitfoundation/bitfabric/tree/main/src/Boilerplate/Bit.Boilerplate", ReadOn),
+        new("bitplatform #15741, #15752 and #15757: the packages work in a Native AOT app", "https://github.com/bitfoundation/bitplatform/pull/15741", ReadOn),
+        new("dotnet/android #14144: Native AOT drops the app links' autoVerify", "https://github.com/dotnet/android/issues/14144", ReadOn),
+        new("The demo server's appsettings.json of each IIS site (BlazorMode and PrerenderEnabled only)", null, FirstReadOn),
         new("bitplatform: cd.*.yml, all.apps.cd.yml and the deploy-to-server action on develop", "https://github.com/bitfoundation/bitplatform/tree/develop/.github/workflows", ReadOn),
         new("bitplatform: the BlazorUI demo's projects and each library's Demo project (target framework, render mode, telemetry)", "https://github.com/bitfoundation/bitplatform/tree/develop/src", ReadOn),
-        new("Microsoft Learn: What's new in .NET MAUI for .NET 11", "https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11", ReadOn),
-        new("Microsoft Learn: What's new in the .NET 11 runtime (CoreCLR on WebAssembly is opt-in)", "https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/runtime#webassembly-improvements", ReadOn),
+        new("Microsoft Learn: What's new in .NET MAUI for .NET 11", "https://learn.microsoft.com/dotnet/maui/whats-new/dotnet-11", FirstReadOn),
+        new("Microsoft Learn: What's new in the .NET 11 runtime (CoreCLR on WebAssembly is opt-in)", "https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/runtime#webassembly-improvements", FirstReadOn),
     ];
 }

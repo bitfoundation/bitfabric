@@ -4617,6 +4617,9 @@
     <data name="DeploymentsBoardVersion2" xml:space="preserve">
         <value>يضيف AdminPanel لـ Linux، بصيغة AppImage تحدّث نفسها.</value>
     </data>
+    <data name="DeploymentsBoardVersion3" xml:space="preserve">
+        <value>يضيف Native AOT في تطبيق Android لـ AdminPanel، و64-bit أو 32-bit وReadyToRun في تطبيقات سطح المكتب.</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>القياس عن بُعد</value>
     </data>

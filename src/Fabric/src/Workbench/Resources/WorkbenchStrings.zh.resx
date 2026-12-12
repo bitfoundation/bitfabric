@@ -4617,6 +4617,9 @@
     <data name="DeploymentsBoardVersion2" xml:space="preserve">
         <value>新增 Linux 版 AdminPanel，一个可自动更新的 AppImage。</value>
     </data>
+    <data name="DeploymentsBoardVersion3" xml:space="preserve">
+        <value>新增 AdminPanel Android 应用的 Native AOT，以及桌面应用的 64 位或 32 位与 ReadyToRun。</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>遥测</value>
     </data>

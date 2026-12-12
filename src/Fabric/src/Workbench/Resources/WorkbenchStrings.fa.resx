@@ -4620,6 +4620,9 @@
     <data name="DeploymentsBoardVersion2" xml:space="preserve">
         <value>AdminPanel برای Linux را اضافه می‌کند، یک AppImage که خودش به‌روز می‌شود.</value>
     </data>
+    <data name="DeploymentsBoardVersion3" xml:space="preserve">
+        <value>Native AOT را در اپ Android ِ AdminPanel، و 64-bit یا 32-bit و ReadyToRun را در اپ‌های دسکتاپ اضافه می‌کند.</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>تله‌متری</value>
     </data>

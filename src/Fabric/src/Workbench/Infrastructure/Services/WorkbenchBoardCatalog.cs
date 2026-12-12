@@ -100,7 +100,8 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-07T12:30:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion1)),
-                new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion2))
+                new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion2)),
+                new(3, "2026-12-12T13:40:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion3))
             ]
         }
     ];
