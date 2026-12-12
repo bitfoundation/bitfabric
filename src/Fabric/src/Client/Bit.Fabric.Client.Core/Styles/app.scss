@@ -5,10 +5,16 @@
 
 * {
     box-sizing: border-box;
-    font-family: $bit-typography-font-family;
+    // Inherited rather than set on every element, so a part with a font of its own, such as code in a monospace font,
+    // keeps it for what it holds.
+    font-family: inherit;
     -webkit-text-size-adjust: none;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: $bit-typography-font-family;
 }
 
 html, body, #app-container {
