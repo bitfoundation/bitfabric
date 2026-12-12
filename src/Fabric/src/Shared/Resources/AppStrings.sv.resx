@@ -11410,6 +11410,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>Skriver profilen som gör webbappen snabb medan dess nedladdning förblir liten.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installerar bits VS Code-tillägg.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>Visar vad bit CLI rapporterar till bit platform-teamet, och ändrar det.</value>
   </data>

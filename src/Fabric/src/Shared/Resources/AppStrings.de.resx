@@ -11410,6 +11410,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>Schreibt das Profil, das die Web-App schnell macht, während ihr Download klein bleibt.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installiert die VS Code-Erweiterung von bit.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>Zeigt, was bit CLI an das Team von bit platform meldet, und ändert es.</value>
   </data>

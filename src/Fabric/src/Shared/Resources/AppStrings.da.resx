@@ -11347,6 +11347,9 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>Skriver den profil, der gør webappen hurtig, mens dens download forbliver lille.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installerer bits VS Code-udvidelse.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>Viser, hvad bit CLI rapporterer til bit platform-teamet, og ændrer det.</value>
   </data>

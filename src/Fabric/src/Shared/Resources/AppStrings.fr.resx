@@ -11410,6 +11410,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>Écrit le profil qui rend l’application web rapide tout en gardant son téléchargement léger.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Installe l’extension VS Code de bit.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>Montre ce que bit CLI transmet à l’équipe bit platform, et permet de le modifier.</value>
   </data>

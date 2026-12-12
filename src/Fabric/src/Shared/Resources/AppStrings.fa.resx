@@ -11412,6 +11412,9 @@
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>profileی را می‌نویسد که وب‌اپ را سریع می‌کند و حجم دانلودش را کم نگه می‌دارد.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>extension bit را در VS Code نصب می‌کند.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>نشان می‌دهد bit CLI چه چیزی را به تیم bit platform گزارش می‌دهد، و آن را تغییر می‌دهد.</value>
   </data>

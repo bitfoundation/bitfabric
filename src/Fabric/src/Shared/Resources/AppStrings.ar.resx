@@ -11410,6 +11410,9 @@
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>يكتب الملف التعريفي الذي يجعل تطبيق الويب سريعًا مع بقاء حجم تنزيله صغيرًا.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>يثبّت إضافة bit في VS Code.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>يعرض ما يبلّغ به bit CLI فريق bit platform، ويغيّره.</value>
   </data>
