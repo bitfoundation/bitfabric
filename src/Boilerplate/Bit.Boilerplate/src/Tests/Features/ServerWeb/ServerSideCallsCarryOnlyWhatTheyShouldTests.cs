@@ -77,23 +77,26 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
     /// container's or a loopback binding, while the visitor and the api's links know only its public address. The api has
     /// to see each call as if it had come in there: from the visitor's ip, over the public scheme, at the public host -
     /// otherwise it redirects the call to https wherever it knows an https port, and hands back links, such as the external
-    /// sign-in one, to the private address, which the browser cannot open.
+    /// sign-in one, to the private address, which the browser cannot open. A relative <c>ServerAddress</c> puts the public
+    /// address on this host, wherever the visitor reached it.
     /// </summary>
     [TestMethod]
-    public async Task ServerSideCallsOverAPrivateAddressReachTheApiAtItsPublicAddress()
+    [DataRow("https://api.example.com/", DisplayName = "Absolute ServerAddress")]
+    [DataRow("/", DisplayName = "Relative ServerAddress")]
+    public async Task ServerSideCallsOverAPrivateAddressReachTheApiAtItsPublicAddress(string serverAddress)
     {
-        var publicAddress = new Uri("https://api.example.com/");
-
         await using var server = new AppTestServer();
 
         // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
         await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
                            configureTestConfiguration: configuration =>
                            {
-                               configuration["ServerAddress"] = publicAddress.ToString();
+                               configuration["ServerAddress"] = serverAddress;
                                configuration["ServerSideHttpClientBaseAddress"] = server.ApiAppAddress.ToString();
                            })
             .Start(TestContext.CancellationToken);
+
+        var publicAddress = new Uri(server.WebAppAddress, serverAddress);
 
         await using var scope = server.WebApp.Services.CreateAsyncScope();
 

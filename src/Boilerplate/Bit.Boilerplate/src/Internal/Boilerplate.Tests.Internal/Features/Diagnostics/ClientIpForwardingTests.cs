@@ -72,32 +72,41 @@ public partial class ClientIpForwardingTests : AppTestBase
 
         // The page runs itself over http on load. Matched by name, so the second half can't pass on the first's answer.
         await Expect(report).ToContainTextAsync("Via: Http", patience);
-        await AssertPublicIp(report, publicIps, serverIps);
+        var httpIp = await AssertPublicIp(report, publicIps, serverIps);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Ask over SignalR" }).ClickAsync();
 
         await Expect(report).ToContainTextAsync("Via: SignalR", patience);
-        await AssertPublicIp(report, publicIps, serverIps);
+        var signalRIp = await AssertPublicIp(report, publicIps, serverIps);
+
+        AssertTellsTheBrowserFromTheServer([httpIp, signalRIp], serverIps);
     }
 
-    private async Task AssertPublicIp(ILocator report, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps)
+    private async Task<string> AssertPublicIp(ILocator report, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps)
     {
         var rendered = await report.InnerTextAsync();
 
-        AssertBrowsersIp(ReadClientIps(rendered).Single(), publicIps, serverIps, $"Report:{Environment.NewLine}{rendered}");
+        return AssertBrowsersIp(ReadClientIps(rendered).Single(), publicIps, serverIps, $"Report:{Environment.NewLine}{rendered}");
     }
 
-    /// <summary>
-    /// The browser's ip and none of the server's. One that is both, such as the address a network's machines share
-    /// behind NAT, can't tell a forwarded ip from the server's own.
-    /// </summary>
-    private static void AssertBrowsersIp(string reportedIp, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps, string source)
+    private static string AssertBrowsersIp(string reportedIp, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps, string source)
     {
         Assert.Contains(reportedIp, publicIps,
             $"The api reported '{reportedIp}' as the browser's ip, which is none of [{string.Join(", ", publicIps)}]{(serverIps.Contains(reportedIp) ? ", but is the server's own" : "")}. {source}");
 
-        if (serverIps.Contains(reportedIp))
-            Assert.Inconclusive($"The api reported '{reportedIp}', which is the browser's ip and the server's as well, so it can't tell the two apart. Run the browser on a machine with an address of its own (PLAYWRIGHT_SERVER_ENDPOINT).");
+        return reportedIp;
+    }
+
+    /// <summary>
+    /// Called once the test's other checks passed. An ip that is the browser's and the server's as well, such as the
+    /// address a network's machines share behind NAT, can't tell a forwarded ip from the server's own.
+    /// </summary>
+    private static void AssertTellsTheBrowserFromTheServer(IEnumerable<string> reportedIps, IReadOnlyCollection<string> serverIps)
+    {
+        var sharedIps = reportedIps.Where(serverIps.Contains).Distinct().ToArray();
+
+        if (sharedIps.Length > 0)
+            Assert.Inconclusive($"The api reported '{string.Join("', '", sharedIps)}', the browser's ip and the server's as well, so it can't tell the two apart. Run the browser on a machine with an address of its own (PLAYWRIGHT_SERVER_ENDPOINT).");
     }
 
     /// <summary>
@@ -125,9 +134,11 @@ public partial class ClientIpForwardingTests : AppTestBase
 
         var decoded = WebUtility.HtmlDecode(html);
 
-        AssertBrowsersIp(ReadClientIps(decoded).First(), publicIps, serverIps, $"It came from {app}'s prerender.");
+        var reportedIp = AssertBrowsersIp(ReadClientIps(decoded).First(), publicIps, serverIps, $"It came from {app}'s prerender.");
 
         AssertCaller(decoded, signedIn: false, sessionId: null);
+
+        AssertTellsTheBrowserFromTheServer([reportedIp], serverIps);
     }
 
     /// <summary>

@@ -281,7 +281,8 @@ public static partial class Program
     /// the host of its public address, in the forwarded headers a CDN in front of it would set. Reached at a private
     /// address without them, the api takes that address for its own: it redirects the call to https wherever it knows an
     /// https port, and builds the token issuer and the links it hands back, such as the external sign-in one, from it.
-    /// None when the calls go to the public address itself.
+    /// A relative <c>ServerAddress</c> is taken against the address the request came in at. None when the calls go to the
+    /// public address itself, or with a relative <c>ServerAddress</c> and no request to take it against.
     /// </summary>
     private static (string Name, string Value)[] GetPublicServerAddressHeaders(IConfiguration configuration, string? serverSideHttpClientBaseAddress, Uri? requestBaseUrl)
     {

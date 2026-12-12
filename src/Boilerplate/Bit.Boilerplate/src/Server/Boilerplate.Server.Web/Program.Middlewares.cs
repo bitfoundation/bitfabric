@@ -268,8 +268,6 @@ public static partial class Program
             if (Uri.TryCreate(serverApiAddress, UriKind.Absolute, out _) is false)
                 throw new InvalidOperationException($"'{serverApiAddress}' is not an absolute address. Set ServerAddress (or ServerSideHttpClientBaseAddress) in appsettings.json.");
 
-            var publicServerAddressHeaders = GetPublicServerAddressHeaders(configuration, settings.ServerSideHttpClientBaseAddress, requestBaseUrl: null);
-
             // /api is here mostly for the two endpoints that set and remove the pre-rendering http cookie, which the client sends to this host.
             // If you're changing this to forward more, first check whether the client is connecting straight to the server api's address: that is faster.
             foreach (var pattern in new[] { "/api/{**catch-all}", "/hangfire/{**catch-all}" })
@@ -281,10 +279,16 @@ public static partial class Program
                 {
                     transform.AddXForwarded(ForwardedTransformActions.Remove).AddXForwardedFor();
 
-                    foreach (var (name, value) in publicServerAddressHeaders)
+                    transform.AddRequestTransform(context =>
                     {
-                        transform.AddRequestHeader(name, value, append: false);
-                    }
+                        foreach (var (name, value) in GetPublicServerAddressHeaders(configuration, settings.ServerSideHttpClientBaseAddress, context.HttpContext.Request.GetBaseUrl()))
+                        {
+                            RequestTransform.RemoveHeader(context, name);
+                            RequestTransform.AddHeader(context, name, value);
+                        }
+
+                        return ValueTask.CompletedTask;
+                    });
                 });
             }
             //#if (IsInsideProjectTemplate)
