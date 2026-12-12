@@ -100,6 +100,14 @@
         <TrimmerRootAssembly Include="Boilerplate.Client.Core" />
         <TrimmerRootAssembly Include="Boilerplate.Shared" />
     </ItemGroup>
+
+    <!-- The Android SDK gives Native AOT only this project's own satellite assemblies, so it adds the referenced projects' ones,
+         which hold AppStrings in every language but English. -->
+    <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_AndroidComputeIlcCompileInputs">
+        <ItemGroup>
+            <IlcSatelliteAssembly Include="%(ReferencePath.RootDir)%(ReferencePath.Directory)*\%(ReferencePath.Filename).resources.dll" Condition=" '%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference' " />
+        </ItemGroup>
+    </Target>
     <!--#endif-->
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">
