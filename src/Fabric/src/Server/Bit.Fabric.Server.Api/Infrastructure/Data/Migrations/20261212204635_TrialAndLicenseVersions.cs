@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261212195619_TrialAndLicenseVersions : Migration
+public partial class _20261212204635_TrialAndLicenseVersions : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,6 +32,19 @@ public partial class _20261212195619_TrialAndLicenseVersions : Migration
             nullable: true);
 
         migrationBuilder.AddColumn<string>(
+            name: "Country",
+            table: "IssuedLicenses",
+            type: "character varying(2)",
+            maxLength: 2,
+            nullable: true);
+
+        migrationBuilder.AddColumn<string>(
+            name: "Options",
+            table: "IssuedLicenses",
+            type: "jsonb",
+            nullable: true);
+
+        migrationBuilder.AddColumn<string>(
             name: "TemplateVersion",
             table: "IssuedLicenses",
             type: "character varying(50)",
@@ -52,6 +65,14 @@ public partial class _20261212195619_TrialAndLicenseVersions : Migration
 
         migrationBuilder.DropColumn(
             name: "CliVersion",
+            table: "IssuedLicenses");
+
+        migrationBuilder.DropColumn(
+            name: "Country",
+            table: "IssuedLicenses");
+
+        migrationBuilder.DropColumn(
+            name: "Options",
             table: "IssuedLicenses");
 
         migrationBuilder.DropColumn(

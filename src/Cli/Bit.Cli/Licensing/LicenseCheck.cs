@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Security.Cryptography;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Telemetry;
 using Spectre.Console;
 
 namespace Bit.Cli.Licensing;
@@ -162,8 +163,9 @@ public sealed class LicenseCheck(CliServices cli)
     }
 
     /// <summary>
-    /// The page that gets the project its license, free: <c>https://bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=</c>,
-    /// with the one-time code this bit waits for the license with, this bit's version and the project's bit Boilerplate version.
+    /// The page that gets the project its license, free: <c>https://bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=&amp;options=</c>,
+    /// with the one-time code this bit waits for the license with, this bit's version, the project's bit Boilerplate version
+    /// and, unless telemetry is off for the project, the options bit.json says it was made with, as <c>name:value,...</c>.
     /// </summary>
     public async Task<string> LinkAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken)
     {
@@ -182,6 +184,12 @@ public sealed class LicenseCheck(CliServices cli)
         if (bitJson.TemplateVersion is { } templateVersion)
         {
             query.Add($"template={Uri.EscapeDataString(templateVersion)}");
+        }
+
+        if (bitJson.Options is { Count: > 0 } options
+            && TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, bitJson.Directory) is { Level: TelemetryLevel.All, LogOnly: false })
+        {
+            query.Add($"options={string.Join(',', options.Select(option => $"{Uri.EscapeDataString(option.Key)}:{Uri.EscapeDataString(option.Value)}"))}");
         }
 
         return $"{LicenseOptions.SiteAddress}license?{string.Join('&', query)}";

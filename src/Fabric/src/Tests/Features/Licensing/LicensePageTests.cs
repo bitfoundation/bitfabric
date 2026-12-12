@@ -36,7 +36,7 @@ public class LicensePageTests
         await using var server = await StartServer(licenses, A.Fake<ITenantController>());
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit, versions: "&cli=11.0.0&template=11.0.0-pre-24");
+        var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit, versions: "&cli=11.0.0&template=11.0.0-pre-24&options=database:PostgreSQL,module:Admin");
 
         cut.WaitForAssertion(() => Assert.Contains("Contoso Labs", cut.Find(".team-one").TextContent));
         Assert.Contains(Commit, cut.Markup);
@@ -53,7 +53,8 @@ public class LicensePageTests
 
         A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>.That.Matches(request => request.Project == project && request.Name == "Contoso" && request.Commit == Commit
                                                                                     && request.Code == "abcdefghijklmnopqrstuvwx" && request.TeamId == team
-                                                                                    && request.CliVersion == "11.0.0" && request.TemplateVersion == "11.0.0-pre-24"), A<CancellationToken>._))
+                                                                                    && request.CliVersion == "11.0.0" && request.TemplateVersion == "11.0.0-pre-24"
+                                                                                    && request.Options!["database"] == "PostgreSQL" && request.Options["module"] == "Admin"), A<CancellationToken>._))
             .MustHaveHappenedOnceExactly();
     }
 

@@ -151,7 +151,7 @@ public partial class LicenseTests
 
     /// <summary>
     /// A trial, and a license the license page issues from bit CLI's link, keep the versions of bit CLI and bit Boilerplate
-    /// they name; one no version looks like is left out rather than refused.
+    /// they name, and the license the options the link carried; a version no version looks like is left out rather than refused.
     /// </summary>
     [TestMethod]
     public async Task TheVersions_Should_BeKeptWithTheTrialAndTheLicense()
@@ -168,7 +168,7 @@ public partial class LicenseTests
         await licenses.Trial(new() { Project = odd, Name = "Contoso", Commit = NewCommit(), CliVersion = "<b>11</b>", TemplateVersion = new string('1', 51) }, TestContext.CancellationToken);
 
         var team = await CreateTeam(client, "Contoso Labs");
-        var issued = await licenses.Issue(new() { Project = licensed, Name = "Contoso", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24" }, TestContext.CancellationToken);
+        var issued = await licenses.Issue(new() { Project = licensed, Name = "Contoso", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24", Options = new() { ["database"] = "PostgreSQL" } }, TestContext.CancellationToken);
 
         var trial = await TrialOf(server, versioned);
         Assert.AreEqual("11.0.0-pre-26", trial.CliVersion);
@@ -180,6 +180,7 @@ public partial class LicenseTests
         var license = await scope.ServiceProvider.GetRequiredService<AppDbContext>().IssuedLicenses.IgnoreQueryFilters().SingleAsync(row => row.ProjectId == issued.ProjectId, TestContext.CancellationToken);
         Assert.AreEqual("11.0.0", license.CliVersion);
         Assert.AreEqual("11.0.0-pre-24", license.TemplateVersion);
+        Assert.AreEqual("PostgreSQL", JsonSerializer.Deserialize(license.Options!, AppJsonContext.Default.DictionaryStringString)!["database"], "The options the link carried, as a trial keeps them.");
     }
 
     /// <summary>

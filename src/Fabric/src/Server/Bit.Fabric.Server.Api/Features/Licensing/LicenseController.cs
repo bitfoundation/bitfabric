@@ -147,6 +147,7 @@ public partial class LicenseController : AppControllerBase, ILicenseController
 
         var holder = team.Title ?? "";
         var expires = now.AddDays(AppSettings.Licensing.FreeDays);
+        var options = OptionsOf(request.Options);
 
         var license = new IssuedLicense
         {
@@ -162,7 +163,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             ClaimCodeHash = string.IsNullOrEmpty(code) ? null : Hash(code),
             ClaimExpiresOn = string.IsNullOrEmpty(code) ? null : now + AppSettings.Licensing.ClaimCodeLifetime,
             CliVersion = VersionOf(request.CliVersion),
-            TemplateVersion = VersionOf(request.TemplateVersion)
+            TemplateVersion = VersionOf(request.TemplateVersion),
+            Options = options,
+            Country = options is null ? null : CountryOf(Request.Headers["cf-ipcountry"])
         };
 
         await DbContext.IssuedLicenses.AddAsync(license, cancellationToken);
@@ -295,9 +298,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
     }
 
     /// <summary>
-    /// The template options a trial request sent, as the JSON the trial keeps, or null for none. They are names and values bit
-    /// CLI sends, so a request with more, or longer, than any template has is kept without them rather than refused: the
-    /// trial doesn't depend on them.
+    /// The template options a trial request or a license link sent, as the JSON the trial or the license keeps, or null for
+    /// none. They are names and values bit CLI sends, so a request with more, or longer, than any template has is kept without
+    /// them rather than refused: the trial and the license don't depend on them.
     /// </summary>
     private static string? OptionsOf(Dictionary<string, string>? options)
     {

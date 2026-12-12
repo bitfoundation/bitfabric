@@ -8,8 +8,8 @@ public partial class GrowthService
     /// <summary>
     /// The projects made in <paramref name="period"/>, newest first, a page at a time: the ones <see cref="GetData"/> counts
     /// as made on the period's days in the viewer's zone, CI's Trials left out the same way, each with its name, where it
-    /// stands, the teams that hold its License, the options and country its Trial kept, and the bit CLI and bit Boilerplate
-    /// versions its Trial, or with none its first License, named (the growth page's Projects tab, bitfabric-internal/specs/growth.md).
+    /// stands, the teams that hold its License, and the options, country and bit CLI and bit Boilerplate versions its Trial
+    /// kept, or with no Trial its Licenses (the growth page's Projects tab, bitfabric-internal/specs/growth.md).
     /// </summary>
     public async Task<GrowthProjectsDto> GetProjects(GrowthPeriod period, string? timeZone, int skip, int take, CancellationToken cancellationToken)
     {
@@ -65,7 +65,9 @@ public partial class GrowthService
                                             license.Tenant!.Title,
                                             license.Tenant.Name,
                                             license.CliVersion,
-                                            license.TemplateVersion
+                                            license.TemplateVersion,
+                                            license.Options,
+                                            license.Country
                                         })
                                         .ToListAsync(cancellationToken))
                          .OrderBy(license => license.IssuedOn)
@@ -89,8 +91,10 @@ public partial class GrowthService
                     TrialEndsOn = trial?.ExpiresOn,
                     LicensedOn = held.FirstOrDefault()?.IssuedOn,
                     Teams = [.. held.Select(license => string.IsNullOrWhiteSpace(license.Title) ? license.Name! : license.Title).Distinct()],
-                    Options = trial?.Options is { } options ? JsonSerializer.Deserialize(options, AppJsonContext.Default.DictionaryStringString) : null,
-                    Country = trial?.Country,
+                    Options = (trial is null ? held.FirstOrDefault(license => license.Options is not null)?.Options : trial.Options) is { } options
+                        ? JsonSerializer.Deserialize(options, AppJsonContext.Default.DictionaryStringString)
+                        : null,
+                    Country = trial is null ? held.FirstOrDefault(license => license.Options is not null)?.Country : trial.Country,
                     CliVersion = trial is null ? held.FirstOrDefault()?.CliVersion : trial.CliVersion,
                     TemplateVersion = trial is null ? held.FirstOrDefault()?.TemplateVersion : trial.TemplateVersion
                 };

@@ -692,7 +692,7 @@ Each run is also counted in two metrics, which carry only fields of those error 
 
 Neither carries the random ID, so they count runs, not machines.
 
-A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
+A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where. The link that gets a project its license carries the options of its `bit.json` the same way, so a project licensed without a trial has them too, and both name the bit and bit Boilerplate versions.
 
 Every run that fails, or has a step fail, is sent whole, at every setting. While telemetry isn't off, one in twenty of the runs that go fine is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
 

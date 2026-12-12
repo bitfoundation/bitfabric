@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Bit.Fabric.Server.Api.Infrastructure.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261212195619_TrialAndLicenseVersions")]
-partial class _20261212195619_TrialAndLicenseVersions
+[Migration("20261212204635_TrialAndLicenseVersions")]
+partial class _20261212204635_TrialAndLicenseVersions
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -794,6 +794,10 @@ partial class _20261212195619_TrialAndLicenseVersions
                     .HasMaxLength(50)
                     .HasColumnType("character varying(50)");
 
+                b.Property<string>("Country")
+                    .HasMaxLength(2)
+                    .HasColumnType("character varying(2)");
+
                 b.Property<string>("Document")
                     .IsRequired()
                     .HasMaxLength(2000)
@@ -812,6 +816,9 @@ partial class _20261212195619_TrialAndLicenseVersions
 
                 b.Property<DateTimeOffset>("IssuedOn")
                     .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Options")
+                    .HasColumnType("jsonb");
 
                 b.Property<string>("Plan")
                     .IsRequired()

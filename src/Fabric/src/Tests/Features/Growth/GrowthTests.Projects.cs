@@ -39,7 +39,7 @@ public partial class GrowthTests
             var team = await CreateTeam(admin, "Growth Labs");
             var licenses = admin.GetController<ILicenseController>();
             await licenses.Issue(new() { Project = demo, Name = "Demo.Todo", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
-            await licenses.Issue(new() { Project = withoutTrial, Name = "Tailspin.Fleet", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24" }, TestContext.CancellationToken);
+            await licenses.Issue(new() { Project = withoutTrial, Name = "Tailspin.Fleet", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24", Options = new() { ["module"] = "Admin" } }, TestContext.CancellationToken);
             await MoveLicense(server, demo, At(day.AddDays(-2), 15));
             await MoveLicense(server, withoutTrial, At(day.AddDays(-4), 10));
 
@@ -80,6 +80,7 @@ public partial class GrowthTests
             Assert.IsNull(tailspin.TrialEndsOn);
             Assert.AreEqual("11.0.0", tailspin.CliVersion, "The versions its License came with, with no Trial.");
             Assert.AreEqual("11.0.0-pre-24", tailspin.TemplateVersion);
+            Assert.AreEqual("Admin", tailspin.Options!["module"], "The options its License's link carried, with no Trial.");
 
             var month = await growth.GetProjects(GrowthPeriod.Month, "UTC", null, TestContext.CancellationToken);
             Assert.AreSequenceEqual(new[] { newer, older, demo, withoutTrial, lastMonth }, month.Projects.Select(project => project.Id).ToArray());

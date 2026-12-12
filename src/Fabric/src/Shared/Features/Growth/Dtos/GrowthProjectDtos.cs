@@ -56,7 +56,10 @@ public partial class GrowthProjectDto
     /// <summary>The teams that hold a License for it, the first to license it first.</summary>
     public string[] Teams { get; set; } = [];
 
-    /// <summary>The bit Boilerplate options it was made with, unless its bit CLI's telemetry was off; null otherwise.</summary>
+    /// <summary>
+    /// The bit Boilerplate options it was made with, as its Trial, or with none its first License that has them, kept them,
+    /// unless its bit CLI's telemetry was off; null otherwise.
+    /// </summary>
     public Dictionary<string, string>? Options { get; set; }
 
     /// <summary>The bit CLI version its Trial, or with none its first License, came from; null when that didn't say.</summary>
@@ -65,6 +68,6 @@ public partial class GrowthProjectDto
     /// <summary>Its bit Boilerplate version, as its Trial, or with none its first License, named it.</summary>
     public string? TemplateVersion { get; set; }
 
-    /// <summary>The two-letter code of the country its Trial was asked from, kept only with <see cref="Options"/>.</summary>
+    /// <summary>The two-letter code of the country its Trial, or the License its options came from, was asked from, kept only with <see cref="Options"/>.</summary>
     public string? Country { get; set; }
 }

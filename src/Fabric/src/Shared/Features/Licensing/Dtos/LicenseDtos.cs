@@ -72,6 +72,12 @@ public partial class IssueLicenseRequestDto
     /// <summary>The version of the bit CLI that printed the link.</summary>
     public string? CliVersion { get; set; }
 
+    /// <summary>
+    /// The bit Boilerplate options the project was made with, from its bit.json, which the link carries unless bit CLI's
+    /// telemetry is off; null otherwise. The license is the same with them or without them.
+    /// </summary>
+    public Dictionary<string, string>? Options { get; set; }
+
     /// <summary>The project's bit Boilerplate version, as its bit.json names it.</summary>
     public string? TemplateVersion { get; set; }
 }

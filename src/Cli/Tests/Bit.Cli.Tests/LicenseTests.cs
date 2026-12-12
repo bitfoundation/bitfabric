@@ -76,18 +76,26 @@ public class LicenseTests
         StringAssert.Contains(project.Host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
     }
 
-    /// <summary>The link names this bit's version and the project's bit Boilerplate version, which bit Fabric keeps with the license.</summary>
+    /// <summary>
+    /// The link names this bit's version and the project's bit Boilerplate version, and the options its bit.json says it was
+    /// made with unless telemetry is off, which bit Fabric keeps with the license: a project licensed with no Trial has them too.
+    /// </summary>
     [TestMethod]
-    public async Task TheLink_Should_NameTheVersions()
+    [DataRow(null, true)]
+    [DataRow("off", false)]
+    public async Task TheLink_Should_NameTheVersions_AndTheOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
             return;
 
-        using var project = await LicensedProject.CreateAsync();
-        File.WriteAllText(project.BitJsonPath, File.ReadAllText(project.BitJsonPath).Replace("\"template\": \"bit-bp\",", "\"template\": \"bit-bp\", \"version\": \"11.0.0\","));
+        using var project = await LicensedProject.CreateAsync(variables: telemetry is null ? null : new() { ["BIT_CLI_TELEMETRY"] = telemetry });
+        File.WriteAllText(project.BitJsonPath, File.ReadAllText(project.BitJsonPath).Replace("\"template\": \"bit-bp\",",
+            "\"template\": \"bit-bp\", \"version\": \"11.0.0\", \"options\": { \"database\": \"PostgreSQL\", \"module\": \"Admin\", \"aspire\": true, \"sentry\": \"bit-option-sentry\" },"));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
         StringAssert.Matches(project.Host.FlatOutput, new System.Text.RegularExpressions.Regex($"&code=[A-Za-z0-9_-]+&cli={System.Text.RegularExpressions.Regex.Escape(Uri.EscapeDataString(BuildInfo.Version))}&template=11\\.0\\.0"));
+        Assert.AreEqual(carries, project.Host.FlatOutput.Contains("&options=database:PostgreSQL,module:Admin,aspire:true ", StringComparison.Ordinal), project.Host.FlatOutput);
+        Assert.IsFalse(project.Host.FlatOutput.Contains("bit-option-", StringComparison.Ordinal), "A placeholder is no option.");
     }
 
     [TestMethod]
