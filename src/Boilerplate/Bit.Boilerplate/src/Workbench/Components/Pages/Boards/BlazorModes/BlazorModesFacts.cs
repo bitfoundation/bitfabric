@@ -73,15 +73,28 @@ public static class BlazorModesFacts
         new("Blazor takes over the same page, ready to use", "the page", true)
     ];
 
+    /// <summary>The mode the service worker ships with: FullOffline, which the offline database needs, or NoPrerender.</summary>
+    //#if (offlineDb == true)
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const string DefaultWorkerMode = "FullOffline";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
+    public const string DefaultWorkerMode = "NoPrerender";
+    //#endif
+
     /// <summary>The four modes of the service worker, in the order its file lists them.</summary>
     public static readonly BlazorModesWorkerMode[] WorkerModes =
     [
         new("FullOffline", "Traditional PWA: downloads everything, then runs",
             "Shows its download progress until every file is cached, then starts", "Starts from the cache",
-            "Every page", "Apps that must work offline, with a local database", "todo-offline.bitfabric.co/offline-todo", false),
+            "Every page", "Apps that must work offline, with a local database", "todo-offline.bitfabric.co/offline-todo", ShipsWith("FullOffline")),
         new("NoPrerender", "Modern PWA: starts at once, caches as it goes",
             "Starts at once and loads files as pages need them", "Starts from the cache; files fill in as pages are visited",
-            "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", true),
+            "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", ShipsWith("NoPrerender")),
         new("InitialPrerender", "Pre-rendered HTML on the first visit only",
             "Shows the server's pre-rendered page while the runtime loads", "Starts from the cache, with no pre-rendering on the server",
             "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "bitfabric.co", false),
@@ -217,10 +230,10 @@ public static class BlazorModesFacts
         <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
         """, [1]);
 
-    public static readonly GuideExcerpt WorkerModeLines = new(ServiceWorkerFile, """
-        // self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
+    public static readonly GuideExcerpt WorkerModeLines = new(ServiceWorkerFile, $$"""
+        {{CommentUnlessDefault("FullOffline")}}self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
 
-        self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
+        {{CommentUnlessDefault("NoPrerender")}}self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
 
         // self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
 
@@ -229,7 +242,11 @@ public static class BlazorModesFacts
         self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 
         self.importScripts('_content/Bit.Bswup/bit-bswup.sw.js');
-        """, [3, 11]);
+        """, [ShipsWith("FullOffline") ? 1 : 3, 11]);
+
+    private static bool ShipsWith(string mode) => mode == DefaultWorkerMode;
+
+    private static string CommentUnlessDefault(string mode) => ShipsWith(mode) ? "" : "// ";
 
     public static readonly GuideExcerpt AssetLists = new(ServiceWorkerFile, """
         // One worker serves two hosts: Server.Web's App.razor registers it as service-worker.js?host=server-web-project, the standalone
