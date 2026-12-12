@@ -10,7 +10,7 @@
                 <BitStack FillContent>
                     @if (PhoneNumber is not null)
                     {
-                        <BitTextField Value="@PhoneNumber" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.PhoneNumber)]" />
+                        <BitTextField Value="@PhoneNumber" Type="BitInputType.Tel" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.PhoneNumber)]" />
                     }
 
                     <BitPhoneInput @bind-Value="sendModel.PhoneNumber"

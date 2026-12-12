@@ -80,7 +80,7 @@ jobs:
 
       # bit setup and the other steps that can take long have a time limit of their own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --no-build
@@ -753,7 +753,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms windows --no-build
@@ -782,7 +782,7 @@ jobs:
       # Logs in to Azure with the job's OIDC token and points vpk at the Artifact Signing account, so vpk pack signs the app.
       - name: Sign the app with Artifact Signing
         if: vars.CODE_SIGNING_ACCOUNT != ''
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0
         timeout-minutes: 10
         with:
           endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
@@ -854,7 +854,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms android --no-build
@@ -959,7 +959,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms ios --no-build

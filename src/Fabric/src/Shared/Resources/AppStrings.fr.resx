@@ -6766,12 +6766,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Si {0} fonctionne en ce moment, ses incidents et ses 90 derniers jours.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Il n'y a pas de page de statut ici</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Vérifiez l'adresse, ou demandez à l'équipe de l'application où se trouve sa page de statut.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Abonné</value>
   </data>

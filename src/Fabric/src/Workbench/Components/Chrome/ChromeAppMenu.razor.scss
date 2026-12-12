@@ -58,7 +58,8 @@
         }
     }
 
-    // A long name, such as an email address, is cut short rather than pushing the bar past the screen
+    // A long name, such as an email address, is cut short rather than pushing the bar past the screen, at its own end
+    // whatever the page's direction
     .menu-displayname,
     .current-tenant {
         display: block;
@@ -66,6 +67,7 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        unicode-bidi: plaintext;
     }
 
     .time-zone-row {
@@ -76,5 +78,15 @@
     .time-zone-picker {
         min-width: 0;
         flex-grow: 1;
+    }
+
+    // An account's name and email read in their own direction, so each is cut at its own end, yet line up on the page's side
+    .account-text {
+        unicode-bidi: plaintext;
+        text-align: left;
+
+        &:dir(rtl) {
+            text-align: right;
+        }
     }
 }

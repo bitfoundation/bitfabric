@@ -9,19 +9,7 @@
              Description="@(status is null ? null : Localizer[nameof(AppStrings.MonitoringStatusPageDescription), status.Name ?? ""].Value)" />
 
 <div class="status-site">
-    @if (notFound || status is null)
-    {
-        <main class="site-main">
-            <section class="banner tone-nodata" role="status">
-                <span class="banner-icon"><BitIcon IconName="@BitIconName.Unknown" /></span>
-                <div>
-                    <BitText Typography="BitTypography.H5" Element="h1">@Localizer[nameof(AppStrings.MonitoringNoStatusPageHere)]</BitText>
-                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringNoStatusPageHereHelp)]</BitText>
-                </div>
-            </section>
-        </main>
-    }
-    else
+    @if (status is not null)
     {
         <header class="site-bar">
             <div class="brand">

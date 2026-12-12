@@ -3,14 +3,14 @@
 Create [bit Fabric](https://bitfabric.co) projects that are ready to run on Windows, macOS and Linux, translate `.resx` files with an LLM, decode stack traces minified by Bit.Minifier, and write the profiles that compile Blazor WebAssembly apps ahead of time.
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+dotnet tool install --global Bit.Cli --version 11.1.0
 bit new MyApp
 ```
 
 Or run it without installing anything:
 
 ```bash
-dnx Bit.Cli --version 11.1.0-pre-02 -- new MyApp
+dnx Bit.Cli --version 11.1.0 -- new MyApp
 ```
 
 It needs a .NET 10 SDK or later. `dnx` asks once before it downloads the package.
@@ -224,7 +224,7 @@ It needs the GitHub CLI, signed in with admin rights on the repository. For anot
 `bit new` and `bit setup` prepare CI machines too, so a pipeline needs no steps of its own for Node.js, workloads, Playwright or the development certificate. The pipelines bit Boilerplate ships install bit once per job and run it before they publish:
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+dotnet tool install --global Bit.Cli --version 11.1.0
 bit setup --platforms android --no-browsers --yes
 ```
 
@@ -472,7 +472,7 @@ In a pipeline:
 
 ```yaml
 - name: Install the bit CLI
-  run: dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+  run: dotnet tool install --global Bit.Cli --version 11.1.0
 
 - name: Translate .resx files
   env:
@@ -743,5 +743,5 @@ When a step fails, bit says right under it what it was doing: the exact command 
 
 | Before | Now |
 |---|---|
-| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.1.0-pre-02 -- translate`, or `bit translate` |
-| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.1.0-pre-02 -- decode map trace`, or `bit decode map trace` |
+| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.1.0 -- translate`, or `bit translate` |
+| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.1.0 -- decode map trace`, or `bit decode map trace` |

@@ -10,7 +10,7 @@
                 <BitStack FillContent>
                     @if (Email is not null)
                     {
-                        <BitTextField Value="@Email" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.Email)]" />
+                        <BitTextField Value="@Email" Type="BitInputType.Email" ReadOnly NoValidate Label="@Localizer[nameof(AppStrings.Email)]" />
                     }
 
                     <BitTextField @bind-Value="sendModel.Email"
