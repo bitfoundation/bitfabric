@@ -134,13 +134,16 @@
                         </li>
                         <li>
                             <BitText Typography="BitTypography.Body1">
-                                <b>bit CLI's reports</b>, while you use bit CLI on your computer - a random identifier for
-                                your installation, the command, how it ended, your operating system and versions, what failed,
-                                and the template options, tools and IDE you pick, never your name, your files or your
-                                project's code. Every run that fails is reported, and one in twenty of those that go well; how
-                                long each command and step took is counted for every run, without the identifier. We hold
-                                these to find and fix what fails or is slow on computers we never see, and to see which parts
-                                of bit are used (legitimate interests). You can object with <code>bit telemetry off</code>.
+                                <b>bit CLI's error reports</b>, while you use bit CLI on your computer and until you turn them
+                                off - a random identifier for your installation, the command, how it ended, your operating
+                                system and versions, and what failed, never your name, your files or your project's code.
+                                Every run that fails is reported, and one in twenty of those that go well; how long each command
+                                and step took is counted for every run, without the identifier. We hold these to find and fix
+                                what fails or is slow on computers we never see (legitimate interests).
+                                <code>DO_NOT_TRACK=1</code> turns them off whatever else is set, and
+                                <code>bit telemetry off</code> does too, unless a project's own setting or
+                                <code>BIT_CLI_TELEMETRY</code> says otherwise. Unless you set <code>bit telemetry errors</code>,
+                                they also carry the template options, tools and IDE you pick.
                             </BitText>
                         </li>
                         <li>

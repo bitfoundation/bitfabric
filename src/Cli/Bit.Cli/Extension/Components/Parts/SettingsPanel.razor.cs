@@ -27,7 +27,7 @@ public partial class SettingsPanel
         : CanChange is false
             ? L["Off: {0} turns it off on this computer.", Decision.Reason]
             : IsOn
-                ? L["bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths."]
+                ? L["bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it."]
                 : L["Off: nothing is sent from this project, by these pages or by any bit command run in it."];
 
     /// <summary>VS Code's display language, by its own name, such as Deutsch for de.</summary>

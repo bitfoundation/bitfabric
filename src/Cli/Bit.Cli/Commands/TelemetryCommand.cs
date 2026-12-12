@@ -111,7 +111,7 @@ public static class TelemetryCommand
                 cli.Console.Warn($"{decision.Reason} overrides the setting you just saved.");
             }
 
-            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
+            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only, or set BIT_CLI_TELEMETRY. DO_NOT_TRACK=1 turns everything off. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
             return CliApp.ExitOk;
         });
 

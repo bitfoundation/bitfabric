@@ -18,7 +18,7 @@ public static class TelemetryNotice
     {
         console.MarkupLine("[bold]Telemetry[/]  [grey]bit sends the bit platform team which step failed and why, so failed runs get fixed,[/]");
         console.MarkupLine("           [grey]and the template options and tools you pick; never paths or file contents.[/]");
-        console.MarkupLine($"           [grey]{Markup.Escape(DocsUrl)}[/]");
+        console.MarkupLine($"           [grey]Turn it off:[/] bit telemetry off [grey]· {Markup.Escape(DocsUrl)}[/]");
         console.WriteLine();
 
         settings.TelemetryNoticeVersion = Version;

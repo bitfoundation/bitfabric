@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Désactivé : {0} le désactive sur cet ordinateur.</value>
   </data>
-  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
-    <value>bit indique à ceux qui le créent quelle étape a échoué et pourquoi, et quelles options de modèle et quels outils vous choisissez : jamais votre code, vos données, des noms ou des chemins.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>bit indique à ceux qui le créent quelle étape a échoué et pourquoi, et quelles options de modèle et quels outils vous choisissez : jamais votre code, vos données, des noms ou des chemins. Désactivé, rien n'est envoyé depuis ce projet, ni par ces pages ni par une commande bit lancée dedans.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Désactivé : rien n'est envoyé depuis ce projet, ni par ces pages ni par une commande bit lancée dedans.</value>

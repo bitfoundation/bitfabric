@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Off: {0} turns it off on this computer.</value>
   </data>
-  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
-    <value>bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Off: nothing is sent from this project, by these pages or by any bit command run in it.</value>

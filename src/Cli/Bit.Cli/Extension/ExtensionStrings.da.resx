@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Fra: {0} slår det fra på denne computer.</value>
   </data>
-  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
-    <value>bit fortæller dem, der laver det, hvilket trin der fejlede og hvorfor, og hvilke skabelonvalg og værktøjer du vælger: aldrig din kode, dine data, navne eller stier.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>bit fortæller dem, der laver det, hvilket trin der fejlede og hvorfor, og hvilke skabelonvalg og værktøjer du vælger: aldrig din kode, dine data, navne eller stier. Når det er slået fra, bliver intet sendt fra dette projekt, hverken af disse sider eller af nogen bit-kommando, der køres i det.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Fra: intet bliver sendt fra dette projekt, hverken af disse sider eller af nogen bit-kommando, der køres i det.</value>

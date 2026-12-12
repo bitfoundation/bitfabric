@@ -53,6 +53,9 @@ public static class AppCliGuide
     /// <summary>What lists every command.</summary>
     public const string HelpLine = "bit --help";
 
+    /// <summary>The command that turns the error reports off.</summary>
+    public const string TelemetryOffLine = "bit telemetry off";
+
     /// <summary>The installer the one line runs, without a project to create: it installs the SDK and bit CLI for the user.</summary>
     public static string WindowsInstallLine => $"powershell -c \"irm {NewProjectAnswers.InstallerHost}/install.ps1 -TimeoutSec {NewProjectAnswers.InstallerTimeoutSeconds} | iex\"";
 
@@ -141,11 +144,11 @@ public static class AppCliGuide
     ];
 
     /// <summary>What the visitor can check for themselves: the source, the build and what it reports.</summary>
-    public static AppHomeTile[] Check(IStringLocalizer<AppStrings> l, RenderFragment? source = null, RenderFragment? verify = null) =>
+    public static AppHomeTile[] Check(IStringLocalizer<AppStrings> l, RenderFragment? source = null, RenderFragment? verify = null, RenderFragment? telemetry = null) =>
     [
         new(BitIconName.Code, l[nameof(AppStrings.CliCheckSource)], l[nameof(AppStrings.CliCheckSourceText), License], More: source),
         new(BitIconName.Certificate, l[nameof(AppStrings.CliCheckBuild)], l[nameof(AppStrings.CliCheckBuildText)], More: verify),
-        new(BitIconName.View, l[nameof(AppStrings.CliCheckReports)], l[nameof(AppStrings.CliCheckReportsText)])
+        new(BitIconName.View, l[nameof(AppStrings.CliCheckReports)], l[nameof(AppStrings.CliCheckReportsText)], More: telemetry)
     ];
 
     public static AppCliQuestion[] Questions(IStringLocalizer<AppStrings> l) =>
@@ -221,7 +224,7 @@ public static class AppCliGuide
             md.Append("- **").Append(tile.Title).Append("**: ").AppendLine(tile.Text);
         }
         md.AppendLine();
-        md.AppendLine("```").AppendLine(AttestationLine).AppendLine("```").AppendLine();
+        md.AppendLine("```").AppendLine(AttestationLine).AppendLine(TelemetryOffLine).AppendLine("```").AppendLine();
         md.Append('[').Append(License).Append("](").Append(LicenseUrl).AppendLine(")").AppendLine();
 
         md.Append("## ").AppendLine(l[nameof(AppStrings.CompareQuestionsTitle)]).AppendLine();

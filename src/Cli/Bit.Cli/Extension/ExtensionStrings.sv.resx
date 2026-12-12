@@ -238,8 +238,8 @@
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Av: {0} stänger av det på den här datorn.</value>
   </data>
-  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths." xml:space="preserve">
-    <value>bit berättar för dem som gör det vilket steg som misslyckades och varför, och vilka mallalternativ och verktyg du väljer: aldrig din kod, dina data, namn eller sökvägar.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>bit berättar för dem som gör det vilket steg som misslyckades och varför, och vilka mallalternativ och verktyg du väljer: aldrig din kod, dina data, namn eller sökvägar. När det är avstängt skickas inget från det här projektet, varken från de här sidorna eller från något bit-kommando som körs i det.</value>
   </data>
   <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
     <value>Av: inget skickas från det här projektet, varken från de här sidorna eller från något bit-kommando som körs i det.</value>

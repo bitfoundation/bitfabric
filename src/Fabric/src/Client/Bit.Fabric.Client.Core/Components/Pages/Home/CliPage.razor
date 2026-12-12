@@ -54,6 +54,8 @@
         @chip("bit about")
         <code class="cli-command" dir="ltr">@AppCliGuide.AttestationLine</code>
     </span>;
+
+    RenderFragment telemetry = @<span>@chip(AppCliGuide.TelemetryOffLine)</span>;
 }
 
 <AppPageData PageTitle="@Localizer[nameof(AppStrings.CliPageTitle)]"
@@ -220,7 +222,7 @@
             <AppHomeBandTitle Anchor="check" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.CliCheckTitle)]" />
             <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.CliCheckIntro)]</BitText>
         </header>
-        <AppHomeTiles Tiles="AppCliGuide.Check(Localizer, source, verify)" HeadingElement="@cardHeading" MinWidth="14rem" />
+        <AppHomeTiles Tiles="AppCliGuide.Check(Localizer, source, verify, telemetry)" HeadingElement="@cardHeading" MinWidth="14rem" />
     </section>
 
     @* Questions, closed: the answers stay in the page for search engines and find-in-page *@

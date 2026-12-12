@@ -11479,7 +11479,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>What it reports, and what never</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>Whether each step worked, how long it took and its errors, so failed runs get fixed, and the template options and tools you pick. Never your paths, files, prompts or keys.</value>
+    <value>Whether each step worked, how long it took and its errors, so failed runs get fixed, and the template options and tools you pick. Never your paths, files, prompts or keys. This turns it off:</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>Do I need to learn these commands?</value>
