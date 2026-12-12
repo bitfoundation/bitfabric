@@ -773,6 +773,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
 #if (appInsights == true)
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
@@ -896,6 +897,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
 #if (appInsights == true)
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
@@ -980,6 +982,7 @@ jobs:
         env:
           StatusPageSummaryUrl: ${{ vars.STATUS_PAGE_SUMMARY_URL }}
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
 #if (appInsights == true)
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}

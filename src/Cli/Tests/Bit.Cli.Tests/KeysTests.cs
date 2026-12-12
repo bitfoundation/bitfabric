@@ -153,6 +153,7 @@ public class KeysTests
         Assert.HasCount(2, links);
         var fingerprint = (string)links[1]!["target"]!["sha256_cert_fingerprints"]![0]!;
         Assert.AreEqual("com.contoso.shop", (string)links[1]!["target"]!["package_name"]!);
+        CollectionAssert.AreEqual(new[] { "delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds" }, links[1]!["relation"]!.AsArray().Select(relation => (string)relation!).ToArray(), "The app's new statement lets it open the site's links and use its passkeys.");
         StringAssert.Contains(host.Output, fingerprint);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("keys", "android"));

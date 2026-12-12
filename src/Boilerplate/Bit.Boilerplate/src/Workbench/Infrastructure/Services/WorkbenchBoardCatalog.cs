@@ -236,7 +236,11 @@ public static class WorkbenchBoardCatalog
         },
         new("maui-blazor-hybrid", ".NET MAUI and Blazor Hybrid", "How the project's pages become Android, iOS, macOS and Windows apps: running them, MauiProgram, BlazorWebView and its version, each app's services, app links, the store version and Client.Windows, stop by stop.", BitIconName.Devices3, typeof(BlazorHybridBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-10T09:02:00+01:00", "App links: the webcredentials entitlement, and the same files share the domain's passkeys with the apps.")
+            ]
         },
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -246,9 +250,13 @@ public static class WorkbenchBoardCatalog
         {
             Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
         },
-        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, Blazor Hybrid's local server, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("webauthn", "WebAuthn and passwordless sign-in", "How users sign in with a passkey on the web and in the apps: the credential table, IWebAuthnService, the apps' native passkey apis, your domain's asset links, enrolling, signing in, elevated access, Fido2NetLib and the relying party, stop by stop.", BitIconName.Fingerprint, typeof(WebAuthnBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T23:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-09T22:15:00+01:00", "The apps make passkeys through the platform's own api, for the web app's domain, instead of a browser page on localhost.")
+            ]
         },
         //#if (database == "PostgreSQL" || database == "SqlServer")
         //#if (module == "Admin" || module == "Sales")

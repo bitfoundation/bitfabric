@@ -7,40 +7,6 @@ declare interface DotNetObject {
     dispose(): void;
 }
 
-// Bit.Butil types (bit-butil.js, see Scripts/webAuthn.ts in Bit.Butil):
-declare namespace BitButil {
-    /** The JSON-serializable `PublicKeyCredential`, with every binary field base64url-encoded. */
-    interface WebAuthnCredential<TResponse> {
-        id: string;
-        rawId: string;
-        type: string;
-        clientExtensionResults: AuthenticationExtensionsClientOutputs;
-        response: TResponse;
-    }
-
-    interface WebAuthnAttestationResponse {
-        attestationObject: string;
-        clientDataJSON: string;
-        transports: string[];
-    }
-
-    interface WebAuthnAssertionResponse {
-        authenticatorData: string;
-        clientDataJSON: string;
-        userHandle: string | null;
-        signature: string;
-    }
-
-    const webAuthn: {
-        isSupported(): boolean;
-        isAvailable(): boolean;
-        /** Accepts the server's JSON options, whose binary fields are base64url strings. */
-        createCredential(options: unknown): Promise<WebAuthnCredential<WebAuthnAttestationResponse>>;
-        /** Accepts the server's JSON options, whose binary fields are base64url strings. */
-        getCredential(options: unknown): Promise<WebAuthnCredential<WebAuthnAssertionResponse>>;
-    };
-}
-
 // Bit.Bswup types (bit-bswup.js and bit-bswup.progress.js, see Scripts in Bit.Bswup):
 declare namespace BitBswup {
     interface Api {

@@ -8,7 +8,6 @@ public partial class PasswordlessTab
 
     [AutoInject] IUserController userController = default!;
     [AutoInject] IWebAuthnService webAuthnService = default!;
-    [AutoInject] ILocalHttpServer localHttpServer = default!;
     [AutoInject] IIdentityController identityController = default!;
 
 
@@ -35,34 +34,21 @@ public partial class PasswordlessTab
         // Short-circuits to true when the session is already elevated, so a two factor sign-in adds no prompt.
         if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
 
-        // Only on Android this action will replace the current credential registered on the device,
-        // since android won't show the user selection window when there are multiple credentials registered.
-        // So it may be a good idea to show a confirm modal if this behavior is not appropriate for your app (as shown in the following commented lines):
-        //var userIds = await webAuthnService.GetWebAuthnConfiguredUserIds();
-        //if (userIds.Length > 0)
-        //{
-        //    // show a warning or confirm modal
-        //}
-
-        var options = await userController
-            .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-            .GetWebAuthnCredentialOptions(CurrentCancellationToken);
+        var options = await userController.GetWebAuthnCredentialOptions(CurrentCancellationToken);
 
         JsonElement attestationResponse;
         try
         {
             attestationResponse = (await webAuthnService.CreateWebAuthnCredential(options));
         }
-        catch (JSException ex)
+        catch (Exception ex)
         {
             // we can safely handle the exception thrown here since it mostly because of a timeout or user cancelling the native ui.
             ExceptionHandler.Handle(ex, AppEnvironment.IsDevelopment() ? ExceptionDisplayKind.NonInterrupting : ExceptionDisplayKind.None);
             return;
         }
 
-        await userController
-            .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-            .CreateWebAuthnCredential(attestationResponse, CurrentCancellationToken);
+        await userController.CreateWebAuthnCredential(attestationResponse, CurrentCancellationToken);
 
         await webAuthnService.SetWebAuthnConfiguredUserId(User.Id);
 
@@ -75,9 +61,7 @@ public partial class PasswordlessTab
     {
         if (User?.UserName is null) return;
 
-        var options = await identityController
-            .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-            .GetWebAuthnAssertionOptions(new() { UserIds = [User.Id] }, CurrentCancellationToken);
+        var options = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [User.Id] }, CurrentCancellationToken);
 
         JsonElement assertion;
         try
@@ -101,24 +85,10 @@ public partial class PasswordlessTab
             isConfigured = false;
         }
 
-        await identityController
-            .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-            .VerifyWebAuthAssertion(assertion, CurrentCancellationToken);
+        await identityController.VerifyWebAuthAssertion(assertion, CurrentCancellationToken);
 
-        await userController
-            .WithQueryIf(AppPlatform.IsBlazorHybrid, "origin", localHttpServer.Origin)
-            .DeleteWebAuthnCredential(assertion, CurrentCancellationToken);
+        await userController.DeleteWebAuthnCredential(assertion, CurrentCancellationToken);
 
         SnackBarService.Success(Localizer[nameof(AppStrings.DisablePasswordlessSuccessMessage)]);
-    }
-
-    protected override async Task OnAfterFirstRenderAsync()
-    {
-        await base.OnAfterFirstRenderAsync();
-
-        if (AppPlatform.IsBlazorHybrid)
-        {
-            localHttpServer.EnsureStarted();
-        }
     }
 }
