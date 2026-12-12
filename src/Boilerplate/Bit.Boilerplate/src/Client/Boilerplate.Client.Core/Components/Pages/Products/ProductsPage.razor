@@ -18,8 +18,7 @@
         <BitStack FitHeight
                   Gap="0.5rem"
                   Horizontal="isSmallScreen is false">
-            @if (canManageCatalog)
-            {
+            <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
                 <BitStack Horizontal FitHeight>
                     <BitButton IconPlacement="BitPlacement.End"
                                IconName="@BitIconName.Add"
@@ -27,7 +26,7 @@
                         @Localizer[nameof(AppStrings.AddProduct)]
                     </BitButton>
                 </BitStack>
-            }
+            </AuthorizeView>
             <BitSpacer />
             <BitSearchBox Underlined
                           ShowSearchButton
@@ -60,8 +59,7 @@
                                        Filterable="false"
                                        Format="@($"N{CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalDigits}")" />
 
-                    @if (canManageCatalog)
-                    {
+                    <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
                         <BitDataGridColumn Title="@Localizer[(nameof(AppStrings.Action))]"
                                            Align="BitTextAlign.Center"
                                            Width="110px"
@@ -81,7 +79,7 @@
                                            OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
                             </Template>
                         </BitDataGridColumn>
-                    }
+                    </AuthorizeView>
                 </BitDataGrid>
             </div>
         </BitStack>

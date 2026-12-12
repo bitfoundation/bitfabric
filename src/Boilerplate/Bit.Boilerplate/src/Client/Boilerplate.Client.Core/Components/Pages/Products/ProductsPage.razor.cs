@@ -9,20 +9,12 @@ public partial class ProductsPage
     private bool isSmallScreen;
     private bool isDeleteDialogOpen;
     private ProductDto? deletingProduct;
-    private bool canManageCatalog;
 
     private BitDataGrid<ProductDto>? dataGrid;
 
 
     [AutoInject] IProductController productController = default!;
 
-
-    protected override async Task OnInitAsync()
-    {
-        await base.OnInitAsync();
-
-        canManageCatalog = (await AuthenticationStateTask).User.HasFeature(AppFeatures.AdminPanel.ProductCatalog_Manage);
-    }
 
     private async Task<BitDataGridReadResult<ProductDto>> LoadProducts(BitDataGridReadRequest req)
     {

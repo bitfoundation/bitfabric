@@ -8,22 +8,25 @@
     flex-direction: column;
 }
 
-.group {
-    border: 1px solid $bit-color-border-secondary;
-    border-radius: $bit-shape-radius-surface;
-    overflow: hidden;
-}
-
 ::deep {
+    .group {
+        --bit-Accordion-content-padding: 0;
+        --bit-Accordion-background: #{$bit-color-background-secondary};
+    }
+
+    // The checkbox leads the row, in line with the features' own, though the accordion renders it after its header.
+    .group-checkbox {
+        order: -1;
+        padding-inline: 1rem 0;
+    }
+
     .group-header {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 0.75rem 1rem;
-        background-color: $bit-color-background-secondary;
+        padding-inline-start: 0;
     }
 
     .feature {
         width: 100%;
+        border-radius: 0;
         box-sizing: border-box;
         padding: 0.75rem 1rem;
         border-top: 1px solid $bit-color-border-secondary;

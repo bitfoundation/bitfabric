@@ -9,7 +9,6 @@ public partial class CategoriesPage
     private bool isDeleteDialogOpen;
     private CategoryDto? deletingCategory;
     private AddOrEditCategoryModal? modal;
-    private bool canManageCatalog;
 
     private BitDataGrid<CategoryDto>? dataGrid;
 
@@ -20,8 +19,6 @@ public partial class CategoriesPage
     protected override async Task OnInitAsync()
     {
         await base.OnInitAsync();
-
-        canManageCatalog = (await AuthenticationStateTask).User.HasFeature(AppFeatures.AdminPanel.ProductCatalog_Manage);
     }
 
 

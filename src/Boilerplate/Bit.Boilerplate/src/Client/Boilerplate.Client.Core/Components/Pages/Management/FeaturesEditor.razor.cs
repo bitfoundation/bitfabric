@@ -23,6 +23,7 @@ public partial class FeaturesEditor
 
     private string? searchText;
     private List<FeatureGroup> groups = [];
+    private readonly HashSet<string> collapsedGroups = [];
 
 
     protected override async Task OnInitAsync()
@@ -62,6 +63,22 @@ public partial class FeaturesEditor
             if (features.Length > 0)
                 yield return (group, features);
         }
+    }
+
+    private void Search(string? text)
+    {
+        searchText = text;
+
+        // A match inside a collapsed group would stay out of sight.
+        collapsedGroups.Clear();
+    }
+
+    private void SetExpanded(FeatureGroup group, bool expanded)
+    {
+        if (expanded)
+            collapsedGroups.Remove(group.Key);
+        else
+            collapsedGroups.Add(group.Key);
     }
 
     private bool HasOwn(Feature feature) => Claims.Any(c => c.ClaimType == AppClaimTypes.FEATURES && c.ClaimValue == feature.Value);

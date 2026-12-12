@@ -33,6 +33,7 @@
                                  Label="@Localizer[nameof(AppStrings.QuotaNoLimit)]" />
                 }
                 <BitButton AutoLoading
+                           Class="save"
                            Variant="BitVariant.Outline"
                            Disabled="@(Disabled || IsChanged(quota) is false)"
                            OnClick="WrapHandled(() => Save(quota))">

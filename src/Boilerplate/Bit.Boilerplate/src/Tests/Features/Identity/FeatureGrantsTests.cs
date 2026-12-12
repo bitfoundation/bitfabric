@@ -218,12 +218,16 @@ public partial class FeatureGrantsTests : AppPageTest
         var featureCheckbox = page.GetByRole(AriaRole.Checkbox, new() { Name = AppStrings.FeatureRolesManage });
         var otherFeature = page.GetByText(AppStrings.FeatureUsersManage, new() { Exact = true });
 
+        // The header of a group of features closes it without changing a grant, and the search opens it again.
+        await page.Locator(".features-editor").GetByRole(AriaRole.Button, new() { Name = AppStrings.FeatureGroupManagement }).ClickAsync();
+        await Expect(featureCheckbox).ToBeHiddenAsync();
+
         await page.GetByPlaceholder(AppStrings.SearchFeaturesPlaceholder).FillAsync(AppStrings.FeatureRolesManage);
-        await Expect(otherFeature).ToBeHiddenAsync();
 
         // Disabled, and unchecked, until the group's claims have loaded.
         await Expect(featureCheckbox).ToBeEnabledAsync();
         await Expect(featureCheckbox).ToBeCheckedAsync(new() { Checked = granted is false });
+        await Expect(otherFeature).ToBeHiddenAsync();
 
         await page.GetByText(AppStrings.FeatureRolesManage, new() { Exact = true }).ClickAsync();
 

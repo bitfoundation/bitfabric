@@ -17,6 +17,12 @@
     border-radius: $bit-shape-radius-surface;
 }
 
-::deep .quota-inputs {
-    margin-block: 0.5rem 0.25rem;
+::deep {
+    .quota-inputs {
+        margin-block: 0.5rem 0.25rem;
+    }
+
+    .save {
+        margin-inline-start: auto;
+    }
 }

@@ -15,8 +15,7 @@
 
 <section>
     <BitStack>
-        @if (canManageCatalog)
-        {
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
             <BitStack Horizontal FitHeight>
                 <BitButton IconPlacement="BitPlacement.End"
                            OnClick="CreateCategory"
@@ -24,7 +23,7 @@
                     @Localizer[nameof(AppStrings.AddCategory)]
                 </BitButton>
             </BitStack>
-        }
+        </AuthorizeView>
         <BitStack Gap="0" FillContent>
             <div class="grid-container">
                 <BitDataGrid @ref="dataGrid"
@@ -52,8 +51,7 @@
                         </Template>
                     </BitDataGridColumn>
 
-                    @if (canManageCatalog)
-                    {
+                    <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
                         <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Action)]"
                                            Align="BitTextAlign.Center"
                                            Width="110px"
@@ -73,7 +71,7 @@
                                            OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingCategory = category; })" />
                             </Template>
                         </BitDataGridColumn>
-                    }
+                    </AuthorizeView>
                 </BitDataGrid>
             </div>
         </BitStack>
