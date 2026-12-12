@@ -33,5 +33,6 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **The web app updates when the user is away.** A reload on a short switch away, to another tab or a notification, is the interruption this avoids; after two minutes away it costs them nothing they were looking at.
 - **`NoPrerender`, not `FullOffline`.** The web app uses the PWA for installing, updating and push, not for working offline, so it starts at once and loads files as it needs them; `FullOffline`, which downloads everything first, suits an app whose data lives on the device.
 - **Windows ships from `Boilerplate.Client.Windows`**, not from the MAUI project's Windows build: it reaches more Windows machines than that build's Windows 10 version 1809, runs faster and updates itself, where the MAUI build updates only through a store.
+- **The Windows app is published for 64-bit Windows with composite ReadyToRun** (`RuntimeIdentifier` and `PublishReadyToRunComposite` in Client.Windows, for a self-contained publish outside Development). Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun their methods are compiled as the app starts. `-r win-x86` on the publish and on `vpk pack` builds it for 32-bit Windows.
 
 ## Open questions
