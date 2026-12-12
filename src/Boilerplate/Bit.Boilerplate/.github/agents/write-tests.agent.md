@@ -21,13 +21,16 @@ checks what users get rather than a mock of it, and fakes only what it has to.
 ## 2. Which test
 
 - **A test stays only if you can say what a user loses when it is red.** When the honest answer is "someone changed a
-  number or a sentence", don't write it.
+  number or a sentence", or the expected value is one the code picks for itself (its constant, a list it keeps, a path),
+  don't write it.
 - **A bug fix** gets a test that fails without the fix. An existing test counts once you have seen it fail.
 - **Every acceptance criterion** of the feature's spec has a test that checks it, and the change plan names it.
 - **Behind the api** - a rule, a permission, a calculation, what a query returns or refuses: an integration test that
   calls the api the way the app does.
 - **What a page does in a browser** - navigating, a form submitted, JavaScript, what a user of one role sees: a UI test
   with Playwright.
+- **A check on a page or flow an existing UI test already opens** goes into that test: each UI test starts its own
+  server, browser and sign-in.
 - **Something the layout places**, such as the status notice, the force update panel, the dev tools or the snackbar, is
   tested through the app's real layout in a browser, not rendered alone: a layout change that drops it leaves a test of
   the component alone green (`src/Tests/Features/Layout/LifelinesSurviveTheLayoutTests.cs`).
