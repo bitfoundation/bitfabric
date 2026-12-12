@@ -1,7 +1,9 @@
 ﻿using System.Net;
 using System.Net.Sockets;
+using System.Text.Json.Nodes;
 using Bit.Cli.Commands;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Sharing;
 using Bit.Cli.Tests.Infrastructure;
 using Bit.Cli.Tools;
 
@@ -11,6 +13,13 @@ namespace Bit.Cli.Tests;
 public class ShareTests
 {
     private const string Link = "https://calm-river-forty-two.trycloudflare.com";
+
+    private const string SignInHost = "quiet-harbor-seven-lanes.trycloudflare.com";
+
+    private const string Secret = "c2VjcmV0LW9mLXRoZS10dW5uZWwtZm9yLWJpdC1zaGFyZQ==";
+
+    // What TryCloudflare answers for a quick tunnel whose visitors sign in, as it did on 2026-12-12
+    private const string Granted = $$"""{"success":true,"result":{"id":"3b563ff7-dcd6-45f0-a62f-ee68f0b95d7b","name":"qt-G2RD0huMAM6cwloXe2wjV5viherTpUQ1","hostname":"{{SignInHost}}","account_tag":"5ab4e9dfbd435d24068829fda0077963","secret":"{{Secret}}"},"errors":[]}""";
 
     public TestContext TestContext { get; set; } = null!;
 
@@ -236,22 +245,84 @@ public class ShareTests
     }
 
     [TestMethod]
-    public async Task AllowedMail_Should_OpenTheLinkOnlyToThoseAddresses()
+    public async Task AllowedMail_Should_OpenTheLinkOnlyToThoseAddressesAfterCloudflaresSignIn()
     {
         using var host = new TestHost();
         host.GiveCloudflared();
+        using var tryCloudflare = new TryCloudflare(HttpStatusCode.OK, Granted);
+        host.Services.Http = tryCloudflare;
+        host.Runner.OnAsync("cloudflared", "tunnel --config", async (spec, token) =>
+        {
+            spec.OnOutputLine?.Invoke("2026-12-12T16:14:11Z INF Registered tunnel connection connIndex=0 connection=daa080a5-608f-40d7-9c13-9e35de53dd73 event=0 ip=2606:4700:a8::3 location=ams20 protocol=quic");
+            await Task.Delay(Timeout.Infinite, token);
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        using var ctrlC = CancellationTokenSource.CreateLinkedTokenSource(TestContext.CancellationToken);
+        var share = ShareCommand.RunAsync(host.Services, new ShareCommand.ShareRequest("5000/boards", AllowedMail: ["alice@example.com,*@contoso.com", "bob@example.org"]), ctrlC.Token);
+
+        await UntilAsync(() => host.Out.Output.Contains("Link  ", StringComparison.Ordinal));
+
+        Assert.AreEqual("""{"auth_mode":"otp"}""", tryCloudflare.Body, "The link is one whose visitors sign in with a code Cloudflare emails them.");
+
+        var tunnel = host.Runner.Calls.Single();
+        var gate = new Uri(tunnel.Arguments[5]);
+        Assert.IsTrue(gate.IsLoopback, gate.ToString());
+        CollectionAssert.AreEqual(new[] { "tunnel", "--config", Cloudflared.ConfigPath(host.Environment), "--no-autoupdate", "--url", tunnel.Arguments[5], "--ha-connections", "1", "run" }, tunnel.Arguments.ToArray());
+        Assert.IsTrue(tunnel.EndsWithBit);
+
+        var token = JsonNode.Parse(Convert.FromBase64String(tunnel.Environment!["TUNNEL_TOKEN"]!))!;
+        Assert.AreEqual("5ab4e9dfbd435d24068829fda0077963", token["a"]!.GetValue<string>());
+        Assert.AreEqual("3b563ff7-dcd6-45f0-a62f-ee68f0b95d7b", token["t"]!.GetValue<string>());
+        Assert.AreEqual(Secret, token["s"]!.GetValue<string>());
+
+        using var client = new HttpClient(new SocketsHttpHandler { AllowAutoRedirect = false, UseProxy = false });
+        using var visit = new HttpRequestMessage(HttpMethod.Get, new Uri(gate, "/boards"));
+        visit.Headers.Host = SignInHost;
+        using var visited = await client.SendAsync(visit, TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.Found, visited.StatusCode);
+        StringAssert.StartsWith(visited.Headers.Location?.ToString(), $"{CloudflareSignIn.AuthorizeAddress}?hostname={SignInHost}&state=");
+
+        await ctrlC.CancelAsync();
+
+        Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
+        StringAssert.Contains(host.Out.Output, $"  Link  https://{SignInHost}/boards{Environment.NewLine}");
+        StringAssert.Contains(host.FlatOutput, "for alice@example.com, *@contoso.com, bob@example.org, each after a code Cloudflare emails them,");
+        await Assert.ThrowsExactlyAsync<HttpRequestException>(() => client.GetAsync(gate, TestContext.CancellationToken), "Nothing answers for the link once bit share stops.");
+    }
+
+    [TestMethod]
+    public async Task AllowedMail_Should_SayWhyWhenNoLinkCame()
+    {
+        using var host = new TestHost();
+        host.GiveCloudflared();
+        host.Services.Http = new TryCloudflare(HttpStatusCode.TooManyRequests, """{"success":false,"result":null,"errors":[{"code":1015,"message":"You are being rate limited"}]}""");
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Couldn't get a link");
+        StringAssert.Contains(host.FlatOutput, "TryCloudflare answered 429: [1015] You are being rate limited");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task ALinkWhoseVisitorsSignIn_Should_KeepItsTokenOutOfWhatBitShows()
+    {
+        using var host = new TestHost();
+        host.GiveCloudflared();
+        host.Services.Http = new TryCloudflare(HttpStatusCode.OK, Granted);
         host.Runner.On("cloudflared", "tunnel --config", spec =>
         {
-            Announce(spec);
+            spec.OnOutputLine?.Invoke("2026-12-12T16:14:11Z ERR Couldn't start tunnel error=\"Unauthorized: Invalid tunnel secret\"");
             return new ProcessResult { ExitCode = 1 };
         });
 
-        await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com,*@contoso.com", "--allowed-mail", "bob@example.org");
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com"), host.Output);
 
-        var arguments = host.Runner.Calls.Single().Arguments.ToArray();
-        CollectionAssert.IsSubsetOf(new[] { "alice@example.com", "*@contoso.com", "bob@example.org" }, arguments);
-        Assert.AreEqual(3, arguments.Count(a => a is "--allowed-mail"));
-        StringAssert.Contains(host.FlatOutput, "for alice@example.com, *@contoso.com, bob@example.org, each after a code Cloudflare emails them,");
+        StringAssert.Contains(host.FlatOutput, "cloudflared exited with 1");
+        StringAssert.Contains(host.FlatOutput, "bit ran this:");
+        Assert.IsFalse(host.Output.Contains("TUNNEL_TOKEN", StringComparison.Ordinal) || host.Output.Contains(host.Runner.Calls.Single().Environment!["TUNNEL_TOKEN"]!, StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -418,6 +489,20 @@ public class ShareTests
         while (condition() is false)
         {
             await Task.Delay(50, deadline.Token);
+        }
+    }
+
+    private sealed class TryCloudflare(HttpStatusCode status, string answer) : HttpMessageHandler
+    {
+        public string? Body { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Assert.AreEqual(HttpMethod.Post, request.Method);
+            Assert.AreEqual(Cloudflared.QuickTunnelService, request.RequestUri?.ToString());
+            Assert.AreEqual("application/json", request.Content?.Headers.ContentType?.ToString());
+            Body = await request.Content!.ReadAsStringAsync(cancellationToken);
+            return new HttpResponseMessage(status) { Content = new StringContent(answer) };
         }
     }
 
