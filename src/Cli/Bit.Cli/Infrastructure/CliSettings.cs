@@ -46,6 +46,47 @@ public sealed class CliSettings
         }
     }
 
+    /// <summary>The AI the user works with, picked in bit's VS Code extension: its key in the extension's list, such as claude.</summary>
+    public string? Ai
+    {
+        get => GetString("ai");
+        set
+        {
+            if (value is null)
+            {
+                root.Remove("ai");
+            }
+            else
+            {
+                root["ai"] = value;
+            }
+        }
+    }
+
+    /// <summary>The language the user picked for bit's VS Code extension, such as fa; unset, it follows VS Code and the computer (ExtensionLanguage).</summary>
+    public string? Language
+    {
+        get => GetString("language");
+        set
+        {
+            if (value is null)
+            {
+                root.Remove("language");
+            }
+            else
+            {
+                root["language"] = value;
+            }
+        }
+    }
+
+    /// <summary>The user ticked "Don't show this again" on the note that a stopped Workbench's board or page name was copied for their AI.</summary>
+    public bool WorkbenchCopyNoteHidden
+    {
+        get => root["workbenchCopyNoteHidden"]?.GetValueKind() is JsonValueKind.True;
+        set => root["workbenchCopyNoteHidden"] = value;
+    }
+
     public int TelemetryNoticeVersion
     {
         get => root["telemetryNoticeVersion"]?.GetValueKind() is JsonValueKind.Number ? root["telemetryNoticeVersion"]!.GetValue<int>() : 0;

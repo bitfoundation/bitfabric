@@ -5427,4 +5427,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Your link to the Workbench is ready</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Show all {0}</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Show fewer</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Also in {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Delete “{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Delete the board “{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Delete the page “{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Your agent deletes it</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Copy this into your agent's chat and press Enter:</value>
+    </data>
 </root>

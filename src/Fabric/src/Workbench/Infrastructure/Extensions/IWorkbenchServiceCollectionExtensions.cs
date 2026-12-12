@@ -133,6 +133,9 @@ public static class IWorkbenchServiceCollectionExtensions
                     return ValueTask.FromResult(context.DocumentId == WorkbenchReviewDocument.Id);
                 }
             });
+
+            // Lists this Workbench in ~/.bitplatform/workbenches while it runs, where bit CLI finds it.
+            services.AddHostedService<WorkbenchRegistration>();
         }
     }
 }

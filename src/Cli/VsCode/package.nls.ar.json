@@ -1,0 +1,7 @@
+{
+    "description": "اختر ذكاءك الاصطناعي، وشاهد Workbench الخاص بك، وابدأ بأمثلة على ما يمكنك أن تسأله، للمشاريع المصنوعة باستخدام bit Fabric.",
+    "command.openTab": "فتح تبويب bit",
+    "command.restart": "إعادة تشغيل صفحات bit",
+    "config.cliPath": "أداة bit CLI التي تُشغَّل، للعمل على bit نفسه: ملف تنفيذي، أو `bit.dll` يشغّله `dotnet`. اتركه فارغًا لاستخدام `bit` الذي يثبّته `dotnet tool install --global Bit.Cli`.",
+    "untrusted": "يشغّل bit أوامر المشروع الخاصة به، ولا ينبغي أن يتمكن من ذلك مجلد لا تثق به."
+}

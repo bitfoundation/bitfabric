@@ -1,9 +1,9 @@
 namespace Bit.Fabric.Workbench.Components.Pages.VsCodeExtension;
 
 /// <summary>
-/// bit's tab in VS Code's editor area (bitfabric-internal specs/vscode-extension.md, "The bit tab"): a webview panel that
-/// opens beside the code, the wide counterpart of the sidebar, with the prompts, the running apps, the boards, the
-/// Workbenches' pages, what's new in bit and the settings. Its data loads in ExtensionPageBase, as the sidebar's does.
+/// bit's tab in VS Code's editor area as it is (bitfabric-internal specs/vscode-extension.md, "The bit tab"): the
+/// extension's own page, served by this repository's bit CLI behind the Workbench's stand-in of VS Code (See
+/// <see cref="VsCodeStandIn"/>).
 /// </summary>
 public partial class VsCodeHomePage
 {

@@ -15,14 +15,7 @@ public partial class BoardsPage
 
     private SectionListItem Overview => new(string.Empty, Localizer[nameof(WorkbenchStrings.AllBoards)], null, WorkbenchSections.IconOf(WorkbenchSection.Boards), WorkbenchUrls.Boards);
 
-    private List<SectionListGroup> SideGroups => [.. WorkbenchBoardCatalog.Groups.Select(group => new SectionListGroup(
-        Localizer[WorkbenchBoardCatalog.TitleKeyOf(group.Kind)],
-        [.. group.Boards.Select(board => new SectionListItem(board.Id,
-                                                            Localizer[board.TitleKey],
-                                                            Localizer[board.SummaryKey],
-                                                            board.IconName,
-                                                            WorkbenchUrls.Board(board.Id),
-                                                            board.Tone))]))];
+    private List<SectionListGroup> SideGroups => SectionLists.Boards(Localizer);
 
     private Task<IReadOnlySet<string>> SearchContent(string term, CancellationToken cancellationToken) => WorkbenchBoardText.FindAsync(services, term, cancellationToken);
 }

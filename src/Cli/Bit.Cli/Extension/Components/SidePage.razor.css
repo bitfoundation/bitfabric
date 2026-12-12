@@ -1,0 +1,6 @@
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 0.5rem 0.75rem 2rem;
+}

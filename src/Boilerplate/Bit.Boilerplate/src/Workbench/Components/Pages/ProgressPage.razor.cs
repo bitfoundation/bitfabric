@@ -32,22 +32,7 @@ public partial class ProgressPage
     [Parameter] public string? TaskId { get; set; }
 
     /// <summary>The tasks under their headings: what needs the user first, then what runs, then what is over.</summary>
-    private IEnumerable<(string TitleKey, List<WorkbenchProgressTask> Tasks)> Groups
-    {
-        get
-        {
-            var tasks = reviewSession.ShownTasks;
-
-            (string, List<WorkbenchProgressTask>)[] groups =
-            [
-                (nameof(WorkbenchStrings.ProgressGroupNeedsYou), [.. tasks.Where(t => t.NeedsYouCount > 0).OrderByDescending(t => t.UpdatedAt)]),
-                (nameof(WorkbenchStrings.ProgressGroupWorking), [.. tasks.Where(t => t.IsFinished is false && t.NeedsYouCount == 0).OrderByDescending(t => t.UpdatedAt)]),
-                (nameof(WorkbenchStrings.ProgressGroupFinished), [.. tasks.Where(t => t.IsFinished).OrderByDescending(t => t.UpdatedAt)])
-            ];
-
-            return groups.Where(group => group.Item2.Count > 0);
-        }
-    }
+    private IEnumerable<(string TitleKey, List<WorkbenchProgressTask> Tasks)> Groups => SectionLists.ProgressGroups(reviewSession.ShownTasks);
 
     /// <summary>The task the address names; with none, the overview shows, and the guide uses the first of the list.</summary>
     private WorkbenchProgressTask? SelectedTask => TaskId is null
@@ -56,33 +41,7 @@ public partial class ProgressPage
 
     private SectionListItem Overview => new(string.Empty, Localizer[nameof(WorkbenchStrings.ProgressAllTasks)], null, WorkbenchSections.IconOf(WorkbenchSection.Progress), WorkbenchUrls.Progress);
 
-    /// <summary>The tasks by state, each with what it waits for and how far it is, found by its summary, agent and steps too.</summary>
-    private List<SectionListGroup> SideGroups => [.. Groups.Select(group => new SectionListGroup(
-        Localizer[group.TitleKey],
-        [.. group.Tasks.Select(task => new SectionListItem(task.Id,
-                                                         task.Title,
-                                                         Localizer[nameof(WorkbenchStrings.ProgressStepsDone), task.CompletedCount, task.Steps.Length],
-                                                         StatusIconOf(task),
-                                                         WorkbenchUrls.ProgressTask(task.Id),
-                                                         StatusToneOf(task),
-                                                         SearchText: $"{task.Summary} {task.Agent} {string.Join(" ", task.Steps.Select(step => step.Text))}",
-                                                         Badge: task.NeedsYouCount > 0 ? task.NeedsYouCount.ToString(CultureInfo.CurrentCulture) : null))]))];
-
-    private static string StatusIconOf(WorkbenchProgressTask task) => task.NeedsYouCount > 0 ? BitIconName.Ringer : task.Status switch
-    {
-        WorkbenchProgressStatus.Done => BitIconName.CheckMark,
-        WorkbenchProgressStatus.Failed => BitIconName.ErrorBadge,
-        WorkbenchProgressStatus.Stopped => BitIconName.CircleStop,
-        _ => BitIconName.Sync
-    };
-
-    private static string StatusToneOf(WorkbenchProgressTask task) => task.NeedsYouCount > 0 ? "warning" : task.Status switch
-    {
-        WorkbenchProgressStatus.Done => "success",
-        WorkbenchProgressStatus.Failed => "error",
-        WorkbenchProgressStatus.Stopped => "tertiary",
-        _ => "primary"
-    };
+    private List<SectionListGroup> SideGroups => SectionLists.Progress(Localizer, reviewSession.ShownTasks);
 
     /// <summary>The folder of the worktree this Workbench runs from, with its branch.</summary>
     private static string? RunningFrom => WorkbenchFolders.WorkingTree is { } tree

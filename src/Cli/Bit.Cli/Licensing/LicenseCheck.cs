@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Globalization;
 using System.Security.Cryptography;
 using Bit.Cli.Infrastructure;
@@ -21,7 +21,7 @@ public sealed record LicenseStatus(ProjectLicense? License, bool Stops, IReadOnl
 public sealed class LicenseCheck(CliServices cli)
 {
     /// <summary>The commands that don't work on a project, and <c>bit license</c> itself.</summary>
-    public static readonly IReadOnlySet<string> CommandsWithoutACheck = new HashSet<string>(Infrastructure.SelfUpdate.CommandsWithoutAProject) { "license" };
+    public static readonly IReadOnlySet<string> CommandsWithoutACheck = new HashSet<string>(Infrastructure.SelfUpdate.CommandsWithoutAProject) { "license", Commands.ExtensionCommand.Name };
 
     public static readonly TimeSpan QuietTrial = TimeSpan.FromDays(14);
 
@@ -114,24 +114,24 @@ public sealed class LicenseCheck(CliServices cli)
         if (license.IsTrial)
         {
             if (Now >= license.Expires)
-                return new(license, true, [.. lines, new("The project's trial has ended. Get its free license:", Link: true)]);
+                return new(license, true, [.. lines, new("The project's trial has ended. Get its license (free for your first project with bit Fabric):", Link: true)]);
 
             if (Now - license.Issued >= QuietTrial)
             {
-                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}. Get its free license:", Link: true));
+                lines.Add(new($"The project's trial ends {In(license.Expires)}, on {expires}. Get its license (free for your first project with bit Fabric):", Link: true));
             }
         }
         else if (Now >= license.Expires + Grace)
         {
-            return new(license, true, [.. lines, new($"The project's license ended on {expires}. Renew it, free:", Link: true)]);
+            return new(license, true, [.. lines, new($"The project's license ended on {expires}. Renew it (free for your first project with bit Fabric):", Link: true)]);
         }
         else if (Now >= license.Expires)
         {
-            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}. Renew it, free:", Link: true));
+            lines.Add(new($"The project's license ended on {expires}, and bit keeps working until {Day(license.Expires + Grace)}. Renew it (free for your first project with bit Fabric):", Link: true));
         }
         else if (Now >= license.Expires - RenewalNotice)
         {
-            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}. Renew it, free:", Link: true));
+            lines.Add(new($"The project's license ends {In(license.Expires)}, on {expires}. Renew it (free for your first project with bit Fabric):", Link: true));
         }
 
         return new(license, false, lines);
@@ -192,17 +192,14 @@ public sealed class LicenseCheck(CliServices cli)
 
         cli.Console.Error.MarkupLine("[grey]bit waits here for the license, and goes on once it's issued. Ctrl+C stops it.[/]");
 
-        var server = new LicenseServer(Options, cli.Log);
         var waited = Stopwatch.StartNew();
 
         while (waited.Elapsed < Options.WaitLimit)
         {
             await Task.Delay(Options.PollInterval, cancellationToken);
 
-            if (await server.ClaimAsync(code, cancellationToken) is not { } document)
+            if (await ClaimAsync(bitJson, cancellationToken) is not { } status)
                 continue;
-
-            var status = await EvaluateAsync(bitJson, document, cancellationToken, given: true);
 
             if (status.Stops)
             {
@@ -210,7 +207,6 @@ public sealed class LicenseCheck(CliServices cli)
                 return false;
             }
 
-            bitJson.SetLicense(document);
             cli.Console.Error.MarkupLine($"[green]{cli.Console.OkSymbol}[/] {Markup.Escape($"Got the project's license and saved it in bit.json. {Describe(status)}")}");
 
             return true;
@@ -219,6 +215,25 @@ public sealed class LicenseCheck(CliServices cli)
         cli.Console.Error.MarkupLine(Markup.Escape($"No license came in {(int)Options.WaitLimit.TotalMinutes} minutes. Run the command again once it's issued, or save it with: bit license <license>"));
 
         return false;
+    }
+
+    /// <summary>
+    /// Asks bit Fabric once for the license issued with this bit's code: null while there is none yet. One that checks out
+    /// is saved in bit.json.
+    /// </summary>
+    public async Task<LicenseStatus?> ClaimAsync(BitJsonFile bitJson, CancellationToken cancellationToken)
+    {
+        if (await new LicenseServer(Options, cli.Log).ClaimAsync(code, cancellationToken) is not { } document)
+            return null;
+
+        var status = await EvaluateAsync(bitJson, document, cancellationToken, given: true);
+
+        if (status.Stops is false)
+        {
+            bitJson.SetLicense(document);
+        }
+
+        return status;
     }
 
     private enum CommitPlace

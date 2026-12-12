@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Globalization;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
@@ -63,11 +64,11 @@ public static partial class AppCertificates
 
     public static string Retire(string directory, DateTimeOffset now)
     {
-        var name = $"{ActiveName}.{now:yyyyMMdd}";
+        var name = string.Create(CultureInfo.InvariantCulture, $"{ActiveName}.{now:yyyyMMdd}");
 
         for (var suffix = 2; File.Exists(Path.Combine(directory, $"{name}.crt")) || File.Exists(Path.Combine(directory, $"{name}.key")); suffix++)
         {
-            name = $"{ActiveName}.{now:yyyyMMdd}-{suffix}";
+            name = string.Create(CultureInfo.InvariantCulture, $"{ActiveName}.{now:yyyyMMdd}-{suffix}");
         }
 
         File.Move(Path.Combine(directory, $"{ActiveName}.key"), Path.Combine(directory, $"{name}.key"));

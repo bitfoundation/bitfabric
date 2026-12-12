@@ -54,7 +54,7 @@ public static class LicenseCommand
 
             if (status.Lines.Any(line => line.Link) is false)
             {
-                cli.Console.Out.Profile.Out.Writer.WriteLine($"Renew it, free, any time: {await check.LinkAsync(bitJson, status, cancellationToken)}");
+                cli.Console.Out.Profile.Out.Writer.WriteLine($"Renew it any time (free for your first project with bit Fabric): {await check.LinkAsync(bitJson, status, cancellationToken)}");
             }
 
             return status.Stops is false || await check.WaitAsync(bitJson, cancellationToken) ? CliApp.ExitOk : CliApp.ExitFailed;

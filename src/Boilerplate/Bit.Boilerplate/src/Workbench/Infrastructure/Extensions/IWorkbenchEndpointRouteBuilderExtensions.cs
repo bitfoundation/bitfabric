@@ -192,6 +192,42 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
             });
 
             endpoints.MapReviewEndpoints();
+            endpoints.MapCatalogEndpoints();
+        }
+
+        /// <summary>
+        /// Maps the boards and the pages as bit CLI lists them for bit's VS Code extension, in the request's language. Like the
+        /// review's, they answer only local requests in dev mode (see Program.Middlewares).
+        /// </summary>
+        private void MapCatalogEndpoints()
+        {
+            endpoints.MapGet("api/boards", (IStringLocalizer<WorkbenchStrings> localizer) => Results.Json(WorkbenchBoardCatalog.Groups.SelectMany(group => group.Boards).Select(board => new
+            {
+                board.Id,
+                Page = WorkbenchUrls.Board(board.Id),
+                Title = localizer[board.TitleKey].Value,
+                Summary = localizer[board.SummaryKey].Value,
+                Kind = board.Kind.ToString().ToLowerInvariant(),
+                Group = localizer[WorkbenchBoardCatalog.TitleKeyOf(board.Kind)].Value,
+                board.IconName,
+                Date = board.Updated,
+                Version = board.Version is { } version ? new { version.Number, version.At, Note = localizer[version.NoteKey].Value } : null
+            }).ToArray()));
+
+            // Each page's review status, or null for a page nobody has set one on.
+            endpoints.MapGet("api/pages", async (IStringLocalizer<WorkbenchStrings> localizer, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
+            {
+                var reviews = await agent.GetPages(cancellationToken);
+
+                return Results.Json(WorkbenchPageCatalog.Pages.Select(page => new
+                {
+                    page.Key,
+                    Page = WorkbenchUrls.Page(page.Key),
+                    Title = localizer[page.TitleKey].Value,
+                    Group = localizer[page.CategoryKey].Value,
+                    Status = reviews.GetValueOrDefault(page.Key)?.Status.ToString().ToLowerInvariant()
+                }).ToArray());
+            });
         }
 
         /// <summary>

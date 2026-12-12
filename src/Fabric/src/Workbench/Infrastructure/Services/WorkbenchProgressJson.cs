@@ -12,6 +12,7 @@ public static class WorkbenchProgressJson
             task.Title,
             Status = Name(task.Status),
             task.Agent,
+            task.WorkingTree,
             Steps = new { Done = task.CompletedCount, Total = task.Steps.Length },
             NeedsYou = task.NeedsYouCount,
             task.UpdatedAt
@@ -29,6 +30,7 @@ public static class WorkbenchProgressJson
             task.Summary,
             Status = Name(task.Status),
             task.Agent,
+            task.WorkingTree,
             task.Cursor,
             task.Language,
             task.Report,

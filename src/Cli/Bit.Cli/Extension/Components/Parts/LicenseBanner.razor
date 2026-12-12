@@ -1,0 +1,24 @@
+@inherits ExtensionPart
+
+@if (Notice is { } notice)
+{
+    <BitMessage Color="@(IsUrgent(notice) ? BitColor.SevereWarning : BitColor.Warning)" Variant="BitVariant.Outline" Tinted Multiline Class="license" Title="@TitleOf(notice)">
+        <ChildContent>
+            @if (License.IsWaiting)
+            {
+                <span class="waiting">@L["Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made."]</span>
+            }
+            else
+            {
+                <span>@BodyOf(notice)</span>
+                <span class="price">@L["It's free if {0} is your first project with bit Fabric.", Project.Name]</span>
+            }
+        </ChildContent>
+        <Actions>
+            <BitButton Variant="@(License.IsWaiting ? BitVariant.Outline : BitVariant.Fill)" IconName="@BitIconName.OpenInNewWindow"
+                       OnClick="() => GetAsync(notice)">
+                @(License.IsWaiting ? L["Open the page again"] : ButtonOf(notice))
+            </BitButton>
+        </Actions>
+    </BitMessage>
+}

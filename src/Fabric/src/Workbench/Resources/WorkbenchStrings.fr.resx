@@ -5427,4 +5427,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Votre lien vers l’établi est prêt</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Tout afficher ({0})</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Afficher moins</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Aussi dans {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Supprimer « {0} »</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Supprime le tableau « {0} »</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Supprime la page « {0} »</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Votre agent le supprime</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Copiez ceci dans le chat de votre agent et appuyez sur Entrée :</value>
+    </data>
 </root>

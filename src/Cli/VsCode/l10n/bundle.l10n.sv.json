@@ -1,0 +1,20 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "Kopierat. Klistra in det i din AI:s chatt och tryck på Enter.",
+    "bit is loading…": "bit läses in…",
+    "The first start after installing or updating bit takes a little longer.": "Första starten efter att bit installerats eller uppdaterats tar lite längre tid.",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "Uppgradera det här projektet till den senaste versionen av dess mall och behåll våra egna ändringar.",
+    "Try again": "Försök igen",
+    "This page needs a newer bit": "Den här sidan behöver en nyare bit",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "Sidan kommer från bit, kommandoradsverktyget som skapade det här projektet, och den bit som projektet kör är äldre än det här tillägget.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "Uppdatera bit på den här datorn. Räcker inte det är det projektet självt som är på en äldre version av sin mall: be din AI att uppgradera det.",
+    "Update bit": "Uppdatera bit",
+    "Copy the upgrade prompt": "Kopiera uppgraderingsprompten",
+    "bit isn't installed on this computer yet": "bit är inte installerat på den här datorn än",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "Den här mappen är ett projekt som gjorts med bit Fabric. bit, kommandoradsverktyget som skapade det, gör det också redo på en ny dator och kör de här sidorna.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "Installationen lägger in det projektet behöver, till exempel .NET, och kan ta några minuter.",
+    "Set up bit and this project": "Installera bit och det här projektet",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "Det kör {0} i en terminal. När det är klart klickar du på ”Försök igen”.",
+    "bit couldn't open this page": "bit kunde inte öppna den här sidan",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "Din AI kan ta reda på varför: kopiera det bit skrev nedan till dess chatt, eller försök igen.",
+    "bit didn't start within a minute.": "bit startade inte inom en minut."
+}

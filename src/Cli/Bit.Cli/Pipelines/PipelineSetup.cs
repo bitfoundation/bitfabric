@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Keys;
@@ -424,7 +425,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
                 cli.Console.StepWarning(unknown);
             }
 
-            var copy = Path.Combine(KeyFolder.For(cli.Environment, repository), $"{bundleId}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.p12");
+            var copy = Path.Combine(KeyFolder.For(cli.Environment, repository), string.Create(CultureInfo.InvariantCulture, $"{bundleId}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.p12"));
             KeyFolder.WriteSecret(copy, signing.Pkcs12);
             appleCertificates.Add($"The App Store certificate is kept in {copy} with the password {signing.Pkcs12Password}; it expires on {signing.CertificateExpiry:yyyy-MM-dd}.");
 
@@ -478,7 +479,7 @@ public sealed partial class PipelineSetup(CliServices cli, PipelineOptions optio
 
         if (File.Exists(path))
         {
-            File.Move(path, Path.Combine(Path.GetDirectoryName(path)!, $"{alias}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.keystore"));
+            File.Move(path, Path.Combine(Path.GetDirectoryName(path)!, string.Create(CultureInfo.InvariantCulture, $"{alias}.{DateTimeOffset.UtcNow:yyyyMMddHHmmss}.keystore")));
         }
 
         KeyFolder.WriteSecret(path, created.Content);

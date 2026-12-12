@@ -1345,31 +1345,6 @@ public static partial class ToolCatalog
         };
 
         public override string? ManualInstructions(ToolContext context) => "https://code.visualstudio.com/download";
-
-        public override string? Telemetry => "VS Code's telemetry";
-
-        /// <summary>
-        /// https://code.visualstudio.com/docs/configure/telemetry. A settings.json that was already there, from a VS Code removed
-        /// before, keeps what its user chose.
-        /// </summary>
-        public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
-        {
-            var settings = UserSettingsPath(context.Environment);
-
-            if (File.Exists(settings))
-                return $"{settings} was already there";
-
-            Directory.CreateDirectory(Path.GetDirectoryName(settings)!);
-            await File.WriteAllTextAsync(settings, "{\n    \"telemetry.telemetryLevel\": \"off\"\n}\n", cancellationToken);
-            return null;
-        }
-
-        private static string UserSettingsPath(CliEnvironment environment) => Path.Combine(environment.Os switch
-        {
-            HostOs.Windows => environment.GetVariable("APPDATA") ?? Path.Combine(environment.HomeDirectory, "AppData", "Roaming"),
-            HostOs.MacOS => Path.Combine(environment.HomeDirectory, "Library", "Application Support"),
-            _ => environment.GetVariable("XDG_CONFIG_HOME") ?? Path.Combine(environment.HomeDirectory, ".config")
-        }, "Code", "User", "settings.json");
     }
 
     /// <summary>

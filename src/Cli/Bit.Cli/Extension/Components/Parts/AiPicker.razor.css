@@ -1,0 +1,171 @@
+.ai-picker header h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.ai-picker header p {
+    margin: 0 0 1rem;
+    color: var(--bit-clr-fg-sec);
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+}
+
+.compact .options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+}
+
+.option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 6px;
+    background-color: var(--x-surface);
+    border: 1px solid transparent;
+}
+
+.option.picked {
+    border-color: var(--x-accent);
+}
+
+.compact .option {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.25rem;
+    background-color: transparent;
+    border: 0;
+}
+
+.compact .option:hover {
+    background-color: var(--x-hover);
+}
+
+.icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+}
+
+.compact .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.glyph {
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background-color: var(--x-accent-soft);
+    --bit-Icon-size: 1.25rem;
+    --bit-Icon-color: var(--x-accent-text);
+}
+
+.compact .glyph {
+    border-radius: 4px;
+    --bit-Icon-size: 0.875rem;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.name {
+    font-weight: 600;
+}
+
+button.name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    align-self: flex-start;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    text-align: start;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+button.name:hover {
+    color: var(--x-accent-text);
+    text-decoration: underline;
+}
+
+button.name:focus-visible {
+    outline: 1px solid var(--bit-clr-pri-focus);
+}
+
+.name ::deep .out {
+    color: var(--bit-clr-fg-sec);
+}
+
+.note ::deep b {
+    color: var(--bit-clr-fg-pri);
+}
+
+.maker,
+.account,
+.meta {
+    color: var(--bit-clr-fg-sec);
+    font-size: 0.9em;
+}
+
+.maker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.maker ::deep .verified {
+    color: var(--x-accent);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--x-accent);
+    font-weight: 600;
+}
+
+.more {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.note {
+    color: var(--bit-clr-fg-sec);
+    font-size: 0.9em;
+    flex: 1;
+    min-width: 16rem;
+}
+
+.current {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}

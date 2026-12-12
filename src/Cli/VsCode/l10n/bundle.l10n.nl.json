@@ -1,0 +1,20 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "Gekopieerd. Plak het in de chat van uw AI en druk op Enter.",
+    "bit is loading…": "bit wordt geladen…",
+    "The first start after installing or updating bit takes a little longer.": "De eerste start na het installeren of bijwerken van bit duurt iets langer.",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "Werk dit project bij naar de nieuwste versie van zijn template en behoud onze eigen wijzigingen.",
+    "Try again": "Opnieuw proberen",
+    "This page needs a newer bit": "Deze pagina heeft een nieuwere bit nodig",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "De pagina komt van bit, de opdrachtregeltool die dit project heeft gemaakt, en de bit waarmee dit project draait is ouder dan deze extensie.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "Werk bit bij op deze computer. Is dat niet genoeg, dan staat het project zelf op een oudere versie van zijn template: vraag uw AI om het bij te werken.",
+    "Update bit": "bit bijwerken",
+    "Copy the upgrade prompt": "Upgradeprompt kopiëren",
+    "bit isn't installed on this computer yet": "bit is nog niet geïnstalleerd op deze computer",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "Deze map is een project dat met bit Fabric is gemaakt. bit, de opdrachtregeltool die het heeft gemaakt, zet het ook klaar op een nieuwe computer en draait deze pagina's.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "Het klaarzetten installeert wat het project nodig heeft, zoals .NET, en kan een paar minuten duren.",
+    "Set up bit and this project": "bit en dit project klaarzetten",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "Dit voert {0} uit in een terminal. Als het klaar is, klikt u op ‘Opnieuw proberen’.",
+    "bit couldn't open this page": "bit kon deze pagina niet openen",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "Uw AI kan uitzoeken waarom: kopieer wat bit hieronder zei naar de chat, of probeer het opnieuw.",
+    "bit didn't start within a minute.": "bit is niet binnen een minuut gestart."
+}

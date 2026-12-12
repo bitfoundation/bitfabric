@@ -1,0 +1,7 @@
+{
+    "description": "选择你的 AI，查看你的 Workbench，用提问示例快速上手，适用于用 bit Fabric 创建的项目。",
+    "command.openTab": "打开 bit 标签页",
+    "command.restart": "重启 bit 的页面",
+    "config.cliPath": "要运行的 bit CLI，用于开发 bit 本身：一个可执行文件，或由 `dotnet` 运行的 `bit.dll`。留空则使用 `dotnet tool install --global Bit.Cli` 安装的 `bit`。",
+    "untrusted": "bit 会运行项目自己的命令，不受信任的文件夹不应获得这种权限。"
+}

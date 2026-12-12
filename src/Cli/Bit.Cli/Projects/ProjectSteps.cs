@@ -972,7 +972,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         var context = new TrustContext(cli.Environment, Runner);
         var outcomes = TrustWriters.All.Select(writer =>
         {
-            var outcome = writer.Trust(context, project.Directory);
+            var outcome = writer.Trust(context, project.Directory, beforeItsFirstRun: HasVsCodeExtension(writer));
             cli.Log.Write($"trust {outcome.Tool}: {outcome.Kind} {outcome.Detail}");
             return outcome;
         }).ToList();
@@ -991,6 +991,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 ? "Close VS Code and run bit trust in the project folder, or answer VS Code's trust prompt."
                 : null));
     }
+
+    private bool HasVsCodeExtension(TrustWriter writer) => writer switch
+    {
+        ClaudeCodeTrust => vsCodeExtensions.Contains(Extension.AiCatalog.Find("claude")!.ExtensionId),
+        CodexTrust => vsCodeExtensions.Contains(Extension.AiCatalog.Find("codex")!.ExtensionId),
+        _ => false
+    };
 
     public async Task<StepResult> PlaywrightAsync(Action<string> progress, CancellationToken cancellationToken)
     {
@@ -1053,7 +1060,39 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return null;
     }
 
+    /// <summary>Whether bit's own VS Code extension is in VS Code, so its bit tab opens in place of README.md.</summary>
+    private bool hasBitExtension;
+
+    /// <summary>The extensions VS Code has after the extensions step, so the folder is trusted for Claude Code and Codex before their first run.</summary>
+    private readonly HashSet<string> vsCodeExtensions = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The extensions the project recommends, Claude Code and Codex among them, and bit's own from bit's package.</summary>
     public async Task<StepResult> VsCodeExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        var recommended = await RecommendedExtensionsAsync(progress, cancellationToken);
+        var installer = new Extension.ExtensionInstaller(cli);
+
+        if (IdeLocator.FindVsCode(cli.Environment, Runner) is not { } code || installer.HasVsix is false)
+            return recommended;
+
+        var bit = await installer.InstallAsync(code, cancellationToken);
+        hasBitExtension = bit is null || bit.Status is StepStatus.Succeeded;
+
+        if (bit is null)
+            return recommended;
+
+        // A warning of either is what the user needs to see; with none, what was installed.
+        return (recommended.Status, bit.Status) switch
+        {
+            (StepStatus.Warning, StepStatus.Warning) => recommended with { Detail = $"{recommended.Detail}; {bit.Title}" },
+            (StepStatus.Warning, _) => recommended,
+            (_, StepStatus.Warning) => bit,
+            _ when recommended.Title.StartsWith("Installed ", StringComparison.Ordinal) => recommended with { Detail = $"{recommended.Detail}, bit" },
+            _ => bit
+        };
+    }
+
+    private async Task<StepResult> RecommendedExtensionsAsync(Action<string> progress, CancellationToken cancellationToken)
     {
         var recommended = ReadRecommendedExtensions(project.Directory);
 
@@ -1064,6 +1103,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return StepResult.Skipped("Skipped VS Code extensions", "VS Code isn't installed");
 
         var installed = await ListExtensionsAsync(code, cancellationToken);
+        vsCodeExtensions.UnionWith(installed ?? []);
         var wanted = recommended.Where(id => installed?.Contains(id) is not true).ToList();
 
         if (installed is not null && wanted.Count == 0)
@@ -1083,6 +1123,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         }
 
         var added = wanted.Where(id => builtIn.Contains(id) is false && missing.Contains(id) is false).ToList();
+        vsCodeExtensions.UnionWith(added);
 
         if (missing.Count > 0)
             return StepResult.Warning($"Couldn't install {missing.Count} VS Code extension{(missing.Count == 1 ? "" : "s")}", ExtensionNames(missing),
@@ -1140,7 +1181,8 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     /// <summary>
     /// Opens the project in an IDE. VS Code skips its Workspace Trust prompt for the folder bit trusted itself; a folder left
-    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks.
+    /// untrusted, such as with bit setup --no-trust, keeps VS Code's own checks. VS Code opens the folder alone when bit's own
+    /// extension is in it, whose bit tab opens itself in place of README.md.
     /// </summary>
     public async Task<StepResult> OpenIdeAsync(string ide, Action<string> progress, CancellationToken cancellationToken, bool isTrusted = true)
     {
@@ -1154,9 +1196,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             IdeLocator.VsCode => new ProcessSpec
             {
                 FileName = found.Executable,
-                Arguments = isTrusted
-                    ? ["--disable-workspace-trust", project.Directory, Path.Combine(project.Directory, "README.md")]
-                    : [project.Directory, Path.Combine(project.Directory, "README.md")]
+                Arguments = [.. (isTrusted ? new[] { "--disable-workspace-trust" } : []), project.Directory, .. (hasBitExtension ? Array.Empty<string>() : [Path.Combine(project.Directory, "README.md")])]
             },
             IdeLocator.VisualStudio => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.WebSolutionFilter] },
             _ => new ProcessSpec { FileName = found.Executable, Arguments = [File.Exists(project.Solution) ? project.Solution : project.Directory] }

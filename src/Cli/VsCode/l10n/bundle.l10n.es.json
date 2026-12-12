@@ -1,0 +1,20 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "Copiado. Pégalo en el chat de tu IA y pulsa Enter.",
+    "bit is loading…": "bit se está cargando…",
+    "The first start after installing or updating bit takes a little longer.": "El primer inicio después de instalar o actualizar bit tarda un poco más.",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "Actualiza este proyecto a la versión más reciente de su plantilla, conservando nuestros propios cambios.",
+    "Try again": "Intentar de nuevo",
+    "This page needs a newer bit": "Esta página necesita un bit más reciente",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "La página viene de bit, la herramienta de línea de comandos que creó este proyecto, y el bit que usa este proyecto es más antiguo que esta extensión.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "Actualiza bit en esta computadora. Si no basta, es el propio proyecto el que está en una versión antigua de su plantilla: pídele a tu IA que lo actualice.",
+    "Update bit": "Actualizar bit",
+    "Copy the upgrade prompt": "Copiar la petición de actualización",
+    "bit isn't installed on this computer yet": "bit aún no está instalado en esta computadora",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "Esta carpeta es un proyecto hecho con bit Fabric. bit, la herramienta de línea de comandos que lo creó, también lo prepara en una computadora nueva y hace funcionar estas páginas.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "Prepararlo instala lo que el proyecto necesita, como .NET, y puede tardar unos minutos.",
+    "Set up bit and this project": "Preparar bit y este proyecto",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "Ejecuta {0} en una terminal. Cuando termine, pulsa «Intentar de nuevo».",
+    "bit couldn't open this page": "bit no pudo abrir esta página",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "Tu IA puede averiguar por qué: copia en su chat lo que bit dijo abajo, o vuelve a intentarlo.",
+    "bit didn't start within a minute.": "bit no arrancó en un minuto."
+}

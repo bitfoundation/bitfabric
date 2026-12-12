@@ -6,7 +6,8 @@
 
 <WorkbenchFrame Section="WorkbenchSection.Progress" Title="@(TaskId is null ? null : SelectedTask?.Title)" Class="progress-page" MainClass="progress-main">
     <SidePanel>
-        <SectionSidebar AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressTasks)]"
+        <SectionSidebar Section="WorkbenchSection.Progress"
+                        AriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressTasks)]"
                         SearchPlaceholder="@Localizer[nameof(WorkbenchStrings.SearchTasks)]"
                         Overview="Overview"
                         Groups="SideGroups"

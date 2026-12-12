@@ -1,0 +1,20 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "کپی شد. آن را در چت AI خود بچسبانید و Enter را بزنید.",
+    "bit is loading…": "bit در حال بارگذاری است…",
+    "The first start after installing or updating bit takes a little longer.": "اولین اجرا بعد از نصب یا به‌روزرسانی bit کمی بیشتر طول می‌کشد.",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "این پروژه رو به جدیدترین نسخه‌ی قالبش ارتقا بده و تغییرات خودمون رو نگه دار.",
+    "Try again": "تلاش مجدد",
+    "This page needs a newer bit": "این صفحه به نسخه‌ی جدیدتری از bit نیاز دارد",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "این صفحه از bit می‌آید، ابزار خط فرمانی که این پروژه را ساخته، و نسخه‌ی bit که این پروژه با آن اجرا می‌شود از این افزونه قدیمی‌تر است.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "bit را روی این کامپیوتر به‌روز کنید. اگر کافی نبود، خود پروژه روی نسخه‌ی قدیمی‌تری از قالبش است: از AI خود بخواهید آن را ارتقا دهد.",
+    "Update bit": "به‌روزرسانی bit",
+    "Copy the upgrade prompt": "کپی متن ارتقا",
+    "bit isn't installed on this computer yet": "bit هنوز روی این کامپیوتر نصب نشده است",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "این پوشه پروژه‌ای است که با bit Fabric ساخته شده. bit، ابزار خط فرمانی که آن را ساخته، روی کامپیوتر جدید هم آماده‌اش می‌کند و این صفحه‌ها را اجرا می‌کند.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "راه‌اندازی، چیزهایی را که پروژه لازم دارد، مثل .NET، نصب می‌کند و ممکن است چند دقیقه طول بکشد.",
+    "Set up bit and this project": "راه‌اندازی bit و این پروژه",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "این کار {0} را در یک ترمینال اجرا می‌کند. وقتی تمام شد، روی «تلاش مجدد» بزنید.",
+    "bit couldn't open this page": "bit نتوانست این صفحه را باز کند",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "AI شما می‌تواند دلیلش را پیدا کند: آنچه bit در پایین گفته را در چتش کپی کنید، یا دوباره تلاش کنید.",
+    "bit didn't start within a minute.": "bit در یک دقیقه اجرا نشد."
+}

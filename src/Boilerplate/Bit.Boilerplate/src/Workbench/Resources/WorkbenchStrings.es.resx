@@ -5750,4 +5750,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Tu enlace al banco de trabajo está listo</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Mostrar los {0}</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Mostrar menos</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>También en {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>Eliminar «{0}»</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Elimina el tablero «{0}»</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Elimina la página «{0}»</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Tu agente lo elimina</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Copia esto en el chat de tu agente y pulsa Enter:</value>
+    </data>
 </root>

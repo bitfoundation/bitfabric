@@ -1,0 +1,129 @@
+{
+    "name": "bit",
+    "displayName": "bit",
+    "description": "%description%",
+    "publisher": "bitfoundation",
+    "version": "0.1.0",
+    "license": "SEE LICENSE IN LICENSE.md",
+    "homepage": "https://bitfabric.co",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/bitfoundation/bitfabric",
+        "directory": "src/Cli/VsCode"
+    },
+    "bugs": {
+        "url": "https://github.com/bitfoundation/bitfabric/issues"
+    },
+    "icon": "media/icon.png",
+    "engines": {
+        "vscode": "^1.100.0"
+    },
+    "categories": [
+        "AI",
+        "Other"
+    ],
+    "keywords": [
+        "bit",
+        "bit Fabric",
+        "Blazor",
+        "AI",
+        "Workbench"
+    ],
+    "extensionKind": [
+        "workspace"
+    ],
+    "capabilities": {
+        "untrustedWorkspaces": {
+            "supported": false,
+            "description": "%untrusted%"
+        }
+    },
+    "activationEvents": [
+        "workspaceContains:bit.json",
+        "workspaceContains:*/bit.json",
+        "workspaceContains:*/*/bit.json"
+    ],
+    "main": "./out/extension.js",
+    "l10n": "./l10n",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "bit",
+                    "title": "bit",
+                    "icon": "media/bit.svg"
+                }
+            ]
+        },
+        "views": {
+            "bit": [
+                {
+                    "type": "webview",
+                    "id": "bit.view",
+                    "name": "bit",
+                    "when": "bit.isProject"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "bit.openTab",
+                "title": "%command.openTab%",
+                "category": "bit",
+                "icon": "$(preview)"
+            },
+            {
+                "command": "bit.restart",
+                "title": "%command.restart%",
+                "category": "bit",
+                "icon": "$(refresh)"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "bit.openTab",
+                    "when": "view == bit.view",
+                    "group": "navigation"
+                },
+                {
+                    "command": "bit.restart",
+                    "when": "view == bit.view",
+                    "group": "navigation"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "bit.openTab",
+                    "when": "bit.isProject"
+                },
+                {
+                    "command": "bit.restart",
+                    "when": "bit.isProject"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "bit",
+            "properties": {
+                "bit.cliPath": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "%config.cliPath%",
+                    "scope": "machine"
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p .",
+        "watch": "tsc -watch -p .",
+        "package": "npm run compile && vsce package --no-dependencies --out bit.vsix"
+    },
+    "devDependencies": {
+        "@types/node": "^22.19.0",
+        "@types/vscode": "^1.100.0",
+        "@vscode/vsce": "^3.7.0",
+        "typescript": "^5.9.0"
+    }
+}

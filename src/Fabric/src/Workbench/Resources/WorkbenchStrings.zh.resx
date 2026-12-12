@@ -5427,4 +5427,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>您的工作台链接已就绪</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>显示全部 {0} 个</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>收起</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>{0}中也有</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>删除“{0}”</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>删除展板“{0}”</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>删除页面“{0}”</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>由您的智能体删除</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>把这段复制到您的智能体的聊天中，然后按 Enter：</value>
+    </data>
 </root>

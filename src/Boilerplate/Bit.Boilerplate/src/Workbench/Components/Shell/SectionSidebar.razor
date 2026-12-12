@@ -18,34 +18,47 @@
             </a>
         }
 
-        @foreach (var group in FilteredGroups)
+        @foreach (var group in ShownGroups)
         {
-            <div class="group-title">@group.Title <span class="group-count">@group.Items.Count.ToString(CultureInfo.CurrentCulture)</span></div>
+            <div class="group-title">@group.Title <span class="group-count">@group.Count.ToString(CultureInfo.CurrentCulture)</span></div>
             @foreach (var item in group.Items)
             {
-                var isCurrent = string.Equals(item.Key, CurrentKey, StringComparison.OrdinalIgnoreCase);
-                <a @key="item.Key"
-                   class="item tone-@(item.Tone ?? "primary") @(isCurrent ? "active" : null)"
-                   href="@item.Href"
-                   aria-current="@(isCurrent ? "page" : null)"
-                   @onclick="Navigated">
-                    <span class="item-icon" aria-hidden="true"><BitIcon IconName="@item.IconName" Size="BitSize.Small" /></span>
-                    <span class="item-text">
-                        <span class="item-title" dir="auto">@item.Title</span>
-                        @if (string.IsNullOrWhiteSpace(item.Meta) is false)
+                var isCurrent = group.IsElsewhere is false && IsCurrent(item);
+                <div @key="@($"{group.Title}/{item.Key}")" class="item-row">
+                    <a class="item tone-@(item.Tone ?? "primary") @(isCurrent ? "active" : null)"
+                       href="@item.Href"
+                       aria-current="@(isCurrent ? "page" : null)"
+                       @onclick="Navigated">
+                        <span class="item-icon" aria-hidden="true"><BitIcon IconName="@item.IconName" Size="BitSize.Small" /></span>
+                        <span class="item-text">
+                            <span class="item-title" dir="auto">@item.Title</span>
+                            @if (string.IsNullOrWhiteSpace(item.Meta) is false)
+                            {
+                                <span class="item-meta" dir="auto">@item.Meta</span>
+                            }
+                        </span>
+                        @if (string.IsNullOrWhiteSpace(item.Badge) is false)
                         {
-                            <span class="item-meta" dir="auto">@item.Meta</span>
+                            <span class="item-badge">@item.Badge</span>
                         }
-                    </span>
-                    @if (string.IsNullOrWhiteSpace(item.Badge) is false)
+                    </a>
+                    @if (item.DeletePrompt is { } prompt)
                     {
-                        <span class="item-badge">@item.Badge</span>
+                        <BitButton Class="item-delete" Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" Size="BitSize.Small"
+                                   IconName="@BitIconName.Delete" Title="@Localizer[nameof(WorkbenchStrings.DeleteItem), item.Title]"
+                                   AriaLabel="@Localizer[nameof(WorkbenchStrings.DeleteItem), item.Title]" OnClick="() => AskToDelete(prompt)" />
                     }
-                </a>
+                </div>
+            }
+            @if (group.IsOpen is { } isOpen)
+            {
+                <BitButton Class="show-all" Variant="BitVariant.Text" Size="BitSize.Small" aria-expanded="@(isOpen ? "true" : "false")" OnClick="() => Toggle(group.Title)">
+                    @(isOpen ? Localizer[nameof(WorkbenchStrings.SectionShowFewer)] : Localizer[nameof(WorkbenchStrings.SectionShowAll), group.Count])
+                </BitButton>
             }
         }
 
-        @if (IsSearching && FilteredGroups.Any() is false && isSearchingContent is false)
+        @if (IsSearching && ShownGroups.Any() is false && isSearchingContent is false)
         {
             <p class="no-match" role="status">@Localizer[nameof(WorkbenchStrings.NoSearchMatches)]</p>
         }
@@ -54,3 +67,17 @@
 
 @* Over the page on a smaller screen, a tap outside the panel closes it. *@
 <div class="side-scrim" aria-hidden="true" @onclick="WorkbenchStore.CloseSidePanel"></div>
+
+@* The agent deletes a board or a page, as it made it: what to ask it, to copy into its chat. *@
+<BitDialog @bind-IsOpen="isDeleteOpen" Title="@Localizer[nameof(WorkbenchStrings.DeleteByAiTitle)]" ShowCancelButton="false"
+           OkText="@Localizer[nameof(WorkbenchStrings.GotIt)]" MaxWidth="min(100%, 30rem)">
+    <div class="delete-note">
+        <p>@Localizer[nameof(WorkbenchStrings.DeleteByAiBody)]</p>
+        <div class="delete-prompt">
+            <span dir="auto">@deletePrompt</span>
+            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(isPromptCopied ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="CopyDeletePrompt">
+                @Localizer[isPromptCopied ? nameof(WorkbenchStrings.ShareCopied) : nameof(WorkbenchStrings.ShareCopy)]
+            </BitButton>
+        </div>
+    </div>
+</BitDialog>

@@ -1,0 +1,60 @@
+@inherits ExtensionPart
+
+<section class="settings" aria-labelledby="settings-title">
+    <h2 id="settings-title">@L["Settings"]</h2>
+
+    <div class="groups">
+        <div class="group">
+            <h3>@L["VS Code"]</h3>
+
+            <div class="setting">
+                <div class="what">
+                    <span class="name">@L["VS Code's language"]</span>
+                    <span class="value">@VsCodeLanguage</span>
+                </div>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.LocaleLanguage" OnClick="() => Actions.RunCommandAsync(ConfigureLocale)">@L["Change"]</BitButton>
+            </div>
+
+            <div class="setting">
+                <div class="what">
+                    <span class="name">@L["Theme"]</span>
+                    <span class="value" dir="auto">@(State.ColorTheme ?? "")</span>
+                </div>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Color" OnClick="() => Actions.RunCommandAsync(SelectTheme)">@L["Change"]</BitButton>
+            </div>
+
+            <div class="setting">
+                <div class="what">
+                    <span class="name">@L["Size of everything"]</span>
+                    <span class="value">@ZoomPercent</span>
+                </div>
+                <div class="zoom">
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ZoomOut" IconOnly Title="@L["Smaller"]" Disabled="State.ZoomLevel <= MinZoom" OnClick="() => ZoomAsync(-1)">@L["Smaller"]</BitButton>
+                    <BitButton Variant="BitVariant.Text" Disabled="State.ZoomLevel == 0" OnClick="() => ZoomAsync(0)">@L["Reset"]</BitButton>
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ZoomIn" IconOnly Title="@L["Larger"]" Disabled="State.ZoomLevel >= MaxZoom" OnClick="() => ZoomAsync(1)">@L["Larger"]</BitButton>
+                </div>
+            </div>
+        </div>
+
+        <div class="group">
+            <h3>bit</h3>
+
+            <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Label="@L["Language of these pages"]" Items="Languages" Value="ExtensionLanguage.Current" ValueChanged="Project.SetLanguage" FitWidth />
+
+            <div class="report">
+                <BitToggle Label="@L["Send bit's error reports"]" Value="IsOn" ValueChanged="Toggle" Disabled="CanChange is false" />
+                <p class="note">@Note</p>
+            </div>
+        </div>
+    </div>
+
+    <p class="about">
+        <span>@L["Made with bit Fabric, free for your first project."]</span>
+        <BitButton Variant="BitVariant.Text" OnClick="@(() => Actions.OpenAsync("https://bitfabric.co"))">bitfabric.co</BitButton>
+        <BitButton Variant="BitVariant.Text" OnClick="@(() => Actions.OpenAsync("https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#what-it-changes-on-your-machine"))">@L["What bit set up on this computer"]</BitButton>
+        @if (Project.TemplateVersion is { } version)
+        {
+            <span class="version" dir="ltr">@version</span>
+        }
+    </p>
+</section>

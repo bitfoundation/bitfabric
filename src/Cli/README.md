@@ -29,8 +29,8 @@ It needs a .NET 10 SDK or later. `dnx` asks once before it downloads the package
 8. Runs `dotnet format` on the whole `.slnx`, without restoring it again, so a project whose build support isn't installed, such as the MAUI one in a web-only setup, still gets its whitespace fixed rather than failing the restore. It commits that on its own.
 9. With `--github-repo`, signs you in to GitHub when needed: it shows the one-time code, opens GitHub's device page in your browser, and Esc skips the sign-in and the repository if it gets stuck. Then it creates a private repository named after the project and pushes `main` to it, which GitHub then makes its default branch. It makes `main` the default branch with the GitHub CLI too, points the local `origin/HEAD` at it, and warns when GitHub kept another default branch. Every change is made on a branch of its own off `main`. Pushing the tag `test-<short commit id>` deploys that commit to the Test environment, and pushing the tag `v<Version>` on `main` deploys that version to Production; a merge into `main` deploys nothing.
 10. Points git at the project's `.githooks` folder, in this repository only, so its `pre-commit` and `pre-push` hooks keep secrets, keys and large files out of its commits and private content out of a public repository (see [bit hook](#bit-hook)). It comes after bit's own commits and push. The first commit records the hooks as executable, which `dotnet new` doesn't keep, so git runs them on macOS and Linux too.
-11. Marks the folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, so the project's tasks and MCP servers work without prompts. That works even when VS Code was just installed and has never run.
-12. Installs the VS Code extensions the project recommends, like the C# extension and Claude Code. Copilot is built into VS Code, so it isn't one of them. bit checks in VS Code that each one is really there afterwards, tries the missing ones once more, and names any it couldn't install.
+11. Installs the VS Code extensions the project recommends, like the C# extension and Codex, and bit's own, whose tab lets you pick your AI and installs it. Copilot is built into VS Code, so it isn't one of them; bit's extension hides it once, until you pick it. bit checks in VS Code that each one is really there afterwards, tries the missing ones once more, and names any it couldn't install.
+12. Marks the folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, so the project's tasks and MCP servers work without prompts. That works even when VS Code was just installed and has never run.
 13. Opens the project in VS Code, or the IDE you pick, before the project's first start, so when that start takes long or gets stuck, your AI agent is already there to help. All that's left is signing in to Claude or Copilot.
 14. Starts the project once with Aspire, `aspire start`, so the container images are pulled and the containers and the database are made, and the next start, from your IDE or its AI agent, is fast. It waits until the servers are healthy, and while it waits, shows which resources are still starting or unhealthy, stops waiting as soon as one fails to start, and gives up after 30 minutes when none has failed and they still aren't healthy, keeping the images it pulled. Then it stops the project, unless another `aspire start` of it, such as your AI agent's, took over: Aspire stops the running one first, so bit leaves that one running. It asks `aspire doctor` first whether Aspire can use Docker or Podman. Without one, a project whose servers wait for a container (SQL Server, PostgreSQL, MySQL or Redis) isn't started, with why and how to fix it, and any other project has nothing to get ready, so it isn't started either. bit opens no browser: run the project from your IDE, or with `bit run`. Without Aspire, and in CI, nothing starts.
 15. Once any native app is picked, installs their build support (.NET's MAUI workload) and the Android SDK, checks on macOS that Xcode is the one the project's .NET for iOS asks for, restores the whole `.slnx`, and builds each project that `Web.slnf` leaves out: Client.Maui, with every app it targets on this OS, Client.Windows and Client.Linux. The IDE is open meanwhile, and the app may be running from it: a running app locks its build output on Windows, so bit builds only these projects rather than the whole solution again, and the running app's output is left alone.
@@ -261,6 +261,17 @@ bit trust
 ```
 
 Marks the git repository around the current folder as trusted for VS Code, Claude Code, Copilot CLI, Codex and Gemini CLI, e.g. after cloning a project.
+
+## bit extension
+
+```bash
+bit extension install
+bit extension serve
+```
+
+bit's VS Code extension greets a project in VS Code: it says what VS Code is, lets you pick your AI and install its official extension, or bring your own model through Copilot, lists the progress, pages and boards of the project's Workbenches in one list you can search, faded where their Workbench isn't running, shows examples to ask that AI, the same ones bit shows while it works, opens its chat for you to write in, never typing there itself, and offers VS Code's language, theme and size. Its pages come in every language bit Boilerplate ships: the one you pick on them, or else VS Code's, or else your computer's. bit carries it, and `bit new`, `bit setup` and `bit extension install` put it into VS Code with the extensions the project recommends, Codex among them. Installing an AI from its tab also trusts the project's folder for it, as `bit trust` does, even before that AI has run once.
+
+Its pages are served by `bit extension serve`, which the extension starts once per VS Code window: Blazor Server on `127.0.0.1` at a free port, at an address with a random token that only the extension gets, on its first line. They are the bit of the project's own version, like every other command in a project (The bit a project works with). Set `BIT_CLI_VSCODE` to the VS Code command line tool to use instead of the one bit finds, such as VS Code Insiders' `code-insiders`.
 
 ## bit clean
 
@@ -650,7 +661,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 ## What it changes on your machine
 
 - **Tools** you tick, with `winget` on Windows, Homebrew on macOS and the distribution's package manager on Linux. Each command is shown before it runs.
-- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `"telemetry.telemetryLevel": "off"` in a new VS Code's `settings.json`, unless one is already there, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
+- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
 - **The .NET SDK** a project pins, next to the SDKs you already have: with `winget` on Windows (Microsoft's `dotnet-install.ps1` when winget doesn't list that build yet), Microsoft's installer package on macOS after checking it's signed by Microsoft, and Microsoft's `dotnet-install.sh` on Linux.
 - **VS Code extensions** the project's `.vscode/extensions.json` recommends, only the missing ones, with `code --install-extension`.
 - **Playwright's Chromium**, in Playwright's own browser folder, with the driver the project's tests were built with.
@@ -695,14 +706,15 @@ Every run that fails, or has a step fail, is sent whole. Of the runs that go fin
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
 | see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
+| cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=off`, `errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
-When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports. A run that turns telemetry off sends nothing, not even itself.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off sends nothing, not even itself.
 
 The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ### A project's own setting
 
-`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. bit's VS Code extension writes the same file:
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's error reports" switch on bit's VS Code extension's page changes the same setting:
 
 ```json
 {

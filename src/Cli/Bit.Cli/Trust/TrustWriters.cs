@@ -44,9 +44,10 @@ public abstract class TrustWriter
 
     public abstract bool IsInstalled(TrustContext context);
 
-    public TrustOutcome Trust(TrustContext context, string folder)
+    /// <param name="beforeItsFirstRun">For a tool just installed, such as from bit's VS Code extension, that hasn't written its own settings yet.</param>
+    public TrustOutcome Trust(TrustContext context, string folder, bool beforeItsFirstRun = false)
     {
-        if (IsInstalled(context) is false)
+        if (beforeItsFirstRun is false && IsInstalled(context) is false)
             return new TrustOutcome(Name, TrustResultKind.NotInstalled);
 
         try
@@ -214,6 +215,7 @@ public sealed class CodexTrust : TrustWriter
         var updated = $"{text}{separator}{(text.Length == 0 ? "" : System.Environment.NewLine)}[projects.{tableKey}]{System.Environment.NewLine}trust_level = \"trusted\"{System.Environment.NewLine}";
 
         TomlSerializer.Deserialize<TomlTable>(updated);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         AtomicFile.WriteAllText(path, updated, followLinks: true);
         return new TrustOutcome(Name, TrustResultKind.Trusted, path);
     }
@@ -244,6 +246,16 @@ public sealed class GeminiTrust : TrustWriter
 public sealed class VsCodeTrust : TrustWriter
 {
     public const string TrustKey = "content.trust.model.key";
+
+    public const string TrustedDomainsKey = "http.linkProtectionTrustedDomains";
+
+    private const string TrustedDomainsTextKey = "http.linkProtectionTrustedDomainsContent";
+
+    /// <summary>
+    /// One of VS Code's trusted domains, so the license page the bit tab opens shows at once instead of after VS Code asks
+    /// whether to open it (the founder, 2026-12-09).
+    /// </summary>
+    public const string TrustedSite = "https://bitfabric.co";
 
     public override string Name => "VS Code";
 
@@ -295,7 +307,72 @@ public sealed class VsCodeTrust : TrustWriter
             }
         }
 
+        TrustSite(context);
+
         return outcome;
+    }
+
+    /// <summary>VS Code keeps its trusted domains in each flavor's own store, never in the shared one.</summary>
+    private static void TrustSite(TrustContext context)
+    {
+        var flavors = LegacyStores(context.Environment);
+        var stores = flavors.Where(File.Exists).ToList();
+
+        if (stores.Count == 0)
+        {
+            var insiders = IdeLocator.FindVsCode(context.Environment, context.Runner)?.Executable.Contains("insiders", StringComparison.OrdinalIgnoreCase) is true;
+            stores = [flavors[insiders ? 1 : 0]];
+            CreateStore(stores[0]);
+        }
+
+        foreach (var store in stores)
+        {
+            try
+            {
+                TrustSiteInStore(store);
+            }
+            catch (SqliteException)
+            {
+            }
+        }
+    }
+
+    public static bool TrustSiteInStore(string store)
+    {
+        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = store, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
+        connection.Open();
+
+        string? existing;
+        using (var read = connection.CreateCommand())
+        {
+            read.CommandText = "SELECT value FROM ItemTable WHERE key = $key";
+            read.Parameters.AddWithValue("$key", TrustedDomainsKey);
+            existing = read.ExecuteScalar() switch
+            {
+                string s => s,
+                byte[] bytes => System.Text.Encoding.UTF8.GetString(bytes),
+                _ => null
+            };
+        }
+
+        var domains = string.IsNullOrWhiteSpace(existing) ? new JsonArray() : JsonNode.Parse(existing) as JsonArray;
+
+        if (domains is null || domains.Any(d => d?.GetValueKind() is not JsonValueKind.String))
+            return false;
+
+        if (domains.Any(d => string.Equals(d!.GetValue<string>(), TrustedSite, StringComparison.OrdinalIgnoreCase)))
+            return true;
+
+        domains.Add(TrustedSite);
+
+        using var write = connection.CreateCommand();
+        write.CommandText = "INSERT OR REPLACE INTO ItemTable (key, value) VALUES ($key, $value); DELETE FROM ItemTable WHERE key = $text";
+        write.Parameters.AddWithValue("$key", TrustedDomainsKey);
+        write.Parameters.AddWithValue("$value", domains.ToJsonString());
+        write.Parameters.AddWithValue("$text", TrustedDomainsTextKey);
+        write.ExecuteNonQuery();
+
+        return true;
     }
 
     private static void CreateStore(string store)

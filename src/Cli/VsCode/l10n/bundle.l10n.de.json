@@ -1,0 +1,20 @@
+{
+    "Copied. Paste it into your AI's chat and press Enter.": "Kopiert. Fügen Sie es in den Chat Ihrer KI ein und drücken Sie Enter.",
+    "bit is loading…": "bit wird geladen…",
+    "The first start after installing or updating bit takes a little longer.": "Der erste Start nach der Installation oder einem Update von bit dauert etwas länger.",
+    "Upgrade this project to the newest version of its template, keeping our own changes.": "Aktualisiere dieses Projekt auf die neueste Version seiner Vorlage und behalte dabei unsere eigenen Änderungen.",
+    "Try again": "Erneut versuchen",
+    "This page needs a newer bit": "Diese Seite braucht ein neueres bit",
+    "The page comes from bit, the command line tool that made this project, and the bit this project runs is older than this extension.": "Die Seite kommt von bit, dem Kommandozeilentool, das dieses Projekt erstellt hat, und das bit, mit dem dieses Projekt läuft, ist älter als diese Erweiterung.",
+    "Update bit on this computer. If that isn't enough, the project itself is on an older version of its template: ask your AI to upgrade it.": "Aktualisieren Sie bit auf diesem Computer. Wenn das nicht reicht, ist das Projekt selbst auf einer älteren Version seiner Vorlage: Bitten Sie Ihre KI, es zu aktualisieren.",
+    "Update bit": "bit aktualisieren",
+    "Copy the upgrade prompt": "Upgrade-Anfrage kopieren",
+    "bit isn't installed on this computer yet": "bit ist auf diesem Computer noch nicht installiert",
+    "This folder is a project made with bit Fabric. bit, the command line tool that made it, also gets it ready on a new computer and runs these pages.": "Dieser Ordner ist ein Projekt, das mit bit Fabric erstellt wurde. bit, das Kommandozeilentool, das es erstellt hat, richtet es auch auf einem neuen Computer ein und zeigt diese Seiten an.",
+    "Setting it up installs what the project needs, such as .NET, and can take a few minutes.": "Die Einrichtung installiert, was das Projekt braucht, etwa .NET, und kann ein paar Minuten dauern.",
+    "Set up bit and this project": "bit und dieses Projekt einrichten",
+    "It runs {0} in a terminal. Once it's done, press Try again.": "Das führt {0} in einem Terminal aus. Wenn es fertig ist, klicken Sie auf „Erneut versuchen“.",
+    "bit couldn't open this page": "bit konnte diese Seite nicht öffnen",
+    "Your AI can find out why: copy what bit said below into its chat, or try again.": "Ihre KI kann herausfinden, warum: Kopieren Sie, was bit unten ausgegeben hat, in ihren Chat, oder versuchen Sie es erneut.",
+    "bit didn't start within a minute.": "bit ist nicht innerhalb einer Minute gestartet."
+}

@@ -5427,4 +5427,28 @@
     <data name="ShareReady" xml:space="preserve">
         <value>Je link naar de werkbank is klaar</value>
     </data>
+    <data name="SectionShowAll" xml:space="preserve">
+        <value>Alle {0} tonen</value>
+    </data>
+    <data name="SectionShowFewer" xml:space="preserve">
+        <value>Minder tonen</value>
+    </data>
+    <data name="SearchAlsoIn" xml:space="preserve">
+        <value>Ook in {0}</value>
+    </data>
+    <data name="DeleteItem" xml:space="preserve">
+        <value>‘{0}’ verwijderen</value>
+    </data>
+    <data name="DeleteBoardPrompt" xml:space="preserve">
+        <value>Verwijder het bord ‘{0}’</value>
+    </data>
+    <data name="DeletePagePrompt" xml:space="preserve">
+        <value>Verwijder de pagina ‘{0}’</value>
+    </data>
+    <data name="DeleteByAiTitle" xml:space="preserve">
+        <value>Je agent verwijdert het</value>
+    </data>
+    <data name="DeleteByAiBody" xml:space="preserve">
+        <value>Kopieer dit naar de chat van je agent en druk op Enter:</value>
+    </data>
 </root>

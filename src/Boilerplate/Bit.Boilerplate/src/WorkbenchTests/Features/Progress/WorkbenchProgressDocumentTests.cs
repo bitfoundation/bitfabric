@@ -94,6 +94,7 @@ public class WorkbenchProgressDocumentTests
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"TestAccount:Password\",\"project\":\"--id=other\"}}]}", "the project whose user secrets take it")]
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"user-secrets\",\"name\":\"-x\",\"project\":\"src/Server\"}}]}", "a configuration key")]
     [DataRow("{\"language\":\"fa_IR\"}", "isn't a language tag")]
+    [DataRow("{\"workingTree\":\"src/Workbench\"}", "isn't a full path")]
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\"}}]}", "GitHub secret's name")]
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"GITHUB_TOKEN\"}}]}", "GitHub secret's name")]
     [DataRow("{\"asks\":[{\"id\":\"k\",\"question\":\"Key?\",\"secret\":{\"to\":\"github\",\"name\":\"KEY\",\"environment\":\"--repo=someone/else\"}}]}", "isn't a GitHub environment's name")]
@@ -290,6 +291,24 @@ public class WorkbenchProgressDocumentTests
         Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update() with { Language = "" }));
 
         Assert.IsNull(Task().Language, "An empty language takes it away, and the page tells it from the words again.");
+    }
+
+    [TestMethod]
+    public void TheWorkingTree_Should_ReadBackAsAFullPathWithForwardSlashes()
+    {
+        var workingTree = Path.Combine(Path.GetTempPath(), "your-app.Worktrees", "bookings");
+
+        Create(Update("Bookings") with { WorkingTree = workingTree + Path.DirectorySeparatorChar });
+
+        Assert.AreEqual(workingTree.Replace('\\', '/'), Task().WorkingTree);
+
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(log: "Still here")));
+
+        Assert.AreEqual(workingTree.Replace('\\', '/'), Task().WorkingTree, "An update without it keeps it.");
+
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update() with { WorkingTree = "" }));
+
+        Assert.IsNull(Task().WorkingTree, "An empty one takes it away.");
     }
 
     [TestMethod]

@@ -1,0 +1,25 @@
+@page "/side"
+@inherits ExtensionPart
+
+<PageTitle>bit</PageTitle>
+
+<main class="side">
+    <LicenseBanner Compact />
+    <Announcement Compact />
+    @if (workbenchFirst)
+    {
+        <WorkbenchPanel Compact />
+        <AiPicker Compact />
+    }
+    else
+    {
+        <AiPicker Compact />
+        <WorkbenchPanel Compact />
+    }
+    <AskPanel Compact />
+    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.OpenInNewWindow" OnClick="Actions.OpenTabAsync">@L["Open the bit tab"]</BitButton>
+</main>
+
+<Notices />
+<AskDialog />
+<LanguageReload />

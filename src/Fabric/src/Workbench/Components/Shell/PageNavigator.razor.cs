@@ -15,14 +15,7 @@ public partial class PageNavigator
     /// <summary>Raised when a link is followed.</summary>
     [Parameter] public EventCallback OnNavigate { get; set; }
 
-    private List<SectionListGroup> Groups => [.. WorkbenchPageCatalog.Pages.GroupBy(page => page.CategoryKey).Select(group => new SectionListGroup(
-        Localizer[group.Key],
-        [.. group.Select(page => new SectionListItem(page.Key,
-                                                     Localizer[page.TitleKey],
-                                                     Localizer[page.DescriptionKey],
-                                                     page.IconName,
-                                                     $"{WorkbenchUrls.Page(page.Key)}{GetQuery(page)}",
-                                                     SearchText: string.Join(' ', page.Showcases)))]))];
+    private List<SectionListGroup> Groups => SectionLists.Pages(Localizer, GetQuery);
 
     /// <summary>
     /// The query a page link carries: the current one for the current page, and for another page the same views

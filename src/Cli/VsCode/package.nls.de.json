@@ -1,0 +1,7 @@
+{
+    "description": "Wählen Sie Ihre KI, sehen Sie Ihre Workbench und legen Sie mit Beispielen los, was Sie fragen können, für Projekte, die mit bit Fabric erstellt wurden.",
+    "command.openTab": "bit-Tab öffnen",
+    "command.restart": "Seiten von bit neu starten",
+    "config.cliPath": "Das bit CLI, das ausgeführt wird, für die Arbeit an bit selbst: eine ausführbare Datei oder eine `bit.dll`, die `dotnet` ausführt. Leer lassen für das `bit`, das `dotnet tool install --global Bit.Cli` installiert.",
+    "untrusted": "bit führt die eigenen Befehle des Projekts aus, und das sollte ein Ordner, dem Sie nicht vertrauen, nicht dürfen."
+}

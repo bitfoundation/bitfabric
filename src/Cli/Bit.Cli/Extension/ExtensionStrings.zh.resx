@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Made with bit Fabric" xml:space="preserve">
+    <value>用 bit Fabric 构建</value>
+  </data>
+  <data name="Your AI" xml:space="preserve">
+    <value>你的 AI</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>更换</value>
+  </data>
+  <data name="Pick your AI" xml:space="preserve">
+    <value>选择你的 AI</value>
+  </data>
+  <data name="1. Pick your AI" xml:space="preserve">
+    <value>1. 选择你的 AI</value>
+  </data>
+  <data name="Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time." xml:space="preserve">
+    <value>每一个都是官方扩展，由该 AI 背后的公司开发。选你有账号的那个；随时可以切换。</value>
+  </data>
+  <data name="Until you pick, Ask uses {0}." xml:space="preserve">
+    <value>在你选择之前，“提问”会使用 {0}。</value>
+  </data>
+  <data name="How {0} works in VS Code, on {1}'s site" xml:space="preserve">
+    <value>在 {1} 的网站上了解 {0} 如何在 VS Code 中使用</value>
+  </data>
+  <data name="Official, by {0}" xml:space="preserve">
+    <value>{0} 官方出品</value>
+  </data>
+  <data name="Open its chat" xml:space="preserve">
+    <value>打开它的聊天</value>
+  </data>
+  <data name="Use {0}" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>正在安装</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="Show more" xml:space="preserve">
+    <value>显示更多</value>
+  </data>
+  <data name="Ask your AI" xml:space="preserve">
+    <value>问问你的 AI</value>
+  </data>
+  <data name="3. Ask your AI" xml:space="preserve">
+    <value>3. 问问你的 AI</value>
+  </data>
+  <data name="(Getting started examples only, write whatever you want!)" xml:space="preserve">
+    <value>（这些只是入门示例，想写什么就写什么！）</value>
+  </data>
+  <data name="Ask {0}" xml:space="preserve">
+    <value>向 {0} 提问</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="An example: change its details to yours before you send it." xml:space="preserve">
+    <value>这是一个示例：发送前把其中的细节改成你自己的。</value>
+  </data>
+  <data name="Previous example" xml:space="preserve">
+    <value>上一个示例</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Next example" xml:space="preserve">
+    <value>下一个示例</value>
+  </data>
+  <data name="What happens next" xml:space="preserve">
+    <value>接下来会发生什么</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>你</value>
+  </data>
+  <data name="Where you are" xml:space="preserve">
+    <value>你在哪里</value>
+  </data>
+  <data name="Previous slide" xml:space="preserve">
+    <value>上一张</value>
+  </data>
+  <data name="Next slide" xml:space="preserve">
+    <value>下一张</value>
+  </data>
+  <data name="Your app's files" xml:space="preserve">
+    <value>你的应用文件</value>
+  </data>
+  <data name="This page" xml:space="preserve">
+    <value>本页面</value>
+  </data>
+  <data name="Your AI's chat" xml:space="preserve">
+    <value>你的 AI 聊天</value>
+  </data>
+  <data name="Run my app" xml:space="preserve">
+    <value>运行我的应用</value>
+  </data>
+  <data name="It's running. Here's a link for your phone." xml:space="preserve">
+    <value>已经运行起来了。这是给你手机用的链接。</value>
+  </data>
+  <data name="Your app lives on your computer, not on our servers" xml:space="preserve">
+    <value>你的应用在你自己的电脑上，不在我们的服务器上</value>
+  </data>
+  <data name="Your code, your data and your designs stay in this folder and in your own GitHub account. Your AI works here with your own account, and bit Fabric never sees your code, your data or your designs." xml:space="preserve">
+    <value>你的代码、数据和设计都保存在这个文件夹和你自己的 GitHub 账号中。你的 AI 用你自己的账号在这里工作，bit Fabric 永远看不到你的代码、数据或设计。</value>
+  </data>
+  <data name="Your computer" xml:space="preserve">
+    <value>你的电脑</value>
+  </data>
+  <data name="Your AI, signed in as you" xml:space="preserve">
+    <value>你的 AI，用你的账号登录</value>
+  </data>
+  <data name="Your GitHub" xml:space="preserve">
+    <value>你的 GitHub</value>
+  </data>
+  <data name="Ask in plain words, like you'd ask a teammate in your own language" xml:space="preserve">
+    <value>用大白话提问，就像用母语问同事一样</value>
+  </data>
+  <data name="Your AI asks what it needs to know, then designs the pages in your Workbench for you to check. What you approve ships as approved, with automated tests. Nothing goes online until you say so." xml:space="preserve">
+    <value>你的 AI 会先问清楚需要了解的事，然后在你的 Workbench 中设计页面供你查看。你批准的内容会完全按批准的样子发布，并附带自动化测试。你不点头，什么都不会上线。</value>
+  </data>
+  <data name="Add a bookings page with a reminder a day before" xml:space="preserve">
+    <value>加一个预约页面，提前一天发提醒</value>
+  </data>
+  <data name="A few questions first: how long is a slot? Can people cancel?" xml:space="preserve">
+    <value>先问几个问题：每个时段多长？可以取消吗？</value>
+  </data>
+  <data name="The design is in your Workbench. Check it and approve it?" xml:space="preserve">
+    <value>设计已经放在你的 Workbench 里了。看一下并批准吗？</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>批准</value>
+  </data>
+  <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
+    <value>会完全按批准的样子发布。现在开始写自动化测试。</value>
+  </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>正在等待来自 bitfabric.co 的许可证。许可证一生成，bit 就会把它保存到项目中。</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>再次打开页面</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>项目已获得许可证</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit 已将它保存到项目的 bit.json 中。</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>该许可证无效</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>请在同一页面获取新的许可证。</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>10 分钟内没有收到许可证</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>等 bitfabric.co 生成许可证后，再按一次按钮。</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>你的项目的免费试用将于 {0} 结束。</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>你的项目的免费试用已结束。</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>你的项目的许可证将于 {0} 到期。</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>你的项目的许可证已于 {0} 到期。</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>你的项目的许可证已到期。</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>这个项目还没有许可证。</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>请在此之前到 bitfabric.co 续期。</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit 会继续运行到 {0}。请到 bitfabric.co 续期。</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>续期之前，bit 的命令会停止运行。请到 bitfabric.co 续期。</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="VS Code" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="VS Code's language" xml:space="preserve">
+    <value>VS Code 的语言</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Size of everything" xml:space="preserve">
+    <value>整体大小</value>
+  </data>
+  <data name="Smaller" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Larger" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="Language of these pages" xml:space="preserve">
+    <value>这些页面的语言</value>
+  </data>
+  <data name="Send bit's error reports" xml:space="preserve">
+    <value>发送 bit 的错误报告</value>
+  </data>
+  <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
+    <value>用 bit Fabric 构建，第一个项目免费。</value>
+  </data>
+  <data name="What bit set up on this computer" xml:space="preserve">
+    <value>bit 在这台电脑上装了什么</value>
+  </data>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
+    <value>已关闭：VS Code 自身的遥测设置已关闭，所以 bit 不会从这里发送任何内容。</value>
+  </data>
+  <data name="Off: {0} turns it off on this computer." xml:space="preserve">
+    <value>已关闭：{0} 在这台电脑上关闭了它。</value>
+  </data>
+  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>当 bit 出错时，bit 会告诉开发它的人是哪一步出错、为什么出错：只有错误代码和版本，绝不包括你的代码、数据、名称或路径。关闭后，这个项目不会发送任何内容，无论是这些页面还是在其中运行的任何 bit 命令。</value>
+  </data>
+  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>已关闭：这个项目不会发送任何内容，无论是这些页面还是在其中运行的任何 bit 命令。</value>
+  </data>
+  <data name="Your Workbench" xml:space="preserve">
+    <value>你的 Workbench</value>
+  </data>
+  <data name="2. Your Workbench" xml:space="preserve">
+    <value>2. 你的 Workbench</value>
+  </data>
+  <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
+    <value>它没有在运行。当有页面要设计或有看板要给你看时，你的 AI 会启动它。</value>
+  </data>
+  <data name="Ask {0} to start it" xml:space="preserve">
+    <value>让 {0} 启动它</value>
+  </data>
+  <data name="Open in your browser" xml:space="preserve">
+    <value>在浏览器中打开</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>进度</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Boards" xml:space="preserve">
+    <value>看板</value>
+  </data>
+  <data name="A question waits for you" xml:space="preserve">
+    <value>有一个问题在等你回答</value>
+  </data>
+  <data name="{0} questions wait for you" xml:space="preserve">
+    <value>有 {0} 个问题在等你回答</value>
+  </data>
+  <data name="Step {0} of {1}" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Open the bit tab" xml:space="preserve">
+    <value>打开 bit 标签页</value>
+  </data>
+  <data name="{0} is installed" xml:space="preserve">
+    <value>{0} 已安装</value>
+  </data>
+  <data name="Sign in to it when it asks." xml:space="preserve">
+    <value>它提示时请登录。</value>
+  </data>
+  <data name="{0} wasn't installed" xml:space="preserve">
+    <value>{0} 没有安装成功</value>
+  </data>
+  <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
+    <value>VS Code 的扩展视图会显示原因。请在那里安装，或者再试一次。</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>VS Code 内置。使用 GitHub 登录，GitHub 提供有每月额度的免费套餐。</value>
+  </data>
+  <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
+    <value>使用付费的 Claude 套餐登录，Pro 或更高。</value>
+  </data>
+  <data name="Signs in with your ChatGPT account. The free plan has limits." xml:space="preserve">
+    <value>使用你的 ChatGPT 账号登录。免费套餐有使用限制。</value>
+  </data>
+  <data name="Signs in with your Google account." xml:space="preserve">
+    <value>使用你的 Google 账号登录。</value>
+  </data>
+  <data name="Signs in with your Kiro account." xml:space="preserve">
+    <value>使用你的 Kiro 账号登录。</value>
+  </data>
+  <data name="Signs in with your Cline account, or an AI provider's key." xml:space="preserve">
+    <value>使用你的 Cline 账号或某个 AI 服务商的密钥登录。</value>
+  </data>
+  <data name="Signs in with your Mistral account." xml:space="preserve">
+    <value>使用你的 Mistral 账号登录。</value>
+  </data>
+  <data name="Bring up the Workbench" xml:space="preserve">
+    <value>打开 Workbench</value>
+  </data>
+  <data name="Run your app" xml:space="preserve">
+    <value>运行你的应用</value>
+  </data>
+  <data name="Give it your look" xml:space="preserve">
+    <value>换上你的风格</value>
+  </data>
+  <data name="Bring an old app over" xml:space="preserve">
+    <value>迁移旧应用</value>
+  </data>
+  <data name="Put it online" xml:space="preserve">
+    <value>上线</value>
+  </data>
+  <data name="Add a feature" xml:space="preserve">
+    <value>添加功能</value>
+  </data>
+  <data name="Compare options on a board" xml:space="preserve">
+    <value>在看板上比较方案</value>
+  </data>
+  <data name="Fix what broke" xml:space="preserve">
+    <value>修复故障</value>
+  </data>
+  <data name="Run the web app" xml:space="preserve">
+    <value>运行 Web 应用</value>
+  </data>
+  <data name="Want a link that opens on your phone too?" xml:space="preserve">
+    <value>要不要也给你一个能在手机上打开的链接？</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>要</value>
+  </data>
+  <data name="Open calm-river-42.trycloudflare.com on your phone. Only your email gets in" xml:space="preserve">
+    <value>在手机上打开 calm-river-42.trycloudflare.com。只有你的邮箱能进入</value>
+  </data>
+  <data name="Now run the Android app on my mobile" xml:space="preserve">
+    <value>现在在我手机上运行 Android 应用</value>
+  </data>
+  <data name="Bring up the Workbench, I want to give feedback on the UI" xml:space="preserve">
+    <value>打开 Workbench，我想对界面提点意见</value>
+  </data>
+  <data name="Pin a comment on anything you want changed, I'm listening" xml:space="preserve">
+    <value>在任何你想改的地方钉一条评论，我在听</value>
+  </data>
+  <data name="Now run the landing page" xml:space="preserve">
+    <value>现在运行落地页</value>
+  </data>
+  <data name="Give my app a look inspired by grok.com, with my own logo" xml:space="preserve">
+    <value>参考 grok.com 给我的应用换个风格，用我自己的 logo</value>
+  </data>
+  <data name="It's open in your browser. Anything to change?" xml:space="preserve">
+    <value>已在你的浏览器中打开。有要改的吗？</value>
+  </data>
+  <data name="This is how bitfabric.co got its look" xml:space="preserve">
+    <value>bitfabric.co 的风格就是这样来的</value>
+  </data>
+  <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
+    <value>把我在 ./legacy 里的旧网店迁移到这个项目，功能保持一样</value>
+  </data>
+  <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
+    <value>我建议做一个给顾客用的商店应用，和一个给员工用的管理应用</value>
+  </data>
+  <data name="The plan has 24 small steps, screen by screen. Shall I start?" xml:space="preserve">
+    <value>计划分 24 个小步骤，一个界面一个界面来。要开始吗？</value>
+  </data>
+  <data name="Yes, start" xml:space="preserve">
+    <value>好，开始吧</value>
+  </data>
+  <data name="Want me to bring your old data over too?" xml:space="preserve">
+    <value>要不要我把你的旧数据也迁过来？</value>
+  </data>
+  <data name="Deploy it to my server, ssh root@203.0.113.7, on shop.example.com" xml:space="preserve">
+    <value>部署到我的服务器上，ssh root@203.0.113.7，域名是 shop.example.com</value>
+  </data>
+  <data name="One thing I need from you: a Cloudflare token for a few days" xml:space="preserve">
+    <value>我需要你提供一样东西：一个用几天的 Cloudflare 令牌</value>
+  </data>
+  <data name="Here's which permissions to give it, step by step" xml:space="preserve">
+    <value>下面一步步告诉你要给它哪些权限</value>
+  </data>
+  <data name="Done, here it is" xml:space="preserve">
+    <value>好了，给你</value>
+  </data>
+  <data name="Your dashboard, with logs and traces: dashboard.shop.example.com" xml:space="preserve">
+    <value>你的仪表板，包含日志和追踪：dashboard.shop.example.com</value>
+  </data>
+  <data name="You can delete the Cloudflare token now" xml:space="preserve">
+    <value>现在可以删除那个 Cloudflare 令牌了</value>
+  </data>
+  <data name="Add a bookings page where customers pick a time slot" xml:space="preserve">
+    <value>加一个预约页面，让顾客选择时段</value>
+  </data>
+  <data name="And the reminder: email, SMS or both?" xml:space="preserve">
+    <value>还有提醒：邮件、短信，还是都要？</value>
+  </data>
+  <data name="30 minutes, cancel up to a day before, email" xml:space="preserve">
+    <value>30 分钟，最晚提前一天取消，用邮件</value>
+  </data>
+  <data name="Here's the plan: 7 small steps, in order. Shall I go ahead?" xml:space="preserve">
+    <value>计划是这样的：7 个小步骤，按顺序来。可以开始了吗？</value>
+  </data>
+  <data name="Go ahead" xml:space="preserve">
+    <value>开始吧</value>
+  </data>
+  <data name="It's open in your browser. What do you think?" xml:space="preserve">
+    <value>已在你的浏览器中打开。你觉得怎么样？</value>
+  </data>
+  <data name="Looks great, approved" xml:space="preserve">
+    <value>看起来很棒，批准</value>
+  </data>
+  <data name="Ready to try on your Test site" xml:space="preserve">
+    <value>可以在你的 Test 站点上试用了</value>
+  </data>
+  <data name="Which payment provider should my shop use? Show me on a board" xml:space="preserve">
+    <value>我的网店该用哪家支付服务商？在看板上给我看看</value>
+  </data>
+  <data name="It's open in your browser. Which ones shall I set up?" xml:space="preserve">
+    <value>已在你的浏览器中打开。要我接入哪几家？</value>
+  </data>
+  <data name="Stripe, and PayPal for the rest" xml:space="preserve">
+    <value>Stripe，其余的用 PayPal</value>
+  </data>
+  <data name="The board stays in your Workbench to come back to" xml:space="preserve">
+    <value>这个看板会留在你的 Workbench 里，随时可以回来看</value>
+  </data>
+  <data name="Checkout fails since this morning. Find out why and fix it" xml:space="preserve">
+    <value>从今天早上开始结账就一直失败。查一下原因并修好</value>
+  </data>
+  <data name="Found it: the shipping company changed its rates API today" xml:space="preserve">
+    <value>找到了：物流公司今天改了他们的运费 API</value>
+  </data>
+  <data name="Their rates now come in a new format our code doesn't read" xml:space="preserve">
+    <value>他们的运费现在用了一种新格式，我们的代码读不了</value>
+  </data>
+  <data name="Fixed on your Test site, ready to go to Production" xml:space="preserve">
+    <value>已在你的 Test 站点上修复，可以发布到 Production 了</value>
+  </data>
+  <data name="the app is running at localhost:5030" xml:space="preserve">
+    <value>应用正在 localhost:5030 上运行</value>
+  </data>
+  <data name="it's open on your phone" xml:space="preserve">
+    <value>已在你的手机上打开</value>
+  </data>
+  <data name="the Workbench is open in your browser" xml:space="preserve">
+    <value>Workbench 已在你的浏览器中打开</value>
+  </data>
+  <data name="the landing page is open in your browser" xml:space="preserve">
+    <value>落地页已在你的浏览器中打开</value>
+  </data>
+  <data name="read grok.com's colors, fonts, spacing and motion" xml:space="preserve">
+    <value>已读取 grok.com 的颜色、字体、间距和动效</value>
+  </data>
+  <data name="new theme in light and dark, home page and menu too" xml:space="preserve">
+    <value>新主题，浅色和深色都有，首页和菜单也一起改了</value>
+  </data>
+  <data name="checked every state, contrast measured" xml:space="preserve">
+    <value>检查了每种状态，测量了对比度</value>
+  </data>
+  <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
+    <value>已读取 ./legacy：18 个界面、9 张表、4 个报表</value>
+  </data>
+  <data name="Products works like the old one, shown side by side" xml:space="preserve">
+    <value>“商品”界面和旧版一样好用，并排展示</value>
+  </data>
+  <data name="all 18 screens work like the old ones" xml:space="preserve">
+    <value>全部 18 个界面都和旧版一样好用</value>
+  </data>
+  <data name="server ready: Docker, a GitHub runner, key-only SSH" xml:space="preserve">
+    <value>服务器就绪：Docker、GitHub runner、仅限密钥的 SSH</value>
+  </data>
+  <data name="Test and Production are live on shop.example.com" xml:space="preserve">
+    <value>Test 和 Production 已在 shop.example.com 上线</value>
+  </data>
+  <data name="designed: every device, every state, light and dark" xml:space="preserve">
+    <value>已设计：每种设备、每种状态、浅色和深色</value>
+  </data>
+  <data name="built into your app" xml:space="preserve">
+    <value>已集成到你的应用中</value>
+  </data>
+  <data name="tests pass on the web and on phones" xml:space="preserve">
+    <value>测试在网页和手机上都通过了</value>
+  </data>
+  <data name="reviewed against the project's rules" xml:space="preserve">
+    <value>已按项目规则审查</value>
+  </data>
+  <data name="read 4 providers' prices and terms, each dated" xml:space="preserve">
+    <value>已读取 4 家服务商的价格和条款，每项都注明日期</value>
+  </data>
+  <data name="cards side by side, and a calculator for your sales" xml:space="preserve">
+    <value>卡片并排对比，还有一个按你的销售额计算的计算器</value>
+  </data>
+  <data name="Stripe and PayPal work in test mode" xml:space="preserve">
+    <value>Stripe 和 PayPal 在测试模式下可用</value>
+  </data>
+  <data name="read Production's errors, logs and traces" xml:space="preserve">
+    <value>已读取 Production 的错误、日志和追踪</value>
+  </data>
+  <data name="the test fails the same way checkout did" xml:space="preserve">
+    <value>测试的失败方式和结账时一样</value>
+  </data>
+  <data name="fixed, and the test passes now" xml:space="preserve">
+    <value>已修复，测试现在通过了</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>要安装 {0}、{1}、{2}、{3} 或 {4}，请点“显示更多”。</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>使用你的 Kilo 账号或某个 AI 服务商的密钥登录。</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>来自 bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>获取许可证</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>续期许可证</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>之后 {0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。请在此之前登录 bitfabric.co 获取。</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>{0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。登录 bitfabric.co 即可获取。</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>如果 {0} 是你用 bit Fabric 做的第一个项目，许可证就是免费的。</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>为什么 {0} 在 VS Code 中打开</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code（简称 VS Code）是每个 AI 智能体都推出了官方专属扩展的地方。bit 已为你的项目准备好所需的一切并在这里打开，让你的 AI 就在你的应用旁边工作。</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>“提问”会打开 {0} 的聊天，你在那里用自己的话来写：bit 从不查看，也从不在里面输入。</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>先在上面选好你的 AI，“提问”就会打开它的聊天，让你在里面写。</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>在 {0} 的聊天里写下它</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>这只是一个思路。请在那里用你自己的话写下类似的内容：</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>在那里写下它，或从这里复制：</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>你的 Workbench 没有在运行</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>你的 AI 会启动它。bit 已复制要说的话：把它粘贴到 {0} 的聊天里，然后按 Enter。</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>不再显示</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>你的 AI</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>打开看板“{0}”</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>打开页面“{0}”</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>VS Code 如何使用你自己的模型（见其网站）</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>添加你的模型</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>你自己的模型</value>
+  </data>
+  <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
+    <value>在 GitHub Copilot 里，VS Code 已自带</value>
+  </data>
+  <data name="{0}'s chat is open" xml:space="preserve">
+    <value>{0} 的聊天已打开</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>你的 AI 在这里向你展示它设计的页面、它为你讲解或比较事情的看板，以及任务的进展。你使用时，它在你的电脑上运行。</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>隐私优先：我们从不读取 {0} 的聊天，也从不在其中输入。</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>任意 AI 服务商的 API 密钥、DeepSeek、Qwen 或 Kimi 等模型，或在你电脑上运行的模型，离线也可以。无需 Copilot 套餐。</value>
+  </data>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>搜索看板、页面和进度</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>显示全部 {0} 个</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>没有与“{0}”匹配的内容。</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>这里还没有内容。你的 AI 设计的页面和制作的看板会显示在这里。</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>草稿</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>评审中</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>已实现</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>删除“{0}”</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>删除看板“{0}”</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>删除页面“{0}”</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>由你的 AI 删除</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit 已复制要说的话：把它粘贴到 {0} 的聊天里，然后按 Enter。</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. 问问你的 AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>灰色的现在没有运行：选一个，即可复制让 {0} 运行它的指令。</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>已复制！把指令粘贴到 {0} 的聊天里来运行它（它现在没有运行）。</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>已复制！把指令粘贴到 {0} 的聊天里来删除它。</value>
+  </data>
+</root>

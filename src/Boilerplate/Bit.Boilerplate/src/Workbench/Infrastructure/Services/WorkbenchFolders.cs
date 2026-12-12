@@ -29,6 +29,20 @@ public static class WorkbenchFolders
         ? head["ref: refs/heads/".Length..]
         : null;
 
+    /// <summary>The git folder every worktree of the clone shares, the main working tree's .git; null outside git.</summary>
+    public static string? GitCommonDir => FindGit()?.CommonDir;
+
+    /// <summary>
+    /// Where each Workbench running on this computer keeps its registration file (WorkbenchRegistration): in the folder bit CLI
+    /// keeps its settings in, ~/.bitplatform, or BIT_CLI_HOME's when that is set, as bit CLI reads it. Tests point it elsewhere.
+    /// </summary>
+    public static string Registrations { get; set; } = Path.Combine(Environment.GetEnvironmentVariable("BIT_CLI_HOME") is { } home && string.IsNullOrWhiteSpace(home) is false
+                                                                        ? home
+                                                                        : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".bitplatform", "workbenches");
+
+    /// <summary>A full path with / separators and no trailing one, the way the registration file and the Progress tasks give a folder: D:/src/your-app.</summary>
+    public static string Portable(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)).Replace(Path.DirectorySeparatorChar, '/');
+
     /// <summary>
     /// The review document, the page states saved with it and the invite key. Kept in this user's own folder, outside the
     /// repository, under the clone's shared git folder, so every worktree, branch and editor window of the project sees the

@@ -1,0 +1,100 @@
+/* bit BlazorUI on VS Code's own colors, type and sizes (vscode-extension.md, Its theme is VS Code's). The --vscode-* variables come
+   from the webview that frames the page; each has a fallback for the moment before they arrive. */
+:root[data-vscode] {
+    --x-bg: var(--vscode-editor-background, #1f1f1f);
+    --x-fg: var(--vscode-foreground, #cccccc);
+}
+
+:root[data-vscode].side {
+    --x-bg: var(--vscode-sideBar-background, var(--vscode-editor-background, #181818));
+}
+
+:root[data-vscode][bit-theme] {
+    --x-surface: color-mix(in srgb, var(--x-fg) 5%, var(--x-bg));
+    --x-hover: color-mix(in srgb, var(--x-fg) 9%, transparent);
+    --x-accent: var(--vscode-button-background, #0078d4);
+    --x-accent-text: var(--vscode-textLink-foreground, #4daafc);
+    --x-accent-soft: color-mix(in srgb, var(--x-accent) 16%, transparent);
+
+    --bit-clr-bg-pri: var(--x-bg);
+    --bit-clr-bg-pri-hover: color-mix(in srgb, var(--x-fg) 6%, var(--x-bg));
+    --bit-clr-bg-pri-active: color-mix(in srgb, var(--x-fg) 10%, var(--x-bg));
+    --bit-clr-bg-sec: var(--x-surface);
+    --bit-clr-bg-sec-hover: color-mix(in srgb, var(--x-fg) 9%, var(--x-bg));
+    --bit-clr-bg-sec-active: color-mix(in srgb, var(--x-fg) 13%, var(--x-bg));
+    --bit-clr-bg-ter: color-mix(in srgb, var(--x-fg) 9%, var(--x-bg));
+    --bit-clr-fg-pri: var(--x-fg);
+    --bit-clr-fg-sec: var(--vscode-descriptionForeground, color-mix(in srgb, var(--x-fg) 70%, var(--x-bg)));
+    --bit-clr-fg-ter: var(--vscode-disabledForeground, color-mix(in srgb, var(--x-fg) 50%, var(--x-bg)));
+    --bit-clr-brd-pri: var(--vscode-input-border, var(--vscode-widget-border, color-mix(in srgb, var(--x-fg) 30%, var(--x-bg))));
+    --bit-clr-brd-sec: var(--vscode-widget-border, color-mix(in srgb, var(--x-fg) 18%, var(--x-bg)));
+    --bit-clr-brd-ter: var(--vscode-panel-border, color-mix(in srgb, var(--x-fg) 12%, var(--x-bg)));
+
+    --bit-clr-pri: var(--x-accent);
+    --bit-clr-pri-hover: var(--vscode-button-hoverBackground, var(--x-accent));
+    --bit-clr-pri-active: var(--vscode-button-hoverBackground, var(--x-accent));
+    --bit-clr-pri-text: var(--vscode-button-foreground, #ffffff);
+    --bit-clr-pri-focus: var(--vscode-focusBorder, var(--x-accent));
+    --bit-clr-pri-fg: var(--x-accent-text);
+    --bit-clr-pri-tint: var(--x-accent-soft);
+
+    --bit-clr-inf: var(--x-accent);
+    --bit-clr-inf-fg: var(--x-accent-text);
+    --bit-clr-suc: var(--vscode-testing-iconPassed, #3fb950);
+    --bit-clr-wrn: var(--vscode-editorWarning-foreground, #cca700);
+    --bit-clr-err: var(--vscode-errorForeground, #f85149);
+
+    --bit-tpg-font-family: var(--vscode-font-family, system-ui, sans-serif);
+    --bit-shp-brd-radius: 4px;
+    --bit-Button-text-transform: none;
+    --bit-Button-letter-spacing: normal;
+    --bit-Button-font-size: var(--vscode-font-size, 13px);
+    --bit-Button-min-height: 26px;
+    --bit-Button-padding: 4px 12px;
+    --bit-Button-icon-size: 14px;
+    --bit-Button-gap: 6px;
+}
+
+/* High contrast themes leave buttons without a fill of their own, so the accent is the theme's own contrasting border color. */
+:root[data-vscode][bit-theme].vscode-high-contrast,
+:root[data-vscode][bit-theme].vscode-high-contrast-light {
+    --x-surface: transparent;
+    --x-accent: var(--vscode-contrastActiveBorder, var(--vscode-focusBorder, var(--x-fg)));
+    --x-accent-text: var(--vscode-textLink-foreground, var(--x-fg));
+    --x-accent-soft: transparent;
+    --bit-clr-pri: var(--x-accent);
+    --bit-clr-pri-hover: var(--x-accent);
+    --bit-clr-pri-active: var(--x-accent);
+    --bit-clr-pri-text: var(--x-bg);
+    --bit-clr-brd-sec: var(--vscode-contrastBorder, var(--x-fg));
+}
+
+:root[data-vscode].vscode-high-contrast .option,
+:root[data-vscode].vscode-high-contrast-light .option {
+    outline: 1px solid var(--vscode-contrastBorder);
+}
+
+html,
+body {
+    margin: 0;
+    background-color: var(--x-bg);
+    color: var(--x-fg);
+    font-family: var(--vscode-font-family, system-ui, sans-serif);
+    font-size: var(--vscode-font-size, 13px);
+    line-height: 1.4;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+::selection {
+    background-color: var(--vscode-editor-selectionBackground, var(--x-accent-soft));
+}
+
+:focus-visible {
+    outline: 1px solid var(--bit-clr-pri-focus);
+    outline-offset: 1px;
+}

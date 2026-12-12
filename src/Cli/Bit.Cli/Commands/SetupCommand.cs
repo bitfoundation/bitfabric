@@ -219,15 +219,15 @@ public static class SetupCommand
                     await NewWorkflow.RunProjectStepAsync(steps, context, "migration", "Adding the Initial EF Core migration", projectSteps.MigrationAsync, cancellationToken);
                 }
 
-                // As bit new does, so a clone on a teammate's computer opens without the prompts a new project skips; CI has no one to prompt
-                if (parseResult.GetValue(noTrust) is false && cli.Environment.IsCI is false)
-                {
-                    await NewWorkflow.RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
-                }
-
                 if (cli.Environment.IsCI is false && (ide is IdeLocator.VsCode || IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null))
                 {
                     await NewWorkflow.RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
+                }
+
+                // As bit new does, after the extensions, so a clone on a teammate's computer opens without the prompts a new project skips; CI has no one to prompt
+                if (parseResult.GetValue(noTrust) is false && cli.Environment.IsCI is false)
+                {
+                    await NewWorkflow.RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
                 }
 
                 // Before the first start, as bit new does, so the AI agent in the IDE is there to help when it takes long or gets stuck

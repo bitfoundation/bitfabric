@@ -1,0 +1,102 @@
+@inherits ExtensionPart
+
+<section class="ask @(Compact ? "compact" : "wide")" aria-labelledby="ask-title">
+    <header>
+        @if (Compact)
+        {
+            <h2 id="ask-title">@L["Ask your AI"]</h2>
+        }
+        else
+        {
+            <h2 id="ask-title">@(Number is 2 ? L["2. Ask your AI"] : L["3. Ask your AI"]) <span class="aside">@L["(Getting started examples only, write whatever you want!)"]</span></h2>
+            <p>@HowAskWorks</p>
+        }
+    </header>
+
+    @if (Compact)
+    {
+        <div class="list">
+            @foreach (var idea in AskIdeas.All)
+            {
+                var prompt = L[AskIdeas.PromptOf(idea)].Value;
+
+                <article class="row" title="@prompt">
+                    <span class="dot" style="background-color:@idea.Color"></span>
+                    <div class="row-text">
+                        <span class="row-title" dir="auto">@L[idea.Title]</span>
+                        <span class="row-words" dir="auto">@prompt</span>
+                    </div>
+                    @if (Ai is { } ai)
+                    {
+                        <BitButton Variant="@(idea == AskIdeas.Run ? BitVariant.Fill : BitVariant.Text)" IconName="@BitIconName.Send" IconOnly AutoLoading
+                                   Title="@L["Ask {0}", ai.Name]" OnClick="() => Actions.AskAsync(prompt, AskIdeas.IsExample(idea))">@L["Ask {0}", ai.Name]</BitButton>
+                    }
+                    <CopyButton Text="@prompt" />
+                </article>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="kinds">
+            @foreach (var (idea, at) in AskIdeas.All.Select((idea, at) => (idea, at)))
+            {
+                <button type="button" class="kind @(index == at ? "selected" : null)" aria-pressed="@(index == at)" @onclick="() => index = at">
+                    <span class="dot" style="background-color:@idea.Color"></span>@L[idea.Title]
+                </button>
+            }
+        </div>
+
+        <div class="idea" aria-live="polite">
+            <div class="start">
+                <h3><span class="dot" style="background-color:@Shown.Color"></span>@L[Shown.Title]</h3>
+                <div class="prompt-box">
+                    <p class="prompt" dir="auto">@ShownPrompt</p>
+                    <CopyButton Text="@ShownPrompt" />
+                </div>
+                @if (Ai is { } ai)
+                {
+                    <div class="actions">
+                        <BitButton Variant="@(Shown == AskIdeas.Run ? BitVariant.Fill : BitVariant.Outline)" IconName="@BitIconName.Send" AutoLoading
+                                   OnClick="() => Actions.AskAsync(ShownPrompt, AskIdeas.IsExample(Shown))">@L["Ask {0}", ai.Name]</BitButton>
+                    </div>
+                }
+                @if (AskIdeas.IsExample(Shown))
+                {
+                    <p class="hint">@L["An example: change its details to yours before you send it."]</p>
+                }
+                <div class="pager">
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronLeft" IconOnly Classes="@(new() { Icon = "flip" })" Title="@L["Previous example"]" OnClick="() => Move(-1)">@L["Previous example"]</BitButton>
+                    <span>@L["{0} of {1}", index + 1, AskIdeas.All.Count]</span>
+                    <BitButton Variant="BitVariant.Text" IconName="@BitIconName.ChevronRight" IconOnly Classes="@(new() { Icon = "flip" })" Title="@L["Next example"]" OnClick="() => Move(1)">@L["Next example"]</BitButton>
+                </div>
+            </div>
+            <ol class="talk" aria-label="@L["What happens next"]">
+                @foreach (var (beat, speaker, isNewSpeaker) in Conversation)
+                {
+                    @switch (beat)
+                    {
+                        case YouSay you:
+                            <li class="you @(isNewSpeaker ? null : "same")" dir="auto">
+                                @if (isNewSpeaker) { <span class="who">@L["You"]</span> }
+                                @L[you.Text]
+                            </li>
+                            break;
+                        case AgentSays says:
+                            <li class="ai @(says.Done ? "done" : null) @(isNewSpeaker ? null : "same")" dir="auto">
+                                @if (isNewSpeaker) { <span class="who">@AiName</span> }
+                                @L[says.Text]
+                            </li>
+                            break;
+                        case AgentWorks works:
+                            <li class="work" dir="auto"><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Class="check" />@L[works.Done]</li>
+                            break;
+                        case IdeaNote note:
+                            <li class="note" dir="auto">@L[note.Text]</li>
+                            break;
+                    }
+                }
+            </ol>
+        </div>
+    }
+</section>

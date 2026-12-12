@@ -1117,6 +1117,33 @@ public class ProjectStepTests
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension"));
     }
 
+    [TestMethod]
+    public async Task ClaudeCodeJustInstalledInVsCode_Should_BeTrustedBeforeItsFirstRun()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var (project, vsCode) = FakeVsCode(host);
+        WriteRecommendations(project, "Anthropic.claude-code");
+        host.Runner.On(vsCode.Name, "--install-extension", spec =>
+        {
+            vsCode.Installed.UnionWith(spec.Arguments.Where(a => a.StartsWith('-') is false));
+            return new ProcessResult { ExitCode = 0 };
+        });
+        var steps = new ProjectSteps(host.Services, project);
+
+        await steps.VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
+        var result = await steps.TrustAsync(_ => { }, CancellationToken.None);
+
+        StringAssert.Contains(result.Title, "Claude Code");
+        var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(host.Home, ".claude.json")))!["projects"]!;
+
+        foreach (var key in Bit.Cli.Trust.ClaudeCodeTrust.ProjectKeys(Bit.Cli.Trust.TrustWriter.NormalizeFolder(project.Directory, host.Environment), host.Environment))
+        {
+            Assert.IsTrue(projects[key]!["hasTrustDialogAccepted"]!.GetValue<bool>(), key);
+        }
+
+        Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".codex", "config.toml")), "Codex isn't in VS Code, so its settings are left alone.");
+    }
+
     private sealed record FakeVsCodeInstall(string Path, string Name, HashSet<string> Installed);
 
     private static (ProjectContext Project, FakeVsCodeInstall VsCode) FakeVsCode(TestHost host, params string[] installed)

@@ -2,6 +2,9 @@ name: cd-release
 
 # Publishes bit CLI (Bit.Cli) and bit Boilerplate (Bit.Boilerplate) to nuget.org at the version in src/Bit.Build.props,
 # from main, then tags v-<version> and writes its GitHub release. By hand, once the version's pull request is merged.
+# bit's VS Code extension, which bit CLI's package carries, goes to the VS Code Marketplace and Open VSX through each one's
+# trusted publishing for this workflow and the Release environment, so it needs no secret, once the Release environment's
+# PUBLISH_VSCODE_EXTENSION is true.
 # Then package-caps.yml writes the version's package caps.
 # The Release environment holds what it needs and lets only main use it: the Azure Artifact Signing sign-in, bit CLI's
 # telemetry connection string and OTLP endpoint, and the nuget.org user whose trusted publishing policy names this workflow.
@@ -39,6 +42,17 @@ jobs:
       id: version
       run: echo "version=$(grep -oP '(?<=<ReleaseVersion>)[^<]+' src/Bit.Build.props)" >> "$GITHUB_OUTPUT"
 
+    # The Marketplace takes major.minor.patch only: a prerelease X.Y.Z-pre-NN is X.Y.(Z*100+NN), published as a pre-release,
+    # and the release X.Y.Z is X.Y.(Z*100+99), above every prerelease of it.
+    - name: Give bit's VS Code extension this version
+      working-directory: src/Cli/VsCode
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        [[ "$VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-pre-([0-9]+))?$ ]] || { echo "::error::$VERSION isn't X.Y.Z or X.Y.Z-pre-NN."; exit 1; }
+        pre=${BASH_REMATCH[5]:-99}
+        npm version "${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.$(( BASH_REMATCH[3] * 100 + 10#$pre ))" --no-git-tag-version --allow-same-version
+
     - name: Pack bit CLI
       env:
         BitCliBuildRunUrl: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -57,6 +71,14 @@ jobs:
       with:
         name: unsigned-nupkg-files
         path: packages/*.nupkg
+        if-no-files-found: error
+        retention-days: 1
+
+    - name: Upload bit's VS Code extension
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: vscode-extension
+        path: src/Cli/VsCode/bit.vsix
         if-no-files-found: error
         retention-days: 1
 
@@ -89,6 +111,12 @@ jobs:
       with:
         name: unsigned-nupkg-files
         path: ${{ runner.temp }}/packages
+
+    - name: Download bit's VS Code extension
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: vscode-extension
+        path: ${{ runner.temp }}/vscode
 
     - name: Unzip bit CLI's assembly and bit.exe
       run: |
@@ -133,6 +161,7 @@ jobs:
       with:
         subject-path: |
           ${{ runner.temp }}/packages/*.nupkg
+          ${{ runner.temp }}/vscode/bit.vsix
           ${{ runner.temp }}/assemblies/**/bit.dll
           ${{ runner.temp }}/assemblies/**/bit.exe
 
@@ -170,7 +199,15 @@ jobs:
       run: |
         prerelease=""
         [[ "$VERSION" == *-pre-* ]] && prerelease="--prerelease"
-        gh release create "v-$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v-$VERSION" --generate-notes $prerelease "$RUNNER_TEMP"/packages/*.nupkg
+        gh release create "v-$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v-$VERSION" --generate-notes $prerelease "$RUNNER_TEMP"/packages/*.nupkg "$RUNNER_TEMP/vscode/bit.vsix"
+
+    - name: Publish bit's VS Code extension
+      if: vars.PUBLISH_VSCODE_EXTENSION == 'true'
+      run: |
+        prerelease=""
+        [[ "$VERSION" == *-pre-* ]] && prerelease="--pre-release"
+        npx --yes @vscode/vsce@4.1.1 publish --oidc --packagePath "$RUNNER_TEMP/vscode/bit.vsix" $prerelease
+        npx --yes ovsx@1.4.0 publish --trusted-publishing --packagePath "$RUNNER_TEMP/vscode/bit.vsix" $prerelease
 
   # What bit outdated moves the packages a project got from bit Boilerplate no higher than, for this version: pushed to the
   # branch package-caps/<version>, whose pull request goes in with the release notes' entry of the version.

@@ -1,0 +1,36 @@
+@page "/home"
+@inherits ExtensionPart
+
+<PageTitle>bit</PageTitle>
+
+<main class="home">
+    <header class="project">
+        <img src="images/bit.svg" alt="bit" class="mark" />
+        <div>
+            <h1 dir="auto">@Project.Name</h1>
+            <span class="facts">@L["Made with bit Fabric"]</span>
+        </div>
+    </header>
+
+    <LicenseBanner />
+    <Announcement />
+    @if (workbenchFirst)
+    {
+        <WorkbenchPanel />
+        <IntroSlides />
+        <AiPicker />
+        <AskPanel Number="2" />
+    }
+    else
+    {
+        <IntroSlides />
+        <AiPicker />
+        <WorkbenchPanel Number="2" />
+        <AskPanel />
+    }
+    <SettingsPanel />
+</main>
+
+<Notices />
+<AskDialog />
+<LanguageReload />

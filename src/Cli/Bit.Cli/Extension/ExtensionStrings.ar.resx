@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Made with bit Fabric" xml:space="preserve">
+    <value>صُنع باستخدام bit Fabric</value>
+  </data>
+  <data name="Your AI" xml:space="preserve">
+    <value>ذكاؤك الاصطناعي</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>تغيير</value>
+  </data>
+  <data name="Pick your AI" xml:space="preserve">
+    <value>اختر ذكاءك الاصطناعي</value>
+  </data>
+  <data name="1. Pick your AI" xml:space="preserve">
+    <value>1. اختر ذكاءك الاصطناعي</value>
+  </data>
+  <data name="Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time." xml:space="preserve">
+    <value>كلٌّ منها هو الإضافة الرسمية، من صنع الشركة التي تقف وراء ذلك الذكاء الاصطناعي. اختر الذي لديك حساب فيه؛ ويمكنك التبديل في أي وقت.</value>
+  </data>
+  <data name="Until you pick, Ask uses {0}." xml:space="preserve">
+    <value>إلى أن تختار، يستخدم «اسأل» {0}.</value>
+  </data>
+  <data name="How {0} works in VS Code, on {1}'s site" xml:space="preserve">
+    <value>كيف يعمل {0} في VS Code، على موقع {1}</value>
+  </data>
+  <data name="Official, by {0}" xml:space="preserve">
+    <value>رسمية، من {0}</value>
+  </data>
+  <data name="Open its chat" xml:space="preserve">
+    <value>فتح محادثته</value>
+  </data>
+  <data name="Use {0}" xml:space="preserve">
+    <value>استخدام {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>جارٍ التثبيت</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>عرض أقل</value>
+  </data>
+  <data name="Show more" xml:space="preserve">
+    <value>عرض المزيد</value>
+  </data>
+  <data name="Ask your AI" xml:space="preserve">
+    <value>اسأل ذكاءك الاصطناعي</value>
+  </data>
+  <data name="3. Ask your AI" xml:space="preserve">
+    <value>3. اسأل ذكاءك الاصطناعي</value>
+  </data>
+  <data name="(Getting started examples only, write whatever you want!)" xml:space="preserve">
+    <value>(مجرد أمثلة للبدء، اكتب ما تشاء!)</value>
+  </data>
+  <data name="Ask {0}" xml:space="preserve">
+    <value>اسأل {0}</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="An example: change its details to yours before you send it." xml:space="preserve">
+    <value>هذا مثال: غيّر تفاصيله إلى تفاصيلك قبل أن ترسله.</value>
+  </data>
+  <data name="Previous example" xml:space="preserve">
+    <value>المثال السابق</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} من {1}</value>
+  </data>
+  <data name="Next example" xml:space="preserve">
+    <value>المثال التالي</value>
+  </data>
+  <data name="What happens next" xml:space="preserve">
+    <value>ما الذي يحدث بعد ذلك</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Where you are" xml:space="preserve">
+    <value>أين أنت</value>
+  </data>
+  <data name="Previous slide" xml:space="preserve">
+    <value>الشريحة السابقة</value>
+  </data>
+  <data name="Next slide" xml:space="preserve">
+    <value>الشريحة التالية</value>
+  </data>
+  <data name="Your app's files" xml:space="preserve">
+    <value>ملفات تطبيقك</value>
+  </data>
+  <data name="This page" xml:space="preserve">
+    <value>هذه الصفحة</value>
+  </data>
+  <data name="Your AI's chat" xml:space="preserve">
+    <value>محادثة ذكائك الاصطناعي</value>
+  </data>
+  <data name="Run my app" xml:space="preserve">
+    <value>شغّل تطبيقي</value>
+  </data>
+  <data name="It's running. Here's a link for your phone." xml:space="preserve">
+    <value>إنه يعمل. إليك رابطًا لهاتفك.</value>
+  </data>
+  <data name="Your app lives on your computer, not on our servers" xml:space="preserve">
+    <value>تطبيقك موجود على حاسوبك، لا على خوادمنا</value>
+  </data>
+  <data name="Your code, your data and your designs stay in this folder and in your own GitHub account. Your AI works here with your own account, and bit Fabric never sees your code, your data or your designs." xml:space="preserve">
+    <value>يبقى الكود الخاص بك وبياناتك وتصاميمك في هذا المجلد وفي حسابك أنت على GitHub. يعمل ذكاؤك الاصطناعي هنا بحسابك أنت، ولا يرى bit Fabric أبدًا الكود الخاص بك أو بياناتك أو تصاميمك.</value>
+  </data>
+  <data name="Your computer" xml:space="preserve">
+    <value>حاسوبك</value>
+  </data>
+  <data name="Your AI, signed in as you" xml:space="preserve">
+    <value>ذكاؤك الاصطناعي، مسجَّل الدخول بحسابك</value>
+  </data>
+  <data name="Your GitHub" xml:space="preserve">
+    <value>حسابك على GitHub</value>
+  </data>
+  <data name="Ask in plain words, like you'd ask a teammate in your own language" xml:space="preserve">
+    <value>اسأل بكلمات بسيطة، كما تسأل زميلًا بلغتك</value>
+  </data>
+  <data name="Your AI asks what it needs to know, then designs the pages in your Workbench for you to check. What you approve ships as approved, with automated tests. Nothing goes online until you say so." xml:space="preserve">
+    <value>يسأل ذكاؤك الاصطناعي عمّا يحتاج إلى معرفته، ثم يصمّم الصفحات في Workbench الخاص بك لتراجعها. ما توافق عليه يُنفَّذ كما وافقت عليه، مع اختبارات آلية. ولا يُنشر شيء على الإنترنت حتى تقول ذلك.</value>
+  </data>
+  <data name="Add a bookings page with a reminder a day before" xml:space="preserve">
+    <value>أضف صفحة حجوزات مع تذكير قبل الموعد بيوم</value>
+  </data>
+  <data name="A few questions first: how long is a slot? Can people cancel?" xml:space="preserve">
+    <value>بضعة أسئلة أولًا: كم مدة الموعد؟ هل يمكن للناس الإلغاء؟</value>
+  </data>
+  <data name="The design is in your Workbench. Check it and approve it?" xml:space="preserve">
+    <value>التصميم في Workbench الخاص بك. هل تراجعه وتوافق عليه؟</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
+    <value>سيُنفَّذ كما وافقت عليه. أكتب اختباراته الآلية الآن.</value>
+  </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>في انتظار الترخيص من bitfabric.co. يحفظه bit في المشروع فور إصداره.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>افتح الصفحة مرة أخرى</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>حصل المشروع على ترخيصه</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>حفظه bit في ملف bit.json الخاص بالمشروع.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>هذا الترخيص غير صالح</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>احصل على ترخيص جديد من الصفحة نفسها.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>لم يصل أي ترخيص خلال 10 دقائق</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>اضغط الزر مرة أخرى بعد أن يُصدره bitfabric.co.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>تنتهي الفترة التجريبية المجانية لمشروعك في {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>انتهت الفترة التجريبية المجانية لمشروعك.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>ينتهي ترخيص مشروعك في {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>انتهى ترخيص مشروعك في {0}.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>انتهى ترخيص مشروعك.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>لا يملك هذا المشروع ترخيصًا بعد.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>جدّده قبل ذلك في bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>يستمر bit في العمل حتى {0}. جدّده في bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>تتوقف أوامر bit حتى يتم تجديده. جدّده في bitfabric.co.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="VS Code" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="VS Code's language" xml:space="preserve">
+    <value>لغة VS Code</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="Size of everything" xml:space="preserve">
+    <value>حجم كل شيء</value>
+  </data>
+  <data name="Smaller" xml:space="preserve">
+    <value>أصغر</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة الضبط</value>
+  </data>
+  <data name="Larger" xml:space="preserve">
+    <value>أكبر</value>
+  </data>
+  <data name="Language of these pages" xml:space="preserve">
+    <value>لغة هذه الصفحات</value>
+  </data>
+  <data name="Send bit's error reports" xml:space="preserve">
+    <value>إرسال تقارير أخطاء bit</value>
+  </data>
+  <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
+    <value>صُنع باستخدام bit Fabric، مجانًا لمشروعك الأول.</value>
+  </data>
+  <data name="What bit set up on this computer" xml:space="preserve">
+    <value>ما الذي جهّزه bit على هذا الحاسوب</value>
+  </data>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
+    <value>متوقف: إعداد القياس عن بُعد في VS Code نفسه متوقف، لذا لا يرسل bit أي شيء من هنا.</value>
+  </data>
+  <data name="Off: {0} turns it off on this computer." xml:space="preserve">
+    <value>متوقف: {0} يوقفه على هذا الحاسوب.</value>
+  </data>
+  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>عندما يفشل شيء في bit، يخبر bit صانعيه بالخطوة التي فشلت وسبب فشلها: رموز الأخطاء والإصدارات، وليس أبدًا الكود الخاص بك أو بياناتك أو الأسماء أو المسارات. عند إيقافه، لا يُرسَل أي شيء من هذا المشروع، لا من هذه الصفحات ولا من أي أمر bit يُشغَّل فيه.</value>
+  </data>
+  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>متوقف: لا يُرسَل أي شيء من هذا المشروع، لا من هذه الصفحات ولا من أي أمر bit يُشغَّل فيه.</value>
+  </data>
+  <data name="Your Workbench" xml:space="preserve">
+    <value>Workbench الخاص بك</value>
+  </data>
+  <data name="2. Your Workbench" xml:space="preserve">
+    <value>2. Workbench الخاص بك</value>
+  </data>
+  <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
+    <value>إنه لا يعمل الآن. يشغّله ذكاؤك الاصطناعي عندما تكون هناك صفحة لتصميمها أو لوحة ليعرضها عليك.</value>
+  </data>
+  <data name="Ask {0} to start it" xml:space="preserve">
+    <value>اطلب من {0} تشغيله</value>
+  </data>
+  <data name="Open in your browser" xml:space="preserve">
+    <value>فتح في المتصفح</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>التقدّم</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Boards" xml:space="preserve">
+    <value>اللوحات</value>
+  </data>
+  <data name="A question waits for you" xml:space="preserve">
+    <value>سؤال بانتظارك</value>
+  </data>
+  <data name="{0} questions wait for you" xml:space="preserve">
+    <value>{0} من الأسئلة بانتظارك</value>
+  </data>
+  <data name="Step {0} of {1}" xml:space="preserve">
+    <value>الخطوة {0} من {1}</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>قيد العمل</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Open the bit tab" xml:space="preserve">
+    <value>فتح تبويب bit</value>
+  </data>
+  <data name="{0} is installed" xml:space="preserve">
+    <value>تم تثبيت {0}</value>
+  </data>
+  <data name="Sign in to it when it asks." xml:space="preserve">
+    <value>سجّل الدخول إليه عندما يطلب ذلك.</value>
+  </data>
+  <data name="{0} wasn't installed" xml:space="preserve">
+    <value>لم يتم تثبيت {0}</value>
+  </data>
+  <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
+    <value>يوضّح عرض Extensions في VS Code السبب. ثبّته من هناك، أو حاول مرة أخرى.</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>تم النسخ</value>
+  </data>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>مدمج في VS Code. يسجّل الدخول عبر GitHub، الذي يقدّم خطة مجانية بحدود شهرية.</value>
+  </data>
+  <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
+    <value>تسجّل الدخول بخطة Claude مدفوعة، Pro أو أعلى.</value>
+  </data>
+  <data name="Signs in with your ChatGPT account. The free plan has limits." xml:space="preserve">
+    <value>تسجّل الدخول بحساب ChatGPT الخاص بك. الخطة المجانية لها حدود.</value>
+  </data>
+  <data name="Signs in with your Google account." xml:space="preserve">
+    <value>تسجّل الدخول بحساب Google الخاص بك.</value>
+  </data>
+  <data name="Signs in with your Kiro account." xml:space="preserve">
+    <value>تسجّل الدخول بحساب Kiro الخاص بك.</value>
+  </data>
+  <data name="Signs in with your Cline account, or an AI provider's key." xml:space="preserve">
+    <value>تسجّل الدخول بحساب Cline الخاص بك، أو بمفتاح من مزوّد ذكاء اصطناعي.</value>
+  </data>
+  <data name="Signs in with your Mistral account." xml:space="preserve">
+    <value>تسجّل الدخول بحساب Mistral الخاص بك.</value>
+  </data>
+  <data name="Bring up the Workbench" xml:space="preserve">
+    <value>شغّل Workbench</value>
+  </data>
+  <data name="Run your app" xml:space="preserve">
+    <value>شغّل تطبيقك</value>
+  </data>
+  <data name="Give it your look" xml:space="preserve">
+    <value>امنحه مظهرك الخاص</value>
+  </data>
+  <data name="Bring an old app over" xml:space="preserve">
+    <value>انقل تطبيقًا قديمًا</value>
+  </data>
+  <data name="Put it online" xml:space="preserve">
+    <value>انشره على الإنترنت</value>
+  </data>
+  <data name="Add a feature" xml:space="preserve">
+    <value>أضف ميزة</value>
+  </data>
+  <data name="Compare options on a board" xml:space="preserve">
+    <value>قارن الخيارات على لوحة</value>
+  </data>
+  <data name="Fix what broke" xml:space="preserve">
+    <value>أصلح ما تعطّل</value>
+  </data>
+  <data name="Run the web app" xml:space="preserve">
+    <value>شغّل تطبيق الويب</value>
+  </data>
+  <data name="Want a link that opens on your phone too?" xml:space="preserve">
+    <value>هل تريد أيضًا رابطًا يفتح على هاتفك؟</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="Open calm-river-42.trycloudflare.com on your phone. Only your email gets in" xml:space="preserve">
+    <value>افتح calm-river-42.trycloudflare.com على هاتفك. لا يدخله إلا بريدك الإلكتروني</value>
+  </data>
+  <data name="Now run the Android app on my mobile" xml:space="preserve">
+    <value>الآن شغّل تطبيق Android على جوالي</value>
+  </data>
+  <data name="Bring up the Workbench, I want to give feedback on the UI" xml:space="preserve">
+    <value>شغّل Workbench، أريد أن أبدي رأيي في الواجهة</value>
+  </data>
+  <data name="Pin a comment on anything you want changed, I'm listening" xml:space="preserve">
+    <value>ثبّت تعليقًا على أي شيء تريد تغييره، أنا أستمع</value>
+  </data>
+  <data name="Now run the landing page" xml:space="preserve">
+    <value>الآن شغّل صفحة الهبوط</value>
+  </data>
+  <data name="Give my app a look inspired by grok.com, with my own logo" xml:space="preserve">
+    <value>امنح تطبيقي مظهرًا مستوحى من grok.com، مع شعاري الخاص</value>
+  </data>
+  <data name="It's open in your browser. Anything to change?" xml:space="preserve">
+    <value>إنه مفتوح في متصفحك. هل تريد تغيير شيء؟</value>
+  </data>
+  <data name="This is how bitfabric.co got its look" xml:space="preserve">
+    <value>هكذا حصل bitfabric.co على مظهره</value>
+  </data>
+  <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
+    <value>انقل متجري القديم الموجود في ./legacy إلى هذا المشروع، بالميزات نفسها</value>
+  </data>
+  <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
+    <value>أقترح تطبيق متجر للعملاء وتطبيق إدارة للموظفين</value>
+  </data>
+  <data name="The plan has 24 small steps, screen by screen. Shall I start?" xml:space="preserve">
+    <value>الخطة فيها 24 خطوة صغيرة، شاشة تلو الأخرى. هل أبدأ؟</value>
+  </data>
+  <data name="Yes, start" xml:space="preserve">
+    <value>نعم، ابدأ</value>
+  </data>
+  <data name="Want me to bring your old data over too?" xml:space="preserve">
+    <value>هل تريد أن أنقل بياناتك القديمة أيضًا؟</value>
+  </data>
+  <data name="Deploy it to my server, ssh root@203.0.113.7, on shop.example.com" xml:space="preserve">
+    <value>انشره على خادمي، ssh root@203.0.113.7، على shop.example.com</value>
+  </data>
+  <data name="One thing I need from you: a Cloudflare token for a few days" xml:space="preserve">
+    <value>أحتاج منك شيئًا واحدًا: رمز Cloudflare لبضعة أيام</value>
+  </data>
+  <data name="Here's which permissions to give it, step by step" xml:space="preserve">
+    <value>إليك الصلاحيات التي تمنحها له، خطوة بخطوة</value>
+  </data>
+  <data name="Done, here it is" xml:space="preserve">
+    <value>تم، تفضّل</value>
+  </data>
+  <data name="Your dashboard, with logs and traces: dashboard.shop.example.com" xml:space="preserve">
+    <value>لوحة المتابعة الخاصة بك، مع السجلات والتتبّعات: dashboard.shop.example.com</value>
+  </data>
+  <data name="You can delete the Cloudflare token now" xml:space="preserve">
+    <value>يمكنك حذف رمز Cloudflare الآن</value>
+  </data>
+  <data name="Add a bookings page where customers pick a time slot" xml:space="preserve">
+    <value>أضف صفحة حجوزات يختار فيها العملاء موعدًا</value>
+  </data>
+  <data name="And the reminder: email, SMS or both?" xml:space="preserve">
+    <value>والتذكير: بريد إلكتروني أم رسالة نصية أم كلاهما؟</value>
+  </data>
+  <data name="30 minutes, cancel up to a day before, email" xml:space="preserve">
+    <value>30 دقيقة، الإلغاء حتى قبل الموعد بيوم، بريد إلكتروني</value>
+  </data>
+  <data name="Here's the plan: 7 small steps, in order. Shall I go ahead?" xml:space="preserve">
+    <value>إليك الخطة: 7 خطوات صغيرة بالترتيب. هل أمضي قدمًا؟</value>
+  </data>
+  <data name="Go ahead" xml:space="preserve">
+    <value>تابع</value>
+  </data>
+  <data name="It's open in your browser. What do you think?" xml:space="preserve">
+    <value>إنه مفتوح في متصفحك. ما رأيك؟</value>
+  </data>
+  <data name="Looks great, approved" xml:space="preserve">
+    <value>يبدو رائعًا، موافق</value>
+  </data>
+  <data name="Ready to try on your Test site" xml:space="preserve">
+    <value>جاهز للتجربة على موقع Test الخاص بك</value>
+  </data>
+  <data name="Which payment provider should my shop use? Show me on a board" xml:space="preserve">
+    <value>أي مزوّد دفع يجب أن يستخدمه متجري؟ اعرض لي ذلك على لوحة</value>
+  </data>
+  <data name="It's open in your browser. Which ones shall I set up?" xml:space="preserve">
+    <value>إنه مفتوح في متصفحك. أيّها أُعدّ؟</value>
+  </data>
+  <data name="Stripe, and PayPal for the rest" xml:space="preserve">
+    <value>Stripe، و PayPal للباقي</value>
+  </data>
+  <data name="The board stays in your Workbench to come back to" xml:space="preserve">
+    <value>تبقى اللوحة في Workbench الخاص بك لتعود إليها متى شئت</value>
+  </data>
+  <data name="Checkout fails since this morning. Find out why and fix it" xml:space="preserve">
+    <value>الدفع يفشل منذ هذا الصباح. اعرف السبب وأصلحه</value>
+  </data>
+  <data name="Found it: the shipping company changed its rates API today" xml:space="preserve">
+    <value>وجدته: غيّرت شركة الشحن اليوم واجهة API الخاصة بأسعارها</value>
+  </data>
+  <data name="Their rates now come in a new format our code doesn't read" xml:space="preserve">
+    <value>أسعارهم تأتي الآن بتنسيق جديد لا يقرؤه الكود الخاص بنا</value>
+  </data>
+  <data name="Fixed on your Test site, ready to go to Production" xml:space="preserve">
+    <value>تم الإصلاح على موقع Test الخاص بك، وهو جاهز للانتقال إلى Production</value>
+  </data>
+  <data name="the app is running at localhost:5030" xml:space="preserve">
+    <value>التطبيق يعمل على localhost:5030</value>
+  </data>
+  <data name="it's open on your phone" xml:space="preserve">
+    <value>إنه مفتوح على هاتفك</value>
+  </data>
+  <data name="the Workbench is open in your browser" xml:space="preserve">
+    <value>Workbench مفتوح في متصفحك</value>
+  </data>
+  <data name="the landing page is open in your browser" xml:space="preserve">
+    <value>صفحة الهبوط مفتوحة في متصفحك</value>
+  </data>
+  <data name="read grok.com's colors, fonts, spacing and motion" xml:space="preserve">
+    <value>قرأت ألوان grok.com وخطوطه ومسافاته وحركاته</value>
+  </data>
+  <data name="new theme in light and dark, home page and menu too" xml:space="preserve">
+    <value>مظهر جديد بالوضعين الفاتح والداكن، مع الصفحة الرئيسية والقائمة أيضًا</value>
+  </data>
+  <data name="checked every state, contrast measured" xml:space="preserve">
+    <value>فحصت كل حالة، وقست التباين</value>
+  </data>
+  <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
+    <value>قرأت ./legacy: 18 شاشة، 9 جداول، 4 تقارير</value>
+  </data>
+  <data name="Products works like the old one, shown side by side" xml:space="preserve">
+    <value>«المنتجات» تعمل مثل القديمة، معروضة جنبًا إلى جنب</value>
+  </data>
+  <data name="all 18 screens work like the old ones" xml:space="preserve">
+    <value>كل الشاشات الـ 18 تعمل مثل القديمة</value>
+  </data>
+  <data name="server ready: Docker, a GitHub runner, key-only SSH" xml:space="preserve">
+    <value>الخادم جاهز: Docker، ومشغّل GitHub، و SSH بالمفتاح فقط</value>
+  </data>
+  <data name="Test and Production are live on shop.example.com" xml:space="preserve">
+    <value>Test و Production يعملان على shop.example.com</value>
+  </data>
+  <data name="designed: every device, every state, light and dark" xml:space="preserve">
+    <value>صُمّم: كل جهاز، كل حالة، فاتح وداكن</value>
+  </data>
+  <data name="built into your app" xml:space="preserve">
+    <value>مدمج في تطبيقك</value>
+  </data>
+  <data name="tests pass on the web and on phones" xml:space="preserve">
+    <value>الاختبارات تنجح على الويب وعلى الهواتف</value>
+  </data>
+  <data name="reviewed against the project's rules" xml:space="preserve">
+    <value>تمت مراجعته وفق قواعد المشروع</value>
+  </data>
+  <data name="read 4 providers' prices and terms, each dated" xml:space="preserve">
+    <value>قرأت أسعار 4 مزوّدين وشروطهم، كلٌّ بتاريخه</value>
+  </data>
+  <data name="cards side by side, and a calculator for your sales" xml:space="preserve">
+    <value>بطاقات جنبًا إلى جنب، وحاسبة لمبيعاتك</value>
+  </data>
+  <data name="Stripe and PayPal work in test mode" xml:space="preserve">
+    <value>Stripe و PayPal يعملان في وضع الاختبار</value>
+  </data>
+  <data name="read Production's errors, logs and traces" xml:space="preserve">
+    <value>قرأت أخطاء Production وسجلاته وتتبّعاته</value>
+  </data>
+  <data name="the test fails the same way checkout did" xml:space="preserve">
+    <value>الاختبار يفشل بالطريقة نفسها التي فشل بها الدفع</value>
+  </data>
+  <data name="fixed, and the test passes now" xml:space="preserve">
+    <value>تم الإصلاح، والاختبار ينجح الآن</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>لتثبيت {0} أو {1} أو {2} أو {3} أو {4}، اضغط «عرض المزيد».</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>تسجّل الدخول بحساب Kilo الخاص بك، أو بمفتاح من مزوّد ذكاء اصطناعي.</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>من bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>احصل على ترخيصه</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>جدّد ترخيصه</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>بعد ذلك، يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه قبل ذلك بتسجيل الدخول في bitfabric.co.</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه بتسجيل الدخول في bitfabric.co.</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>الترخيص مجاني إذا كان {0} أول مشروع لك مع bit Fabric.</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>لماذا فُتح {0} في VS Code</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code، المعروف باسم VS Code، هو المكان الذي صنع له كل وكيل ذكاء اصطناعي إضافته الرسمية المخصّصة. جهّز bit ما يحتاجه مشروعك وفتحه هنا، ليعمل الذكاء الاصطناعي الخاص بك بجوار تطبيقك مباشرة.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>يفتح «اسأل» محادثة {0}، حيث تكتب بكلماتك: لا يرى bit ما فيها ولا يكتب فيها أبدًا.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>اختر ذكاءك الاصطناعي أعلاه، وسيفتح «اسأل» محادثته لتكتب فيها.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>اكتبه في محادثة {0}</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>هذه مجرد فكرة. اكتب شيئًا مثلها هناك، بكلماتك أنت:</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>اكتبه هناك، أو انسخه من هنا:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>حسنًا</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Workbench الخاص بك لا يعمل</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>يشغّله ذكاؤك الاصطناعي. نسخ bit ما تطلبه: الصقه في محادثة {0} واضغط Enter.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>لا تُظهر هذا مرة أخرى</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>ذكائك الاصطناعي</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>افتح اللوحة «{0}»</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>افتح الصفحة «{0}»</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>كيف يأخذ VS Code نماذجك الخاصة، على موقعه</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>أضف نموذجك</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>نموذجك الخاص</value>
+  </data>
+  <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
+    <value>داخل GitHub Copilot، الموجود أصلًا في VS Code</value>
+  </data>
+  <data name="{0}'s chat is open" xml:space="preserve">
+    <value>محادثة {0} مفتوحة</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>هنا يعرض لك ذكاؤك الاصطناعي الصفحات التي يصمّمها، واللوحات التي يشرح لك فيها الأمور أو يقارن بينها، وسير كل مهمة. يعمل على حاسوبك ما دمت تستخدمه.</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>الخصوصية أولًا: لا نقرأ محادثة {0} ولا نكتب فيها أبدًا.</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>مفتاح API من أي مزوّد ذكاء اصطناعي، أو نماذج مثل DeepSeek أو Qwen أو Kimi، أو نموذج يعمل على جهازك، حتى دون اتصال. لا حاجة إلى خطة Copilot.</value>
+  </data>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>ابحث في اللوحات والصفحات والتقدّم</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>عرض الكل ({0})</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>لا شيء يطابق «{0}».</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>لا شيء هنا بعد. هنا تظهر الصفحات التي يصمّمها ذكاؤك الاصطناعي واللوحات التي يعدّها.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>قيد المراجعة</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>منفّذة</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>حذف «{0}»</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>احذف اللوحة «{0}»</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>احذف الصفحة «{0}»</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>ذكاؤك الاصطناعي يحذفها</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>نسخ bit ما تطلبه: الصقه في محادثة {0} واضغط Enter.</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. اسأل ذكاءك الاصطناعي</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>الباهتة لا تعمل الآن: اختر واحدة لتنسخ تعليمات تشغيلها في {0}.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>تم النسخ! الصق التعليمات في محادثة {0} لتشغيلها (لا تعمل الآن).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>تم النسخ! الصق التعليمات في محادثة {0} لحذفها.</value>
+  </data>
+</root>

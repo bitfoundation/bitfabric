@@ -1,0 +1,23 @@
+@inherits WorkbenchComponentBase
+
+@* bit's VS Code extension as it is: its own pages, served by this repository's bit CLI behind the Workbench's stand-in of VS Code. *@
+<div class="extension-frame">
+    @if (address is not null)
+    {
+        <iframe class="pages" src="@(address + Path)" title="@Localizer["bit's VS Code extension"]"></iframe>
+    }
+    else if (error is not null)
+    {
+        <BitStack Class="message" Gap="0.75rem">
+            <BitText Typography="BitTypography.H6">@Localizer["bit's pages didn't start"]</BitText>
+            <BitText Typography="BitTypography.Body2" Class="error">@error</BitText>
+            <BitButton Variant="BitVariant.Outline" OnClick="Load">@Localizer["Try again"]</BitButton>
+        </BitStack>
+    }
+    else
+    {
+        <BitStack Class="message" HorizontalAlign="BitAlignment.Center">
+            <BitRingLoading Label="@Localizer["Building bit CLI and starting its pages"]" />
+        </BitStack>
+    }
+</div>

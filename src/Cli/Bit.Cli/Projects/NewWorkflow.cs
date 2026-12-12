@@ -187,14 +187,15 @@ public sealed partial class NewWorkflow(CliServices cli)
                 await RunProjectStepAsync(steps, context, "git-hooks", "Setting up the git hooks", projectSteps.GitHooksAsync, cancellationToken);
             }
 
-            if (request.NoTrust is false)
-            {
-                await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
-            }
-
             if (ide is IdeLocator.VsCode)
             {
                 await RunProjectStepAsync(steps, context, "vscode-extensions", "Installing VS Code extensions", projectSteps.VsCodeExtensionsAsync, cancellationToken);
+            }
+
+            // After the extensions, so Claude Code and Codex just installed in VS Code are trusted too
+            if (request.NoTrust is false)
+            {
+                await RunProjectStepAsync(steps, context, "trust", "Trusting the folder", projectSteps.TrustAsync, cancellationToken);
             }
 
             // Before the first start, which can take long or get stuck, so the AI agent in the IDE is there to help, and after

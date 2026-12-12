@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Made with bit Fabric" xml:space="preserve">
+    <value>Byggd med bit Fabric</value>
+  </data>
+  <data name="Your AI" xml:space="preserve">
+    <value>Din AI</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Öppna</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Byt</value>
+  </data>
+  <data name="Pick your AI" xml:space="preserve">
+    <value>Välj din AI</value>
+  </data>
+  <data name="1. Pick your AI" xml:space="preserve">
+    <value>1. Välj din AI</value>
+  </data>
+  <data name="Each is the official extension, made by the company behind the AI. Pick the one you have an account with; you can switch any time." xml:space="preserve">
+    <value>Var och en är det officiella tillägget, gjort av företaget bakom AI:n. Välj den du har ett konto hos; du kan byta när du vill.</value>
+  </data>
+  <data name="Until you pick, Ask uses {0}." xml:space="preserve">
+    <value>Tills du väljer använder ”Fråga” {0}.</value>
+  </data>
+  <data name="How {0} works in VS Code, on {1}'s site" xml:space="preserve">
+    <value>Så fungerar {0} i VS Code, på webbplatsen hos {1}</value>
+  </data>
+  <data name="Official, by {0}" xml:space="preserve">
+    <value>Officiellt, från {0}</value>
+  </data>
+  <data name="Open its chat" xml:space="preserve">
+    <value>Öppna chatten</value>
+  </data>
+  <data name="Use {0}" xml:space="preserve">
+    <value>Använd {0}</value>
+  </data>
+  <data name="Installing" xml:space="preserve">
+    <value>Installerar</value>
+  </data>
+  <data name="Install" xml:space="preserve">
+    <value>Installera</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>Visa färre</value>
+  </data>
+  <data name="Show more" xml:space="preserve">
+    <value>Visa fler</value>
+  </data>
+  <data name="Ask your AI" xml:space="preserve">
+    <value>Fråga din AI</value>
+  </data>
+  <data name="3. Ask your AI" xml:space="preserve">
+    <value>3. Fråga din AI</value>
+  </data>
+  <data name="(Getting started examples only, write whatever you want!)" xml:space="preserve">
+    <value>(Bara exempel för att komma igång, skriv vad du vill!)</value>
+  </data>
+  <data name="Ask {0}" xml:space="preserve">
+    <value>Fråga {0}</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="An example: change its details to yours before you send it." xml:space="preserve">
+    <value>Ett exempel: byt ut detaljerna mot dina egna innan du skickar det.</value>
+  </data>
+  <data name="Previous example" xml:space="preserve">
+    <value>Föregående exempel</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} av {1}</value>
+  </data>
+  <data name="Next example" xml:space="preserve">
+    <value>Nästa exempel</value>
+  </data>
+  <data name="What happens next" xml:space="preserve">
+    <value>Vad som händer sedan</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="Where you are" xml:space="preserve">
+    <value>Var du är</value>
+  </data>
+  <data name="Previous slide" xml:space="preserve">
+    <value>Föregående bild</value>
+  </data>
+  <data name="Next slide" xml:space="preserve">
+    <value>Nästa bild</value>
+  </data>
+  <data name="Your app's files" xml:space="preserve">
+    <value>Din apps filer</value>
+  </data>
+  <data name="This page" xml:space="preserve">
+    <value>Den här sidan</value>
+  </data>
+  <data name="Your AI's chat" xml:space="preserve">
+    <value>Din AI:s chatt</value>
+  </data>
+  <data name="Run my app" xml:space="preserve">
+    <value>Starta min app</value>
+  </data>
+  <data name="It's running. Here's a link for your phone." xml:space="preserve">
+    <value>Den är igång. Här är en länk till din telefon.</value>
+  </data>
+  <data name="Your app lives on your computer, not on our servers" xml:space="preserve">
+    <value>Din app bor på din dator, inte på våra servrar</value>
+  </data>
+  <data name="Your code, your data and your designs stay in this folder and in your own GitHub account. Your AI works here with your own account, and bit Fabric never sees your code, your data or your designs." xml:space="preserve">
+    <value>Din kod, dina data och dina designer stannar i den här mappen och på ditt eget GitHub-konto. Din AI jobbar här med ditt eget konto, och bit Fabric ser aldrig din kod, dina data eller dina designer.</value>
+  </data>
+  <data name="Your computer" xml:space="preserve">
+    <value>Din dator</value>
+  </data>
+  <data name="Your AI, signed in as you" xml:space="preserve">
+    <value>Din AI, inloggad som du</value>
+  </data>
+  <data name="Your GitHub" xml:space="preserve">
+    <value>Ditt GitHub</value>
+  </data>
+  <data name="Ask in plain words, like you'd ask a teammate in your own language" xml:space="preserve">
+    <value>Fråga med vanliga ord, som du skulle fråga en kollega på ditt eget språk</value>
+  </data>
+  <data name="Your AI asks what it needs to know, then designs the pages in your Workbench for you to check. What you approve ships as approved, with automated tests. Nothing goes online until you say so." xml:space="preserve">
+    <value>Din AI frågar det den behöver veta och designar sedan sidorna i din Workbench så att du kan granska dem. Det du godkänner byggs precis som du godkände det, med automatiska tester. Inget går ut på nätet förrän du säger till.</value>
+  </data>
+  <data name="Add a bookings page with a reminder a day before" xml:space="preserve">
+    <value>Lägg till en bokningssida med en påminnelse dagen före</value>
+  </data>
+  <data name="A few questions first: how long is a slot? Can people cancel?" xml:space="preserve">
+    <value>Först några frågor: hur lång är en tid? Kan folk avboka?</value>
+  </data>
+  <data name="The design is in your Workbench. Check it and approve it?" xml:space="preserve">
+    <value>Designen finns i din Workbench. Vill du granska och godkänna den?</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Godkänt</value>
+  </data>
+  <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
+    <value>Den byggs precis som godkänd. Jag skriver de automatiska testerna nu.</value>
+  </data>
+  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Väntar på licensen från bitfabric.co. bit sparar den i projektet så snart den är skapad.</value>
+  </data>
+  <data name="Open the page again" xml:space="preserve">
+    <value>Öppna sidan igen</value>
+  </data>
+  <data name="The project has its license" xml:space="preserve">
+    <value>Projektet har fått sin licens</value>
+  </data>
+  <data name="bit saved it in the project's bit.json." xml:space="preserve">
+    <value>bit har sparat den i projektets bit.json.</value>
+  </data>
+  <data name="That license doesn't check out" xml:space="preserve">
+    <value>Den licensen stämmer inte</value>
+  </data>
+  <data name="Get a new one on the same page." xml:space="preserve">
+    <value>Hämta en ny på samma sida.</value>
+  </data>
+  <data name="No license came in 10 minutes" xml:space="preserve">
+    <value>Ingen licens kom inom 10 minuter</value>
+  </data>
+  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
+    <value>Tryck på knappen igen när bitfabric.co har skapat den.</value>
+  </data>
+  <data name="Your project's free trial ends on {0}." xml:space="preserve">
+    <value>Ditt projekts kostnadsfria provperiod slutar {0}.</value>
+  </data>
+  <data name="Your project's free trial has ended." xml:space="preserve">
+    <value>Ditt projekts kostnadsfria provperiod är slut.</value>
+  </data>
+  <data name="Your project's license ends on {0}." xml:space="preserve">
+    <value>Ditt projekts licens upphör {0}.</value>
+  </data>
+  <data name="Your project's license ended on {0}." xml:space="preserve">
+    <value>Ditt projekts licens upphörde {0}.</value>
+  </data>
+  <data name="Your project's license has ended." xml:space="preserve">
+    <value>Ditt projekts licens har upphört.</value>
+  </data>
+  <data name="This project has no license yet." xml:space="preserve">
+    <value>Projektet har ingen licens än.</value>
+  </data>
+  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
+    <value>Förnya den innan dess på bitfabric.co.</value>
+  </data>
+  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bit fortsätter att fungera till {0}. Förnya den på bitfabric.co.</value>
+  </data>
+  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
+    <value>bits kommandon stannar tills den är förnyad. Förnya den på bitfabric.co.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="VS Code" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="VS Code's language" xml:space="preserve">
+    <value>Språket i VS Code</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Size of everything" xml:space="preserve">
+    <value>Storlek på allt</value>
+  </data>
+  <data name="Smaller" xml:space="preserve">
+    <value>Mindre</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Återställ</value>
+  </data>
+  <data name="Larger" xml:space="preserve">
+    <value>Större</value>
+  </data>
+  <data name="Language of these pages" xml:space="preserve">
+    <value>Språk för de här sidorna</value>
+  </data>
+  <data name="Send bit's error reports" xml:space="preserve">
+    <value>Skicka felrapporter från bit</value>
+  </data>
+  <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
+    <value>Byggd med bit Fabric, gratis för ditt första projekt.</value>
+  </data>
+  <data name="What bit set up on this computer" xml:space="preserve">
+    <value>Vad bit har satt upp på den här datorn</value>
+  </data>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
+    <value>Av: telemetriinställningen i själva VS Code är avstängd, så bit skickar inget härifrån.</value>
+  </data>
+  <data name="Off: {0} turns it off on this computer." xml:space="preserve">
+    <value>Av: {0} stänger av det på den här datorn.</value>
+  </data>
+  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>När något i bit går fel berättar bit för dem som gör det vilket steg som misslyckades och varför: felkoder och versioner, aldrig din kod, dina data, namn eller sökvägar. När det är avstängt skickas inget från det här projektet, varken från de här sidorna eller från något bit-kommando som körs i det.</value>
+  </data>
+  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
+    <value>Av: inget skickas från det här projektet, varken från de här sidorna eller från något bit-kommando som körs i det.</value>
+  </data>
+  <data name="Your Workbench" xml:space="preserve">
+    <value>Din Workbench</value>
+  </data>
+  <data name="2. Your Workbench" xml:space="preserve">
+    <value>2. Din Workbench</value>
+  </data>
+  <data name="It isn't running. Your AI starts it when there's a page to design or a board to show you." xml:space="preserve">
+    <value>Den är inte igång. Din AI startar den när det finns en sida att designa eller en tavla att visa dig.</value>
+  </data>
+  <data name="Ask {0} to start it" xml:space="preserve">
+    <value>Be {0} att starta den</value>
+  </data>
+  <data name="Open in your browser" xml:space="preserve">
+    <value>Öppna i din webbläsare</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Förlopp</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Sidor</value>
+  </data>
+  <data name="Boards" xml:space="preserve">
+    <value>Tavlor</value>
+  </data>
+  <data name="A question waits for you" xml:space="preserve">
+    <value>En fråga väntar på dig</value>
+  </data>
+  <data name="{0} questions wait for you" xml:space="preserve">
+    <value>{0} frågor väntar på dig</value>
+  </data>
+  <data name="Step {0} of {1}" xml:space="preserve">
+    <value>Steg {0} av {1}</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Jobbar</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Klart</value>
+  </data>
+  <data name="Open the bit tab" xml:space="preserve">
+    <value>Öppna bit-fliken</value>
+  </data>
+  <data name="{0} is installed" xml:space="preserve">
+    <value>{0} är installerat</value>
+  </data>
+  <data name="Sign in to it when it asks." xml:space="preserve">
+    <value>Logga in när det ber om det.</value>
+  </data>
+  <data name="{0} wasn't installed" xml:space="preserve">
+    <value>{0} installerades inte</value>
+  </data>
+  <data name="VS Code's Extensions view says why. Install it there, or try again." xml:space="preserve">
+    <value>Vyn Tillägg i VS Code berättar varför. Installera det där, eller försök igen.</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopierat</value>
+  </data>
+  <data name="Built into VS Code. Signs in with GitHub, which has a free plan with monthly limits." xml:space="preserve">
+    <value>Inbyggt i VS Code. Loggar in med GitHub, som har en kostnadsfri plan med månadsgränser.</value>
+  </data>
+  <data name="Signs in with a paid Claude plan, Pro or higher." xml:space="preserve">
+    <value>Du loggar in med en betald Claude-plan, Pro eller högre.</value>
+  </data>
+  <data name="Signs in with your ChatGPT account. The free plan has limits." xml:space="preserve">
+    <value>Du loggar in med ditt ChatGPT-konto. Gratisplanen har gränser.</value>
+  </data>
+  <data name="Signs in with your Google account." xml:space="preserve">
+    <value>Du loggar in med ditt Google-konto.</value>
+  </data>
+  <data name="Signs in with your Kiro account." xml:space="preserve">
+    <value>Du loggar in med ditt Kiro-konto.</value>
+  </data>
+  <data name="Signs in with your Cline account, or an AI provider's key." xml:space="preserve">
+    <value>Du loggar in med ditt Cline-konto eller en AI-leverantörs nyckel.</value>
+  </data>
+  <data name="Signs in with your Mistral account." xml:space="preserve">
+    <value>Du loggar in med ditt Mistral-konto.</value>
+  </data>
+  <data name="Bring up the Workbench" xml:space="preserve">
+    <value>Starta Workbench</value>
+  </data>
+  <data name="Run your app" xml:space="preserve">
+    <value>Starta din app</value>
+  </data>
+  <data name="Give it your look" xml:space="preserve">
+    <value>Ge den din egen stil</value>
+  </data>
+  <data name="Bring an old app over" xml:space="preserve">
+    <value>Flytta över en gammal app</value>
+  </data>
+  <data name="Put it online" xml:space="preserve">
+    <value>Lägg ut den på nätet</value>
+  </data>
+  <data name="Add a feature" xml:space="preserve">
+    <value>Lägg till en funktion</value>
+  </data>
+  <data name="Compare options on a board" xml:space="preserve">
+    <value>Jämför alternativ på en tavla</value>
+  </data>
+  <data name="Fix what broke" xml:space="preserve">
+    <value>Laga det som gick sönder</value>
+  </data>
+  <data name="Run the web app" xml:space="preserve">
+    <value>Starta webbappen</value>
+  </data>
+  <data name="Want a link that opens on your phone too?" xml:space="preserve">
+    <value>Vill du ha en länk som öppnas på din telefon också?</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Open calm-river-42.trycloudflare.com on your phone. Only your email gets in" xml:space="preserve">
+    <value>Öppna calm-river-42.trycloudflare.com på din telefon. Bara din e-post kommer in</value>
+  </data>
+  <data name="Now run the Android app on my mobile" xml:space="preserve">
+    <value>Starta nu Android-appen på min mobil</value>
+  </data>
+  <data name="Bring up the Workbench, I want to give feedback on the UI" xml:space="preserve">
+    <value>Starta Workbench, jag vill ge feedback på UI:t</value>
+  </data>
+  <data name="Pin a comment on anything you want changed, I'm listening" xml:space="preserve">
+    <value>Fäst en kommentar på allt du vill ändra, jag lyssnar</value>
+  </data>
+  <data name="Now run the landing page" xml:space="preserve">
+    <value>Starta nu landningssidan</value>
+  </data>
+  <data name="Give my app a look inspired by grok.com, with my own logo" xml:space="preserve">
+    <value>Ge min app en stil inspirerad av grok.com, med min egen logga</value>
+  </data>
+  <data name="It's open in your browser. Anything to change?" xml:space="preserve">
+    <value>Den är öppen i din webbläsare. Något att ändra?</value>
+  </data>
+  <data name="This is how bitfabric.co got its look" xml:space="preserve">
+    <value>Så fick bitfabric.co sin stil</value>
+  </data>
+  <data name="Port my old shop in ./legacy into this project, same features" xml:space="preserve">
+    <value>Flytta min gamla webbutik i ./legacy till det här projektet, med samma funktioner</value>
+  </data>
+  <data name="I suggest a shop app for customers and an admin app for staff" xml:space="preserve">
+    <value>Jag föreslår en butiksapp för kunderna och en adminapp för personalen</value>
+  </data>
+  <data name="The plan has 24 small steps, screen by screen. Shall I start?" xml:space="preserve">
+    <value>Planen har 24 små steg, skärm för skärm. Ska jag börja?</value>
+  </data>
+  <data name="Yes, start" xml:space="preserve">
+    <value>Ja, börja</value>
+  </data>
+  <data name="Want me to bring your old data over too?" xml:space="preserve">
+    <value>Vill du att jag flyttar över dina gamla data också?</value>
+  </data>
+  <data name="Deploy it to my server, ssh root@203.0.113.7, on shop.example.com" xml:space="preserve">
+    <value>Lägg ut den på min server, ssh root@203.0.113.7, på shop.example.com</value>
+  </data>
+  <data name="One thing I need from you: a Cloudflare token for a few days" xml:space="preserve">
+    <value>En sak behöver jag från dig: en Cloudflare-token i några dagar</value>
+  </data>
+  <data name="Here's which permissions to give it, step by step" xml:space="preserve">
+    <value>Här är vilka behörigheter du ska ge den, steg för steg</value>
+  </data>
+  <data name="Done, here it is" xml:space="preserve">
+    <value>Klart, här är den</value>
+  </data>
+  <data name="Your dashboard, with logs and traces: dashboard.shop.example.com" xml:space="preserve">
+    <value>Din dashboard, med loggar och spårningar: dashboard.shop.example.com</value>
+  </data>
+  <data name="You can delete the Cloudflare token now" xml:space="preserve">
+    <value>Du kan ta bort Cloudflare-token nu</value>
+  </data>
+  <data name="Add a bookings page where customers pick a time slot" xml:space="preserve">
+    <value>Lägg till en bokningssida där kunderna väljer en tid</value>
+  </data>
+  <data name="And the reminder: email, SMS or both?" xml:space="preserve">
+    <value>Och påminnelsen: mejl, sms eller båda?</value>
+  </data>
+  <data name="30 minutes, cancel up to a day before, email" xml:space="preserve">
+    <value>30 minuter, avbokning fram till dagen innan, mejl</value>
+  </data>
+  <data name="Here's the plan: 7 small steps, in order. Shall I go ahead?" xml:space="preserve">
+    <value>Här är planen: 7 små steg, i ordning. Ska jag köra?</value>
+  </data>
+  <data name="Go ahead" xml:space="preserve">
+    <value>Kör</value>
+  </data>
+  <data name="It's open in your browser. What do you think?" xml:space="preserve">
+    <value>Den är öppen i din webbläsare. Vad tycker du?</value>
+  </data>
+  <data name="Looks great, approved" xml:space="preserve">
+    <value>Ser jättebra ut, godkänt</value>
+  </data>
+  <data name="Ready to try on your Test site" xml:space="preserve">
+    <value>Redo att testa på din Test-webbplats</value>
+  </data>
+  <data name="Which payment provider should my shop use? Show me on a board" xml:space="preserve">
+    <value>Vilken betalleverantör ska min butik använda? Visa mig på en tavla</value>
+  </data>
+  <data name="It's open in your browser. Which ones shall I set up?" xml:space="preserve">
+    <value>Den är öppen i din webbläsare. Vilka ska jag sätta upp?</value>
+  </data>
+  <data name="Stripe, and PayPal for the rest" xml:space="preserve">
+    <value>Stripe, och PayPal för resten</value>
+  </data>
+  <data name="The board stays in your Workbench to come back to" xml:space="preserve">
+    <value>Tavlan stannar i din Workbench så att du kan komma tillbaka till den</value>
+  </data>
+  <data name="Checkout fails since this morning. Find out why and fix it" xml:space="preserve">
+    <value>Kassan fungerar inte sedan i morse. Ta reda på varför och fixa det</value>
+  </data>
+  <data name="Found it: the shipping company changed its rates API today" xml:space="preserve">
+    <value>Hittat: fraktbolaget ändrade sitt pris-API i dag</value>
+  </data>
+  <data name="Their rates now come in a new format our code doesn't read" xml:space="preserve">
+    <value>Deras priser kommer nu i ett nytt format som vår kod inte läser</value>
+  </data>
+  <data name="Fixed on your Test site, ready to go to Production" xml:space="preserve">
+    <value>Fixat på din Test-webbplats, redo för Production</value>
+  </data>
+  <data name="the app is running at localhost:5030" xml:space="preserve">
+    <value>appen körs på localhost:5030</value>
+  </data>
+  <data name="it's open on your phone" xml:space="preserve">
+    <value>den är öppen på din telefon</value>
+  </data>
+  <data name="the Workbench is open in your browser" xml:space="preserve">
+    <value>din Workbench är öppen i webbläsaren</value>
+  </data>
+  <data name="the landing page is open in your browser" xml:space="preserve">
+    <value>landningssidan är öppen i din webbläsare</value>
+  </data>
+  <data name="read grok.com's colors, fonts, spacing and motion" xml:space="preserve">
+    <value>läst färger, typsnitt, avstånd och animationer på grok.com</value>
+  </data>
+  <data name="new theme in light and dark, home page and menu too" xml:space="preserve">
+    <value>nytt tema i ljust och mörkt, startsida och meny också</value>
+  </data>
+  <data name="checked every state, contrast measured" xml:space="preserve">
+    <value>kollat alla lägen, kontrast uppmätt</value>
+  </data>
+  <data name="read ./legacy: 18 screens, 9 tables, 4 reports" xml:space="preserve">
+    <value>läst ./legacy: 18 skärmar, 9 tabeller, 4 rapporter</value>
+  </data>
+  <data name="Products works like the old one, shown side by side" xml:space="preserve">
+    <value>Produkter fungerar som den gamla, visat sida vid sida</value>
+  </data>
+  <data name="all 18 screens work like the old ones" xml:space="preserve">
+    <value>alla 18 skärmar fungerar som de gamla</value>
+  </data>
+  <data name="server ready: Docker, a GitHub runner, key-only SSH" xml:space="preserve">
+    <value>servern klar: Docker, en GitHub-runner, SSH bara med nyckel</value>
+  </data>
+  <data name="Test and Production are live on shop.example.com" xml:space="preserve">
+    <value>Test och Production är live på shop.example.com</value>
+  </data>
+  <data name="designed: every device, every state, light and dark" xml:space="preserve">
+    <value>designat: alla enheter, alla lägen, ljust och mörkt</value>
+  </data>
+  <data name="built into your app" xml:space="preserve">
+    <value>inbyggt i din app</value>
+  </data>
+  <data name="tests pass on the web and on phones" xml:space="preserve">
+    <value>testerna går igenom på webben och i telefoner</value>
+  </data>
+  <data name="reviewed against the project's rules" xml:space="preserve">
+    <value>granskat mot projektets regler</value>
+  </data>
+  <data name="read 4 providers' prices and terms, each dated" xml:space="preserve">
+    <value>läst 4 leverantörers priser och villkor, var och en daterad</value>
+  </data>
+  <data name="cards side by side, and a calculator for your sales" xml:space="preserve">
+    <value>kort sida vid sida och en kalkylator för din försäljning</value>
+  </data>
+  <data name="Stripe and PayPal work in test mode" xml:space="preserve">
+    <value>Stripe och PayPal fungerar i testläge</value>
+  </data>
+  <data name="read Production's errors, logs and traces" xml:space="preserve">
+    <value>läst fel, loggar och spårningar från Production</value>
+  </data>
+  <data name="the test fails the same way checkout did" xml:space="preserve">
+    <value>testet misslyckas på samma sätt som kassan gjorde</value>
+  </data>
+  <data name="fixed, and the test passes now" xml:space="preserve">
+    <value>fixat, och testet går igenom nu</value>
+  </data>
+  <data name="To install {0}, {1}, {2}, {3} or {4}, press Show more." xml:space="preserve">
+    <value>Klicka på ”Visa fler” för att installera {0}, {1}, {2}, {3} eller {4}.</value>
+  </data>
+  <data name="Signs in with your Kilo account, or an AI provider's key." xml:space="preserve">
+    <value>Du loggar in med ditt Kilo-konto eller en AI-leverantörs nyckel.</value>
+  </data>
+  <data name="From bit Fabric" xml:space="preserve">
+    <value>Från bit Fabric</value>
+  </data>
+  <data name="Get its license" xml:space="preserve">
+    <value>Skaffa licensen</value>
+  </data>
+  <data name="Renew its license" xml:space="preserve">
+    <value>Förnya licensen</value>
+  </data>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
+    <value>Därefter fortsätter {0} att köras, men att lägga till en funktion, rätta ett fel eller släppa en ny version kräver dess licens. Skaffa den innan dess genom att logga in på bitfabric.co.</value>
+  </data>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
+    <value>{0} fortsätter att köras, men att lägga till en funktion, rätta ett fel eller släppa en ny version kräver dess licens. Skaffa den genom att logga in på bitfabric.co.</value>
+  </data>
+  <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
+    <value>Den är gratis om {0} är ditt första projekt med bit Fabric.</value>
+  </data>
+  <data name="Why {0} opened in VS Code" xml:space="preserve">
+    <value>Varför {0} öppnades i VS Code</value>
+  </data>
+  <data name="Microsoft Visual Studio Code, known as VS Code, is where every AI agent has its official, dedicated extension. bit set up what your project needs and opened it here, so your AI works right next to your app." xml:space="preserve">
+    <value>Microsoft Visual Studio Code, känt som VS Code, är där varje AI-agent har sitt officiella, egna tillägg. bit har förberett det ditt projekt behöver och öppnat det här, så att din AI arbetar precis bredvid din app.</value>
+  </data>
+  <data name="Ask opens {0}'s chat, where you write in your own words: bit never sees or types into it." xml:space="preserve">
+    <value>Fråga öppnar {0}s chatt, där du skriver med egna ord: bit ser den aldrig och skriver aldrig i den.</value>
+  </data>
+  <data name="Pick your AI above, and Ask opens its chat for you to write in." xml:space="preserve">
+    <value>Välj din AI ovan, så öppnar Fråga dess chatt så att du kan skriva i den.</value>
+  </data>
+  <data name="Write it in {0}'s chat" xml:space="preserve">
+    <value>Skriv det i {0}s chatt</value>
+  </data>
+  <data name="This is only an idea. Write something like it there, in your own words:" xml:space="preserve">
+    <value>Det här är bara en idé. Skriv något liknande där, med egna ord:</value>
+  </data>
+  <data name="Write it there, or copy it from here:" xml:space="preserve">
+    <value>Skriv det där, eller kopiera det härifrån:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Your Workbench isn't running" xml:space="preserve">
+    <value>Din Workbench är inte igång</value>
+  </data>
+  <data name="Your AI starts it. bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>Din AI startar den. bit har kopierat vad du ska be om: klistra in det i {0}s chatt och tryck på Enter.</value>
+  </data>
+  <data name="Don't show this again" xml:space="preserve">
+    <value>Visa inte igen</value>
+  </data>
+  <data name="your AI, mid-sentence" xml:space="preserve">
+    <value>din AI</value>
+  </data>
+  <data name="Open the board “{0}”" xml:space="preserve">
+    <value>Öppna tavlan ”{0}”</value>
+  </data>
+  <data name="Open the page “{0}”" xml:space="preserve">
+    <value>Öppna sidan ”{0}”</value>
+  </data>
+  <data name="How VS Code takes your own models, on its site" xml:space="preserve">
+    <value>Så tar VS Code dina egna modeller, på dess webbplats</value>
+  </data>
+  <data name="Add your model" xml:space="preserve">
+    <value>Lägg till din modell</value>
+  </data>
+  <data name="Your own model" xml:space="preserve">
+    <value>Din egen modell</value>
+  </data>
+  <data name="Inside GitHub Copilot, already in VS Code" xml:space="preserve">
+    <value>I GitHub Copilot, som redan finns i VS Code</value>
+  </data>
+  <data name="{0}'s chat is open" xml:space="preserve">
+    <value>{0}s chatt är öppen</value>
+  </data>
+  <data name="Where your AI shows you the pages it designs, the boards where it explains or compares things for you, and how a task is going. It runs on your computer while you use it." xml:space="preserve">
+    <value>Här visar din AI dig sidorna den designar, tavlorna där den förklarar eller jämför saker åt dig och hur en uppgift går. Den körs på din dator medan du använder den.</value>
+  </data>
+  <data name="Privacy first: we never read or write in {0}'s chat." xml:space="preserve">
+    <value>Integriteten först: vi läser aldrig och skriver aldrig i {0}s chatt.</value>
+  </data>
+  <data name="An API key from any AI provider, models like DeepSeek, Qwen or Kimi, or one that runs on your computer, even offline. No Copilot plan needed." xml:space="preserve">
+    <value>En API-nyckel från valfri AI-leverantör, modeller som DeepSeek, Qwen eller Kimi, eller en som körs på din dator, även offline. Ingen Copilot-plan behövs.</value>
+  </data>
+  <data name="Search boards, pages and progress" xml:space="preserve">
+    <value>Sök bland tavlor, sidor och förlopp</value>
+  </data>
+  <data name="Show all {0}" xml:space="preserve">
+    <value>Visa alla {0}</value>
+  </data>
+  <data name="Nothing matches “{0}”." xml:space="preserve">
+    <value>Inget matchar ”{0}”.</value>
+  </data>
+  <data name="Nothing here yet. The pages your AI designs and the boards it makes show up here." xml:space="preserve">
+    <value>Inget här än. Sidorna din AI designar och tavlorna den gör visas här.</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Utkast</value>
+  </data>
+  <data name="In review" xml:space="preserve">
+    <value>Under granskning</value>
+  </data>
+  <data name="Built" xml:space="preserve">
+    <value>Inbyggd</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Ta bort</value>
+  </data>
+  <data name="Delete “{0}”" xml:space="preserve">
+    <value>Ta bort ”{0}”</value>
+  </data>
+  <data name="Delete the board “{0}”" xml:space="preserve">
+    <value>Ta bort tavlan ”{0}”</value>
+  </data>
+  <data name="Delete the page “{0}”" xml:space="preserve">
+    <value>Ta bort sidan ”{0}”</value>
+  </data>
+  <data name="Your AI deletes it" xml:space="preserve">
+    <value>Din AI tar bort den</value>
+  </data>
+  <data name="bit copied what to ask: paste it into {0}'s chat and press Enter." xml:space="preserve">
+    <value>bit har kopierat vad du ska be om: klistra in det i {0}s chatt och tryck på Enter.</value>
+  </data>
+  <data name="2. Ask your AI" xml:space="preserve">
+    <value>2. Fråga din AI</value>
+  </data>
+  <data name="Faded ones aren't running right now: pick one to copy the instructions to run it in {0}." xml:space="preserve">
+    <value>De bleka körs inte just nu: välj en för att kopiera instruktionerna som får {0} att köra den.</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to run it (it isn't running right now)." xml:space="preserve">
+    <value>Kopierat! Klistra in instruktionerna i {0}s chatt för att köra den (den körs inte just nu).</value>
+  </data>
+  <data name="Copied! Paste the instructions into {0}'s chat to delete it." xml:space="preserve">
+    <value>Kopierat! Klistra in instruktionerna i {0}s chatt för att ta bort den.</value>
+  </data>
+</root>
