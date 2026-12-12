@@ -66,7 +66,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             Ci = string.IsNullOrWhiteSpace(request.Ci) ? null : request.Ci.Trim(),
             Options = options,
             // Only with the options, which bit CLI sends while its telemetry is on: the country Cloudflare saw the request come from.
-            Country = options is null ? null : CountryOf(Request.Headers["cf-ipcountry"])
+            Country = options is null ? null : CountryOf(Request.Headers["cf-ipcountry"]),
+            CliVersion = VersionOf(request.CliVersion),
+            TemplateVersion = VersionOf(request.TemplateVersion)
         };
 
         await DbContext.ProjectTrials.AddAsync(trial, cancellationToken);
@@ -158,7 +160,9 @@ public partial class LicenseController : AppControllerBase, ILicenseController
             ExpiresOn = expires,
             Document = signer.Sign(request.Project, name, commit, LicenseSigner.FreePlan, holder, now, expires),
             ClaimCodeHash = string.IsNullOrEmpty(code) ? null : Hash(code),
-            ClaimExpiresOn = string.IsNullOrEmpty(code) ? null : now + AppSettings.Licensing.ClaimCodeLifetime
+            ClaimExpiresOn = string.IsNullOrEmpty(code) ? null : now + AppSettings.Licensing.ClaimCodeLifetime,
+            CliVersion = VersionOf(request.CliVersion),
+            TemplateVersion = VersionOf(request.TemplateVersion)
         };
 
         await DbContext.IssuedLicenses.AddAsync(license, cancellationToken);
@@ -302,6 +306,10 @@ public partial class LicenseController : AppControllerBase, ILicenseController
 
         return JsonSerializer.Serialize(options, AppJsonContext.Default.DictionaryStringString);
     }
+
+    /// <summary>A version bit CLI sent, such as <c>11.0.0-pre-24</c>; null for none, or for one no version looks like, which the license doesn't depend on.</summary>
+    private static string? VersionOf(string? version) =>
+        version?.Trim() is { Length: > 0 and <= 50 } trimmed && trimmed.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '+') ? trimmed : null;
 
     /// <summary>A country's two-letter code as Cloudflare gives it, without its XX for unknown and T1 for Tor.</summary>
     private static string? CountryOf(string? header) =>

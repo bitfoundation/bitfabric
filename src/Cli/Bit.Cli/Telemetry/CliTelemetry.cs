@@ -41,6 +41,7 @@ public sealed class CliTelemetry
 
     private readonly ServiceProvider? services;
     private readonly RunSampler? sampler;
+    private readonly AllowListProcessor? allowList;
     private readonly bool longFlush;
     private readonly List<Activity> endedSteps = [];
     private readonly Stopwatch stopwatch = Stopwatch.StartNew();
@@ -48,11 +49,12 @@ public sealed class CliTelemetry
     private bool stepFailed;
     private bool completed;
 
-    private CliTelemetry(TelemetryDecision decision, ServiceProvider? services, RunSampler? sampler, bool longFlush)
+    private CliTelemetry(TelemetryDecision decision, ServiceProvider? services, RunSampler? sampler, AllowListProcessor? allowList, bool longFlush)
     {
         Decision = decision;
         this.services = services;
         this.sampler = sampler;
+        this.allowList = allowList;
         this.longFlush = longFlush;
     }
 
@@ -62,7 +64,7 @@ public sealed class CliTelemetry
 
     public string? ErrorId => Root?.TraceId.ToHexString();
 
-    public static CliTelemetry Disabled(TelemetryDecision decision) => new(decision, null, null, false);
+    public static CliTelemetry Disabled(TelemetryDecision decision) => new(decision, null, null, null, false);
 
     /// <param name="configure">
     /// A test's own exporters, such as Belemetry's in-memory one, in place of Application Insights, bit Fabric's OTLP
@@ -74,11 +76,12 @@ public sealed class CliTelemetry
     {
         endpoints ??= TelemetryEndpoints.OfThisBuild;
 
-        if (decision.IsActive is false && configure is null)
+        if (decision.Reports is false && configure is null)
             return Disabled(decision);
 
         // The log shows every item, sampled or not.
-        var sampler = new RunSampler(decision.LogOnly ? 1 : SamplingRatio);
+        var sampler = new RunSampler(decision.LogOnly ? 1 : SamplingRatio) { ErrorsOnly = decision.Level is TelemetryLevel.Errors };
+        var allowList = new AllowListProcessor(decision.Level);
 
         var collection = new ServiceCollection().AddBitBelemetryServices(options =>
         {
@@ -106,7 +109,7 @@ public sealed class CliTelemetry
             // Each run reports its own counts, which the backend adds up: the runs share one resource and overlap.
             options.Metrics.Temporality = BelemetryMetricTemporality.Delta;
 
-            options.AddProcessor(new AllowListProcessor(decision.Level));
+            options.AddProcessor(allowList);
             options.AddProcessor(sampler);
 
             if (configure is not null)
@@ -146,7 +149,7 @@ public sealed class CliTelemetry
         // Belemetry starts listening once its logger provider is made, which a host does as it starts.
         _ = services.GetServices<ILoggerProvider>().ToList();
 
-        var telemetry = new CliTelemetry(decision, services, sampler, longRunning || environment.IsCI);
+        var telemetry = new CliTelemetry(decision, services, sampler, allowList, longRunning || environment.IsCI);
         var installId = settings.InstallId;
 
         telemetry.Root = Source.StartActivity($"bit {command}", ActivityKind.Server);
@@ -182,6 +185,15 @@ public sealed class CliTelemetry
     public void SetTag(string name, object? value)
     {
         Root?.SetTag(name, value);
+    }
+
+    /// <summary>Names the project <paramref name="folder"/> belongs to by the id in its bit.json, if it has one, at every level.</summary>
+    public void SetProject(string folder)
+    {
+        if (Root is not null && Directory.Exists(folder) && Licensing.BitJsonFile.Find(folder)?.ProjectId is { } projectId)
+        {
+            Root.SetTag(TelemetryFields.ProjectId, projectId.ToString("D"));
+        }
     }
 
     public Activity? StartStep(string step)
@@ -240,12 +252,13 @@ public sealed class CliTelemetry
     }
 
     /// <summary>
-    /// Sends nothing of this run, its metrics included: for <c>bit telemetry off</c>, whose own run would otherwise be the
-    /// last one reported.
+    /// Sends what a run at <see cref="TelemetryLevel.Errors"/> does, from now on: its error report if it fails, nothing
+    /// else. For <c>bit telemetry off</c>, whose own run would otherwise be reported as one at all.
     /// </summary>
-    public void Mute()
+    public void SendErrorsOnly()
     {
-        sampler?.Muted = true;
+        sampler?.ErrorsOnly = true;
+        allowList?.Level = TelemetryLevel.Errors;
     }
 
     public void RecordException(Activity? activity, Exception exception)

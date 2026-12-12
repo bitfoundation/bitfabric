@@ -98,9 +98,9 @@ public sealed class ExtensionProject
         if (projects.Save() is false)
             return false;
 
-        if (level is TelemetryLevel.Off)
+        if (level is TelemetryLevel.Errors)
         {
-            cli.Telemetry.Mute();
+            cli.Telemetry.SendErrorsOnly();
         }
 
         return true;

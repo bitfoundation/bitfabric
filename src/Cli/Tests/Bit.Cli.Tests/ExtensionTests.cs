@@ -17,10 +17,10 @@ public class ExtensionTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
-    [DataRow("off", "all", TelemetryLevel.Off)]
+    [DataRow("off", "all", TelemetryLevel.Errors)]
     [DataRow("errors", "all", TelemetryLevel.Errors)]
     [DataRow("all", null, TelemetryLevel.All)]
-    [DataRow("errors", "off", TelemetryLevel.Off)]
+    [DataRow("errors", "off", TelemetryLevel.Errors)]
     public void VsCodesTelemetrySetting_Should_CapWhatTheProjectAllows(string cap, string? projectLevel, TelemetryLevel expected)
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { [TelemetryDecision.MaxVariable] = cap });

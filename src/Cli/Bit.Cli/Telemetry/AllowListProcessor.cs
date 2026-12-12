@@ -8,9 +8,11 @@ namespace Bit.Cli.Telemetry;
 /// </summary>
 public sealed class AllowListProcessor(TelemetryLevel level) : IBelemetryProcessor
 {
+    public TelemetryLevel Level { get; set; } = level;
+
     public bool OnSpan(BelemetrySpan span)
     {
-        span.Attributes.RemoveWhere((key, _) => TelemetryFields.IsAllowed(key) is false || (level is not TelemetryLevel.All && TelemetryFields.IsUsage(key)));
+        span.Attributes.RemoveWhere((key, _) => TelemetryFields.IsAllowed(key) is false || (Level is not TelemetryLevel.All && TelemetryFields.IsUsage(key)));
         return true;
     }
 }

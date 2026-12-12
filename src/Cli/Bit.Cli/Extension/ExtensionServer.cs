@@ -35,7 +35,7 @@ public static class ExtensionServer
         {
             if (host.State.TelemetryLevel is "off")
             {
-                cli.Telemetry.Mute();
+                cli.Telemetry.SendErrorsOnly();
             }
 
             if (host.State.IsKnown && Interlocked.Exchange(ref hidingCopilot, 1) == 0)

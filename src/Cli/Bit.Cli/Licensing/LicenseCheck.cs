@@ -162,8 +162,8 @@ public sealed class LicenseCheck(CliServices cli)
     }
 
     /// <summary>
-    /// The page that gets the project its license, free: <c>https://bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=</c>,
-    /// with the one-time code this bit waits for the license with.
+    /// The page that gets the project its license, free: <c>https://bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=</c>,
+    /// with the one-time code this bit waits for the license with, this bit's version and the project's bit Boilerplate version.
     /// </summary>
     public async Task<string> LinkAsync(BitJsonFile bitJson, LicenseStatus status, CancellationToken cancellationToken)
     {
@@ -177,6 +177,12 @@ public sealed class LicenseCheck(CliServices cli)
         }
 
         query.Add($"code={code}");
+        query.Add($"cli={Uri.EscapeDataString(BuildInfo.Version)}");
+
+        if (bitJson.TemplateVersion is { } templateVersion)
+        {
+            query.Add($"template={Uri.EscapeDataString(templateVersion)}");
+        }
 
         return $"{LicenseOptions.SiteAddress}license?{string.Join('&', query)}";
     }

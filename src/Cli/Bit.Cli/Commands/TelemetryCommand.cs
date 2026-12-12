@@ -14,7 +14,7 @@ public static class TelemetryCommand
     {
         var levelArgument = new Argument<string?>("level")
         {
-            Description = "off, errors (error reports only), all (the default: error reports plus the options you pick), or default to drop the setting and follow the one above it.",
+            Description = "off or errors (only a failed run's error report, which always goes), all (the default: everything, the options you pick included), or default to drop the setting and follow the one above it.",
             Arity = ArgumentArity.ZeroOrOne
         };
         levelArgument.AcceptOnlyFromAmong(levels);
@@ -82,18 +82,16 @@ public static class TelemetryCommand
             var decision = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, folder);
             var name = TelemetryDecision.Name(decision.Level);
 
-            // Turning it off sends nothing, not even this run.
-            if (level is not null && decision.Level is TelemetryLevel.Off)
+            if (level is not null && decision.Level is TelemetryLevel.Errors)
             {
-                cli.Telemetry.Mute();
+                cli.Telemetry.SendErrorsOnly();
             }
 
             cli.Console.Out.MarkupLine($"Telemetry is [bold]{name}[/] [grey](set by {Markup.Escape(decision.Reason)})[/]");
             cli.Console.Out.MarkupLine(decision.Level switch
             {
-                TelemetryLevel.Off => "[grey]Nothing is sent.[/]",
-                TelemetryLevel.Errors => "[grey]Sent: whether each step worked, error codes, crash types and stack traces, OS and versions. Never names, paths or file contents.[/]",
-                _ => "[grey]Sent: the error reports, plus the template options, platforms and tools you pick, and translation volumes.[/]"
+                TelemetryLevel.Errors => "[grey]Sent: only a failed run's error report: which step failed, error codes, crash types and stack traces, OS and versions. Never names, paths or file contents.[/]",
+                _ => "[grey]Sent: the error reports, how often each step runs and how long it takes, and the template options, platforms and tools you pick, and translation volumes.[/]"
             });
 
             if (decision.Reason is TelemetryDecision.ProjectReason && project is not null)
@@ -101,7 +99,7 @@ public static class TelemetryCommand
                 cli.Console.Out.MarkupLine($"[grey]That's {Markup.Escape(project.Name)}'s own setting, in every clone and worktree of it.[/] bit telemetry default --project [grey]drops it.[/]");
             }
 
-            if (decision.CanSend is false && decision.Level is not TelemetryLevel.Off)
+            if (decision.Reports is false)
             {
                 cli.Console.Out.MarkupLine("[grey]This build has no telemetry endpoint, so it sends nothing anyway.[/]");
             }
@@ -111,7 +109,7 @@ public static class TelemetryCommand
                 cli.Console.Warn($"{decision.Reason} overrides the setting you just saved.");
             }
 
-            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only, or set BIT_CLI_TELEMETRY. DO_NOT_TRACK=1 turns everything off. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
+            cli.Console.Out.MarkupLine($"[grey]Change it with[/] bit telemetry off|errors|all[grey], add[/] --project [grey]for this project only, or set BIT_CLI_TELEMETRY. DO_NOT_TRACK=1 turns it off too. Details: {Markup.Escape(TelemetryNotice.DocsUrl)}[/]");
             return CliApp.ExitOk;
         });
 

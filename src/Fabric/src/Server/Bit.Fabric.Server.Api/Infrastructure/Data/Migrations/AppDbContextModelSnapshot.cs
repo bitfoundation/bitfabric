@@ -16,13 +16,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261211162339_RenameDemoGroupToMembers";
+    public override string LastMigrationId => "20261212195619_TrialAndLicenseVersions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -792,6 +792,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset?>("ClaimedOn")
                     .HasColumnType("timestamp with time zone");
 
+                b.Property<string>("CliVersion")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
                 b.Property<string>("Document")
                     .IsRequired()
                     .HasMaxLength(2000)
@@ -818,6 +822,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid>("ProjectId")
                     .HasColumnType("uuid");
+
+                b.Property<string>("TemplateVersion")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
 
                 b.Property<Guid>("TenantId")
                     .HasColumnType("uuid");
@@ -854,6 +862,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(40)
                     .HasColumnType("character varying(40)");
 
+                b.Property<string>("CliVersion")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
                 b.Property<string>("Country")
                     .HasMaxLength(2)
                     .HasColumnType("character varying(2)");
@@ -881,6 +893,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Options")
                     .HasColumnType("jsonb");
+
+                b.Property<string>("TemplateVersion")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
 
                 b.Property<uint>("Version")
                     .IsConcurrencyToken()

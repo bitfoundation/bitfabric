@@ -16,23 +16,23 @@ public sealed class RunSampler(double ratio) : IBelemetryProcessor
     /// <summary>Whether the run failed or had a step fail: its spans are all kept.</summary>
     public bool Failed { get; set; }
 
-    /// <summary>Nothing of the run leaves, its metrics included: <c>bit telemetry off</c> turned it off during the run.</summary>
-    public bool Muted { get; set; }
+    /// <summary>
+    /// The run is at <see cref="TelemetryLevel.Errors"/>: only a failed run's error report leaves, never a run that went fine
+    /// or the metrics.
+    /// </summary>
+    public bool ErrorsOnly { get; set; }
 
     public bool OnSpan(BelemetrySpan span)
     {
-        if (Muted)
-            return false;
-
         if (Failed || span.Status is BelemetryStatusCode.Error)
             return true;
 
-        if (BelemetrySampler.ShouldSample(span.TraceId, Ratio) is false)
+        if (ErrorsOnly || BelemetrySampler.ShouldSample(span.TraceId, Ratio) is false)
             return false;
 
         span.SamplingRatio = Math.Min(span.SamplingRatio, Ratio);
         return true;
     }
 
-    public bool OnMetric(BelemetryMetric metric) => Muted is false;
+    public bool OnMetric(BelemetryMetric metric) => ErrorsOnly is false;
 }

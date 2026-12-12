@@ -232,17 +232,17 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>Was bit auf diesem Computer eingerichtet hat</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
-    <value>Aus: Die Telemetrie-Einstellung von VS Code selbst ist aus, deshalb sendet bit von hier nichts.</value>
+  <data name="Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here." xml:space="preserve">
+    <value>Aus: Die Telemetrie-Einstellung von VS Code selbst ist aus, deshalb sendet bit von hier nur den Fehlerbericht eines fehlgeschlagenen Laufs.</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Aus: {0} schaltet es auf diesem Computer aus.</value>
   </data>
-  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>bit sagt den Leuten, die es entwickeln, welcher Schritt fehlgeschlagen ist und warum und welche Vorlagenoptionen und Werkzeuge Sie wählen: nie Ihren Code, Ihre Daten, Namen oder Pfade. Ist es aus, wird nichts aus diesem Projekt gesendet, weder von diesen Seiten noch von einem bit-Befehl, der darin läuft.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>bit sagt den Leuten, die es entwickeln, welcher Schritt fehlgeschlagen ist und warum und welche Vorlagenoptionen und Werkzeuge Sie wählen: nie Ihren Code, Ihre Daten, Namen oder Pfade. Ist es aus, sendet dieses Projekt nur den Fehlerbericht eines fehlgeschlagenen Laufs, von diesen Seiten oder von einem bit-Befehl, der darin läuft.</value>
   </data>
-  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>Aus: Es wird nichts aus diesem Projekt gesendet, weder von diesen Seiten noch von einem bit-Befehl, der darin läuft.</value>
+  <data name="Off: this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>Aus: Dieses Projekt sendet nur den Fehlerbericht eines fehlgeschlagenen Laufs, von diesen Seiten oder von einem bit-Befehl, der darin läuft.</value>
   </data>
   <data name="Your Workbench" xml:space="preserve">
     <value>Ihre Workbench</value>

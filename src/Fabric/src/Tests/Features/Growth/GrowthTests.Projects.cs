@@ -39,7 +39,7 @@ public partial class GrowthTests
             var team = await CreateTeam(admin, "Growth Labs");
             var licenses = admin.GetController<ILicenseController>();
             await licenses.Issue(new() { Project = demo, Name = "Demo.Todo", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
-            await licenses.Issue(new() { Project = withoutTrial, Name = "Tailspin.Fleet", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken);
+            await licenses.Issue(new() { Project = withoutTrial, Name = "Tailspin.Fleet", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24" }, TestContext.CancellationToken);
             await MoveLicense(server, demo, At(day.AddDays(-2), 15));
             await MoveLicense(server, withoutTrial, At(day.AddDays(-4), 10));
 
@@ -71,13 +71,15 @@ public partial class GrowthTests
             Assert.AreEqual(GrowthProjectStatus.Licensed, licensedDemo.Status);
             Assert.AreEqual(At(day.AddDays(-2), 15), licensedDemo.LicensedOn);
             Assert.AreSequenceEqual(new[] { "Growth Labs" }, licensedDemo.Teams, "The team, by its title.");
-            Assert.IsNull(licensedDemo.Options, "Its bit CLI shared no options.");
+            Assert.IsNull(licensedDemo.Options, "Its bit CLI sent no options.");
 
             var tailspin = week.Projects.Single(project => project.Id == withoutTrial);
             Assert.AreEqual("Tailspin.Fleet", tailspin.Name, "Named by its License, with no Trial.");
             Assert.AreEqual(At(day.AddDays(-4), 10), tailspin.MadeOn, "Made by its first License.");
             Assert.AreEqual(GrowthProjectStatus.Licensed, tailspin.Status);
             Assert.IsNull(tailspin.TrialEndsOn);
+            Assert.AreEqual("11.0.0", tailspin.CliVersion, "The versions its License came with, with no Trial.");
+            Assert.AreEqual("11.0.0-pre-24", tailspin.TemplateVersion);
 
             var month = await growth.GetProjects(GrowthPeriod.Month, "UTC", null, TestContext.CancellationToken);
             Assert.AreSequenceEqual(new[] { newer, older, demo, withoutTrial, lastMonth }, month.Projects.Select(project => project.Id).ToArray());

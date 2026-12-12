@@ -34,6 +34,14 @@ public partial class LicensePage
     [Parameter, SupplyParameterFromQuery(Name = "code")]
     public string? Code { get; set; }
 
+    /// <summary>The version of the bit CLI that printed the link.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "cli")]
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "template")]
+    public string? TemplateVersion { get; set; }
+
     private bool isLoading = true;
     private bool redirectToSignIn;
     private bool isIssuing;
@@ -151,7 +159,9 @@ public partial class LicensePage
                 Name = ProjectName,
                 Commit = Commit,
                 Code = Code,
-                TeamId = Guid.Parse(selectedTeamId!)
+                TeamId = Guid.Parse(selectedTeamId!),
+                CliVersion = CliVersion,
+                TemplateVersion = TemplateVersion
             }, CurrentCancellationToken);
         }
         catch (ConflictException exception) when (exception.Key is nameof(AppStrings.LicenseFreeLicenseUsed) or nameof(AppStrings.LicenseFreeLicensesUsed))

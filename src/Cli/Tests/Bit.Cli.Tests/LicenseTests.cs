@@ -76,6 +76,20 @@ public class LicenseTests
         StringAssert.Contains(project.Host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
     }
 
+    /// <summary>The link names this bit's version and the project's bit Boilerplate version, which bit Fabric keeps with the license.</summary>
+    [TestMethod]
+    public async Task TheLink_Should_NameTheVersions()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync();
+        File.WriteAllText(project.BitJsonPath, File.ReadAllText(project.BitJsonPath).Replace("\"template\": \"bit-bp\",", "\"template\": \"bit-bp\", \"version\": \"11.0.0\","));
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Matches(project.Host.FlatOutput, new System.Text.RegularExpressions.Regex($"&code=[A-Za-z0-9_-]+&cli={System.Text.RegularExpressions.Regex.Escape(Uri.EscapeDataString(BuildInfo.Version))}&template=11\\.0\\.0"));
+    }
+
     [TestMethod]
     public async Task AnEditedLicense_Should_BeTreatedAsNone()
     {
@@ -579,8 +593,8 @@ public class LicenseTests
     /// </summary>
     [TestMethod]
     [DataRow(null, true)]
-    [DataRow("errors", true)]
     [DataRow("all", true)]
+    [DataRow("errors", false)]
     [DataRow("off", false)]
     [DataRow("log", false)]
     public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
@@ -598,6 +612,8 @@ public class LicenseTests
 
         using var trial = JsonDocument.Parse(host.BitFabric.Requests.Single());
         Assert.AreEqual(carries, trial.RootElement.TryGetProperty("options", out var options), trial.RootElement.ToString());
+        Assert.AreEqual(BuildInfo.Version, trial.RootElement.GetProperty("cliVersion").GetString(), "The versions go at every telemetry level.");
+        Assert.AreEqual("11.0.0", trial.RootElement.GetProperty("templateVersion").GetString());
 
         if (carries)
         {

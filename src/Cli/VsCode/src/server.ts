@@ -173,11 +173,11 @@ function findBit(): string[] {
     return [onPath || !fs.existsSync(tool) ? 'bit' : tool];
 }
 
-/** VS Code's own telemetry setting caps what bit sends from these pages (vscode-extension.md, Telemetry). */
+/** VS Code's own telemetry setting caps what bit sends from these pages below all, to the error reports (vscode-extension.md, Telemetry). */
 export function telemetryCap(): string {
     const level = vscode.workspace.getConfiguration('telemetry').get<string>('telemetryLevel') ?? 'all';
 
-    return !vscode.env.isTelemetryEnabled || level === 'off' ? 'off' : level === 'all' ? 'all' : 'errors';
+    return vscode.env.isTelemetryEnabled && level === 'all' ? 'all' : 'errors';
 }
 
 function parse(line: string): Record<string, unknown> | undefined {

@@ -1774,7 +1774,7 @@ public class ToolTests
 
         Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".bashrc")));
         Assert.IsFalse(host.Services.Settings.DotnetTelemetryOptOutByBit);
-        Assert.AreEqual(TelemetryLevel.Off, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "The user set it, so it turns bit's off too.");
+        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "The user set it, so it turns bit's off too.");
     }
 
     [TestMethod]

@@ -161,6 +161,11 @@ public static class CliApp
             ? CliTelemetry.Disabled(decision)
             : CliTelemetry.Start(decision, environment, services.Settings, commandName, longRunningCommands.Contains(topCommandName), Console.Error);
 
+        if (folder is not null)
+        {
+            services.Telemetry.SetProject(folder);
+        }
+
         if (services.Settings.IsFirstRun)
         {
             services.Settings.Save();

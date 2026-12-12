@@ -52,5 +52,13 @@ public partial class IssuedLicense : ITenantAware
     /// <summary>When bit CLI read the license with its code, which spent the code.</summary>
     public DateTimeOffset? ClaimedOn { get; set; }
 
+    /// <summary>The version of the bit CLI whose link the license was issued from; null for a link without it.</summary>
+    [MaxLength(50)]
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version, as the link named it.</summary>
+    [MaxLength(50)]
+    public string? TemplateVersion { get; set; }
+
     public long Version { get; set; }
 }

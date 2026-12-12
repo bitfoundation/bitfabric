@@ -36,7 +36,7 @@ public class LicensePageTests
         await using var server = await StartServer(licenses, A.Fake<ITenantController>());
         await using var ctx = server.CreateBunitContext();
 
-        var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit);
+        var cut = Render(ctx, signedIn: true, code: "abcdefghijklmnopqrstuvwx", commit: Commit, versions: "&cli=11.0.0&template=11.0.0-pre-24");
 
         cut.WaitForAssertion(() => Assert.Contains("Contoso Labs", cut.Find(".team-one").TextContent));
         Assert.Contains(Commit, cut.Markup);
@@ -52,7 +52,8 @@ public class LicensePageTests
         Assert.Contains("Free, for Contoso Labs", cut.Markup, "The license names the team.");
 
         A.CallTo(() => licenses.Issue(A<IssueLicenseRequestDto>.That.Matches(request => request.Project == project && request.Name == "Contoso" && request.Commit == Commit
-                                                                                    && request.Code == "abcdefghijklmnopqrstuvwx" && request.TeamId == team), A<CancellationToken>._))
+                                                                                    && request.Code == "abcdefghijklmnopqrstuvwx" && request.TeamId == team
+                                                                                    && request.CliVersion == "11.0.0" && request.TemplateVersion == "11.0.0-pre-24"), A<CancellationToken>._))
             .MustHaveHappenedOnceExactly();
     }
 
@@ -204,11 +205,11 @@ public class LicensePageTests
     }
 
     /// <summary>The page at the link bit prints, as the query string gives it what it shows.</summary>
-    private static IRenderedComponent<CascadingValue<Task<AuthenticationState>>> Render(BunitContext ctx, bool signedIn, string? code, string? commit, string projectName = "Contoso")
+    private static IRenderedComponent<CascadingValue<Task<AuthenticationState>>> Render(BunitContext ctx, bool signedIn, string? code, string? commit, string projectName = "Contoso", string versions = "")
     {
         ClaimsPrincipal user = signedIn ? new(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Jane")], "Test")) : new(new ClaimsIdentity());
 
-        var query = $"project={Uri.EscapeDataString(projectName)}&id={project:D}{(commit is null ? "" : $"&commit={commit}")}{(code is null ? "" : $"&code={code}")}";
+        var query = $"project={Uri.EscapeDataString(projectName)}&id={project:D}{(commit is null ? "" : $"&commit={commit}")}{(code is null ? "" : $"&code={code}")}{versions}";
         ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.License}?{query}");
 
         return ctx.Render<CascadingValue<Task<AuthenticationState>>>(parameters => parameters

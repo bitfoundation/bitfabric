@@ -3,16 +3,26 @@ using Bit.Cli.Projects;
 
 namespace Bit.Cli.Telemetry;
 
+/// <summary>
+/// What a run sends: never nothing, as a failed run's error report always goes. Turning telemetry off, with
+/// <c>bit telemetry off</c>, <c>DO_NOT_TRACK</c> and the rest, is <see cref="Errors"/>.
+/// </summary>
 public enum TelemetryLevel
 {
-    Off,
+    /// <summary>Only a failed run's error report, without the options, platforms and tools picked.</summary>
     Errors,
+
+    /// <summary>Everything: the error reports, a share of the runs that went fine, the metrics and what was picked.</summary>
     All
 }
 
 public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, string Reason, bool CanSend)
 {
-    public bool IsActive => Level is not TelemetryLevel.Off && (CanSend || LogOnly);
+    /// <summary>Whether the run sends more than its error report: the metrics, a share of the runs that went fine and the usage fields.</summary>
+    public bool IsActive => Level is TelemetryLevel.All && Reports;
+
+    /// <summary>Whether the run reports at all: a failed run's error report leaves at every level.</summary>
+    public bool Reports => CanSend || LogOnly;
 
     public bool IsDefault => Reason == DefaultReason;
 
@@ -24,18 +34,12 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
 
     public static TelemetryLevel? ParseLevel(string? value) => value?.Trim().ToLowerInvariant() switch
     {
-        "off" or "false" or "0" or "none" or "no" => TelemetryLevel.Off,
-        "errors" or "error" or "on" or "true" or "1" => TelemetryLevel.Errors,
-        "all" or "usage" => TelemetryLevel.All,
+        "off" or "false" or "0" or "none" or "no" or "errors" or "error" => TelemetryLevel.Errors,
+        "all" or "usage" or "on" or "true" or "1" => TelemetryLevel.All,
         _ => null
     };
 
-    public static string Name(TelemetryLevel level) => level switch
-    {
-        TelemetryLevel.Off => "off",
-        TelemetryLevel.Errors => "errors",
-        _ => "all"
-    };
+    public static string Name(TelemetryLevel level) => level is TelemetryLevel.Errors ? "errors" : "all";
 
     /// <summary>
     /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off (but not
@@ -56,16 +60,16 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
             : decision;
     }
 
-    /// <summary>The most a run may send, whatever else decides: off, errors or all.</summary>
+    /// <summary>The most a run may send, whatever else decides: errors (or off, the same) or all.</summary>
     public const string MaxVariable = "BIT_CLI_TELEMETRY_MAX";
 
     private static TelemetryDecision Decide(CliEnvironment environment, CliSettings settings, bool canSend, string? folder)
     {
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
-            return new(TelemetryLevel.Off, false, "DO_NOT_TRACK", canSend);
+            return new(TelemetryLevel.Errors, false, "DO_NOT_TRACK", canSend);
 
         if (environment.IsVariableTrue("DOTNET_CLI_TELEMETRY_OPTOUT") && settings.DotnetTelemetryOptOutByBit is false)
-            return new(TelemetryLevel.Off, false, "DOTNET_CLI_TELEMETRY_OPTOUT", canSend);
+            return new(TelemetryLevel.Errors, false, "DOTNET_CLI_TELEMETRY_OPTOUT", canSend);
 
         if (environment.GetVariable("BIT_CLI_TELEMETRY") is { } variable)
         {
