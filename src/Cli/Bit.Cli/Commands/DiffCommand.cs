@@ -26,7 +26,7 @@ public static class DiffCommand
             templatePackageOption
         };
 
-        var templateOptions = new Dictionary<string, Option<string?>>(StringComparer.OrdinalIgnoreCase);
+        var templateOptions = new List<(TemplateParameter Parameter, Option<string?> Option)>();
 
         foreach (var parameter in TemplateManifest.Embedded.Parameters)
         {
@@ -36,21 +36,17 @@ public static class DiffCommand
                 Description = $"{TemplateLabels.For(parameter)}. Default: what the project's bit.json records."
             };
 
-            templateOptions[parameter.Name] = option;
+            templateOptions.Add((parameter, option));
             command.Options.Add(option);
         }
 
         command.SetAction(async (parseResult, cancellationToken) =>
         {
-            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var cli = services();
+            var (values, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
 
-            foreach (var (name, option) in templateOptions)
-            {
-                if (parseResult.GetResult(option) is { } result)
-                {
-                    values[name] = result.Tokens.Count == 0 ? "true" : result.Tokens[0].Value;
-                }
-            }
+            if (unmatched is [var unknown, ..])
+                return cli.UsageError("option-unknown", $"bit diff has no {unknown} option.");
 
             var request = new DiffRequest
             {
@@ -63,7 +59,7 @@ public static class DiffCommand
                 TemplateValues = values
             };
 
-            return await new TemplateDiff(services()).RunAsync(request, cancellationToken);
+            return await new TemplateDiff(cli).RunAsync(request, cancellationToken);
         });
 
         return command;

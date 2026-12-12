@@ -122,7 +122,7 @@ public static class NewCommand
 
         shared.AddTo(command);
 
-        var templateOptions = new Dictionary<string, Option<string?>>(StringComparer.OrdinalIgnoreCase);
+        var templateOptions = new List<(TemplateParameter Parameter, Option<string?> Option)>();
 
         foreach (var parameter in manifest.Parameters)
         {
@@ -138,7 +138,7 @@ public static class NewCommand
                 }
             };
 
-            templateOptions[parameter.Name] = option;
+            templateOptions.Add((parameter, option));
             command.Options.Add(option);
         }
 
@@ -147,15 +147,7 @@ public static class NewCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
-            foreach (var (name, option) in templateOptions)
-            {
-                if (parseResult.GetResult(option) is { } result)
-                {
-                    values[name] = result.Tokens.Count == 0 ? "true" : result.Tokens[0].Value;
-                }
-            }
+            var (values, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
 
             var skipSetup = parseResult.GetValue(noSetup);
             var (properties, propertyError) = SharedOptions.ParseProperties(parseResult.GetValue(shared.Properties));
@@ -195,7 +187,7 @@ public static class NewCommand
                 PropertyError = propertyError,
                 Arguments = [.. parseResult.Tokens.Select(t => t.Value)],
                 TemplateValues = values,
-                ExtraTemplateArguments = [.. parseResult.UnmatchedTokens]
+                ExtraTemplateArguments = unmatched
             };
 
             return await new NewWorkflow(cli).RunAsync(request, cancellationToken);
