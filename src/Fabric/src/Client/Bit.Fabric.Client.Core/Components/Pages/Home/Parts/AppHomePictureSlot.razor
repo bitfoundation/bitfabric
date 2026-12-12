@@ -1,0 +1,13 @@
+@inherits AppComponentBase
+@* Where one of /features' pictures goes. It brings the picture in once its band comes near the screen, and only this
+   slot renders for it, not the page (See AppHomePictureSlot.razor.cs). *@
+
+<div @ref="host">
+    @if (pictureType is not null)
+    {
+        @* Blow's stylesheet comes with the first picture, so it doesn't hold up the page's first paint *@
+        <link rel="stylesheet" href="_content/Bit.Blow/bit-blow.css" />
+        <DynamicComponent Type="pictureType" Parameters="pictureParameters" />
+    }
+    @ChildContent?.Invoke(pictureType is not null)
+</div>
