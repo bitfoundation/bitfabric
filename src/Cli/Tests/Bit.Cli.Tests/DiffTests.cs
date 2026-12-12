@@ -103,6 +103,16 @@ public class DiffTests
     }
 
     [TestMethod]
+    public async Task AnOptionDiffDoesntHave_Should_BeNamedAfterABareYesNoOption()
+    {
+        using var host = new Infrastructure.TestHost(HostOs.Linux);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("diff", "10.6.0", "10.7.0", "--name", "Shop", "--aspire", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "bit diff has no --yes option.");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
     public async Task AFrameworkChange_Should_StartFromTheProjectsOwnFramework()
     {
         using var host = new Infrastructure.TestHost(HostOs.Linux);

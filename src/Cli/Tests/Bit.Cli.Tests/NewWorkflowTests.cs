@@ -44,6 +44,36 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
+    public async Task AnOptionBitDoesntOffer_Should_ReachDotnetNewAfterABareYesNoOption()
+    {
+        CollectionAssert.AreEqual(new[] { "--module", "Admin", "--multitenant", "true", "--appInsights", "true", "--cloudflare", "true", "--ads", "true", "--workbenchSamples" },
+            await TemplateArgumentsAsync("Contoso", "--module", "Admin", "--multitenant", "--appInsights", "--ads", "--cloudflare", "--workbenchSamples"));
+
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--ads", "true", "--workbenchSamples", "true", "-x" },
+            await TemplateArgumentsAsync("Contoso", "--cloudflare", "--workbenchSamples", "true", "--ads", "-x"));
+
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--workbenchSamples" }, await TemplateArgumentsAsync("--cloudflare", "--workbenchSamples", "Contoso"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "-p:EnforceCodeStyleInBuild=true"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "false", "--ads", "true", "--workbenchSamples" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "false", "--workbenchSamples", "--ads", "true"));
+
+        using var host = new TestHost(HostOs.Linux);
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--cloudflare", "maybe", "--yes", "--no-setup"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "'maybe' isn't a valid --cloudflare");
+    }
+
+    /// <summary>What bit new hands dotnet new after the project's name and folder, for these arguments.</summary>
+    private static async Task<List<string>> TemplateArgumentsAsync(params string[] arguments)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        GeneratesProjects(host);
+
+        Assert.AreEqual(0, await host.RunAsync(["new", .. arguments, "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust"]), host.Output);
+
+        var create = host.Runner.Calls.Single(c => c.Arguments.Take(2).SequenceEqual(["new", "bit-bp"])).Arguments.ToList();
+        return create[(create.IndexOf("--debug:custom-hive") + 2)..];
+    }
+
+    [TestMethod]
     public async Task AFolderBitCantWriteTo_Should_GiveWayToSourceReposInTheHomeFolder()
     {
         if (Environment.UserName is "root")
