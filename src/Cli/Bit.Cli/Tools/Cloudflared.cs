@@ -1,4 +1,9 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Net;
+using System.Net.Http.Headers;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 
@@ -11,6 +16,9 @@ namespace Bit.Cli.Tools;
 public static partial class Cloudflared
 {
     public const string Version = "2026.12.0";
+
+    /// <summary>Where cloudflared asks for a quick tunnel, which bit share asks itself for one whose visitors sign in.</summary>
+    public const string QuickTunnelService = "https://api.trycloudflare.com/tunnel";
 
     private static readonly Dictionary<string, string> fileSha256 = new(StringComparer.Ordinal)
     {
@@ -88,15 +96,80 @@ public static partial class Cloudflared
         return executable;
     }
 
-    /// <summary>
-    /// A quick tunnel to the origin, open to anyone with its link, or only to the email addresses (or <c>*@domain</c>s) in
-    /// <paramref name="allowedMail"/>, which Cloudflare asks for and checks with a code, with no account of the user's.
-    /// </summary>
-    public static ProcessSpec QuickTunnel(CliEnvironment environment, Uri origin, IReadOnlyList<string>? allowedMail = null) => new()
+    /// <summary>A quick tunnel to the origin, open to anyone with its link, with no account of the user's.</summary>
+    public static ProcessSpec QuickTunnel(CliEnvironment environment, Uri origin) => new()
     {
         FileName = ExecutablePath(environment),
         EndsWithBit = true,
-        Arguments = ["tunnel", .. Common(environment, origin), .. (allowedMail ?? []).SelectMany(mail => new[] { "--allowed-mail", mail })]
+        Arguments = ["tunnel", .. Common(environment, origin)]
+    };
+
+    /// <summary>
+    /// Asks TryCloudflare for a quick tunnel whose visitors sign in with a code Cloudflare emails them, as cloudflared's own
+    /// --allowed-mail does, for bit share to run with <see cref="SignInTunnel"/> behind its own check of that sign-in.
+    /// </summary>
+    /// <exception cref="HttpRequestException">TryCloudflare didn't give one.</exception>
+    public static async Task<SignInTunnelGrant> RequestSignInTunnelAsync(HttpMessageHandler handler, CancellationToken cancellationToken)
+    {
+        using var http = new HttpClient(handler, disposeHandler: false) { Timeout = TimeSpan.FromSeconds(15) };
+        using var request = new HttpRequestMessage(HttpMethod.Post, QuickTunnelService) { Content = new StringContent("""{"auth_mode":"otp"}""") };
+        request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        request.Headers.UserAgent.Add(new ProductInfoHeaderValue("bit-cli", BuildInfo.Version));
+
+        string body;
+        HttpStatusCode status;
+
+        try
+        {
+            using var response = await http.SendAsync(request, cancellationToken);
+            status = response.StatusCode;
+            body = await response.Content.ReadAsStringAsync(cancellationToken);
+        }
+        catch (TaskCanceledException) when (cancellationToken.IsCancellationRequested is false)
+        {
+            throw new HttpRequestException("TryCloudflare didn't answer in 15 seconds");
+        }
+
+        var (grant, errors) = ParseGrant(body);
+
+        if (status is not HttpStatusCode.OK || grant is null)
+            throw new HttpRequestException($"TryCloudflare answered {(int)status}{(errors.Count > 0 ? ": " + string.Join("; ", errors) : "")}");
+
+        return grant;
+    }
+
+    private static (SignInTunnelGrant? Grant, List<string> Errors) ParseGrant(string body)
+    {
+        try
+        {
+            var answer = JsonNode.Parse(body);
+            var result = answer?["result"];
+            var errors = answer?["errors"]?.AsArray().Select(e => $"[{e?["code"]}] {e?["message"]}").ToList() ?? [];
+
+            if (answer?["success"]?.GetValue<bool>() is not true || errors.Count > 0
+                || result?["hostname"]?.GetValue<string>().ToLowerInvariant() is not { } hostname || LinkIn($"https://{hostname}") != $"https://{hostname}"
+                || result["id"]?.GetValue<string>() is not { } id || result["account_tag"]?.GetValue<string>() is not { } account || result["secret"]?.GetValue<string>() is not { } secret)
+                return (null, errors);
+
+            var token = new JsonObject { ["a"] = account, ["t"] = id, ["s"] = secret }.ToJsonString();
+            return (new SignInTunnelGrant(hostname, Convert.ToBase64String(Encoding.UTF8.GetBytes(token))), errors);
+        }
+        catch (Exception exp) when (exp is JsonException or InvalidOperationException or FormatException)
+        {
+            return (null, []);
+        }
+    }
+
+    /// <summary>
+    /// The tunnel <see cref="RequestSignInTunnelAsync"/> gave, to the origin, with one connection, as a quick tunnel has. Its token
+    /// is in cloudflared's environment, out of its command line.
+    /// </summary>
+    public static ProcessSpec SignInTunnel(CliEnvironment environment, Uri origin, string token) => new()
+    {
+        FileName = ExecutablePath(environment),
+        EndsWithBit = true,
+        Arguments = ["tunnel", .. Common(environment, origin), "--ha-connections", "1", "run"],
+        Environment = new Dictionary<string, string?> { ["TUNNEL_TOKEN"] = token }
     };
 
     /// <summary>
@@ -149,3 +222,6 @@ public static partial class Cloudflared
     [GeneratedRegex(@"^\S+\s+(ERR|FTL)\s+(?<message>.+)$")]
     private static partial Regex ErrorRegex();
 }
+
+/// <summary>A quick tunnel whose visitors sign in: its link's name, and the token cloudflared runs it with.</summary>
+public sealed record SignInTunnelGrant(string Hostname, string Token);
