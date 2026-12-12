@@ -2537,6 +2537,9 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>هوش مصنوعی</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>پوسته‌ها</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>تراکم</value>
     </data>
@@ -3639,6 +3642,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>این‌جا نشان داده نشده: {0}، که پیمایش با صفحه‌کلید را در صفحه‌ای که در آن است به دست می‌گیرد. قاب خود برنامه یکی از همین‌هاست.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>بیش از سقف</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>کشور</value>

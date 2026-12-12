@@ -79,6 +79,21 @@
         </StateSample>
     </ComponentStates>
 
+    <ComponentStates Name="BitLabel">
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitLabel>@NameLabel</BitLabel>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateRequired)">
+            <BitLabel Required>@NameLabel</BitLabel>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateError)">
+            <BitLabel Required Color="BitColor.Error">@NameLabel</BitLabel>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitLabel Required Disabled>@NameLabel</BitLabel>
+        </StateSample>
+    </ComponentStates>
+
     <ComponentStates Name="BitLink">
         @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
         {

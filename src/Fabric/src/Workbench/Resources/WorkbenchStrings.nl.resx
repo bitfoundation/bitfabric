@@ -2073,6 +2073,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Thema&apos;s</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>Alleen deze weergave verandert. Vind je er een goed, vraag je agent dan om die in het thema van de app te zetten.</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Dichtheid</value>
     </data>
@@ -2924,6 +2930,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>Hier niet getoond: {0}, dat het scrollen met het toetsenbord overneemt op de pagina waar het staat. De eigen app-schil is er zo een.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Boven de limiet</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>Land</value>

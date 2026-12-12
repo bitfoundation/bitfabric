@@ -5,7 +5,8 @@ namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme.Sections;
 /// <summary>
 /// The Extras section of the Theme page: the components of the Bit.BlazorUI.Extras package in the order the bit BlazorUI
 /// demo lists them, each in every state that changes its look, or in one sample that shows it the way an app uses it.
-/// BitAppShell is left out: whenever it is the page's only shell it takes the page's scroll keys for its own box.
+/// BitAppShell is left out: whenever it is the page's only shell it takes the page's scroll keys for its own box. The theme
+/// and accent switchers are on the Theming tab, where the demo lists them.
 /// </summary>
 public partial class ExtrasSection
 {
@@ -23,6 +24,9 @@ public partial class ExtrasSection
 
     /// <summary>Every order of the virtualized list, as indexes that ExtrasOrderRow draws from.</summary>
     private static readonly int[] allOrders = [.. Enumerable.Range(0, 5000)];
+
+    /// <summary>The cards of the kanban board's empty sample.</summary>
+    private static readonly List<ExtrasTask> noTasks = [];
 
     /// <summary>The invoice of the first order, for the PDF viewer.</summary>
     private static readonly BitPdfSource invoice = BitPdfSource.FromBytes(ExtrasSamplePdf.Bytes, "invoice-8042.pdf");
@@ -76,6 +80,12 @@ public partial class ExtrasSection
     private string[] specialNames = [];
     private string? keyboardText;
     private string? keyboardPin;
+    private string?[] storeSettings = [];
+    private BitCodeEditorDiagnostic[] settingsDiagnostics = [];
+    // Each kanban sample gets cards and columns of its own, as moving, selecting and collapsing change them.
+    private IList<ExtrasTask>[] taskLists = [];
+    private BitKanbanColumn[][] taskColumns = [];
+    private IReadOnlyCollection<ExtrasTask> selectedTasks = [];
     private bool isPhone;
     // The calendar view the user picked; until then the default for the screen.
     private BitFullCalendarView? pickedView;
@@ -127,6 +137,12 @@ public partial class ExtrasSection
     private string ReportTitle => Localizer[nameof(WorkbenchStrings.ThemeExtrasTodaySSales)];
 
     private string ScheduleLabel => Localizer[nameof(WorkbenchStrings.ShiftsHeading)];
+
+    private string SettingsText => AppLocalizer[nameof(AppStrings.Settings)];
+
+    private static string SettingsPlaceholder => "{ \"store\": \"Amsterdam\" }";
+
+    private string NothingYetText => Localizer[nameof(WorkbenchStrings.PosNoDataYet)];
 
     /// <summary>A day on phones, where a week doesn't fit, a week elsewhere; used until the user picks a view.</summary>
     private BitFullCalendarView CalendarView => pickedView ?? (isPhone ? BitFullCalendarView.Day : BitFullCalendarView.Week);
@@ -239,7 +255,34 @@ public partial class ExtrasSection
         specialLists = [.. Enumerable.Range(0, 3).Select(_ => specialNames.ToList())];
 
         paletteCommands = CreatePaletteCommands();
+
+        storeSettings = [ExtrasSamples.StoreSettings, ExtrasSamples.StoreSettings.Replace("\"18:00\"", "\"21:00\"", StringComparison.Ordinal)];
+        // The error sample closes later than the shop does: the closing time on line 4.
+        settingsDiagnostics = [new() { Line = 4, Column = 15, EndColumn = 22, Message = Localizer[nameof(WorkbenchStrings.ThemePickersTheShopClosesAt18)] }];
+
+        taskLists = [.. Enumerable.Range(0, 5).Select(_ => CreateTasks())];
+        taskColumns =
+        [
+            CreateTaskColumns(),
+            CreateTaskColumns(),
+            CreateTaskColumns(doingLimit: 1),
+            CreateTaskColumns(doneCollapsed: true),
+            CreateTaskColumns(),
+            CreateTaskColumns()
+        ];
+        selectedTasks = [taskLists[1][2]];
     }
+
+    /// <summary>The team's tasks, as new cards, since a sample's board moves its own.</summary>
+    private List<ExtrasTask> CreateTasks() => [.. ExtrasSamples.Tasks.Select(task => new ExtrasTask(Localizer[task.TitleKey], task.Status))];
+
+    /// <summary>The board's three columns, optionally with a limit on the cards in progress or with the done ones collapsed.</summary>
+    private BitKanbanColumn[] CreateTaskColumns(int? doingLimit = null, bool doneCollapsed = false) =>
+    [
+        new() { Key = "todo", Title = Localizer[nameof(WorkbenchStrings.ProgressStepTodo)] },
+        new() { Key = "doing", Title = Localizer[nameof(WorkbenchStrings.ProgressStepDoing)], WipLimit = doingLimit },
+        new() { Key = "done", Title = Localizer[nameof(WorkbenchStrings.ProgressStepDone)], Collapsed = doneCollapsed }
+    ];
 
     /// <summary>
     /// The commands both palettes list, which run nothing. Their shortcuts aren't global, so typing elsewhere on the page

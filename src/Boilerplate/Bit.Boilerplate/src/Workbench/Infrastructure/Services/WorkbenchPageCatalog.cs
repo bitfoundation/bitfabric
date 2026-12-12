@@ -57,7 +57,8 @@ public static class WorkbenchPageCatalog
                     new("surfaces", nameof(WorkbenchStrings.ThemeSurfaces)),
                     new("utilities", nameof(WorkbenchStrings.ThemeUtilities)),
                     new("extras", nameof(WorkbenchStrings.ThemeExtras)),
-                    new("ai", nameof(WorkbenchStrings.ThemeAi))
+                    new("ai", nameof(WorkbenchStrings.ThemeAi)),
+                    new("theming", nameof(WorkbenchStrings.ThemeTheming))
                 ]),
                 new("density", nameof(WorkbenchStrings.ThemeSwitchDensity),
                 [

@@ -2073,6 +2073,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>الذكاء الاصطناعي</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>المظاهر</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>يتغير هذا العرض فقط. وعندما يعجبك خيار، اطلب من وكيلك إضافته إلى مظهر التطبيق.</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>الكثافة</value>
     </data>
@@ -2924,6 +2930,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>غير معروض هنا: {0}، لأنه يتولى التمرير بلوحة المفاتيح في الصفحة التي يوجد فيها. وإطار التطبيق نفسه مثال عليه.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>يتجاوز حده</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>الدولة</value>

@@ -17,7 +17,7 @@ public class ThemePageUITests : ShowcaseUITest
     [
         WorkbenchStrings.ThemeButtons, WorkbenchStrings.ThemeInputs, WorkbenchStrings.ThemePickers, WorkbenchStrings.ThemeLayouts, WorkbenchStrings.ThemeLists,
         WorkbenchStrings.ThemeNavigation, WorkbenchStrings.ThemeNotifications, WorkbenchStrings.ThemeProgressSection, WorkbenchStrings.ThemeSurfaces,
-        WorkbenchStrings.ThemeUtilities, WorkbenchStrings.ThemeExtras, WorkbenchStrings.ThemeAi
+        WorkbenchStrings.ThemeUtilities, WorkbenchStrings.ThemeExtras, WorkbenchStrings.ThemeAi, WorkbenchStrings.ThemeTheming
     ];
 
     private ILocator Section(string heading) => View().Locator("section").Filter(new() { Has = View().GetByRole(AriaRole.Heading, new() { Name = heading, Level = 2, Exact = true }) });
@@ -220,16 +220,17 @@ public class ThemePageUITests : ShowcaseUITest
             (WorkbenchStrings.ThemeNotifications, ["BitBadge", "BitEmptyState", "BitMessage", "BitPersona", "BitSnackBar", "BitTag"]),
             (WorkbenchStrings.ThemeProgressSection, [WorkbenchStrings.ThemeLoaders, "BitProgress", "BitShimmer"]),
             (WorkbenchStrings.ThemeSurfaces, ["BitAccordion", "BitCallout", "BitCard", "BitCollapse", "BitDialog", "BitModal", "BitModalService", "BitPanel", "BitPanelService", "BitScrollablePane", "BitSplitter", "BitTooltip"]),
-            (WorkbenchStrings.ThemeUtilities, ["BitCodeBlock", "BitElement", "BitEmbed", "BitIcon", "BitImage", "BitLink", "BitLongPress", "BitMediaQuery", "BitOverlay", "BitPullToRefresh", "BitSeparator", "BitSticky", "BitSwipeTrap", "BitText"]),
-            (WorkbenchStrings.ThemeExtras, ["BitAccordionList", "BitAvatarGroup", "BitBlockEditor", "BitChart", "BitCommandPalette", "BitCommandPaletteTrigger", "BitContextMenu", "BitCopyButton", "BitCountryPicker", "BitDataGrid", "BitErrorBoundary", "BitFlag", "BitFullCalendar",
-                                            "BitImageViewer", "BitInfiniteScrolling", "BitMap", "BitMarkdownEditor", "BitMarkdownViewer", "BitMessageBox", "BitNavPanel", "BitNotificationCenter",
-                                            "BitPdfViewer", "BitPhoneInput", "BitPopConfirm", "BitResourceTimeline", "BitRichTextEditor", "BitSortable", "BitTextRotator", "BitTextShimmer", "BitTimeZonePicker", "BitVirtualize", "BitVirtualKeyboard"]),
+            (WorkbenchStrings.ThemeUtilities, ["BitCodeBlock", "BitElement", "BitEmbed", "BitIcon", "BitImage", "BitLabel", "BitLink", "BitLongPress", "BitMediaQuery", "BitOverlay", "BitPullToRefresh", "BitSeparator", "BitSticky", "BitSwipeTrap", "BitText"]),
+            (WorkbenchStrings.ThemeExtras, ["BitAccordionList", "BitAvatarGroup", "BitBlockEditor", "BitChart", "BitCodeEditor", "BitCommandPalette", "BitCommandPaletteTrigger", "BitContextMenu", "BitCopyButton", "BitCountryPicker", "BitDataGrid", "BitErrorBoundary", "BitFlag", "BitFullCalendar",
+                                            "BitImageViewer", "BitInfiniteScrolling", "BitKanban", "BitMap", "BitMarkdownEditor", "BitMarkdownViewer", "BitMessageBox", "BitNavPanel", "BitNotificationCenter",
+                                            "BitPdfViewer", "BitPhoneInput", "BitPopConfirm", "BitResourceTimeline", "BitRichTextEditor", "BitSortable", "BitTextRotator", "BitTextShimmer", "BitTileLayout", "BitTimeZonePicker", "BitVirtualize", "BitVirtualKeyboard"]),
             (WorkbenchStrings.ThemeAi, ["BitAiAgentRunView", "BitAiAgentStatusBadge", "BitAiAgentStepView", "BitAiArtifactPartView", "BitAiArtifactView", "BitAiAttachmentChip", "BitAiChat",
                                         "BitAiChatMessage", "BitAiCitationMarker", "BitAiCodeBlockView", "BitAiCollapsible", "BitAiContextMeter", "BitAiConversationList", "BitAiCopyButton",
                                         "BitAiDataTable", "BitAiEmptyState", "BitAiErrorView", "BitAiForm", "BitAiGenerativeUiView", "BitAiImagePartView", "BitAiJsonView", "BitAiMarkdownView",
                                         "BitAiMessageActions", "BitAiMessageList", "BitAiMessagePartView", "BitAiModelSelector", "BitAiPromptInput", "BitAiReasoningPartView",
                                         "BitAiScrollToLatest", "BitAiSourceCard", "BitAiSourceList", "BitAiStreamingMarkdown", "BitAiStructuredDataView", "BitAiTextPartView",
-                                        "BitAiThinkingIndicator", "BitAiTokenUsageView", "BitAiToolApproval", "BitAiToolCallView", "BitAiToolResultView", "BitAiVoiceInput"])
+                                        "BitAiThinkingIndicator", "BitAiTokenUsageView", "BitAiToolApproval", "BitAiToolCallView", "BitAiToolResultView", "BitAiVoiceInput"]),
+            (WorkbenchStrings.ThemeTheming, ["BitAccentColorSwitcher", "BitThemeSwitcher"])
         ];
 
         Assert.AreSequenceEqual(componentTabs, sections.Select(section => section.Section).ToArray());
