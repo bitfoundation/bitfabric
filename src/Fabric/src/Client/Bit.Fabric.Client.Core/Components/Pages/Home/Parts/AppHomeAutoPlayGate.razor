@@ -1,0 +1,9 @@
+@inherits AppComponentBase
+@* Tells what it wraps whether it may play on its own: once it has come on the screen, and only on a device with a mouse
+   (See AppHomeAutoPlayGate.razor.cs). Only this gate renders when that changes, not the page around it. *@
+
+<BitMediaQuery Query="@FinePointerQuery" OnChange="OnFinePointerChange" NoWrapper />
+
+<div @ref="host">
+    @ChildContent?.Invoke(isFinePointer && hasBeenInView)
+</div>
