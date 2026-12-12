@@ -4617,6 +4617,9 @@
     <data name="DeploymentsBoardVersion2" xml:space="preserve">
         <value>Añade AdminPanel para Linux, un AppImage que se actualiza solo.</value>
     </data>
+    <data name="DeploymentsBoardVersion3" xml:space="preserve">
+        <value>Añade Native AOT en la app de Android de AdminPanel, y 64 bits o 32 bits y ReadyToRun en las apps de escritorio.</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>Telemetría</value>
     </data>
