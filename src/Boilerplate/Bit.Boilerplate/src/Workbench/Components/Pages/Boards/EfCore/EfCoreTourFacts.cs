@@ -132,7 +132,7 @@ public static class EfCoreTourFacts
             new GuideList(
                 "`bit new` adds the `Initial` migration to `Infrastructure/Data/Migrations/`. A project made any other way has none, and the app won't start until it does.",
                 "`bit migration` runs `dotnet ef` with the `dotnet-ef` version that matches your EF Core packages, formats the new migration, and when it fails, shows the errors and the command to run again.",
-                "No bit CLI yet? `dotnet tool install --global Bit.Cli --version 11.1.0`, or run it once without installing: `dnx Bit.Cli --version 11.1.0 -- migration add Initial`."),
+                "No bit CLI yet? `dotnet tool install --global Bit.Cli --version 11.2.0-pre-01`, or run it once without installing: `dnx Bit.Cli --version 11.2.0-pre-01 -- migration add Initial`."),
             new GuideText("Wherever the code runs, something applies the migrations before the data is used:"),
             new GuideVisual(EfCoreVisuals.Places),
             new GuideCallout(true, "Changed the model and forgot the migration?", "The app stops at start with a \"pending model changes\" error until you add it.")
