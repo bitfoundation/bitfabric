@@ -5,7 +5,7 @@ namespace Bit.Cli.Telemetry;
 
 /// <summary>
 /// <c>BIT_CLI_TELEMETRY=log</c>: each span and each metric point a line on stderr, exactly as the fields leave for the
-/// real endpoints, sent nowhere.
+/// real endpoints, which get them too.
 /// </summary>
 public sealed class JsonLinesExporter(TextWriter writer) : IBelemetryExporter
 {

@@ -23,7 +23,7 @@ public sealed partial class ProjectSteps
             return StepResult.Skipped(title, "the project has no git commit yet");
 
         var telemetry = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, project.Directory);
-        var sharing = telemetry is { Level: TelemetryLevel.All, LogOnly: false };
+        var sharing = telemetry.Level is TelemetryLevel.All;
         var options = sharing ? project.Template?.Choices() ?? bitJson.Options : null;
 
         var document = await new LicenseServer(cli.License, cli.Log).TrialAsync(id, bitJson.Name, commit, cli.Environment.CiName, bitJson.TemplateVersion, options, cancellationToken);

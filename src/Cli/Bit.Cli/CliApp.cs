@@ -148,8 +148,14 @@ public static class CliApp
 
         var isMeta = parseResult.Errors.Count > 0 || command == root || commandName is Tools.AdministratorSession.CommandName || isHook || AsksAboutBit(parseResult, args);
         // A project's own setting applies to every command that works in it, or on it.
-        var folder = isMeta ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
+        var folder = isMeta && isHook is false ? null : ProjectFolder(root, parseResult, services, args) ?? environment.CurrentDirectory;
         var decision = TelemetryDecision.Resolve(environment, services.Settings, BuildInfo.CanSendTelemetry, folder);
+
+        // A hook sends only a failed run's error report, so a commit that goes through never waits on bit's telemetry.
+        if (isHook)
+        {
+            decision = decision with { Level = TelemetryLevel.Errors };
+        }
 
         // The pages bit serves to its VS Code extension aren't a run anyone reads: their notice would be marked seen unseen.
         if (isMeta is false && commandName is not "telemetry" && topCommandName is not ExtensionCommand.Name && TelemetryNotice.ShouldShow(decision, services.Settings))
@@ -157,7 +163,7 @@ public static class CliApp
             TelemetryNotice.Show(commandName is "decode" ? console.Error : console.Out, services.Settings);
         }
 
-        services.Telemetry = isMeta
+        services.Telemetry = isMeta && isHook is false
             ? CliTelemetry.Disabled(decision)
             : CliTelemetry.Start(decision, environment, services.Settings, commandName, longRunningCommands.Contains(topCommandName), Console.Error);
 

@@ -80,7 +80,7 @@ public sealed class CliTelemetry
             return Disabled(decision);
 
         // The log shows every item, sampled or not.
-        var sampler = new RunSampler(decision.LogOnly ? 1 : SamplingRatio) { ErrorsOnly = decision.Level is TelemetryLevel.Errors };
+        var sampler = new RunSampler(decision.Logs ? 1 : SamplingRatio) { ErrorsOnly = decision.Level is TelemetryLevel.Errors };
         var allowList = new AllowListProcessor(decision.Level);
 
         var collection = new ServiceCollection().AddBitBelemetryServices(options =>
@@ -116,12 +116,13 @@ public sealed class CliTelemetry
             {
                 configure(options);
             }
-            else if (decision.LogOnly)
-            {
-                options.AddExporter(new JsonLinesExporter(logWriter));
-            }
             else
             {
+                if (decision.Logs)
+                {
+                    options.AddExporter(new JsonLinesExporter(logWriter));
+                }
+
                 if (endpoints.ConnectionString is { } connectionString)
                 {
                     options.AddAzureMonitorExporter(connectionString, azure => azure.Compression = BelemetryCompression.Gzip);

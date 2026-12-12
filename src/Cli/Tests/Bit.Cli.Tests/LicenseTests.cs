@@ -596,7 +596,7 @@ public class LicenseTests
     }
 
     /// <summary>
-    /// The template options a project was made with go along with its trial unless telemetry is off or the run only logs, and
+    /// The template options a project was made with go along with its trial unless telemetry is off, and
     /// never a free-text option: an address could name the person behind it. The trial is the same either way.
     /// </summary>
     [TestMethod]
@@ -604,7 +604,7 @@ public class LicenseTests
     [DataRow("all", true)]
     [DataRow("errors", false)]
     [DataRow("off", false)]
-    [DataRow("log", false)]
+    [DataRow("log", true)]
     public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
     {
         using var host = new TestHost(HostOs.Linux, variables: telemetry is null ? null : new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = telemetry });

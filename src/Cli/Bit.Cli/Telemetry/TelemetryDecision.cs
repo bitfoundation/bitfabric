@@ -16,13 +16,13 @@ public enum TelemetryLevel
     All
 }
 
-public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, string Reason, bool CanSend)
+public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string Reason, bool CanSend)
 {
     /// <summary>Whether the run sends more than its error report: the metrics, a share of the runs that went fine and the usage fields.</summary>
     public bool IsActive => Level is TelemetryLevel.All && Reports;
 
     /// <summary>Whether the run reports at all: a failed run's error report leaves at every level.</summary>
-    public bool Reports => CanSend || LogOnly;
+    public bool Reports => CanSend || Logs;
 
     public bool IsDefault => Reason == DefaultReason;
 

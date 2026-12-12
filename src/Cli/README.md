@@ -703,7 +703,7 @@ Every run that fails, or has a step fail, is sent whole, at every setting. While
 | change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
-| see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
+| see exactly what is sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr as it sends it, every run included |
 | cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
 When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, all, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off is sent as one with it off: only its error report, if it fails.

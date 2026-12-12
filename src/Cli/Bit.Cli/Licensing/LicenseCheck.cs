@@ -187,7 +187,7 @@ public sealed class LicenseCheck(CliServices cli)
         }
 
         if (bitJson.Options is { Count: > 0 } options
-            && TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, bitJson.Directory) is { Level: TelemetryLevel.All, LogOnly: false })
+            && TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, bitJson.Directory) is { Level: TelemetryLevel.All })
         {
             query.Add($"options={string.Join(',', options.Select(option => $"{Uri.EscapeDataString(option.Key)}:{Uri.EscapeDataString(option.Value)}"))}");
         }

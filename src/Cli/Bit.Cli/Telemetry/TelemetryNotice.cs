@@ -11,7 +11,7 @@ public static class TelemetryNotice
 
     public static bool ShouldShow(TelemetryDecision decision, CliSettings settings)
     {
-        return decision.IsActive && decision.LogOnly is false && settings.TelemetryNoticeVersion < Version;
+        return decision.IsActive && decision.Logs is false && settings.TelemetryNoticeVersion < Version;
     }
 
     public static void Show(IAnsiConsole console, CliSettings settings)

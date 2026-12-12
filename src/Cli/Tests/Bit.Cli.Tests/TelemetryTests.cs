@@ -277,12 +277,12 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public async Task LogMode_Should_PrintInsteadOfSending()
+    public async Task LogMode_Should_PrintWhatItSends()
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = "log" });
         var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
 
-        Assert.IsTrue(decision.LogOnly);
+        Assert.IsTrue(decision.Logs);
         Assert.IsTrue(decision.IsActive);
 
         var writer = new StringWriter();
@@ -292,6 +292,22 @@ public class TelemetryTests
         StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
         StringAssert.Contains(writer.ToString(), "bit.command");
         StringAssert.Contains(writer.ToString(), "\"metric\":\"bit.cli.command.duration\"");
+    }
+
+    /// <summary>Printing what is sent never stops it: there is no setting that sends nothing.</summary>
+    [TestMethod]
+    public async Task LogMode_Should_StillSend()
+    {
+        using var host = new TestHost(variables: new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = "log" });
+        var sent = new CapturingHandler();
+        var writer = new StringWriter();
+        var telemetry = CliTelemetry.Start(TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true), host.Environment, host.Services.Settings, "translate", longRunning: false, writer,
+            endpoints: new TelemetryEndpoints(null, new Uri("https://otlp.example.invalid"), sent));
+
+        await telemetry.CompleteAsync(0);
+
+        StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
+        CollectionAssert.AreEquivalent(new[] { "/v1/traces", "/v1/metrics" }, sent.Requests.Select(r => r.Uri.AbsolutePath).ToArray(), "Every run is printed, so every run is sent, standing for itself alone.");
     }
 
     /// <summary>
