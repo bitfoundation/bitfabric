@@ -11410,6 +11410,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>Escribe el perfil que hace que la aplicación web sea rápida mientras su descarga sigue siendo pequeña.</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>Instala la extensión de bit para VS Code.</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>Muestra lo que bit CLI comunica al equipo de bit platform, y permite cambiarlo.</value>
   </data>

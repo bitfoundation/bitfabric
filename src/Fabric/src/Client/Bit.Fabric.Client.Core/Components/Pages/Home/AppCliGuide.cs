@@ -125,6 +125,7 @@ public static class AppCliGuide
         new("bit keys", l[nameof(AppStrings.CliRefKeys)]),
         new("bit pipeline", l[nameof(AppStrings.CliRefPipeline)]),
         new("bit aot-profile", l[nameof(AppStrings.CliRefAotProfile)]),
+        new("bit extension", l[nameof(AppStrings.CliRefExtension)]),
         new("bit telemetry", l[nameof(AppStrings.CliRefTelemetry)]),
         new("bit update", l[nameof(AppStrings.CliRefUpdate)]),
         new("bit license", l[nameof(AppStrings.CliRefLicense)]),

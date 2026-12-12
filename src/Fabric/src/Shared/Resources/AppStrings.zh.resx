@@ -11410,6 +11410,9 @@
   <data name="CliRefAotProfile" xml:space="preserve">
     <value>写入让 Web 应用运行更快、同时保持下载体积小的配置文件。</value>
   </data>
+  <data name="CliRefExtension" xml:space="preserve">
+    <value>安装 bit 的 VS Code 扩展。</value>
+  </data>
   <data name="CliRefTelemetry" xml:space="preserve">
     <value>显示 bit CLI 向 bit platform 团队报告的内容，并可更改设置。</value>
   </data>
