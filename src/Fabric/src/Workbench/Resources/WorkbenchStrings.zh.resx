@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>塞姆</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>重试</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 天</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 天</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>取消</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>尤利娅</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>排班表</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>一家咖啡馆的每周员工排班：可按人员移动班次、调整时长，限定在营业时间内，避开休假，也不会重复排班。</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>几分钟排好一周</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>员工排班</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>本周 {0} 个班次，共 {1} 小时</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>尚未安排任何班次。在某位员工所在的行中选择一个时间，即可添加第一个班次。</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>值班主管</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>咖啡师</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>烘焙师</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>收银员</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>开店班</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>打烊班</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>盘点，咖啡馆暂停营业</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>休假</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>您的下一个页面，从这里开始</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>工作台自带的页面</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>新建班次</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>编辑班次</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>团队成员</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>班次</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>例如：开店班</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>角色</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>日期</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>开始</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>结束</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>班次的结束时间必须晚于开始时间。</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} 在这个时间已经有班次了。</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>班次已保存</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>班次已删除</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>全部员工</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>全部角色</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>用 AI 定制工作台本身</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>可以修改的不只是其中的页面，还有这个工具本身。让你的 AI 智能体修改工作台的功能，或者添加团队需要的工具、设备和状态。</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>无人</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>无角色</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>登录身份</value>
@@ -4672,7 +4585,7 @@
         <value>还没有任务。当智能体处理部署或新功能这类长任务时，它的步骤和要问您的问题会显示在这里。</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>智能体的任务只在运行此工作台的电脑上显示。</value>
+        <value>智能体的任务只在运行此工作台的电脑上显示，并向它邀请的评审人显示。</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>在应用自己的页面上展示流程，用箭头串联</value>
