@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>Sem</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Réessayer</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 jours</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 jours</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>Annuler</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Planning des équipes</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>Le planning de la semaine du personnel d’un café : déplacez les créneaux de chacun et ajustez leur durée, dans les heures d’ouverture, en tenant compte des congés et sans chevauchement.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>La semaine en quelques minutes</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Planning du personnel</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} créneaux et {1} heures cette semaine</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>Aucun créneau n’est encore planifié. Sélectionnez une heure sur la ligne d’une personne pour ajouter le premier.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Chef d’équipe</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Boulanger</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Caissier</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Ouverture</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Fermeture</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Inventaire, café fermé</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Congé</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Votre prochaine page commence ici</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>Les pages propres à l’établi</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>Nouveau créneau</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Modifier le créneau</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Membre de l’équipe</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Créneau</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>Par exemple, Ouverture</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Rôle</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Jour</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Début</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Fin</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>Un créneau doit se terminer après son début.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} a déjà un créneau à ce moment-là.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Créneau enregistré</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Créneau supprimé</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>Toute l’équipe</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>Tous les rôles</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Personnalisez l’établi lui-même avec l’IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Vous pouvez modifier l’outil lui-même, pas seulement ses pages. Demandez à votre agent IA de changer les fonctions de l’établi ou d’ajouter les outils, appareils et états dont votre équipe a besoin.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>Personne</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>Aucun rôle</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Connecté en tant que</value>
@@ -4672,7 +4585,7 @@
         <value>Aucune tâche pour l’instant. Quand un agent travaille sur quelque chose de long, comme un déploiement ou une nouvelle fonctionnalité, ses étapes et ses questions pour vous s’affichent ici.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi.</value>
+        <value>Les tâches des agents ne s’affichent que sur l’ordinateur où tourne cet établi, et pour les réviseurs qu’il invite.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Un processus sur les pages mêmes de votre application, reliées par des flèches</value>

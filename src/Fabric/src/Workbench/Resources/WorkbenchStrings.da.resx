@@ -396,9 +396,6 @@
     <data name="PosTeam" xml:space="preserve">
         <value>Team</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Prøv igen</value>
-    </data>
     <data name="PosNoDataYet" xml:space="preserve">
         <value>Intet her endnu</value>
     </data>
@@ -440,12 +437,6 @@
     </data>
     <data name="PosStore" xml:space="preserve">
         <value>Butik</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 dage</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 dage</value>
     </data>
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Bygninger</value>
@@ -1470,35 +1461,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Vagtplanlægger</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>Ugens vagtplan for en café: Flyt vagter og ændr deres længde pr. person, inden for åbningstiden, uden om fridage og uden dobbeltbookinger.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>En uge planlagt på få minutter</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Vagtplan</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} vagter og {1} timer i denne uge</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>Der er endnu ikke planlagt nogen vagter. Vælg et tidspunkt på en persons række for at tilføje den første.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Vagtleder</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bager</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Kasserer</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Åbning</value>
@@ -1511,12 +1481,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Lukning</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Vareoptælling, caféen er lukket</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Fri</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Din næste side starter her</value>
@@ -1560,62 +1524,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>Arbejdsbænkens egne sider</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>Ny vagt</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Rediger vagt</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Teammedlem</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Vagt</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>F.eks. Åbning</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Rolle</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Dag</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Starter</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Slutter</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>En vagt skal slutte, efter den er startet.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} har allerede en vagt på det tidspunkt.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Vagten er gemt</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Vagten er slettet</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>Alle medarbejdere</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>Alle roller</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Tilpas selve arbejdsbænken med AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Du kan ændre selve værktøjet, ikke kun siderne i det. Bed din AI-agent om at ændre arbejdsbænkens funktioner eller om at tilføje de værktøjer, enheder og tilstande, dit team har brug for.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>Ingen</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>Ingen roller</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Logget ind som</value>
@@ -4675,7 +4588,7 @@
         <value>Ingen opgaver endnu. Når en agent arbejder på noget langt, som en udrulning eller en ny funktion, dukker dens trin og dens spørgsmål til dig op her.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Agenternes opgaver vises kun på den computer, som denne arbejdsbænk kører på.</value>
+        <value>Agenternes opgaver vises kun på den computer, denne arbejdsbænk kører på, og for de anmeldere, den inviterer.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>En proces på appens egne sider, forbundet med pile</value>

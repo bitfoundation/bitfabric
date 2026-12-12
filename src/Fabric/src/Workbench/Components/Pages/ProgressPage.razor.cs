@@ -6,8 +6,8 @@ namespace Bit.Fabric.Workbench.Components.Pages;
 /// <summary>
 /// /progress shows the long tasks agents run from their chats, each chat's own: what each one did, what it does now, what
 /// is left, and what it needs from the user, who answers here with a click, a few words or their voice. With no task yet,
-/// and for a visitor who may not see the real ones, it shows three samples that can be tried. Its help button starts a short
-/// guide through it.
+/// and for a visitor who may not see them, it shows a line on what shows here. Its help button starts a short guide through
+/// it.
 /// </summary>
 public partial class ProgressPage
 {

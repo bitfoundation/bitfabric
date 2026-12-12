@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>Sem</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Opnieuw proberen</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 dagen</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 dagen</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>Annuleren</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Roosterplanner</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>Het weekrooster van een café: verschuif diensten per persoon en pas hun duur aan, binnen de openingstijden, rond vrije dagen en zonder dubbele boekingen.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>De week in minuten gepland</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Personeelsrooster</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} diensten en {1} uur deze week</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>Er zijn nog geen diensten gepland. Selecteer een tijd in iemands rij om de eerste toe te voegen.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Shiftleider</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bakker</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Kassamedewerker</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Openingsdienst</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Sluitdienst</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Inventarisatie, café gesloten</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Vrij</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Je volgende pagina begint hier</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>De eigen pagina's van de werkbank</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>Nieuwe dienst</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Dienst bewerken</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Teamlid</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Dienst</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>Bijvoorbeeld Openingsdienst</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Rol</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Dag</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Begint</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Eindigt</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>Een dienst moet eindigen nadat hij begint.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} heeft op dat moment al een dienst.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Dienst opgeslagen</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Dienst verwijderd</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>Iedereen</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>Alle rollen</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Pas de werkbank zelf aan met AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Je kunt de tool zelf veranderen, niet alleen de pagina's erin. Vraag je AI-agent om de functies van de werkbank te veranderen of de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>Niemand</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>Geen rollen</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Ingelogd als</value>
@@ -4672,7 +4585,7 @@
         <value>Nog geen taken. Werkt een agent aan iets langs, zoals een deployment of een nieuwe functie, dan verschijnen zijn stappen en zijn vragen aan jou hier.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>De taken van de agents zijn alleen te zien op de computer waarop deze werkbank draait.</value>
+        <value>De taken van de agents zie je alleen op de computer waarop deze werkbank draait, en als beoordelaar die hij uitnodigt.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Een proces op de eigen pagina's van je app, verbonden met pijlen</value>

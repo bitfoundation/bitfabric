@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>Sem</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Erneut versuchen</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 Tage</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 Tage</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>Abbrechen</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Schichtplaner</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>Der Wochendienstplan eines Cafés: Schichten pro Person verschieben und in der Länge ändern, innerhalb der Öffnungszeiten, um freie Tage herum und ohne Doppelbuchungen.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>Die Woche in Minuten geplant</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Dienstplan</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} Schichten und {1} Stunden diese Woche</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>Es sind noch keine Schichten geplant. Wählen Sie in der Zeile einer Person eine Zeit aus, um die erste hinzuzufügen.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Schichtleitung</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bäcker</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Kassierer</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Frühschicht</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Spätschicht</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Inventur, Café geschlossen</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Frei</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Ihre nächste Seite beginnt hier</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>Die eigenen Seiten der Werkbank</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>Neue Schicht</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Schicht bearbeiten</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Teammitglied</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Schicht</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>Zum Beispiel Frühschicht</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Rolle</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Tag</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Beginn</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Ende</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>Eine Schicht muss nach ihrem Beginn enden.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} hat zu dieser Zeit schon eine Schicht.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Schicht gespeichert</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Schicht gelöscht</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>Alle Mitarbeitenden</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>Alle Rollen</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Die Werkbank selbst mit KI anpassen</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Sie können das Werkzeug selbst ändern, nicht nur die Seiten darin. Bitten Sie Ihren KI-Agenten, die Funktionen der Werkbank zu ändern oder die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>Niemand</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>Keine Rollen</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Angemeldet als</value>
@@ -4672,7 +4585,7 @@
         <value>Noch keine Aufgabe. Wenn ein Agent an etwas Längerem arbeitet, etwa an einer Bereitstellung oder einer neuen Funktion, erscheinen hier seine Schritte und seine Fragen an Sie.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft.</value>
+        <value>Die Aufgaben der Agenten erscheinen nur auf dem Computer, auf dem diese Werkbank läuft, und bei den Reviewern, die sie einlädt.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Ein Ablauf auf den eigenen Seiten Ihrer App, mit Pfeilen verbunden</value>

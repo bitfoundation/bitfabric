@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>Sem</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Intentar de nuevo</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 días</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 días</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>Cancelar</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Planificador de turnos</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>El horario semanal del personal de una cafetería: mueve los turnos de cada persona y ajusta su duración, dentro del horario de apertura, respetando el tiempo libre y sin turnos superpuestos.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>La semana, en minutos</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Horario del personal</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} turnos y {1} horas esta semana</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>Aún no hay turnos planificados. Selecciona una hora en la fila de una persona para agregar el primero.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Jefe de turno</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Panadero</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Cajero</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Apertura</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Cierre</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Inventario, cafetería cerrada</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Tiempo libre</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Tu próxima página empieza aquí</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>Las páginas propias del banco de trabajo</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>Nuevo turno</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Editar turno</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Miembro del equipo</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Turno</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>Por ejemplo, Apertura</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Rol</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Día</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Empieza</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Termina</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>Un turno tiene que terminar después de empezar.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} ya tiene un turno a esa hora.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Turno guardado</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Turno eliminado</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>Todo el equipo</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>Todos los roles</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Personaliza el propio banco de trabajo con IA</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Puedes cambiar la propia herramienta, no solo sus páginas. Pide a tu agente de IA que cambie las funciones del banco de trabajo o que añada las herramientas, los dispositivos y los estados que tu equipo necesita.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>Nadie</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>Ningún rol</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Sesión iniciada como</value>
@@ -4672,7 +4585,7 @@
         <value>Aún no hay tareas. Cuando un agente trabaje en algo largo, como un despliegue o una función nueva, sus pasos y sus preguntas para ti aparecerán aquí.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>Las tareas de los agentes solo se muestran en el equipo donde se ejecuta este banco de trabajo.</value>
+        <value>Las tareas de los agentes solo se ven en el ordenador donde se ejecuta este banco de trabajo y para los revisores que invita.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>Un proceso sobre las propias páginas de tu app, unidas con flechas</value>

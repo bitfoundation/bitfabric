@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>Sem</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>Try again</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 days</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 days</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>Cancel</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>Shift planner</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>The week's staff schedule for a café: move and resize shifts per person, within opening hours, around time off and without double-booking.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>A week planned in minutes</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Staff schedule</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} shifts and {1} hours this week</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>No shifts are planned yet. Select a time on someone's row to add the first one.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>Shift lead</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>Barista</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Baker</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>Cashier</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>Opening</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Closing</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>Stocktake, café closed</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>Time off</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>Your next page starts here</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>The Workbench's own pages</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>New shift</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>Edit shift</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>Team member</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>Shift</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>For example, Opening</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>Role</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>Day</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>Starts</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>Ends</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>A shift has to end after it starts.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} already has a shift at that time.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>Shift saved</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>Shift deleted</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>All staff</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>All roles</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>Customize Workbench itself with AI</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>You can change the tool itself, not only the pages in it. Ask your AI agent to change the Workbench's features, or to add the tools, devices and states your team needs.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>No one</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>No roles</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>Signed in as</value>

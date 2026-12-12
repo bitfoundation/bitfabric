@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>سامان</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>دوباره امتحان کنید</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>۷ روز</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>۳۰ روز</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>انصراف</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>ژیلا</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>برنامه‌ریز شیفت</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>برنامه هفتگی کارکنان یک کافه: شیفت هر نفر را جابه‌جا و کوتاه و بلند کنید، در ساعت‌های کاری کافه، با در نظر گرفتن مرخصی‌ها و بدون تداخل.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>برنامه هفته در چند دقیقه</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>برنامه کاری کارکنان</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} شیفت و {1} ساعت در این هفته</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>هنوز شیفتی برنامه‌ریزی نشده. زمانی را در ردیف یک نفر انتخاب کنید تا اولین شیفت اضافه شود.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>سرشیفت</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>باریستا</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>نانوا</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>صندوق‌دار</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>شروع روز</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>پایان روز</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>انبارگردانی، کافه تعطیل</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>مرخصی</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحه بعدی شما از این‌جا شروع می‌شود</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>صفحه‌های خود Workbench</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>شیفت جدید</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>ویرایش شیفت</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>عضو تیم</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>شیفت</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>مثلاً شروع روز</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>نقش</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>روز</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>شروع</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>پایان</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>شیفت باید بعد از شروعش تمام شود.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} در این ساعت شیفت دیگری دارد.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>شیفت ذخیره شد</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>شیفت حذف شد</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>همه کارکنان</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>همه نقش‌ها</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>خود میز کار را با هوش مصنوعی شخصی کنید</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>می‌توانید خود این ابزار را هم تغییر دهید، نه فقط صفحه‌هایش را. از عامل هوش مصنوعی‌تان بخواهید امکانات میز کار را تغییر دهد یا ابزارها، دستگاه‌ها و حالت‌هایی را که تیمتان لازم دارد اضافه کند.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>هیچ‌کس</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>هیچ نقشی</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>واردشده با</value>

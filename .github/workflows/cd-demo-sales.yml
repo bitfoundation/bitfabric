@@ -229,7 +229,7 @@ jobs:
     # '\.dll$' signs only the executables: this CD runs often for end-to-end tests, and a demo's dlls gain nothing from a signature.
     - name: Sign the executables with Artifact Signing
       if: vars.CODE_SIGNING_ACCOUNT != ''
-      uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0
+      uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.2.0-pre-01
       with:
         endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
         account: ${{ vars.CODE_SIGNING_ACCOUNT }}

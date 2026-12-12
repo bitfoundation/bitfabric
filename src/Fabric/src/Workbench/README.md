@@ -39,7 +39,8 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
   is answered there with a click, a few words or your voice, a step of yours is marked done with a button, you can write
   to it, and remove a note or a line of its activity you don't need; it gets each one at once. A task written in Persian
   or Arabic reads right to left, English terms and all. A new question plays a sound, unless the Workbench is muted, and
-  the tab's title counts what waits for you. Anyone who isn't at this computer sees no task there.
+  the tab's title counts what waits for you. With no task yet, it says what will show there, and anyone neither at this
+  computer nor invited to review sees no task.
 - **Boards**: a section of their own, next to Pages and Progress, where your agent shows you something instead of
   a long answer in the chat, such as how a part of bit Fabric works or options compared side by side, visual first and in
   few words, such as a process told on the app's own pages with arrows between them, with the app's own
@@ -74,7 +75,7 @@ Chromium when it is installed, otherwise Microsoft Edge or Google Chrome. To ins
 - **`/preview/<page>`**: the page alone, with its settings in the query string. This is what each view shows.
 
 The Workbench remembers the views you had open, and each view remembers what was done on its page (a search, an open
-panel, an accent color, a moved shift), so a reload or a restart comes back to the same place. A screenshot carries that
+panel, an accent color), so a reload or a restart comes back to the same place. A screenshot carries that
 too: it shows the view as it was when the button was pressed.
 
 On a phone the view fills the screen, with a floating button for the tools, and every setting reaches it as it does on a wider screen; its tour still shows everything, one part at a time.
