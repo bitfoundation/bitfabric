@@ -93,7 +93,7 @@ public class CheckTests
         StringAssert.Contains(host.FlatOutput, "Contoso.Tests has no test to run");
         StringAssert.Contains(host.FlatOutput, "Contoso.WorkbenchTests has no test to run");
         StringAssert.Contains(host.FlatOutput, "No test matches the filter");
-        StringAssert.Contains(host.FlatOutput, "FullyQualifiedName~ProductControlerTests, in 2 test projects");
+        StringAssert.Contains(host.FlatOutput, "in 2 test projects: FullyQualifiedName~ProductControlerTests");
         StringAssert.Contains(host.FlatOutput, "Not ready yet");
     }
 

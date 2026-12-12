@@ -140,7 +140,7 @@ public static class CheckCommand
         // A test project is skipped only when no test ran in it
         if (filter is { Length: > 0 } && results.All(r => r.Status is StepStatus.Skipped))
         {
-            steps.Add("check-tests", StepResult.Failed("No test matches the filter", $"{filter}, in {Count(runs.Count, "test project")}", "Check its spelling, e.g. \"TestCategory=UITest\" or \"FullyQualifiedName~ProductControllerTests\".", resultCode: "tests.none"));
+            steps.Add("check-tests", StepResult.Failed("No test matches the filter", $"in {Count(runs.Count, "test project")}: {filter}", "Check its spelling, e.g. \"TestCategory=UITest\" or \"FullyQualifiedName~ProductControllerTests\".", resultCode: "tests.none"));
         }
     }
 
