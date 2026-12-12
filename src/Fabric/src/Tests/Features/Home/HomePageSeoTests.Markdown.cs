@@ -1,6 +1,7 @@
 using System.Net;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
 using Bit.Fabric.Client.Core.Components.Pages.Home.For.Data;
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -144,6 +145,35 @@ public partial class HomePageSeoTests
                 Assert.Contains($"### {step.Title}\n\n   {step.Text}", part, $"{page} keeps the step \"{step.Title}\".");
             }
         }
+    }
+
+    /// <summary>
+    /// /llms-full.txt gives a part several pages share once, whatever Markdown marks it as (bitfoundation/bitfabric#522): the
+    /// latest release's highlights, which the home page shows as stories, aren't given again as their version's page's tiles.
+    /// And every source's address stands apart from its name and the day it was read, so an AI can open it.
+    /// </summary>
+    [TestMethod]
+    public async Task LlmsFull_Should_GiveTheLatestReleasesHighlightsOnce_AndEverySourcesAddressApart()
+    {
+        await using var server = await StartPrerenderingServer();
+        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+
+        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
+
+        var start = full.IndexOf($"url: {origin}/en-US{PageUrls.Release(ReleaseNotesCatalog.Latest.Version)}\n", StringComparison.Ordinal);
+        Assert.IsGreaterThanOrEqualTo(0, start, "/llms-full.txt still has the version's page.");
+        var end = full.IndexOf("\n---\n\n---\n", start, StringComparison.Ordinal);
+        var page = end < 0 ? full[start..] : full[start..end];
+
+        foreach (var highlight in ReleaseNotesCatalog.Latest.Highlights)
+        {
+            Assert.Contains(highlight.Text.En, full[..start], $"The home page gives \"{highlight.Title.En}\" first.");
+            Assert.DoesNotContain(highlight.Text.En, page, $"Its version's page doesn't give \"{highlight.Title.En}\" again.");
+        }
+
+        Assert.DoesNotMatchRegex(@"\SRead on \d", full, "A source's address doesn't run into the day it was read.");
+        Assert.DoesNotMatchRegex(@"[a-z]https?://", full, "Nor into its name.");
     }
 
     /// <summary>

@@ -174,13 +174,17 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// AI's web fetch to read in one go. A heading goes with the block under it, so a question never loses its answer, nor an
     /// answer its question. A list is one block, kept or left out whole: an item's last line and the next item's heading have
     /// no empty line between them, so a list cut at its empty lines lost an item's words and the next item's heading where they
-    /// repeated, and an agent page's cost read the server's price under bit Fabric's name (bitfoundation/bitfabric#262). The
-    /// page's title and address, its first block, always stay, and so does a short block.
+    /// repeated, and an agent page's cost read the server's price under bit Fabric's name (bitfoundation/bitfabric#262).
+    /// A block repeats when its words do, whatever Markdown marks them as and whichever of its page's sources it cites, like
+    /// the latest release's highlights on the home page and on their version's page; so does a block of nothing but links
+    /// given before, like each agent page's links to the others. The page's title and address, its first block, always stay,
+    /// and so does a short block, unless it sits between two that go: a price between its heading and its list would read
+    /// as the price of what comes before them.
     /// </summary>
-    private static string WithoutRepeats(string markdown, HashSet<string> seen)
+    public static string WithoutRepeats(string markdown, HashSet<string> seen)
     {
         var blocks = markdown.Split("\n\n");
-        var kept = new List<string> { blocks[0] };
+        var units = new List<string> { blocks[0] };
 
         for (var i = 1; i < blocks.Length; i++)
         {
@@ -190,14 +194,51 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
                 unit += "\n\n" + blocks[++i];
             }
 
-            var key = unit.Trim();
-            if (key.Length < MinRepeatLength || seen.Add(key))
-            {
-                kept.Add(unit);
-            }
+            units.Add(unit);
         }
 
-        return string.Join("\n\n", kept);
+        // Kept, left out, or null for a short block, which goes the way of the blocks around it.
+        var kept = new bool?[units.Count];
+        kept[0] = true;
+
+        for (var i = 1; i < units.Count; i++)
+        {
+            var unit = units[i].Trim();
+            if (unit.Length < MinRepeatLength)
+                continue;
+
+            var links = Link().Matches(unit).Select(link => link.Value).ToArray();
+            var givenLinks = links.Length > 0 && IsLinksOnly(unit) && links.All(seen.Contains);
+
+            kept[i] = seen.Add(Words(unit)) && givenLinks is false;
+            seen.UnionWith(links);
+        }
+
+        for (var i = 1; i < units.Count; i++)
+        {
+            if (kept[i] is not null)
+                continue;
+
+            var end = i;
+            while (end < units.Count && kept[end] is null) end++;
+
+            var between = kept[i - 1] is false && end < units.Count && kept[end] is false;
+            for (; i < end; i++) kept[i] = between is false;
+            i--;
+        }
+
+        return string.Join("\n\n", units.Where((_, i) => kept[i] is true));
+    }
+
+    /// <summary>A block's words, without what Markdown marks them as or the page's source numbers they cite (^1^).</summary>
+    private static string Words(string unit)
+        => Spaces().Replace(LineMarks().Replace(SourceNumber().Replace(unit, string.Empty), string.Empty).Replace("**", string.Empty, StringComparison.Ordinal), " ").Trim();
+
+    /// <summary>Whether a block, apart from its headings, is one run of links and nothing else.</summary>
+    private static bool IsLinksOnly(string unit)
+    {
+        var words = unit.Split("\n\n").Where(block => IsHeading(block) is false).ToArray();
+        return words.Length is 1 && Link().Replace(words[0], string.Empty).Trim(' ', '\n', '-', '*') is { Length: 0 };
     }
 
     private static bool IsHeading(string block)
@@ -256,8 +297,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             header.Replace(line);
         }
 
-        // A switch says whether it is on, as a reader of the page sees it, like the cost calculator's optional items.
-        foreach (var toggle in content.QuerySelectorAll("input[type='checkbox'], [role='switch'], [role='checkbox']").ToArray())
+        // A switch says whether it is on, as a reader of the page sees it, like the cost calculator's optional items. Once: the
+        // library's switch keeps a hidden checkbox beside it, which no reader of the page sees.
+        foreach (var toggle in content.QuerySelectorAll("input[type='checkbox']:not([aria-hidden='true']), [role='switch'], [role='checkbox']").ToArray())
         {
             var on = toggle.HasAttribute("checked") || toggle.GetAttribute("aria-checked") is "true";
             toggle.Replace(document.CreateTextNode(on ? " (on) " : " (off) "));
@@ -272,8 +314,9 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         {
             var href = link.GetAttribute("href");
 
-            // A link that leads nowhere on its own - a script, a section of this same page - keeps its words.
+            // A link that leads nowhere on its own - a script, a section of this same page, an email to nobody yet - keeps its words.
             if (string.IsNullOrWhiteSpace(href) || href.StartsWith('#') || href.StartsWith("javascript:", StringComparison.OrdinalIgnoreCase)
+                || href.StartsWith("mailto:?", StringComparison.OrdinalIgnoreCase)
                 || Uri.TryCreate(pageUrl, href, out var absolute) is false
                 || (string.IsNullOrEmpty(absolute.Fragment) is false && absolute.GetLeftPart(UriPartial.Path) == pageUrl.GetLeftPart(UriPartial.Path)))
             {
@@ -282,6 +325,10 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
             }
 
             link.SetAttribute("href", absolute.ToString());
+
+            // A link that shows its own address, like a source's, is written as that address alone.
+            if (absolute.Scheme is "http" or "https" && link.TextContent.Trim() == absolute.ToString()[(absolute.Scheme.Length + 3)..].TrimEnd('/'))
+                link.TextContent = absolute.ToString();
         }
 
         foreach (var image in content.QuerySelectorAll("img[src]").ToArray())
@@ -316,10 +363,11 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
         }
 
         // So do a price, a name or a small label right before other words, like the cost calculator's "€5" before its server's
-        // spec, or an item's name before "Optional": without the space they ran together as "€52GB RAM".
-        foreach (var inline in content.QuerySelectorAll("bdi, strong, small").ToArray())
+        // spec, or an item's name before "Optional": without the space they ran together as "€52GB RAM". A link too, like a
+        // source's address between its name and the day it was read, which ran into both.
+        foreach (var inline in content.QuerySelectorAll("bdi, strong, small, a").ToArray())
         {
-            if (inline.NextElementSibling is { LocalName: "span" or "bdi" or "strong" or "small" } next && inline.NextSibling == next
+            if (inline.NextElementSibling is { LocalName: "span" or "bdi" or "strong" or "small" or "a" } next && inline.NextSibling == next
                 && inline.TextContent is { Length: > 0 } words && char.IsWhiteSpace(words[^1]) is false
                 && next.TextContent is { Length: > 0 } after && char.IsWhiteSpace(after[0]) is false)
                 inline.After(document.CreateTextNode(" "));
@@ -370,6 +418,18 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
 
     [GeneratedRegex(@"^\d+\. ")]
     private static partial Regex ListNumber();
+
+    [GeneratedRegex(@"\[[^\]]*\]\(\S+?(?: ""[^""]*"")?\)")]
+    private static partial Regex Link();
+
+    [GeneratedRegex(@" ?\^\d+\^")]
+    private static partial Regex SourceNumber();
+
+    [GeneratedRegex(@"^\s*(?:[-*] |\d+\. )?(?:#+ )?", RegexOptions.Multiline)]
+    private static partial Regex LineMarks();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex Spaces();
 
     [GeneratedRegex(@"://(\+|\*|0\.0\.0\.0|\[::\])")]
     private static partial Regex WildcardHost();
