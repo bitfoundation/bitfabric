@@ -1745,7 +1745,6 @@ public class ToolTests
             Assert.AreEqual("Turned off the .NET SDK's telemetry", steps.Reports.Single(r => r.Id == "dotnet-sdk-telemetry").Result.Title);
             CollectionAssert.Contains(File.ReadAllLines(Path.Combine(host.Home, ".bashrc")), $"export {optOut}=1", "Microsoft's install script edits no profile, so bit makes one.");
             Assert.AreEqual("1", host.Environment.GetVariable(optOut), "The dotnet commands the rest of the run starts are covered too.");
-            Assert.IsTrue(CliSettings.Load(host.Environment).DotnetTelemetryOptOutByBit);
             Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "bit set the variable for the SDK, not for itself.");
         }
         finally
@@ -1755,7 +1754,7 @@ public class ToolTests
     }
 
     [TestMethod]
-    public async Task TheSdkOfAUserWhoTurnedItsTelemetryOff_Should_KeepBitsOffToo()
+    public async Task TheSdkOfAUserWhoTurnedItsTelemetryOff_Should_StayAsTheyLeftIt_AndLeaveBitsAlone()
     {
         using var host = new TestHost(HostOs.Linux, variables: new Dictionary<string, string> { ["SHELL"] = "/bin/bash", ["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1" });
         AllInstalled(host.Runner);
@@ -1773,8 +1772,7 @@ public class ToolTests
         await new ToolInstaller(host.Services, steps).InstallAsync([sdk], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
         Assert.IsFalse(File.Exists(Path.Combine(host.Home, ".bashrc")));
-        Assert.IsFalse(host.Services.Settings.DotnetTelemetryOptOutByBit);
-        Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "The user set it, so it turns bit's off too.");
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "It is the .NET SDK's switch, not bit's.");
     }
 
     [TestMethod]

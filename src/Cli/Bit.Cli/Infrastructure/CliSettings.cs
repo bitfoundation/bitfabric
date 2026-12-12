@@ -99,16 +99,6 @@ public sealed class CliSettings
     }
 
     /// <summary>
-    /// Whether bit set DOTNET_CLI_TELEMETRY_OPTOUT itself, to turn off the telemetry of a .NET SDK it installed. Set that way, the variable
-    /// says nothing about bit's own telemetry (TelemetryDecision).
-    /// </summary>
-    public bool DotnetTelemetryOptOutByBit
-    {
-        get => root["dotnetTelemetryOptOutByBit"]?.GetValueKind() is JsonValueKind.True;
-        set => root["dotnetTelemetryOptOutByBit"] = value;
-    }
-
-    /// <summary>
     /// Whether VS Code's own telemetry setting was below all when bit's extension last saw it: then every bit run on this computer,
     /// a terminal's too, sends only a failed run's error report (TelemetryDecision).
     /// </summary>

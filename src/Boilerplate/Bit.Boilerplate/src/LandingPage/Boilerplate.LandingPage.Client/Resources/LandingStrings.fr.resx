@@ -187,7 +187,7 @@
         <value>Votre vie privée</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>Nous aimerions mesurer la rapidité de ce site et la façon dont il est utilisé, afin de l’améliorer. Rien n’est collecté tant que vous n’avez pas accepté, et nous n’utilisons aucun cookie. Les erreurs sont signalées dans tous les cas, sans révéler qui vous êtes.</value>
+        <value>Nous aimerions voir comment ce site est utilisé, afin de l’améliorer. Rien n’est collecté tant que vous n’avez pas accepté, et nous n’utilisons aucun cookie. La vitesse de chargement des pages et les erreurs rencontrées par les visiteurs sont signalées dans tous les cas, sans révéler qui vous êtes.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Accepter</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>Non merci</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Personnaliser</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Enregistrer mes choix</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Performances et diagnostic</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>La rapidité de chargement et de réaction des pages, et les détails qui aident à corriger les erreurs rencontrées par les visiteurs.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Statistiques d’utilisation</value>
@@ -568,13 +559,13 @@
         <value>Ce que nous collectons</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Lorsque vous rejoignez la liste d’attente : votre adresse e-mail, votre prénom si vous l’indiquez, les plateformes choisies, votre langue et la page qui vous a amené ici. Lorsque vous utilisez le chat : vos questions, envoyées à un fournisseur d’IA pour obtenir une réponse et non conservées de notre côté. Votre navigateur garde la conversation jusqu’à ce que vous fermiez l’onglet. Uniquement avec votre consentement : le chargement des pages et celles qui sont lues, sans cookies et sans révéler qui vous êtes. Toujours : les erreurs que le site rencontre dans votre navigateur, sans révéler qui vous êtes, et les journaux des requêtes du serveur, adresses IP comprises, conservés peu de temps pour des raisons de sécurité.</value>
+        <value>Lorsque vous rejoignez la liste d’attente : votre adresse e-mail, votre prénom si vous l’indiquez, les plateformes choisies, votre langue et la page qui vous a amené ici. Lorsque vous utilisez le chat : vos questions, envoyées à un fournisseur d’IA pour obtenir une réponse et non conservées de notre côté. Votre navigateur garde la conversation jusqu’à ce que vous fermiez l’onglet. Uniquement avec votre consentement : les pages qui sont lues et les boutons sur lesquels on clique, sans cookies et sans révéler qui vous êtes. Toujours : la vitesse de chargement des pages et les erreurs que le site rencontre dans votre navigateur, sans révéler qui vous êtes, et les journaux des requêtes du serveur, adresses IP comprises, conservés peu de temps pour des raisons de sécurité.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Pourquoi nous pouvons les utiliser</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Votre consentement, pour la liste d’attente et les statistiques d’utilisation. Notre intérêt légitime à garder le site sûr et fonctionnel, pour les journaux du serveur et les rapports d’erreurs.</value>
+        <value>Votre consentement, pour la liste d’attente et les statistiques d’utilisation. Notre intérêt légitime à garder le site sûr, fonctionnel et rapide, pour les journaux du serveur, les rapports d’erreurs et les mesures de vitesse des pages.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Qui d’autre les traite</value>

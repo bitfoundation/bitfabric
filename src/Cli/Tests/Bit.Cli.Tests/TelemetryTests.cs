@@ -37,7 +37,6 @@ public class TelemetryTests
 
     [TestMethod]
     [DataRow("DO_NOT_TRACK", "1", TelemetryLevel.Errors)]
-    [DataRow("DOTNET_CLI_TELEMETRY_OPTOUT", "true", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "off", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "all", TelemetryLevel.All)]
     [DataRow("BIT_CLI_TELEMETRY", "errors", TelemetryLevel.Errors)]
@@ -49,6 +48,17 @@ public class TelemetryTests
         Assert.AreEqual(expected, decision.Level);
         Assert.AreEqual(name, decision.Reason);
         Assert.IsTrue(decision.Reports, "A failed run's error report goes at every level.");
+    }
+
+    /// <summary>The .NET SDK's switch is Microsoft's, which bit and its dev container set to turn the SDK's telemetry off: never bit's.</summary>
+    [TestMethod]
+    public void TheDotnetSdksOptOut_Should_LeaveBitsTelemetryAlone()
+    {
+        using var host = new TestHost(variables: new Dictionary<string, string> { ["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1" });
+        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, host.WorkingDirectory);
+
+        Assert.AreEqual(TelemetryLevel.All, decision.Level);
+        Assert.AreEqual(TelemetryDecision.DefaultReason, decision.Reason);
     }
 
     [TestMethod]

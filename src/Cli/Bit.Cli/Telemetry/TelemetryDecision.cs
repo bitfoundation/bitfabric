@@ -44,9 +44,8 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
     public static string Name(TelemetryLevel level) => level is TelemetryLevel.Errors ? "errors" : "all";
 
     /// <summary>
-    /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off (but not
-    /// DOTNET_CLI_TELEMETRY_OPTOUT when bit set it for a .NET SDK it installed),
-    /// then <c>BIT_CLI_TELEMETRY</c>, then the setting of the project <paramref name="folder"/> belongs to (See
+    /// What a run sends, from the most specific choice to the least: <c>DO_NOT_TRACK</c>, which turns every tool's telemetry off,
+    /// then <c>BIT_CLI_TELEMETRY</c>, then VS Code's setting at off, then the setting of the project <paramref name="folder"/> belongs to (See
     /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, all; and
     /// <see cref="MaxVariable"/> caps whichever decides.
     /// </summary>
@@ -69,9 +68,6 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
     {
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
             return new(TelemetryLevel.Errors, false, "DO_NOT_TRACK", canSend);
-
-        if (environment.IsVariableTrue("DOTNET_CLI_TELEMETRY_OPTOUT") && settings.DotnetTelemetryOptOutByBit is false)
-            return new(TelemetryLevel.Errors, false, "DOTNET_CLI_TELEMETRY_OPTOUT", canSend);
 
         if (environment.GetVariable("BIT_CLI_TELEMETRY") is { } variable)
         {

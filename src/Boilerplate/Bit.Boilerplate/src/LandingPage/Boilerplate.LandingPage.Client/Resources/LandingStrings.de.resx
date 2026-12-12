@@ -187,7 +187,7 @@
         <value>Ihre Privatsphäre</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>Wir möchten messen, wie schnell diese Website ist und wie sie genutzt wird, um sie zu verbessern. Nichts davon wird erfasst, bevor Sie zustimmen, und wir verwenden keine Cookies. Fehler werden in jedem Fall gemeldet, ohne dass erkennbar ist, wer Sie sind.</value>
+        <value>Wir möchten sehen, wie diese Website genutzt wird, um sie zu verbessern. Nichts davon wird erfasst, bevor Sie zustimmen, und wir verwenden keine Cookies. Wie schnell Seiten laden und welche Fehler Besuchern begegnen, wird in jedem Fall gemeldet, ohne dass erkennbar ist, wer Sie sind.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Akzeptieren</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>Nein, danke</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Selbst auswählen</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Auswahl speichern</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Leistung und Diagnose</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>Wie schnell Seiten laden und reagieren, und die Details, die helfen, Fehler zu beheben, auf die Besucher stoßen.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Nutzungsstatistiken</value>
@@ -568,13 +559,13 @@
         <value>Was wir erfassen</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, Ihren Vornamen, falls Sie ihn angeben, die gewählten Plattformen, Ihre Sprache und die Seite, über die Sie hierher gekommen sind. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Nur mit Ihrer Einwilligung: wie Seiten laden und welche gelesen werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
+        <value>Wenn Sie sich auf die Warteliste eintragen: Ihre E-Mail-Adresse, Ihren Vornamen, falls Sie ihn angeben, die gewählten Plattformen, Ihre Sprache und die Seite, über die Sie hierher gekommen sind. Wenn Sie den Chat nutzen: Ihre Fragen, die zur Beantwortung an einen KI-Anbieter gesendet und bei uns nicht gespeichert werden. Ihr Browser behält das Gespräch, bis Sie den Tab schließen. Nur mit Ihrer Einwilligung: welche Seiten gelesen und welche Schaltflächen gedrückt werden, ohne Cookies und ohne dass erkennbar ist, wer Sie sind. Immer: wie schnell Seiten laden und die Fehler, auf die die Website in Ihrem Browser stößt, ohne dass erkennbar ist, wer Sie sind, sowie die Anfrageprotokolle des Servers einschließlich IP-Adressen, die aus Sicherheitsgründen kurz aufbewahrt werden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Warum wir sie verwenden dürfen</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Ihre Einwilligung, für die Warteliste und die Nutzungsstatistiken. Unser berechtigtes Interesse daran, die Website sicher und funktionsfähig zu halten, für die Serverprotokolle und die Fehlerberichte.</value>
+        <value>Ihre Einwilligung, für die Warteliste und die Nutzungsstatistiken. Unser berechtigtes Interesse daran, die Website sicher, funktionsfähig und schnell zu halten, für die Serverprotokolle, die Fehlerberichte und die Messungen der Seitengeschwindigkeit.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Wer sie sonst verarbeitet</value>

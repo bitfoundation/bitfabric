@@ -2921,13 +2921,7 @@
         <value>Din integritet</value>
     </data>
     <data name="LandingConsentBody" xml:space="preserve">
-        <value>Vi vill mäta hur snabb den här sajten är och hur den används, så att vi kan göra den bättre. Inget av det samlas in förrän du godkänner, och vi använder inga cookies. Fel rapporteras i alla fall, utan att det framgår vem du är.</value>
-    </data>
-    <data name="LandingConsentPerformance" xml:space="preserve">
-        <value>Prestanda och diagnostik</value>
-    </data>
-    <data name="LandingConsentPerformanceHint" xml:space="preserve">
-        <value>Hur snabbt sidor laddas och svarar, och detaljerna som hjälper till att åtgärda fel som besökare stöter på.</value>
+        <value>Vi vill se hur den här sajten används, så att vi kan göra den bättre. Inget av det samlas in förrän du godkänner, och vi använder inga cookies. Hur snabbt sidorna laddas och felen som besökare stöter på rapporteras i alla fall, utan att det framgår vem du är.</value>
     </data>
     <data name="LandingConsentAnalytics" xml:space="preserve">
         <value>Användningsstatistik</value>
@@ -2943,9 +2937,6 @@
     </data>
     <data name="LandingConsentReject" xml:space="preserve">
         <value>Nej tack</value>
-    </data>
-    <data name="LandingConsentChoose" xml:space="preserve">
-        <value>Låt mig välja</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>Den här sidan finns inte i Workbench. Be din agent att lägga till den här.</value>
