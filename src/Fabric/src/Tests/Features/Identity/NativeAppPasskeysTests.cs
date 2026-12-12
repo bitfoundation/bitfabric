@@ -39,13 +39,12 @@ public class NativeAppPasskeysTests
         Assert.AreEqual(server.WebAppAddress.Host, rpId);
         Assert.AreEqual("required", options.GetProperty("authenticatorSelection").GetProperty("residentKey").GetString());
 
-        // The Android app makes it, under the signing certificate the domain's assetlinks.json lets use its passkeys.
+        // The iOS app makes it: Apple's api, like Windows', writes the domain itself as the origin.
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var credentialId = RandomNumberGenerator.GetBytes(16);
-        var androidOrigin = await AndroidAppOrigin(server, cancellationToken);
-        await userController.CreateWebAuthnCredential(Attestation(options, rpId, credentialId, key, androidOrigin), cancellationToken);
+        await userController.CreateWebAuthnCredential(Attestation(options, rpId, credentialId, key, $"https://{rpId}"), cancellationToken);
 
-        // An app whose certificate the domain doesn't list can't sign in with it.
+        // An Android app whose certificate the domain's assetlinks.json doesn't list can't sign in with it.
         var anotherApp = $"android:apk-key-hash:{Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32))}";
         var assertionOptions = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, cancellationToken);
         var refused = await Assert.ThrowsExactlyAsync<UnknownException>(() => identityController.VerifyWebAuthAndSignIn(new() { ClientResponse = Assertion(assertionOptions, rpId, credentialId, key, anotherApp, UserHandle(options)) }, cancellationToken));
@@ -83,19 +82,6 @@ public class NativeAppPasskeysTests
         Assert.IsEmpty(WebAuthnOrigins.For(new("http://localhost:5030/"), isDevelopment: false));
         Assert.Contains("http://localhost:5030", WebAuthnOrigins.For(new("http://localhost:5030/"), isDevelopment: true));
         Assert.Contains("https://app.example.com", WebAuthnOrigins.For(new("https://app.example.com/"), isDevelopment: false));
-    }
-
-    /// <summary>The origin Android writes for the app the web app's assetlinks.json lets use its passkeys.</summary>
-    private static async Task<string> AndroidAppOrigin(AppTestServer server, CancellationToken cancellationToken)
-    {
-        using var http = new HttpClient { BaseAddress = server.WebAppAddress };
-        var statements = await http.GetFromJsonAsync<JsonElement>(".well-known/assetlinks.json", cancellationToken);
-
-        var fingerprint = statements.EnumerateArray()
-            .First(statement => statement.GetProperty("relation").EnumerateArray().Any(relation => relation.GetString() is "delegate_permission/common.get_login_creds"))
-            .GetProperty("target").GetProperty("sha256_cert_fingerprints")[0].GetString()!;
-
-        return $"android:apk-key-hash:{Base64Url.EncodeToString(Convert.FromHexString(fingerprint.Replace(":", "")))}";
     }
 
     private static byte[] UserHandle(JsonElement options) => Base64Url.DecodeFromChars(options.GetProperty("user").GetProperty("id").GetString());
