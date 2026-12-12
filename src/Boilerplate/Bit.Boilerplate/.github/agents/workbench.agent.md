@@ -211,11 +211,12 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 - When they want to send the page to someone else (a teammate, a client) and go on working meanwhile, publish the
   Workbench in Release to a folder outside the repository, run it from there on a free port and share that one: a
   visitor of the Workbench `dotnet watch` runs sees every change as you make it.
-- A visitor through the link sees the review, but their comments stay in their tab. When the people on it should
-  comment too, share the Workbench `dotnet watch` runs, since only dev mode has an agent to read comments, and add the
-  query string `GET /api/review/invite` returns (`?review-key=…`) to the link, as the Share dialog's View and comment
-  does. Opening it once turns the key into a cookie in that browser, and from then on its comments reach you like the
-  ones left at this computer; nothing else they do is saved. Deleting `reviewer-key.txt` in the folder
+- A visitor through the link sees the review, but no agent's task, and their comments stay in their tab. When the link
+  is the user's own, like one to their Progress task, or the people on it should comment too, share the Workbench
+  `dotnet watch` runs, since only dev mode has an agent to read comments, and add the query string
+  `GET /api/review/invite` returns (`?review-key=…`) to the link, as the Share dialog's View and comment does. Opening it
+  once turns the key into a cookie in that browser, and from then on its comments and its answers on the Progress page
+  reach you like the ones left at this computer; nothing else they do is saved. Deleting `reviewer-key.txt` in the folder
   `GET /api/workbench` names revokes every invite.
 - Stop `bit share` and the published copy when the user is done.
 
