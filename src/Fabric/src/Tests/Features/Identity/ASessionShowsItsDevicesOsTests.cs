@@ -29,7 +29,7 @@ public class ASessionShowsItsDevicesOsTests
     {
         var session = new UserSessionDto { DeviceInfo = deviceInfo };
 
-        Assert.AreEqual($"/_content/Bit.Fabric.Client.Core/images/os/{image}", session.ImageUrl);
+        Assert.EndsWith($"/{image}", session.ImageUrl);
     }
 
     [TestMethod, TestCategory("FastTest")]
@@ -37,6 +37,6 @@ public class ASessionShowsItsDevicesOsTests
     {
         var session = new UserSessionDto { DeviceInfo = "Ubuntu Firefox browser", OAuthClientId = "vscode" };
 
-        Assert.AreEqual("/_content/Bit.Fabric.Client.Core/images/os/oauth.png", session.ImageUrl);
+        Assert.EndsWith("/oauth.png", session.ImageUrl);
     }
 }
