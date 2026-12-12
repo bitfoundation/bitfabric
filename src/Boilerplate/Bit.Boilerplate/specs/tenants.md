@@ -6,14 +6,14 @@ Several companies or stores share one app and one database, each seeing only its
 
 ## Requirements
 
-- **Creating a tenant** (the Manage my tenants page, `/manage-my-tenants`, with elevated access, `sessions.md`) takes a name, an optional title and an optional custom domain. Its creator becomes its first admin (`t-admin`) and is switched into it. The tenant gets its own `demo` group with the demo features (`users-and-groups.md`).
+- **Creating a tenant** (the Manage my tenants page, `/manage-my-tenants`, with elevated access, `sessions.md`) takes a name, an optional title and an optional custom domain. Its creator becomes its first admin (`t-admin`) and is switched into it. The tenant gets its own `members` group with the demo features (`users-and-groups.md`).
 <!--#if (signalR == true)-->
   - It also gets the AI chat's default system prompts (`ai-chat.md`).
 <!--#endif-->
   - Acceptance: a new user creates a tenant, is switched into it and sees the invite section only its admin gets.
 - **Names and domains.** A name is a sub-domain label: lowercase letters, digits and hyphens, up to 63, unique. A custom domain is a host such as `myapp.com`, stored lowercase and unique. Neither may take a host the app answers on: the names in `ReservedTenantNames.Names`, the first label of those of the app's own hosts and `TrustedOrigins` that are sub-domains, those hosts' zones, or a wildcard origin's zone.
   - Acceptance: every listed name, `app` of a trusted `app.example.com`, and domains equal to or under the app's own zones are refused; `example` of a trusted `example.com` isn't, as no tenant is picked by the first label of a two-label host. An ordinary name with a look-alike domain of another zone is saved.
-- **Inviting** (`Tenant_Manage`, elevated access) takes an email or a phone number. An address with no account gets one, a real account its owner signs into with a code or link (`sign-in.md`). The invitee joins the tenant's `demo` group and gets an email, written in their language (`languages.md`), or an SMS, whose link opens Manage my tenants. Inviting someone already invited or a member is refused.
+- **Inviting** (`Tenant_Manage`, elevated access) takes an email or a phone number. An address with no account gets one, a real account its owner signs into with a code or link (`sign-in.md`). The invitee joins the tenant's `members` group and gets an email, written in their language (`languages.md`), or an SMS, whose link opens Manage my tenants. Inviting someone already invited or a member is refused.
 - **Accepting is switching in.** An invitation stays pending until the invitee switches into the tenant, from the app menu's Tenant panel, from Manage my tenants or from the not-authorized page; signing in accepts nothing. Until then the tenant's Users page and group members don't list the invitee.
   - Acceptance: an invitee signed in for the first time sees Accept on Manage my tenants and is refused the tenant's pages; after accepting they are listed on its Users page and open them.
 - **Signing in selects a tenant**: the active one the user accepted first. A user with none, such as anyone who just signed up, has no tenant until they create one or accept an invitation.

@@ -28,7 +28,7 @@ public partial class MainLayout
 
         //#if (module == "Admin")
         var (dashboard, manageProductCatalog) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.AdminPanel.Dashboard_View),
-            authorizationService.IsAuthorized(authUser!, AppFeatures.AdminPanel.ProductCatalog_Manage));
+            authorizationService.IsAuthorized(authUser!, AppFeatures.AdminPanel.ProductCatalog_View));
 
         //#if (multitenant == true)
         if (tenantIsSelected is false)
@@ -114,8 +114,8 @@ public partial class MainLayout
             Url = PageUrls.About,
         });
 
-        var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Roles_Manage),
-            authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Users_Manage));
+        var (manageRoles, manageUsers) = await (authorizationService.IsAuthorized(authUser!, AppFeatures.UserGroupsPage),
+            authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Users_View));
 
         var manageOAuthClients = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.OAuthClients_Manage);
 

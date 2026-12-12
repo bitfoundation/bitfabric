@@ -17,12 +17,25 @@ public class AppRoles
     //#endif
 
 
-    public const string Demo = "demo";
+    /// <summary>
+    /// Every new member joins it, so what it gives, every member gets.
+    /// </summary>
+    public const string Members = "members";
+
+    /// <summary>
+    /// An example of a group whose members get more than the app-wide defaults: longer voice calls, more privileged sessions. Seeded, not built in.
+    /// </summary>
+    public const string Premium = "premium";
+
+    /// <summary>
+    /// An example of a group that gets a feature before everyone (See <see cref="AppFeatures.AdminPanel.Dashboard_Customize"/>). Seeded, not built in.
+    /// </summary>
+    public const string EarlyAdopters = "early-adopters";
 
     /// <summary>
     /// Roles the system itself depends on, so they may not be renamed or deleted.
-    /// <see cref="Demo"/> is included because new accounts are assigned to it by name during sign-up
-    /// (See UserManagerExtensions.CreateUserWithDemoRole).
+    /// <see cref="Members"/> is included because new accounts are assigned to it by name during sign-up
+    /// (See UserManagerExtensions.CreateUserWithMembersRole).
     /// </summary>
     public static bool IsBuiltInRole(string name)
     {
@@ -30,7 +43,7 @@ public class AppRoles
             //#if (multitenant == true)
             or TenantAdmin
             //#endif
-            or Demo
+            or Members
             ;
     }
 }

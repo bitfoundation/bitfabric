@@ -12,7 +12,7 @@ namespace Boilerplate.Server.Api.Features.Products;
     //#if (multitenant == true)
     Authorize(Policy = AuthPolicies.TENANT_SELECTED),
     //#endif
-    Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
+    Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
 public partial class ProductController : AppControllerBase, IProductController
 {
     [AutoInject] private IStore blobStorage = default!;
@@ -75,6 +75,7 @@ public partial class ProductController : AppControllerBase, IProductController
     }
 
     [HttpPost]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task<ProductDto> Create(ProductDto dto, CancellationToken cancellationToken)
     {
         dto.DescriptionHTML = htmlSanitizer.Sanitize(dto.DescriptionHTML ?? string.Empty);
@@ -115,6 +116,7 @@ public partial class ProductController : AppControllerBase, IProductController
     }
 
     [HttpPut]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task<ProductDto> Update(ProductDto dto, CancellationToken cancellationToken)
     {
         dto.DescriptionHTML = htmlSanitizer.Sanitize(dto.DescriptionHTML ?? string.Empty);
@@ -150,6 +152,7 @@ public partial class ProductController : AppControllerBase, IProductController
     }
 
     [HttpDelete("{id}/{version}")]
+    [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_Manage)]
     public async Task Delete(Guid id, long version, CancellationToken cancellationToken)
     {
         var entityToDelete = await DbContext.Products.FindAsync([id], cancellationToken)

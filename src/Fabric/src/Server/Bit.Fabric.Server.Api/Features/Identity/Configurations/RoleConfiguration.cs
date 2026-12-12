@@ -47,8 +47,8 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
         builder.HasData(new Role
         {
             Id = Guid.Parse("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8"),
-            Name = AppRoles.Demo,
-            NormalizedName = AppRoles.Demo.ToUpperInvariant(),
+            Name = AppRoles.Members,
+            NormalizedName = AppRoles.Members.ToUpperInvariant(),
             ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
             TenantId = TenantConfiguration.FallbackTenantId
         });

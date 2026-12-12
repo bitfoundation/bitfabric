@@ -72,7 +72,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             await userPhoneNumberStore.SetPhoneNumberAsync(userToAdd, request.PhoneNumber!, cancellationToken);
         }
 
-        await userManager.CreateUserWithDemoRole(userToAdd, request.Password!);
+        await userManager.CreateUserWithMembersRole(userToAdd, request.Password!);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaForm);
 
         await SendConfirmationToken(userToAdd, request.ReturnUrl, cancellationToken);
@@ -167,7 +167,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     /// <summary>The account of someone signing in for the first time with a code sent to them. Check out SignInModalService for more details.</summary>
     private async Task<User> CreateAtSignIn(IdentityRequestDto request)
     {
-        var user = await userManager.CreateUserWithDemoRole(request);
+        var user = await userManager.CreateUserWithMembersRole(request);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaSignIn);
         return user;
     }

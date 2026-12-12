@@ -14,7 +14,7 @@ The product catalog: categories and the products in them. A project has one of t
 - **Each tenant has its own catalog** (`tenants.md`), and names are unique within the tenant. The sample catalog belongs to the default tenant, `store`; a new tenant starts with an empty one.
 <!--#endif-->
 <!--#if (module == "Admin")-->
-- **The Admin panel** group of the menu holds the Dashboard (`Dashboard_View`) and the Categories and Products pages (`ProductCatalog_Manage`), each shown to whoever has its feature. Both features are in the `demo` group everyone who signs up joins (`users-and-groups.md`), and the pages need a privileged session (`sessions.md`).
+- **The Admin panel** group of the menu holds the Dashboard (`Dashboard_View`) and the Categories and Products pages (`ProductCatalog_Manage`), each shown to whoever has its feature. Both features are in the `members` group everyone who signs up joins (`users-and-groups.md`), and the pages need a privileged session (`sessions.md`).
 <!--#if (multitenant == true)-->
   - They also need a tenant selected.
 <!--#endif-->

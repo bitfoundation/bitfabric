@@ -1813,8 +1813,8 @@
     <data name="RoleTenantAdmin" xml:space="preserve">
         <value>T-Admin</value>
     </data>
-    <data name="RoleDemo" xml:space="preserve">
-        <value>Demo</value>
+    <data name="RoleMember" xml:space="preserve">
+        <value>Lid</value>
     </data>
     <data name="ChecksTab" xml:space="preserve">
         <value>Controles</value>

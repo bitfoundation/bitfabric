@@ -17,6 +17,10 @@ public interface IRoleManagementController : IAppController
     [HttpGet("{roleId}")]
     Task<List<ClaimDto>> GetClaims(Guid roleId, CancellationToken cancellationToken) => default!;
 
+    /// <summary>The number each quota takes for a user whose groups set none: the app-wide default in the server's settings.</summary>
+    [HttpGet]
+    Task<List<ClaimDto>> GetQuotaDefaults(CancellationToken cancellationToken) => default!;
+
     [HttpPost]
     Task<RoleDto> Create(RoleDto roleDto, CancellationToken cancellationToken);
 

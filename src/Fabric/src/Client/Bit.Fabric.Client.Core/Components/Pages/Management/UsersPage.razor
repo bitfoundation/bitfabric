@@ -2,7 +2,7 @@
 @attribute [Route("{culture?}" + PageUrls.Users)]
 @attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
-@attribute [Authorize(Policy = AppFeatures.Management.Users_Manage)]
+@attribute [Authorize(Policy = AppFeatures.Management.Users_View)]
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Users)]"
@@ -98,22 +98,28 @@
                         <BitButton AutoLoading IconOnly
                                    Variant="BitVariant.Text"
                                    IconName="@BitIconName.Refresh"
-                                   OnClick="WrapHandled(() => LoadSessions(selectedUser))"
+                                   OnClick="WrapHandled(() => Task.WhenAll(LoadSessions(selectedUser), LoadClaims(selectedUser)))"
                                    Title="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]"
                                    AriaLabel="@Localizer[nameof(AppStrings.RefreshSelectedUserTitle)]" />
-                        <BitButton AutoLoading
-                                   Variant="BitVariant.Outline"
-                                   IconName="@BitIconName.Download"
-                                   OnClick="WrapHandled(ExportUserPersonalData)"
-                                   Title="@Localizer[nameof(AppStrings.ExportUserDataTitle)]">
-                            @Localizer[nameof(AppStrings.ExportUserData)]
-                        </BitButton>
-                        <BitButton Variant="BitVariant.Outline"
-                                   Color="BitColor.Error"
-                                   IconName="@BitIconName.Delete"
-                                   OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })">
-                            @Localizer[nameof(AppStrings.DeleteUser)]
-                        </BitButton>
+                        @if (canExportPersonalData)
+                        {
+                            <BitButton AutoLoading
+                                       Variant="BitVariant.Outline"
+                                       IconName="@BitIconName.Download"
+                                       OnClick="WrapHandled(ExportUserPersonalData)"
+                                       Title="@Localizer[nameof(AppStrings.ExportUserDataTitle)]">
+                                @Localizer[nameof(AppStrings.ExportUserData)]
+                            </BitButton>
+                        }
+                        @if (canManageUsers)
+                        {
+                            <BitButton Variant="BitVariant.Outline"
+                                       Color="BitColor.Error"
+                                       IconName="@BitIconName.Delete"
+                                       OnClick="WrapHandled(() => { isDeleteUserDialogOpen = true; })">
+                                @Localizer[nameof(AppStrings.DeleteUser)]
+                            </BitButton>
+                        }
                     </BitStack>
                 </BitStack>
 
@@ -172,10 +178,13 @@
                         {
                             <BitStack>
                                 <BitStack Horizontal FitHeight>
-                                    <BitButton Disabled="selectedUser is null"
-                                               OnClick="() => { isRevokeAllUserSessionsDialogOpen = true; }">
-                                        @Localizer[nameof(AppStrings.RevokeAllSessions)]
-                                    </BitButton>
+                                    @if (canManageUsers)
+                                    {
+                                        <BitButton Disabled="selectedUser is null"
+                                                   OnClick="() => { isRevokeAllUserSessionsDialogOpen = true; }">
+                                            @Localizer[nameof(AppStrings.RevokeAllSessions)]
+                                        </BitButton>
+                                    }
                                     <BitSearchBox @bind-Value="@sessionSearchText"
                                                   Underlined
                                                   OnChange="SearchSessions"
@@ -215,14 +224,17 @@
                                                 <BitIcon Title="@session.GetNotificationStatusTitle(Localizer)"
                                                          IconName="@(session.NotificationStatus is UserSessionNotificationStatus.Allowed ? BitIconName.Ringer : BitIconName.RingerOff)"
                                                          Color="@(session.NotificationStatus is UserSessionNotificationStatus.Allowed ? BitColor.Success : BitColor.TertiaryForeground)" />
-                                                <BitButton AutoLoading IconOnly
-                                                           Color="BitColor.Error"
-                                                           Variant="BitVariant.Text"
-                                                           IconName="@BitIconName.Delete"
-                                                           Disabled="selectedUser is null"
-                                                           OnClick="WrapHandled(() => RevokeUserSession(session))"
-                                                           Title="@Localizer[nameof(AppStrings.DeleteSession)]"
-                                                           AriaLabel="@Localizer[nameof(AppStrings.DeleteSession)]" />
+                                                @if (canManageUsers)
+                                                {
+                                                    <BitButton AutoLoading IconOnly
+                                                               Color="BitColor.Error"
+                                                               Variant="BitVariant.Text"
+                                                               IconName="@BitIconName.Delete"
+                                                               Disabled="selectedUser is null"
+                                                               OnClick="WrapHandled(() => RevokeUserSession(session))"
+                                                               Title="@Localizer[nameof(AppStrings.DeleteSession)]"
+                                                               AriaLabel="@Localizer[nameof(AppStrings.DeleteSession)]" />
+                                                }
                                             </BitStack>
                                             <BitStack Gap="0.25rem" Class="session-details">
                                                 <BitStack Horizontal Wrap Gap="0.25rem 1rem" VerticalAlign="BitAlignment.Center">
@@ -282,14 +294,17 @@
                                                         </PrimaryTextTemplate>
                                                     </BitPersona>
                                                     <BitSpacer />
-                                                    <BitButton IconOnly
-                                                               Color="BitColor.Error"
-                                                               Variant="BitVariant.Text"
-                                                               IconName="@BitIconName.PlugDisconnected"
-                                                               Disabled="selectedUser is null"
-                                                               OnClick="WrapHandled(() => AskToRevokeApplication(session))"
-                                                               Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
-                                                               AriaLabel="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]" />
+                                                    @if (canManageUsers)
+                                                    {
+                                                        <BitButton IconOnly
+                                                                   Color="BitColor.Error"
+                                                                   Variant="BitVariant.Text"
+                                                                   IconName="@BitIconName.PlugDisconnected"
+                                                                   Disabled="selectedUser is null"
+                                                                   OnClick="WrapHandled(() => AskToRevokeApplication(session))"
+                                                                   Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
+                                                                   AriaLabel="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]" />
+                                                    }
                                                 </BitStack>
                                                 <BitStack Gap="0.25rem" Class="session-details">
                                                     @foreach (var description in session.ScopeDescriptions(Localizer))
@@ -318,6 +333,27 @@
                             </BitStack>
                         }
                     </BitPivotItem>
+                    @if (canManageRoles)
+                    {
+                        <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Features)]" Key="features">
+                            <FeaturesEditor Claims="userClaims.Claims"
+                                            GroupClaims="userClaims.GroupClaims"
+                                            Disabled="IsSelectedUserClaimsLoaded is false"
+                                            Hint="@Localizer[nameof(AppStrings.UserFeaturesHint)]"
+                                            OnGrant="AddClaims"
+                                            OnRevoke="DeleteClaims" />
+                        </BitPivotItem>
+                        <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
+                            <QuotasEditor Claims="userClaims.Claims"
+                                          GroupClaims="userClaims.GroupClaims"
+                                          Defaults="quotaDefaults"
+                                          Disabled="IsSelectedUserClaimsLoaded is false"
+                                          Hint="@Localizer[nameof(AppStrings.UserQuotaHint)]"
+                                          OnAdd="AddClaims"
+                                          OnUpdate="UpdateClaims"
+                                          OnDelete="DeleteClaims" />
+                        </BitPivotItem>
+                    }
                 </BitPivot>
             </BitStack>
         }

@@ -15,7 +15,7 @@ public partial class UserManagementController
     /// and therefore incomplete, answer to the one the user can produce themselves.
     /// </summary>
     [HttpGet("{userId}")]
-    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.Users_PersonalData_Export), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task ExportPersonalData(Guid userId, CancellationToken cancellationToken)
     {
         //#if (multitenant == true)

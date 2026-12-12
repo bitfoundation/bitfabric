@@ -1,12 +1,10 @@
-using System.ComponentModel;
-
 namespace Bit.Fabric.Shared.Infrastructure.Services;
 
 /// <summary>
 /// Values for the <see cref="AppClaimTypes.FEATURES"/>
 /// These features will be implemented as a policy. If the user has the specified value in the <see cref="AppClaimTypes.FEATURES"/> claim,
 /// the policy will be fulfilled, granting the user access to the resource <see cref="ISharedServiceCollectionExtensions.ConfigureAuthorizationCore"/>
-/// The <see cref="DescriptionAttribute"/> of each feature is shown as its tooltip on the roles page.
+/// The <see cref="DisplayAttribute"/> of each feature names and describes it on the User groups and Users pages.
 /// </summary>
 public class AppFeatures
 {
@@ -16,70 +14,117 @@ public class AppFeatures
         /// The value can be anything (1.0, 1.0.0, m-1.0, m-ai etc), but it has to be unique.
         /// The reason behind small feature values is that they're stored in jwt token, so in order to keep jwt token payload small, such a short-unique values has been assigned.
         /// </summary>
-        [Description("Change AI Chatbot's system prompt.")]
+        [Display(Name = nameof(AppStrings.FeatureSystemPromptsWrite), Description = nameof(AppStrings.FeatureSystemPromptsWriteDescription))]
         public const string SystemPrompts_Write = "1.0";
 
-        [Description("Create, rename and delete roles, grant them features and users, and send their users notifications.")]
+        [Display(Name = nameof(AppStrings.FeatureRolesManage), Description = nameof(AppStrings.FeatureRolesManageDescription))]
         public const string Roles_Manage = "1.1";
 
-        [Description("See and delete users, and revoke their sessions.")]
+        [Display(Name = nameof(AppStrings.FeatureUsersManage), Description = nameof(AppStrings.FeatureUsersManageDescription))]
         public const string Users_Manage = "1.2";
 
-        [Description("This feature is for tenant-admins only. It allows them to manage their own tenant.")]
+        [Display(Name = nameof(AppStrings.FeatureTenantManage), Description = nameof(AppStrings.FeatureTenantManageDescription))]
         public const string Tenant_Manage = "1.3";
 
-        [Description("This feature is for global-admins only. It allows them to manage tenants across the system.")]
+        [Display(Name = nameof(AppStrings.FeatureTenantsManageGlobal), Description = nameof(AppStrings.FeatureTenantsManageGlobalDescription))]
         public const string Tenants_Manage_Global = "1.4";
+
+        [Display(Name = nameof(AppStrings.FeatureNotificationsSend), Description = nameof(AppStrings.FeatureNotificationsSendDescription))]
+        public const string Notifications_Send = "1.5";
+
+        [Display(Name = nameof(AppStrings.FeatureUsersPersonalDataExport), Description = nameof(AppStrings.FeatureUsersPersonalDataExportDescription))]
+        public const string Users_PersonalData_Export = "1.6";
+
+        [Display(Name = nameof(AppStrings.FeatureUsersView), Description = nameof(AppStrings.FeatureUsersViewDescription))]
+        public const string Users_View = "1.7";
+
+        [Display(Name = nameof(AppStrings.FeatureTenantInvite), Description = nameof(AppStrings.FeatureTenantInviteDescription))]
+        public const string Tenant_Invite = "1.8";
     }
 
     public class System
     {
-        [Description("Manage background jobs using hangfire's dashboard.")]
+        [Display(Name = nameof(AppStrings.FeatureJobsManage), Description = nameof(AppStrings.FeatureJobsManageDescription))]
         public const string Jobs_Manage = "2.1";
 
         /// <summary>
         /// Not 2.0: that value used to mean Logs_View.
         /// </summary>
-        [Description("Read-only inspection of a running deployment via /dev-mcp.")]
+        [Display(Name = nameof(AppStrings.FeatureDevMcp), Description = nameof(AppStrings.FeatureDevMcpDescription))]
         public const string DevMcp = "2.2";
 
         /// <summary>
         /// A System feature rather than a Management one - an OAuth client is registered against the deployment, not a tenant - which is what makes
         /// it global-admin only, see <see cref="GetTenantAdminFeatures"/>.
         /// </summary>
-        [Description("See and cut off the external applications users have authorized over OAuth.")]
+        [Display(Name = nameof(AppStrings.FeatureOAuthClientsManage), Description = nameof(AppStrings.FeatureOAuthClientsManageDescription))]
         public const string OAuthClients_Manage = "2.3";
 
-        [Description("See every health check's status and failure details through /bitfabric/v1/health, and let bit Fabric read it and the deployment's settings over OAuth.")]
+        [Display(Name = nameof(AppStrings.FeatureOperationsView), Description = nameof(AppStrings.FeatureOperationsViewDescription))]
         public const string Operations_View = "2.4";
 
         /// <summary>
         /// A System feature, so global admins only: the figures count every team's projects and licenses together.
         /// </summary>
-        [Description("Open the growth page: projects, Trials and Licenses over time, every team's together, as totals only.")]
+        [Display(Name = nameof(AppStrings.FeatureGrowthView), Description = nameof(AppStrings.FeatureGrowthViewDescription))]
         public const string Growth_View = "2.5";
 
         /// <summary>
         /// A System feature, so global admins only: the number holds for every team the account is in, so a team's admin
         /// who could set it would give their team's members more than their team.
         /// </summary>
-        [Description("Give a User group's members free licenses for more projects than the default every account gets, or for any number.")]
+        [Display(Name = nameof(AppStrings.FeatureFreeLicensesManage), Description = nameof(AppStrings.FeatureFreeLicensesManageDescription))]
         public const string FreeLicenses_Manage = "2.6";
     }
 
     public class AdminPanel
     {
-        [Description("See the dashboard's statistics of products and categories.")]
+        [Display(Name = nameof(AppStrings.FeatureDashboardView), Description = nameof(AppStrings.FeatureDashboardViewDescription))]
         public const string Dashboard_View = "3.0";
 
-        [Description("Create/Update/Delete products and categories.")]
+        [Display(Name = nameof(AppStrings.FeatureProductCatalogManage), Description = nameof(AppStrings.FeatureProductCatalogManageDescription))]
         public const string ProductCatalog_Manage = "3.1";
     }
 
     public class Todo
     {
-        [Description("Create/Update/Delete todo items for the user itself.")]
+        [Display(Name = nameof(AppStrings.FeatureTodoManageSelf), Description = nameof(AppStrings.FeatureTodoManageSelfDescription))]
         public const string Todo_Manage_Self = "4.0";
+    }
+
+    /// <summary>
+    /// What opens the User groups page and lists its groups: notifying them, which <see cref="Management.Roles_Manage"/> includes.
+    /// </summary>
+    public const string UserGroupsPage = Management.Notifications_Send;
+
+    /// <summary>
+    /// A feature that does everything another one does: whoever holds the key passes the policy of each value too
+    /// (See <see cref="ClaimsPrincipalExtensions"/>'s HasFeature), so neither has to be granted alongside the other.
+    /// </summary>
+    private static readonly Dictionary<string, string[]> includedFeatures = new()
+    {
+        [Management.Roles_Manage] = [Management.Notifications_Send],
+        [Management.Users_Manage] = [Management.Users_View],
+        [Management.Tenant_Manage] = [Management.Tenant_Invite],
+    };
+
+    /// <summary>The <see cref="AppStrings"/> key of each group's name.</summary>
+    public static string GetGroupNameKey(Type group)
+    {
+        return group.Name switch
+        {
+            nameof(Management) => nameof(AppStrings.FeatureGroupManagement),
+            nameof(System) => nameof(AppStrings.FeatureGroupSystem),
+            nameof(AdminPanel) => nameof(AppStrings.FeatureGroupAdminPanel),
+            nameof(Todo) => nameof(AppStrings.FeatureGroupTodo),
+            _ => group.Name
+        };
+    }
+
+    /// <summary>The features that include <paramref name="feature"/>.</summary>
+    public static IEnumerable<string> GetIncludingFeatures(string feature)
+    {
+        return includedFeatures.Where(f => f.Value.Contains(feature)).Select(f => f.Key);
     }
 
     private static (string Name, string Value, Type Group)[]? globalAdminFeatures;
@@ -91,10 +136,10 @@ public class AppFeatures
             .Select(t => (t.Name, t.GetRawConstantValue()!.ToString()!, t.DeclaringType!))];
     }
 
-    private static (string Name, string Value, Type Group)[]? demoFeatures;
-    public static (string Name, string Value, Type Group)[] GetDemoFeatures()
+    private static (string Name, string Value, Type Group)[]? membersFeatures;
+    public static (string Name, string Value, Type Group)[] GetMembersFeatures()
     {
-        return demoFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Group != typeof(System) && f.Group != typeof(Management))];
+        return membersFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Group != typeof(System) && f.Group != typeof(Management))];
     }
 
     private static (string Name, string Value, Type Group)[]? tenantAdminFeatures;

@@ -95,9 +95,33 @@ public static partial class ClaimsPrincipalExtensions
         }
         //#endif
 
+        /// <summary>
+        /// Whether the user holds the feature, or one that includes it (See <see cref="AppFeatures.GetIncludingFeatures"/>).
+        /// </summary>
         public bool HasFeature(string feature)
         {
-            return claimsPrincipal.HasClaim(AppClaimTypes.FEATURES, feature);
+            return claimsPrincipal.HasClaim(AppClaimTypes.FEATURES, feature)
+                || AppFeatures.GetIncludingFeatures(feature).Any(f => claimsPrincipal.HasClaim(AppClaimTypes.FEATURES, f));
+        }
+
+        /// <summary>
+        /// The highest number among the user's own and their user groups', <see cref="AppQuotas.UNLIMITED"/> when one lifts
+        /// the limit, or null when none sets it and the app-wide default applies.
+        /// </summary>
+        public int? GetQuota(AppQuota quota)
+        {
+            var values = claimsPrincipal.FindAll(quota.ClaimType)
+                                        .Select(c => int.TryParse(c.Value, CultureInfo.InvariantCulture, out var value) ? value : (int?)null)
+                                        .OfType<int>()
+                                        .ToArray();
+
+            if (values.Length == 0)
+                return null;
+
+            if (quota.AllowsUnlimited && values.Contains(AppQuotas.UNLIMITED))
+                return AppQuotas.UNLIMITED;
+
+            return values.Max();
         }
 
         /// <summary>

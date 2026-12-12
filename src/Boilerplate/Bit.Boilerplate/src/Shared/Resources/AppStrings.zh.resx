@@ -1505,9 +1505,6 @@
   <data name="Quota" xml:space="preserve">
     <value>配额</value>
   </data>
-  <data name="QuotaDescription" xml:space="preserve">
-    <value>要限制功能使用，您可以在此选项卡定义配额，这些配额可针对每个角色不同。例如，用户可以登录的设备数量或使用特定应用功能次数。</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>最大特权会话数</value>
   </data>
@@ -1668,18 +1665,6 @@
   </data>
   <data name="RemoveUserFromGroupTitle" xml:space="preserve">
     <value>将 {0} 从此用户组中移除</value>
-  </data>
-  <data name="GrantFeatureTitle" xml:space="preserve">
-    <value>授予 {0}</value>
-  </data>
-  <data name="RevokeFeatureTitle" xml:space="preserve">
-    <value>撤销 {0}</value>
-  </data>
-  <data name="GrantAllGroupFeaturesTitle" xml:space="preserve">
-    <value>授予所有 {0} 功能</value>
-  </data>
-  <data name="RevokeAllGroupFeaturesTitle" xml:space="preserve">
-    <value>撤销所有 {0} 功能</value>
   </data>
   <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
     <value>刷新选定的用户组</value>
@@ -2344,6 +2329,9 @@
     <data name="BuiltInUserGroupHint" xml:space="preserve">
     <value>内置：不能重命名或删除。</value>
   </data>
+    <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>每位新成员都会加入此组，因此此组提供的内容，每位成员都会获得。</value>
+  </data>
     <data name="Create" xml:space="preserve">
     <value>创建</value>
   </data>
@@ -2369,7 +2357,7 @@
     <value>选择一个用户组，查看其成员、功能和配额。</value>
   </data>
     <data name="PickAUser" xml:space="preserve">
-    <value>选择一个用户，查看其个人资料和会话。</value>
+    <value>选择一个用户，查看其个人资料、会话、功能和配额。</value>
   </data>
     <data name="Rename" xml:space="preserve">
     <value>重命名</value>
@@ -2546,6 +2534,186 @@
   </data>
     <data name="HomeNumberYours" xml:space="preserve">
     <value>归你所有：代码、数据和服务器</value>
+  </data>
+    <!--#endif -->
+  <data name="FeatureGroupManagement" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="FeatureGroupSystem" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="FeatureGroupAdminPanel" xml:space="preserve">
+    <value>管理面板</value>
+  </data>
+  <data name="FeatureGroupTodo" xml:space="preserve">
+    <value>待办事项列表</value>
+  </data>
+  <data name="FeatureSystemPromptsWrite" xml:space="preserve">
+    <value>编辑 AI 聊天机器人的指令</value>
+  </data>
+  <data name="FeatureSystemPromptsWriteDescription" xml:space="preserve">
+    <value>更改 AI 聊天机器人在每次对话中遵循的系统提示。</value>
+  </data>
+  <data name="FeatureRolesManage" xml:space="preserve">
+    <value>管理用户组</value>
+  </data>
+  <data name="FeatureRolesManageDescription" xml:space="preserve">
+    <value>创建、重命名和删除用户组，添加和移除其成员，并为用户组和用户授予功能和配额。</value>
+  </data>
+  <data name="FeatureUsersManage" xml:space="preserve">
+    <value>管理用户</value>
+  </data>
+  <data name="FeatureUsersManageDescription" xml:space="preserve">
+    <value>删除用户并将其从设备上退出登录。包括查看用户。</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+    <value>导出用户的个人数据</value>
+  </data>
+  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+    <value>下载某位用户个人数据的副本，用于未通过应用提交的请求。</value>
+  </data>
+  <data name="FeatureUsersView" xml:space="preserve">
+    <value>查看用户</value>
+  </data>
+  <data name="FeatureUsersViewDescription" xml:space="preserve">
+    <value>查看用户、他们的个人资料以及他们登录的设备，不做任何更改。</value>
+  </data>
+  <data name="FeatureJobsManage" xml:space="preserve">
+    <value>管理后台作业</value>
+  </data>
+  <data name="FeatureJobsManageDescription" xml:space="preserve">
+    <value>打开后台作业仪表板，查看、重试或删除作业。</value>
+  </data>
+  <data name="FeatureDevMcp" xml:space="preserve">
+    <value>检查运行中的应用</value>
+  </data>
+  <data name="FeatureDevMcpDescription" xml:space="preserve">
+    <value>允许 AI 智能体通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改。</value>
+  </data>
+  <data name="FeatureOAuthClientsManage" xml:space="preserve">
+    <value>管理已连接的应用</value>
+  </data>
+  <data name="FeatureOAuthClientsManageDescription" xml:space="preserve">
+    <value>查看用户关联到其账户的外部应用，并切断它们的访问权限。</value>
+  </data>
+  <data name="FeatureOperationsView" xml:space="preserve">
+    <value>查看应用健康状况</value>
+  </data>
+  <data name="FeatureOperationsViewDescription" xml:space="preserve">
+    <value>通过 /bitfabric/v1/health 查看每项健康检查的状态和失败详情，并允许 bit Fabric 读取这些信息及应用的设置。</value>
+  </data>
+  <data name="FeatureDashboardView" xml:space="preserve">
+    <value>查看仪表板</value>
+  </data>
+  <data name="FeatureDashboardViewDescription" xml:space="preserve">
+    <value>查看仪表板上产品和类别的数据与图表。</value>
+  </data>
+  <data name="FeatureProductCatalogManage" xml:space="preserve">
+    <value>管理产品和类别</value>
+  </data>
+  <data name="FeatureProductCatalogManageDescription" xml:space="preserve">
+    <value>添加、编辑和删除产品和类别。包括查看它们。</value>
+  </data>
+  <data name="FeatureDashboardCustomize" xml:space="preserve">
+    <value>自定义仪表板</value>
+  </data>
+  <data name="FeatureDashboardCustomizeDescription" xml:space="preserve">
+    <value>移动、调整大小和隐藏仪表板上的卡片。这是抢先体验的一个例子：先把新功能给 early-adopters 这样的用户组，再给所有人。</value>
+  </data>
+  <data name="FeatureProductCatalogView" xml:space="preserve">
+    <value>查看产品和类别</value>
+  </data>
+  <data name="FeatureProductCatalogViewDescription" xml:space="preserve">
+    <value>查看产品和类别，但不做更改。</value>
+  </data>
+  <data name="FeatureTodoManageSelf" xml:space="preserve">
+    <value>维护待办事项列表</value>
+  </data>
+  <data name="FeatureTodoManageSelfDescription" xml:space="preserve">
+    <value>添加、编辑和删除自己的待办事项。</value>
+  </data>
+  <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
+    <value>一个用户最多有多少台设备可以同时打开需要特权会话的页面，例如这些管理页面。</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>搜索功能</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>已授予 {0}/{1}</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>授予或撤销下方显示的此组中的所有功能。</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>来自 {0}</value>
+  </data>
+  <data name="QuotaDefaultPlaceholder" xml:space="preserve">
+    <value>默认：{0}</value>
+  </data>
+  <data name="QuotaNoLimit" xml:space="preserve">
+    <value>无限制</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>来自其用户组：{0}（{1}）。</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>该组成员可以做什么。更改会在 5 分钟内生效，无需退出登录。</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>此管理员组拥有所有可用的功能，且无法更改。</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>该组成员可获得的额度。将配额留空则使用应用的默认值。成员获得其所在各组中的最高数值。</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>该用户在其用户组授予的权限之外还可以做什么。更改会在 5 分钟内生效。</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>该用户可获得的额度。将配额留空则按其用户组或应用的默认值。以最高数值为准。</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="FeatureTenantManage" xml:space="preserve">
+    <value>管理租户</value>
+  </data>
+  <data name="FeatureTenantManageDescription" xml:space="preserve">
+    <value>更改当前租户的详细信息。包括邀请他人加入。</value>
+  </data>
+  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+    <value>管理所有租户</value>
+  </data>
+  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+    <value>查看应用的所有租户，启用或停用它们，并在其中任一租户中操作。供全局管理员使用。</value>
+  </data>
+  <data name="FeatureTenantInvite" xml:space="preserve">
+    <value>邀请他人加入租户</value>
+  </data>
+  <data name="FeatureTenantInviteDescription" xml:space="preserve">
+    <value>通过电子邮件或电话号码邀请他人加入当前租户。</value>
+  </data>
+  <data name="MaxTenants" xml:space="preserve">
+    <value>用户可创建的租户数</value>
+  </data>
+  <data name="MaxTenantsDescription" xml:space="preserve">
+    <value>一个用户最多可担任多少个租户的管理员。达到该数量后，将拒绝再创建新租户。只有全局管理员可以设置。</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>您已经是 {0} 个租户的管理员，已达到您可拥有的上限。</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true || signalR == true) -->
+  <data name="FeatureNotificationsSend" xml:space="preserve">
+    <value>通知用户组</value>
+  </data>
+  <data name="FeatureNotificationsSendDescription" xml:space="preserve">
+    <value>向某个用户组的每位成员发送消息，并附上要打开的应用页面。</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="MaxVoiceCallMinutes" xml:space="preserve">
+    <value>语音通话分钟数</value>
+  </data>
+  <data name="MaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>与 AI 聊天机器人的语音通话在其挂断前最多持续的时长。</value>
   </data>
     <!--#endif -->
 </root>

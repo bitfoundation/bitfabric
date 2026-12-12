@@ -4,7 +4,7 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 /// SECURITY: <c>Tenant.Name</c> is the sub domain resolution key (See TenantProvider), and creating a tenant is
 /// self-service. Uniqueness alone does not protect the deployment's own host label, because no tenant owns it:
 /// a tenant named after it captures every anonymous request to the primary host, which also decides which
-/// tenant's Demo role new sign-ups are granted (See UserManagerExtensions.CreateUserWithDemoRole).
+/// tenant's members role new sign-ups are granted (See UserManagerExtensions.CreateUserWithMembersRole).
 /// </summary>
 public static class ReservedTenantNames
 {
