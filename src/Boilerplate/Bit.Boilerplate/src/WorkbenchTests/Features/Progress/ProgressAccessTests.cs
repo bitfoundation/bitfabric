@@ -1,3 +1,4 @@
+using System.Text.Encodings.Web;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Boilerplate.WorkbenchTests.Features.Progress;
@@ -67,6 +68,24 @@ public class ProgressAccessTests
         });
 
         Assert.IsTrue((await agent.GetTask(id!, TestContext.CancellationToken))!.Asks.Single().IsOpen);
+    }
+
+    [TestMethod]
+    public async Task ATasksAddress_Should_TellAVisitorTheTasksArePrivateRatherThanGone()
+    {
+        var server = await WorkbenchTestsInitializer.SharedServer;
+        var agent = server.Services.GetRequiredService<WorkbenchProgressAgent>();
+        var (id, _) = await agent.Create("Claude Code", new(null, "Private deploy", null, null, null, null, null, null, null), TestContext.CancellationToken);
+
+        using var client = server.CreateClient();
+        using var throughTunnel = WorkbenchTestServer.Remote(HttpMethod.Get, $"progress/{id}");
+        using var response = await client.SendAsync(throughTunnel, TestContext.CancellationToken);
+        var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        Assert.Contains(HtmlEncoder.Default.Encode(WorkbenchStrings.ProgressVisitorText), html);
+        Assert.DoesNotContain(HtmlEncoder.Default.Encode(WorkbenchStrings.ProgressTaskGone), html);
+        Assert.DoesNotContain("Private deploy", html);
     }
 
     [TestMethod]

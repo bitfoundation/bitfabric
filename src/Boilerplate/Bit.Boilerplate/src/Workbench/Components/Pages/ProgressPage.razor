@@ -341,7 +341,7 @@
                 {
                     <div class="gone">
                         <BitIcon IconName="@BitIconName.TimelineProgress" />
-                        <BitText Typography="BitTypography.Body1">@Localizer[nameof(WorkbenchStrings.ProgressTaskGone)]</BitText>
+                        <BitText Typography="BitTypography.Body1">@Localizer[reviewSession.CanSeeTasks ? nameof(WorkbenchStrings.ProgressTaskGone) : nameof(WorkbenchStrings.ProgressVisitorText)]</BitText>
                     </div>
                 }
             </main>
