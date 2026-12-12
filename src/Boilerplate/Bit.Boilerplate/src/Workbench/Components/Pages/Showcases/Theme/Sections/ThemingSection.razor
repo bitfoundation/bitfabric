@@ -1,0 +1,38 @@
+@inherits WorkbenchComponentBase
+
+<ThemeSection Id="theming" Title="@Localizer[nameof(WorkbenchStrings.ThemeTheming)]" Hint="@Localizer[nameof(WorkbenchStrings.ThemeTweaksHint)]">
+    <ComponentStates Name="BitAccentColorSwitcher" Wide>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitAccentColorSwitcher />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitAccentColorSwitcher Disabled />
+        </StateSample>
+    </ComponentStates>
+
+    @* Its picker offers only the app's own design system, the only one whose stylesheet the page has. *@
+    <ComponentStates Name="BitThemeSwitcher" Wide>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitThemeSwitcher DesignSystems="designSystems"
+                              NoDesignSystem="@(designSystems.Length == 0)"
+                              DesignSystemTitle="@DesignSystemText"
+                              DarkSchemeTitle="@DarkSchemeText"
+                              LightSchemeTitle="@LightSchemeText"
+                              OnChange="ReportTheme" />
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.CompareThemes)]">
+            <BitThemeSwitcher NoDesignSystem
+                              DarkSchemeTitle="@DarkSchemeText"
+                              LightSchemeTitle="@LightSchemeText"
+                              OnChange="ReportTheme" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitThemeSwitcher DesignSystems="designSystems"
+                              NoDesignSystem="@(designSystems.Length == 0)"
+                              DesignSystemTitle="@DesignSystemText"
+                              DarkSchemeTitle="@DarkSchemeText"
+                              LightSchemeTitle="@LightSchemeText"
+                              Disabled />
+        </StateSample>
+    </ComponentStates>
+</ThemeSection>

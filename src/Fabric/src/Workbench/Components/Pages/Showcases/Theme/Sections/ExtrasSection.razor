@@ -65,6 +65,35 @@
         </StateSample>
     </ComponentStates>
 
+    @* Each sample edits a copy of its own; the error marks a closing time past the shop's. *@
+    <ComponentStates Name="BitCodeEditor" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStatePlaceholder)">
+            <div class="code-box">
+                <BitCodeEditor Label="@SettingsText" Language="json" Placeholder="@SettingsPlaceholder" />
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateFilled)">
+            <div class="code-box">
+                <BitCodeEditor Label="@SettingsText" Language="json" @bind-Value="storeSettings[0]" />
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateError)">
+            <div class="code-box">
+                <BitCodeEditor Label="@SettingsText" Language="json" @bind-Value="storeSettings[1]" Diagnostics="settingsDiagnostics" />
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateReadOnly)">
+            <div class="code-box">
+                <BitCodeEditor Label="@SettingsText" Language="json" Value="@ExtrasSamples.StoreSettings" ReadOnly />
+            </div>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <div class="code-box">
+                <BitCodeEditor Label="@SettingsText" Language="json" Value="@ExtrasSamples.StoreSettings" Disabled />
+            </div>
+        </StateSample>
+    </ComponentStates>
+
     @* History is off, so the rows keep their order whatever ran before; the modal palette the trigger opens is at the end. *@
     <ComponentStates Name="BitCommandPalette" Full>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemePickersInline)]">
@@ -252,6 +281,28 @@
                     </ItemTemplate>
                 </BitInfiniteScrolling>
             </div>
+        </StateSample>
+    </ComponentStates>
+
+    @* Each sample moves cards of its own. *@
+    <ComponentStates Name="BitKanban" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitKanban @bind-Items="taskLists[0]" Columns="taskColumns[0]" ColumnKey="task => task.Status" SetColumnKey="(task, status) => task.Status = status" ItemLabel="task => task.Title" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateSelected)">
+            <BitKanban @bind-Items="taskLists[1]" @bind-SelectedItems="selectedTasks" Columns="taskColumns[1]" ColumnKey="task => task.Status" SetColumnKey="(task, status) => task.Status = status" ItemLabel="task => task.Title" MultiDrag />
+        </StateSample>
+        <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeExtrasOverItsLimit)]">
+            <BitKanban @bind-Items="taskLists[2]" Columns="taskColumns[2]" ColumnKey="task => task.Status" SetColumnKey="(task, status) => task.Status = status" ItemLabel="task => task.Title" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateCollapsed)">
+            <BitKanban @bind-Items="taskLists[3]" Columns="taskColumns[3]" ColumnKey="task => task.Status" SetColumnKey="(task, status) => task.Status = status" ItemLabel="task => task.Title" Collapsible />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateEmpty)">
+            <BitKanban Items="noTasks" Columns="taskColumns[4]" ColumnKey="task => task.Status" ItemLabel="task => task.Title" EmptyText="@NothingYetText" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitKanban Items="taskLists[4]" Columns="taskColumns[5]" ColumnKey="task => task.Status" ItemLabel="task => task.Title" Collapsible Disabled />
         </StateSample>
     </ComponentStates>
 

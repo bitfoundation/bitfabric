@@ -2537,6 +2537,9 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>IA</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Temas</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Densidad</value>
     </data>
@@ -3639,6 +3642,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>No se muestra aquí: {0}, que toma el control del desplazamiento con teclado de la página en la que está. El propio armazón de la app es uno.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Supera el límite</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>País</value>

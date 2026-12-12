@@ -2537,6 +2537,9 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Temaer</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Tæthed</value>
     </data>
@@ -3639,6 +3642,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>Vises ikke her: {0}, som overtager tastaturscrollingen på den side, den ligger på. Appens egen shell er en af dem.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Over grænsen</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>Land</value>

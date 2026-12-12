@@ -1986,6 +1986,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>KI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Designs</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>Nur diese Ansicht ändert sich. Wenn Ihnen etwas gefällt, bitten Sie Ihren Agenten, es ins Design der App zu übernehmen.</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Dichte</value>
     </data>
@@ -2837,6 +2843,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>Hier nicht gezeigt: {0}, weil es das Scrollen per Tastatur auf der Seite übernimmt, auf der es liegt. Die App selbst nutzt es als Hülle.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Über der Grenze</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>Land</value>

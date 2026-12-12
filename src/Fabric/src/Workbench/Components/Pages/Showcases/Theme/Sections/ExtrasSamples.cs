@@ -85,6 +85,28 @@ public static class ExtrasSamples
         (nameof(WorkbenchStrings.PosPaymentGiftCard), 380)
     ];
 
+    /// <summary>The team's tasks on the kanban board, as resource keys with the key of the column each is in.</summary>
+    public static readonly (string TitleKey, string Status)[] Tasks =
+    [
+        (nameof(WorkbenchStrings.ThemeAiOrderTheOatMilk), "todo"),
+        (nameof(WorkbenchStrings.ThemeAiDraftTheHolidayOpeningHours), "todo"),
+        (nameof(WorkbenchStrings.ThemeAiRestockTheUtrechtStore), "doing"),
+        (nameof(WorkbenchStrings.ThemeExtrasMenuTasting), "doing"),
+        (nameof(WorkbenchStrings.ThemeAiSendTheOrderToThe), "done"),
+        (nameof(WorkbenchStrings.ThemeExtrasBaristaTraining), "done")
+    ];
+
+    /// <summary>The Amsterdam store's settings, for the code editor; line 4 holds its closing time.</summary>
+    public const string StoreSettings = """
+        {
+            "store": "Amsterdam",
+            "opens": "07:00",
+            "closes": "18:00",
+            "delivery": true,
+            "specials": ["Cold brew", "Carrot cake"]
+        }
+        """;
+
     /// <summary>An amount in euros, in the current culture's number format.</summary>
     public static string Money(decimal value)
     {

@@ -1986,6 +1986,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>主题切换</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>只有此视图会改变。看到满意的效果后，请让您的智能体把它写进应用的主题。</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>密度</value>
     </data>
@@ -2837,6 +2843,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>此处未展示：{0}，它会接管所在页面的键盘滚动。应用自身的外壳就使用了它。</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>超出上限</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>国家/地区</value>

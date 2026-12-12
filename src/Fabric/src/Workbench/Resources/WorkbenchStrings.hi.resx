@@ -1986,6 +1986,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>एआई</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>थीमिंग</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>सिर्फ़ यह व्यू बदलता है। जो पसंद आए, उसे ऐप की थीम में डालने के लिए अपने एजेंट से कहें।</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>घनत्व</value>
     </data>
@@ -2837,6 +2843,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>यहाँ नहीं दिखाया गया: {0}, जो जिस पेज पर होता है उसकी कीबोर्ड स्क्रॉलिंग अपने हाथ में ले लेता है। ऐप का अपना शेल इसी का एक उदाहरण है।</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>सीमा से ज़्यादा</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>देश</value>

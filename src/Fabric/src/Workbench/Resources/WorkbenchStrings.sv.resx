@@ -1986,6 +1986,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Teman</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>Bara den här vyn ändras. När du gillar något, be din agent att lägga in det i appens tema.</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Täthet</value>
     </data>
@@ -2837,6 +2843,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>Visas inte här: {0}, som tar över tangentbordsrullningen på sidan den ligger på. Appens eget skal är en sådan.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Över gränsen</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>Land</value>

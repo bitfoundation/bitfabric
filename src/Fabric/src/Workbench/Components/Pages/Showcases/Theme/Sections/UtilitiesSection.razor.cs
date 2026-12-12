@@ -1,6 +1,6 @@
 namespace Bit.Fabric.Workbench.Components.Pages.Showcases.Theme.Sections;
 
-/// <summary>The Utilities category: code blocks, elements, embeds, icons, images, links, long presses, media queries, overlays, pull to refresh, separators, sticky parts, swipes and text.</summary>
+/// <summary>The Utilities category: code blocks, elements, embeds, icons, images, labels, links, long presses, media queries, overlays, pull to refresh, separators, sticky parts, swipes and text.</summary>
 public partial class UtilitiesSection
 {
     /// <summary>The demo people whose avatars the circular images show, by their name's resource key.</summary>
@@ -29,6 +29,8 @@ public partial class UtilitiesSection
     private string pressKey = nameof(WorkbenchStrings.ThemeUtilitiesPressAndHoldHere);
 
     private string PressLabel => Localizer[nameof(WorkbenchStrings.ThemeUtilitiesPressAndHoldTheBox)];
+
+    private string NameLabel => Localizer[nameof(WorkbenchStrings.ThemeName)];
 
     private string StoreMapTitle => Localizer[nameof(WorkbenchStrings.ThemeUtilitiesMapOf), Localizer[ExtrasSamples.Stores[0].NameKey]];
 

@@ -1989,6 +1989,12 @@
     <data name="ThemeAi" xml:space="preserve">
         <value>AI</value>
     </data>
+    <data name="ThemeTheming" xml:space="preserve">
+        <value>Theming</value>
+    </data>
+    <data name="ThemeTweaksHint" xml:space="preserve">
+        <value>Only this view changes. When you like one, ask your agent to put it in the app's theme.</value>
+    </data>
     <data name="ThemeSwitchDensity" xml:space="preserve">
         <value>Density</value>
     </data>
@@ -2840,6 +2846,9 @@
     </data>
     <data name="ThemeExtrasNotShownHereWhichTakes" xml:space="preserve">
         <value>Not shown here: {0}, which takes over the keyboard scrolling of the page it is on. The app's own shell is one.</value>
+    </data>
+    <data name="ThemeExtrasOverItsLimit" xml:space="preserve">
+        <value>Over its limit</value>
     </data>
     <data name="ThemeExtrasCountry" xml:space="preserve">
         <value>Country</value>
