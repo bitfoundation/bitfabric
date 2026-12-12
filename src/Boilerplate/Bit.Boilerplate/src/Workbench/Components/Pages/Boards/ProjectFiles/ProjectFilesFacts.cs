@@ -302,7 +302,7 @@ public static class ProjectFilesFacts
         """, [3, 5]);
 
     public static readonly GuideExcerpt DevContainer = new(DevContainerFile, """
-        "image": "mcr.microsoft.com/dotnet/sdk:11.0.100",
+        "image": "mcr.microsoft.com/dotnet/sdk:11.0.101",
         "waitFor": "onCreateCommand",
         "onCreateCommand": "dotnet tool install --global Bit.Cli --version 11.1.0 && /root/.dotnet/tools/bit setup --yes",
         "forwardPorts": [ 2030, 2031, 2032, 2033, 4030, 5030, 5031 ],

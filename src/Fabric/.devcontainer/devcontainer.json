@@ -1,6 +1,6 @@
 {
     "name": "Bit.Fabric",
-    "image": "mcr.microsoft.com/dotnet/sdk:11.0.100",
+    "image": "mcr.microsoft.com/dotnet/sdk:11.0.101",
     "hostRequirements": {
         "cpus": 4
     },

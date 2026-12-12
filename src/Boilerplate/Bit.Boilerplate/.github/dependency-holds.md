@@ -23,5 +23,3 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | CommunityToolkit.Datasync.* | 10.2.0 | net10.0 | The client brings `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5, while `Bit.Bsqlite` for .NET 10 asks for `SQLitePCLRaw.core` [2.1.13, 3.0.0), and the restore fails with NU1107. |
 | Microsoft.Agents.AI | 1.29.0 | net10.0 | It asks for `Microsoft.Extensions.AI` 11.0.1, while the .NET 10 group stays on 10.11.1 (the `Microsoft.Extensions.*` rows), and the restore fails with NU1605. |
 | Microsoft.Agents.AI.Hosting | 1.29.0-preview.261207.1 | net10.0 | The same, through `Microsoft.Agents.AI` 1.29.0. |
-| Microsoft.Maui.Controls | 11.0.20 |  | It asks for `Microsoft.Extensions.*` 11.0.1, which nuget.org doesn't have before .NET 11.0.1 ships, and the restore fails with NU1102. |
-| Microsoft.AspNetCore.Components.WebView.* | 11.0.20 |  | They ask for `Microsoft.AspNetCore.Components.WebView` 11.0.1, which nuget.org doesn't have before .NET 11.0.1 ships, and the restore fails with NU1102. |
