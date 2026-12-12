@@ -155,13 +155,24 @@ public static partial class Program
             if (Uri.TryCreate(serverApiAddress, UriKind.Absolute, out _) is false)
                 throw new InvalidOperationException($"'{serverApiAddress}' is not an absolute address. Set ServerAddress (or ServerSideHttpClientBaseAddress) in appsettings.json.");
 
+            var publicServerAddressHeaders = GetPublicServerAddressHeaders(configuration, settings.ServerSideHttpClientBaseAddress, requestBaseUrl: null);
+
             // /api is here mostly for the two endpoints that set and remove the pre-rendering http cookie, which the client sends to this host.
             // If you're changing this to forward more, first check whether the client is connecting straight to the server api's address: that is faster.
             foreach (var pattern in new[] { "/api/{**catch-all}", "/hangfire/{**catch-all}" })
             {
-                // The api trusts this host's X-Forwarded-* headers: drop whatever the caller sent and set the client's ip alone,
-                // as the pre-rendering HttpClient does, so the api keeps seeing its own host.
-                app.MapForwarder(pattern, serverApiAddress, transform => transform.AddXForwarded(ForwardedTransformActions.Remove).AddXForwardedFor());
+                // The api trusts this host's X-Forwarded-* headers: drop whatever the caller sent and set the client's ip, and
+                // the api's public address when it is reached at a private one, as the pre-rendering HttpClient does, so the
+                // api keeps seeing its own host.
+                app.MapForwarder(pattern, serverApiAddress, transform =>
+                {
+                    transform.AddXForwarded(ForwardedTransformActions.Remove).AddXForwardedFor();
+
+                    foreach (var (name, value) in publicServerAddressHeaders)
+                    {
+                        transform.AddRequestHeader(name, value, append: false);
+                    }
+                });
             }
 
             app.UseSiteMap();

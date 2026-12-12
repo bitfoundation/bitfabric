@@ -23,6 +23,9 @@ public partial class ServerWebSettings : ClientWebSettings
     /// However, during pre-rendering or in Blazor Server/Auto mode, using a local address
     /// such as <c>http://localhost:8080</c> is much more efficient.
     /// This optional setting allows overriding HttpClient's BaseAddress specifically for the server project.
+    /// The calls made over it tell the api the visitor's ip and the scheme and host of <see cref="ClientCoreSettings.ServerAddress"/>,
+    /// which the api takes from this server's address once its <c>ForwardedHeaders</c> trusts it, and the host once its
+    /// <c>TrustedOrigins</c> lists its own public address.
     /// </summary>
     public string? ServerSideHttpClientBaseAddress { get; set; }
 

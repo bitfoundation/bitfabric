@@ -12,6 +12,12 @@ namespace Boilerplate.Tests.Internal.Features.Diagnostics;
 /// their own way and a forwarding rule right for one can be wrong for another. Each path also has to agree on who is
 /// calling: a token that reaches http but not the hub's handshake is the same kind of per-path gap.
 /// </para>
+/// <para>
+/// A prerender and a Blazor Server session call the api from the web app's server, which runs on this machine as the
+/// demos do. When that call reaches the api the wrong way, the api reports the server's address, which is this
+/// machine's: so the pages are asked from the browser, which runs on another machine when PLAYWRIGHT_SERVER_ENDPOINT
+/// says so, and an answer that is this machine's address proves nothing either way.
+/// </para>
 /// </summary>
 [TestClass, Retry(2)]
 public partial class ClientIpForwardingTests : AppTestBase
@@ -50,6 +56,7 @@ public partial class ClientIpForwardingTests : AppTestBase
 
         // The browser's, which is not this machine's when the browser runs on another one.
         var publicIps = await PublicIpProvider.ResolveFromBrowser(page.Context);
+        var serverIps = await PublicIpProvider.ResolveThisMachine(TestContext.CancellationToken);
 
         if (signedIn)
         {
@@ -65,47 +72,60 @@ public partial class ClientIpForwardingTests : AppTestBase
 
         // The page runs itself over http on load. Matched by name, so the second half can't pass on the first's answer.
         await Expect(report).ToContainTextAsync("Via: Http", patience);
-        await AssertPublicIp(report, publicIps);
+        await AssertPublicIp(report, publicIps, serverIps);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Ask over SignalR" }).ClickAsync();
 
         await Expect(report).ToContainTextAsync("Via: SignalR", patience);
-        await AssertPublicIp(report, publicIps);
+        await AssertPublicIp(report, publicIps, serverIps);
     }
 
-    private async Task AssertPublicIp(ILocator report, IReadOnlyCollection<string> publicIps)
+    private async Task AssertPublicIp(ILocator report, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps)
     {
         var rendered = await report.InnerTextAsync();
 
-        var reportedIp = ReadClientIps(rendered).Single();
-
-        Assert.Contains(reportedIp, publicIps,
-            $"The api reported '{reportedIp}' as the browser's ip, which is none of [{string.Join(", ", publicIps)}]. Report:{Environment.NewLine}{rendered}");
+        AssertBrowsersIp(ReadClientIps(rendered).Single(), publicIps, serverIps, $"Report:{Environment.NewLine}{rendered}");
     }
 
     /// <summary>
-    /// Fetched with a plain http client, so only the server-side render runs - where the ip travels furthest. Todo's
-    /// web app calls a separate api, Sales' api is part of the same app, so the two rows cover a hop that exists and
-    /// one that does not. Nothing to sign in with here, so only the anonymous half.
+    /// The browser's ip and none of the server's. One that is both, such as the address a network's machines share
+    /// behind NAT, can't tell a forwarded ip from the server's own.
     /// </summary>
-    [TestMethod, TestCategory(TestCategories.Api)]
+    private static void AssertBrowsersIp(string reportedIp, IReadOnlyCollection<string> publicIps, IReadOnlyCollection<string> serverIps, string source)
+    {
+        Assert.Contains(reportedIp, publicIps,
+            $"The api reported '{reportedIp}' as the browser's ip, which is none of [{string.Join(", ", publicIps)}]{(serverIps.Contains(reportedIp) ? ", but is the server's own" : "")}. {source}");
+
+        if (serverIps.Contains(reportedIp))
+            Assert.Inconclusive($"The api reported '{reportedIp}', which is the browser's ip and the server's as well, so it can't tell the two apart. Run the browser on a machine with an address of its own (PLAYWRIGHT_SERVER_ENDPOINT).");
+    }
+
+    /// <summary>
+    /// The page's document alone, as the browser receives it, so only the server-side render runs - where the ip travels
+    /// furthest. Todo's web app calls a separate api, Sales' api is part of the same app, so the two rows cover a hop that
+    /// exists and one that does not. Nothing to sign in with here, so only the anonymous half.
+    /// </summary>
+    [TestMethod, TestCategory(TestCategories.Web)]
     [DataRow(App.Todo, DisplayName = "Todo (standalone API)")]
     [DataRow(App.Sales, DisplayName = "Sales (integrated API)")]
     public async Task PrerenderedDiagnosticPage_Should_ReportTheClientsPublicIp_AndAnAnonymousCaller(App app)
     {
-        var publicIps = await PublicIpProvider.Resolve(TestContext.CancellationToken);
+        var publicIps = await PublicIpProvider.ResolveFromBrowser(Context);
+        var serverIps = await PublicIpProvider.ResolveThisMachine(TestContext.CancellationToken);
 
-        using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
-        var html = await httpClient.GetStringAsync(new Uri(new Uri(DeployedApps.AddressOf(app)), "diagnostic"), TestContext.CancellationToken);
+        // No script or style: the app never starts, so nothing but the render asks the api.
+        await Page.RouteAsync("**/*", route => route.Request.IsNavigationRequest ? route.ContinueAsync() : route.AbortAsync());
+
+        var response = await Page.GotoAsync(new Uri(new Uri(DeployedApps.AddressOf(app)), "diagnostic").ToString(),
+                                            new() { WaitUntil = WaitUntilState.Commit, Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+
+        var html = await response!.TextAsync();
 
         Assert.Contains("Client IP:", html, $"{app}'s prerendered html carries no diagnostic report, so the page never ran server-side.");
 
         var decoded = WebUtility.HtmlDecode(html);
 
-        var reportedIp = ReadClientIps(decoded).First();
-
-        Assert.Contains(reportedIp, publicIps,
-            $"{app}'s prerender resolved '{reportedIp}' as the caller's ip, which is none of [{string.Join(", ", publicIps)}].");
+        AssertBrowsersIp(ReadClientIps(decoded).First(), publicIps, serverIps, $"It came from {app}'s prerender.");
 
         AssertCaller(decoded, signedIn: false, sessionId: null);
     }

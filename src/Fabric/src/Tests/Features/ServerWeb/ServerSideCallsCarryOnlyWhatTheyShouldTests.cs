@@ -1,4 +1,5 @@
 using Microsoft.Net.Http.Headers;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 
@@ -68,6 +69,55 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
                 () => anonymousHttpClient.GetAsync($"api/v1/User/{nameof(IUserController.GetCurrentUser)}", TestContext.CancellationToken),
                 "An anonymous visitor's call goes out as the user signed in before her.");
         }
+    }
+
+    /// <summary>
+    /// <c>ServerSideHttpClientBaseAddress</c> takes Server.Web's calls to a private address of the api, such as its
+    /// container's or a loopback binding, while the visitor and the api's links know only its public address. The api has
+    /// to see each call as if it had come in there: from the visitor's ip, over the public scheme, at the public host -
+    /// otherwise it redirects the call to https wherever it knows an https port, and hands back links, such as the external
+    /// sign-in one, to the private address, which the browser cannot open.
+    /// </summary>
+    [TestMethod]
+    public async Task ServerSideCallsOverAPrivateAddressReachTheApiAtItsPublicAddress()
+    {
+        var publicAddress = new Uri("https://api.example.com/");
+
+        await using var server = new AppTestServer();
+
+        // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
+        await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
+                           configureTestConfiguration: configuration =>
+                           {
+                               configuration["ServerAddress"] = publicAddress.ToString();
+                               configuration["ServerSideHttpClientBaseAddress"] = server.ApiAppAddress.ToString();
+                           })
+            .Start(TestContext.CancellationToken);
+
+        await using var scope = server.WebApp.Services.CreateAsyncScope();
+
+        var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+        httpContext.Request.Scheme = server.WebAppAddress.Scheme;
+        httpContext.Request.Host = new HostString(server.WebAppAddress.Authority);
+        httpContext.Connection.RemoteIpAddress = IPAddress.Parse("198.51.100.9");
+        scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
+
+        var report = string.Join(Environment.NewLine, await scope.ServiceProvider.GetRequiredService<IDiagnosticController>()
+            .PerformDiagnostic(signalRConnectionId: null, pushNotificationSubscriptionDeviceId: null, TestContext.CancellationToken)
+            .ToArrayAsync(TestContext.CancellationToken));
+
+        Assert.Contains("Client IP: 198.51.100.9", report, $"The api counts the call against another ip than the visitor's.{Environment.NewLine}{report}");
+        Assert.Contains($"Endpoint: GET {publicAddress}api/v1/Diagnostic/PerformDiagnostic", report, $"The api takes the private address for the one it was reached at.{Environment.NewLine}{report}");
+
+        var externalSignInUri = await scope.ServiceProvider.GetRequiredService<IIdentityController>().GetExternalSignInUri("Google", cancellationToken: TestContext.CancellationToken);
+
+        Assert.StartsWith(publicAddress.ToString(), externalSignInUri, "The browser is sent to the api's private address to sign in.");
+
+        // The browser's own calls to this host's /api take the same way in.
+        using var browser = new HttpClient { BaseAddress = server.WebAppAddress };
+        var forwardedReport = await browser.GetStringAsync("api/v1/Diagnostic/PerformDiagnostic", TestContext.CancellationToken);
+
+        Assert.Contains($"Endpoint: GET {publicAddress}api/v1/Diagnostic/PerformDiagnostic", forwardedReport, $"The api takes the private address for the one a forwarded call reached it at.{Environment.NewLine}{forwardedReport}");
     }
 
     /// <summary>What Server.Web's own HttpClient is: the app's handler chain on the shared transport, which the server owns.</summary>
