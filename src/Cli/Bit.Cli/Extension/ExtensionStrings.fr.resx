@@ -232,8 +232,8 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>Ce que bit a installé sur cet ordinateur</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here." xml:space="preserve">
-    <value>Désactivé : le paramètre de télémétrie de VS Code lui-même est désactivé, donc bit n'envoie d'ici que le rapport d'erreur d'une exécution qui échoue.</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>Désactivé : le paramètre de télémétrie de VS Code lui-même est désactivé, donc chaque commande bit sur cet ordinateur n'envoie que le rapport d'erreur d'une exécution qui échoue.</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Désactivé : {0} le désactive sur cet ordinateur.</value>

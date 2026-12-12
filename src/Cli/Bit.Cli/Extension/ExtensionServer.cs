@@ -33,7 +33,12 @@ public static class ExtensionServer
 
         host.Changed += () =>
         {
-            if (host.State.TelemetryLevel is "off")
+            if (host.State.IsKnown)
+            {
+                cli.Settings.FollowVsCodeTelemetry(host.State.TelemetryLevel is not "all");
+            }
+
+            if (host.State.TelemetryLevel is not "all")
             {
                 cli.Telemetry.SendErrorsOnly();
             }

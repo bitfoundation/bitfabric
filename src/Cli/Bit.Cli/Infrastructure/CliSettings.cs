@@ -18,16 +18,21 @@ public sealed class CliSettings
     {
         var path = Path.Combine(environment.BitDirectory, "settings.json");
 
+        return new CliSettings(path, Read(path));
+    }
+
+    private static JsonObject Read(string path)
+    {
         try
         {
             if (File.Exists(path) && JsonNode.Parse(File.ReadAllText(path)) is JsonObject existing)
-                return new CliSettings(path, existing);
+                return existing;
         }
         catch (Exception exp) when (exp is JsonException or IOException or UnauthorizedAccessException)
         {
         }
 
-        return new CliSettings(path, []);
+        return [];
     }
 
     public string? Telemetry
@@ -101,6 +106,33 @@ public sealed class CliSettings
     {
         get => root["dotnetTelemetryOptOutByBit"]?.GetValueKind() is JsonValueKind.True;
         set => root["dotnetTelemetryOptOutByBit"] = value;
+    }
+
+    /// <summary>
+    /// Whether VS Code's own telemetry setting was below all when bit's extension last saw it: then every bit run on this computer,
+    /// a terminal's too, sends only a failed run's error report (TelemetryDecision).
+    /// </summary>
+    public bool VsCodeTelemetryOff
+    {
+        get => root["vsCodeTelemetryOff"]?.GetValueKind() is JsonValueKind.True;
+        set => root["vsCodeTelemetryOff"] = value;
+    }
+
+    /// <summary>
+    /// Keeps <see cref="VsCodeTelemetryOff"/> as VS Code says it is now, saved over the file as it is on disk, so a setting another
+    /// bit saved while this one ran stays.
+    /// </summary>
+    public void FollowVsCodeTelemetry(bool off)
+    {
+        VsCodeTelemetryOff = off;
+
+        var saved = new CliSettings(path, Read(path));
+
+        if (saved.VsCodeTelemetryOff != off)
+        {
+            saved.VsCodeTelemetryOff = off;
+            saved.Save();
+        }
     }
 
     public bool IsFirstRun { get; private set; }

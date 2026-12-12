@@ -15,4 +15,4 @@ bit, which `bit new` and `bit setup` install with .NET. Without it, the extensio
 
 ## Telemetry
 
-The extension sends nothing itself. Its pages are served by bit, which sends error reports and the options you pick by default, never names, paths or file contents, and follows VS Code's own telemetry setting: at `off`, only a failed run's error report is sent. Turn bit's off for a project with "Send bit's reports" under Settings on the bit tab, or `bit telemetry off --project`; [bit's README](https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#telemetry) says what is sent.
+The extension sends nothing itself. Its pages are served by bit, which sends error reports and the options you pick by default, never names, paths or file contents, and follows VS Code's own telemetry setting: at `off`, every bit command on this computer, in a terminal too, sends only a failed run's error report. Turn bit's off for a project with "Send bit's reports" under Settings on the bit tab, or `bit telemetry off --project`; [bit's README](https://github.com/bitfoundation/bitfabric/tree/main/src/Cli#telemetry) says what is sent.

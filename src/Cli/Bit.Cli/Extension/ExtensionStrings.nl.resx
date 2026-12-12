@@ -232,8 +232,8 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>Wat bit op deze computer heeft klaargezet</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here." xml:space="preserve">
-    <value>Uit: de telemetrie-instelling van VS Code zelf staat uit, dus bit verstuurt van hieruit alleen het foutrapport van een mislukte run.</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>Uit: de telemetrie-instelling van VS Code zelf staat uit, dus elke bit-opdracht op deze computer verstuurt alleen het foutrapport van een mislukte run.</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Uit: {0} zet het uit op deze computer.</value>

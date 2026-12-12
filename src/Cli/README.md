@@ -701,12 +701,13 @@ Every run that fails, or has a step fail, is sent whole, at every setting. While
 | see the setting and why | `bit telemetry` |
 | change it | `bit telemetry off` (or `errors`, the same) or `bit telemetry all` |
 | change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
+| follow VS Code | VS Code's own telemetry setting below `all` turns bit's off on that computer, in a terminal too, once bit's VS Code extension has seen it, and back on when it returns to `all` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
 | turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
 | see exactly what is sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr as it sends it, every run included |
 | cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
-When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, all, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off is sent as one with it off: only its error report, if it fails.
+When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then VS Code's setting at off, then the project's own setting, then yours, then the default, all, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off is sent as one with it off: only its error report, if it fails.
 
 The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 

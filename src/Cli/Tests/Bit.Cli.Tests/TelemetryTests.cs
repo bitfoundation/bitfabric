@@ -99,6 +99,29 @@ public class TelemetryTests
         Assert.AreEqual(reason, decision.Reason);
     }
 
+    /// <summary>
+    /// To the customer bit and its VS Code extension are one product: VS Code's telemetry at off turns bit's off in every
+    /// project, a terminal's runs too, over the project's own setting and the user's, and its error reports still go.
+    /// </summary>
+    [TestMethod]
+    public void VsCodesTelemetryAtOff_Should_TurnBitsOffEverywhere()
+    {
+        using var host = new TestHost();
+        host.Services.Settings.Telemetry = "all";
+        var folder = Project(host, "Shop", Guid.NewGuid());
+        SetForProject(host, folder, "all");
+
+        host.Services.Settings.VsCodeTelemetryOff = true;
+        var off = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder);
+
+        Assert.AreEqual(TelemetryLevel.Errors, off.Level);
+        Assert.AreEqual(TelemetryDecision.VsCodeReason, off.Reason);
+        Assert.IsTrue(off.Reports, "A failed run's error report still goes.");
+
+        host.Services.Settings.VsCodeTelemetryOff = false;
+        Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level, "Back on, the project's own setting decides again.");
+    }
+
     /// <summary>The setting follows the project's id, so another clone of it, made elsewhere, has it too; another project doesn't.</summary>
     [TestMethod]
     public void AProjectsSetting_Should_FollowItsProjectIdIntoEveryClone()

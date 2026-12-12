@@ -18,12 +18,12 @@ public partial class SettingsPanel
 
     private bool IsOn => Decision.Level is TelemetryLevel.All;
 
-    /// <summary>A variable, or VS Code's own setting at off, decides, and the project's setting can't change that.</summary>
-    private bool CanChange => State.TelemetryLevel is not "off"
+    /// <summary>A variable, or VS Code's own setting below all, decides, and the project's setting can't change that.</summary>
+    private bool CanChange => State.TelemetryLevel is "all"
         && Decision.Reason is TelemetryDecision.ProjectReason or TelemetryDecision.UserReason or TelemetryDecision.DefaultReason or TelemetryDecision.MaxVariable;
 
-    private string Note => State.TelemetryLevel is "off"
-        ? L["Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here."]
+    private string Note => State.TelemetryLevel is not "all" || Decision.Reason is TelemetryDecision.VsCodeReason
+        ? L["Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report."]
         : CanChange is false
             ? L["Off: {0} turns it off on this computer.", Decision.Reason]
             : IsOn

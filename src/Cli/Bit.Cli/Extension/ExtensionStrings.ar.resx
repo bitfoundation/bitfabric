@@ -232,8 +232,8 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>ما الذي جهّزه bit على هذا الحاسوب</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here." xml:space="preserve">
-    <value>متوقف: إعداد القياس عن بُعد في VS Code نفسه متوقف، لذا لا يرسل bit من هنا إلا تقرير الخطأ لتشغيل فشل.</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>متوقف: إعداد القياس عن بُعد في VS Code نفسه متوقف، لذا لا يرسل أي أمر bit على هذا الكمبيوتر إلا تقرير الخطأ لتشغيل فشل.</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>متوقف: {0} يوقفه على هذا الحاسوب.</value>

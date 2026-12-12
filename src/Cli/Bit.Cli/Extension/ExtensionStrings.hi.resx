@@ -232,8 +232,8 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>bit ने इस कंप्यूटर पर क्या सेट किया</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends only a failed run's error report from here." xml:space="preserve">
-    <value>बंद: VS Code की अपनी टेलीमेट्री सेटिंग बंद है, इसलिए bit यहाँ से सिर्फ़ फ़ेल हुए रन की एरर रिपोर्ट भेजता है।</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>बंद: VS Code की अपनी टेलीमेट्री सेटिंग बंद है, इसलिए इस कंप्यूटर पर हर bit कमांड सिर्फ़ फ़ेल हुए रन की एरर रिपोर्ट भेजती है।</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>बंद: {0} इसे इस कंप्यूटर पर बंद करता है।</value>

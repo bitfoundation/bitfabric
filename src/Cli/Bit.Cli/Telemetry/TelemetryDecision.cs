@@ -32,6 +32,8 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
 
     public const string ProjectReason = "this project's setting";
 
+    public const string VsCodeReason = "VS Code's telemetry setting";
+
     public static TelemetryLevel? ParseLevel(string? value) => value?.Trim().ToLowerInvariant() switch
     {
         "off" or "false" or "0" or "none" or "no" or "errors" or "error" => TelemetryLevel.Errors,
@@ -79,6 +81,10 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string R
             if (ParseLevel(variable) is { } fromVariable)
                 return new(fromVariable, false, "BIT_CLI_TELEMETRY", canSend);
         }
+
+        // To the customer bit and its extension are one product: VS Code's off is bit's off, in a terminal too.
+        if (settings.VsCodeTelemetryOff)
+            return new(TelemetryLevel.Errors, false, VsCodeReason, canSend);
 
         // The file is read first: without one, finding the project is work for nothing.
         if (folder is not null && ProjectSettings.Load(environment) is { IsEmpty: false } projects && ProjectKey.Find(folder) is { } project
