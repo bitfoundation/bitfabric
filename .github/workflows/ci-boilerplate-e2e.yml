@@ -95,6 +95,10 @@ jobs:
     - name: Create project with bit new
       run: bit new TestPostgreSQL --framework net10.0 --database PostgreSQL --module Sales --signalR --aspire --redis --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
 
+    - name: Verify the Android release build obfuscates with R8
+      working-directory: TestPostgreSQL
+      run: test "$(dotnet msbuild src/Client/TestPostgreSQL.Client.Maui/TestPostgreSQL.Client.Maui.csproj -getProperty:AndroidR8ObfuscationMode -p:TargetFramework=net10.0-android -p:Configuration=Release -p:Environment=Production)" = private-members
+
     - name: Verify the new project passes its own CI's code checks
       working-directory: TestPostgreSQL
       run: |
