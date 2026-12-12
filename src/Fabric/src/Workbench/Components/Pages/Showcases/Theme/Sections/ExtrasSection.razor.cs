@@ -28,6 +28,9 @@ public partial class ExtrasSection
     /// <summary>The cards of the kanban board's empty sample.</summary>
     private static readonly List<ExtrasTask> noTasks = [];
 
+    /// <summary>The tiles of the tile layout's empty sample.</summary>
+    private static readonly List<ExtrasTile> noTiles = [];
+
     /// <summary>The invoice of the first order, for the PDF viewer.</summary>
     private static readonly BitPdfSource invoice = BitPdfSource.FromBytes(ExtrasSamplePdf.Bytes, "invoice-8042.pdf");
 
@@ -86,6 +89,7 @@ public partial class ExtrasSection
     private IList<ExtrasTask>[] taskLists = [];
     private BitKanbanColumn[][] taskColumns = [];
     private IReadOnlyCollection<ExtrasTask> selectedTasks = [];
+    private IList<ExtrasTile>[] tileLists = [];
     private bool isPhone;
     // The calendar view the user picked; until then the default for the screen.
     private BitFullCalendarView? pickedView;
@@ -143,6 +147,9 @@ public partial class ExtrasSection
     private static string SettingsPlaceholder => "{ \"store\": \"Amsterdam\" }";
 
     private string NothingYetText => Localizer[nameof(WorkbenchStrings.PosNoDataYet)];
+
+    /// <summary>Four columns of tiles, or two on phones.</summary>
+    private int TileColumns => isPhone ? 2 : 4;
 
     /// <summary>A day on phones, where a week doesn't fit, a week elsewhere; used until the user picks a view.</summary>
     private BitFullCalendarView CalendarView => pickedView ?? (isPhone ? BitFullCalendarView.Day : BitFullCalendarView.Week);
@@ -271,6 +278,8 @@ public partial class ExtrasSection
             CreateTaskColumns()
         ];
         selectedTasks = [taskLists[1][2]];
+
+        tileLists = [.. Enumerable.Range(0, 3).Select(_ => CreateTiles())];
     }
 
     /// <summary>The team's tasks, as new cards, since a sample's board moves its own.</summary>
@@ -282,6 +291,17 @@ public partial class ExtrasSection
         new() { Key = "todo", Title = Localizer[nameof(WorkbenchStrings.ProgressStepTodo)] },
         new() { Key = "doing", Title = Localizer[nameof(WorkbenchStrings.ProgressStepDoing)], WipLimit = doingLimit },
         new() { Key = "done", Title = Localizer[nameof(WorkbenchStrings.ProgressStepDone)], Collapsed = doneCollapsed }
+    ];
+
+    /// <summary>The shop's figures as dashboard tiles; the revenue spans two columns and today's specials two rows.</summary>
+    private List<ExtrasTile> CreateTiles() =>
+    [
+        new(Localizer[nameof(WorkbenchStrings.ThemeExtrasRevenue)], ExtrasSamples.Money(26500), Columns: 2),
+        new(Localizer[nameof(WorkbenchStrings.ThemeExtrasOrders)], 1284.ToString("N0", CultureInfo.CurrentCulture)),
+        new(Localizer[nameof(WorkbenchStrings.ThemeExtrasNewCustomers)], 48.ToString(CultureInfo.CurrentCulture)),
+        new(Localizer[nameof(WorkbenchStrings.ThemeListsTodaySSpecials)], string.Join(", ", specialNames), Rows: 2),
+        new(Localizer[nameof(WorkbenchStrings.ThemeExtrasStores)], ExtrasSamples.Stores.Length.ToString(CultureInfo.CurrentCulture)),
+        new(Localizer[nameof(WorkbenchStrings.PosTeam)], ExtrasSamples.Staff.Length.ToString(CultureInfo.CurrentCulture))
     ];
 
     /// <summary>

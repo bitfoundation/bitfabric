@@ -565,6 +565,28 @@
         </StateSample>
     </ComponentStates>
 
+    @* Each sample moves tiles of its own, by their headers; phones get two columns, as the calendar's media query tells. *@
+    <ComponentStates Name="BitTileLayout" Full>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
+            <BitTileLayout @bind-Items="tileLists[0]" Columns="TileColumns" ItemLabel="tile => tile.Title" ColumnSpan="tile => tile.Columns" RowSpan="tile => tile.Rows">
+                <ItemTemplate Context="tile"><BitText Typography="BitTypography.H6" Element="p">@tile.Value</BitText></ItemTemplate>
+            </BitTileLayout>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateReadOnly)">
+            <BitTileLayout Items="tileLists[1]" Columns="TileColumns" ItemLabel="tile => tile.Title" ColumnSpan="tile => tile.Columns" RowSpan="tile => tile.Rows" Reorderable="false">
+                <ItemTemplate Context="tile"><BitText Typography="BitTypography.H6" Element="p">@tile.Value</BitText></ItemTemplate>
+            </BitTileLayout>
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateEmpty)">
+            <BitTileLayout Items="noTiles" Columns="TileColumns" ItemLabel="tile => tile.Title" EmptyText="@NothingYetText" />
+        </StateSample>
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <BitTileLayout Items="tileLists[2]" Columns="TileColumns" ItemLabel="tile => tile.Title" ColumnSpan="tile => tile.Columns" RowSpan="tile => tile.Rows" Disabled>
+                <ItemTemplate Context="tile"><BitText Typography="BitTypography.H6" Element="p">@tile.Value</BitText></ItemTemplate>
+            </BitTileLayout>
+        </StateSample>
+    </ComponentStates>
+
     @* A fixed reference date keeps the offsets the same in winter and summer. *@
     <ComponentStates Name="BitTimeZonePicker" Wide>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStatePlaceholder)">
