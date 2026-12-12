@@ -552,7 +552,7 @@
     <value>الانتقال إلى اليوم</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك. اجعله لك وانشره.</value>
+    <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك ولينكس. اجعله لك وانشره.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>الرئيسية</value>
@@ -591,7 +591,7 @@
       <value>الشفرة وقاعدة البيانات والخادم ملكك من البداية، فلا شيء تحتاج إلى تصديره.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS، وكل شيء فيه يعمل بالفعل.</value>
+    <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS ولينكس، وكل شيء فيه يعمل بالفعل.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>كلمة المرور الجديدة</value>

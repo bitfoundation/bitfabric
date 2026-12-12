@@ -34,7 +34,7 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
 
             if (isInternalRequest)
             {
-                AddTenantToUrl(request);
+                SetTenantInUrl(request);
             }
 
             return await base.SendAsync(request, cancellationToken);
@@ -69,7 +69,8 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
 
             if (requestSessionId is not null && accessToken is not null && GetSessionId(accessToken) != requestSessionId) throw;
 
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+            request.Headers.Authorization = accessToken is null ? null : new AuthenticationHeaderValue("Bearer", accessToken);
+            SetTenantInUrl(request); // The refreshed token may name another tenant, or none when the refresh failed.
 
             return await base.SendAsync(request, cancellationToken);
         }
@@ -85,21 +86,27 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
     /// The server answers a signed-in caller from the tenant in its token, and an anonymous caller of the very same url from
     /// the tenant its host resolves to (See TenantProvider). The CDN edge and the browser's http cache key on the url alone,
     /// so the anonymous answer they keep, the host store's catalogue for one, would be handed to this caller as its own.
-    /// With its tenant in the url the caller never asks for a url an anonymous caller asks for.
+    /// With its tenant in the url the caller never asks for a url an anonymous caller asks for, and the server turns the
+    /// request away when that tenant is not its token's (See TenantInUrlMiddleware).
     /// </summary>
-    private static void AddTenantToUrl(HttpRequestMessage request)
+    private static void SetTenantInUrl(HttpRequestMessage request)
     {
         if (request.Method != HttpMethod.Get || request.RequestUri is not { IsAbsoluteUri: true } requestUri)
             return;
 
-        if (IAuthTokenProvider.ParseAccessToken(request.Headers.Authorization?.Parameter, validateExpiry: false).GetTenantId() is not Guid tenantId)
+        var tenantParameterPrefix = $"{AppResponseCacheAttribute.TenantQueryParameterName}=";
+        var parameters = requestUri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries);
+        var otherParameters = parameters.Where(parameter => parameter.StartsWith(tenantParameterPrefix, StringComparison.Ordinal) is false).ToList();
+        var tenantId = IAuthTokenProvider.ParseAccessToken(request.Headers.Authorization?.Parameter, validateExpiry: false).GetTenantId();
+
+        if (tenantId is null && otherParameters.Count == parameters.Length)
             return;
 
-        var query = requestUri.Query.TrimStart('?');
-
-        request.RequestUri = new UriBuilder(requestUri)
+        if (tenantId is not null)
         {
-            Query = FormattableString.Invariant($"{query}{(query.Length is 0 ? "" : "&")}{AppResponseCacheAttribute.TenantQueryParameterName}={tenantId}")
-        }.Uri;
+            otherParameters.Add(FormattableString.Invariant($"{tenantParameterPrefix}{tenantId}"));
+        }
+
+        request.RequestUri = new UriBuilder(requestUri) { Query = string.Join('&', otherParameters) }.Uri;
     }
 }

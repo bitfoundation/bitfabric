@@ -12373,6 +12373,9 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Version minimale de Windows</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Version minimale de Linux</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Version minimale du web</value>
   </data>

@@ -7,7 +7,7 @@
 <p align="center"><b>Build with AI. Own everything.</b></p>
 
 <p align="center">
-  Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows and macOS. The code,
+  Your AI builds your app on your computer, starting full featured on web, Android, iOS, Windows, macOS and Linux. The code,
   the database and the server are yours from the start, so there is nothing to export and nothing to lose if we stop.
 </p>
 

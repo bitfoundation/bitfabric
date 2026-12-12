@@ -2,7 +2,7 @@
 # bit Boilerplate
 
 The project template every bit Fabric project starts from. Your AI builds your app on it, on your computer, full featured
-on web, Android, iOS, Windows and macOS, and the code, the database and the server are yours. Start at
+on web, Android, iOS, Windows, macOS and Linux, and the code, the database and the server are yours. Start at
 [bitfabric.co](https://bitfabric.co).
 
 ## Features
@@ -19,7 +19,7 @@ Generate production-ready **Android**, **iOS**, **Windows**, and **macOS** appli
 [Demos on Google Play, Apple Store & Windows EXE](https://bitfabric.co/features)
 
 ### Client-Side Offline Database
-Full **Entity Framework Core + SQLite** support on the client side with data synchronization across Web, Android, iOS, Windows, and macOS platforms.
+Full **Entity Framework Core + SQLite** support on the client side with data synchronization across Web, Android, iOS, Windows, macOS and Linux platforms.
 
 ### Localization & Globalization
 Complete **multi-language support** with **RTL** (Right-to-Left) and **LTR** (Left-to-Right) layout capabilities built-in.

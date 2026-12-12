@@ -69,6 +69,9 @@
     <Project Path="src/Client/Boilerplate.Client.Windows/Boilerplate.Client.Windows.csproj">
         <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>
+    <Project Path="src/Client/Boilerplate.Client.Linux/Boilerplate.Client.Linux.csproj">
+        <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
   </Folder>
   <Folder Name="/Shared/">
     <Project Path="src/Shared/Boilerplate.Shared.csproj" />

@@ -424,7 +424,7 @@ public static class ErrorHandlingFacts
     public static readonly ErrorHandlingHandler[] ClientHandlers =
     [
         new("WebClientExceptionHandler", "Client.Web", "Blazor WebAssembly, in the browser"),
-        new("MauiExceptionHandler", "Client.Maui", "the Android, iOS, macOS and Windows apps"),
+        new("MauiExceptionHandler", "Client.Maui", "the Android, iOS, macOS, Windows and Linux apps"),
         new("WindowsExceptionHandler", "Client.Windows", "the Windows Forms app"),
         new("WebServerExceptionHandler", "Server.Web", "components running on the server: Blazor Server and pre-rendering")
     ];

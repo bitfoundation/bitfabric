@@ -5215,6 +5215,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>第一版：从您的更改到您的用户，为本项目绘制。</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>添加 Linux 应用，一个能自动更新的 AppImage。</value>
+    </data>
     <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>收款</value>
@@ -5414,6 +5417,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>能自动更新的安装程序</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>能自动更新的 AppImage</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>可上架 Google Play</value>

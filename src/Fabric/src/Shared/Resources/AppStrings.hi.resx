@@ -12373,6 +12373,9 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>न्यूनतम Windows वर्शन</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>न्यूनतम Linux वर्शन</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>न्यूनतम वेब वर्शन</value>
   </data>

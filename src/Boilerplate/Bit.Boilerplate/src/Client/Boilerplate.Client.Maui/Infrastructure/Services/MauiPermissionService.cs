@@ -13,7 +13,14 @@ public partial class MauiPermissionService : IPermissionService
 {
     public async Task<bool> RequestMicrophonePermission()
     {
+        //-:cnd:noEmit
+#if Linux
+        // Linux gives a desktop app the microphone without asking, and what the page asks WebKitGTK for, MauiProgram grants.
+        return true;
+#else
         return await RequestPermission<Permissions.Microphone>();
+#endif
+        //+:cnd:noEmit
     }
 
     /// <summary>

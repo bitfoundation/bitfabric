@@ -12373,6 +12373,9 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Minimale Windows-versie</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Minimale Linux-versie</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Minimale webversie</value>
   </data>

@@ -109,9 +109,9 @@ public class WizardTests
     }
 
     [TestMethod]
-    [DataRow(HostOs.Linux, new[] { "Android" })]
-    [DataRow(HostOs.Windows, new[] { "Android", "iOS", "macOS", "Windows" })]
-    [DataRow(HostOs.MacOS, new[] { "Android", "iOS", "macOS" })]
+    [DataRow(HostOs.Linux, new[] { "Android", "Linux" })]
+    [DataRow(HostOs.Windows, new[] { "Android", "iOS", "macOS", "Windows", "Linux" })]
+    [DataRow(HostOs.MacOS, new[] { "Android", "iOS", "macOS", "Linux" })]
     public void TheNativeAppsBitSetupOffers_Should_OnlyIncludeWhatThisMachineCanBuild(HostOs os, string[] expected)
     {
         var prompter = new ScriptedPrompter();
@@ -123,7 +123,8 @@ public class WizardTests
         Assert.IsNotNull(platforms, host.Output);
         CollectionAssert.AreEqual(expected, platforms.Choices.ToArray());
         Assert.IsEmpty(platforms.Preselected);
-        StringAssert.Contains(host.Output, "Every project has the web, Android, iOS, Windows and macOS apps.");
+        StringAssert.Contains(host.FlatOutput, "Every project has the web, Android, iOS, Windows, macOS and Linux apps.");
+        StringAssert.Contains(host.FlatOutput, "Linux builds only its own app.");
         StringAssert.Contains(host.Output, "builds the whole solution");
     }
 

@@ -11,6 +11,7 @@ public partial class DeployBoard
     private static readonly (string IconName, string Name, string WhatKey)[] Apps =
     [
         (BitIconName.WindowsLogo, "Windows", nameof(WorkbenchStrings.DeployAppWindows)),
+        (BitIconName.TVMonitor, "Linux", nameof(WorkbenchStrings.DeployAppLinux)),
         (BitIconName.CellPhone, "Android", nameof(WorkbenchStrings.DeployAppAndroid)),
         (BitIconName.MobileSelected, "iOS", nameof(WorkbenchStrings.DeployAppIos))
     ];

@@ -12501,6 +12501,9 @@
     <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
         <value>کمترین نسخهٔ Windows</value>
     </data>
+    <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+        <value>کمترین نسخهٔ Linux</value>
+    </data>
     <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
         <value>کمترین نسخهٔ وب</value>
     </data>

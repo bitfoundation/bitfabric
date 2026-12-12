@@ -5215,6 +5215,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Eerste versie: van je wijzigingen tot je gebruikers, getekend voor dit project.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>Voegt de Linux-app toe, een AppImage die zichzelf bijwerkt.</value>
+    </data>
     <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Betalingen ontvangen</value>
@@ -5414,6 +5417,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>Een installatieprogramma dat zichzelf bijwerkt</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>Een AppImage die zichzelf bijwerkt</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>Klaar voor Google Play</value>

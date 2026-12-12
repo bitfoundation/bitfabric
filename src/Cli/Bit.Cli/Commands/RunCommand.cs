@@ -12,7 +12,7 @@ public static class RunCommand
     {
         var platformArgument = new Argument<string?>("platform")
         {
-            Description = "web (the default), android, ios, macos or windows. android uses a connected device or a running emulator, or else sets up and starts the Android emulator.",
+            Description = "web (the default), android, ios, macos, windows or linux. android uses a connected device or a running emulator, or else sets up and starts the Android emulator.",
             Arity = ArgumentArity.ZeroOrOne
         };
 
@@ -22,14 +22,14 @@ public static class RunCommand
             HelpName = "name=value"
         };
 
-        var command = new Command("run", "Build and start the bit Boilerplate project in this folder: the web app and its server, or the Android, iOS, macOS or Windows app.")
+        var command = new Command("run", "Build and start the bit Boilerplate project in this folder: the web app and its server, or the Android, iOS, macOS, Windows or Linux app.")
         {
             platformArgument,
             propertyOption
         };
 
         var projectOptions = new ProjectOptions();
-        projectOptions.AddTo(command, projectOptions.Project, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.Maui, projectOptions.Windows);
+        projectOptions.AddTo(command, projectOptions.Project, projectOptions.ServerApi, projectOptions.ServerWeb, projectOptions.AppHost, projectOptions.Maui, projectOptions.Windows, projectOptions.Linux);
 
         command.SetAction(async (parseResult, cancellationToken) =>
         {
@@ -38,7 +38,7 @@ public static class RunCommand
 
             if ((value is null ? Platform.Web : Platforms.Parse(value)) is not { } platform)
             {
-                return cli.UsageError("platform-invalid", $"'{value}' isn't a platform. Use web, android, ios, macos or windows.");
+                return cli.UsageError("platform-invalid", $"'{value}' isn't a platform. Use web, android, ios, macos, windows or linux.");
             }
 
             if (Platforms.RunnableOn(cli.Environment.Os).Contains(platform) is false)
@@ -47,6 +47,7 @@ public static class RunCommand
                 {
                     Platform.Ios => "The iOS app runs in the iOS simulator, which needs macOS.",
                     Platform.MacOS => "The macOS app runs on macOS only.",
+                    Platform.Linux => "The Linux app runs on Linux only.",
                     _ => "The Windows app runs on Windows only."
                 });
             }
@@ -74,16 +75,17 @@ public static class RunCommand
 
             var context = new ProjectContext { Name = name, Directory = directory, Platforms = new HashSet<Platform> { Platform.Web, platform }, BuildProperties = properties, Parts = parts };
 
-            var app = platform switch
+            var (app, appOption) = platform switch
             {
-                Platform.Web => null,
-                Platform.Windows => context.WindowsProject,
-                _ => context.MauiProject
+                Platform.Web => (null, null),
+                Platform.Windows => (context.WindowsProject, projectOptions.Windows),
+                Platform.Linux => (context.LinuxProject, projectOptions.Linux),
+                _ => (context.MauiProject, projectOptions.Maui)
             };
 
             if (app is not null && File.Exists(Path.Combine(directory, app)) is false)
             {
-                return cli.UsageError("app-missing", $"{name} has no {app}, so it has no {Platforms.Title(platform)} app to run. {(platform is Platform.Windows ? projectOptions.Windows.Name : projectOptions.Maui.Name)} names its .csproj when it's somewhere else.");
+                return cli.UsageError("app-missing", $"{name} has no {app}, so it has no {Platforms.Title(platform)} app to run. {appOption!.Name} names its .csproj when it's somewhere else.");
             }
             var steps = new StepRunner(cli);
             var projectSteps = new ProjectSteps(cli, context);

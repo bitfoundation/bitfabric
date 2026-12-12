@@ -5215,6 +5215,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>Første version: fra dine ændringer til dine brugere, tegnet for dette projekt.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>Tilføjer Linux-appen, en AppImage, der opdaterer sig selv.</value>
+    </data>
     <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Modtag betalinger</value>
@@ -5414,6 +5417,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>Et installationsprogram, der opdaterer sig selv</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>En AppImage, der opdaterer sig selv</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>Klar til Google Play</value>

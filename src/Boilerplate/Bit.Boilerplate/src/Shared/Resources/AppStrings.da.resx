@@ -552,7 +552,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Gå til i dag</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Alt, hvad du ser, virker allerede på web, Android, iOS, Windows og macOS. Gør det til dit eget, og udgiv det.</value>
+    <value>Alt, hvad du ser, virker allerede på web, Android, iOS, Windows, macOS og Linux. Gør det til dit eget, og udgiv det.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Forside</value>
@@ -591,7 +591,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
       <value>Koden, databasen og serveren er dine fra starten, så der er intet at eksportere.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, på web, Android, iOS, Windows og macOS, hvor alt allerede virker.</value>
+    <value>Boilerplate, på web, Android, iOS, Windows, macOS og Linux, hvor alt allerede virker.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Ny adgangskode</value>

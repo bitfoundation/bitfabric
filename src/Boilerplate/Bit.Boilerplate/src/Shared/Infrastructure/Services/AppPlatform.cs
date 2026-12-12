@@ -34,6 +34,7 @@ public static partial class AppPlatform
     [SupportedOSPlatformGuard("macOS")]
     public static bool IsMacOS => IsBlazorHybrid && OperatingSystem.IsMacOS() || OperatingSystem.IsMacCatalyst() || IsIosOnMacOS;
 
+    [SupportedOSPlatformGuard("linux")]
     public static bool IsLinux => IsBlazorHybrid && OperatingSystem.IsLinux();
 
     [SupportedOSPlatformGuard("ios")]

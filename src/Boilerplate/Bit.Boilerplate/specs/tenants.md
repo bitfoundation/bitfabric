@@ -36,6 +36,11 @@ Several companies or stores share one app and one database, each seeing only its
 <!--#if (module == "Sales")-->
   - Acceptance: a member of a second tenant is served their own tenant's catalog, also right after an anonymous visitor's answer was cached.
 <!--#endif-->
+- **Cached answers**: the app names a signed-in member's tenant in the url of every GET it sends (`_tenant`), and the server answers such a url only to that tenant's signed-in members, so the CDN edge and the browser keep the answer for them. A signed-in request that names no tenant gets no edge or browser lifetime, unless its endpoint is `TenantAgnostic`, as attachments are.
+  - Acceptance: an anonymous caller, or a member of another tenant, gets a 401 under a url naming a tenant. Once a member's access token expired, the app asks again with a refreshed one, and once her session is over, as an anonymous visitor naming no tenant.
+<!--#if (module == "Sales")-->
+  - Acceptance: a member's second request for the same catalog url is answered by the edge.
+<!--#endif-->
 - **Pages that need a tenant** refuse a session without one with the not-authorized page, which says why, lists the user's pending invitations to accept and their tenants to switch into, and links Manage my tenants (`/pages/not-authorized?sw-case=no-tenant`); with nothing to switch to, only the link (`/pages/not-authorized?sw-case=no-tenants`). Navigation hides the entries such pages are behind.
   - Acceptance: an invitee who accepts from this page is let through, and it no longer asks them to pick a tenant.
 
@@ -45,6 +50,7 @@ Several companies or stores share one app and one database, each seeing only its
 - **Switching drops the session's privileged status**, to be earned again in the new tenant. The cap is a quota of a tenant's groups, so carrying the status over would let a higher cap in one tenant lift it in all of them.
 - **Leaving keeps the membership; declining deletes it.** A tenant admin can't remove a pending invitation, so without that, anyone who can invite could pin a tenant card with text of their choosing in a stranger's list for good.
 - **Names and domains can't take the app's own hosts.** A name is the sub-domain a tenant answers on and creating one is open to everyone, so a tenant named after the app's own host would take every anonymous request to it, and with them the group new sign-ups join.
+- **A url naming a tenant is answered only to its members.** The edge hands what it keeps to anyone who asks for the url without checking a token, so this check is what lets it keep a member's answer; without it, every api call of a signed-in member went to the server. A signed-in request that names no tenant stays off the edge: anyone can create a tenant, sign in to it and ask for the host's catalog url, and the edge would then hand their products to every visitor of the host. `TenantAgnostic` exempts an answer that depends on the url alone.
 - **The fallback tenant can't be deactivated.** Anonymous traffic to the app's own domain or an unknown host lands in it, so keep sensitive data out of it.
 - **Outside their tenant, a tenant admin gets not found**, before any other check, so the answer can't tell them whether a user is a global admin.
 

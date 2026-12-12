@@ -7,7 +7,7 @@ public sealed class SharedOptions
 {
     public Option<string[]> Platforms { get; } = new("--platforms")
     {
-        Description = "Platforms to set up and build now: web (always), android, ios, macos, windows. Native ones take much longer; add them later with bit setup.",
+        Description = "Platforms to set up and build now: web (always), android, ios, macos, windows, linux. Android, iOS, macOS and Windows take much longer; add them later with bit setup.",
         AllowMultipleArgumentsPerToken = true,
         HelpName = "web,android,..."
     };
@@ -73,7 +73,7 @@ public sealed class SharedOptions
         foreach (var value in SplitList(values))
         {
             if (Templates.Platforms.Parse(value) is not { } platform)
-                return (platforms, $"'{value}' isn't a platform. Use web, android, ios, macos or windows.");
+                return (platforms, $"'{value}' isn't a platform. Use web, android, ios, macos, windows or linux.");
 
             if (available.Contains(platform) is false)
                 return (platforms, $"{Templates.Platforms.Title(platform)} apps can't be built on this operating system.");

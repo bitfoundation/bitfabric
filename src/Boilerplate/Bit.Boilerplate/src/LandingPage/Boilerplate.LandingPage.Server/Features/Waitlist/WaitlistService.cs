@@ -37,7 +37,7 @@ public sealed partial class WaitlistService(
             Site = site.Key,
             Email = address.Address,
             Name = Trim(request.Name, 100),
-            Platforms = [.. request.Platforms.Where(p => Enum.TryParse<LandingPlatform>(p, out _)).Distinct().Take(5)],
+            Platforms = [.. request.Platforms.Where(p => Enum.TryParse<LandingPlatform>(p, out _)).Distinct().Take(Enum.GetValues<LandingPlatform>().Length)],
             WantsUpdates = request.WantsUpdates,
             Culture = culture.Name,
             Source = Trim(request.Source, 100),

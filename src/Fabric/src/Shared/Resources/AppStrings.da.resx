@@ -12373,6 +12373,9 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
         <value>Minimum Windows-version</value>
     </data>
+    <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+        <value>Minimum Linux-version</value>
+    </data>
     <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
         <value>Minimum webversion</value>
     </data>

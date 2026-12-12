@@ -552,7 +552,7 @@
     <value>आज पर जाएँ</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>यहाँ आप जो कुछ भी देख रहे हैं वह पहले से काम कर रहा है - वेब, Android, iOS, Windows और macOS पर। इसे अपना बनाइए और प्रकाशित कीजिए।</value>
+    <value>यहाँ आप जो कुछ भी देख रहे हैं वह पहले से काम कर रहा है - वेब, Android, iOS, Windows, macOS और Linux पर। इसे अपना बनाइए और प्रकाशित कीजिए।</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>होम</value>
@@ -591,7 +591,7 @@
       <value>कोड, डेटाबेस और सर्वर शुरू से आपके हैं, इसलिए कुछ भी एक्सपोर्ट करने की ज़रूरत नहीं।</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, वेब, Android, iOS, Windows और macOS पर, जिसमें सब कुछ पहले से काम करता है।</value>
+    <value>Boilerplate, वेब, Android, iOS, Windows, macOS और Linux पर, जिसमें सब कुछ पहले से काम करता है।</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>नया पासवर्ड</value>

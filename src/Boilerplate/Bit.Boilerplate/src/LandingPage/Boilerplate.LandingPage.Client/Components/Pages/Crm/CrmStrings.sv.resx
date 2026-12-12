@@ -615,6 +615,9 @@
     <data name="AppsMacDetail" xml:space="preserve">
         <value>macOS 13 eller senare, från App Store</value>
     </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>64-bitars Linux, en AppImage som uppdaterar sig själv</value>
+    </data>
     <data name="AppsIosDetail" xml:space="preserve">
         <value>iOS 17 eller senare, fungerar offline</value>
     </data>

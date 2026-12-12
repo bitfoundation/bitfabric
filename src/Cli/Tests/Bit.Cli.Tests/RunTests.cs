@@ -15,6 +15,9 @@ public class RunTests
     private const string Maui = "src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj";
     private const string MovedMaui = "src/Client/Contoso.Client.Operations.Maui/Contoso.Client.Operations.Maui.csproj";
     private const string MovedWindows = "src/Client/Contoso.Client.Operations.Windows/Contoso.Client.Operations.Windows.csproj";
+    private const string Linux = "src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj";
+    private const string MovedLinux = "src/Client/Contoso.Client.Operations.Linux/Contoso.Client.Operations.Linux.csproj";
+    private const string GtkAndWebKit = "\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n\tlibwebkitgtk-6.0.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebkitgtk-6.0.so.4\n";
 
     [TestMethod]
     [DataRow(HostOs.Windows, "ios", "The iOS app runs in the iOS simulator, which needs macOS.")]
@@ -22,6 +25,8 @@ public class RunTests
     [DataRow(HostOs.Windows, "macos", "The macOS app runs on macOS only.")]
     [DataRow(HostOs.MacOS, "windows", "The Windows app runs on Windows only.")]
     [DataRow(HostOs.Linux, "windows", "The Windows app runs on Windows only.")]
+    [DataRow(HostOs.Windows, "linux", "The Linux app runs on Linux only.")]
+    [DataRow(HostOs.MacOS, "gtk", "The Linux app runs on Linux only.")]
     public async Task APlatformThisOsCantRun_Should_BeRefused(HostOs os, string platform, string reason)
     {
         using var host = new TestHost(os);
@@ -324,6 +329,97 @@ public class RunTests
     }
 
     [TestMethod]
+    public async Task TheLinuxApp_Should_BeBuiltThenStartedApartFromTheTerminal()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["WAYLAND_DISPLAY"] = "wayland-0" });
+        CreateProject(host);
+        DesktopLibraries(host, GtkAndWebKit, "secret-tool", "xdg-open");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "linux", "-p:Environment=Staging"), host.Output);
+
+        CollectionAssert.AreEqual(new[] { "build", Linux, "-p:Environment=Staging" }, host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "build").Arguments.ToArray());
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("workload")), "The Linux app needs no build support.");
+        var started = host.Runner.Detached.Single();
+        Assert.AreEqual("/bin/sh", started.FileName);
+        CollectionAssert.AreEqual(new[] { "-c", "nohup \"$0\" \"$@\" >/dev/null 2>&1 &", "dotnet", "run", "--project", Linux, "--no-build", "--property:Environment=Staging" }, started.Arguments.ToArray());
+        Assert.AreEqual(host.WorkingDirectory, started.WorkingDirectory);
+        StringAssert.Contains(host.FlatOutput, "GTK 4 and WebKitGTK 6.0 are installed");
+        StringAssert.Contains(host.FlatOutput, "Started the Linux app");
+    }
+
+    [TestMethod]
+    public async Task TheLinuxAppWithoutSecretToolOrXdgOpen_Should_StillStartWithAWarning()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DISPLAY"] = ":0" });
+        var directory = CreateProject(host);
+        DesktopLibraries(host, GtkAndWebKit);
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "linux"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "secret-tool and xdg-open aren't");
+        StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
+        Assert.HasCount(1, host.Runner.Detached);
+    }
+
+    [TestMethod]
+    [DataRow("", "GTK 4 and WebKitGTK 6.0 aren't installed")]
+    [DataRow("\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n", "WebKitGTK 6.0 isn't installed")]
+    public async Task TheLinuxAppWithoutGtkOrWebKit_Should_LeaveTheInstallingToBitSetup(string cache, string missing)
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DISPLAY"] = ":0" });
+        var directory = CreateProject(host);
+        DesktopLibraries(host, cache, "secret-tool", "xdg-open");
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "linux"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "This machine can't run the Linux app yet");
+        StringAssert.Contains(host.FlatOutput, missing);
+        StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "build"));
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    [TestMethod]
+    public async Task TheLinuxAppWithoutADesktop_Should_BeRefusedBeforeItsBuilt()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        CreateProject(host);
+        DesktopLibraries(host, GtkAndWebKit, "secret-tool", "xdg-open");
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "linux"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "There's no desktop to show the Linux app on");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "build" || c.FileName.EndsWith("ldconfig", StringComparison.Ordinal)));
+        Assert.IsEmpty(host.Runner.Detached);
+    }
+
+    [TestMethod]
+    public async Task ALinuxProjectTheSolutionLists_Should_BeRunWhereverItIs()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DISPLAY"] = ":0" });
+        MoveClientProjects(host, CreateProject(host));
+        DesktopLibraries(host, GtkAndWebKit, "secret-tool", "xdg-open");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "linux"), host.Output);
+
+        CollectionAssert.AreEqual(new[] { "build", MovedLinux }, host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "build").Arguments.ToArray());
+        CollectionAssert.Contains(host.Runner.Detached.Single().Arguments.ToArray(), MovedLinux);
+    }
+
+    [TestMethod]
+    public async Task ALinuxProjectNeitherTheTemplateNorTheSolutionKnows_Should_BeRefused()
+    {
+        using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DISPLAY"] = ":0" });
+        var directory = CreateProject(host);
+        Directory.Delete(Path.Combine(directory, "src", "Client", "Contoso.Client.Linux"), true);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "linux"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, $"Contoso has no {Linux}, so it has no Linux app to run. --linux names its .csproj when it's somewhere else.");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
     public async Task AMauiProjectTheSolutionLists_Should_BeRunWhereverItIs()
     {
         using var host = new TestHost(HostOs.MacOS);
@@ -362,7 +458,7 @@ public class RunTests
 
     private static void MoveClientProjects(TestHost host, string directory)
     {
-        foreach (var app in new[] { "Core", "Maui", "Windows" })
+        foreach (var app in new[] { "Core", "Maui", "Windows", "Linux" })
         {
             var client = Path.Combine(directory, "src", "Client");
             var moved = Path.Combine(client, $"Contoso.Client.Operations.{app}");
@@ -379,6 +475,7 @@ public class RunTests
                 <Project Path="src/Client/Contoso.Client.Operations.Core/Contoso.Client.Operations.Core.csproj" />
                 <Project Path="{MovedMaui}" />
                 <Project Path="{MovedWindows}" />
+                <Project Path="{MovedLinux}" />
               </Folder>
             </Solution>
             """);
@@ -390,7 +487,7 @@ public class RunTests
         File.WriteAllText(Path.Combine(directory, "Contoso.slnx"), "<Solution />");
         File.WriteAllText(Path.Combine(directory, "Contoso.Web.slnf"), "{}");
 
-        foreach (var (app, sdk) in new[] { ("Core", "Microsoft.NET.Sdk.Razor"), ("Maui", "Microsoft.NET.Sdk.Razor"), ("Windows", "Microsoft.NET.Sdk.Razor") })
+        foreach (var (app, sdk) in new[] { ("Core", "Microsoft.NET.Sdk.Razor"), ("Maui", "Microsoft.NET.Sdk.Razor"), ("Windows", "Microsoft.NET.Sdk.Razor"), ("Linux", "Microsoft.NET.Sdk") })
         {
             var folder = Directory.CreateDirectory(Path.Combine(directory, "src", "Client", $"Contoso.Client.{app}")).FullName;
             File.WriteAllText(Path.Combine(folder, $"Contoso.Client.{app}.csproj"), $"<Project Sdk=\"{sdk}\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>");
@@ -420,6 +517,17 @@ public class RunTests
     {
         host.Runner.On("dotnet", "workload list", 0, $"Installed Workload Id\n---\n{Platforms.MauiWorkload(os)}   10.0.1/10.0.100   SDK 10.0.100\n");
         host.Runner.On("dotnet", $"build {Maui} -t:GetAndroidDependencies", 0, JsonSerializer.Serialize(new { Properties = new { AndroidSdkDirectory = sdk + Path.DirectorySeparatorChar, JavaSdkDirectory = jdk ?? "", TargetPlatformVersion = targetPlatformVersion } }, new JsonSerializerOptions { WriteIndented = true }));
+    }
+
+    /// <summary>The libraries ldconfig's cache lists, and the commands on the PATH.</summary>
+    private static void DesktopLibraries(TestHost host, string cache, params string[] commands)
+    {
+        host.Runner.On("ldconfig", "-p", 0, cache);
+
+        foreach (var command in commands)
+        {
+            host.Runner.Executables[command] = $"/usr/bin/{command}";
+        }
     }
 
     private static void EmulatorBootsOnceStarted(TestHost host)

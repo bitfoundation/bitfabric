@@ -131,15 +131,17 @@ export class NetworkLocation extends DurableObject<Env> {
     private async readTargets(fabricUrl: string, secret: string, location: Location, budget: Budget): Promise<Target[]> {
         budget.take(1);
 
-        const response = await fetch(`${fabricUrl}/api/v1/MonitoringNetwork/Targets?location=${location}`, {
-            headers: { [SECRET_HEADER]: secret, 'User-Agent': USER_AGENT },
-            signal: AbortSignal.timeout(TIMEOUT_MS)
+        const targets = await withTimeout(async signal => {
+            const response = await fetch(`${fabricUrl}/api/v1/MonitoringNetwork/Targets?location=${location}`, {
+                headers: { [SECRET_HEADER]: secret, 'User-Agent': USER_AGENT },
+                signal
+            });
+
+            if (!response.ok)
+                throw new Error(`bit Fabric answered HTTP ${response.status} for the targets of ${location}.`);
+
+            return await response.json<unknown>();
         });
-
-        if (!response.ok)
-            throw new Error(`bit Fabric answered HTTP ${response.status} for the targets of ${location}.`);
-
-        const targets = await response.json<unknown>();
 
         if (!Array.isArray(targets))
             throw new Error('bit Fabric answered something that is not a list of targets.');
@@ -157,8 +159,10 @@ export class NetworkLocation extends DurableObject<Env> {
             return this.colo?.code;
 
         try {
-            const response = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { signal: AbortSignal.timeout(TIMEOUT_MS) });
-            const code = /^colo=([A-Za-z0-9]{2,8})$/m.exec(await response.text())?.[1];
+            const code = await withTimeout(async signal => {
+                const response = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { signal });
+                return /^colo=([A-Za-z0-9]{2,8})$/m.exec(await response.text())?.[1];
+            });
 
             if (code) {
                 this.colo = { code: code.toUpperCase(), at: Date.now() };
@@ -191,24 +195,26 @@ export class NetworkLocation extends DurableObject<Env> {
     }
 
     private async postResults(fabricUrl: string, secret: string, location: Location, colo: string, results: Result[]): Promise<void> {
-        const response = await fetch(`${fabricUrl}/api/v1/MonitoringNetwork/Results`, {
-            method: 'POST',
-            headers: { [SECRET_HEADER]: secret, 'Content-Type': 'application/json', 'User-Agent': USER_AGENT },
-            body: JSON.stringify({ location, colo, results }),
-            signal: AbortSignal.timeout(TIMEOUT_MS)
+        await withTimeout(async signal => {
+            const response = await fetch(`${fabricUrl}/api/v1/MonitoringNetwork/Results`, {
+                method: 'POST',
+                headers: { [SECRET_HEADER]: secret, 'Content-Type': 'application/json', 'User-Agent': USER_AGENT },
+                body: JSON.stringify({ location, colo, results }),
+                signal
+            });
+
+            if (!response.ok) {
+                console.error({ message: `bit Fabric answered HTTP ${response.status} for the readings.`, location, colo, count: results.length });
+                return;
+            }
+
+            const { accepted } = await response.json<{ accepted?: number }>();
+
+            if (accepted !== results.length) {
+                // A project moved off this location during the minute, or was removed.
+                console.info({ message: 'bit Fabric kept fewer readings than were sent.', location, colo, sent: results.length, accepted });
+            }
         });
-
-        if (!response.ok) {
-            console.error({ message: `bit Fabric answered HTTP ${response.status} for the readings.`, location, colo, count: results.length });
-            return;
-        }
-
-        const { accepted } = await response.json<{ accepted?: number }>();
-
-        if (accepted !== results.length) {
-            // A project moved off this location during the minute, or was removed.
-            console.info({ message: 'bit Fabric kept fewer readings than were sent.', location, colo, sent: results.length, accepted });
-        }
     }
 }
 
@@ -238,39 +244,55 @@ async function time(target: Target): Promise<{ result: Result; requests: number 
     if (url.protocol !== 'https:')
         return answer(null, 'not https');
 
-    const signal = AbortSignal.timeout(TIMEOUT_MS);
-
     try {
-        while (true) {
-            if (!target.isServerHealth) {
-                url.searchParams.set('bf', crypto.randomUUID().replaceAll('-', ''));
-            }
-
-            requests++;
-            const started = Date.now();
-            const response = await fetch(url, { redirect: 'manual', signal, headers: { 'User-Agent': USER_AGENT } });
-            // The clock of a Worker moves with its I/O, so this is when the headers came.
-            const responseMs = Date.now() - started;
-            const location = response.headers.get('Location');
-            const cacheHit = !target.isServerHealth && isCacheHit(response.headers);
-
-            // Only the headers count, as for a visitor's first byte; the body isn't read.
-            await response.body?.cancel();
-
-            if (response.status >= 300 && response.status < 400 && location && requests <= MAX_REDIRECTS) {
-                const next = new URL(location, url);
-
-                if (next.origin === url.origin) {
-                    url = next;
-                    continue;
+        return await withTimeout(async signal => {
+            while (true) {
+                if (!target.isServerHealth) {
+                    url.searchParams.set('bf', crypto.randomUUID().replaceAll('-', ''));
                 }
-            }
 
-            return answer(responseMs, null, cacheHit);
-        }
+                requests++;
+                const started = Date.now();
+                const response = await fetch(url, { redirect: 'manual', signal, headers: { 'User-Agent': USER_AGENT } });
+                // The clock of a Worker moves with its I/O, so this is when the headers came.
+                const responseMs = Date.now() - started;
+                const location = response.headers.get('Location');
+                const cacheHit = !target.isServerHealth && isCacheHit(response.headers);
+
+                // Only the headers count, as for a visitor's first byte; the body isn't read.
+                await response.body?.cancel();
+
+                if (response.status >= 300 && response.status < 400 && location && requests <= MAX_REDIRECTS) {
+                    const next = new URL(location, url);
+
+                    if (next.origin === url.origin) {
+                        url = next;
+                        continue;
+                    }
+                }
+
+                return answer(responseMs, null, cacheHit);
+            }
+        });
     } catch (error) {
         const name = error instanceof Error ? error.name : '';
         return answer(null, name === 'TimeoutError' || name === 'AbortError' ? 'timeout' : String(error).slice(0, 200));
+    }
+}
+
+/**
+ * Runs work with a signal that aborts after TIMEOUT_MS, and drops the timer once the work is done. A timer still pending
+ * keeps the object active, and its duration counting, until it fires, so AbortSignal.timeout, which can't be cleared,
+ * would hold every location 10 seconds a minute (README.md, Limits).
+ */
+async function withTimeout<T>(work: (signal: AbortSignal) => Promise<T>): Promise<T> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(new DOMException('The request timed out.', 'TimeoutError')), TIMEOUT_MS);
+
+    try {
+        return await work(controller.signal);
+    } finally {
+        clearTimeout(timer);
     }
 }
 

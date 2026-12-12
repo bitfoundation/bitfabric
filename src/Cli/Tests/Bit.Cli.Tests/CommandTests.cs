@@ -220,6 +220,19 @@ public class CommandTests
     }
 
     [TestMethod]
+    public async Task SetupOfTheLinuxAppAlone_Should_CheckTheLinuxAppsAppId()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        File.WriteAllText(Path.Combine(folder, "Shop.Web.slnf"), "{}");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Linux")).FullName, "Shop.Client.Linux.csproj"), "<Project><PropertyGroup><ApplicationId>com.companyname.1shop</ApplicationId></PropertyGroup></Project>");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "linux", "--yes"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj gives the native apps the app id com.companyname.1shop,");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
     public async Task Setup_Should_CheckTheAppIdOfAMauiProjectTheSolutionLists()
     {
         using var host = new TestHost(HostOs.Linux);

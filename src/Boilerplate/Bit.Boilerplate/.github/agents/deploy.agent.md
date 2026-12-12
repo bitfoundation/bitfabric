@@ -240,6 +240,15 @@ service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service
       server and moderate traffic.
     - One of them, never both: a page cached in two places goes stale in two, and a stale page is hard to trace to the
       layer that served it. A static host is out here, since it can't prerender.
+<!--#if (cloudflare == true)-->
+<!--#if (api == "Standalone")-->
+- Either way, the cache to turn on is Cloudflare's edge (`ResponseCaching:EnableCdnEdgeCaching`), in the app's and the
+  api's settings: the api's `[AppResponseCache]` answers are served from it too, prerendered pages or not.
+<!--#else-->
+- Either way, the cache to turn on is Cloudflare's edge (`ResponseCaching:EnableCdnEdgeCaching`): the api's
+  `[AppResponseCache]` answers are served from it too, prerendered pages or not.
+<!--#endif-->
+<!--#endif-->
 <!--#if (api == "Standalone")-->
 - The app host already points `ServerSideHttpClientBaseAddress` at the api inside the Compose network, so prerendering
   never goes out to its public address and back.

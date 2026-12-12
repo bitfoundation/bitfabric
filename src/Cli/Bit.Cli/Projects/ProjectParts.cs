@@ -18,7 +18,9 @@ public sealed record ProjectParts
 
     public string? Windows { get; init; }
 
+    public string? Linux { get; init; }
+
     public IReadOnlyList<string> WellKnown { get; init; } = [];
 
-    public bool IsEmpty => ServerApi is null && ServerWeb.Count == 0 && AppHost is null && ClientCore is null && Web.Count == 0 && Maui is null && Windows is null && WellKnown.Count == 0;
+    public bool IsEmpty => ServerApi is null && ServerWeb.Count == 0 && AppHost is null && ClientCore is null && Web.Count == 0 && Maui is null && Windows is null && Linux is null && WellKnown.Count == 0;
 }

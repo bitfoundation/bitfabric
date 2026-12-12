@@ -97,7 +97,11 @@ public static class WorkbenchBoardCatalog
         new("deployments", nameof(WorkbenchStrings.DeploymentsBoardTitle), nameof(WorkbenchStrings.DeploymentsBoardSummary), BitIconName.Server,
             typeof(Components.Pages.Boards.Deployments.DeploymentsBoard), new(2026, 12, 7), "primary", WorkbenchBoardKind.Report)
         {
-            Versions = [new(1, "2026-12-07T12:30:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion1))]
+            Versions =
+            [
+                new(1, "2026-12-07T12:30:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion1)),
+                new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeploymentsBoardVersion2))
+            ]
         }
     ];
 }

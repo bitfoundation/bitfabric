@@ -9,6 +9,7 @@ public partial class CrmPlatforms
         (LandingPlatform.Web, BitIconName.Globe, nameof(CrmStrings.AppsWebDetail)),
         (LandingPlatform.Windows, BitIconName.WindowsLogo, nameof(CrmStrings.AppsWindowsDetail)),
         (LandingPlatform.macOS, BitIconName.LaptopSelected, nameof(CrmStrings.AppsMacDetail)),
+        (LandingPlatform.Linux, BitIconName.TVMonitor, nameof(CrmStrings.AppsLinuxDetail)),
         (LandingPlatform.iOS, BitIconName.MobileSelected, nameof(CrmStrings.AppsIosDetail)),
         (LandingPlatform.Android, BitIconName.CellPhone, nameof(CrmStrings.AppsAndroidDetail))
     ];
@@ -31,6 +32,7 @@ public partial class CrmPlatforms
                 _ when userAgent.Contains("Android", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Android,
                 _ when userAgent.Contains("Windows", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Windows,
                 _ when userAgent.Contains("Macintosh", StringComparison.OrdinalIgnoreCase) => LandingPlatform.macOS,
+                _ when userAgent.Contains("Linux", StringComparison.OrdinalIgnoreCase) && userAgent.Contains("CrOS", StringComparison.OrdinalIgnoreCase) is false => LandingPlatform.Linux,
                 _ => null
             };
 

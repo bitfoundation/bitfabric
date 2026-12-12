@@ -225,6 +225,9 @@
     <data name="PlatformmacOS" xml:space="preserve">
         <value>مک</value>
     </data>
+    <data name="PlatformLinux" xml:space="preserve">
+        <value>لینوکس</value>
+    </data>
     <data name="PlatformWeb" xml:space="preserve">
         <value>وب</value>
     </data>
@@ -251,6 +254,9 @@
     </data>
     <data name="DownloadForMac" xml:space="preserve">
         <value>دانلود برای مک</value>
+    </data>
+    <data name="DownloadForLinux" xml:space="preserve">
+        <value>دانلود برای لینوکس</value>
     </data>
     <data name="OpenWebApp" xml:space="preserve">
         <value>باز کردن در مرورگر</value>

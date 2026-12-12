@@ -37,6 +37,9 @@
                         case LandingPlatform.Windows:
                             <BitButton Variant="BitVariant.Outline" Color="BitColor.PrimaryForeground" Href="@url" IconName="@BitIconName.Download">@L[nameof(LandingStrings.DownloadForWindows)]</BitButton>
                             break;
+                        case LandingPlatform.Linux:
+                            <BitButton Variant="BitVariant.Outline" Color="BitColor.PrimaryForeground" Href="@url" IconName="@BitIconName.Download">@L[nameof(LandingStrings.DownloadForLinux)]</BitButton>
+                            break;
                         default:
                             <BitButton Variant="BitVariant.Outline" Color="BitColor.PrimaryForeground" Href="@url" IconName="@BitIconName.Globe">@L[nameof(LandingStrings.OpenWebApp)]</BitButton>
                             break;

@@ -1,4 +1,8 @@
+//-:cnd:noEmit
+#if !Linux
 using Plugin.Maui.AppRating;
+#endif
+//+:cnd:noEmit
 
 namespace Boilerplate.Client.Maui;
 
@@ -39,10 +43,14 @@ public partial class App
                         return;
                     }
 
+                    //-:cnd:noEmit
+#if !Linux // Linux has no store with an in-app review.
                     await AppRating.Default!.PerformInAppRateAsync(isTestOrDebugMode: AppEnvironment.IsDevelopment());
                     await storageService.SetItem("StoreReviewRequested", "true");
 
                     logger.LogInformation("Store review request sent");
+#endif
+                    //+:cnd:noEmit
                 }
                 catch (Exception exp)
                 {

@@ -552,10 +552,10 @@
     <value>برو به امروز</value>
   </data>
     <data name="HomeMessage" xml:space="preserve">
-    <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز و مک. آن را از آنِ خود کنید و منتشر کنید.</value>
+    <value>هر چیزی که می‌بینید همین حالا کار می‌کند؛ روی وب، اندروید، iOS، ویندوز، مک و لینوکس. آن را از آنِ خود کنید و منتشر کنید.</value>
   </data>
     <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate، روی وب، Android، iOS، Windows و macOS، که همه‌چیزش از همین حالا کار می‌کند.</value>
+    <value>Boilerplate، روی وب، Android، iOS، Windows، macOS و Linux، که همه‌چیزش از همین حالا کار می‌کند.</value>
   </data>
     <data name="HomePageTitle" xml:space="preserve">
     <value>خانه</value>

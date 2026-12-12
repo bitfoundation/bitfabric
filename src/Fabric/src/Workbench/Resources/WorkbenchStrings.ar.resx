@@ -4692,6 +4692,9 @@
     <data name="DeploymentsBoardVersion1" xml:space="preserve">
         <value>الإصدار الأول: كل ما تنشره bitfabric وbitplatform، مع ما يعمل عليه كلٌّ منها.</value>
     </data>
+    <data name="DeploymentsBoardVersion2" xml:space="preserve">
+        <value>يضيف AdminPanel لـ Linux، بصيغة AppImage تحدّث نفسها.</value>
+    </data>
     <data name="TelemetryTitle" xml:space="preserve">
         <value>القياس عن بُعد</value>
     </data>

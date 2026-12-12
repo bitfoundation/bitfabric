@@ -10,7 +10,7 @@ public static class DevToolsTourFacts
     public static readonly GuideStop Why = new("why", "Why", BitIconName.Bug, "Developer tools inside the app",
         "BevTools runs in the app itself: in every environment, on every platform, phones included.",
         [
-            new GuideText($"The app ships [bit BevTools]({DevToolsFacts.BevToolsGuideUrl}), developer tools for Blazor that run inside the app rather than in the browser: in Development, Staging and Production, on the web and in the Android, iOS, Windows and macOS apps."),
+            new GuideText($"The app ships [bit BevTools]({DevToolsFacts.BevToolsGuideUrl}), developer tools for Blazor that run inside the app rather than in the browser: in Development, Staging and Production, on the web and in the Android, iOS, Windows, macOS and Linux apps."),
             new GuideText("On a phone, or in an installed app, the browser's own developer tools are out of reach: they need the device plugged into a developer's computer. BevTools is already there, on the user's own device, which makes it the first stop of a support session: ask the person who saw the problem to open it and send what it shows, before they reload or close the app, since what it holds lives in memory."),
             new GuideCallout(false, "Try it on a demo first", $"Open any app on [bitplatform.dev/demos]({DevToolsFacts.DemosUrl}), such as the Admin Panel or the Sales Dashboard. Tap 7 times on the empty space of its header, or press `Ctrl+Shift+D`. Look around: the App tab, then Logs, Errors, Network, Components and Runtime.")
         ],

@@ -69,8 +69,9 @@ public static class ResponseCachingTourFacts
                 ["`SkipOutputCache`", "output", "a file is too big for the server's memory budget (stop 10)"],
                 ["the Development environment", "client", "you always see fresh responses while you work"],
                 ["the caller is signed in and the endpoint isn't `UserAgnostic`", "all three", "the answer may be theirs alone (stop 5)"],
+                ["the endpoint requires authorization", "edge", "the edge hands what it keeps to anyone who asks for the url, with no token (stop 5)"],
                 //#if (multitenant == true)
-                ["the caller has a tenant, or the url carries `_tenant`", "client and edge", "only the output cache can tell tenants apart (stop 5)"],
+                ["a signed-in member's url doesn't name her tenant, and the endpoint isn't `TenantAgnostic`", "client and edge", "it's the url anonymous visitors of the host ask for (stop 5)"],
                 //#endif
                 ["a page url names no culture", "client and edge", "the url doesn't say which language it holds (stop 6)"],
                 ["a crawler or Lighthouse, Google's page audit, asks for a page", "edge and output", "App.razor sends them a page without scripts, which no one else may get"],
@@ -114,11 +115,14 @@ public static class ResponseCachingTourFacts
                 "`UserAgnostic` gates the two shared layers; it doesn't decide whether a private cache may hold the answer."),
             new GuideText("Pre-rendered pages are covered the same way: the values persisted into a page are keyed by the signed-in user, so when the edge hands a signed-in user a page rendered for an anonymous visitor, their client fetches its own data instead of reusing the page's."),
             new GuideCode(ResponseCachingFacts.PrerenderKey),
+            new GuideText("The edge hands what it keeps to anyone who asks for the url, without checking a token. So an endpoint that requires authorization never gets an edge lifetime, `UserAgnostic` or not; the output cache runs after authorization, so it still keeps the answer."),
             //#if (multitenant == true)
-            new GuideText("With tenants, one host serves several tenants' members, and a signed-in caller's tenant comes from their token. The output cache adds that tenant to its key. That's a `VaryByValues` entry, which never becomes a response header, so the edge and the browser can't see it: an answer to a caller with a tenant gets no edge or client lifetime, and only the output cache keeps it. A signed-in caller always has a tenant, so this holds for `UserAgnostic` endpoints too: even NuGet's download counts keep only the output cache for a signed-in member."),
-            new GuideCode(ResponseCachingFacts.TenantRules),
-            new GuideText("An anonymous caller's tenant comes from the host, so its answer is cached as usual. A signed-in member of another tenant asks for the very same url, though, so the client adds the member's tenant to every GET it sends (`?_tenant=...`) and never reads the anonymous answer from the edge or the browser. The server doesn't resolve the tenant from that parameter, and a url carrying it never gets an edge or client lifetime, so an anonymous caller can't plant an answer where a tenant's members look."),
+            new GuideText("With tenants, one host serves several tenants' members, and a signed-in member's tenant comes from her token. The output cache adds that tenant to its key, but that's a `VaryByValues` entry, which never becomes a response header: the edge and the browser key on the url alone. So the app puts its member's tenant in the url of every GET it sends (`?_tenant=...`). After a refresh it puts the new token's tenant there, or none when the session is over."),
             new GuideCode(ResponseCachingFacts.TenantInUrl),
+            new GuideText("The server answers such a url only to that tenant's signed-in members. Anyone else gets a 401, an expired token included, and the app refreshes its token and asks again. What the edge keeps under a url naming a tenant is that tenant's alone, so it keeps every lifetime."),
+            new GuideCode(ResponseCachingFacts.TenantInUrlCheck),
+            new GuideText("A request of a signed-in member that names no tenant, such as a page or an `<img>` the browser loads with her `access_token` cookie, asks for the url anonymous visitors ask for, so it gets no edge or client lifetime. Anyone can create a tenant of their own: signed in to it, they would ask for store-a.com's catalogue and plant their own products on the edge as store A's. An endpoint whose answer depends on nothing but the url, like `GetAttachment`, says `TenantAgnostic = true` and keeps its lifetimes."),
+            new GuideCode(ResponseCachingFacts.TenantRules),
             //#endif
         ],
         new("wishlist", "Your products api returns each product with an InMyWishlist flag for the signed-in user. Should it be UserAgnostic?",
@@ -220,7 +224,7 @@ public static class ResponseCachingTourFacts
             new GuideText("`CacheDelegatingHandler` sits in the client's `HttpClient` pipeline. A GET answered with a `max-age` is kept in the app's memory whole: its bytes, status and headers. The next identical request is answered from there synchronously, so no spinner, shimmer or skeleton ever shows: open a page, move on, come back, and it's there at once."),
             new GuideCode(ResponseCachingFacts.Handler),
             new GuideList(
-                "Only outside Development, and only where the client runs in the browser or a Blazor Hybrid app: the web app, Android, iOS and Windows alike, not Blazor Server or pre-rendering.",
+                "Only outside Development, and only where the client runs in the browser or a Blazor Hybrid app: the web app, Android, iOS, macOS, Windows and Linux alike, not Blazor Server or pre-rendering.",
                 "It lives as long as the app runs and is gone when it closes. The browser's own cache keeps going across restarts, but it is asynchronous, so a loading state flashes.",
                 "Each entry is charged its length against the memory budget (stop 10)."),
             new GuideCode(ResponseCachingFacts.CacheKey),

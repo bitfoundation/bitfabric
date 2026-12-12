@@ -325,6 +325,7 @@ public static class ProjectFilesFacts
         new("Client.Web", "Client", true, false),
         new("Client.Maui", "Client", false, false),
         new("Client.Windows", "Client", false, false),
+        new("Client.Linux", "Client", false, false),
         new("Shared", "Shared", true, true),
         new("Tests", "Tests", true, false),
         new("LandingPage.Client", "Landing page", true, false),

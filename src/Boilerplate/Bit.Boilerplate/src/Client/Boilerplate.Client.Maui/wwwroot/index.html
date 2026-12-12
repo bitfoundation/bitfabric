@@ -54,12 +54,13 @@
     <link rel="stylesheet" href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.fluent2.css" />
     <!--#endif-->
     <link rel="stylesheet" href="_content/Boilerplate.Client.Core/styles/app.css" />
-    <!-- This one physical page is the host for BOTH hybrid heads (Boilerplate.Client.Windows.csproj links it), and
-         each project emits only its own scoped css bundle, so exactly one of the next two lines resolves and the
-         other 404s at every start. That is expected, not a broken asset: neither link can be dropped, because both
-         projects have scoped css of their own. -->
+    <!-- This one physical page is the host for ALL THREE hybrid heads (Boilerplate.Client.Windows.csproj and
+         Boilerplate.Client.Linux.csproj link it), and each project emits only its own scoped css bundle, so exactly
+         one of the next three lines resolves and the others 404 at every start. That is expected, not a broken asset:
+         none of the links can be dropped, because each project has scoped css of its own. -->
     <link rel="stylesheet" href="Boilerplate.Client.Maui.styles.css" />
     <link rel="stylesheet" href="Boilerplate.Client.Windows.styles.css" />
+    <link rel="stylesheet" href="Boilerplate.Client.Linux.styles.css" />
 
     <style>
 

@@ -9,6 +9,13 @@ public partial class BlazorHybridVisualView
 
     [Parameter, EditorRequired] public string Kind { get; set; } = default!;
 
+    // Four cards to a row leave a project's name too narrow for one line: it wraps after a dot, not mid-word.
+    private static IEnumerable<string> AtDots(string name)
+    {
+        var parts = name.Split('.');
+        return parts.Select((part, index) => index < parts.Length - 1 ? $"{part}." : part);
+    }
+
     private BlazorHybridVersionSample Sample => BlazorHybridFacts.VersionSamples[Math.Clamp(store.Version, 0, BlazorHybridFacts.VersionSamples.Length - 1)];
 
     // The same checks and formula as the BeforeBuildTasks target and ApplicationVersion in Boilerplate.Client.Maui.csproj.

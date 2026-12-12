@@ -23,6 +23,7 @@ public static class ApiBitFabricSettings
         settings.Apps.MinimumIosVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Ios);
         settings.Apps.MinimumMacOSVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.MacOS);
         settings.Apps.MinimumWindowsVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Windows);
+        settings.Apps.MinimumLinuxVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Linux);
         settings.Apps.MinimumWebVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Web);
     }
 

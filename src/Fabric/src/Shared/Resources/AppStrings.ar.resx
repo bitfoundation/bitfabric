@@ -12373,6 +12373,9 @@
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>الحد الأدنى لإصدار Windows</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>الحد الأدنى لإصدار Linux</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>الحد الأدنى لإصدار الويب</value>
   </data>

@@ -136,7 +136,15 @@ public partial class ProjectProber
 
         var connectionLost = TrackConnection(project, probe, problem);
 
+        // An incident opened, grown or closed, in maintenance too; the rounds' numbers wait for the cache's minute.
+        var incidentChanged = dbContext.ChangeTracker.Entries<ProjectIncident>().Any(entry => entry.State is EntityState.Added or EntityState.Modified);
+
         await dbContext.SaveChangesAsync(cancellationToken);
+
+        if (incidentChanged)
+        {
+            await statusPages.PurgePublicOf(project.Id, cancellationToken);
+        }
 
         // Counted as soon as they're saved: a later step that fails leaves them saved, and the next round makes neither again.
         if (change is not null)

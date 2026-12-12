@@ -915,11 +915,39 @@ public class ProjectStepTests
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -t:InstallAndroidDependencies -f net10.0-android -p:AcceptAndroidSDKLicenses=True",
             "restore Contoso.slnx",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj",
-            "build src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj"
+            "build src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj",
+            "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj"
         }, commands.ToArray(), string.Join(Environment.NewLine, commands));
         Assert.AreEqual("Built the web app", steps.Reports.Single(r => r.Id == "build").Result.Title);
-        CollectionAssert.AreEqual(new[] { "Built Contoso.Client.Maui", "Built Contoso.Client.Windows" }, steps.Reports.Where(r => r.Id == "native-build").Select(r => r.Result.Title).ToArray());
+        CollectionAssert.AreEqual(new[] { "Built Contoso.Client.Maui", "Built Contoso.Client.Windows", "Built Contoso.Client.Linux" }, steps.Reports.Where(r => r.Id == "native-build").Select(r => r.Result.Title).ToArray());
         Assert.AreEqual("Installed Windows build support", steps.Reports.Single(r => r.Id == "native-workloads").Result.Title);
+    }
+
+    [TestMethod]
+    public async Task TheLinuxAppOnItsOwn_Should_BuildWithoutTheMauiWorkloadOrTheRestOfTheSolution()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        var web = CreateFakeProject(host, "Contoso");
+        var project = new ProjectContext { Name = web.Name, Directory = web.Directory, Platforms = new HashSet<Platform> { Platform.Web, Platform.Linux } };
+        WriteSolution(project);
+        var steps = new StepRunner(host.Services);
+        var projectSteps = new ProjectSteps(host.Services, project);
+
+        await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
+
+        Assert.AreEqual("Didn't build the Linux app", steps.Reports.Single().Result.Title);
+        StringAssert.Contains(steps.Reports.Single().Result.Detail, "--linux names its .csproj");
+        Assert.IsEmpty(host.Runner.Calls);
+
+        var linux = Path.Combine(project.Directory, Platforms.LinuxProject("Contoso"));
+        Directory.CreateDirectory(Path.GetDirectoryName(linux)!);
+        File.WriteAllText(linux, "<Project Sdk=\"Microsoft.NET.Sdk\" />");
+
+        await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { "restore src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj", "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj" }, DotnetCommands(host).ToArray());
+        Assert.AreEqual("Built Contoso.Client.Linux", steps.Reports.Last().Result.Title);
+        Assert.IsFalse(steps.AnyFailed);
     }
 
     [TestMethod]
@@ -946,7 +974,7 @@ public class ProjectStepTests
         var project = CreateFakeProject(host, "Contoso");
         WriteSolution(project);
 
-        CollectionAssert.AreEqual(new[] { "src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj", "src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj" }, project.ProjectsOutsideWebFilter.ToArray());
+        CollectionAssert.AreEqual(new[] { "src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj", "src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj", "src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj" }, project.ProjectsOutsideWebFilter.ToArray());
 
         File.Delete(project.Solution);
         Assert.IsEmpty(project.ProjectsOutsideWebFilter);
@@ -1576,7 +1604,7 @@ public class ProjectStepTests
     {
         var name = project.Name;
         string[] web = [$"src/Client/{name}.Client.Core/{name}.Client.Core.csproj", $"src/Client/{name}.Client.Web/{name}.Client.Web.csproj", $"src/LandingPage/{name}.LandingPage.Client/{name}.LandingPage.Client.csproj", $"src/LandingPage/{name}.LandingPage.Server/{name}.LandingPage.Server.csproj", $"src/Server/{name}.Server.Api/{name}.Server.Api.csproj", $"src/Server/{name}.Server.Web/{name}.Server.Web.csproj", $"src/Tests/{name}.Tests.csproj", $"src/Workbench/{name}.Workbench.csproj"];
-        string[] native = [Platforms.MauiProject(name), Platforms.WindowsProject(name)];
+        string[] native = [Platforms.MauiProject(name), Platforms.WindowsProject(name), Platforms.LinuxProject(name)];
 
         File.WriteAllText(project.Solution, $"""
             <Solution>

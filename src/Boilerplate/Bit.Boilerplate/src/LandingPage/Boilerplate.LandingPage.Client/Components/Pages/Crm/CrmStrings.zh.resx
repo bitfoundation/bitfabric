@@ -615,6 +615,9 @@
     <data name="AppsMacDetail" xml:space="preserve">
         <value>macOS 13 或更高版本，从 App Store 获取</value>
     </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>64 位 Linux，可自动更新的 AppImage</value>
+    </data>
     <data name="AppsIosDetail" xml:space="preserve">
         <value>iOS 17 或更高版本，支持离线</value>
     </data>

@@ -615,6 +615,9 @@
     <data name="AppsMacDetail" xml:space="preserve">
         <value>macOS 13 o posterior, desde el App Store</value>
     </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>Linux de 64 bits, un AppImage que se actualiza solo</value>
+    </data>
     <data name="AppsIosDetail" xml:space="preserve">
         <value>iOS 17 o posterior, funciona sin conexión</value>
     </data>

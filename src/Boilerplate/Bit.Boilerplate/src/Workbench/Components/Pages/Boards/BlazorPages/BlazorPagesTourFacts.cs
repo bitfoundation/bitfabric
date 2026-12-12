@@ -205,7 +205,7 @@ public static class BlazorPagesTourFacts
     public static readonly GuideStop Platform = new("platform", "Platform pages", BitIconName.Devices3, "Pages of one platform's own",
         "A page that needs native features can live in that app's project, with the same route.",
         [
-            new GuideText("Pages live in `Client.Core`, which every app shares. A page that needs a platform's native features can live in that platform's project instead, and call them directly, with no interface for each platform to implement. `AboutPage` is one: there is one in each app's project, all on `PageUrls.About`, and none in `Client.Core`. Each app loads `Client.Core` and its own project, so each finds one."),
+            new GuideText("Pages live in `Client.Core`, which every app shares. A page that needs a platform's native features can live in that platform's project instead, and call them directly, with no interface for each platform to implement. `AboutPage` is one: there is one in each app's project, all on `PageUrls.About`, and none in `Client.Core`. Each app loads `Client.Core` and its own project, so each finds one; the Linux app builds Client.Maui's."),
             new GuideTable(["Project", "Its AboutPage reads"], BlazorPagesFacts.AboutPages),
             new GuideCode(BlazorPagesFacts.MauiAbout),
             new GuideCode(BlazorPagesFacts.WindowsAbout),

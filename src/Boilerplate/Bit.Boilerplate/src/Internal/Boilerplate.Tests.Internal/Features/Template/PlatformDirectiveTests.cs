@@ -4,7 +4,7 @@ namespace Boilerplate.Tests.Internal.Features.Template;
 [TestClass, TestCategory(TestCategories.Template)]
 public class PlatformDirectiveTests
 {
-    private static readonly Regex platformDirective = new(@"^\s*#(if|elif)\b.*\b(Android|iOS|Windows|Mac)\b", RegexOptions.Compiled);
+    private static readonly Regex platformDirective = new(@"^\s*#(if|elif)\b.*\b(Android|iOS|Windows|Mac|Linux)\b", RegexOptions.Compiled);
 
     [TestMethod]
     public void EveryPlatformDirective_Should_BeHiddenFromTheTemplateEngine()

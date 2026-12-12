@@ -372,6 +372,8 @@ public class SupportedAppVersionsOptions
 
     public Version? MinimumSupportedWindowsAppVersion { get; set; }
 
+    public Version? MinimumSupportedLinuxAppVersion { get; set; }
+
     public Version? MinimumSupportedWebAppVersion { get; set; }
 
     public Version? GetMinimumSupportedAppVersion(AppPlatformType platformType)
@@ -383,7 +385,7 @@ public class SupportedAppVersionsOptions
             AppPlatformType.MacOS => MinimumSupportedMacOSAppVersion,
             AppPlatformType.Windows => MinimumSupportedWindowsAppVersion,
             AppPlatformType.Web => MinimumSupportedWebAppVersion,
-            AppPlatformType.Linux => null, // No Linux client ships a minimum version.
+            AppPlatformType.Linux => MinimumSupportedLinuxAppVersion,
             _ => throw new ArgumentOutOfRangeException(nameof(platformType), platformType, null)
         };
     }

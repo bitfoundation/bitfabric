@@ -40,7 +40,7 @@ code {
     background-color: color-mix(in srgb, var(--tone) 12%, transparent);
 }
 
-// ---- Hosts: Client.Core across the top, the three apps below it, each joined to it by the tone's line.
+// ---- Hosts: Client.Core across the top, the apps below it, each joined to it by the tone's line.
 .hosts {
     gap: 1.25rem;
     display: flex;
@@ -78,7 +78,11 @@ code {
 .host-row {
     gap: 0.75rem;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include lt-lg {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     @include lt-md {
         grid-template-columns: minmax(0, 1fr);
@@ -120,6 +124,13 @@ code {
 
 .host-row .host:not(:first-child)::before {
     @include lt-md {
+        display: none;
+    }
+}
+
+// Two to a row: only the first row reaches up to Client.Core.
+.host-row .host:nth-child(n+3)::before {
+    @include lt-lg {
         display: none;
     }
 }

@@ -1,0 +1,24 @@
+<Project>
+  <!-- Native AOT builds drop android:autoVerify from [IntentFilter] (https://github.com/dotnet/android/issues/14144),
+       and Android then opens the demo's links in the browser: cd-demo-adminpanel.yml and cd-demo-todo.yml put it back. -->
+  <UsingTask TaskName="AddAppLinksAutoVerify" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Manifest ParameterType="System.String" Required="true" />
+      <Host ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        XNamespace android = "http://schemas.android.com/apk/res/android";
+        var document = XDocument.Load(Manifest);
+        foreach (var filter in document.Descendants("intent-filter").Where(f => f.Elements("data").Any(d => (string)d.Attribute(android + "host") == Host)))
+            filter.SetAttributeValue(android + "autoVerify", "true");
+        document.Save(Manifest);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="AddAppLinksAutoVerify" AfterTargets="_ManifestMerger" Condition=" '$(AppLinksHost)' != '' and Exists('$(IntermediateOutputPath)android/AndroidManifest.xml') ">
+    <AddAppLinksAutoVerify Manifest="$(IntermediateOutputPath)android/AndroidManifest.xml" Host="$(AppLinksHost)" />
+  </Target>
+</Project>

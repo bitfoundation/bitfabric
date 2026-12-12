@@ -52,19 +52,19 @@ public static class ServiceRegistrationScopes
         [
             new("Blazor Server and prerendering", [new("User A's app", 1), new("User B's app", 1)], false, "One copy on the server for every user: B gets A's messages."),
             new("Blazor WebAssembly", [new("The browser tab's app", 1)], true, "One app, one copy."),
-            new("MAUI and Windows Forms", [new("The native app", 1), new("The WebView's pages", 1)], true, "The native app and the pages share one copy.")
+            new("MAUI, Linux and Windows Forms", [new("The native app", 1), new("The WebView's pages", 1)], true, "The native app and the pages share one copy.")
         ],
         Scoped =>
         [
             new("Blazor Server and prerendering", [new("User A's app", 1), new("User B's app", 2)], true, "Each user's app has its own."),
             new("Blazor WebAssembly", [new("The browser tab's app", 1)], true, "One app, one copy."),
-            new("MAUI and Windows Forms", [new("The native app", 1), new("The WebView's pages", 2)], false, "Two copies: the native app never hears the pages' messages.")
+            new("MAUI, Linux and Windows Forms", [new("The native app", 1), new("The WebView's pages", 2)], false, "Two copies: the native app never hears the pages' messages.")
         ],
         _ =>
         [
             new("Blazor Server and prerendering", [new("User A's app", 1), new("User B's app", 2)], true, "Scoped here: each user's app has its own."),
             new("Blazor WebAssembly", [new("The browser tab's app", 1)], true, "Scoped here: one app, one copy."),
-            new("MAUI and Windows Forms", [new("The native app", 1), new("The WebView's pages", 1)], true, "A singleton here: the native app and the pages share one.")
+            new("MAUI, Linux and Windows Forms", [new("The native app", 1), new("The WebView's pages", 1)], true, "A singleton here: the native app and the pages share one.")
         ]
     };
 }

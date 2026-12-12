@@ -552,7 +552,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Zu heute gehen</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Alles, was Sie hier sehen, funktioniert bereits - im Web, auf Android, iOS, Windows und macOS. Machen Sie es zu Ihrem und veröffentlichen Sie es.</value>
+    <value>Alles, was Sie hier sehen, funktioniert bereits - im Web, auf Android, iOS, Windows, macOS und Linux. Machen Sie es zu Ihrem und veröffentlichen Sie es.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Startseite</value>
@@ -591,7 +591,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
       <value>Code, Datenbank und Server gehören Ihnen von Anfang an – es gibt nichts zu exportieren.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate – im Web, auf Android, iOS, Windows und macOS, und alles funktioniert bereits.</value>
+    <value>Boilerplate – im Web, auf Android, iOS, Windows, macOS und Linux, und alles funktioniert bereits.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Neues Passwort</value>

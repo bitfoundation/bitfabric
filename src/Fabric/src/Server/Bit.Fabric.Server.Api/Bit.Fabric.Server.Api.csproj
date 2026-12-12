@@ -143,6 +143,9 @@
         <!-- The domains of throwaway email services, read by DisposableEmailDomains. -->
         <EmbeddedResource Include="Features\Identity\Resources\disposable-email-domains.txt" LogicalName="DisposableEmailDomains.txt" />
 
+        <!-- The Android apps the web app's domain lets use its passkeys, read by WebAuthnOrigins. -->
+        <EmbeddedResource Include="..\..\Client\Bit.Fabric.Client.Web\wwwroot\.well-known\assetlinks.json" LogicalName="assetlinks.json" />
+
         <!-- The SLA report's fonts, read by SlaPdfText: in the assembly, so a container needs no font files. -->
         <EmbeddedResource Include="Features\Monitoring\Fonts\*.ttf" LogicalName="SlaFonts.%(Filename)%(Extension)" />
         <EmbeddedResource Include="Features\Monitoring\Fonts\*.otf" LogicalName="SlaFonts.%(Filename)%(Extension)" />

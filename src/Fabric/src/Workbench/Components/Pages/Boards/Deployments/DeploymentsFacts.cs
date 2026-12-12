@@ -23,7 +23,7 @@ public sealed record DeploymentGroup(string Title, string Line, Deployment[] Ite
 /// </summary>
 public static class DeploymentsFacts
 {
-    public const string ReadOn = "2026-12-07";
+    public const string ReadOn = "2026-12-08";
 
     public static readonly DeployFactorGroup[] FactorGroups =
     [
@@ -36,6 +36,7 @@ public static class DeploymentsFacts
             new("landing", "Landing page"),
             new("workbench", "Workbench"),
             new("windows", "Windows app"),
+            new("linux", "Linux app"),
             new("android", "Android app"),
             new("ios", "iOS app"),
         ]),
@@ -142,6 +143,10 @@ public static class DeploymentsFacts
             new("adminpanel-windows", "AdminPanel for Windows", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "r2"],
                 Link: "https://windows-adminpanel.bitfabric.co/AdminPanel.Client.Windows-win-Setup.exe"),
+            new("adminpanel-linux", "AdminPanel for Linux", "AppImage", BitIconName.TVMonitor,
+                ["linux", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "r2"],
+                "GTK 4 and WebKitGTK 6.0, through .NET MAUI's GTK 4 backend.",
+                Link: "https://linux-adminpanel.bitfabric.co/AdminPanel.Client.Linux.AppImage"),
             new("adminpanel-android", "AdminPanel for Android", "Google Play", BitIconName.CellPhone,
                 ["android", "net11", "hybrid", "coreclr", "appInsights", "signalR", "multitenant", "admin", "play"],
                 "No Sentry: Sentry won't build an Android app whose assemblies ship uncompressed, which keeps Google Play's updates small.",
