@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>سيم</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>حاول مرة أخرى</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 أيام</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 يومًا</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>إلغاء</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>يوليا</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>مخطط المناوبات</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>جدول عمل الموظفين الأسبوعي لمقهى: انقل المناوبات وغيّر مددها لكل شخص، ضمن ساعات العمل، مع مراعاة الإجازات ودون حجز مزدوج.</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>أسبوعك في دقائق</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>جدول الموظفين</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>{0} مناوبة و{1} ساعة هذا الأسبوع</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>لا توجد مناوبات مخططة بعد. حدد وقتًا في صف أحد الأشخاص لإضافة أول مناوبة.</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>مشرف المناوبة</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>باريستا</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>خبّاز</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>أمين الصندوق</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>الافتتاح</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>الإغلاق</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>جرد المخزون، المقهى مغلق</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>إجازة</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>صفحتك التالية تبدأ من هنا</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>صفحات منضدة العمل نفسها</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>مناوبة جديدة</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>تعديل المناوبة</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>عضو الفريق</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>المناوبة</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>مثلاً: الافتتاح</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>الدور</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>اليوم</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>تبدأ</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>تنتهي</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>يجب أن تنتهي المناوبة بعد أن تبدأ.</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>لدى {0} مناوبة في هذا الوقت بالفعل.</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>تم حفظ المناوبة</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>تم حذف المناوبة</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>كل الفريق</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>كل الأدوار</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>خصّص منضدة العمل نفسها بالذكاء الاصطناعي</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات منضدة العمل أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>لا أحد</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>لا أدوار</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>مسجّل الدخول باسم</value>
@@ -4672,7 +4585,7 @@
         <value>لا توجد مهام بعد. حين يعمل وكيل على شيء طويل، مثل نشر أو ميزة جديدة، تظهر هنا خطواته وأسئلته لك.</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه.</value>
+        <value>لا تظهر مهام الوكلاء إلا على الحاسوب الذي تعمل عليه منضدة العمل هذه، وللمراجعين المدعوين إليها.</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>مسار على صفحات تطبيقك نفسها، موصولة بأسهم</value>

@@ -336,15 +336,6 @@
     <data name="PosStaffSem" xml:space="preserve">
         <value>सेम</value>
     </data>
-    <data name="PosRetry" xml:space="preserve">
-        <value>फिर से कोशिश करें</value>
-    </data>
-    <data name="Pos7Days" xml:space="preserve">
-        <value>7 दिन</value>
-    </data>
-    <data name="Pos30Days" xml:space="preserve">
-        <value>30 दिन</value>
-    </data>
     <data name="Cancel" xml:space="preserve">
         <value>रद्द करें</value>
     </data>
@@ -1287,35 +1278,14 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>जूलिया</value>
     </data>
-    <data name="ShiftsTitle" xml:space="preserve">
-        <value>शिफ़्ट प्लानर</value>
-    </data>
-    <data name="ShiftsDescription" xml:space="preserve">
-        <value>एक कैफ़े के स्टाफ़ का हफ़्ते भर का शेड्यूल: हर व्यक्ति की शिफ़्ट खिसकाएँ और छोटी-बड़ी करें, खुले रहने के घंटों के भीतर, छुट्टियों का ध्यान रखते हुए और बिना डबल-बुकिंग के।</value>
-    </data>
-    <data name="ShiftsCaption" xml:space="preserve">
-        <value>हफ़्ते की योजना मिनटों में</value>
-    </data>
     <data name="ShiftsHeading" xml:space="preserve">
         <value>स्टाफ़ शेड्यूल</value>
-    </data>
-    <data name="ShiftsSummary" xml:space="preserve">
-        <value>इस हफ़्ते {0} शिफ़्ट और {1} घंटे</value>
-    </data>
-    <data name="ShiftsEmpty" xml:space="preserve">
-        <value>अभी कोई शिफ़्ट तय नहीं है। पहली शिफ़्ट जोड़ने के लिए किसी की पंक्ति में कोई समय चुनें।</value>
-    </data>
-    <data name="ShiftsRoleLead" xml:space="preserve">
-        <value>शिफ़्ट लीड</value>
     </data>
     <data name="ShiftsRoleBarista" xml:space="preserve">
         <value>बरिस्ता</value>
     </data>
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>बेकर</value>
-    </data>
-    <data name="ShiftsRoleCashier" xml:space="preserve">
-        <value>कैशियर</value>
     </data>
     <data name="ShiftsOpening" xml:space="preserve">
         <value>ओपनिंग</value>
@@ -1328,12 +1298,6 @@
     </data>
     <data name="ShiftsClosing" xml:space="preserve">
         <value>क्लोज़िंग</value>
-    </data>
-    <data name="ShiftsStocktake" xml:space="preserve">
-        <value>स्टॉक की गिनती, कैफ़े बंद</value>
-    </data>
-    <data name="ShiftsTimeOff" xml:space="preserve">
-        <value>छुट्टी</value>
     </data>
     <data name="HomeCtaTitle" xml:space="preserve">
         <value>आपका अगला पेज यहीं से शुरू होता है</value>
@@ -1377,62 +1341,11 @@
     <data name="NavShowcasesGives" xml:space="preserve">
         <value>वर्कबेंच के अपने पेज</value>
     </data>
-    <data name="ShiftsAddTitle" xml:space="preserve">
-        <value>नई शिफ़्ट</value>
-    </data>
-    <data name="ShiftsEditTitle" xml:space="preserve">
-        <value>शिफ़्ट बदलें</value>
-    </data>
-    <data name="ShiftsStaffLabel" xml:space="preserve">
-        <value>टीम सदस्य</value>
-    </data>
-    <data name="ShiftsNameLabel" xml:space="preserve">
-        <value>शिफ़्ट</value>
-    </data>
-    <data name="ShiftsNamePlaceholder" xml:space="preserve">
-        <value>जैसे, ओपनिंग</value>
-    </data>
-    <data name="ShiftsRoleLabel" xml:space="preserve">
-        <value>भूमिका</value>
-    </data>
-    <data name="ShiftsDayLabel" xml:space="preserve">
-        <value>दिन</value>
-    </data>
-    <data name="ShiftsStartsLabel" xml:space="preserve">
-        <value>शुरू</value>
-    </data>
-    <data name="ShiftsEndsLabel" xml:space="preserve">
-        <value>ख़त्म</value>
-    </data>
-    <data name="ShiftsEndBeforeStart" xml:space="preserve">
-        <value>शिफ़्ट शुरू होने के बाद ही ख़त्म हो सकती है।</value>
-    </data>
-    <data name="ShiftsOverlap" xml:space="preserve">
-        <value>{0} की इस समय पहले से एक शिफ़्ट है।</value>
-    </data>
-    <data name="ShiftsSaved" xml:space="preserve">
-        <value>शिफ़्ट सहेजी गई</value>
-    </data>
-    <data name="ShiftsDeleted" xml:space="preserve">
-        <value>शिफ़्ट हटाई गई</value>
-    </data>
-    <data name="ShiftsAllStaff" xml:space="preserve">
-        <value>पूरा स्टाफ़</value>
-    </data>
-    <data name="ShiftsAllRoles" xml:space="preserve">
-        <value>सभी भूमिकाएँ</value>
-    </data>
     <data name="HomeWhyCustomizeTitle" xml:space="preserve">
         <value>AI से वर्कबेंच को ही अपने हिसाब से बदलें</value>
     </data>
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>सिर्फ़ इसके पेज ही नहीं, यह टूल भी आप बदल सकते हैं। अपने AI एजेंट से वर्कबेंच की सुविधाएँ बदलने या वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
-    </data>
-    <data name="ShiftsNoStaff" xml:space="preserve">
-        <value>कोई नहीं</value>
-    </data>
-    <data name="ShiftsNoRoles" xml:space="preserve">
-        <value>कोई भूमिका नहीं</value>
     </data>
     <data name="SignedInAs" xml:space="preserve">
         <value>इस रूप में साइन इन</value>
@@ -4672,7 +4585,7 @@
         <value>अभी कोई काम नहीं है। जब कोई एजेंट किसी लंबे काम पर लगता है, जैसे डिप्लॉयमेंट या कोई नया फ़ीचर, तो उसके कदम और आपसे उसके सवाल यहाँ दिखते हैं।</value>
     </data>
     <data name="ProgressVisitorText" xml:space="preserve">
-        <value>एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह वर्कबेंच चल रहा है।</value>
+        <value>एजेंटों के काम सिर्फ़ उसी कंप्यूटर पर दिखते हैं जिस पर यह वर्कबेंच चल रहा है, और उन रिव्यूअर को जिन्हें यह आमंत्रित करता है।</value>
     </data>
     <data name="HomeBoardsPointPages" xml:space="preserve">
         <value>तीरों से जुड़े आपके ऐप के अपने पेजों पर एक प्रक्रिया</value>
