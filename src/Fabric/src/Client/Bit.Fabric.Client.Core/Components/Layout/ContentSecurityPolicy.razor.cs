@@ -62,8 +62,7 @@ public partial class ContentSecurityPolicy
         connectSrc.Add(apiUrl.Replace("http:", "ws:").Replace("https:", "wss:"));
         mediaSrc.Add("blob:");
 
-        // --- Add for home page's github stats ---
-        imgSrc.Add("https://img.shields.io");
+        // GitHub's api, which IStatisticsController.GetGitHubStats calls from the browser.
         connectSrc.Add("https://api.github.com");
 
         // Inert today - the component only renders the meta tag when the environment is NOT Development - and kept

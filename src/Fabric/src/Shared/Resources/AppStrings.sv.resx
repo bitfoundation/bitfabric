@@ -6766,12 +6766,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Om {0} fungerar just nu, dess incidenter och de senaste 90 dagarna.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Det finns ingen statussida här</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Kontrollera adressen eller fråga appens team var deras statussida finns.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Följer</value>
   </data>

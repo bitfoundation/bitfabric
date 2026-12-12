@@ -30,6 +30,7 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
     [AutoInject] private MonitoringsService monitoringsService = default!;
     [AutoInject] private ProjectHistoryExport historyExport = default!;
     [AutoInject] private ProjectTroubleshootPrompts troubleshootPrompts = default!;
+    [AutoInject] private StatusPageService statusPages = default!;
 
     /// <summary>Read the same way by the AI tools (See MonitoringsService).</summary>
     [HttpGet]
@@ -476,9 +477,12 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         var project = await DbContext.Monitorings.FirstOrDefaultAsync(project => project.Id == id, cancellationToken)
             ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
-        // Its connection, rounds, periods and starts go with it (cascade).
+        var slug = (await statusPages.Find(project.Id, cancellationToken))?.Slug;
+
+        // Its connection, rounds, periods, starts and status page go with it (cascade).
         DbContext.Monitorings.Remove(project);
         await DbContext.SaveChangesAsync(cancellationToken);
+        await statusPages.PurgePublic(slug);
 
         // A project goes with its last environment, unless it holds a license, which names it.
         await DbContext.Projects.Where(parent => parent.Id == project.ProjectId

@@ -17,7 +17,7 @@
             <BitSearchBox @ref="searchBox"
                           @bind-Value="searchText"
                           Immediate DebounceTime="300"
-                          OnChange="WrapHandled(async (string? _) => await rolesList.RefreshFromStartAsync(() => rolesCount))"
+                          OnChange="WrapHandled(async (string? _) => await rolesList.RefreshFromStartAsync())"
                           Placeholder="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchRolesPlaceholder)]"
                           Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
@@ -58,7 +58,7 @@
                     <BitPersona Size="BitPersonaSize.Size40"
                                 PrimaryText="@role.Name"
                                 CoinVariant="BitVariant.Outline"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits" })" />
                     @if (AppRoles.IsBuiltInRole(role.Name))
                     {
                         <BitSpacer />
@@ -98,6 +98,7 @@
                                AriaLabel="@Localizer[nameof(AppStrings.UserGroups)]" />
                     <BitPersona Size="BitPersonaSize.Size72"
                                 Class="details-persona"
+                                Classes="@(new() { PrimaryTextContainer = "app-latin-digits" })"
                                 CoinVariant="BitVariant.Outline"
                                 PrimaryText="@selectedRole.Name"
                                 SecondaryText="@(isBuiltIn ? Localizer[nameof(AppStrings.BuiltInUserGroupHint)] : null)" />
@@ -131,7 +132,7 @@
                             <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                                 <BitSearchBox @bind-Value="membersSearchText"
                                               Immediate DebounceTime="300"
-                                              OnChange="WrapHandled(async (string? _) => await membersList!.RefreshFromStartAsync(() => membersCount))"
+                                              OnChange="WrapHandled(async (string? _) => await membersList!.RefreshFromStartAsync())"
                                               Placeholder="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
                                               AriaLabel="@Localizer[nameof(AppStrings.SearchRoleUsersPlaceholder)]"
                                               Styles="@(new() { Root = "flex-grow:1;min-width:0" })" />
@@ -173,7 +174,7 @@
                                                 SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                                 ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
                                                 Presence="@user.GetPresence(TimeProvider.GetUtcNow())"
-                                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
+                                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
                                     <BitSpacer />
                                     <BitButton AutoLoading IconOnly
                                                Variant="BitVariant.Text"
@@ -334,7 +335,7 @@
         {
             <BitSearchBox @bind-Value="nonMembersSearchText"
                           Immediate DebounceTime="300"
-                          OnChange="WrapHandled(async (string? _) => { addedUsers.Clear(); await nonMembersList!.RefreshFromStartAsync(() => nonMembersCount); })"
+                          OnChange="WrapHandled(async (string? _) => { addedUsers.Clear(); await nonMembersList!.RefreshFromStartAsync(); })"
                           Placeholder="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]"
                           AriaLabel="@Localizer[nameof(AppStrings.SearchUsersPlaceholder)]" />
 
@@ -356,7 +357,7 @@
                                 PrimaryText="@user.DisplayName"
                                 SecondaryText="@(user.DisplayUserName != user.DisplayName ? user.DisplayUserName : null)"
                                 ImageUrl="@user.GetProfileImageUrl(AbsoluteServerAddress)"
-                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text", SecondaryTextContainer = "role-text" })" />
+                                Classes="@(new() { Root = "list-persona", DetailsContainer = "list-persona-details", PrimaryTextContainer = "role-text app-latin-digits", SecondaryTextContainer = "role-text app-latin-digits" })" />
                     <BitSpacer />
                     <BitButton AutoLoading
                                Size="BitSize.Small"
@@ -387,9 +388,11 @@
 <BitDialog OnOk="WrapHandled(DeleteRole)"
            @bind-IsOpen="isDeleteDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteRole)]"
-           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")"
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RemoveAllUsersFromRole)"
            @bind-IsOpen="isRemoveRoleFromAllUsersDialogOpen"
            Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
-           Message="@Localizer.GetString(nameof(AppStrings.RemoveRoleFromAllUsersConfrimMessage), selectedRole?.Name ?? "")" />
+           Message="@Localizer.GetString(nameof(AppStrings.RemoveRoleFromAllUsersConfrimMessage), selectedRole?.Name ?? "")"
+           Classes="@(new() { Message = "app-latin-digits" })" />

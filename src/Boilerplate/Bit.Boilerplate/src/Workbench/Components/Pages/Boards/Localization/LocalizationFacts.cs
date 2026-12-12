@@ -44,8 +44,8 @@ public static class LocalizationFacts
     public const string LocalizeStringsSkillFile = ".github/agents/localize-strings.agent.md";
 
     /// <summary>The bit CLI version the guide's install lines name.</summary>
-    public const string BitCliRun = "dnx Bit.Cli --version 11.1.0-pre-02 -- translate";
-    public const string BitCliInstall = "dotnet tool install --global Bit.Cli --version 11.1.0-pre-02";
+    public const string BitCliRun = "dnx Bit.Cli --version 11.1.0 -- translate";
+    public const string BitCliInstall = "dotnet tool install --global Bit.Cli --version 11.1.0";
 
     public static readonly GuideExcerpt DefaultFile = new(AppStringsFile, """
         <data name="Settings" xml:space="preserve">

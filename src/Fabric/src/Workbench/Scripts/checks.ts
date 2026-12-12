@@ -136,7 +136,8 @@ class Sweep {
         // The Workbench's own overlay is left out of the check. Targets name an element by its place in the page, as its
         // id can be new each time it is shown.
         const exclude = [['.wb-layer']];
-        const options = { resultTypes: ['violations'], ancestry: true };
+        // axe-core leaves WCAG 2.2's target-size rule off unless asked.
+        const options = { resultTypes: ['violations'], ancestry: true, rules: { 'target-size': { enabled: true } } };
         const violations: AxeResult[] = (await (window as any).axe.run(roots ? { include: roots, exclude } : { exclude }, options)).violations;
 
         const forced = Array.from(document.querySelectorAll('[data-wb-state][inert]')).filter(element => !roots || roots.some(root => root.contains(element) || element.contains(root)));

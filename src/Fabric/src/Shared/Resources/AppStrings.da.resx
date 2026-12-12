@@ -6889,12 +6889,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Om {0} virker lige nu, dens hændelser og dens seneste 90 dage.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Der er ingen statusside her</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Tjek adressen, eller spørg appens team, hvor deres statusside er.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Følger</value>
   </data>

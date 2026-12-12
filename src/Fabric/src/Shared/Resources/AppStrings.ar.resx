@@ -6766,12 +6766,6 @@
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>هل يعمل {0} الآن، وحوادثه، وآخر 90 يومًا له.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>لا توجد صفحة حالة هنا</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>تحقّق من العنوان، أو اسأل فريق التطبيق عن مكان صفحة الحالة الخاصة بهم.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>تتابعها</value>
   </data>

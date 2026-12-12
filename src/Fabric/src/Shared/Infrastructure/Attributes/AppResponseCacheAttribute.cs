@@ -44,13 +44,23 @@ public class AppResponseCacheAttribute : Attribute
     ///
     /// If you are certain that your page or API is not affected by the user,
     /// you can set this property to true to cache those responses and improve performance.
+    ///
+    /// A CDN's edge serves what it keeps to anyone who asks for the url, without checking a token, so an endpoint that
+    /// requires authorization never gets an edge lifetime, UserAgnostic or not.
     /// </summary>
     public bool UserAgnostic { get; set; }
 
     /// <summary>
+    /// Set it only when the response depends on nothing but the url, never on the caller's tenant, like an attachment read
+    /// by its id. A signed-in caller's request that does not name its tenant in the url (an image the browser loads with
+    /// the access_token cookie) then keeps its CDN edge and browser lifetime (See AppResponseCachePolicy).
+    /// </summary>
+    public bool TenantAgnostic { get; set; }
+
+    /// <summary>
     /// The query string parameter a signed-in client puts its token's tenant in (See AuthDelegatingHandler), so it never asks
-    /// for a url an anonymous caller asks for too. The server does not resolve the tenant from it, and a response to a url
-    /// carrying it never gets a CDN edge or browser lifetime (See AppResponseCachePolicy).
+    /// for a url an anonymous caller or a member of another tenant asks for too. A request whose token's tenant is not this
+    /// one gets a 401 (See TenantInUrlMiddleware), so what the CDN edge keeps under such a url is that tenant's alone.
     /// </summary>
     public const string TenantQueryParameterName = "_tenant";
 }

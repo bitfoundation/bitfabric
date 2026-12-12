@@ -11,8 +11,5 @@
             }
         </header>
     }
-    @* Any part on screen reveals it: a block taller than five screens never has the default fifth of it in view. *@
-    <Bmotion Preset="BmotionPresets.Reveal(distance: 28, amount: 0)">
-        <div class="block-body">@ChildContent</div>
-    </Bmotion>
+    <div class="block-body wb-reveal">@ChildContent</div>
 </section>

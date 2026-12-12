@@ -6766,12 +6766,6 @@
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>{0} अभी काम कर रहा है या नहीं, इसके इंसिडेंट और पिछले 90 दिन।</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>यहाँ कोई स्टेटस पेज नहीं है</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>पता जाँचें, या ऐप की टीम से पूछें कि उनका स्टेटस पेज कहाँ है।</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>फ़ॉलो कर रहे हैं</value>
   </data>

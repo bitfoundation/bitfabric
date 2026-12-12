@@ -78,4 +78,14 @@
         width: 32px;
         height: 32px;
     }
+
+    // An account's name and email read in their own direction, so each is cut at its own end, yet line up on the page's side
+    .account-text {
+        unicode-bidi: plaintext;
+        text-align: left;
+
+        &:dir(rtl) {
+            text-align: right;
+        }
+    }
 }

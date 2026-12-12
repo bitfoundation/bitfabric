@@ -12,6 +12,9 @@ using Boilerplate.Server.Api.Features.Diagnostic;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 using Boilerplate.Server.Api.Infrastructure.RequestPipeline;
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
 //#else
 //#if (IsInsideProjectTemplate)
 /*
@@ -179,6 +182,10 @@ public static partial class Program
             app.UseCultureUrlRedirection();
 
             app.UseNoIndexHeader();
+
+            //#if (api == "Integrated" && multitenant == true)
+            app.UseMiddleware<TenantInUrlMiddleware>(); // Before the output cache, so no cached answer skips the check.
+            //#endif
 
             app.UseOutputCache();
 

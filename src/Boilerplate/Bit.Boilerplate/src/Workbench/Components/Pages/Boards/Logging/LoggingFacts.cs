@@ -167,7 +167,7 @@ public static class LoggingFacts
 
         if (options.AzureMonitorExporters.Count is 0 && string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
         {
-            options.AddAzureMonitorExporter(configuration["ApplicationInsights:ConnectionString"]!);
+            options.AddAzureMonitorExporter(exporter => configuration.GetRequiredSection("ApplicationInsights").Bind(exporter)); // ConnectionString, MetricsExportInterval and the rest
             options.ServiceNamespace ??= AppEnvironment.Current; // [Production]/serverapi, [Test]/serverapi
         }
         """;
@@ -199,7 +199,7 @@ public static class LoggingFacts
         ["`OTEL_EXPORTER_OTLP_ENDPOINT`", "Logs, traces and metrics over OTLP: the Aspire dashboard, Datadog, New Relic and the like. `OTEL_EXPORTER_OTLP_PROTOCOL` is `grpc`, `http/protobuf` (the default) or `http/json`; `OTEL_EXPORTER_OTLP_HEADERS` carries an API key."],
         ["`Belemetry:OtlpEndpoint`", "Where the page and the native apps post over OTLP/HTTP when the servers' endpoint is out of their reach. Only an absolute http(s) address without user info, since every visitor's browser can read it."],
         //#if (appInsights == true)
-        ["`ApplicationInsights:ConnectionString`", "Logs, traces and metrics to Azure Application Insights."],
+        ["`ApplicationInsights:ConnectionString`", "Logs, traces and metrics to Azure Application Insights. The rest of the `ApplicationInsights` section sets the exporter too: `MetricsExportInterval` sends metrics every five minutes, while the Aspire dashboard keeps its minute."],
         //#endif
         //#if (sentry == true)
         ["`Sentry:Dsn`", "Errors to Sentry, as Issues."],
@@ -210,7 +210,7 @@ public static class LoggingFacts
         public const double SamplingRatio = 0.05;
 
         bool isFailed = span.Status == BelemetryStatusCode.Error;
-        var wasSlow = span.Duration > TimeSpan.FromSeconds(1);
+        var wasSlow = span.Duration > TimeSpan.FromSeconds(1) && span.Attributes.GetString("job.type") is null;
 
         // 5% of everything but unexpected errors and slow spans
         if ((isFailed is false || IsKnownOrTransient(span.Attributes)) && wasSlow is false)
@@ -220,7 +220,7 @@ public static class LoggingFacts
 
             span.SamplingRatio = Math.Min(span.SamplingRatio, SamplingRatio);
         }
-        """, [1, 7, 9, 12]);
+        """, [1, 4, 7, 9, 12]);
 
     public static readonly GuideExcerpt Endpoints = new(EndpointsFile, """
         // All health checks must pass for app to be considered ready to accept traffic after starting

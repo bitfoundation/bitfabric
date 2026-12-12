@@ -6766,12 +6766,6 @@
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>{0} 当前是否正常运行、相关事件及最近 90 天的情况。</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>此处没有状态页</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>请检查地址，或询问该应用的团队其状态页在哪里。</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>已关注</value>
   </data>

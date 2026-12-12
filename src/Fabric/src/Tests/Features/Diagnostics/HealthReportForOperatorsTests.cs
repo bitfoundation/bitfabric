@@ -113,7 +113,7 @@ public class HealthReportForOperatorsTests
             "appInsights",
         ];
 
-        await using var productionServices = BuildProductionServicesWithNothingConfigured();
+        await using var productionServices = BuildServicesWithNothingConfigured(Environments.Production);
 
         var standIns = productionServices.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations
             .Where(registration => registration.Tags.Contains(HealthCheckTags.NotConfigured)).ToArray();
@@ -132,14 +132,20 @@ public class HealthReportForOperatorsTests
         }
 
         Assert.Contains(registration => mustBeNoticed.Contains(registration.Name) is false, standIns, "No optional service is left unconfigured, so the Healthy half proves nothing.");
+
+        // Only Production sends to Application Insights: Test, built without its connection string, stays Healthy.
+        await using var testServices = BuildServicesWithNothingConfigured("Test");
+
+        Assert.DoesNotContain(registration => registration.Name is "appInsights",
+            testServices.GetRequiredService<IOptions<HealthCheckServiceOptions>>().Value.Registrations, "Test, which sends to its dashboard alone, reports Application Insights as missing.");
     }
 
-    private static ServiceProvider BuildProductionServicesWithNothingConfigured()
+    private static ServiceProvider BuildServicesWithNothingConfigured(string environmentName)
     {
         // The checks are Server.Api's, and so is the appsettings.json they are built with.
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
-            EnvironmentName = Environments.Production,
+            EnvironmentName = environmentName,
             ApplicationName = typeof(Server.Api.Program).Assembly.GetName().Name,
             ContentRootPath = AppTestServer.ProjectDirectoryOf(typeof(Server.Api.Program).Assembly.GetName().Name!)
         });

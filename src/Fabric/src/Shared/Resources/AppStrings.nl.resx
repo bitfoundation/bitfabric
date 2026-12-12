@@ -6766,12 +6766,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Of {0} nu werkt, de incidenten en de afgelopen 90 dagen.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>Hier staat geen statuspagina</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Controleer het adres of vraag het team van de app waar hun statuspagina staat.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Volgend</value>
   </data>

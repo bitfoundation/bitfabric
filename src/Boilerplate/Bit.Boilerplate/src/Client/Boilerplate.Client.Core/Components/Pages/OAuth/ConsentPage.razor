@@ -97,7 +97,7 @@
 
                     <BitStack Horizontal HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center">
                         <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.AccountTitle)]</BitText>
-                        <BitText Typography="BitTypography.Subtitle2">@consent.UserName</BitText>
+                        <BitText Typography="BitTypography.Subtitle2" Class="app-latin-digits">@consent.UserName</BitText>
                     </BitStack>
 
                     @*#if (multitenant == true)*@

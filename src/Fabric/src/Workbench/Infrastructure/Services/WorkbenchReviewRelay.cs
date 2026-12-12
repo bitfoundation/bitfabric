@@ -18,7 +18,15 @@ public sealed partial class WorkbenchReviewRelay : IBcrdtTransportFactory
     /// <summary>A random value made at startup that only this process knows.</summary>
     public static string Secret { get; } = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
 
+    /// <summary>
+    /// The header with which IIS pairs its requests to an app it runs out of process (ASPNETCORE_TOKEN), which answers
+    /// 400 to a request to its own port without it.
+    /// </summary>
+    public const string IisPairingTokenHeader = "MS-ASPNETCORE-TOKEN";
+
     [AutoInject] private IServer server = default!;
+
+    [AutoInject] private IConfiguration configuration = default!;
 
     public IBcrdtTransport Create(string documentId)
     {
@@ -30,7 +38,15 @@ public sealed partial class WorkbenchReviewRelay : IBcrdtTransportFactory
             address = new UriBuilder(address) { Host = "localhost" }.Uri;
         }
 
-        return new BcrdtWebSocketTransportFactory($"{address}{Route}", options => options.SetRequestHeader(SecretHeader, Secret)).Create(documentId);
+        return new BcrdtWebSocketTransportFactory($"{address}{Route}", options =>
+        {
+            options.SetRequestHeader(SecretHeader, Secret);
+
+            if (configuration["TOKEN"] is { Length: > 0 } token)
+            {
+                options.SetRequestHeader(IisPairingTokenHeader, token);
+            }
+        }).Create(documentId);
     }
 
     /// <summary>Accepts a relay connection only to the review document and only with the secret header.</summary>

@@ -72,7 +72,9 @@ public static partial class Program
                 // With no consent banner, a visitor's browser sends what the apps send before a yes, while a developer's sends everything.
                 options.Consent.Default = builder.Environment.IsDevelopment() ? BelemetryFeatures.All : ConsentService.TelemetryWithoutAnalytics;
                 options.Server.CollectDotnetTelemetry = true;
-                options.Server.IgnoredRequestPaths.AddRange(["/_framework", "/_content", "/_blazor"]);
+                // Docker's health check, and two WebSockets that are one request as long as a tab stays open, /_blazor and the review relay's /ws/review;
+                // what fails within them is still logged.
+                options.Server.IgnoredRequestPaths.AddRange(["/alive", "/_framework", "/_content", "/_blazor", "/ws/review"]);
                 options.AddMeters("Microsoft.AspNetCore.Hosting", "Microsoft.AspNetCore.Http.Connections");
                 // The apps' sampling. The logs too, as no AppLoggingSampler runs here.
                 options.AddProcessor(new AppBelemetryProcessor(exportEverything: builder.Environment.IsDevelopment(), sampleLogs: true));

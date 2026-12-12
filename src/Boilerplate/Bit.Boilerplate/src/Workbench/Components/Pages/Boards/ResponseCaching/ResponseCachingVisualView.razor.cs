@@ -41,9 +41,9 @@ public partial class ResponseCachingVisualView
             edge = edge.TurnOffWhen(userSpecific, "signed in, not UserAgnostic");
             output = output.TurnOffWhen(userSpecific, "signed in, not UserAgnostic");
 
-            var tenant = signedIn && ResponseCachingFacts.SignedInCarriesTenant;
-            client = client.TurnOffWhen(tenant, "the caller's tenant");
-            edge = edge.TurnOffWhen(tenant, "the caller's tenant");
+            var tenantNotInUrl = signedIn && ResponseCachingFacts.SignedInCarriesTenant && endpoint.AskedWithTenant is false && endpoint.TenantAgnostic is false;
+            client = client.TurnOffWhen(tenantNotInUrl, "signed in, no _tenant in the url");
+            edge = edge.TurnOffWhen(tenantNotInUrl, "signed in, no _tenant in the url");
 
             string cacheControl;
             if (client.IsOn is false && edge.IsOn is false)

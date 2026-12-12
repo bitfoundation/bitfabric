@@ -3,14 +3,14 @@
 Create [bit Fabric](https://bitfabric.co) projects that are ready to run on Windows, macOS and Linux, translate `.resx` files with an LLM, decode stack traces minified by Bit.Minifier, and write the profiles that compile Blazor WebAssembly apps ahead of time.
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+dotnet tool install --global Bit.Cli --version 11.1.0
 bit new MyApp
 ```
 
 Or run it without installing anything:
 
 ```bash
-dnx Bit.Cli --version 11.1.0-pre-02 -- new MyApp
+dnx Bit.Cli --version 11.1.0 -- new MyApp
 ```
 
 It needs a .NET 10 SDK or later. `dnx` asks once before it downloads the package.
@@ -226,7 +226,7 @@ It needs the GitHub CLI, signed in with admin rights on the repository. For anot
 `bit new` and `bit setup` prepare CI machines too, so a pipeline needs no steps of its own for Node.js, workloads, Playwright or the development certificate. The pipelines bit Boilerplate ships install bit once per job and run it before they publish:
 
 ```bash
-dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+dotnet tool install --global Bit.Cli --version 11.1.0
 bit setup --platforms android --no-browsers --yes
 ```
 
@@ -474,7 +474,7 @@ In a pipeline:
 
 ```yaml
 - name: Install the bit CLI
-  run: dotnet tool install --global Bit.Cli --version 11.1.0-pre-02
+  run: dotnet tool install --global Bit.Cli --version 11.1.0
 
 - name: Translate .resx files
   env:
@@ -685,7 +685,7 @@ With `bit telemetry all`, or a yes to the question the first `bit new` asks, it 
 
 A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
 
-Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in ten is sent, the same one to both endpoints below, and counts for ten; the two metrics count every run.
+Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in twenty is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
 
 | To | Do |
 |---|---|
@@ -746,5 +746,5 @@ When a step fails, bit says right under it what it was doing: the exact command 
 
 | Before | Now |
 |---|---|
-| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.1.0-pre-02 -- translate`, or `bit translate` |
-| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.1.0-pre-02 -- decode map trace`, or `bit decode map trace` |
+| `dnx Bit.ResxTranslator` | `dnx Bit.Cli --version 11.1.0 -- translate`, or `bit translate` |
+| `dnx Bit.Minifier.Cli --decode map trace` | `dnx Bit.Cli --version 11.1.0 -- decode map trace`, or `bit decode map trace` |

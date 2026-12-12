@@ -27,6 +27,13 @@
         While this is beneficial for Blazor WebAssembly, it only adds to the app bundle size in MAUI without offering any advantages. -->
     </PropertyGroup>
 
+    <!-- Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun their methods are compiled as the app starts. -->
+    <PropertyGroup Condition="'$(Environment)' != 'Development' And '$(SelfContained)' == 'true'">
+        <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+        <PublishReadyToRun>true</PublishReadyToRun>
+        <PublishReadyToRunComposite>true</PublishReadyToRunComposite>
+    </PropertyGroup>
+
     <ItemGroup>
         <Using Include="Bit.Fabric.Client.Core.Components.Layout" />
         <Using Include="Bit.Fabric.Client.Core.Components.Pages" />

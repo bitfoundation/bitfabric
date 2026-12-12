@@ -1,7 +1,9 @@
 using System.Net;
 using Bit.Fabric.Server.Api.Infrastructure.Data;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
+using Microsoft.AspNetCore.OutputCaching;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 
@@ -221,5 +223,110 @@ public partial class ProjectMonitoringTests
         // The test server has no Cloudflare for SaaS, so the page stays on bit Fabric's address.
         Assert.IsNull(page.CnameTarget);
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => statusPages.ConnectCustomHostname(new() { MonitoringId = project.Id, Hostname = "status.customer.example" }, TestContext.CancellationToken));
+    }
+
+    /// <summary>
+    /// Every public answer of a page, in any language and format, is kept a minute on the edge under one tag, and a change
+    /// visitors must see at once purges it: without the purge the badge, the embed and summary.json readers see a new
+    /// incident or maintenance up to a minute late, and a moved or unpublished page lingers.
+    /// </summary>
+    [TestMethod]
+    public async Task APagesPublicAnswers_Should_StayOnTheEdgeAMinute_AndBePurgedWhenAnIncidentAMaintenanceOrThePageChanges()
+    {
+        var customerApp = new FakeCustomerApp();
+        var purges = new PurgedTags();
+        await using var server = await StartServer(customerApp, purges: purges);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var statusPages = client.GetController<IStatusPagesController>();
+        var incidents = client.GetController<IProjectIncidentsController>();
+        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        var page = await statusPages.GetStatusPage(project.Id, TestContext.CancellationToken);
+        page.IsPublished = true;
+        page = await statusPages.SaveStatusPage(page, TestContext.CancellationToken);
+
+        using var http = server.CreateRawHttpClient();
+
+        async Task<string> TagOf(string path)
+        {
+            using var response = await http.GetAsync($"api/v1/PublicStatus/{path}", TestContext.CancellationToken);
+            response.EnsureSuccessStatusCode();
+
+            Assert.IsNotNull(response.Headers.CacheControl, $"{path} says nothing to the caches.");
+            Assert.IsTrue(response.Headers.CacheControl.Public, $"{path} isn't offered to the edge: {response.Headers.CacheControl}");
+            Assert.AreEqual(TimeSpan.FromMinutes(1), response.Headers.CacheControl.SharedMaxAge, $"{path} isn't kept a minute on the edge: {response.Headers.CacheControl}");
+            Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var tags), $"{path} names no tag to purge it by.");
+
+            return string.Concat(tags);
+        }
+
+        var tag = await TagOf($"Get/{page.Slug}");
+        foreach (var path in new[] { $"Get/{page.Slug}?language=fa-IR", $"Rss/{page.Slug}", $"Atom/{page.Slug}", $"Summary/{page.Slug}", $"Calendar/{page.Slug}", $"Badge/{page.Slug}", $"Embed/{page.Slug}" })
+        {
+            Assert.AreEqual(tag, await TagOf(path), $"{path} is kept under a tag of its own, which a purge of the page misses.");
+        }
+
+        async Task<T> Purged<T>(string change, Func<Task<T>> make)
+        {
+            purges.Reset();
+            var result = await make();
+            Assert.Contains(tag, purges.EvictedTags, $"{change} shows a minute late. Purged: [{string.Join(", ", purges.EvictedTags)}]");
+            return result;
+        }
+
+        var incident = await Purged("An incident the team posts", () => statusPages.Post(new()
+        {
+            MonitoringId = project.Id,
+            Kind = ProjectIncidentKind.Incident,
+            Phase = ProjectIncidentPhase.Investigating,
+            Title = new() { ["en-US"] = "Slow sign-in" },
+            Text = new() { ["en-US"] = "We're looking into it." }
+        }, TestContext.CancellationToken));
+        incident = await Purged("An update to it", () => incidents.PostUpdate(new() { IncidentId = incident.Id, Phase = ProjectIncidentPhase.Identified, Text = "Found it.", Version = incident.Version }, TestContext.CancellationToken));
+        await Purged("Resolving it", () => statusPages.Post(new()
+        {
+            MonitoringId = project.Id,
+            IncidentId = incident.Id,
+            Phase = ProjectIncidentPhase.Resolved,
+            Text = new() { ["en-US"] = "Fixed." },
+            Version = incident.Version
+        }, TestContext.CancellationToken));
+
+        // bit Fabric's own incident, opened by the second failing round and acknowledged by the team.
+        customerApp.Fail("smtp", "The mail server didn't answer.");
+        await Purged("An incident the rounds open", async () => { await Probe(server, project.Id); await Probe(server, project.Id); return true; });
+        var opened = (await incidents.GetIncidents(project.Id, TestContext.CancellationToken)).Single(candidate => candidate.IsAutomatic && candidate.EndedAt is null);
+        await Purged("Someone on it", () => incidents.Acknowledge(opened.Id, TestContext.CancellationToken));
+
+        var now = DateTimeOffset.UtcNow;
+        var window = await Purged("A maintenance scheduled", () => incidents.AddMaintenanceWindow(new() { MonitoringId = project.Id, Title = "Moving the database", StartsAt = now.AddDays(1), EndsAt = now.AddDays(1).AddHours(1) }, TestContext.CancellationToken));
+        await Purged("A maintenance cancelled", async () => { await incidents.DeleteMaintenanceWindow(window.Id, window.Version, TestContext.CancellationToken); return true; });
+
+        page.Slug = $"moved-{Guid.NewGuid():N}";
+        page = await Purged("Moving the page to a new address", () => statusPages.SaveStatusPage(page, TestContext.CancellationToken));
+
+        tag = await TagOf($"Get/{page.Slug}");
+        page.IsPublished = false;
+        await Purged("Unpublishing", () => statusPages.SaveStatusPage(page, TestContext.CancellationToken));
+    }
+
+    /// <summary>Records the tags the api purges, which go to the CDN as well, and stores nothing.</summary>
+    private sealed class PurgedTags : IOutputCacheStore
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<string> evicted = [];
+
+        public string[] EvictedTags => [.. evicted];
+
+        public void Reset() => evicted.Clear();
+
+        public ValueTask EvictByTagAsync(string tag, CancellationToken cancellationToken)
+        {
+            evicted.Enqueue(tag);
+            return ValueTask.CompletedTask;
+        }
+
+        public ValueTask<byte[]?> GetAsync(string key, CancellationToken cancellationToken) => ValueTask.FromResult<byte[]?>(null);
+
+        public ValueTask SetAsync(string key, byte[] value, string[]? tags, TimeSpan validFor, CancellationToken cancellationToken) => ValueTask.CompletedTask;
     }
 }

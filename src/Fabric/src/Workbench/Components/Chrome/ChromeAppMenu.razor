@@ -17,8 +17,8 @@
             {
                 @* The team the view is signed into, under the user's name *@
                 <span class="menu-names">
-                    <BitText Class="menu-displayname">@Localizer[Shell.ActiveUser.NameKey]</BitText>
-                    <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant">@Localizer[Shell.TenantKey]</BitText>
+                    <BitText Class="menu-displayname app-latin-digits">@Localizer[Shell.ActiveUser.NameKey]</BitText>
+                    <BitText Typography="BitTypography.Caption2" Foreground="BitColorKind.Secondary" Class="current-tenant app-latin-digits">@Localizer[Shell.TenantKey]</BitText>
                 </span>
                 <BitPersona Class="persona"
                             ImageUrl="@WorkbenchPhotos.Find(Shell.ActiveUser.NameKey)"
@@ -97,6 +97,7 @@
                                         Size="BitPersonaSize.Size48"
                                         PrimaryText="@Localizer[Shell.ActiveUser.NameKey]"
                                         SecondaryText="@Shell.ActiveUser.Email"
+                                        Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })"
                                         ImageOverlayText="@AppLocalizer[nameof(AppStrings.Edit)]"
                                         OnImageClick="GoToProfile"
                                         Presence="BitPersonaPresence.Online" />
@@ -107,7 +108,8 @@
                                     <BitPersona Size="BitPersonaSize.Size32"
                                                 ImageUrl="@WorkbenchPhotos.Find(account.NameKey)"
                                                 PrimaryText="@Localizer[account.NameKey]"
-                                                SecondaryText="@account.Email" />
+                                                SecondaryText="@account.Email"
+                                                Classes="@(new() { PrimaryTextContainer = "account-text app-latin-digits", SecondaryTextContainer = "account-text app-latin-digits" })" />
                                 </BitActionButton>
                             }
 

@@ -80,7 +80,7 @@ jobs:
 
       # bit setup and the other steps that can take long have a time limit of their own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --no-build
@@ -753,7 +753,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms windows --no-build
@@ -783,7 +783,7 @@ jobs:
       # Logs in to Azure with the job's OIDC token and points vpk at the Artifact Signing account, so vpk pack signs the app.
       - name: Sign the app with Artifact Signing
         if: vars.CODE_SIGNING_ACCOUNT != ''
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0
         timeout-minutes: 10
         with:
           endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
@@ -801,10 +801,10 @@ jobs:
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
         run: |
           cd src\Client\Boilerplate.Client.Windows\
-          dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result -r win-x86 --self-contained -p:Environment=${{ inputs.ENV_NAME }}
+          dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }}
           $version = dotnet msbuild Boilerplate.Client.Windows.csproj -getProperty:Version
           if ($env:BUILD_NUMBER) { $version = "$version-build.$env:BUILD_NUMBER" }
-          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e Boilerplate.Client.Windows.exe -r win-x86 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
+          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e Boilerplate.Client.Windows.exe -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
 
       - name: Upload artifact
         id: artifact
@@ -923,7 +923,7 @@ jobs:
     if: false
     needs: ci
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: read
       id-token: write
@@ -948,7 +948,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms android --no-build
@@ -996,8 +996,9 @@ jobs:
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 #endif
 
+      # Native AOT compiles the app once for each Android ABI.
       - name: Publish aab
-        timeout-minutes: 20
+        timeout-minutes: 45
         env:
           # Read from the environment, so no character of the title is read as part of the script, and passed to MSBuild in
           # quotes of its own, so a comma in it doesn't end the property.
@@ -1054,7 +1055,7 @@ jobs:
 
       # A time limit of its own, as in ci.yml.
       - name: Prepare this machine with bit setup
-        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0-pre-02
+        uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.1.0
         timeout-minutes: 20
         with:
           arguments: --platforms ios --no-build

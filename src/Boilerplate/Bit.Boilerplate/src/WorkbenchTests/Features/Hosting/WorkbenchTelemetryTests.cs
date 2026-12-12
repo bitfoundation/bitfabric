@@ -31,5 +31,8 @@ public class WorkbenchTelemetryTests
         Assert.HasCount(1, options.AzureMonitorExporters);
         //#endif
         Assert.HasCount(1, options.Processors.OfType<AppBelemetryProcessor>(), "One sampler: the client's registration adds none on a server.");
+        Assert.Contains("/ws/review", options.Server.IgnoredRequestPaths, "Every review relay's WebSocket, open as long as its tab, is a request of its own.");
+        Assert.DoesNotContain("Microsoft.AspNetCore.Components*", options.Metrics.Meters, "Every component's renders are measured, one series each.");
+        Assert.IsFalse(options.Browser.DocumentLoad);
     }
 }

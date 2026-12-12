@@ -6935,12 +6935,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="MonitoringStatusPageDescription" xml:space="preserve">
     <value>Whether {0} works right now, its incidents and its last 90 days.</value>
   </data>
-  <data name="MonitoringNoStatusPageHere" xml:space="preserve">
-    <value>There's no status page here</value>
-  </data>
-  <data name="MonitoringNoStatusPageHereHelp" xml:space="preserve">
-    <value>Check the address, or ask the app's team where their status page is.</value>
-  </data>
   <data name="MonitoringFollowing" xml:space="preserve">
     <value>Following</value>
   </data>

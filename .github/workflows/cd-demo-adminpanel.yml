@@ -345,7 +345,7 @@ jobs:
     # '\.dll$' signs only the executables: this CD runs often for end-to-end tests, and a demo's dlls gain nothing from a signature.
     - name: Sign the executables with Artifact Signing
       if: vars.CODE_SIGNING_ACCOUNT != ''
-      uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0-pre-02
+      uses: bitfoundation/bitfabric/.github/actions/bit-bp/artifact-signing@v-11.1.0
       with:
         endpoint: ${{ vars.CODE_SIGNING_ENDPOINT }}
         account: ${{ vars.CODE_SIGNING_ACCOUNT }}
@@ -358,7 +358,7 @@ jobs:
     - name: Publish
       run: |
           cd AdminPanel\src\Client\AdminPanel.Client.Windows\
-          dotnet publish AdminPanel.Client.Windows.csproj -c Release -o .\publish-result -r win-x64 -p:Version="${{ vars.APP_VERSION}}" -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=true --self-contained
+          dotnet publish AdminPanel.Client.Windows.csproj -c Release -o .\publish-result -p:Version="${{ vars.APP_VERSION}}" --self-contained
           vpk pack -u AdminPanel.Client.Windows -v "${{ vars.APP_VERSION }}" -p .\publish-result -e AdminPanel.Client.Windows.exe -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle 'AdminPanel'
 
     - name: Attest the installer and packages
@@ -507,7 +507,7 @@ jobs:
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_ADMINPANEL_LICENSE }}
-        arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
+        arguments: AdminPanel --framework net11.0 --database PostgreSQL --module Admin --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms android --no-build --no-format --no-migration --no-trust
 
     - name: Extract Android signing key from env
       uses: timheuer/base64-to-file@dfa5a5dd38803cb4f5c3a081eeb28e8362d43e9c # v2.0.0
@@ -534,7 +534,6 @@ jobs:
         files: 'AdminPanel/**/appsettings*json'
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
-        Sentry.Dsn: ${{ secrets.ADMINPANEL_SENTRY_DSN }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}  
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
@@ -542,7 +541,14 @@ jobs:
 
   
     - name: Publish aab
-      run: dotnet publish AdminPanel/src/Client/AdminPanel.Client.Maui/AdminPanel.Client.Maui.csproj -c Release -p:AndroidPackageFormats=aab%3Bapk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="AdminPanel.keystore" -p:AndroidSigningKeyAlias=bitplatform -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="AdminPanel" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -f net11.0-android
+      run: dotnet publish AdminPanel/src/Client/AdminPanel.Client.Maui/AdminPanel.Client.Maui.csproj -c Release -p:AndroidPackageFormats=aab%3Bapk -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="AdminPanel.keystore" -p:AndroidSigningKeyAlias=bitplatform -p:AndroidSigningKeyPass="${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}" -p:AndroidSigningStorePass="${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="AdminPanel" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -f net11.0-android -p:CustomAfterMicrosoftCommonTargets="$GITHUB_WORKSPACE/.github/scripts/app-links-autoverify.targets" -p:AppLinksHost="${SERVER_WEB_ADDRESS#https://}"
+
+    - name: Check that the app links are verified
+      run: |
+        aapt2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+        "$aapt2" dump xmltree --file AndroidManifest.xml AdminPanel/src/Client/AdminPanel.Client.Maui/bin/Release/net11.0-android/*-Signed.apk \
+          | awk -v host="${SERVER_WEB_ADDRESS#https://}" '/E: intent-filter/ {v=0} /android:autoVerify\(0x010104ee\)=true/ {v=1} index($0, "android:host(0x01010028)=\"" host "\"") {found=1; if (!v) bad=1} END {exit (found && !bad) ? 0 : 1}' \
+          || { echo "::error::The APK's intent filter for ${SERVER_WEB_ADDRESS#https://} has no android:autoVerify=\"true\", so Android opens its links in the browser."; exit 1; }
 
     - name: Upload artifact
       id: artifact
