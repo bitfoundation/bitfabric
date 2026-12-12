@@ -7,6 +7,10 @@ namespace Bit.Cli.Tests;
 [TestClass]
 public class CheckTests
 {
+    private static readonly ProcessResult ZeroTestsRan = new() { ExitCode = 8, Output = "Test run summary: Zero tests ran\n  total: 0\n  failed: 0\n  succeeded: 0\n  skipped: 0\nTest run completed with non-success exit code: 8. No tests ran. See: https://aka.ms/testingplatform/exitcodes\n" };
+
+    private static readonly ProcessResult OneTestPassed = new() { ExitCode = 0, Output = "Test run summary: Passed!\n  total: 1\n  failed: 0\n  succeeded: 1\n  skipped: 0\n" };
+
     [TestMethod]
     public async Task Check_Should_FormatAndRunOnlyTheTestsThatCoverTheChange()
     {
@@ -64,13 +68,48 @@ public class CheckTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
-        host.Runner.On("dotnet", "test", 8, "Test run summary: Zero tests ran\n  total: 0\n  failed: 0\n  succeeded: 0\n  skipped: 0\nTest run completed with non-success exit code: 8. No tests ran. See: https://aka.ms/testingplatform/exitcodes\n");
+        AddWorkbenchTests(project);
+        host.Runner.On("dotnet", "test", spec => Path.GetFileName(spec.WorkingDirectory) is "WorkbenchTests" ? ZeroTestsRan : OneTestPassed);
 
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api", "--filter", "TestCategory=UITest"), host.Output);
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api", "--filter", "FullyQualifiedName~ProductControllerTests"), host.Output);
+
+        Assert.AreEqual(2, host.Runner.Calls.Count(c => c.FileName is "dotnet" && c.Arguments[0] is "test"));
+        StringAssert.Contains(host.FlatOutput, "Contoso.Tests passed");
+        StringAssert.Contains(host.FlatOutput, "Contoso.WorkbenchTests has no test to run");
+        StringAssert.Contains(host.FlatOutput, "Ready for a pull request");
+        Assert.IsFalse(host.FlatOutput.Contains("failing tests", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
+    public async Task Check_Should_FailWhenTheFilterMatchesNoTestInAnyTestProject()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        AddWorkbenchTests(project);
+        host.Runner.On("dotnet", "test", ZeroTestsRan);
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api", "--filter", "FullyQualifiedName~ProductControlerTests"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Contoso.Tests has no test to run");
+        StringAssert.Contains(host.FlatOutput, "Contoso.WorkbenchTests has no test to run");
+        StringAssert.Contains(host.FlatOutput, "No test matches the filter");
+        StringAssert.Contains(host.FlatOutput, "FullyQualifiedName~ProductControlerTests, in 2 test projects");
+        StringAssert.Contains(host.FlatOutput, "Not ready yet");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_SkipTheTestsThatCoverTheChangeWhenNoneOfThemRuns()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+        host.Runner.On("dotnet", "test", ZeroTestsRan);
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "Contoso.Tests has no test to run");
         StringAssert.Contains(host.FlatOutput, "Ready for a pull request");
-        Assert.IsFalse(host.FlatOutput.Contains("failing tests", StringComparison.Ordinal), host.Output);
+        Assert.IsFalse(host.FlatOutput.Contains("No test matches the filter", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -113,6 +152,12 @@ public class CheckTests
         Write(Path.Combine(project, "src", "Internal", "Contoso.Tests.Internal", "Contoso.Tests.Internal.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
         Write(Path.Combine(project, "src", "Contoso.Tests.E2E", "Contoso.Tests.E2E.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
         return project;
+    }
+
+    private static void AddWorkbenchTests(string project)
+    {
+        Write(Path.Combine(project, "src", "WorkbenchTests", "Contoso.WorkbenchTests.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
+        Write(Path.Combine(project, "src", "WorkbenchTests", "Features", "Boards", "BoardsPageTests.cs"), "[TestClass] public class BoardsPageTests { [TestMethod] public void Opens() { } }");
     }
 
     private static void Write(string path, string text)

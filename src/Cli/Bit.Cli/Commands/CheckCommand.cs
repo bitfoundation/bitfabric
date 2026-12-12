@@ -130,9 +130,17 @@ public static class CheckCommand
             runs = [.. related.Select(r => (r.Project, (string?)r.Filter))];
         }
 
+        var results = new List<StepResult>();
+
         foreach (var (project, projectFilter) in runs)
         {
-            await steps.RunAsync("check-tests", $"Running {Path.GetFileNameWithoutExtension(project)}", (progress, token) => check.TestAsync(project, projectFilter, progress, token), cancellationToken);
+            results.Add(await steps.RunAsync("check-tests", $"Running {Path.GetFileNameWithoutExtension(project)}", (progress, token) => check.TestAsync(project, projectFilter, progress, token), cancellationToken));
+        }
+
+        // A test project is skipped only when no test ran in it
+        if (filter is { Length: > 0 } && results.All(r => r.Status is StepStatus.Skipped))
+        {
+            steps.Add("check-tests", StepResult.Failed("No test matches the filter", $"{filter}, in {Count(runs.Count, "test project")}", "Check its spelling, e.g. \"TestCategory=UITest\" or \"FullyQualifiedName~ProductControllerTests\".", resultCode: "tests.none"));
         }
     }
 
@@ -161,7 +169,7 @@ public static class CheckCommand
         }
 
         // A check that ran and found something is exit code 3; a tool that couldn't run is 1
-        return failed.All(r => r.Result.ResultCode is "format" or "tests") && apiExit is CliApp.ExitOk or CliApp.ExitCheckFailed ? CliApp.ExitCheckFailed : CliApp.ExitFailed;
+        return failed.All(r => r.Result.ResultCode is "format" or "tests" or "tests.none") && apiExit is CliApp.ExitOk or CliApp.ExitCheckFailed ? CliApp.ExitCheckFailed : CliApp.ExitFailed;
     }
 
     private static string Count(int count, string what) => count == 1 ? $"1 {what}" : $"{count} {what}s";
