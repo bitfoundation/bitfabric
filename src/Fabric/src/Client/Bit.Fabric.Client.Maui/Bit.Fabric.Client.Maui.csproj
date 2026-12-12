@@ -64,7 +64,25 @@
         <AndroidUseAapt2>True</AndroidUseAapt2>
         <!-- Google Play compresses downloads itself and builds update patches from each file's uncompressed bytes, so compressed assemblies only make every update bigger. -->
         <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
+        <!-- Native AOT shows the app's first screen in about half the time CoreCLR takes. JS interop serializes with reflection,
+             which Native AOT turns off unless asked. Building it needs the Android NDK. Set PublishAot to false to run the app
+             on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
+        <PublishAot>true</PublishAot>
+        <!-- Trims every assembly but the app's own, which the router reads its pages from: the native library comes out a fifth smaller. -->
+        <TrimMode>full</TrimMode>
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+        <!-- Keeps the native library compressed in the app bundle: Google Play then shows less than half the size, for the same download and startup, while the app takes more space on the device. -->
+        <AndroidBundleConfigurationFile>Platforms/Android/BundleConfig.json</AndroidBundleConfigurationFile>
     </PropertyGroup>
+
+    <ItemGroup Condition=" '$(TrimMode)' == 'full' ">
+        <TrimmerRootAssembly Include="Bit.Fabric.Client.Maui" />
+        <TrimmerRootAssembly Include="Bit.Fabric.Client.Core" />
+        <TrimmerRootAssembly Include="Bit.Fabric.Client.Films" />
+        <TrimmerRootAssembly Include="Bit.Fabric.Client.Diagrams" />
+        <TrimmerRootAssembly Include="Bit.Fabric.Client.Samples" />
+        <TrimmerRootAssembly Include="Bit.Fabric.Shared" />
+    </ItemGroup>
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">
         <CodesignEntitlements>Platforms/iOS/Entitlements.Development.plist</CodesignEntitlements>

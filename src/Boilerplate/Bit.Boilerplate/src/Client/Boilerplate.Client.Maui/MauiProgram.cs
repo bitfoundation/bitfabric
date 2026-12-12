@@ -150,6 +150,11 @@ public static partial class MauiProgram
 
     private static void SetupBlazorWebView()
     {
+        if (AppPlatform.IsAot)
+        {
+            Infrastructure.BlazorWebViewJsonContext.Include();
+        }
+
         BlazorWebViewHandler.BlazorWebViewMapper.AppendToMapping("CustomBlazorWebViewMapper", static (handler, view) =>
         {
             var webView = handler.PlatformView;

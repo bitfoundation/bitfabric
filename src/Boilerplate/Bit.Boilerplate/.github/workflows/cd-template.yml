@@ -829,7 +829,7 @@ jobs:
     if: false
     needs: ci
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: read
       id-token: write
@@ -901,8 +901,9 @@ jobs:
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 #endif
 
+      # Native AOT compiles the app once for each Android ABI.
       - name: Publish aab
-        timeout-minutes: 20
+        timeout-minutes: 45
         env:
           # Read from the environment, so no character of the title is read as part of the script, and passed to MSBuild in
           # quotes of its own, so a comma in it doesn't end the property.
