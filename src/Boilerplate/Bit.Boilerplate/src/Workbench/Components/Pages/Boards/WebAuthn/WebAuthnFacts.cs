@@ -175,6 +175,7 @@ public static class WebAuthnFacts
     [
         ["Web (`Client.Web`)", "`WebAuthnService`", "the browser's WebAuthn api, through bit Butil", "`webAuthn.IsAvailable()`, the browser's answer"],
         ["Android, iOS, macOS, Windows (`Client.Maui`)", "`MauiWebAuthnService`", "MAUI's `Passkeys`: Android's Credential Manager, Apple's passkeys, Windows Hello", "`Passkeys.IsSupported`: Android 14, iOS 16, Mac Catalyst 17 (macOS 14) and Windows 10 version 1903 or newer"],
+        ["Linux (`Client.Linux`)", "`MauiWebAuthnService`, from Client.Maui's files", "none: MAUI's `Passkeys` has no Linux implementation", "never: `Passkeys.IsSupported` is false there"],
         ["Windows (`Client.Windows`)", "`WindowsWebAuthnService`", "Windows' own `webauthn.dll`, called directly", "Windows 10 version 1903 (build 18362) or newer, where `webauthn.dll` answers; the app still runs on older Windows, without passkeys"]
     ];
 

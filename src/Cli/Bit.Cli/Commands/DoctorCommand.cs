@@ -12,7 +12,7 @@ public static class DoctorCommand
     public static Command Create(Func<CliServices> services)
     {
         var fixOption = new Option<bool>("--fix") { Description = "Offer to install what's missing." };
-        var platformsOption = new Option<string[]>("--platforms") { Description = "Also check what these platforms need: android, ios, macos, windows.", AllowMultipleArgumentsPerToken = true, HelpName = "android,..." };
+        var platformsOption = new Option<string[]>("--platforms") { Description = "Also check what these platforms need: android, ios, macos, windows, linux.", AllowMultipleArgumentsPerToken = true, HelpName = "android,..." };
         var yesOption = new Option<bool>("--yes", "-y") { Description = "With --fix, install what's needed without asking." };
 
         var command = new Command("doctor", "Check this machine for the tools a bit Boilerplate project needs. Inside a project, its own needs are checked.")

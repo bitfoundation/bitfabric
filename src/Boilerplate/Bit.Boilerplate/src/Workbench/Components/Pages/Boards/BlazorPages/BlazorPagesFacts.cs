@@ -319,7 +319,7 @@ public static class BlazorPagesFacts
         {
             await base.OnInitAsync();
 
-            // You have direct access to the Android, iOS, macOS, and Windows SDK features along with the ability to
+            // You have direct access to the Android, iOS, macOS, Windows and Linux (GTK) SDK features along with the ability to
             // call third-party Java, Kotlin, Swift, and Objective-C libraries.
             appName = AppInfo.Name;
             webView = telemetryContext.WebView!;
@@ -436,7 +436,7 @@ public static class BlazorPagesFacts
     /// <summary>The AboutPage each app has of its own, and what it reads.</summary>
     public static readonly string[][] AboutPages =
     [
-        ["`Client.Maui` (Android, iOS, macOS and Windows)", "MAUI's `AppInfo` and `DeviceInfo`, the WebView, Android's version code"],
+        ["`Client.Maui` (Android, iOS, macOS, Windows, and Linux through Client.Linux)", "MAUI's `AppInfo` and `DeviceInfo`, the WebView, Android's version code"],
         ["`Client.Windows` (the Windows Forms app)", "the assembly's title and the signer of the running exe"],
         ["`Client.Web`", "the browser's user agent through bit Butil; \"Generic Server\" while pre-rendering"]
     ];

@@ -62,10 +62,10 @@ public static class LoggingTourFacts
             [
                 ["`LogLevel`", "Warning", "Every provider without a section of its own"],
                 ["`Belemetry`", "Warning", $"The exporters: {string.Join(", ", LoggingFacts.ExporterNames)}"],
-                ["`Console`", "Warning", "Server.Web, Server.Api and Client.Maui's console, which is the device log, logcat on Android"],
+                ["`Console`", "Warning", "Server.Web, Server.Api, Client.Maui's and Client.Linux's console: the device log, logcat on Android, the terminal on Linux"],
                 ["`...WebAssemblyConsoleLoggerProvider`", "Warning", "Client.Web's browser console. The key is the provider's full type name: a short one matches nothing and the section is ignored"],
                 ["`EventLog`", "Warning", "Windows' event log: the servers, Client.Maui on Windows and Client.Windows"],
-                ["`EventSource`", "Warning", "Event source, for the servers, Client.Maui and Client.Windows"],
+                ["`EventSource`", "Warning", "Event source, for the servers, Client.Maui, Client.Windows and Client.Linux"],
                 ["`BevTools`", "Information", "The Logs panel of the in-app dev tools"],
                 ["`DiagnosticLogger`", "Information", "The recent entries a client keeps in memory"],
                 ["`Debug`", "None", "The debugger's output, off"]
@@ -94,12 +94,12 @@ public static class LoggingTourFacts
             new GuideCode(LoggingFacts.BevTools),
             new GuideText("In the browser outside Development, BevTools itself is downloaded the first time it's opened. `BevToolsAutoStart.Logs` keeps what was logged from the app's start all the same, so the panel shows what happened before the support session began."),
             //#if (signalR == true)
-            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes. The chatbot's `CheckLastError` tool reads the device's last error from it, over SignalR (`SharedAppMessages.UPLOAD_LAST_ERROR`).")
+            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows, Linux) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes. The chatbot's `CheckLastError` tool reads the device's last error from it, over SignalR (`SharedAppMessages.UPLOAD_LAST_ERROR`).")
             //#else
             //#if (IsInsideProjectTemplate == true)
             /*
             //#endif
-            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes.")
+            new GuideText("The `DiagnosticLogger` provider keeps the recent entries in memory as well: on the client runtimes (Blazor WebAssembly, MAUI, Windows, Linux) in every environment, and on a Blazor Server host in Development only. It's cleared when the signed-in user changes.")
             //#if (IsInsideProjectTemplate == true)
             */
             //#endif
@@ -125,10 +125,10 @@ public static class LoggingTourFacts
             new GuideTable(["Who", "What it sends"],
             [
                 ["Server.Api and Server.Web", "Requests, EF Core commands, Hangfire jobs, HttpClient calls and FusionCache, besides the app's own logs, activities and meters. Its metrics also carry what ASP.NET Core measures: request durations by route and status, live SignalR connections, Identity's sign-ins, sign-ups and token checks, authentication and authorization results, and the MCP servers' calls (`ConfigureTelemetry` in `WebApplicationBuilderExtensions.cs`)."],
-                ["Client.Web, Client.Windows and Client.Maui", "The page's own telemetry, page views, clicks, web vitals, JavaScript errors and fetch calls, besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (`ConsentService`)."]
+                ["Client.Web, Client.Windows, Client.Maui and Client.Linux", "The page's own telemetry, page views, clicks, web vitals, JavaScript errors and fetch calls, besides the app's .NET logs, traces and metrics. Page views, clicks, sessions and the ids that recognize a device wait for the Analytics consent (`ConsentService`)."]
             ]),
             //#if (sentry == true)
-            new GuideCallout(false, "Sentry on a phone", "Client.Maui also runs `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects."),
+            new GuideCallout(false, "Sentry in the native apps", "Client.Maui and Client.Linux also run `Sentry.Maui`, for crashes only: Belemetry's Sentry exporter sends every other error, as in the other projects."),
             //#endif
         ],
         new("datadog", "Your company watches everything in Datadog. What do you change to send it the app's telemetry?",
@@ -174,7 +174,7 @@ public static class LoggingTourFacts
             new GuideTable(["Who", "How its telemetry reaches the dashboard"],
             [
                 ["The servers", "Over gRPC, inside the Compose network."],
-                ["The pages, the Windows, Android and iOS apps, the landing page", "They can't reach that endpoint, so they post over OTLP/HTTP to `Belemetry:OtlpEndpoint`. The CD workflow (`.github/workflows/cd-template.yml`) builds the apps with the web app's own address there, which Server.Web's pages, Blazor Server's included, get as Belemetry's `BrowserEndpoint`; the deploy job gives the landing page its own."],
+                ["The pages, the Windows, Linux, Android and iOS apps, the landing page", "They can't reach that endpoint, so they post over OTLP/HTTP to `Belemetry:OtlpEndpoint`. The CD workflow (`.github/workflows/cd-template.yml`) builds the apps with the web app's own address there, which Server.Web's pages, Blazor Server's included, get as Belemetry's `BrowserEndpoint`; the deploy job gives the landing page its own."],
                 //#if (cloudflare == true)
                 ["The Cloudflare tunnel", "Sends `/v1/traces`, `/v1/logs` and `/v1/metrics` on both hostnames, the web app's and the landing page's, to the dashboard's OTLP/HTTP port."]
                 //#else
@@ -379,7 +379,7 @@ public static class LoggingTourFacts
     public static readonly GuideStop Beyond = new("beyond", "Beyond the checks", BitIconName.Ringer, "Telling users, and proving a delivery",
         "A status page notice for users, the Hangfire dashboard, and test messages.",
         [
-            new GuideText("The app tells its own users when its status page reports a problem, on the web and in the Android, iOS and Windows apps alike. Put the address of the page's `summary.json` in `StatusPageSummaryUrl`, in Client.Core's `appsettings.json` or, for a deployment, in the environment's `STATUS_PAGE_SUMMARY_URL` variable, which the CD workflow writes into every app it builds. bit Fabric's status page serves one at `https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`, and other status page services in the same Atlassian Statuspage shape."),
+            new GuideText("The app tells its own users when its status page reports a problem, on the web and in the native apps alike. Put the address of the page's `summary.json` in `StatusPageSummaryUrl`, in Client.Core's `appsettings.json` or, for a deployment, in the environment's `STATUS_PAGE_SUMMARY_URL` variable, which the CD workflow writes into every app it builds. bit Fabric's status page serves one at `https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`, and other status page services in the same Atlassian Statuspage shape."),
             new GuideList(
                 "`StatusPageNotice` asks it five seconds after the app opens, off the startup path; again when the app comes back after five minutes or more in the background, and when a request to the app's own server fails. It doesn't poll.",
                 "It shows an unresolved incident with its latest update and step, or a planned maintenance under way or starting within a day, with a link to the page, until the user closes it; a closed notice comes back only for a new incident or update.",

@@ -31,6 +31,12 @@ public static class BlazorHybridFacts
     public const string WindowsProgramFile = "src/Client/Boilerplate.Client.Windows/Program.cs";
     public const string WindowsStorageFile = "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsStorageService.cs";
     public const string WindowsUpdateFile = "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsAppUpdateService.cs";
+    public const string LinuxCsprojFile = "src/Client/Boilerplate.Client.Linux/Boilerplate.Client.Linux.csproj";
+    public const string LinuxProgramFile = "src/Client/Boilerplate.Client.Linux/Program.cs";
+    public const string LinuxServicesFile = "src/Client/Boilerplate.Client.Linux/Infrastructure/Extensions/ILinuxServiceCollectionExtensions.cs";
+    public const string LinuxUpdateFile = "src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxAppUpdateService.cs";
+    public const string LinuxSettingsFile = "src/Client/Boilerplate.Client.Linux/appsettings.json";
+    public const string TelemetryContextFile = "src/Client/Boilerplate.Client.Maui/Infrastructure/Services/MauiTelemetryContext.cs";
     public const string AppleAssociationFile = "src/Client/Boilerplate.Client.Web/wwwroot/.well-known/apple-app-site-association.json";
     public const string AssetLinksFile = "src/Client/Boilerplate.Client.Web/wwwroot/.well-known/assetlinks.json";
     public const string WellKnownMiddlewareFile = "src/Server/Boilerplate.Server.Web/Program.Middlewares.cs";
@@ -39,22 +45,24 @@ public static class BlazorHybridFacts
     public const string VersionCodesFile = "src/Shared/Infrastructure/Services/AppVersionCodes.cs";
     public const string CdFile = ".github/workflows/cd-template.yml";
 
-    /// <summary>The three apps that host Client.Core's pages and components, beside the browser's.</summary>
+    /// <summary>The apps that host Client.Core's pages and components, the browser's first.</summary>
     public static readonly BlazorHybridHost[] Hosts =
     [
         new(BitIconName.Globe, "Boilerplate.Client.Web", "Any browser", "the browser itself", "WebAssembly, or the server when it pre-renders"),
         new(BitIconName.CellPhone, "Boilerplate.Client.Maui", "Android, iOS, macOS (and Windows)", "BlazorWebView: Android's WebView, WKWebView, WebView2", "native .NET, MainPage.xaml hosts the web view"),
-        new(BitIconName.WindowsLogo, "Boilerplate.Client.Windows", "Windows", "WebView2 in a Windows Forms window", "native .NET, Program.cs hosts the web view")
+        new(BitIconName.WindowsLogo, "Boilerplate.Client.Windows", "Windows", "WebView2 in a Windows Forms window", "native .NET, Program.cs hosts the web view"),
+        new(BitIconName.TVMonitor, "Boilerplate.Client.Linux", "Linux", "WebKitGTK in a GTK 4 window", "native .NET, Client.Maui's own files built for GTK 4")
     ];
 
-    /// <summary>The minimum OS each native app installs on, from Directory.Build.props.</summary>
+    /// <summary>The minimum OS each native app installs on, from Directory.Build.props, and for Linux from the libraries maui-labs' GTK 4 backend needs.</summary>
     public static readonly string[][] Minimums =
     [
         ["Android", "API 26, Android 8.0", "`SupportedOSPlatformVersion` 26.0"],
         ["iOS", "iOS 15", "`SupportedOSPlatformVersion` 15.0"],
         ["macOS (Mac Catalyst)", "Mac Catalyst 17", "`SupportedOSPlatformVersion` 17.0"],
         ["Windows, from Client.Maui", "Windows 10 version 1809", "`TargetPlatformMinVersion` 10.0.17763.0"],
-        ["Windows, from Client.Windows", "Windows 7 SP1", "`net11.0-windows`, with WebView2"]
+        ["Windows, from Client.Windows", "Windows 7 SP1", "`net11.0-windows`, with WebView2"],
+        ["Linux, from Client.Linux", "A distribution with GTK 4.12 or newer and WebKitGTK 6.0", "`net11.0`, with maui-labs' GTK 4 packages"]
     ];
 
     public static readonly string[][] RunCommands =
@@ -62,7 +70,8 @@ public static class BlazorHybridFacts
         ["Android", "`bit run android`", "Windows, macOS and Linux"],
         ["iOS, in the iOS simulator", "`bit run ios`", "macOS"],
         ["macOS", "`bit run macos`", "macOS"],
-        ["Windows (`Boilerplate.Client.Windows`)", "`bit run windows`", "Windows"]
+        ["Windows (`Boilerplate.Client.Windows`)", "`bit run windows`", "Windows"],
+        ["Linux (`Boilerplate.Client.Linux`)", "`bit run linux`", "Linux with a desktop; on Windows, WSL with WSLg"]
     ];
 
     public static readonly string[][] Structure =
@@ -72,7 +81,7 @@ public static class BlazorHybridFacts
         ["`App.xaml` / `App.xaml.cs`", "The application: its window, `OnStart` and the other lifecycle events"],
         ["`MainPage.xaml` / `MainPage.xaml.cs`", "The page that hosts the `BlazorWebView`"],
         ["`wwwroot/index.html`", "The host page the web view loads, the native apps' counterpart of the web app's `index.html`"],
-        ["`Platforms/`", "Code for one platform: `Android`, `iOS`, `MacCatalyst` (the macOS app), `Windows` (and `Tizen`)"],
+        ["`Platforms/`", "Code for one platform: `Android`, `iOS`, `MacCatalyst` (the macOS app), `Windows` (and `Tizen`); the Linux app leaves it out"],
         ["`Infrastructure/Services/`", "The MAUI implementations of Client.Core's interfaces, `MauiStorageService` and the rest"],
         ["`Resources/`", "The app icon, splash screen, images, fonts and raw assets"],
         ["`appsettings*.json`", "Settings, embedded in the app, read by `AddClientConfigurations`"]
@@ -92,13 +101,13 @@ public static class BlazorHybridFacts
             // ...
 
             var builder = MauiApp.CreateBuilder();
-            builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Maui");
+            // Client.Linux builds this project's code into an assembly of its own name.
+            builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: typeof(MauiProgram).Assembly.GetName().Name!);
 
             builder
                 .UseMauiApp<App>()
-                .UseAppStoreInfo()
-                // ...
-                ;
+                .UseAppStoreInfo();
+            // ...
 
             builder.ConfigureServices();
 
@@ -113,7 +122,7 @@ public static class BlazorHybridFacts
             // ...
             return mauiApp;
         }
-        """, [3, 4, 10, 14, 22, 24, 29]);
+        """, [3, 4, 10, 15, 22, 24, 29]);
 
     public static readonly GuideExcerpt ConfigureServices = new(MauiServicesFile, """
         public void ConfigureServices()
@@ -187,7 +196,8 @@ public static class BlazorHybridFacts
     [
         ["Windows", "WebView2", "Paints the theme's background before the page does (`DefaultBackgroundColor`), and once `CoreWebView2` is ready, answers its `PermissionRequested`: the microphone, reading the clipboard and notifications are allowed, every other kind is left to WebView2's own prompt"],
         ["iOS, macOS", "WKWebView", "Opens a tapped link in the browser (`CustomWKNavigationDelegate`) and keeps reCAPTCHA and the like inside, plays media inline, turns off the scroll bounce, makes it transparent, and `Inspectable` from iOS 16.4"],
-        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; file access, DOM storage, databases and new windows from JavaScript on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"]
+        ["Android", "Android.Webkit.WebView", "No overscroll or haptic feedback; file access, DOM storage, databases and new windows from JavaScript on; mixed content allowed only in Development; and `AppWebChromeClient`, which grants the page the microphone and nothing else"],
+        ["Linux", "WebKitGTK's `WebKit.WebView`", "Its developer tools on, the page's console written to the terminal in Development, new windows from JavaScript and media without a tap allowed, the theme's background painted before the page is; and its `OnPermissionRequest`: the microphone (sound only), the clipboard and notifications are allowed, every other kind is refused"]
     ];
 
     public static readonly GuideExcerpt WebViewCheck = new(AppFile, """
@@ -261,7 +271,7 @@ public static class BlazorHybridFacts
             {
                 TitleMode = BrowserTitleMode.Hide,
                 PreferredToolbarColor = Color.Parse(AppThemePresets.Background(isDark)),
-                LaunchMode = AppPlatform.IsWindows || AppPlatform.IsMacOS ? BrowserLaunchMode.External : BrowserLaunchMode.SystemPreferred /* in app browser */
+                LaunchMode = AppPlatform.IsWindows || AppPlatform.IsMacOS || AppPlatform.IsLinux ? BrowserLaunchMode.External : BrowserLaunchMode.SystemPreferred /* in app browser */
             });
         }
         """, [5, 7, 15, 19]);
@@ -367,6 +377,85 @@ public static class BlazorHybridFacts
         }
         """, [1, 4, 7]);
 
+    public static readonly GuideExcerpt LinuxCsproj = new(LinuxCsprojFile, """
+        <TargetFramework>net11.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>Boilerplate.Client.Maui</RootNamespace>
+        <DefineConstants>$(DefineConstants);Linux</DefineConstants>
+        <!-- ... -->
+        <Compile Include="..\Boilerplate.Client.Maui\**\*.cs"
+                 Exclude="..\Boilerplate.Client.Maui\Platforms\**;..\Boilerplate.Client.Maui\bin\**;..\Boilerplate.Client.Maui\obj\**;..\Boilerplate.Client.Maui\Infrastructure\Services\MauiAppUpdateService.cs"
+                 Link="%(RecursiveDir)%(Filename)%(Extension)" />
+        <MauiXaml Include="..\Boilerplate.Client.Maui\*.xaml" Link="%(Filename)%(Extension)" />
+        <RazorComponent Include="..\Boilerplate.Client.Maui\Components\**\*.razor" Link="Components\%(RecursiveDir)%(Filename)%(Extension)" />
+        <!-- ... -->
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4" />
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" />
+        <PackageReference Include="Velopack" />
+        """, [1, 4, 6, 7, 12, 13, 14]);
+
+    public static readonly GuideExcerpt LinuxProgram = new(LinuxProgramFile, """
+        public class Program : GtkMauiApplication
+        {
+            public static void Main(string[] args)
+            {
+                VelopackApp.Build().Run();
+
+                // Up front, so MauiTelemetryContext can read WebKitGTK's version.
+                GtkBlazorWebView.InitializeWebKit();
+
+                new Program().Run(args);
+            }
+
+            protected override MauiApp CreateMauiApp()
+            {
+                var mauiApp = MauiProgram.CreateMauiApp();
+
+                _ = Task.Run(async () =>
+                {
+                    // ...
+                    await ((LinuxAppUpdateService)mauiApp.Services.GetRequiredService<IAppUpdateService>()).Update();
+                    // ...
+                });
+
+                return mauiApp;
+            }
+        }
+        """, [1, 5, 8, 15, 20]);
+
+    public static readonly GuideExcerpt LinuxServices = new(LinuxServicesFile, """
+        public IServiceCollection AddClientLinuxProjectServices(IConfiguration configuration)
+        {
+            // Services being registered here can get injected in Client.Linux.
+
+            services.AddLinuxGtk4BlazorWebView();
+            services.AddScoped<IAppUpdateService, LinuxAppUpdateService>();
+            // ...
+
+            return services;
+        }
+        """, [1, 5, 6]);
+
+    public static readonly GuideExcerpt LinuxSettings = new(LinuxSettingsFile, """
+        "LinuxUpdate": {
+            "FilesUrl": null,
+            "AutoReload": false
+        },
+        """, [2, 3]);
+
+    /// <summary>Where Client.Maui's own code takes another way for Linux, in a conditional compilation block on the `Linux` constant.</summary>
+    public static readonly string[][] LinuxBranches =
+    [
+        ["`MauiProgram.cs`, the builder", "`UseMauiApp<App>().UseAppStoreInfo()`", "`UseMauiAppLinuxGtk4<App>().AddLinuxGtk4Essentials()`"],
+        ["`MauiProgram.cs`, `SetupBlazorWebView`", "MAUI's `BlazorWebViewHandler`", "maui-labs' handler, with WebKitGTK's settings and permissions"],
+        ["`MauiProgram.cs`, the culture", "Set before the app is built", "Set once it is built: only then does `Preferences` answer on Linux"],
+        ["`MauiProgram.Services.cs`", "`MauiAppUpdateService`, `AddMauiBlazorWebView()`, then the platform's extension", "`AddClientLinuxProjectServices` instead"],
+        ["`MauiTelemetryContext`", "The platform and app version from MAUI's `DeviceInfo` and `VersionTracking`", "`Linux` and the distribution's name from `/etc/os-release`, the assembly's version, and `WebKitGTK x.y.z`"],
+        ["`App.xaml.cs`", "Asks for a store review", "No store, so no review"],
+        ["`MauiPermissionService`", "Asks the OS for the microphone", "Says yes: Linux gives a desktop app the microphone without asking"]
+    ];
+
     /// <summary>What happens when a link to the web app is tapped on a phone with the app installed, step by step.</summary>
     public static readonly BlazorHybridLinkStep[] LinkSteps =
     [
@@ -422,8 +511,15 @@ public static class BlazorHybridFacts
         new(WindowsProgramFile),
         new(WindowsStorageFile),
         new(WindowsUpdateFile),
+        new(LinuxCsprojFile),
+        new(LinuxProgramFile),
+        new(LinuxServicesFile),
+        new(LinuxUpdateFile),
+        new(LinuxSettingsFile),
+        new(TelemetryContextFile),
         new(CdFile),
         new("Supported versions, Install .NET on Windows", "https://learn.microsoft.com/dotnet/core/install/windows#supported-versions", "2026-12-05"),
-        new("Supported Windows versions, Introduction to Microsoft Edge WebView2", "https://learn.microsoft.com/microsoft-edge/webview2/#supported-windows-versions", "2026-12-05")
+        new("Supported Windows versions, Introduction to Microsoft Edge WebView2", "https://learn.microsoft.com/microsoft-edge/webview2/#supported-windows-versions", "2026-12-05"),
+        new("Prerequisites, .NET MAUI for Linux (GTK 4) in dotnet/maui-labs", "https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4", "2026-12-08")
     ];
 }

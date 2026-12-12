@@ -1093,6 +1093,7 @@
                         "src/Client/Boilerplate.Client.Web/AdsPushVapidOptions.cs",
                         "src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebPushNotificationService.cs",
                         "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsPushNotificationService.cs",
+                        "src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxPushNotificationService.cs",
                         "src/Server/Boilerplate.Server.Api/Features/PushNotification/**",
                         "src/Shared/Features/PushNotification/**"
                     ]

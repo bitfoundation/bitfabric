@@ -12516,6 +12516,9 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
         <value>Minimum Windows version</value>
     </data>
+    <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+        <value>Minimum Linux version</value>
+    </data>
     <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
         <value>Minimum web version</value>
     </data>

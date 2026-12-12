@@ -86,7 +86,7 @@ public partial class CrmHomePage
                 {
                     ["@type"] = "SoftwareApplication",
                     ["name"] = site.Name,
-                    ["operatingSystem"] = "Web, Windows, macOS, iOS, Android",
+                    ["operatingSystem"] = "Web, Windows, macOS, Linux, iOS, Android",
                     ["applicationCategory"] = "BusinessApplication",
                     ["description"] = R[nameof(CrmStrings.HomeDescription)].Value,
                     ["offers"] = new JsonObject { ["@type"] = "Offer", ["price"] = "15", ["priceCurrency"] = "EUR" },

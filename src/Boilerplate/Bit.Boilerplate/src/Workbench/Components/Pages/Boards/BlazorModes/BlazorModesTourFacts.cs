@@ -39,7 +39,7 @@ public static class BlazorModesTourFacts
                 "The viewport tag lets the app reach under a phone's notch (`viewport-fit=cover`)."
             ]),
             new GuideCode(BlazorModesFacts.CommonScripts),
-            new GuideText("Blazor's script waits (`autostart=\"false\"`): on the web, bit Bswup starts it once the service worker is ready (stop 4). Then bit Butil, bit BlazorUI, and `app.js`, built from Client.Core's TypeScript. The Hybrid apps load `bit.blazor.webview.es2019.js` and no service worker; the Windows app uses Client.Maui's `index.html` too.")
+            new GuideText("Blazor's script waits (`autostart=\"false\"`): on the web, bit Bswup starts it once the service worker is ready (stop 4). Then bit Butil, bit BlazorUI, and `app.js`, built from Client.Core's TypeScript. The Hybrid apps load `bit.blazor.webview.es2019.js` and no service worker; the Windows and Linux apps use Client.Maui's `index.html` too.")
         ],
         new("script", "You add an analytics script to App.razor. It runs on the website, but not in the Android app nor the standalone WebAssembly app. Why?",
         [
@@ -63,7 +63,7 @@ public static class BlazorModesTourFacts
                 ["`BlazorAuto`", "on the server until the browser has the WebAssembly files, then in the browser", "only once it has moved to the browser", "deploying: the first visit drawn at once by the server, the next ones in the browser"],
                 ["`BlazorSsr`", "on the server, as plain HTML with no interactivity", "no", "content alone: every page uses `SsrLayout`, with no header, nav or menu"],
                 ["WebAssembly standalone", "in the browser, from Client.Web's `index.html` on any static host", "yes, with the service worker", "production on the web, with no .NET web server"],
-                ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows and macOS apps"]
+                ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows, macOS and Linux apps"]
             ]),
             new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/dashboard) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
             new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),

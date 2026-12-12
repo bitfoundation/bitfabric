@@ -604,7 +604,7 @@
         <value>On the desk and in the pocket</value>
     </data>
     <data name="AppsLede" xml:space="preserve">
-        <value>One account and the same pipeline in the browser, on Windows and Mac, and on iPhone, iPad and Android.</value>
+        <value>One account and the same pipeline in the browser, on Windows, Mac and Linux, and on iPhone, iPad and Android.</value>
     </data>
     <data name="AppsWebDetail" xml:space="preserve">
         <value>Any current browser. Nothing to install.</value>
@@ -614,6 +614,9 @@
     </data>
     <data name="AppsMacDetail" xml:space="preserve">
         <value>macOS 13 or later, from the App Store</value>
+    </data>
+    <data name="AppsLinuxDetail" xml:space="preserve">
+        <value>64-bit Linux, an AppImage that updates itself</value>
     </data>
     <data name="AppsIosDetail" xml:space="preserve">
         <value>iOS 17 or later, works offline</value>
@@ -1423,7 +1426,7 @@
         <value>B2B software</value>
     </data>
     <data name="CardSummary" xml:space="preserve">
-        <value>A CRM for small sales teams, live on the web, Windows, Mac, iPhone and Android: a pipeline you can move, plans in three currencies and an honest comparison with spreadsheets.</value>
+        <value>A CRM for small sales teams, live on the web, Windows, Mac, Linux, iPhone and Android: a pipeline you can move, plans in three currencies and an honest comparison with spreadsheets.</value>
     </data>
     <data name="CardTag1" xml:space="preserve">
         <value>Pipeline in the hero</value>

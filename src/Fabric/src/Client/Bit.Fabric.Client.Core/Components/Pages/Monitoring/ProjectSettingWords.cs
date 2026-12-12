@@ -39,6 +39,7 @@ public static class ProjectSettingWords
         ["apps.minimumIosVersion"] = nameof(AppStrings.MonitoringSettingMinimumIos),
         ["apps.minimumMacOSVersion"] = nameof(AppStrings.MonitoringSettingMinimumMacOS),
         ["apps.minimumWindowsVersion"] = nameof(AppStrings.MonitoringSettingMinimumWindows),
+        ["apps.minimumLinuxVersion"] = nameof(AppStrings.MonitoringSettingMinimumLinux),
         ["apps.minimumWebVersion"] = nameof(AppStrings.MonitoringSettingMinimumWeb),
         ["telemetry.samplingRatio"] = nameof(AppStrings.MonitoringSettingSampling),
         ["telemetry.dashboardMaxLogCount"] = nameof(AppStrings.MonitoringSettingDashboardLogs),

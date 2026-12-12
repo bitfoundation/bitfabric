@@ -1,6 +1,6 @@
 //+:cnd:noEmit
 // [mirror] the WebView2 permission allow-list - keep in sync with:
-// - src/Client/Boilerplate.Client.Maui/MauiProgram.cs (HandlePermissionRequested, inside the Windows target)
+// - src/Client/Boilerplate.Client.Maui/MauiProgram.cs (HandlePermissionRequested inside the Windows target, and HandlePermissionRequest inside the Linux one)
 // Only that handler mirrors: the culture bootstrap, LogException and the PAGE_DATA_CHANGED subscription below
 // deliberately differ from their MAUI counterparts, because the APIs available to each host differ.
 using Velopack;

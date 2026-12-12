@@ -30,6 +30,9 @@ public static partial class IConfigurationBuilderExtensions
         ///     Windows only =>
         ///         Client/Client.Windows/appsettings.json
         ///         Client/Client.Windows/appsettings.{environment}.json (If present)
+        ///     Linux only =>
+        ///         Client/Client.Linux/appsettings.json
+        ///         Client/Client.Linux/appsettings.{environment}.json (If present)
         /// </summary>
         public IConfigurationBuilder AddClientConfigurations(string clientEntryAssemblyName)
         {

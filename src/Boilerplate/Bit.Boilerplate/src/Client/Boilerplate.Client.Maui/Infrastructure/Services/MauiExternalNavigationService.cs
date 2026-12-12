@@ -22,7 +22,7 @@ public partial class MauiExternalNavigationService : IExternalNavigationService
         {
             TitleMode = BrowserTitleMode.Hide,
             PreferredToolbarColor = Color.Parse(AppThemePresets.Background(isDark)),
-            LaunchMode = AppPlatform.IsWindows || AppPlatform.IsMacOS ? BrowserLaunchMode.External : BrowserLaunchMode.SystemPreferred /* in app browser */
+            LaunchMode = AppPlatform.IsWindows || AppPlatform.IsMacOS || AppPlatform.IsLinux ? BrowserLaunchMode.External : BrowserLaunchMode.SystemPreferred /* in app browser */
         });
     }
 }

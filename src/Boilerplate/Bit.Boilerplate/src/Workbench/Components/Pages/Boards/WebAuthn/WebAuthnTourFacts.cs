@@ -17,11 +17,12 @@ public static class WebAuthnTourFacts
                 ["Android", "fingerprint; face unlock where the phone counts it a strong (Class 3) biometric; the screen lock's PIN, pattern or password"],
                 ["iOS", "Touch ID, Face ID, passcode"],
                 ["Windows", "Windows Hello: fingerprint, face recognition, PIN"],
-                ["macOS", "Touch ID, password"]
+                ["macOS", "Touch ID, password"],
+                ["Linux", "in the browser, what it offers: a phone nearby, a security key; the Linux app has no passkey"]
             ]),
             new GuideText("Face ID is Apple's. On many Android phones face unlock is only a camera match, which Android doesn't let unlock a passkey: there the prompt asks for the fingerprint or the screen lock."),
             new GuideVisual(WebAuthnVisuals.Map),
-            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. The web app calls the browser's WebAuthn api. The Android, iOS, macOS and Windows apps (Blazor Hybrid) call their platform's own passkey api, which shows the same fingerprint, face or PIN prompt over the app (stops 4 and 5). Either way the server's side is the same two controllers, Fido2NetLib and one table."),
+            new GuideText("The pages never call WebAuthn themselves: they ask `IWebAuthnService`, which each app implements its own way. The web app calls the browser's WebAuthn api. The Android, iOS, macOS and Windows apps (Blazor Hybrid) call their platform's own passkey api, which shows the same fingerprint, face or PIN prompt over the app (stops 4 and 5). Linux has no such api, so the Linux app offers no passkey. Either way the server's side is the same two controllers, Fido2NetLib and one table."),
             new GuideList(
                 "To make a passkey is a registration, or attestation: the device answers with its new public key.",
                 "To use one is an assertion: the device answers with a signature over the server's challenge.")
@@ -71,7 +72,7 @@ public static class WebAuthnTourFacts
             new GuideTable(["App", "Implementation", "Reaches WebAuthn through", "Available when"], WebAuthnFacts.Implementations),
             new GuideText("The web app's is three one-line calls to bit Butil, which wraps `navigator.credentials.create()` and `get()`:"),
             new GuideCode(WebAuthnFacts.WebService),
-            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. Where `IsWebAuthnAvailable` says no, the Passwordless tab's button is disabled and the sign-in page shows no passkey button; the rest of the app works as before.")
+            new GuideText("Each app registers its own in its `Program.Services.cs` (`MauiProgram.Services.cs` on MAUI, which the Linux app runs too), as `IWebAuthnService`, so the pages and `AuthManager` never know which one they got. Where `IsWebAuthnAvailable` says no, the Passwordless tab's button is disabled and the sign-in page shows no passkey button; the rest of the app works as before.")
         ],
         new("cleared", "A user cleared the browser's site data. The sign-in page no longer shows the passkey button, though their passkey is still on the server and the device. Why?",
         [

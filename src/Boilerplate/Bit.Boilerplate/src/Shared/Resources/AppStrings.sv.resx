@@ -552,7 +552,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Gå till idag</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Allt du ser fungerar redan, på webben, Android, iOS, Windows och macOS. Gör det till ditt och publicera.</value>
+    <value>Allt du ser fungerar redan, på webben, Android, iOS, Windows, macOS och Linux. Gör det till ditt och publicera.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Hem</value>
@@ -591,7 +591,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
       <value>Koden, databasen och servern är dina från början, så det finns inget att exportera.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, på webben, Android, iOS, Windows och macOS, där allt redan fungerar.</value>
+    <value>Boilerplate, på webben, Android, iOS, Windows, macOS och Linux, där allt redan fungerar.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nytt lösenord</value>

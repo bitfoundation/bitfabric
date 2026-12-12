@@ -72,7 +72,7 @@ public partial class AccountingHomePage
                 {
                     ["@type"] = "SoftwareApplication",
                     ["name"] = site.Name,
-                    ["operatingSystem"] = "Web, Windows, iOS, Android",
+                    ["operatingSystem"] = "Web, Windows, Linux, iOS, Android",
                     ["applicationCategory"] = "FinanceApplication",
                     ["description"] = A[nameof(AccountingStrings.HomeDescription)].Value,
                     ["offers"] = new JsonObject { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "EUR" },

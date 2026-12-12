@@ -18,7 +18,10 @@
                         <div class="host">
                             <div class="host-head">
                                 <span class="host-icon"><BitIcon IconName="@host.IconName" /></span>
-                                <code class="host-project">@host.Project</code>
+                                <code class="host-project">@foreach (var part in AtDots(host.Project))
+                                {
+                                    <text>@part<wbr /></text>
+                                }</code>
                             </div>
                             <span class="out-label">Runs on</span>
                             <span class="host-value">@host.RunsOn</span>

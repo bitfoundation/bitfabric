@@ -4,8 +4,14 @@ using Microsoft.Maui.Platform;
 using Microsoft.Extensions.Options;
 using Microsoft.Maui.LifecycleEvents;
 using Boilerplate.Client.Maui.Infrastructure.Services;
-using Maui.AppStores;
 //-:cnd:noEmit
+#if Linux
+using Microsoft.Maui.Platforms.Linux.Gtk4.Hosting;
+using Microsoft.Maui.Platforms.Linux.Gtk4.Essentials.Hosting;
+using GtkBlazorWebViewHandler = Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView.BlazorWebViewHandler;
+#else
+using Maui.AppStores;
+#endif
 #if iOS || Mac
 using UIKit;
 using WebKit;
@@ -30,36 +36,39 @@ public static partial class MauiProgram
         AppPlatform.IsIosOnMacOS = NSProcessInfo.ProcessInfo.IsiOSApplicationOnMac;
 #endif
         ITelemetryContext.Current = new MauiTelemetryContext();
-
-        if (CultureInfoManager.InvariantGlobalization is false)
-        {
-            CultureInfoManager.SetCurrentCulture(
-                Preferences.Get("Culture", null) ?? // 1- User settings (the key MauiStorageService persists)
-                CultureInfo.CurrentUICulture.Name); // 2- OS settings
-        }
+#if !Linux
+        SetCurrentCulture();
+#endif
 
         BitExtraThemeRegistration.Register();
 
         var builder = MauiApp.CreateBuilder();
-        builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Maui");
+        // Client.Linux builds this project's code into an assembly of its own name.
+        builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: typeof(MauiProgram).Assembly.GetName().Name!);
 
-        //+:cnd:noEmit
+#if Linux
+        builder
+            .UseMauiAppLinuxGtk4<App>()
+            .AddLinuxGtk4Essentials();
+#else
         builder
             .UseMauiApp<App>()
-            .UseAppStoreInfo()
-            //#if (sentry == true)
-            .UseSentry(options =>
-            {
-                // Crashes only: Belemetry's Sentry exporter sends the other errors
-                options.Environment = AppEnvironment.Current;
-                options.MinimumEventLevel = Microsoft.Extensions.Logging.LogLevel.None;
-                options.DisableUnobservedTaskExceptionCapture();
-            })
-            //#endif
-            ;
+            .UseAppStoreInfo();
+#endif
+
+        //+:cnd:noEmit
+        //#if (sentry == true)
+        builder.UseSentry(options =>
+        {
+            // Crashes only: Belemetry's Sentry exporter sends the other errors
+            options.Environment = AppEnvironment.Current;
+            options.MinimumEventLevel = Microsoft.Extensions.Logging.LogLevel.None;
+            options.DisableUnobservedTaskExceptionCapture();
+        });
+        //#endif
 
         //#if (notification == true)
-        if (AppPlatform.IsWindows is false)
+        if (AppPlatform.IsWindows is false && AppPlatform.IsLinux is false)
         {
             builder.UseLocalNotification();
         }
@@ -109,6 +118,10 @@ public static partial class MauiProgram
         SetupBlazorWebView();
 
         var mauiApp = builder.Build();
+#if Linux
+        // Essentials, Preferences included, answers on Linux only once the app is built.
+        SetCurrentCulture();
+#endif
 
         //+:cnd:noEmit
         //#if (framework == 'net11.0')
@@ -140,6 +153,16 @@ public static partial class MauiProgram
         return mauiApp;
     }
 
+    private static void SetCurrentCulture()
+    {
+        if (CultureInfoManager.InvariantGlobalization is false)
+        {
+            CultureInfoManager.SetCurrentCulture(
+                Preferences.Get("Culture", null) ?? // 1- User settings (the key MauiStorageService persists)
+                CultureInfo.CurrentUICulture.Name); // 2- OS settings
+        }
+    }
+
     /// <summary>The theme to launch with: the user's own pick, which ThemeService mirrors into Preferences.</summary>
     internal static bool IsDarkTheme()
     {
@@ -150,6 +173,26 @@ public static partial class MauiProgram
 
     private static void SetupBlazorWebView()
     {
+#if Linux
+        GtkBlazorWebViewHandler.BlazorWebViewMapper.AppendToMapping("CustomBlazorWebViewMapper", static (handler, view) =>
+        {
+            if (handler.PlatformView.GetFirstChild() is not WebKit.WebView webView)
+                return;
+
+            var settings = webView.GetSettings();
+            settings.EnableDeveloperExtras = true;
+            settings.EnableWriteConsoleMessagesToStdout = AppEnvironment.IsDevelopment();
+            settings.JavascriptCanOpenWindowsAutomatically = true;
+            settings.MediaPlaybackRequiresUserGesture = false;
+            webView.SetSettings(settings);
+
+            webView.OnPermissionRequest += HandlePermissionRequest;
+
+            // What WebKitGTK shows before the page has painted.
+            var background = Color.FromArgb(AppThemePresets.Background(IsDarkTheme()));
+            webView.SetBackgroundColor(new Gdk.RGBA { Red = background.Red, Green = background.Green, Blue = background.Blue, Alpha = 1 });
+        });
+#else
         if (AppPlatform.IsAot)
         {
             Infrastructure.BlazorWebViewJsonContext.Include();
@@ -225,6 +268,7 @@ public static partial class MauiProgram
         });
 
         AppContext.SetSwitch("BlazorWebView.AndroidFireAndForgetAsync", isEnabled: true);
+#endif
     }
 
 #if iOS || Mac
@@ -244,6 +288,28 @@ public static partial class MauiProgram
                 decisionHandler.Invoke(WKNavigationActionPolicy.Allow, preferences);
             }
         }
+    }
+#endif
+
+#if Linux
+    /// <summary>
+    /// Grants what the Windows target's HandlePermissionRequested grants - the microphone, reading the clipboard and
+    /// notifications - and leaves the rest to WebKitGTK, which refuses what no handler answers.
+    /// </summary>
+    private static bool HandlePermissionRequest(WebKit.WebView sender, WebKit.WebView.PermissionRequestSignalArgs args)
+    {
+        var allowed = args.Request switch
+        {
+            WebKit.UserMediaPermissionRequest userMedia => userMedia.IsForAudioDevice && userMedia.IsForVideoDevice is false,
+            WebKit.ClipboardPermissionRequest or WebKit.NotificationPermissionRequest => true,
+            _ => false
+        };
+
+        if (allowed is false)
+            return false;
+
+        args.Request.Allow();
+        return true;
     }
 #endif
 

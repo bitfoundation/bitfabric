@@ -126,6 +126,8 @@ public class TemplateTests
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "فروشگاه", "--platforms", "android", "--dry-run", "--yes"), host.Output);
         StringAssert.Contains(host.Output, "com.companyname.");
 
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "فروشگاه", "--platforms", "linux", "--dry-run", "--yes"), host.Output);
+
         Assert.AreEqual(0, await host.RunAsync("new", "فروشگاه", "--dry-run", "--yes"), host.Output);
     }
 
@@ -247,6 +249,10 @@ public class TemplateTests
         Assert.IsEmpty(Platforms.NativeWorkloads([Platform.Web], HostOs.Windows));
         CollectionAssert.AreEqual(new[] { "maui-android" }, Platforms.NativeWorkloads([Platform.Web, Platform.Android], HostOs.Linux).ToArray());
         CollectionAssert.AreEqual(new[] { "maui" }, Platforms.NativeWorkloads([Platform.Web, Platform.Windows], HostOs.Windows).ToArray());
+
+        CollectionAssert.AreEqual(new[] { "wasm-tools" }, Platforms.Workloads([Platform.Web, Platform.Linux], HostOs.Linux).ToArray());
+        Assert.IsEmpty(Platforms.NativeWorkloads([Platform.Web, Platform.Linux], HostOs.Windows));
+        CollectionAssert.AreEqual(new[] { "maui-android" }, Platforms.NativeWorkloads([Platform.Web, Platform.Android, Platform.Linux], HostOs.Linux).ToArray());
     }
 
     [TestMethod]
@@ -258,6 +264,28 @@ public class TemplateTests
 
         Assert.AreEqual("Android build support", Platforms.NativeBuildSupport([Platform.Android, Platform.Web]));
         Assert.AreEqual("Android, iOS and Windows build support", Platforms.NativeBuildSupport([Platform.Windows, Platform.Web, Platform.Ios, Platform.Android]));
+
+        Assert.AreEqual("WebAssembly build support", Platforms.BuildSupport([Platform.Web, Platform.Linux]), "The Linux app needs no build support.");
+        Assert.AreEqual("Android build support", Platforms.NativeBuildSupport([Platform.Linux, Platform.Web, Platform.Android]));
+    }
+
+    [TestMethod]
+    public void TheLinuxApp_Should_BuildEverywhereOnItsOwnAndRunOnlyOnLinux()
+    {
+        Assert.AreEqual(Platform.Linux, Platforms.Parse("linux"));
+        Assert.AreEqual(Platform.Linux, Platforms.Parse("GTK"));
+        Assert.AreEqual("linux", Platforms.Name(Platform.Linux));
+        Assert.AreEqual("Linux", Platforms.Title(Platform.Linux));
+        Assert.AreEqual("src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj", Platforms.LinuxProject("Shop"));
+
+        foreach (var os in Enum.GetValues<HostOs>())
+        {
+            CollectionAssert.Contains(Platforms.AvailableOn(os).ToArray(), Platform.Linux, os.ToString());
+            Assert.AreEqual(os is HostOs.Linux, Platforms.RunnableOn(os).Contains(Platform.Linux), os.ToString());
+        }
+
+        Assert.IsFalse(Platforms.BuildsSolution([Platform.Web, Platform.Linux]));
+        Assert.IsTrue(Platforms.BuildsSolution([Platform.Web, Platform.Linux, Platform.Android]));
     }
 
     [TestMethod]
@@ -284,6 +312,7 @@ public class TemplateTests
         Assert.IsNull(appleError);
         CollectionAssert.AreEquivalent(new[] { Platform.Web, Platform.Ios, Platform.MacOS }, apple.ToArray());
 
+        CollectionAssert.AreEquivalent(new[] { Platform.Web, Platform.Linux }, Commands.SharedOptions.ParsePlatforms(["linux"], HostOs.MacOS).Platforms.ToArray());
         Assert.IsNotNull(Commands.SharedOptions.ParsePlatforms(["ios"], HostOs.Linux).Error);
         Assert.IsNotNull(Commands.SharedOptions.ParsePlatforms(["tizen"], HostOs.Linux).Error);
         CollectionAssert.AreEquivalent(new[] { Platform.Web }, Commands.SharedOptions.ParsePlatforms([], HostOs.Linux).Platforms.ToArray());

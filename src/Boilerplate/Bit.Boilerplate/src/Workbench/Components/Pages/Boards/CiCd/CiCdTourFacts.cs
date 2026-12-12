@@ -10,7 +10,7 @@ public static class CiCdTourFacts
     public static readonly GuideStop Environments = new("environments", "Environments", BitIconName.WebEnvironment, "Environments: one name for every app",
         "AppEnvironment tells the server and every app where it runs, and for the native apps the build decides it.",
         [
-            new GuideText("`AppEnvironment` tells every part of the app - the server, the web app and the Android, iOS, Windows and macOS apps - which environment it runs in: `Development`, `Test`, `Staging` or `Production`. ASP.NET Core reads its environment from a variable when it starts; a phone or a desktop app has no such variable, so the build fixes it."),
+            new GuideText("`AppEnvironment` tells every part of the app - the server, the web app and the Android, iOS, Windows, macOS and Linux apps - which environment it runs in: `Development`, `Test`, `Staging` or `Production`. ASP.NET Core reads its environment from a variable when it starts; a phone or a desktop app has no such variable, so the build fixes it."),
             new GuideTable(["You build with", "It runs as"],
             [
                 ["`-c Debug`", "`Development`"],
@@ -74,7 +74,7 @@ public static class CiCdTourFacts
                 //#if (aspire == true)
                 "When the commit Test ran has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it does for an older commit (`DeploymentMigrations.cs`, stop 7).",
                 //#endif
-                "Test's Android, iOS and Windows apps take the run's number as their build number, so each Test deployment installs as an update."
+                "Test's Android, iOS, Windows and Linux apps take the run's number as their build number, so each Test deployment installs as an update."
             ])
         ],
         new("last", "A teammate pushes test-1a2b3c4 on their branch; a minute later you push test-9f8e7d6 on yours. What does Test run afterwards?",
@@ -207,7 +207,7 @@ public static class CiCdTourFacts
     //#endif
     //#endif
 
-    public static readonly GuideStop Apps = new("apps", "The apps", BitIconName.Devices3, "The Windows, Android and iOS apps",
+    public static readonly GuideStop Apps = new("apps", "The apps", BitIconName.Devices3, "The Windows, Linux, Android and iOS apps",
         "The same CD builds the native apps, once you turn their jobs on, and leaves the store to you.",
         [
             new GuideText("The same CD builds the native apps next to the server and leaves them as artifacts of the run for a day, which keeps the runs inside the storage GitHub Free includes; publishing them to the stores is up to you. Each app's job is off until you turn it on for the environments that build it:"),
@@ -215,6 +215,7 @@ public static class CiCdTourFacts
             new GuideTable(["App", "The CD makes", "Signed with"],
             [
                 ["Windows", "an installer with automatic updates (Velopack)", "Azure Artifact Signing, once the `CODE_SIGNING_*` settings are there, so Windows shows your organization as the publisher"],
+                ["Linux", "an AppImage with automatic updates (Velopack)", "nothing Linux checks; in a public repository, GitHub's attestation shows which run built it"],
                 ["Android", "an `.aab` for Google Play", "your keystore: `bit pipeline` creates it, and `bit keys android` writes one as a file"],
                 ["iOS", "an `.ipa` for the App Store", "a certificate and a provisioning profile, with no Mac: given an App Store Connect API key, `bit pipeline` creates them, and `bit keys apple` writes them as files"]
             ]),

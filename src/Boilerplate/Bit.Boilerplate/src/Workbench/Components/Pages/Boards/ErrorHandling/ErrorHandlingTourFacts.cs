@@ -201,6 +201,7 @@ public static class ErrorHandlingTourFacts
             new GuideCode(ErrorHandlingFacts.Registration),
             new GuideText("A platform's crash reporting goes in its own handler, so the other apps don't download it: Firebase Crashlytics in `MauiExceptionHandler`, a browser's analytics in `WebClientExceptionHandler`, Windows Error Reporting in `WindowsExceptionHandler`. A logger provider, like Sentry's, needs no change to a handler: `ClientExceptionHandlerBase` logs every exception it handles, so the provider gets them all."),
             new GuideCode(ErrorHandlingFacts.CrashlyticsUse),
+            new GuideCallout(true, "The Linux app compiles MauiExceptionHandler too", "Client.Linux builds Client.Maui's code with its own packages, not Client.Maui's. A call into a package Linux doesn't have goes in a conditional compilation block on the platforms that have it, such as `Android`, or the Linux build breaks."),
             new GuideText("`WebServerExceptionHandler` derives from `ClientExceptionHandlerBase`, not from `SharedExceptionHandler` directly: to a component it's a client's handler that happens to run in the web server. While the response hasn't started, it sets its status code from a `RestException`, or 500, so a pre-render that failed without streaming isn't stored by the response cache (`AppResponseCachePolicy.cs`). Then the base class shows the error as anywhere else."),
             new GuideCode(ErrorHandlingFacts.WebServerHandler),
             new GuideCallout(false, "Change how the client shows errors in ClientExceptionHandlerBase", "Blazor Server and pre-rendering go through it too, by way of `WebServerExceptionHandler`."),
@@ -210,7 +211,7 @@ public static class ErrorHandlingTourFacts
         [
             new("base", "In ClientExceptionHandlerBase", false, "That's Client.Core: the web app would download Crashlytics too."),
             new("catch", "In each component's catch", false, "Components hand exceptions to the handler; one place sees them all."),
-            new("maui", "In MauiExceptionHandler.Handle, before the base call", true, "Only the MAUI app downloads the package, and every exception the app handles passes there.")
+            new("maui", "In MauiExceptionHandler.Handle, before the base call", true, "Only the MAUI app downloads the package, and every exception the app handles passes there. The Linux app compiles that file too, so the call goes in a block for the Android build.")
         ]));
 
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>

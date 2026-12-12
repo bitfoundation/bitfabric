@@ -151,6 +151,9 @@ public class BitFabricAppsSettingsDto
 
     public string? MinimumWindowsVersion { get; set; }
 
+    /// <summary>Null here, since bit Fabric has no Linux app; a project made from the template may have one.</summary>
+    public string? MinimumLinuxVersion { get; set; }
+
     public string? MinimumWebVersion { get; set; }
 }
 

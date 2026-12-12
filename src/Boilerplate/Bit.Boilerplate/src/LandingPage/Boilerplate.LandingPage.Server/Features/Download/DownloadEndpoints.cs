@@ -42,6 +42,7 @@ public static class DownloadEndpoints
             _ when userAgent.Contains("Android", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Android,
             _ when userAgent.Contains("Windows", StringComparison.OrdinalIgnoreCase) => LandingPlatform.Windows,
             _ when userAgent.Contains("Macintosh", StringComparison.OrdinalIgnoreCase) => LandingPlatform.macOS,
+            _ when userAgent.Contains("Linux", StringComparison.OrdinalIgnoreCase) && userAgent.Contains("CrOS", StringComparison.OrdinalIgnoreCase) is false => LandingPlatform.Linux,
             _ => LandingPlatform.Web
         };
 

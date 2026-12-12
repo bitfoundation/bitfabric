@@ -25,6 +25,8 @@ public sealed class ProjectOptions
 
     public Option<string?> Windows { get; } = new("--windows") { Description = "Client.Windows' .csproj. Default: src/Client/<name>.Client.Windows, or the *.Windows.csproj the project's .slnx lists under src/Client.", HelpName = "csproj" };
 
+    public Option<string?> Linux { get; } = new("--linux") { Description = "Client.Linux's .csproj. Default: src/Client/<name>.Client.Linux, or the *.Linux.csproj the project's .slnx lists under src/Client.", HelpName = "csproj" };
+
     public Option<string[]> WellKnown { get; } = new("--well-known") { Description = "A wwwroot/.well-known folder, whose assetlinks.json and apple-app-site-association.json name the app. Repeat it for a project that serves more than one web app. Default: every one under src/Client that has one of the two.", HelpName = "folder" };
 
     public ProjectOptions AddTo(Command command, params Option[] options)
@@ -120,6 +122,7 @@ public sealed class ProjectOptions
             Web = Many(Web),
             Maui = One(Maui),
             Windows = One(Windows),
+            Linux = One(Linux),
             WellKnown = Many(WellKnown, folder: true)
         };
 

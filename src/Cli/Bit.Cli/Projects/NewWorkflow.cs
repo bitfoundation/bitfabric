@@ -76,7 +76,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (platformError is not null)
             return cli.UsageError("platforms-invalid", platformError);
 
-        if (Platforms.BuildsSolution(platforms) && ProjectName.ValidateAppId(name) is { } appIdError)
+        if (Platforms.HasNativeApp(platforms) && ProjectName.ValidateAppId(name) is { } appIdError)
             return cli.UsageError("app-id-invalid", appIdError);
 
         if (request.PropertyError is not null)
@@ -274,7 +274,14 @@ public sealed partial class NewWorkflow(CliServices cli)
     public static async Task RunNativeStepsAsync(CliServices cli, StepRunner steps, ProjectContext context, ProjectSteps projectSteps, bool noWorkloads, bool noRestore, bool noBuild, CancellationToken cancellationToken)
     {
         if (context.BuildsSolution is false)
+        {
+            if (context.Platforms.Contains(Platform.Linux))
+            {
+                await RunLinuxStepsAsync(steps, context, projectSteps, noRestore, noBuild, cancellationToken);
+            }
+
             return;
+        }
 
         if (noWorkloads is false)
         {
@@ -307,6 +314,27 @@ public sealed partial class NewWorkflow(CliServices cli)
         foreach (var project in projects)
         {
             await RunProjectStepAsync(steps, context, "native-build", $"Building {Path.GetFileNameWithoutExtension(project)}", (progress, ct) => projectSteps.BuildProjectAsync(project, progress, ct), cancellationToken);
+        }
+    }
+
+    private static async Task RunLinuxStepsAsync(StepRunner steps, ProjectContext context, ProjectSteps projectSteps, bool noRestore, bool noBuild, CancellationToken cancellationToken)
+    {
+        var linux = context.LinuxProject;
+
+        if (context.Exists && File.Exists(Path.Combine(context.Directory, linux)) is false)
+        {
+            steps.Add("linux-build", StepResult.Skipped("Didn't build the Linux app", $"{context.Name} has no {linux}; --linux names its .csproj"));
+            return;
+        }
+
+        if (noRestore is false)
+        {
+            await RunProjectStepAsync(steps, context, "linux-restore", "Restoring the Linux app's NuGet packages", (progress, ct) => projectSteps.RestoreProjectAsync(linux, progress, ct), cancellationToken);
+        }
+
+        if (noBuild is false)
+        {
+            await RunProjectStepAsync(steps, context, "linux-build", $"Building {Path.GetFileNameWithoutExtension(linux)}", (progress, ct) => projectSteps.BuildProjectAsync(linux, progress, ct), cancellationToken);
         }
     }
 
@@ -435,7 +463,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (native.Count == 0)
             return current;
 
-        cli.Console.Out.MarkupLine($"[grey]Every project has the web, Android, iOS, Windows and macOS apps. Picking any native app builds the whole solution on this machine, which needs several GB of extra build tools and minutes of build. Add them any time later from the project folder, e.g.[/] bit setup --platforms {Platforms.Name(native[0])}");
+        cli.Console.Out.MarkupLine($"[grey]Every project has the web, Android, iOS, Windows, macOS and Linux apps. Picking Android, iOS, macOS or Windows builds the whole solution on this machine, which needs several GB of extra build tools and minutes of build; Linux builds only its own app. Add them any time later from the project folder, e.g.[/] bit setup --platforms {Platforms.Name(native[0])}");
 
         var chosen = cli.Prompter.MultiSelect("Set up native apps on this machine now too?", native, native.Where(current.Contains), Platforms.Title);
         return [Platform.Web, .. chosen];
@@ -578,6 +606,7 @@ public sealed partial class NewWorkflow(CliServices cli)
         if (context.BuildsSolution && request.NoWorkloads is false) stepsList.Add(Platforms.NativeBuildSupport(context.Platforms));
         if (context.BuildsSolution && cli.Environment.IsMacOS) stepsList.Add("Xcode check");
         if (context.BuildsSolution && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the native apps"));
+        else if (context.Platforms.Contains(Platform.Linux) && (request.NoRestore is false || request.NoBuild is false)) stepsList.Add(RestoreAndBuild("the Linux app"));
         Row("Then", string.Join(", ", stepsList));
 
         cli.Console.Out.WriteLine();

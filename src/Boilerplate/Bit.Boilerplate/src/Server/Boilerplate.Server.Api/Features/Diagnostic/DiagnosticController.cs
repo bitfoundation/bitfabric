@@ -194,6 +194,7 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
         configuration.MinimumSupportedIosAppVersion = AppSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Ios);
         configuration.MinimumSupportedMacOSAppVersion = AppSettings.GetEnforcedMinimumAppVersion(AppPlatformType.MacOS);
         configuration.MinimumSupportedWindowsAppVersion = AppSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Windows);
+        configuration.MinimumSupportedLinuxAppVersion = AppSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Linux);
         configuration.MinimumSupportedWebAppVersion = AppSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Web);
 
         return configuration;

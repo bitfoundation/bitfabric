@@ -1,8 +1,9 @@
 namespace Boilerplate.Client.Maui.Infrastructure.Services;
 
 /// <summary>
-/// Android, iOS and macOS hand downloads to the host app rather than saving them, BlazorWebView wires that up on
-/// none of them, and Android cannot read a <c>blob:</c> URL anyway - so the file goes to the share sheet instead.
+/// Android, iOS, macOS and Linux hand downloads to the host app rather than saving them, BlazorWebView wires that up
+/// on none of them, and Android cannot read a <c>blob:</c> URL anyway - so the file goes to the share sheet instead,
+/// which on Linux opens it in the app the desktop picks for its type.
 /// </summary>
 public partial class MauiFileSaveService : FileSaveService
 {

@@ -100,7 +100,7 @@ public static class ApiCommand
             return cli.UsageError("supported-versions-unreadable", settingsProblem!);
 
         cli.Console.Out.MarkupLine($"[bold]{Markup.Escape(name)}[/]'s api at version {version} [grey]in {Markup.Escape(directory)}[/]");
-        cli.Console.Out.MarkupLine($"[grey]It supports the apps from {supported.Lowest} on: {Markup.Escape(string.Join(", ", supported.Platforms.Select(p => $"{p.Platform} {p.Minimum}")))}[/]");
+        cli.Console.Out.MarkupLine($"[grey]It supports the apps from {supported.Lowest} on{(supported.Platforms.Count > 0 ? ": " : "")}{Markup.Escape(string.Join(", ", supported.Platforms.Select(p => $"{p.Platform} {p.Minimum}")))}[/]");
 
         var steps = new StepRunner(cli);
 

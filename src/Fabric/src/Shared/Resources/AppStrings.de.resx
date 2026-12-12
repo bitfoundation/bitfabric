@@ -12388,6 +12388,9 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>Mindestversion Windows</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Mindestversion Linux</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>Mindestversion Web</value>
   </data>

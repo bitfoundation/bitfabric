@@ -151,6 +151,8 @@ public class BitFabricAppsSettingsDto
 
     public string? MinimumWindowsVersion { get; set; }
 
+    public string? MinimumLinuxVersion { get; set; }
+
     public string? MinimumWebVersion { get; set; }
 }
 

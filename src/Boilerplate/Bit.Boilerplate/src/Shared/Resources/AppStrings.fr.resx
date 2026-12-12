@@ -552,7 +552,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Aller à aujourd’hui</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
-    <value>Tout ce que vous voyez fonctionne déjà, sur le web, Android, iOS, Windows et macOS. Appropriez-vous-le et publiez.</value>
+    <value>Tout ce que vous voyez fonctionne déjà, sur le web, Android, iOS, Windows, macOS et Linux. Appropriez-vous-le et publiez.</value>
   </data>
   <data name="HomePageTitle" xml:space="preserve">
     <value>Accueil</value>
@@ -591,7 +591,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
       <value>Le code, la base de données et le serveur vous appartiennent dès le départ : rien à exporter.</value>
     </data>
   <data name="DescriptionMetaTagValue" xml:space="preserve">
-    <value>Boilerplate, sur le web, Android, iOS, Windows et macOS, où tout fonctionne déjà.</value>
+    <value>Boilerplate, sur le web, Android, iOS, Windows, macOS et Linux, où tout fonctionne déjà.</value>
   </data>
   <data name="NewPassword" xml:space="preserve">
     <value>Nouveau mot de passe</value>

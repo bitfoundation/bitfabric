@@ -59,6 +59,25 @@ public class ApiTests
     }
 
     [TestMethod]
+    public async Task Check_Should_CheckTheLinuxAppOnlyWhereTheSettingsNameIt()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host, version: "2.4.0", minimums: new() { ["Android"] = "2.3.0", ["Ios"] = "2.3.0", ["MacOS"] = "2.3.0", ["Windows"] = "2.3.0", ["Web"] = "2.3.0" });
+        Release(project, "2.0.0", "2.1.0", "2.3.0");
+        host.Runner.On("oasdiff", "breaking", 0, "[]");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "api", "check", "--no-build"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "It supports the apps from 2.3.0 on: Android 2.3.0, iOS 2.3.0, macOS 2.3.0, Windows 2.3.0, web 2.3.0");
+
+        File.WriteAllText(Path.Combine(ServerApi(project), "appsettings.Production.json"), """{ "SupportedAppVersions": { "MinimumSupportedLinuxAppVersion": "2.1.0" } }""");
+        host.Runner.Calls.Clear();
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, project, "api", "check", "--no-build"), host.Output);
+        StringAssert.Contains(host.FlatOutput, "It supports the apps from 2.1.0 on: Android 2.3.0, iOS 2.3.0, macOS 2.3.0, Windows 2.3.0, Linux 2.1.0, web 2.3.0");
+        CollectionAssert.AreEqual(new[] { "openapi/2.1.0.json", "openapi/2.3.0.json" }, host.Runner.Calls.Select(c => c.Arguments[1]).ToArray());
+    }
+
+    [TestMethod]
     public async Task Check_Should_SupportTheServersMajorWhereNoMinimumIsSetAndReadTheProductionSettings()
     {
         using var host = new TestHost();

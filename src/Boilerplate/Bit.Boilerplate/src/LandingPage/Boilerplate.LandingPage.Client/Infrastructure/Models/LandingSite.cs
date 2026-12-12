@@ -6,6 +6,7 @@ public enum LandingPlatform
     Android,
     Windows,
     macOS,
+    Linux,
     Web
 }
 

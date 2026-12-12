@@ -12388,6 +12388,9 @@
   <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
     <value>最低 Windows 版本</value>
   </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>最低 Linux 版本</value>
+  </data>
   <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
     <value>最低 Web 版本</value>
   </data>

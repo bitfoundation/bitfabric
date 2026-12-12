@@ -5215,6 +5215,9 @@
     <data name="DeployBoardVersion1" xml:space="preserve">
         <value>نسخهٔ اول: از تغییرات شما تا کاربرانتان، کشیده‌شده برای همین پروژه.</value>
     </data>
+    <data name="DeployBoardVersion2" xml:space="preserve">
+        <value>اپ Linux را اضافه می‌کند، یک AppImage که خودش به‌روز می‌شود.</value>
+    </data>
     <!--#if (workbenchSamples == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>دریافت پرداخت</value>
@@ -5414,6 +5417,9 @@
     </data>
     <data name="DeployAppWindows" xml:space="preserve">
         <value>نصب‌کننده‌ای که خودش به‌روز می‌شود</value>
+    </data>
+    <data name="DeployAppLinux" xml:space="preserve">
+        <value>یک AppImage که خودش به‌روز می‌شود</value>
     </data>
     <data name="DeployAppAndroid" xml:space="preserve">
         <value>آماده برای Google Play</value>

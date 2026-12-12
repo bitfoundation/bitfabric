@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <!-- The Linux app: Client.Maui's own files, built with .NET MAUI's GTK 4 backend (https://github.com/dotnet/maui-labs),
+         which shows the same BlazorWebView in WebKitGTK. They are linked rather than copied, so a change there is a change
+         here; what only Linux needs is under the `Linux` compilation symbol there, or in this project. -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>Boilerplate.Client.Maui</RootNamespace>
+        <DefineConstants>$(DefineConstants);Linux</DefineConstants>
+        <MauiXamlInflator>SourceGen</MauiXamlInflator>
+        <EnableDefaultCssItems>false</EnableDefaultCssItems>
+        <ApplicationTitle>Boilerplate</ApplicationTitle>
+        <!-- The name the app's launcher in the desktop's menu shows. -->
+        <AssemblyTitle>$(ApplicationTitle)</AssemblyTitle>
+        <ApplicationId>com.bitplatform.template</ApplicationId>
+        <NoWarn>$(NoWarn);ClassWithoutModifierAnalyzer</NoWarn>
+        <CompressionEnabled>false</CompressionEnabled>
+        <!-- Enabling compression generates `.br` and `.gz` files for static assets.
+        While this is beneficial for Blazor WebAssembly, it only adds to the app bundle size in MAUI without offering any advantages. -->
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Environment)' != 'Development'">
+        <PublishTrimmed>true</PublishTrimmed>
+        <TrimMode>partial</TrimMode>
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Include="..\Boilerplate.Client.Maui\**\*.cs"
+                 Exclude="..\Boilerplate.Client.Maui\Platforms\**;..\Boilerplate.Client.Maui\bin\**;..\Boilerplate.Client.Maui\obj\**;..\Boilerplate.Client.Maui\Infrastructure\Services\MauiAppUpdateService.cs"
+                 Link="%(RecursiveDir)%(Filename)%(Extension)" />
+        <MauiXaml Include="..\Boilerplate.Client.Maui\*.xaml" Link="%(Filename)%(Extension)" />
+        <RazorComponent Include="..\Boilerplate.Client.Maui\_Imports.razor" Link="_Imports.razor" />
+        <RazorComponent Include="..\Boilerplate.Client.Maui\Components\**\*.razor" Link="Components\%(RecursiveDir)%(Filename)%(Extension)" />
+        <Content Include="..\Boilerplate.Client.Maui\wwwroot\**" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+        <Content Include="..\Boilerplate.Client.Web\wwwroot\web-interop-app.html" Link="wwwroot\web-interop-app.html">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
+
+        <Using Include="Microsoft.Extensions.Logging" />
+        <Using Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+        <Using Include="Boilerplate.Client.Core.Components.Pages" />
+        <Using Include="Boilerplate.Client.Core.Components.Layout" />
+        <Using Include="Boilerplate.Shared" />
+        <Using Include="Boilerplate.Client.Core.Infrastructure.Services" />
+        <Using Include="Boilerplate.Client.Core.Infrastructure.Services.Contracts" />
+<!--/+:msbuild-conditional:noEmit -->
+        <Using Condition=" '$(notification)' == 'true' OR '$(notification)' == ''" Include="Plugin.LocalNotification" />
+<!--/-:msbuild-conditional:noEmit -->
+    </ItemGroup>
+
+    <ItemGroup>
+        <MauiIcon Include="..\Boilerplate.Client.Maui\Resources\AppIcon\appicon.svg" Color="#0065EF" />
+        <MauiAsset Include="..\Boilerplate.Client.Maui\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Remove="appsettings*.json" />
+        <!-- Client.Maui's root namespace, so the names AddClientConfigurations looks the files up by are given here. -->
+        <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" LogicalName="$(AssemblyName).%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Boilerplate.Client.Core\Boilerplate.Client.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="EmbedIO" />
+        <PackageReference Include="Bit.BlazorES2019" />
+        <PackageReference Include="Microsoft.Maui.Controls" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebView" />
+        <PackageReference Include="Microsoft.Extensions.Logging.EventLog" />
+        <PackageReference Include="Microsoft.Extensions.Logging.EventSource" />
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4" />
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
+        <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" />
+        <PackageReference Include="Velopack" />
+<!--/+:msbuild-conditional:noEmit -->
+        <PackageReference Condition=" '$(sentry)' == 'true' OR '$(sentry)' == '' " Include="Sentry.Maui" />
+        <PackageReference Condition=" '$(notification)' == 'true' OR '$(notification)' == ''" Include="Plugin.LocalNotification" />
+<!--/-:msbuild-conditional:noEmit -->
+    </ItemGroup>
+
+    <Target Name="BeforeBuildTasks" BeforeTargets="ResolveScopedCssInputs" Condition=" '$(DesignTimeBuild)' != 'true' ">
+        <CallTarget Targets="BuildCssFiles" />
+        <ItemGroup>
+            <Content Include="..\Boilerplate.Client.Maui\Components\**\*.razor.css" Exclude="@(Content);@(None)" />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="BuildCssFiles">
+        <Exec Command="../Boilerplate.Client.Core/node_modules/.bin/sass ../Boilerplate.Client.Maui/Components:../Boilerplate.Client.Maui/Components --style compressed --silence-deprecation=import --update --color" StandardOutputImportance="high" StandardErrorImportance="high" LogStandardErrorAsError="true" />
+    </Target>
+
+</Project>
