@@ -6,7 +6,7 @@ namespace Boilerplate.Tests.Internal.Infrastructure;
 /// </summary>
 public static class TestCategories
 {
-    /// <summary>Checks of the template's own tree (template.json, the solution files, its docs), which start no server.</summary>
+    /// <summary>Checks of the template's own tree (template.json, the solution files, its docs, this suite's own helpers), which start no server.</summary>
     public const string Template = "Template";
 
     /// <summary>Checks that only the template's own tree can run, on an in-process <see cref="AppTestServer"/>.</summary>

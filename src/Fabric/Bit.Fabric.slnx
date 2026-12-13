@@ -45,6 +45,9 @@
     <Project Path="src/Shared/Bit.Fabric.Shared.csproj" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="src/E2ETests/Bit.Fabric.E2ETests.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
     <Project Path="src/Tests/Bit.Fabric.Tests.csproj">
       <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>
