@@ -3,8 +3,8 @@ namespace Bit.Fabric.E2ETests.Infrastructure;
 /// <summary>
 /// What the Windows app remembers: WindowsStorageService's isolated storage file (access token, culture, consent answer)
 /// and the WebView2 profile. Every launch clears it, so the machine's own data - a signed-in session - is moved aside
-/// before the first clear and moved back at the end of the run. Both are named after the executable, not the app id,
-/// so the Production app's data on the same machine is moved aside and back too.
+/// before the first clear and moved back at the end of the run. The storage file is found by its name, so the
+/// Production app's is moved aside and back too.
 /// </summary>
 public static class WindowsAppData
 {
@@ -90,23 +90,32 @@ public static class WindowsAppData
     }
 
     /// <summary>
-    /// Whether a WebView2 process serves the app - its command line carries
-    /// <c>--user-data-dir=%LocalAppData%\Bit.Fabric.Client.Windows.WebView2</c>. Anything else on the machine is
-    /// somebody's real browser and is left alone.
+    /// The WebView2 profiles of the app: the one named after its environment, <c>Bit.Fabric.Client.Windows.Test.WebView2</c>,
+    /// and WebView2's default, named after the executable alone, that releases before it share with the Production app.
+    /// </summary>
+    public static string[] WebView2FolderNames =>
+    [
+        $"{IPlaywrightExtensions.WindowsExecutableName}.{TestSite.Environment}.WebView2",
+        $"{IPlaywrightExtensions.WindowsExecutableName}.WebView2"
+    ];
+
+    /// <summary>
+    /// Whether a WebView2 process serves the app - its command line carries <c>--user-data-dir=</c> one of
+    /// <see cref="WebView2FolderNames"/>. Anything else on the machine is somebody's real browser and is left alone.
     /// </summary>
     public static bool OwnsWebView2UserDataFolder(string? commandLine)
     {
         return string.IsNullOrWhiteSpace(commandLine) is false
-               && commandLine.Contains($"{IPlaywrightExtensions.WindowsExecutableName}.WebView2", StringComparison.OrdinalIgnoreCase);
+               && WebView2FolderNames.Any(name => commandLine.Contains(name, StringComparison.OrdinalIgnoreCase));
     }
 
     private static IEnumerable<string> Paths()
     {
-        // Named after the executable by WebView2 itself, since the app sets no user data folder of its own.
-        var webView2 = Path.Combine(localAppData, $"{IPlaywrightExtensions.WindowsExecutableName}.WebView2");
-
-        if (Directory.Exists(webView2))
-            yield return webView2;
+        foreach (var webView2 in WebView2FolderNames.Select(name => Path.Combine(localAppData, name)))
+        {
+            if (Directory.Exists(webView2))
+                yield return webView2;
+        }
 
         // The store's path is hashed out of the assembly's evidence, so it is searched for by the file name
         // WindowsStorageService writes rather than derived from a path.

@@ -27,6 +27,10 @@ public static class TestSite
     public static string AppId => Configuration["TestSite:AppId"] is { Length: > 0 } appId ? appId
         : throw new InvalidOperationException("'TestSite:AppId' is not configured.");
 
+    /// <summary>The environment the deployment and its native apps are built for, as its <c>/dev-mcp</c> reports it.</summary>
+    public static string Environment => Configuration["TestSite:Environment"] is { Length: > 0 } environment ? environment
+        : throw new InvalidOperationException("'TestSite:Environment' is not configured.");
+
     public static Uri WindowsUpdateFeed { get; } = Address("TestSite:WindowsUpdateFeed");
 
     /// <summary>

@@ -18,4 +18,7 @@ public static class TestCategories
 
     /// <summary>Browserless tests calling the deployment over http, its <c>/dev-mcp</c> included.</summary>
     public const string Api = "Api";
+
+    /// <summary>Tests of the suite's own infrastructure, on this machine alone: they never reach the deployment.</summary>
+    public const string Unit = "Unit";
 }

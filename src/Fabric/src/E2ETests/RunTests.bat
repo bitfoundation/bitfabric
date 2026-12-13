@@ -1,13 +1,18 @@
 @echo off
 rem The stages against bit Fabric's Test environment (appsettings.json). Each account signs in once first, and nothing
-rem else runs when one can't: every test signing in again with a wrong password would lock the live account out.
+rem else runs when one can't: every test signing in again with a wrong password would lock the live account out. A
+rem refused one isn't tried again by a later run either, until the user secrets hold another (RefusedSignIns).
 setlocal
 cd /d "%~dp0"
 
 set EXIT_CODE=0
 
+echo ================================ The suite's own unit tests ===============================
+dotnet test --filter "TestCategory=Unit"
+if errorlevel 1 exit /b 1
+
 echo ============================ The Test site's accounts sign in ============================
-dotnet test --filter "FullyQualifiedName~TestSiteAccountsTests"
+dotnet test --filter "FullyQualifiedName~TestSiteAccountsTests" --no-build
 if errorlevel 1 exit /b 1
 
 set PLAYWRIGHT_SERVER_ENDPOINT=ws://192.168.178.24:4444/

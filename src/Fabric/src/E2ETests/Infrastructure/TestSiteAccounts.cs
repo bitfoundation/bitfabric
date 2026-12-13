@@ -7,8 +7,9 @@ public sealed record TestSiteAccount(string Email, string Password);
 
 /// <summary>
 /// The Test site's accounts, from this project's user secrets, each signed in once per test run before any test uses
-/// it. A refused password is never tried again in the same run, as every test signing in with it would lock the live
-/// account out within a minute: the first test reports why, and every later one is skipped.
+/// it. A refused password is never tried again, in this run or a later one (<see cref="RefusedSignIns"/>), as every
+/// attempt with it brings the live account closer to its lockout: the first test reports why, and every later one is
+/// skipped.
 /// </summary>
 public static class TestSiteAccounts
 {
@@ -131,7 +132,7 @@ public static class TestSiteAccounts
 
         await using var client = new TestSiteApiClient();
 
-        var response = await client.SignIn(new() { Email = account.Email, Password = account.Password }, CancellationToken.None);
+        var response = await SignInOnce(client, new() { Email = account.Email, Password = account.Password }, account.Password);
 
         if (response.RequiresTwoFactor)
             throw new InvalidOperationException($"{account.Email} has two-factor sign-in on, and the member must sign in with its password alone.");
@@ -148,7 +149,7 @@ public static class TestSiteAccounts
 
         await using var client = new TestSiteApiClient();
 
-        var response = await client.SignIn(new() { Email = account.Email, Password = account.Password }, CancellationToken.None);
+        var response = await SignInOnce(client, new() { Email = account.Email, Password = account.Password }, account.Password);
 
         if (response.RequiresTwoFactor is false)
             throw new InvalidOperationException($"{account.Email} signed in without a second factor, and /dev-mcp answers only a two-factor session of the global admin.");
@@ -164,12 +165,13 @@ public static class TestSiteAccounts
         var client = new TestSiteApiClient();
         try
         {
-            await client.SignIn(new()
+            // A wrong code counts towards the lockout as a wrong password does, so the key is remembered with the password.
+            await SignInOnce(client, new()
             {
                 Email = account.Email,
                 Password = account.Password,
                 TwoFactorCode = TwoFactorCode(authenticatorKey)
-            }, CancellationToken.None);
+            }, $"{account.Password}\n{authenticatorKey}");
 
             var transport = new HttpClientTransport(new HttpClientTransportOptions
             {
@@ -184,6 +186,26 @@ public static class TestSiteAccounts
         catch
         {
             await client.DisposeAsync();
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// Signs in unless the Test site already refused this <paramref name="secret"/> of the account, and remembers it when
+    /// it does. A refusal is the api's answer to the credentials, not a network error, an outage or a rate limit.
+    /// </summary>
+    private static async Task<SignInResponseDto> SignInOnce(TestSiteApiClient client, SignInRequestDto request, string secret)
+    {
+        if (RefusedSignIns.OnThisMachine.Find(TestSite.Api, request.Email!, secret) is { } refusal)
+            throw new AssertInconclusiveException(refusal);
+
+        try
+        {
+            return await client.SignIn(request, CancellationToken.None);
+        }
+        catch (TestSiteApiException exp) when (exp.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        {
+            RefusedSignIns.OnThisMachine.Remember(TestSite.Api, request.Email!, secret, $"{(int)exp.StatusCode} {exp.Key}");
             throw;
         }
     }

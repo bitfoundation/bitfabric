@@ -239,16 +239,16 @@ public static class IPlaywrightExtensions
     }
 
     /// <summary>
-    /// Every bit Fabric Windows app, the Production one too: the apps of both environments keep their WebView2 profile
-    /// in the same folder, named after the executable, and a WebView2 started while another process holds that folder
-    /// joins its browser, which has no CDP port open.
+    /// Every bit Fabric Windows app, the Production one too: releases of both environments that keep their WebView2
+    /// profile under WebView2's default share that folder, and a WebView2 started while another process holds it joins
+    /// its browser, which has no CDP port open.
     /// </summary>
     private static bool IsWindowsApp(Process process) => process.ProcessName == WindowsExecutableName;
 
     /// <summary>
     /// Killing the app's process tree is not enough: WebView2's browser process outlives a client that went away, and a
-    /// run that died earlier leaves one with no parent to walk down from at all. It keeps a handle on
-    /// <c>%LocalAppData%\Bit.Fabric.Client.Windows.WebView2</c>, which is what made <see cref="WindowsAppData.Restore"/> fail to put
+    /// run that died earlier leaves one with no parent to walk down from at all. It keeps a handle on the app's
+    /// <see cref="WindowsAppData.WebView2FolderNames"/>, which is what made <see cref="WindowsAppData.Restore"/> fail to put
     /// the machine's own data back. Each one names the folder it serves in its command line, so these can be told apart
     /// from the WebView2 of any other app on the machine - which must not be touched.
     /// </summary>

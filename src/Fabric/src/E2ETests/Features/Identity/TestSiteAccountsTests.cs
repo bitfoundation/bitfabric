@@ -32,6 +32,6 @@ public partial class TestSiteAccountsTests
         var environment = info["instance"]?["environmentName"]?.GetValue<string>();
 
         Assert.IsNotNull(environment, $"/dev-mcp of {TestSite.Api} names no environment: {info}");
-        Assert.AreEqual("Test", environment, $"/dev-mcp of {TestSite.Api} reports another environment: {info["instance"]}");
+        Assert.AreEqual(TestSite.Environment, environment, $"/dev-mcp of {TestSite.Api} reports another environment: {info["instance"]}");
     }
 }
