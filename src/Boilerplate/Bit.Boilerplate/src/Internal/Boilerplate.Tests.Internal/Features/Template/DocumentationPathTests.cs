@@ -18,6 +18,7 @@ public class DocumentationPathTests
     [
         "README.md",
         "AGENTS.md",
+        "FEATURES.md",
         "CLAUDE.md",
         "GEMINI.md",
         ".github/copilot-instructions.md",
