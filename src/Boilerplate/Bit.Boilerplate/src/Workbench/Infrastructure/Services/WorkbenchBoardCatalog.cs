@@ -234,7 +234,8 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app: MinimumSupportedLinuxAppVersion and its update through Velopack.")
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app: MinimumSupportedLinuxAppVersion and its update through Velopack."),
+                new(3, "2026-12-13T01:20:00+01:00", "The hub connection's excerpt reaches the server at the app's own HttpClient address.")
             ]
         },
         new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, and how a change purges it, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
