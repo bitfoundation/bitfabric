@@ -614,3 +614,4 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | use-swift | Swift libraries | 3 | The iOS and macOS apps call Swift libraries. | code |
 | use-objc | Objective-C libraries | 2 | The iOS and macOS apps call Objective-C libraries. | code |
 | use-native | C and C++ libraries | 1 | The app calls native C or C++ libraries where a platform needs one. | code |
+| use-os-apis | Operating system APIs | 3 | The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between. | code |

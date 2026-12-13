@@ -1,6 +1,6 @@
 # Features
 
-What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code.
+What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code; one marked with another bit library comes from that library, added when a page needs it.
 <!--#if (IsInsideProjectTemplate == true)-->
 
 A tool writes this file from bit Fabric's Feature Audit checklist, so a change goes into the checklist. Each group ends with the features the template doesn't have yet, which a new project doesn't get.
@@ -29,6 +29,7 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Camera and photos**: Takes a photo or picks one from the device's gallery.
 - **Device files**: Opens and saves files on the device.
 - **Clipboard**: Copies and pastes text and images.
+- **QR and barcode scanning** (bit BbScanner): Scans QR codes and barcodes with the camera.
 <!--#if (IsInsideProjectTemplate == true)-->
 
 Not in the template yet:
@@ -41,7 +42,6 @@ Not in the template yet:
 - **Share to other apps**: Shares links, text or files through the system's share menu.
 - **Receive shared content**: The app appears in the share menu, so other apps can send content into it.
 - **Location**: Reads the device's location with the user's permission.
-- **QR and barcode scanning**: Scans QR codes and barcodes with the camera.
 - **Biometric app lock**: Face or fingerprint unlocks the app or confirms a sensitive action.
 - **Local reminders**: Reminders scheduled on the device, without a server.
 - **Background work on devices**: Mobile and desktop apps keep syncing or uploading when they aren't in front.
@@ -759,9 +759,5 @@ Not in the template yet:
 - **Kotlin libraries**: The Android app calls Kotlin libraries.
 - **Swift libraries**: The iOS and macOS apps call Swift libraries.
 - **Objective-C libraries**: The iOS and macOS apps call Objective-C libraries.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
 - **C and C++ libraries**: The app calls native C or C++ libraries where a platform needs one.
-<!--#endif-->
+- **Operating system APIs** (`specs/sign-in.md`): The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between.
