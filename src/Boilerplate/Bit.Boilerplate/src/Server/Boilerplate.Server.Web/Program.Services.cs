@@ -275,10 +275,9 @@ public static partial class Program
         // The addresses the browser follows, such as an image's or an upload's, are the api's public one: the browser can't reach ServerSideHttpClientBaseAddress.
         services.AddScoped<AbsoluteServerAddressProvider>(sp =>
         {
-            var currentRequest = (sp.GetRequiredService<IHttpContextAccessor>().HttpContext ?? throw new InvalidOperationException()).Request;
-            var serverAddress = new Uri(currentRequest.GetBaseUrl(), configuration.GetServerAddress());
+            var requestBaseUrl = sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request.GetBaseUrl();
 
-            return new() { GetAddress = () => serverAddress };
+            return new() { GetAddress = () => new Uri(requestBaseUrl ?? sp.GetRequiredService<HttpClient>().BaseAddress!, configuration.GetServerAddress()) };
         });
 
         var razorComponentsBuilder = services.AddRazorComponents();
