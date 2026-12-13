@@ -171,8 +171,8 @@ public static class WindowsAppData
         }
     }
 
-    /// <summary>The WebView2 profile of the app, named after its environment as Program.cs names it: <c>Bit.Fabric.Client.Windows.Test.WebView2</c>.</summary>
-    public static string WebView2FolderName => $"Bit.Fabric.Client.Windows.{TestSite.Environment}.WebView2";
+    /// <summary>The WebView2 profile of the app, WebView2's default, named after its executable: <c>Bit.Fabric.Client.Windows.Test.WebView2</c>.</summary>
+    public static string WebView2FolderName => $"{IPlaywrightExtensions.WindowsExecutableName}.WebView2";
 
     public static string WebView2UserDataFolder => Path.Combine(localAppData, WebView2FolderName);
 

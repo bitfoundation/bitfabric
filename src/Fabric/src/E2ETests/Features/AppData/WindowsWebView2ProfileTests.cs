@@ -1,9 +1,9 @@
 namespace Bit.Fabric.E2ETests.Features.AppData;
 
 /// <summary>
-/// The Test app keeps its WebView2 profile under its environment's name, apart from the Production app's on the same
-/// machine. The template's suite launches only Production builds, so a build that ignored the environment would pass
-/// there and is caught here.
+/// The Test app keeps its WebView2 profile under its environment's name, WebView2's default named after its executable,
+/// apart from the Production app's on the same machine. The template's suite launches only Production builds, so a build
+/// that ignored the environment would pass there and is caught here.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Windows), DoNotParallelize, Retry(2)]
 public partial class WindowsWebView2ProfileTests : AppTestBase

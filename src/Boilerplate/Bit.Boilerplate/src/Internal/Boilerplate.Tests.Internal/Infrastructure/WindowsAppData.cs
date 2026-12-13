@@ -167,7 +167,7 @@ public static class WindowsAppData
 
     /// <summary>
     /// Whether a WebView2 process serves one of these apps - its command line carries
-    /// <c>--user-data-dir=%LocalAppData%\&lt;appId&gt;.Production.WebView2</c>. Anything else on the machine is somebody's real
+    /// <c>--user-data-dir=%LocalAppData%\&lt;appId&gt;.WebView2</c>. Anything else on the machine is somebody's real
     /// browser and is left alone.
     /// </summary>
     public static bool OwnsWebView2UserDataFolder(string? commandLine)
@@ -176,10 +176,10 @@ public static class WindowsAppData
                && windowsAppIds.Any(windowsAppId => commandLine.Contains(WebView2FolderNameOf(windowsAppId), StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>The WebView2 profile, which Client.Windows names after its environment: Production, which the demos are built for.</summary>
+    /// <summary>The WebView2 profile, WebView2's default, named after the executable, which keeps the project's name in the Production builds the demos are.</summary>
     public static string WebView2UserDataFolderOf(string windowsAppId) => Path.Combine(localAppData, WebView2FolderNameOf(windowsAppId));
 
-    internal static string WebView2FolderNameOf(string windowsAppId) => $"{windowsAppId}.Production.WebView2";
+    internal static string WebView2FolderNameOf(string windowsAppId) => $"{windowsAppId}.WebView2";
 
     private static bool TryTakeOwnership()
     {

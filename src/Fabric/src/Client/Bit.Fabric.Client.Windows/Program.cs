@@ -118,12 +118,6 @@ public partial class Program
 
         blazorWebView.WebView.DefaultBackgroundColor = backgroundColor;
 
-        // Not WebView2's default, named after the executable alone: a run from source is the same executable as the installed Production app.
-        blazorWebView.BlazorWebViewInitializing += (_, args) =>
-        {
-            args.UserDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), $"Bit.Fabric.Client.Windows.{AppEnvironment.Current}.WebView2");
-        };
-
         blazorWebView.RootComponents.Add(new RootComponent("head::after", typeof(HeadOutlet), null));
         blazorWebView.RootComponents.Add(new RootComponent("#app-container", typeof(Routes), null));
 

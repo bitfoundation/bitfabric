@@ -15,10 +15,10 @@
         <!-- The P/Invoke CsWin32 generates to call webauthn.dll, for passwordless sign-in with Windows Hello, needs unsafe code. -->
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-        <!-- The app of every environment but Production and Development is named after it, Bit.Fabric.Client.Windows.Test.exe,
-        product and company included, so the Test app installed beside Production's shares nothing Windows or a library keys on those names.
-        PackageId names the styles.css bundle index.html links, so it keeps the project's name. -->
-        <AssemblyName Condition="'$(Environment)' != 'Production' And '$(Environment)' != 'Development'">$(MSBuildProjectName).$(Environment)</AssemblyName>
+        <!-- The app of every environment but Production is named after it, Bit.Fabric.Client.Windows.Test.exe or .Development.exe,
+        product and company included, so the apps of two environments on one machine share nothing Windows or a library keys on
+        those names, WebView2's profile among them. PackageId names the styles.css bundle index.html links, so it keeps the project's name. -->
+        <AssemblyName Condition="'$(Environment)' != 'Production'">$(MSBuildProjectName).$(Environment)</AssemblyName>
         <PackageId>$(MSBuildProjectName)</PackageId>
     </PropertyGroup>
 

@@ -20,7 +20,7 @@ public partial class WindowsAppDataTests
     public void TheWindowsAppsWebView2_Should_BeKnownByItsProfile_AndOtherAppsLeftAlone()
     {
         Assert.IsTrue(WindowsAppData.OwnsWebView2UserDataFolder($@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.{TestSite.Environment}.WebView2\EBWebView"""));
-        Assert.IsFalse(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.Production.WebView2\EBWebView"""));
+        Assert.IsFalse(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.WebView2\EBWebView"""));
         Assert.IsFalse(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.Development.WebView2\EBWebView"""));
     }
 

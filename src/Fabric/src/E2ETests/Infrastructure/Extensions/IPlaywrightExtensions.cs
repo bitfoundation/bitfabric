@@ -23,9 +23,9 @@ public static class IPlaywrightExtensions
 
     /// <summary>
     /// The Windows app's executable and process name: every environment's app but Production's is named after it
-    /// (Bit.Fabric.Client.Windows.csproj), and these tests never run against Production.
+    /// (Bit.Fabric.Client.Windows.csproj).
     /// </summary>
-    public static string WindowsExecutableName => $"Bit.Fabric.Client.Windows.{TestSite.Environment}";
+    public static string WindowsExecutableName => TestSite.Environment is "Production" ? "Bit.Fabric.Client.Windows" : $"Bit.Fabric.Client.Windows.{TestSite.Environment}";
 
     /// <summary>The CDP port the Windows app is launched with.</summary>
     public const int WindowsCdpPort = 9225;
