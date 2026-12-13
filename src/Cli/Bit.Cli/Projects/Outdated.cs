@@ -79,7 +79,8 @@ public sealed record ProjectTemplate(string Version, string Framework);
 /// support the project's .NET version is passed over. bit platform's own packages (<c>Bit.*</c>) move to the newest version bit
 /// Fabric lists, a prerelease included (See <see cref="ReleaseCatalog"/>). In a project bit Boilerplate made, the packages it
 /// brought move no higher than its version's package caps (See <see cref="PackageCaps"/>), so a newer one comes with the next
-/// bit Boilerplate; a vulnerable version moves to the nearest one that isn't, even past them (See <see cref="NuGetAudit"/>).
+/// bit Boilerplate; a vulnerable version moves to the nearest one that isn't, even past them, and a pin no advisory covers
+/// never moves onto one that is (See <see cref="NuGetAudit"/>).
 /// Any other package's version is offered once it is <see cref="MinimumAge"/> old.
 /// </summary>
 public sealed partial class Outdated(CliServices cli, string folder)
@@ -283,6 +284,13 @@ public sealed partial class Outdated(CliServices cli, string folder)
                 var candidates = cap is not null
                     ? [.. versions.Where(v => VersionOrder.Compare(v, cap) <= 0 && (VersionOrder.IsPrerelease(v) is false || VersionOrder.IsPrerelease(cap) || includePrerelease))]
                     : Candidates(versions, current, includePrerelease, ours ? listed : null);
+
+                // A pin no advisory covers never moves onto a version one does, so its move is never a security fix.
+                if (kind is PinKind.NuGet && audit is { } safety && safety.AdvisoryFor(name, current) is null)
+                {
+                    candidates = [.. candidates.Where(v => safety.AdvisoryFor(name, v) is null)];
+                }
+
                 var skips = holds.Where(h => group.Any(pin => h.Covers(pin, HoldsRoot(h), Template?.Framework))).ToList();
                 var newestOfAll = candidates.Max(VersionOrder.Comparer);
                 var target = candidates.Where(v => skips.Any(h => VersionOrder.Compare(h.Skip, v) == 0) is false).Max(VersionOrder.Comparer);
