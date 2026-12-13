@@ -131,15 +131,33 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
         Assert.Contains($"Endpoint: GET {new Uri(server.WebAppAddress, serverAddress)}app-hub", report, $"The api takes the private address for the one the hub reached it at.{Environment.NewLine}{report}");
     }
 
-    /// <summary>Starts a server whose Server.Web calls the api at the api's own address, with <paramref name="serverAddress"/> as the public one.</summary>
-    private async Task StartWithAPrivateApiAddress(AppTestServer server, string serverAddress)
+    /// <summary>
+    /// The pages Server.Web renders hand the browser addresses of the api, such as the profile image's or its upload's.
+    /// The browser reaches the api only at its public address, never at <c>ServerSideHttpClientBaseAddress</c>.
+    /// </summary>
+    [TestMethod]
+    [DataRow("https://api.example.com/", DisplayName = "Absolute ServerAddress")]
+    [DataRow("/", DisplayName = "Relative ServerAddress")]
+    public async Task TheAddressesThePagesHandTheBrowserAreTheApisPublicOne(string serverAddress)
+    {
+        await using var server = new AppTestServer();
+        await StartWithAPrivateApiAddress(server, serverAddress, privateApiAddress: "http://10.0.0.5:8080/");
+        await using var scope = CreateVisitorScope(server);
+
+        Uri absoluteServerAddress = scope.ServiceProvider.GetRequiredService<AbsoluteServerAddressProvider>();
+
+        Assert.AreEqual(new Uri(server.WebAppAddress, serverAddress), absoluteServerAddress, "The pages send the browser to the api's private address.");
+    }
+
+    /// <summary>Starts a server whose Server.Web calls the api at <paramref name="privateApiAddress"/>, the api's own address unless given, with <paramref name="serverAddress"/> as the public one.</summary>
+    private async Task StartWithAPrivateApiAddress(AppTestServer server, string serverAddress, string? privateApiAddress = null)
     {
         // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
         await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
                            configureTestConfiguration: configuration =>
                            {
                                configuration["ServerAddress"] = serverAddress;
-                               configuration["ServerSideHttpClientBaseAddress"] = server.ApiAppAddress.ToString();
+                               configuration["ServerSideHttpClientBaseAddress"] = privateApiAddress ?? server.ApiAppAddress.ToString();
                            })
             .Start(TestContext.CancellationToken);
     }
