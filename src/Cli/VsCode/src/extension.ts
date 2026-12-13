@@ -84,12 +84,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
 export function deactivate(): void { }
 
-/** "bit" in the Status Bar, with its mark, in every window, like the AI extensions' own: it opens the bit tab. */
+/** bit's mark in the Status Bar, in every window, like the AI extensions' own: it opens the bit tab. */
 function statusBarItem(): vscode.StatusBarItem {
     const item = vscode.window.createStatusBarItem('bit.status', vscode.StatusBarAlignment.Right);
     item.name = 'bit';
-    item.text = '$(bit-logo) bit';
+    item.text = '$(bit-logo)';
     item.tooltip = vscode.l10n.t('Open the bit tab');
+    item.accessibilityInformation = { label: item.tooltip };
     item.command = 'bit.openTab';
     item.show();
     return item;
