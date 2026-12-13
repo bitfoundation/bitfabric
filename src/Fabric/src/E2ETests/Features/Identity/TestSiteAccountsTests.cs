@@ -1,9 +1,9 @@
 namespace Bit.Fabric.E2ETests.Features.Identity;
 
 /// <summary>
-/// The accounts of this project's user secrets sign in on the Test site. RunTests.bat runs these first and nothing
-/// else when one fails: the stored password no longer matches, and every test signing in with it would lock the live
-/// account out. A secret that is missing skips them instead, with the tests that need it.
+/// The global admin of this project's user secrets signs in on the Test site, and the run signs up its member. RunTests.bat
+/// runs these first and nothing else when one fails: a stored password that no longer matches would lock the live
+/// account out with every test signing in with it. A secret that is missing skips them instead, with the tests that need it.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Api)]
 public partial class TestSiteAccountsTests
@@ -11,7 +11,7 @@ public partial class TestSiteAccountsTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    public async Task TheMember_Should_SignInWithItsPassword()
+    public async Task AMember_Should_SignUp_AndSignInWithItsPassword()
     {
         await TestSiteAccounts.Member();
     }

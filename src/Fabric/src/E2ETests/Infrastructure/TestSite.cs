@@ -9,6 +9,9 @@ public static class TestSite
     /// <summary>bitfabric.co's own hosts: these tests sign in, sign up and change what they touch.</summary>
     private static readonly string[] productionHosts = ["bitfabric.co", "www.bitfabric.co", "api.bitfabric.co", "windows.bitfabric.co"];
 
+    /// <summary>The id of bitfabric.co's Production apps, which talk to Production whatever the addresses above say.</summary>
+    private const string productionAppId = "co.bitfabric.app";
+
     public static IConfiguration Configuration { get; } = new ConfigurationBuilder()
         .SetBasePath(AppContext.BaseDirectory)
         .AddJsonFile("appsettings.json", optional: false)
@@ -41,7 +44,7 @@ public static class TestSite
 
     public static Uri Page(string path) => new(WebApp, path.TrimStart('/'));
 
-    /// <summary>Called before any test: an address that is Production's stops the whole run.</summary>
+    /// <summary>Called before any test: an address or an app id that is Production's stops the whole run.</summary>
     public static void EnsureNotProduction()
     {
         foreach (var address in (Uri[])[WebApp, Api, WindowsUpdateFeed])
@@ -49,6 +52,9 @@ public static class TestSite
             if (productionHosts.Contains(address.Host, StringComparer.OrdinalIgnoreCase))
                 throw new InvalidOperationException($"{address} is bitfabric.co's Production. These tests sign in and change data, so they run against Test only (See appsettings.json).");
         }
+
+        if (string.Equals(AppId, productionAppId, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException($"{AppId} is the id of bitfabric.co's Production apps. These tests sign in and change data, so they run against Test only (See appsettings.json).");
     }
 
     private static Uri Address(string key)

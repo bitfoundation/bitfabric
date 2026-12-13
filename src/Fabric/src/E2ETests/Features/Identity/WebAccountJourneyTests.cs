@@ -2,7 +2,7 @@ namespace Bit.Fabric.E2ETests.Features.Identity;
 
 /// <summary>
 /// A new user's whole account on the live site, with the codes the deployment really mails (read through the global
-/// admin's <c>/dev-mcp</c>): she signs up on the sign in page, signs out, signs back in with her password, and deletes
+/// admin's <c>/dev-mcp</c>): she signs up on the sign up page, signs out, signs back in with her password, and deletes
 /// her account from her settings. Each step in depth is Bit.Fabric.Tests'.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
@@ -34,8 +34,6 @@ public partial class WebAccountJourneyTests : AppTestBase
         await AnswerElevatedAccessIfAsked(page, account.Email, mailedBefore, signedOut);
         await Expect(signedOut).ToBeVisibleAsync();
 
-        await using var client = new TestSiteApiClient();
-        var refusal = await Assert.ThrowsExactlyAsync<TestSiteApiException>(() => client.SignIn(new() { Email = account.Email, Password = account.Password }, TestContext.CancellationToken));
-        Assert.AreNotEqual(HttpStatusCode.OK, refusal.StatusCode);
+        Assert.IsFalse(await TestSiteAccounts.Exists(account.Email), $"{account.Email} is still on the site after its owner deleted it.");
     }
 }

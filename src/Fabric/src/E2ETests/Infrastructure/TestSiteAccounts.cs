@@ -6,25 +6,30 @@ namespace Bit.Fabric.E2ETests.Infrastructure;
 public sealed record TestSiteAccount(string Email, string Password);
 
 /// <summary>
-/// The Test site's accounts, from this project's user secrets, each signed in once per test run before any test uses
-/// it. A refused password is never tried again, in this run or a later one (<see cref="RefusedSignIns"/>), as every
-/// attempt with it brings the live account closer to its lockout: the first test reports why, and every later one is
-/// skipped.
+/// The Test site's accounts: the global admin, from this project's user secrets, signed in once per test run before any
+/// test uses it, and a member each run signs up itself. A refused password is never tried again, in this run or a later
+/// one (<see cref="RefusedSignIns"/>), as every attempt with it brings the live account closer to its lockout: the first
+/// test reports why, and every later one is skipped.
 /// </summary>
 public static class TestSiteAccounts
 {
-    private static readonly Lazy<Task<TestSiteAccount>> member = new(CheckMember, LazyThreadSafetyMode.ExecutionAndPublication);
+    private static readonly Lazy<Task<TestSiteAccount>> member = new(SignUpMember, LazyThreadSafetyMode.ExecutionAndPublication);
     private static readonly Lazy<Task<TestSiteAccount>> globalAdminPassword = new(CheckGlobalAdminPassword, LazyThreadSafetyMode.ExecutionAndPublication);
     private static readonly Lazy<Task<GlobalAdminSession>> globalAdmin = new(ConnectGlobalAdmin, LazyThreadSafetyMode.ExecutionAndPublication);
 
     private static int reported;
 
     /// <summary>
-    /// A confirmed account without two-factor sign-in (user secrets <c>TestSite:Email</c> and <c>TestSite:Password</c>),
-    /// for a test that needs somebody signed in and doesn't care who. Tests sign it in side by side, so each ends only
-    /// the session it opened.
+    /// A confirmed account without two-factor sign-in, for a test that needs somebody signed in and doesn't care who:
+    /// signed up once per run, with the code the deployment mails, and deleted at its end. Tests sign it in side by side,
+    /// so each ends only the session it opened.
     /// </summary>
-    public static Task<TestSiteAccount> Member() => Await(member);
+    public static async Task<TestSiteAccount> Member()
+    {
+        await GlobalAdmin();
+
+        return await member.Value;
+    }
 
     /// <summary>
     /// The global admin's email and password, for a test that only goes as far as its second factor. The password is
@@ -59,15 +64,17 @@ public static class TestSiteAccounts
 
     /// <summary>
     /// Deletes an account a journey made, through the api the way its owner would: signed in - confirming it first if the
-    /// journey stopped before that - and then with the code the app mails before a deletion. One already deleted is left.
+    /// journey stopped before that - and then with the code the app mails before a deletion. One the site no longer has
+    /// is left alone, as signing in with its address would make it again.
     /// </summary>
     public static async Task Delete(TestSiteAccount account)
     {
+        if (await Exists(account.Email) is false)
+            return;
+
         var mcp = (await GlobalAdmin()).Mcp;
 
         await using var client = new TestSiteApiClient();
-
-        var mailedBefore = await mcp.HangfireJobIds(account.Email, CancellationToken.None);
 
         try
         {
@@ -75,15 +82,14 @@ public static class TestSiteAccounts
         }
         catch (TestSiteApiException exp) when (exp.Key is nameof(AppStrings.UserIsNotConfirmed))
         {
-            var confirmation = await mcp.WaitForHangfireJob(account.Email, mailedBefore, CancellationToken.None);
-            await client.ConfirmEmail(account.Email, confirmation.SixDigitInArguments()!, CancellationToken.None);
-        }
-        catch (TestSiteApiException)
-        {
-            return;
+            // The sign in mails a new code, or none while the last one still holds (See IdentityController.SendConfirmEmailToken).
+            var confirmation = await mcp.NewestHangfireJob(account.Email, CancellationToken.None);
+            var code = confirmation?.SixDigitInArguments();
+            Assert.IsNotNull(code, $"{account.Email}, an account this test made, was never mailed a confirmation code.");
+            await client.ConfirmEmail(account.Email, code, CancellationToken.None);
         }
 
-        mailedBefore = await mcp.HangfireJobIds(account.Email, CancellationToken.None);
+        var mailedBefore = await mcp.HangfireJobIds(account.Email, CancellationToken.None);
         await client.Post("api/v1/User/SendElevatedAccessToken", null, CancellationToken.None);
         var elevatedAccess = await mcp.WaitForHangfireJob(account.Email, mailedBefore, CancellationToken.None);
         await client.EnterElevatedAccess(elevatedAccess.SixDigitInArguments()!, CancellationToken.None);
@@ -92,11 +98,43 @@ public static class TestSiteAccounts
         Assert.IsTrue(response.IsSuccessStatusCode, $"{account.Email}, an account this test made, could not be deleted: {(int)response.StatusCode} {await response.Content.ReadAsStringAsync()}");
     }
 
+    /// <summary>
+    /// Whether the site has an account for <paramref name="email"/>, read through the global admin's <c>/dev-mcp</c>: a
+    /// sign in can't tell, as one with an address the site doesn't know makes an account for it (See IdentityController.SignIn).
+    /// </summary>
+    public static async Task<bool> Exists(string email)
+    {
+        var mcp = (await GlobalAdmin()).Mcp;
+
+        var payload = JsonNode.Parse(await mcp.CallText("QueryEntity", new Dictionary<string, object?>
+        {
+            ["entity"] = "User",
+            ["select"] = new[] { "Id" },
+            ["filter"] = $"Email == \"{email}\"",
+            ["take"] = 1
+        }, CancellationToken.None));
+
+        Assert.IsNull(payload?["error"], $"QueryEntity refused to look {email} up: {payload}");
+
+        return payload!["count"]!.GetValue<int>() > 0;
+    }
+
+    /// <summary>The run's member goes first: deleting it takes the codes read through the global admin's <c>/dev-mcp</c>.</summary>
     public static async Task DisposeAsync()
     {
-        if (globalAdmin.IsValueCreated && globalAdmin.Value.IsCompletedSuccessfully)
+        try
         {
-            await globalAdmin.Value.Result.DisposeAsync();
+            if (member.IsValueCreated && member.Value.IsCompletedSuccessfully)
+            {
+                await Delete(member.Value.Result);
+            }
+        }
+        finally
+        {
+            if (globalAdmin.IsValueCreated && globalAdmin.Value.IsCompletedSuccessfully)
+            {
+                await globalAdmin.Value.Result.DisposeAsync();
+            }
         }
     }
 
@@ -126,18 +164,48 @@ public static class TestSiteAccounts
             : new AssertInconclusiveException(message, exp);
     }
 
-    private static async Task<TestSiteAccount> CheckMember()
+    /// <summary>
+    /// As the sign up page makes one: an address and a password, then the code the site mails, read through the global
+    /// admin's <c>/dev-mcp</c>. Not through the sign in page, whose account for a new address keeps no password (See
+    /// IdentityController.SetUnconfirmedAccountPassword). Signed in with the password alone at the end, which is what
+    /// tests do.
+    /// </summary>
+    private static async Task<TestSiteAccount> SignUpMember()
     {
-        var account = new TestSiteAccount(Secret("TestSite:Email"), Secret("TestSite:Password"));
+        var mcp = (await GlobalAdmin()).Mcp;
+        var account = NewAccount();
 
-        await using var client = new TestSiteApiClient();
+        try
+        {
+            await using (var signUp = new TestSiteApiClient())
+            {
+                var mailedBefore = await mcp.HangfireJobIds(account.Email, CancellationToken.None);
 
-        var response = await SignInOnce(client, new() { Email = account.Email, Password = account.Password }, account.Password);
+                await signUp.Post("api/v1/Identity/SignUp", new SignUpRequestDto
+                {
+                    UserName = Guid.NewGuid().ToString(),
+                    Email = account.Email,
+                    Password = account.Password
+                }, CancellationToken.None);
 
-        if (response.RequiresTwoFactor)
-            throw new InvalidOperationException($"{account.Email} has two-factor sign-in on, and the member must sign in with its password alone.");
+                var confirmation = await mcp.WaitForHangfireJob(account.Email, mailedBefore, CancellationToken.None);
+                await signUp.ConfirmEmail(account.Email, confirmation.SixDigitInArguments()!, CancellationToken.None);
+            }
 
-        return account;
+            await using var client = new TestSiteApiClient();
+
+            var response = await client.SignIn(new() { Email = account.Email, Password = account.Password }, CancellationToken.None);
+
+            Assert.IsFalse(response.RequiresTwoFactor, $"{account.Email}, just signed up, was asked for a second factor.");
+
+            return account;
+        }
+        catch
+        {
+            // Nothing else deletes a member the run never got: DisposeAsync deletes only the one it handed out.
+            await Delete(account);
+            throw;
+        }
     }
 
     private static async Task<TestSiteAccount> CheckGlobalAdminPassword()
@@ -192,7 +260,8 @@ public static class TestSiteAccounts
 
     /// <summary>
     /// Signs in unless the Test site already refused this <paramref name="secret"/> of the account, and remembers it when
-    /// it does. A refusal is the api's answer to the credentials, not a network error, an outage or a rate limit.
+    /// it does. A refusal is the api's answer to the credentials, not a network error, an outage or a rate limit, nor a
+    /// lockout, which the right password gets too until it ends.
     /// </summary>
     private static async Task<SignInResponseDto> SignInOnce(TestSiteApiClient client, SignInRequestDto request, string secret)
     {
@@ -203,7 +272,8 @@ public static class TestSiteAccounts
         {
             return await client.SignIn(request, CancellationToken.None);
         }
-        catch (TestSiteApiException exp) when (exp.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+        catch (TestSiteApiException exp) when (exp.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden
+                                               && exp.Key is not nameof(AppStrings.UserLockedOut))
         {
             RefusedSignIns.OnThisMachine.Remember(TestSite.Api, request.Email!, secret, $"{(int)exp.StatusCode} {exp.Key}");
             throw;

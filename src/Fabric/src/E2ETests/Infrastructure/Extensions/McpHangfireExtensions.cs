@@ -19,6 +19,13 @@ public static class McpHangfireExtensions
             return [.. payload?["jobs"]?.AsArray().Select(job => job.JobId()) ?? []];
         }
 
+        /// <summary>The newest job for <paramref name="argumentContains"/>, if it has any: ListHangfireJobs lists the newest first.</summary>
+        public async Task<JsonNode?> NewestHangfireJob(string argumentContains, CancellationToken cancellationToken)
+        {
+            var payload = await mcp.ListHangfireJobs(argumentContains, cancellationToken);
+            return payload?["jobs"]?.AsArray().FirstOrDefault();
+        }
+
         /// <summary>
         /// The next job for <paramref name="argumentContains"/> that is none of <paramref name="exceptJobIds"/> - pass what
         /// <see cref="HangfireJobIds"/> returned first. By id, not timestamp: the deployment's clock is not this machine's.

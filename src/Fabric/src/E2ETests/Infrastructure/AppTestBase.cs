@@ -1,3 +1,5 @@
+using System.Runtime.ExceptionServices;
+
 namespace Bit.Fabric.E2ETests.Infrastructure;
 
 /// <summary>
@@ -118,8 +120,10 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>
-    /// A new account made on the app's own sign in page: an address it doesn't know and a password, then the code the
-    /// deployment mails to it, read through the global admin's <c>/dev-mcp</c>. Deleted at the end of the test.
+    /// A new account made on the app's own sign up page: an address and a password, then the code the deployment mails
+    /// to it, read through the global admin's <c>/dev-mcp</c>, on the confirm page it leads to. Not the sign in page,
+    /// whose account for a new address keeps no password (See IdentityController.SetUnconfirmedAccountPassword), and the
+    /// journeys sign in with it. Deleted at the end of the test.
     /// </summary>
     protected async Task<TestSiteAccount> SignUp(IPage page)
     {
@@ -128,16 +132,18 @@ public abstract class AppTestBase : AppPageTest
 
         RegisterForCleanup(() => TestSiteAccounts.Delete(account));
 
-        await GoToWhenInteractive(page, PageUrls.SignIn);
-        await SignInPanelUtils.FillCredentials(page, account.Email, account.Password);
+        await GoToWhenInteractive(page, PageUrls.SignUp);
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(account.Email);
+        await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(account.Password);
 
         var mailedBefore = await mcp.HangfireJobIds(account.Email, TestContext.CancellationToken);
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await page.Locator("form").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignUp, Exact = true }).ClickAsync();
 
+        await Expect(page).ToHaveURLAsync(ConfirmPageUrl);
         await page.Locator(".bit-otp-inp").First.WaitForAsync();
         await BitOtpInputUtils.FillOtpInputs(page, await WaitForSixDigit(mcp, account.Email, mailedBefore));
 
-        await Expect(page).Not.ToHaveURLAsync(SignInPageUrl);
+        await Expect(page).Not.ToHaveURLAsync(ConfirmPageUrl);
         await Expect(AppShellPage.AccountMenuButton(page, AppStrings.AccountMenuTitle)).ToHaveCountAsync(0);
 
         return account;
@@ -199,11 +205,15 @@ public abstract class AppTestBase : AppPageTest
         RegisterForCleanup(async () =>
         {
             // The app renews its tokens as it goes, so the newest pair is read at the end when the page is still there.
+            // A page that holds none was signed out by the test itself.
             if (page.IsClosed is false)
             {
                 try
                 {
-                    tokens = await ReadTokens(page);
+                    if (await TryReadTokens(page) is not { } current)
+                        return;
+
+                    tokens = current;
                 }
                 catch (PlaywrightException)
                 {
@@ -233,17 +243,30 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>The tokens the web app keeps: localStorage, or sessionStorage when the user was not remembered.</summary>
+    private const string readTokens = """
+        () => {
+            const read = key => localStorage.getItem(key) ?? sessionStorage.getItem(key);
+            const accessToken = read('access_token');
+            return accessToken ? { accessToken, refreshToken: read('refresh_token') } : null;
+        }
+        """;
+
+    /// <summary>The tokens of a session that just signed in, which the app stores a moment later.</summary>
     protected static async Task<(string AccessToken, string? RefreshToken)> ReadTokens(IPage page)
     {
-        var tokens = await (await page.WaitForFunctionAsync("""
-            () => {
-                const read = key => localStorage.getItem(key) ?? sessionStorage.getItem(key);
-                const accessToken = read('access_token');
-                return accessToken ? { accessToken, refreshToken: read('refresh_token') } : null;
-            }
-            """, options: new() { Timeout = 15_000 })).JsonValueAsync<JsonElement>();
+        var tokens = await (await page.WaitForFunctionAsync(readTokens, options: new() { Timeout = 15_000 })).JsonValueAsync<JsonElement>();
 
         return (tokens.GetProperty("accessToken").GetString()!, tokens.GetProperty("refreshToken").GetString());
+    }
+
+    /// <summary>The tokens the page holds now, without waiting: null once the app signed out.</summary>
+    private static async Task<(string AccessToken, string? RefreshToken)?> TryReadTokens(IPage page)
+    {
+        var tokens = await page.EvaluateAsync<JsonElement?>(readTokens);
+
+        return tokens is { ValueKind: JsonValueKind.Object } held
+            ? (held.GetProperty("accessToken").GetString()!, held.GetProperty("refreshToken").GetString())
+            : null;
     }
 
     /// <summary>
@@ -271,14 +294,32 @@ public abstract class AppTestBase : AppPageTest
 
     protected static Regex SignInPageUrl { get; } = new(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase);
 
+    private static Regex ConfirmPageUrl { get; } = new(Regex.Escape(PageUrls.Confirm), RegexOptions.IgnoreCase);
+
+    /// <summary>Every one runs, whatever an earlier one threw: a session or an account left behind stays on the live deployment.</summary>
     [TestCleanup]
     public async ValueTask AppsCleanup()
     {
+        List<Exception> failures = [];
+
         for (var i = cleanups.Count - 1; i >= 0; i--)
         {
-            await cleanups[i]();
+            try
+            {
+                await cleanups[i]();
+            }
+            catch (Exception exp)
+            {
+                failures.Add(exp);
+            }
         }
 
         cleanups.Clear();
+
+        if (failures is [var failure])
+            ExceptionDispatchInfo.Throw(failure);
+
+        if (failures.Count > 1)
+            throw new AggregateException("More than one cleanup of the test failed.", failures);
     }
 }
