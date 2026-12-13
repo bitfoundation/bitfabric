@@ -44,12 +44,14 @@ public partial class HomePageUITests : AppPageTest
         await Expect(Page.Locator("#ah-cost-title").GetByText(AppStrings.AppHomeLinkCopied)).ToBeVisibleAsync();
         Assert.EndsWith("#cost", await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
 
-        // Everything else every project comes with is on /features, where the three pictures replace their plain lists once
-        // the page is interactive; the lists stay for screen readers (bitfabric-internal/specs/home-page.md, 2026-11-18)
+        // Everything else every project comes with is on /features, where each of the three pictures replaces its plain list
+        // once the page is interactive and its band nears the screen; the lists stay for screen readers
+        // (bitfabric-internal/specs/home-page.md, 2026-11-18)
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeEverythingAProjectStartsWith }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Features}$"));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.FeaturesTitle })).ToBeVisibleAsync();
         await Expect(Page.Locator("#ah-values")).ToHaveCountAsync(0);
+        await ScrollToEachPicture();
         await Expect(Page.Locator(".ahp")).ToHaveCountAsync(3);
         await Expect(Page.Locator(".ah-steps.is-behind")).ToHaveCountAsync(3);
 
@@ -103,6 +105,23 @@ public partial class HomePageUITests : AppPageTest
     }
 
     /// <summary>
+    /// Brings each of /features' three pictures in the way a visitor reading down the page does: a picture comes only once
+    /// its band nears the screen (See AppHomePictureSlot), so each band is scrolled to and its picture waited for.
+    /// </summary>
+    private async Task ScrollToEachPicture()
+    {
+        var slots = Page.Locator(".ah-picture");
+        await Expect(slots).ToHaveCountAsync(3);
+
+        for (var i = 0; i < 3; i++)
+        {
+            var slot = slots.Nth(i);
+            await slot.ScrollIntoViewIfNeededAsync();
+            await Expect(slot.Locator(".ahp")).ToHaveCountAsync(1);
+        }
+    }
+
+    /// <summary>
     /// The line the visitor copies. Its words depend on the computer the wizard takes from the browser: Windows runs the
     /// installer then "bit new CoffeeShop", Linux and macOS hand "new CoffeeShop" to the installer's script, so only that is
     /// the same wherever the test runs (CI runs on Linux).
@@ -149,6 +168,7 @@ public partial class HomePageUITests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Features.TrimStart('/')).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
+        await ScrollToEachPicture();
         var pictures = Page.Locator(".ahp");
         await Expect(pictures).ToHaveCountAsync(3);
 

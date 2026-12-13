@@ -449,6 +449,33 @@ public class PageTests
         Assert.IsTrue(XDocument.Parse(sitemap).Descendants(sitemapNamespace + "loc").All(loc => loc.Value.StartsWith("http://www.example.com/", StringComparison.Ordinal)));
     }
 
+    /// <summary>
+    /// <c>aspire publish</c> sets <c>ASPNETCORE_FORWARDEDHEADERS_ENABLED</c> on every project, which runs ASP.NET Core's own
+    /// forwarded headers ahead of the site's: from any peer, it took <c>X-Forwarded-For</c> off the request, and the site's
+    /// pass, seeing the visitor as the peer, left <c>X-Forwarded-Host</c> unapplied.
+    /// </summary>
+    [TestMethod]
+    public async Task ThePublicAddress_Should_ComeFromTheForwardedHost_WhenTheHostTurnsOnForwardedHeaders()
+    {
+        await using var server = await new LandingTestServer().Start(before: builder =>
+        {
+            // What ASPNETCORE_FORWARDEDHEADERS_ENABLED=true sets.
+            builder.Configuration["ForwardedHeaders_Enabled"] = "true";
+            builder.Configuration["TrustedOrigins:0"] = "http://www.example.com";
+        });
+        using var client = server.CreateClient();
+
+        using var request = LandingTestServer.From("203.0.113.7", HttpMethod.Get, "sitemap.xml");
+        request.Headers.Add("X-Forwarded-Host", "www.example.com");
+        using var response = await client.SendAsync(request);
+        var sitemap = await response.Content.ReadAsStringAsync();
+
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, sitemap);
+        var locations = XDocument.Parse(sitemap).Descendants(sitemapNamespace + "loc").Select(loc => loc.Value).ToArray();
+        Assert.IsNotEmpty(locations);
+        Assert.IsTrue(locations.All(loc => loc.StartsWith("http://www.example.com/", StringComparison.Ordinal)), string.Join(Environment.NewLine, locations));
+    }
+
     [TestMethod]
     public async Task TheSeoFiles_Should_ComeFromTheOutputCache_ForEachHost()
     {

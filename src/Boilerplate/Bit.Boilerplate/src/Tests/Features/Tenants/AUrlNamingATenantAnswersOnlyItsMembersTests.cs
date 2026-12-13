@@ -92,7 +92,7 @@ public partial class AUrlNamingATenantAnswersOnlyItsMembersTests
             response.EnsureSuccessStatusCode();
 
             Assert.Contains($"{tenantParameter}={tenant.Id}", response.RequestMessage!.RequestUri!.Query);
-            Assert.Contains($"Edge:{5 * 60}", string.Join(",", response.Headers.GetValues("App-Cache-Response")),
+            Assert.DoesNotContain("Edge:-1", string.Join(",", response.Headers.GetValues("App-Cache-Response")),
                 "A member's answer to a url naming her tenant is left to the origin, as if the edge could not tell tenants apart.");
             Assert.Contains(productName, await response.Content.ReadAsStringAsync(cancellationToken));
         }

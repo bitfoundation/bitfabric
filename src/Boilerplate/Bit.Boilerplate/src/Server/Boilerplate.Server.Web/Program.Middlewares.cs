@@ -272,9 +272,24 @@ public static partial class Program
             // If you're changing this to forward more, first check whether the client is connecting straight to the server api's address: that is faster.
             foreach (var pattern in new[] { "/api/{**catch-all}", "/hangfire/{**catch-all}" })
             {
-                // The api trusts this host's X-Forwarded-* headers: drop whatever the caller sent and set the client's ip alone,
-                // as the pre-rendering HttpClient does, so the api keeps seeing its own host.
-                app.MapForwarder(pattern, serverApiAddress, transform => transform.AddXForwarded(ForwardedTransformActions.Remove).AddXForwardedFor());
+                // The api trusts this host's X-Forwarded-* headers: drop whatever the caller sent and set the client's ip, and
+                // the api's public address when it is reached at a private one, as the pre-rendering HttpClient does, so the
+                // api keeps seeing its own host.
+                app.MapForwarder(pattern, serverApiAddress, transform =>
+                {
+                    transform.AddXForwarded(ForwardedTransformActions.Remove).AddXForwardedFor();
+
+                    transform.AddRequestTransform(context =>
+                    {
+                        foreach (var (name, value) in GetPublicServerAddressHeaders(configuration, settings.ServerSideHttpClientBaseAddress, context.HttpContext.Request.GetBaseUrl()))
+                        {
+                            RequestTransform.RemoveHeader(context, name);
+                            RequestTransform.AddHeader(context, name, value);
+                        }
+
+                        return ValueTask.CompletedTask;
+                    });
+                });
             }
             //#if (IsInsideProjectTemplate)
             */

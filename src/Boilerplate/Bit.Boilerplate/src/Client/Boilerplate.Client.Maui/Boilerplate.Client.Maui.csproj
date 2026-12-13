@@ -72,6 +72,12 @@
 <!--/+:msbuild-conditional:noEmit -->
         <UseMonoRuntime Condition=" '$(framework)' == 'net10.0' ">false</UseMonoRuntime>
 <!--/-:msbuild-conditional:noEmit -->
+        <!--#if (framework == 'net10.0')-->
+        <!-- Google Play asks an app with more than 10 MB of DEX code to obfuscate it, which R8 leaves off on .NET 10 unless asked: https://learn.microsoft.com/dotnet/maui/android/deployment/google-play-requirements -->
+        <!--#endif-->
+<!--/+:msbuild-conditional:noEmit -->
+        <AndroidR8ObfuscationMode Condition=" '$(framework)' == 'net10.0' ">private-members</AndroidR8ObfuscationMode>
+<!--/-:msbuild-conditional:noEmit -->
         <!--#if (framework != 'net10.0')-->
         <!--#if (sentry == true)-->
         <!-- Sentry's package stops the build of an Android app whose assemblies are uncompressed, though Google Play's updates would be smaller with them. -->

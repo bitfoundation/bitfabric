@@ -11,7 +11,7 @@
                        AriaLabel="@Localizer[nameof(AppStrings.Close)]"
                        IconName="@BitIconName.ChromeClose" />
         </BitStack>
-        <BitStack FitHeight Padding="0 3rem 3rem">
+        <BitStack FitHeight Padding="0 clamp(1rem, 5vw, 3rem) 3rem">
             <SignInPanel OnSuccess="OnSuccess"
                          ReturnUrl="@ReturnUrl"
                          SignInPanelType="SignInPanelType.Otp" />

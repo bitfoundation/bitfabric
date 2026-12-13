@@ -55,12 +55,21 @@ public static partial class Program
             : configuration.GetServerAddress();
         if (Uri.TryCreate($"{serverApiAddress.TrimEnd('/')}/alive", UriKind.Absolute, out var serverApiAliveUrl))
         {
+            var publicServerAddressHeaders = GetPublicServerAddressHeaders(configuration, serverWebSettings.ServerSideHttpClientBaseAddress, requestBaseUrl: null);
+
             // Degraded: an api outage is no reason to drain this instance.
             healthChecksBuilder.AddUrlGroup(serverApiAliveUrl,
                 name: "serverApi",
                 failureStatus: Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus.Degraded,
                 tags: [HealthCheckCategories.Platform],
-                timeout: TimeSpan.FromSeconds(5));
+                timeout: TimeSpan.FromSeconds(5),
+                configureClient: (_, httpClient) =>
+                {
+                    foreach (var (name, value) in publicServerAddressHeaders)
+                    {
+                        httpClient.DefaultRequestHeaders.Add(name, value);
+                    }
+                });
         }
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
         {
@@ -223,6 +232,11 @@ public static partial class Program
                                                      currentRequest.HttpContext.Connection.RemoteIpAddress.ToString());
             }
 
+            foreach (var (name, value) in GetPublicServerAddressHeaders(configuration, serverSettings.ServerSideHttpClientBaseAddress, currentRequest.GetBaseUrl()))
+            {
+                httpClient.DefaultRequestHeaders.Add(name, value);
+            }
+
             if (currentRequest.Headers.TryGetValue(HeaderNames.UserAgent, out var headerValues))
             {
                 foreach (var ua in currentRequest.Headers.UserAgent)
@@ -239,6 +253,14 @@ public static partial class Program
             httpClient.DefaultRequestHeaders.Add("X-Origin", currentRequest.GetBaseUrl().ToString());
 
             return httpClient;
+        });
+
+        // The addresses the browser follows, such as an image's or an upload's, are the api's public one: the browser can't reach ServerSideHttpClientBaseAddress.
+        services.AddScoped<AbsoluteServerAddressProvider>(sp =>
+        {
+            var requestBaseUrl = sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request.GetBaseUrl();
+
+            return new() { GetAddress = () => new Uri(requestBaseUrl ?? sp.GetRequiredService<HttpClient>().BaseAddress!, configuration.GetServerAddress()) };
         });
 
         var razorComponentsBuilder = services.AddRazorComponents();
@@ -260,5 +282,26 @@ public static partial class Program
         {
             // Nothing to do on purpose: the shared handler is owned by the DI container, not by this client.
         }
+    }
+
+    /// <summary>
+    /// For a call that reaches the api at <see cref="ServerWebSettings.ServerSideHttpClientBaseAddress"/>, the scheme and
+    /// the host of its public address, in the forwarded headers a CDN in front of it would set. Reached at a private
+    /// address without them, the api takes that address for its own: it redirects the call to https wherever it knows an
+    /// https port, and builds the token issuer and the links it hands back, such as the external sign-in one, from it.
+    /// A relative <c>ServerAddress</c> is taken against the address the request came in at. None when the calls go to the
+    /// public address itself, or with a relative <c>ServerAddress</c> and no request to take it against.
+    /// </summary>
+    private static (string Name, string Value)[] GetPublicServerAddressHeaders(IConfiguration configuration, string? serverSideHttpClientBaseAddress, Uri? requestBaseUrl)
+    {
+        if (string.IsNullOrWhiteSpace(serverSideHttpClientBaseAddress)
+            || Uri.TryCreate(requestBaseUrl, configuration.GetServerAddress(), out var publicServerAddress) is false)
+            return [];
+
+        var forwardedHeadersSection = configuration.GetSection("ForwardedHeaders");
+        var forwardedHeadersOptions = forwardedHeadersSection.Exists() ? forwardedHeadersSection.DynamicBind<ForwardedHeadersOptions>() : new();
+
+        return [(forwardedHeadersOptions.ForwardedProtoHeaderName, publicServerAddress.Scheme),
+                (forwardedHeadersOptions.ForwardedHostHeaderName, publicServerAddress.Authority)];
     }
 }

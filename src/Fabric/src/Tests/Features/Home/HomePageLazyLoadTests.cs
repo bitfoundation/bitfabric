@@ -16,10 +16,11 @@ public class HomePageLazyLoadTests
 {
     private static readonly string[] LazyAssemblies = ["Bit.Fabric.Client.Films", "Bit.Fabric.Client.Diagrams", "Bit.Blow", "Bit.Bmotion"];
 
-    /// <summary>The three pages and what they share (bitfabric-internal/specs/home-page.md, 2026-11-18).</summary>
+    /// <summary>The three pages and what they share (bitfabric-internal/specs/home-page.md, 2026-11-18), and the slot each picture loads in.</summary>
     private static readonly Type[] RunBeforeTheyLoad =
     [
-        typeof(HomePage), typeof(FeaturesPage), typeof(ContentsPage), typeof(AppHomePageBase), typeof(AppHomeFilmDialog)
+        typeof(HomePage), typeof(FeaturesPage), typeof(ContentsPage), typeof(AppHomePageBase), typeof(AppHomeFilmDialog),
+        typeof(Bit.Fabric.Client.Core.Components.Pages.Home.Parts.AppHomePictureSlot)
     ];
 
     private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;

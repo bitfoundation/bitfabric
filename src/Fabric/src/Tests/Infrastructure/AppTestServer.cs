@@ -205,6 +205,10 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         app.ConfigureMiddlewares();
 
+        // The app's HttpClient comes to this host rather than to Server.Api (See BuildAppHttpClient), and so does its hub
+        // connection, which takes that HttpClient's address: forwarded to Server.Api as /api is.
+        app.MapForwarder("/app-hub/{**catch-all}", ApiAppAddress.ToString());
+
         configureTestEndpoints?.Invoke(app);
 
         return app;

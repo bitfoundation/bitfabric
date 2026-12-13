@@ -179,6 +179,24 @@
                 })();
             </Script>
         }
+        @*#if (offlineDb != true)*@
+        if (renderMode is InteractiveAutoRenderMode)
+        {
+            @* Without blazor-resource-hash, Blazor Auto runs a visit on Blazor Server. It goes before every start of a device
+               AppClientCoordinator found too slow for WebAssembly, since the download Auto still runs on such a visit writes it back. *@
+            <Script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => {
+                        if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
+                            localStorage.removeItem('blazor-resource-hash');
+                        }
+                        return start(options);
+                    };
+                })();
+            </Script>
+        }
+        @*#endif*@
         <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />

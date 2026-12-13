@@ -106,7 +106,7 @@ public static class BlazorModesTourFacts
             new GuideText("Crawlers and Lighthouse get the pre-rendered HTML without the scripts: it's all they read, and the scripts would only cost a benchmark its score. When nothing was pre-rendered they get the scripts, as those are the only way to fill the page; a crawler that doesn't run them reads the loading screen:"),
             new GuideCode(BlazorModesFacts.CrawlerScripts),
             new GuideText("Data the page reads while it's pre-rendered goes to the browser with the HTML, so Blazor doesn't read it again when it starts. The project's api clients, `IAppController` (the API controllers and OData board, `/boards/api-odata`), do that for you; anything else goes through `IPrerenderStateService.GetValue`. While pre-rendering, `InPrerenderSession` is true: skip what needs the browser."),
-            new GuideCallout(true, "Turning it on? Change the service worker too", "`PrerenderEnabled_Comment` points at `service-worker.published.js`: its default mode, `NoPrerender`, serves an installed user the shell with no pre-rendered page. Switch it to `InitialPrerender` or `AlwaysPrerender` (stop 5). Response caching (the Response caching board, `/boards/response-caching`) cuts what pre-rendering costs the server.")
+            new GuideCallout(true, "Turning it on? Change the service worker too", $"`PrerenderEnabled_Comment` points at `service-worker.published.js`: its default mode, `{BlazorModesFacts.DefaultWorkerMode}`, serves an installed user the shell with no pre-rendered page. Switch it to `InitialPrerender` or `AlwaysPrerender` (stop 5). Response caching (the Response caching board, `/boards/response-caching`) cuts what pre-rendering costs the server.")
         ],
         new("seo", "Pre-rendering is off. Google lists your product page as an empty page with a spinner. Why?",
         [
@@ -147,7 +147,7 @@ public static class BlazorModesTourFacts
     public static readonly GuideStop WorkerModes = new("worker-modes", "Worker modes", BitIconName.Sync, "Four ways the worker loads the app",
         "self.mode decides whether it downloads everything first, and whether it shows pre-rendered HTML never, once or on every load.",
         [
-            new GuideText("`service-worker.published.js` picks one of bit Bswup's four modes, each a preset of its settings; the project ships with `NoPrerender`. Every setting goes before the line that imports Bswup's engine, which reads them as it loads:"),
+            new GuideText($"`service-worker.published.js` picks one of bit Bswup's four modes, each a preset of its settings; the project ships with `{BlazorModesFacts.DefaultWorkerMode}`. Every setting goes before the line that imports Bswup's engine, which reads them as it loads:"),
             new GuideCode(BlazorModesFacts.WorkerModeLines),
             new GuideVisual(BlazorModesVisuals.WorkerModes),
             new GuideList(
@@ -155,13 +155,13 @@ public static class BlazorModesTourFacts
                 "`NoPrerender` starts at once and downloads little. A page whose files weren't fetched yet breaks if the network drops. Choose it when the app needs the network anyway and the PWA is there for install and push: admin panels, internal tools.",
                 "`InitialPrerender` shows a new visitor content at once and lets search engines read it, then leaves the server alone on later visits. Choose it for public apps whose first impression matters.",
                 "`AlwaysPrerender` fetches the pre-rendered page on every load: the WebAssembly runtime can take a while on low-end phones, so a refresh or a new page shows the server's HTML meanwhile. It costs a pre-render on every load, which response caching cuts down."),
-            new GuideCallout(true, "Match it to PrerenderEnabled", "`NoPrerender` goes with pre-rendering off. With `PrerenderEnabled: true`, choose `InitialPrerender` or `AlwaysPrerender`, or an installed user gets the shell without the pre-rendered page."),
+            new GuideCallout(true, "Match it to PrerenderEnabled", "`FullOffline` and `NoPrerender` go with pre-rendering off. With `PrerenderEnabled: true`, choose `InitialPrerender` or `AlwaysPrerender`, or an installed user gets the shell without the pre-rendered page."),
             new GuideCallout(false, "Under Blazor Server and Auto", "The mode holds there too. A page with a Server or Auto component holds the ticket its circuit starts with, which ASP.NET Core lets live 5 minutes after the page is rendered. The app's tickets never expire (`NonExpiringCircuitTickets` in Server.Web), so a page the worker kept starts its circuit however old it is."),
             new GuideText("Try each on its demo: [FullOffline](https://todo-offline.bitfabric.co/offline-todo), [NoPrerender](https://adminpanel.bitfabric.co/dashboard), [InitialPrerender](https://todo.bitfabric.co/), [AlwaysPrerender](https://sales.bitfabric.co/).")
         ],
         new("switch", "You turn PrerenderEnabled on for SEO. What else do you change?",
         [
-            new("mode", "self.mode in service-worker.published.js, to InitialPrerender or AlwaysPrerender", true, "NoPrerender would keep serving installed users the shell with no pre-rendered page."),
+            new("mode", "self.mode in service-worker.published.js, to InitialPrerender or AlwaysPrerender", true, $"{BlazorModesFacts.DefaultWorkerMode} would keep serving installed users the shell with no pre-rendered page."),
             new("nothing", "Nothing: the service worker reads appsettings.json", false, "It's a script in the browser; it never sees the server's settings."),
             new("dev", "self.mode in service-worker.js", false, "That's the development worker, which never ships.")
         ]));
@@ -245,7 +245,7 @@ public static class BlazorModesTourFacts
         new(BitIconName.Settings, $"WebAppRender.BlazorMode picks the web mode: {BlazorModesFacts.DeployedBlazorModeName} once deployed, Blazor Server in development; Hybrid for the native apps."),
         new(BitIconName.Rocket, "PrerenderEnabled sends each page's HTML first, for content at once and SEO; off, the user sees a loading screen."),
         new(BitIconName.Download, "Every web mode is a PWA through bit Bswup, offline only on WebAssembly; edit service-worker.published.js, the one that ships."),
-        new(BitIconName.Sync, "self.mode: FullOffline, NoPrerender (the default), InitialPrerender or AlwaysPrerender, matched to PrerenderEnabled."),
+        new(BitIconName.Sync, $"self.mode: FullOffline, NoPrerender, InitialPrerender or AlwaysPrerender, matched to PrerenderEnabled; {BlazorModesFacts.DefaultWorkerMode} by default."),
         new(BitIconName.Database, "assetsExclude, externalAssets and serverHandledUrls say what's cached and what only the server answers."),
         //#if (notification == true)
         new(BitIconName.Ringer, "The worker shows push notifications and opens their pageUrl, only inside the app.")
