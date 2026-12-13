@@ -27,6 +27,15 @@ export class App {
         return localStorage.getItem(key) ?? sessionStorage.getItem(key);
     }
 
+    /**
+     * Called by Client.Web's `Program.cs` as a page starts on WebAssembly, which has no circuit: Blazor WebAssembly shows the
+     * circuit's error card (See `AppReconnectIndicator.razor`) for every critical log, even of an exception the app caught.
+     */
+    public static removeCircuitCards() {
+        document.getElementById('components-reconnect-modal')?.remove();
+        document.getElementById('blazor-error-ui')?.remove();
+    }
+
     /** The channel a sign-in or approval window hands its answer over when its opener was cut (See WebInteropApp.handOver). */
     public static readonly externalCallbackChannel = 'bit-external-callback';
 

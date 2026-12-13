@@ -67,6 +67,8 @@ public static partial class Program
             CultureInfoManager.SetCurrentCulture(culture);
         }
 
+        ((IJSInProcessRuntime)host.Services.GetRequiredService<IJSRuntime>()).InvokeVoid("App.removeCircuitCards");
+
         await host.RunAsync();
     }
 
