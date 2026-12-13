@@ -65,7 +65,11 @@ public static partial class Program
             // - src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs
             // ASPNETCORE_FORWARDEDHEADERS_ENABLED, which aspire publish sets, runs that pass ahead of UseLandingForwardedHeaders:
             // it applies X-Forwarded-For from any peer, after which the site's pass trusts no X-Forwarded-Host.
-            services.PostConfigure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.None);
+            // The pass IIS integration runs out of process trusts the ASP.NET Core Module alone, and stays.
+            if (configuration.GetValue<bool>("ForwardedHeaders_Enabled"))
+            {
+                services.PostConfigure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.None);
+            }
 
             // [mirror] response compression options - keep in sync with:
             // - src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs
