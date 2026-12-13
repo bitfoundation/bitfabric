@@ -170,7 +170,7 @@ public static class ProjectFilesTourFacts
             new GuideTable(["File", "What it does"],
             [
                 ["`settings.json`", "LF and UTF-8 on save; `Boilerplate.Web.slnf` as the default solution; the tests' `.runsettings`; file nesting (`.razor.cs` and `.razor.scss` under their `.razor`, translations under their `.resx`, `CLAUDE.md` and `GEMINI.md` under `AGENTS.md`); Markdown opening as a preview; GitHub Copilot's permissions (next stop)"],
-                ["`extensions.json`", "the extensions it recommends: C#, Claude Code, EditorConfig, Aspire, Dev Containers, the Blazor WebAssembly debugging companion and the .NET install tool"],
+                ["`extensions.json`", "the one extension it recommends, Claude Code, which `bit new` and `bit setup` install"],
                 ["`launch.json`", "two debug configurations, Server.Web and Server.Api: pick one in Run and Debug, then F5"],
                 ["`tasks.json`", "Run the Android app, which runs `bit run android` from Terminal, Run Task (the .NET MAUI and Blazor Hybrid board, `/boards/maui-blazor-hybrid`)"],
                 ["`mcp.json`", "the MCP servers for GitHub Copilot (next stop)"]
@@ -181,7 +181,7 @@ public static class ProjectFilesTourFacts
         new("debug", "In VS Code you want to debug the api on its own. What do you do?",
         [
             new("launch", "Pick C#: Boilerplate.Server.Api Debug in Run and Debug, then F5", true, "launch.json has a configuration for each of the two server projects."),
-            new("vs", "Open the solution in Visual Studio; VS Code can't debug it", false, "VS Code debugs it with the C# extension, which extensions.json recommends."),
+            new("vs", "Open the solution in Visual Studio; VS Code can't debug it", false, "VS Code debugs it once the C# extension is installed."),
             new("run", "Run dotnet run in its folder and attach to it", false, "That works, but launch.json already starts it under the debugger.")
         ]));
 
