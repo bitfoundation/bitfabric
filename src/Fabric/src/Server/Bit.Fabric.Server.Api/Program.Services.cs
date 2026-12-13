@@ -474,6 +474,8 @@ public static partial class Program
 
         });
 
+        services.AddSingleton(_ => WebAuthnOrigins.FromEmbeddedAssetLinks());
+
         // RPID (the WebAuthn RP ID) is resolved PER REQUEST from GetWebAppUrl(): the web app's domain, for the browser
         // and the Windows, Android and iOS apps alike, so a passkey made in one signs in to the others.
         services.AddScoped(sp =>
@@ -486,7 +488,7 @@ public static partial class Program
                 RPID = webAppUrl.Host,
                 TimestampDriftTolerance = 1000,
                 RPName = "Bit.Fabric WebAuthn",
-                Origins = WebAuthnOrigins.For(webAppUrl, env.IsDevelopment()),
+                Origins = sp.GetRequiredService<WebAuthnOrigins>().For(webAppUrl, env.IsDevelopment()),
                 ServerIcon = new Uri(webAppUrl, "images/icons/bit-logo.png").ToString()
             };
 
