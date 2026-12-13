@@ -24,6 +24,9 @@ public static class IPlaywrightExtensions
     /// <summary>The Windows app's executable and process name, whichever environment it was built for.</summary>
     public const string WindowsExecutableName = "Bit.Fabric.Client.Windows";
 
+    /// <summary>The CDP port the Windows app is launched with.</summary>
+    public const int WindowsCdpPort = 9225;
+
     extension(IPlaywright playwright)
     {
         /// <summary>
@@ -34,7 +37,7 @@ public static class IPlaywrightExtensions
         /// testing what the app remembers. Started minimized unless the run is headed, so a run leaves the machine's screen
         /// alone.
         /// </summary>
-        public async Task<(IPage Page, Func<Task> Stop)> LaunchWindowsApp(int port = 9225, bool clearAppData = true)
+        public async Task<(IPage Page, Func<Task> Stop)> LaunchWindowsApp(int port = WindowsCdpPort, bool clearAppData = true)
         {
             var exePath = WindowsAppData.InstalledExecutable;
 
@@ -219,6 +222,26 @@ public static class IPlaywrightExtensions
     private static IPage SinglePage(this IBrowser browser)
         => browser.Contexts.SelectMany(context => context.Pages).FirstOrDefault()
            ?? throw new InvalidOperationException("The attached app exposes no page.");
+
+    /// <summary>
+    /// The user data folder of the WebView2 the Windows app launched on <paramref name="port"/> runs, read from its browser
+    /// process' command line, the one process carrying that port: the folder the app gave it, without the EBWebView
+    /// WebView2 adds. Null while no such process runs.
+    /// </summary>
+    public static string? WindowsAppWebView2UserDataFolder(int port = WindowsCdpPort)
+    {
+        var portArgument = new Regex($@"--remote-debugging-port={port}(\s|""|$)");
+
+        var commandLine = CommandLinesOf(Process.GetProcessesByName("msedgewebview2").Select(webView => webView.Id)).Values
+            .FirstOrDefault(portArgument.IsMatch);
+
+        if (commandLine is null || Regex.Match(commandLine, @"--user-data-dir=(?:""(?<folder>[^""]+)""|(?<folder>\S+))") is not { Success: true } match)
+            return null;
+
+        var folder = Path.TrimEndingDirectorySeparator(match.Groups["folder"].Value);
+
+        return Path.GetFileName(folder).Equals("EBWebView", StringComparison.OrdinalIgnoreCase) ? Path.GetDirectoryName(folder) : folder;
+    }
 
     internal static void StopWindowsApps()
     {

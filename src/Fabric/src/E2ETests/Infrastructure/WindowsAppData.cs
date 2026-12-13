@@ -99,6 +99,9 @@ public static class WindowsAppData
         $"{IPlaywrightExtensions.WindowsExecutableName}.WebView2"
     ];
 
+    /// <summary>The WebView2 profile the app keeps under its environment's name.</summary>
+    public static string WebView2UserDataFolder => Path.Combine(localAppData, WebView2FolderNames[0]);
+
     /// <summary>
     /// Whether a WebView2 process serves the app - its command line carries <c>--user-data-dir=</c> one of
     /// <see cref="WebView2FolderNames"/>. Anything else on the machine is somebody's real browser and is left alone.
