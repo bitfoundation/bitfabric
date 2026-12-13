@@ -21,8 +21,11 @@ public static class IPlaywrightExtensions
     /// </summary>
     private static readonly TimeSpan connectDeadline = TimeSpan.FromMinutes(1);
 
-    /// <summary>The Windows app's executable and process name, whichever environment it was built for.</summary>
-    public const string WindowsExecutableName = "Bit.Fabric.Client.Windows";
+    /// <summary>
+    /// The Windows app's executable and process name: every environment's app but Production's is named after it
+    /// (Bit.Fabric.Client.Windows.csproj), and these tests never run against Production.
+    /// </summary>
+    public static string WindowsExecutableName => $"Bit.Fabric.Client.Windows.{TestSite.Environment}";
 
     /// <summary>The CDP port the Windows app is launched with.</summary>
     public const int WindowsCdpPort = 9225;
@@ -32,7 +35,7 @@ public static class IPlaywrightExtensions
         /// <summary>
         /// Starts the deployment's installed Windows app (<see cref="TestSite.AppId"/>) and attaches to it. The app
         /// opens its CDP port only because this sets <c>WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS</c>, so a leftover instance
-        /// would be the one answering on the port - hence every running bit Fabric Windows app is killed first, then its
+        /// would be the one answering on the port - hence the deployment's running Windows app is killed first, then its
         /// data cleared (See <see cref="WindowsAppData"/>) unless <paramref name="clearAppData"/> is false - for the caller
         /// testing what the app remembers. Started minimized unless the run is headed, so a run leaves the machine's screen
         /// alone.
@@ -262,16 +265,15 @@ public static class IPlaywrightExtensions
     }
 
     /// <summary>
-    /// Every bit Fabric Windows app, the Production one too: releases of both environments that keep their WebView2
-    /// profile under WebView2's default share that folder, and a WebView2 started while another process holds it joins
-    /// its browser, which has no CDP port open.
+    /// The deployment's own Windows app. The Production app and a run from source are other executables, with WebView2
+    /// profiles of their own, so they are left running.
     /// </summary>
     private static bool IsWindowsApp(Process process) => process.ProcessName == WindowsExecutableName;
 
     /// <summary>
     /// Killing the app's process tree is not enough: WebView2's browser process outlives a client that went away, and a
     /// run that died earlier leaves one with no parent to walk down from at all. It keeps a handle on the app's
-    /// <see cref="WindowsAppData.WebView2FolderNames"/>, which is what made <see cref="WindowsAppData.Restore"/> fail to put
+    /// <see cref="WindowsAppData.WebView2FolderName"/>, which is what made <see cref="WindowsAppData.Restore"/> fail to put
     /// the machine's own data back. Each one names the folder it serves in its command line, so these can be told apart
     /// from the WebView2 of any other app on the machine - which must not be touched.
     /// </summary>

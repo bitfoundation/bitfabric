@@ -17,11 +17,11 @@ public partial class WindowsAppDataTests
     }
 
     [TestMethod]
-    public void TheWindowsAppsWebView2_Should_BeKnownByEitherProfile_AndProductionsLeftAlone()
+    public void TheWindowsAppsWebView2_Should_BeKnownByItsProfile_AndOtherAppsLeftAlone()
     {
         Assert.IsTrue(WindowsAppData.OwnsWebView2UserDataFolder($@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.{TestSite.Environment}.WebView2\EBWebView"""));
-        Assert.IsTrue(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.WebView2\EBWebView"""));
         Assert.IsFalse(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.Production.WebView2\EBWebView"""));
+        Assert.IsFalse(WindowsAppData.OwnsWebView2UserDataFolder(@"msedgewebview2.exe --user-data-dir=""C:\Users\u\AppData\Local\Bit.Fabric.Client.Windows.Development.WebView2\EBWebView"""));
     }
 
     [TestMethod]
@@ -34,13 +34,13 @@ public partial class WindowsAppDataTests
 
         Write(Profile(live), "a test's profile");
         Write(Storage(live), "a test's session");
-        Write(DefaultProfile(live), "a profile only a test had");
+        Write(Storage(live, "x3"), "a store only a test had");
 
         WindowsAppData.MoveBack(backup, live);
 
         Assert.AreEqual("the user's profile", File.ReadAllText(Profile(live)));
         Assert.AreEqual("the user's session", File.ReadAllText(Storage(live)));
-        Assert.IsFalse(File.Exists(DefaultProfile(live)));
+        Assert.IsFalse(File.Exists(Storage(live, "x3")));
         Assert.IsFalse(Directory.Exists(backup));
     }
 
@@ -82,11 +82,9 @@ public partial class WindowsAppDataTests
         Assert.AreEqual("somebody's data", File.ReadAllText(Path.Combine(backup, "Unknown.WebView2", "Preferences")));
     }
 
-    private static string Profile(string root) => Path.Combine(root, WindowsAppData.WebView2FolderNames[0], "EBWebView", "Local State");
+    private static string Profile(string root) => Path.Combine(root, WindowsAppData.WebView2FolderName, "EBWebView", "Local State");
 
-    private static string DefaultProfile(string root) => Path.Combine(root, WindowsAppData.WebView2FolderNames[1], "EBWebView", "Local State");
-
-    private static string Storage(string root) => Path.Combine(root, "IsolatedStorage", "x1", "y2", $"{IPlaywrightExtensions.WindowsExecutableName}.storage.json");
+    private static string Storage(string root, string store = "x1") => Path.Combine(root, "IsolatedStorage", store, "y2", WindowsAppData.StorageFileName);
 
     private static void Write(string path, string content)
     {

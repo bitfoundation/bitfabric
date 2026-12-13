@@ -35,6 +35,9 @@ public static class WindowsAppData
     /// <summary>The executable of the installed release, as Velopack's own shim starts it.</summary>
     public static string InstalledExecutable => Path.Combine(InstallFolder, "current", $"{IPlaywrightExtensions.WindowsExecutableName}.exe");
 
+    /// <summary>WindowsStorageService's file, under the same name in every environment.</summary>
+    internal const string StorageFileName = "Bit.Fabric.Client.Windows.storage.json";
+
     /// <summary>Once per run, with every bit Fabric Windows app stopped.</summary>
     public static void BackUpOnce()
     {
@@ -168,27 +171,19 @@ public static class WindowsAppData
         }
     }
 
-    /// <summary>
-    /// The WebView2 profiles of the app: the one named after its environment, <c>Bit.Fabric.Client.Windows.Test.WebView2</c>,
-    /// and WebView2's default, named after the executable alone, that releases before it share with the Production app.
-    /// </summary>
-    public static string[] WebView2FolderNames =>
-    [
-        $"{IPlaywrightExtensions.WindowsExecutableName}.{TestSite.Environment}.WebView2",
-        $"{IPlaywrightExtensions.WindowsExecutableName}.WebView2"
-    ];
+    /// <summary>The WebView2 profile of the app, named after its environment as Program.cs names it: <c>Bit.Fabric.Client.Windows.Test.WebView2</c>.</summary>
+    public static string WebView2FolderName => $"Bit.Fabric.Client.Windows.{TestSite.Environment}.WebView2";
 
-    /// <summary>The WebView2 profile the app keeps under its environment's name.</summary>
-    public static string WebView2UserDataFolder => Path.Combine(localAppData, WebView2FolderNames[0]);
+    public static string WebView2UserDataFolder => Path.Combine(localAppData, WebView2FolderName);
 
     /// <summary>
-    /// Whether a WebView2 process serves the app - its command line carries <c>--user-data-dir=</c> one of
-    /// <see cref="WebView2FolderNames"/>. Anything else on the machine is somebody's real browser and is left alone.
+    /// Whether a WebView2 process serves the app - its command line carries <c>--user-data-dir=</c> its
+    /// <see cref="WebView2FolderName"/>. Anything else on the machine is somebody's real browser and is left alone.
     /// </summary>
     public static bool OwnsWebView2UserDataFolder(string? commandLine)
     {
         return string.IsNullOrWhiteSpace(commandLine) is false
-               && WebView2FolderNames.Any(name => commandLine.Contains(name, StringComparison.OrdinalIgnoreCase));
+               && commandLine.Contains(WebView2FolderName, StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool TryTakeOwnership()
@@ -210,11 +205,10 @@ public static class WindowsAppData
     /// <summary>The app's data under <paramref name="root"/>: <c>%LocalAppData%</c>, or the backup that mirrors it.</summary>
     private static IEnumerable<string> Paths(string root)
     {
-        foreach (var webView2 in WebView2FolderNames.Select(name => Path.Combine(root, name)))
-        {
-            if (Directory.Exists(webView2))
-                yield return webView2;
-        }
+        var webView2 = Path.Combine(root, WebView2FolderName);
+
+        if (Directory.Exists(webView2))
+            yield return webView2;
 
         // The store's path is hashed out of the assembly's evidence, so it is searched for by the file name
         // WindowsStorageService writes rather than derived from a path.
@@ -223,7 +217,7 @@ public static class WindowsAppData
         if (Directory.Exists(isolatedStorage) is false)
             yield break;
 
-        foreach (var store in Directory.EnumerateFiles(isolatedStorage, $"{IPlaywrightExtensions.WindowsExecutableName}.storage.json", SearchOption.AllDirectories))
+        foreach (var store in Directory.EnumerateFiles(isolatedStorage, StorageFileName, SearchOption.AllDirectories))
             yield return store;
     }
 }

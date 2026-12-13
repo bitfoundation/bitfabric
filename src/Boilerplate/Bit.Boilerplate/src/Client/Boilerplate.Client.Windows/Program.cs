@@ -35,7 +35,7 @@ public partial class Program
         ITelemetryContext.Current = new WindowsTelemetryContext();
 
         var configuration = new ConfigurationBuilder()
-            .AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Windows")
+            .AddClientConfigurations(clientEntryAssemblyName: typeof(Program).Assembly.GetName().Name!)
             .AddEnvironmentVariables()
             .Build();
 
@@ -163,7 +163,7 @@ public partial class Program
 
         blazorWebView.WebView.DefaultBackgroundColor = backgroundColor;
 
-        // Not WebView2's default, named after the executable alone: a project's Test and Production apps install side by side as the same executable.
+        // Not WebView2's default, named after the executable alone: a run from source is the same executable as the installed Production app.
         blazorWebView.BlazorWebViewInitializing += (_, args) =>
         {
             args.UserDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), $"Boilerplate.Client.Windows.{AppEnvironment.Current}.WebView2");
