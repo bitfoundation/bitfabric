@@ -2,7 +2,7 @@
 
 bit Fabric's own server in Germany reads each project's `/bitfabric/v1/health` every minute with the token the customer approved. The bitplatform Network adds the other places a project is checked from: every minute, from each location the customer picks, it times what a visitor there waits for, anonymously, so no project's token ever leaves bit Fabric's server (`bitfabric-internal/specs/monitoring.md`, "Germany, plus the locations the customer picks"). The pages never say Durable Object, Worker or location hint: to a customer it is "the bitplatform Network".
 
-This folder is a Cloudflare Worker on the Workers free plan. It is not part of the .NET solution and is deployed on its own, by `.github/workflows/cd-network.yml`.
+This folder is a Cloudflare Worker on the Workers free plan. It is not part of the .NET solution, and each deployment of bit Fabric deploys it from the same commit (Deploying, below).
 
 ## How it works
 
@@ -49,11 +49,11 @@ Without `FABRIC_URL` or `NETWORK_SECRET` the alarms do nothing but log a warning
 
 ## Deploying
 
-`.github/workflows/cd-network.yml` deploys it by hand to Test or Production (`gh workflow run cd-network.yml -f environment=Test`), as `bit-fabric-network-test` or `bit-fabric-network-production`. Each GitHub environment needs:
+bitfabric-internal's `cd-fabric-network.yml` deploys it to Test or Production, as `bit-fabric-network-test` or `bit-fabric-network-production`. Each deployment of bit Fabric to that environment calls it with the commit it deployed, and it runs by hand too (`gh workflow run cd-fabric-network.yml -f environment=Test -f ref=<branch>`). It tags the Worker's version with a hash of the Network's folder, `FABRIC_URL` and `NETWORK_SECRET`, and leaves the Worker as it is when the version that runs has the same one. Each GitHub environment needs:
 
 - `CLOUDFLARE_API_TOKEN` (secret): a Cloudflare API token on the account with **Workers: Admin**: the first deployment creates the Worker, which **Workers: Edit** can't do, as it only updates a Worker that exists. The `CLOUDFLARE_TOKEN` the server's deployment purges the cache with can't deploy a Worker.
 - `CLOUDFLARE_ACCOUNT_ID` (secret): the Cloudflare account the Worker runs in.
-- `SERVERAPI__MONITORING__NETWORKSECRET` (secret): a long random value, such as `openssl rand -hex 32`. The server's deployment writes it into the api's `Monitoring:NetworkSecret`, and this one gives it to the Worker, so the two always match. Change it, then deploy both.
+- `SERVERAPI__MONITORING__NETWORKSECRET` (secret): a long random value, such as `openssl rand -hex 32`. The server's deployment writes it into the api's `Monitoring:NetworkSecret`, and this one gives it to the Worker, so the two always match. Change it, then deploy bit Fabric: the Worker gets the new one in the same run.
 - `SERVER_API_ADDRESS` (variable), which the server's deployment already uses: the Worker's `FABRIC_URL`.
 
 ## Working on it
