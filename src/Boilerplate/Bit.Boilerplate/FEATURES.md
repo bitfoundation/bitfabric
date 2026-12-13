@@ -124,9 +124,9 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Migration rollback on a failed deploy**: A release that fails takes its schema change back with it.
 - **Paging, filtering and sorting on the server**: Long lists load page by page, with filters and sorting done by the database.
 <!--#if ((module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer"))-->
-- **Semantic search** (`specs/search.md`): Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG).
+- **Semantic search** (`specs/search.md`): Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). It's off as shipped: `AppDbContext.IsEmbeddingEnabled` and a migration turn it on.
 <!--#else-->
-- **Semantic search**: Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). This project was created without it: the `template-diff` skill brings it in with `(module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer")`.
+- **Semantic search**: Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG), once `AppDbContext.IsEmbeddingEnabled` and a migration turn it on. This project was created without it: the `template-diff` skill brings it in with `(module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer")`.
 <!--#endif-->
 - **File storage**: Uploaded files go to storage that survives restarts and grows (disk, S3, Azure Blob).
 - **Image resizing**: Uploaded images are resized and compressed for each use.
