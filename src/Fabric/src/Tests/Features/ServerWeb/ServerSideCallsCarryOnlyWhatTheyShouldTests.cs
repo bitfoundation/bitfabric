@@ -149,8 +149,28 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
         Assert.AreEqual(new Uri(server.WebAppAddress, serverAddress), absoluteServerAddress, "The pages send the browser to the api's private address.");
     }
 
+    /// <summary>
+    /// <c>aspire publish</c> sets <c>ASPNETCORE_FORWARDEDHEADERS_ENABLED</c> on every project, which runs ASP.NET Core's own
+    /// forwarded headers ahead of the app's: from any peer, it took <c>X-Forwarded-For</c> off the call, and the app's pass,
+    /// seeing the visitor as the peer, left the api at its private host.
+    /// </summary>
+    [TestMethod]
+    public async Task ServerSideCalls_Should_ReachTheApiAtItsPublicAddress_WhenTheHostTurnsOnForwardedHeaders()
+    {
+        await using var server = new AppTestServer();
+        await StartWithAPrivateApiAddress(server, "https://api.example.com/", hostTurnsOnForwardedHeaders: true);
+        await using var scope = CreateVisitorScope(server);
+
+        var report = string.Join(Environment.NewLine, await scope.ServiceProvider.GetRequiredService<IDiagnosticController>()
+            .PerformDiagnostic(signalRConnectionId: null, pushNotificationSubscriptionDeviceId: null, TestContext.CancellationToken)
+            .ToArrayAsync(TestContext.CancellationToken));
+
+        Assert.Contains("Client IP: 198.51.100.9", report, $"The api counts the call against another ip than the visitor's.{Environment.NewLine}{report}");
+        Assert.Contains("Endpoint: GET https://api.example.com/api/v1/Diagnostic/PerformDiagnostic", report, $"The api takes the private address for the one it was reached at.{Environment.NewLine}{report}");
+    }
+
     /// <summary>Starts a server whose Server.Web calls the api at <paramref name="privateApiAddress"/>, the api's own address unless given, with <paramref name="serverAddress"/> as the public one.</summary>
-    private async Task StartWithAPrivateApiAddress(AppTestServer server, string serverAddress, string? privateApiAddress = null)
+    private async Task StartWithAPrivateApiAddress(AppTestServer server, string serverAddress, string? privateApiAddress = null, bool hostTurnsOnForwardedHeaders = false)
     {
         // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
         await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
@@ -158,6 +178,11 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
                            {
                                configuration["ServerAddress"] = serverAddress;
                                configuration["ServerSideHttpClientBaseAddress"] = privateApiAddress ?? server.ApiAppAddress.ToString();
+                               if (hostTurnsOnForwardedHeaders)
+                               {
+                                   // What ASPNETCORE_FORWARDEDHEADERS_ENABLED=true sets.
+                                   configuration["ForwardedHeaders_Enabled"] = "true";
+                               }
                            })
             .Start(TestContext.CancellationToken);
     }
