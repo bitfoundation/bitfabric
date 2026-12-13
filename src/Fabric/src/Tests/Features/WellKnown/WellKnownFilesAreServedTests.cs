@@ -9,7 +9,8 @@ public class WellKnownFilesAreServedTests
     /// The files under <c>/.well-known/</c> that make links to the site open the installed apps: Android's
     /// <c>assetlinks.json</c>, and Apple's association, which iOS ignores unless it comes as json, and which keeps the
     /// server's own addresses - the api, the jobs dashboard, these files - in the browser. Neither may be a redirect, which
-    /// the phones don't follow. bit Fabric's <c>security.txt</c> is a file of its own, which <c>HomePageSeoTests</c> reads.
+    /// the phones don't follow. The repository's files name no app: each deployment names its own (See AppLinkFilesTests).
+    /// bit Fabric's <c>security.txt</c> is a file of its own, which <c>HomePageSeoTests</c> reads.
     /// </summary>
     [TestMethod]
     public async Task WellKnownFilesAreServed()
@@ -25,10 +26,8 @@ public class WellKnownFilesAreServedTests
                 Assert.AreEqual(HttpStatusCode.OK, assetLinks.StatusCode, $"Android can't tell the app may open the site's links: {(int)assetLinks.StatusCode} {assetLinks.Headers.Location}");
 
                 using var document = JsonDocument.Parse(await assetLinks.Content.ReadAsStringAsync(TestContext.CancellationToken));
-                var statements = document.RootElement.EnumerateArray().ToArray();
-                Assert.IsNotEmpty(statements, "assetlinks.json names no app.");
 
-                foreach (var statement in statements)
+                foreach (var statement in document.RootElement.EnumerateArray())
                 {
                     var target = statement.GetProperty("target");
 
@@ -48,8 +47,6 @@ public class WellKnownFilesAreServedTests
 
                 using var document = JsonDocument.Parse(await association.Content.ReadAsStringAsync(TestContext.CancellationToken));
                 var details = document.RootElement.GetProperty("applinks").GetProperty("details").EnumerateArray().ToArray();
-                Assert.IsNotEmpty(details, "The association names no app.");
-
                 var handoff = document.RootElement.GetProperty("activitycontinuation").GetProperty("apps").EnumerateArray().Select(app => app.GetString()).ToArray();
 
                 foreach (var detail in details)

@@ -5,6 +5,7 @@ using Bit.Fabric.Server.Shared;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Http.Resilience;
@@ -87,6 +88,10 @@ public static class WebApplicationBuilderExtensions
             services.AddStackExchangeRedisCache(_ => { });
 
             services.AddHttpContextAccessor();
+
+            // Turns off the pass ASPNETCORE_FORWARDEDHEADERS_ENABLED, which aspire publish sets, runs ahead of UseAppForwardedHeaders:
+            // it applies X-Forwarded-For from any peer, after which the app's pass trusts no X-Forwarded-Host.
+            services.PostConfigure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.None);
 
             services.AddResponseCompression(opts =>
             {

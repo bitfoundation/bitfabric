@@ -130,7 +130,7 @@ public static class ForceUpdateFacts
 
     //#if (signalR == true)
     public static readonly GuideExcerpt HubHandlers = new(HubConnectionFile, """
-        .WithUrl(new Uri(absoluteServerAddressProvider.GetAddress(), "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
+        .WithUrl(new Uri(httpClient.BaseAddress!, "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
         {
             // ...
             options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
