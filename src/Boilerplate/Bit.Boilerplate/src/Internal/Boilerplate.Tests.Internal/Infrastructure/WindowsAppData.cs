@@ -87,19 +87,23 @@ public static class WindowsAppData
 
     /// <summary>
     /// Whether a WebView2 process serves one of these apps - its command line carries
-    /// <c>--user-data-dir=%LocalAppData%\&lt;appId&gt;.WebView2</c>. Anything else on the machine is somebody's real
+    /// <c>--user-data-dir=%LocalAppData%\&lt;appId&gt;.Production.WebView2</c>. Anything else on the machine is somebody's real
     /// browser and is left alone.
     /// </summary>
     public static bool OwnsWebView2UserDataFolder(string? commandLine)
     {
         return string.IsNullOrWhiteSpace(commandLine) is false
-               && windowsAppIds.Any(windowsAppId => commandLine.Contains($"{windowsAppId}.WebView2", StringComparison.OrdinalIgnoreCase));
+               && windowsAppIds.Any(windowsAppId => commandLine.Contains(WebView2FolderNameOf(windowsAppId), StringComparison.OrdinalIgnoreCase));
     }
+
+    /// <summary>The WebView2 profile, which Client.Windows names after its environment: Production, which the demos are built for.</summary>
+    public static string WebView2UserDataFolderOf(string windowsAppId) => Path.Combine(localAppData, WebView2FolderNameOf(windowsAppId));
+
+    private static string WebView2FolderNameOf(string windowsAppId) => $"{windowsAppId}.Production.WebView2";
 
     private static IEnumerable<string> PathsOf(string windowsAppId)
     {
-        // Named after the app by WebView2 itself, since Client.Windows sets no user data folder of its own.
-        var webView2 = Path.Combine(localAppData, $"{windowsAppId}.WebView2");
+        var webView2 = WebView2UserDataFolderOf(windowsAppId);
 
         if (Directory.Exists(webView2))
             yield return webView2;

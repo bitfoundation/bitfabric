@@ -157,7 +157,8 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey, "?device=desktop-1536");
 
-        await Press(View().Locator("button.lp-lang[lang='fa-IR']"));
+        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = "English US", Exact = true }));
+        await Press(View().GetByRole(AriaRole.Menuitem, new() { Name = "فارسی", Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex("culture=fa-IR"));
         await WaitForViews();

@@ -62,7 +62,7 @@ public partial class HomePageSeoTests
         AssertHasFilmsText(server, features, Films);
         AssertHasStatusNoticeNote(features);
 
-        // The pictures come after the page is interactive, so a crawler reads what they say as a plain list
+        // The pictures come once the page is interactive and their band nears the screen, so a crawler reads what they say as a plain list
         Assert.IsTrue(Contains(features, AppStrings.AppHomeGoingLiveServedText), "The going live picture's words are in the page.");
         Assert.IsTrue(Contains(features, AppStrings.AppHomeProtectionFrontText), "The protection picture's words are in the page.");
 

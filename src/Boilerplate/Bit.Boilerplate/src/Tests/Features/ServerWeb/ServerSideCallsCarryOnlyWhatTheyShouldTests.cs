@@ -3,6 +3,9 @@ using Microsoft.Net.Http.Headers;
 using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+//#if (signalR == true)
+using Boilerplate.Shared.Infrastructure.Services;
+//#endif
 
 namespace Boilerplate.Tests.Features.ServerWeb;
 
@@ -86,25 +89,10 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
     public async Task ServerSideCallsOverAPrivateAddressReachTheApiAtItsPublicAddress(string serverAddress)
     {
         await using var server = new AppTestServer();
-
-        // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
-        await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
-                           configureTestConfiguration: configuration =>
-                           {
-                               configuration["ServerAddress"] = serverAddress;
-                               configuration["ServerSideHttpClientBaseAddress"] = server.ApiAppAddress.ToString();
-                           })
-            .Start(TestContext.CancellationToken);
+        await StartWithAPrivateApiAddress(server, serverAddress);
+        await using var scope = CreateVisitorScope(server);
 
         var publicAddress = new Uri(server.WebAppAddress, serverAddress);
-
-        await using var scope = server.WebApp.Services.CreateAsyncScope();
-
-        var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
-        httpContext.Request.Scheme = server.WebAppAddress.Scheme;
-        httpContext.Request.Host = new HostString(server.WebAppAddress.Authority);
-        httpContext.Connection.RemoteIpAddress = IPAddress.Parse("198.51.100.9");
-        scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
 
         var report = string.Join(Environment.NewLine, await scope.ServiceProvider.GetRequiredService<IDiagnosticController>()
             .PerformDiagnostic(signalRConnectionId: null, pushNotificationSubscriptionDeviceId: null, TestContext.CancellationToken)
@@ -130,6 +118,78 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
         */
         //#endif
         //#endif
+    }
+
+    //#if (signalR == true)
+    /// <summary>
+    /// In a Blazor Server session the app's SignalR connection runs here too, and the api resolves its caller from the
+    /// WebSocket's upgrade: it has to come in the HttpClient's way, at <c>ServerSideHttpClientBaseAddress</c> with the
+    /// visitor's ip, user agent and the api's public address, or every hub call counts against this server.
+    /// </summary>
+    [TestMethod]
+    [DataRow("https://api.example.com/", DisplayName = "Absolute ServerAddress")]
+    [DataRow("/", DisplayName = "Relative ServerAddress")]
+    public async Task TheServerSideHubConnectionReachesTheApiTheWayTheHttpClientDoes(string serverAddress)
+    {
+        await using var server = new AppTestServer();
+        await StartWithAPrivateApiAddress(server, serverAddress);
+        await using var scope = CreateVisitorScope(server);
+
+        var report = string.Join(Environment.NewLine, await scope.ServiceProvider.GetRequiredService<AppHubConnection>()
+            .InvokeAsync<string[]>(SharedAppMessages.GetDiagnosticReport, TestContext.CancellationToken));
+
+        Assert.Contains("Client IP: 198.51.100.9", report, $"The api counts the hub's calls against another ip than the visitor's.{Environment.NewLine}{report}");
+        Assert.Contains($"User-Agent: {VisitorUserAgent}", report, $"The hub tells the api another user agent than the visitor's.{Environment.NewLine}{report}");
+        Assert.Contains($"Endpoint: GET {new Uri(server.WebAppAddress, serverAddress)}app-hub", report, $"The api takes the private address for the one the hub reached it at.{Environment.NewLine}{report}");
+    }
+    //#endif
+
+    /// <summary>
+    /// The pages Server.Web renders hand the browser addresses of the api, such as a product image's or the profile image
+    /// upload's. The browser reaches the api only at its public address, never at <c>ServerSideHttpClientBaseAddress</c>.
+    /// </summary>
+    [TestMethod]
+    [DataRow("https://api.example.com/", DisplayName = "Absolute ServerAddress")]
+    [DataRow("/", DisplayName = "Relative ServerAddress")]
+    public async Task TheAddressesThePagesHandTheBrowserAreTheApisPublicOne(string serverAddress)
+    {
+        await using var server = new AppTestServer();
+        await StartWithAPrivateApiAddress(server, serverAddress, privateApiAddress: "http://10.0.0.5:8080/");
+        await using var scope = CreateVisitorScope(server);
+
+        Uri absoluteServerAddress = scope.ServiceProvider.GetRequiredService<AbsoluteServerAddressProvider>();
+
+        Assert.AreEqual(new Uri(server.WebAppAddress, serverAddress), absoluteServerAddress, "The pages send the browser to the api's private address.");
+    }
+
+    /// <summary>Starts a server whose Server.Web calls the api at <paramref name="privateApiAddress"/>, the api's own address unless given, with <paramref name="serverAddress"/> as the public one.</summary>
+    private async Task StartWithAPrivateApiAddress(AppTestServer server, string serverAddress, string? privateApiAddress = null)
+    {
+        // The harness registers an HttpClient of its own after Server.Web's; dropped, so Server.Web's real one is resolved.
+        await server.Build(configureTestWebAppServices: services => services.Remove(services.Last(descriptor => descriptor.ServiceType == typeof(HttpClient))),
+                           configureTestConfiguration: configuration =>
+                           {
+                               configuration["ServerAddress"] = serverAddress;
+                               configuration["ServerSideHttpClientBaseAddress"] = privateApiAddress ?? server.ApiAppAddress.ToString();
+                           })
+            .Start(TestContext.CancellationToken);
+    }
+
+    private const string VisitorUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Visitor/1.0";
+
+    /// <summary>A scope of Server.Web serving a visitor at 198.51.100.9, as a pre-render or a Blazor Server session does.</summary>
+    private static AsyncServiceScope CreateVisitorScope(AppTestServer server)
+    {
+        var scope = server.WebApp.Services.CreateAsyncScope();
+
+        var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+        httpContext.Request.Scheme = server.WebAppAddress.Scheme;
+        httpContext.Request.Host = new HostString(server.WebAppAddress.Authority);
+        httpContext.Request.Headers.UserAgent = VisitorUserAgent;
+        httpContext.Connection.RemoteIpAddress = IPAddress.Parse("198.51.100.9");
+        scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
+
+        return scope;
     }
 
     /// <summary>What Server.Web's own HttpClient is: the app's handler chain on the shared transport, which the server owns.</summary>

@@ -85,74 +85,7 @@ public partial class FeaturesPage
         (BitIconName.People, Localizer[nameof(AppStrings.AppHomeAProTeamOfAIAgents)], Localizer[nameof(AppStrings.AppHomeAgentsThatWorkLikeASeasonedProduct)])
     ];
 
-    private const string PictureTypeName = "Bit.Fabric.Client.Diagrams.Components.AppHomePictureView, Bit.Fabric.Client.Diagrams";
-
-    /// <summary>What the three pictures on the page need: every visit downloads these, after the page is interactive.</summary>
-    private static readonly string[] PictureAssemblies = ["Bit.Fabric.Client.Diagrams.wasm", "Bit.Blow.wasm", "Bit.Bmotion.wasm"];
-
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
-
-    [CascadingParameter] public BitDir? CurrentDir { get; set; }
-
-    protected override async Task OnAfterFirstRenderAsync()
-    {
-        await base.OnAfterFirstRenderAsync();
-
-        await LoadPictures();
-    }
-
-    private bool arePicturesWanted;
-    private Type? pictureType;
-    private Dictionary<string, object?>? goingLiveParameters;
-    private Dictionary<string, object?>? protectionParameters;
-    private Dictionary<string, object?>? aiDlcParameters;
-
-    private const string GoingLivePicture = "going-live";
-    private const string ProtectionPicture = "protection";
-    private const string AiDlcPicture = "ai-dlc";
-
-    /// <summary>
-    /// Brings in the pictures. A download that fails leaves the plain list in their place and says nothing: the visitor
-    /// has lost only an animation. It names none of their types, which the browser would resolve before they are loaded.
-    /// </summary>
-    private async Task LoadPictures()
-    {
-        arePicturesWanted = true;
-        StateHasChanged();
-
-        try
-        {
-            // An AOT build has every assembly in it already
-            if (AppPlatform.IsAot is false)
-            {
-                await lazyAssemblyLoader.LoadAssembliesAsync(PictureAssemblies);
-            }
-
-            pictureType = Type.GetType(PictureTypeName, throwOnError: true);
-            await InvokeAsync(StateHasChanged);
-        }
-        catch (Exception exp) when (exp is not OperationCanceledException)
-        {
-            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
-        }
-    }
-
-    /// <summary>A picture's parameters. Called only once its library is loaded, as it names its types.</summary>
-    private Dictionary<string, object?> PictureParameters(string id)
-    {
-        var pictures = new Bit.Fabric.Client.Diagrams.Components.AppHomePictures(Localizer);
-
-        return new()
-        {
-            ["Picture"] = id switch
-            {
-                GoingLivePicture => pictures.GoingLive(),
-                ProtectionPicture => pictures.Protection(),
-                _ => pictures.AiDlc()
-            },
-            ["Dir"] = CurrentDir
-        };
-    }
 
     /// <summary>What the AI-DLC picture says, as a list.</summary>
     private (string Title, string? Text)[] AiDlcSteps =>

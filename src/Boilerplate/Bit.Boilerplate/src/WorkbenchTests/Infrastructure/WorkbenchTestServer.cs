@@ -39,12 +39,12 @@ public sealed class WorkbenchTestServer : IAsyncDisposable
         return this;
     }
 
-    /// <summary>The Workbench's builder with all of its services, not started; bUnit tests copy its services. It's in dev mode unless told not to be.</summary>
-    public static WebApplicationBuilder CreateBuilder(bool isDevMode = true)
+    /// <summary>The Workbench's builder with all of its services, not started; bUnit tests copy its services. It's in Development and in dev mode unless told not to be.</summary>
+    public static WebApplicationBuilder CreateBuilder(bool isDevMode = true, string? environmentName = null)
     {
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions
         {
-            EnvironmentName = Environments.Development,
+            EnvironmentName = environmentName ?? Environments.Development,
             ApplicationName = typeof(Workbench.Program).Assembly.GetName().Name,
             ContentRootPath = AppContext.BaseDirectory
         });
