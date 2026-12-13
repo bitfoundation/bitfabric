@@ -102,11 +102,59 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
 
         Assert.StartsWith(publicAddress.ToString(), externalSignInUri, "The browser is sent to the api's private address to sign in.");
 
-        // The browser's own calls to this host's /api take the same way in.
+        // The browser's own calls to this host's /api take the same way in, from the visitor's ip: the one this host
+        // resolved from its proxy's X-Forwarded-For, as behind a CDN, and not this host's own.
         using var browser = new HttpClient { BaseAddress = server.WebAppAddress };
+        browser.DefaultRequestHeaders.Add("X-Forwarded-For", "203.0.113.7");
         var forwardedReport = await browser.GetStringAsync("api/v1/Diagnostic/PerformDiagnostic", TestContext.CancellationToken);
 
         Assert.Contains($"Endpoint: GET {publicAddress}api/v1/Diagnostic/PerformDiagnostic", forwardedReport, $"The api takes the private address for the one a forwarded call reached it at.{Environment.NewLine}{forwardedReport}");
+        Assert.Contains("Client IP: 203.0.113.7", forwardedReport, $"The api counts a forwarded call against another ip than the visitor's.{Environment.NewLine}{forwardedReport}");
+    }
+
+    /// <summary>
+    /// A sign-in or a token refresh made while pre-rendering or in a Blazor Server session reaches the api from this server,
+    /// so the session it writes is the visitor's only as far as this server passes the visitor on: the ip, and where the
+    /// CDN placed the visitor, in <c>cf-ipcountry</c> and <c>cf-ipcity</c>, which carry no <c>X-</c> prefix. A city
+    /// whose name isn't ascii can't leave this server in a header, so its sessions keep only the country.
+    /// </summary>
+    [TestMethod]
+    [DataRow("198.51.100.21", "FR", "Lyon", "FR, Lyon", DisplayName = "An ascii city")]
+    [DataRow("198.51.100.22", "CH", "Zürich", "CH, ", DisplayName = "A city whose name isn't ascii")]
+    public async Task AServerSideSignInAndRefreshRecordTheVisitorsIpAndLocation(string ip, string country, string city, string expectedAddress)
+    {
+        await using var server = new AppTestServer();
+        await StartWithAPrivateApiAddress(server, "https://api.example.com/");
+        await using var scope = CreateVisitorScope(server);
+
+        // An ip of each row's own, which tells its session from the ones the other rows write at the same time.
+        var visitor = scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext!;
+        visitor.Connection.RemoteIpAddress = IPAddress.Parse(ip);
+        visitor.Request.Headers["cf-ipcountry"] = country;
+        visitor.Request.Headers["cf-ipcity"] = city;
+
+        var identityController = scope.ServiceProvider.GetRequiredService<IIdentityController>();
+
+        var signedIn = await identityController.SignIn(new() { Email = TestData.DefaultTestEmail, Password = TestData.DefaultTestPassword }, TestContext.CancellationToken);
+
+        Assert.AreEqual((ip, expectedAddress), await ReadVisitorSession(server, ip), "A session signed in on the server is stored with another ip or location than the visitor's.");
+
+        await identityController.Refresh(new() { RefreshToken = signedIn.RefreshToken }, TestContext.CancellationToken);
+
+        Assert.AreEqual((ip, expectedAddress), await ReadVisitorSession(server, ip), "A refresh on the server rewrites the session with another ip or location than the visitor's.");
+    }
+
+    /// <summary>The newest session signed in from <paramref name="ip"/>.</summary>
+    private async Task<(string? IP, string? Address)> ReadVisitorSession(AppTestServer server, string ip)
+    {
+        await using var apiScope = server.ApiApp.Services.CreateAsyncScope();
+
+        var session = await apiScope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions.AsNoTracking()
+            .Where(us => us.IP == ip)
+            .OrderByDescending(us => us.StartedOn)
+            .FirstAsync(TestContext.CancellationToken);
+
+        return (session.IP, session.Address);
     }
 
     /// <summary>
@@ -189,7 +237,9 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
 
     private const string VisitorUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Visitor/1.0";
 
-    /// <summary>A scope of Server.Web serving a visitor at 198.51.100.9, as a pre-render or a Blazor Server session does.</summary>
+    /// <summary>
+    /// A scope of Server.Web serving a visitor at 198.51.100.9, as a pre-render or a Blazor Server session does.
+    /// </summary>
     private static AsyncServiceScope CreateVisitorScope(AppTestServer server)
     {
         var scope = server.WebApp.Services.CreateAsyncScope();
