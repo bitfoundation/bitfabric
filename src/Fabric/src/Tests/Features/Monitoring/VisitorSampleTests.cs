@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using Microsoft.AspNetCore.Components.Authorization;
 using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
 using Bit.Fabric.Client.Core.Components.Pages.Status;
 using Bit.Fabric.Client.Core.Infrastructure.Services;
@@ -10,6 +9,7 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Features.Projects;
 using Bit.Fabric.Shared.Features.Projects.Dtos;
 using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 

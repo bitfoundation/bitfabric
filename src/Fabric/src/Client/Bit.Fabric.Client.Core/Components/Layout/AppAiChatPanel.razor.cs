@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Bit.Fabric.Client.Core.Components.Layout.AiChat;
+using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
 namespace Bit.Fabric.Client.Core.Components.Layout;
 

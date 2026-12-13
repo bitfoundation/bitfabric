@@ -1,13 +1,13 @@
+using Bit.Fabric.Client.Core.Components.Pages.Tenants;
+using Bit.Fabric.Server.Api.Features.Identity.Resources;
+using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bunit;
 using Hangfire;
 using Hangfire.Common;
 using Hangfire.States;
 using Microsoft.AspNetCore.Components.Authorization;
-using Bit.Fabric.Shared.Features.Tenants.Dtos;
-using Bit.Fabric.Shared.Features.Identity.Dtos;
-using Bit.Fabric.Server.Api.Features.Identity.Services;
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
-using Bit.Fabric.Client.Core.Components.Pages.Tenants;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
 

@@ -1,9 +1,9 @@
-using Bit.BlazorUI;
-using Microsoft.Extensions.AI;
 using System.Runtime.CompilerServices;
-using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.BlazorUI;
 using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
+using Bit.Fabric.Shared.Features.Chatbot;
+using Microsoft.Extensions.AI;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 

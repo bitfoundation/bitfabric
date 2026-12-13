@@ -1,6 +1,6 @@
-using System.Text.RegularExpressions;
 using System.Net.Http.Json;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
 using Bit.Fabric.Tests.Features.Identity;
 using Bit.Fabric.Tests.Features.Layout;

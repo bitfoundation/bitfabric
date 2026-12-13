@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.SignalR;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 using Bit.Fabric.Shared.Infrastructure.Services;
+using Microsoft.AspNetCore.SignalR;
 
 namespace Bit.Fabric.Tests.Features.SignalR;
 

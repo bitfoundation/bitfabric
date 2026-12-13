@@ -1,9 +1,9 @@
 using System.Text;
-using OtpNet;
 using Microsoft.AspNetCore.Identity;
 using ModelContextProtocol;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
+using OtpNet;
 
 namespace Bit.Fabric.Tests.Features.DevMcp;
 

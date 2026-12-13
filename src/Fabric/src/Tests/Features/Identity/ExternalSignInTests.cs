@@ -1,9 +1,9 @@
-using Bunit;
 using Bit.BlazorUI;
-using Microsoft.AspNetCore.Components.Authorization;
+using Bit.Fabric.Client.Core.Components.Pages.Identity.Components;
 using Bit.Fabric.Client.Core.Components.Pages.Identity.SignIn;
 using Bit.Fabric.Client.Core.Components.Pages.Identity.SignUp;
-using Bit.Fabric.Client.Core.Components.Pages.Identity.Components;
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

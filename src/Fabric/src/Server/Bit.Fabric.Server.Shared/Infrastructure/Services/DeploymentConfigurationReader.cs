@@ -1,17 +1,17 @@
-using System.Reflection;
-using System.Text.Json;
 using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.InteropServices;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Authorization.Infrastructure;
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Configuration;
+using System.Text.Json;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Infrastructure.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization.Infrastructure;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 
 namespace Bit.Fabric.Server.Shared.Infrastructure.Services;
 

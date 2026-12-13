@@ -1,5 +1,5 @@
-using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

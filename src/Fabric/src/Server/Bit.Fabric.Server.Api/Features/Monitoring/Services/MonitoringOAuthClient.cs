@@ -1,9 +1,9 @@
 using System.Net;
-using System.Security.Cryptography;
 using System.Net.Http.Headers;
-using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Shared.Features.Monitoring;
+using Microsoft.AspNetCore.DataProtection;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 

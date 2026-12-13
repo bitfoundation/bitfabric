@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.OData;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.OData;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
 

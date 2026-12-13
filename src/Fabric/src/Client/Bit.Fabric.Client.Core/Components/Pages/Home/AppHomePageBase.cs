@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Components.WebAssembly.Services;
 using Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
+using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 

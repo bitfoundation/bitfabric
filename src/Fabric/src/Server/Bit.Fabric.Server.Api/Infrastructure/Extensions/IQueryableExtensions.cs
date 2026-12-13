@@ -1,5 +1,5 @@
-using Microsoft.OData;
 using Microsoft.AspNetCore.OData.Query.Validator;
+using Microsoft.OData;
 
 namespace System.Linq;
 

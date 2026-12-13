@@ -1,8 +1,8 @@
-using Microsoft.JSInterop;
+using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Attachments;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Bit.Fabric.Shared.Features.Attachments;
-using Bit.Fabric.Server.Api.Features.Tenants;
+using Microsoft.JSInterop;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
 

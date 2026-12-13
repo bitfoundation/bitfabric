@@ -1,9 +1,9 @@
+using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.Client.Web;
+using Bit.Fabric.Client.Web.Infrastructure.Services;
 using Bunit;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
-using Bit.Fabric.Client.Web;
-using Bit.Fabric.Client.Core.Components;
-using Bit.Fabric.Client.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.PushNotification;
 

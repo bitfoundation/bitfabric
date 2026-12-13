@@ -1,5 +1,5 @@
-using Bunit;
 using AngleSharp.Dom;
+using Bunit;
 
 namespace Bit.Fabric.Tests.Infrastructure.Components;
 

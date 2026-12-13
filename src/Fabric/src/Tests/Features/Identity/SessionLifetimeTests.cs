@@ -1,5 +1,5 @@
-using Microsoft.Extensions.Time.Testing;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

@@ -1,7 +1,7 @@
 using System.Net;
 using System.Runtime.CompilerServices;
-using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Attachments;
+using Bit.Fabric.Shared.Features.Chatbot;
 
 namespace Bit.Fabric.Client.Core.Components.Layout.AiChat;
 

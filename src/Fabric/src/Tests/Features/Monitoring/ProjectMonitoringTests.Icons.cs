@@ -1,6 +1,6 @@
+using Bit.Bmage;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Monitoring;
-using Bit.Bmage;
 
 namespace Bit.Fabric.Tests.Features.Monitoring;
 

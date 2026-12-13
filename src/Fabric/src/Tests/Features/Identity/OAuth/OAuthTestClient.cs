@@ -1,10 +1,10 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using System.Security.Cryptography;
-using System.IdentityModel.Tokens.Jwt;
-using Microsoft.AspNetCore.WebUtilities;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 using Bit.Fabric.Shared.Features.Identity.OAuth.Dtos;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace Bit.Fabric.Tests.Features.Identity.OAuth;
 

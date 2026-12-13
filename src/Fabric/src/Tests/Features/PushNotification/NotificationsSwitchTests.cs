@@ -1,7 +1,7 @@
 using System.Buffers.Text;
 using System.Security.Cryptography;
-using Bit.Fabric.Shared.Features.PushNotification;
 using Bit.Fabric.Server.Api.Features.PushNotification;
+using Bit.Fabric.Shared.Features.PushNotification;
 
 namespace Bit.Fabric.Tests.Features.PushNotification;
 

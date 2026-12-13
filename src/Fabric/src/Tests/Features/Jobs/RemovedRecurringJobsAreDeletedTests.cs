@@ -1,5 +1,5 @@
-using Hangfire;
 using Bit.Fabric.Server.Api.Features.Identity;
+using Hangfire;
 
 namespace Bit.Fabric.Tests.Features.Jobs;
 

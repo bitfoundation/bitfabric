@@ -1,9 +1,9 @@
-using Microsoft.AspNetCore.Components.Infrastructure;
-using Microsoft.AspNetCore.Components.Server.Circuits;
-using Microsoft.Extensions.Logging.Abstractions;
 using Bit.Fabric.Client.Web.Infrastructure.Services;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Microsoft.AspNetCore.Components.Infrastructure;
+using Microsoft.AspNetCore.Components.Server.Circuits;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Bit.Fabric.Tests.Features.ServerWeb;
 

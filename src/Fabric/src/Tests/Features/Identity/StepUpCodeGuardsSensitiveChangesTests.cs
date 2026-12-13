@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
+using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
-using Bit.Fabric.Server.Api.Infrastructure.SignalR;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

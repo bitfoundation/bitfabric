@@ -1,6 +1,6 @@
+using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 using Bit.Fabric.Shared.Features.Identity.OAuth.Dtos;
-using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Tests.Features.DevMcp;
 using static Bit.Fabric.Tests.Features.Identity.OAuth.OAuthTestClient;
 

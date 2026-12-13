@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Microsoft.AspNetCore.SignalR.Client;
-using Microsoft.AspNetCore.Http.Connections;
 using Bit.Fabric.Shared.Infrastructure.Services;
+using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace Bit.Fabric.Tests.Features.SignalR;
 

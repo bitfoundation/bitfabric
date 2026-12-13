@@ -1,8 +1,8 @@
-using Hangfire;
-using PhoneNumbers;
-using Microsoft.Extensions.Logging;
 using Bit.Fabric.Server.Api;
 using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Hangfire;
+using Microsoft.Extensions.Logging;
+using PhoneNumbers;
 
 namespace Bit.Fabric.Tests.Infrastructure.Services;
 

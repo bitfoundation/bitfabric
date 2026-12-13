@@ -1,5 +1,5 @@
-using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
+using Bit.Fabric.Shared.Features.Monitoring;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 

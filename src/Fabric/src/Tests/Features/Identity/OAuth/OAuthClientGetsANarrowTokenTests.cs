@@ -1,10 +1,10 @@
-using System.Text.Json;
 using System.IdentityModel.Tokens.Jwt;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
+using System.Text.Json;
+using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
-using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 using Bit.Fabric.Tests.Features.DevMcp;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using static Bit.Fabric.Tests.Features.Identity.OAuth.OAuthTestClient;
 
 namespace Bit.Fabric.Tests.Features.Identity.OAuth;

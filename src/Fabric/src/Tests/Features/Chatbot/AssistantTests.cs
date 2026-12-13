@@ -3,9 +3,9 @@ using Bit.BlazorUI;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Tests.Features.DocsMcp;
-using Microsoft.Extensions.AI;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
+using Microsoft.Extensions.AI;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 

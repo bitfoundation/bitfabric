@@ -1,7 +1,7 @@
-using Microsoft.Extensions.AI;
+using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
-using Bit.Fabric.Server.Api.Features.Chatbot;
+using Microsoft.Extensions.AI;
 
 #pragma warning disable MEAI001 // ITextToSpeechClient is still experimental.
 

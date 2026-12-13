@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.OutputCaching;
 using Bit.Fabric.Shared.Infrastructure.Attributes;
+using Microsoft.AspNetCore.OutputCaching;
+using Microsoft.AspNetCore.Routing;
 
 namespace Bit.Fabric.Tests.Features.Caching;
 

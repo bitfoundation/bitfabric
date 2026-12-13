@@ -1,15 +1,15 @@
+using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.Server.Shared.Infrastructure.HealthChecks;
+using Bit.Fabric.Shared.Features.Diagnostic;
+using Bit.Fabric.Shared.Features.PushNotification;
+using Bit.Fabric.Shared.Infrastructure.Services;
+using Bit.Fabric.Tests.Features.DevMcp;
 using FluentEmail.Core;
 using FluentEmail.Core.Models;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Bit.Fabric.Shared.Features.Diagnostic;
-using Bit.Fabric.Tests.Features.DevMcp;
-using Bit.Fabric.Server.Shared.Infrastructure.HealthChecks;
-using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
-using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.AspNetCore.Http.Connections;
-using Bit.Fabric.Shared.Infrastructure.Services;
-using Bit.Fabric.Shared.Features.PushNotification;
+using Microsoft.AspNetCore.SignalR.Client;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 

@@ -1,8 +1,8 @@
 
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
 using Bit.Fabric.Server.Api.Features.Identity;
-using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 using Bit.Fabric.Server.Api.Features.Licensing;

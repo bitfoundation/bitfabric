@@ -1,12 +1,12 @@
 using Bit.Fabric.Server.Api;
+using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.PushNotification;
+using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.PushNotification;
 using FluentStorage.Storage;
-using Bit.Fabric.Server.Api.Features.Attachments;
-using Bit.Fabric.Shared.Features.Attachments;
 
 namespace Bit.Fabric.Tests.Features.Jobs;
 

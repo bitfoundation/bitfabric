@@ -2,10 +2,10 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization.Metadata;
+using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Client.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Server.Circuits;
-using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 
 namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 

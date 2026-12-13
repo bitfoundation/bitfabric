@@ -1,10 +1,10 @@
-using Bunit;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Components.Authorization;
+using Bit.Fabric.Client.Core.Components.Pages.Settings.Account;
 using Bit.Fabric.Client.Web;
 using Bit.Fabric.Client.Web.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
-using Bit.Fabric.Client.Core.Components.Pages.Settings.Account;
+using Bunit;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

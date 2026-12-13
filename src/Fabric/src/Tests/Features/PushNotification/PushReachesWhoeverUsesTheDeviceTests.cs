@@ -1,6 +1,6 @@
+using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.PushNotification;
-using Bit.Fabric.Server.Api.Features.PushNotification;
 
 namespace Bit.Fabric.Tests.Features.PushNotification;
 
