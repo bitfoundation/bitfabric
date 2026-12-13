@@ -476,6 +476,47 @@ public class PageTests
         Assert.IsTrue(locations.All(loc => loc.StartsWith("http://www.example.com/", StringComparison.Ordinal)), string.Join(Environment.NewLine, locations));
     }
 
+    /// <summary>
+    /// Out of process, the ASP.NET Core Module appends IIS's own hop to <c>X-Forwarded-For</c> and <c>X-Forwarded-Proto</c>,
+    /// and the forwarded headers pass of IIS integration takes that hop off before the site's pass reads the proxy's. Behind
+    /// a proxy that reaches IIS over http, such as a Cloudflare Tunnel, the site with that pass turned off took IIS's http
+    /// for the visitor's scheme, and sent every https request to the address it was already on.
+    /// </summary>
+    [TestMethod]
+    public async Task AnHttpsRequest_Should_ReachTheSite_WhenIisHostsItOutOfProcess()
+    {
+        await using var server = await new LandingTestServer().Start(environment: "Production", before: builder =>
+        {
+            builder.Configuration["ANCM_HTTPS_PORT"] = "443";
+            // What UseIISIntegration registers when the ASP.NET Core Module starts the site.
+            builder.Services.Configure<Microsoft.AspNetCore.Builder.ForwardedHeadersOptions>(options => options.ForwardedHeaders = Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor | Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto);
+            builder.Services.AddSingleton<IStartupFilter, IisForwardedHeadersFilter>();
+        });
+        using var client = server.CreateClient();
+
+        using (var http = await client.GetAsync("sitemap.xml"))
+        {
+            Assert.AreEqual(HttpStatusCode.TemporaryRedirect, http.StatusCode, "An http request isn't sent to https, so this test proves nothing.");
+        }
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, "sitemap.xml");
+        // What a proxy on the same host sends IIS over http, and the hop the ASP.NET Core Module adds.
+        request.Headers.Add("X-Forwarded-For", "203.0.113.7, 127.0.0.1");
+        request.Headers.Add("X-Forwarded-Proto", "https, http");
+        using var https = await client.SendAsync(request);
+
+        Assert.AreEqual(HttpStatusCode.OK, https.StatusCode, $"An https request is sent to {https.Headers.Location}.");
+    }
+
+    private sealed class IisForwardedHeadersFilter : IStartupFilter
+    {
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+        {
+            app.UseForwardedHeaders();
+            next(app);
+        };
+    }
+
     [TestMethod]
     public async Task TheSeoFiles_Should_ComeFromTheOutputCache_ForEachHost()
     {
