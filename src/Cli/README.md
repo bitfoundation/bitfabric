@@ -414,9 +414,10 @@ bit check --all-tests
 
 Checks a change before its pull request, in any folder of the project, as the project's CI would:
 
-1. The formatting, with `dotnet format whitespace --verify-no-changes`. `--fix` formats the code instead.
-2. The api, with [bit api check](#bit-api), when the project has Server.Api. `--no-api` skips it.
-3. The tests that cover the change. bit compares the branch with where it left origin's default branch (`--base` picks another), takes the changes that aren't committed too, and runs, in each test project, the test classes that changed or that name a type or a component a changed file declares, like `ProductControllerTests` for a change to `ProductController.cs`. `--filter` runs other tests instead, `--all-tests` all of them, and `--no-tests` none. A test project in which the filter selects no test is skipped, and the check fails when `--filter` selects no test in any of them. End-to-end test projects, which run against a deployed app, are left out, and so are the test projects under `src/Internal`, which never ship.
+1. The code style of the C# files the change touches, with `dotnet format style --severity error --verify-no-changes`: the rules a build with `EnforceCodeStyleInBuild` fails on, like file-scoped namespaces, and the order of the usings `.editorconfig` asks for. `--fix` fixes them instead. bit Boilerplate's own source is left out, since sorting its usings would break its `//#if` blocks.
+2. The formatting, with `dotnet format whitespace --verify-no-changes`. `--fix` formats the code instead.
+3. The api, with [bit api check](#bit-api), when the project has Server.Api. `--no-api` skips it.
+4. The tests that cover the change. bit compares the branch with where it left origin's default branch (`--base` picks another), takes the changes that aren't committed too, and runs, in each test project, the test classes that changed or that name a type or a component a changed file declares, like `ProductControllerTests` for a change to `ProductController.cs`. `--filter` runs other tests instead, `--all-tests` all of them, and `--no-tests` none. A test project in which the filter selects no test is skipped, and the check fails when `--filter` selects no test in any of them. End-to-end test projects, which run against a deployed app, are left out, and so are the test projects under `src/Internal`, which never ship.
 
 It exits with code 3 when a check fails and lists what to fix, or says the change is ready for a pull request.
 

@@ -11,14 +11,14 @@ public static class CheckCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var fixOption = new Option<bool>("--fix") { Description = "Format the code instead of only checking its formatting." };
+        var fixOption = new Option<bool>("--fix") { Description = "Fix the code's style and format it instead of only checking them." };
         var filterOption = new Option<string?>("--filter") { Description = "The tests to run, as dotnet test --filter takes them, instead of the ones that cover the change, e.g. \"TestCategory=UITest\".", HelpName = "expression" };
         var allTestsOption = new Option<bool>("--all-tests") { Description = "Run every test, but the end-to-end ones, instead of the ones that cover the change." };
         var noTestsOption = new Option<bool>("--no-tests") { Description = "Don't run the tests." };
         var noApiOption = new Option<bool>("--no-api") { Description = "Don't check the api with bit api check." };
-        var baseOption = new Option<string?>("--base") { Description = "What the change is compared with to find the tests that cover it. Default: where the branch left origin's default branch, else main.", HelpName = "ref" };
+        var baseOption = new Option<string?>("--base") { Description = "What the change is compared with to find the files it changed. Default: where the branch left origin's default branch, else main.", HelpName = "ref" };
 
-        var command = new Command("check", "Check a change before its pull request: the code's formatting, the api against the app versions it supports (bit api check), and the tests that cover the change, found by the types and components the changed files declare.")
+        var command = new Command("check", "Check a change before its pull request: the code style of the C# files it changed, the formatting, the api against the app versions it supports (bit api check), and the tests that cover the change, found by the types and components the changed files declare.")
         {
             fixOption,
             filterOption,
@@ -51,6 +51,9 @@ public static class CheckCommand
 
             cli.Console.Out.MarkupLine($"Checking [bold]{Markup.Escape(name)}[/] [grey]in {Markup.Escape(directory)}[/]");
 
+            var changes = await check.ChangedFilesAsync(parseResult.GetValue(baseOption), cancellationToken);
+
+            await steps.RunAsync("check-style", fix ? "Fixing the code style" : "Checking the code style", (progress, token) => check.StyleAsync(changes.Problem is null ? changes.Files : null, fix, progress, token), cancellationToken);
             await steps.RunAsync("check-format", fix ? "Formatting the code" : "Checking the formatting", (progress, token) => check.FormatAsync(fix, progress, token), cancellationToken);
 
             var apiExit = CliApp.ExitOk;
@@ -79,7 +82,7 @@ public static class CheckCommand
             }
             else
             {
-                await TestAsync(cli, check, steps, parseResult.GetValue(filterOption), parseResult.GetValue(allTestsOption), parseResult.GetValue(baseOption), cancellationToken);
+                await TestAsync(cli, check, steps, parseResult.GetValue(filterOption), parseResult.GetValue(allTestsOption), changes, cancellationToken);
             }
 
             return Finish(cli, steps, apiExit);
@@ -88,7 +91,7 @@ public static class CheckCommand
         return command;
     }
 
-    private static async Task TestAsync(CliServices cli, ProjectCheck check, StepRunner steps, string? filter, bool all, string? baseRef, CancellationToken cancellationToken)
+    private static async Task TestAsync(CliServices cli, ProjectCheck check, StepRunner steps, string? filter, bool all, (IReadOnlyList<string> Files, string? Base, string? Problem) changes, CancellationToken cancellationToken)
     {
         var testProjects = check.TestProjects();
 
@@ -106,7 +109,7 @@ public static class CheckCommand
         }
         else
         {
-            var (changed, comparedWith, problem) = await check.ChangedFilesAsync(baseRef, cancellationToken);
+            var (changed, comparedWith, problem) = changes;
 
             if (problem is not null)
             {
