@@ -1,3 +1,6 @@
+// [mirror] the features this page announces - where a change needs it, keep in sync with:
+// - src/Boilerplate/Bit.Boilerplate/FEATURES.md
+// - bit Fabric's FEATURES.md, in bitfabric-internal
 using System.Text.Json.Nodes;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Home;
