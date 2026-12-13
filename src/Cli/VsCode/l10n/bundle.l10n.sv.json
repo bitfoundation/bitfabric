@@ -16,5 +16,10 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "Det kör {0} i en terminal. När det är klart klickar du på ”Försök igen”.",
     "bit couldn't open this page": "bit kunde inte öppna den här sidan",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "Din AI kan ta reda på varför: kopiera det bit skrev nedan till dess chatt, eller försök igen.",
-    "bit didn't start within a minute.": "bit startade inte inom en minut."
+    "bit didn't start within a minute.": "bit startade inte inom en minut.",
+    "Open the bit tab": "Öppna bit-fliken",
+    "No folder is open": "Ingen mapp är öppen",
+    "This folder isn't a project made with bit Fabric": "Den här mappen är inte ett projekt som gjorts med bit Fabric",
+    "Open the folder of a project made with bit Fabric to pick your AI, see your Workbench and get started.": "Öppna mappen för ett projekt som gjorts med bit Fabric för att välja din AI, se din Workbench och komma igång.",
+    "Open Folder…": "Öppna mapp…"
 }

@@ -16,5 +16,10 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "این کار {0} را در یک ترمینال اجرا می‌کند. وقتی تمام شد، روی «تلاش مجدد» بزنید.",
     "bit couldn't open this page": "bit نتوانست این صفحه را باز کند",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "AI شما می‌تواند دلیلش را پیدا کند: آنچه bit در پایین گفته را در چتش کپی کنید، یا دوباره تلاش کنید.",
-    "bit didn't start within a minute.": "bit در یک دقیقه اجرا نشد."
+    "bit didn't start within a minute.": "bit در یک دقیقه اجرا نشد.",
+    "Open the bit tab": "باز کردن تب bit",
+    "No folder is open": "هیچ پوشه‌ای باز نیست",
+    "This folder isn't a project made with bit Fabric": "این پوشه پروژه‌ای نیست که با bit Fabric ساخته شده باشد",
+    "Open the folder of a project made with bit Fabric to pick your AI, see your Workbench and get started.": "پوشه‌ی پروژه‌ای را که با bit Fabric ساخته شده باز کنید تا AI خود را انتخاب کنید، Workbench خود را ببینید و شروع کنید.",
+    "Open Folder…": "باز کردن پوشه…"
 }
