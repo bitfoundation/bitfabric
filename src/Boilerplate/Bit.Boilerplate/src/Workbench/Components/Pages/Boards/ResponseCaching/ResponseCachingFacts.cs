@@ -13,6 +13,16 @@ public sealed record CacheLayer(string Name, string Where, string Speed, string 
 public sealed record CacheEndpoint(string Key, string Name, string Attribute, string Tag, bool IsPage, int MaxAge, int SharedMaxAge, bool UserAgnostic = false, bool SkipOutputCache = false,
     bool AskedWithTenant = false, bool TenantAgnostic = false);
 
+/// <summary>
+/// What the caches do with one kind of answer in a case: what is asked for, by whom, each layer's lifetime in the order of
+/// <see cref="ResponseCachingFacts.Layers"/> (null when the policy turns it off, empty when the answer never passes that
+/// layer), and why, in a line.
+/// </summary>
+public sealed record CacheCaseAnswer(string Code, string Note, string?[] Layers, string Why);
+
+/// <summary>A case the policy tells apart, and what it does with a pre-rendered page and with a JSON api answer.</summary>
+public sealed record CacheCase(string Name, CacheCaseAnswer Page, CacheCaseAnswer Api);
+
 /// <summary>A url a page is cached under, and why it is an entry of its own.</summary>
 public sealed record CacheTagVariant(string Url, string Why);
 
@@ -74,6 +84,66 @@ public static class ResponseCachingFacts
     */
     //#endif
     //#endif
+
+    private const string StatsRequest = "GET /api/v1/Statistics/GetNugetStats/bit.blazorui";
+    //#if (multitenant == true)
+    private const string MemberStatsRequest = StatsRequest + "?_tenant=...";
+    private const string MemberStatsNote = "signed in; the app names her tenant in the url";
+    private const string MemberStatsWhy = "UserAgnostic, with her tenant in the url: every layer keeps it, the output cache one copy per tenant.";
+    //#else
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    private const string MemberStatsRequest = StatsRequest;
+    private const string MemberStatsNote = "signed in";
+    private const string MemberStatsWhy = "UserAgnostic: everyone gets the same numbers, so being signed in changes nothing.";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#endif
+
+    /// <summary>
+    /// The cases the policy tells apart, on the Terms page and on NuGet's download counts, on a deployment with both shared
+    /// flags on and outside Development, unless a case says otherwise.
+    /// </summary>
+    public static readonly CacheCase[] Cases =
+    [
+        new("An anonymous visitor",
+            new("GET /en-US/terms", "", ["", "5 min", "7 days", "7 days"], "Nothing in it is the visitor's own, so every layer on its way keeps it."),
+            new(StatsRequest, "", ["1 day", "1 day", "1 day", "1 day"], "No SharedMaxAge, so the edge and the output cache take MaxAge's day too.")),
+        new("Another language",
+            new("GET /fa-IR/terms", "", ["", "5 min", "7 days", "7 days"], "A copy of its own in each layer: the url names the language, and the output cache varies by it too."),
+            new(StatsRequest, "from the app in Persian", ["1 day", "1 day", "1 day", "1 day"], "One copy for every language on the way: only the app's memory keeps one per language.")),
+        new("A page url without its language",
+            new("GET /?no-prerender", "the service worker's app shell", ["", null, null, "1 day"], "The url doesn't say which language it holds: only the output cache, which varies by it, keeps it."),
+            new(StatsRequest, "", ["1 day", "1 day", "1 day", "1 day"], "An api url names no language and needs none: its answer is the same in every one.")),
+        new("Signed in",
+            new("GET /en-US/terms", "signed in", ["", null, null, null], "Not UserAgnostic: the page may carry their name, so nothing keeps it, their own browser included."),
+            new("GET /api/minimal-api-sample/{routeParameter}", "signed in; not UserAgnostic", [null, null, null, null], "The answer may be theirs alone, so it leaves with Cache-Control: private.")),
+        new("Signed in, on a UserAgnostic endpoint",
+            new("GET /en-US/terms", "signed in", ["", null, null, null], "No page of the project is UserAgnostic: a pre-rendered page may carry the user's name."),
+            new(MemberStatsRequest, MemberStatsNote, ["1 day", "1 day", "1 day", "1 day"], MemberStatsWhy)),
+        //#if (multitenant == true)
+        new("A member's request that names no tenant",
+            new("GET /en-US/terms", "with her access_token cookie", ["", null, null, null], "A page's url never names a tenant, and a signed-in page is kept nowhere anyway."),
+            new(StatsRequest, "opened by the browser itself, with her cookie", ["", null, null, "1 day"], "It's the url anonymous visitors of the host ask for: only the output cache, keyed by her tenant, keeps it.")),
+        //#endif
+        new("Behind sign-in",
+            new("GET /en-US/settings", "signed in; it has no [AppResponseCache]", ["", null, null, null], "The project caches no page behind sign-in: what it shows is the user's own."),
+            new("[AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]", "an action without [AllowAnonymous], signed in", ["1 day", "1 day", null, "1 day"], "The edge would hand it to anyone, with no token; the output cache runs after authorization.")),
+        new("A crawler or Lighthouse",
+            new("GET /en-US/terms", "Googlebot, or Lighthouse's audit", ["", null, null, null], "It gets the page without its scripts, which no one else may; with no shared layer, antiforgery's no-store takes the browser's too."),
+            new(StatsRequest, "a crawler", ["", "1 day", "1 day", "1 day"], "An api gives every caller the same bytes, so a crawler is served from the caches like anyone.")),
+        new("An error, or a cookie",
+            new("HTTP 404", "or any answer that sets a cookie", ["", null, null, null], "Only a 200 OK that hands out no cookie is kept, the culture cookie aside."),
+            new("HTTP 404", "or any answer that sets a cookie", [null, null, null, null], "A 404 kept on the edge would outlive the product created a minute later.")),
+        new("Both shared flags off",
+            new("GET /en-US/terms", "as a new project ships", ["", null, null, null], "No shared layer on, so antiforgery's no-cache, no-store takes the 5 minutes too."),
+            new(StatsRequest, "as a new project ships", ["1 day", "1 day", null, null], "Only the client lifetime works until a deployment turns a flag on.")),
+        new("Development",
+            new("GET /en-US/terms", "on your machine", ["", null, null, null], "Development turns the client lifetime off, and the shared flags ship off."),
+            new(StatsRequest, "on your machine", [null, null, null, null], "Nothing keeps it, so you see every change at once."))
+    ];
 
     public static readonly GuideExcerpt Attribute = new(AttributeFile, """
         [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]

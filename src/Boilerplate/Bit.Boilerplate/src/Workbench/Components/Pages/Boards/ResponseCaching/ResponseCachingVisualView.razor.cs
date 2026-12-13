@@ -12,6 +12,9 @@ public partial class ResponseCachingVisualView
     private bool outputCaching => store.OutputCachingOff is false;
     private bool edgeCaching => store.EdgeCachingOff is false;
 
+    /// <summary>The four layers' short names, in the order of ResponseCachingFacts.Layers.</summary>
+    private static readonly string[] CaseLayerNames = ["Memory", "Browser", "Edge", "Output"];
+
     private CacheEndpoint Endpoint => ResponseCachingFacts.Endpoints.FirstOrDefault(endpoint => endpoint.Key == store.Endpoint) ?? ResponseCachingFacts.Endpoints[0];
 
     protected override void OnInitialized()
@@ -102,4 +105,7 @@ public static class ResponseCachingVisuals
 
     /// <summary>The urls one page is cached under, and the one tag they share.</summary>
     public const string Tags = "tags";
+
+    /// <summary>The cases the policy tells apart, each with what the four layers do to a pre-rendered page and to a JSON api answer.</summary>
+    public const string Cases = "cases";
 }

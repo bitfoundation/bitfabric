@@ -334,8 +334,25 @@ public static class ResponseCachingTourFacts
             new("cdn", "Cloudflare rewrote it", false, "The server sent it that way; Cloudflare strips Cache-Tag, it doesn't change Cache-Control to no-store.")
         ]));
 
+    public static readonly GuideStop Cases = new("cases", "Case by case", BitIconName.Table, "Which caches keep it, case by case",
+        "A pre-rendered page and a JSON api answer, side by side: who asks, in which language, for which tenant, and what comes back.",
+        [
+            new GuideText("The rules of the stops before, at work on two of the project's endpoints: the Terms page, `[AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]`, and NuGet's download counts, `[AppResponseCache(MaxAge = 3600 * 24, UserAgnostic = true)]`. The deployment has both shared flags on and isn't Development, unless a case says otherwise."),
+            new GuideVisual(ResponseCachingVisuals.Cases),
+            new GuideList(
+                "A page and an api answer part ways on language: a page is kept once per language, an api answer once for all of them, so an api sends data the client formats, never text in the caller's language.",
+                "They part ways on sign-in too: no page of the project is UserAgnostic, while an api whose answer is the same for everyone says so and stays cached for members.",
+                "The page is asked for only on a full load. Then the app moves between pages itself and asks only the api, so it's the api answers the caches serve most.")
+        ],
+        new("localized", "Your products api returns each name in the caller's language, and it's UserAgnostic. What goes wrong?",
+        [
+            new("mixed", "Every language gets the names in the language of whoever asked first", true, "An api answer is kept once for all languages: its url names none, and the output cache varies only a page by culture."),
+            new("url", "Nothing: the culture is in the url", false, "A page's url carries the culture; an api's doesn't."),
+            new("memory", "Only the app's memory mixes them", false, "The app's memory is the one layer that keys on the culture; the browser, the edge and the output cache don't.")
+        ]));
+
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>
-    public static readonly GuideStop[] Stops = [Layers, Attribute, Policy, Pages, Shared, Keys, Purge, Client, Busting, Memory, Headers];
+    public static readonly GuideStop[] Stops = [Layers, Attribute, Policy, Pages, Shared, Keys, Purge, Client, Busting, Memory, Headers, Cases];
 
     /// <summary>The guide on one screen.</summary>
     public static readonly GuideRecap[] Recap =
@@ -350,6 +367,7 @@ public static class ResponseCachingTourFacts
         new(BitIconName.Devices3, "The client keeps max-age answers in memory, keyed by user and culture, and answers instantly; not in Development."),
         new(BitIconName.Refresh, "What sits on devices can't be purged: put ?v={Version} in the url of what must update at once."),
         new(BitIconName.Database, "One byte-bounded memory cache per process, SizeLimit shared with the clients; FusionCache stores it, with Redis when the project has it."),
-        new(BitIconName.Search, "App-Cache-Response shows each layer's lifetime; a response that isn't a 200, says no-store or sets a cookie is never cached, whatever it announced.")
+        new(BitIconName.Search, "App-Cache-Response shows each layer's lifetime; a response that isn't a 200, says no-store or sets a cookie is never cached, whatever it announced."),
+        new(BitIconName.Table, "A page is kept once per language and never for a signed-in user; an api answer once for every language, and for members too when it's UserAgnostic.")
     ];
 }

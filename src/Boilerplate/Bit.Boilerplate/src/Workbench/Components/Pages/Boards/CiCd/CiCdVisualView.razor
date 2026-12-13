@@ -31,8 +31,11 @@
             break;
 
         case CiCdVisuals.Lanes:
+        @*#if (aspire == true)*@
+        case CiCdVisuals.Required:
+        @*#endif*@
             <div class="lanes">
-                @foreach (var lane in CiCdFacts.Lanes)
+                @foreach (var lane in ShownLanes)
                 {
                     <div class="lane">
                         <span class="lane-title"><span class="step-icon"><BitIcon IconName="@lane.IconName" /></span>@lane.Title</span>

@@ -33,6 +33,7 @@ public static class BlazorHybridTourFacts
         [
             new GuideTable(["App", "Command", "Runs on"], BlazorHybridFacts.RunCommands),
             new GuideText("`bit run android` uses a connected device or a running emulator. Without one, it installs the Android emulator and a system image when they're missing, creates a virtual device when there's none, starts it, and turns off its autofill and stylus handwriting, whose sheets would cover the app and take Back presses. Then it builds, installs and starts the app. In VS Code, the Run the Android app task (Terminal > Run Task) does the same."),
+            new GuideText("The iOS app runs from Windows too, when a Mac is on the network. Install Xcode on the Mac and open it once, and turn on Remote Login in its Sharing settings; Visual Studio's Pair to Mac then connects to it over SSH, installs the rest it needs, builds the app there, and shows the iOS simulator in a window on Windows, or runs the app on an iPhone plugged into the Mac. `bit run ios` itself runs on macOS only."),
             new GuideText("`bit run linux` first checks for GTK 4, WebKitGTK 6.0 and a display, then builds the app and starts it apart from the terminal. `dotnet run --project src/Client/Boilerplate.Client.Linux` keeps its output in the terminal instead, where a Development build also writes the page's console. Unlike the Windows app, it isn't one of Aspire's resources: start it yourself."),
             new GuideCallout(false, "This machine can't build that app yet?", "`bit run` says so, and `bit setup --platforms android` (or `ios`, `macos`, `linux`) installs what it needs."),
             new GuideCallout(true, "Start the server too", "The apps call the project's server, so start it as well, with `bit run` in another terminal.")
@@ -261,7 +262,7 @@ public static class BlazorHybridTourFacts
     public static readonly GuideRecap[] Recap =
     [
         new(BitIconName.Devices3, "The native apps render Client.Core's components in a web view, with all of .NET native beside them."),
-        new(BitIconName.Play, "bit run android, ios, macos, windows or linux starts each app; bit setup --platforms gets a machine ready."),
+        new(BitIconName.Play, "bit run android, ios, macos, windows or linux starts each app; bit setup --platforms gets a machine ready; Visual Studio runs the iOS app from Windows through a Mac on the network."),
         new(BitIconName.Code, "MauiProgram reuses Client.Core's services; a service for one platform goes into its Platforms extension."),
         new(BitIconName.Website, "BlazorWebView loads index.html and renders Routes; each platform's web view is set up in SetupBlazorWebView."),
         new(BitIconName.Globe, "The web view's version decides the web features; the Android app asks for WebView 85 or later."),

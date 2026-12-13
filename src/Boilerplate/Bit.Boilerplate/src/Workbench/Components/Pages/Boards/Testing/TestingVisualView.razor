@@ -106,5 +106,35 @@
             </div>
             <p class="caption"><code>Retry(2)</code>: up to three attempts. Kept videos go to <code>TestResults/Videos/&lt;test&gt;</code>.</p>
             break;
+
+        case TestingVisuals.Fast:
+            <div class="fast">
+                <div class="fast-run">
+                    <span class="fast-head"><BitIcon IconName="@BitIconName.TestBeaker" /><code>dotnet test</code></span>
+                    <dl class="fast-costs">
+                        @foreach (var cost in TestingFacts.RunCosts)
+                        {
+                            <div class="fast-cost">
+                                <dt>@cost.What</dt>
+                                <dd>@cost.Full</dd>
+                            </div>
+                        }
+                    </dl>
+                </div>
+                <div class="fast-run quick">
+                    <span class="fast-head"><BitIcon IconName="@BitIconName.LightningBolt" /><code>dotnet test --filter TestCategory=FastTest</code></span>
+                    <dl class="fast-costs">
+                        @foreach (var cost in TestingFacts.RunCosts)
+                        {
+                            <div class="fast-cost">
+                                <dt>@cost.What</dt>
+                                <dd>@cost.Fast</dd>
+                            </div>
+                        }
+                    </dl>
+                </div>
+            </div>
+            <p class="caption">The same code, the same <code>src/Tests</code>: the filter only leaves out every test that builds a server.</p>
+            break;
     }
 </div>
