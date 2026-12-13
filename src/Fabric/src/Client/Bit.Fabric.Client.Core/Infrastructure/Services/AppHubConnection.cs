@@ -186,10 +186,12 @@ public partial class AppHubConnection : IAsyncDisposable
         {
             var sp = owner.serviceProvider;
             var authManager = sp.GetRequiredService<AuthManager>();
-            var absoluteServerAddressProvider = sp.GetRequiredService<AbsoluteServerAddressProvider>();
+            // On Server.Web, the one Program.Services.cs builds for each visitor: it calls the api at ServerSideHttpClientBaseAddress
+            // and tells it who the visitor is.
+            var httpClient = sp.GetRequiredService<HttpClient>();
 
             // The X-Origin is already has been set while Client.Web, Client.Maui, Client.Windows and Server.Web
-            var xOrigin = sp.GetRequiredService<HttpClient>().DefaultRequestHeaders.Single(h => h.Key is "X-Origin").Value.Single();
+            var xOrigin = httpClient.DefaultRequestHeaders.Single(h => h.Key is "X-Origin").Value.Single();
 
             var hubConnection = new HubConnectionBuilder()
                 .WithStatefulReconnect()
@@ -206,13 +208,22 @@ public partial class AppHubConnection : IAsyncDisposable
                     options.EnableAutoRefresh = true;
                     options.RefreshBeforeExpiration = TimeSpan.FromMinutes(1);
                 })
-                .WithUrl(new Uri(absoluteServerAddressProvider.GetAddress(), "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
+                .WithUrl(new Uri(httpClient.BaseAddress!, "app-hub?origin=" + Uri.EscapeDataString(xOrigin)), options =>
                 {
                     options.SkipNegotiation = true; // No negotiate request, so no sticky sessions behind the Redis backplane.
                     options.Transports = HttpTransportType.WebSockets;
                     // Avoid enabling long polling or Server-Sent Events. Focus on resolving the issue with WebSockets instead.
                     // WebSockets should be enabled on services like IIS or Cloudflare CDN, offering significantly better performance.
                     options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
+                    // The WebSocket's upgrade doesn't go through those handlers: it carries the headers the HttpClient adds to every
+                    // call here, which a browser can't set on a WebSocket.
+                    if (AppPlatform.IsBrowser is false)
+                    {
+                        foreach (var header in httpClient.DefaultRequestHeaders.NonValidated)
+                        {
+                            options.Headers[header.Key] = header.Value.ToString();
+                        }
+                    }
                     options.AccessTokenProvider = async () =>
                     {
                         return await authManager.GetFreshAccessToken(requestedBy: nameof(HubConnection),
