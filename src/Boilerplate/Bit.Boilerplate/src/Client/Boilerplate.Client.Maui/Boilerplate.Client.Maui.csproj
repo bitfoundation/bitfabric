@@ -72,6 +72,12 @@
 <!--/+:msbuild-conditional:noEmit -->
         <UseMonoRuntime Condition=" '$(framework)' == 'net10.0' ">false</UseMonoRuntime>
 <!--/-:msbuild-conditional:noEmit -->
+        <!--#if (framework == 'net10.0')-->
+        <!-- Google Play asks an app with more than 10 MB of DEX code to obfuscate it, which R8 leaves off on .NET 10 unless asked: https://learn.microsoft.com/dotnet/maui/android/deployment/google-play-requirements -->
+        <!--#endif-->
+<!--/+:msbuild-conditional:noEmit -->
+        <AndroidR8ObfuscationMode Condition=" '$(framework)' == 'net10.0' ">private-members</AndroidR8ObfuscationMode>
+<!--/-:msbuild-conditional:noEmit -->
         <!--#if (framework != 'net10.0')-->
         <!--#if (sentry == true)-->
         <!-- Sentry's package stops the build of an Android app whose assemblies are uncompressed, though Google Play's updates would be smaller with them. -->
@@ -100,6 +106,14 @@
         <TrimmerRootAssembly Include="Boilerplate.Client.Core" />
         <TrimmerRootAssembly Include="Boilerplate.Shared" />
     </ItemGroup>
+
+    <!-- The Android SDK gives Native AOT only this project's own satellite assemblies, so it adds the referenced projects' ones,
+         which hold AppStrings in every language but English. -->
+    <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_AndroidComputeIlcCompileInputs">
+        <ItemGroup>
+            <IlcSatelliteAssembly Include="%(ReferencePath.RootDir)%(ReferencePath.Directory)*\%(ReferencePath.Filename).resources.dll" Condition=" '%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference' " />
+        </ItemGroup>
+    </Target>
     <!--#endif-->
 
     <PropertyGroup Condition="$(TargetFramework.Contains('-ios')) and '$(Environment)' == 'Development'">

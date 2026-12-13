@@ -217,16 +217,25 @@ service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service
   the app has public pages whose value depends on being found - products, articles, a landing page - and make clear
   you mean this app's own pages: the user may already run another site, on WordPress for instance, that this choice
   doesn't touch.
+<!--#if (offlineDb == true)-->
+- **Not needed** (the template's default): prerendering stays off and `self.mode` stays `FullOffline`, which downloads
+  every file first so the app works offline. If the user wants the interface itself served from a CDN, the standalone
+  client (`src/Client/Boilerplate.Client.Web`) can go to
+<!--#else-->
 - **Not needed** (the template's default): prerendering stays off and `self.mode` stays `NoPrerender`. If the user
   wants the interface itself served from a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
+<!--#endif-->
   Cloudflare Pages or Azure Static Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that
   is one more deployment: the API stays on the VM, `ServerAddress` becomes the API's absolute address with the static
   site's origin in `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone. Recommend it
   only when that trade is worth it to the user.
 - **Needed**: prerendering on (`WebAppRender:PrerenderEnabled`), so crawlers and link previews get each page's title,
   description and structured data, and visitors see the page before the app has loaded, with `self.mode` at
-  `InitialPrerender`, or `AlwaysPrerender` to prerender every load, not only the first. It costs server work on every
-  first visit, so cache the public pages:
+  `InitialPrerender`, or `AlwaysPrerender` to prerender every load, not only the first.
+<!--#if (offlineDb == true)-->
+  Both download files only as pages ask for them, so the app no longer works offline the way `FullOffline` makes it.
+<!--#endif-->
+  It costs server work on every first visit, so cache the public pages:
 <!--#if (cloudflare == true)-->
     - **Cloudflare's edge cache** (`ResponseCaching:EnableCdnEdgeCaching`), the recommendation when traffic is large or
       far from the VM, since the app sits behind Cloudflare anyway. It needs the runtime `Cloudflare` token and zone to

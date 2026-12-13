@@ -3,7 +3,9 @@ namespace Bit.Fabric.Tests.Features.Culture;
 /// <summary>
 /// An email, a user name or another name a user typed reads in Persian the way it was typed. Persian draws 0 to 9 from a
 /// face of Persian digits first in its fonts (See _rtl-fonts.scss), so an email that didn't opt out of it showed
-/// user۳۴@example.com; and the account menu cut an English name at its start, the end of a right-to-left line.
+/// user۳۴@example.com; the account menu cut an English name at its start, the end of a right-to-left line; and the Users and
+/// User groups lists, lined up by <c>text-align: match-parent</c>, which Chromium doesn't support, sat an English name on
+/// the left while the Persian names sat on the right.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class LeftToRightTextInPersianTests : AppPageTest
@@ -13,17 +15,26 @@ public class LeftToRightTextInPersianTests : AppPageTest
     private static string InPersian(string key) => AppStrings.ResourceManager.GetString(key, persian)!;
 
     [TestMethod]
-    public async Task TheAccountName_Should_BeCutAtItsEnd_InTheAccountMenu()
+    public async Task TheSignedInUsersEmail_Should_ReadAsTyped()
     {
         await using var server = await StartServer();
 
-        // A new user has no full name, so the account menu calls her by her email, longer than the room it has there.
+        // A new user has no full name, so the app calls her by her email, longer than the room the account menu has for it.
         var user = await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
         await OpenInPersian(server, PageUrls.Home);
 
         var menuButtonName = Page.GetByText(user.Email, new() { Exact = true }).Filter(new() { Visible = true });
+        await ExpectLatinDigits(menuButtonName);
         await ExpectCutAtItsEnd(menuButtonName);
 
+        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}", persian.Name);
+        await Page.GetByRole(AriaRole.Tab, new() { Name = InPersian(nameof(AppStrings.Email)), Exact = true }).ClickAsync();
+
+        var email = Page.GetByRole(AriaRole.Textbox, new() { Name = InPersian(nameof(AppStrings.Email)), Exact = true });
+        await Expect(email).ToHaveValueAsync(user.Email);
+        await ExpectLatinDigits(email);
+
+        await Page.GoToInApp(PageUrls.Home, persian.Name);
         await menuButtonName.ClickAsync();
         var inTheMenu = Page.Locator(".app-menu-callout").GetByText(user.Email, new() { Exact = true });
         await Expect(inTheMenu).ToHaveCountAsync(2);
@@ -35,32 +46,18 @@ public class LeftToRightTextInPersianTests : AppPageTest
     }
 
     [TestMethod]
-    public async Task TheSignedInEmail_Should_KeepLatinDigits()
-    {
-        await using var server = await StartServer();
-
-        var user = await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
-        await OpenInPersian(server, PageUrls.Home);
-
-        await ExpectLatinDigits(Page.GetByText(user.Email, new() { Exact = true }).Filter(new() { Visible = true }));
-
-        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}", persian.Name);
-        await Page.GetByRole(AriaRole.Tab, new() { Name = InPersian(nameof(AppStrings.Email)), Exact = true }).ClickAsync();
-
-        var email = Page.GetByRole(AriaRole.Textbox, new() { Name = InPersian(nameof(AppStrings.Email)), Exact = true });
-        await Expect(email).ToHaveValueAsync(user.Email);
-        await ExpectLatinDigits(email);
-    }
-
-    [TestMethod]
-    public async Task AnEmail_Should_KeepLatinDigits_OnTheUsersPage()
+    public async Task TheManagementLists_Should_ShowNamesAsTyped()
     {
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = await StartServer();
 
-        var email = $"latin-{Guid.NewGuid():N}"[..20] + "-0123456789@example.com";
-        var userId = await CreateUser(server, email, cancellationToken);
+        var suffix = Guid.NewGuid().ToString("N")[..8];
+        // No full name, so the app calls her by her email.
+        var email = $"latin-{suffix}-0123456789@example.com";
+        var fullName = $"Ellen {suffix}";
+        var namedEmail = $"ellen-{suffix}@example.com";
+        Guid[] userIds = [await CreateUser(server, email, fullName: null, cancellationToken), await CreateUser(server, namedEmail, fullName, cancellationToken)];
 
         try
         {
@@ -68,9 +65,10 @@ public class LeftToRightTextInPersianTests : AppPageTest
             await OpenInPersian(server, PageUrls.Users);
 
             var search = Page.GetByPlaceholder(InPersian(nameof(AppStrings.SearchUsersPlaceholder)));
+            var users = Page.GetByRole(AriaRole.Listbox, new() { Name = InPersian(nameof(AppStrings.Users)), Exact = true }).GetByRole(AriaRole.Option);
+
             await search.FillAsync(email);
             await ExpectLatinDigits(search);
-            var users = Page.GetByRole(AriaRole.Listbox, new() { Name = InPersian(nameof(AppStrings.Users)), Exact = true }).GetByRole(AriaRole.Option);
             await Expect(users).ToHaveCountAsync(1);
 
             await ExpectLatinDigits(users.GetByText(email, new() { Exact = true }));
@@ -84,11 +82,24 @@ public class LeftToRightTextInPersianTests : AppPageTest
             {
                 await ExpectLatinDigits(text);
             }
+
+            await search.FillAsync(fullName);
+            await Expect(users).ToHaveCountAsync(1);
+
+            await ExpectOnTheRightEdge(users.GetByText(fullName, new() { Exact = true }));
+            await ExpectOnTheRightEdge(users.GetByText(namedEmail, new() { Exact = true }));
+
+            await Page.GoToInApp(PageUrls.Roles, persian.Name);
+
+            await Page.GetByPlaceholder(InPersian(nameof(AppStrings.SearchRolesPlaceholder))).FillAsync(AppRoles.GlobalAdmin);
+            var roles = Page.GetByRole(AriaRole.Listbox, new() { Name = InPersian(nameof(AppStrings.UserGroups)), Exact = true }).GetByRole(AriaRole.Option);
+
+            await ExpectOnTheRightEdge(roles.GetByText(AppRoles.GlobalAdmin, new() { Exact = true }));
         }
         finally
         {
             await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(u => u.Id == userId).ExecuteDeleteAsync(CancellationToken.None);
+            await scope.ServiceProvider.GetRequiredService<AppDbContext>().Users.Where(u => userIds.Contains(u.Id)).ExecuteDeleteAsync(CancellationToken.None);
         }
     }
 
@@ -145,15 +156,32 @@ public class LeftToRightTextInPersianTests : AppPageTest
         Assert.DoesNotContain("FD Digits", fontFamily, $"\"{shown}\" is drawn in {fontFamily}, which turns its digits Persian.");
     }
 
-    private static async Task<Guid> CreateUser(AppTestServer server, string email, CancellationToken cancellationToken)
+    /// <summary>A name keeps its own reading order, yet lines up on the right edge of its row.</summary>
+    private async Task ExpectOnTheRightEdge(ILocator text)
+    {
+        await Expect(text).ToBeVisibleAsync();
+
+        // Measured on the words themselves: their box always spans the row, wherever they sit in it.
+        var gap = await text.EvaluateAsync<double>("""
+            element => {
+                const words = document.createRange();
+                words.selectNodeContents(element);
+                return element.getBoundingClientRect().right - parseFloat(getComputedStyle(element).paddingRight) - words.getBoundingClientRect().right;
+            }
+            """);
+
+        Assert.AreEqual(0, gap, 1, $"\"{await text.TextContentAsync()}\" ends {gap:0}px short of the right edge of its row.");
+    }
+
+    private static async Task<Guid> CreateUser(AppTestServer server, string email, string? fullName, CancellationToken cancellationToken)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        // No full name, so the app calls her by her email.
         var user = new User
         {
             Id = Guid.CreateVersion7(),
+            FullName = fullName,
             UserName = email,
             NormalizedUserName = email.ToUpperInvariant(),
             Email = email,

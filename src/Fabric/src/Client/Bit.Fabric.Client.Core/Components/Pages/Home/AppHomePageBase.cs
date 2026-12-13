@@ -116,6 +116,7 @@ public abstract partial class AppHomePageBase : AppPageBase
     private ButilSubscription? finalWatch;
     private bool isHeroInView = true;
     private bool isFinalInView;
+    private bool isDisposed;
 
     private bool IsCtaShown => isHeroInView is false && isFinalInView is false;
 
@@ -123,8 +124,22 @@ public abstract partial class AppHomePageBase : AppPageBase
     {
         await base.OnAfterFirstRenderAsync();
 
-        heroWatch = await heroActions.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isHeroInView = inView));
-        finalWatch = await finalBand.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isFinalInView = inView));
+        var hero = await heroActions.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isHeroInView = inView));
+        if (isDisposed)
+        {
+            // The page went while the watch was starting, so nothing else would stop it
+            await hero.DisposeAsync();
+            return;
+        }
+        heroWatch = hero;
+
+        var final = await finalBand.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isFinalInView = inView));
+        if (isDisposed)
+        {
+            await final.DisposeAsync();
+            return;
+        }
+        finalWatch = final;
     }
 
     private void Track(IntersectionObserverEntry[] entries, Action<bool> setInView)
@@ -142,6 +157,8 @@ public abstract partial class AppHomePageBase : AppPageBase
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        isDisposed = true;
+
         if (heroWatch is not null)
             await heroWatch.DisposeAsync();
 

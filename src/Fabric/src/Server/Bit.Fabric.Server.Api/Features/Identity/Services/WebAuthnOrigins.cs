@@ -9,13 +9,27 @@ namespace Bit.Fabric.Server.Api.Features.Identity.Services;
 /// (<c>delegate_permission/common.get_login_creds</c>). Outside Development a loopback web app address gets none, as any
 /// program on the device can serve a page on localhost.
 /// </summary>
-public static class WebAuthnOrigins
+public class WebAuthnOrigins(JsonElement assetLinks)
 {
-    private static readonly Lazy<string[]> androidOrigins = new(LoadAndroidOrigins);
+    private readonly string[] androidOrigins = AndroidOrigins(assetLinks);
 
-    public static HashSet<string> For(Uri webAppUrl, bool isDevelopment) => webAppUrl.IsLoopback && isDevelopment is false
+    /// <summary>
+    /// The assetlinks.json the build embeds from Client.Web's wwwroot/.well-known, which the CD writes for the
+    /// environment's own app before it builds.
+    /// </summary>
+    public static WebAuthnOrigins FromEmbeddedAssetLinks()
+    {
+        using var stream = typeof(WebAuthnOrigins).Assembly.GetManifestResourceStream("assetlinks.json")
+            ?? throw new InvalidOperationException("The assetlinks.json resource is missing.");
+
+        using var document = JsonDocument.Parse(stream);
+
+        return new(document.RootElement);
+    }
+
+    public HashSet<string> For(Uri webAppUrl, bool isDevelopment) => webAppUrl.IsLoopback && isDevelopment is false
         ? []
-        : [webAppUrl.GetLeftPart(UriPartial.Authority), $"https://{webAppUrl.Host}", .. androidOrigins.Value];
+        : [webAppUrl.GetLeftPart(UriPartial.Authority), $"https://{webAppUrl.Host}", .. androidOrigins];
 
     public static string[] AndroidOrigins(JsonElement statements) => [.. statements.EnumerateArray()
         .Where(statement => statement.TryGetProperty("relation", out var relations)
@@ -27,12 +41,4 @@ public static class WebAuthnOrigins
         .SelectMany(target => target.GetProperty("sha256_cert_fingerprints").EnumerateArray())
         .Select(fingerprint => $"android:apk-key-hash:{Base64Url.EncodeToString(Convert.FromHexString(fingerprint.GetString()!.Replace(":", "")))}")
         .Distinct()];
-
-    private static string[] LoadAndroidOrigins()
-    {
-        using var stream = typeof(WebAuthnOrigins).Assembly.GetManifestResourceStream("assetlinks.json")
-            ?? throw new InvalidOperationException("The assetlinks.json resource is missing.");
-
-        return AndroidOrigins(JsonDocument.Parse(stream).RootElement);
-    }
 }

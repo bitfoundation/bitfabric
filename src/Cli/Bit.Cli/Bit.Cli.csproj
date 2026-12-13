@@ -42,6 +42,7 @@
         <PackageReference Include="Tomlyn" Version="2.11.1" />
         <PackageReference Include="YamlDotNet" Version="18.1.1" />
         <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+        <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
         <PackageReference Include="Bit.Belemetry" Version="11.2.0-pre-01" />
         <PackageReference Include="Bit.BlazorUI" Version="11.2.0-pre-01" />
         <PackageReference Include="Bit.BlazorUI.Icons" Version="11.2.0-pre-01" />

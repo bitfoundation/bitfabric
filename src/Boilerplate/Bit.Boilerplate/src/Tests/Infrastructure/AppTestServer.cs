@@ -273,6 +273,18 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         var app = webAppBuilder.Build();
 
         app.ConfigureMiddlewares();
+        //#if (api == "Standalone" && signalR == true)
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
+
+        // The app's HttpClient comes to this host rather than to Server.Api (See BuildAppHttpClient), and so does its hub
+        // connection, which takes that HttpClient's address: forwarded to Server.Api as /api is.
+        app.MapForwarder("/app-hub/{**catch-all}", ApiAppAddress.ToString());
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#endif
 
         configureTestEndpoints?.Invoke(app);
 

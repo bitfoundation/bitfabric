@@ -6,7 +6,7 @@ How that works:
 
 - Client.Core's `Styles/_rtl-fonts.scss` adds Vazirmatn to the font stack only under `:lang(fa)` and `:lang(ar)`, so no other culture refers to these files.
 - Each `@font-face` declares a `unicode-range`, the characters its file covers. The browser downloads a face only when the page renders one of those characters with that font family.
-- The service worker keeps to this in the default `NoPrerender` mode, which caches only what a page requests. In `FullOffline` mode it downloads every asset when it installs, these files included, so the app also works offline in Persian and Arabic. Other languages still never use them.
+- The service worker keeps to this in the `NoPrerender`, `InitialPrerender` and `AlwaysPrerender` modes, which cache only what a page requests. In `FullOffline` mode it downloads every asset when it installs, these files included, so the app also works offline in Persian and Arabic. Other languages still never use them.
 
 The files:
 
