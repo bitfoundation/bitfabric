@@ -127,7 +127,7 @@ companies or organizations onto the template's tenant, keep the source's word fo
 entity that belongs to one `ITenantAware`. A single-tenant source runs as one tenant; don't take multi-tenancy out.
 <!--#else-->
 When the source serves several businesses, stores, companies or organizations from one installation, bring the
-template's multi-tenancy in first - see **Optional Features This Project Has Not Enabled Yet** in ai-dlc - as the
+template's multi-tenancy in first with the **template-diff** skill (`.github/agents/template-diff.agent.md`), as the
 plan's first task, ahead of every feature that builds on it. Then map the source's word for them onto the tenant, keep
 that word in the UI, and make every entity that belongs to one tenant-aware. A single-tenant source needs nothing here.
 <!--#endif-->
@@ -195,10 +195,10 @@ the source's own totals.
 
 ### 3.5 Optional features
 
-Match what the source can do against **Optional Features This Project Has Not Enabled Yet** in ai-dlc: a till that
-has to sell without a connection needs the offline database, real-time screens need SignalR, push messages need push
-notifications. Each one the source needs is brought in with the **template-diff** skill
-(`.github/agents/template-diff.agent.md`), ahead of the features that build on it.
+Some of what the source can do comes with a template option this project was created without: a till that has to sell
+without a connection needs the offline database, real-time screens need SignalR, push messages need push notifications.
+Each one the source needs is brought in with the **template-diff** skill (`.github/agents/template-diff.agent.md`),
+ahead of the features that build on it.
 <!--#endif-->
 
 ## 4. What doesn't come over as it is

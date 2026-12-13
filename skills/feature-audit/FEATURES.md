@@ -94,7 +94,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | impersonation | Sign in as a user for support | 2 | Support staff see the app as a user sees it, with every use recorded. | code |
 | oauth-provider | Your app as an OAuth provider | 2 | Other apps and AI assistants sign in to your app to act for a user. | code |
 | connected-apps | Connected apps | 2 | Users see which apps and AI assistants they gave access, and revoke them. | code |
-| personal-api-keys | Personal API keys | 2 | Users create keys for their own scripts and integrations. | code |
+| personal-api-keys | Access for scripts and integrations | 2 | Users let their own scripts and integrations into their account, through OAuth or API keys. | code |
 | guest-mode | Try before signing up | 2 | Visitors use the app anonymously and keep their work when they sign up. | code |
 
 ## Access & tenants (`access`)
@@ -239,6 +239,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | app-search | Search across the app | 2 | One search box finds pages and records. | code |
 | keyboard-shortcuts | Keyboard shortcuts | 1 | Frequent actions have shortcuts. | code |
 | long-lists | Long lists stay fast | 3 | Only the visible part of a long list is drawn. | code |
+| diagrams | Diagrams and visual editors | 1 | Users build flowcharts, diagrams or node-based workflows inside the app. | code |
 | unsaved-changes | Unsaved changes warning | 1 | Leaving a form with changes asks first. | code |
 | help-center | Help and FAQ | 2 | Answers to common questions inside the app. | code |
 | clear-app-data | Clear app data | 1 | Users reset the app's stored files when something goes wrong. | code |
@@ -594,6 +595,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | crm-sync | CRM sync | 1 | Customers and leads flow to HubSpot, Salesforce or similar. | code |
 | accounting-sync | Accounting sync | 1 | Invoices flow to the accounting software. | code |
 | e-signatures | E-signatures | 1 | Users sign documents inside the app. | code |
+| drawing | Drawing and sketches | 1 | Users draw, sketch and annotate inside the app. | code |
 | activity-feed | Activity feed | 2 | Users see what changed recently, and who changed it. | code |
 | comments-mentions | Comments and mentions | 1 | Users discuss a record and mention each other. | code |
 | user-messaging | Messages between users | 1 | Users chat with each other inside the app. | code |
@@ -614,3 +616,5 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | use-swift | Swift libraries | 3 | The iOS and macOS apps call Swift libraries. | code |
 | use-objc | Objective-C libraries | 2 | The iOS and macOS apps call Objective-C libraries. | code |
 | use-native | C and C++ libraries | 1 | The app calls native C or C++ libraries where a platform needs one. | code |
+| use-python | Python libraries | 3 | The app calls Python libraries. | code |
+| use-os-apis | Operating system APIs | 3 | The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between. | code |

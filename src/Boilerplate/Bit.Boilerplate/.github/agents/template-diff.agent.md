@@ -11,7 +11,7 @@ This project was created from the `bit-bp` project template, and the team has ch
 - **Another .NET version**: the template creates the same project for each .NET version it supports.
 - **An optional feature** this project was created without, such as multi-tenancy, Redis, push notifications or Sentry, or one it has and no longer wants. The ai-dlc skill (`.github/agents/ai-dlc.agent.md`) lists the ones this project doesn't have.
 
-The user who asks for a feature hasn't asked for an option yet, even when an option would bring that feature. Unless they named the option or agreed to it, change nothing: follow the ai-dlc skill, which offers them the option, and come back here once they agree.
+The user who asks for a feature hasn't asked for an option yet, even when an option would bring that feature. Unless they named the option or agreed to it, change nothing: offer them the option, and come back here once they agree.
 
 The goal is to end up with everything the change brings that still applies here, and to lose none of the team's own work.
 
