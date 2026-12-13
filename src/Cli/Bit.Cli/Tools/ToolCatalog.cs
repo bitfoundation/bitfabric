@@ -258,8 +258,7 @@ public static partial class ToolCatalog
 
         /// <summary>
         /// Its only switch is an environment variable (https://learn.microsoft.com/dotnet/core/tools/telemetry), which covers the user's
-        /// other SDKs too. bit notes that it set it, so the variable doesn't turn bit's own telemetry off as well (TelemetryDecision); one
-        /// the user set already stays theirs.
+        /// other SDKs too and is the .NET SDK's alone: bit's own telemetry doesn't read it. One the user set already stays theirs.
         /// </summary>
         public override async Task<string?> TurnOffTelemetryAsync(ToolContext context, CancellationToken cancellationToken)
         {
@@ -267,12 +266,6 @@ public static partial class ToolCatalog
                 return null;
 
             await TurnOffWithVariableAsync(context, TelemetryOptOut, "1", Telemetry!, cancellationToken);
-
-            if (context.Settings is { } settings)
-            {
-                settings.DotnetTelemetryOptOutByBit = true;
-                settings.Save();
-            }
 
             return null;
         }

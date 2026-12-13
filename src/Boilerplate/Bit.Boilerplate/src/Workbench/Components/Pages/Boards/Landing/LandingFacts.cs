@@ -289,8 +289,7 @@ public static class LandingFacts
         services.AddBitBelemetryServices(options =>
         {
             options.ServiceName = "Boilerplate.LandingPage";
-            // Errors are reported from the first moment, as a legitimate interest; everything else waits for consent
-            options.Consent.Default = BelemetryFeatures.Errors;
+            options.Consent.Default = LandingConsentPrompt.Always;
 
             if (string.IsNullOrWhiteSpace(configuration["ApplicationInsights:ConnectionString"]) is false)
             {
@@ -298,7 +297,7 @@ public static class LandingFacts
             }
             // ...
         });
-        """, [5, 9]);
+        """, [4, 8]);
 
     public static readonly GuideExcerpt TourStep = new(TourStepsFile, """
         // Each sample's steps are added only while the sample exists, so deleting one leaves the tour working

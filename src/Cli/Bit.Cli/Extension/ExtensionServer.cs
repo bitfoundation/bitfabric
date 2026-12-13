@@ -33,9 +33,14 @@ public static class ExtensionServer
 
         host.Changed += () =>
         {
-            if (host.State.TelemetryLevel is "off")
+            if (host.State.IsKnown)
             {
-                cli.Telemetry.Mute();
+                cli.Settings.FollowVsCodeTelemetry(host.State.TelemetryLevel is not "all");
+            }
+
+            if (host.State.TelemetryLevel is not "all")
+            {
+                cli.Telemetry.SendErrorsOnly();
             }
 
             if (host.State.IsKnown && Interlocked.Exchange(ref hidingCopilot, 1) == 0)

@@ -2921,13 +2921,7 @@
         <value>आपकी निजता</value>
     </data>
     <data name="LandingConsentBody" xml:space="preserve">
-        <value>हम जानना चाहते हैं कि यह साइट कितनी तेज़ है और इसका उपयोग कैसे होता है, ताकि इसे बेहतर बना सकें। आपकी सहमति तक इसमें से कुछ भी इकट्ठा नहीं होता, और हम कुकीज़ का उपयोग नहीं करते। त्रुटियों की रिपोर्ट हर हाल में होती है, यह बताए बिना कि आप कौन हैं।</value>
-    </data>
-    <data name="LandingConsentPerformance" xml:space="preserve">
-        <value>प्रदर्शन और निदान</value>
-    </data>
-    <data name="LandingConsentPerformanceHint" xml:space="preserve">
-        <value>पेज कितनी तेज़ी से खुलते और जवाब देते हैं, और वे विवरण जो आगंतुकों की त्रुटियाँ ठीक करने में मदद करते हैं।</value>
+        <value>हम जानना चाहते हैं कि इस साइट का उपयोग कैसे होता है, ताकि इसे बेहतर बना सकें। आपकी सहमति तक इसमें से कुछ भी इकट्ठा नहीं होता, और हम कुकीज़ का उपयोग नहीं करते। पेज कितनी तेज़ी से लोड होते हैं और विज़िटर्स को कौन-सी त्रुटियाँ आती हैं, इसकी रिपोर्ट हर हाल में होती है, यह बताए बिना कि आप कौन हैं।</value>
     </data>
     <data name="LandingConsentAnalytics" xml:space="preserve">
         <value>उपयोग के आँकड़े</value>
@@ -2943,9 +2937,6 @@
     </data>
     <data name="LandingConsentReject" xml:space="preserve">
         <value>नहीं, धन्यवाद</value>
-    </data>
-    <data name="LandingConsentChoose" xml:space="preserve">
-        <value>मुझे चुनने दें</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>यह पेज Workbench में नहीं है। अपने एजेंट से इसे यहाँ लाने को कहें।</value>

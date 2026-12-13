@@ -24,8 +24,7 @@ public static class IServiceCollectionExtensions
         services.AddBitBelemetryServices(options =>
         {
             options.ServiceName = "Boilerplate.LandingPage";
-            // Errors are reported from the first moment, as a legitimate interest; everything else waits for consent
-            options.Consent.Default = BelemetryFeatures.Errors;
+            options.Consent.Default = LandingConsentPrompt.Always;
 
             // The server's and the browser's records, sampled the way the app's are.
             options.AddProcessor(new LandingTelemetrySampler());

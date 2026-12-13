@@ -661,7 +661,7 @@ BIT_CLI_VERSION=11.3.0 bit run
 ## What it changes on your machine
 
 - **Tools** you tick, with `winget` on Windows, Homebrew on macOS and the distribution's package manager on Linux. Each command is shown before it runs.
-- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too.
+- **The telemetry of a tool bit installs**, turned off, never that of a tool you already had: `gh config set telemetry disabled` for the GitHub CLI, `brew analytics off` for Homebrew, before it installs anything else, `ASPIRE_CLI_TELEMETRY_OPTOUT=true` for the Aspire CLI and `DOTNET_CLI_TELEMETRY_OPTOUT=1` for a .NET SDK: among your user's environment variables on Windows, and on macOS and Linux in your shell's profile, the one Aspire's installer has just added its `PATH` line to, once, however often bit installs it. The .NET SDK's variable covers the SDKs you already had too, and leaves bit's own telemetry as it is.
 - **The .NET SDK** a project pins, next to the SDKs you already have: with `winget` on Windows (Microsoft's `dotnet-install.ps1` when winget doesn't list that build yet), Microsoft's installer package on macOS after checking it's signed by Microsoft, and Microsoft's `dotnet-install.sh` on Linux.
 - **VS Code extensions** the project's `.vscode/extensions.json` recommends, only the missing ones, with `code --install-extension`.
 - **Playwright's Chromium**, in Playwright's own browser folder, with the driver the project's tests were built with.
@@ -681,40 +681,39 @@ BIT_CLI_VERSION=11.3.0 bit run
 
 ## Telemetry
 
-bit sends error reports to the bit platform team so failed runs get fixed: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the OS, .NET and bit versions, the bit version a run was handed over from, whether it runs in CI, through `dnx` or for a coding agent, and which hardware warnings it showed. A random ID, made on the first run, ties one machine's runs together.
+bit sends the bit platform team what it needs to fix failed runs and see how bit is used: whether each step worked and how long it took, error codes like `NU1301`, which check refused a command, like `folder-not-empty` or `name-missing`, the type and stack trace of a crash, the OS, .NET and bit versions, the bit version a run was handed over from, whether it runs in CI, through `dnx` or for a coding agent, which hardware warnings it showed, and the template options, platforms, tools and IDE you pick, and translation volumes. A random ID, made on the first run, ties one machine's runs together, and a run in a project carries the `projectId` of its `bit.json`, the id its license names, so the bit platform team can help the team that holds it. Turning it off, with `bit telemetry off` or `bit telemetry errors`, the same, leaves out everything but a failed run's error report, which bit sends at every setting.
 
 It never sends project names, paths, user or machine names, file contents, `.resx` text, prompts, API keys, environment variable values, feed URLs, git remotes, exception messages or the output of the tools it runs.
 
-Each run is also counted in two metrics, which carry only fields of those error reports and follow the same setting:
+Each run is also counted in two metrics, which carry only fields of those error reports and aren't sent while telemetry is off:
 
 - `bit.cli.command.duration`: how long a command took, with the command, how it ended (`succeeded`, `failed`, `wrong_usage`, `check_failed` or `canceled`), the check that refused it, like `no-license`, the OS, whether it was the machine's first run, and the CI or coding agent it ran for.
 - `bit.cli.step.duration`: how long each step took, with the step, like `restore`, and how it ended (`succeeded`, `warning`, `skipped` or `failed`).
 
 Neither carries the random ID, so they count runs, not machines.
 
-With `bit telemetry all`, or a yes to the question the first `bit new` asks, it also sends the template options, platforms, tools and IDE you pick, and translation volumes.
+A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where. The link that gets a project its license carries the options of its `bit.json` the same way, so a project licensed without a trial has them too, and both name the bit and bit Boilerplate versions.
 
-A new project's trial request to bit Fabric carries the project's name, which its license names. While telemetry isn't off, unless you said no to that question, it also carries the template options, the choices and yes/no options but never an address you typed, and bit Fabric keeps them with the trial, with the country the request came from, so they show which parts of bit Boilerplate projects use, and where.
-
-Every run that fails, or has a step fail, is sent whole. Of the runs that go fine, one in twenty is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
+Every run that fails, or has a step fail, is sent whole, at every setting. While telemetry isn't off, one in twenty of the runs that go fine is sent, the same one to both endpoints below, and counts for twenty; the two metrics count every run.
 
 | To | Do |
 |---|---|
 | see the setting and why | `bit telemetry` |
-| change it | `bit telemetry off`, `bit telemetry errors` or `bit telemetry all` |
+| change it | `bit telemetry off` (or `errors`, the same) or `bit telemetry all` |
 | change it for one project only | `bit telemetry off --project` in the project, or `--project <folder>` |
+| follow VS Code | VS Code's own telemetry setting below `all` turns bit's off on that computer, in a terminal too, once bit's VS Code extension has seen it, and back on when it returns to `all` |
 | drop a setting and follow the one above it | `bit telemetry default`, or `bit telemetry default --project` |
-| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1`, or `DOTNET_CLI_TELEMETRY_OPTOUT=1`, unless bit set that one itself for a .NET SDK it installed |
-| see exactly what would be sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr and sends nothing |
-| cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=off`, `errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
+| turn it off in CI or a container | `BIT_CLI_TELEMETRY=off`, or `DO_NOT_TRACK=1` |
+| see exactly what is sent | `BIT_CLI_TELEMETRY=log` prints every item to stderr as it sends it, every run included |
+| cap it for a tool that runs bit for you | `BIT_CLI_TELEMETRY_MAX=errors` or `all`: bit's VS Code extension sets it from VS Code's own telemetry setting |
 
-When more than one is set, this order decides: `DO_NOT_TRACK` or `DOTNET_CLI_TELEMETRY_OPTOUT`, then `BIT_CLI_TELEMETRY`, then the project's own setting, then yours, then the default, error reports, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off sends nothing, not even itself.
+When more than one is set, this order decides: `DO_NOT_TRACK`, then `BIT_CLI_TELEMETRY`, then VS Code's setting at off, then the project's own setting, then yours, then the default, all, and `BIT_CLI_TELEMETRY_MAX` caps whichever decides. A run that turns telemetry off is sent as one with it off: only its error report, if it fails.
 
 The data goes to Azure Monitor (Application Insights) and to bit Fabric's own OpenTelemetry endpoint (`https://bitfabric.co/v1/traces` and `/v1/metrics`), both the bit platform team's. A run waits a second at most for it to leave, two for a long command, a run in CI or one that failed, and nothing is kept on disk to send later. bit reads none of the `OTEL_*` or `APPLICATIONINSIGHTS_*` variables you set for your own app. A build without a telemetry endpoint, like a local one, sends nothing there; a new project's trial request still carries its template options to bit Fabric, as above.
 
 ### A project's own setting
 
-`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's error reports" switch on bit's VS Code extension's page changes the same setting:
+`bit telemetry --project` keeps it in `~/.bitplatform/projects.json`, not in the project, so every clone and worktree of the project shares it and nothing is committed. The "Send bit's reports" switch on bit's VS Code extension's page changes the same setting:
 
 ```json
 {
@@ -728,7 +727,7 @@ The data goes to Azure Monitor (Application Insights) and to bit Fabric's own Op
 - A project is found from the folder a command works in: the nearest `bit.json` at or above it, and the nearest `.git`.
 - Its key is `project:` and the `projectId` of that `bit.json`, lower-case with hyphens. A project without one goes by `git:` and its clone's git common directory: what `git rev-parse --path-format=absolute --git-common-dir` prints, with `/` between its parts, no `/` at the end, links left as they are, and lower-case on Windows.
 - bit looks the project up by its id first, then by its git directory. Setting it writes under the id when there is one and takes it off the git key.
-- `telemetry` is `off`, `errors` or `all`; `name` only helps you read the file. bit keeps every other entry and field as it finds them.
+- `telemetry` is `errors` (or `off`, the same) or `all`; `name` only helps you read the file. bit keeps every other entry and field as it finds them.
 
 ## Where this build comes from
 

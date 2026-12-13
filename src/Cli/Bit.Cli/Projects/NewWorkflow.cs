@@ -95,11 +95,6 @@ public sealed partial class NewWorkflow(CliServices cli)
 
         ide ??= DefaultIde(selectedTools);
 
-        if (interactive)
-        {
-            AskUsageTelemetry();
-        }
-
         var context = new ProjectContext { Name = name, Directory = directory, Platforms = platforms, Template = selection, BuildProperties = request.Properties };
         var administrator = await AdministratorNeeds.FindAsync(cli, selectedTools, needs, request.NoSetup is false && request.NoWorkloads is false, cancellationToken);
         var runMode = ProjectRun.Mode(cli, selection.Aspire, request.NoBuild, request.NoRun);
@@ -478,24 +473,6 @@ public sealed partial class NewWorkflow(CliServices cli)
         return IdeLocator.FindVsCode(cli.Environment, cli.Runner) is not null || selectedTools.Any(t => t.Tool.Id is "vscode")
             ? IdeLocator.VsCode
             : IdeLocator.None;
-    }
-
-    private void AskUsageTelemetry()
-    {
-        var decision = TelemetryDecision.Resolve(cli.Environment, cli.Settings, BuildInfo.CanSendTelemetry, cli.Environment.CurrentDirectory);
-
-        if (decision.IsDefault is false || decision.CanSend is false || cli.Settings.UsageQuestionAsked)
-            return;
-
-        var share = cli.Prompter.Confirm("Also share which options and platforms you pick, anonymously? It helps decide what to make the default", false);
-        cli.Settings.UsageQuestionAsked = true;
-
-        if (share)
-        {
-            cli.Settings.Telemetry = TelemetryDecision.Name(TelemetryLevel.All);
-        }
-
-        cli.Settings.Save();
     }
 
     private async Task CreateAsync(StepRunner steps, ProjectContext context, TemplateSelection selection, NewRequest request, Guid? projectId, CancellationToken cancellationToken)

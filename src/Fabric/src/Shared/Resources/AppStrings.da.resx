@@ -11414,7 +11414,7 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>Hvad det rapporterer, og hvad aldrig</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>Om hvert trin lykkedes, hvor lang tid det tog, og dets fejl, så mislykkede kørsler bliver rettet. Aldrig dit projekts navne, stier, filer, prompts eller nøgler. Dette slår det fra:</value>
+    <value>Om hvert trin lykkedes, hvor lang tid det tog, og dets fejl, så mislykkede kørsler bliver rettet, samt de skabelonvalg og værktøjer, du vælger. Aldrig dine stier, filer, prompts eller nøgler. Dette slår alt andet end fejlrapporterne fra:</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>Skal jeg lære disse kommandoer?</value>

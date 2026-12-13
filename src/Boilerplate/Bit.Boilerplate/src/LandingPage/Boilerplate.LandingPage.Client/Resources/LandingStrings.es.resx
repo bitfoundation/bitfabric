@@ -187,7 +187,7 @@
         <value>Tu privacidad</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>Nos gustaría medir lo rápido que va este sitio y cómo se usa, para poder mejorarlo. No se recoge nada de eso hasta que aceptes, y no usamos cookies. Los errores se notifican en cualquier caso, sin revelar quién eres.</value>
+        <value>Nos gustaría ver cómo se usa este sitio, para poder mejorarlo. No se recoge nada de eso hasta que aceptes, y no usamos cookies. Lo rápido que cargan las páginas y los errores que encuentran los visitantes se notifican en cualquier caso, sin revelar quién eres.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Aceptar</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>No, gracias</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Quiero elegir</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Guardar mis preferencias</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Rendimiento y diagnóstico</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>Lo rápido que cargan y responden las páginas, y los detalles que ayudan a corregir los errores con los que se encuentran los visitantes.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Estadísticas de uso</value>
@@ -568,13 +559,13 @@
         <value>Qué recogemos</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Cuando te unes a la lista de espera: tu dirección de correo, tu nombre si nos lo das, las plataformas que elegiste, tu idioma y la página que te trajo aquí. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: cómo cargan las páginas y cuáles se leen, sin cookies y sin revelar quién eres. Siempre: los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
+        <value>Cuando te unes a la lista de espera: tu dirección de correo, tu nombre si nos lo das, las plataformas que elegiste, tu idioma y la página que te trajo aquí. Cuando usas el chat: tus preguntas, que se envían a un proveedor de IA para que las responda y no se guardan por nuestra parte. Tu navegador conserva la conversación hasta que cierras la pestaña. Solo con tu consentimiento: qué páginas se leen y qué botones se pulsan, sin cookies y sin revelar quién eres. Siempre: lo rápido que cargan las páginas y los errores que el sitio encuentra en tu navegador, sin revelar quién eres, y los registros de solicitudes del servidor, incluidas las direcciones IP, que se conservan poco tiempo por seguridad.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Por qué podemos usarlos</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Tu consentimiento, para la lista de espera y las estadísticas de uso. Nuestro interés legítimo en mantener el sitio seguro y en funcionamiento, para los registros del servidor y los informes de errores.</value>
+        <value>Tu consentimiento, para la lista de espera y las estadísticas de uso. Nuestro interés legítimo en mantener el sitio seguro, en funcionamiento y rápido, para los registros del servidor, los informes de errores y las mediciones de velocidad de las páginas.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Quién más los trata</value>

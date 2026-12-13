@@ -31,10 +31,16 @@ public partial class TrialLicenseRequestDto
 
     /// <summary>
     /// The bit Boilerplate options the project was made with, by name (<c>database</c>: <c>PostgreSQL</c>, <c>aspire</c>:
-    /// <c>true</c>, ...), sent only by someone who shares what they pick with bit CLI; null otherwise. Kept to learn which
-    /// parts of the template projects use: the trial is the same with them or without them.
+    /// <c>true</c>, ...), sent unless bit CLI's telemetry is off; null otherwise. Kept to learn which parts of the template
+    /// projects use: the trial is the same with them or without them.
     /// </summary>
     public Dictionary<string, string>? Options { get; set; }
+
+    /// <summary>The version of the bit CLI that asks, such as <c>11.0.0</c>.</summary>
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version, as its bit.json names it.</summary>
+    public string? TemplateVersion { get; set; }
 }
 
 /// <summary>What the license page sends for a project's free license, from the link bit CLI printed.</summary>
@@ -62,6 +68,18 @@ public partial class IssueLicenseRequestDto
 
     /// <summary>The team that holds the license, one the signed-in account is a member of (See ILicenseController.GetTeams).</summary>
     public Guid TeamId { get; set; }
+
+    /// <summary>The version of the bit CLI that printed the link.</summary>
+    public string? CliVersion { get; set; }
+
+    /// <summary>
+    /// The bit Boilerplate options the project was made with, from its bit.json, which the link carries unless bit CLI's
+    /// telemetry is off; null otherwise. The license is the same with them or without them.
+    /// </summary>
+    public Dictionary<string, string>? Options { get; set; }
+
+    /// <summary>The project's bit Boilerplate version, as its bit.json names it.</summary>
+    public string? TemplateVersion { get; set; }
 }
 
 /// <summary>A license as bit CLI writes it into bit.json; null when there is none to give.</summary>
