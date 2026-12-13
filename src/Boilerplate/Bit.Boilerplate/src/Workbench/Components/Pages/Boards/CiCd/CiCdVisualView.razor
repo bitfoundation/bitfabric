@@ -37,7 +37,7 @@
             <div class="lanes">
                 @foreach (var lane in ShownLanes)
                 {
-                    <div class="lane">
+                    <div class="lane @(lane.IsWarning ? "warning" : null)">
                         <span class="lane-title"><span class="step-icon"><BitIcon IconName="@lane.IconName" /></span>@lane.Title</span>
                         <ol class="lane-steps">
                             @foreach (var step in lane.Steps)

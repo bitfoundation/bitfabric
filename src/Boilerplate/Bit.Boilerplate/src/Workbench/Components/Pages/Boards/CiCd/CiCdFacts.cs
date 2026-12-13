@@ -10,8 +10,8 @@ public sealed record CiCdTier(string Label, CiCdJob[] Jobs);
 /// <summary>A step on the way from a change to an environment: a label, and the tag, command or result under it.</summary>
 public sealed record CiCdStep(string Label, string? Detail = null);
 
-/// <summary>A way to an environment, from the change to the environment running it.</summary>
-public sealed record CiCdLane(string Title, string IconName, CiCdStep[] Steps);
+/// <summary>A way to an environment, from the change to the environment running it, or a way a change goes, warned against when it breaks something.</summary>
+public sealed record CiCdLane(string Title, string IconName, CiCdStep[] Steps, bool IsWarning = false);
 
 /// <summary>Which version of the apps users reach while a step of the server's deployment runs.</summary>
 public enum CiCdServing
@@ -126,7 +126,7 @@ public static class CiCdFacts
             new("The migration adds Sku, required", "EF gives the rows already there \"\""),
             new("The old version still serves", "the rows it saves leave Sku out: \"\" too"),
             new("The new version starts", "and finds products with an empty Sku")
-        ]),
+        ], IsWarning: true),
         new("In two releases", BitIconName.CheckMark,
         [
             new("Release 1 adds Sku, optional", "and fills it for the rows already there"),

@@ -88,8 +88,8 @@ public static class ResponseCachingFacts
     private const string StatsRequest = "GET /api/v1/Statistics/GetNugetStats/bit.blazorui";
     //#if (multitenant == true)
     private const string MemberStatsRequest = StatsRequest + "?_tenant=...";
-    private const string MemberStatsNote = "signed in; the app names her tenant in the url";
-    private const string MemberStatsWhy = "UserAgnostic, with her tenant in the url: every layer keeps it, the output cache one copy per tenant.";
+    private const string MemberStatsNote = "signed in; the app names their tenant in the url";
+    private const string MemberStatsWhy = "UserAgnostic, with their tenant in the url: every layer keeps it, the output cache one copy per tenant.";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -125,8 +125,8 @@ public static class ResponseCachingFacts
             new(MemberStatsRequest, MemberStatsNote, ["1 day", "1 day", "1 day", "1 day"], MemberStatsWhy)),
         //#if (multitenant == true)
         new("A member's request that names no tenant",
-            new("GET /en-US/terms", "with her access_token cookie", ["", null, null, null], "A page's url never names a tenant, and a signed-in page is kept nowhere anyway."),
-            new(StatsRequest, "opened by the browser itself, with her cookie", ["", null, null, "1 day"], "It's the url anonymous visitors of the host ask for: only the output cache, keyed by her tenant, keeps it.")),
+            new("GET /en-US/terms", "with their access_token cookie", ["", null, null, null], "A page's url never names a tenant, and a signed-in page is kept nowhere anyway."),
+            new(StatsRequest, "opened by the browser itself, with their cookie", ["", null, null, "1 day"], "It's the url anonymous visitors of the host ask for: only the output cache, keyed by their tenant, keeps it.")),
         //#endif
         new("Behind sign-in",
             new("GET /en-US/settings", "signed in; it has no [AppResponseCache]", ["", null, null, null], "The project caches no page behind sign-in: what it shows is the user's own."),
