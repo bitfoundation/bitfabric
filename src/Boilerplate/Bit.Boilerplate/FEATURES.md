@@ -80,7 +80,7 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 <!--#endif-->
 - **Your app as an OAuth provider** (`specs/connected-apps.md`): Other apps and AI assistants sign in to your app to act for a user.
 - **Connected apps** (`specs/connected-apps.md`): Users see which apps and AI assistants they gave access, and revoke them.
-- **Connected apps** (`specs/connected-apps.md`): Users let their own scripts, integrations and AI assistants act for them, through OAuth or API keys, and revoke that access any time.
+- **Access for scripts and integrations** (`specs/connected-apps.md`): Users let their own scripts and integrations into their account, through OAuth or API keys.
 
 ## Access & tenants
 

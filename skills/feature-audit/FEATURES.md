@@ -94,7 +94,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | impersonation | Sign in as a user for support | 2 | Support staff see the app as a user sees it, with every use recorded. | code |
 | oauth-provider | Your app as an OAuth provider | 2 | Other apps and AI assistants sign in to your app to act for a user. | code |
 | connected-apps | Connected apps | 2 | Users see which apps and AI assistants they gave access, and revoke them. | code |
-| personal-api-keys | Connected apps | 2 | Users let their own scripts, integrations and AI assistants act for them, through OAuth or API keys, and revoke that access any time. | code |
+| personal-api-keys | Access for scripts and integrations | 2 | Users let their own scripts and integrations into their account, through OAuth or API keys. | code |
 | guest-mode | Try before signing up | 2 | Visitors use the app anonymously and keep their work when they sign up. | code |
 
 ## Access & tenants (`access`)
