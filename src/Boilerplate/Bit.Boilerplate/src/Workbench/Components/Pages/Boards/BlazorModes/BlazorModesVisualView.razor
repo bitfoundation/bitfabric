@@ -85,5 +85,37 @@
                 }
             </div>
             break;
+        @*#if (offlineDb != true)*@
+
+        case BlazorModesVisuals.AutoVisits:
+            <div class="autos" role="table" aria-label="Where Blazor Auto runs each visit">
+                <div class="auto-row auto-heads" role="row">
+                    <span class="auto-device" role="columnheader">Device</span>
+                    @for (var i = 1; i <= 3; i++)
+                    {
+                        <span class="auto-head" role="columnheader">Visit @i</span>
+                    }
+                </div>
+                @foreach (var device in BlazorModesFacts.AutoDevices)
+                {
+                    <div class="auto-row" role="row">
+                        <span class="auto-device" role="rowheader">
+                            <strong>@device.Name</strong>
+                            <span>@device.Note</span>
+                        </span>
+                        @foreach (var visit in device.Visits)
+                        {
+                            <span class="auto-visit @(visit.InBrowser ? "browser" : null)" role="cell">
+                                <BitIcon IconName="@(visit.InBrowser ? BitIconName.Globe : BitIconName.Server)" />
+                                <strong>@(visit.InBrowser ? "In the browser" : "On the server")</strong>
+                                <span class="auto-measure">measured @(visit.MeasuredFast ? "fast" : "slow")</span>
+                            </span>
+                        }
+                    </div>
+                }
+            </div>
+            <p class="caption">A visit measured slow keeps the next one on the server; one measured fast lets the next one run in the browser.</p>
+            break;
+        @*#endif*@
     }
 </div>

@@ -226,7 +226,18 @@ public static class WorkbenchBoardCatalog
                 new(2, "2026-12-06T23:00:00+01:00", "A deployed app runs Blazor Auto, or WebAssembly with the offline database, and the CD compiles its WebAssembly app ahead of time."),
                 new(3, "2026-12-07T12:00:00+01:00", "The WebAssembly app runs on the interpreter; the CD's ahead-of-time compilation is a commented step to turn on."),
                 new(4, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps."),
-                new(5, "2026-12-12T22:05:52+01:00", "Names the service worker mode the project ships with: FullOffline with the offline database, NoPrerender without it.")
+                new(5, "2026-12-12T22:05:52+01:00", "Names the service worker mode the project ships with: FullOffline with the offline database, NoPrerender without it."),
+                //#if (offlineDb != true)
+                new(6, "2026-12-13T18:10:00+01:00", "Blazor Auto starts on the server and keeps a device there until it measures fast enough; the InitialPrerender demo is todo.bitfabric.co.")
+                //#else
+                //#if (IsInsideProjectTemplate == true)
+                /*
+                //#endif
+                new(6, "2026-12-13T18:10:00+01:00", "The InitialPrerender demo is todo.bitfabric.co.")
+                //#if (IsInsideProjectTemplate == true)
+                */
+                //#endif
+                //#endif
             ]
         },
         new("force-update", "Force update", "How an app too old for the server is made to update on its very next request: the headers, ForceUpdateMiddleware, SupportedAppVersions, the snack bar and each platform's update, stop by stop.", BitIconName.Download, typeof(ForceUpdateBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
@@ -238,12 +249,13 @@ public static class WorkbenchBoardCatalog
                 new(3, "2026-12-13T01:20:00+01:00", "The hub connection's excerpt reaches the server at the app's own HttpClient address.")
             ]
         },
-        new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, and how a change purges it, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("response-caching", "Response caching", "How a page or an api answer is cached in the app's memory, the browser, the CDN edge and the output cache, who may share it, how a change purges it, and which caches keep each case, stop by stop.", BitIconName.SpeedHigh, typeof(ResponseCachingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
             Versions =
             [
                 new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps.")
+                new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps."),
+                new(3, "2026-12-13T18:10:00+01:00", "Adds Case by case: which caches keep a pre-rendered page and a JSON api answer, by language, sign-in and more.")
             ]
         },
         new("logging-telemetry-health", "Logging, OpenTelemetry and health checks", "How the app logs, traces and measures, where its telemetry goes and what is sampled, and how its health checks tell a load balancer and bit Fabric how it is, stop by stop.", BitIconName.Health, typeof(LoggingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
@@ -259,12 +271,27 @@ public static class WorkbenchBoardCatalog
             Versions =
             [
                 new(1, "2026-12-05T21:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
-                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's job and LINUX_UPDATE_FILES_URL.")
+                new(2, "2026-12-08T20:00:00+01:00", "Adds the Linux app's job and LINUX_UPDATE_FILES_URL."),
+                //#if (aspire == true)
+                new(3, "2026-12-13T18:10:00+01:00", "Adds Zero downtime: why a new required column takes two releases. A setting only the server reads goes out by re-running deploy server, with no build.")
+                //#else
+                //#if (IsInsideProjectTemplate == true)
+                /*
+                //#endif
+                new(3, "2026-12-13T18:10:00+01:00", "Settings and secrets: a value built into the apps needs a new build.")
+                //#if (IsInsideProjectTemplate == true)
+                */
+                //#endif
+                //#endif
             ]
         },
-        new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
+        new("automated-testing", "Automated testing (Unitigration tests)", "How the tests run the real app and fake only what they must: the test server, AppClient, Playwright, bUnit, unit tests, fast tests, running them and CI, stop by stop.", BitIconName.TestBeaker, typeof(TestingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
-            Versions = [new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop.")]
+            Versions =
+            [
+                new(1, "2026-12-05T22:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
+                new(2, "2026-12-13T18:10:00+01:00", "Adds Fast tests: the FastTest category, what goes in it, and running it alone after every edit.")
+            ]
         },
         new("agent-skills", "Available Agent Skills", "Which of the project's skills fits a task, how the agent picks one, ai-dlc and the skills its phases call, and where a skill lives, stop by stop.", BitIconName.Robot, typeof(AgentSkillsBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
         {
@@ -292,7 +319,8 @@ public static class WorkbenchBoardCatalog
             [
                 new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
                 new(2, "2026-12-10T09:02:00+01:00", "App links: the webcredentials entitlement, and the same files share the domain's passkeys with the apps."),
-                new(3, "2026-12-10T09:12:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet.")
+                new(3, "2026-12-10T09:12:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet."),
+                new(4, "2026-12-13T18:10:00+01:00", "Running the iOS app from Windows, with Visual Studio paired to a Mac on the network.")
             ]
         },
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)

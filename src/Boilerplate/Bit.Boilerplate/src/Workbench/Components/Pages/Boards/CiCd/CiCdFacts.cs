@@ -10,8 +10,8 @@ public sealed record CiCdTier(string Label, CiCdJob[] Jobs);
 /// <summary>A step on the way from a change to an environment: a label, and the tag, command or result under it.</summary>
 public sealed record CiCdStep(string Label, string? Detail = null);
 
-/// <summary>A way to an environment, from the change to the environment running it.</summary>
-public sealed record CiCdLane(string Title, string IconName, CiCdStep[] Steps);
+/// <summary>A way to an environment, from the change to the environment running it, or a way a change goes, warned against when it breaks something.</summary>
+public sealed record CiCdLane(string Title, string IconName, CiCdStep[] Steps, bool IsWarning = false);
 
 /// <summary>Which version of the apps users reach while a step of the server's deployment runs.</summary>
 public enum CiCdServing
@@ -118,6 +118,23 @@ public static class CiCdFacts
     ];
 
     //#if (aspire == true)
+    /// <summary>A new required column, added in one release and in two, while the old version still serves.</summary>
+    public static readonly CiCdLane[] RequiredLanes =
+    [
+        new("In one release", BitIconName.Warning,
+        [
+            new("The migration adds Sku, required", "EF gives the rows already there \"\""),
+            new("The old version still serves", "the rows it saves leave Sku out: \"\" too"),
+            new("The new version starts", "and finds products with an empty Sku")
+        ], IsWarning: true),
+        new("In two releases", BitIconName.CheckMark,
+        [
+            new("Release 1 adds Sku, optional", "and fills it for the rows already there"),
+            new("Old and new serve together", "the old one leaves it empty, the new one fills it"),
+            new("Release 2 fills what's left", "then makes it required")
+        ])
+    ];
+
     /// <summary>The server's deployment, step by step, with the version users reach meanwhile.</summary>
     public static readonly CiCdDeployStep[] DeploySteps =
     [
@@ -304,6 +321,13 @@ public static class CiCdFacts
         setting "$file" "${name#*__}" "$(printf '%s' "$value" | base64 -d)" "the $kind $name"
         """, [1, 4, 10]);
 
+    public static readonly GuideExcerpt ServerSettingOnly = new(Terminal, """
+        gh secret set SMTP_CONNECTION_STRING --env Production                     # asks for the value
+        gh run list --workflow cd-production.yml --status success --limit 1       # the run Production came from, and its id
+        gh run view <run id> --json jobs --jq '.jobs[] | {name, databaseId}'    # its jobs' ids
+        gh run rerun <run id> --job <the deploy server job's databaseId>
+        """, [4]);
+
     public static readonly GuideExcerpt SetOne = new(Terminal, """
         gh secret set LANDINGPAGE__AI__OPENAI__CHATAPIKEY --env Production   # asks for the value
         gh variable set SERVERWEB__WEBAPPRENDER__PRERENDERENABLED --env Production --body true
@@ -425,6 +449,9 @@ public static class CiCdFacts
         */
         //#endif
         //#endif
-        new("bit check, bit pipeline and bit keys (bit --help)")
+        new("bit check, bit pipeline and bit keys (bit --help)"),
+        //#if (aspire == true)
+        new("Re-running workflows and jobs", "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs", "2026-12-13"),
+        //#endif
     ];
 }

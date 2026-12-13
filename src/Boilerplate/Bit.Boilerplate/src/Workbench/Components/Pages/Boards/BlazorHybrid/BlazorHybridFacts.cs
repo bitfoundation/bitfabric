@@ -69,6 +69,7 @@ public static class BlazorHybridFacts
     [
         ["Android", "`bit run android`", "Windows, macOS and Linux"],
         ["iOS, in the iOS simulator", "`bit run ios`", "macOS"],
+        ["iOS, from Windows", "Visual Studio, paired to a Mac", "Windows, with a Mac on the network"],
         ["macOS", "`bit run macos`", "macOS"],
         ["Windows (`Boilerplate.Client.Windows`)", "`bit run windows`", "Windows"],
         ["Linux (`Boilerplate.Client.Linux`)", "`bit run linux`", "Linux with a desktop; on Windows, WSL with WSLg"]
@@ -520,6 +521,8 @@ public static class BlazorHybridFacts
         new(CdFile),
         new("Supported versions, Install .NET on Windows", "https://learn.microsoft.com/dotnet/core/install/windows#supported-versions", "2026-12-05"),
         new("Supported Windows versions, Introduction to Microsoft Edge WebView2", "https://learn.microsoft.com/microsoft-edge/webview2/#supported-windows-versions", "2026-12-05"),
-        new("Prerequisites, .NET MAUI for Linux (GTK 4) in dotnet/maui-labs", "https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4", "2026-12-08")
+        new("Prerequisites, .NET MAUI for Linux (GTK 4) in dotnet/maui-labs", "https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4", "2026-12-08"),
+        new("Pair to Mac for iOS development", "https://learn.microsoft.com/dotnet/maui/ios/pair-to-mac", "2026-12-13"),
+        new("Remote iOS Simulator for Windows", "https://learn.microsoft.com/dotnet/maui/ios/remote-simulator", "2026-12-13")
     ];
 }

@@ -131,5 +131,42 @@
                 <p class="tag-purge"><code>PurgeCache("@ResponseCachingFacts.TagPath")</code> clears all of them at once.</p>
             </div>
             break;
+
+        case ResponseCachingVisuals.Cases:
+            <div class="cases">
+                <div class="case case-heads" aria-hidden="true">
+                    <span></span>
+                    <span>Pre-rendered page</span>
+                    <span>JSON api answer</span>
+                </div>
+                @foreach (var item in ResponseCachingFacts.Cases)
+                {
+                    <section class="case">
+                        <strong class="case-name">@item.Name</strong>
+                        @foreach (var (kind, answer) in new[] { ("Pre-rendered page", item.Page), ("JSON api answer", item.Api) })
+                        {
+                            <div class="case-answer">
+                                <span class="case-kind">@kind</span>
+                                <code class="case-code" title="@answer.Code">@answer.Code</code>
+                                <span class="case-note">@answer.Note</span>
+                                <ul class="case-layers">
+                                    @for (var i = 0; i < CaseLayerNames.Length; i++)
+                                    {
+                                        var lifetime = answer.Layers[i];
+                                        <li class="case-layer @(lifetime is null ? "off" : lifetime is "" ? "none" : "on")"
+                                            title="@($"{ResponseCachingFacts.Layers[i].Name}: {(lifetime is null ? "off" : lifetime is "" ? "not on its way" : lifetime)}")">
+                                            <span class="case-layer-name">@CaseLayerNames[i]</span>
+                                            <strong>@(lifetime is null ? "off" : lifetime is "" ? "-" : lifetime)</strong>
+                                        </li>
+                                    }
+                                </ul>
+                                <span class="case-why">@answer.Why</span>
+                            </div>
+                        }
+                    </section>
+                }
+            </div>
+            <p class="cases-legend">A dash: the answer never passes that layer. A page is loaded by the browser, not by the app's <code>HttpClient</code>, so the app's memory never holds one.</p>
+            break;
     }
 </div>

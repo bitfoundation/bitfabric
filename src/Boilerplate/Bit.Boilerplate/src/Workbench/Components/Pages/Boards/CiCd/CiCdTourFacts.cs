@@ -72,7 +72,7 @@ public static class CiCdTourFacts
                 "Test runs the commit of the tag deployed to it last, from whichever branch.",
                 "To go back, run it by hand on an older tag: `gh workflow run cd-test.yml --ref test-1a2b3c4`.",
                 //#if (aspire == true)
-                "When the commit Test ran has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it does for an older commit (`DeploymentMigrations.cs`, stop 7).",
+                "When the commit Test ran has migrations the one deployed next doesn't, the deployment undoes them with the image that was running, the way it does for an older commit (`DeploymentMigrations.cs`, stop 8).",
                 //#endif
                 "Test's Android, iOS, Windows and Linux apps take the run's number as their build number, so each Test deployment installs as an update."
             ])
@@ -164,6 +164,30 @@ public static class CiCdTourFacts
             new("half", "The new version, half started", false, "A container that isn't healthy is never left serving; the deployment removes it.")
         ]));
 
+    public static readonly GuideStop Downtime = new("downtime", "Zero downtime", BitIconName.DatabaseSync, "Zero downtime: two versions on one database",
+        "A deployment never takes the app down, so for a while the old version and the new one share the database.",
+        [
+            new GuideText("No deployment stops the app to update it, so users never see it down, whatever the hour. The price is that the old version keeps running on the database the new version changes: it serves while the migrations run, then next to the new version until every new container is healthy, and for good when a new container fails after it started. So each migration has to keep the version before it working."),
+            new GuideVisual(CiCdVisuals.Required),
+            new GuideText("A new required column is the change that breaks this most often. The old version doesn't know the column, so every row it saves leaves it out:"),
+            new GuideList(
+                "For the rows already there, EF Core gives a new required column a default when it adds the migration: `\"\"`, `0` or `Guid.Empty`. The old version's new rows get it too, so the table fills with values that look real and aren't, and nothing reports them.",
+                "A required foreign key, such as a `BrandId` on products, gets `Guid.Empty`, which no brand has, so on a table that has rows the database refuses the key and the migration fails. The deployment stops there, undoes what it applied and leaves the old version serving."),
+            new GuideText("So a new required value takes two releases:"),
+            new GuideTable(["Release", "The migration", "The code"],
+            [
+                ["1", "adds the column as optional, or with a default that means something, and fills it for the rows already there", "writes it on every row it saves, and copes with a row without it"],
+                ["2, once every running version fills it", "fills the rows the old version saved meanwhile, then makes it required", "relies on it"]
+            ]),
+            new GuideText("The apps installed on phones and desktops update later than the server, so the api keeps the same promise to them, which `bit api check` holds (the Force update board, `/boards/force-update`).")
+        ],
+        new("required", "You add a required BrandId foreign key to products in one migration, and the table has rows. What happens when you deploy?",
+        [
+            new("fails", "The migration fails, and the old version keeps serving", true, "The rows already there get Guid.Empty, which no brand has, so the key can't be added; no new container has started, so users keep the old version."),
+            new("empty", "It deploys, and the products already there get no brand", false, "Guid.Empty points at no brand, so the database refuses the key and the migration fails."),
+            new("down", "The app is down until you fix the migration", false, "The migrations run while the old version serves, and a failed one starts no new container.")
+        ]));
+
     public static readonly GuideStop Data = new("data", "Migrations", BitIconName.Database, "Migrations, rollbacks and the data",
         "Migrations run while the old version still serves, so each one keeps that version working.",
         [
@@ -241,7 +265,12 @@ public static class CiCdTourFacts
                 "It asks for the rest, and an empty answer skips one: among them the files only you can make at Google and Apple for push notifications and Sign in with Apple, from which it stores their secrets (the Messaging board, `/boards/messaging`, and the Identity board, `/boards/identity`).",
                 "It also locks the repository down: only collaborators open pull requests, the workflows' token is read-only and Dependabot alerts are on."),
             new GuideTable(["Name", "Kind", "Holds"], CiCdFacts.SettingRows),
-            new GuideText("A changed value reaches an environment with its next deployment, as the apps are built and the server's files written then. To apply one without a new commit, run the workflow by hand on the tag the environment runs, such as `gh workflow run cd-production.yml --ref v1.2.3`."),
+            new GuideText("A changed value reaches an environment with its next deployment. A value built into the apps, such as `SERVER_ADDRESS`, needs a new build: run the workflow by hand on the tag the environment runs, such as `gh workflow run cd-production.yml --ref v1.2.3`, which builds and deploys that commit again."),
+            //#if (aspire == true)
+            new GuideText("A setting only the server reads, such as `SMTP_CONNECTION_STRING` or a setting of its own (next stop), needs no build. Set it with the GitHub CLI, then run only the `deploy server` job of the environment's last deployment again, here or with Re-run jobs on the run's page: it reads the environment's values afresh, writes the server's settings files and swaps the containers as every deployment does, with no downtime."),
+            new GuideCode(CiCdFacts.ServerSettingOnly),
+            new GuideCallout(true, "Within a day", "The job takes the Compose project from its run's artifacts, which are kept for a day. After that, run the workflow on the tag, as above: it builds again, and the setting goes out with it."),
+            //#endif
             new GuideText("`cd-template.yml` is the final word on what each job reads.")
         ],
         new("address", "You changed SERVER_ADDRESS in Production, and the Android app still calls the old address. Why?",
@@ -304,7 +333,7 @@ public static class CiCdTourFacts
     [
         Environments, Workflows, Test, Production, Ci, Server,
         //#if (aspire == true)
-        Data,
+        Downtime, Data,
         //#endif
         Apps, Settings,
         //#if (aspire == true)
@@ -322,6 +351,7 @@ public static class CiCdTourFacts
         new(BitIconName.Build, "No workflow runs on a pull request: run bit check; the whole suite runs in the next deployment's CI."),
         //#if (aspire == true)
         new(BitIconName.Server, "The server's images build on GitHub; your server's runner pulls them and swaps the containers with no downtime."),
+        new(BitIconName.DatabaseSync, "The old version runs on the new database for a while: a new required column is optional in one release, required in the next."),
         new(BitIconName.Database, "Migrations run while the old version serves: keep each one compatible, and its Down a real undo."),
         //#else
         //#if (IsInsideProjectTemplate == true)
@@ -333,7 +363,17 @@ public static class CiCdTourFacts
         //#endif
         //#endif
         new(BitIconName.Devices3, "The app jobs are off until you turn them on per environment; keep the Android keystore safe."),
+        //#if (aspire == true)
+        new(BitIconName.SettingsSecure, "Each environment has its own variables and secrets; bit pipeline makes or asks for each. A server-only one goes out by re-running deploy server, with no build."),
+        //#else
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
         new(BitIconName.SettingsSecure, "Each environment has its own variables and secrets; bit pipeline makes or asks for each."),
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
+        //#endif
         //#if (aspire == true)
         new(BitIconName.Settings, "Any other setting is <APP>__<Section>__<Key>: a secret for a key, a variable for the rest.")
         //#endif

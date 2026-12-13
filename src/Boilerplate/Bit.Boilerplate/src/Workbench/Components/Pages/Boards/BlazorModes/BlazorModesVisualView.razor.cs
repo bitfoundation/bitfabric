@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Workbench.Components.Pages.Boards.BlazorModes;
 
 /// <summary>A visual among the Blazor modes, pre-rendering and PWA guide's text (<see cref="BlazorModesVisuals"/>), drawn in markup on the theme's tokens.</summary>
@@ -17,4 +18,9 @@ public static class BlazorModesVisuals
 
     /// <summary>The service worker's four modes side by side, on the same rows.</summary>
     public const string WorkerModes = "worker-modes";
+    //#if (offlineDb != true)
+
+    /// <summary>Three devices' first visits under Blazor Auto: on the server or in the browser, and what each visit measured.</summary>
+    public const string AutoVisits = "auto-visits";
+    //#endif
 }

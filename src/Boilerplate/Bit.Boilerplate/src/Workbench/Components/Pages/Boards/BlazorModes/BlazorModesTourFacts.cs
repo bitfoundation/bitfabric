@@ -60,11 +60,30 @@ public static class BlazorModesTourFacts
             [
                 ["`BlazorServer`", "on the server; each click goes over a live SignalR connection", "no", "development, where the project runs it"],
                 ["`BlazorWebAssembly`", "in the browser, on .NET's WebAssembly runtime", "yes, with the service worker", "deploying with the offline database, which runs in the browser"],
+                //#if (offlineDb != true)
+                ["`BlazorAuto`", "on the server on a first visit; in the browser on later ones, once it has the WebAssembly files, on a device fast enough for it (below)", "only once it has moved to the browser", "deploying: a first visit drawn at once by the server, the later ones in the browser where the device can take it"],
+                //#else
+                //#if (IsInsideProjectTemplate == true)
+                /*
+                //#endif
                 ["`BlazorAuto`", "on the server until the browser has the WebAssembly files, then in the browser", "only once it has moved to the browser", "deploying: the first visit drawn at once by the server, the next ones in the browser"],
+                //#if (IsInsideProjectTemplate == true)
+                */
+                //#endif
+                //#endif
                 ["`BlazorSsr`", "on the server, as plain HTML with no interactivity", "no", "content alone: every page uses `SsrLayout`, with no header, nav or menu"],
                 ["WebAssembly standalone", "in the browser, from Client.Web's `index.html` on any static host", "yes, with the service worker", "production on the web, with no .NET web server"],
                 ["Blazor Hybrid", "in the app, drawn in a WebView", "its files are on the device", "the Android, iOS, Windows, macOS and Linux apps"]
             ]),
+            //#if (offlineDb != true)
+            new GuideText("Blazor Auto doesn't move every device to the browser. Starting .NET's WebAssembly runtime takes processing power a low-end phone may not have, and there the server draws the app faster. So each visit, wherever it runs, `AppClientCoordinator` adds up how long the page's scripts kept the browser busy while it started, from the browser's long animation frames: 50 ms or more marks the device to stay on Blazor Server, less clears the mark."),
+            new GuideVisual(BlazorModesVisuals.AutoVisits),
+            new GuideText("One slow start isn't a verdict: at that moment the phone may have been busy with another app. So every visit measures again, and a device measured fast moves to the browser on its next visit. Meanwhile Auto keeps downloading the WebAssembly files on a device it keeps on the server, so they are there when it moves."),
+            new GuideCode(BlazorModesFacts.SlowDevice),
+            new GuideText("Auto runs a visit in the browser when the browser already holds the WebAssembly files, which it records under `blazor-resource-hash` keys in local storage. On a marked device, `App.razor` removes those keys before Blazor starts, so Auto picks the server again:"),
+            new GuideCode(BlazorModesFacts.StayOnServer),
+            new GuideCallout(false, "Only Chromium measures", "Long animation frames are Chromium's: in Chrome, Edge and the Android browsers built on it. Firefox and Safari report none, so a device there is never marked and moves to the browser on its second visit."),
+            //#endif
             new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/dashboard) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
             new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),
             //#if (aspire == true)
