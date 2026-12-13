@@ -5,8 +5,6 @@
 <div @ref="host">
     @if (pictureType is not null)
     {
-        @* Blow's stylesheet comes with the first picture, so it doesn't hold up the page's first paint *@
-        <link rel="stylesheet" href="_content/Bit.Blow/bit-blow.css" />
         <DynamicComponent Type="pictureType" Parameters="pictureParameters" />
     }
     @ChildContent?.Invoke(pictureType is not null)
