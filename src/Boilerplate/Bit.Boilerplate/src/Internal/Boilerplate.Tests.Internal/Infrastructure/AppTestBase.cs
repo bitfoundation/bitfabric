@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using Boilerplate.Tests.Infrastructure.Components;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 using Boilerplate.Client.Core.Infrastructure.Services.Contracts;
@@ -493,12 +494,30 @@ public abstract class AppTestBase : AppPageTest
         await dbContext.Users.IgnoreQueryFilters().Where(user => userIds.Contains(user.Id)).ExecuteDeleteAsync(CancellationToken.None);
     }
 
+    /// <summary>Every cleanup runs, whatever an earlier one threw, and the failures are reported once all have run.</summary>
     [TestCleanup]
     public async ValueTask AppsCleanup()
     {
+        List<Exception> failures = [];
+
         foreach (var cleanup in cleanups)
-            await cleanup();
+        {
+            try
+            {
+                await cleanup();
+            }
+            catch (Exception exp)
+            {
+                failures.Add(exp);
+            }
+        }
 
         cleanups.Clear();
+
+        if (failures is [var failure])
+            ExceptionDispatchInfo.Throw(failure);
+
+        if (failures.Count > 1)
+            throw new AggregateException("More than one cleanup of the test failed.", failures);
     }
 }

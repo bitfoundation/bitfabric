@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- End-to-end tests against a deployed bit Fabric (Test, see appsettings.json): the web app (category Web), the
+         Windows and Android apps (Windows, Android) and the api over http (Api). They sign in and change data, so they
+         never run against Production, nor in ci-fabric or bit check, which leaves out every project named *E2E*.
+         RunTests.bat runs them stage by stage. -->
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <!-- The Test site's accounts, already kept under this id on the machines that run the suite. -->
+        <UserSecretsId>bit-fabric-test-site</UserSecretsId>
+        <RunSettingsFilePath>$(MSBuildProjectDirectory)\.runsettings</RunSettingsFilePath>
+        <TestingPlatformCommandLineArguments>--settings $(MSBuildProjectDirectory)/.runsettings --report-trx --report-trx-filename TestResults.trx --results-directory ./TestResults</TestingPlatformCommandLineArguments>
+        <EnableMSTestRunner>true</EnableMSTestRunner>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Playwright.MSTest.v4" />
+        <PackageReference Include="MSTest" />
+        <PackageReference Include="Otp.NET" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Tests\Bit.Fabric.Tests.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Using Include="System.Diagnostics" />
+        <Using Include="System.Globalization" />
+        <Using Include="System.Net" />
+        <Using Include="System.Text.Json" />
+        <Using Include="System.Text.Json.Nodes" />
+        <Using Include="System.Text.RegularExpressions" />
+        <Using Include="Bit.Fabric.Shared" />
+        <Using Include="Bit.Fabric.Shared.Infrastructure.Services" />
+        <Using Include="Bit.Fabric.Shared.Features.Identity" />
+        <Using Include="Bit.Fabric.Shared.Features.Identity.Dtos" />
+        <Using Include="Bit.Fabric.Client.Core.Infrastructure.Services" />
+        <Using Include="Bit.Fabric.Client.Core.Infrastructure.Services.Contracts" />
+        <Using Include="Bit.Fabric.Tests.Infrastructure" />
+        <Using Include="Bit.Fabric.Tests.Infrastructure.Components" />
+        <Using Include="Bit.Fabric.Tests.Features.Identity" />
+        <Using Include="Bit.Fabric.Tests.Features.Layout" />
+        <Using Include="Bit.BlazorUI" />
+        <Using Include="Bit.Fabric.E2ETests.Infrastructure" />
+        <Using Include="Bit.Fabric.E2ETests.Infrastructure.Services" />
+        <Using Include="ModelContextProtocol.Client" />
+        <Using Include="Microsoft.Extensions.Configuration" />
+        <Using Include="Microsoft.Extensions.DependencyInjection" />
+        <Using Include="Microsoft.Extensions.Hosting" />
+        <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+        <Using Include="Microsoft.Playwright" />
+        <Using Include="Microsoft.Playwright.MSTest" />
+    </ItemGroup>
+
+</Project>
