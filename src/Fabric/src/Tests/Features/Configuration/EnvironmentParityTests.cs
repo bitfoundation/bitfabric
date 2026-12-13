@@ -21,6 +21,7 @@ public class EnvironmentParityTests
     private static readonly HashSet<string> environmentOwnSettings = new(StringComparer.OrdinalIgnoreCase)
     {
         "WindowsDownloadUrl", // Each environment's own installer, on its own hostname (bitfabric-internal/specs/build-and-ship.md).
+        "BlazorMode", // Test runs every visit on its AOT build, Production Blazor Auto (bitfabric-internal/specs/build-and-ship.md).
     };
 
     [TestMethod]
