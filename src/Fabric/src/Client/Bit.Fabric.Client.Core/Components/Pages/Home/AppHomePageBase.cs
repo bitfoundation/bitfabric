@@ -151,7 +151,9 @@ public abstract partial class AppHomePageBase : AppPageBase
 
         if (dock is not null)
         {
-            _ = dock.SetShown(IsCtaShown);
+            // Not awaited, so the wrapper logs what fails (e.g. a render as a Blazor Server circuit goes) instead of losing it
+            var shown = IsCtaShown;
+            _ = WrapHandled(() => dock.SetShown(shown))();
         }
     }
 
