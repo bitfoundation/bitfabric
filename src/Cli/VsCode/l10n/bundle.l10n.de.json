@@ -16,5 +16,10 @@
     "It runs {0} in a terminal. Once it's done, press Try again.": "Das führt {0} in einem Terminal aus. Wenn es fertig ist, klicken Sie auf „Erneut versuchen“.",
     "bit couldn't open this page": "bit konnte diese Seite nicht öffnen",
     "Your AI can find out why: copy what bit said below into its chat, or try again.": "Ihre KI kann herausfinden, warum: Kopieren Sie, was bit unten ausgegeben hat, in ihren Chat, oder versuchen Sie es erneut.",
-    "bit didn't start within a minute.": "bit ist nicht innerhalb einer Minute gestartet."
+    "bit didn't start within a minute.": "bit ist nicht innerhalb einer Minute gestartet.",
+    "Open the bit tab": "bit-Tab öffnen",
+    "No folder is open": "Kein Ordner geöffnet",
+    "This folder isn't a project made with bit Fabric": "Dieser Ordner ist kein Projekt, das mit bit Fabric erstellt wurde",
+    "Open the folder of a project made with bit Fabric to pick your AI, see your Workbench and get started.": "Öffnen Sie den Ordner eines Projekts, das mit bit Fabric erstellt wurde, um Ihre KI zu wählen, Ihre Workbench zu sehen und loszulegen.",
+    "Open Folder…": "Ordner öffnen…"
 }

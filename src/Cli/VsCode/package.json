@@ -41,11 +41,21 @@
     "activationEvents": [
         "workspaceContains:bit.json",
         "workspaceContains:*/bit.json",
-        "workspaceContains:*/*/bit.json"
+        "workspaceContains:*/*/bit.json",
+        "onStartupFinished"
     ],
     "main": "./out/extension.js",
     "l10n": "./l10n",
     "contributes": {
+        "icons": {
+            "bit-logo": {
+                "description": "bit",
+                "default": {
+                    "fontPath": "media/bit.woff",
+                    "fontCharacter": "\\E000"
+                }
+            }
+        },
         "viewsContainers": {
             "activitybar": [
                 {
@@ -60,8 +70,7 @@
                 {
                     "type": "webview",
                     "id": "bit.view",
-                    "name": "bit",
-                    "when": "bit.isProject"
+                    "name": "bit"
                 }
             ]
         },
@@ -70,7 +79,7 @@
                 "command": "bit.openTab",
                 "title": "%command.openTab%",
                 "category": "bit",
-                "icon": "$(preview)"
+                "icon": "$(bit-logo)"
             },
             {
                 "command": "bit.restart",
@@ -80,23 +89,26 @@
             }
         ],
         "menus": {
+            "editor/title": [
+                {
+                    "command": "bit.openTab",
+                    "when": "activeWebviewPanelId != 'bit.tab'",
+                    "group": "navigation"
+                }
+            ],
             "view/title": [
                 {
                     "command": "bit.openTab",
-                    "when": "view == bit.view",
+                    "when": "view == bit.view && bit.isProject",
                     "group": "navigation"
                 },
                 {
                     "command": "bit.restart",
-                    "when": "view == bit.view",
+                    "when": "view == bit.view && bit.isProject",
                     "group": "navigation"
                 }
             ],
             "commandPalette": [
-                {
-                    "command": "bit.openTab",
-                    "when": "bit.isProject"
-                },
                 {
                     "command": "bit.restart",
                     "when": "bit.isProject"
