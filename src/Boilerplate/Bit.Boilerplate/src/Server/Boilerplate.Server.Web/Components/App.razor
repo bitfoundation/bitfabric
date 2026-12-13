@@ -182,14 +182,15 @@
         @*#if (offlineDb != true)*@
         if (renderMode is InteractiveAutoRenderMode)
         {
-            @* Without blazor-resource-hash, Blazor Auto runs a visit on Blazor Server. It goes before every start of a device
-               AppClientCoordinator found too slow for WebAssembly, since the download Auto still runs on such a visit writes it back. *@
+            @* Without its blazor-resource-hash keys (.NET 10 writes blazor-resource-hash:<assembly>, .NET 11 that and blazor-resource-hash),
+               Blazor Auto runs a visit on Blazor Server. They go before every start of a device AppClientCoordinator found too slow for
+               WebAssembly, since the download Auto still runs on such a visit writes them back. *@
             <Script>
                 (() => {
                     const start = Blazor.start;
                     Blazor.start = options => {
                         if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                            localStorage.removeItem('blazor-resource-hash');
+                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k));
                         }
                         return start(options);
                     };

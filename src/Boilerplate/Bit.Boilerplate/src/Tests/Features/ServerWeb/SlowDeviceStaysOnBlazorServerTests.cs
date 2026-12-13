@@ -6,11 +6,13 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 /// <summary>
 /// Under Blazor Auto, a device whose scripts take 50 ms or more of long animation frames to start a page stays on Blazor
 /// Server (See AppClientCoordinator and App.razor), though the WebAssembly download Auto runs on each of its visits writes
-/// blazor-resource-hash back. The CPU is slowed down twentyfold, so the measure doesn't depend on the machine running the test.
+/// its blazor-resource-hash keys back. The CPU is slowed down twentyfold, so the measure doesn't depend on the machine running the test.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
 {
+    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))";
+
     [TestMethod]
     public async Task SlowDeviceStaysOnBlazorServer()
     {
@@ -40,7 +42,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
 
         await Page.GotoAsync(url);
         await Page.WaitForFunctionAsync($"() => localStorage.getItem('{AppClientCoordinator.StayOnBlazorServerKey}') !== null");
-        await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+        await Page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
 
         foreach (var nextVisit in new[] { 2, 3 })
         {
@@ -48,7 +50,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
             await Page.GotoAsync(url);
             await Page.WaitForBlazorInteractive();
             Assert.Contains(visit, circuits, $"Visit {visit} of a slow device runs on a circuit.");
-            await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+            await Page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
         }
     }
 }
