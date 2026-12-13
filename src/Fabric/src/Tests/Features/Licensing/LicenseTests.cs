@@ -122,7 +122,7 @@ public partial class LicenseTests
     }
 
     /// <summary>
-    /// The template options someone who shares what they pick sends are kept with the trial, as JSON the database can query;
+    /// The template options bit CLI sends unless its telemetry is off are kept with the trial, as JSON the database can query;
     /// more of them than any template has are left out rather than refused, and the trial is the same either way.
     /// </summary>
     [TestMethod]
@@ -146,7 +146,41 @@ public partial class LicenseTests
         Assert.AreEqual("PostgreSQL", postgres, "Kept as JSON the database reads by option.");
         Assert.AreEqual("trial", flood.GetProperty("plan").GetString(), "Too many options still get the trial.");
         Assert.IsNull((await TrialOf(server, tooMany)).Options);
-        Assert.IsNull((await TrialOf(server, none)).Options, "Without sharing, nothing is kept.");
+        Assert.IsNull((await TrialOf(server, none)).Options, "Without them, nothing is kept.");
+    }
+
+    /// <summary>
+    /// A trial, and a license the license page issues from bit CLI's link, keep the versions of bit CLI and bit Boilerplate
+    /// they name, and the license the options the link carried; a version no version looks like is left out rather than refused.
+    /// </summary>
+    [TestMethod]
+    public async Task TheVersions_Should_BeKeptWithTheTrialAndTheLicense()
+    {
+        await using var server = await StartServer();
+        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
+        await using var client = await SignIn(server, email);
+        var licenses = client.GetController<ILicenseController>();
+        var versioned = Guid.NewGuid();
+        var odd = Guid.NewGuid();
+        var licensed = Guid.NewGuid();
+
+        await licenses.Trial(new() { Project = versioned, Name = "Contoso", Commit = NewCommit(), CliVersion = "11.0.0-pre-26", TemplateVersion = "11.0.0" }, TestContext.CancellationToken);
+        await licenses.Trial(new() { Project = odd, Name = "Contoso", Commit = NewCommit(), CliVersion = "<b>11</b>", TemplateVersion = new string('1', 51) }, TestContext.CancellationToken);
+
+        var team = await CreateTeam(client, "Contoso Labs");
+        var issued = await licenses.Issue(new() { Project = licensed, Name = "Contoso", Commit = NewCommit(), TeamId = team, CliVersion = "11.0.0", TemplateVersion = "11.0.0-pre-24", Options = new() { ["database"] = "PostgreSQL" } }, TestContext.CancellationToken);
+
+        var trial = await TrialOf(server, versioned);
+        Assert.AreEqual("11.0.0-pre-26", trial.CliVersion);
+        Assert.AreEqual("11.0.0", trial.TemplateVersion);
+        Assert.IsNull((await TrialOf(server, odd)).CliVersion);
+        Assert.IsNull((await TrialOf(server, odd)).TemplateVersion);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var license = await scope.ServiceProvider.GetRequiredService<AppDbContext>().IssuedLicenses.IgnoreQueryFilters().SingleAsync(row => row.ProjectId == issued.ProjectId, TestContext.CancellationToken);
+        Assert.AreEqual("11.0.0", license.CliVersion);
+        Assert.AreEqual("11.0.0-pre-24", license.TemplateVersion);
+        Assert.AreEqual("PostgreSQL", JsonSerializer.Deserialize(license.Options!, AppJsonContext.Default.DictionaryStringString)!["database"], "The options the link carried, as a trial keeps them.");
     }
 
     /// <summary>

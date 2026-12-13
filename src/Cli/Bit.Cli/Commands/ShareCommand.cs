@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
+using Bit.Cli.Sharing;
 using Bit.Cli.Tools;
 using Spectre.Console;
 
@@ -27,7 +28,7 @@ public static partial class ShareCommand
 
         var hostnameOption = new Option<string?>("--hostname") { Description = "A name on your own domain in Cloudflare, such as dev.example.com, for a link that stays the same, which Sign in with Apple needs. It needs a Cloudflare account: the first time, Cloudflare's sign-in opens in the browser, where you pick the domain, and the key it gives stays with cloudflared in ~/.cloudflared. The name mustn't have a DNS record of its own yet.", HelpName = "name" };
 
-        var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as *@example.com, each after a code Cloudflare emails them. Repeat it, or separate them with commas. It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
+        var allowedMailOption = new Option<string[]>("--allowed-mail") { Description = "Open the link only to these email addresses, or to every address of a domain written as *@example.com, each after a code Cloudflare emails them; a sign-in lasts four hours. Repeat it, or separate them with commas. It needs no account, and doesn't go with --hostname: a link on your own domain is limited with Cloudflare Access, in your Cloudflare account.", HelpName = "email" };
 
         var command = new Command("share", "Give a port or address on this device a public https link that opens on any other device, such as a phone or a teammate's computer, and keep it open until Ctrl+C. Anyone who has the link can open it, unless --allowed-mail names who may.")
         {
@@ -102,7 +103,7 @@ public static partial class ShareCommand
             cli.Console.StepWarning($"Nothing answers at {Authority(target)} yet, so the link shows an error page until something does.");
         }
 
-        var tunnel = hostname is null ? Cloudflared.QuickTunnel(cli.Environment, target, allowedMail) : Cloudflared.NamedTunnel(cli.Environment, target, hostname);
+        var tunnel = hostname is null ? Cloudflared.QuickTunnel(cli.Environment, target) : Cloudflared.NamedTunnel(cli.Environment, target, hostname);
         var announced = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         var refused = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var gate = new object();
@@ -131,20 +132,48 @@ public static partial class ShareCommand
         }
 
         using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var running = cli.Runner.RunAsync(tunnel with { OnOutputLine = OnLine }, stop.Token);
+        using var ownHandler = allowedMail.Count > 0 && cli.Http is null ? new HttpClientHandler { AllowAutoRedirect = false } : null;
+        Task<ProcessResult>? running = null;
+        SignInGate? signInGate = null;
 
         // Closing the terminal stops the link too: on Windows, cloudflared has a console of its own, which isn't closed with it
         using var hangUp = PosixSignalRegistration.Create(PosixSignal.SIGHUP, signal =>
         {
             signal.Cancel = true;
             stop.Cancel();
-            running.ContinueWith(_ => { }, TaskScheduler.Default).Wait(TimeSpan.FromSeconds(4));
+            running?.ContinueWith(_ => { }, TaskScheduler.Default).Wait(TimeSpan.FromSeconds(4));
         });
 
         try
         {
             var ready = await steps.RunAsync("share-link", $"Getting a link to {Authority(target)}", async (progress, token) =>
             {
+                // The link checks Cloudflare's sign-in itself: cloudflared's --allowed-mail asks for it again seconds after each one
+                if (allowedMail.Count > 0)
+                {
+                    var http = cli.Http ?? ownHandler!;
+                    SignInTunnelGrant granted;
+
+                    try
+                    {
+                        granted = await Cloudflared.RequestSignInTunnelAsync(http, token);
+                    }
+                    catch (HttpRequestException exp)
+                    {
+                        return StepResult.Failed("Couldn't get a link", exp.Message, hint: "Check that this device is online, then run bit share again.");
+                    }
+
+                    signInGate = await SignInGate.StartAsync(target, granted.Hostname, allowedMail, new CloudflareSignIn(http, TimeProvider.System), TimeProvider.System, cli.Log.Write, token);
+                    tunnel = Cloudflared.SignInTunnel(cli.Environment, signInGate.Address, granted.Token);
+
+                    lock (gate)
+                    {
+                        link = $"https://{granted.Hostname}";
+                    }
+                }
+
+                running = cli.Runner.RunAsync(tunnel with { OnOutputLine = OnLine }, stop.Token);
+
                 using var waited = CancellationTokenSource.CreateLinkedTokenSource(token);
                 var first = await Task.WhenAny(announced.Task, refused.Task, running, Task.Delay(LinkWait, waited.Token));
                 await waited.CancelAsync();
@@ -165,11 +194,11 @@ public static partial class ShareCommand
                 lock (gate)
                 {
                     if (first == refused.Task)
-                        return StepResult.Failed($"Couldn't point {hostname} at the link", "its DNS record wasn't added", hint: $"It has to be a name on the domain you picked at Cloudflare's sign-in, without a DNS record of its own: pick another name, or delete that record in Cloudflare. cloudflared said: {lastError}") with { Attempt = tunnel.Attempt };
+                        return StepResult.Failed($"Couldn't point {hostname} at the link", "its DNS record wasn't added", hint: $"It has to be a name on the domain you picked at Cloudflare's sign-in, without a DNS record of its own: pick another name, or delete that record in Cloudflare. cloudflared said: {lastError}") with { Attempt = Shown(tunnel) };
 
                     var why = first == running ? $"cloudflared exited with {running.Result.ExitCode}" : $"none came in {LinkWait.TotalSeconds:0} seconds";
                     var said = lastError is null ? "" : $"cloudflared said: {lastError}. ";
-                    return StepResult.Failed("Couldn't get a link", why, hint: $"{said}Check that this device is online, then run bit share again.") with { Attempt = tunnel.Attempt };
+                    return StepResult.Failed("Couldn't get a link", why, hint: $"{said}Check that this device is online, then run bit share again.") with { Attempt = Shown(tunnel) };
                 }
             }, cancellationToken);
 
@@ -203,7 +232,7 @@ public static partial class ShareCommand
 
             try
             {
-                var ended = await running;
+                var ended = await running!;
 
                 lock (gate)
                 {
@@ -221,9 +250,21 @@ public static partial class ShareCommand
         finally
         {
             await stop.CancelAsync();
-            await StoppedAsync(running);
+
+            if (running is not null)
+            {
+                await StoppedAsync(running);
+            }
+
+            if (signInGate is not null)
+            {
+                await signInGate.DisposeAsync();
+            }
         }
     }
+
+    // What bit ran, without the token a link whose visitors sign in runs with
+    private static string Shown(ProcessSpec tunnel) => (tunnel with { Environment = null }).Attempt;
 
     /// <summary>
     /// The address a port or an address the user gave stands for: a port, with or without a path after it, is on localhost

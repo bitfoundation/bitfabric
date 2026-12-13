@@ -187,7 +187,7 @@
         <value>Dit privatliv</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>Vi vil gerne måle, hvor hurtigt dette site er, og hvordan det bruges, så vi kan gøre det bedre. Intet af det indsamles, før du siger ja, og vi bruger ingen cookies. Fejl rapporteres under alle omstændigheder, uden at det fremgår, hvem du er.</value>
+        <value>Vi vil gerne se, hvordan dette site bruges, så vi kan gøre det bedre. Intet af det indsamles, før du siger ja, og vi bruger ingen cookies. Hvor hurtigt siderne indlæses, og de fejl, besøgende støder på, rapporteres under alle omstændigheder, uden at det fremgår, hvem du er.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Accepter</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>Nej tak</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Lad mig vælge</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Gem mine valg</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Ydeevne og diagnostik</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>Hvor hurtigt siderne indlæses og reagerer, og de detaljer, der hjælper med at rette de fejl, besøgende støder på.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Brugsstatistik</value>
@@ -568,13 +559,13 @@
         <value>Hvad vi indsamler</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Når du skriver dig op på ventelisten: din e-mailadresse, dit fornavn, hvis du oplyser det, de platforme, du valgte, dit sprog og den side, der bragte dig hertil. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Kun med dit samtykke: hvordan siderne indlæses, og hvilke der læses, uden cookies og uden at det fremgår, hvem du er. Altid: de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
+        <value>Når du skriver dig op på ventelisten: din e-mailadresse, dit fornavn, hvis du oplyser det, de platforme, du valgte, dit sprog og den side, der bragte dig hertil. Når du bruger chatten: dine spørgsmål, som sendes til en AI-udbyder for at blive besvaret og ikke gemmes hos os. Din browser gemmer samtalen, indtil du lukker fanen. Kun med dit samtykke: hvilke sider der læses, og hvilke knapper der trykkes på, uden cookies og uden at det fremgår, hvem du er. Altid: hvor hurtigt siderne indlæses, og de fejl, sitet støder på i din browser, uden at det fremgår, hvem du er, og serverens logfiler over forespørgsler, herunder IP-adresser, som gemmes kortvarigt af hensyn til sikkerheden.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Hvorfor vi må bruge dem</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Dit samtykke for ventelisten og brugsstatistikken. Vores legitime interesse i at holde sitet sikkert og velfungerende for serverens logfiler og fejlrapporterne.</value>
+        <value>Dit samtykke for ventelisten og brugsstatistikken. Vores legitime interesse i at holde sitet sikkert, velfungerende og hurtigt for serverens logfiler, fejlrapporterne og målingerne af sidernes hastighed.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Hvem der ellers behandler dem</value>

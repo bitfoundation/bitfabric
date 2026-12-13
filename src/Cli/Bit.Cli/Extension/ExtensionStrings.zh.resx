@@ -223,8 +223,8 @@
   <data name="Language of these pages" xml:space="preserve">
     <value>这些页面的语言</value>
   </data>
-  <data name="Send bit's error reports" xml:space="preserve">
-    <value>发送 bit 的错误报告</value>
+  <data name="Send bit's reports" xml:space="preserve">
+    <value>发送 bit 的报告</value>
   </data>
   <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
     <value>用 bit Fabric 构建，第一个项目免费。</value>
@@ -232,17 +232,17 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>bit 在这台电脑上装了什么</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
-    <value>已关闭：VS Code 自身的遥测设置已关闭，所以 bit 不会从这里发送任何内容。</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>已关闭：VS Code 自身的遥测设置已关闭，所以这台电脑上的每个 bit 命令只发送失败运行的错误报告。</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>已关闭：{0} 在这台电脑上关闭了它。</value>
   </data>
-  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>当 bit 出错时，bit 会告诉开发它的人是哪一步出错、为什么出错：只有错误代码和版本，绝不包括你的代码、数据、名称或路径。关闭后，这个项目不会发送任何内容，无论是这些页面还是在其中运行的任何 bit 命令。</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>bit 会告诉开发它的人是哪一步出错、为什么出错，以及你选择了哪些模板选项和工具：绝不包括你的代码、数据、名称或路径。关闭后，这个项目只发送失败运行的错误报告，无论来自这些页面还是在其中运行的任何 bit 命令。</value>
   </data>
-  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>已关闭：这个项目不会发送任何内容，无论是这些页面还是在其中运行的任何 bit 命令。</value>
+  <data name="Off: this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>已关闭：这个项目只发送失败运行的错误报告，无论来自这些页面还是在其中运行的任何 bit 命令。</value>
   </data>
   <data name="Your Workbench" xml:space="preserve">
     <value>你的 Workbench</value>

@@ -120,7 +120,7 @@ public class VoiceCallTests
     /// A call never outlasts the ceiling in the settings: neither a user's number, stored before the ceiling was lowered,
     /// nor a default set above it.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void ACallNeverOutlastsTheCeiling()
     {
         ServerApiSettings settings = new() { MaxVoiceCallMinutes = 30, AI = new() { OpenAI = new() { RealtimeMaxCallDuration = TimeSpan.FromMinutes(90) } } };

@@ -14,6 +14,12 @@
         <!-- The name the app's launcher in the desktop's menu shows. -->
         <AssemblyTitle>$(ApplicationTitle)</AssemblyTitle>
         <ApplicationId>com.bitplatform.template</ApplicationId>
+        <!-- The app of every environment but Production is named after it, Boilerplate.Client.Linux.Test or .Development: its
+        preferences, secure storage, files, WebKitGTK's website data and Belemetry's folder are all named after the executable, so
+        the apps of two environments on one machine share none of them. PackageId names the styles.css bundle index.html links,
+        so it keeps the project's name. -->
+        <AssemblyName Condition="'$(Environment)' != 'Production'">$(MSBuildProjectName).$(Environment)</AssemblyName>
+        <PackageId>$(MSBuildProjectName)</PackageId>
         <NoWarn>$(NoWarn);ClassWithoutModifierAnalyzer</NoWarn>
         <CompressionEnabled>false</CompressionEnabled>
         <!-- Enabling compression generates `.br` and `.gz` files for static assets.

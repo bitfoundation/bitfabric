@@ -76,6 +76,28 @@ public class LicenseTests
         StringAssert.Contains(project.Host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
     }
 
+    /// <summary>
+    /// The link names this bit's version and the project's bit Boilerplate version, and the options its bit.json says it was
+    /// made with unless telemetry is off, which bit Fabric keeps with the license: a project licensed with no Trial has them too.
+    /// </summary>
+    [TestMethod]
+    [DataRow(null, true)]
+    [DataRow("off", false)]
+    public async Task TheLink_Should_NameTheVersions_AndTheOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var project = await LicensedProject.CreateAsync(variables: telemetry is null ? null : new() { ["BIT_CLI_TELEMETRY"] = telemetry });
+        File.WriteAllText(project.BitJsonPath, File.ReadAllText(project.BitJsonPath).Replace("\"template\": \"bit-bp\",",
+            "\"template\": \"bit-bp\", \"version\": \"11.0.0\", \"options\": { \"database\": \"PostgreSQL\", \"module\": \"Admin\", \"aspire\": true, \"sentry\": \"bit-option-sentry\" },"));
+
+        Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
+        StringAssert.Matches(project.Host.FlatOutput, new System.Text.RegularExpressions.Regex($"&code=[A-Za-z0-9_-]+&cli={System.Text.RegularExpressions.Regex.Escape(Uri.EscapeDataString(BuildInfo.Version))}&template=11\\.0\\.0"));
+        Assert.AreEqual(carries, project.Host.FlatOutput.Contains("&options=database:PostgreSQL,module:Admin,aspire:true ", StringComparison.Ordinal), project.Host.FlatOutput);
+        Assert.IsFalse(project.Host.FlatOutput.Contains("bit-option-", StringComparison.Ordinal), "A placeholder is no option.");
+    }
+
     [TestMethod]
     public async Task AnEditedLicense_Should_BeTreatedAsNone()
     {
@@ -574,21 +596,18 @@ public class LicenseTests
     }
 
     /// <summary>
-    /// The template options a project was made with go along with its trial while telemetry is on, as it is by default, unless
-    /// the user said no when bit new asked whether to share what they pick; never with telemetry off or a run that only logs,
-    /// and never a free-text option: an address could name the person behind it. The trial is the same either way.
+    /// The template options a project was made with go along with its trial unless telemetry is off, and
+    /// never a free-text option: an address could name the person behind it. The trial is the same either way.
     /// </summary>
     [TestMethod]
-    [DataRow(null, false, true)]
-    [DataRow(null, true, false)]
-    [DataRow("errors", false, true)]
-    [DataRow("all", true, true)]
-    [DataRow("off", false, false)]
-    [DataRow("log", false, false)]
-    public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOffOrDeclined(string? telemetry, bool askedAndDeclined, bool carries)
+    [DataRow(null, true)]
+    [DataRow("all", true)]
+    [DataRow("errors", false)]
+    [DataRow("off", false)]
+    [DataRow("log", true)]
+    public async Task BitNewsTrialRequest_Should_CarryTheTemplateOptions_UnlessTelemetryIsOff(string? telemetry, bool carries)
     {
         using var host = new TestHost(HostOs.Linux, variables: telemetry is null ? null : new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = telemetry });
-        host.Services.Settings.UsageQuestionAsked = askedAndDeclined;
         host.BitFabric.Online = true;
         host.Services.License.PublicKeys = [host.BitFabric.PublicKey];
 
@@ -601,6 +620,8 @@ public class LicenseTests
 
         using var trial = JsonDocument.Parse(host.BitFabric.Requests.Single());
         Assert.AreEqual(carries, trial.RootElement.TryGetProperty("options", out var options), trial.RootElement.ToString());
+        Assert.AreEqual(BuildInfo.Version, trial.RootElement.GetProperty("cliVersion").GetString(), "The versions go at every telemetry level.");
+        Assert.AreEqual("11.0.0", trial.RootElement.GetProperty("templateVersion").GetString());
 
         if (carries)
         {

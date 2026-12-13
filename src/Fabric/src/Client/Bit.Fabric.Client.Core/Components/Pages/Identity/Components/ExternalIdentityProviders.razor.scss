@@ -7,7 +7,9 @@ section {
 
 ::deep {
     .external-sign-in-button {
-        padding:12px;
+        padding: 12px;
+        // The logo is content, not an icon, so the minimum width of a labeled button would stretch it out of its square
+        --bit-Button-min-width: auto;
     }
 
     .lg-sep {

@@ -17,10 +17,10 @@ public class ExtensionTests
     public TestContext TestContext { get; set; } = null!;
 
     [TestMethod]
-    [DataRow("off", "all", TelemetryLevel.Off)]
+    [DataRow("off", "all", TelemetryLevel.Errors)]
     [DataRow("errors", "all", TelemetryLevel.Errors)]
-    [DataRow("all", null, TelemetryLevel.Errors)]
-    [DataRow("errors", "off", TelemetryLevel.Off)]
+    [DataRow("all", null, TelemetryLevel.All)]
+    [DataRow("errors", "off", TelemetryLevel.Errors)]
     public void VsCodesTelemetrySetting_Should_CapWhatTheProjectAllows(string cap, string? projectLevel, TelemetryLevel expected)
     {
         using var host = new TestHost(variables: new Dictionary<string, string> { [TelemetryDecision.MaxVariable] = cap });
@@ -212,6 +212,41 @@ public class ExtensionTests
         otherHost.Headers.Host = "attacker.example";
         using var rebound = await http.SendAsync(otherHost, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.BadRequest, rebound.StatusCode, "A page reached through another name is refused.");
+
+        input.Complete();
+        Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(30), TestContext.CancellationToken));
+    }
+
+    /// <summary>
+    /// The extension tells bit VS Code's telemetry setting, which bit keeps for every bit on this computer: below all it turns
+    /// bit's off in a terminal too, and back at all bit follows its own settings again.
+    /// </summary>
+    [TestMethod]
+    public async Task VsCodesTelemetrySetting_Should_BeKeptForEveryBit()
+    {
+        using var host = new TestHost();
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+        File.WriteAllText(Path.Combine(project, ProjectBit.FileName), """{ "template": "bit-bp", "version": "11.1.0", "name": "Shop" }""");
+        var input = new LineReader();
+        var output = new LineWriter();
+
+        var serving = ExtensionServer.RunAsync(host.Services, project, null, input, output, TestContext.CancellationToken);
+        await output.Lines.Reader.ReadAsync(TestContext.CancellationToken);
+
+        async Task<bool> SavedAsync(bool off)
+        {
+            for (var i = 0; i < 100 && CliSettings.Load(host.Environment).VsCodeTelemetryOff != off; i++)
+                await Task.Delay(100, TestContext.CancellationToken);
+
+            return CliSettings.Load(host.Environment).VsCodeTelemetryOff == off;
+        }
+
+        input.Send("""{"bit":"state","isKnown":true,"telemetryLevel":"off"}""");
+        Assert.IsTrue(await SavedAsync(true));
+        Assert.AreEqual(TelemetryDecision.VsCodeReason, TelemetryDecision.Resolve(host.Environment, CliSettings.Load(host.Environment), canSend: true, project).Reason);
+
+        input.Send("""{"bit":"state","isKnown":true,"telemetryLevel":"all"}""");
+        Assert.IsTrue(await SavedAsync(false));
 
         input.Complete();
         Assert.AreEqual(CliApp.ExitOk, await serving.WaitAsync(TimeSpan.FromSeconds(30), TestContext.CancellationToken));
@@ -536,6 +571,8 @@ public class ExtensionTests
         private readonly Channel<string> lines = Channel.CreateUnbounded<string>();
 
         public void Complete() => lines.Writer.Complete();
+
+        public void Send(string line) => lines.Writer.TryWrite(line);
 
         public override async ValueTask<string?> ReadLineAsync(CancellationToken cancellationToken)
         {

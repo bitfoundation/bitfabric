@@ -104,6 +104,51 @@ export class Pages implements vscode.WebviewViewProvider, vscode.WebviewPanelSer
     }
 }
 
+/** The view and the bit tab in a window without a bit project: they say so, with a button that opens one's folder. */
+export class NoProject implements vscode.WebviewViewProvider, vscode.WebviewPanelSerializer, vscode.Disposable {
+    private tab: vscode.WebviewPanel | undefined;
+
+    constructor(private readonly extensionUri: vscode.Uri) { }
+
+    resolveWebviewView(view: vscode.WebviewView): void {
+        this.show(view.webview);
+    }
+
+    async deserializeWebviewPanel(panel: vscode.WebviewPanel): Promise<void> {
+        this.adoptTab(panel);
+    }
+
+    openTab(): void {
+        if (this.tab) {
+            this.tab.reveal();
+            return;
+        }
+
+        this.adoptTab(vscode.window.createWebviewPanel(tabType, 'bit', vscode.ViewColumn.Active, options(this.extensionUri)));
+    }
+
+    private adoptTab(panel: vscode.WebviewPanel): void {
+        this.tab = panel;
+        panel.iconPath = vscode.Uri.joinPath(this.extensionUri, 'media', 'icon.png');
+        panel.onDidDispose(() => this.tab = undefined);
+        this.show(panel.webview);
+    }
+
+    private show(webview: vscode.Webview): void {
+        webview.options = options(this.extensionUri);
+        webview.html = noProject();
+        webview.onDidReceiveMessage(message => {
+            if (message?.bit === 'openFolder') {
+                void vscode.commands.executeCommand('vscode.openFolder');
+            }
+        });
+    }
+
+    dispose(): void {
+        this.tab?.dispose();
+    }
+}
+
 function options(extensionUri: vscode.Uri): vscode.WebviewOptions & vscode.WebviewPanelOptions {
     return { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, 'media')] };
 }
@@ -193,7 +238,6 @@ if (page) post(true);
 
 /** What shows when bit can't serve the pages: no bit on this computer, or one that failed to start. */
 function fallback(webview: vscode.Webview, problem: ServerProblem): string {
-    const nonce = crypto.randomBytes(16).toString('base64');
     const install = 'dotnet tool install --global Bit.Cli --prerelease; bit setup';
 
     const t = (text: string) => escape(vscode.l10n.t(text));
@@ -214,6 +258,23 @@ function fallback(webview: vscode.Webview, problem: ServerProblem): string {
 <p>${t('Your AI can find out why: copy what bit said below into its chat, or try again.')}</p>
 <pre>${escape(problem.detail)}</pre>
 ${retry}`;
+
+    return notice(body);
+}
+
+/** What the view and the bit tab say in a window without a bit project. */
+function noProject(): string {
+    const t = (text: string) => escape(vscode.l10n.t(text));
+    const heading = vscode.workspace.workspaceFolders?.length ? t("This folder isn't a project made with bit Fabric") : t('No folder is open');
+
+    return notice(`<h2>${heading}</h2>
+<p>${t('Open the folder of a project made with bit Fabric to pick your AI, see your Workbench and get started.')}</p>
+<button data-open-folder>${t('Open Folder…')}</button>`);
+}
+
+/** A page of the extension's own, in VS Code's font and colors, with buttons that ask it to act. */
+function notice(body: string): string {
+    const nonce = crypto.randomBytes(16).toString('base64');
 
     return `<!DOCTYPE html>
 <html lang="${escape(vscode.env.language)}">
@@ -237,6 +298,7 @@ const vscode = acquireVsCodeApi();
 document.querySelectorAll('[data-terminal]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'terminal', command: b.dataset.terminal })));
 document.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'retry' })));
 document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'copy', text: b.dataset.copy })));
+document.querySelectorAll('[data-open-folder]').forEach(b => b.addEventListener('click', () => vscode.postMessage({ bit: 'openFolder' })));
 </script>
 </body>
 </html>`;

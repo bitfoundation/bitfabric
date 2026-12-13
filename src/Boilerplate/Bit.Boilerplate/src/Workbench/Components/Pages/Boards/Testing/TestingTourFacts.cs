@@ -93,7 +93,6 @@ public static class TestingTourFacts
             //#if (aspire == true)
             new GuideText("After the last test, `[AssemblyCleanup]` stops the AppHost, if a test server started it."),
             //#endif
-            new GuideCallout(false, "A run of fast tests starts nothing", "`dotnet test --filter TestCategory=FastTest` runs only the tests that build no `AppTestServer`, so no container starts and no database is migrated, and the run takes seconds. A test that builds no server gets `[TestCategory(\"FastTest\")]`.")
         ],
         new("fast", "A run of the FastTest category starts no container and migrates no database. Why?",
         [
@@ -268,6 +267,31 @@ public static class TestingTourFacts
             new("never", "There's no need: it never happens", false, "One that got through would turn the sign-in page into a way to send the app's users to another site.")
         ]));
 
+    public static readonly GuideStop Fast = new("fast", "Fast tests", BitIconName.LightningBolt, "Fast tests: the ones you run after every edit",
+        "A test that builds no AppTestServer is in the FastTest category, and a run of those alone starts nothing and takes seconds.",
+        [
+            new GuideText("Most tests pay for the real app: the first server built starts the database and what it runs on, and every test then starts a server of its own. A test that needs none of that shouldn't wait for it, so a test that builds no `AppTestServer` is marked `[TestCategory(\"FastTest\")]`, and a run of that category alone skips all of it."),
+            new GuideVisual(TestingVisuals.Fast),
+            new GuideTable(["What is a FastTest", "Example"],
+            [
+                ["a unit test of code that needs no server", "`RedirectsStayOnTheAppsOriginsTests`"],
+                ["a rule over the project's files, such as no password, key or token in a settings file a deployed server reads", "`SettingsFilesHoldNoSecretsTests`"],
+                ["a bUnit test on the client's own services, with the api faked", "`AccountSectionOpensOnTheLinksTabTests`"]
+            ]),
+            new GuideCode(TestingFacts.FastExample),
+            new GuideList(
+                "From the command line, `dotnet test --filter TestCategory=FastTest` in `src/Tests`; in Visual Studio's Test Explorer, group the tests by Traits and run the `FastTest` group.",
+                "Run them after every edit, as they need nothing running. Before a pull request, also run the tests your change touches that build a server: a FastTest run proves nothing about the server, the database or the browser.",
+                "A bUnit test made with `server.CreateBunitContext()`, an integration test and a Playwright test all build a server, so none of them is a FastTest."),
+            new GuideCallout(true, "The category is a promise nothing checks", "A FastTest that builds an `AppTestServer` still passes, and the whole FastTest run then waits for the database again, as a full run does. Mark a test only when it builds no server, and take the mark off when it starts building one.")
+        ],
+        new("which", "Which of these new tests goes in the FastTest category?",
+        [
+            new("bunit", "A bUnit test that renders a form on the client's services, with the api faked", true, "It builds no server, so it starts nothing and belongs in the quick run."),
+            new("server", "A bUnit test that renders a page with server.CreateBunitContext()", false, "That context comes from a running AppTestServer, so the run would wait for the database."),
+            new("read", "An integration test that only reads data and changes nothing", false, "Reading still goes through the api of a server it builds; read-only isn't the rule, no server is.")
+        ]));
+
     public static readonly GuideStop Run = new("run", "Running them", BitIconName.Play, "Running and debugging tests",
         "From Visual Studio, VS Code or the command line, with switches in .runsettings for watching a UI test.",
         [
@@ -311,7 +335,7 @@ public static class TestingTourFacts
         ]));
 
     /// <summary>The whole guide, in the order each stop builds on the last.</summary>
-    public static readonly GuideStop[] Stops = [Kinds, Layout, Startup, Server, Api, Fakes, Playwright, Videos, Bunit, Unit, Run, Ci];
+    public static readonly GuideStop[] Stops = [Kinds, Layout, Startup, Server, Api, Fakes, Playwright, Videos, Bunit, Unit, Fast, Run, Ci];
 
     /// <summary>The guide on one screen.</summary>
     public static readonly GuideRecap[] Recap =
@@ -326,6 +350,7 @@ public static class TestingTourFacts
         new(BitIconName.Switch, "Fake only what a test can't control, in configureTestServices; everything else stays real."),
         new(BitIconName.WebComponents, "bUnit renders one component with no browser: with the api faked, or against the real server."),
         new(BitIconName.Code, "Code that needs no server gets a plain unit test, in the FastTest category."),
+        new(BitIconName.LightningBolt, "A test that builds no AppTestServer is a FastTest: --filter TestCategory=FastTest runs those after every edit, in seconds, starting nothing."),
         new(BitIconName.Play, "dotnet test in src/Tests, --filter TestCategory=FastTest for the quick ones; HEADED or PWDEBUG in .runsettings to watch."),
         new(BitIconName.Rocket, "CI tests before every deployment and keeps TestResults when they fail.")
     ];

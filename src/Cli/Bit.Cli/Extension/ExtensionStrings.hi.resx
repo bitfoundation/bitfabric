@@ -223,8 +223,8 @@
   <data name="Language of these pages" xml:space="preserve">
     <value>इन पेजों की भाषा</value>
   </data>
-  <data name="Send bit's error reports" xml:space="preserve">
-    <value>bit की एरर रिपोर्ट भेजें</value>
+  <data name="Send bit's reports" xml:space="preserve">
+    <value>bit की रिपोर्ट भेजें</value>
   </data>
   <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
     <value>bit Fabric से बनाया गया, आपके पहले प्रोजेक्ट के लिए मुफ़्त।</value>
@@ -232,17 +232,17 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>bit ने इस कंप्यूटर पर क्या सेट किया</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
-    <value>बंद: VS Code की अपनी टेलीमेट्री सेटिंग बंद है, इसलिए bit यहाँ से कुछ नहीं भेजता।</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>बंद: VS Code की अपनी टेलीमेट्री सेटिंग बंद है, इसलिए इस कंप्यूटर पर हर bit कमांड सिर्फ़ फ़ेल हुए रन की एरर रिपोर्ट भेजती है।</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>बंद: {0} इसे इस कंप्यूटर पर बंद करता है।</value>
   </data>
-  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>जब bit में कुछ गड़बड़ होती है, तो bit उसे बनाने वालों को बताता है कि कौन-सा स्टेप फ़ेल हुआ और क्यों: एरर कोड और वर्ज़न, कभी भी आपका कोड, आपका डेटा, नाम या पाथ नहीं। बंद होने पर इस प्रोजेक्ट से कुछ नहीं भेजा जाता, न इन पेजों से, न इसमें चलने वाली किसी bit कमांड से।</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>bit उसे बनाने वालों को बताता है कि कौन-सा स्टेप फ़ेल हुआ और क्यों, और आप कौन-से template विकल्प और टूल चुनते हैं: कभी भी आपका कोड, आपका डेटा, नाम या पाथ नहीं। बंद होने पर यह प्रोजेक्ट सिर्फ़ फ़ेल हुए रन की एरर रिपोर्ट भेजता है, इन पेजों से या इसमें चलने वाली किसी bit कमांड से।</value>
   </data>
-  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>बंद: इस प्रोजेक्ट से कुछ नहीं भेजा जाता, न इन पेजों से, न इसमें चलने वाली किसी bit कमांड से।</value>
+  <data name="Off: this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>बंद: यह प्रोजेक्ट सिर्फ़ फ़ेल हुए रन की एरर रिपोर्ट भेजता है, इन पेजों से या इसमें चलने वाली किसी bit कमांड से।</value>
   </data>
   <data name="Your Workbench" xml:space="preserve">
     <value>आपका Workbench</value>

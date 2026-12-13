@@ -223,8 +223,8 @@
   <data name="Language of these pages" xml:space="preserve">
     <value>Idioma de estas páginas</value>
   </data>
-  <data name="Send bit's error reports" xml:space="preserve">
-    <value>Enviar los informes de errores de bit</value>
+  <data name="Send bit's reports" xml:space="preserve">
+    <value>Enviar los informes de bit</value>
   </data>
   <data name="Made with bit Fabric, free for your first project." xml:space="preserve">
     <value>Hecho con bit Fabric, gratis para tu primer proyecto.</value>
@@ -232,17 +232,17 @@
   <data name="What bit set up on this computer" xml:space="preserve">
     <value>Qué instaló bit en esta computadora</value>
   </data>
-  <data name="Off: VS Code's own telemetry setting is off, so bit sends nothing from here." xml:space="preserve">
-    <value>Desactivado: la propia opción de telemetría de VS Code está desactivada, así que bit no envía nada desde aquí.</value>
+  <data name="Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report." xml:space="preserve">
+    <value>Desactivado: la propia opción de telemetría de VS Code está desactivada, así que cada comando de bit en este equipo solo envía el informe de error de una ejecución que falla.</value>
   </data>
   <data name="Off: {0} turns it off on this computer." xml:space="preserve">
     <value>Desactivado: {0} lo desactiva en esta computadora.</value>
   </data>
-  <data name="When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>Cuando algo falla en bit, bit les dice a quienes lo hacen qué paso falló y por qué: códigos de error y versiones, nunca tu código, tus datos, nombres ni rutas. Desactivado, no se envía nada desde este proyecto, ni desde estas páginas ni desde ningún comando de bit que se ejecute en él.</value>
+  <data name="bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>bit les dice a quienes lo hacen qué paso falló y por qué, y qué opciones de plantilla y herramientas eliges: nunca tu código, tus datos, nombres ni rutas. Desactivado, este proyecto solo envía el informe de error de una ejecución que falla, desde estas páginas o desde cualquier comando de bit que se ejecute en él.</value>
   </data>
-  <data name="Off: nothing is sent from this project, by these pages or by any bit command run in it." xml:space="preserve">
-    <value>Desactivado: no se envía nada desde este proyecto, ni desde estas páginas ni desde ningún comando de bit que se ejecute en él.</value>
+  <data name="Off: this project sends only a failed run's error report, from these pages or from any bit command run in it." xml:space="preserve">
+    <value>Desactivado: este proyecto solo envía el informe de error de una ejecución que falla, desde estas páginas o desde cualquier comando de bit que se ejecute en él.</value>
   </data>
   <data name="Your Workbench" xml:space="preserve">
     <value>Tu Workbench</value>

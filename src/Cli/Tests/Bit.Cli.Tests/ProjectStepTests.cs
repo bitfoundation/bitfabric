@@ -1,6 +1,7 @@
 ﻿using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
@@ -1048,6 +1049,21 @@ public class ProjectStepTests
         WriteRecommendations(project, "ms-dotnettools.csharp", "Anthropic.claude-code", "ms-dotnettools.csharp");
 
         CollectionAssert.AreEqual(new[] { "ms-dotnettools.csharp", "Anthropic.claude-code" }, ProjectSteps.ReadRecommendedExtensions(project.Directory).ToArray());
+    }
+
+    [TestMethod]
+    public void TheTemplate_Should_RecommendClaudeCodeAlone()
+    {
+        CollectionAssert.AreEqual(new[] { "Anthropic.claude-code" }, ProjectSteps.ReadRecommendedExtensions(TemplateDirectory()).ToArray(), "Every extension VS Code loads slows its start; the bit tab installs the other AIs");
+    }
+
+    [TestMethod]
+    public void TheTemplatesDevContainer_Should_InstallClaudeCodeAlone()
+    {
+        using var devContainer = JsonDocument.Parse(File.ReadAllText(Path.Combine(TemplateDirectory(), ".devcontainer", "devcontainer.json")), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        var extensions = devContainer.RootElement.GetProperty("customizations").GetProperty("vscode").GetProperty("extensions").EnumerateArray().Select(e => e.GetString()).ToArray();
+
+        CollectionAssert.AreEqual(new[] { "Anthropic.claude-code" }, extensions);
     }
 
     [TestMethod]

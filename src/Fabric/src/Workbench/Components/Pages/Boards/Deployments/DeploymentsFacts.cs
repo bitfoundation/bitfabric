@@ -213,7 +213,7 @@ public static class DeploymentsFacts
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"]),
             new("fabric-test-workbench", "Test Workbench", "workbench-test.bitfabric.co", BitIconName.Design,
                 ["workbench", "serverSide", "net11", "server", "prerender", "coreclr", "noModule", "compose"],
-                "Behind Cloudflare Access; Blazor Server in Development and in Production."),
+                "Blazor Server in Development and in Production."),
             new("fabric-test-windows", "Test Windows app", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net11", "hybrid", "coreclr", "x64", "r2rComposite", "appInsights", "signalR", "multitenant", "noModule", "r2"],
                 "From its next build: today's 1.0.18-build.50 is 32-bit, without ReadyToRun.",

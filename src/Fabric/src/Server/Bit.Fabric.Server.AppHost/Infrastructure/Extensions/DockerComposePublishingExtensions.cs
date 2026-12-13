@@ -130,8 +130,9 @@ public static class DockerComposePublishingExtensions
             // ServerApiSettings refuses the template's sample VAPID private key and subject outside Development.
             apiProject.WithEnvironment("AdsPushVapid__PrivateKey", builder.AddParameter("vapid-private-key", secret: true))
                 .WithEnvironment("AdsPushVapid__Subject", builder.AddParameter("vapid-subject"));
-            // Pre-rendering calls the api over the Docker Compose network rather than through its public address.
-            serverWebProject.WithEnvironment("ServerSideHttpClientBaseAddress", serverApiProject.GetEndpoint("http"));
+            // Pre-rendering and Blazor Server call the api over the Docker Compose network rather than through its public
+            // address, where the api would take this server for the visitor.
+            serverWebProject.WithEnvironment("ServerSideHttpClientBaseAddress", apiProject.GetEndpoint("http"));
 
             // The image only carries the development AppCertificate, which the api refuses outside Development. The deploy job
             // writes the environment's own pair, and the retired one while there is one, to the app-certificate folder next to

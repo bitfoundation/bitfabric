@@ -34,10 +34,18 @@ public partial class ProjectTrial
     public string? Ci { get; set; }
 
     /// <summary>
-    /// The bit Boilerplate options the project was made with, as a JSON object of each option's name and value, for someone
-    /// who shares what they pick with bit CLI; null otherwise. Only read to learn which parts of the template projects use.
+    /// The bit Boilerplate options the project was made with, as a JSON object of each option's name and value, unless bit
+    /// CLI's telemetry was off; null otherwise. Only read to learn which parts of the template projects use.
     /// </summary>
     public string? Options { get; set; }
+
+    /// <summary>The version of the bit CLI that asked for the trial.</summary>
+    [MaxLength(50)]
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version, as its bit.json named it.</summary>
+    [MaxLength(50)]
+    public string? TemplateVersion { get; set; }
 
     /// <summary>The two-letter code of the country the trial was asked from, as Cloudflare saw it, kept only with <see cref="Options"/>.</summary>
     [MaxLength(2)]

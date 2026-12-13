@@ -1,4 +1,4 @@
-// The bitplatform Network (README.md). One Worker per environment: cd-network.yml deploys it as
+// The bitplatform Network (README.md). One Worker per environment: cd-fabric-network.yml deploys it as
 // bit-fabric-network-test and bit-fabric-network-production with --name, and gives each its FABRIC_URL and its NETWORK_SECRET.
 {
     "$schema": "node_modules/wrangler/config-schema.json",

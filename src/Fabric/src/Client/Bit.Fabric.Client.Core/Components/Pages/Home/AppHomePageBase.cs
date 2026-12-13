@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
+using Bit.Fabric.Client.Core.Components.Pages.Home.Parts;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Home;
 
@@ -107,21 +108,38 @@ public abstract partial class AppHomePageBase : AppPageBase
 
     // "Get started" stays at hand down the page as a tab on the screen's edge: it shows once the
     // page's own button has scrolled away, and hides again at the closing call to action, which has its own.
+    // The tab is told, not the page rendered (See AppHomeDock).
     protected ElementReference heroActions;
     protected ElementReference finalBand;
+    protected AppHomeDock? dock;
     private ButilSubscription? heroWatch;
     private ButilSubscription? finalWatch;
     private bool isHeroInView = true;
     private bool isFinalInView;
+    private bool isDisposed;
 
-    protected bool IsCtaShown => isHeroInView is false && isFinalInView is false;
+    private bool IsCtaShown => isHeroInView is false && isFinalInView is false;
 
     protected override async Task OnAfterFirstRenderAsync()
     {
         await base.OnAfterFirstRenderAsync();
 
-        heroWatch = await heroActions.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isHeroInView = inView));
-        finalWatch = await finalBand.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isFinalInView = inView));
+        var hero = await heroActions.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isHeroInView = inView));
+        if (isDisposed)
+        {
+            // The page went while the watch was starting, so nothing else would stop it
+            await hero.DisposeAsync();
+            return;
+        }
+        heroWatch = hero;
+
+        var final = await finalBand.ObserveIntersection(JSRuntime, entries => Track(entries, inView => isFinalInView = inView));
+        if (isDisposed)
+        {
+            await final.DisposeAsync();
+            return;
+        }
+        finalWatch = final;
     }
 
     private void Track(IntersectionObserverEntry[] entries, Action<bool> setInView)
@@ -130,11 +148,19 @@ public abstract partial class AppHomePageBase : AppPageBase
             return;
 
         setInView(entries[^1].IsIntersecting);
-        _ = InvokeAsync(StateHasChanged);
+
+        if (dock is not null)
+        {
+            // Not awaited, so the wrapper logs what fails (e.g. a render as a Blazor Server circuit goes) instead of losing it
+            var shown = IsCtaShown;
+            _ = WrapHandled(() => dock.SetShown(shown))();
+        }
     }
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        isDisposed = true;
+
         if (heroWatch is not null)
             await heroWatch.DisposeAsync();
 

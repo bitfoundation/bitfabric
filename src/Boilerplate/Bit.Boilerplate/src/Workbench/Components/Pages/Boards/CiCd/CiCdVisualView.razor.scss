@@ -135,6 +135,10 @@ code {
     gap: 0.625rem;
     display: flex;
     flex-direction: column;
+
+    &.warning {
+        --tone: #{$bit-color-warning};
+    }
 }
 
 .lane-title {

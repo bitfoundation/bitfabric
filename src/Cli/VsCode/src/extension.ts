@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 import * as ai from './ai';
-import { Pages, tabViewType } from './pages';
+import { NoProject, Pages, tabViewType } from './pages';
 import { BitRequest, BitServer } from './server';
 
 /**
@@ -13,6 +13,16 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     const folder = findProject();
 
     if (!folder) {
+        const noProject = new NoProject(context.extensionUri);
+
+        context.subscriptions.push(
+            noProject,
+            statusBarItem(),
+            vscode.window.registerWebviewViewProvider('bit.view', noProject),
+            vscode.window.registerWebviewPanelSerializer(tabViewType, noProject),
+            vscode.commands.registerCommand('bit.openTab', () => noProject.openTab())
+        );
+
         return;
     }
 
@@ -33,6 +43,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         log,
         server,
         pages,
+        statusBarItem(),
         vscode.window.registerWebviewViewProvider('bit.view', pages, { webviewOptions: { retainContextWhenHidden: true } }),
         vscode.window.registerWebviewPanelSerializer(tabViewType, pages),
         vscode.commands.registerCommand('bit.openTab', () => pages!.openTab()),
@@ -72,6 +83,18 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 }
 
 export function deactivate(): void { }
+
+/** bit's mark in the Status Bar, in every window, like the AI extensions' own: it opens the bit tab. */
+function statusBarItem(): vscode.StatusBarItem {
+    const item = vscode.window.createStatusBarItem('bit.status', vscode.StatusBarAlignment.Right);
+    item.name = 'bit';
+    item.text = '$(bit-logo)';
+    item.tooltip = vscode.l10n.t('Open the bit tab');
+    item.accessibilityInformation = { label: item.tooltip };
+    item.command = 'bit.openTab';
+    item.show();
+    return item;
+}
 
 /**
  * The folder of the project's bit.json: the window's own folder, or one up to two levels below it, such as bitfabric's

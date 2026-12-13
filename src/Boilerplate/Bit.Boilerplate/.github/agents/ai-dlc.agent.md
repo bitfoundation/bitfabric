@@ -45,9 +45,7 @@ port, rebrand, landing-page, bitify-ui, template-diff and scaffold-entity, and t
 - Identify acceptance criteria, edge cases, and constraints
 - When the feature rests on rules from outside the codebase - a tax, an invoicing or payroll regulation, a retention period, a payment provider's API - research them from primary sources, with a citation for each, and note where sources disagree. They go into the spec as input for the user to decide on, and what is still undecided under its open questions
 - Write each requirement and its acceptance criteria into the specs of the features the request touches (`specs/README.md`) in the turn the user settles it, not once every question is answered, and settle the open questions there that this work depends on
-<!--#if (multitenant != true || aspire != true || redis != true || notification != true || sentry != true || appInsights != true || signalR != true || offlineDb != true || module != "Admin")-->
-- Check the requested feature against **Optional Features This Project Has Not Enabled Yet** (below) before treating any of it as new work
-<!--#endif-->
+- This project already has more than 350 business features, and the user asking for one may not know it's there: before treating a request as new work, search the whole project for the request's keywords
 - Check the request against the bit platform libraries AGENTS.md lists as not used by this project yet, before planning to hand-write it or bring in a third-party package. When one fits, propose it
 - Do NOT proceed until requirements are unambiguous
 
@@ -126,43 +124,6 @@ Merging into `main` deploys nothing: Production deploys a version when the user 
 - **Clean up.** Once the task is over - its pull request merged, by you or by the user on GitHub, closed, or the work dropped at the user's word - remove its worktree, as each one holds GBs of build output. First make sure nothing in it is uncommitted or unpushed, and ask the user when something is. Then, from the project's main working tree, run `bit worktree remove <folder> --yes`, with `--delete-branch` once its pull request is merged, and tell the user in one line how much space this freed
 - A new feature can reach a few users before everyone: guard it with an `AppFeatures` entry of its own, grant that to one user group, such as early adopters, and to the others once it has proven itself. Until then keep it out of the `members` role, which every new account joins and whose seed grants each entry outside `System` and `Management`. Offer it when the feature is big or risky, and settle it in the plan
 - When nothing deploys the branches and `main` yet - no remote, no runner, no environments or secrets - offer the **deploy** skill (`.github/agents/deploy.agent.md`), which sets that up
-
-<!--#if (multitenant != true || aspire != true || redis != true || notification != true || sentry != true || appInsights != true || signalR != true || offlineDb != true || module != "Admin")-->
-
-## Optional Features This Project Has Not Enabled Yet
-
-The features below were switched **off** when this project was generated from the `bit-bp` template, so none of their code is in this repository. They are **not** gaps for you to fill with an invented implementation: each one ships as tested source code that is fully compatible with the rest of this project. During phases 1-3, match the requested feature against this list first - what looks like a feature to build from scratch is often one of these waiting to be switched on.
-
-<!--#if (multitenant != true)-->
-*   **Multi-tenancy** (`multitenant`): tenant entity and management UI, tenant resolution, and tenant-aware EF Core global query filters.
-<!--#endif-->
-<!--#if (aspire != true)-->
-*   **.NET Aspire** (`aspire`): the `AppHost` orchestration project, service discovery and the Aspire dashboard wiring.
-<!--#endif-->
-<!--#if (redis != true)-->
-*   **Redis** (`redis`): distributed cache, Hangfire job storage, SignalR backplane and distributed lock.
-<!--#endif-->
-<!--#if (notification != true)-->
-*   **Push notifications** (`notification`): the AdsPush-based server side plus the per-platform client services for Android (FCM), iOS / macOS (APNs), Windows and Web Push.
-<!--#endif-->
-<!--#if (sentry != true)-->
-*   **Sentry** (`sentry`): errors from the server and every client head as Sentry Issues, and crash reports from the MAUI app.
-<!--#endif-->
-<!--#if (appInsights != true)-->
-*   **Azure Application Insights** (`appInsights`): Application Insights telemetry across the server and every client head.
-<!--#endif-->
-<!--#if (signalR != true)-->
-*   **SignalR, and with it the whole AI chatbot** (`signalR`): the real-time messaging hub, and the AI assistant: `AppAiChatPanel` (Bit.BlazorUI.AI's `BitAiChat`, streaming from `AppHub`) with its cards, chat history, dictation, read-aloud and voice call, the server-side `Features/Chatbot` implementation and the system prompts page. Asking for "AI" or "a chatbot" in this project means enabling `signalR`.
-<!--#endif-->
-<!--#if (offlineDb != true)-->
-*   **Offline database** (`offlineDb`): a client-side EF Core `DbContext` so the app can store and query its data on the device.
-<!--#endif-->
-<!--#if (module != "Admin")-->
-*   **Admin panel module** (`module=Admin`): the dashboard - its widgets and charts - and `BitDataGrid` CRUD pages with their controllers, one editing its rows in a modal popup and one on a page of its own.
-<!--#endif-->
-
-When the user asks for one of these, or the task needs it, tell them it is a first-class option that simply was not selected when the project was created, and once they agree, bring it in with the **template-diff** skill (`.github/agents/template-diff.agent.md`), ahead of the work that builds on it. Bringing it in waits for their go-ahead as a plan does, whether you do it yourself or hand it to another agent.
-<!--#endif-->
 
 ## Staying on the Newest bit Platform
 

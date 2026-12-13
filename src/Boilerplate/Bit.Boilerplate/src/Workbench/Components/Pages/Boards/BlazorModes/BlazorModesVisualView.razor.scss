@@ -288,3 +288,95 @@ code {
     overflow-wrap: anywhere;
     --bit-Icon-size: 0.75rem;
 }
+
+// ---- Blazor Auto: three devices' first visits, the ones in the browser in the board's tone.
+.autos {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.auto-row {
+    gap: 0.5rem;
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+
+    @include lt-md {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.auto-heads {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+
+    .auto-device {
+        @include lt-md {
+            display: none;
+        }
+    }
+}
+
+.auto-head {
+    text-align: center;
+}
+
+.auto-row:not(.auto-heads) .auto-device {
+    gap: 0.125rem;
+    display: flex;
+    align-self: center;
+    flex-direction: column;
+
+    strong {
+        font-size: 0.9375rem;
+    }
+
+    span {
+        font-size: 0.8125rem;
+        color: $bit-color-foreground-secondary;
+    }
+
+    @include lt-md {
+        margin-top: 0.5rem;
+        grid-column: 1 / -1;
+    }
+}
+
+.auto-visit {
+    @extend %card;
+    gap: 0.25rem;
+    display: flex;
+    min-height: 5.5rem;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+    --bit-Icon-size: 1.125rem;
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+
+    strong {
+        font-size: 0.8125rem;
+    }
+
+    &.browser {
+        border-color: $bit-color-primary;
+        --bit-Icon-color: #{$bit-color-primary};
+        background-color: color-mix(in srgb, #{$bit-color-primary} 8%, #{$bit-color-background-primary});
+    }
+}
+
+.auto-measure {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.caption {
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+    color: $bit-color-foreground-secondary;
+}

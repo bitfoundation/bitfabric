@@ -25,8 +25,12 @@ public class NativeAppPasskeysTests
     {
         var cancellationToken = TestContext.CancellationToken;
 
+        // The repository's assetlinks.json names no app, so the server gets one naming a test app, as a deployment gets its own.
+        var androidAppCertificate = RandomNumberGenerator.GetBytes(32);
+
         await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
+        await server.Build(configureTestApiAppServices: services => services.AddSingleton(new WebAuthnOrigins(AssetLinks("com.example.passkeys", androidAppCertificate))))
+            .Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -42,10 +46,10 @@ public class NativeAppPasskeysTests
         // The Android app makes it, under the signing certificate the domain's assetlinks.json lets use its passkeys.
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var credentialId = RandomNumberGenerator.GetBytes(16);
-        var androidOrigin = await AndroidAppOrigin(server, cancellationToken);
+        var androidOrigin = $"android:apk-key-hash:{Base64Url.EncodeToString(androidAppCertificate)}";
         await userController.CreateWebAuthnCredential(Attestation(options, rpId, credentialId, key, androidOrigin), cancellationToken);
 
-        // An app whose certificate the domain doesn't list can't sign in with it.
+        // An Android app whose certificate the domain's assetlinks.json doesn't list can't sign in with it.
         var anotherApp = $"android:apk-key-hash:{Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32))}";
         var assertionOptions = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, cancellationToken);
         var refused = await Assert.ThrowsExactlyAsync<UnknownException>(() => identityController.VerifyWebAuthAndSignIn(new() { ClientResponse = Assertion(assertionOptions, rpId, credentialId, key, anotherApp, UserHandle(options)) }, cancellationToken));
@@ -80,23 +84,20 @@ public class NativeAppPasskeysTests
     [TestMethod, TestCategory("FastTest")]
     public void ALoopbackWebApp_HasNoPasskeyOrigins_OutsideDevelopment()
     {
-        Assert.IsEmpty(WebAuthnOrigins.For(new("http://localhost:5030/"), isDevelopment: false));
-        Assert.Contains("http://localhost:5030", WebAuthnOrigins.For(new("http://localhost:5030/"), isDevelopment: true));
-        Assert.Contains("https://app.example.com", WebAuthnOrigins.For(new("https://app.example.com/"), isDevelopment: false));
+        var origins = new WebAuthnOrigins(AssetLinks("com.example.passkeys", [1, 2, 3]));
+
+        Assert.IsEmpty(origins.For(new("http://localhost:5030/"), isDevelopment: false));
+        Assert.Contains("http://localhost:5030", origins.For(new("http://localhost:5030/"), isDevelopment: true));
+        Assert.Contains("https://app.example.com", origins.For(new("https://app.example.com/"), isDevelopment: false));
     }
 
-    /// <summary>The origin Android writes for the app the web app's assetlinks.json lets use its passkeys.</summary>
-    private static async Task<string> AndroidAppOrigin(AppTestServer server, CancellationToken cancellationToken)
-    {
-        using var http = new HttpClient { BaseAddress = server.WebAppAddress };
-        var statements = await http.GetFromJsonAsync<JsonElement>(".well-known/assetlinks.json", cancellationToken);
-
-        var fingerprint = statements.EnumerateArray()
-            .First(statement => statement.GetProperty("relation").EnumerateArray().Any(relation => relation.GetString() is "delegate_permission/common.get_login_creds"))
-            .GetProperty("target").GetProperty("sha256_cert_fingerprints")[0].GetString()!;
-
-        return $"android:apk-key-hash:{Base64Url.EncodeToString(Convert.FromHexString(fingerprint.Replace(":", "")))}";
-    }
+    /// <summary>An assetlinks.json that lets <paramref name="packageName"/>, signed with <paramref name="certificate"/>, use the domain's passkeys.</summary>
+    private static JsonElement AssetLinks(string packageName, byte[] certificate) => JsonElement.Parse($$"""
+        [
+            { "relation": [ "delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds" ],
+              "target": { "namespace": "android_app", "package_name": "{{packageName}}", "sha256_cert_fingerprints": [ "{{BitConverter.ToString(certificate).Replace('-', ':')}}" ] } }
+        ]
+        """);
 
     private static byte[] UserHandle(JsonElement options) => Base64Url.DecodeFromChars(options.GetProperty("user").GetProperty("id").GetString());
 

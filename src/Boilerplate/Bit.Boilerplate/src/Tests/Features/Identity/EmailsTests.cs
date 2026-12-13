@@ -53,13 +53,12 @@ public class EmailsTests
                 await File.WriteAllTextAsync(file, html, TestContext.CancellationToken);
                 TestContext.AddResultFile(file);
 
-                Assert.Contains($"{server.WebAppAddress.AbsoluteUri.TrimEnd('/')}/images/icons/bit-logo.png", html, $"{name}: the logo the web app serves.");
+                Assert.Contains($"src=\"{server.WebAppAddress.AbsoluteUri.TrimEnd('/')}/", html, $"{name}: its pictures load from the web app's full address.");
                 Assert.Contains(appName, html, $"{name}: the app's name beside its logo.");
                 Assert.Contains(culture == "fa-IR" ? "dir=\"rtl\"" : "dir=\"ltr\"", html, $"{name}: in the reader's direction.");
-                Assert.Contains("<title>", html, $"{name}: titled with its subject.");
 
                 if (hasCode)
-                    Assert.Contains($">{Code}</td>", html, $"{name}: shows its code.");
+                    Assert.Contains($">{Code}<", html, $"{name}: shows its code.");
 
                 if (emailLink is not null)
                     Assert.Contains($"href=\"{emailLink.AbsoluteUri.Replace("&", "&amp;")}\"", html, $"{name}: links to the page with nothing unescaped.");

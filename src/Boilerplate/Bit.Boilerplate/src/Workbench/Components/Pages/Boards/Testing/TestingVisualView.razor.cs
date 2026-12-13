@@ -20,4 +20,7 @@ public static class TestingVisuals
 
     /// <summary>A failing UI test's attempts, and which of them keep a video.</summary>
     public const string Video = "video";
+
+    /// <summary>What a run of every test starts, next to a run of the FastTest category alone.</summary>
+    public const string Fast = "fast";
 }

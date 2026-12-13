@@ -34,6 +34,18 @@ public partial class LicensePage
     [Parameter, SupplyParameterFromQuery(Name = "code")]
     public string? Code { get; set; }
 
+    /// <summary>The version of the bit CLI that printed the link.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "cli")]
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "template")]
+    public string? TemplateVersion { get; set; }
+
+    /// <summary>The options in the project's bit.json, as <c>name:value,...</c>; empty while bit CLI's telemetry is off.</summary>
+    [Parameter, SupplyParameterFromQuery(Name = "options")]
+    public string? Options { get; set; }
+
     private bool isLoading = true;
     private bool redirectToSignIn;
     private bool isIssuing;
@@ -107,6 +119,17 @@ public partial class LicensePage
         }
     }
 
+    private static Dictionary<string, string>? OptionsOf(string? options)
+    {
+        var pairs = (options ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(pair => pair.Split(':', 2))
+            .Where(pair => pair is [{ Length: > 0 }, _])
+            .DistinctBy(pair => pair[0], StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(pair => pair[0], pair => pair[1], StringComparer.OrdinalIgnoreCase);
+
+        return pairs.Count > 0 ? pairs : null;
+    }
+
     /// <summary>The short name follows the team's name until someone edits it: lowercase letters, digits and dashes.</summary>
     private void TitleChanged(string? title)
     {
@@ -151,7 +174,10 @@ public partial class LicensePage
                 Name = ProjectName,
                 Commit = Commit,
                 Code = Code,
-                TeamId = Guid.Parse(selectedTeamId!)
+                TeamId = Guid.Parse(selectedTeamId!),
+                CliVersion = CliVersion,
+                TemplateVersion = TemplateVersion,
+                Options = OptionsOf(Options)
             }, CurrentCancellationToken);
         }
         catch (ConflictException exception) when (exception.Key is nameof(AppStrings.LicenseFreeLicenseUsed) or nameof(AppStrings.LicenseFreeLicensesUsed))

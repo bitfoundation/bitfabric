@@ -129,7 +129,8 @@
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
     @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
-        @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none. *@
+        @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
+           visit Blazor Auto runs on WebAssembly removes them as it starts (See Client.Web's Program.cs). *@
         if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
         {
             <AppReconnectIndicator />
@@ -162,6 +163,22 @@
                             circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl(`_blazor?culture=${culture}`); } },
                             webAssembly: { ...options?.webAssembly, applicationCulture: culture }
                         } : options);
+                    };
+                })();
+            </Script>
+        }
+        if (renderMode is InteractiveAutoRenderMode)
+        {
+            @* Without blazor-resource-hash, Blazor Auto runs a visit on Blazor Server. It goes before every start of a device
+               AppClientCoordinator found too slow for WebAssembly, since the download Auto still runs on such a visit writes it back. *@
+            <Script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => {
+                        if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
+                            localStorage.removeItem('blazor-resource-hash');
+                        }
+                        return start(options);
                     };
                 })();
             </Script>

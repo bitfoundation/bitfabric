@@ -116,6 +116,42 @@ jobs:
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
 #endif
 
+      # The app link files name the apps that may open the site's links and use its passkeys. Each environment's site names
+      # only its own app, APP_ID, with the fingerprint read from the key its Android app is signed with.
+      - name: Name only this environment's app in the app link files
+        env:
+          APP_ID: ${{ vars.APP_ID }}
+          ANDROID_RELEASE_KEYSTORE_FILE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_FILE_BASE64 }}
+          ANDROID_RELEASE_SIGNING_PASSWORD: ${{ secrets.ANDROID_RELEASE_SIGNING_PASSWORD }}
+        run: |
+          fingerprint=""
+          if [[ -n "$APP_ID" && -n "$ANDROID_RELEASE_KEYSTORE_FILE_BASE64" ]]; then
+            keystore="$RUNNER_TEMP/android.keystore"
+            if base64 -d <<< "$ANDROID_RELEASE_KEYSTORE_FILE_BASE64" > "$keystore"; then
+              fingerprint="$(openssl pkcs12 -in "$keystore" -nokeys -passin env:ANDROID_RELEASE_SIGNING_PASSWORD | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2)" || true
+            fi
+            rm -f "$keystore"
+            if [[ -z "$fingerprint" ]]; then
+              echo "::warning::openssl couldn't read the certificate in ANDROID_RELEASE_KEYSTORE_FILE_BASE64 with ANDROID_RELEASE_SIGNING_PASSWORD, so assetlinks.json gives $APP_ID only the fingerprints the repository's file has."
+            fi
+          fi
+          find src/Client -path '*/wwwroot/.well-known/*' \( -name assetlinks.json -o -name apple-app-site-association.json \) | while read -r file; do
+            case "$file" in
+              *assetlinks.json) jq --indent 4 --arg app "$APP_ID" --arg fingerprint "$fingerprint" '
+                [.[] | select(.target.package_name == $app)]
+                | if $fingerprint == "" then .
+                  elif length == 0 then [{relation: ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"],
+                                          target: {namespace: "android_app", package_name: $app, sha256_cert_fingerprints: [$fingerprint]}}]
+                  else map(.target.sha256_cert_fingerprints |= ((. // []) + [$fingerprint] | unique))
+                  end' "$file" ;;
+              *) jq --indent 4 --arg app "$APP_ID" '
+                def bundle: .[index(".") + 1:];
+                def own: [.[]? | select(bundle == $app)];
+                .activitycontinuation.apps |= own | .webcredentials.apps |= own | .applinks.details |= [.[]? | select(.appID | bundle == $app)]' "$file" ;;
+            esac > "$file.tmp"
+            mv "$file.tmp" "$file"
+          done
+
       # bit setup leaves the Aspire CLI out in CI, so it is installed here, at the version of the app host's Aspire.Hosting.AppHost.
       - name: Install the Aspire CLI
         timeout-minutes: 10
@@ -804,7 +840,9 @@ jobs:
           dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }}
           $version = dotnet msbuild Boilerplate.Client.Windows.csproj -getProperty:Version
           if ($env:BUILD_NUMBER) { $version = "$version-build.$env:BUILD_NUMBER" }
-          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e Boilerplate.Client.Windows.exe -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
+          # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Windows.Test.exe.
+          $exe = dotnet msbuild Boilerplate.Client.Windows.csproj -getProperty:AssemblyName -p:Environment=${{ inputs.ENV_NAME }}
+          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v $version -p .\publish-result -e "$exe.exe" -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle $env:APP_TITLE
 
       - name: Upload artifact
         id: artifact
@@ -896,7 +934,9 @@ jobs:
           dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:PublishReadyToRun=true -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
           version=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:Version)
           if [ -n "$BUILD_NUMBER" ]; then version="$version-build.$BUILD_NUMBER"; fi
-          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v "$version" -p ./publish-result -e Boilerplate.Client.Linux -r linux-x64 --icon ./publish-result/appicon-256x256.png --packTitle "$APP_TITLE"
+          # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Linux.Test.
+          exe=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:AssemblyName -p:Environment=${{ inputs.ENV_NAME }})
+          dnx vpk@1.3.39-g8d2844f -- pack -u ${{ vars.APP_ID }} -v "$version" -p ./publish-result -e "$exe" -r linux-x64 --icon ./publish-result/appicon-256x256.png --packTitle "$APP_TITLE"
 
       - name: Upload artifact
         id: artifact

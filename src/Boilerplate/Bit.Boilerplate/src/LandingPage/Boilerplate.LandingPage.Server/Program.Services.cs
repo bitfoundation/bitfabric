@@ -3,6 +3,7 @@ using System.IO.Compression;
 using System.Threading.RateLimiting;
 using Bit.Belemetry;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Options;
 using Boilerplate.LandingPage.Server.Features.Chat;
@@ -59,6 +60,16 @@ public static partial class Program
 
             services.AddHttpContextAccessor();
             services.TryAddSingleton(TimeProvider.System);
+
+            // [mirror] the host's forwarded headers pass turned off - keep in sync with:
+            // - src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs
+            // ASPNETCORE_FORWARDEDHEADERS_ENABLED, which aspire publish sets, runs that pass ahead of UseLandingForwardedHeaders:
+            // it applies X-Forwarded-For from any peer, after which the site's pass trusts no X-Forwarded-Host.
+            // The pass IIS integration runs out of process trusts the ASP.NET Core Module alone, and stays.
+            if (configuration.GetValue<bool>("ForwardedHeaders_Enabled"))
+            {
+                services.PostConfigure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.None);
+            }
 
             // [mirror] response compression options - keep in sync with:
             // - src/Server/Boilerplate.Server.Shared/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs

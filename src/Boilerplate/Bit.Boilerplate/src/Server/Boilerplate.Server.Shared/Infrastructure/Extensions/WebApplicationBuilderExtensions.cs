@@ -4,6 +4,7 @@ using System.IO.Compression;
 using Bit.Belemetry;
 using Boilerplate.Server.Shared;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Logging;
@@ -118,6 +119,16 @@ public static class WebApplicationBuilderExtensions
             //#endif
 
             services.AddHttpContextAccessor();
+
+            // [mirror] the host's forwarded headers pass turned off - keep in sync with:
+            // - src/LandingPage/Boilerplate.LandingPage.Server/Program.Services.cs
+            // ASPNETCORE_FORWARDEDHEADERS_ENABLED, which aspire publish sets, runs that pass ahead of UseAppForwardedHeaders:
+            // it applies X-Forwarded-For from any peer, after which the app's pass trusts no X-Forwarded-Host.
+            // The pass IIS integration runs out of process trusts the ASP.NET Core Module alone, and stays.
+            if (configuration.GetValue<bool>("ForwardedHeaders_Enabled"))
+            {
+                services.PostConfigure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.None);
+            }
 
             // [mirror] response compression options - keep in sync with:
             // - src/LandingPage/Boilerplate.LandingPage.Server/Program.Services.cs

@@ -2921,13 +2921,7 @@
         <value>Je privacy</value>
     </data>
     <data name="LandingConsentBody" xml:space="preserve">
-        <value>We willen graag meten hoe snel deze site is en hoe hij wordt gebruikt, zodat we hem kunnen verbeteren. Daarvan wordt niets verzameld totdat je akkoord gaat, en we gebruiken geen cookies. Fouten worden hoe dan ook gemeld, zonder te vertellen wie je bent.</value>
-    </data>
-    <data name="LandingConsentPerformance" xml:space="preserve">
-        <value>Prestaties en diagnose</value>
-    </data>
-    <data name="LandingConsentPerformanceHint" xml:space="preserve">
-        <value>Hoe snel pagina's laden en reageren, en de details die helpen fouten van bezoekers op te lossen.</value>
+        <value>We willen graag zien hoe deze site wordt gebruikt, zodat we hem kunnen verbeteren. Daarvan wordt niets verzameld totdat je akkoord gaat, en we gebruiken geen cookies. Hoe snel pagina's laden en de fouten die bezoekers tegenkomen, worden hoe dan ook gemeld, zonder te vertellen wie je bent.</value>
     </data>
     <data name="LandingConsentAnalytics" xml:space="preserve">
         <value>Gebruiksstatistieken</value>
@@ -2943,9 +2937,6 @@
     </data>
     <data name="LandingConsentReject" xml:space="preserve">
         <value>Nee, bedankt</value>
-    </data>
-    <data name="LandingConsentChoose" xml:space="preserve">
-        <value>Laat me kiezen</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>Deze pagina staat niet in de Workbench. Vraag je agent om haar hierheen te halen.</value>

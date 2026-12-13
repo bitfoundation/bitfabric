@@ -15,17 +15,23 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
     /// <summary>
     /// A new project's trial, which <c>bit new</c> asks for right after the project's first commit. <paramref name="ci"/>
     /// names the CI it runs in (See CliEnvironment.CiName), and is left out elsewhere: bit Fabric only keeps the trials made
-    /// in CI out of its figures. <paramref name="options"/> are the template options the project was made with, sent only for
-    /// someone who shares what they pick (See ProjectSteps.TrialLicenseAsync), so bit Fabric learns which parts of bit
-    /// Boilerplate projects use. The trial, and what it allows, is the same either way.
+    /// in CI out of its figures. <paramref name="options"/> are the template options the project was made with, left out
+    /// while telemetry is off (See ProjectSteps.TrialLicenseAsync), so bit Fabric learns which parts of bit Boilerplate
+    /// projects use. The trial, and what it allows, is the same either way. It also names this bit's version and the
+    /// project's bit Boilerplate version.
     /// </summary>
-    public Task<string?> TrialAsync(Guid project, string name, string commit, string? ci, IReadOnlyDictionary<string, string>? options, CancellationToken cancellationToken)
+    public Task<string?> TrialAsync(Guid project, string name, string commit, string? ci, string? templateVersion, IReadOnlyDictionary<string, string>? options, CancellationToken cancellationToken)
     {
-        var request = new JsonObject { ["project"] = project.ToString("D"), ["name"] = name, ["commit"] = commit };
+        var request = new JsonObject { ["project"] = project.ToString("D"), ["name"] = name, ["commit"] = commit, ["cliVersion"] = BuildInfo.Version };
 
         if (ci is not null)
         {
             request["ci"] = ci;
+        }
+
+        if (templateVersion is not null)
+        {
+            request["templateVersion"] = templateVersion;
         }
 
         if (options is { Count: > 0 })
@@ -48,7 +54,7 @@ public sealed class LicenseServer(LicenseOptions options, CliLog log)
     {
         using var ownHandler = options.Http is null ? new HttpClientHandler() : null;
         using var http = new HttpClient(options.Http ?? ownHandler!, disposeHandler: false) { BaseAddress = new Uri(LicenseOptions.ApiAddress), Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd($"bit-cli/{BuildInfo.Version.Split('+')[0]}");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd($"bit-cli/{BuildInfo.Version}");
 
         try
         {

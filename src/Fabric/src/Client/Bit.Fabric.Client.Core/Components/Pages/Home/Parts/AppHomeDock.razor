@@ -1,0 +1,9 @@
+@inherits ComponentBase
+@* "Get started" at hand down the page, as a tab on the screen's edge. The page tells it when to show (See SetShown), so a
+   scroll past the hero or the closing band renders this tab alone, not the page. *@
+
+<div class="ah-dock @(isShown ? "is-shown" : null)" inert="@(isShown is false)">
+    <div class="ah-dock-inner">
+        @ChildContent
+    </div>
+</div>

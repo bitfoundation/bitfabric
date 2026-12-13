@@ -46,6 +46,19 @@ public sealed class BitJsonFile
 
     public string? License => Text(LicenseProperty) is { Length: > 0 } license ? license : null;
 
+    /// <summary>
+    /// The bit Boilerplate options the project was made with, which the template writes into bit.json's <c>options</c>, by
+    /// name; empty in the template's own source folder, whose values are still its placeholders.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> Options =>
+        root["options"] is JsonObject options
+            ? options.Select(option => (option.Key, Value: option.Value is JsonValue value
+                    ? value.TryGetValue<string>(out var text) ? text : value.TryGetValue<bool>(out var flag) ? (flag ? "true" : "false") : null
+                    : null))
+                .Where(option => option.Value is not null && option.Value.StartsWith("bit-option-", StringComparison.Ordinal) is false)
+                .ToDictionary(option => option.Key, option => option.Value!, StringComparer.OrdinalIgnoreCase)
+            : new Dictionary<string, string>();
+
     /// <summary>The bit Boilerplate version the project was made from or last upgraded to: bit.json's <c>version</c>.</summary>
     public string? TemplateVersion => Text("version") is { Length: > 0 } version ? version : null;
 
