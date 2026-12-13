@@ -239,6 +239,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | app-search | Search across the app | 2 | One search box finds pages and records. | code |
 | keyboard-shortcuts | Keyboard shortcuts | 1 | Frequent actions have shortcuts. | code |
 | long-lists | Long lists stay fast | 3 | Only the visible part of a long list is drawn. | code |
+| diagrams | Diagrams and visual editors | 1 | Users build flowcharts, diagrams or node-based workflows inside the app. | code |
 | unsaved-changes | Unsaved changes warning | 1 | Leaving a form with changes asks first. | code |
 | help-center | Help and FAQ | 2 | Answers to common questions inside the app. | code |
 | clear-app-data | Clear app data | 1 | Users reset the app's stored files when something goes wrong. | code |
@@ -594,6 +595,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | crm-sync | CRM sync | 1 | Customers and leads flow to HubSpot, Salesforce or similar. | code |
 | accounting-sync | Accounting sync | 1 | Invoices flow to the accounting software. | code |
 | e-signatures | E-signatures | 1 | Users sign documents inside the app. | code |
+| drawing | Drawing and sketches | 1 | Users draw, sketch and annotate inside the app. | code |
 | activity-feed | Activity feed | 2 | Users see what changed recently, and who changed it. | code |
 | comments-mentions | Comments and mentions | 1 | Users discuss a record and mention each other. | code |
 | user-messaging | Messages between users | 1 | Users chat with each other inside the app. | code |

@@ -1,10 +1,6 @@
 # Features
 
-What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code; one marked with a library's name comes from that library, added when a page needs it.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-A tool writes this file from bit Fabric's Feature Audit checklist, so a change goes into the checklist.
-<!--#endif-->
+What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code. One marked with a package comes from that package: install it when a page needs it; bit's packages are tested with this project. One that comes with a template option this project was created without says so: the `template-diff` skill brings it in.
 
 ## Platforms & devices
 
@@ -19,6 +15,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Older Windows versions**: The Windows app runs on versions companies still use, back to Windows 7.
 <!--#if (framework == 'net11.0')-->
 - **Kiosk mode** (`specs/apps.md`): The Windows app runs locked full screen on a shared device.
+<!--#else-->
+- **Kiosk mode**: The Windows app runs locked full screen on a shared device. This project was created without it: the `template-diff` skill brings it in with `framework == 'net11.0'`.
 <!--#endif-->
 - **Outdated WebView check** (`specs/apps.md`): Android users with an outdated system WebView are sent to update it.
 - **Signed desktop installer** (`specs/apps.md`): Desktop users download a signed installer from your own site.
@@ -29,7 +27,7 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Camera and photos**: Takes a photo or picks one from the device's gallery.
 - **Device files**: Opens and saves files on the device.
 - **Clipboard**: Copies and pastes text and images.
-- **QR and barcode scanning** (bit BbScanner): Scans QR codes and barcodes with the camera.
+- **QR and barcode scanning** (Bit.BbScanner): Scans QR codes and barcodes with the camera.
 - **Biometric app lock** (`specs/sign-in.md`): Face or fingerprint unlocks the app or confirms a sensitive action.
 
 ## Identity
@@ -42,6 +40,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Code autofill from SMS** (`specs/sign-in.md`): The browser or the Android app fills in the texted code by itself.
 <!--#if (signalR == true || notification == true)-->
 - **Sign-in code on your other devices** (`specs/push-notifications.md`): The code also appears on devices where the user is already signed in.
+<!--#else-->
+- **Sign-in code on your other devices**: The code also appears on devices where the user is already signed in. This project was created without it: the `template-diff` skill brings it in with `signalR == true || notification == true`.
 <!--#endif-->
 - **Social sign-in** (`specs/sign-in.md`): Sign in with Google, Microsoft, GitHub or another account the user already has.
 - **Sign in with Apple** (`specs/sign-in.md`): Apple's sign-in, which the App Store requires when an iOS app offers other social sign-ins.
@@ -59,6 +59,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Lockout after failed attempts**: An account locks for a while after repeated wrong passwords or codes.
 <!--#if (captcha == "reCaptcha")-->
 - **Bot protection on sign-up** (`specs/sign-in.md`): A CAPTCHA or similar check stops scripts from creating accounts.
+<!--#else-->
+- **Bot protection on sign-up**: A CAPTCHA or similar check stops scripts from creating accounts. This project was created without it: the `template-diff` skill brings it in with `captcha == "reCaptcha"`.
 <!--#endif-->
 - **Stay signed in** (`specs/sessions.md`): Users stay signed in across visits until they sign out.
 - **Short-lived tokens that renew** (`specs/sessions.md`): Access expires quickly and renews silently, so a stolen token is worth little.
@@ -77,6 +79,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Delete my account** (`specs/profile-and-privacy.md`): Users delete their own account from inside the app, as the app stores require.
 <!--#if (multitenant == true)-->
 - **Invitations** (`specs/tenants.md`): Users invite others by email or link to join them.
+<!--#else-->
+- **Invitations**: Users invite others by email or link to join them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **Your app as an OAuth provider** (`specs/connected-apps.md`): Other apps and AI assistants sign in to your app to act for a user.
 - **Connected apps** (`specs/connected-apps.md`): Users see which apps and AI assistants they gave access, and revoke them.
@@ -97,6 +101,14 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Several organizations per user** (`specs/tenants.md`): One person works in several organizations and switches between them.
 - **Roles per organization** (`specs/users-and-groups.md`): A person can be an admin in one organization and a member in another.
 - **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own.
+<!--#else-->
+- **Multi-tenancy**: Several customer companies share one app, each seeing only its own data. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Tenant isolation by default**: Every query is filtered by tenant automatically, so a forgotten filter leaks nothing. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Self-service organization sign-up**: A new company creates its organization and starts without your help. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Organization members**: An organization's admins invite, manage and remove its members. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Several organizations per user**: One person works in several organizations and switches between them. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Roles per organization**: A person can be an admin in one organization and a member in another. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
+- **Custom domain per customer**: Each customer reaches the app on a domain of its own. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **Teams and groups** (`specs/users-and-groups.md`): Users are grouped into teams that share access.
 
@@ -113,6 +125,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Paging, filtering and sorting on the server**: Long lists load page by page, with filters and sorting done by the database.
 <!--#if ((module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer"))-->
 - **Semantic search** (`specs/search.md`): Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG).
+<!--#else-->
+- **Semantic search**: Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). This project was created without it: the `template-diff` skill brings it in with `(module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer")`.
 <!--#endif-->
 - **File storage**: Uploaded files go to storage that survives restarts and grows (disk, S3, Azure Blob).
 - **Image resizing**: Uploaded images are resized and compressed for each use.
@@ -123,6 +137,11 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Sync when back online** (`specs/todo.md`): Changes made offline reach the server, and the server's reach the device.
 - **Sync conflict handling** (`specs/todo.md`): The app decides what happens when one record changed in two places.
 - **Opens offline** (`specs/apps.md`): The app starts without a connection and shows what it has.
+<!--#else-->
+- **Offline database on the device**: The app keeps data on the device and works without a connection. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
+- **Sync when back online**: Changes made offline reach the server, and the server's reach the device. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
+- **Sync conflict handling**: The app decides what happens when one record changed in two places. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
+- **Opens offline**: The app starts without a connection and shows what it has. This project was created without it: the `template-diff` skill brings it in with `offlineDb == true`.
 <!--#endif-->
 - **Time zones** (`specs/languages.md`): Times are stored once and shown in each user's own time zone.
 
@@ -134,14 +153,20 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Job retries**: Failed jobs retry with a growing delay and end up somewhere you can see.
 <!--#if (signalR == true)-->
 - **Live job progress**: Users watch a long job's progress as it runs.
+<!--#else-->
+- **Live job progress**: Users watch a long job's progress as it runs. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 - **Jobs dashboard**: Shows queued, running and failed jobs, and retries them.
 - **Distributed locks**: Only one server at a time does a given piece of work.
 <!--#if (signalR == true)-->
 - **Real-time updates**: Screens change live when data changes, without a refresh.
+<!--#else-->
+- **Real-time updates**: Screens change live when data changes, without a refresh. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 <!--#if (signalR == true && redis == true)-->
 - **Real-time across servers**: Live updates reach users whichever server they're connected to.
+<!--#else-->
+- **Real-time across servers**: Live updates reach users whichever server they're connected to. This project was created without it: the `template-diff` skill brings it in with `signalR == true && redis == true`.
 <!--#endif-->
 - **Typed API client**: The client calls the server through generated, type-checked methods.
 - **API documentation**: Every endpoint is described with OpenAPI and can be tried in the browser.
@@ -152,7 +177,6 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Configuration per environment**: Settings differ between development, test and production without code changes.
 - **Graceful shutdown**: Work in progress finishes when the server restarts.
 
-<!--#if (signalR == true)-->
 ## AI features
 
 <!--#if (signalR == true)-->
@@ -169,9 +193,25 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Files and images in chat** (`specs/ai-chat.md`): Users attach documents or photos for the assistant to read.
 - **Switchable AI provider** (`specs/ai-chat.md`): OpenAI, Azure, Anthropic or another provider is a setting, not a rewrite.
 - **Self-hosted models** (`specs/ai-chat.md`): The assistant runs on a model you host, so prompts never leave.
+<!--#else-->
+- **AI assistant in the app**: An assistant inside the app answers users in plain language. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Streaming answers**: Answers appear word by word as they're written. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Chat history**: Conversations are kept and can be picked up again. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Assistant that takes actions**: The assistant calls the app's own functions to do things, not only to talk. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Approval before risky actions**: The assistant asks the user before it does something that can't be undone. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Assistant opens the right page**: The assistant knows the app's pages and takes the user there. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **System prompt changed at runtime**: Admins change the assistant's instructions without a release. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Speech to text**: Users talk instead of typing. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Text to speech**: Answers are read aloud. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Live voice conversation**: Users talk with the assistant in real time, like a call. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Files and images in chat**: Users attach documents or photos for the assistant to read. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Switchable AI provider**: OpenAI, Azure, Anthropic or another provider is a setting, not a rewrite. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Self-hosted models**: The assistant runs on a model you host, so prompts never leave. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 <!--#if (signalR == true && module == "Sales" && (database == "PostgreSQL" || database == "SqlServer"))-->
 - **Answers from your own content** (`specs/search.md`): The assistant searches your documents and data before it answers.
+<!--#else-->
+- **Answers from your own content**: The assistant searches your documents and data before it answers. This project was created without it: the `template-diff` skill brings it in with `signalR == true && module == "Sales" && (database == "PostgreSQL" || database == "SqlServer")`.
 <!--#endif-->
 <!--#if (signalR == true)-->
 - **Assistant limited to the user's rights** (`specs/ai-chat.md`): The assistant can only do what the signed-in user may do, whatever a prompt says.
@@ -182,21 +222,38 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Regenerate an answer** (`specs/ai-chat.md`): Users ask for another answer to the same question.
 - **Visible steps** (`specs/ai-chat.md`): Users see what the assistant is doing while it works.
 - **Tamper-proof chat history** (`specs/ai-chat.md`): Answers are signed, so a history sent back can't put words in the assistant's mouth.
+<!--#else-->
+- **Assistant limited to the user's rights**: The assistant can only do what the signed-in user may do, whatever a prompt says. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **AI usage limits**: Caps per user or plan keep the AI bill predictable. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **AI cost tracking**: Tokens and cost are recorded per user and per feature. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Feedback on answers**: Users rate answers, so you see where the assistant fails. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Suggested follow-up questions**: The assistant offers the next questions to ask. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Regenerate an answer**: Users ask for another answer to the same question. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Visible steps**: Users see what the assistant is doing while it works. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Tamper-proof chat history**: Answers are signed, so a history sent back can't put words in the assistant's mouth. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 <!--#if (signalR == true && multitenant == true)-->
 - **Instructions per customer** (`specs/ai-chat.md`): Each customer organization gets its own assistant instructions.
+<!--#else-->
+- **Instructions per customer**: Each customer organization gets its own assistant instructions. This project was created without it: the `template-diff` skill brings it in with `signalR == true && multitenant == true`.
 <!--#endif-->
 <!--#if (signalR == true && (module == "Admin" || module == "Sales"))-->
 - **AI alt text for images** (`specs/products.md`): Uploaded images get a description for screen readers.
 - **AI checks of uploaded images** (`specs/products.md`): An uploaded image is checked to be what it should be.
+<!--#else-->
+- **AI alt text for images**: Uploaded images get a description for screen readers. This project was created without it: the `template-diff` skill brings it in with `signalR == true && (module == "Admin" || module == "Sales")`.
+- **AI checks of uploaded images**: An uploaded image is checked to be what it should be. This project was created without it: the `template-diff` skill brings it in with `signalR == true && (module == "Admin" || module == "Sales")`.
 <!--#endif-->
 <!--#if (signalR == true)-->
 - **Handoff to a person** (`specs/ai-chat.md`): The assistant passes a conversation to your team when it can't help.
 - **AI calls traced** (`specs/ai-chat.md`): Each AI call is traced with its tokens, duration and errors.
 - **Your app inside your users' AI** (`specs/connected-apps.md`): Users connect ChatGPT, Claude or Copilot to your app and use it from there (MCP).
+<!--#else-->
+- **Handoff to a person**: The assistant passes a conversation to your team when it can't help. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **AI calls traced**: Each AI call is traced with its tokens, duration and errors. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
+- **Your app inside your users' AI**: Users connect ChatGPT, Claude or Copilot to your app and use it from there (MCP). This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 
-<!--#endif-->
 ## Experience & languages
 
 - **Responsive screens**: Every screen works on phones, tablets and desktops.
@@ -216,12 +273,15 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Friendly error pages**: Custom pages for "not found", "no access" and server errors.
 - **Clear error messages**: Users see what went wrong and what to do, never a stack trace.
 - **Confirmations and alerts**: Short messages confirm actions or warn about problems.
+- **Onboarding tour** (Bit.Bonboarding): New users are guided through the main screens.
 - **Keyboard shortcuts**: Frequent actions have shortcuts.
 - **Long lists stay fast**: Only the visible part of a long list is drawn.
 - **Data grid**: Tables sort, filter, page and choose their columns.
 - **Charts**: Numbers are shown as charts on dashboards.
 - **Rich text editor**: Users write formatted text with headings, lists and links.
 - **Image editor**: Users crop, rotate and adjust images before uploading them.
+- **Drag and drop** (Bit.Bdnd): Users reorder or move items by dragging.
+- **Diagrams and visual editors** (Bit.Blow): Users build flowcharts, diagrams or node-based workflows inside the app.
 - **Pull to refresh**: Pulling down a list on a phone refreshes it.
 - **Splash screen and app icons**: Each platform gets its icons and a launch screen.
 - **Unsaved changes warning**: Leaving a form with changes asks first.
@@ -238,24 +298,41 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Web push notifications** (`specs/push-notifications.md`): Notifications reach users through the browser, even with the site closed.
 - **Android push notifications** (`specs/push-notifications.md`): Notifications reach the Android app.
 - **iOS push notifications** (`specs/push-notifications.md`): Notifications reach the iPhone and iPad app.
+<!--#else-->
+- **Web push notifications**: Notifications reach users through the browser, even with the site closed. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
+- **Android push notifications**: Notifications reach the Android app. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
+- **iOS push notifications**: Notifications reach the iPhone and iPad app. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
 <!--#endif-->
 <!--#if (notification == true || signalR == true)-->
 - **Windows notifications** (`specs/push-notifications.md`): The Windows app shows system notifications.
+<!--#else-->
+- **Windows notifications**: The Windows app shows system notifications. This project was created without it: the `template-diff` skill brings it in with `notification == true || signalR == true`.
 <!--#endif-->
 <!--#if (notification == true)-->
 - **macOS push notifications** (`specs/push-notifications.md`): Notifications reach the Mac app.
 - **Push with custom actions** (`specs/push-notifications.md`): A notification carries an action or buttons of your choice.
 - **Push opens the right screen** (`specs/push-notifications.md`): Tapping a notification lands on the page it's about.
+<!--#else-->
+- **macOS push notifications**: Notifications reach the Mac app. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
+- **Push with custom actions**: A notification carries an action or buttons of your choice. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
+- **Push opens the right screen**: Tapping a notification lands on the page it's about. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
 <!--#endif-->
 <!--#if (notification == true || signalR == true)-->
 - **Push to groups of users** (`specs/push-notifications.md`): Send to a role, an organization or a segment, not only to one person.
+<!--#else-->
+- **Push to groups of users**: Send to a role, an organization or a segment, not only to one person. This project was created without it: the `template-diff` skill brings it in with `notification == true || signalR == true`.
 <!--#endif-->
 <!--#if (notification == true)-->
 - **Push in each user's language** (`specs/push-notifications.md`): A notification reaches each user in their own language.
 - **Notifications off per device** (`specs/push-notifications.md`): Users turn notifications off on one device and keep them on others.
+<!--#else-->
+- **Push in each user's language**: A notification reaches each user in their own language. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
+- **Notifications off per device**: Users turn notifications off on one device and keep them on others. This project was created without it: the `template-diff` skill brings it in with `notification == true`.
 <!--#endif-->
 <!--#if (signalR == true)-->
 - **Live alerts in the app** (`specs/push-notifications.md`): Signed-in users see an alert the moment something happens.
+<!--#else-->
+- **Live alerts in the app**: Signed-in users see an alert the moment something happens. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
 - **One-click unsubscribe** (`specs/landing-page.md`): Every non-essential email can be unsubscribed from with one click.
 
@@ -264,6 +341,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Pricing page**: Plans and prices shown clearly before anyone signs up.
 <!--#if (ads == true)-->
 - **In-app ads with consent** (`specs/ads.md`): Ads, such as rewarded ones, shown only to users who agreed.
+<!--#else-->
+- **In-app ads with consent**: Ads, such as rewarded ones, shown only to users who agreed. This project was created without it: the `template-diff` skill brings it in with `ads == true`.
 <!--#endif-->
 
 ## Admin & support
@@ -271,14 +350,20 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Admin panel** (`specs/users-and-groups.md`): An area where your staff run the app.
 <!--#if (module == "Admin" && signalR == true)-->
 - **Live dashboard** (`specs/products.md`): Key numbers and charts that update as they change.
+<!--#else-->
+- **Live dashboard**: Key numbers and charts that update as they change. This project was created without it: the `template-diff` skill brings it in with `module == "Admin" && signalR == true`.
 <!--#endif-->
 - **User management** (`specs/users-and-groups.md`): Staff find, view, lock, unlock and delete users.
 - **A user's sessions for staff** (`specs/sessions.md`): Staff see and end a user's sessions.
 <!--#if (notification == true || signalR == true)-->
 - **Message users from the admin panel** (`specs/push-notifications.md`): Staff send a notification to a user or to everyone.
+<!--#else-->
+- **Message users from the admin panel**: Staff send a notification to a user or to everyone. This project was created without it: the `template-diff` skill brings it in with `notification == true || signalR == true`.
 <!--#endif-->
 <!--#if (multitenant == true)-->
 - **Customer organizations for staff** (`specs/tenants.md`): Staff see and manage the customer organizations.
+<!--#else-->
+- **Customer organizations for staff**: Staff see and manage the customer organizations. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **A user's data for staff** (`specs/profile-and-privacy.md`): Staff export a user's personal data when the user asks for it by email.
 - **Diagnostics screen**: One screen shows the version, settings and checks needed to troubleshoot.
@@ -318,6 +403,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Terms of service** (`specs/profile-and-privacy.md`): The rules of using the product.
 <!--#if (appInsights == true || ads == true)-->
 - **Cookie consent** (`specs/profile-and-privacy.md`): Asks before setting cookies that aren't essential, and keeps the answer.
+<!--#else-->
+- **Cookie consent**: Asks before setting cookies that aren't essential, and keeps the answer. This project was created without it: the `template-diff` skill brings it in with `appInsights == true || ads == true`.
 <!--#endif-->
 - **Nothing tracked by default**: Nothing but error logging runs before the user consents: no tracking cookie or script.
 - **See my data** (`specs/profile-and-privacy.md`): Users see the personal data you hold on them (GDPR right of access).
@@ -326,6 +413,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Correct my data** (`specs/profile-and-privacy.md`): Users correct their personal data themselves.
 <!--#if (appInsights == true || ads == true)-->
 - **Opt out of processing** (`specs/profile-and-privacy.md`): Users refuse marketing, analytics or profiling, and the app honors it.
+<!--#else-->
+- **Opt out of processing**: Users refuse marketing, analytics or profiling, and the app honors it. This project was created without it: the `template-diff` skill brings it in with `appInsights == true || ads == true`.
 <!--#endif-->
 - **Retention rules**: Data is deleted automatically once it's no longer needed.
 - **Data residency**: You choose the country where data is stored.
@@ -346,6 +435,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Client error reporting**: Errors in the browser and the apps reach you with their context.
 <!--#if (sentry == true || appInsights == true)-->
 - **Error tracking**: Exceptions are grouped, counted and alerted on, not just logged.
+<!--#else-->
+- **Error tracking**: Exceptions are grouped, counted and alerted on, not just logged. This project was created without it: the `template-diff` skill brings it in with `sentry == true || appInsights == true`.
 <!--#endif-->
 - **Real user performance**: Load and response times are measured on real users' devices.
 - **Client and server correlated**: An error a user hits links to the server's logs for the same request.
@@ -390,10 +481,14 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Optimized images**: Images are sized for the screen and served in modern formats.
 <!--#if (redis == true)-->
 - **Shared cache**: Expensive results are cached once and shared across servers.
+<!--#else-->
+- **Shared cache**: Expensive results are cached once and shared across servers. This project was created without it: the `template-diff` skill brings it in with `redis == true`.
 <!--#endif-->
 - **Response caching**: Whole responses are cached on the server and at the edge.
 <!--#if (cloudflare == true)-->
 - **Cache refreshed on change**: Cached pages refresh when their data changes.
+<!--#else-->
+- **Cache refreshed on change**: Cached pages refresh when their data changes. This project was created without it: the `template-diff` skill brings it in with `cloudflare == true`.
 <!--#endif-->
 - **Runs on several servers**: Servers keep no state of their own, so you add more when needed.
 - **Indexed queries**: Frequent queries have the indexes they need.
@@ -456,6 +551,8 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Deploy waits for health**: A release finishes only once the new version reports healthy.
 <!--#if (cloudflare == true)-->
 - **CDN purged on deploy**: Cached pages are refreshed when a release goes out.
+<!--#else-->
+- **CDN purged on deploy**: Cached pages are refreshed when a release goes out. This project was created without it: the `template-diff` skill brings it in with `cloudflare == true`.
 <!--#endif-->
 - **Secrets in the pipeline**: Deployments read keys from encrypted secrets, never from files.
 - **Mobile and desktop builds in CI**: Android, iOS and desktop apps are built and signed by the pipeline.
@@ -464,12 +561,17 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 <!--#if (aspire == true)-->
 - **Whole app runs locally**: The database, cache and services start together for development, with a dashboard.
 - **Emails caught in development**: Development emails land in a local inbox, never with real people.
+<!--#else-->
+- **Whole app runs locally**: The database, cache and services start together for development, with a dashboard. This project was created without it: the `template-diff` skill brings it in with `aspire == true`.
+- **Emails caught in development**: Development emails land in a local inbox, never with real people. This project was created without it: the `template-diff` skill brings it in with `aspire == true`.
 <!--#endif-->
 - **Dev container**: The development environment is defined in files and opens ready to code.
 - **Develop in the cloud** (bit CLI): The project runs in a browser-based environment such as GitHub Codespaces.
 - **Share a local build** (bit CLI): A temporary link shows the app on your machine to a phone or a colleague.
 <!--#if (aspire == true)-->
 - **Database browser for development**: A tool to look into the development database.
+<!--#else-->
+- **Database browser for development**: A tool to look into the development database. This project was created without it: the `template-diff` skill brings it in with `aspire == true`.
 <!--#endif-->
 - **Development machine check** (bit CLI): One command finds and fixes what's missing on a developer's machine.
 - **Pinned tool versions**: Everyone on the team runs the same versions of the project's tools.
@@ -509,6 +611,12 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Store screenshots made for you**: App Store and Google Play screenshots are made from the real pages.
 - **Decisions kept in the repository**: Product decisions live as files next to the code, for every person and AI to read.
 
+## Integrations & collaboration
+
+- **E-signatures** (Bit.Bink): Users sign documents inside the app.
+- **Drawing and sketches** (Bit.Bink): Users draw, sketch and annotate inside the app.
+- **Real-time co-editing** (Bit.Bcrdt): Several people edit the same thing at once.
+
 ## Architecture
 
 - **One codebase for every platform**: Web, mobile and desktop share one codebase, so each feature is built once and tested once, with less effort and fewer AI tokens.
@@ -520,5 +628,5 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Swift libraries**: The iOS and macOS apps call Swift libraries.
 - **Objective-C libraries**: The iOS and macOS apps call Objective-C libraries.
 - **C and C++ libraries**: The app calls native C or C++ libraries where a platform needs one.
-- **Python libraries** (CSnakes): The app calls Python libraries.
+- **Python libraries** (CSnakes.Runtime): The app calls Python libraries.
 - **Operating system APIs** (`specs/sign-in.md`): The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between.
