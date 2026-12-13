@@ -1,6 +1,6 @@
 # Features
 
-What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code. Your own business features aren't here: search `specs/` and the code for those, as for any of these.
+What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code.
 <!--#if (IsInsideProjectTemplate == true)-->
 
 A tool writes this file from bit Fabric's Feature Audit checklist, so a change goes into the checklist. Each group ends with the features the template doesn't have yet, which a new project doesn't get.
