@@ -167,8 +167,6 @@ public partial class AppClientCoordinator : AppComponentBase
     {
         try
         {
-            await performance.GetLongAnimationFrames(); // starts the buffered observer
-            await Task.Delay(100);
             var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
 
             // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
