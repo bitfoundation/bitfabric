@@ -324,21 +324,24 @@ else
         <header class="ah-band-head">
             <AppHomeBandTitle Anchor="customers" Element="@sectionHeading" Text="@Localizer[nameof(AppStrings.AppHomeBuiltOnBitPlatform)]" />
         </header>
-        @* Without the next and previous buttons, which covered the cards' texts; the dots, a drag and the keyboard move it *@
-        <BitCarousel AutoPlay AutoPlayInterval="4000" InfiniteScrolling ShowPlayPause HideNextPrev Gap="1rem"
-                     VisibleItemsCountXs="1" VisibleItemsCountSm="2" VisibleItemsCountMd="3"
-                     AriaLabel="@Localizer[nameof(AppStrings.AppHomeProjectsBuiltOnBitPlatform)]" Class="ah-customers">
-            @foreach (var customer in Customers)
-            {
-                <BitCarouselItem>
-                    <div class="ah-customer">
-                        <span class="ah-customer-name">@customer.Name</span>
-                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@customer.Text</BitText>
-                        <BitLink Href="@customer.Url" Target="_blank">@Localizer[nameof(AppStrings.AppHomeVisit)]</BitLink>
-                    </div>
-                </BitCarouselItem>
-            }
-        </BitCarousel>
+        @* Without the next and previous buttons, which covered the cards' texts; the dots, a drag and the keyboard move it.
+           It plays on its own only once it is on the screen, and only on a device with a mouse (See AppHomeAutoPlayGate). *@
+        <AppHomeAutoPlayGate Context="mayAutoPlay">
+            <BitCarousel AutoPlay="mayAutoPlay" AutoPlayInterval="4000" InfiniteScrolling ShowPlayPause HideNextPrev Gap="1rem"
+                         VisibleItemsCountXs="1" VisibleItemsCountSm="2" VisibleItemsCountMd="3"
+                         AriaLabel="@Localizer[nameof(AppStrings.AppHomeProjectsBuiltOnBitPlatform)]" Class="ah-customers">
+                @foreach (var customer in Customers)
+                {
+                    <BitCarouselItem>
+                        <div class="ah-customer">
+                            <span class="ah-customer-name">@customer.Name</span>
+                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@customer.Text</BitText>
+                            <BitLink Href="@customer.Url" Target="_blank">@Localizer[nameof(AppStrings.AppHomeVisit)]</BitLink>
+                        </div>
+                    </BitCarouselItem>
+                }
+            </BitCarousel>
+        </AppHomeAutoPlayGate>
     </section>
 
     <section class="ah-final" @ref="finalBand">
