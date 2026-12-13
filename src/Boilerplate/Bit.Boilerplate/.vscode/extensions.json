@@ -1,11 +1,5 @@
 {
     "recommendations": [
-        "ms-dotnettools.csharp",
-        "Anthropic.claude-code",
-        "openai.chatgpt",
-        "EditorConfig.EditorConfig",
-        "ms-vscode-remote.remote-containers",
-        "ms-dotnettools.blazorwasm-companion",
-        "ms-dotnettools.vscode-dotnet-runtime"
+        "Anthropic.claude-code"
     ]
 }

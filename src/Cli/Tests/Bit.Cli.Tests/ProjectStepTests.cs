@@ -1051,6 +1051,12 @@ public class ProjectStepTests
     }
 
     [TestMethod]
+    public void TheTemplate_Should_RecommendClaudeCodeAlone()
+    {
+        CollectionAssert.AreEqual(new[] { "Anthropic.claude-code" }, ProjectSteps.ReadRecommendedExtensions(TemplateDirectory()).ToArray(), "Every extension VS Code loads slows its start; the bit tab installs the other AIs");
+    }
+
+    [TestMethod]
     public async Task ExtensionsVsCodeBuildsIn_Should_CountAsInstalled()
     {
         using var host = new TestHost(HostOs.Linux);
