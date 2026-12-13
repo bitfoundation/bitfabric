@@ -272,6 +272,15 @@ public static partial class Program
             return httpClient;
         });
 
+        // The addresses the browser follows, such as an image's or an upload's, are the api's public one: the browser can't reach ServerSideHttpClientBaseAddress.
+        services.AddScoped<AbsoluteServerAddressProvider>(sp =>
+        {
+            var currentRequest = (sp.GetRequiredService<IHttpContextAccessor>().HttpContext ?? throw new InvalidOperationException()).Request;
+            var serverAddress = new Uri(currentRequest.GetBaseUrl(), configuration.GetServerAddress());
+
+            return new() { GetAddress = () => serverAddress };
+        });
+
         var razorComponentsBuilder = services.AddRazorComponents();
         // The circuit has hub options of its own, separate from the AddSignalR ones in Boilerplate.Server.Api.
         razorComponentsBuilder.AddInteractiveServerComponents()
