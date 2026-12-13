@@ -14,11 +14,7 @@
         },
         "vscode": {
             "extensions": [
-                "ms-dotnettools.csharp",
-                "Anthropic.claude-code",
-                "ms-vscode-remote.remote-containers",
-                "ms-dotnettools.blazorwasm-companion",
-                "ms-dotnettools.vscode-dotnet-runtime"
+                "Anthropic.claude-code"
             ]
         }
     },
