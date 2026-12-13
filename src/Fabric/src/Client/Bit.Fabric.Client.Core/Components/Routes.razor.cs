@@ -17,6 +17,12 @@ public partial class Routes : ComponentBase, IDisposable
 
     protected override void OnInitialized()
     {
+        // Here rather than in AppClientCoordinator, which every soft restart builds again.
+        if (RendererInfo.IsInteractive)
+        {
+            SiteMetrics.AppSessionStarted();
+        }
+
         unsubscribeSoftRestart = pubSubService.Subscribe(ClientAppMessages.SOFT_RESTART, _ => InvokeAsync(() =>
         {
             brouter.ClearLoaderCache();
