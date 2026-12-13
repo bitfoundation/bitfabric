@@ -35,15 +35,21 @@ public partial class ClientIpForwardingTests : AppTestBase
     /// anonymous, once signed in (who the caller is, over each way in, is src/Tests' DiagnosticsAreSafe). The page shows one report at a time, so the assertions run twice against
     /// what is on screen.
     /// <para>
+    /// On Blazor Server and on WebAssembly, since each reaches the api another way: Server.Web calls it, and holds the
+    /// socket, on the browser's behalf, while WebAssembly calls it from the browser itself.
+    /// </para>
+    /// <para>
     /// Inconclusive on webkit: under playwright's webkit the page's main thread freezes on /diagnostic before the
     /// report asks the api anything - not even <c>body.innerText</c> can be read - while real Safari answers fine. Open
     /// issue, cause not found yet.
     /// </para>
     /// </summary>
     [TestMethod, TestCategory(TestCategories.Web)]
-    [DataRow(false, DisplayName = "Anonymous")]
-    [DataRow(true, DisplayName = "Authenticated")]
-    public async Task DiagnosticPage_Should_ReportTheClientsPublicIpAndIdentity_OverHttpAndOverTheSocket(bool signedIn)
+    [DataRow(false, "Server", DisplayName = "Anonymous, Blazor Server")]
+    [DataRow(false, "WebAssembly", DisplayName = "Anonymous, WebAssembly")]
+    [DataRow(true, "Server", DisplayName = "Authenticated, Blazor Server")]
+    [DataRow(true, "WebAssembly", DisplayName = "Authenticated, WebAssembly")]
+    public async Task DiagnosticPage_Should_ReportTheClientsPublicIpAndIdentity_OverHttpAndOverTheSocket(bool signedIn, string renderer)
     {
         if (PlaywrightSettingsProvider.BrowserName is Microsoft.Playwright.BrowserType.Webkit)
             Assert.Inconclusive("Playwright's webkit freezes on /diagnostic, real Safari does not (See the summary).");
@@ -64,6 +70,16 @@ public partial class ClientIpForwardingTests : AppTestBase
             await SignIn(page, StoreUser.Email, StoreUser.Password);
         }
 
+        // Blazor Auto starts a load on WebAssembly once the browser holds the WebAssembly app, which it marks with keys
+        // starting with blazor-resource-hash, and on the server otherwise. Waited for first in both cases, so a download
+        // still under way can't write them back once they are gone.
+        await page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null,
+                                        new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+        if (renderer is "Server")
+        {
+            await page.EvaluateAsync("() => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k))");
+        }
+
         // A full load, so both the http client and the hub's handshake start from the stored token.
         await page.GotoAsync(new Uri(new Uri(DeployedApps.AdminPanel), "diagnostic").ToString());
 
@@ -72,6 +88,7 @@ public partial class ClientIpForwardingTests : AppTestBase
 
         // The page runs itself over http on load. Matched by name, so the second half can't pass on the first's answer.
         await Expect(report).ToContainTextAsync("Via: Http", patience);
+        await Expect(report).ToContainTextAsync($"Renderer: {renderer}");
         var httpIp = await AssertPublicIp(report, publicIps, serverIps);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Ask over SignalR" }).ClickAsync();
@@ -137,6 +154,31 @@ public partial class ClientIpForwardingTests : AppTestBase
         var reportedIp = AssertBrowsersIp(ReadClientIps(decoded).First(), publicIps, serverIps, $"It came from {app}'s prerender.");
 
         AssertCaller(decoded, signedIn: false, sessionId: null);
+
+        AssertTellsTheBrowserFromTheServer([reportedIp], serverIps);
+    }
+
+    /// <summary>
+    /// A WebAssembly page sends some of its calls, such as the session's update and the sign-out, to its own origin's
+    /// <c>/api</c>, which Server.Web forwards to the api. Asked by loading that address, so the request leaves from the
+    /// browser. Sales' api is part of its web app, so there is nothing in between to ask.
+    /// </summary>
+    [TestMethod, TestCategory(TestCategories.Web)]
+    [DataRow(App.AdminPanel, DisplayName = "AdminPanel")]
+    [DataRow(App.Todo, DisplayName = "Todo")]
+    public async Task ApiCallsTheWebAppForwards_Should_ReportTheClientsPublicIp(App app)
+    {
+        var publicIps = await PublicIpProvider.ResolveFromBrowser(Context);
+        var serverIps = await PublicIpProvider.ResolveThisMachine(TestContext.CancellationToken);
+
+        var response = await Page.GotoAsync(new Uri(new Uri(DeployedApps.AddressOf(app)), "api/v1/Diagnostic/PerformDiagnostic").ToString(),
+                                            new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+
+        Assert.IsTrue(response!.Ok, $"{app}'s web app answered its own /api with {response.Status}.");
+
+        var report = string.Join(Environment.NewLine, System.Text.Json.JsonSerializer.Deserialize<string[]>(await response.TextAsync())!);
+
+        var reportedIp = AssertBrowsersIp(ReadClientIps(report).Single(), publicIps, serverIps, $"It came through {app}'s web app. Report:{Environment.NewLine}{report}");
 
         AssertTellsTheBrowserFromTheServer([reportedIp], serverIps);
     }

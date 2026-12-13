@@ -141,6 +141,8 @@ public partial class DiagnosticReport
 
         try
         {
+            // Static, Server, WebAssembly or WebView: under Blazor Auto the same page runs on Server or WebAssembly, and the api is reached another way on each.
+            runtime.AppendLine($"Renderer: {RendererInfo.Name}");
             runtime.AppendLine($"IsDynamicCodeCompiled: {RuntimeFeature.IsDynamicCodeCompiled}");
             runtime.AppendLine($"IsDynamicCodeSupported: {RuntimeFeature.IsDynamicCodeSupported}");
             runtime.AppendLine($"Is Aot: {AppPlatform.IsAot}");

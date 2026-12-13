@@ -237,6 +237,16 @@ public static partial class Program
                 httpClient.DefaultRequestHeaders.Add(name, value);
             }
 
+            // Where the CDN placed the visitor, which the api writes to the user's sessions. An ascii value only: a request
+            // header that leaves this server can't carry any other, and one that did would fail the whole call.
+            foreach (var locationHeader in (string[])["cf-ipcountry", "cf-ipcity"])
+            {
+                if (currentRequest.Headers.TryGetValue(locationHeader, out var location) && System.Text.Ascii.IsValid(location.ToString()))
+                {
+                    httpClient.DefaultRequestHeaders.Add(locationHeader, location.ToString());
+                }
+            }
+
             if (currentRequest.Headers.TryGetValue(HeaderNames.UserAgent, out var headerValues))
             {
                 foreach (var ua in currentRequest.Headers.UserAgent)

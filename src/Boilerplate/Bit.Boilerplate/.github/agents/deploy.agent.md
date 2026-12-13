@@ -258,13 +258,8 @@ service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service
   `[AppResponseCache]` answers are served from it too, prerendered pages or not.
 <!--#endif-->
 <!--#endif-->
-<!--#if (api == "Standalone")-->
 - The app host already points `ServerSideHttpClientBaseAddress` at the api inside the Compose network, so prerendering
-  never goes out to its public address and back.
-<!--#else-->
-- With prerendering, set `ServerSideHttpClientBaseAddress` to `http://localhost:8080`, the app itself inside its
-  container, so prerendering doesn't go out to its public address and back.
-<!--#endif-->
+  and Blazor Server never go out to its public address and back, where the api would take the server for the visitor.
 <!--#if (multitenant == true)-->
 - Pages that differ per tenant stay out of the edge cache (`UserAgnostic`).
 <!--#endif-->
