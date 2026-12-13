@@ -94,7 +94,7 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | impersonation | Sign in as a user for support | 2 | Support staff see the app as a user sees it, with every use recorded. | code |
 | oauth-provider | Your app as an OAuth provider | 2 | Other apps and AI assistants sign in to your app to act for a user. | code |
 | connected-apps | Connected apps | 2 | Users see which apps and AI assistants they gave access, and revoke them. | code |
-| personal-api-keys | Personal API keys | 2 | Users create keys for their own scripts and integrations. | code |
+| personal-api-keys | Connected apps | 2 | Users let their own scripts, integrations and AI assistants act for them, through OAuth or API keys, and revoke that access any time. | code |
 | guest-mode | Try before signing up | 2 | Visitors use the app anonymously and keep their work when they sign up. | code |
 
 ## Access & tenants (`access`)
@@ -614,4 +614,5 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | use-swift | Swift libraries | 3 | The iOS and macOS apps call Swift libraries. | code |
 | use-objc | Objective-C libraries | 2 | The iOS and macOS apps call Objective-C libraries. | code |
 | use-native | C and C++ libraries | 1 | The app calls native C or C++ libraries where a platform needs one. | code |
+| use-python | Python libraries | 3 | The app calls Python libraries. | code |
 | use-os-apis | Operating system APIs | 3 | The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between. | code |

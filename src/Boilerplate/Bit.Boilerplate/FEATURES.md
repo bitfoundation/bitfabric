@@ -1,9 +1,9 @@
 # Features
 
-What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code; one marked with another bit library comes from that library, added when a page needs it.
+What this project already does, one line each, in the groups of bit Fabric's Feature Audit checklist, with the spec that says more where there is one. A feature marked bit Fabric or bit CLI is done by that tool, not by this code; one marked with a library's name comes from that library, added when a page needs it.
 <!--#if (IsInsideProjectTemplate == true)-->
 
-A tool writes this file from bit Fabric's Feature Audit checklist, so a change goes into the checklist. Each group ends with the features the template doesn't have yet, which a new project doesn't get.
+A tool writes this file from bit Fabric's Feature Audit checklist, so a change goes into the checklist.
 <!--#endif-->
 
 ## Platforms & devices
@@ -30,26 +30,7 @@ A tool writes this file from bit Fabric's Feature Audit checklist, so a change g
 - **Device files**: Opens and saves files on the device.
 - **Clipboard**: Copies and pastes text and images.
 - **QR and barcode scanning** (bit BbScanner): Scans QR codes and barcodes with the camera.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Google Play listing**: The Android app is published on Google Play with signing set up.
-- **App Store listing**: The iOS app is published on Apple's App Store with signing set up.
-- **Microsoft Store listing**: The Windows app is published on the Microsoft Store.
-- **Mac App Store listing**: The macOS app is published on the Mac App Store.
-- **Other Android stores**: The Android app also reaches phones without Google Play, such as through AppGallery.
-- **Share to other apps**: Shares links, text or files through the system's share menu.
-- **Receive shared content**: The app appears in the share menu, so other apps can send content into it.
-- **Location**: Reads the device's location with the user's permission.
-- **Biometric app lock**: Face or fingerprint unlocks the app or confirms a sensitive action.
-- **Local reminders**: Reminders scheduled on the device, without a server.
-- **Background work on devices**: Mobile and desktop apps keep syncing or uploading when they aren't in front.
-- **App shortcuts**: Long-press menus or jump lists open common actions directly.
-- **Home screen widgets**: Glanceable information on the phone's home screen.
-- **Browser extension**: A companion extension for Chrome, Edge or Firefox.
-- **Watch and TV apps**: Companion apps for smartwatches or TVs.
-<!--#endif-->
+- **Biometric app lock** (`specs/sign-in.md`): Face or fingerprint unlocks the app or confirms a sensitive action.
 
 ## Identity
 
@@ -99,18 +80,7 @@ Not in the template yet:
 <!--#endif-->
 - **Your app as an OAuth provider** (`specs/connected-apps.md`): Other apps and AI assistants sign in to your app to act for a user.
 - **Connected apps** (`specs/connected-apps.md`): Users see which apps and AI assistants they gave access, and revoke them.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **SAML single sign-on**: Sign-in for companies whose identity provider only speaks SAML.
-- **Breached password check**: Passwords known from public breaches are refused.
-- **Disposable email blocking**: Sign-ups from throwaway email domains are refused.
-- **New sign-in alerts**: Users are told when their account is used on a new device.
-- **Sign in as a user for support**: Support staff see the app as a user sees it, with every use recorded.
-- **Personal API keys**: Users create keys for their own scripts and integrations.
-- **Try before signing up**: Visitors use the app anonymously and keep their work when they sign up.
-<!--#endif-->
+- **Connected apps** (`specs/connected-apps.md`): Users let their own scripts, integrations and AI assistants act for them, through OAuth or API keys, and revoke that access any time.
 
 ## Access & tenants
 
@@ -128,15 +98,7 @@ Not in the template yet:
 - **Roles per organization** (`specs/users-and-groups.md`): A person can be an admin in one organization and a member in another.
 - **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own.
 <!--#endif-->
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Branding per organization**: Each customer sees its own logo and colors.
-- **Limits per plan**: Features and quotas follow the customer's plan.
-- **Teams and groups**: Users are grouped into teams that share access.
-- **Sharing records**: Users share a record with chosen people and set what they may do with it.
-<!--#endif-->
+- **Teams and groups** (`specs/users-and-groups.md`): Users are grouped into teams that share access.
 
 ## Data & storage
 
@@ -163,20 +125,6 @@ Not in the template yet:
 - **Opens offline** (`specs/apps.md`): The app starts without a connection and shows what it has.
 <!--#endif-->
 - **Time zones** (`specs/languages.md`): Times are stored once and shown in each user's own time zone.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Undo a delete**: Deleted records can be brought back for a while.
-- **Change history**: Each record keeps who changed what and when.
-- **Full-text search**: Users find records by the words in them, quickly and ranked.
-- **Automatic backups**: The database is backed up on a schedule and kept away from its server.
-- **Tested restore**: A backup has been restored, so you know it works and how long it takes.
-- **Point-in-time restore**: The database can go back to any minute, not only to last night.
-- **Spreadsheet import and export**: Users bring data in from Excel or CSV and take it out the same way.
-- **PDF documents**: The app produces invoices, reports or certificates as PDF.
-- **Archiving old data**: Old records move out of the way and stay retrievable.
-<!--#endif-->
 
 ## Backend & APIs
 
@@ -203,19 +151,8 @@ Not in the template yet:
 - **Resilient outside calls**: Calls to other services retry briefly and back off from one that's down.
 - **Configuration per environment**: Settings differ between development, test and production without code changes.
 - **Graceful shutdown**: Work in progress finishes when the server restarts.
-<!--#if (IsInsideProjectTemplate == true)-->
 
-Not in the template yet:
-
-- **Message queue**: Services hand work over through a queue, so a spike or an outage loses nothing.
-- **Reliable events**: Events are saved with the data change, so none get lost when sending fails.
-- **Outgoing webhooks**: Your app tells other systems when something happens.
-- **Verified incoming webhooks**: Calls from payment and other providers are checked by their signature.
-- **Safe retries**: A request repeated by a flaky network doesn't charge or create twice.
-- **Settings changed at runtime**: Admins change settings without a new release.
-<!--#endif-->
-
-<!--#if (IsInsideProjectTemplate == true || (signalR == true))-->
+<!--#if (signalR == true)-->
 ## AI features
 
 <!--#if (signalR == true)-->
@@ -258,14 +195,6 @@ Not in the template yet:
 - **AI calls traced** (`specs/ai-chat.md`): Each AI call is traced with its tokens, duration and errors.
 - **Your app inside your users' AI** (`specs/connected-apps.md`): Users connect ChatGPT, Claude or Copilot to your app and use it from there (MCP).
 <!--#endif-->
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Content safety**: Harmful input and output are filtered.
-- **AI quality tests**: Automated checks keep answers right after a prompt or model change.
-- **Users told it's an AI**: The app says when users are talking to an AI, as the EU AI Act asks.
-<!--#endif-->
 
 <!--#endif-->
 ## Experience & languages
@@ -287,28 +216,16 @@ Not in the template yet:
 - **Friendly error pages**: Custom pages for "not found", "no access" and server errors.
 - **Clear error messages**: Users see what went wrong and what to do, never a stack trace.
 - **Confirmations and alerts**: Short messages confirm actions or warn about problems.
+- **Keyboard shortcuts**: Frequent actions have shortcuts.
 - **Long lists stay fast**: Only the visible part of a long list is drawn.
 - **Data grid**: Tables sort, filter, page and choose their columns.
 - **Charts**: Numbers are shown as charts on dashboards.
 - **Rich text editor**: Users write formatted text with headings, lists and links.
 - **Image editor**: Users crop, rotate and adjust images before uploading them.
+- **Pull to refresh**: Pulling down a list on a phone refreshes it.
 - **Splash screen and app icons**: Each platform gets its icons and a launch screen.
 - **Unsaved changes warning**: Leaving a form with changes asks first.
 - **Clear app data**: Users reset the app's stored files when something goes wrong.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Notification center**: A bell lists the user's recent notifications.
-- **Onboarding tour**: New users are guided through the main screens.
-- **Search across the app**: One search box finds pages and records.
-- **Keyboard shortcuts**: Frequent actions have shortcuts.
-- **Drag and drop**: Users reorder or move items by dragging.
-- **Pull to refresh**: Pulling down a list on a phone refreshes it.
-- **Help and FAQ**: Answers to common questions inside the app.
-- **Feedback from the app**: Users send feedback or a bug report, with its context, from any screen.
-- **Print-friendly pages**: Pages print cleanly.
-<!--#endif-->
 
 ## Messaging
 
@@ -327,6 +244,7 @@ Not in the template yet:
 <!--#endif-->
 <!--#if (notification == true)-->
 - **macOS push notifications** (`specs/push-notifications.md`): Notifications reach the Mac app.
+- **Push with custom actions** (`specs/push-notifications.md`): A notification carries an action or buttons of your choice.
 - **Push opens the right screen** (`specs/push-notifications.md`): Tapping a notification lands on the page it's about.
 <!--#endif-->
 <!--#if (notification == true || signalR == true)-->
@@ -340,49 +258,12 @@ Not in the template yet:
 - **Live alerts in the app** (`specs/push-notifications.md`): Signed-in users see an alert the moment something happens.
 <!--#endif-->
 - **One-click unsubscribe** (`specs/landing-page.md`): Every non-essential email can be unsubscribed from with one click.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **WhatsApp messages**: The app sends codes and notifications over WhatsApp.
-- **Telegram messages**: The app sends notifications through a Telegram bot.
-- **Push with custom actions**: A notification carries an action or buttons of your choice.
-- **Scheduled notifications**: Notifications go out at a set time.
-- **In-app announcements**: A banner or message shown inside the app to everyone or a segment.
-- **Notification preferences**: Users choose what they're told about, and through which channel.
-- **Live chat with support**: Users chat with a person from inside the app.
-- **Contact form**: Visitors and users reach you from the app or the site.
-- **Newsletter**: You email news to subscribers who asked for it.
-<!--#endif-->
 
 ## Payments
 
 - **Pricing page**: Plans and prices shown clearly before anyone signs up.
 <!--#if (ads == true)-->
 - **In-app ads with consent** (`specs/ads.md`): Ads, such as rewarded ones, shown only to users who agreed.
-<!--#endif-->
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Online payments**: Customers pay by card or a local method on the web.
-- **Subscriptions**: Plans bill monthly or yearly by themselves.
-- **Local payment methods**: iDEAL, SEPA, Pix, UPI or the way people pay where you sell.
-- **Free trials**: Customers try a paid plan before they pay.
-- **Upgrade, downgrade and cancel**: Customers change or cancel their plan themselves, with fair proration.
-- **Billing self-service**: Customers update their card and download invoices themselves.
-- **Invoices and receipts**: Every payment produces a proper invoice.
-- **VAT and sales tax**: Tax is charged and reported per country.
-- **Merchant of record**: A provider sells on your behalf and handles tax worldwide.
-- **Payment events handled**: The app reacts reliably to payments that succeed, fail or get refunded.
-- **Failed payment recovery**: Retries and reminders when a card is declined.
-- **Refunds**: Staff refund a payment in full or in part.
-- **Coupons and discounts**: Codes and offers lower the price.
-- **Usage-based billing**: Customers are charged by what they use.
-- **Several currencies**: Prices are shown and charged in the customer's currency.
-- **Google Play purchases**: In-app purchases and subscriptions in the Android app.
-- **App Store purchases**: In-app purchases and subscriptions in the iOS app.
-- **Marketplace payouts**: Payments are split and paid out to sellers.
 <!--#endif-->
 
 ## Admin & support
@@ -401,16 +282,6 @@ Not in the template yet:
 <!--#endif-->
 - **A user's data for staff** (`specs/profile-and-privacy.md`): Staff export a user's personal data when the user asks for it by email.
 - **Diagnostics screen**: One screen shows the version, settings and checks needed to troubleshoot.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Audit log**: Who did what, and when, for staff to look up.
-- **Content management**: Staff edit pages, questions and announcements without a developer.
-- **Maintenance mode**: Users see a notice while you work, then carry on.
-- **Support lookup**: Staff look up an account and its recent activity to help a user.
-- **Business reports**: Exports of the data the business runs on.
-<!--#endif-->
 
 ## Security
 
@@ -440,18 +311,6 @@ Not in the template yet:
 - **Development keys refused in production**: The app won't start in production with the development signing key.
 - **Locked-down repository**: Only collaborators run the pipelines, tokens are read-only, and outsiders need approval.
 - **Build provenance**: Each release is attested, so anyone can check where it was built.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Malware scan of uploads**: Uploaded files are scanned for malware.
-- **Encryption at rest**: The database, files and backups are encrypted on disk.
-- **Sensitive fields encrypted**: Fields such as ID numbers are encrypted inside the database too.
-- **Secret scanning**: A key committed by mistake is caught.
-- **Static security analysis**: The code is scanned for insecure patterns on each change.
-- **Genuine app check**: The server tells real app installs from tampered ones, such as with Play Integrity.
-- **Penetration test**: Someone outside the team tried to break in and reported what they found.
-<!--#endif-->
 
 ## Privacy & compliance
 
@@ -475,20 +334,6 @@ Not in the template yet:
 - **Accessibility statement** (`specs/landing-page.md`): States how accessible the product is, as the European Accessibility Act asks.
 - **Legal notice (imprint)** (`specs/landing-page.md`): Your company's details, as some countries require on a site.
 - **Open-source license notices**: Lists the packages the app uses and their licenses.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Consent records**: Who agreed to what, when, and to which version of the terms.
-- **No personal data in logs**: Logs and traces leave out or mask personal data.
-- **Subprocessor list**: A public list of the services that process your users' data.
-- **Data processing agreement**: A DPA your business customers can sign.
-- **Records of processing**: What you process, why and where, written down as the GDPR asks.
-- **Breach response plan**: You know who to tell, and within how long, when data leaks.
-- **Store privacy labels**: Google Play's data safety form and Apple's privacy labels are filled in truthfully.
-- **Age check and parental consent**: Children's accounts get the consent the law asks for.
-- **Software bill of materials**: A machine-readable list of every dependency and its version.
-<!--#endif-->
 
 ## Observability
 
@@ -522,13 +367,6 @@ Not in the template yet:
 - **Readable release stack traces**: Stack traces from release builds are turned back into readable ones.
 - **Operations dashboard**: Traffic, errors and response times on one screen.
 - **Diagnostics from users**: A user sends a diagnostic report to support in one tap.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Log retention limits**: Logs are kept only as long as needed, for cost and privacy.
-- **Scheduled journey checks**: A robot signs in and walks the main flows on a schedule.
-<!--#endif-->
 
 ## Releases & updates
 
@@ -540,19 +378,6 @@ Not in the template yet:
 - **Store rating prompt** (`specs/apps.md`): Happy users are asked to rate the app at the right moment.
 - **Feature flags** (`specs/users-and-groups.md`): Features turn on or off for some users without a release.
 - **Versioned releases**: Every release has a version number tied to its code.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **macOS auto-update**: The Mac app updates itself.
-- **Google Play in-app update**: Android users update without leaving the app.
-- **What's new**: Users see what changed after an update.
-- **Gradual rollout**: A release reaches a few users before everyone.
-- **Remote configuration**: The app's behavior changes from the server without a store release.
-- **Kill switch**: A broken feature is turned off at once.
-- **A/B testing**: Two versions of a screen are compared on real users.
-- **Release notes**: Each release lists what changed.
-<!--#endif-->
 
 ## Performance & scale
 
@@ -576,13 +401,6 @@ Not in the template yet:
 - **Good web performance score**: Key pages score well on Lighthouse and Core Web Vitals.
 - **Client-side response cache**: The app reuses recent answers instead of asking the server again.
 - **Web client on static hosting**: The web app can be served from a static host such as Cloudflare Pages.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Autoscaling**: Servers are added and removed with the load.
-- **Read replicas**: Reads go to copies of the database, so the main one stays fast.
-<!--#endif-->
 
 ## SEO & growth
 
@@ -604,15 +422,6 @@ Not in the template yet:
 - **Store listing assets**: Screenshots, descriptions and preview videos for each app store.
 - **Get-the-app banner**: The website points phone visitors to the app in their store.
 - **Campaign tracking**: You see which campaign brought each sign-up.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Cookieless analytics**: Visits are counted without tracking people.
-- **Documentation for users**: A guide to using the product.
-- **Blog**: Articles that bring visitors from search.
-- **Referral program**: Users are rewarded for bringing others.
-<!--#endif-->
 
 ## Testing & quality
 
@@ -631,16 +440,6 @@ Not in the template yet:
 - **Checks before merging**: A change can't merge while its build or tests fail.
 - **Every change reviewed**: Each change is reviewed before it's merged.
 - **Developer documentation**: How the project is built, and why, is written down in the repository.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Tests against a deployed environment**: The suite also runs against a real deployment.
-- **Tests on mobile and desktop apps**: The native apps are tested, not only the web.
-- **Load tests**: You know how many users the app handles before it slows.
-- **Visual regression tests**: Screenshots are compared to catch unintended changes.
-- **Code coverage**: You see which code no test runs.
-<!--#endif-->
 
 ## DevOps & delivery
 
@@ -675,15 +474,6 @@ Not in the template yet:
 - **Development machine check** (bit CLI): One command finds and fixes what's missing on a developer's machine.
 - **Pinned tool versions**: Everyone on the team runs the same versions of the project's tools.
 - **Dependency updates**: Packages and tools are updated regularly, with their changes read.
-<!--#if (IsInsideProjectTemplate == true)-->
-
-Not in the template yet:
-
-- **Preview per pull request**: Each pull request gets its own temporary deployment.
-- **Store uploads from CI**: Builds reach Google Play, the App Store or the Microsoft Store without manual steps.
-- **Disaster recovery plan**: You know how to bring the app back on a new server, and how long it takes.
-- **Several regions**: The app runs in more than one region and survives losing one.
-<!--#endif-->
 
 ## AI-ready development
 
@@ -718,37 +508,7 @@ Not in the template yet:
 - **Designs shared by link**: A colleague or client opens a design from a link, read-only.
 - **Store screenshots made for you**: App Store and Google Play screenshots are made from the real pages.
 - **Decisions kept in the repository**: Product decisions live as files next to the code, for every person and AI to read.
-<!--#if (IsInsideProjectTemplate == true)-->
 
-Not in the template yet:
-
-- **Demo videos**: Tutorials and demos are recorded from the running app.
-<!--#endif-->
-
-<!--#if (IsInsideProjectTemplate == true)-->
-## Integrations & collaboration
-
-<!--#if (IsInsideProjectTemplate == true)-->
-Not in the template yet:
-
-- **Slack and Teams notifications**: The app posts to your customers' Slack or Microsoft Teams.
-- **Zapier, Make and n8n**: Customers connect the app to other tools without code.
-- **Connected accounts**: Users link their Google, Microsoft or other accounts so the app acts there for them.
-- **Calendar sync**: Events go to and come from Google or Outlook calendars.
-- **Maps and addresses**: Addresses are completed as users type and shown on a map.
-- **Files from cloud drives**: Users pick files from Google Drive, OneDrive or Dropbox.
-- **CRM sync**: Customers and leads flow to HubSpot, Salesforce or similar.
-- **Accounting sync**: Invoices flow to the accounting software.
-- **E-signatures**: Users sign documents inside the app.
-- **Activity feed**: Users see what changed recently, and who changed it.
-- **Comments and mentions**: Users discuss a record and mention each other.
-- **Messages between users**: Users chat with each other inside the app.
-- **Real-time co-editing**: Several people edit the same thing at once.
-- **Who's online**: Users see who else is online or on the same page.
-- **Video calls**: Users meet by video inside the app.
-<!--#endif-->
-
-<!--#endif-->
 ## Architecture
 
 - **One codebase for every platform**: Web, mobile and desktop share one codebase, so each feature is built once and tested once, with less effort and fewer AI tokens.
@@ -760,4 +520,5 @@ Not in the template yet:
 - **Swift libraries**: The iOS and macOS apps call Swift libraries.
 - **Objective-C libraries**: The iOS and macOS apps call Objective-C libraries.
 - **C and C++ libraries**: The app calls native C or C++ libraries where a platform needs one.
+- **Python libraries** (CSnakes): The app calls Python libraries.
 - **Operating system APIs** (`specs/sign-in.md`): The apps call Windows', Android's and Apple's own APIs directly, with no plugin in between.
