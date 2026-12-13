@@ -71,6 +71,65 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain("mail.internal.example", body);
     }
 
+    /// <summary>
+    /// An incident keeps every part that ever joined it and the worst impact it reached, so a page that colored its
+    /// components from the incident showed every component down for as long as one integration kept failing after the
+    /// app had answered again.
+    /// </summary>
+    [TestMethod]
+    public async Task AStatusPage_Should_ShowWhatFailsNow_RatherThanAllAnOpenIncidentEverHad()
+    {
+        var customerApp = new FakeCustomerApp();
+        // Keeps no answer, so each read is the page as it is, not the minute's copy a round that changes no incident leaves.
+        await using var server = await StartServer(customerApp, purges: new PurgedTags());
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var statusPages = client.GetController<IStatusPagesController>();
+        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        var page = await statusPages.GetStatusPage(project.Id, TestContext.CancellationToken);
+        page.IsPublished = true;
+        page = await statusPages.SaveStatusPage(page, TestContext.CancellationToken);
+
+        // An integration fails, the app stops answering for two rounds, as during a deployment, and answers again.
+        customerApp.Fail("paymentGateway", "The gateway refused the test payment.");
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+        customerApp.Answers = false;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+        customerApp.Answers = true;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+
+        await using var visitor = server.CreateAppClient();
+        var publicStatus = visitor.GetController<IPublicStatusController>();
+        var shown = await publicStatus.Get(page.Slug!, "en-US", TestContext.CancellationToken);
+
+        Assert.AreEqual(ProjectHealth.Down, shown.Active.Single().Impact, "The incident keeps the outage it reached.");
+        Assert.AreEqual(ProjectHealth.Degraded, shown.State);
+        Assert.AreEqual(ProjectHealth.Degraded, shown.Components.Single(component => component.Name == "Connected services").State);
+        Assert.AreEqual(ProjectHealth.Operational, shown.Components.Single(component => component.Name == "Website and app").State);
+        Assert.AreEqual(ProjectHealth.Operational, shown.Components.Single(component => component.Name == "Email, SMS and notifications").State);
+
+        using var http = server.CreateRawHttpClient();
+        var summary = await http.GetStringAsync($"api/v1/PublicStatus/Summary/{page.Slug}", TestContext.CancellationToken);
+        Assert.Contains("\"indicator\":\"minor\"", summary);
+        Assert.Contains("partial_outage", summary);
+        Assert.DoesNotContain("major_outage", summary);
+        Assert.Contains("degraded", await http.GetStringAsync($"api/v1/PublicStatus/Badge/{page.Slug}", TestContext.CancellationToken));
+
+        // The report breaks and the public /health stands in, which names no part: the part stays as the last report read it.
+        customerApp.HealthzFailsWith = HttpStatusCode.InternalServerError;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+
+        shown = await publicStatus.Get(page.Slug!, "en-US", TestContext.CancellationToken);
+
+        Assert.AreEqual(ProjectHealth.Degraded, shown.State);
+        Assert.AreEqual(ProjectHealth.Degraded, shown.Components.Single(component => component.Name == "Connected services").State);
+        Assert.AreEqual(ProjectHealth.Operational, shown.Components.Single(component => component.Name == "Website and app").State);
+    }
+
     [TestMethod]
     public async Task TheTeam_Should_PostInEveryLanguageTheyWrite_AndAReaderGetsTheirs()
     {
