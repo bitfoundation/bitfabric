@@ -347,3 +347,146 @@ code {
     font-size: 0.8125rem;
     color: $bit-color-foreground-secondary;
 }
+
+// ---- Cases: each case's page and api answer side by side, the layers that keep them in the board's tone.
+.cases {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.case {
+    gap: 0.5rem;
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1.6fr));
+
+    @include lt-md {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.case-heads {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+
+    @include lt-md {
+        display: none;
+    }
+}
+
+.case:not(.case-heads) + .case {
+    padding-top: 0.5rem;
+    border-top: 1px solid $bit-color-border-tertiary;
+}
+
+.case-name {
+    align-self: center;
+    font-size: 0.875rem;
+
+    @include lt-md {
+        margin-top: 0.25rem;
+    }
+}
+
+.case-answer {
+    gap: 0.25rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 0.625rem 0.75rem;
+    border-radius: $bit-shape-radius-xl;
+    border: 1px solid $bit-color-border-tertiary;
+    background-color: $bit-color-background-primary;
+}
+
+.case-kind {
+    display: none;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+
+    @include lt-md {
+        display: block;
+    }
+}
+
+.case-code {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
+}
+
+.case-note {
+    min-height: 1.25em;
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.case-layers {
+    gap: 0.25rem;
+    margin: 0.25rem 0;
+    padding: 0;
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.case-layer {
+    gap: 0.125rem;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    flex-direction: column;
+    padding: 0.25rem 0.125rem;
+    border-radius: $bit-shape-radius-lg;
+    border: 1px solid $bit-color-border-tertiary;
+
+    strong {
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    &.on {
+        color: var(--tone);
+        border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+        background-color: color-mix(in srgb, var(--tone) 8%, transparent);
+    }
+
+    &.off strong {
+        color: $bit-color-foreground-tertiary;
+    }
+
+    &.none {
+        border-style: dashed;
+
+        strong {
+            color: $bit-color-foreground-tertiary;
+        }
+    }
+}
+
+.case-layer-name {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $bit-color-foreground-tertiary;
+}
+
+.case-why {
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.cases-legend {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    color: $bit-color-foreground-secondary;
+}

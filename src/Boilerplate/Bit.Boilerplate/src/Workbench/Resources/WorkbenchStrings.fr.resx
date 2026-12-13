@@ -2921,13 +2921,7 @@
         <value>Votre vie privée</value>
     </data>
     <data name="LandingConsentBody" xml:space="preserve">
-        <value>Nous aimerions mesurer la rapidité de ce site et la façon dont il est utilisé, afin de l'améliorer. Rien de tout cela n'est collecté tant que vous n'avez pas accepté, et nous n'utilisons pas de cookies. Les erreurs sont signalées dans tous les cas, sans révéler qui vous êtes.</value>
-    </data>
-    <data name="LandingConsentPerformance" xml:space="preserve">
-        <value>Performances et diagnostic</value>
-    </data>
-    <data name="LandingConsentPerformanceHint" xml:space="preserve">
-        <value>La vitesse de chargement et de réponse des pages, et les détails qui aident à corriger les erreurs rencontrées par les visiteurs.</value>
+        <value>Nous aimerions voir comment ce site est utilisé, afin de l'améliorer. Rien de tout cela n'est collecté tant que vous n'avez pas accepté, et nous n'utilisons pas de cookies. La vitesse de chargement des pages et les erreurs rencontrées par les visiteurs sont signalées dans tous les cas, sans révéler qui vous êtes.</value>
     </data>
     <data name="LandingConsentAnalytics" xml:space="preserve">
         <value>Statistiques d'utilisation</value>
@@ -2943,9 +2937,6 @@
     </data>
     <data name="LandingConsentReject" xml:space="preserve">
         <value>Non merci</value>
-    </data>
-    <data name="LandingConsentChoose" xml:space="preserve">
-        <value>Laissez-moi choisir</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>Cette page n'est pas dans le Workbench. Demandez à votre agent de l'y ajouter.</value>

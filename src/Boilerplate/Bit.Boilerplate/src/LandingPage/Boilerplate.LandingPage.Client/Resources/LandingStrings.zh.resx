@@ -187,7 +187,7 @@
         <value>你的隐私</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>我们想了解本网站的速度和使用情况，以便不断改进。在你同意之前，我们不会收集这些数据，也不使用任何 Cookie。无论是否同意，错误都会被报告，但不会透露你的身份。</value>
+        <value>我们想了解本网站的使用情况，以便不断改进。在你同意之前，我们不会收集这些数据，也不使用任何 Cookie。无论是否同意，页面的加载速度和访客遇到的错误都会被报告，但不会透露你的身份。</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>接受</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>不用了，谢谢</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>让我选择</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>保存我的选择</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>性能与诊断</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>页面加载和响应的速度，以及有助于修复访客所遇错误的详细信息。</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>使用统计</value>
@@ -568,13 +559,13 @@
         <value>我们收集什么</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>当你加入候补名单时：你的电子邮件地址、你提供的名字、你选择的平台、你的语言，以及把你带到这里的页面。当你使用聊天时：你的问题，它们会被发送给 AI 服务商以生成回答，我们这边不会保存。你的浏览器会保留对话，直到你关闭标签页。仅在你同意的情况下：页面的加载情况以及哪些页面被阅读，不使用 Cookie，也不会透露你的身份。始终收集：网站在你的浏览器中遇到的错误，不会透露你的身份；以及服务器的请求日志，包括 IP 地址，出于安全目的短期保存。</value>
+        <value>当你加入候补名单时：你的电子邮件地址、你提供的名字、你选择的平台、你的语言，以及把你带到这里的页面。当你使用聊天时：你的问题，它们会被发送给 AI 服务商以生成回答，我们这边不会保存。你的浏览器会保留对话，直到你关闭标签页。仅在你同意的情况下：哪些页面被阅读以及哪些按钮被点击，不使用 Cookie，也不会透露你的身份。始终收集：页面的加载速度，以及网站在你的浏览器中遇到的错误，不会透露你的身份；以及服务器的请求日志，包括 IP 地址，出于安全目的短期保存。</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>我们为何可以使用这些数据</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>候补名单和使用统计的依据是你的同意。服务器日志和错误报告的依据是我们保障网站安全和正常运行的正当利益。</value>
+        <value>候补名单和使用统计的依据是你的同意。服务器日志、错误报告和页面速度测量的依据是我们保障网站安全、正常且快速运行的正当利益。</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>还有谁会处理这些数据</value>

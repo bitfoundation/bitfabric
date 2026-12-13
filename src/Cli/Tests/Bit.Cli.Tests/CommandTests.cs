@@ -62,7 +62,7 @@ public class CommandTests
         using var host = new TestHost();
 
         Assert.AreEqual(0, await host.RunAsync("telemetry", "off"));
-        StringAssert.Contains(host.Output, "Telemetry is off");
+        StringAssert.Contains(host.FlatOutput, "Telemetry is errors (set by bit telemetry) Sent: only a failed run's error report");
         StringAssert.Contains(File.ReadAllText(Path.Combine(host.Home, ".bitplatform", "settings.json")), "\"telemetry\": \"off\"");
     }
 

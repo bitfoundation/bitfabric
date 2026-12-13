@@ -77,8 +77,8 @@ builder.AddCloudflareTunnels(serverWebProject
 // DbGate, the one web UI for the database and Redis. In run mode it starts from the Aspire dashboard.
 builder.ConfigureDbGate();
 
-// The Workbench is deployed to Test only, for the team and the people they invite, behind Cloudflare Access (See the deploy
-// skill). In run mode it isn't a resource: it runs with dotnet watch in its own folder (See the workbench skill).
+// The Workbench is deployed to Test only, open to everyone like the template's Workbench demo (See the deploy skill). In run
+// mode it isn't a resource: it runs with dotnet watch in its own folder (See the workbench skill).
 var deployedWorkbench = builder.ExecutionContext.IsPublishMode && builder.Environment.EnvironmentName is "Test"
     ? builder.AddProject("workbench", "../../Workbench/Bit.Fabric.Workbench.csproj").WithExternalHttpEndpoints()
     : null;

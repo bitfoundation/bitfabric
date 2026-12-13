@@ -103,14 +103,14 @@ public class AdsTests
         var section = ctx.Render<UpgradeAccountSection>();
 
         var agree = section.WaitForElement("button");
-        Assert.AreEqual("Agree and continue", agree.TextContent.Trim());
+        Assert.AreEqual(AppStrings.AdsConsentAgree, agree.TextContent.Trim());
         Assert.IsFalse(HasTroubleButton(), "An unanswered consent question is offered as trouble with the ad.");
 
         agree.Click();
 
         section.WaitForAssertion(() => Assert.IsTrue(HasTroubleButton(), "An ad that fails once the user agreed offers no help."));
 
-        bool HasTroubleButton() => section.FindAll("button").Any(b => b.TextContent.Contains("Having trouble watching ad?"));
+        bool HasTroubleButton() => section.FindAll("button").Any(b => b.TextContent.Contains(AppStrings.UpgradeAdHaveTrouble));
     }
 
     /// <summary>A bUnit context with the services the web app's client registers, and a fake of the ads service.</summary>

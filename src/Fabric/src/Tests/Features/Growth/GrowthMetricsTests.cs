@@ -98,4 +98,13 @@ public class GrowthMetricsTests
     {
         Assert.AreEqual(expected, SiteMetrics.CommandOf(arguments));
     }
+
+    [TestMethod, TestCategory("FastTest")]
+    [DataRow(false, false, "server")]
+    [DataRow(false, true, "webassembly")]
+    [DataRow(true, false, "hybrid")]
+    public void ASession_Should_BeToldApartByWhereItRuns(bool isBlazorHybrid, bool isBrowser, string expected)
+    {
+        Assert.AreEqual(expected, SiteMetrics.RenderModeOf(isBlazorHybrid, isBrowser));
+    }
 }

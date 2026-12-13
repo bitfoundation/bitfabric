@@ -41,6 +41,15 @@ public partial class AppClientCoordinator : AppComponentBase
     //#if (brouter == true)
     [AutoInject] private IBrouter brouter = default!;
     //#endif
+    //#if (offlineDb != true)
+    [AutoInject] private Performance performance = default!;
+    [AutoInject] private LocalStorage localStorage = default!;
+
+    /// <summary>
+    /// Set on a device too slow to boot Blazor WebAssembly quickly. App.razor reads it before Blazor Auto picks where a visit runs.
+    /// </summary>
+    public const string StayOnBlazorServerKey = "stay-on-blazor-server";
+    //#endif
 
     private List<Action> unsubscribes = [];
 
@@ -82,6 +91,9 @@ public partial class AppClientCoordinator : AppComponentBase
                 var userAgentData = await userAgent.Extract();
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
+                //#if (offlineDb != true)
+                _ = KeepSlowDevicesOnBlazorServer();
+                //#endif
             }
             await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();
@@ -172,6 +184,31 @@ public partial class AppClientCoordinator : AppComponentBase
             ExceptionHandler.Handle(exp);
         }
     }
+
+    //#if (offlineDb != true)
+    private async Task KeepSlowDevicesOnBlazorServer()
+    {
+        try
+        {
+            var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
+
+            // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
+            // so it is better off staying on Blazor Server. A later visit that measures it fast enough lets it go back.
+            if (scriptMs >= 50)
+            {
+                await localStorage.SetItem(StayOnBlazorServerKey, "true");
+            }
+            else
+            {
+                await localStorage.RemoveItem(StayOnBlazorServerKey);
+            }
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
+        }
+    }
+    //#endif
 
     private async Task ApplyTelemetryConsent()
     {

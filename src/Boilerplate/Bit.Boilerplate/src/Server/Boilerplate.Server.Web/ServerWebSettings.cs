@@ -20,9 +20,14 @@ public partial class ServerWebSettings : ClientWebSettings
     /// <summary>
     /// In a production environment, <see cref="ClientCoreSettings.ServerAddress"/> is usually set to  
     /// a URL like <c>https://api.myproject.com</c>, often secured behind a CDN or firewall.  
-    /// However, during pre-rendering or in Blazor Server/Auto mode, using a local address
-    /// such as <c>http://localhost:8080</c> is much more efficient.
-    /// This optional setting allows overriding HttpClient's BaseAddress specifically for the server project.
+    /// However, during pre-rendering or in Blazor Server/Auto mode, the server calls the api itself, and through that
+    /// address the api would take the server for the visitor. This setting gives those calls a local address of the api
+    /// instead: the app host sets it in the Docker Compose project it publishes. On a host where the app has no fixed
+    /// port of its own, such as IIS, give the api's site an http binding on a loopback port and set this to it, e.g.
+    /// <c>http://127.0.0.1:8081/</c>.
+    /// The calls made over it tell the api the visitor's ip and the scheme and host of <see cref="ClientCoreSettings.ServerAddress"/>,
+    /// which the api takes from this server's address once its <c>ForwardedHeaders</c> trusts it, and the host once its
+    /// <c>TrustedOrigins</c> lists its own public address.
     /// </summary>
     public string? ServerSideHttpClientBaseAddress { get; set; }
 

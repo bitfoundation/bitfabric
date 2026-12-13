@@ -31,7 +31,7 @@ public partial class Program
         ITelemetryContext.Current = new WindowsTelemetryContext();
 
         var configuration = new ConfigurationBuilder()
-            .AddClientConfigurations(clientEntryAssemblyName: "Bit.Fabric.Client.Windows")
+            .AddClientConfigurations(clientEntryAssemblyName: typeof(Program).Assembly.GetName().Name!)
             .AddEnvironmentVariables()
             .Build();
 

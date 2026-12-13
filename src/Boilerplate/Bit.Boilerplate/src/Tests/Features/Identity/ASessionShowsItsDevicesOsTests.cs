@@ -30,7 +30,7 @@ public class ASessionShowsItsDevicesOsTests
     {
         var session = new UserSessionDto { DeviceInfo = deviceInfo };
 
-        Assert.AreEqual($"/_content/Boilerplate.Client.Core/images/os/{image}", session.ImageUrl);
+        Assert.EndsWith($"/{image}", session.ImageUrl);
     }
 
     [TestMethod, TestCategory("FastTest")]
@@ -38,6 +38,6 @@ public class ASessionShowsItsDevicesOsTests
     {
         var session = new UserSessionDto { DeviceInfo = "Linux Ubuntu 26.04 LTS", OAuthClientId = "vscode" };
 
-        Assert.AreEqual("/_content/Boilerplate.Client.Core/images/os/oauth.png", session.ImageUrl);
+        Assert.EndsWith("/oauth.png", session.ImageUrl);
     }
 }

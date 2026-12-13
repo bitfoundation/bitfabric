@@ -14,8 +14,6 @@
         @if (store.IsConsentChoosing)
         {
             <div class="lp-consent-choices">
-                <BitToggle Value="store.WantsPerformance" ValueChanged="store.WantPerformance" Label="@Localizer[nameof(WorkbenchStrings.LandingConsentPerformance)]" />
-                <p class="lp-consent-hint">@Localizer[nameof(WorkbenchStrings.LandingConsentPerformanceHint)]</p>
                 <BitToggle Value="store.WantsAnalytics" ValueChanged="store.WantAnalytics" Label="@Localizer[nameof(WorkbenchStrings.LandingConsentAnalytics)]" />
                 <p class="lp-consent-hint">@Localizer[nameof(WorkbenchStrings.LandingConsentAnalyticsHint)]</p>
             </div>
@@ -24,13 +22,12 @@
         <div class="lp-consent-actions">
             @if (store.IsConsentChoosing)
             {
-                <BitButton OnClick="() => store.DecideConsent(store.WantsPerformance, store.WantsAnalytics)">@Localizer[nameof(WorkbenchStrings.LandingConsentSave)]</BitButton>
+                <BitButton OnClick="() => store.DecideConsent(store.WantsAnalytics)">@Localizer[nameof(WorkbenchStrings.LandingConsentSave)]</BitButton>
             }
             else
             {
-                <BitButton OnClick="() => store.DecideConsent(true, true)">@Localizer[nameof(WorkbenchStrings.LandingConsentAccept)]</BitButton>
-                <BitButton Variant="BitVariant.Outline" OnClick="() => store.DecideConsent(false, false)">@Localizer[nameof(WorkbenchStrings.LandingConsentReject)]</BitButton>
-                <BitButton Variant="BitVariant.Text" OnClick="store.ChooseConsent">@Localizer[nameof(WorkbenchStrings.LandingConsentChoose)]</BitButton>
+                <BitButton OnClick="() => store.DecideConsent(true)">@Localizer[nameof(WorkbenchStrings.LandingConsentAccept)]</BitButton>
+                <BitButton Variant="BitVariant.Outline" OnClick="() => store.DecideConsent(false)">@Localizer[nameof(WorkbenchStrings.LandingConsentReject)]</BitButton>
             }
         </div>
     </section>

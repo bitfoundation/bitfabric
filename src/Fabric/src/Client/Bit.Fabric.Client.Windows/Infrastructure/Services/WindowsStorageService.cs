@@ -93,6 +93,7 @@ public partial class WindowsStorageService : IStorageService
         return Interlocked.CompareExchange(ref persistentStorage, restored, null) ?? restored;
     }
 
+    // One file per installed app under the same name: the app has no strong name, so IsolatedStorage keys its store on the folder it runs from.
     const string WindowsStorageFilename = "Bit.Fabric.Client.Windows.storage.json";
     private static readonly SemaphoreSlim ioLock = new(1, 1);
     // Restore application-scope property from isolated storage

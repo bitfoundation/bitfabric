@@ -16,19 +16,19 @@ public partial class SettingsPanel
 
     private TelemetryDecision Decision => Project.Telemetry;
 
-    private bool IsOn => Decision.Level is not TelemetryLevel.Off;
+    private bool IsOn => Decision.Level is TelemetryLevel.All;
 
-    /// <summary>A variable, or VS Code's own setting at off, decides, and the project's setting can't change that.</summary>
-    private bool CanChange => State.TelemetryLevel is not "off"
+    /// <summary>A variable, or VS Code's own setting below all, decides, and the project's setting can't change that.</summary>
+    private bool CanChange => State.TelemetryLevel is "all"
         && Decision.Reason is TelemetryDecision.ProjectReason or TelemetryDecision.UserReason or TelemetryDecision.DefaultReason or TelemetryDecision.MaxVariable;
 
-    private string Note => State.TelemetryLevel is "off"
-        ? L["Off: VS Code's own telemetry setting is off, so bit sends nothing from here."]
+    private string Note => State.TelemetryLevel is not "all" || Decision.Reason is TelemetryDecision.VsCodeReason
+        ? L["Off: VS Code's own telemetry setting is off, so every bit command on this computer sends only a failed run's error report."]
         : CanChange is false
             ? L["Off: {0} turns it off on this computer.", Decision.Reason]
             : IsOn
-                ? L["When something in bit fails, bit tells the people who make it which step failed and why: error codes and versions, never your code, your data, names or paths. Off, nothing is sent from this project, by these pages or by any bit command run in it."]
-                : L["Off: nothing is sent from this project, by these pages or by any bit command run in it."];
+                ? L["bit tells the people who make it which step failed and why, and which template options and tools you pick: never your code, your data, names or paths. Off, this project sends only a failed run's error report, from these pages or from any bit command run in it."]
+                : L["Off: this project sends only a failed run's error report, from these pages or from any bit command run in it."];
 
     /// <summary>VS Code's display language, by its own name, such as Deutsch for de.</summary>
     private string VsCodeLanguage
@@ -54,7 +54,7 @@ public partial class SettingsPanel
 
     private void Toggle(bool on)
     {
-        Project.SetTelemetry(on ? TelemetryLevel.Errors : TelemetryLevel.Off);
+        Project.SetTelemetry(on ? TelemetryLevel.All : TelemetryLevel.Errors);
         StateHasChanged();
     }
 }

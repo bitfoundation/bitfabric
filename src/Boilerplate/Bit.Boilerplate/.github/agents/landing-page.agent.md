@@ -135,8 +135,8 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   `Site:BingSiteVerification`.
 - `AI:OpenAI` holds the chat's model and key, the same setting as the app's server. The chat answers only from the
   facts in `LandingChatPrompts.cs`, so keep those true and in step with the page.
-- Analytics and monitoring go through bit Belemetry, and only after the visitor agrees in the consent banner. Errors
-  are the exception: they are sent from the first moment, whatever the visitor chooses, and the privacy page says so.
+- Telemetry goes through bit Belemetry. The errors and how fast pages load are sent from the first moment, whatever
+  the visitor chooses, and the privacy page says so; only the analytics wait until the visitor agrees in the banner.
   They go to the dashboard whose address the deployment gives the landing page as `Belemetry:OtlpEndpoint`, and to
   Azure Monitor as well once the client's `appsettings.json` has an `ApplicationInsights:ConnectionString`.
 - The deployment reads each of the server's settings from a secret of its own, such as

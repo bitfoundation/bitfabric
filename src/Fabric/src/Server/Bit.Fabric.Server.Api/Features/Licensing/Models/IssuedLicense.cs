@@ -52,5 +52,23 @@ public partial class IssuedLicense : ITenantAware
     /// <summary>When bit CLI read the license with its code, which spent the code.</summary>
     public DateTimeOffset? ClaimedOn { get; set; }
 
+    /// <summary>The version of the bit CLI whose link the license was issued from; null for a link without it.</summary>
+    [MaxLength(50)]
+    public string? CliVersion { get; set; }
+
+    /// <summary>The project's bit Boilerplate version, as the link named it.</summary>
+    [MaxLength(50)]
+    public string? TemplateVersion { get; set; }
+
+    /// <summary>
+    /// The bit Boilerplate options the project was made with, as the link named them from its bit.json, a JSON object as
+    /// <see cref="ProjectTrial.Options"/> is; null when the link carried none. Only read to learn which parts of the template projects use.
+    /// </summary>
+    public string? Options { get; set; }
+
+    /// <summary>The two-letter code of the country the license was asked from, as Cloudflare saw it, kept only with <see cref="Options"/>.</summary>
+    [MaxLength(2)]
+    public string? Country { get; set; }
+
     public long Version { get; set; }
 }

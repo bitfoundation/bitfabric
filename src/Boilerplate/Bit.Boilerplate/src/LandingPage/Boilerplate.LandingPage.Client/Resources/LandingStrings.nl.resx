@@ -187,7 +187,7 @@
         <value>Je privacy</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>We willen graag meten hoe snel deze site is en hoe hij wordt gebruikt, zodat we hem kunnen verbeteren. Daarvan wordt niets verzameld totdat je akkoord gaat, en we gebruiken geen cookies. Fouten worden hoe dan ook gemeld, zonder te laten zien wie je bent.</value>
+        <value>We willen graag zien hoe deze site wordt gebruikt, zodat we hem kunnen verbeteren. Daarvan wordt niets verzameld totdat je akkoord gaat, en we gebruiken geen cookies. Hoe snel pagina's laden en de fouten die bezoekers tegenkomen, worden hoe dan ook gemeld, zonder te laten zien wie je bent.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Accepteren</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>Nee, bedankt</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Zelf kiezen</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Mijn keuzes opslaan</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Prestaties en diagnose</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>Hoe snel pagina's laden en reageren, en de details die helpen de fouten op te lossen waar bezoekers tegenaan lopen.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Gebruiksstatistieken</value>
@@ -568,13 +559,13 @@
         <value>Wat we verzamelen</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>Als je je aanmeldt voor de wachtlijst: je e-mailadres, je voornaam als je die opgeeft, de platforms die je hebt gekozen, je taal en de pagina die je hierheen bracht. Als je de chat gebruikt: je vragen, die naar een AI-provider worden gestuurd om te worden beantwoord en bij ons niet worden bewaard. Je browser bewaart het gesprek totdat je het tabblad sluit. Alleen met je toestemming: hoe pagina's laden en welke worden gelezen, zonder cookies en zonder te laten zien wie je bent. Altijd: de fouten die de site in je browser tegenkomt, zonder te laten zien wie je bent, en de serverlogs van verzoeken, inclusief IP-adressen, die kort worden bewaard voor de beveiliging.</value>
+        <value>Als je je aanmeldt voor de wachtlijst: je e-mailadres, je voornaam als je die opgeeft, de platforms die je hebt gekozen, je taal en de pagina die je hierheen bracht. Als je de chat gebruikt: je vragen, die naar een AI-provider worden gestuurd om te worden beantwoord en bij ons niet worden bewaard. Je browser bewaart het gesprek totdat je het tabblad sluit. Alleen met je toestemming: welke pagina's worden gelezen en op welke knoppen wordt gedrukt, zonder cookies en zonder te laten zien wie je bent. Altijd: hoe snel pagina's laden en de fouten die de site in je browser tegenkomt, zonder te laten zien wie je bent, en de serverlogs van verzoeken, inclusief IP-adressen, die kort worden bewaard voor de beveiliging.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Waarom we het mogen gebruiken</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Jouw toestemming, voor de wachtlijst en de gebruiksstatistieken. Ons gerechtvaardigd belang om de site veilig en werkend te houden, voor de serverlogs en de foutrapporten.</value>
+        <value>Jouw toestemming, voor de wachtlijst en de gebruiksstatistieken. Ons gerechtvaardigd belang om de site veilig, werkend en snel te houden, voor de serverlogs, de foutrapporten en de metingen van de paginasnelheid.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Wie het verder verwerkt</value>

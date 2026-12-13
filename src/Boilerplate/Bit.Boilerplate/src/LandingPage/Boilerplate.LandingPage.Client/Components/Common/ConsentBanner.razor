@@ -17,8 +17,6 @@
         @if (isChoosing)
         {
             <div class="lp-consent-choices">
-                <BitToggle @bind-Value="performance" Label="@Localizer[nameof(LandingStrings.ConsentPerformance)]" />
-                <p class="lp-consent-hint">@Localizer[nameof(LandingStrings.ConsentPerformanceHint)]</p>
                 <BitToggle @bind-Value="analytics" Label="@Localizer[nameof(LandingStrings.ConsentAnalytics)]" />
                 <p class="lp-consent-hint">@Localizer[nameof(LandingStrings.ConsentAnalyticsHint)]</p>
             </div>
@@ -33,7 +31,6 @@
             {
                 <BitButton OnClick="Accept">@Localizer[nameof(LandingStrings.ConsentAccept)]</BitButton>
                 <BitButton Variant="BitVariant.Outline" OnClick="Reject">@Localizer[nameof(LandingStrings.ConsentReject)]</BitButton>
-                <BitButton Variant="BitVariant.Text" OnClick="() => isChoosing = true">@Localizer[nameof(LandingStrings.ConsentChoose)]</BitButton>
             }
         </div>
     </section>

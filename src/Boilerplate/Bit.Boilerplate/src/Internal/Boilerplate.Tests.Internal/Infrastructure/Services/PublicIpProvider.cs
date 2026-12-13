@@ -1,3 +1,6 @@
+using System.Net.Sockets;
+using System.Net.NetworkInformation;
+
 namespace Boilerplate.Tests.Internal.Infrastructure.Services;
 
 /// <summary>
@@ -21,6 +24,23 @@ public static class PublicIpProvider
         Assert.IsGreaterThan(0, resolved.Length, "Neither api.ipify.org nor api6.ipify.org returned this machine's public IP, so there is nothing to compare a deployment's answer with.");
 
         return resolved;
+    }
+
+    /// <summary>
+    /// Every public address this machine may have called out from: <see cref="Resolve"/>'s, and each global IPv6 address
+    /// of its network interfaces, since a connection opened before the system moved to a new temporary address keeps the
+    /// old one. The demos run on the machine that runs this suite, so these are their servers' addresses too.
+    /// </summary>
+    public static async Task<IReadOnlyCollection<string>> ResolveThisMachine(CancellationToken cancellationToken)
+    {
+        var interfaceAddresses = NetworkInterface.GetAllNetworkInterfaces()
+            .SelectMany(networkInterface => networkInterface.GetIPProperties().UnicastAddresses)
+            .Select(unicastAddress => unicastAddress.Address)
+            // 2000::/3, the global unicast range: no link-local, unique local or loopback address reaches a CDN.
+            .Where(address => address.AddressFamily is AddressFamily.InterNetworkV6 && (address.GetAddressBytes()[0] & 0xE0) is 0x20)
+            .Select(address => Normalize(address.ToString()));
+
+        return [.. (await Resolve(cancellationToken)).Union(interfaceAddresses)];
     }
 
     /// <summary>

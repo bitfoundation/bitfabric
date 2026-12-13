@@ -120,12 +120,22 @@ self.serverHandledUrls = [
     /\/web-interop-app.html/
 ];
 
+//#if (offlineDb == true)
+self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
+//#endif
+//#if (offlineDb != true)
 // self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
+//#endif
 // This ensures the app won't break if network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files.
 // Recommended if the app primarily uses PWA for offline support and has local/offline database such as IndexedDB or SQLite (check out Bit.Bsqlite)
 // Demo: https://todo-offline.bitfabric.co/offline-todo
 
+//#if (offlineDb != true)
 self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
+//#endif
+//#if (offlineDb == true)
+// self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
+//#endif
 // If network connectivity is lost and the user navigates to a new page requiring lazy-loaded JS/WASM/image files, the app might break.
 // Recommended if the app uses PWA for benefits other than offline support, such as installability, push notifications, etc.
 // Demo: https://adminpanel.bitfabric.co/

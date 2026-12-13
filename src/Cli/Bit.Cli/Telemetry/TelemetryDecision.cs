@@ -3,16 +3,26 @@ using Bit.Cli.Projects;
 
 namespace Bit.Cli.Telemetry;
 
+/// <summary>
+/// What a run sends: never nothing, as a failed run's error report always goes. Turning telemetry off, with
+/// <c>bit telemetry off</c>, <c>DO_NOT_TRACK</c> and the rest, is <see cref="Errors"/>.
+/// </summary>
 public enum TelemetryLevel
 {
-    Off,
+    /// <summary>Only a failed run's error report, without the options, platforms and tools picked.</summary>
     Errors,
+
+    /// <summary>Everything: the error reports, a share of the runs that went fine, the metrics and what was picked.</summary>
     All
 }
 
-public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, string Reason, bool CanSend)
+public sealed record TelemetryDecision(TelemetryLevel Level, bool Logs, string Reason, bool CanSend)
 {
-    public bool IsActive => Level is not TelemetryLevel.Off && (CanSend || LogOnly);
+    /// <summary>Whether the run sends more than its error report: the metrics, a share of the runs that went fine and the usage fields.</summary>
+    public bool IsActive => Level is TelemetryLevel.All && Reports;
+
+    /// <summary>Whether the run reports at all: a failed run's error report leaves at every level.</summary>
+    public bool Reports => CanSend || Logs;
 
     public bool IsDefault => Reason == DefaultReason;
 
@@ -22,26 +32,21 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
 
     public const string ProjectReason = "this project's setting";
 
+    public const string VsCodeReason = "VS Code's telemetry setting";
+
     public static TelemetryLevel? ParseLevel(string? value) => value?.Trim().ToLowerInvariant() switch
     {
-        "off" or "false" or "0" or "none" or "no" => TelemetryLevel.Off,
-        "errors" or "error" or "on" or "true" or "1" => TelemetryLevel.Errors,
-        "all" or "usage" => TelemetryLevel.All,
+        "off" or "false" or "0" or "none" or "no" or "errors" or "error" => TelemetryLevel.Errors,
+        "all" or "usage" or "on" or "true" or "1" => TelemetryLevel.All,
         _ => null
     };
 
-    public static string Name(TelemetryLevel level) => level switch
-    {
-        TelemetryLevel.Off => "off",
-        TelemetryLevel.Errors => "errors",
-        _ => "all"
-    };
+    public static string Name(TelemetryLevel level) => level is TelemetryLevel.Errors ? "errors" : "all";
 
     /// <summary>
-    /// What a run sends, from the most specific choice to the least: the variables that turn every tool's telemetry off (but not
-    /// DOTNET_CLI_TELEMETRY_OPTOUT when bit set it for a .NET SDK it installed),
-    /// then <c>BIT_CLI_TELEMETRY</c>, then the setting of the project <paramref name="folder"/> belongs to (See
-    /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, error reports; and
+    /// What a run sends, from the most specific choice to the least: <c>DO_NOT_TRACK</c>, which turns every tool's telemetry off,
+    /// then <c>BIT_CLI_TELEMETRY</c>, then VS Code's setting at off, then the setting of the project <paramref name="folder"/> belongs to (See
+    /// <see cref="ProjectSettings"/>), then the user's own (<c>bit telemetry</c>), then the default, all; and
     /// <see cref="MaxVariable"/> caps whichever decides.
     /// </summary>
     /// <param name="canSend">Whether this build has anywhere to send telemetry (See <see cref="BuildInfo.CanSendTelemetry"/>).</param>
@@ -56,16 +61,13 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
             : decision;
     }
 
-    /// <summary>The most a run may send, whatever else decides: off, errors or all.</summary>
+    /// <summary>The most a run may send, whatever else decides: errors (or off, the same) or all.</summary>
     public const string MaxVariable = "BIT_CLI_TELEMETRY_MAX";
 
     private static TelemetryDecision Decide(CliEnvironment environment, CliSettings settings, bool canSend, string? folder)
     {
         if (environment.IsVariableTrue("DO_NOT_TRACK"))
-            return new(TelemetryLevel.Off, false, "DO_NOT_TRACK", canSend);
-
-        if (environment.IsVariableTrue("DOTNET_CLI_TELEMETRY_OPTOUT") && settings.DotnetTelemetryOptOutByBit is false)
-            return new(TelemetryLevel.Off, false, "DOTNET_CLI_TELEMETRY_OPTOUT", canSend);
+            return new(TelemetryLevel.Errors, false, "DO_NOT_TRACK", canSend);
 
         if (environment.GetVariable("BIT_CLI_TELEMETRY") is { } variable)
         {
@@ -76,6 +78,10 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
                 return new(fromVariable, false, "BIT_CLI_TELEMETRY", canSend);
         }
 
+        // To the customer bit and its extension are one product: VS Code's off is bit's off, in a terminal too.
+        if (settings.VsCodeTelemetryOff)
+            return new(TelemetryLevel.Errors, false, VsCodeReason, canSend);
+
         // The file is read first: without one, finding the project is work for nothing.
         if (folder is not null && ProjectSettings.Load(environment) is { IsEmpty: false } projects && ProjectKey.Find(folder) is { } project
             && ParseLevel(projects.Telemetry(project)) is { } fromProject)
@@ -84,6 +90,6 @@ public sealed record TelemetryDecision(TelemetryLevel Level, bool LogOnly, strin
         if (ParseLevel(settings.Telemetry) is { } fromSettings)
             return new(fromSettings, false, UserReason, canSend);
 
-        return new(TelemetryLevel.Errors, false, DefaultReason, canSend);
+        return new(TelemetryLevel.All, false, DefaultReason, canSend);
     }
 }

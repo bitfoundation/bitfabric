@@ -17,6 +17,8 @@ public partial class IssuedLicenseConfiguration : IEntityTypeConfiguration<Issue
 {
     public void Configure(EntityTypeBuilder<IssuedLicense> builder)
     {
+        builder.Property(license => license.Options).HasColumnType("jsonb");
+
         // A project's licenses, newest first, for whether it has one in force.
         builder.HasIndex(license => new { license.ProjectId, license.ExpiresOn });
 

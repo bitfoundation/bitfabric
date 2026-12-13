@@ -11477,7 +11477,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Lo que comunica, y lo que nunca</value>
   </data>
   <data name="CliCheckReportsText" xml:space="preserve">
-    <value>Si cada paso funcionó, cuánto tardó y sus errores, para que se corrijan las ejecuciones fallidas. Nunca los nombres, rutas, archivos, prompts ni claves de tu proyecto. Esto lo desactiva:</value>
+    <value>Si cada paso funcionó, cuánto tardó y sus errores, para que se corrijan las ejecuciones fallidas, y las opciones de plantilla y herramientas que eliges. Nunca tus rutas, archivos, prompts ni claves. Esto desactiva todo menos los informes de errores:</value>
   </data>
   <data name="CliQuestionLearn" xml:space="preserve">
     <value>¿Necesito aprender estos comandos?</value>

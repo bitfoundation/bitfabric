@@ -183,7 +183,7 @@ public static class LandingTourFacts
             new GuideCode(LandingFacts.OmitScripts),
             new GuideCallout(true, "Crawlers need a rule on your CDN", "The server can't help with a copy the CDN already holds: a page a visitor's request left in the CDN's cache has its scripts, and a crawler would get that copy. Add a rule on the CDN that sends crawlers and benchmarks past its cache, to the server."),
             new GuideText("Light on the server: the waitlist and the chat have rate limits of their own (stops 4 and 5), the App Store is asked only about the samples' own apps, with its answer cached for six hours, and the chat checks where its connection comes from, keeps conversations short and answers only from its facts."),
-            new GuideText("Analytics only with consent: bit Belemetry sends page views, interactions and performance to Azure Monitor only after the visitor agrees in the consent banner, and without cookies. Errors are sent either way, as a legitimate interest (a GDPR ground that needs no consent)."),
+            new GuideText("Analytics only with consent: bit Belemetry sends page views and interactions to Azure Monitor only after the visitor agrees in the consent banner, and without cookies. The errors and how fast pages load are sent either way, as a legitimate interest (a GDPR ground that needs no consent)."),
             //#if (sentry == true)
             new GuideText("Errors go to Sentry too, once the client's `appsettings.json` has a `Sentry:Dsn`."),
             //#endif

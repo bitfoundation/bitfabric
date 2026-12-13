@@ -10,6 +10,9 @@ public sealed record TestingHost(string Name, string Address, string Holds);
 /// <summary>A step of a test run, from the first test to the last.</summary>
 public sealed record TestingStep(string IconName, string Title, string Note);
 
+/// <summary>What a run of every test starts, next to what a run of the FastTest category alone does.</summary>
+public sealed record TestingRunCost(string What, string Full, string Fast);
+
 /// <summary>
 /// What the Automated testing board shows, read from the test project it points at. The excerpts are the project's code,
 /// trimmed to the lines a block is about.
@@ -31,6 +34,7 @@ public static class TestingFacts
     public const string TestUserFile = "src/Tests/Infrastructure/TestUser.cs";
     public const string UnitExampleFile = "src/Tests/Features/Identity/RedirectsStayOnTheAppsOriginsTests.cs";
     public const string RuleExampleFile = "src/Tests/Features/Culture/SupportedCulturesInMainActivityTests.cs";
+    public const string FastExampleFile = "src/Tests/Features/Configuration/SettingsFilesHoldNoSecretsTests.cs";
     public const string BunitExampleFile = "src/Tests/Features/Identity/AccountSectionOpensOnTheLinksTabTests.cs";
     public const string IntegrationExampleFile = "src/Tests/Features/Identity/UserEnumerationTests.cs";
     public const string PlaywrightExampleFile = "src/Tests/Features/Identity/TwoFactorSignInInTheBrowserTests.cs";
@@ -82,6 +86,17 @@ public static class TestingFacts
     */
     //#endif
     //#endif
+
+    public static readonly TestingRunCost[] RunCosts =
+    [
+        //#if (aspire == true)
+        new("Containers", "started by Aspire, once", "none"),
+        //#endif
+        new("The database", "migrated, once", "untouched"),
+        new("Test servers", "one per test", "none"),
+        new("Browsers", "one per UI test", "none"),
+        new("It takes", "minutes", "seconds")
+    ];
 
     //#if (api == "Standalone")
     //#if (IsInsideProjectTemplate == true)
@@ -582,6 +597,18 @@ public static class TestingFacts
         <EnableMSTestRunner>true</EnableMSTestRunner>
         """, [2]);
 
+    public static readonly GuideExcerpt FastExample = new(FastExampleFile, """
+        [TestClass]
+        public class SettingsFilesHoldNoSecretsTests
+        {
+            [TestMethod, TestCategory("FastTest")]
+            public void SettingsFilesHoldNoSecrets()
+            {
+                var src = FindSrcDirectory();
+
+                var files = Directory.EnumerateFiles(src, "appsettings*.json", SearchOption.AllDirectories)
+        """, [4]);
+
     public static readonly GuideExcerpt Commands = new("src/Tests", """
         dotnet test                                       # every test
         dotnet test --filter "TestCategory=FastTest"      # the tests that build no AppTestServer, in seconds
@@ -625,6 +652,7 @@ public static class TestingFacts
         new(TestUserFile),
         new(UnitExampleFile),
         new(RuleExampleFile),
+        new(FastExampleFile),
         new(BunitExampleFile),
         new(IntegrationExampleFile),
         new(PlaywrightExampleFile),

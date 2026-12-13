@@ -187,7 +187,7 @@
         <value>Din integritet</value>
     </data>
     <data name="ConsentBody" xml:space="preserve">
-        <value>Vi vill gärna mäta hur snabb webbplatsen är och hur den används, så att vi kan göra den bättre. Inget av det samlas in förrän du godkänner det, och vi använder inga cookies. Fel rapporteras i vilket fall som helst, utan att avslöja vem du är.</value>
+        <value>Vi vill gärna se hur webbplatsen används, så att vi kan göra den bättre. Inget av det samlas in förrän du godkänner det, och vi använder inga cookies. Hur snabbt sidorna laddas och felen som besökare stöter på rapporteras i vilket fall som helst, utan att avslöja vem du är.</value>
     </data>
     <data name="ConsentAccept" xml:space="preserve">
         <value>Godkänn</value>
@@ -195,17 +195,8 @@
     <data name="ConsentReject" xml:space="preserve">
         <value>Nej tack</value>
     </data>
-    <data name="ConsentChoose" xml:space="preserve">
-        <value>Låt mig välja</value>
-    </data>
     <data name="ConsentSave" xml:space="preserve">
         <value>Spara mina val</value>
-    </data>
-    <data name="ConsentPerformance" xml:space="preserve">
-        <value>Prestanda och diagnostik</value>
-    </data>
-    <data name="ConsentPerformanceHint" xml:space="preserve">
-        <value>Hur snabbt sidor laddas och svarar, och detaljerna som hjälper oss att rätta felen som besökare stöter på.</value>
     </data>
     <data name="ConsentAnalytics" xml:space="preserve">
         <value>Användningsstatistik</value>
@@ -568,13 +559,13 @@
         <value>Vad vi samlar in</value>
     </data>
     <data name="LegalPrivacy2Body" xml:space="preserve">
-        <value>När du går med i väntelistan: din e-postadress, ditt förnamn om du anger det, plattformarna du valde, ditt språk och sidan som ledde dig hit. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: hur sidor laddas och vilka som läses, utan cookies och utan att avslöja vem du är. Alltid: felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
+        <value>När du går med i väntelistan: din e-postadress, ditt förnamn om du anger det, plattformarna du valde, ditt språk och sidan som ledde dig hit. När du använder chatten: dina frågor, som skickas till en AI-leverantör för att besvaras och inte sparas hos oss. Din webbläsare behåller konversationen tills du stänger fliken. Endast med ditt samtycke: vilka sidor som läses och vilka knappar som trycks, utan cookies och utan att avslöja vem du är. Alltid: hur snabbt sidorna laddas och felen som webbplatsen stöter på i din webbläsare, utan att avslöja vem du är, och serverns loggar över förfrågningar, inklusive IP-adresser, som sparas en kort tid av säkerhetsskäl.</value>
     </data>
     <data name="LegalPrivacy3Title" xml:space="preserve">
         <value>Varför vi får använda dem</value>
     </data>
     <data name="LegalPrivacy3Body" xml:space="preserve">
-        <value>Ditt samtycke, för väntelistan och användningsstatistiken. Vårt berättigade intresse av att hålla webbplatsen säker och fungerande, för serverns loggar och felrapporterna.</value>
+        <value>Ditt samtycke, för väntelistan och användningsstatistiken. Vårt berättigade intresse av att hålla webbplatsen säker, fungerande och snabb, för serverns loggar, felrapporterna och mätningarna av sidornas hastighet.</value>
     </data>
     <data name="LegalPrivacy4Title" xml:space="preserve">
         <value>Vilka andra som hanterar dem</value>

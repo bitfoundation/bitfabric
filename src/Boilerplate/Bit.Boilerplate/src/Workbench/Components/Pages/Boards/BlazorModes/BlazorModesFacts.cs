@@ -10,6 +10,14 @@ public sealed record BlazorModesLoadStep(string What, string Sees, bool IsConten
 /// <summary>A service worker mode: how it loads on the first visit and the next ones, what works with no network, what to choose it for and its demo.</summary>
 public sealed record BlazorModesWorkerMode(string Name, string Line, string FirstVisit, string NextVisits, string Offline, string ChooseFor, string Demo, bool IsDefault);
 
+//#if (offlineDb != true)
+/// <summary>A device's first visits under Blazor Auto: where each visit runs and what the visit measured.</summary>
+public sealed record BlazorModesAutoDevice(string Name, string Note, BlazorModesAutoVisit[] Visits);
+
+/// <summary>One visit: on the server or in the browser, and whether the device was measured fast while it started.</summary>
+public sealed record BlazorModesAutoVisit(bool InBrowser, bool MeasuredFast);
+
+//#endif
 /// <summary>
 /// What the Blazor modes, pre-rendering and PWA board shows, read from the code it points at. The file that holds
 /// WebAppRender follows the api option: Server.Api's appsettings.json when the api is integrated into Server.Web,
@@ -31,6 +39,7 @@ public static class BlazorModesFacts
     public const string DevServiceWorkerFile = "src/Client/Boilerplate.Client.Web/wwwroot/service-worker.js";
     public const string ClientWebProjectFile = "src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj";
     public const string BswupScriptFile = "src/Client/Boilerplate.Client.Core/Scripts/bswup.ts";
+    public const string AppClientCoordinatorFile = "src/Client/Boilerplate.Client.Core/Components/AppClientCoordinator.cs";
     public const string SolutionFile = "Boilerplate.slnx";
 
     //#if (api == "Integrated")
@@ -57,6 +66,44 @@ public static class BlazorModesFacts
         new("index.html", "Client.Maui", "Blazor Hybrid: the Android, iOS, macOS, Windows and Linux apps", "bit.blazor.webview.es2019.js", BitIconName.CellPhone)
     ];
 
+    //#if (offlineDb != true)
+    /// <summary>Three devices' first three visits under Blazor Auto, as AppClientCoordinator and App.razor decide them.</summary>
+    public static readonly BlazorModesAutoDevice[] AutoDevices =
+    [
+        new("A fast phone", "fast from the start", [new(false, true), new(true, true), new(true, true)]),
+        new("A slow phone", "slow on every visit", [new(false, false), new(false, false), new(false, false)]),
+        new("A phone busy at first", "another app took its processor on the first visit", [new(false, false), new(false, true), new(true, true)])
+    ];
+
+    public static readonly GuideExcerpt SlowDevice = new(AppClientCoordinatorFile, """
+        private async Task KeepSlowDevicesOnBlazorServer()
+        {
+            var scriptMs = (await performance.GetLongAnimationFrames()).SelectMany(f => f.Scripts).Sum(s => s.Duration);
+
+            // Blazor WebAssembly takes load off the server, but this device lacks the processing power to boot it quickly,
+            // so it is better off staying on Blazor Server. A later visit that measures it fast enough lets it go back.
+            if (scriptMs >= 50)
+            {
+                await localStorage.SetItem(StayOnBlazorServerKey, "true");
+            }
+            else
+            {
+                await localStorage.RemoveItem(StayOnBlazorServerKey);
+            }
+        }
+        """, [3, 7, 9, 13]);
+
+    public static readonly GuideExcerpt StayOnServer = new(AppRazorFile, """
+        const start = Blazor.start;
+        Blazor.start = options => {
+            if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
+                Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k));
+            }
+            return start(options);
+        };
+        """, [3, 4]);
+
+    //#endif
     /// <summary>A first load with pre-rendering off.</summary>
     public static readonly BlazorModesLoadStep[] LoadOff =
     [
@@ -73,18 +120,31 @@ public static class BlazorModesFacts
         new("Blazor takes over the same page, ready to use", "the page", true)
     ];
 
+    /// <summary>The mode the service worker ships with: FullOffline, which the offline database needs, or NoPrerender.</summary>
+    //#if (offlineDb == true)
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const string DefaultWorkerMode = "FullOffline";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
+    public const string DefaultWorkerMode = "NoPrerender";
+    //#endif
+
     /// <summary>The four modes of the service worker, in the order its file lists them.</summary>
     public static readonly BlazorModesWorkerMode[] WorkerModes =
     [
         new("FullOffline", "Traditional PWA: downloads everything, then runs",
             "Shows its download progress until every file is cached, then starts", "Starts from the cache",
-            "Every page", "Apps that must work offline, with a local database", "todo-offline.bitfabric.co/offline-todo", false),
+            "Every page", "Apps that must work offline, with a local database", "todo-offline.bitfabric.co/offline-todo", ShipsWith("FullOffline")),
         new("NoPrerender", "Modern PWA: starts at once, caches as it goes",
             "Starts at once and loads files as pages need them", "Starts from the cache; files fill in as pages are visited",
-            "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", true),
+            "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", ShipsWith("NoPrerender")),
         new("InitialPrerender", "Pre-rendered HTML on the first visit only",
             "Shows the server's pre-rendered page while the runtime loads", "Starts from the cache, with no pre-rendering on the server",
-            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "bitfabric.co", false),
+            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "todo.bitfabric.co", false),
         new("AlwaysPrerender", "Pre-rendered HTML on every load",
             "Shows the server's pre-rendered page while the runtime loads", "Fetches the pre-rendered page again, on every load",
             "Only pages visited before", "Content at once on slow phones too; pre-rendering on", "sales.bitfabric.co", false)
@@ -217,10 +277,10 @@ public static class BlazorModesFacts
         <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
         """, [1]);
 
-    public static readonly GuideExcerpt WorkerModeLines = new(ServiceWorkerFile, """
-        // self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
+    public static readonly GuideExcerpt WorkerModeLines = new(ServiceWorkerFile, $$"""
+        {{CommentUnlessDefault("FullOffline")}}self.mode = 'FullOffline'; // Traditional PWA app that **first** downloads all assets and **then** runs the app.
 
-        self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
+        {{CommentUnlessDefault("NoPrerender")}}self.mode = 'NoPrerender'; // Modern PWA app that **starts immediately** and lazy-loads assets as needed.
 
         // self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
 
@@ -229,7 +289,11 @@ public static class BlazorModesFacts
         self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 
         self.importScripts('_content/Bit.Bswup/bit-bswup.sw.js');
-        """, [3, 11]);
+        """, [ShipsWith("FullOffline") ? 1 : 3, 11]);
+
+    private static bool ShipsWith(string mode) => mode == DefaultWorkerMode;
+
+    private static string CommentUnlessDefault(string mode) => ShipsWith(mode) ? "" : "// ";
 
     public static readonly GuideExcerpt AssetLists = new(ServiceWorkerFile, """
         // One worker serves two hosts: Server.Web's App.razor registers it as service-worker.js?host=server-web-project, the standalone
@@ -370,6 +434,10 @@ public static class BlazorModesFacts
         new(DevServiceWorkerFile),
         new(ClientWebProjectFile),
         new(BswupScriptFile),
+        //#if (offlineDb != true)
+        new(AppClientCoordinatorFile),
+        new("PerformanceLongAnimationFrameTiming, MDN", "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongAnimationFrameTiming", "2026-12-13"),
+        //#endif
         new("bit Bswup", "https://bitplatform.dev/bswup"),
         new("Ask your own question", "https://bitplatform.dev/ask")
     ];

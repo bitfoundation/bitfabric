@@ -2921,13 +2921,7 @@
         <value>你的隐私</value>
     </data>
     <data name="LandingConsentBody" xml:space="preserve">
-        <value>我们想了解本站的速度和使用情况，以便加以改进。在你同意之前不会收集任何此类数据，我们也不使用 Cookie。无论如何都会报告错误，但不会透露你的身份。</value>
-    </data>
-    <data name="LandingConsentPerformance" xml:space="preserve">
-        <value>性能与诊断</value>
-    </data>
-    <data name="LandingConsentPerformanceHint" xml:space="preserve">
-        <value>页面加载和响应的速度，以及有助于修复访客遇到的错误的详细信息。</value>
+        <value>我们想了解本站的使用情况，以便加以改进。在你同意之前不会收集任何此类数据，我们也不使用 Cookie。无论如何，页面的加载速度和访客遇到的错误都会被报告，但不会透露你的身份。</value>
     </data>
     <data name="LandingConsentAnalytics" xml:space="preserve">
         <value>使用统计</value>
@@ -2943,9 +2937,6 @@
     </data>
     <data name="LandingConsentReject" xml:space="preserve">
         <value>不用了，谢谢</value>
-    </data>
-    <data name="LandingConsentChoose" xml:space="preserve">
-        <value>让我自己选择</value>
     </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>此页面不在 Workbench 中。请让您的智能体把它加入这里。</value>

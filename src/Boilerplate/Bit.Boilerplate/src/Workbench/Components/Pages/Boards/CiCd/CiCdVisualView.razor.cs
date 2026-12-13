@@ -10,6 +10,14 @@ public partial class CiCdVisualView
 
     // A job's name breaks only after an underscore, never mid-word.
     private static string JobName(string name) => name.Replace("_", "_\u200B");
+
+    private CiCdLane[] ShownLanes => Kind switch
+    {
+        //#if (aspire == true)
+        CiCdVisuals.Required => CiCdFacts.RequiredLanes,
+        //#endif
+        _ => CiCdFacts.Lanes
+    };
     //#if (aspire == true)
 
     private int Picked => Math.Clamp(store.Setting, 0, CiCdFacts.Settings.Length - 1);
@@ -50,6 +58,9 @@ public static class CiCdVisuals
 
     /// <summary>The server's deployment step by step, with the version users reach meanwhile.</summary>
     public const string Deploy = "deploy";
+
+    /// <summary>A new required column, in one release and in two, while the old version still serves.</summary>
+    public const string Required = "required";
 
     /// <summary>How a setting's key becomes the name of its secret or variable, to try on the guide's examples.</summary>
     public const string Setting = "setting";
