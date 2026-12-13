@@ -349,10 +349,8 @@ else
 </div>
 
 @* "Get started" at hand down the page, as a tab on the screen's edge *@
-<div class="ah-dock @(IsCtaShown ? "is-shown" : null)" inert="@(IsCtaShown is false)">
-    <div class="ah-dock-inner">
-        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" Class="ah-dock-button">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
-    </div>
-</div>
+<AppHomeDock @ref="dock">
+    <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket" Class="ah-dock-button">@Localizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+</AppHomeDock>
 
 <AppHomeFilmDialog Playing="playing" FilmType="filmType" OnClose="WrapHandled(CloseFilm)" />
