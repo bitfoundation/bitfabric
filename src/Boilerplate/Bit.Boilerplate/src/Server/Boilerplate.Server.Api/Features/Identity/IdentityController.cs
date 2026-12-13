@@ -96,7 +96,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
         var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithMembersRole(request); // Check out SignInModalService for more details
+                    ?? await userManager.CreateUserWithMembersRole(request, request.Password); // Check out SignInModalService for more details
 
         await SignIn(request, user, cancellationToken);
     }
@@ -705,10 +705,11 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     }
 
     /// <summary>
-    /// An unconfirmed account keeps its password only while every later sign-up or sign-in brings that same password;
-    /// anything else (another password, or a one-time code) removes it, and nothing here ever sets one. So nobody can
-    /// leave a password behind for the owner's confirmation.
-    /// Set through the store, so the security stamp and the confirmation code already sent stay valid.
+    /// An unconfirmed account keeps the password it was created with, by sign-up or by the sign-in page, only while every
+    /// later sign-up or sign-in brings that same password; anything else (another password, or a one-time code) removes
+    /// it, and this never sets one. So a password someone else typed for the address doesn't survive its owner signing
+    /// up, signing in or asking for a code before confirming.
+    /// Removed through the store, so the security stamp and the confirmation code already sent stay valid.
     /// </summary>
     private async Task SetUnconfirmedAccountPassword(User user, string? password, CancellationToken cancellationToken)
     {

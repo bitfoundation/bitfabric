@@ -186,7 +186,9 @@ public partial class SignInPanel
         {
             // To disable the sign-in button until a specific time after a user lockout, use the value of `e.TryGetExtensionDataValue<TimeSpan>("TryAgainIn", out var tryAgainIn)`.
             webAuthnAssertion = null;
-            SnackBarService.Error(e.Message);
+            SnackBarService.Error(e is ResourceValidationException re
+                ? string.Join(" ", re.Payload.Details.SelectMany(d => d.Errors).Select(error => error.Message))
+                : e.Message);
         }
         finally
         {
