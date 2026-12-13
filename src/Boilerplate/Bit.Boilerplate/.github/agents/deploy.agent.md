@@ -360,7 +360,10 @@ there, and the setting or secret that carries it. Every environment gets its own
 - **App certificate**: a new `AppCertificate` for each environment, never the development one (see `AppCertificate.md`
   in the server project). Generate it yourself.
 - **Client apps**: the Android, iOS, macOS and Windows signing keys, only for the apps the user ships:
-  Android's keystore, which `bit pipeline` makes and which every update on Google Play needs, the Apple apps' certificate
+  Android's keystore, which `bit pipeline` makes and which every update on Google Play needs (on the app's first upload,
+  before a release reaches open testing or production, give Google Play a copy of it as the app signing key, under Play
+  App Signing's Change key: a key Play generates can't be swapped later, and the app from Play couldn't then update an
+  APK the user offers on their own site or in another store, or be updated by one), the Apple apps' certificate
   and profile, which it makes from an App Store Connect API key, and Windows' Azure Artifact Signing (`CODE_SIGNING_*`).
   Their CD jobs are off (`if: false`); turn on only those of the apps the user ships, since every run draws on the
   Actions minutes of the user's GitHub plan, and macOS minutes cost the most.
