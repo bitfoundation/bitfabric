@@ -74,6 +74,7 @@ How people get an account and into it on every platform the app runs on: a passw
 - **A deployed site names only its environment's own app.** The files in the repository gather bit's sample apps and every environment's apps as `bit keys android` and `bit pipeline` add them, so the CD keeps only the app of the environment's `APP_ID`, with the fingerprint it reads from the key that environment signs its Android app with: a Test app can't open Production's links or use its passkeys, and bit's sample apps are named in Development alone.
 - **No passkey for `localhost` outside Development.** Any program on a device can serve a page on `localhost`, and passkeys the apps made there before stay on the devices.
 - **Adding a passkey takes elevated access.** A passkey survives a password change and revoking every session, so an access token stolen for a few minutes must not be able to add one.
+- **No biometric lock on the app** (2026-12-13, the founder's call). Face ID, a fingerprint or Windows Hello confirm elevated access through the account's own passkey. A lock on opening the app would ask the device instead, which unlocks for every account signed in on it, so with several accounts on one device it can't tell whose account is being opened.
 - **The sign-in dialog creates accounts too**, so signing in by email or phone is as quick as an outside provider, which signs new and returning users in alike, without leaving the page.
 
 ## Open questions
