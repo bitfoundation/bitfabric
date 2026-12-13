@@ -130,7 +130,7 @@
     @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
     {
         @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
-           visit Blazor Auto runs on WebAssembly removes them as it starts (See App.removeCircuitCards). *@
+           visit Blazor Auto runs on WebAssembly removes them as it starts (See Client.Web's Program.cs). *@
         if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
         {
             <AppReconnectIndicator />

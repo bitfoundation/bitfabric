@@ -3,7 +3,7 @@ namespace Bit.Fabric.Client.Core.Components.Layout;
 /// <summary>
 /// The reconnect state of a Blazor Server circuit, and the error that ended one, shown in a corner without blocking the page. Server.Web's and the
 /// Workbench's host pages render it; the WebAssembly and native hosts have no circuit to lose, and a page of Server.Web that starts on WebAssembly removes
-/// it (See App.removeCircuitCards).
+/// it (See Client.Web's Program.cs).
 /// </summary>
 public partial class AppReconnectIndicator
 {
