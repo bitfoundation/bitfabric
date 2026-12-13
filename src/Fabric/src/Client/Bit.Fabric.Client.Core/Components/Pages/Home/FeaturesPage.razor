@@ -26,7 +26,7 @@ else
     <AppPageData PageTitle="@Localizer[nameof(AppStrings.FeaturesPageTitle)]"
                  Description="@Localizer[nameof(AppStrings.FeaturesPageDescription)]">
         <Head>
-            <script type="application/ld+json">@((MarkupString)BuildFeaturesJsonLd())</script>
+            <script type="application/ld+json">@((MarkupString)FeaturesJsonLd)</script>
         </Head>
     </AppPageData>
 }
@@ -93,7 +93,8 @@ else
         </section>
     }
 
-    @foreach (var section in Sections)
+    @* The first bands come with the page and the rest right after it is painted (See ShownSections) *@
+    @foreach (var section in ShownSections)
     {
         <section class="ah-band" id="ah-@section.Id" aria-labelledby="ah-@section.Id-title">
             <header class="ah-band-head">

@@ -1,8 +1,11 @@
 @inherits AppComponentBase
 
 <article @ref="Element" class="ah-card @(isDetailsShown ? "is-open" : null)">
+    @* The icon, the title and the text are the markup BitIcon and BitText write for them, with their classes, rather than
+       the components: /features renders some 80 cards, and on WebAssembly three components a card cost a phone a third of a
+       second for markup that never changes. *@
     <div class="ah-card-top">
-        <BitIcon IconName="@Feature.Icon" Variant="BitVariant.Fill" Circular="true" Class="ah-card-icon" />
+        <i aria-hidden="true" class="bit-icon bit-icon--@Feature.Icon bit-ico-fil bit-ico-cir bit-ico ah-card-icon"></i>
 
         @if (Feature.Badge is not null)
         {
@@ -22,8 +25,25 @@
     </div>
 
     <div class="ah-card-body">
-        <BitText Typography="BitTypography.Subtitle1" Element="@HeadingElement" Class="ah-card-title">@Feature.Title</BitText>
-        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Feature.Text</BitText>
+        @switch (HeadingElement)
+        {
+            case "h2":
+                <h2 class="bit-txt-subtitle1 bit-txt ah-card-title">@Feature.Title</h2>
+                break;
+            case "h4":
+                <h4 class="bit-txt-subtitle1 bit-txt ah-card-title">@Feature.Title</h4>
+                break;
+            case "h5":
+                <h5 class="bit-txt-subtitle1 bit-txt ah-card-title">@Feature.Title</h5>
+                break;
+            case "h6":
+                <h6 class="bit-txt-subtitle1 bit-txt ah-card-title">@Feature.Title</h6>
+                break;
+            default:
+                <h3 class="bit-txt-subtitle1 bit-txt ah-card-title">@Feature.Title</h3>
+                break;
+        }
+        <p class="bit-txt-body2 bit-txt-sfg bit-txt">@Feature.Text</p>
     </div>
 
     @* Closed, its text stays in the page as hidden="until-found": search engines, find-in-page and the page's Markdown copy read it *@

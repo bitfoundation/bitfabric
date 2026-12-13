@@ -30,6 +30,13 @@ public partial class AppHomeFeatureCard
 
     private string DetailsToggleId => $"{DetailsId}-toggle";
 
+    /// <summary>
+    /// A card shows nothing but its feature, so a render of the page around it (some 80 cards on /features) leaves it alone
+    /// while the feature is the same. Its child content is the films' text for the prerendered page only, which a page renders
+    /// the same on every render of a session, so whether there is any is all the key needs of it.
+    /// </summary>
+    protected override object? GetParametersRenderKey() => (Feature, HeadingElement, Group, OnExplain.HasDelegate, ChildContent is null);
+
     protected override async Task OnInitAsync()
     {
         Group?.Add(this);
