@@ -1,13 +1,13 @@
-using System.Text.Json;
-using System.Security.Cryptography;
-using System.Runtime.CompilerServices;
 using System.IdentityModel.Tokens.Jwt;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using Microsoft.IdentityModel.Tokens;
+using System.Text.Json;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

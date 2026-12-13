@@ -1,10 +1,10 @@
 // [mirror] app chrome - the top bar's sections, Management among them - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Components.Authorization;
 using Bit.Fabric.Client.Core.Components.Layout.Header;
 using Bit.Fabric.Workbench.Components.Pages.Site;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Bit.Fabric.Workbench.Components.Chrome;
 

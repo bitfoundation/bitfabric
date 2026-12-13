@@ -1,10 +1,10 @@
-using OtpNet;
 using System.Text.Json;
-using Microsoft.AspNetCore.WebUtilities;
+using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Identity.OAuth;
 using Bit.Fabric.Shared.Features.Identity.OAuth.Dtos;
 using Bit.Fabric.Tests.Features.DevMcp;
-using Bit.Fabric.Server.Api.Features.Tenants;
+using Microsoft.AspNetCore.WebUtilities;
+using OtpNet;
 using static Bit.Fabric.Tests.Features.Identity.OAuth.OAuthTestClient;
 
 namespace Bit.Fabric.Tests.Features.Identity.OAuth;

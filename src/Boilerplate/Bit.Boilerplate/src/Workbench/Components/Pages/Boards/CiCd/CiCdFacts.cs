@@ -249,8 +249,8 @@ public static class CiCdFacts
         """, [2, 7, 10, 13]);
 
     public static readonly GuideExcerpt Check = new(Terminal, """
-        bit check                                   # the formatting, bit api check and the tests that cover the change
-        bit check --fix                             # formats the code instead of only checking it
+        bit check                                   # the code style, the formatting, bit api check and the tests that cover the change
+        bit check --fix                             # fixes the code style and formats the code instead of only checking them
         bit check --filter "TestCategory=UITest"    # other tests than the ones that cover the change
         """, []);
 

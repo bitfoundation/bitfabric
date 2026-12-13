@@ -1,12 +1,12 @@
-using System.Text.Json.Nodes;
-using System.Threading.Channels;
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-using Microsoft.AspNetCore.SignalR.Client;
-using Microsoft.AspNetCore.Http.Connections;
+using System.Text.Json.Nodes;
+using System.Threading.Channels;
+using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Infrastructure.Services;
-using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
+using Microsoft.AspNetCore.Http.Connections;
+using Microsoft.AspNetCore.SignalR.Client;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;
 

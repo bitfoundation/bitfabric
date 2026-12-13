@@ -1,5 +1,5 @@
-using Bit.Fabric.Shared.Features.Identity.OAuth;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Identity.OAuth;
 
 namespace Bit.Fabric.Server.Api.Features.Identity.OAuth.Services;
 

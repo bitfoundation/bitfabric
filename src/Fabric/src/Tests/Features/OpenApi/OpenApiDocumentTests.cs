@@ -1,6 +1,6 @@
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.AspNetCore.OData.Query;
-using Bit.Fabric.Shared.Features.Identity.Dtos;
 
 namespace Bit.Fabric.Tests.Features.OpenApi;
 

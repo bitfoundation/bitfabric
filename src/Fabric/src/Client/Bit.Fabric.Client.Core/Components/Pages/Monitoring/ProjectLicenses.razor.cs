@@ -1,5 +1,5 @@
-using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Licensing.Dtos;
+using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Projects.Dtos;
 
 namespace Bit.Fabric.Client.Core.Components.Pages.Monitoring;

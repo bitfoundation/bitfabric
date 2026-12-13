@@ -1,7 +1,7 @@
+using Bit.Fabric.Server.Api.Features.Identity;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Fido2NetLib;
 using Microsoft.AspNetCore.Mvc.Controllers;
-using Bit.Fabric.Shared.Features.Diagnostic;
-using Bit.Fabric.Server.Api.Features.Identity;
 
 namespace Bit.Fabric.Server.Api.Features.Diagnostic;
 

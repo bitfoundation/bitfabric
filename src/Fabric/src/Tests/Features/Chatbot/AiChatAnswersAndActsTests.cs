@@ -1,6 +1,6 @@
 using Bit.BlazorUI;
-using Microsoft.Extensions.AI;
 using Bit.Fabric.Shared.Features.Chatbot;
+using Microsoft.Extensions.AI;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;

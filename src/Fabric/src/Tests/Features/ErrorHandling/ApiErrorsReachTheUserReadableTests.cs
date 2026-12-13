@@ -1,7 +1,7 @@
 using System.Text;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-using Bit.Fabric.Server.Api.Infrastructure.Services;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 namespace Bit.Fabric.Tests.Features.ErrorHandling;
 

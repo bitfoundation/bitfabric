@@ -1,6 +1,6 @@
 using Bit.BlazorUI;
-using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Server.Api.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Chatbot;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 using static Bit.Fabric.Tests.Features.Chatbot.TestVoiceCall;
 

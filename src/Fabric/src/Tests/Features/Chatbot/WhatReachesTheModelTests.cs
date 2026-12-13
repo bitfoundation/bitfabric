@@ -1,12 +1,12 @@
 using Bit.BlazorUI;
-using Microsoft.Extensions.AI;
-using FluentStorage.Storage;
 using Bit.Fabric.Server.Api;
-using Bit.Fabric.Shared.Features.Chatbot;
-using Bit.Fabric.Shared.Features.Attachments;
-using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Server.Api.Features.Chatbot;
 using Bit.Fabric.Server.Api.Infrastructure.SignalR;
+using Bit.Fabric.Shared.Features.Attachments;
+using Bit.Fabric.Shared.Features.Chatbot;
+using FluentStorage.Storage;
+using Microsoft.Extensions.AI;
 using static Bit.Fabric.Tests.Features.Chatbot.TestAiChatPanel;
 
 namespace Bit.Fabric.Tests.Features.Chatbot;

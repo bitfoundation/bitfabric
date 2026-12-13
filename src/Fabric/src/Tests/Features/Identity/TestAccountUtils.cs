@@ -1,6 +1,6 @@
-using OtpNet;
-using Microsoft.AspNetCore.Identity;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Microsoft.AspNetCore.Identity;
+using OtpNet;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

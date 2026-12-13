@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text.Json;
-using Microsoft.Extensions.Logging;
 using Bit.Fabric.Client.Core;
 using Bit.Fabric.Client.Core.Infrastructure.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Bit.Fabric.Tests.Features.StatusPage;
 

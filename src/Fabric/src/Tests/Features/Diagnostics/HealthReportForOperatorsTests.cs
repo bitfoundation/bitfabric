@@ -1,11 +1,11 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Server.Api.Infrastructure.HealthChecks;
 using Bit.Fabric.Shared.Features.Diagnostic;
-using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Options;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 

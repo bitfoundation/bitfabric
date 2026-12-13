@@ -1,8 +1,8 @@
 using System.Reflection;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Bit.Fabric.Shared.Features.Diagnostic;
-using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Diagnostic;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 

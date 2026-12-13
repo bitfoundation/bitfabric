@@ -1,6 +1,6 @@
 using Bit.Fabric.Server.Api;
-using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Tenants;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

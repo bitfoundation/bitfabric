@@ -1,7 +1,7 @@
-using Bit.Fabric.Shared.Features.Identity.Dtos;
-using Bit.Fabric.Server.Api.Features.Tenants;
-using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Server.Api.Features.Licensing;
+using Bit.Fabric.Server.Api.Features.Tenants;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bit.Fabric.Shared.Features.Tenants;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

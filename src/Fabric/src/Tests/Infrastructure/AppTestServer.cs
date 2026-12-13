@@ -1,17 +1,17 @@
+using System.Buffers.Text;
+using System.Collections.Concurrent;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bunit;
 using Hangfire;
 using Hangfire.Storage;
-using System.Net.Sockets;
-using System.Collections.Concurrent;
-using System.Buffers.Text;
-using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Components.Authorization;
-using Bit.Fabric.Client.Core.Components;
-using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 

@@ -1,7 +1,7 @@
-using Bit.Bmage;
 using System.Net.Http.Headers;
-using Bit.Fabric.Shared.Features.Attachments;
+using Bit.Bmage;
 using Bit.Fabric.Server.Api.Features.Attachments;
+using Bit.Fabric.Shared.Features.Attachments;
 
 namespace Bit.Fabric.Tests.Features.Attachments;
 

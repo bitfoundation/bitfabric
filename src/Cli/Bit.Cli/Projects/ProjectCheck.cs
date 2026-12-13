@@ -20,6 +20,9 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
     // https://aka.ms/testingplatform/exitcodes
     private const int ZeroTestsRanExitCode = 8;
 
+    // dotnet format takes the files to check on its command line, which Windows caps at 32,767 characters
+    private const int MaxIncludeLength = 16_000;
+
     private static readonly string[] testFrameworks = ["Microsoft.NET.Test.Sdk", "MSTest", "xunit", "NUnit", "TUnit"];
 
     private static readonly string[] testAttributes = ["[TestMethod", "[DataTestMethod", "[Fact", "[Theory", "[Test]", "[TestCase", "[Test("];
@@ -133,6 +136,36 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         return new[] { own }.Concat(declared).Where(name => name.Length >= 4 && commonNames.Contains(name) is false).Distinct(StringComparer.Ordinal);
     }
 
+    /// <summary>
+    /// The code style rules a build with EnforceCodeStyleInBuild fails on, such as file-scoped namespaces, and the order of
+    /// the usings .editorconfig asks for, in the changed C# files, or in the whole solution when <paramref name="changedFiles"/> is null.
+    /// </summary>
+    public async Task<StepResult> StyleAsync(IReadOnlyList<string>? changedFiles, bool fix, Action<string> progress, CancellationToken cancellationToken)
+    {
+        if (File.Exists(Path.Combine(project.Directory, ".template.config", "template.json")))
+            return StepResult.Skipped("Didn't check the code style", "bit Boilerplate's own source: sorting its usings would break its //#if blocks");
+
+        IReadOnlyList<string> files = [.. (changedFiles ?? []).Where(file => file.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) && File.Exists(file)).Select(file => Path.GetRelativePath(project.Directory, file))];
+
+        if (changedFiles is not null && files.Count == 0)
+            return StepResult.Skipped("No C# file changed", "no code style to check");
+
+        var whole = changedFiles is null || files.Sum(file => file.Length + 1) > MaxIncludeLength;
+        string[] check = ["format", "style", Path.GetFileName(File.Exists(project.Solution) ? project.Solution : project.WebSolutionFilter), "--no-restore", "--severity", "error"];
+        var result = await cli.Runner.RunAsync(Dotnet([.. check, .. whole ? Array.Empty<string>() : ["--include", .. files], .. fix ? Array.Empty<string>() : ["--verify-no-changes"]], project.Directory, progress, TimeSpan.FromMinutes(20)), cancellationToken);
+
+        if (result.Succeeded)
+            return StepResult.Succeeded(fix ? "Fixed the code style" : "The code follows .editorconfig", whole ? "the whole solution" : Count(files.Count, "changed C# file"));
+
+        var errors = FormatErrorRegex().Matches(result.Output);
+        var broken = errors.Select(m => Path.GetFileName(m.Groups["file"].Value)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+        if (fix is false && result.ExitCode == 2 && broken.Count > 0)
+            return StepResult.Failed($"{Count(broken.Count, "file")} break{(broken.Count == 1 ? "s" : "")} .editorconfig's rules", $"{Listed(broken)} ({string.Join(", ", errors.Select(m => m.Groups["code"].Value).Distinct(StringComparer.Ordinal))})", "bit check --fix fixes them.", resultCode: "format");
+
+        return StepResult.FromProcess(result, "", fix ? "Couldn't fix the code style" : "Couldn't check the code style", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', check)} --verify-no-changes");
+    }
+
     public async Task<StepResult> FormatAsync(bool fix, Action<string> progress, CancellationToken cancellationToken)
     {
         string[] arguments = ["format", "whitespace", "--folder", ".", .. fix ? Array.Empty<string>() : ["--verify-no-changes"]];
@@ -144,7 +177,7 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         var files = FormatErrorRegex().Matches(result.Output).Select(m => Path.GetFileName(m.Groups["file"].Value)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
         if (fix is false && result.ExitCode == 2 && files.Count > 0)
-            return StepResult.Failed($"{Count(files.Count, "file")} need{(files.Count == 1 ? "s" : "")} formatting", string.Join(", ", files.Take(5)) + (files.Count > 5 ? $" and {files.Count - 5} more" : ""), "bit check --fix formats them.", resultCode: "format");
+            return StepResult.Failed($"{Count(files.Count, "file")} need{(files.Count == 1 ? "s" : "")} formatting", Listed(files), "bit check --fix formats them.", resultCode: "format");
 
         return StepResult.FromProcess(result, "", fix ? "Couldn't format the code" : "Couldn't check the formatting", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments)}");
     }
@@ -188,13 +221,15 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
 
     private static string Count(int count, string what) => count == 1 ? $"1 {what}" : $"{count} {what}s";
 
+    private static string Listed(IReadOnlyList<string> files) => string.Join(", ", files.Take(5)) + (files.Count > 5 ? $" and {files.Count - 5} more" : "");
+
     [GeneratedRegex(@"\b(?:class|record|struct|interface|enum)\s+(?<name>[A-Z]\w+)", RegexOptions.CultureInvariant)]
     private static partial Regex TypeRegex();
 
     [GeneratedRegex(@"\bclass\s+(?<name>[A-Za-z_]\w*)", RegexOptions.CultureInvariant)]
     private static partial Regex ClassRegex();
 
-    [GeneratedRegex(@"(?<file>[^\s:]+\.\w+)\(\d+,\d+\):\s+error\s+WHITESPACE", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<file>[^\s:]+\.\w+)\(\d+,\d+\):\s+error\s+(?<code>[A-Z]+\d*)\b", RegexOptions.CultureInvariant)]
     private static partial Regex FormatErrorRegex();
 
     [GeneratedRegex(@":\s+error\s+[A-Z]{2,8}\d{3,6}\s*:|Build FAILED", RegexOptions.CultureInvariant)]

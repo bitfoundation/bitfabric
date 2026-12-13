@@ -119,7 +119,7 @@ public static class CiCdTourFacts
             new GuideCode(CiCdFacts.CiSteps),
             new GuideText("Before opening a pull request, and after each round of changes, run the checks CI runs that a change can break:"),
             new GuideCode(CiCdFacts.Check),
-            new GuideText("`bit check` checks the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
+            new GuideText("`bit check` checks the code style of the changed C# files and the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
             new GuideList(
                 "The whole suite then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
                 "To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`, since it spends the minutes the deployments need.",

@@ -1,6 +1,6 @@
+using Bit.Fabric.Client.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
-using Bit.Fabric.Client.Core;
 
 namespace Bit.Fabric.Tests.Infrastructure.Services;
 

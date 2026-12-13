@@ -1,8 +1,8 @@
-using Microsoft.Net.Http.Headers;
+using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Services;
-using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Microsoft.Net.Http.Headers;
 
 namespace Bit.Fabric.Tests.Features.ServerWeb;
 

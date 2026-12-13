@@ -1,8 +1,8 @@
-using System.Text;
 using System.Security.Cryptography;
+using System.Text;
 using Aspire.Hosting;
-using Aspire.Hosting.Testing;
 using Aspire.Hosting.ApplicationModel;
+using Aspire.Hosting.Testing;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 

@@ -1,6 +1,6 @@
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages;
 

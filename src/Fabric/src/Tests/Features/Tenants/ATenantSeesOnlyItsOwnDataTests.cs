@@ -1,12 +1,12 @@
 using System.Text;
-using Microsoft.AspNetCore.Identity;
+using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.Server.Shared;
+using Bit.Fabric.Server.Shared.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Tenants;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.Extensions.FileProviders;
-using Bit.Fabric.Server.Shared;
-using Bit.Fabric.Shared.Features.Tenants;
-using Bit.Fabric.Server.Shared.Infrastructure.Services;
-using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 
 namespace Bit.Fabric.Tests.Features.Tenants;
 

@@ -20,7 +20,11 @@ public class CheckTests
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
 
-        var format = host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "format");
+        var style = host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "format" && c.Arguments[1] is "style");
+        CollectionAssert.AreEqual(new[] { "format", "style", "Contoso.slnx", "--no-restore", "--severity", "error", "--include", Path.Combine("src", "Server", "Contoso.Server.Api", "Features", "Products", "ProductController.cs"), "--verify-no-changes" }, style.Arguments.ToArray());
+        Assert.AreEqual(project, style.WorkingDirectory);
+
+        var format = host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "format" && c.Arguments[1] is "whitespace");
         CollectionAssert.AreEqual(new[] { "format", "whitespace", "--folder", ".", "--verify-no-changes" }, format.Arguments.ToArray());
         Assert.AreEqual(project, format.WorkingDirectory);
 
@@ -36,14 +40,61 @@ public class CheckTests
         using var host = new TestHost();
         var project = CreateProject(host);
         Changed(host, project);
-        host.Runner.On("dotnet", "format whitespace", 2, @"D:\Contoso\src\Shared\Dtos\ProductDto.cs(12,1): error WHITESPACE: Fix whitespace formatting. [D:\Contoso\Contoso.slnx]");
+        host.Runner.On("dotnet", "format whitespace", 2, @"D:\Contoso\src\Shared\Dtos\ProductDto.cs(12,1): error WHITESPACE: Fix whitespace formatting. [D:\Contoso\Contoso.slnx]
+D:\Contoso\src\Shared\Dtos\CategoryDto.cs(30,2): error FINALNEWLINE: Insert '\n'. [D:\Contoso\Contoso.slnx]");
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "1 file needs formatting");
-        StringAssert.Contains(host.FlatOutput, "ProductDto.cs");
+        StringAssert.Contains(host.FlatOutput, "2 files need formatting");
+        StringAssert.Contains(host.FlatOutput, "ProductDto.cs, CategoryDto.cs");
         StringAssert.Contains(host.FlatOutput, "bit check --fix formats them.");
+        StringAssert.Contains(host.FlatOutput, "No C# file changed");
         StringAssert.Contains(host.FlatOutput, "No test covers the change");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("style")), "No C# file changed, so there's no code style to check.");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_FailWhenAChangedFileBreaksTheCodeStyleAndSayHowToFixIt()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+        host.Runner.On("dotnet", "format style", 2, @"D:\Contoso\src\Server\Contoso.Server.Api\Features\Products\ProductController.cs(1,1): error IMPORTS: Fix imports ordering. [D:\Contoso\src\Server\Contoso.Server.Api\Contoso.Server.Api.csproj]
+D:\Contoso\src\Server\Contoso.Server.Api\Features\Products\ProductController.cs(3,1): error IDE0161: Convert to file-scoped namespace [D:\Contoso\src\Server\Contoso.Server.Api\Contoso.Server.Api.csproj]");
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api", "--no-tests"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "1 file breaks .editorconfig's rules");
+        StringAssert.Contains(host.FlatOutput, "ProductController.cs (IMPORTS, IDE0161)");
+        StringAssert.Contains(host.FlatOutput, "bit check --fix fixes them.");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_FixTheCodeStyleOfTheChangedFilesBeforeFormattingTheCode()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api", "--no-tests", "--fix"), host.Output);
+
+        var formats = host.Runner.Calls.Where(c => c.FileName is "dotnet" && c.Arguments[0] is "format").ToList();
+        CollectionAssert.AreEqual(new[] { "format", "style", "Contoso.slnx", "--no-restore", "--severity", "error", "--include", Path.Combine("src", "Server", "Contoso.Server.Api", "Features", "Products", "ProductController.cs") }, formats[0].Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "format", "whitespace", "--folder", "." }, formats[1].Arguments.ToArray());
+    }
+
+    [TestMethod]
+    public async Task Check_Should_LeaveTheCodeStyleOfBitBoilerplatesOwnSourceAlone()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Write(Path.Combine(project, ".template.config", "template.json"), "{}");
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api", "--no-tests", "--fix"), host.Output);
+
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("style")), "Sorting the usings of bit Boilerplate's source would break its //#if blocks.");
+        StringAssert.Contains(host.FlatOutput, "Didn't check the code style");
     }
 
     [TestMethod]
@@ -51,6 +102,7 @@ public class CheckTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
+        Changed(host, project);
         host.Runner.On("dotnet", "test", 2, "  failed ProductControllerTests.Create_Should_Save (12ms)\nTest run summary: Failed!\n  total: 3\n  failed: 1\n  succeeded: 2\n");
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api", "--filter", "TestCategory=UITest"), host.Output);
@@ -68,6 +120,7 @@ public class CheckTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
+        Changed(host, project);
         AddWorkbenchTests(project);
         host.Runner.On("dotnet", "test", spec => Path.GetFileName(spec.WorkingDirectory) is "WorkbenchTests" ? ZeroTestsRan : OneTestPassed);
 
@@ -85,6 +138,7 @@ public class CheckTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
+        Changed(host, project);
         AddWorkbenchTests(project);
         host.Runner.On("dotnet", "test", ZeroTestsRan);
 

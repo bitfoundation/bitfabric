@@ -1,5 +1,5 @@
-using Microsoft.Extensions.AI;
 using System.Collections.Concurrent;
+using Microsoft.Extensions.AI;
 
 #pragma warning disable MEAI001 // ISpeechToTextClient is still experimental.
 

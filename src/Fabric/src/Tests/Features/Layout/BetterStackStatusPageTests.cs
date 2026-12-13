@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using System.Net;
-using Microsoft.Extensions.Logging.Abstractions;
 using Bit.Fabric.Client.Core;
 using Bit.Fabric.Client.Core.Infrastructure.Services;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 

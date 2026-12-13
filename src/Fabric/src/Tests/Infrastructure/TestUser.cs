@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Microsoft.AspNetCore.Identity;
 
 namespace Bit.Fabric.Tests.Infrastructure;
 

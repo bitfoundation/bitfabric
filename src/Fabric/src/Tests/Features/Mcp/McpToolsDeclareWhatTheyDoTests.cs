@@ -1,6 +1,6 @@
+using Bit.Fabric.Tests.Features.DevMcp;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
-using Bit.Fabric.Tests.Features.DevMcp;
 
 namespace Bit.Fabric.Tests.Features.Mcp;
 

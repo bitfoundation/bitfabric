@@ -1,9 +1,9 @@
-using Bit.Belemetry;
-using Microsoft.Extensions.Configuration;
 using System.Collections.Concurrent;
 using System.Text.Json.Nodes;
+using Bit.Belemetry;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 

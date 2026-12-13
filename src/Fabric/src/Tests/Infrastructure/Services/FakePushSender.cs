@@ -1,6 +1,6 @@
+using System.Collections.Concurrent;
 using AdsPush;
 using AdsPush.Abstraction;
-using System.Collections.Concurrent;
 
 namespace Bit.Fabric.Tests.Infrastructure.Services;
 

@@ -1,12 +1,12 @@
-using System.Text;
 using System.Security.Cryptography;
+using System.Text;
 using AspNet.Security.OAuth.Apple;
+using Bit.Fabric.Server.Api.Features.Identity.HealthChecks;
+using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.FileProviders.Physical;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Bit.Fabric.Server.Api.Infrastructure.Services;
-using Bit.Fabric.Server.Api.Features.Identity.Services;
-using Bit.Fabric.Server.Api.Features.Identity.HealthChecks;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 

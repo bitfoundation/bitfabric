@@ -1,5 +1,5 @@
-using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Bit.Fabric.Server.Api.Infrastructure.DevMcp;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.HealthChecks;
 

@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
+using Bit.Fabric.Server.Api.Infrastructure.DevMcp;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore.Storage;
-using Bit.Fabric.Server.Api.Infrastructure.DevMcp;
 
 namespace Bit.Fabric.Tests.Features.DevMcp;
 

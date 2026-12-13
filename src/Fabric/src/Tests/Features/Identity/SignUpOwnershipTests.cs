@@ -1,12 +1,12 @@
-using Bunit;
+using System.Collections.Concurrent;
 using System.Web;
 using Bit.BlazorUI;
-using System.Collections.Concurrent;
-using Microsoft.Extensions.Options;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Components.Authorization;
-using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Client.Core.Components.Pages.Identity.SignIn;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
+using Bunit;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
