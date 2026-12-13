@@ -1,6 +1,6 @@
 # Features
 
-What this project already does, one line each, with the spec that says more where there is one. It has more than 350 business features and this list holds the main ones, so before building something, look for it here, in `specs/` and in the code.
+What this project already does, one line each, with the spec that says more where there is one. It has more than 350 business features and this list holds the main ones, so before building something, search its keywords here, in `specs/` and in the code.
 
 ## Apps on every platform
 

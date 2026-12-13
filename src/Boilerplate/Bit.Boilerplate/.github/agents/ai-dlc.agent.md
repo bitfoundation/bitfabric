@@ -48,7 +48,7 @@ port, rebrand, landing-page, bitify-ui, template-diff and scaffold-entity, and t
 <!--#if (multitenant != true || aspire != true || redis != true || notification != true || sentry != true || appInsights != true || signalR != true || offlineDb != true || module != "Admin")-->
 - Check the requested feature against **Optional Features This Project Has Not Enabled Yet** (below) before treating any of it as new work
 <!--#endif-->
-- This project already has more than 350 business features, and the user asking for one may not know it's there: before treating a request as new work, read `FEATURES.md` and search the project for the request's keywords
+- This project already has more than 350 business features, and the user asking for one may not know it's there: before treating a request as new work, search the whole project for the request's keywords: `FEATURES.md`, the Workbench's boards, `specs/` and the code
 - Check the request against the bit platform libraries AGENTS.md lists as not used by this project yet, before planning to hand-write it or bring in a third-party package. When one fits, propose it
 - Do NOT proceed until requirements are unambiguous
 
