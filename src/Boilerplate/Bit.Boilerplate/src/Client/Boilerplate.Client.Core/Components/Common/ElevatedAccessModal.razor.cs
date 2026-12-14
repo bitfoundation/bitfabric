@@ -15,6 +15,7 @@ public partial class ElevatedAccessModal
     private string? code;
     private bool codeSent;
     private bool isSending;
+    private int phoneCodeSentCount;
     private bool isVerifying;
     private bool isCodeInvalid;
     private bool passkeyAvailable;
@@ -107,6 +108,11 @@ public partial class ElevatedAccessModal
 
             codeSent = true;
             deliveryMessage = DescribeDelivery(sentTo);
+
+            if (sentTo.SentToPhoneNumber)
+            {
+                phoneCodeSentCount++;
+            }
         }
         catch (TooManyRequestsException exp)
         {

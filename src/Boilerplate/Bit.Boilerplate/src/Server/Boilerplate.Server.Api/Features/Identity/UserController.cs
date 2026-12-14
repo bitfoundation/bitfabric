@@ -321,7 +321,7 @@ public partial class UserController : AppControllerBase, IUserController
         var message = Localizer[nameof(AppStrings.ChangePhoneNumberTokenShortText), token];
         var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
 
-        await phoneService.SendSms(smsMessage, request.PhoneNumber!);
+        await phoneService.SendCode(token, smsMessage, request.PhoneNumber!, PhoneCodePurpose.ChangePhoneNumber, user.Id);
     }
 
     [HttpPost]
@@ -508,7 +508,7 @@ public partial class UserController : AppControllerBase, IUserController
         if (await userManager.IsPhoneNumberConfirmedAsync(user))
         {
             var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
+            sendMessagesTasks.Add(phoneService.SendCode(token, smsMessage, user.PhoneNumber!, PhoneCodePurpose.ElevatedAccess, user.Id));
             sentTo.SentToPhoneNumber = true;
         }
 

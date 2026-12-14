@@ -23,6 +23,8 @@ public partial class ChangePhoneNumberTab
     /// </summary>
     private int sendAttempt;
     private bool showConfirmation;
+    private int phoneCodeSentCount;
+    private string? phoneCodeSentTo;
     private bool isPhoneNumberUnavailable = true;
     private readonly SendPhoneTokenRequestDto sendModel = new();
     private readonly ChangePhoneNumberRequestDto changeModel = new();
@@ -79,6 +81,8 @@ public partial class ChangePhoneNumberTab
             showConfirmation = true;
             isPhoneNumberUnavailable = false;
             changeModel.PhoneNumber = sendModel.PhoneNumber;
+            phoneCodeSentTo = sendModel.PhoneNumber;
+            phoneCodeSentCount++;
 
             SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendChangePhoneNumberTokenMessage)]);
         }
@@ -116,6 +120,7 @@ public partial class ChangePhoneNumberTab
 
             showConfirmation = false;
             isPhoneNumberUnavailable = true;
+            phoneCodeSentTo = null;
             sendModel.PhoneNumber = changeModel.PhoneNumber = changeModel.Token = null;
         }
         catch (KnownException e)
@@ -134,6 +139,7 @@ public partial class ChangePhoneNumberTab
 
         sendModel.PhoneNumber = null;
         changeModel.PhoneNumber = null;
+        phoneCodeSentTo = null;
 
         showConfirmation = false;
         isPhoneNumberUnavailable = true;

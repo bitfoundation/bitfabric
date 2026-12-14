@@ -506,6 +506,39 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Code opnieuw verzenden</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>Versturen via WhatsApp</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>Versturen via WhatsApp ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>Versturen via Telegram</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>Versturen via Telegram ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>Verstuurd naar uw WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>Verstuurd naar uw Telegram.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>De code is al naar WhatsApp verstuurd.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>De code is al naar Telegram verstuurd.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp is nu niet beschikbaar. Gebruik de code uit de sms.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram is nu niet beschikbaar. Gebruik de code uit de sms.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>Dit nummer heeft geen Telegram.</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>Uw telefoonnummer ({0}) is bevestigd.</value>
   </data>

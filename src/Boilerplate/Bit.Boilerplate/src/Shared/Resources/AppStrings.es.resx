@@ -506,6 +506,39 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Reenviar código</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>Enviar por WhatsApp</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>Enviar por WhatsApp ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>Enviar por Telegram</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>Enviar por Telegram ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>Enviado a tu WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>Enviado a tu Telegram.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>El código ya se envió a WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>El código ya se envió a Telegram.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp no está disponible ahora. Usa el código del SMS.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram no está disponible ahora. Usa el código del SMS.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>Este número no tiene Telegram.</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>Tu número de teléfono ({0}) ha sido confirmado.</value>
   </data>

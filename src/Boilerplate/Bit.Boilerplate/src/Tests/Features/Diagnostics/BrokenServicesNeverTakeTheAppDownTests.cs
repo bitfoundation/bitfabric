@@ -87,6 +87,10 @@ public class BrokenServicesNeverTakeTheAppDownTests
                 configuration["Sms:Providers:Twilio:AccountSid"] = "not-a-real-sid";
                 configuration["Sms:Providers:Twilio:AuthToken"] = "not-a-real-token";
                 configuration["Sms:Providers:Twilio:From"] = "+15005550006";
+                configuration["WhatsApp:PhoneNumberId"] = "100000000000001";
+                configuration["WhatsApp:AccessToken"] = "not-a-real-token";
+                configuration["WhatsApp:TemplateName"] = "verification_code";
+                configuration["Telegram:AccessToken"] = "not-a-real-token";
                 //#if (cloudflare == true)
                 configuration["Cloudflare:ApiToken"] = "not-a-real-token";
                 configuration["Cloudflare:ZoneIds:0"] = "not-a-real-zone";
@@ -132,7 +136,7 @@ public class BrokenServicesNeverTakeTheAppDownTests
 
         foreach (var name in new[]
         {
-            "smtp", "sms", "keycloakIdentity", "googleSignIn", "gitHubSignIn", "twitterSignIn", "facebookSignIn", "entraId", "otlp", "aspireDashboard", "website:https://site.invalid/",
+            "smtp", "sms", "whatsapp", "telegram", "keycloakIdentity", "googleSignIn", "gitHubSignIn", "twitterSignIn", "facebookSignIn", "entraId", "otlp", "aspireDashboard", "website:https://site.invalid/",
             //#if (cloudflare == true)
             "cloudflare",
             //#endif

@@ -7,6 +7,8 @@ public partial class ConfirmPage
     private bool isPhoneConfirmed;
     private bool showEmailConfirmation;
     private bool showPhoneConfirmation;
+    private int phoneCodeSentCount;
+    private string? phoneCodeSentTo;
     private readonly ConfirmEmailRequestDto emailModel = new();
     private readonly ConfirmPhoneRequestDto phoneModel = new();
 
@@ -54,6 +56,12 @@ public partial class ConfirmPage
         {
             phoneModel.PhoneNumber = PhoneNumberQueryString;
             showPhoneConfirmation = true;
+
+            // The page that sent the user here just texted the code.
+            if (string.IsNullOrWhiteSpace(PhoneTokenQueryString))
+            {
+                phoneCodeSentTo = PhoneNumberQueryString;
+            }
 
             if (string.IsNullOrWhiteSpace(PhoneTokenQueryString) is false)
             {
@@ -128,6 +136,9 @@ public partial class ConfirmPage
         await WrapRequest(async () =>
         {
             await identityController.SendConfirmPhoneToken(new() { PhoneNumber = phoneModel.PhoneNumber }, CurrentCancellationToken);
+
+            phoneCodeSentTo = phoneModel.PhoneNumber;
+            phoneCodeSentCount++;
         });
     }
 

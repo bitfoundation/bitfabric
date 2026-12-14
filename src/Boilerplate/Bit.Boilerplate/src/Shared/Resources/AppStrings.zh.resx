@@ -506,6 +506,39 @@
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>重新发送代码</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>通过 WhatsApp 发送</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>通过 WhatsApp 发送（{0}）</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>通过 Telegram 发送</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>通过 Telegram 发送（{0}）</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>已发送到您的 WhatsApp。</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>已发送到您的 Telegram。</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>验证码已经发送到 WhatsApp 了。</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>验证码已经发送到 Telegram 了。</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp 当前不可用。请使用短信中的验证码。</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram 当前不可用。请使用短信中的验证码。</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>此号码没有 Telegram。</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>您的电话号码 ({0}) 已确认。</value>
   </data>

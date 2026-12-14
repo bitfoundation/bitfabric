@@ -62,4 +62,14 @@ public interface IIdentityController : IAppController
 
     [HttpGet]
     Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken);
+
+    /// <summary>
+    /// The channels a code texted to this number can go over too: the ones whose settings are filled in and that deliver to
+    /// the number's country. A signed-in user leaves the number out for their own.
+    /// </summary>
+    [HttpGet("{?phoneNumber}")]
+    Task<PhoneCodeChannel[]> GetPhoneCodeChannels(string? phoneNumber = null, CancellationToken cancellationToken = default);
+
+    [HttpPost]
+    Task SendPhoneCode(SendPhoneCodeRequestDto request, CancellationToken cancellationToken);
 }
