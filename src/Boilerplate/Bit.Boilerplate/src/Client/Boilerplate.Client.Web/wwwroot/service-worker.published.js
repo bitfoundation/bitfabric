@@ -68,6 +68,8 @@ self.assetsExclude = [
     /bit\.blazorui\.fluent\.css$/,
     /bit\.blazorui\.fluent-dark\.css$/,
     /bit\.blazorui\.fluent-light\.css$/,
+    /bit\.blazorui\.cupertino\.css$/,
+    /bit\.blazorui\.material\.css$/,
 
     // country flags
     /_content\/Bit\.BlazorUI\.Extras\/flags/,
