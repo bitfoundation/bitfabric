@@ -36,7 +36,7 @@ public abstract partial class ThemeAndAccentTestsBase : AppTestBase
         await ExpectAccent(page, accent);
     }
 
-    /// <summary>bit-theme holds the theme's name, e.g. material-dark; ThemeService.ToAppTheme reads it the same way.</summary>
+    /// <summary>bit-theme holds the theme's name, e.g. fluent2-dark; ThemeService.ToAppTheme reads it the same way.</summary>
     protected async Task ExpectTheme(IPage page, bool dark)
     {
         await Expect(page.Locator("html")).ToHaveAttributeAsync("bit-theme", ThemeName(dark));

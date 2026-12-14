@@ -22,7 +22,6 @@
         "offlineDb": "False",
         "cloudflare": "True",
         "ads": "False",
-        "brouter": "True",
-        "theme": "Fluent2"
+        "brouter": "True"
     }
 }

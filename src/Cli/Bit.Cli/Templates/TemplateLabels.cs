@@ -21,7 +21,6 @@ public static class TemplateLabels
         ["cloudflare"] = "Cloudflare CDN",
         ["ads"] = "Google Ads",
         ["brouter"] = "bit Brouter instead of the Blazor router",
-        ["theme"] = "Theme",
         ["apiServerUrl"] = "API server URL",
         ["webAppUrl"] = "Web app URL",
         ["landingPageUrl"] = "Landing page URL"

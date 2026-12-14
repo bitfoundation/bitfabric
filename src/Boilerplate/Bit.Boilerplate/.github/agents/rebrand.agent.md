@@ -134,28 +134,11 @@ size, spacing, motion and layout - plus documented per-component variables, so a
 complete set of values for them. Read the theming guide (`GetBitBlazorUIThemingGuide`) before you decide anything,
 at least its chapters on design tokens, presets, and color derivation and contrast.
 
-### 3.1 Settle the base preset first
+### 3.1 The base preset
 
-<!--#if (theme == "Fluent2")-->
-This app is built on bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`). bit also ships Material and
-Cupertino.
-<!--#elif (theme == "Fluent")-->
-This app is built on bit BlazorUI's Fluent preset (`fluent-light` and `fluent-dark`). bit also ships Fluent 2,
-Material and Cupertino.
-<!--#elif (theme == "Material")-->
-This app is built on bit BlazorUI's Material preset (`material-light` and `material-dark`). bit also ships Fluent 2
-and Cupertino.
-<!--#elif (theme == "Cupertino")-->
-This app is built on bit BlazorUI's Cupertino preset (`cupertino-light` and `cupertino-dark`). bit also ships Fluent 2
-and Material.
-<!--#endif-->
-
-Compare them with the spec: the preset whose shape, elevation, density, type and motion already sit closest to the
-reference leaves the least to re-value. If another preset is closer, switch the app to it first - the presets chapter
-shows how - and change everything that pins the current one together: `AppThemePresets`
-(`src/Client/Boilerplate.Client.Core/Infrastructure/Services/AppThemePresets.cs`), the preset stylesheet and theme
-names of the host pages, and every `[mirror]` counterpart they name. Record the choice with its reason, and close it
-before anything below: every later decision re-values this preset.
+This app is built on bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`), and every decision below
+re-values it in place. bit's other presets are sets of tokens too, so switching to one gains nothing a re-valued
+Fluent 2 lacks.
 
 ### 3.2 Where the values go
 
@@ -404,8 +387,8 @@ Work in rounds - change, verify the matrix, fix - two at least, and until sectio
 Write the report as an HTML page, `.playwright-mcp/rebrand/<slug>/report.html`, in the language the request was
 written in, and hand that file to the user:
 
-- The decisions a designer would want to revisit first: the role mapping, the base preset, font substitutes, the dark
-  palette, the new menu item's name, and everything marked *derived*.
+- The decisions a designer would want to revisit first: the role mapping, font substitutes, the dark palette,
+  the new menu item's name, and everything marked *derived*.
 - Before, after and reference captures of the key surfaces and states, in both schemes, every tab of the Workbench's
   Theme and components page among them.
 - Deviations from the reference, and why (accessibility, platform limits, files you couldn't get).

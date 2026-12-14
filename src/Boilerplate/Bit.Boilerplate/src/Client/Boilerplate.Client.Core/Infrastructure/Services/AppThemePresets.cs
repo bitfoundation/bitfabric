@@ -1,8 +1,7 @@
-//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 /// <summary>
-/// The design system this app was created with, in the one place every head reads it from.
+/// The Fluent 2 presets this app is built on, in the one place every head reads them from.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -13,18 +12,13 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 /// has to exist in C# before the app starts.
 /// </para>
 /// <para>
-/// Customize freely - point these at another preset, or return your own <c>#RRGGBB</c> literals. What
+/// Customize freely - return your own <c>#RRGGBB</c> literals once a rebrand re-values the page background. What
 /// <see cref="Background"/> returns has to stay equal to the <c>--bit-clr-bg-pri</c> the WebView then paints
 /// with, or the native chrome and the page meet at a visible seam on launch and on every theme switch.
 /// </para>
 /// </remarks>
 public static class AppThemePresets
 {
-    //#if (IsInsideProjectTemplate == true)
-    // These two name the Fluent 2 preset only because the template itself has to compile: template.json's
-    // themeLightConstant / themeDarkConstant generators rewrite this text to the design system the project is
-    // created with, and this file is the only place left that spells one out - so it is the only place they reach.
-    //#endif
     public const string Light = BitExtraThemePresets.Fluent2Light;
 
     public const string Dark = BitExtraThemePresets.Fluent2Dark;

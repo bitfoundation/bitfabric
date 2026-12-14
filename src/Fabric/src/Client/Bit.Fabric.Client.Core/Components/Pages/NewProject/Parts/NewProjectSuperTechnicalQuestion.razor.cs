@@ -7,7 +7,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
 /// "Super technical", under the technical choices of the last step: the template's options that neither a question nor the
 /// technical choices ask. Each starts at its default, so leaving the section closed changes
 /// nothing. The choices take a choice group as the database does and the on/off ones a switch, in the list's order: the
-/// choices before the switches above them and the ones after (the design system) below them.
+/// choices before the switches above them and any after them below.
 /// </summary>
 public partial class NewProjectSuperTechnicalQuestion
 {

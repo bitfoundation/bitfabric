@@ -5266,9 +5266,6 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET 版本</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>设计系统</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API 托管</value>
   </data>
@@ -5286,9 +5283,6 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>项目所基于的 .NET 版本。</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>你的应用中按钮、输入框和菜单的初始外观。每种都有浅色和深色模式。</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>在需要时，API 是否可以与 Web 应用分开发布。</value>
@@ -5337,9 +5331,6 @@
   </data>
     <data name="NewProjectOptionNet11Text" xml:space="preserve">
     <value>最新版本，支持周期较短。</value>
-  </data>
-    <data name="NewProjectOptionExperimental" xml:space="preserve">
-    <value>实验性</value>
   </data>
     <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
     <value>API 是 Web 应用项目的一部分，因此两者总是一起发布。</value>
