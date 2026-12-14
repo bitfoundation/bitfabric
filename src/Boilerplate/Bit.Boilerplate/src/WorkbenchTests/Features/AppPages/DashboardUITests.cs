@@ -252,30 +252,32 @@ public class DashboardUITests : AppViewPageTest
         await Expect(RevenueChart.GetByRole(AriaRole.Application)).ToBeVisibleAsync();
     }
 
-    /// <summary>Drags with the mouse, or a finger held long enough for a drag on a phone.</summary>
+    /// <summary>
+    /// Drags with the mouse, or a finger held long enough for a drag on a phone, and lets go over the part of the target in sight
+    /// under the app's header: let go over the header, the widget moves only if the server took up the drag before the pointer left the list.
+    /// </summary>
     private async Task Drag(ILocator from, ILocator to)
     {
+        await from.ScrollIntoViewIfNeededAsync();
+
+        var source = (await from.BoundingBoxAsync())!;
+        var target = (await to.BoundingBoxAsync())!;
+        var header = (await Header.BoundingBoxAsync())!;
+
+        var (startX, startY) = (source.X + source.Width / 2, source.Y + source.Height / 2);
+        var endY = (Math.Max(target.Y, header.Y + header.Height) + target.Y + target.Height) / 2;
+
         if (IsPhone is false)
         {
             // In steps: a single jump never finds the drop.
-            await from.ScrollIntoViewIfNeededAsync();
-
-            var source = (await from.BoundingBoxAsync())!;
-            var target = (await to.BoundingBoxAsync())!;
-
-            await Page.Mouse.MoveAsync(source.X + source.Width / 2, source.Y + source.Height / 2);
+            await Page.Mouse.MoveAsync(startX, startY);
             await Page.Mouse.DownAsync();
-            await Page.Mouse.MoveAsync(target.X + target.Width / 4, target.Y + target.Height / 2, new() { Steps = 12 });
+            await Page.Mouse.MoveAsync(target.X + target.Width / 4, endY, new() { Steps = 12 });
             await Page.Mouse.UpAsync();
             return;
         }
 
-        await from.ScrollIntoViewIfNeededAsync();
-
-        var start = (await from.BoundingBoxAsync())!;
-        var end = (await to.BoundingBoxAsync())!;
-
-        await SwipeWithAFinger((start.X + start.Width / 2, start.Y + start.Height / 2), (end.X + end.Width / 2, Math.Max(end.Y + end.Height / 4, 1)), holdMilliseconds: 300);
+        await SwipeWithAFinger((startX, startY), (target.X + target.Width / 2, endY), holdMilliseconds: 300);
     }
 }
 //#endif
