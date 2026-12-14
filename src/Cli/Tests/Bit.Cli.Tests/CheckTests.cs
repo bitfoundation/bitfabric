@@ -40,8 +40,11 @@ public class CheckTests
         using var host = new TestHost();
         var project = CreateProject(host);
         Changed(host, project);
-        host.Runner.On("dotnet", "format whitespace", 2, @"D:\Contoso\src\Shared\Dtos\ProductDto.cs(12,1): error WHITESPACE: Fix whitespace formatting. [D:\Contoso\Contoso.slnx]
-D:\Contoso\src\Shared\Dtos\CategoryDto.cs(30,2): error FINALNEWLINE: Insert '\n'. [D:\Contoso\Contoso.slnx]");
+        var dtos = Path.Combine(project, "src", "Shared", "Dtos");
+        host.Runner.On("dotnet", "format whitespace", 2, $"""
+            {Path.Combine(dtos, "ProductDto.cs")}(12,1): error WHITESPACE: Fix whitespace formatting. Insert '\s\s\s\s'. [.]
+            {Path.Combine(dtos, "CategoryDto.cs")}(30,2): error FINALNEWLINE: Fix final newline. Insert '\n'. [.]
+            """);
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
 
@@ -59,8 +62,13 @@ D:\Contoso\src\Shared\Dtos\CategoryDto.cs(30,2): error FINALNEWLINE: Insert '\n'
         using var host = new TestHost();
         var project = CreateProject(host);
         Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
-        host.Runner.On("dotnet", "format style", 2, @"D:\Contoso\src\Server\Contoso.Server.Api\Features\Products\ProductController.cs(1,1): error IMPORTS: Fix imports ordering. [D:\Contoso\src\Server\Contoso.Server.Api\Contoso.Server.Api.csproj]
-D:\Contoso\src\Server\Contoso.Server.Api\Features\Products\ProductController.cs(3,1): error IDE0161: Convert to file-scoped namespace [D:\Contoso\src\Server\Contoso.Server.Api\Contoso.Server.Api.csproj]");
+        var api = Path.Combine(project, "src", "Server", "Contoso.Server.Api");
+        var controller = Path.Combine(api, "Features", "Products", "ProductController.cs");
+        var csproj = Path.Combine(api, "Contoso.Server.Api.csproj");
+        host.Runner.On("dotnet", "format style", 2, $"""
+            {controller}(1,1): error IMPORTS: Fix imports ordering. [{csproj}]
+            {controller}(3,1): error IDE0161: Convert to file-scoped namespace [{csproj}]
+            """);
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api", "--no-tests"), host.Output);
 
