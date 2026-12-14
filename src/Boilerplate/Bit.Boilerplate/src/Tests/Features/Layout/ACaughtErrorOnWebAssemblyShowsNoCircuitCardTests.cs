@@ -41,8 +41,10 @@ public class ACaughtErrorOnWebAssemblyShowsNoCircuitCardTests : AppPageTest
         await Page.WaitForBlazorInteractive();
         await Page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
         await Expect(circuitError).ToHaveCountAsync(1);
+        //#if (offlineDb != true)
         // A first visit to a server that has just started can be slow enough to keep this browser on Blazor Server.
         await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
+        //#endif
 
         visit = 2;
         await Page.ReloadAsync();
