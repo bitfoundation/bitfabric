@@ -7,7 +7,7 @@ namespace Boilerplate.Workbench.Components.Pages.Showcases.Theme.Sections;
 /// </summary>
 public partial class ThemingSection
 {
-    private static readonly BitChoiceGroupItem<string>[] designSystemItems = [.. AppDesignSystems.All.Select(designSystem => new BitChoiceGroupItem<string> { Value = designSystem.Key, Text = designSystem.Name })];
+    private static readonly BitChoiceGroupItem<string>[] designSystemItems = [.. AppDesignSystems.All.Select(designSystem => new BitChoiceGroupItem<string> { Value = designSystem.Key, Text = designSystem.Name, Class = "app-latin-digits" })];
 
     private string DesignSystemText => Localizer[nameof(WorkbenchStrings.CategoryDesignSystem)];
 

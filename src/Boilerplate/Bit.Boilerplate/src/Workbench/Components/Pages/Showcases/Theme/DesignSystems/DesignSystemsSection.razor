@@ -7,7 +7,7 @@
             var complete = Count(column, DesignSystemStatus.Complete);
             var completeText = Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsCompleteCount), complete, Total].Value;
             <div class="summary">
-                <BitText Typography="BitTypography.Subtitle1" Element="h3">@column.Name</BitText>
+                <BitText Typography="BitTypography.Subtitle1" Element="h3" Class="app-latin-digits">@column.Name</BitText>
                 <BitProgress Value="complete"
                              Buffer="@(Total - Count(column, DesignSystemStatus.NotStarted))"
                              Max="Total"
@@ -32,7 +32,7 @@
                 <span class="column-header" role="columnheader">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsComponent)]</span>
                 @foreach (var column in DesignSystemCompleteness.Columns)
                 {
-                    <span class="column-header" role="columnheader">@column.Name</span>
+                    <span class="column-header app-latin-digits" role="columnheader">@column.Name</span>
                 }
             </div>
         </div>
@@ -50,7 +50,7 @@
                         {
                             var cell = row[column.Key];
                             <div class="cell" role="cell">
-                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="cell-label" aria-hidden="true">@column.Name</BitText>
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="cell-label app-latin-digits" aria-hidden="true">@column.Name</BitText>
                                 @if (column.DesignSystem is { } designSystem)
                                 {
                                     <BitTag Text="@StatusText(cell.Status)"

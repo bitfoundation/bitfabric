@@ -13,11 +13,19 @@
         <BitIcon IconName="@GetDeviceIconName(device)" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
         <BitText Typography="BitTypography.Body2" Class="pane-device" NoWrap>@deviceName</BitText>
         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="pane-size" NoWrap>@SizeText</BitText>
-        @foreach (var chip in GetChips())
+        @if (GetChips().ToArray() is { Length: > 0 } chips)
         {
-            <span class="pane-chip">@chip</span>
+            <div class="pane-chips">
+                @foreach (var (text, latinDigits) in chips)
+                {
+                    <span class="pane-chip @(latinDigits ? "app-latin-digits" : null)" title="@text">@text</span>
+                }
+            </div>
         }
-        <BitSpacer />
+        else
+        {
+            <BitSpacer />
+        }
         <BitButton IconOnly Size="BitSize.Small" Variant="BitVariant.Text" StopPropagation
                    IconName="@BitIconName.Rotate"
                    Title="@Localizer[nameof(WorkbenchStrings.Rotate)]"
