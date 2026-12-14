@@ -160,7 +160,7 @@ public static class BlazorModesFacts
     public static readonly GuideExcerpt CommonHead = new(WebIndexFile, """
         <meta charset="utf-8">
         <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-        <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+        <meta name="theme-color" content="#292929" media="(prefers-color-scheme: dark)">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
         <link href="favicon.ico" rel="icon" type="image/x-icon" />

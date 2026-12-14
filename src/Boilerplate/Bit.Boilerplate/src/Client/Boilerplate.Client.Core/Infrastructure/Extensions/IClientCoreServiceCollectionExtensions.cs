@@ -117,6 +117,7 @@ public static partial class IClientCoreServiceCollectionExtensions
                 options.FirstPaintStrategy = BitAccentColorFirstPaintStrategy.StoredCss;
                 options.Persistence = BitAccentColorPersistence.All;
             });
+            AppThemePresets.RegisterSurfaces();
 
             // Read HttpMessageHandlersChainFactory comments for more info.
             services.AddScoped<HttpMessageHandlersChainFactory>(serviceProvider => transportHandler =>

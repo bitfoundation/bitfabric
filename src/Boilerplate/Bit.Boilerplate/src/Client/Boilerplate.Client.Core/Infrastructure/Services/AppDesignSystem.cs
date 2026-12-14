@@ -13,4 +13,10 @@ public sealed record AppDesignSystem(string Key, string Name)
 
     /// <summary>New params objects on each call, as a render may change the ones it was given.</summary>
     public Func<IEnumerable<IBitComponentParams>> CreateParameters { get; init; } = () => [];
+
+    /// <summary>
+    /// The page surfaces of the bit BlazorUI presets it repaints, which the native chrome and the first paint take before
+    /// any stylesheet loads; <see cref="AppThemePresets.RegisterSurfaces"/> puts them in bit BlazorUI's preset table.
+    /// </summary>
+    public IReadOnlyList<BitThemePreset> ThemePresets { get; init; } = [];
 }
