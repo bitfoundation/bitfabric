@@ -65,6 +65,11 @@
     display: none;
 }
 
+// Blazor WebAssembly sets it too, for every critical log, though it has no circuit to end (See Client.Web's Program.cs).
+.bit-blazor-wasm .app-circuit-error {
+    display: none !important;
+}
+
 .app-circuit-error-card {
     @extend %card;
 }

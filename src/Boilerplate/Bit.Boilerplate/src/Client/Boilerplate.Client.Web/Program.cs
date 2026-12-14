@@ -75,17 +75,8 @@ public static partial class Program
             CultureInfoManager.SetCurrentCulture(culture);
         }
 
-        // A visit Blazor Auto runs on WebAssembly has no circuit, and Blazor WebAssembly would show the circuit's error card for
-        // every critical log, even of an exception the app caught and showed itself (See AppReconnectIndicator.razor).
-        var dom = host.Services.GetRequiredService<Dom>();
-        foreach (var circuitCardId in (string[])["components-reconnect-modal", "blazor-error-ui"])
-        {
-            await using var circuitCard = await dom.ById(circuitCardId);
-            if (circuitCard is not null)
-            {
-                await circuitCard.Remove();
-            }
-        }
+        await using var body = await host.Services.GetRequiredService<Dom>().Body();
+        await (await body.AsElementReference())!.Value.AddClass("bit-blazor-wasm");
 
         await host.RunAsync();
     }
