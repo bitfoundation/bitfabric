@@ -56,8 +56,10 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
                 await Task.Delay(100, timeout.Token);
         }
 
+        //#if (offlineDb != true)
         // A first visit to a server that has just started can be slow enough to keep this browser on Blazor Server.
         await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
+        //#endif
 
         visit = 2;
         await Page.GotoAsync(url.ToString());
