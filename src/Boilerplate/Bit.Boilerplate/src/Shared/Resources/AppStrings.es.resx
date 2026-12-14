@@ -434,6 +434,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Este correo electrónico o número de teléfono ya está en uso.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>No se pueden usar direcciones de servicios de correo desechable. Usa una dirección de correo que vayas a conservar.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Agregar</value>
   </data>

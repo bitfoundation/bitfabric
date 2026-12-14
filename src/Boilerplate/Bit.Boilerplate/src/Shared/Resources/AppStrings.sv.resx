@@ -434,6 +434,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Denna e-post eller detta telefonnummer är redan upptaget.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Adresser från engångstjänster för e-post kan inte användas. Använd en e-postadress som du behåller.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Lägg till</value>
   </data>

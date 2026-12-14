@@ -434,6 +434,9 @@
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>此电子邮件或电话号码已被占用。</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>不能使用一次性邮箱服务的地址。请使用您长期使用的邮箱地址。</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>添加</value>
   </data>

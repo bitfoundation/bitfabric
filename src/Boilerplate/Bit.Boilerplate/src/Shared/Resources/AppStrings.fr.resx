@@ -434,6 +434,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Les adresses des services d’e-mail jetables ne sont pas acceptées. Utilisez une adresse e-mail que vous conservez.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Ajouter</value>
   </data>
