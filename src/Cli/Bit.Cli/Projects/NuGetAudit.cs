@@ -4,8 +4,8 @@ namespace Bit.Cli.Projects;
 
 /// <summary>
 /// The vulnerable versions of NuGet packages, from the data NuGet's own audit reads (the VulnerabilityInfo resource of nuget.org):
-/// per package, the version ranges an advisory covers. bit outdated never leaves a pin on one of them: a pin on a vulnerable
-/// version moves to the nearest one that isn't, even past the package caps of bit Boilerplate and past a hold.
+/// per package, the version ranges an advisory covers. bit outdated never leaves a pin on one of them, nor moves one onto them: a
+/// pin on a vulnerable version moves to the nearest one that isn't, even past the package caps of bit Boilerplate and past a hold.
 /// </summary>
 public sealed class NuGetAudit(IReadOnlyDictionary<string, IReadOnlyList<(string Range, string Url)>> advisories)
 {

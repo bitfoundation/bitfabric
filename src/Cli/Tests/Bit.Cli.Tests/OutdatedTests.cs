@@ -139,6 +139,53 @@ public class OutdatedTests
     }
 
     [TestMethod]
+    public async Task Outdated_Should_NeverMoveAPinNoAdvisoryCoversOntoAVulnerableVersion_NorCallItsMoveASecurityFix()
+    {
+        using var host = new TestHost();
+        var project = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Contoso")).FullName;
+        Write(Path.Combine(project, "Contoso.slnx"), "<Solution />");
+        Write(Path.Combine(project, "src", "Directory.Packages.props"), """
+            <Project>
+              <ItemGroup>
+                <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+                <PackageVersion Include="Polly" Version="8.6.0" />
+                <PackageVersion Include="Serilog" Version="4.0.0" />
+              </ItemGroup>
+            </Project>
+            """);
+        var now = DateTimeOffset.UtcNow;
+        string Ago(int days) => now.AddDays(-days).ToString("O", CultureInfo.InvariantCulture);
+        string Day(int days) => now.AddDays(-days).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        host.Services.Http = new Registries(new Dictionary<string, string>
+        {
+            ["https://api.nuget.org/v3-flatcontainer/microsoft.bcl.cryptography/index.json"] = """{"versions":["10.0.15","10.0.16","11.0.0","11.0.1"]}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/microsoft.bcl.cryptography/11.0.1.json"] = $$"""{"listed":true,"published":"{{Ago(2)}}"}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/microsoft.bcl.cryptography/11.0.0.json"] = $$"""{"listed":true,"published":"{{Ago(30)}}"}""",
+            ["https://api.nuget.org/v3-flatcontainer/polly/index.json"] = """{"versions":["8.6.0","8.6.1","8.6.2","8.7.0"]}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/polly/8.7.0.json"] = $$"""{"listed":true,"published":"{{Ago(2)}}"}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/polly/8.6.2.json"] = $$"""{"listed":true,"published":"{{Ago(20)}}"}""",
+            ["https://api.nuget.org/v3/registration5-gz-semver2/polly/8.6.1.json"] = $$"""{"listed":true,"published":"{{Ago(30)}}"}""",
+            ["https://api.nuget.org/v3-flatcontainer/serilog/index.json"] = """{"versions":["4.0.0","4.0.1"]}""",
+            [NuGetAudit.IndexUrl] = """[{"@name":"base","@id":"https://api.nuget.org/v3-vulnerabilities/base.json"}]""",
+            ["https://api.nuget.org/v3-vulnerabilities/base.json"] = """
+                {
+                  "microsoft.bcl.cryptography":[{"url":"https://github.com/advisories/GHSA-jhxf-6qff-p2jg","severity":2,"versions":"[10.0.0, 10.0.15]"},{"url":"https://github.com/advisories/GHSA-jhxf-6qff-p2jg","severity":2,"versions":"[11.0.0]"}],
+                  "polly":[{"url":"https://github.com/advisories/GHSA-polly","severity":2,"versions":"[8.6.2]"}],
+                  "serilog":[{"url":"https://github.com/advisories/GHSA-serilog","severity":2,"versions":"[4.0.1]"}]
+                }
+                """
+        });
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("outdated", "--project", project, "--check"), host.Output);
+
+        var output = host.FlatOutput;
+        Assert.IsFalse(output.Contains("security fix", StringComparison.Ordinal), "No pin is on a vulnerable version.");
+        StringAssert.Contains(output, $"Microsoft.Bcl.Cryptography 10.0.16 11.0.1 {Day(2)} {Day(-5)}", "11.0.0 is vulnerable and 11.0.1 isn't a week old, so 10.0.16 stays.");
+        StringAssert.Contains(output, "Polly 8.6.0 8.6.1 src/", "8.6.2 is vulnerable and 8.7.0 isn't a week old, so the newest safe version that is.");
+        Assert.IsFalse(output.Contains("Serilog", StringComparison.Ordinal), "4.0.1 is vulnerable and nothing newer is out.");
+    }
+
+    [TestMethod]
     public async Task Outdated_Should_OfferAVersionOnceItIsAWeekOld_ButNotWaitForBitPlatformOrASecurityFix()
     {
         using var host = new TestHost();
