@@ -654,6 +654,9 @@ public partial class WorkbenchViewPage
             new() { Key = "single", Text = Localizer[nameof(WorkbenchStrings.CompareSingle)], IconName = BitIconName.CellPhone, OnClick = _ => store.Compare("single") },
             new() { Key = "devices", Text = Localizer[nameof(WorkbenchStrings.CompareDevices)], IconName = BitIconName.Devices2, OnClick = _ => store.Compare("devices") },
             new() { Key = "themes", Text = Localizer[nameof(WorkbenchStrings.CompareThemes)], IconName = BitIconName.ClearNight, OnClick = _ => store.Compare("themes") },
+            .. AppDesignSystems.All.Count < 2
+                ? Array.Empty<BitMenuButtonItem>()
+                : [new() { Key = "designs", Text = Localizer[nameof(WorkbenchStrings.DesignSystems)], IconName = BitIconName.Color, OnClick = _ => store.Compare("designs") }],
             .. CultureInfoManager.InvariantGlobalization
                 ? Array.Empty<BitMenuButtonItem>()
                 : [new() { Key = "languages", Text = Localizer[nameof(WorkbenchStrings.CompareLanguages)], IconName = BitIconName.Globe, OnClick = _ => store.Compare("languages") }],

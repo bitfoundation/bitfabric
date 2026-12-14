@@ -1,6 +1,17 @@
 @inherits WorkbenchComponentBase
 
 <ThemeSection Id="theming" Title="@Localizer[nameof(WorkbenchStrings.ThemeTheming)]" Hint="@Localizer[nameof(WorkbenchStrings.ThemeTweaksHint)]">
+    @if (designSystemItems.Length > 1)
+    {
+        <BitChoiceGroup TItem="BitChoiceGroupItem<string>"
+                        TValue="string"
+                        Items="designSystemItems"
+                        Value="@Scenario.DesignSystem.Key"
+                        ValueChanged="ReportDesignSystem"
+                        Label="@DesignSystemText"
+                        Horizontal />
+    }
+
     <ComponentStates Name="BitAccentColorSwitcher" Wide>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
             <BitAccentColorSwitcher />
@@ -10,26 +21,16 @@
         </StateSample>
     </ComponentStates>
 
-    @* Its picker offers only the app's own design system, the only one whose stylesheet the page has. *@
+    @* Light and dark only: the app's design systems are its own layers over one preset, not the library's presets. *@
     <ComponentStates Name="BitThemeSwitcher" Wide>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeStateDefault)">
-            <BitThemeSwitcher DesignSystems="designSystems"
-                              NoDesignSystem="@(designSystems.Length == 0)"
-                              DesignSystemTitle="@DesignSystemText"
-                              DarkSchemeTitle="@DarkSchemeText"
-                              LightSchemeTitle="@LightSchemeText"
-                              OnChange="ReportTheme" />
-        </StateSample>
-        <StateSample Name="@Localizer[nameof(WorkbenchStrings.CompareThemes)]">
             <BitThemeSwitcher NoDesignSystem
                               DarkSchemeTitle="@DarkSchemeText"
                               LightSchemeTitle="@LightSchemeText"
                               OnChange="ReportTheme" />
         </StateSample>
         <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
-            <BitThemeSwitcher DesignSystems="designSystems"
-                              NoDesignSystem="@(designSystems.Length == 0)"
-                              DesignSystemTitle="@DesignSystemText"
+            <BitThemeSwitcher NoDesignSystem
                               DarkSchemeTitle="@DarkSchemeText"
                               LightSchemeTitle="@LightSchemeText"
                               Disabled />

@@ -58,7 +58,10 @@ public static class WorkbenchPageCatalog
                     new("utilities", nameof(WorkbenchStrings.ThemeUtilities)),
                     new("extras", nameof(WorkbenchStrings.ThemeExtras)),
                     new("ai", nameof(WorkbenchStrings.ThemeAi)),
-                    new("theming", nameof(WorkbenchStrings.ThemeTheming))
+                    new("theming", nameof(WorkbenchStrings.ThemeTheming)),
+                    //#if (IsInsideProjectTemplate == true)
+                    new("design-systems", nameof(WorkbenchStrings.DesignSystems))
+                    //#endif
                 ]),
                 new("density", nameof(WorkbenchStrings.ThemeSwitchDensity),
                 [

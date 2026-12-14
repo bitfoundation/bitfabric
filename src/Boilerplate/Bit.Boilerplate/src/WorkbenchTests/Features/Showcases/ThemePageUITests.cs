@@ -1,4 +1,5 @@
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme;
+using Boilerplate.Workbench.Components.Pages.Showcases.Theme.DesignSystems;
 
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
@@ -108,7 +109,7 @@ public class ThemePageUITests : ShowcaseUITest
 
         // The token families, the overlays, then the demo's categories; the first is open and the only one rendered.
         string[] tabs = [WorkbenchStrings.ThemeColors, WorkbenchStrings.ThemeTypography, WorkbenchStrings.ThemeShape, WorkbenchStrings.ThemeShadows, WorkbenchStrings.ThemeSizes,
-                         WorkbenchStrings.ThemeMotion, WorkbenchStrings.ThemeLayers, WorkbenchStrings.ThemeOverlays, .. componentTabs];
+                         WorkbenchStrings.ThemeMotion, WorkbenchStrings.ThemeLayers, WorkbenchStrings.ThemeOverlays, .. componentTabs, WorkbenchStrings.DesignSystems];
 
         await Expect(View().GetByRole(AriaRole.Tablist).GetByRole(AriaRole.Tab)).ToHaveTextAsync(tabs);
         await Expect(Tab(WorkbenchStrings.ThemeColors)).ToHaveAttributeAsync("aria-selected", "true");
@@ -242,6 +243,62 @@ public class ThemePageUITests : ShowcaseUITest
             foreach (var component in components)
             {
                 await Expect(Section(section).GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true })).ToBeVisibleAsync();
+            }
+        }
+    }
+
+    [TestMethod, EverySurface]
+    public async Task TheDesignSystemsTab_Should_ShowEveryComponentInEveryDesignSystem(WorkbenchSurface surface)
+    {
+        await OpenWorkbench(PageKey, "?sw-section=design-systems");
+
+        var table = View().GetByRole(AriaRole.Table, new() { Name = WorkbenchStrings.ThemeDesignSystemsTable });
+
+        await Expect(table.GetByRole(AriaRole.Rowheader)).ToHaveTextAsync([.. DesignSystemCompleteness.Components.Select(row => row.Name)]);
+        await Expect(table.GetByRole(AriaRole.Columnheader)).ToHaveCountAsync(DesignSystemCompleteness.Columns.Count + 1);
+        await Expect(table.GetByRole(AriaRole.Cell).Filter(new() { HasText = WorkbenchStrings.ThemeDesignSystemsGuidelines }))
+            .ToHaveCountAsync(DesignSystemCompleteness.Components.Count * DesignSystemCompleteness.Columns.Count);
+
+        // A status opens the component only in a design system the project has.
+        var projectColumns = DesignSystemCompleteness.Columns.Count(column => column.DesignSystem is not null);
+        await Expect(table.GetByRole(AriaRole.Button)).ToHaveCountAsync(DesignSystemCompleteness.Components.Count * projectColumns);
+
+        await ExpectNoSidewaysScroll();
+    }
+
+    [TestMethod, EverySurface]
+    public async Task AStatus_Should_OpenItsComponentOnItsTab(WorkbenchSurface surface)
+    {
+        await OpenWorkbench(PageKey, "?sw-section=design-systems");
+
+        var row = View().GetByRole(AriaRole.Row).Filter(new() { Has = View().GetByRole(AriaRole.Rowheader, new() { Name = "BitDatePicker", Exact = true }) });
+
+        await Press(row.GetByRole(AriaRole.Button).First);
+
+        await Expect(Tab(WorkbenchStrings.ThemePickers)).ToHaveAttributeAsync("aria-selected", "true");
+        await Expect(Component("BitDatePicker")).ToBeInViewportAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("sw-component=bitdatepicker"));
+        await Expect(Page).ToHaveURLAsync(new Regex("sw-section=pickers"));
+
+        await ShowTab(WorkbenchStrings.ThemeButtons);
+
+        await Expect(Page).Not.ToHaveURLAsync(new Regex("sw-component"));
+    }
+
+    [TestMethod, EverySurface]
+    public async Task EveryRowOfTheDesignSystemsTab_Should_HaveItsComponentOnItsTab(WorkbenchSurface surface)
+    {
+        await OpenWorkbench(PageKey);
+
+        var tabs = WorkbenchPageCatalog.Find(PageKey)!.Switches.Single(s => s.Key == ThemePage.SectionSwitch).Options;
+
+        foreach (var group in DesignSystemCompleteness.Components.GroupBy(row => row.Section))
+        {
+            await ShowTab(WorkbenchStrings.ResourceManager.GetString(tabs.Single(tab => tab.Value == group.Key).TextKey, CultureInfo.InvariantCulture)!);
+
+            foreach (var row in group)
+            {
+                await Expect(View().Locator(".component > h3, .state-name").GetByText(row.Name, new() { Exact = true })).ToHaveCountAsync(1);
             }
         }
     }

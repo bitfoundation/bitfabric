@@ -5824,4 +5824,45 @@
         <value>بدون Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>أنظمة التصميم</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>مدى اكتمال كل مكوّن يرسمه التطبيق في كل نظام تصميم، مقارنةً بالإرشادات الرسمية لذلك النظام. وحالة نظام تصميم موجود في هذا المشروع تفتح المكوّن فيه.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>مدى اكتمال كل مكوّن في كل نظام تصميم</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>المكوّن</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} من {1} مكتملة</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>ليس في هذا المشروع بعد</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>الإرشادات</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>المشكلة المُبلَّغ عنها</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>يفتح {0} في {1}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>لم يبدأ</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>جزئي</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>حل بديل</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>مكتمل</value>
+    </data>
+    <!--#endif-->
 </root>

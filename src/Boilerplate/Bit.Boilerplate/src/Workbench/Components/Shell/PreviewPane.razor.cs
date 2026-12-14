@@ -153,6 +153,9 @@ public partial class PreviewPane
         if (scenario.Theme is not WorkbenchThemeMode.System)
             yield return Localizer[$"Theme{scenario.Theme}"];
 
+        if (scenario.DesignSystem != AppDesignSystems.Current)
+            yield return scenario.DesignSystem.Name;
+
         if (scenario.Culture is not null)
             yield return CultureInfoManager.SupportedCultures.FirstOrDefault(sc => sc.Culture.Name == scenario.Culture).DisplayName ?? scenario.Culture;
 

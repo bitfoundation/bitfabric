@@ -5824,4 +5824,45 @@
         <value>Audit_View के बिना</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>डिज़ाइन सिस्टम</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>ऐप जो भी कॉम्पोनेंट दिखाता है, वह हर डिज़ाइन सिस्टम में कितना पूरा है, उसी डिज़ाइन सिस्टम की आधिकारिक गाइडलाइन से जाँचा गया। इस प्रोजेक्ट में मौजूद डिज़ाइन सिस्टम का स्टेटस चुनने पर कॉम्पोनेंट उसी में खुलता है।</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>हर डिज़ाइन सिस्टम में हर कॉम्पोनेंट कितना पूरा है</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>कॉम्पोनेंट</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{1} में से {0} पूरे</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>अभी इस प्रोजेक्ट में नहीं</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>गाइडलाइन</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>रिपोर्ट किया गया इश्यू</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>{0} को {1} में खोलता है</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>शुरू नहीं हुआ</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>आंशिक</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>वैकल्पिक उपाय</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>पूरा</value>
+    </data>
+    <!--#endif-->
 </root>

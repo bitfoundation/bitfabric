@@ -5824,4 +5824,45 @@
         <value>Sans Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>Systèmes de design</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>À quel point chaque composant que dessine l’application est complet dans chaque système de design, vérifié par rapport aux directives officielles de ce système. Le statut d’un système de design que ce projet possède ouvre le composant dans ce système.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>À quel point chaque composant est complet dans chaque système de design</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>Composant</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} sur {1} complets</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>Pas encore dans ce projet</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>Directives</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>Ticket signalé</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>Ouvre {0} dans {1}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>Pas commencé</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>Partiel</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>Contournement</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>Complet</value>
+    </data>
+    <!--#endif-->
 </root>

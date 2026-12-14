@@ -3,11 +3,16 @@ namespace Boilerplate.Client.Core.Components;
 public partial class AppBitParams
 {
     private IBitComponentParams[] parameters = [];
+    private IBitComponentParams[] providedParameters = [];
+    private AppDesignSystem? appliedDesignSystem;
 
     [AutoInject] private IStringLocalizer<BitBlazorUIStrings> bitBlazorUILocalizer = default!;
 
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The design system whose defaults the components get under the app's own; the app's own design system when not set.</summary>
+    [Parameter] public AppDesignSystem? DesignSystem { get; set; }
 
 
     protected override async Task OnInitAsync()
@@ -202,5 +207,19 @@ public partial class AppBitParams
         ];
 
         await base.OnInitAsync();
+    }
+
+    protected override async Task OnParamsSetAsync()
+    {
+        var designSystem = DesignSystem ?? AppDesignSystems.Current;
+
+        if (designSystem != appliedDesignSystem)
+        {
+            appliedDesignSystem = designSystem;
+            // A later params object of the same type replaces only the parameters it sets, so the app's own win over the design system's.
+            providedParameters = [.. designSystem.CreateParameters(), .. parameters];
+        }
+
+        await base.OnParamsSetAsync();
     }
 }

@@ -5824,4 +5824,45 @@
         <value>Zonder Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>Ontwerpsystemen</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>Hoe compleet elk component dat de app tekent in elk ontwerpsysteem is, getoetst aan de officiële richtlijnen van dat ontwerpsysteem. Een status van een ontwerpsysteem dat dit project heeft, opent het component daarin.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>Hoe compleet elk component in elk ontwerpsysteem is</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>Component</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} van {1} compleet</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>Nog niet in dit project</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>Richtlijnen</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>Gemeld probleem</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>Opent {0} in {1}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>Niet begonnen</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>Gedeeltelijk</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>Omweg</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>Compleet</value>
+    </data>
+    <!--#endif-->
 </root>

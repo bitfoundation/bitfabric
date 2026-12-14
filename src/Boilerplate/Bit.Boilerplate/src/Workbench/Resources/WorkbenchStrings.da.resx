@@ -5824,4 +5824,45 @@
         <value>Uden Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>Designsystemer</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>Hvor færdig hver komponent, appen tegner, er i hvert designsystem, kontrolleret mod designsystemets officielle retningslinjer. En status i et designsystem, projektet har, åbner komponenten i det.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>Hvor færdig hver komponent er i hvert designsystem</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>Komponent</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} af {1} færdige</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>Endnu ikke i dette projekt</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>Retningslinjer</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>Indberettet problem</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>Åbner {0} i {1}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>Ikke startet</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>Delvis</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>Midlertidig løsning</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>Færdig</value>
+    </data>
+    <!--#endif-->
 </root>

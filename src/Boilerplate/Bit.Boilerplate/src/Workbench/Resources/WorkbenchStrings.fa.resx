@@ -5824,4 +5824,45 @@
         <value>بدون Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>سیستم‌های طراحی</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>هر کامپوننتی که برنامه نشان می‌دهد در هر سیستم طراحی چقدر کامل است، سنجیده با راهنمای رسمی همان سیستم طراحی. وضعیتِ سیستم طراحی‌ای که این پروژه دارد، کامپوننت را در همان سیستم طراحی باز می‌کند.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>میزان کامل‌بودن هر کامپوننت در هر سیستم طراحی</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>کامپوننت</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} از {1} کامل</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>هنوز در این پروژه نیست</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>راهنما</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>Issue گزارش‌شده</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>{0} را در {1} باز می‌کند</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>شروع‌نشده</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>نیمه‌کامل</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>راه‌حل موقت</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>کامل</value>
+    </data>
+    <!--#endif-->
 </root>

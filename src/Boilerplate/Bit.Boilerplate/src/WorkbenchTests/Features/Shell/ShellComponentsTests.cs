@@ -83,6 +83,18 @@ public class ShellComponentsTests
     }
 
     [TestMethod]
+    public async Task TheViewTab_Should_OfferADesignSystemOnlyWhenTheProjectHasMoreThanOne()
+    {
+        await using var ctx = WorkbenchBunit.Create();
+
+        var cut = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("theme")));
+
+        var designSystemButtons = cut.FindAll("button[aria-pressed]").Where(button => button.TextContent.Trim() == AppDesignSystems.Current.Name);
+
+        Assert.AreEqual(AppDesignSystems.All.Count > 1, designSystemButtons.Any());
+    }
+
+    [TestMethod]
     public async Task TheDefaultOption_Should_LeaveItsKeyOutOfTheScenario()
     {
         await using var ctx = WorkbenchBunit.Create();

@@ -5824,4 +5824,45 @@
         <value>没有 Audit_View</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>设计系统</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>应用绘制的每个组件在每个设计系统中的完成程度，按该设计系统的官方指南核对。点选本项目已有的设计系统中的状态，即可在其中打开该组件。</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>每个组件在每个设计系统中的完成程度</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>组件</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>已完成 {0} 个，共 {1} 个</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>尚未加入此项目</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>设计指南</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>已报告的问题</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>在 {1} 中打开 {0}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>未开始</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>部分完成</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>临时方案</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>已完成</value>
+    </data>
+    <!--#endif-->
 </root>

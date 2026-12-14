@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.WebUtilities;
 namespace Boilerplate.Workbench.Infrastructure.Models;
 
 /// <summary>
-/// Everything a view is set to: data state, theme, culture, sign-in, device, store backdrop, design option, switches and look.
+/// Everything a view is set to: data state, theme, design system, culture, sign-in, device, store backdrop, design option, switches and look.
 /// It round-trips through the query string, which is how links, previews and screenshots carry it.
 /// </summary>
 public sealed partial record WorkbenchScenario
@@ -22,6 +22,9 @@ public sealed partial record WorkbenchScenario
     public WorkbenchDataState Data { get; init; } = WorkbenchDataState.Live;
 
     public WorkbenchThemeMode Theme { get; init; } = WorkbenchThemeMode.System;
+
+    /// <summary>The key of the design system the view is drawn in; null draws it in the app's own.</summary>
+    public string? Design { get; init; }
 
     public string? Culture { get; init; }
 
@@ -68,6 +71,8 @@ public sealed partial record WorkbenchScenario
     public WorkbenchVision? Vision { get; init; }
 
     [JsonIgnore] public DevicePreset DevicePreset => Device == DevicePresets.CustomKey ? DevicePresets.Custom(Width, Height) : DevicePresets.Find(Device);
+
+    [JsonIgnore] public AppDesignSystem DesignSystem => AppDesignSystems.Find(Design) ?? AppDesignSystems.Current;
 
     [JsonIgnore] public bool IsRtl => Culture is not null && CultureInfoManager.GetCultureInfo(Culture)?.TextInfo.IsRightToLeft is true;
 
@@ -129,6 +134,7 @@ public sealed partial record WorkbenchScenario
         {
             Data = Member<WorkbenchDataState>("data") ?? defaults.Data,
             Theme = Member<WorkbenchThemeMode>("theme") ?? defaults.Theme,
+            Design = AppDesignSystems.Find(Read("design"))?.Key,
             Culture = CultureInfoManager.GetCultureInfo(Read("culture"))?.Name,
             Chrome = bool.TryParse(Read("chrome"), out var chrome) ? chrome : defaults.Chrome,
             Auth = Member<WorkbenchAuthState>("auth") ?? defaults.Auth,
@@ -158,6 +164,7 @@ public sealed partial record WorkbenchScenario
 
         if (Data != defaults.Data) values["data"] = Data.ToString().ToLowerInvariant();
         if (Theme != defaults.Theme) values["theme"] = Theme.ToString().ToLowerInvariant();
+        if (Design is not null) values["design"] = Design;
         if (Culture is not null) values["culture"] = Culture;
         if (Chrome != defaults.Chrome) values["chrome"] = Chrome.ToString().ToLowerInvariant();
         if (Auth != defaults.Auth) values["auth"] = Auth.ToString().ToLowerInvariant();

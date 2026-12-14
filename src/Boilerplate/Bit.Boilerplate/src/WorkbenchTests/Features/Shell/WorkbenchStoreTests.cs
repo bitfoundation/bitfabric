@@ -212,6 +212,38 @@ public class WorkbenchStoreTests
     }
 
     [TestMethod]
+    public void CompareDesignSystems_Should_ShowEachOfTheProjectsDesignSystemsTheAppsOwnFirst()
+    {
+        var store = NewStore();
+
+        store.Compare("designs");
+
+        Assert.AreSequenceEqual(AppDesignSystems.All.ToArray(), store.Panes.Select(p => p.Scenario.DesignSystem).ToArray());
+        Assert.IsNull(store.Panes[0].Scenario.Design, "The app's own design system needs no key in the link.");
+    }
+
+    [TestMethod]
+    public void ChangeScenario_Should_CopyTheDesignSystemToTheOtherViews()
+    {
+        var store = NewStore();
+
+        store.AddPane();
+        store.ChangeScenario(store.SelectedPane.Scenario with { Design = AppDesignSystems.Current.Key });
+
+        Assert.IsTrue(store.Panes.All(p => p.Scenario.Design == AppDesignSystems.Current.Key));
+    }
+
+    [TestMethod]
+    public void OtherPageQueryString_Should_KeepTheDesignSystem()
+    {
+        var store = NewStore();
+
+        store.ChangeScenario(new WorkbenchScenario { Design = AppDesignSystems.Current.Key });
+
+        Assert.AreEqual($"?design={AppDesignSystems.Current.Key}", store.OtherPageQueryString);
+    }
+
+    [TestMethod]
     public void CompareStates_Should_ShowLiveLoadingEmptyAndError()
     {
         var store = NewStore();
