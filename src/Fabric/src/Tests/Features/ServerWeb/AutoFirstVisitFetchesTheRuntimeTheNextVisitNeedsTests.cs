@@ -2,6 +2,7 @@ using System.Buffers.Text;
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Web;
+using Bit.Fabric.Client.Core.Components;
 
 namespace Bit.Fabric.Tests.Features.ServerWeb;
 
@@ -54,6 +55,9 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
             while (prefetched.All(href => fetched.ContainsKey(new Uri(url, href).PathAndQuery)) is false)
                 await Task.Delay(100, timeout.Token);
         }
+
+        // A first visit to a server that has just started can be slow enough to keep this browser on Blazor Server.
+        await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
 
         visit = 2;
         await Page.GotoAsync(url.ToString());
