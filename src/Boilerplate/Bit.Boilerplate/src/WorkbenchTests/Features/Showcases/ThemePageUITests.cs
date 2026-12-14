@@ -264,6 +264,12 @@ public class ThemePageUITests : ShowcaseUITest
         await Expect(table.GetByRole(AriaRole.Button)).ToHaveCountAsync(DesignSystemCompleteness.Components.Count * projectColumns);
 
         await ExpectNoSidewaysScroll();
+
+        // Persian's face of Persian digits would draw "Fluent 2" as "Fluent ۲".
+        await OpenWorkbench(PageKey, "?sw-section=design-systems&culture=fa-IR");
+
+        var name = View().GetByRole(AriaRole.Heading, new() { Name = AppDesignSystems.Current.Name, Level = 3, Exact = true });
+        Assert.DoesNotContain("FD Digits", await name.EvaluateAsync<string>("element => getComputedStyle(element).fontFamily"));
     }
 
     [TestMethod, EverySurface]
