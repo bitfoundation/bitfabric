@@ -1,7 +1,7 @@
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
 /// <summary>
-/// The design system this app was created with, in the one place every head reads it from.
+/// The Fluent 2 presets this app is built on, in the one place every head reads them from.
 /// </summary>
 /// <remarks>
 /// <para>

@@ -5203,9 +5203,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>Versión de .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Sistema de diseño</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>Alojamiento de la API</value>
   </data>
@@ -5223,9 +5220,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>La versión de .NET sobre la que se construye el proyecto.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>El aspecto con el que empiezan los botones, campos y menús de tu aplicación. Cada uno tiene modo claro y oscuro.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Si la API puede publicarse aparte de la aplicación web cuando haga falta.</value>
@@ -5274,9 +5268,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectOptionNet11Text" xml:space="preserve">
     <value>La versión más reciente, con un periodo de soporte más corto.</value>
-  </data>
-    <data name="NewProjectOptionExperimental" xml:space="preserve">
-    <value>Experimental</value>
   </data>
     <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
     <value>La API forma parte del proyecto de la aplicación web, así que las dos se publican siempre juntas.</value>

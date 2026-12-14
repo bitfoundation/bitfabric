@@ -5203,9 +5203,6 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET संस्करण</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>डिज़ाइन सिस्टम</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API होस्टिंग</value>
   </data>
@@ -5223,9 +5220,6 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>.NET का वह संस्करण जिस पर प्रोजेक्ट बनता है।</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>वह रूप जिससे आपके ऐप के बटन, फ़ील्ड और मेन्यू शुरू होते हैं। हर एक में लाइट और डार्क मोड है।</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>ज़रूरत पड़ने पर API को वेब ऐप से अलग प्रकाशित किया जा सकता है या नहीं।</value>
@@ -5274,9 +5268,6 @@
   </data>
     <data name="NewProjectOptionNet11Text" xml:space="preserve">
     <value>सबसे नया संस्करण, कम अवधि के सपोर्ट के साथ।</value>
-  </data>
-    <data name="NewProjectOptionExperimental" xml:space="preserve">
-    <value>प्रायोगिक</value>
   </data>
     <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
     <value>API वेब ऐप के प्रोजेक्ट का हिस्सा है, इसलिए दोनों हमेशा साथ प्रकाशित होते हैं।</value>

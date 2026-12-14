@@ -5290,9 +5290,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>C# .NET-version</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Designsystem</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5310,9 +5307,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>Den version af C# .NET, projektet er bygget på. Din apps UI kører i browseren og, i dens apps, i en WebView, så HTML, CSS og JavaScript virker der, og det gør C# .NET også: via WebAssembly i browseren og native i apps. Uden for browseren kører koden native, så Java- og Kotlin-biblioteker virker på Android, og Swift- og Objective-C-biblioteker på iPhone, iPad og Mac.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>Det udseende, din apps knapper, felter og menuer starter med. Hver har en lys og en mørk tilstand.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Om API'et kan udgives separat fra webappen, når der er behov for det.</value>
@@ -5361,9 +5355,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectOptionNet11Text" xml:space="preserve">
     <value>Den nyeste version, med en kortere supportperiode.</value>
-  </data>
-    <data name="NewProjectOptionExperimental" xml:space="preserve">
-    <value>Eksperimentel</value>
   </data>
     <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
     <value>API'et er en del af webappens projekt, så de to altid udgives sammen.</value>

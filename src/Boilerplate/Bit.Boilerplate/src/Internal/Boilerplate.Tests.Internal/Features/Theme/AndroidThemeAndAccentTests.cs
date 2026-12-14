@@ -63,7 +63,7 @@ public partial class AndroidThemeAndAccentTests : ThemeAndAccentTestsBase
 
     /// <summary>
     /// The background of the preset the page is on - BitExtraThemeSurfaces is the table the app's own native code
-    /// reads, so a theme switch (the demos run Cupertino and Material) needs no change here.
+    /// reads, so a theme switch needs no change here.
     /// </summary>
     private async Task ExpectStatusBarToMatchTheme(IPage page)
     {
