@@ -13,6 +13,8 @@ public class WorkbenchPageTest : PageTest
 
     protected WorkbenchTestServer Server { get; private set; } = default!;
 
+    private readonly ConcurrentQueue<string> failedRequests = new();
+
     /// <summary>The surface this run of the test is on.</summary>
     protected WorkbenchSurface Surface => TestContext.TestData?.OfType<WorkbenchSurface>().Select(surface => (WorkbenchSurface?)surface).FirstOrDefault() ?? WorkbenchSurface.DesktopWithAgent;
 
@@ -33,11 +35,23 @@ public class WorkbenchPageTest : PageTest
         Assertions.SetDefaultExpectTimeout((float)defaultTimeout.TotalMilliseconds);
 
         await Context.RouteAsync(url => new Uri(url).IsLoopback is false, route => route.AbortAsync());
+
+        Context.RequestFailed += (_, request) =>
+        {
+            if (new Uri(request.Url).IsLoopback)
+                failedRequests.Enqueue($"{request.Method} {request.Url} {request.Failure}");
+        };
+        Context.Response += (_, response) =>
+        {
+            if (response.Status >= 400)
+                failedRequests.Enqueue($"{response.Request.Method} {response.Url} {response.Status}");
+        };
     }
 
     /// <summary>
     /// Keeps a screenshot of the page a test failed on, its views included, in TestResults/Screenshots, which CI uploads with the
-    /// trx report: an assertion that waited out its timeout says only what it didn't find, not what the page showed instead.
+    /// trx report: an assertion that waited out its timeout says only what it didn't find, not what the page showed instead. Next
+    /// to it go the Workbench's requests that failed or were answered with an error, which a page that drew wrong often owes to.
     /// </summary>
     [TestCleanup]
     public async Task KeepAScreenshotOfAFailure()
@@ -49,6 +63,13 @@ public class WorkbenchPageTest : PageTest
         char[] notAllowed = ['(', ')', '"', '<', '>', '|', '*', '?', ',', '\r', '\n', .. Path.GetInvalidFileNameChars()];
         var name = new string((TestContext.TestDisplayName ?? TestContext.TestName!).Select(ch => notAllowed.Contains(ch) ? '_' : ch).ToArray());
         var path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "TestResults", "Screenshots", $"{TestContext.FullyQualifiedTestClassName}.{name}.png"));
+
+        if (failedRequests.IsEmpty is false)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            await File.WriteAllLinesAsync(Path.ChangeExtension(path, ".requests.txt"), failedRequests);
+            TestContext.WriteLine($"Requests that failed:{Environment.NewLine}{string.Join(Environment.NewLine, failedRequests)}");
+        }
 
         try
         {
