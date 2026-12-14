@@ -261,86 +261,65 @@ partial class _20261116101143_Initial
                     new
                     {
                         Id = -1,
-                        ClaimType = "mx-p-s",
-                        ClaimValue = "-1",
-                        RoleId = new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7")
-                    },
-                    new
-                    {
-                        Id = -2,
-                        ClaimType = "mx-p-s",
-                        ClaimValue = "-1",
-                        RoleId = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9")
-                    },
-                    new
-                    {
-                        Id = -3,
                         ClaimType = "features",
                         ClaimValue = "3.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -4,
+                        Id = -2,
                         ClaimType = "features",
                         ClaimValue = "3.1",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -5,
+                        Id = -3,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -6,
+                        Id = -4,
                         ClaimType = "features",
                         ClaimValue = "3.3",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -7,
+                        Id = -5,
                         ClaimType = "features",
                         ClaimValue = "4.0",
                         RoleId = new Guid("9ff71672-a1d5-4f97-abb7-d87d6b47d5e8")
                     },
                     new
                     {
-                        Id = -8,
+                        Id = -6,
                         ClaimType = "mx-p-s",
                         ClaimValue = "5",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -9,
+                        Id = -7,
                         ClaimType = "mx-v-c",
                         ClaimValue = "10",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -10,
+                        Id = -8,
                         ClaimType = "mx-t",
                         ClaimValue = "-1",
                         RoleId = new Guid("6ff71673-a1d5-4f97-abb7-d87d6b47d5e9")
                     },
                     new
                     {
-                        Id = -11,
+                        Id = -9,
                         ClaimType = "features",
                         ClaimValue = "3.2",
                         RoleId = new Guid("5ff71674-a1d5-4f97-abb7-d87d6b47d5ea")
-                    },
-                    new
-                    {
-                        Id = -12,
-                        ClaimType = "mx-t",
-                        ClaimValue = "-1",
-                        RoleId = new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7")
                     });
             });
 

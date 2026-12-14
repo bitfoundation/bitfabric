@@ -2,7 +2,8 @@ namespace Bit.Fabric.Server.Api.Features.Licensing;
 
 /// <summary>
 /// How many projects an account gets a free license for (bitfabric-internal/specs/product.md, Some accounts get more free
-/// licenses): the highest <see cref="AppClaimTypes.MAX_FREE_LICENSES"/> of its own and its User groups', in whichever team, or
+/// licenses): the highest <see cref="AppClaimTypes.MAX_FREE_LICENSES"/> of its own and its User groups', in whichever team, the one an
+/// admin group holds by its name included (See <see cref="AppQuotas.GetRoleImpliedQuotas"/>), or
 /// <see cref="LicensingOptions.FreeLicenses"/> when none of them sets one. A project counts for the account that got its
 /// first free license, in whichever team; a renewal, or a license for its new repository, counts nothing again, whoever gets it.
 /// </summary>
@@ -22,6 +23,10 @@ public partial class FreeLicenses
             .ToArrayAsync(cancellationToken))
             .Select(value => int.Parse(value!, CultureInfo.InvariantCulture))
             .ToArray();
+
+        var roleNames = await dbContext.UserRoles.Where(member => member.UserId == userId).Select(member => member.Role!.Name!).ToArrayAsync(cancellationToken);
+
+        values = [.. values, .. AppQuotas.GetRoleImpliedQuotas(roleNames.Contains, settings).Where(implied => implied.Quota == AppQuotas.MaxFreeLicenses).Select(implied => implied.Value)];
 
         if (values.Contains(AppClaimTypes.UNLIMITED_FREE_LICENSES))
             return AppClaimTypes.UNLIMITED_FREE_LICENSES;

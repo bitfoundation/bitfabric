@@ -8,6 +8,9 @@ public partial class UserClaimsService
     private AppDbContext dbContext = default!;
 
     [AutoInject]
+    private ServerApiSettings settings = default!;
+
+    [AutoInject]
     private IHttpContextAccessor httpContextAccessor = default!;
 
     /// <summary>
@@ -44,7 +47,8 @@ public partial class UserClaimsService
     }
 
     /// <summary>
-    /// Loads all user claims, role claims and role names for a user in a single query that gets cached in-memory for current request lifetime.
+    /// Loads all user claims, role claims and role names for a user in a single query that gets cached in-memory for current request lifetime,
+    /// with the quotas the user's roles hold by their name (See <see cref="AppQuotas.GetRoleImpliedQuotas"/>).
     /// There's no need for complex caching here as the service is not being called in parallel.
     /// </summary>
     public async Task<Claim[]> GetClaims(Guid userId, CancellationToken cancellationToken)
@@ -68,7 +72,12 @@ public partial class UserClaimsService
 
         var allUserClaimsQuery = userClaimsQuery.Union(userRoleClaimsQuery).Union(roleClaimQuery).TagWith("Get claims");
 
-        _cachedClaims.Add(userId, await allUserClaimsQuery.Select(uc => new Claim(uc.ClaimType!, uc.ClaimValue!)).ToArrayAsync(cancellationToken));
+        var claims = await allUserClaimsQuery.Select(uc => new Claim(uc.ClaimType!, uc.ClaimValue!)).ToArrayAsync(cancellationToken);
+
+        var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(role => claims.Any(c => c.Type == ClaimTypes.Role && c.Value == role), settings)
+            .Select(implied => new Claim(implied.Quota.ClaimType, implied.Value.ToString(CultureInfo.InvariantCulture)));
+
+        _cachedClaims.Add(userId, [.. claims, .. impliedQuotas]);
 
         return _cachedClaims[userId];
     }

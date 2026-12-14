@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api;
 using Bit.Fabric.Server.Api.Features.Licensing;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
@@ -170,6 +171,68 @@ public class UserFeaturesAndQuotasTests
             "The limit set while she was in another tenant didn't hold in her own.");
     }
 
+    /// <summary>
+    /// The admin groups hold every quota at its highest by their name, with no number stored for them: a global admin's own
+    /// quotas are the highest, her free licenses included. The admin of a team she has just created gives its users more
+    /// than the default, though not a quota only global admins set.
+    /// </summary>
+    [TestMethod]
+    public async Task AdminGroupsHoldEveryQuotaAtItsHighest()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        var maxVoiceCallMinutes = server.ApiApp.Services.GetRequiredService<ServerApiSettings>().MaxVoiceCallMinutes;
+
+        await using var adminClient = server.CreateAppClient();
+        var (_, adminId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(adminClient, adminId, cancellationToken);
+
+        var globalAdmin = await RefreshedPrincipal(adminClient);
+        Assert.AreEqual(AppQuotas.UNLIMITED, globalAdmin.GetQuota(AppQuotas.MaxPrivilegedSessions));
+        Assert.AreEqual(maxVoiceCallMinutes, globalAdmin.GetQuota(AppQuotas.MaxVoiceCallMinutes), "A quota that takes no -1 is held at its ceiling.");
+        Assert.AreEqual(AppQuotas.UNLIMITED, globalAdmin.GetQuota(AppQuotas.MaxTenants));
+        Assert.AreEqual(AppQuotas.UNLIMITED, globalAdmin.GetQuota(AppQuotas.MaxFreeLicenses));
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            Assert.AreEqual(AppClaimTypes.UNLIMITED_FREE_LICENSES, await scope.ServiceProvider.GetRequiredService<FreeLicenses>().Allowed(adminId, cancellationToken));
+        }
+
+        // ---- The admin of a team she has just created ----
+        await using var tenantAdminClient = server.CreateAppClient();
+        var (tenantAdminEmail, tenantAdminId) = await TestAccountUtils.CreateAndSignIn(tenantAdminClient, cancellationToken);
+        await TestAccountUtils.Elevate(tenantAdminClient, tenantAdminEmail, cancellationToken);
+
+        var ownTenant = await tenantAdminClient.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
+        Assert.IsTrue(await tenantAdminClient.AuthManager.SwitchTenant(ownTenant.Id, cancellationToken));
+
+        var tenantAdmin = await RefreshedPrincipal(tenantAdminClient);
+        Assert.AreEqual(AppQuotas.UNLIMITED, tenantAdmin.GetQuota(AppQuotas.MaxPrivilegedSessions));
+        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxTenants), "A team admin holds a quota only global admins set.");
+        Assert.IsNull(tenantAdmin.GetQuota(AppQuotas.MaxFreeLicenses), "A team admin holds a quota only global admins set.");
+
+        await using var memberClient = server.CreateAppClient();
+        var (_, memberId) = await TestAccountUtils.CreateAndSignIn(memberClient, cancellationToken);
+        await JoinTenant(server, memberClient, memberId, ownTenant.Id);
+
+        var tenantAdminsUsers = tenantAdminClient.GetController<IUserManagementController>();
+        var defaultPrivilegedSessions = int.Parse((await tenantAdminClient.GetController<IRoleManagementController>().GetQuotaDefaults(cancellationToken)).Single(c => c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS).ClaimValue!, CultureInfo.InvariantCulture);
+
+        await tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, (defaultPrivilegedSessions + 1).ToString(CultureInfo.InvariantCulture))], cancellationToken);
+        await tenantAdminsUsers.UpdateClaims(memberId, [Quota(AppQuotas.MaxPrivilegedSessions, AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture))], cancellationToken);
+        await tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxVoiceCallMinutes, maxVoiceCallMinutes.ToString(CultureInfo.InvariantCulture))], cancellationToken);
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxTenants, "9")], cancellationToken));
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => tenantAdminsUsers.AddClaims(memberId, [Quota(AppQuotas.MaxFreeLicenses, "9")], cancellationToken));
+
+        Assert.AreEqual(AppQuotas.UNLIMITED, (await RefreshedPrincipal(memberClient)).GetQuota(AppQuotas.MaxPrivilegedSessions));
+
+        Assert.Contains(c => c.RoleName == AppRoles.TenantAdmin && c.ClaimType == AppClaimTypes.MAX_PRIVILEGED_SESSIONS && c.ClaimValue == AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
+            (await tenantAdminsUsers.GetClaims(tenantAdminId, cancellationToken)).GroupClaims, "The Users page doesn't show what her admin group holds.");
+    }
+
     private static ClaimDto Feature(string feature) => new() { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature };
 
     private static ClaimDto Quota(AppQuota quota, string value) => new() { ClaimType = quota.ClaimType, ClaimValue = value };
@@ -181,15 +244,17 @@ public class UserFeaturesAndQuotasTests
         return IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
     }
 
-    private async Task JoinTheSeededTenant(AppTestServer server, AppClient client, Guid userId)
+    private Task JoinTheSeededTenant(AppTestServer server, AppClient client, Guid userId) => JoinTenant(server, client, userId, TenantConfiguration.FallbackTenantId);
+
+    private async Task JoinTenant(AppTestServer server, AppClient client, Guid userId, Guid tenantId)
     {
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+            await dbContext.TenantMemberships.AddAsync(new() { TenantId = tenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
             await dbContext.SaveChangesAsync(TestContext.CancellationToken);
         }
 
-        Assert.IsTrue(await client.AuthManager.SwitchTenant(TenantConfiguration.FallbackTenantId, TestContext.CancellationToken));
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(tenantId, TestContext.CancellationToken));
     }
 }

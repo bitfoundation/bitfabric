@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212204635_TrialAndLicenseVersions";
+    public override string LastMigrationId => "20261214101500_AdminGroupsImplyQuotas";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -211,20 +211,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("RoleClaims");
 
                 b.HasData(
-                    new
-                    {
-                        Id = -1,
-                        ClaimType = "mx-p-s",
-                        ClaimValue = "-1",
-                        RoleId = new Guid("8ff71671-a1d6-5f97-abb9-d87d7b47d6e7")
-                    },
-                    new
-                    {
-                        Id = -2,
-                        ClaimType = "mx-p-s",
-                        ClaimValue = "-1",
-                        RoleId = new Guid("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9")
-                    },
                     new
                     {
                         Id = -3,

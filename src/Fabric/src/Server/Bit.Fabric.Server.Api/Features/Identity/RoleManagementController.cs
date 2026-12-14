@@ -401,7 +401,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantChangeSuperAdminRoleClaimsErrorMessage)]);
     }
 
-    /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features its name implies.</summary>
+    /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features and quotas its name implies.</summary>
     private async Task EnsureCallerCanGrantRole(Role role, CancellationToken cancellationToken)
     {
         var roleClaims = await DbContext.RoleClaims
@@ -409,6 +409,6 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
             .ToListAsync(cancellationToken);
 
-        claimGrantRules.EnsureCallerCanGrant(User, ClaimGrantRules.ImpliedBy(role.Name, roleClaims));
+        claimGrantRules.EnsureCallerCanGrant(User, claimGrantRules.ImpliedBy(role.Name, roleClaims));
     }
 }
