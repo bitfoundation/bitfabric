@@ -20,6 +20,9 @@ public class ACaughtErrorOnWebAssemblyShowsNoCircuitCardTests : AppPageTest
         await server.Build(configureTestConfiguration: configuration =>
         {
             configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
+            // Prerendered whole, as a cached page is, the reconnect card follows Routes, which is where Blazor WebAssembly inserts the page.
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
+            configuration["ResponseCaching:EnableOutputCaching"] = "true";
         }).Start(TestContext.CancellationToken);
 
         var visit = 1;

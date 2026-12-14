@@ -76,14 +76,15 @@ public static partial class Program
         }
 
         // A visit Blazor Auto runs on WebAssembly has no circuit, and Blazor WebAssembly would show the circuit's error card for
-        // every critical log, even of an exception the app caught and showed itself (See AppReconnectIndicator.razor).
+        // every critical log, even of an exception the app caught and showed itself (See AppReconnectIndicator.razor). The cards lose their ids rather
+        // than their place: the prerendered page's content goes in before the reconnect card.
         var dom = host.Services.GetRequiredService<Dom>();
         foreach (var circuitCardId in (string[])["components-reconnect-modal", "blazor-error-ui"])
         {
             await using var circuitCard = await dom.ById(circuitCardId);
             if (circuitCard is not null)
             {
-                await circuitCard.Remove();
+                await circuitCard.RemoveAttribute("id");
             }
         }
 
