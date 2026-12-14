@@ -67,7 +67,6 @@ public static partial class Program
             CultureInfoManager.SetCurrentCulture(culture);
         }
 
-        // The circuit's cards stay hidden under this class (See AppReconnectIndicator.razor.scss).
         await using var body = await host.Services.GetRequiredService<Dom>().Body();
         await (await body.AsElementReference())!.Value.AddClass("bit-blazor-wasm");
 
