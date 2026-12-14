@@ -53,9 +53,9 @@ public partial class DesignSystemsSection
     /// </summary>
     private Task Open(DesignSystemComponent row, AppDesignSystem designSystem)
     {
-        var scenario = Scenario.WithSwitch(ThemePage.SectionSwitch, row.Section == ThemePage.DefaultSection ? null : row.Section)
-                               .WithSwitch(ThemePage.ComponentSwitch, row.Name.ToLowerInvariant())
-                           with { Design = designSystem == AppDesignSystems.Current ? null : designSystem.Key };
+        var scenario = (Scenario with { Design = designSystem == AppDesignSystems.Current ? null : designSystem.Key })
+                       .WithSwitch(ThemePage.SectionSwitch, row.Section == ThemePage.DefaultSection ? null : row.Section)
+                       .WithSwitch(ThemePage.ComponentSwitch, row.Name.ToLowerInvariant());
 
         return ReportScenario(scenario, isApplied: scenario.DesignSystem == Scenario.DesignSystem);
     }
