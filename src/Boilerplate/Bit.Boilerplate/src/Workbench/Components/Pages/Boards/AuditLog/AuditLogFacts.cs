@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Workbench.Components.Pages.Boards.AuditLog;
 
 /// <summary>One part of a row of the activity log: what it answers, and the sample's value.</summary>
