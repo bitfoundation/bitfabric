@@ -1,3 +1,4 @@
+@*+:cnd:noEmit*@
 @inherits WorkbenchComponentBase
 
 @* The Density switch puts the library's density overlay around the page; with no overlay the provider adds nothing. *@
@@ -46,6 +47,9 @@
             <BitPivotItem Key="extras" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeExtras)]"><ExtrasSection /></BitPivotItem>
             <BitPivotItem Key="ai" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeAi)]"><AiSection /></BitPivotItem>
             <BitPivotItem Key="theming" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeTheming)]"><ThemingSection /></BitPivotItem>
+            @*#if (IsInsideProjectTemplate == true)*@
+            <BitPivotItem Key="design-systems" HeaderText="@Localizer[nameof(WorkbenchStrings.DesignSystems)]"><Boilerplate.Workbench.Components.Pages.Showcases.Theme.DesignSystems.DesignSystemsSection /></BitPivotItem>
+            @*#endif*@
         </BitPivot>
     </div>
 

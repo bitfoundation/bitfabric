@@ -1,8 +1,8 @@
 @inherits LayoutComponentBase
 
 <CascadingValue Value="currentDir">
-    @* The app's BitParams, so the page's bit components get the same defaults as in the app *@
-    <Boilerplate.Client.Core.Components.AppBitParams>
+    @* The app's BitParams, so the page's bit components get the same defaults as in the app, under the view's design system's *@
+    <Boilerplate.Client.Core.Components.AppBitParams DesignSystem="designSystem">
         @* A page that throws shows an error instead, which still tells the shell the view is ready *@
         <PageErrorBoundary>
             <ChildContent>

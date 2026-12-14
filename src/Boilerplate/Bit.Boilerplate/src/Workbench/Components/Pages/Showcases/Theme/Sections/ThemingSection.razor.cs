@@ -1,13 +1,13 @@
 namespace Boilerplate.Workbench.Components.Pages.Showcases.Theme.Sections;
 
 /// <summary>
-/// The Theming category: the accent color and theme switchers, which change the view they are in, as the app's own
-/// menu does. A theme picked here goes into the view's scenario, so the shell and screenshots follow it.
+/// The Theming category: the design system of the view when the project has more than one, and the accent color and theme
+/// switchers, which change the view they are in, as the app's own menu does. A theme or design system picked here goes
+/// into the view's scenario, so the shell and screenshots follow it.
 /// </summary>
 public partial class ThemingSection
 {
-    /// <summary>The app's own design system, as the switcher offers it; none when the app's theme is none of the packaged ones.</summary>
-    private static readonly BitThemeSwitcherItem[] designSystems = [.. BitThemeSwitcher.DefaultDesignSystems.Where(system => system.LightTheme == AppThemePresets.Light)];
+    private static readonly BitChoiceGroupItem<string>[] designSystemItems = [.. AppDesignSystems.All.Select(designSystem => new BitChoiceGroupItem<string> { Value = designSystem.Key, Text = designSystem.Name })];
 
     private string DesignSystemText => Localizer[nameof(WorkbenchStrings.CategoryDesignSystem)];
 
@@ -17,4 +17,12 @@ public partial class ThemingSection
 
     private Task ReportTheme(string theme) =>
         ReportScenario(Scenario with { Theme = theme.Contains("dark", StringComparison.OrdinalIgnoreCase) ? WorkbenchThemeMode.Dark : WorkbenchThemeMode.Light });
+
+    /// <summary>Draws the view again in the design system picked, which is set on its root and in its BitParams as it loads.</summary>
+    private Task ReportDesignSystem(string? key)
+    {
+        var designSystem = AppDesignSystems.Find(key) ?? AppDesignSystems.Current;
+
+        return ReportScenario(Scenario with { Design = designSystem == AppDesignSystems.Current ? null : designSystem.Key }, isApplied: false);
+    }
 }

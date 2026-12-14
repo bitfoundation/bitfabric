@@ -773,6 +773,13 @@ host.workbench = {
         forceStates();
     },
 
+    /** Brings a component's block on the Theme page into sight, found by its name in any case, such as bitbutton. */
+    scrollToComponent(name: string) {
+        const label = Array.from(document.querySelectorAll('.component > h3, .state-name')).find(element => element.textContent?.trim().toLowerCase() === name);
+
+        label?.closest('.component, .state')?.scrollIntoView({ block: 'center' });
+    },
+
     /** The resource entries whose text matches, for Edit text mode. */
     findTexts(text: string) {
         return callPreview<unknown[]>([], 'FindTexts', text);

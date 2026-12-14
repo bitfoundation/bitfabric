@@ -4,7 +4,8 @@ namespace Boilerplate.Workbench.Components.Pages.Showcases.Theme;
 /// The Theme and components page: every token family of the theme with the value it has in the view, the overlays, then
 /// every bit component in its states, grouped the way the bit BlazorUI demo groups them, one tab at a time.
 /// Scripts/states.ts draws hover, focus and pressed; the Section switch picks the tab the page opens on, the Density
-/// switch tries the library's density overlays, and the overlay switch opens one overlay.
+/// switch tries the library's density overlays, and the overlay switch opens one overlay. A link's component switch,
+/// which no tool shows, brings that component's block into sight.
 /// </summary>
 public partial class ThemePage
 {
@@ -12,12 +13,19 @@ public partial class ThemePage
     private const string ScopeId = "wb-theme";
 
     /// <summary>The tab the page opens on when the Section switch names none.</summary>
-    private const string DefaultSection = "colors";
+    public const string DefaultSection = "colors";
+
+    public const string SectionSwitch = "section";
+
+    /// <summary>The component whose block the page brings into sight, by its name in lowercase, such as bitbutton.</summary>
+    public const string ComponentSwitch = "component";
 
     // Each token's value in the view, read in the browser after the first render and when the view's theme or accent changes.
     private Dictionary<string, string> values = [];
     private BitTheme? densityTheme;
     private string? selectedSection;
+    // The component to bring into sight after the next render.
+    private string? componentToShow;
     // The theme and accent the token values were read for.
     private (WorkbenchThemeMode Theme, string? Accent) readLook;
     // The overlays that open over any tab; the overlay page switch opens one after the first render.
@@ -46,7 +54,8 @@ public partial class ThemePage
         };
 
         // The overlays that open in place need their tab; the dialog, the modal, the panel and the snack bars open over any tab.
-        selectedSection = Overlay is "dropdown" or "date" or "menu" or "callout" ? "overlays" : Scenario.GetSwitch("section") ?? DefaultSection;
+        selectedSection = Overlay is "dropdown" or "date" or "menu" or "callout" ? "overlays" : Scenario.GetSwitch(SectionSwitch) ?? DefaultSection;
+        componentToShow = Scenario.GetSwitch(ComponentSwitch);
 
         readLook = (Scenario.Theme, Scenario.Accent);
 
@@ -61,6 +70,12 @@ public partial class ThemePage
         try
         {
             await JSRuntime.InvokeVoidAsync("workbench.forceStates");
+
+            if (componentToShow is { } component)
+            {
+                componentToShow = null;
+                await JSRuntime.InvokeVoidAsync("workbench.scrollToComponent", component);
+            }
 
             if (firstRender is false)
                 return;
@@ -96,11 +111,23 @@ public partial class ThemePage
         JSRuntime.InvokeAsync<Dictionary<string, string>>("workbench.readTokenValues", ThemeTokens.Requests, ScopeId);
 
     /// <summary>Writes the tab picked into the view's address, so a reload, a link or a comment opens on it.</summary>
-    private Task ReportSection() => ReportScenario(Scenario.WithSwitch("section", selectedSection is DefaultSection ? null : selectedSection));
+    private Task ReportSection() => ReportScenario(Scenario.WithSwitch(SectionSwitch, selectedSection is DefaultSection ? null : selectedSection).WithSwitch(ComponentSwitch, null));
 
-    /// <summary>Reads the token values again when the view's theme or accent changed, not when only the tab did.</summary>
+    /// <summary>
+    /// Opens the tab a part of the page switched the view to, with its component in sight, and reads the token values again
+    /// when the view's theme or accent changed, not when only the tab did.
+    /// </summary>
     private void OnScenarioChanged()
     {
+        var section = Scenario.GetSwitch(SectionSwitch) ?? DefaultSection;
+
+        if (section != selectedSection && Scenario.GetSwitch(ComponentSwitch) is { } component)
+        {
+            selectedSection = section;
+            componentToShow = component;
+            _ = InvokeAsync(StateHasChanged);
+        }
+
         var look = (Scenario.Theme, Scenario.Accent);
 
         if (look == readLook)

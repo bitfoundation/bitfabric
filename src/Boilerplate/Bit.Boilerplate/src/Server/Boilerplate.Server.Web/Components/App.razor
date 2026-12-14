@@ -35,6 +35,7 @@
 <!DOCTYPE html>
 <html lang="@(string.IsNullOrWhiteSpace(CultureInfo.CurrentUICulture.Name) ? null : CultureInfo.CurrentUICulture.Name)"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
+      data-design-system="@AppDesignSystems.Current.Key"
       @attributes="BitThemeSsr.BuildRootThemeAttributeMap(themePreference, themeOptions)">
 
 <head>

@@ -157,6 +157,18 @@
             }
         </div>
 
+        @if (AppDesignSystems.All.Count > 1)
+        {
+            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.CategoryDesignSystem)]</BitText>
+            <div class="segments @SegmentsOf(AppDesignSystems.All.Count)">
+                @foreach (var designSystem in AppDesignSystems.All)
+                {
+                    <BitButton Size="BitSize.Small" Class="segment" Variant="@VariantOf(Value.DesignSystem == designSystem)" aria-pressed="@PressedOf(Value.DesignSystem == designSystem)"
+                               OnClick="() => Update(Value with { Design = designSystem == AppDesignSystems.Current ? null : designSystem.Key })">@designSystem.Name</BitButton>
+                }
+            </div>
+        }
+
         @if (CultureInfoManager.InvariantGlobalization is false)
         {
             <BitDropdown Items="cultureItems"
