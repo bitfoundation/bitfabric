@@ -2566,10 +2566,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>Ta bort användare och logga ut dem från deras enheter. Inkluderar att se dem.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Exportera användares personuppgifter</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Ladda ner en kopia av en användares personuppgifter, för en begäran som inte kom via appen.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2584,10 +2584,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Öppna översikten över bakgrundsjobb för att se, köra om eller ta bort jobb.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Inspektera den körande appen</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Låt en AI-agent läsa den körande appens loggar, spårningar, databas och inställningar via /dev-mcp, utan att ändra något.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2678,11 +2678,17 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Ändra den aktuella tenantens uppgifter. Inkluderar att bjuda in personer till den.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Hantera alla tenants</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Se alla appens tenants, slå på eller av dem och agera i vilken som helst av dem. För globala administratörer.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Hantera användare i alla tenants</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>Se och hantera användarna i alla tenants tillsammans. Att ta bort en användare raderar hela kontot. För globala administratörer.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>Bjud in personer till tenanten</value>

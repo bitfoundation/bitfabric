@@ -5771,4 +5771,57 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopiera det här till din agents chatt och tryck på Enter:</value>
     </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="AuditLogBoardTitle" xml:space="preserve">
+        <value>Aktivitetslogg: vem gjorde vad, och när</value>
+    </data>
+    <data name="AuditLogBoardSummary" xml:space="preserve">
+        <value>Aktivitetsloggens design på tre ställen, varningen vid ny inloggning, dess tabell och hur funktioner namnges.</value>
+    </data>
+    <data name="AuditLogBoardVersion1" xml:space="preserve">
+        <value>Första designen: tre ställen, Audit_View och regeln Resource_Action_Scope.</value>
+    </data>
+    <data name="AuditLogBoardVersion2" xml:space="preserve">
+        <value>Bara Audit_View; misslyckade inloggningar och vad andra gör med mitt konto registreras; varningen vid ny IP; GDPR; tabellen; tre namn rättade.</value>
+    </data>
+    <data name="AuditLogBoardVersion3" xml:space="preserve">
+        <value>Sidan Användare får en egen funktion: Users_Manage_Global.</value>
+    </data>
+    <data name="ActivityMineTitle" xml:space="preserve">
+        <value>Din aktivitet</value>
+    </data>
+    <data name="ActivityMineDescription" xml:space="preserve">
+        <value>Inställningar &gt; Aktivitet: vad den inloggade användaren gjorde, från alla enheter, dag för dag.</value>
+    </data>
+    <data name="ActivityMineCaption" xml:space="preserve">
+        <value>Se vad du har gjort, på alla enheter</value>
+    </data>
+    <data name="ActivityLogTitle" xml:space="preserve">
+        <value>Aktivitetslogg</value>
+    </data>
+    <data name="ActivityLogDescription" xml:space="preserve">
+        <value>Hantering &gt; Aktivitetslogg: vem gjorde vad, och när, med filter och varje rads detaljer.</value>
+    </data>
+    <data name="ActivityLogCaption" xml:space="preserve">
+        <value>Vem gjorde vad, och när</value>
+    </data>
+    <data name="ProductHistoryTitle" xml:space="preserve">
+        <value>Produkter</value>
+    </data>
+    <data name="ProductHistoryDescription" xml:space="preserve">
+        <value>Sidan Produkter med en History-knapp på varje rad, som öppnar alla ändringar av produkten.</value>
+    </data>
+    <data name="ProductHistoryCaption" xml:space="preserve">
+        <value>Alla ändringar av en produkt</value>
+    </data>
+    <data name="ProductHistoryAccess" xml:space="preserve">
+        <value>Åtkomst</value>
+    </data>
+    <data name="ProductHistoryWithAudit" xml:space="preserve">
+        <value>Med Audit_View</value>
+    </data>
+    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
+        <value>Utan Audit_View</value>
+    </data>
+    <!--#endif-->
 </root>

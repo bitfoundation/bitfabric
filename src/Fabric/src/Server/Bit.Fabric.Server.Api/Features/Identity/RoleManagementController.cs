@@ -28,7 +28,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     private IQueryable<RoleDto> GetRolesQuery()
     {
         var currentTenantId = User.GetTenantId();
-        var canManageAllTenants = User.HasFeature(AppFeatures.Management.Tenants_Manage_Global);
+        var canManageAllTenants = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
 
         return roleManager.Roles
                           // Non Global admins may only see the roles of the current tenant.
@@ -47,7 +47,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     {
         var query = userManager.Users.Where(u => u.Roles.Any(r => r.RoleId == roleId));
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             var tenantId = User.GetTenantId();
             query = query.Where(u => u.Roles.Any(r => r.RoleId == roleId && r.Role!.TenantId == tenantId)
@@ -70,7 +70,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                           .Where(u => u.EmailConfirmed || u.PhoneNumberConfirmed || u.Logins.Any() /*External sign-in*/)
                           .Where(u => u.Roles.Any(r => r.RoleId == roleId) == false);
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             // Non Global admins may only see the users of the current tenant that have accepted their invitation.
             var tenantId = User.GetTenantId();
@@ -86,7 +86,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     {
         var query = DbContext.RoleClaims.Where(rc => rc.RoleId == roleId);
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             // Non Global admins may only see the roles of the current tenant.
             var tenantId = User.GetTenantId();
@@ -288,7 +288,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new UnauthorizedException();
 
         // Non Global admins may only toggle roles on users of the current tenant that have accepted their invitation.
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             var tenantId = User.GetTenantId();
 
@@ -387,7 +387,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                     ?? throw new ResourceNotFoundException().WithData("Reason", "Role not found.");
 
         // Non Global admins may only manage the roles of the current tenant.
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false && role.TenantId != User.GetTenantId())
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false && role.TenantId != User.GetTenantId())
             throw new ResourceNotFoundException().WithData("Reason", "Role not found in the current tenant.");
 
         return role;

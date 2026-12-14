@@ -20,9 +20,9 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     {
         var query = userManager.Users.AsQueryable();
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
         {
-            // Non Global admins may only see the users of the current tenant that have accepted their invitation.
+            // Without Users_Manage_Global, a user may only see the users of the current tenant that have accepted their invitation.
             var tenantId = User.GetTenantId();
             query = query.Where(u => u.TenantMemberships.Any(tm => tm.TenantId == tenantId && tm.AcceptedOn != null));
         }
@@ -41,7 +41,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
         var usersQuery = DbContext.Users.AsQueryable();
 
-        var currentTenantId = User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) ? null : User.GetTenantId();
+        var currentTenantId = User.HasFeature(AppFeatures.Management.Users_Manage_Global) ? null : User.GetTenantId();
 
         if (currentTenantId is not null)
         {
@@ -61,7 +61,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     {
         var query = DbContext.UserSessions.Where(us => us.UserId == userId);
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
         {
             var tenantId = User.GetTenantId();
             query = query.Where(us => us.TenantId == tenantId &&
@@ -89,9 +89,9 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         await EnsureCallerCanRevokeSessionsOf(userId, cancellationToken,
                                               Localizer[nameof(AppStrings.UserCantRemoveGlobalAdminErrorMessage)]);
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
         {
-            // Only global admins can actually delete a user account. Deleting a user as a tenant
+            // Only Users_Manage_Global deletes the account itself. Deleting a user as a tenant
             // admin means removing her from the current tenant instead.
             await RemoveUserFromCurrentTenant(userId, cancellationToken);
             return;
@@ -116,9 +116,9 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
         await EnsureCallerCanRevokeSessionsOf(entityToDelete.UserId, cancellationToken);
 
-        // Non Global admins may only revoke the sessions that are signed into the current tenant (See GetUserSessions).
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false && entityToDelete.TenantId != User.GetTenantId())
-            throw new ResourceNotFoundException().WithData("Reason", "Non Global admins may only revoke the sessions that are signed into the current tenant.");
+        // Without Users_Manage_Global, a user may only revoke the sessions that are signed into the current tenant (See GetUserSessions).
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false && entityToDelete.TenantId != User.GetTenantId())
+            throw new ResourceNotFoundException().WithData("Reason", "Without Users_Manage_Global, a user may only revoke the sessions that are signed into the current tenant.");
 
         DbContext.Remove(entityToDelete);
 
@@ -145,9 +145,9 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
 
         var sessionsToRevokeQuery = DbContext.UserSessions.Where(us => us.Id != userSessionId && us.UserId == userId && !grantedSessionIds.Contains(us.Id));
 
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
         {
-            // Non Global admins may only revoke the sessions that are signed into the current tenant (See GetUserSessions).
+            // Without Users_Manage_Global, a user may only revoke the sessions that are signed into the current tenant (See GetUserSessions).
             var tenantId = User.GetTenantId();
             sessionsToRevokeQuery = sessionsToRevokeQuery.Where(us => us.TenantId == tenantId);
         }
@@ -190,17 +190,17 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
     }
 
     /// <summary>
-    /// Non Global admins may only manage the users of the current tenant that have accepted their invitation.
+    /// Without Users_Manage_Global, a user may only manage the users of the current tenant that have accepted their invitation.
     /// </summary>
     private async Task EnsureUserIsInCurrentTenant(Guid userId, CancellationToken cancellationToken)
     {
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global))
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global))
             return;
 
         var tenantId = User.GetTenantId();
 
         if (await DbContext.TenantMemberships.AnyAsync(tm => tm.UserId == userId && tm.TenantId == tenantId && tm.AcceptedOn != null, cancellationToken) is false)
-            throw new ResourceNotFoundException().WithData("Reason", "Non Global admins may only manage the users of the current tenant that have accepted their invitation.");
+            throw new ResourceNotFoundException().WithData("Reason", "Without Users_Manage_Global, a user may only manage the users of the current tenant that have accepted their invitation.");
     }
 
     /// <summary>

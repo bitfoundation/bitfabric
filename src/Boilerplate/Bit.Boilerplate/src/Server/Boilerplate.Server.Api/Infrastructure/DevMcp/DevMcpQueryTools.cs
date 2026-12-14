@@ -7,7 +7,7 @@ using System.Linq.Dynamic.Core;
 
 namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
 
-[Authorize(Policy = AppFeatures.System.DevMcp)]
+[Authorize(Policy = AppFeatures.System.DevMcp_Use)]
 public partial class DevMcpQueryTools
 {
     [AutoInject] private AppDbContext db = default!;

@@ -38,6 +38,9 @@ public class BoardsUITests : WorkbenchPageTest
     /// <summary>The guides' first board, on who they are for, and a guide board per topic; the semantic search one only with the options it's about.</summary>
     private static int Guides => WorkbenchBoardCatalog.Boards.Count(board => board.Kind is WorkbenchBoardKind.Guide);
 
+    /// <summary>The features the template designs in its own Workbench before building them, which a project doesn't get.</summary>
+    private static int Plans => WorkbenchBoardCatalog.Boards.Count(board => board.Kind is WorkbenchBoardKind.Plan);
+
     private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     [TestMethod, EverySurface]
@@ -49,7 +52,7 @@ public class BoardsUITests : WorkbenchPageTest
 
         Assert.IsGreaterThanOrEqualTo(25, Guides, "Every project has a guide board for each of its guides.");
 
-        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Guides);
+        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Plans + Guides);
         await Expect(Page.Locator("article.board section.block h2")).ToContainTextAsync([WorkbenchStrings.HomeCtaPromptLabel, WorkbenchStrings.BoardKindHowItWorks, WorkbenchStrings.BoardKindComparison, WorkbenchStrings.BoardKindGuide]);
         await Expect(Page.Locator("article.board .prompts blockquote")).ToHaveTextAsync([WorkbenchStrings.BoardsPromptFlow, WorkbenchStrings.BoardsPromptCompare, WorkbenchStrings.BoardsPromptNumbers]);
         await Expect(Kind(WorkbenchStrings.BoardKindHowItWorks).Locator("a.board-card")).ToHaveCountAsync(2);
@@ -114,7 +117,7 @@ public class BoardsUITests : WorkbenchPageTest
         await Press(SideList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.AllBoards, Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex("/boards$"));
-        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Guides);
+        await Expect(Page.Locator("a.board-card")).ToHaveCountAsync(3 + Plans + Guides);
         await Expect(SideList).ToBeHiddenAsync();
     }
 

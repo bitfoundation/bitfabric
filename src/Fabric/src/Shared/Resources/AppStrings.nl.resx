@@ -13057,11 +13057,17 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>De gegevens van het huidige team wijzigen. Omvat ook mensen uitnodigen.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Alle teams beheren</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Alle teams bekijken, ze in- of uitschakelen en in elk ervan handelen. Voor globale beheerders.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Gebruikers van alle teams beheren</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>De gebruikers van alle teams samen bekijken en beheren. Een gebruiker verwijderen wist zijn hele account. Voor globale beheerders.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>Melding sturen naar gebruikersgroepen</value>
@@ -13069,10 +13075,10 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>Een bericht sturen naar elk lid van een gebruikersgroep, met een pagina van de app om te openen.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Persoonsgegevens van gebruikers exporteren</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Een kopie van de persoonsgegevens van een gebruiker downloaden, voor een verzoek dat niet via de app binnenkwam.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13093,10 +13099,10 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Het dashboard voor achtergrondtaken openen om taken te bekijken, opnieuw te proberen of te verwijderen.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>De draaiende app inspecteren</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

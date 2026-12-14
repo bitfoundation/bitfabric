@@ -213,7 +213,7 @@ public static class IdentityFacts
         @inherits AppPageBase
         """, [3, 4, 5]);
 
-    public const string ImpliedFeatures = "`g-admin` gets every feature, and `t-admin` every one but `Tenants_Manage_Global` and the `System` group, which aren't scoped to a tenant.";
+    public const string ImpliedFeatures = "`g-admin` gets every feature, and `t-admin` every one but the `_Global` ones and the `System` group, which aren't scoped to a tenant.";
     //#else
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -375,7 +375,7 @@ public static class IdentityFacts
 
         private static readonly OAuthResource[] resources = [
             // ...
-            new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevMcp, AuthPolicies.TFA_ENABLED], []),
+            new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevMcp_Use, AuthPolicies.TFA_ENABLED], []),
             new(BitFabricPath, [OAuthScopes.BitFabric], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
         ];
         """, [1, 5, 6]);

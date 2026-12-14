@@ -132,7 +132,7 @@ public partial class MainLayout
             //#endif
         }
 
-        var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenants_Manage_Global);
+        var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 
         // Every flag in this condition has to be able to contribute a child item below, or the group renders empty.

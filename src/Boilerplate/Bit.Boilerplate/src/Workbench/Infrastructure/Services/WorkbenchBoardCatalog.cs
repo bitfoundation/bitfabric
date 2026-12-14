@@ -119,6 +119,17 @@ public static class WorkbenchBoardCatalog
     // boards go next to them. Boards that changed at the same moment keep the order they are listed in.
     private static IEnumerable<WorkbenchBoard> Build() =>
     [
+        //#if (IsInsideProjectTemplate == true)
+        new("audit-log", nameof(WorkbenchStrings.AuditLogBoardTitle), nameof(WorkbenchStrings.AuditLogBoardSummary), BitIconName.FullHistory, typeof(Components.Pages.Boards.AuditLog.AuditLogBoard), new(2026, 12, 14), "info", WorkbenchBoardKind.Plan)
+        {
+            Versions =
+            [
+                new(1, "2026-12-14T17:18:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion1)),
+                new(2, "2026-12-14T19:30:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion2)),
+                new(3, "2026-12-14T22:30:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion3))
+            ]
+        },
+        //#endif
         //#if (workbenchSamples == true)
         new("payments", nameof(WorkbenchStrings.PaymentsBoardTitle), nameof(WorkbenchStrings.PaymentsBoardSummary), BitIconName.PaymentCard, typeof(PaymentsBoard), new(2026, 11, 25), "success", WorkbenchBoardKind.Comparison)
         {

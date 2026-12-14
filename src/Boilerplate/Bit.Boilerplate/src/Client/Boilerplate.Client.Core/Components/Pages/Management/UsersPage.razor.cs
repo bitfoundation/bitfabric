@@ -45,10 +45,10 @@ public partial class UsersPage
 
         canManageUsers = user.HasFeature(AppFeatures.Management.Users_Manage);
         canManageRoles = user.HasFeature(AppFeatures.Management.Roles_Manage);
-        // Under multitenancy an export spans every tenant of the account, so only a global admin may take one.
-        canExportPersonalData = user.HasFeature(AppFeatures.Management.Users_PersonalData_Export)
+        // Under multitenancy an export spans every tenant of the account, so only Users_Manage_Global may take one.
+        canExportPersonalData = user.HasFeature(AppFeatures.Management.PersonalData_Export)
             //#if (multitenant == true)
-            && user.HasFeature(AppFeatures.Management.Tenants_Manage_Global)
+            && user.HasFeature(AppFeatures.Management.Users_Manage_Global)
             //#endif
             ;
 

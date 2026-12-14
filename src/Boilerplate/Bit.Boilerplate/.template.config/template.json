@@ -832,7 +832,12 @@
                         // They test the template's own Workbench and landing page across every option, and run
                         // from the template's tree in its CI, not in a generated project.
                         "src/WorkbenchTests/**",
-                        "src/LandingPage/Boilerplate.LandingPage.Tests/**"
+                        "src/LandingPage/Boilerplate.LandingPage.Tests/**",
+                        // The activity log is a design in the template's own Workbench, not built yet, so a project gets
+                        // neither its pages, its board nor its spec.
+                        "src/Workbench/Components/Pages/Audit/**",
+                        "src/Workbench/Components/Pages/Boards/AuditLog/**",
+                        "specs/audit-log.md"
                     ]
                 },
                 {

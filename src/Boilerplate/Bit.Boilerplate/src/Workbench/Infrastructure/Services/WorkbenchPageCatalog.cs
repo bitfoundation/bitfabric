@@ -140,6 +140,42 @@ public static class WorkbenchPageCatalog
             ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],
             nameof(WorkbenchStrings.AppDashboardCaption)),
         //#endif
+        //#if (IsInsideProjectTemplate == true)
+        new("activity-mine",
+            nameof(WorkbenchStrings.ActivityMineTitle),
+            nameof(WorkbenchStrings.ActivityMineDescription),
+            BitIconName.History,
+            typeof(Components.Pages.Audit.MyActivityPage),
+            nameof(WorkbenchStrings.ActivityLogTitle),
+            ["BitButton", "BitShimmer", "BitEmptyState"],
+            nameof(WorkbenchStrings.ActivityMineCaption)),
+        new("activity-log",
+            nameof(WorkbenchStrings.ActivityLogTitle),
+            nameof(WorkbenchStrings.ActivityLogDescription),
+            BitIconName.FullHistory,
+            typeof(Components.Pages.Audit.ActivityLogPage),
+            nameof(WorkbenchStrings.ActivityLogTitle),
+            ["BitDataGrid", "BitDropdown", "BitPanel", "BitTag"],
+            nameof(WorkbenchStrings.ActivityLogCaption)),
+        new("product-history",
+            nameof(WorkbenchStrings.ProductHistoryTitle),
+            nameof(WorkbenchStrings.ProductHistoryDescription),
+            BitIconName.History,
+            typeof(Components.Pages.Audit.ProductHistoryPage),
+            nameof(WorkbenchStrings.ActivityLogTitle),
+            ["BitDataGrid", "BitPanel", "BitPersona"],
+            nameof(WorkbenchStrings.ProductHistoryCaption))
+        {
+            Switches =
+            [
+                new(Components.Pages.Audit.ProductHistoryPage.AccessSwitch, nameof(WorkbenchStrings.ProductHistoryAccess),
+                [
+                    new("audit", nameof(WorkbenchStrings.ProductHistoryWithAudit)),
+                    new(Components.Pages.Audit.ProductHistoryPage.NoAuditAccess, nameof(WorkbenchStrings.ProductHistoryWithoutAudit))
+                ])
+            ]
+        },
+        //#endif
         new("settings",
             nameof(WorkbenchStrings.SettingsTitle),
             nameof(WorkbenchStrings.SettingsDescription),

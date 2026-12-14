@@ -128,7 +128,7 @@ public partial class ChromeShell
             manageAiPrompt = false;
         }
 
-        var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenants_Manage_Global);
+        var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
 
         List<AppMenuLink> management = [];
 

@@ -17,7 +17,7 @@ public static class UserLastSeenExtensions
             var sessions = dbContext.UserSessions.Where(us => userIds.Contains(us.UserId) && us.OAuthGrant == null);
 
             //#if (multitenant == true)
-            if (caller.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+            if (caller.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
             {
                 var tenantId = caller.GetTenantId();
                 sessions = sessions.Where(us => us.TenantId == tenantId);

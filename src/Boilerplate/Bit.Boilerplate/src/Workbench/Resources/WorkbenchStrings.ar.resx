@@ -5771,4 +5771,57 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>انسخ هذا إلى محادثة وكيلك واضغط Enter:</value>
     </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="AuditLogBoardTitle" xml:space="preserve">
+        <value>سجل النشاط: من فعل ماذا، ومتى</value>
+    </data>
+    <data name="AuditLogBoardSummary" xml:space="preserve">
+        <value>تصميم سجل النشاط في ثلاثة أماكن، وتنبيه تسجيل الدخول الجديد، وجدوله، وطريقة تسمية الميزات.</value>
+    </data>
+    <data name="AuditLogBoardVersion1" xml:space="preserve">
+        <value>التصميم الأول: ثلاثة أماكن، وAudit_View، وقاعدة Resource_Action_Scope.</value>
+    </data>
+    <data name="AuditLogBoardVersion2" xml:space="preserve">
+        <value>Audit_View وحدها؛ تُسجَّل محاولات الدخول الفاشلة وما يفعله الآخرون بحسابي؛ تنبيه عنوان IP الجديد؛ GDPR؛ الجدول؛ تصحيح ثلاثة أسماء.</value>
+    </data>
+    <data name="AuditLogBoardVersion3" xml:space="preserve">
+        <value>صفحة المستخدمين تحصل على ميزة خاصة بها: Users_Manage_Global.</value>
+    </data>
+    <data name="ActivityMineTitle" xml:space="preserve">
+        <value>نشاطك</value>
+    </data>
+    <data name="ActivityMineDescription" xml:space="preserve">
+        <value>الإعدادات &gt; النشاط: ما فعله المستخدم المسجّل، من كل جهاز، يومًا بيوم.</value>
+    </data>
+    <data name="ActivityMineCaption" xml:space="preserve">
+        <value>اطّلع على ما فعلته، على كل جهاز</value>
+    </data>
+    <data name="ActivityLogTitle" xml:space="preserve">
+        <value>سجل النشاط</value>
+    </data>
+    <data name="ActivityLogDescription" xml:space="preserve">
+        <value>الإدارة &gt; سجل النشاط: من فعل ماذا، ومتى، مع عوامل التصفية وتفاصيل كل صف.</value>
+    </data>
+    <data name="ActivityLogCaption" xml:space="preserve">
+        <value>من فعل ماذا، ومتى</value>
+    </data>
+    <data name="ProductHistoryTitle" xml:space="preserve">
+        <value>المنتجات</value>
+    </data>
+    <data name="ProductHistoryDescription" xml:space="preserve">
+        <value>صفحة المنتجات مع زر History في كل صف، يفتح كل تغيير على ذلك المنتج.</value>
+    </data>
+    <data name="ProductHistoryCaption" xml:space="preserve">
+        <value>كل تغيير على منتج</value>
+    </data>
+    <data name="ProductHistoryAccess" xml:space="preserve">
+        <value>الوصول</value>
+    </data>
+    <data name="ProductHistoryWithAudit" xml:space="preserve">
+        <value>مع Audit_View</value>
+    </data>
+    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
+        <value>بدون Audit_View</value>
+    </data>
+    <!--#endif-->
 </root>

@@ -13057,11 +13057,17 @@
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>更改当前团队的详细信息。包括邀请他人加入。</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>管理所有团队</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>查看所有团队，启用或停用它们，并在其中任一团队中操作。供全局管理员使用。</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>管理所有团队的用户</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>一起查看和管理所有团队的用户。删除用户会抹去其整个账户。供全局管理员使用。</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>通知用户组</value>
@@ -13069,10 +13075,10 @@
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>向某个用户组的每位成员发送消息，并附上要打开的应用页面。</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>导出用户的个人数据</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>下载某位用户个人数据的副本，用于未通过应用提交的请求。</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13093,10 +13099,10 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>打开后台作业仪表板，查看、重试或删除作业。</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>检查运行中的应用</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>允许 AI 智能体通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改。</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

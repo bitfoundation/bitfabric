@@ -5771,4 +5771,57 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>इसे कॉपी करके अपने एजेंट की चैट में डालें और Enter दबाएँ:</value>
     </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="AuditLogBoardTitle" xml:space="preserve">
+        <value>गतिविधि लॉग: किसने क्या किया, और कब</value>
+    </data>
+    <data name="AuditLogBoardSummary" xml:space="preserve">
+        <value>तीन जगहों पर गतिविधि लॉग का डिज़ाइन, नए साइन-इन की चेतावनी, उसकी तालिका और फ़ीचर्स के नाम कैसे रखे जाते हैं।</value>
+    </data>
+    <data name="AuditLogBoardVersion1" xml:space="preserve">
+        <value>पहला डिज़ाइन: तीन जगहें, Audit_View और Resource_Action_Scope नियम।</value>
+    </data>
+    <data name="AuditLogBoardVersion2" xml:space="preserve">
+        <value>केवल Audit_View; असफल साइन-इन और दूसरे मेरे खाते पर जो करते हैं वह दर्ज होता है; नए IP की चेतावनी; GDPR; तालिका; तीन नाम ठीक किए गए।</value>
+    </data>
+    <data name="AuditLogBoardVersion3" xml:space="preserve">
+        <value>उपयोगकर्ता पेज को अपना फ़ीचर मिला: Users_Manage_Global।</value>
+    </data>
+    <data name="ActivityMineTitle" xml:space="preserve">
+        <value>आपकी गतिविधि</value>
+    </data>
+    <data name="ActivityMineDescription" xml:space="preserve">
+        <value>सेटिंग्स &gt; गतिविधि: साइन-इन उपयोगकर्ता ने हर डिवाइस से क्या किया, दिन-ब-दिन।</value>
+    </data>
+    <data name="ActivityMineCaption" xml:space="preserve">
+        <value>देखें आपने क्या किया, हर डिवाइस पर</value>
+    </data>
+    <data name="ActivityLogTitle" xml:space="preserve">
+        <value>गतिविधि लॉग</value>
+    </data>
+    <data name="ActivityLogDescription" xml:space="preserve">
+        <value>प्रबंधन &gt; गतिविधि लॉग: किसने क्या किया, और कब, फ़िल्टर और हर पंक्ति के विवरण के साथ।</value>
+    </data>
+    <data name="ActivityLogCaption" xml:space="preserve">
+        <value>किसने क्या किया, और कब</value>
+    </data>
+    <data name="ProductHistoryTitle" xml:space="preserve">
+        <value>उत्पाद</value>
+    </data>
+    <data name="ProductHistoryDescription" xml:space="preserve">
+        <value>हर पंक्ति पर History बटन वाला उत्पाद पेज, जो उस उत्पाद का हर बदलाव खोलता है।</value>
+    </data>
+    <data name="ProductHistoryCaption" xml:space="preserve">
+        <value>किसी उत्पाद का हर बदलाव</value>
+    </data>
+    <data name="ProductHistoryAccess" xml:space="preserve">
+        <value>एक्सेस</value>
+    </data>
+    <data name="ProductHistoryWithAudit" xml:space="preserve">
+        <value>Audit_View के साथ</value>
+    </data>
+    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
+        <value>Audit_View के बिना</value>
+    </data>
+    <!--#endif-->
 </root>
