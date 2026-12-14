@@ -1,0 +1,27 @@
+// The Fluent 2 design system's layer over bit BlazorUI's fluent2 preset. Its selectors weigh what the preset's do, so a
+// later rule of app.scss still overrides them.
+@import 'fluent2-tokens';
+@import 'fluent2-components';
+
+:root:where([data-design-system="fluent2"]):is([bit-theme="fluent2"], [bit-theme="fluent2-light"]),
+:root:where([data-design-system="fluent2"]) :is([bit-theme="fluent2"], [bit-theme="fluent2-light"]) {
+    @include fluent2-bit-tokens(1);
+    @include fluent2-component-variables(1);
+    --fluent2-message-border-strength: 25%;
+}
+
+:root:where([data-design-system="fluent2"])[bit-theme="fluent2-dark"],
+:root:where([data-design-system="fluent2"]) [bit-theme="fluent2-dark"] {
+    @include fluent2-bit-tokens(2);
+    @include fluent2-component-variables(2);
+    --fluent2-message-border-strength: 100%;
+}
+
+// A picked accent sets bit's tokens on the body, so the variables that read them are declared there too.
+:root:where([data-design-system="fluent2"]):is([bit-theme="fluent2"], [bit-theme="fluent2-light"]) body {
+    @include fluent2-component-variables(1);
+}
+
+:root:where([data-design-system="fluent2"])[bit-theme="fluent2-dark"] body {
+    @include fluent2-component-variables(2);
+}

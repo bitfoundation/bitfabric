@@ -67,6 +67,8 @@ public partial class AndroidThemeAndAccentTests : ThemeAndAccentTestsBase
     /// </summary>
     private async Task ExpectStatusBarToMatchTheme(IPage page)
     {
+        AppThemePresets.RegisterSurfaces();
+
         var theme = await page.Locator("html").GetAttributeAsync("bit-theme");
         var expected = new MagickColor(BitExtraThemeSurfaces.BackgroundPrimary[theme!]);
 

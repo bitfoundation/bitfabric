@@ -23,12 +23,18 @@ public static class AppThemePresets
 
     public const string Dark = BitExtraThemePresets.Fluent2Dark;
 
-    /// <summary><c>--bit-clr-bg-pri</c> of <see cref="Light"/>, as the packaged stylesheet defines it.</summary>
+    /// <summary><c>--bit-clr-bg-pri</c> of <see cref="Light"/>, as the app's design system paints it.</summary>
     public static string LightBackground => BitExtraThemeSurfaces.BackgroundPrimary[Light];
 
-    /// <summary><c>--bit-clr-bg-pri</c> of <see cref="Dark"/>, as the packaged stylesheet defines it.</summary>
+    /// <summary><c>--bit-clr-bg-pri</c> of <see cref="Dark"/>, as the app's design system paints it.</summary>
     public static string DarkBackground => BitExtraThemeSurfaces.BackgroundPrimary[Dark];
 
     /// <summary>The page background of the theme the app is currently on.</summary>
     public static string Background(bool isDark) => isDark ? DarkBackground : LightBackground;
+
+    /// <summary>
+    /// Replaces the packaged presets' surfaces with the ones the app's design system paints, so the native chrome and
+    /// <c>BitThemeHead</c> take the page's own color. Runs at startup, before anything reads a background.
+    /// </summary>
+    public static void RegisterSurfaces() => BitThemePresetRegistry.Register(AppDesignSystems.Current.ThemePresets);
 }

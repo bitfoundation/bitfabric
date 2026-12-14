@@ -1,3 +1,5 @@
+using Boilerplate.Client.Core.DesignSystems.Fluent2;
+
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 /// </summary>
 public static class AppDesignSystems
 {
-    public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2");
+    public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2") { CreateParameters = Fluent2DesignSystem.CreateParameters, ThemePresets = Fluent2DesignSystem.ThemePresets };
 
     public static AppDesignSystem Current => Fluent2;
 
