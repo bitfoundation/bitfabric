@@ -143,6 +143,34 @@ public partial class ProjectIncidentTracker
         return incident;
     }
 
+    /// <summary>
+    /// What fails now, part by part, by the rule an incident ends by: a part failing in either of this server's newest two
+    /// rounds, at the worse of its statuses. While one of them names no part, the parts the newest report read left failing
+    /// still count, as an incident of them waits too.
+    /// </summary>
+    public async Task<Dictionary<string, HealthCheckStatus>> FailingNow(Guid monitoringId, CancellationToken cancellationToken)
+    {
+        // This server's rounds, the ones Track reads; the Network's only time the front door (See ProjectProbe.Colo).
+        var rounds = await dbContext.ProjectProbes.IgnoreQueryFilters().AsNoTracking()
+            .Where(p => p.MonitoringId == monitoringId && p.Colo == null && p.Outcome != ProjectProbeOutcome.Unauthorized)
+            .OrderByDescending(p => p.At)
+            .Take(2)
+            .ToListAsync(cancellationToken);
+
+        List<KeyValuePair<string, HealthCheckStatus>> failing = [.. rounds.SelectMany(round => Failing(round))];
+
+        if (rounds.Any(NamesNoPart))
+        {
+            failing.AddRange(await dbContext.ProjectCheckPeriods.IgnoreQueryFilters().AsNoTracking()
+                .Where(period => period.MonitoringId == monitoringId && period.EndedAt == null && period.Status != HealthCheckStatus.Healthy)
+                .Select(period => new KeyValuePair<string, HealthCheckStatus>(period.CheckKey!, period.Status))
+                .ToListAsync(cancellationToken));
+        }
+
+        // Unhealthy is the lowest status.
+        return failing.GroupBy(part => part.Key).ToDictionary(part => part.Key, part => part.Min(status => status.Value));
+    }
+
     /// <summary>A round of the public /health that wasn't Healthy, or of the front door alone, can't tell whether a part still fails.</summary>
     private static bool NamesNoPart(ProjectProbe probe)
         => probe.Outcome is ProjectProbeOutcome.Reached || (probe.Outcome is ProjectProbeOutcome.PublicHealth && probe.Status is not HealthCheckStatus.Healthy);
@@ -159,7 +187,7 @@ public partial class ProjectIncidentTracker
     }
 
     /// <summary>Down when a part the app can't work without fails or the app doesn't answer; Degraded otherwise.</summary>
-    private static ProjectHealth ImpactOf(IEnumerable<HealthCheckStatus> statuses)
+    public static ProjectHealth ImpactOf(IEnumerable<HealthCheckStatus> statuses)
         => statuses.Any(status => status is HealthCheckStatus.Unhealthy) ? ProjectHealth.Down : ProjectHealth.Degraded;
 
     /// <summary>What the app calls the parts, from the newest round that names them; "the app" for the report itself.</summary>

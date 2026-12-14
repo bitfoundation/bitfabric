@@ -1,15 +1,16 @@
 using System.Text.RegularExpressions;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.PushNotification;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Services;
 
 /// <summary>
 /// What a project's status page shows and who hears from it (bitfabric-internal/specs/monitoring.md, Status page): its
-/// first components, the public model built for one visitor's language from the stored incidents, and pushes to its
-/// followers, each in their own language. Nothing of the health report itself (keys, descriptions, times) reaches a
-/// visitor: only the components' names, their states and the incidents' texts.
+/// first components, the public model built for one visitor's language from the stored incidents and what fails now, and
+/// pushes to its followers, each in their own language. Nothing of the health report itself (keys, descriptions, times)
+/// reaches a visitor: only the components' names, their states and the incidents' texts.
 /// </summary>
 public partial class StatusPageService
 {
@@ -19,6 +20,7 @@ public partial class StatusPageService
     [AutoInject] private ServerApiSettings settings = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
     [AutoInject] private ResponseCacheService responseCacheService = default!;
+    [AutoInject] private ProjectIncidentTracker incidentTracker = default!;
 
     /// <summary>
     /// The tag every public answer of one page is kept under (See PublicStatusController), in any language and format, so
@@ -188,6 +190,26 @@ public partial class StatusPageService
         return components.Where(component => component.CheckKeys.Intersect(incident.CheckKeys).Any());
     }
 
+    /// <summary>
+    /// How an ongoing incident hits <paramref name="component"/>, or the page as a whole when it is null, now: a team's own
+    /// post as its team says; an automatic one by the parts of it that fail now, at the status they have now, and every
+    /// component while the app itself is one of them. The parts that joined it and the worst it reached stay its own.
+    /// </summary>
+    private static ProjectHealth ImpactNow(ProjectIncident incident, StatusComponent? component, IReadOnlyCollection<StatusComponent> components, IReadOnlyDictionary<string, HealthCheckStatus> failingNow)
+    {
+        if (incident.IsAutomatic is false || incident.ComponentIds.Length > 0)
+            return component is null || ComponentsOf(incident, components).Contains(component) ? incident.Impact : ProjectHealth.Operational;
+
+        string[] parts = [.. incident.CheckKeys.Where(failingNow.ContainsKey)];
+
+        if (component is not null && parts.Contains(ProjectRollup.ReportKey) is false)
+        {
+            parts = [.. parts.Intersect(component.CheckKeys)];
+        }
+
+        return parts.Length is 0 ? ProjectHealth.Operational : ProjectIncidentTracker.ImpactOf(parts.Select(part => failingNow[part]));
+    }
+
     /// <summary>The page as a visitor sees it, in <paramref name="culture"/> when the page has it.</summary>
     public async Task<PublicStatusDto> BuildPublic(StatusPage page, ProjectMonitoring project, string? culture, CancellationToken cancellationToken)
     {
@@ -206,6 +228,7 @@ public partial class StatusPageService
 
         var components = page.Components.Where(component => component.IsShown).OrderBy(component => component.Order).ToArray();
         var active = incidents.Where(incident => incident.EndedAt is null && incident.Kind is ProjectIncidentKind.Incident).ToArray();
+        var failingNow = active.Any(incident => incident.IsAutomatic) ? await incidentTracker.FailingNow(project.Id, cancellationToken) : [];
 
         // A page whose app bit Fabric doesn't check right now says so rather than look operational. One that needs
         // reconnecting is still checked, through its public /health (See ProjectProber.ReadPublicHealth).
@@ -220,7 +243,7 @@ public partial class StatusPageService
                 Id = component.Id,
                 Name = ProjectTexts.In(component.Name, culture),
                 Description = ProjectTexts.In(component.Description, culture),
-                State = isStale ? ProjectHealth.NoData : touching.Where(incident => incident.EndedAt is null).Select(incident => incident.Impact).DefaultIfEmpty(ProjectHealth.Operational).Max(),
+                State = isStale ? ProjectHealth.NoData : active.Select(incident => ImpactNow(incident, component, components, failingNow)).DefaultIfEmpty(ProjectHealth.Operational).Max(),
                 Stretches = [.. touching.Select(incident => new PublicStretchDto { From = incident.StartedAt, To = incident.EndedAt, Impact = incident.Impact })]
             };
         })];
@@ -240,7 +263,7 @@ public partial class StatusPageService
             Name = project.Name,
             AppAddress = project.Address,
             IconId = project.IconId,
-            State = isStale ? ProjectHealth.NoData : active.Select(incident => incident.Impact).DefaultIfEmpty(ProjectHealth.Operational).Max(),
+            State = isStale ? ProjectHealth.NoData : active.Select(incident => ImpactNow(incident, null, components, failingNow)).DefaultIfEmpty(ProjectHealth.Operational).Max(),
             InMaintenance = windows.Any(window => window.Covers(now)),
             Culture = culture,
             Languages = page.Languages,
