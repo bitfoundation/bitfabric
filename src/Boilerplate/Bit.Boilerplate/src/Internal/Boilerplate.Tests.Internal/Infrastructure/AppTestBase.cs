@@ -244,7 +244,7 @@ public abstract class AppTestBase : AppPageTest
     /// </summary>
     protected async Task SignInNewUser(IPage page, string email, string password, McpClient mcp)
     {
-        await page.GoToInApp(PageUrls.SignIn);
+        await GoToWhenInteractive(page, PageUrls.SignIn);
         await WaitUntilInteractive(page);
 
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
