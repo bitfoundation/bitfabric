@@ -1,6 +1,7 @@
 using Bit.Fabric.Server.Api.Features.Monitoring;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services.Scanners;
+using Bit.Fabric.Server.Api.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -434,7 +435,8 @@ public partial class ProjectMonitoringTests
     /// <param name="customerApp">Answers every request bit Fabric makes to a customer's app.</param>
     /// <param name="networkSecret">The bitplatform Network's secret (See MonitoringNetworkController); null leaves its endpoints off, as by default.</param>
     /// <param name="purges">Records the api's cache purges, with the CDN edge cache on, as deployed.</param>
-    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null, PurgedTags? purges = null)
+    /// <param name="cloudflare">Cloudflare for SaaS and the DNS for status pages on teams' own host names; null leaves them off, as by default.</param>
+    private async Task<AppTestServer> StartServer(FakeCustomerApp customerApp, string? networkSecret = null, FakeLighthouse? lighthouse = null, PurgedTags? purges = null, FakeCloudflare? cloudflare = null)
     {
         lighthouse ??= new FakeLighthouse();
 
@@ -455,6 +457,12 @@ public partial class ProjectMonitoringTests
             {
                 services.RemoveAll<IOutputCacheStore>();
                 services.AddSingleton<IOutputCacheStore>(purges);
+            }
+
+            if (cloudflare is not null)
+            {
+                services.Replace(ServiceDescriptor.Singleton<DomainVerification>(new FakeCloudflare.Dns(cloudflare)));
+                services.AddHttpClient(Microsoft.Extensions.Options.Options.DefaultName).AddHttpMessageHandler(() => new FakeCloudflare.Handler(cloudflare));
             }
         }, configureTestServices: services =>
         {
@@ -480,6 +488,13 @@ public partial class ProjectMonitoringTests
             // A deployment's scans start right away rather than a couple of minutes later.
             configuration["Monitoring:ScanAfterDeploymentDelay"] = "00:00:00";
             configuration["Monitoring:LighthouseUrl"] = FakeLighthouse.Address;
+
+            if (cloudflare is not null)
+            {
+                configuration["Cloudflare:ApiToken"] = "test-token";
+                configuration["Monitoring:StatusPageZoneId"] = "test-zone";
+                configuration["Monitoring:StatusPageCnameTarget"] = "pages.bitfabric.test";
+            }
 
             if (purges is not null)
             {

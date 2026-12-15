@@ -1405,9 +1405,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>De teamnaam '{0}' is al in gebruik.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>De teamnaam '{0}' is gereserveerd en kan niet worden gebruikt.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>Team kon niet worden gevonden.</value>
   </data>
@@ -1420,20 +1417,32 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>Voer de teamtitel in</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>Domein</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>De rest van de instellingen staat op deze pagina:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Voer het aangepaste domein van het team in (bijv. myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>Je statuspagina's tonen het logo, de kleur en de website van je team. Op je eigen domein tonen ze niets van bit Fabric.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} moet een geldige domeinnaam zijn zonder schema of pad (bijv. myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>Logo</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>Het domein '{0}' is al in gebruik.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>Logo uploaden</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>Het domein '{0}' is gereserveerd en kan niet worden gebruikt.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>Website</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>Vul het volledige adres in, beginnend met https://</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>Accentkleur</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>Kies een kleur, zoals #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>Standaardkleur gebruiken</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Je hebt nog geen team geselecteerd. Wissel naar een van je teams of maak een nieuw team aan om te beginnen.</value>
@@ -4411,6 +4420,21 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>Een statuspagina</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>White-labeling</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>Je statuspagina met je logo, je kleur en je eigen domein, zonder spoor van bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>Stel het logo, de kleur en de website van je team één keer in, en al je statuspagina's tonen ze. Koppel je eigen domein, zoals status.yourapp.com, en niets op de pagina noemt bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>De statuspagina van de Admin panel-demo, met het logo en de kleur van bit platform.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>De statuspagina van CrystaCode.ai, binnenkort.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI als je ontwikkelaar</value>
   </data>
@@ -6720,6 +6744,21 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>Voeg voor {0} een CNAME-record toe dat naar {1} wijst. Cloudflare controleert het en geeft het certificaat uit; dat duurt een paar minuten.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe waar de DNS van je domein wordt beheerd en controleer je opnieuw. Zodra het gevonden is, voeg je een CNAME-record toe.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>Naam van het record</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>Waarde van het record</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>Nog niet geverifieerd</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>Nog geen TXT-record op {0} bevat de waarde. Een DNS-wijziging kan een paar minuten nodig hebben om door te komen, dus probeer het zo opnieuw.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>Wachten: {0}</value>

@@ -10,6 +10,8 @@
 
 @{
     var noPrerender = HttpContext.Request.Query["no-prerender"].Count > 0;
+    // A team's status page on its own host name brings its own icon and name (See StatusPublicPage).
+    var onStatusPageHost = HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.RewrittenKey);
     var renderMode = noPrerender ? serverWebSettings.WebAppRender.NoPrerenderRenderMode : serverWebSettings.WebAppRender.RenderMode;
     if (HttpContext.AcceptsInteractiveRouting() is false)
     {
@@ -49,7 +51,7 @@
     <BitThemeHead PersistedPreference="@themePreference" Options="@themeOptions" ThemeColors="@BitExtraThemeSurfaces.BackgroundPrimary" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    @if (noPrerenderedContent)
+    @if (noPrerenderedContent && onStatusPageHost is false)
     {
         <title>bit Fabric</title>
     }
@@ -76,7 +78,10 @@
     }
 
     @* What the site is and its public pages, for AI agents, which reach such files through links (llmstxt.org) *@
-    <link rel="describedby" href="@(new Uri(HttpContext.Request.GetBaseUrl(), "llms.txt"))" />
+    @if (onStatusPageHost is false)
+    {
+        <link rel="describedby" href="@(new Uri(HttpContext.Request.GetBaseUrl(), "llms.txt"))" />
+    }
 
     <Script>
         // disable auto-zoom of iOS Safari when focusing an input
@@ -87,10 +92,16 @@
 
     <Link rel="preconnect" Href="@absoluteServerAddress.ToString()" />@* for PWA *@
 
-    <Link rel="icon" Href="favicon.ico" type="image/x-icon" />
+    @if (onStatusPageHost is false)
+    {
+        <Link rel="icon" Href="favicon.ico" type="image/x-icon" />
+    }
     <HeadOutlet @rendermode=renderMode />
-    <Link rel="apple-touch-icon" sizes="512x512" Href="images/icons/bit-icon-512.png" />
-    <Link rel="manifest" Href="manifest.json" />
+    @if (onStatusPageHost is false)
+    {
+        <Link rel="apple-touch-icon" sizes="512x512" Href="images/icons/bit-icon-512.png" />
+        <Link rel="manifest" Href="manifest.json" />
+    }
 </head>
 
 <body class="@BitCss.Class.Color.Background.Primary.Main @BitCss.Class.Color.Foreground.Primary.Main bit-blazor-web">

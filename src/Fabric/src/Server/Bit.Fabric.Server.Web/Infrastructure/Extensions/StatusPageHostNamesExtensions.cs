@@ -4,7 +4,8 @@ namespace Microsoft.AspNetCore.Builder;
 
 public static class StatusPageHostNamesExtensions
 {
-    private const string RewrittenKey = "StatusPageHostName";
+    /// <summary>Set on a request a team's own host name serves its status page for, which carries none of bit Fabric's marks.</summary>
+    public const string RewrittenKey = "StatusPageHostName";
 
     /// <summary>The key WebApplication keeps its endpoints under for UseRouting (See ASP.NET Core's RerouteHelper).</summary>
     private const string GlobalEndpointRouteBuilderKey = "__GlobalEndpointRouteBuilder";

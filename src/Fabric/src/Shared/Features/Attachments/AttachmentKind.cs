@@ -16,5 +16,10 @@ public enum AttachmentKind
     /// (bitfabric-internal/specs/monitoring.md, The cards show the app's own icon). Stored under an id of its own, never the
     /// project's, as the public status page shows it.
     /// </summary>
-    ProjectIcon = 5
+    ProjectIcon = 5,
+    /// <summary>
+    /// A team's logo, which its status pages show (See Tenant.LogoId), shrunk to fit within 512*512px. Stored under an id of
+    /// its own, never the team's, as public pages show it.
+    /// </summary>
+    TeamLogo = 6
 }

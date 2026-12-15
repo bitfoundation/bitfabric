@@ -1,7 +1,6 @@
-using Bit.Fabric.Server.Shared;
+using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
-using ZiggyCreatures.Caching.Fusion;
 
 namespace Bit.Fabric.Server.Api.Features.Tenants;
 
@@ -15,8 +14,7 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 public partial class TenantManagementController : AppControllerBase, ITenantManagementController
 {
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
-    [AutoInject] private IFusionCache fusionCache = default!;
-    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
+    [AutoInject] private StatusPageService statusPages = default!;
 
     [HttpGet, EnableQuery]
     public IQueryable<TenantDto> Get()
@@ -51,7 +49,8 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+        // Its status pages show the team's logo, accent color and website.
+        await statusPages.PurgeTeam(entityToUpdate.Id, cancellationToken);
 
         if (wasActive && entityToUpdate.IsActive is false)
         {
@@ -77,31 +76,16 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         await appHubContext.Clients.PublishSessionRevoked(userSessions.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
     }
 
-    private string? ConfiguredWebAppHost => Uri.TryCreate(AppSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null;
-
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
+        tenant.AccentColor = string.IsNullOrWhiteSpace(tenant.AccentColor) ? null : tenant.AccentColor.Trim().ToLowerInvariant();
+        tenant.WebsiteUrl = string.IsNullOrWhiteSpace(tenant.WebsiteUrl) ? null : tenant.WebsiteUrl.Trim();
+
         var entry = DbContext.Entry(tenant);
 
-        // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
-        tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
-
-        if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
-            && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
-            throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.ReservedTenantName), tenant.Name!]]));
-
+        // Remote validation example: Any errors thrown here will be displayed in the client's edit form component.
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
             && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Name == tenant.Name, cancellationToken))
             throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.DuplicateTenantName), tenant.Name!]]));
-
-        if (tenant.Domain is not null
-            && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && ReservedTenantNames.IsReservedDomain(tenant.Domain, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
-            throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.ReservedTenantDomain), tenant.Domain]]));
-
-        if (tenant.Domain is not null
-            && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain, cancellationToken))
-            throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.DuplicateTenantDomain), tenant.Domain]]));
     }
 }

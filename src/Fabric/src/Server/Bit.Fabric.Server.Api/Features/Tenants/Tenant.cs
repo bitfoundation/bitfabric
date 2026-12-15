@@ -7,8 +7,8 @@ public partial class Tenant
     public Guid Id { get; set; }
 
     /// <summary>
-    /// Unique name that must match sub domain name restrictions (See <see cref="TenantDto.NAME_REGEX_PATTERN"/>),
-    /// so the tenant can be resolved from the sub domain for anonymous requests (See TenantProvider).
+    /// The team's unique short name (See <see cref="TenantDto.NAME_REGEX_PATTERN"/>). A team answers on no host of its own:
+    /// a signed-in user's team comes from their token, and an anonymous request gets the fallback team (See TenantProvider).
     /// </summary>
     [Required, MaxLength(63)]
     public string? Name { get; set; }
@@ -19,21 +19,18 @@ public partial class Tenant
     public string? DisplayName => string.IsNullOrWhiteSpace(Title) ? Name : Title;
 
     /// <summary>
-    /// Optional custom/vanity host (e.g. <c>myapp.com</c>) that resolves to this tenant for anonymous requests.
-    /// Unlike <see cref="Name"/> (matched against the request's sub domain), this is matched against the complete request
-    /// host and takes precedence over the sub domain match (See <see cref="TenantDto.DOMAIN_REGEX_PATTERN"/> and TenantProvider).
-    /// Stored as a lowercase host with no scheme/port. Uniqueness is enforced by TenantController/TenantManagementController.
-    /// <para>
-    /// SECURITY: because a custom domain wins over the sub domain during resolution, a tenant that sets its <see cref="Domain"/>
-    /// to another tenant's <c>{Name}.{baseHost}</c> (or to any host it doesn't actually own) would hijack that host's anonymous
-    /// traffic. This starter only enforces uniqueness, so before exposing custom domains in production you MUST:
-    /// 1) verify domain ownership out-of-band (e.g. a DNS TXT / CNAME challenge, an ACME http-01 challenge, or an admin-only
-    ///    approval step) and only persist the domain once verified, and
-    /// 2) add the verified host to <c>TrustedOrigins</c> so links, CORS and forwarded-headers treat it as trusted.
-    /// </para>
+    /// The team's logo, which its status pages show in place of the app's icon. An attachment under an id of its own, never
+    /// the team's, as public pages show it (See AttachmentController.UploadTeamLogo).
     /// </summary>
-    [MaxLength(253)]
-    public string? Domain { get; set; }
+    public Guid? LogoId { get; set; }
+
+    /// <summary>The team's brand color, such as <c>#0065ef</c>, which its status pages take as their accent.</summary>
+    [MaxLength(7)]
+    public string? AccentColor { get; set; }
+
+    /// <summary>The team's own website, which the logo on its status pages leads to.</summary>
+    [MaxLength(200)]
+    public string? WebsiteUrl { get; set; }
 
     /// <summary>
     /// Inactive tenants can't be signed into / switched into.

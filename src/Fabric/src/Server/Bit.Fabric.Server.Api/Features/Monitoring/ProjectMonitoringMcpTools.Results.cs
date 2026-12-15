@@ -298,7 +298,8 @@ public partial class ProjectMonitoringMcpTools
 
     /// <summary>
     /// <c>Address</c>: Where visitors read it, once it is published.<br/>
-    /// <c>OwnHostName</c>: The team's own host name for it, such as status.theirapp.com, and whether Cloudflare made it active yet.<br/>
+    /// <c>OwnHostName</c>: The team's own host name for it, such as status.theirapp.com, and its state: unverified until its TXT record is found, then Cloudflare's, pending until active.<br/>
+    /// <c>OwnHostNameRecords</c>: The DNS records the team adds for it: the TXT record while it is unverified, and the CNAME.<br/>
     /// <c>State</c>: Operational, Degraded, Down, or NoData: bit Fabric can't read the app right now, which the page says rather than look operational.
     /// </summary>
     public sealed record StatusPageReport(ProjectRef Project,
@@ -306,6 +307,7 @@ public partial class ProjectMonitoringMcpTools
         string? Address,
         string? OwnHostName,
         string? OwnHostNameState,
+        HostNameRecord[]? OwnHostNameRecords,
         string[] Languages,
         string State,
         bool InMaintenance,
@@ -317,6 +319,11 @@ public partial class ProjectMonitoringMcpTools
     public sealed record PageComponent(string? Name, string State);
 
     public sealed record PageIncident(Guid Id, string? Title, string Impact, DateTimeOffset StartedAt);
+
+    public sealed record HostNameRecord(string Type, string Name, string Value);
+
+    /// <summary>Where the team's own host name for its status page is, and the records it still needs.</summary>
+    public sealed record HostNameStep(string Message, string? HostName, string? State, HostNameRecord[]? Records);
 
     /// <summary>What an action did, and the incident or window as it is now.</summary>
     public sealed record Done(string Message, Incident? Incident = null, Maintenance? Maintenance = null);

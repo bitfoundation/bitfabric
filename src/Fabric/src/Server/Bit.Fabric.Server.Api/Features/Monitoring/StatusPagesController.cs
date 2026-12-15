@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Bit.Fabric.Server.Api.Features.Monitoring.Models;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Shared.Features.Monitoring;
@@ -13,7 +12,7 @@ namespace Bit.Fabric.Server.Api.Features.Monitoring;
 public partial class StatusPagesController : AppControllerBase, IStatusPagesController
 {
     [AutoInject] private StatusPageService statusPages = default!;
-    [AutoInject] private CloudflareCustomHostnames customHostnames = default!;
+    [AutoInject] private StatusPageHostNames hostNames = default!;
     [AutoInject] private ServerApiSettings settings = default!;
 
     [HttpGet("{monitoringId}")]
@@ -92,29 +91,7 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         var project = await FindProject(request.MonitoringId, cancellationToken);
         var page = await statusPages.Ensure(project, cancellationToken);
 
-        if (customHostnames.IsConfigured is false)
-            throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringOwnAddressNotSetUpOnServer)]);
-
-        var hostname = request.Hostname!.Trim().TrimEnd('.').ToLowerInvariant();
-        if (HostnameRegex().IsMatch(hostname) is false || IsOwnHost(hostname))
-            throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringUseYourOwnHostName)]);
-
-        if (await DbContext.StatusPages.IgnoreQueryFilters().AnyAsync(other => other.CustomHostname == hostname && other.Id != page.Id, cancellationToken))
-            throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringHostNameTaken)]);
-
-        if (page.CustomHostnameId is { } previous)
-        {
-            await customHostnames.Delete(previous, cancellationToken);
-        }
-
-        var state = await customHostnames.Create(hostname, cancellationToken);
-        var publicUrl = statusPages.PublicUrlOf(page);
-
-        page.CustomHostname = hostname;
-        page.CustomHostnameId = state.Id;
-        page.CustomHostnameState = state.Status;
-        await DbContext.SaveChangesAsync(cancellationToken);
-        await PurgeWhenMoved(page, publicUrl);
+        await hostNames.Connect(page, request.Hostname!, cancellationToken);
 
         return await ToSettings(page, cancellationToken);
     }
@@ -125,13 +102,7 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         var project = await FindProject(monitoringId, cancellationToken);
         var page = await statusPages.Ensure(project, cancellationToken);
 
-        if (page.CustomHostnameId is { } id && customHostnames.IsConfigured)
-        {
-            var publicUrl = statusPages.PublicUrlOf(page);
-            page.CustomHostnameState = (await customHostnames.Get(id, cancellationToken)).Status;
-            await DbContext.SaveChangesAsync(cancellationToken);
-            await PurgeWhenMoved(page, publicUrl);
-        }
+        await hostNames.Check(page, cancellationToken);
 
         return await ToSettings(page, cancellationToken);
     }
@@ -142,15 +113,7 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         var project = await FindProject(monitoringId, cancellationToken);
         var page = await statusPages.Ensure(project, cancellationToken);
 
-        if (page.CustomHostnameId is { } id && customHostnames.IsConfigured)
-        {
-            await customHostnames.Delete(id, cancellationToken);
-        }
-
-        var publicUrl = statusPages.PublicUrlOf(page);
-        page.CustomHostname = page.CustomHostnameId = page.CustomHostnameState = null;
-        await DbContext.SaveChangesAsync(cancellationToken);
-        await PurgeWhenMoved(page, publicUrl);
+        await hostNames.Disconnect(page, cancellationToken);
 
         return await ToSettings(page, cancellationToken);
     }
@@ -254,15 +217,6 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
         return drafts;
     }
 
-    /// <summary>The feeds, the calendar, the embed and summary.json link to the page by the address it is reached at.</summary>
-    private async Task PurgeWhenMoved(StatusPage page, string publicUrlBefore)
-    {
-        if (statusPages.PublicUrlOf(page) != publicUrlBefore)
-        {
-            await statusPages.PurgePublic(page.Slug);
-        }
-    }
-
     private async Task<ProjectMonitoring> FindProject(Guid monitoringId, CancellationToken cancellationToken)
         => await DbContext.Monitorings.FirstOrDefaultAsync(project => project.Id == monitoringId, cancellationToken)
            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
@@ -293,7 +247,8 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
             PublicUrl = statusPages.PublicUrlOf(page),
             CustomHostname = page.CustomHostname,
             CustomHostnameState = page.CustomHostnameState,
-            CnameTarget = customHostnames.IsConfigured ? settings.Monitoring.StatusPageCnameTarget : null,
+            CnameTarget = hostNames.IsConfigured ? settings.Monitoring.StatusPageCnameTarget : null,
+            CustomHostnameVerificationToken = page.CustomHostnameVerifiedOn is null ? page.CustomHostnameToken : null,
             FollowerCount = await statusPages.FollowerCountOf(page.Id, cancellationToken),
             Checks = [.. lastReport?.Checks.Where(check => check.IsNotConfigured is false)
                                           .Select(check => new StatusCheckDto { Key = check.Key, Title = check.Title ?? check.Key, Category = check.Category }) ?? []],
@@ -305,11 +260,4 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
     private static List<ProjectText> TextsOf(Dictionary<string, string> texts, string[] languages)
         => [.. texts.Where(text => languages.Contains(text.Key) && string.IsNullOrWhiteSpace(text.Value) is false)
                     .Select(text => new ProjectText { Culture = text.Key, Text = text.Value.Trim().Length > 2000 ? text.Value.Trim()[..2000] : text.Value.Trim() })];
-
-    private bool IsOwnHost(string hostname)
-        => new[] { settings.WebAppUrl, settings.Monitoring.StatusPageCnameTarget is { } target ? $"https://{target}" : null }
-            .Any(own => Uri.TryCreate(own, UriKind.Absolute, out var uri) && (hostname == uri.Host || hostname.EndsWith($".{uri.Host}", StringComparison.Ordinal)));
-
-    [GeneratedRegex(@"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")]
-    private static partial Regex HostnameRegex();
 }

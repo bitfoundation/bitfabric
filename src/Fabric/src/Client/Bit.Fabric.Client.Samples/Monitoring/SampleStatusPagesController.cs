@@ -64,17 +64,23 @@ public sealed partial class SampleStatusPagesController(IMonitoringSampleScenari
             throw new BadRequestException();
 
         project.StatusPage.CustomHostname = request.Hostname?.Trim().ToLowerInvariant();
-        project.StatusPage.CustomHostnameState = "pending";
+        project.StatusPage.CustomHostnameState = null;
+        project.StatusPage.CustomHostnameVerificationToken = Guid.NewGuid().ToString("N");
 
         return MonitoringReads.StatusPage(project);
     }, cancellationToken);
 
-    /// <summary>Cloudflare found the CNAME record: a pending host name becomes active.</summary>
+    /// <summary>The TXT record is found first, which hands the host name to Cloudflare; then Cloudflare finds the CNAME record and it becomes active.</summary>
     public Task<StatusPageSettingsDto> RefreshCustomHostname(Guid monitoringId, CancellationToken cancellationToken) => Save(() =>
     {
         var project = World.Get(monitoringId);
 
-        if (project.StatusPage.CustomHostnameState is "pending")
+        if (project.StatusPage.CustomHostnameVerificationToken is not null)
+        {
+            project.StatusPage.CustomHostnameVerificationToken = null;
+            project.StatusPage.CustomHostnameState = "pending";
+        }
+        else if (project.StatusPage.CustomHostnameState is "pending")
         {
             project.StatusPage.CustomHostnameState = "active";
         }
@@ -87,6 +93,7 @@ public sealed partial class SampleStatusPagesController(IMonitoringSampleScenari
         var project = World.Get(monitoringId);
         project.StatusPage.CustomHostname = null;
         project.StatusPage.CustomHostnameState = null;
+        project.StatusPage.CustomHostnameVerificationToken = null;
 
         return MonitoringReads.StatusPage(project);
     }, cancellationToken);

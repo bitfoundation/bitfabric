@@ -20,7 +20,5 @@ public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             IsActive = true,
             Version = 1
         });
-
-        builder.HasUniqueIndexOnNullable(tenant => tenant.Domain);
     }
 }

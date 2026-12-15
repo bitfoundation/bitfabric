@@ -1405,9 +1405,6 @@
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>टीम नाम '{0}' पहले से उपयोग में है।</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>टीम नाम '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>टीम नहीं मिली।</value>
   </data>
@@ -1420,20 +1417,32 @@
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>टीम का शीर्षक दर्ज करें</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>डोमेन</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>टीम का कस्टम डोमेन दर्ज करें (जैसे myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>आपके स्टेटस पेज आपकी टीम का लोगो, रंग और वेबसाइट दिखाते हैं। आपके अपने डोमेन पर उनमें bit Fabric का कुछ भी नहीं दिखता।</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} एक मान्य डोमेन नाम होना चाहिए जिसमें कोई स्कीम या पाथ न हो (जैसे myapp.com)।</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>लोगो</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>डोमेन '{0}' पहले से उपयोग में है।</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>लोगो अपलोड करें</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>डोमेन '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>वेबसाइट</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>https:// से शुरू होने वाला पूरा पता दर्ज करें</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>मुख्य रंग</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>कोई रंग चुनें, जैसे #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>डिफ़ॉल्ट रंग का उपयोग करें</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>आपने अभी तक कोई टीम नहीं चुनी है। शुरू करने के लिए अपनी किसी टीम पर स्विच करें या नई टीम बनाएं।</value>
@@ -4411,6 +4420,21 @@
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>एक स्टेटस पेज</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>व्हाइट-लेबलिंग</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>आपका स्टेटस पेज आपके लोगो, आपके रंग और आपके अपने डोमेन के साथ, bit Fabric के किसी निशान के बिना।</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>अपनी टीम का लोगो, रंग और वेबसाइट एक बार सेट करें, और आपके सभी स्टेटस पेज उन्हें दिखाते हैं। अपना डोमेन, जैसे status.yourapp.com, जोड़ें, और पेज पर कहीं भी bit Fabric का नाम नहीं आता।</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>एडमिन पैनल डेमो का स्टेटस पेज, bit platform के लोगो और रंग के साथ।</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>CrystaCode.ai का स्टेटस पेज, जल्द आ रहा है।</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI आपके डेवलपर के रूप में</value>
   </data>
@@ -6720,6 +6744,21 @@
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>{0} के लिए एक CNAME रिकॉर्ड जोड़ें जो {1} की ओर इशारा करे। Cloudflare उसे जाँचता है और उसका सर्टिफ़िकेट जारी करता है, जिसमें कुछ मिनट लगते हैं।</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>यह साबित करने के लिए कि {0} आपका है, यह TXT रिकॉर्ड वहाँ जोड़ें जहाँ आपके डोमेन का DNS प्रबंधित होता है, फिर दोबारा जाँचें। मिल जाने के बाद आप एक CNAME रिकॉर्ड जोड़ेंगे।</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>रिकॉर्ड का नाम</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>रिकॉर्ड का मान</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>अभी सत्यापित नहीं</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>{0} पर अभी तक कोई TXT रिकॉर्ड यह मान नहीं रखता। DNS बदलाव को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर कोशिश करें।</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>इंतज़ार: {0}</value>

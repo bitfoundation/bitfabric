@@ -30,6 +30,12 @@ public partial class AppPageData
     /// <inheritdoc cref="AppSharePreview.CardAlt"/>
     [Parameter] public string? ShareCardAlt { get; set; }
 
+    /// <inheritdoc cref="AppSharePreview.SiteName"/>
+    [Parameter] public string? ShareSiteName { get; set; }
+
+    /// <inheritdoc cref="AppSharePreview.Logo"/>
+    [Parameter] public string? ShareLogo { get; set; }
+
     /// <summary>
     /// Whatever else this page wants in the document head, such as a schema. It renders into
     /// <see cref="HeadSectionName"/> rather than as a HeadContent of the page's own, which would shadow every other one.

@@ -47,13 +47,6 @@
                                       Placeholder="@Localizer[nameof(AppStrings.EnterTenantTitle)]" />
                         <ValidationMessage For="() => tenant.Title" />
                         <br />
-                        <BitTextField @bind-Value="tenant.Domain" Immediate
-                                      InputMode="BitInputMode.Url"
-                                      AutoCapitalize="none" AutoCorrect="false" SpellCheck="false"
-                                      Label="@Localizer[nameof(AppStrings.Domain)]"
-                                      Placeholder="@Localizer[nameof(AppStrings.EnterTenantDomain)]" />
-                        <ValidationMessage For="() => tenant.Domain" />
-                        <br />
                         @if (tenant.Id != default)
                         {
                             @* Deactivating a tenant kicks out all of its accepted users immediately. *@

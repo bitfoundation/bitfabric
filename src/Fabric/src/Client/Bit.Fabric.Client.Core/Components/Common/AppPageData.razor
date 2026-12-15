@@ -12,6 +12,6 @@
     }
 
     @* What a link to this page shows where it is shared - a chat, a social network: bit Fabric's card, or the page's own. *@
-    <AppSharePreview Title="@(PageTitle ?? Title ?? "bit Fabric")" Description="@MetaDescription" Card="@ShareCard" CardAlt="@ShareCardAlt" />
+    <AppSharePreview Title="@(PageTitle ?? Title ?? "bit Fabric")" Description="@MetaDescription" Card="@ShareCard" CardAlt="@ShareCardAlt" SiteName="@ShareSiteName" Logo="@ShareLogo" />
     @Head
 </SectionContent>

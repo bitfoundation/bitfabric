@@ -31,6 +31,7 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
     ProjectIncidentsService incidentsService,
     ProjectSlaReports slaReports,
     StatusPageService statusPages,
+    StatusPageHostNames hostNames,
     ProjectTroubleshootPrompts troubleshootPrompts,
     ServerApiSettings settings,
     IAuthorizationService authorizationService,
@@ -448,7 +449,8 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             page.IsPublished,
             statusPages.PublicUrlOf(page),
             page.CustomHostname,
-            page.CustomHostname is null ? null : page.CustomHostnameState ?? "pending",
+            StatusPageHostNames.StateOf(page),
+            HostNameRecords(page),
             page.Languages,
             $"{status.State}",
             status.InMaintenance,
@@ -456,6 +458,79 @@ public partial class ProjectMonitoringMcpTools(AppDbContext dbContext,
             [.. status.Active.Select(incident => new PageIncident(incident.Id, incident.Title, $"{incident.Impact}", incident.StartedAt))],
             await statusPages.FollowerCountOf(page.Id, cancellationToken),
             status.CheckedAt));
+    }
+
+    [McpServerTool(Name = nameof(ConnectStatusPageHostName), Title = "Put a project's status page on the team's own host name", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = true)]
+    [Description("Puts a project's status page on a host name of the team's own, such as status.theirapp.com, as the Status page tab's \"On your own address\" does. It answers with two DNS records the user adds at their DNS provider: a TXT record that proves the host name is theirs, and a CNAME that points it at bit Fabric. Then call CheckStatusPageHostName. Connecting another host name replaces the one the page had. " + ConfirmFirst)]
+    public async Task<JsonElement> ConnectStatusPageHostName(
+        [Description(ProjectParameter)] string project,
+        [Description("The host name, such as status.theirapp.com: a subdomain of a domain the user owns, with no https:// or path.")] string hostName,
+        CancellationToken cancellationToken = default)
+    {
+        if (await Refusal() is { } refusal)
+            return Result(refusal);
+
+        var (found, problem) = await FindProject(project, cancellationToken);
+        if (found is null)
+            return Result(problem!);
+
+        var page = await statusPages.Ensure(found, cancellationToken);
+
+        try
+        {
+            await hostNames.Connect(page, hostName, cancellationToken);
+        }
+        catch (BadRequestException exception)
+        {
+            return Result(new Problem(exception.Message));
+        }
+
+        return Result(new HostNameStep($"Claimed {page.CustomHostname}. Ask the user to add both records at their DNS provider, then call CheckStatusPageHostName.",
+            page.CustomHostname, StatusPageHostNames.StateOf(page), HostNameRecords(page)));
+    }
+
+    [McpServerTool(Name = nameof(CheckStatusPageHostName), Title = "Check the DNS records of a project's status page host name", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = true)]
+    [Description("Checks the DNS records the user added for their status page's own host name (See ConnectStatusPageHostName): once the TXT record holds the value bit Fabric gave, the host name is the team's and Cloudflare is asked to serve it; after that, it reads whether Cloudflare found the CNAME and issued the certificate, which can take a few minutes. The page answers on the host name once its state is active.")]
+    public async Task<JsonElement> CheckStatusPageHostName([Description(ProjectParameter)] string project, CancellationToken cancellationToken = default)
+    {
+        if (await Refusal() is { } refusal)
+            return Result(refusal);
+
+        var (found, problem) = await FindProject(project, cancellationToken);
+        if (found is null)
+            return Result(problem!);
+
+        var page = await statusPages.Ensure(found, cancellationToken);
+
+        if (page.CustomHostname is null)
+            return Result(new Problem($"{found.Name}'s status page has no host name of the team's own: connect one first with ConnectStatusPageHostName."));
+
+        try
+        {
+            await hostNames.Check(page, cancellationToken);
+        }
+        catch (BadRequestException exception)
+        {
+            return Result(new Problem(exception.Message));
+        }
+
+        return Result(new HostNameStep(StatusPageHostNames.StateOf(page) is "active"
+                ? $"https://{page.CustomHostname} serves the status page."
+                : "The host name is the team's; Cloudflare now waits for the CNAME and issues the certificate. Check again in a few minutes.",
+            page.CustomHostname, StatusPageHostNames.StateOf(page), HostNameRecords(page)));
+    }
+
+    /// <summary>The DNS records the team adds for its own host name: the TXT record until it is found, and the CNAME.</summary>
+    private HostNameRecord[]? HostNameRecords(StatusPage page)
+    {
+        if (page.CustomHostname is not { } hostname)
+            return null;
+
+        return
+        [
+            .. page.CustomHostnameVerifiedOn is null ? [new HostNameRecord("TXT", StatusPageSettingsDto.VerificationRecordOf(hostname), page.CustomHostnameToken!)] : Array.Empty<HostNameRecord>(),
+            .. settings.Monitoring.StatusPageCnameTarget is { } target ? [new HostNameRecord("CNAME", hostname, target)] : Array.Empty<HostNameRecord>()
+        ];
     }
 
     [McpServerTool(Name = nameof(AcknowledgeIncident), Title = "Acknowledge an incident (I'm on it)", ReadOnly = false, Destructive = false, Idempotent = true, OpenWorld = false)]

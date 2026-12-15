@@ -1408,9 +1408,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>Teamnavnet '{0}' er allerede i brug.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>Teamnavnet '{0}' er reserveret og kan ikke bruges.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>Teamet blev ikke fundet.</value>
   </data>
@@ -1423,20 +1420,32 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>Indtast teamets titel</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>Domæne</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Resten af indstillingerne er på denne side:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Indtast teamets eget domæne (f.eks. myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>Dine statussider viser dit teams logo, farve og websted. På dit eget domæne viser de intet fra bit Fabric.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} skal være et gyldigt domænenavn uden skema eller sti (f.eks. myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>Logo</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>Domænet '{0}' er allerede i brug.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>Upload logo</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>Domænet '{0}' er reserveret og kan ikke bruges.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>Websted</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>Skriv hele adressen, der starter med https://</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>Accentfarve</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>Vælg en farve, f.eks. #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>Brug standardfarven</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Du har ikke valgt et team endnu. Skift til et af dine teams, eller opret et nyt for at komme i gang.</value>
@@ -4447,6 +4456,21 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>En statusside</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>White label</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>Din statusside med dit logo, din farve og dit eget domæne, uden spor af bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>Angiv dit teams logo, farve og websted én gang, så viser alle dine statussider dem. Forbind dit eget domæne, f.eks. status.yourapp.com, og intet på siden nævner bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>Statussiden for Admin panel-demoen, med bit platforms logo og farve.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>CrystaCode.ai's statusside, kommer snart.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI som din udvikler</value>
   </data>
@@ -6843,6 +6867,21 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>Tilføj en CNAME-post for {0}, der peger på {1}. Cloudflare tjekker den og udsteder sit certifikat, hvilket tager et par minutter.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>For at bevise at {0} er dit, skal du tilføje denne TXT-post der, hvor dit domænes DNS administreres, og derefter tjekke igen. Når den er fundet, tilføjer du en CNAME-post.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>Postens navn</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>Postens værdi</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>Ikke bekræftet endnu</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>Ingen TXT-post på {0} indeholder værdien endnu. En DNS-ændring kan tage et par minutter om at slå igennem, så prøv igen om lidt.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>Venter: {0}</value>

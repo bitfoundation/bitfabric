@@ -49,6 +49,10 @@ public partial class ServerApiSettings : ServerSharedSettings
     [Required]
     public string ProjectIconsDir { get; set; } = default!;
 
+    /// <summary>Where the teams' logos are stored (See AttachmentController.UploadTeamLogo).</summary>
+    [Required]
+    public string TeamLogosDir { get; set; } = default!;
+
     /// <summary>
     /// How long an image attached to an AI chat message is kept before <c>AiChatImagesRetentionJobRunner</c> deletes it
     /// and its blob.

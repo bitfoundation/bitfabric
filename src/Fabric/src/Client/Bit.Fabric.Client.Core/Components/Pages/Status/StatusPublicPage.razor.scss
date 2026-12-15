@@ -35,6 +35,12 @@
     @include monogram(2.5rem);
 }
 
+.team-logo {
+    display: flex;
+    flex-shrink: 0;
+    max-width: 10rem;
+}
+
 // The app's own icon, in the monogram's corners.
 ::deep .app-icon {
     flex-shrink: 0;

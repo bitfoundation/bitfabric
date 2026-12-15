@@ -1,5 +1,5 @@
+using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Api.Features.Growth;
-using Bit.Fabric.Server.Shared;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
@@ -14,10 +14,9 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 public partial class TenantController : AppControllerBase, ITenantController
 {
     [AutoInject] private PhoneService phoneService = default!;
-    [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IdentityEmailService emailService = default!;
-    [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
+    [AutoInject] private StatusPageService statusPages = default!;
 
     [HttpGet]
     public async Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
@@ -31,8 +30,8 @@ public partial class TenantController : AppControllerBase, ITenantController
     }
 
     /// <summary>
-    /// Asks for no elevated access: it gives its maker an empty tenant and nothing of anyone else's, and its name can't
-    /// take a reserved host label (See ReservedTenantNames). Renaming, inviting and leaving do ask.
+    /// Asks for no elevated access: it gives its maker an empty tenant and nothing of anyone else's. Renaming, inviting
+    /// and leaving do ask.
     /// </summary>
     [HttpPost]
     public async Task<TenantDto> Create(TenantDto dto, CancellationToken cancellationToken)
@@ -101,8 +100,6 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
-
         return tenantToAdd.Map();
     }
 
@@ -129,7 +126,8 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        await fusionCache.RemoveAsync(TenantProvider.TENANTS_CACHE_KEY, token: cancellationToken);
+        // Its status pages show the team's logo, accent color and website.
+        await statusPages.PurgeTeam(entityToUpdate.Id, cancellationToken);
 
         return entityToUpdate.Map();
     }
@@ -196,34 +194,16 @@ public partial class TenantController : AppControllerBase, ITenantController
         await Task.WhenAll(sendMessagesTasks);
     }
 
-    private string? ConfiguredWebAppHost => Uri.TryCreate(AppSettings.WebAppUrl, UriKind.Absolute, out var webAppUrl) ? webAppUrl.Host : null;
-
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
+        tenant.AccentColor = string.IsNullOrWhiteSpace(tenant.AccentColor) ? null : tenant.AccentColor.Trim().ToLowerInvariant();
+        tenant.WebsiteUrl = string.IsNullOrWhiteSpace(tenant.WebsiteUrl) ? null : tenant.WebsiteUrl.Trim();
+
         var entry = DbContext.Entry(tenant);
-
-        // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
-        // SECURITY: this endpoint is self-service (tenant admins), and a custom domain wins over the sub domain during resolution.
-        // Enforcing uniqueness alone is NOT enough for production - verify domain ownership and add it to TrustedOrigins first.
-        tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
-
-        if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
-            && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
-            throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.ReservedTenantName), tenant.Name!]]));
 
         // Remote validation example: Any errors thrown here will be displayed in the client's edit form component.
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
             && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Name == tenant.Name, cancellationToken))
             throw new ResourceValidationException((nameof(TenantDto.Name), [Localizer[nameof(AppStrings.DuplicateTenantName), tenant.Name!]]));
-
-        if (tenant.Domain is not null
-            && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && ReservedTenantNames.IsReservedDomain(tenant.Domain, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
-            throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.ReservedTenantDomain), tenant.Domain]]));
-
-        if (tenant.Domain is not null
-            && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain, cancellationToken))
-            throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.DuplicateTenantDomain), tenant.Domain]]));
     }
 }

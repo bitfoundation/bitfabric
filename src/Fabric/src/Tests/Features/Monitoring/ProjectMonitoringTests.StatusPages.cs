@@ -220,7 +220,7 @@ public partial class ProjectMonitoringTests
         page.IsPublished = true;
         page = await statusPages.SaveStatusPage(page, TestContext.CancellationToken);
 
-        // As Cloudflare for SaaS leaves it once the customer's CNAME is in place (See CloudflareCustomHostnames). The test
+        // As its TXT record and Cloudflare for SaaS leave it once the customer's CNAME is in place (See StatusPageHostNames). The test
         // database outlives a run, so each run's host name is its own.
         var hostname = $"status-{Guid.NewGuid():N}.customer.example";
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
@@ -228,6 +228,7 @@ public partial class ProjectMonitoringTests
             await scope.ServiceProvider.GetRequiredService<AppDbContext>().StatusPages.IgnoreQueryFilters()
                 .Where(statusPage => statusPage.Slug == page.Slug)
                 .ExecuteUpdateAsync(setters => setters.SetProperty(statusPage => statusPage.CustomHostname, hostname)
+                                                      .SetProperty(statusPage => statusPage.CustomHostnameVerifiedOn, DateTimeOffset.UtcNow)
                                                       .SetProperty(statusPage => statusPage.CustomHostnameState, "active"), TestContext.CancellationToken);
         }
 

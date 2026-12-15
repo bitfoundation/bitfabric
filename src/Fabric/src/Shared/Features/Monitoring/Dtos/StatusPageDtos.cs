@@ -37,6 +37,17 @@ public partial class StatusPageSettingsDto
     /// <summary>What the customer's CNAME record points at. Read only; null while custom host names aren't set up.</summary>
     public string? CnameTarget { get; set; }
 
+    /// <summary>
+    /// What the TXT record at <see cref="CustomHostnameVerificationRecord"/> must hold to prove the host name is the
+    /// team's. Read only; null once it is verified.
+    /// </summary>
+    public string? CustomHostnameVerificationToken { get; set; }
+
+    /// <summary>Where that TXT record goes, under the host name. Read only.</summary>
+    public string? CustomHostnameVerificationRecord => CustomHostname is null ? null : VerificationRecordOf(CustomHostname);
+
+    public static string VerificationRecordOf(string hostname) => $"_bitfabric-verification.{hostname}";
+
     /// <summary>How many browsers and devices follow the page. Read only.</summary>
     public int FollowerCount { get; set; }
 
@@ -131,6 +142,21 @@ public partial class PublicStatusDto
 
     /// <summary>The app's own icon, an attachment of its own (See MonitoringDto.IconId); null for none, and the page shows a monogram.</summary>
     public Guid? IconId { get; set; }
+
+    /// <summary>The team's logo (<c>TeamLogo</c> attachment), shown in place of the app's icon; null for none.</summary>
+    public Guid? TeamLogoId { get; set; }
+
+    /// <summary>The team's brand color, such as <c>#0065ef</c>, the page's accent; null for the theme's own.</summary>
+    public string? AccentColor { get; set; }
+
+    /// <summary>The team's own website, which the logo leads to.</summary>
+    public string? TeamWebsite { get; set; }
+
+    /// <summary>
+    /// The team's own host name for the page, such as <c>status.myapp.com</c>, once it serves it. A visit there shows the
+    /// team's brand alone: none of bit Fabric's marks.
+    /// </summary>
+    public string? OwnHostName { get; set; }
 
     /// <summary>Operational, Degraded, Down, or NoData when bit Fabric can't read the app right now.</summary>
     public ProjectHealth State { get; set; }

@@ -712,6 +712,7 @@ public static partial class Program
         services.AddScoped<UserClaimsService>();
         services.AddScoped<ClaimGrantRules>();
         services.AddSingleton<TenantProvider>();
+        services.AddSingleton<DomainVerification>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
         services.Replace(ServiceDescriptor.Scoped<IRoleValidator<Features.Identity.Models.Role>, AppRoleValidator>());
         services.AddScoped<IUserConfirmation<User>, AppUserConfirmation>();

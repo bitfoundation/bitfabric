@@ -1,4 +1,5 @@
 using Bit.BlazorUI;
+using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
@@ -9,6 +10,7 @@ public partial class ManageMyTenantsPage
     private bool isLoading;
     private bool isSaving;
     private bool isInviting;
+    private bool isUploadingLogo;
     private bool isGlobalAdmin;
     private Guid? leavingTenantId;
     private TenantDto? tenantToLeave;
@@ -25,6 +27,9 @@ public partial class ManageMyTenantsPage
 
     [AutoInject] IUserController userController = default!;
     [AutoInject] ITenantController tenantController = default!;
+    [AutoInject] IAttachmentController attachmentController = default!;
+
+    private string? TeamLogoUrl => currentTenant?.LogoId is { } id ? new Uri(AbsoluteServerAddress, $"api/v1/Attachment/GetAttachment/{id}/{AttachmentKind.TeamLogo}").ToString() : null;
 
 
     protected override async Task OnInitAsync()
@@ -165,6 +170,50 @@ public partial class ManageMyTenantsPage
         finally
         {
             isSaving = false;
+        }
+    }
+
+    private Task<string?> GetLogoUploadUrl()
+        => Task.FromResult<string?>(new Uri(AbsoluteServerAddress, $"api/v1/Attachment/UploadTeamLogo?culture={CultureInfo.CurrentUICulture.Name}").ToString());
+
+    private async Task<Dictionary<string, string>> GetLogoUploadHeaders()
+    {
+        var accessToken = await AuthManager.GetFreshAccessToken(requestedBy: nameof(BitFileUpload));
+
+        return new() { { "Authorization", $"Bearer {accessToken}" } };
+    }
+
+    /// <summary>The server answers with the id it stored the logo under, a new one each time (See AttachmentController.UploadTeamLogo).</summary>
+    private void OnLogoUploaded(BitFileInfo file)
+    {
+        isUploadingLogo = false;
+
+        if (currentTenant is not null && Guid.TryParse(file.Message?.Trim('"'), out var logoId))
+        {
+            currentTenant.LogoId = logoId;
+        }
+    }
+
+    private void OnLogoFailed(BitFileInfo file)
+    {
+        isUploadingLogo = false;
+        SnackBarService.Error(string.IsNullOrWhiteSpace(file.Message) ? Localizer[nameof(AppStrings.FileUploadFailed)] : file.Message);
+    }
+
+    private async Task RemoveLogo()
+    {
+        if (isUploadingLogo || currentTenant is null) return;
+
+        isUploadingLogo = true;
+
+        try
+        {
+            await attachmentController.DeleteTeamLogo(CurrentCancellationToken);
+            currentTenant.LogoId = null;
+        }
+        finally
+        {
+            isUploadingLogo = false;
         }
     }
 

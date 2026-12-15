@@ -1405,9 +1405,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>Teamnamnet '{0}' är redan upptaget.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>Teamnamnet '{0}' är reserverat och kan inte användas.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>Teamet kunde inte hittas.</value>
   </data>
@@ -1420,20 +1417,32 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>Ange teamtitel</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>Domän</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Resten av inställningarna finns på den här sidan:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Ange teamets anpassade domän (t.ex. myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>Dina statussidor visar ditt teams logotyp, färg och webbplats. På din egen domän visar de inget från bit Fabric.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} måste vara ett giltigt domännamn utan schema eller sökväg (t.ex. myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>Logotyp</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>Domänen '{0}' är redan upptagen.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>Ladda upp logotyp</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>Domänen '{0}' är reserverad och kan inte användas.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>Webbplats</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>Ange hela adressen, som börjar med https://</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>Accentfärg</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>Välj en färg, till exempel #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>Använd standardfärgen</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Du har inte valt något team ännu. Byt till ett av dina team eller skapa ett nytt för att komma igång.</value>
@@ -4411,6 +4420,21 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>En statussida</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>White label</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>Din statussida med din logotyp, din färg och din egen domän, utan spår av bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>Ange ditt teams logotyp, färg och webbplats en gång, så visar alla dina statussidor dem. Anslut din egen domän, till exempel status.yourapp.com, så nämner inget på sidan bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>Statussidan för Admin panel-demon, med bit platforms logotyp och färg.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>CrystaCode.ai:s statussida, kommer snart.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI som din utvecklare</value>
   </data>
@@ -6720,6 +6744,21 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>Lägg till en CNAME-post för {0} som pekar på {1}. Cloudflare kontrollerar den och utfärdar dess certifikat, vilket tar några minuter.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>För att visa att {0} är ditt lägger du till den här TXT-posten där domänens DNS hanteras och kontrollerar sedan igen. När den har hittats lägger du till en CNAME-post.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>Postens namn</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>Postens värde</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>Inte verifierad än</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>Ingen TXT-post på {0} innehåller värdet än. En DNS-ändring kan ta några minuter att slå igenom, så försök igen om en stund.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>Väntar: {0}</value>

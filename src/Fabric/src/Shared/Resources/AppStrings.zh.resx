@@ -1405,9 +1405,6 @@
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>团队名称 '{0}' 已被占用。</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>团队名称 '{0}' 为保留名称，无法使用。</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>未找到团队。</value>
   </data>
@@ -1420,20 +1417,32 @@
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>输入团队标题</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>域名</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>其余设置在此页面：</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>输入团队自定义域名（例如 myapp.com）</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>你的状态页会显示团队的徽标、颜色和网站。在你自己的域名上，页面不会出现任何 bit Fabric 的标识。</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} 必须是不含协议或路径的有效域名（例如 myapp.com）。</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>徽标</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>域名 '{0}' 已被占用。</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>上传徽标</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>域名 '{0}' 为保留域名，无法使用。</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>网站</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>请输入以 https:// 开头的完整地址</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>请选择一种颜色，例如 #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>使用默认颜色</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>您尚未选择任何团队。切换到您的某个团队，或创建一个新团队即可开始。</value>
@@ -4411,6 +4420,21 @@
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>状态页面</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>白标</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>你的状态页使用你的徽标、你的颜色和你自己的域名，看不到任何 bit Fabric 的痕迹。</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>只需设置一次团队的徽标、颜色和网站，你的每个状态页都会显示它们。连接你自己的域名，例如 status.yourapp.com，页面上就不会出现 bit Fabric 的名字。</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>管理面板演示的状态页，使用 bit platform 的徽标和颜色。</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>CrystaCode.ai 的状态页，即将推出。</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI 就是你的开发者</value>
   </data>
@@ -6720,6 +6744,21 @@
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>为 {0} 添加一条指向 {1} 的 CNAME 记录。Cloudflare 会进行检查并签发证书，这需要几分钟。</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>要证明 {0} 属于你，请在管理该域名 DNS 的地方添加此 TXT 记录，然后再次检查。找到后，你需要再添加一条 CNAME 记录。</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>记录名称</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>记录值</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>尚未验证</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>{0} 处还没有包含该值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后再试。</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>等待中：{0}</value>

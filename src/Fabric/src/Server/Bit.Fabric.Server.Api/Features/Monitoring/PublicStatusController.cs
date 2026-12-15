@@ -45,7 +45,7 @@ public partial class PublicStatusController : AppControllerBase, IPublicStatusCo
         hostname = hostname.Trim().ToLowerInvariant();
 
         return await DbContext.StatusPages.IgnoreQueryFilters().AsNoTracking()
-            .Where(page => page.CustomHostname == hostname && page.CustomHostnameState == "active" && page.IsPublished)
+            .Where(page => page.CustomHostname == hostname && page.CustomHostnameVerifiedOn != null && page.CustomHostnameState == "active" && page.IsPublished)
             .Select(page => page.Slug)
             .FirstOrDefaultAsync(cancellationToken);
     }

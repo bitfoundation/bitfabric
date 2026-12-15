@@ -326,6 +326,8 @@ public partial class FeaturesPage
             new("seo-scan", BitIconName.Search, Localizer[nameof(AppStrings.AppHomeSEOScanner)], Localizer[nameof(AppStrings.AppHomeWhatKeepsYourPagesOutOfGoogleAndBing)]),
             new("accessibility-scan", BitIconName.AccessibilityChecker, Localizer[nameof(AppStrings.AppHomeAccessibilityScanner)], Localizer[nameof(AppStrings.AppHomeWhetherEveryoneCanUseYourAppScreen)]),
             new("status-page", BitIconName.SyncStatus, Localizer[nameof(AppStrings.AppHomeAStatusPage)], Localizer[nameof(AppStrings.AppHomeOnYourOwnDomainSoYourCustomersSee)], More: AppHomeNumbers.DemoStatusPageUrl),
+            // Its demo is the Admin panel demo's status page on bit platform's own domain; Crysta's is named without a link until it's live (2026-12-15)
+            new("white-label", BitIconName.Color, Localizer[nameof(AppStrings.AppHomeWhiteLabel)], Localizer[nameof(AppStrings.AppHomeWhiteLabelText)], Explained: false, Url: AppHomeNumbers.WhiteLabelDemoUrl, Details: WhiteLabelDetails),
             // The app's own notice reads the status page from bit Fabric, not from the app's server, so it speaks while that server is down
             new("status-notice", BitIconName.Megaphone, Localizer[nameof(AppStrings.AppHomeYourAppTellsItsUsersWhenItSDown)], Localizer[nameof(AppStrings.AppHomeEvenWithYourServerCompletelyDown)], More: AppHomeNumbers.DemoStatusPageUrl),
             // No "New" tag, as everything here is
@@ -376,6 +378,14 @@ public partial class FeaturesPage
             ("Objective-C, Swift", Localizer[nameof(AppStrings.AppHomeAnyLibraryObjectiveC)])
         ],
         Localizer[nameof(AppStrings.AppHomeAddingALibraryTakesALittleSetup)]);
+
+    /// <summary>The white-labeling card's "More info": what a team sets once, and the status pages that show it.</summary>
+    private AppHomeNote WhiteLabelDetails => field ??= new(
+        Localizer[nameof(AppStrings.AppHomeWhiteLabelLead)],
+        [
+            (new Uri(AppHomeNumbers.WhiteLabelDemoUrl).Host, Localizer[nameof(AppStrings.AppHomeWhiteLabelDemo)]),
+            ("Crysta", Localizer[nameof(AppStrings.AppHomeWhiteLabelCrysta)])
+        ]);
 
     /// <summary>Which apps each computer runs while you build, and that the pipeline builds them all anyway.</summary>
     private AppHomeNote ComputersNote => field ??= new(
