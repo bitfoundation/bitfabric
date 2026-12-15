@@ -1095,7 +1095,7 @@ $material-button-corner: 1.75rem;
         color: #{md-on-surface(38%)};
     }
 
-    .m3-float:not(:focus-within) input::placeholder {
+    .m3-float:has(.m3-float-label):not(:focus-within) input::placeholder {
         color: transparent;
     }
 
