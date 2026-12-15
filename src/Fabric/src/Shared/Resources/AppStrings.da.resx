@@ -1906,8 +1906,8 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Hvad det gør</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Ekstra</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Funktioner og udseende</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Dine enheder</value>
@@ -2022,6 +2022,24 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>På din egen server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Hvordan skal din app se ud?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsofts udseende, som i Windows og Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Googles udseende, som i Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apples udseende, som på iPhone og Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>En enkel start til dit helt eget udseende.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Du kan altid ændre det: bed din AI-agent om at skifte det, eller om at få din app til at ligne en side, du kan lide.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>Hvad skal den have fra første dag?</value>
@@ -2745,6 +2763,9 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Fejl og logs gemt på din egen server</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>{0}-udseendet, i lys og mørk tilstand</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>Webappen sat op på denne computer og alle fem apps i koden</value>
@@ -5290,9 +5311,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>C# .NET-version</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Designsystem</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5310,9 +5328,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>Den version af C# .NET, projektet er bygget på. Din apps UI kører i browseren og, i dens apps, i en WebView, så HTML, CSS og JavaScript virker der, og det gør C# .NET også: via WebAssembly i browseren og native i apps. Uden for browseren kører koden native, så Java- og Kotlin-biblioteker virker på Android, og Swift- og Objective-C-biblioteker på iPhone, iPad og Mac.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>Det udseende, din apps knapper, felter og menuer starter med. Hver har en lys og en mørk tilstand.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Om API'et kan udgives separat fra webappen, når der er behov for det.</value>

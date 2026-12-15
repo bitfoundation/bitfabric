@@ -1933,8 +1933,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>What it does</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Extras</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Features and look</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Your devices</value>
@@ -2049,6 +2049,24 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>On your own server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>How should your app look?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsoft's look, as in Windows and Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Google's look, as in Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apple's look, as in the iPhone and the Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>A plain start for a look of your own.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>You can change it any time: ask your AI agent to switch it, or to make your app look like a site you like.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>What should it have from day one?</value>
@@ -2772,6 +2790,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Errors and logs kept on your own server</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>The {0} look, in light and dark mode</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>The web app set up on this computer, and all five apps in the code</value>
@@ -5317,9 +5338,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>C# .NET version</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Design system</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API hosting</value>
   </data>
@@ -5337,9 +5355,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>The version of C# .NET the project is built on. Your app's UI runs in the browser and, in its apps, in a WebView, so HTML, CSS and JavaScript work there, and so does C# .NET: through WebAssembly in the browser and natively in the apps. Outside the browser its code runs natively, so Java and Kotlin libraries work on Android, and Swift and Objective-C libraries on iPhone, iPad and Mac.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>The look your app's buttons, fields and menus start with. Each has a light and a dark mode.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Whether the API can be published apart from the web app when it needs to be.</value>

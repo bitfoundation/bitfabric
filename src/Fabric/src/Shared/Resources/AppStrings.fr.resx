@@ -1885,8 +1885,8 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Ce qu'il fait</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Options supplémentaires</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Fonctionnalités et apparence</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Vos appareils</value>
@@ -2001,6 +2001,24 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>Sur votre propre serveur</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Quelle apparence pour votre application ?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>L’apparence de Microsoft, comme dans Windows et Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>L’apparence de Google, comme dans Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>L’apparence d’Apple, comme sur l’iPhone et le Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>Une base simple pour une apparence bien à vous.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Vous pouvez la changer à tout moment : demandez à votre agent IA d’en changer, ou de faire ressembler votre application à un site qui vous plaît.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>Que doit-elle inclure dès le premier jour ?</value>
@@ -2712,6 +2730,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Erreurs et journaux conservés sur votre propre serveur</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>L’apparence {0}, en mode clair et sombre</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>L'application web configurée sur cet ordinateur, et les cinq applications dans le code</value>
@@ -5203,9 +5224,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>Version de .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Système de design</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>Hébergement de l’API</value>
   </data>
@@ -5223,9 +5241,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>La version de .NET sur laquelle le projet est construit.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>L’apparence de départ des boutons, champs et menus de votre application. Chacun a un mode clair et un mode sombre.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Si l’API peut être publiée séparément de l’application web lorsque c’est nécessaire.</value>

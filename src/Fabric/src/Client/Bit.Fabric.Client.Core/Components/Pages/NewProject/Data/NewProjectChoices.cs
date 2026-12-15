@@ -38,6 +38,15 @@ public enum NewProjectErrors
     AppInsights
 }
 
+/// <summary>How the app looks: the template's theme option, each named as bit new takes it.</summary>
+public enum NewProjectLook
+{
+    Fluent2,
+    Material,
+    Glass,
+    Basic
+}
+
 /// <summary>The visitor's computer, which decides the install line and which apps can be set up on it.</summary>
 public enum NewProjectComputer
 {
