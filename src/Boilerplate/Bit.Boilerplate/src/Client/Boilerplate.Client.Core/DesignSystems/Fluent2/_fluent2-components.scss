@@ -272,6 +272,71 @@
     --bit-PullToRefresh-glyph-size: 1.25rem;
     --bit-PullToRefresh-refreshing-background: var(--bit-clr-bg-pri);
 
+    // Each code cell is a Fluent input: its strokes and underline are drawn by .fluent2-input, so no ring.
+    --bit-OtpInput-border-color: var(--bit-clr-brd-sec);
+    --bit-OtpInput-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-OtpInput-focus-border-color: var(--bit-clr-brd-sec-active);
+    --bit-OtpInput-focus-color: transparent;
+    --bit-OtpInput-invalid-focus-color: transparent;
+    --bit-OtpInput-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-OtpInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-OtpInput-disabled-background: transparent;
+
+    // Fluent's color area, sliders and fields: the control stroke, shadow4 thumbs with a ring of the surface, subtle buttons.
+    --bit-ColorPicker-border-color: var(--bit-clr-brd-sec);
+    --bit-ColorPicker-thumb-shadow: #{$bit-box-shadow-card};
+    --bit-ColorPicker-thumb-ring-color: var(--bit-clr-bg-pri);
+    --bit-ColorPicker-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-ColorPicker-button-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+
+    // No Fluent counterpart: a drop area of the control stroke that takes the brand tint, file rows like Fluent's cards,
+    // and subtle buttons.
+    --bit-FileUpload-label-font-weight: 600;
+    --bit-FileUpload-drop-area-border-color: var(--bit-clr-brd-sec);
+    --bit-FileUpload-drop-area-hover-background: var(--bit-clr-pri-tint);
+    --bit-FileUpload-drop-color: var(--bit-clr-pri-fg);
+    --bit-FileUpload-drop-border-color: var(--bit-clr-pri);
+    --bit-FileUpload-drop-background: var(--bit-clr-pri-tint);
+    --bit-FileUpload-drop-reject-color: var(--bit-clr-err-fg);
+    --bit-FileUpload-drop-reject-border-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-FileUpload-drop-reject-background: var(--bit-clr-err-tint);
+    --bit-FileUpload-item-font-weight: 400;
+    --bit-FileUpload-item-border-color: var(--bit-clr-brd-sec);
+    --bit-FileUpload-item-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-FileUpload-progress-track-color: #{fluent2(colorNeutralBackground6)};
+    --bit-FileUpload-action-color: var(--bit-clr-fg-sec);
+    --bit-FileUpload-action-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-FileUpload-action-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-FileUpload-batch-action-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+
+    --bit-BasicList-load-more-hover-color: var(--bit-clr-pri-hover);
+    --bit-BasicList-load-more-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-BasicList-load-more-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+
+    // Fluent's carousel: 8px dots of the foreground at 60%, a 16px pill for the current one, and round buttons drawn
+    // by .fluent2-carousel-button-icon.
+    --bit-Carousel-dot-size: 0.5rem;
+    --bit-Carousel-dots-gap: 0.5rem;
+    --bit-Carousel-dot-color: color-mix(in srgb, var(--bit-clr-fg-pri) 60%, transparent);
+    --bit-Carousel-dot-hover-color: color-mix(in srgb, var(--bit-clr-fg-pri) 75%, transparent);
+    --bit-Carousel-dot-current-color: var(--bit-clr-fg-pri);
+    --bit-Carousel-dot-current-hover-color: color-mix(in srgb, var(--bit-clr-fg-pri) 75%, transparent);
+    --bit-Carousel-dot-current-length: 1rem;
+    --bit-Carousel-button-opacity: 1;
+    --bit-Carousel-button-hover-opacity: 1;
+    --bit-Carousel-button-color: var(--bit-clr-fg-sec);
+    --bit-Carousel-button-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-Carousel-button-size: 1.25rem;
+
+    // Fluent's tab list: neutral items, the selected one in semibold over a 3px brand line. Its text stays in the brand
+    // with its icon, as a filled navbar reads the same selected color for the text on its fill.
+    --bit-NavBar-item-color: var(--bit-clr-fg-sec);
+    --bit-NavBar-item-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-NavBar-icon-size: 1.25rem;
+    --bit-NavBar-indicator-color: var(--bit-clr-pri);
+    --bit-NavBar-indicator-thickness: 3px;
+    --bit-NavBar-indicator-inset: 0.625rem;
+
     @if $theme == 1 {
         --bit-Link-color: var(--bit-clr-pri-hover);
         --bit-Link-hover-color: var(--bit-clr-pri-dark);
@@ -292,6 +357,11 @@
         --bit-ToggleButton-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-ToggleButton-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-ToggleButton-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-FileUpload-fill-label-background: var(--bit-clr-pri-dark);
+        --bit-FileUpload-fill-label-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-FileUpload-fill-label-active-background: var(--bit-clr-pri-dark-active);
+        --bit-FileUpload-fill-label-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-FileUpload-fill-label-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-MenuButton-fill-background: var(--bit-clr-pri-dark);
         --bit-MenuButton-fill-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-MenuButton-fill-active-background: var(--bit-clr-pri-dark-active);
@@ -378,6 +448,125 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Lower than an invalid or disabled field's own border, so those keep one color all round.
     .fluent2-field:where(:hover) {
         border-bottom-color: var(--bit-clr-brd-pri-hover);
+    }
+
+    // A lone input, such as a code cell or a color channel, drawn as a field: an <input> has no ::after, so its
+    // underline is its brand bottom border and a 1px line of its background over it.
+    .fluent2-input:where(:enabled) {
+        border-bottom-color: var(--bit-clr-brd-pri);
+    }
+
+    .fluent2-input:where(:enabled:hover:not(:focus)) {
+        border-bottom-color: var(--bit-clr-brd-pri-hover);
+    }
+
+    .fluent2-input:focus {
+        box-shadow: none;
+        border-color: var(--bit-clr-brd-sec-active);
+        border-bottom-color: var(--bit-clr-pri);
+        background-image: linear-gradient(var(--bit-clr-pri), var(--bit-clr-pri));
+        background-position: bottom;
+        background-size: 100% 1px;
+        background-repeat: no-repeat;
+    }
+
+    // Fluent's color thumbs: a foreground4 edge and a 2px ring of the surface inside, which turns into the focus
+    // stroke instead of a ring around the area or the slider.
+    .fluent2-color-thumb {
+        border-color: fluent2(colorNeutralForeground4);
+
+        &::before {
+            border-width: 2px;
+        }
+    }
+
+    .fluent2-color-area:focus-visible,
+    .fluent2-color-track:has(:focus-visible) {
+        box-shadow: none;
+    }
+
+    .fluent2-color-area:focus-visible .fluent2-color-thumb {
+        border: 2px solid var(--bit-clr-pri-focus);
+    }
+
+    .fluent2-color-slider-input {
+        &::-webkit-slider-thumb {
+            border-color: fluent2(colorNeutralForeground4);
+        }
+
+        &::-moz-range-thumb {
+            border-color: fluent2(colorNeutralForeground4);
+        }
+
+        &:focus-visible::-webkit-slider-thumb {
+            border: 2px solid var(--bit-clr-pri-focus);
+        }
+
+        &:focus-visible::-moz-range-thumb {
+            border: 2px solid var(--bit-clr-pri-focus);
+        }
+    }
+
+    // Fluent's sliders have no edge of their own.
+    .fluent2-color-track {
+        border-color: transparent;
+    }
+
+    // Fluent's swatches: no edge of their own, and a brand ring inside a ring of the surface on hover and when selected.
+    .fluent2-swatch {
+        border-color: transparent;
+
+        &:hover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            border: 2px solid var(--bit-clr-pri);
+            box-shadow: inset 0 0 0 1px var(--bit-clr-bg-pri);
+        }
+    }
+
+    .fluent2-swatch-selected::before,
+    .fluent2-swatch-selected:hover::before {
+        inset: 0;
+        border: 3px solid var(--bit-clr-pri);
+        box-shadow: inset 0 0 0 2px var(--bit-clr-bg-pri);
+    }
+
+    // Fluent's carousel buttons: round secondary buttons on a translucent surface.
+    .fluent2-carousel-button-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        box-sizing: border-box;
+        border: 1px solid var(--bit-clr-brd-sec);
+        border-radius: $bit-shape-radius-full;
+        background-color: fluent2(colorNeutralBackgroundAlpha);
+    }
+
+    .fluent2-carousel-button:hover .fluent2-carousel-button-icon {
+        border-color: var(--bit-clr-brd-sec-hover);
+        background-color: var(--bit-clr-bg-pri-hover);
+    }
+
+    .fluent2-carousel-button:active .fluent2-carousel-button-icon {
+        border-color: var(--bit-clr-brd-sec-active);
+        background-color: var(--bit-clr-bg-pri-active);
+    }
+
+    // Like .fluent2-tab: a neutral line under an unselected item while it is hovered or pressed.
+    .fluent2-navbar-item:not(.fluent2-navbar-selected) {
+        &:hover::after {
+            transform: none;
+            background-color: var(--bit-clr-brd-sec-hover);
+        }
+
+        &:active::after {
+            background-color: var(--bit-clr-brd-sec-active);
+        }
     }
 
     // A list's items: 4px from the popup's edge, 4px-rounded and regular.

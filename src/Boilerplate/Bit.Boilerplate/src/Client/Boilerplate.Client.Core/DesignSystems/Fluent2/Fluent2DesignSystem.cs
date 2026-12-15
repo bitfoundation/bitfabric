@@ -43,7 +43,28 @@ public static class Fluent2DesignSystem
             },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses },
-            new BitPivotParams { Classes = new() { HeaderItem = "fluent2-tab" } }
+            new BitPivotParams { Classes = new() { HeaderItem = "fluent2-tab" } },
+            new BitOtpInputParams { Classes = new() { Input = "fluent2-input" } },
+            new BitColorPickerParams
+            {
+                Classes = new()
+                {
+                    SaturationPicker = "fluent2-color-area",
+                    SaturationThumb = "fluent2-color-thumb",
+                    HueSlider = "fluent2-color-track",
+                    AlphaSlider = "fluent2-color-track",
+                    SliderInput = "fluent2-color-slider-input",
+                    FieldInput = "fluent2-input",
+                    Preset = "fluent2-swatch",
+                    SelectedPreset = "fluent2-swatch-selected"
+                }
+            },
+            new BitCarouselParams { Classes = new() { Buttons = "fluent2-carousel-button", ButtonIcons = "fluent2-carousel-button-icon" } },
+            new BitNavBarParams
+            {
+                Indicator = BitNavBarIndicator.Line,
+                Classes = new() { Item = "fluent2-navbar-item", SelectedItem = "fluent2-navbar-selected" }
+            }
         ];
     }
 
