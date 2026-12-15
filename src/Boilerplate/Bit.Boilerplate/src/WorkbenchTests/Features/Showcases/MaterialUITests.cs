@@ -180,8 +180,8 @@ public class MaterialUITests : ShowcaseUITest
         // surface-container-low at level 1, and level 2 under the pointer.
         Assert.AreEqual("rgb(242, 243, 250) | 12px | rgba(0, 0, 0, 0.3) 0px 1px 2px 0px, rgba(0, 0, 0, 0.15) 0px 1px 3px 1px",
                         await StateOf("BitCard", WorkbenchStrings.ThemeSurfacesTitleBodyAndActions).Locator(".state-sample > *").First.EvaluateAsync<string>(Card));
-        StringAssert.EndsWith(await StateOf("BitCard", WorkbenchStrings.ThemeStateHover).Locator(".state-sample > *").First.EvaluateAsync<string>(Card),
-                              "rgba(0, 0, 0, 0.15) 0px 2px 6px 2px");
+        Assert.EndsWith("rgba(0, 0, 0, 0.15) 0px 2px 6px 2px",
+                        await StateOf("BitCard", WorkbenchStrings.ThemeStateHover).Locator(".state-sample > *").First.EvaluateAsync<string>(Card));
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
