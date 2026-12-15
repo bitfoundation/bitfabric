@@ -17,14 +17,31 @@
     --bit-Button-text-active-color: #{md(primary)};
     --bit-Button-float-shadow: var(--md-sys-elevation-level3);
 
-    --bit-ActionButton-color: #{md(on-surface-variant)};
-    --bit-ActionButton-icon-color: #{md(on-surface-variant)};
-    --bit-ActionButton-hover-color: #{md(on-surface-variant)};
-    --bit-ActionButton-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
-    --bit-ActionButton-active-color: #{md(on-surface-variant)};
-    --bit-ActionButton-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    // An action button is the text button with an icon: primary, 12dp before the icon and 16dp after the label.
+    --bit-ActionButton-color: #{md(primary)};
+    --bit-ActionButton-icon-color: #{md(primary)};
+    --bit-ActionButton-hover-color: #{md(primary)};
+    --bit-ActionButton-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-ActionButton-active-color: #{md(primary)};
+    --bit-ActionButton-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-ActionButton-disabled-color: #{md-on-surface(38%)};
+    --bit-ActionButton-focus-color: #{md(secondary)};
 
-    // A toggle button is round while off and a 12dp square in primary while on.
+    // A toggle button is round in surface-container while off and a 12dp square in primary while on.
+    --bit-ToggleButton-fill-background: #{md(surface-container)};
+    --bit-ToggleButton-fill-border-color: #{md(surface-container)};
+    --bit-ToggleButton-fill-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-fill-hover-background: #{md-layer(md(on-surface-variant), md(surface-container), 8%)};
+    --bit-ToggleButton-fill-hover-border-color: #{md-layer(md(on-surface-variant), md(surface-container), 8%)};
+    --bit-ToggleButton-fill-hover-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-fill-active-background: #{md-layer(md(on-surface-variant), md(surface-container), 10%)};
+    --bit-ToggleButton-fill-active-border-color: #{md-layer(md(on-surface-variant), md(surface-container), 10%)};
+    --bit-ToggleButton-fill-active-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-text-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-text-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-ToggleButton-text-hover-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-text-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-ToggleButton-text-active-color: #{md(on-surface-variant)};
     --bit-ToggleButton-checked-background: #{md(primary)};
     --bit-ToggleButton-checked-border-color: #{md(primary)};
     --bit-ToggleButton-checked-color: #{md(on-primary)};
@@ -67,7 +84,7 @@
     --bit-MenuButton-callout-background: #{md(surface-container-low)};
     --bit-MenuButton-callout-padding: 0.25rem;
     --bit-MenuButton-item-min-height: 2.75rem;
-    --bit-MenuButton-item-padding: 0 0.75rem;
+    --bit-MenuButton-item-padding: 0 1rem;
     --bit-MenuButton-item-color: #{md(on-surface)};
     --bit-MenuButton-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
     --bit-MenuButton-item-active-background: #{md-layer(md(on-surface), md(surface-container-low), 10%)};
@@ -234,7 +251,7 @@
     --bit-DatePicker-week-number-background: transparent;
     --bit-DatePicker-week-number-color: #{md(on-surface-variant)};
 
-    // Each code cell is an outlined field of its own, the code in title-large.
+    // Each code cell is an outlined field of its own.
     --bit-OtpInput-gap: 0.5rem;
     --bit-OtpInput-radius: 0.25rem;
     --bit-OtpInput-font-weight: 400;
@@ -377,6 +394,10 @@
     --bit-Pivot-indicator-radius: 0.1875rem 0.1875rem 0 0;
     --bit-Pivot-divider-color: #{md(surface-variant)};
     --bit-Pivot-item-radius: 0;
+    --bit-Pivot-item-padding-inline: 1rem;
+    --bit-Pivot-focus-color: #{md(secondary)};
+    --bit-Pivot-disabled-color: #{md-on-surface(38%)};
+    --bit-Pivot-disabled-text-color: #{md-on-surface(38%)};
 
     // The switch: a 52x32dp track with a 2dp outline, its handle 16dp while off, 24dp while on and 28dp while pressed.
     --bit-Toggle-track-width: 3.25rem;
@@ -514,6 +535,119 @@
     --bit-Message-radius: 0.75rem;
     --bit-Badge-fill-background: #{md(error)};
     --bit-Badge-fill-color: #{md(on-error)};
+
+    // No Material counterpart: a drop area with 12dp corners whose call to action is a text button, a dragged file tints
+    // it secondary-container, and each file an outlined card with a linear progress indicator.
+    --bit-FileUpload-drop-area-radius: #{$bit-shape-radius-md};
+    --bit-FileUpload-drop-area-background: transparent;
+    --bit-FileUpload-drop-area-border-color: #{md(outline)};
+    --bit-FileUpload-drop-area-color: #{md(on-surface-variant)};
+    --bit-FileUpload-drop-area-icon-color: #{md(primary)};
+    --bit-FileUpload-drop-area-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-FileUpload-drop-area-hover-border-color: #{md(primary)};
+    --bit-FileUpload-drop-background: #{md(secondary-container)};
+    --bit-FileUpload-drop-border-color: #{md(primary)};
+    --bit-FileUpload-drop-color: #{md(on-secondary-container)};
+    --bit-FileUpload-drop-reject-background: #{md(error-container)};
+    --bit-FileUpload-drop-reject-border-color: #{md(error)};
+    --bit-FileUpload-drop-reject-color: #{md(on-error-container)};
+    --bit-FileUpload-label-color: #{md(primary)};
+    --bit-FileUpload-label-font-size: 0.875rem;
+    --bit-FileUpload-label-font-weight: 500;
+    --bit-FileUpload-label-radius: #{$bit-shape-radius-full};
+    --bit-FileUpload-label-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-FileUpload-label-hover-color: #{md(primary)};
+    --bit-FileUpload-label-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-FileUpload-description-color: #{md(on-surface-variant)};
+    --bit-FileUpload-description-font-size: 0.75rem;
+    --bit-FileUpload-invalid-color: #{md(error)};
+    --bit-FileUpload-error-color: #{md(error)};
+    --bit-FileUpload-focus-color: #{md(secondary)};
+    --bit-FileUpload-disabled-background: transparent;
+    --bit-FileUpload-disabled-border-color: #{md-on-surface(12%)};
+    --bit-FileUpload-disabled-color: #{md-on-surface(38%)};
+    --bit-FileUpload-item-radius: #{$bit-shape-radius-md};
+    --bit-FileUpload-item-background: transparent;
+    --bit-FileUpload-item-border-color: #{md(outline-variant)};
+    --bit-FileUpload-item-hover-border-color: #{md(outline)};
+    --bit-FileUpload-item-color: #{md(on-surface)};
+    --bit-FileUpload-item-font-size: 0.875rem;
+    --bit-FileUpload-item-font-weight: 400;
+    --bit-FileUpload-item-meta-font-size: 0.75rem;
+    --bit-FileUpload-preloaded-color: #{md(on-surface-variant)};
+    --bit-FileUpload-paused-color: #{md(primary)};
+    --bit-FileUpload-progress-color: #{md(primary)};
+    --bit-FileUpload-progress-track-color: #{md(secondary-container)};
+    --bit-FileUpload-progress-height: 0.25rem;
+    --bit-FileUpload-progress-radius: #{$bit-shape-radius-full};
+    --bit-FileUpload-preview-background: #{md(surface-container-high)};
+    --bit-FileUpload-preview-icon-color: #{md(on-surface-variant)};
+    --bit-FileUpload-preview-radius: #{$bit-shape-radius-sm};
+    --bit-FileUpload-action-color: #{md(on-surface-variant)};
+    --bit-FileUpload-action-hover-color: #{md(on-surface-variant)};
+    --bit-FileUpload-action-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-FileUpload-batch-action-color: #{md(primary)};
+    --bit-FileUpload-batch-action-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-FileUpload-spinner-color: #{md(primary)};
+
+    // No Material counterpart: the color roles in Material's shapes, a 12dp saturation area, full-pill tracks under
+    // round handles, outlined 4dp fields and round swatches ringed in primary once picked.
+    --bit-ColorPicker-radius: #{$bit-shape-radius-md};
+    --bit-ColorPicker-saturation-radius: #{$bit-shape-radius-md};
+    --bit-ColorPicker-border-color: #{md(outline-variant)};
+    --bit-ColorPicker-track-radius: #{$bit-shape-radius-full};
+    --bit-ColorPicker-thumb-color: #{md(surface)};
+    --bit-ColorPicker-thumb-ring-color: #{md(surface)};
+    --bit-ColorPicker-thumb-shadow: var(--md-sys-elevation-level1);
+    --bit-ColorPicker-preview-radius: #{$bit-shape-radius-md};
+    --bit-ColorPicker-field-background: transparent;
+    --bit-ColorPicker-field-color: #{md(on-surface)};
+    --bit-ColorPicker-field-label-color: #{md(on-surface-variant)};
+    --bit-ColorPicker-field-radius: #{$bit-shape-radius-xs};
+    --bit-ColorPicker-caption-font-size: 0.75rem;
+    --bit-ColorPicker-label-color: #{md(on-surface-variant)};
+    --bit-ColorPicker-swatch-radius: #{$bit-shape-radius-full};
+    --bit-ColorPicker-swatch-ring-color: #{md(primary)};
+    --bit-ColorPicker-invalid-color: #{md(error)};
+    --bit-ColorPicker-focus-color: #{md(secondary)};
+    --bit-ColorPicker-button-color: #{md(on-surface-variant)};
+    --bit-ColorPicker-button-radius: #{$bit-shape-radius-full};
+    --bit-ColorPicker-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-ColorPicker-button-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+
+    // A list's loading and empty text in on-surface-variant, and its load-more a text button.
+    --bit-BasicList-loading-color: #{md(on-surface-variant)};
+    --bit-BasicList-spinner-color: #{md(primary)};
+    --bit-BasicList-empty-color: #{md(on-surface-variant)};
+    --bit-BasicList-focus-color: #{md(secondary)};
+    --bit-BasicList-load-more-background: transparent;
+    --bit-BasicList-load-more-color: #{md(primary)};
+    --bit-BasicList-load-more-font-size: 0.875rem;
+    --bit-BasicList-load-more-font-weight: 500;
+    --bit-BasicList-load-more-hover-color: #{md(primary)};
+    --bit-BasicList-load-more-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-BasicList-load-more-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-BasicList-disabled-color: #{md-on-surface(38%)};
+
+    // The carousel: items 8dp apart, its arrows 40dp icon buttons on surface-container-high (.m3-carousel-button-icon),
+    // and the current page a primary pill among outline-variant dots.
+    --bit-Carousel-gap: 0.5rem;
+    --bit-Carousel-button-size: 1.5rem;
+    --bit-Carousel-button-background: transparent;
+    --bit-Carousel-button-hover-background: transparent;
+    --bit-Carousel-button-color: #{md(on-surface-variant)};
+    --bit-Carousel-button-hover-color: #{md(on-surface-variant)};
+    --bit-Carousel-button-opacity: 1;
+    --bit-Carousel-button-hover-opacity: 1;
+    --bit-Carousel-dot-size: 0.5rem;
+    --bit-Carousel-dots-gap: 0.5rem;
+    --bit-Carousel-dot-radius: #{$bit-shape-radius-full};
+    --bit-Carousel-dot-color: #{md(outline-variant)};
+    --bit-Carousel-dot-hover-color: #{md(outline)};
+    --bit-Carousel-dot-current-color: #{md(primary)};
+    --bit-Carousel-dot-current-hover-color: #{md(primary)};
+    --bit-Carousel-dot-current-length: 1.5rem;
+    --bit-Carousel-focus-color: #{md(secondary)};
 }
 
 $material-scope: '[data-design-system="material"]';
@@ -864,6 +998,11 @@ $material-button-corner: 1.75rem;
 
     .m3-tab {
         font-weight: 500;
+
+        &[aria-selected="true"]:hover {
+            color: #{md(primary)};
+            background-color: color-mix(in srgb, #{md(primary)} 8%, transparent);
+        }
     }
 
     // Material leaves 4dp of the surface between a determinate bar and its track: https://github.com/bitfoundation/bitplatform/issues/15828
@@ -921,6 +1060,29 @@ $material-button-corner: 1.75rem;
 
     .m3-menu {
         padding: 0.25rem;
+    }
+
+    .m3-action-button:has(i) {
+        padding-inline: 0.75rem 1rem;
+    }
+
+    .m3-carousel-button-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: #{$bit-shape-radius-full};
+        background-color: #{md(surface-container-high)};
+        transition: background-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+
+    .m3-carousel-button:hover .m3-carousel-button-icon {
+        background-color: #{md-layer(md(on-surface-variant), md(surface-container-high), 8%)};
+    }
+
+    .m3-carousel-button:active .m3-carousel-button-icon {
+        background-color: #{md-layer(md(on-surface-variant), md(surface-container-high), 10%)};
     }
 
     .m3-menu-item {
