@@ -184,7 +184,7 @@ public class UserFeaturesAndQuotasTests
         await using var server = new AppTestServer();
         await server.Build().Start(cancellationToken);
 
-        var maxVoiceCallMinutes = server.ApiApp.Services.GetRequiredService<ServerApiSettings>().MaxVoiceCallMinutes;
+        var maxVoiceCallMinutes = server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value.MaxVoiceCallMinutes;
 
         await using var adminClient = server.CreateAppClient();
         var (_, adminId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
