@@ -127,6 +127,13 @@
         min-height: 0;
     }
 
+    .details-tabs-body {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+    }
+
     .tab-list {
         flex: 1;
         gap: 0.5rem;

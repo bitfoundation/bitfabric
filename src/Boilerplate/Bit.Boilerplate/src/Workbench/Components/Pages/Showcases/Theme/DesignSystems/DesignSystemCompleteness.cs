@@ -120,7 +120,7 @@ public static class DesignSystemCompleteness
             new(NotStarted, Hig("page-controls"))),
 
         new("BitPivot", "navs",
-            new(Complete, Fluent("tablist"), Storybook("components-tablist")),
+            new(Workaround, Fluent("tablist"), Storybook("components-tablist"), Issue: Fluent2ApiIssue),
             new(Partial, Material("tabs")),
             new(Workaround, Hig("segmented-controls"), Issue: GlassApiIssue)),
         new("BitNavBar", "navs",
