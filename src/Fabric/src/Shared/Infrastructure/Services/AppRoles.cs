@@ -21,8 +21,8 @@ public class AppRoles
 
     /// <summary>
     /// Roles the system itself depends on, so they may not be renamed or deleted.
-    /// <see cref="Members"/> is included because new accounts are assigned to it by name during sign-up
-    /// (See UserManagerExtensions.CreateUserWithMembersRole).
+    /// <see cref="Members"/> is included because a team's invitees are assigned to it by name
+    /// (See UserManagerExtensions.AssignMembersRole).
     /// </summary>
     public static bool IsBuiltInRole(string name)
     {

@@ -76,7 +76,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             await userPhoneNumberStore.SetPhoneNumberAsync(userToAdd, request.PhoneNumber!, cancellationToken);
         }
 
-        await userManager.CreateUserWithMembersRole(userToAdd, request.Password!);
+        await userManager.CreateUser(userToAdd, request.Password!);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaForm);
 
         await SendConfirmationToken(userToAdd, request.ReturnUrl, cancellationToken);
@@ -174,7 +174,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         EnsureSignUpIsOpen();
 
-        var user = await userManager.CreateUserWithMembersRole(request, password);
+        var user = await userManager.CreateUser(request, password);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaSignIn);
         return user;
     }

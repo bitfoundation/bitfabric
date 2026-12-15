@@ -345,16 +345,10 @@ public static partial class Program
         {
             var store = sp.GetRequiredService<AppSettingsStore>();
 
-            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null)
+            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null
+                && sp.GetRequiredService<TenantProvider>().GetCurrentTenantId() is Guid tenantId)
             {
-                try
-                {
-                    return store.GetSettings(sp.GetRequiredService<TenantProvider>().GetCurrentTenantId());
-                }
-                catch (BadRequestException)
-                {
-                    // An anonymous request from a host no tenant has, such as a health probe: the whole app's settings.
-                }
+                return store.GetSettings(tenantId);
             }
 
             return sp.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue;

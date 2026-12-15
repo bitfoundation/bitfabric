@@ -106,7 +106,7 @@ public partial class FeatureGrantsTests : AppPageTest
             Name = roleName,
             NormalizedName = roleName.ToUpperInvariant(),
             ConcurrencyStamp = Guid.NewGuid().ToString(),
-            TenantId = TenantConfiguration.FallbackTenantId
+            TenantId = TenantConfiguration.SeededTenantId
         };
 
         await dbContext.Roles.AddAsync(role, TestContext.CancellationToken);
@@ -118,7 +118,7 @@ public partial class FeatureGrantsTests : AppPageTest
         {
             UserId = userId,
             RoleId = role.Id,
-            TenantId = TenantConfiguration.FallbackTenantId
+            TenantId = TenantConfiguration.SeededTenantId
         }, TestContext.CancellationToken);
 
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
@@ -158,13 +158,13 @@ public partial class FeatureGrantsTests : AppPageTest
 
         // Short enough to read in the user groups list, where the test clicks it.
         var userGroupName = $"test-{Guid.NewGuid().ToString("N")[..8]}";
-        var userGroup = new Role { Id = Guid.NewGuid(), Name = userGroupName, NormalizedName = userGroupName.ToUpperInvariant(), TenantId = TenantConfiguration.FallbackTenantId };
+        var userGroup = new Role { Id = Guid.NewGuid(), Name = userGroupName, NormalizedName = userGroupName.ToUpperInvariant(), TenantId = TenantConfiguration.SeededTenantId };
 
         await dbContext.Roles.AddAsync(userGroup, TestContext.CancellationToken);
-        await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = userGroup.Id, TenantId = TenantConfiguration.FallbackTenantId }, TestContext.CancellationToken);
+        await dbContext.UserRoles.AddAsync(new() { UserId = userId, RoleId = userGroup.Id, TenantId = TenantConfiguration.SeededTenantId }, TestContext.CancellationToken);
 
         // Accepted, which is what selects the store at her sign-in, and so what brings the group's features into her token.
-        await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
+        await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.SeededTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, TestContext.CancellationToken);
 
         await dbContext.SaveChangesAsync(TestContext.CancellationToken);
 

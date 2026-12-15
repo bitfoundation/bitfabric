@@ -1,19 +1,8 @@
-using Bit.Fabric.Server.Api.Features.Tenants;
-
 namespace Bit.Fabric.Server.Api.Features.PushNotification;
 
 public class PushNotificationSubscription
 {
     public int Id { get; set; }
-
-    /// <summary>
-    /// The tenant this device last subscribed from, so that a broadcast can reach a device with no
-    /// <see cref="UserSession"/> to carry one - which is what an anonymous visitor's row is.
-    /// </summary>
-    public Guid TenantId { get; set; }
-
-    [ForeignKey(nameof(TenantId))]
-    public Tenant? Tenant { get; set; }
 
     [Required]
     public string? DeviceId { get; set; }

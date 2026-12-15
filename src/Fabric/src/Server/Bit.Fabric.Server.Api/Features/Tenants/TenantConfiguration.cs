@@ -3,10 +3,9 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
 {
     /// <summary>
-    /// The default tenant that gets created by this entity type configuration and is used by all data seeds.
-    /// It's also used as the fallback tenant by TenantProvider.
+    /// The Store team that gets created by this entity type configuration: the test accounts' team, which every data seed uses.
     /// </summary>
-    public static readonly Guid FallbackTenantId = Guid.Parse("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1");
+    public static readonly Guid SeededTenantId = Guid.Parse("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1");
 
     public void Configure(EntityTypeBuilder<Tenant> builder)
     {
@@ -14,7 +13,7 @@ public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
 
         builder.HasData(new Tenant
         {
-            Id = FallbackTenantId,
+            Id = SeededTenantId,
             Name = "store",
             Title = "Store",
             IsActive = true,

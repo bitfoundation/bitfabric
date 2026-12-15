@@ -6,7 +6,7 @@ namespace Bit.Fabric.Server.Api.Features.Projects;
 
 /// <summary>
 /// The current team's projects (bitfabric-internal/specs/monitoring.md, Projects and environments). A selected team is
-/// required: without one a write would land in the fallback tenant every tenant-less user shares.
+/// required, since a project belongs to one.
 /// </summary>
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), Authorize(Policy = AuthPolicies.TENANT_SELECTED)]

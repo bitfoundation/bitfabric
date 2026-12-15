@@ -179,19 +179,21 @@ public partial class AppDbContext
     }
 
     private TenantProvider tenantProvider => field ??= this.GetService<TenantProvider>();
-    private Guid CurrentTenantId => tenantProvider.GetCurrentTenantId();
+    private Guid? CurrentTenantId => tenantProvider.GetCurrentTenantId();
 
     private void StampTenantId(EntityEntry entry)
     {
         if (entry is { State: EntityState.Added, Entity: ITenantAware { TenantId: var tenantId } } && tenantId == default)
         {
-            entry.Property(nameof(ITenantAware.TenantId)).CurrentValue = CurrentTenantId;
+            entry.Property(nameof(ITenantAware.TenantId)).CurrentValue = CurrentTenantId
+                ?? throw new InvalidOperationException($"A {entry.Entity.GetType().Name} was added without a team: assign its TenantId, or require AuthPolicies.TENANT_SELECTED.");
         }
     }
 
     /// <summary>
     /// While reads are protected by the following row level security global query filters, INSERTs/Creates get their
     /// TenantId stamped by <see cref="StampTenantId"/> as soon as they're added, when it is still default, resolved through TenantProvider.
+    /// A request without a team reads none of these rows and can't add one.
     /// A controller only assigns it explicitly when the row belongs to a tenant other than the current one
     /// (See TenantController.Create as an example).
     /// </summary>

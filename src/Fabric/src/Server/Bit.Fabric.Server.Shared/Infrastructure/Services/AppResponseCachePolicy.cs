@@ -103,10 +103,9 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
             context.CacheVaryByRules.VaryByValues.Add("Culture", FormattableString.Invariant($"{CultureInfo.CurrentCulture.Name}|{CultureInfo.CurrentUICulture.Name}"));
         }
 
-        // An authenticated request resolves its tenant from the user's claim rather than from the host (See TenantProvider),
-        // and tenant scoped entities are filtered by that tenant (See AppDbContext.ConfigureTenantAwareEntity). Without this
-        // rule two users of different tenants on the same host would share a single entry, so a UserAgnostic endpoint like
-        // ProductViewController would serve one tenant's rows to another.
+        // An authenticated request reads its tenant from the user's claim (See TenantProvider), and tenant scoped entities
+        // are filtered by that tenant (See AppDbContext.ConfigureTenantAwareEntity). Without this rule two users of different
+        // tenants would share a single entry, so a UserAgnostic endpoint would serve one tenant's rows to another.
         var currentTenantId = context.HttpContext.User.GetTenantId();
         if (currentTenantId is not null)
         {

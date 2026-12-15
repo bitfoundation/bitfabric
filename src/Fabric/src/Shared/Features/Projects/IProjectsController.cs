@@ -5,7 +5,7 @@ namespace Bit.Fabric.Shared.Features.Projects;
 /// <summary>
 /// The current team's projects (bitfabric-internal/specs/monitoring.md, Projects and environments): each with its
 /// environments and its license. A project's environments are read and changed through IMonitoringsController. Every
-/// action needs a selected team, never the fallback tenant.
+/// action needs a selected team.
 /// </summary>
 [Route("api/v1/[controller]/[action]/"), AuthorizedApi]
 public interface IProjectsController : IAppController

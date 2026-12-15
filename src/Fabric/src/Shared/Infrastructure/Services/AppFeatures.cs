@@ -22,9 +22,6 @@ public class AppFeatures
         /// The value can be anything (1.0, 1.0.0, m-1.0, m-ai etc), but it has to be unique.
         /// The reason behind small feature values is that they're stored in jwt token, so in order to keep jwt token payload small, such a short-unique values has been assigned.
         /// </summary>
-        [Display(Name = nameof(AppStrings.FeatureSystemPromptsWrite), Description = nameof(AppStrings.FeatureSystemPromptsWriteDescription))]
-        public const string SystemPrompts_Write = "1.0";
-
         [Display(Name = nameof(AppStrings.FeatureRolesManage), Description = nameof(AppStrings.FeatureRolesManageDescription))]
         public const string Roles_Manage = "1.1";
 
@@ -89,6 +86,12 @@ public class AppFeatures
         /// </summary>
         [Display(Name = nameof(AppStrings.FeatureFreeLicensesManage), Description = nameof(AppStrings.FeatureFreeLicensesManageDescription))]
         public const string FreeLicenses_Manage = "2.6";
+
+        /// <summary>
+        /// A System feature, so global admins only: the AI chat has one prompt of each kind, which every visitor and team gets.
+        /// </summary>
+        [Display(Name = nameof(AppStrings.FeatureSystemPromptsWrite), Description = nameof(AppStrings.FeatureSystemPromptsWriteDescription))]
+        public const string SystemPrompts_Write = "2.7";
     }
 
     public class AdminPanel

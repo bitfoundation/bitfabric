@@ -65,7 +65,7 @@ public partial class ServerDiagnosticService
             // The row RevokeSession acts on, so a misbehaving session can be named.
             caller.AppendLine($"UserSessionId: {user.GetSessionId()}");
         }
-        caller.AppendLine($"TenantId: {ReadTenantId()}");
+        caller.AppendLine($"TenantId: {tenantProvider.GetCurrentTenantId()?.ToString() ?? "none"}");
         caller.AppendLine($"Culture => C: {CultureInfo.CurrentCulture.Name}, UC: {CultureInfo.CurrentUICulture.Name}");
 
         StringBuilder headers = new();
@@ -128,22 +128,6 @@ public partial class ServerDiagnosticService
             return "(present, redacted)";
 
         return value;
-    }
-
-    /// <summary>
-    /// Which tenant this call resolves to, or why it does not: resolution reads the host, so an untrusted origin
-    /// throws - which must not take the rest of the report down with it.
-    /// </summary>
-    private string ReadTenantId()
-    {
-        try
-        {
-            return tenantProvider.GetCurrentTenantId().ToString();
-        }
-        catch (Exception exp)
-        {
-            return exp.Message;
-        }
     }
 
     /// <summary>Where the links this server mails would point, or why that could not be worked out.</summary>

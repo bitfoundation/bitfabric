@@ -1,5 +1,3 @@
-
-using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Chatbot;
 
 namespace Bit.Fabric.Server.Api.Features.Chatbot;
@@ -8,8 +6,7 @@ public class SystemPromptConfiguration : IEntityTypeConfiguration<SystemPrompt>
 {
     public void Configure(EntityTypeBuilder<SystemPrompt> builder)
     {
-        // The prompt kind must be unique within the tenant, not globally.
-        builder.HasIndex(sp => new { sp.TenantId, sp.PromptKind })
+        builder.HasIndex(sp => sp.PromptKind)
             .IsUnique();
 
         var defaultVersion = 1;
@@ -20,12 +17,8 @@ public class SystemPromptConfiguration : IEntityTypeConfiguration<SystemPrompt>
             PromptKind = PromptKind.Support,
             Version = defaultVersion,
             Markdown = GetInitialSystemPromptMarkdown(),
-            TenantId = TenantConfiguration.FallbackTenantId,
         });
-
     }
-
-    // These prompts are public, so they're re-used as the default system prompts of newly created tenants (See TenantController.Create).
 
     public static string GetInitialSystemPromptMarkdown()
     {

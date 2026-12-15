@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Bit.Fabric.Server.Api.Features.Identity.Services;
 using Bit.Fabric.Shared.Features.Chatbot;
 
 namespace Bit.Fabric.Server.Api.Features.Chatbot;
@@ -31,12 +30,13 @@ public static partial class SystemPromptProvider
     [GeneratedRegex(@"[^\p{L}\p{N}._\-/()+]+")]
     private static partial Regex UnsafeVariableCharacters();
 
+    public static string CacheKey(PromptKind promptKind) => $"SystemPrompt_{promptKind}";
+
     public static string GetSystemPrompt(PromptKind promptKind, IServiceProvider sp)
     {
         var cache = sp.GetRequiredService<IFusionCache>();
         var dbContext = sp.GetRequiredService<AppDbContext>();
-        var tenantId = sp.GetRequiredService<TenantProvider>().GetCurrentTenantId();
-        var cacheKey = $"SystemPrompt_{tenantId}_{promptKind}";
+        var cacheKey = CacheKey(promptKind);
         var result = cache.GetOrSet(
             cacheKey, _ =>
             {
