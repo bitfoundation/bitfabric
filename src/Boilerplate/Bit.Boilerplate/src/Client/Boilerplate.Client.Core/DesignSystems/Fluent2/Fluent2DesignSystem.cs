@@ -86,6 +86,10 @@ public static class Fluent2DesignSystem
             new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } },
             new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } },
             new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
+            new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestions = "fluent2-own-colors" }, ScrollToLatest = new() { Root = "fluent2-own-colors" } } },
+            new BitAiEmptyStateParams { Classes = new() { Suggestions = "fluent2-own-colors" } },
+            new BitAiScrollToLatestParams { Classes = new() { Root = "fluent2-own-colors" } },
+            new BitAiToolApprovalParams { Classes = new() { Actions = "fluent2-own-colors" } },
             new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
             new BitNavBarParams
             {
