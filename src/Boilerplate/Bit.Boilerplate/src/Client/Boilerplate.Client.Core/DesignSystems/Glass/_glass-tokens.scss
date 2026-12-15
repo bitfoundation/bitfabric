@@ -19,6 +19,9 @@
 
 @mixin glass-role-colors($theme) {
     @include glass-system-colors($theme);
+    // A switch's and a slider's knob, and the label on a tinted fill or a badge, stay white in dark.
+    --glass-knob: #FFFFFF;
+    --glass-on-fill: #FFFFFF;
 
     @if $theme == 1 {
         --glass-bg: #F2F2F7;
