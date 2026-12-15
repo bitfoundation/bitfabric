@@ -20,6 +20,9 @@ public static class MaterialDesignSystem
     /// </summary>
     public const string FieldVariant = "m3-field-outlined";
 
+    // The supporting text under a field, inset 16dp like its input.
+    private const string Support = "m3-field-support";
+
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
         BitNavClassStyles navClasses = new() { Item = "m3-nav-item", SelectedItemContainer = "m3-nav-selected" };
@@ -29,12 +32,29 @@ public static class MaterialDesignSystem
             new BitButtonParams { Classes = new() { Root = "m3-button" } },
             new BitActionButtonParams { Classes = new() { Root = "m3-button" } },
             new BitToggleButtonParams { Classes = new() { Root = "m3-button m3-toggle-button" } },
-            new BitTextFieldParams { Classes = new() { Root = $"m3-field {FieldVariant}", InputWrapper = "m3-field-wrapper", Label = "m3-field-label", FieldGroup = "m3-field-box" } },
-            new BitSearchBoxParams { Classes = new() { InputContainer = "m3-search" } },
-            new BitNumberFieldParams { Classes = new() { InputContainer = "m3-field-box" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "m3-field-box" } },
+            new BitTextFieldParams { Classes = new() { Root = $"m3-field {FieldVariant}", InputWrapper = "m3-field-wrapper", Label = "m3-field-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, Footer = Support } },
+            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "m3-search" } },
+            new BitNumberFieldParams { Classes = new() { Root = "m3-float", LabelContainer = "m3-float-contents", Label = "m3-float-label", InputContainer = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support } },
+            new BitDatePickerParams
+            {
+                Classes = new()
+                {
+                    Root = "m3-float",
+                    Label = "m3-float-label",
+                    InputContainer = "m3-field-box m3-date-field",
+                    ErrorMessageContainer = Support,
+                    DescriptionContainer = Support,
+                    TodayDayButton = "m3-today",
+                    SelectedDayButton = "m3-day-selected"
+                }
+            },
             DropdownParameters<BitDropdownItem<string>, string>(),
             DropdownParameters<BitDropdownOption<string>, string>(),
+            new BitOtpInputParams { Classes = new() { Input = "m3-otp-cell" } },
+            new BitPhoneInputParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } },
+            new BitTimeZonePickerParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Field = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } },
+            new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } },
+            new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } },
             new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } },
             new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
@@ -54,5 +74,5 @@ public static class MaterialDesignSystem
 
     // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
     private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()
-        => new() { Classes = new() { Container = "m3-field-box", Callout = "m3-menu", ItemButton = "m3-menu-item" } };
+        => new() { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Container = "m3-field-box", TextContainer = "m3-dropdown-text", ErrorMessageContainer = Support, DescriptionContainer = Support, Callout = "m3-menu", ItemButton = "m3-menu-item" } };
 }

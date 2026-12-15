@@ -112,19 +112,220 @@
     --bit-SearchBox-border-color: transparent;
     --bit-SearchBox-hover-border-color: transparent;
     --bit-SearchBox-font-size: 1rem;
-    --bit-SearchBox-padding: 0 1rem;
+    --bit-SearchBox-padding: 1rem;
+    --bit-SearchBox-icon-size: 1.5rem;
     --bit-SearchBox-icon-color: #{md(on-surface)};
     --bit-SearchBox-placeholder-color: #{md(on-surface-variant)};
 
+    --bit-SearchBox-disabled-background: #{md-on-surface(4%)};
+    --bit-SearchBox-disabled-color: #{md-on-surface(38%)};
+    --bit-SearchBox-focus-color: #{md(secondary)};
+    --bit-SearchBox-invalid-color: #{md(error)};
+    --bit-SearchBox-color: #{md(on-surface)};
+    --bit-SearchBox-hover-icon-color: #{md(on-surface)};
+    --bit-SearchBox-clear-button-color: #{md(on-surface-variant)};
+    --bit-SearchBox-clear-button-hover-color: #{md(on-surface-variant)};
+    --bit-SearchBox-clear-button-hover-background: #{md-layer(md(on-surface-variant), md(surface-container-high), 8%)};
+    --bit-SearchBox-clear-button-active-background: #{md-layer(md(on-surface-variant), md(surface-container-high), 10%)};
+    --bit-SearchBox-search-button-background: transparent;
+    --bit-SearchBox-search-button-color: #{md(on-surface-variant)};
+    --bit-SearchBox-search-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-SearchBox-search-button-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-SearchBox-description-color: #{md(on-surface-variant)};
+    --bit-SearchBox-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-SearchBox-item-selected-background: #{md(tertiary-container)};
+    --bit-SearchBox-item-selected-color: #{md(on-tertiary-container)};
+    --bit-SearchBox-item-selected-border-color: transparent;
+    --bit-SearchBox-callout-radius: #{$bit-shape-radius-lg};
+    --bit-SearchBox-callout-border-color: transparent;
+
+    // The fields below take the outlined text field's box: 56dp, 4dp corners, a 1dp outline that turns on-surface on
+    // hover, no fill when disabled, and body-large text; .m3-field-box draws the 2dp primary outline of focus.
     --bit-Dropdown-min-height: 3.5rem;
     --bit-Dropdown-font-size: 1rem;
+    --bit-Dropdown-radius: 0.25rem;
     --bit-Dropdown-border-color: #{md(outline)};
     --bit-Dropdown-hover-border-color: #{md(on-surface)};
     --bit-Dropdown-background: transparent;
+    --bit-Dropdown-color: #{md(on-surface)};
     --bit-Dropdown-label-color: #{md(on-surface-variant)};
+    --bit-Dropdown-label-font-size: 1rem;
     --bit-Dropdown-placeholder-color: #{md(on-surface-variant)};
     --bit-Dropdown-icon-color: #{md(on-surface-variant)};
     --bit-Dropdown-focus-color: #{md(primary)};
+    --bit-Dropdown-invalid-color: #{md(error)};
+    --bit-Dropdown-description-color: #{md(on-surface-variant)};
+    --bit-Dropdown-description-font-size: 0.75rem;
+    --bit-Dropdown-disabled-background: transparent;
+    --bit-Dropdown-disabled-border-color: #{md-on-surface(12%)};
+    --bit-Dropdown-disabled-color: #{md-on-surface(38%)};
+    --bit-Dropdown-callout-radius: #{$bit-shape-radius-lg};
+    --bit-Dropdown-callout-shadow: var(--md-sys-elevation-level2);
+    --bit-Dropdown-divider-color: #{md(outline-variant)};
+    --bit-Dropdown-header-color: #{md(on-surface-variant)};
+    // A selected item of a multi-select dropdown is an input chip: 8dp corners and an outline-variant edge.
+    --bit-Dropdown-chip-background: transparent;
+    --bit-Dropdown-chip-border-color: #{md(outline-variant)};
+    --bit-Dropdown-chip-color: #{md(on-surface-variant)};
+    --bit-Dropdown-chip-radius: #{$bit-shape-radius-sm};
+
+    --bit-NumberField-height: 3.5rem;
+    --bit-NumberField-font-size: 1rem;
+    --bit-NumberField-padding-inline: 1rem;
+    --bit-NumberField-background: transparent;
+    --bit-NumberField-border-color: #{md(outline)};
+    --bit-NumberField-hover-border-color: #{md(on-surface)};
+    --bit-NumberField-focus-color: #{md(primary)};
+    --bit-NumberField-color: #{md(on-surface)};
+    --bit-NumberField-label-color: #{md(on-surface-variant)};
+    --bit-NumberField-label-font-size: 1rem;
+    --bit-NumberField-placeholder-color: #{md(on-surface-variant)};
+    --bit-NumberField-icon-color: #{md(on-surface-variant)};
+    --bit-NumberField-error-color: #{md(error)};
+    --bit-NumberField-description-color: #{md(on-surface-variant)};
+    --bit-NumberField-description-font-size: 0.75rem;
+    --bit-NumberField-disabled-background: transparent;
+    --bit-NumberField-disabled-color: #{md-on-surface(38%)};
+    --bit-NumberField-affix-background: transparent;
+    --bit-NumberField-affix-color: #{md(on-surface-variant)};
+    --bit-NumberField-button-color: #{md(on-surface-variant)};
+    --bit-NumberField-button-hover-color: #{md(on-surface-variant)};
+    --bit-NumberField-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-NumberField-button-active-color: #{md(on-surface-variant)};
+    --bit-NumberField-button-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+
+    --bit-DatePicker-input-height: 3.5rem;
+    --bit-DatePicker-input-font-size: 1rem;
+    --bit-DatePicker-input-background: transparent;
+    --bit-DatePicker-input-border-color: #{md(outline)};
+    --bit-DatePicker-input-color: #{md(on-surface)};
+    --bit-DatePicker-label-color: #{md(on-surface-variant)};
+    --bit-DatePicker-label-font-size: 1rem;
+    --bit-DatePicker-placeholder-color: #{md(on-surface-variant)};
+    --bit-DatePicker-icon-color: #{md(on-surface-variant)};
+    --bit-DatePicker-invalid-color: #{md(error)};
+    --bit-DatePicker-disabled-color: #{md-on-surface(38%)};
+    --bit-DatePicker-description-color: #{md(on-surface-variant)};
+    --bit-DatePicker-description-font-size: 0.75rem;
+    --bit-DatePicker-focus-color: #{md(secondary)};
+    // The docked date picker: surface-container-high, 16dp corners and level 3; 40dp round days in body-large, the selected
+    // one primary and today ringed in primary (.m3-today).
+    --bit-DatePicker-callout-background: #{md(surface-container-high)};
+    --bit-DatePicker-callout-radius: #{$bit-shape-radius-lg};
+    --bit-DatePicker-callout-shadow: var(--md-sys-elevation-level3);
+    --bit-DatePicker-color: #{md(on-surface)};
+    --bit-DatePicker-header-font-size: 0.875rem;
+    --bit-DatePicker-day-size: 2.5rem;
+    --bit-DatePicker-day-font-size: 1rem;
+    --bit-DatePicker-day-radius: #{$bit-shape-radius-full};
+    --bit-DatePicker-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-DatePicker-active-background: color-mix(in srgb, #{md(on-surface)} 10%, transparent);
+    --bit-DatePicker-selected-background: #{md(primary)};
+    --bit-DatePicker-selected-color: #{md(on-primary)};
+    --bit-DatePicker-selected-border-color: #{md(primary)};
+    --bit-DatePicker-today-background: transparent;
+    --bit-DatePicker-today-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-DatePicker-today-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-DatePicker-today-color: #{md(primary)};
+    --bit-DatePicker-today-radius: #{$bit-shape-radius-full};
+    --bit-DatePicker-highlighted-background: #{md(secondary-container)};
+    --bit-DatePicker-outside-day-color: #{md(on-surface-variant)};
+    --bit-DatePicker-divider-color: #{md(outline-variant)};
+    --bit-DatePicker-week-number-background: transparent;
+    --bit-DatePicker-week-number-color: #{md(on-surface-variant)};
+
+    // Each code cell is an outlined field of its own, the code in title-large.
+    --bit-OtpInput-gap: 0.5rem;
+    --bit-OtpInput-radius: 0.25rem;
+    --bit-OtpInput-font-weight: 400;
+    --bit-OtpInput-color: #{md(on-surface)};
+    --bit-OtpInput-background: transparent;
+    --bit-OtpInput-filled-background: transparent;
+    --bit-OtpInput-hover-background: transparent;
+    --bit-OtpInput-border-width: 1px;
+    --bit-OtpInput-border-color: #{md(outline)};
+    --bit-OtpInput-filled-border-color: #{md(outline)};
+    --bit-OtpInput-hover-border-color: #{md(on-surface)};
+    --bit-OtpInput-focus-border-color: #{md(primary)};
+    --bit-OtpInput-invalid-color: #{md(error)};
+    --bit-OtpInput-placeholder-color: #{md(on-surface-variant)};
+    --bit-OtpInput-label-color: #{md(on-surface-variant)};
+    --bit-OtpInput-label-font-weight: 400;
+    --bit-OtpInput-description-color: #{md(on-surface-variant)};
+    --bit-OtpInput-description-font-size: 0.75rem;
+    --bit-OtpInput-disabled-background: transparent;
+    --bit-OtpInput-disabled-border-color: #{md-on-surface(12%)};
+    --bit-OtpInput-disabled-color: #{md-on-surface(38%)};
+    --bit-OtpInput-separator-color: #{md(on-surface-variant)};
+    --bit-OtpInput-loader-color: #{md(primary)};
+    --bit-OtpInput-loader-background: #{md(secondary-container)};
+
+    // The phone and time zone fields: an outlined field whose list is an Expressive menu.
+    --bit-PhoneInput-min-height: 3.5rem;
+    --bit-PhoneInput-font-size: 1rem;
+    --bit-PhoneInput-radius: 0.25rem;
+    --bit-PhoneInput-background: transparent;
+    --bit-PhoneInput-border-color: #{md(outline)};
+    --bit-PhoneInput-hover-border-color: #{md(on-surface)};
+    --bit-PhoneInput-focus-color: #{md(primary)};
+    --bit-PhoneInput-color: #{md(on-surface)};
+    --bit-PhoneInput-caret-color: #{md(primary)};
+    --bit-PhoneInput-label-color: #{md(on-surface-variant)};
+    --bit-PhoneInput-label-font-size: 1rem;
+    --bit-PhoneInput-label-font-weight: 400;
+    --bit-PhoneInput-placeholder-color: #{md(on-surface-variant)};
+    --bit-PhoneInput-description-color: #{md(on-surface-variant)};
+    --bit-PhoneInput-footer-font-size: 0.75rem;
+    --bit-PhoneInput-invalid-color: #{md(error)};
+    --bit-PhoneInput-disabled-background: transparent;
+    --bit-PhoneInput-disabled-border-color: #{md-on-surface(12%)};
+    --bit-PhoneInput-disabled-color: #{md-on-surface(38%)};
+    --bit-PhoneInput-separator-color: #{md(outline-variant)};
+    --bit-PhoneInput-dropdown-background: transparent;
+    --bit-PhoneInput-dropdown-color: #{md(on-surface)};
+    --bit-PhoneInput-dropdown-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-PhoneInput-button-color: #{md(on-surface-variant)};
+    --bit-PhoneInput-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-PhoneInput-callout-background: #{md(surface-container-low)};
+    --bit-PhoneInput-callout-border-color: transparent;
+    --bit-PhoneInput-callout-radius: #{$bit-shape-radius-lg};
+    --bit-PhoneInput-callout-shadow: var(--md-sys-elevation-level2);
+    --bit-PhoneInput-item-height: 2.75rem;
+    --bit-PhoneInput-item-color: #{md(on-surface)};
+    --bit-PhoneInput-item-code-color: #{md(on-surface-variant)};
+    --bit-PhoneInput-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-PhoneInput-item-selected-background: #{md(tertiary-container)};
+    --bit-PhoneInput-item-selected-color: #{md(on-tertiary-container)};
+    --bit-TimeZonePicker-min-height: 3.5rem;
+    --bit-TimeZonePicker-font-size: 1rem;
+    --bit-TimeZonePicker-radius: 0.25rem;
+    --bit-TimeZonePicker-background: transparent;
+    --bit-TimeZonePicker-border-color: #{md(outline)};
+    --bit-TimeZonePicker-hover-border-color: #{md(on-surface)};
+    --bit-TimeZonePicker-focus-color: #{md(primary)};
+    --bit-TimeZonePicker-color: #{md(on-surface)};
+    --bit-TimeZonePicker-caret-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-label-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-label-font-size: 1rem;
+    --bit-TimeZonePicker-label-font-weight: 400;
+    --bit-TimeZonePicker-placeholder-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-offset-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-description-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-footer-font-size: 0.75rem;
+    --bit-TimeZonePicker-invalid-color: #{md(error)};
+    --bit-TimeZonePicker-disabled-background: transparent;
+    --bit-TimeZonePicker-disabled-border-color: #{md-on-surface(12%)};
+    --bit-TimeZonePicker-disabled-color: #{md-on-surface(38%)};
+    --bit-TimeZonePicker-callout-background: #{md(surface-container-low)};
+    --bit-TimeZonePicker-callout-border-color: transparent;
+    --bit-TimeZonePicker-callout-radius: #{$bit-shape-radius-lg};
+    --bit-TimeZonePicker-callout-shadow: var(--md-sys-elevation-level2);
+    --bit-TimeZonePicker-item-height: 2.75rem;
+    --bit-TimeZonePicker-item-color: #{md(on-surface)};
+    --bit-TimeZonePicker-item-country-color: #{md(on-surface-variant)};
+    --bit-TimeZonePicker-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-TimeZonePicker-item-selected-background: #{md(tertiary-container)};
+    --bit-TimeZonePicker-item-selected-color: #{md(on-tertiary-container)};
 
     // The navigation bar: surface-container, a 56x32dp secondary-container pill behind the selected icon, and
     // label-medium.
@@ -195,14 +396,49 @@
     --bit-Toggle-thumb-active-scale: 1;
     --bit-Toggle-focus-color: #{md(secondary)};
 
+    // The checkbox and the radio button: 18dp and 20dp in on-surface-variant, primary once selected, 38% on-surface when
+    // disabled; their 40dp state layer is drawn by .m3-checkbox-layer and .m3-radio.
     --bit-Checkbox-border-color: #{md(on-surface-variant)};
     --bit-Checkbox-hover-border-color: #{md(on-surface)};
+    --bit-Checkbox-hover-background: transparent;
+    --bit-Checkbox-checked-hover-background: #{md(primary)};
     --bit-Checkbox-border-width: 0.125rem;
     --bit-Checkbox-radius: 0.125rem;
     --bit-Checkbox-box-size: 1.125rem;
+    --bit-Checkbox-gap: 0.75rem;
+    --bit-Checkbox-color: #{md(on-surface)};
+    --bit-Checkbox-description-color: #{md(on-surface-variant)};
+    --bit-Checkbox-disabled-color: #{md-on-surface(38%)};
+    --bit-Checkbox-disabled-text-color: #{md-on-surface(38%)};
+    --bit-Checkbox-focus-color: #{md(secondary)};
+    --bit-Checkbox-indeterminate-color: #{md(primary)};
+    --bit-Checkbox-indeterminate-size: 0;
     --bit-ChoiceGroup-circle-color: #{md(on-surface-variant)};
     --bit-ChoiceGroup-circle-hover-color: #{md(on-surface)};
     --bit-ChoiceGroup-circle-border-width: 0.125rem;
+    --bit-ChoiceGroup-circle-size: 1.25rem;
+    --bit-ChoiceGroup-dot-size: 0.625rem;
+    --bit-ChoiceGroup-dot-hover-color: transparent;
+    --bit-ChoiceGroup-hover-color: #{md(primary)};
+    --bit-ChoiceGroup-disabled-color: #{md-on-surface(38%)};
+    --bit-ChoiceGroup-disabled-text-color: #{md-on-surface(38%)};
+    --bit-ChoiceGroup-focus-color: #{md(secondary)};
+    --bit-ChoiceGroup-invalid-color: #{md(error)};
+    --bit-ChoiceGroup-item-content-gap: 0.75rem;
+    --bit-ChoiceGroup-item-color: #{md(on-surface)};
+    --bit-ChoiceGroup-item-checked-font-weight: 400;
+    --bit-ChoiceGroup-label-color: #{md(on-surface-variant)};
+    --bit-ChoiceGroup-description-color: #{md(on-surface-variant)};
+    --bit-ChoiceGroup-item-description-color: #{md(on-surface-variant)};
+    // The Outline and Fill items are M3's outlined and filled cards, the selected one in secondary-container.
+    --bit-ChoiceGroup-outline-item-border-color: #{md(outline-variant)};
+    --bit-ChoiceGroup-item-hover-border-color: #{md(outline-variant)};
+    --bit-ChoiceGroup-outline-item-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-ChoiceGroup-fill-item-background: #{md(surface-container-highest)};
+    --bit-ChoiceGroup-fill-item-hover-background: #{md-layer(md(on-surface), md(surface-container-highest), 8%)};
+    --bit-ChoiceGroup-item-checked-background: #{md(secondary-container)};
+    --bit-ChoiceGroup-item-checked-border-color: #{md(secondary-container)};
+    --bit-ChoiceGroup-text-item-background: #{md(surface-container-highest)};
 
     // The Expressive slider's 16dp track: primary where it is set, secondary-container beyond.
     --bit-Slider-rail-size: 1rem;
@@ -409,13 +645,199 @@ $material-button-corner: 1.75rem;
         }
     }
 
-    // The fields without a floating label of their own (date, number, dropdown) keep the outlined field's 56dp box.
     .m3-field-box {
         min-height: 3.5rem;
     }
 
+    .m3-field-box:has(input:disabled) {
+        border: 1px solid #{md-on-surface(12%)};
+    }
+
+    .m3-field-support {
+        padding-inline: 1rem;
+    }
+
+    .m3-dropdown-text {
+        padding-inline-start: 1rem;
+    }
+
+    .m3-date-field {
+        --bit-clr-bg-dis: transparent;
+        --bit-clr-brd-dis: #{md-on-surface(12%)};
+        padding-inline: 0 0.75rem;
+
+        &:hover:not(:focus-within, :has(input:disabled)) {
+            border-color: #{md(on-surface)};
+        }
+    }
+
+    // The other fields' labels sit above their box, so the label is lifted onto it the same way: it rests inside the box
+    // while the field is empty and floats onto the outline once it is focused or holds something to show. An inline
+    // calendar has no box to float onto.
+    .m3-float-contents {
+        display: contents;
+    }
+
+    .m3-float:has(.m3-field-box) .m3-float-label {
+        position: absolute;
+        z-index: 1;
+        top: 1.75rem;
+        inset-inline-start: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+        min-height: 0;
+        margin: 0;
+        padding: 0 0.25rem;
+        translate: 0 -50%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        color: #{md(on-surface-variant)};
+        pointer-events: none;
+        transition: top var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    font-size var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    line-height var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+
+    .m3-float:has(.m3-field-box):is(.m3-float-up, :focus-within, :has(input:not(:placeholder-shown))) .m3-float-label {
+        top: 0;
+        font-size: 0.75rem;
+        line-height: 1rem;
+        background-color: var(--m3-surface, var(--bit-clr-bg-pri));
+    }
+
+    .m3-float:has(.m3-field-box):focus-within .m3-float-label {
+        color: #{md(primary)};
+    }
+
+    .m3-float:has(.m3-field-box):has([aria-invalid="true"]) .m3-float-label {
+        color: #{md(error)};
+    }
+
+    .m3-float:has(.m3-field-box):has(input:disabled, [aria-disabled="true"]) .m3-float-label {
+        color: #{md-on-surface(38%)};
+    }
+
+    .m3-float:not(:focus-within) input::placeholder {
+        color: transparent;
+    }
+
+    .m3-float.m3-float-up:not(:focus-within) input::placeholder {
+        color: #{md(on-surface-variant)};
+    }
+
+    // Today is ringed in primary unless it is the selected day.
+    .m3-today:not(.m3-day-selected) {
+        box-shadow: inset 0 0 0 1px #{md(primary)};
+    }
+
+    // The checkbox's and the radio button's 40dp state layer: on-surface while unselected, primary once selected.
+    .m3-checkbox-layer {
+        --m3-layer-color: #{md(on-surface)};
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            inset-inline-start: calc((1.125rem - 2.5rem) / 2);
+            width: 2.5rem;
+            height: 2.5rem;
+            translate: 0 -50%;
+            border-radius: 50%;
+            background-color: var(--m3-layer-color);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+        }
+    }
+
+    .m3-checkbox:hover .m3-checkbox-layer::before {
+        opacity: 0.08;
+    }
+
+    .m3-checkbox:active .m3-checkbox-layer::before {
+        opacity: 0.1;
+    }
+
+    .m3-checkbox:has(input:checked) .m3-checkbox-layer,
+    .m3-checkbox-indeterminate .m3-checkbox-layer {
+        --m3-layer-color: #{md(primary)};
+    }
+
+    .m3-checkbox:has(input:focus-visible) .m3-checkbox-layer::before {
+        opacity: 0.1;
+    }
+
+    .m3-checkbox:has(input:disabled) .m3-checkbox-layer::before {
+        display: none;
+    }
+
+    // An unchecked box shows no check on hover, and a disabled checked box draws its check in the surface's color.
+    .m3-checkbox:not(:has(input:checked)) .m3-checkbox-icon {
+        visibility: hidden;
+    }
+
+    .m3-checkbox:has(input:disabled) .m3-checkbox-icon {
+        color: var(--m3-surface, var(--bit-clr-bg-pri));
+    }
+
+    // The mixed state is a filled box with a dash, where bit draws a smaller square in a ringed box.
+    .m3-checkbox-indeterminate .m3-checkbox-box {
+        border-color: var(--bit-Checkbox-indeterminate-color);
+        background-color: var(--bit-Checkbox-indeterminate-color);
+
+        &::after {
+            content: "";
+            width: 0.625rem;
+            height: 0.125rem;
+            background-color: #{md(on-primary)};
+        }
+    }
+
+    .m3-checkbox-indeterminate:has(input:disabled) .m3-checkbox-box {
+        border-color: #{md-on-surface(38%)};
+        background-color: #{md-on-surface(38%)};
+
+        &::after {
+            background-color: var(--m3-surface, var(--bit-clr-bg-pri));
+        }
+    }
+
+    .m3-radio {
+        border-radius: 50%;
+        transition: box-shadow var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+
+    .m3-radio-item:hover .m3-radio {
+        box-shadow: 0 0 0 0.625rem color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    }
+
+    .m3-radio-item:is(:active, :has(:focus-visible)) .m3-radio {
+        box-shadow: 0 0 0 0.625rem color-mix(in srgb, #{md(on-surface)} 10%, transparent);
+    }
+
+    .m3-radio-checked:hover .m3-radio {
+        box-shadow: 0 0 0 0.625rem color-mix(in srgb, #{md(primary)} 8%, transparent);
+    }
+
+    .m3-radio-checked:is(:active, :has(:focus-visible)) .m3-radio {
+        box-shadow: 0 0 0 0.625rem color-mix(in srgb, #{md(primary)} 10%, transparent);
+    }
+
+    .m3-radio-disabled .m3-radio {
+        box-shadow: none;
+    }
+
+    // One search bar: an underlined search box takes the pill too, and hovering lays on-surface over it.
     .m3-search {
         --bit-clr-bg-pri: #{md(surface-container-high)};
+        border-radius: var(--bit-SearchBox-radius);
+
+        &:hover:not(:has(input:disabled)) {
+            background-color: #{md-layer(md(on-surface), md(surface-container-high), 8%)};
+        }
     }
 
     // Each surface hands its color to what cuts a gap with it: the outlined field's label, the slider and the progress bar.
@@ -503,7 +925,12 @@ $material-button-corner: 1.75rem;
 
     .m3-menu-item {
         border-radius: #{$bit-shape-radius-xs};
+        padding-inline: 1rem;
         font-weight: 400;
+
+        &:is([aria-selected="true"], [aria-checked="true"]) {
+            border-radius: #{$bit-shape-radius-md};
+        }
     }
 }
 
@@ -511,6 +938,15 @@ $material-button-corner: 1.75rem;
 #{$material-scope} .m3-field-box.m3-field-box:focus-within {
     box-shadow: inset 0 0 0 1px #{md(primary)};
     border-color: #{md(primary)};
+}
+
+// A code cell is a field of its own, outlined 2dp while focused.
+#{$material-scope} .m3-otp-cell.m3-otp-cell:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--bit-OtpInput-focus-border-color);
+}
+
+#{$material-scope} .m3-otp-cell.m3-otp-cell[aria-invalid="true"]:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--bit-OtpInput-invalid-color);
 }
 
 #{$material-scope} .m3-field-filled .m3-field-box.m3-field-box:focus-within {
