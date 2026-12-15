@@ -535,7 +535,8 @@ jobs:
     - name: Publish
       run: |
           cd TodoSample\src\Client\TodoSample.Client.Windows\
-          dotnet publish TodoSample.Client.Windows.csproj -c Release -o .\publish-result -r win-x86 -p:Version="${{ vars.APP_VERSION}}"
+          # The build for Windows 7 and later, on CoreCLR, in 32-bit; AdminPanel and Sales show the default, Native AOT.
+          dotnet publish TodoSample.Client.Windows.csproj -c Release -o .\publish-result -r win-x86 --self-contained -p:PublishAot=false -p:Version="${{ vars.APP_VERSION}}"
           vpk pack -u TodoSample.Client.Windows -v "${{ vars.APP_VERSION }}" -p .\publish-result -e TodoSample.Client.Windows.exe -r win-x86 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle TodoSample
 
     - name: Attest the installer and packages

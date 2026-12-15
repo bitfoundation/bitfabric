@@ -57,3 +57,19 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Upstream:** [microsoft/aspire#22996](https://github.com/microsoft/aspire/issues/22996).
 - **Remove when:** the Aspire CLI runs its own `dotnet run` hand-off with watch on. To check, remove the property and run `dotnet run` in the app host's folder: the dashboard must start.
 <!--#endif-->
+
+## Microsoft's WinForms BlazorWebView shows an empty window on Native AOT
+
+- **Symptom:** a Windows app on Microsoft's WinForms BlazorWebView, published with Native AOT, opens an empty window and logs `NotSupportedException: COM Interop requires ComWrapper instance registered for marshalling` from `CoreWebView2Environment.CreateAsync`.
+- **Cause:** that control drives WebView2 through Microsoft.Web.WebView2's COM wrapper, which needs the built-in COM interop Native AOT doesn't have.
+- **Workaround:** `Boilerplate.Client.Windows` hosts Blazor in a WinForms control of its own over WebView2Aot, whose WebView2 bindings are generated for `ComWrappers` (`Infrastructure/WebView`: `WindowsBlazorWebView`, `WindowsWebViewManager`, `WindowsFormsDispatcher`, adapted from MAUI's Windows BlazorWebView). Microsoft.Web.WebView2 stays only for `WebView2Loader.dll`.
+- **Upstream:** https://github.com/MicrosoftEdge/WebView2Feedback/issues/5238, open.
+- **Remove when:** Microsoft.Web.WebView2's WinForms control runs on Native AOT; the app can then go back to Microsoft's WinForms BlazorWebView. To check, publish a WinForms app with that control and Native AOT: `CreateAsync` must return.
+
+## The trimmed Windows 7 build never finishes
+
+- **Symptom:** a trimmed CoreCLR publish of `Boilerplate.Client.Windows` stays in "Optimizing assemblies for size" for more than 25 minutes.
+- **Cause:** ILLink takes time exponential in the depth of an interface chain, and WebView2Aot's `ICoreWebView2_29 : ICoreWebView2_28, …` is 29 deep.
+- **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
+- **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
+- **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.

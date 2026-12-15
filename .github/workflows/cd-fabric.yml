@@ -342,7 +342,7 @@ jobs:
     needs: [code, ci]
     if: ${{ !cancelled() && needs.code.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.ci.result) }}
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -411,7 +411,7 @@ jobs:
           exclude: '\.dll$'
 
       - name: Publish
-        timeout-minutes: 20
+        timeout-minutes: 40
         env:
           # Read from the environment, so no character of the title is read as part of the script.
           APP_TITLE: ${{ vars.APP_TITLE }}
