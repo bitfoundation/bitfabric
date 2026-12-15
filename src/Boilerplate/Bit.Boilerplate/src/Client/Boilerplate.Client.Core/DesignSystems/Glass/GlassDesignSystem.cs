@@ -91,6 +91,7 @@ public static class GlassDesignSystem
     [
         new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
         new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
+        new BitAiChatMessageParams { Classes = new() { FollowUpButton = new() { Root = "glass-suggestion" } } },
         new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } }
     ];
     //#endif
