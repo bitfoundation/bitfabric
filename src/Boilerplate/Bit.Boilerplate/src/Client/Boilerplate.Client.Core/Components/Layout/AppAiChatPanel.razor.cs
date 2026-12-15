@@ -6,15 +6,14 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 /// <summary>
 /// The AI chat's floating button and panel. The chat itself (<see cref="AppAiChat"/>) is built on Bit.BlazorUI.AI, whose
-/// assemblies the browser downloads only when the chat is first reached for, so this shell, on every page of the app,
-/// holds nothing of them. Its stylesheet and script are on every page, the way bit BlazorUI's are, cut at publish to the
-/// parts the app uses.
+/// SignalR transport the browser downloads only when the chat is first reached for. Its stylesheet and script are on every
+/// page, the way bit BlazorUI's are, cut at publish to the parts the app uses.
 /// </summary>
 public partial class AppAiChatPanel
 {
     /// <summary>
     /// The BlazorWebAssemblyLazyLoad items of Client.Web the chat needs; SignalR's are AppHubConnection's own. Bit.BlazorUI.AI
-    /// and Bit.BlazorUI.AI.Core load with the app, since the design systems' defaults name their types.
+    /// and Bit.BlazorUI.AI.Core load with the app, as the design systems' defaults name their types.
     /// </summary>
     private static readonly string[] lazyAssemblies = ["Bit.BlazorUI.AI.SignalR.wasm"];
 
