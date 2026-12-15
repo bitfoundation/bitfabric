@@ -506,16 +506,78 @@
     --bit-Tooltip-font-size: 0.75rem;
     --bit-Tooltip-line-height: 1rem;
 
-    // Dialogs on surface-container-high with a 32% scrim.
+    // Dialogs on surface-container-high with a 32% scrim, their title in headline-small and their actions text buttons.
     --bit-Dialog-background: #{md(surface-container-high)};
     --bit-Dialog-title-color: #{md(on-surface)};
+    --bit-Dialog-title-font-size: 1.5rem;
+    --bit-Dialog-title-font-weight: 400;
     --bit-Dialog-message-color: #{md(on-surface-variant)};
+    --bit-Dialog-ok-button-background: transparent;
+    --bit-Dialog-ok-button-border-color: transparent;
+    --bit-Dialog-ok-button-color: #{md(primary)};
+    --bit-Dialog-ok-button-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-Dialog-ok-button-hover-color: #{md(primary)};
+    --bit-Dialog-ok-button-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-Dialog-ok-button-active-color: #{md(primary)};
+    --bit-Dialog-cancel-button-background: transparent;
+    --bit-Dialog-cancel-button-border-color: transparent;
+    --bit-Dialog-cancel-button-color: #{md(primary)};
+    --bit-Dialog-cancel-button-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-Dialog-cancel-button-hover-color: #{md(primary)};
+    --bit-Dialog-cancel-button-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-Dialog-cancel-button-active-color: #{md(primary)};
     --bit-Modal-background: #{md(surface-container-high)};
-    --bit-Panel-background: #{md(surface-container-low)};
+    --bit-Modal-header-font-size: 1.5rem;
+    --bit-Modal-header-font-weight: 400;
 
+    // A panel is a side sheet: surface-container-low, its title in title-large and a 32x4dp drag handle at 40%.
+    --bit-Panel-background: #{md(surface-container-low)};
+    --bit-Panel-header-font-size: 1.375rem;
+    --bit-Panel-header-font-weight: 400;
+    --bit-Panel-grabber-color: color-mix(in srgb, #{md(on-surface-variant)} 40%, transparent);
+
+    // The elevated card: surface-container-low at level 1, level 2 and an on-surface layer on hover; an outlined one
+    // takes an outline-variant edge.
     --bit-Card-background: #{md(surface-container-low)};
-    --bit-Card-border-color: transparent;
+    --bit-Card-border-color: #{md(outline-variant)};
+    --bit-Card-hover-border-color: #{md(outline-variant)};
     --bit-Card-shadow: var(--md-sys-elevation-level1);
+    --bit-Card-hover-shadow: var(--md-sys-elevation-level2);
+    --bit-Card-active-shadow: var(--md-sys-elevation-level1);
+    --bit-Card-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-Card-active-background: #{md-layer(md(on-surface), md(surface-container-low), 10%)};
+    --bit-Card-hover-lift: 0;
+    --bit-Card-focus-color: #{md(secondary)};
+    --bit-Card-selected-color: #{md(primary)};
+    --bit-Card-subtitle-color: #{md(on-surface-variant)};
+
+    // No Material counterpart: an accordion is an outlined card whose header is a list item with an on-surface layer.
+    --bit-Accordion-background: transparent;
+    --bit-Accordion-color: #{md(on-surface-variant)};
+    --bit-Accordion-border-color: #{md(outline-variant)};
+    --bit-Accordion-hover-border-color: #{md(outline-variant)};
+    --bit-Accordion-expanded-border-color: #{md(outline-variant)};
+    --bit-Accordion-radius: #{$bit-shape-radius-md};
+    --bit-Accordion-shadow: none;
+    --bit-Accordion-hover-shadow: none;
+    --bit-Accordion-expanded-shadow: none;
+    --bit-Accordion-hover-background: transparent;
+    --bit-Accordion-expanded-background: transparent;
+    --bit-Accordion-content-background: transparent;
+    --bit-Accordion-header-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-Accordion-header-active-background: color-mix(in srgb, #{md(on-surface)} 10%, transparent);
+    --bit-Accordion-header-expanded-background: transparent;
+    --bit-Accordion-header-expanded-color: #{md(on-surface)};
+    --bit-Accordion-title-color: #{md(on-surface)};
+    --bit-Accordion-title-font-size: 1rem;
+    --bit-Accordion-title-font-weight: 500;
+    --bit-Accordion-description-color: #{md(on-surface-variant)};
+    --bit-Accordion-icon-color: #{md(on-surface-variant)};
+    --bit-Accordion-expander-color: #{md(on-surface-variant)};
+    --bit-Accordion-divider-color: #{md(outline-variant)};
+    --bit-Accordion-focus-color: #{md(secondary)};
+    --bit-Accordion-disabled-background: transparent;
+    --bit-Accordion-disabled-color: #{md-on-surface(38%)};
 
     --bit-Tag-radius: 0.5rem;
     --bit-Tag-min-height: 2rem;
@@ -526,13 +588,58 @@
     --bit-Tag-outline-selected-background: #{md(secondary-container)};
     --bit-Tag-outline-selected-color: #{md(on-secondary-container)};
     --bit-Tag-outline-selected-border-color: transparent;
+    --bit-Tag-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-Tag-outline-disabled-border-color: #{md-on-surface(12%)};
+    // A tag without a color of its own is a chip: an outline-variant edge on surface-container-low, and a selected one a
+    // filter chip in secondary-container.
+    --bit-Tag-fill-background: #{md(surface-container-low)};
+    --bit-Tag-fill-border-color: #{md(outline-variant)};
+    --bit-Tag-fill-color: #{md(on-surface-variant)};
+    --bit-Tag-fill-hover-background: #{md-layer(md(on-surface-variant), md(surface-container-low), 8%)};
+    --bit-Tag-fill-hover-border-color: #{md(outline-variant)};
+    --bit-Tag-fill-hover-color: #{md(on-surface-variant)};
+    --bit-Tag-fill-active-background: #{md-layer(md(on-surface-variant), md(surface-container-low), 10%)};
+    --bit-Tag-fill-active-border-color: #{md(outline-variant)};
+    --bit-Tag-fill-active-color: #{md(on-surface-variant)};
+    --bit-Tag-fill-selected-background: #{md(secondary-container)};
+    --bit-Tag-fill-selected-border-color: #{md(secondary-container)};
+    --bit-Tag-fill-selected-color: #{md(on-secondary-container)};
+    --bit-Tag-fill-disabled-background: #{md-on-surface(12%)};
+    --bit-Tag-fill-disabled-border-color: transparent;
+    --bit-Tag-disabled-color: #{md-on-surface(38%)};
+    --bit-Tag-icon-color: #{md(primary)};
+    --bit-Tag-icon-size: 1.125rem;
+    --bit-Tag-focus-color: #{md(secondary)};
 
     --bit-Persona-coin-background: #{md(primary-container)};
     --bit-Persona-coin-color: #{md(on-primary-container)};
+    --bit-Persona-primary-color: #{md(on-surface)};
+    --bit-Persona-secondary-color: #{md(on-surface-variant)};
+    --bit-Persona-presence-border-color: var(--m3-surface, var(--bit-clr-bg-pri));
+    --bit-Persona-focus-color: #{md(secondary)};
+
+    // No Material counterpart: the empty state's title in headline-small and its text in body-medium on-surface-variant.
+    --bit-EmptyState-icon-color: #{md(on-surface-variant)};
+    --bit-EmptyState-title-color: #{md(on-surface)};
+    --bit-EmptyState-title-font-size: 1.5rem;
+    --bit-EmptyState-title-font-weight: 400;
+    --bit-EmptyState-description-color: #{md(on-surface-variant)};
+    --bit-EmptyState-description-font-size: 0.875rem;
     --bit-Separator-color: #{md(outline-variant)};
     --bit-Shimmer-background: #{md(surface-container-high)};
     --bit-Shimmer-color: #{md(surface-container-highest)};
+
+    // The loaders in the circular progress indicator's colors and 4dp stroke; Material's shape-morphing loading indicator
+    // has no bit counterpart: https://github.com/bitfoundation/bitplatform/issues/15829
+    --bit-Loading-color: #{md(primary)};
+    --bit-Loading-track-color: #{md(secondary-container)};
+    --bit-Loading-thickness: 0.25rem;
+    --bit-Loading-label-color: #{md(on-surface-variant)};
+    --bit-Loading-label-font-size: 0.875rem;
+    --bit-Loading-label-font-weight: 400;
     --bit-Message-radius: 0.75rem;
+    --bit-Message-title-font-weight: 500;
+    --bit-Message-focus-color: #{md(secondary)};
     --bit-Badge-fill-background: #{md(error)};
     --bit-Badge-fill-color: #{md(on-error)};
 
