@@ -259,6 +259,7 @@
     --bit-Loading-label-font-weight: 600;
 
     // Fluent's accordion is flat: no surface, border or hover of its own, a 44px header in regular body text and a 20px chevron.
+    // Its panel is inset by spacingHorizontalM on the sides and, as Windows' Expander insets its content on every side, by spacingVerticalM above and below.
     --bit-Accordion-background: transparent;
     --bit-Accordion-border-color: transparent;
     --bit-Accordion-radius: #{$bit-shape-radius-sm};
@@ -268,7 +269,7 @@
     --bit-Accordion-title-font-size: 0.875rem;
     --bit-Accordion-title-font-weight: 400;
     --bit-Accordion-icon-size: 1.25rem;
-    --bit-Accordion-content-padding: 0 0.75rem;
+    --bit-Accordion-content-padding: 0.75rem;
     --bit-Accordion-disabled-background: transparent;
     --bit-AccordionList-gap: 0px;
 
