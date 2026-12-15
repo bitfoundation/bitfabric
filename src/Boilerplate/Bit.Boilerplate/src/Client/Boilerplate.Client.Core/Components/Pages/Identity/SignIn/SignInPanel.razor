@@ -69,12 +69,21 @@
                                                 <LabelTemplate>
                                                     <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                                                         <BitText Element="span" Typography="BitTypography.Inherit">@Localizer[nameof(AppStrings.Password)]</BitText>
-                                                        <BitSpacer />
-                                                        <BitLink Href="@($"{PageUrls.ForgotPassword}?return-url={Uri.EscapeDataString(GetSafeReturnUrl())}")">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
+                                                        @if (CurrentDesignSystem.FloatingLabels is false)
+                                                        {
+                                                            <BitSpacer />
+                                                            <BitLink Href="@ForgotPasswordUrl">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
+                                                        }
                                                     </BitStack>
                                                 </LabelTemplate>
                                             </BitTextField>
                                             <ValidationMessage For="@(() => model.Password)" />
+                                            @if (CurrentDesignSystem.FloatingLabels)
+                                            {
+                                                <BitStack Horizontal HorizontalAlign="BitAlignment.End">
+                                                    <BitLink Href="@ForgotPasswordUrl">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
+                                                </BitStack>
+                                            }
                                         }
                                     </BitStack>
                                 </BitStack>

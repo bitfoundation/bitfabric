@@ -21,7 +21,7 @@ public static class AppDesignSystems
     public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2") { CreateParameters = Fluent2DesignSystem.CreateParameters, ThemePresets = Fluent2DesignSystem.ThemePresets };
     //#endif
     //#if (theme == "Material")
-    public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets };
+    public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets, FloatingLabels = true };
     //#endif
     //#if (theme == "Glass")
     public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets, MoreAsMenu = true };
