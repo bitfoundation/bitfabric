@@ -30,7 +30,7 @@ public static class MaterialDesignSystem
         return
         [
             new BitButtonParams { Classes = new() { Root = "m3-button" } },
-            new BitActionButtonParams { Classes = new() { Root = "m3-button" } },
+            new BitActionButtonParams { Classes = new() { Root = "m3-button m3-action-button" } },
             new BitToggleButtonParams { Classes = new() { Root = "m3-button m3-toggle-button" } },
             new BitTextFieldParams { Classes = new() { Root = $"m3-field {FieldVariant}", InputWrapper = "m3-field-wrapper", Label = "m3-field-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, Footer = Support } },
             new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "m3-search" } },
@@ -55,6 +55,7 @@ public static class MaterialDesignSystem
             new BitTimeZonePickerParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Field = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } },
             new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } },
             new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } },
+            new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } },
             new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } },
             new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
