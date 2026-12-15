@@ -12,8 +12,11 @@ namespace Boilerplate.Client.Core.Components.Layout;
 /// </summary>
 public partial class AppAiChatPanel
 {
-    /// <summary>The BlazorWebAssemblyLazyLoad items of Client.Web the chat needs; SignalR's are AppHubConnection's own.</summary>
-    private static readonly string[] lazyAssemblies = ["Bit.BlazorUI.AI.wasm", "Bit.BlazorUI.AI.Core.wasm", "Bit.BlazorUI.AI.SignalR.wasm"];
+    /// <summary>
+    /// The BlazorWebAssemblyLazyLoad items of Client.Web the chat needs; SignalR's are AppHubConnection's own. Bit.BlazorUI.AI
+    /// and Bit.BlazorUI.AI.Core load with the app, since the design systems' defaults name their types.
+    /// </summary>
+    private static readonly string[] lazyAssemblies = ["Bit.BlazorUI.AI.SignalR.wasm"];
 
     [AutoInject] private LazyAssemblyLoader lazyAssemblyLoader = default!;
     [AutoInject] private SignInModalService signInModalService = default!;

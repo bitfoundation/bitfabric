@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.DesignSystems.Material;
 
 /// <summary>
@@ -75,10 +76,12 @@ public static class MaterialDesignSystem
             new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
             new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
             new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } },
+            //#if (signalR == true)
             new BitAiChatParams { Classes = new() { Root = "m3-ai", EmptyState = new() { Suggestion = new() { Root = "m3-suggestion" } } } },
             new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "m3-suggestion" } } },
             new BitAiChatMessageParams { Classes = new() { Root = "m3-ai" } },
             new BitAiPromptInputParams { Classes = new() { Root = "m3-ai m3-prompt" } }
+            //#endif
         ];
     }
 
