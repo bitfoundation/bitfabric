@@ -101,6 +101,80 @@ html, body, #app-container {
     }
 }
 
+// Past five pages the bottom bar shows the first four and More, which holds the rest (See NavBar.razor). Global rather than
+// scoped, as More's menu leaves the bar for the end of the body while it is open; each design system draws them its own way
+// over these.
+.app-bottom-bar {
+    .app-bottom-bar-footer {
+        display: none;
+        padding: 0;
+    }
+
+    &:has(.app-bottom-bar-tab:nth-child(6)) {
+        .app-bottom-bar-tab:nth-child(n + 5) {
+            display: none;
+        }
+
+        .app-bottom-bar-footer {
+            display: flex;
+            flex: 0 0 20%;
+        }
+    }
+}
+
+// More, drawn as one of the bar's tabs: what the bar's variables set for its items, or bit's defaults where they set none.
+.app-more {
+    width: 100%;
+    --bit-DropMenu-color: var(--bit-NavBar-item-color, #{$bit-color-foreground-primary});
+    --bit-DropMenu-hover-color: var(--bit-NavBar-item-hover-color, #{$bit-color-primary});
+    --bit-DropMenu-active-color: var(--bit-NavBar-item-hover-color, #{$bit-color-primary});
+    --bit-DropMenu-hover-background: var(--bit-NavBar-item-hover-background, transparent);
+    --bit-DropMenu-active-background: var(--bit-NavBar-item-hover-background, transparent);
+    --bit-DropMenu-radius: var(--bit-NavBar-item-border-radius, #{$bit-shape-radius-control});
+    --bit-DropMenu-min-height: var(--bit-NavBar-item-min-size, #{$bit-size-control-md});
+    --bit-DropMenu-padding: var(--bit-NavBar-item-padding, #{$bit-spacing-scaling-factor});
+    --bit-DropMenu-gap: 0.25rem;
+    --bit-DropMenu-font-size: var(--bit-NavBar-text-size, #{$bit-typography-fs-sm});
+    --bit-DropMenu-font-weight: #{$bit-typography-fw-regular};
+    --bit-DropMenu-icon-size: var(--bit-NavBar-icon-size, #{$bit-typography-fs-md});
+}
+
+.app-more .app-more-button {
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+
+// The pages More holds, past the four the bar shows: rows of a list, the page's own name read in full.
+.app-more-list {
+    --bit-NavBar-background: transparent;
+    --bit-NavBar-padding-block: 0;
+    --bit-NavBar-padding-inline: 0;
+    --bit-NavBar-text-size: #{$bit-typography-fs-md};
+    --bit-NavBar-icon-size: 1.25rem;
+    min-width: 12.5rem;
+
+    .app-more-row:nth-child(-n + 4) {
+        display: none;
+    }
+
+    .app-more-item {
+        justify-content: flex-start;
+    }
+}
+
+// A sheet keeps clear of the home indicator, and a long list scrolls in it, as it does in the menu wider screens show.
+.app-more-sheet {
+    .app-more-list {
+        max-height: calc(100dvh - 6rem);
+        overflow-y: auto;
+    }
+
+    @include lt-sm {
+        padding-bottom: calc(#{$bit-env-inset-bottom} + 0.5rem);
+    }
+}
+
 h1, h2, h3, h4, h5 {
     margin: 0;
 }

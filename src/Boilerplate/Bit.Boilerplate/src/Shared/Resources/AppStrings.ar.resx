@@ -1747,11 +1747,9 @@
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>علامات تبويب أخرى</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>المزيد</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>فتح قائمة التنقل</value>
   </data>

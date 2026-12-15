@@ -30,9 +30,12 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     /// <summary>The design system of the view the component runs in (See AppBitParams).</summary>
     [CascadingParameter] private AppDesignSystem? AppliedDesignSystem { get; set; }
 
+    /// <summary>As the app's AppComponentBase.CurrentDesignSystem: the design system the component is drawn in.</summary>
+    protected AppDesignSystem CurrentDesignSystem => AppliedDesignSystem ?? AppDesignSystems.Current;
+
     /// <summary>As the app's AppComponentBase.DesignSystemClasses: <paramref name="own"/> after the classes the design system gives the component.</summary>
     protected T DesignSystemClasses<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(T own)
-        where T : class, new() => (AppliedDesignSystem ?? AppDesignSystems.Current).WithClasses(own);
+        where T : class, new() => CurrentDesignSystem.WithClasses(own);
 
     /// <summary>
     /// Cancelled when the component is disposed, and stays cancelled after it; pass it to loads and delays, and check it

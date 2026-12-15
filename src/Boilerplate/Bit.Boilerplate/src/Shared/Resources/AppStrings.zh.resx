@@ -1747,11 +1747,9 @@
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>更多选项卡</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>更多</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>打开导航菜单</value>
   </data>

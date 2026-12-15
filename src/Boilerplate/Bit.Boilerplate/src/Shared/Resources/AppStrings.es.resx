@@ -1747,11 +1747,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>Más pestañas</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>Más</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>Abrir el menú de navegación</value>
   </data>
