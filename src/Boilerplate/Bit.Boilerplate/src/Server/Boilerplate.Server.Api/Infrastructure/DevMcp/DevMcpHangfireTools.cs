@@ -5,7 +5,7 @@ using ModelContextProtocol.Server;
 
 namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
 
-[Authorize(Policy = AppFeatures.System.DevMcp)]
+[Authorize(Policy = AppFeatures.System.DevMcp_Use)]
 public partial class DevMcpHangfireTools
 {
     [AutoInject] private JobStorage jobStorage = default!;

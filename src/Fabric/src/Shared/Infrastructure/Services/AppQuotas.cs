@@ -41,7 +41,7 @@ public static class AppQuotas
                                                      nameof(AppStrings.MaxTenantsDescription),
                                                      Min: 0,
                                                      AllowsUnlimited: true,
-                                                     RequiredFeature: AppFeatures.Management.Tenants_Manage_Global);
+                                                     RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
 
     /// <summary>
     /// How many projects a user gets a free license for (See FreeLicenses). It counts in every team, whichever team

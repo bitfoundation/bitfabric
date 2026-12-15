@@ -11,7 +11,7 @@ namespace Bit.Fabric.Server.Api.Features.Tenants;
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"),
     Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS),
-    Authorize(Policy = AppFeatures.Management.Tenants_Manage_Global)]
+    Authorize(Policy = AppFeatures.Management.Tenant_Manage_Global)]
 public partial class TenantManagementController : AppControllerBase, ITenantManagementController
 {
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;

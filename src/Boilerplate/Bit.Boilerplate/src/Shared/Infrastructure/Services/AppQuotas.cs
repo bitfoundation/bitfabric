@@ -46,7 +46,7 @@ public static class AppQuotas
                                                      nameof(AppStrings.MaxTenantsDescription),
                                                      Min: 0,
                                                      AllowsUnlimited: true,
-                                                     RequiredFeature: AppFeatures.Management.Tenants_Manage_Global);
+                                                     RequiredFeature: AppFeatures.Management.Tenant_Manage_Global);
     //#endif
 
     public static AppQuota[] All { get; } =

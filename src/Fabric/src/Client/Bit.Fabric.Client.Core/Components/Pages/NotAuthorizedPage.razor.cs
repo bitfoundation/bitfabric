@@ -69,7 +69,7 @@ public partial class NotAuthorizedPage
 
     private async Task LoadTenants(ClaimsPrincipal user)
     {
-        isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenants_Manage_Global);
+        isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
         tenants = await userController.GetTenants(CurrentCancellationToken);
     }
 

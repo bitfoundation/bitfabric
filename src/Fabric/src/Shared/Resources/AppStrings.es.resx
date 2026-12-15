@@ -13057,11 +13057,17 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Cambiar los datos del equipo actual. Incluye invitar a personas.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Administrar todos los equipos</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Ver todos los equipos, activarlos o desactivarlos y actuar en cualquiera de ellos. Para administradores globales.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Administrar los usuarios de todos los equipos</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>Ver y administrar juntos los usuarios de todos los equipos. Eliminar uno borra toda su cuenta. Para administradores globales.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>Notificar a grupos de usuarios</value>
@@ -13069,10 +13075,10 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>Enviar un mensaje a todos los miembros de un grupo de usuarios, con una página de la app para abrir.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Exportar los datos personales de los usuarios</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Descargar una copia de los datos personales de un usuario, para una solicitud que no llegó a través de la app.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13093,10 +13099,10 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Abrir el tablero de trabajos en segundo plano para ver, reintentar o eliminar trabajos.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Inspeccionar la app en ejecución</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

@@ -186,7 +186,7 @@ public partial class ChromeShell
             //#endif
         }
 
-        var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenants_Manage_Global);
+        var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 
         if (manageRoles || manageUsers || manageOAuthClients

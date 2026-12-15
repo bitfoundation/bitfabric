@@ -1,0 +1,52 @@
+# Activity log
+
+## Purpose
+
+Who did what, and when. Every change to the app's data, and every sign-in and security event, becomes a row nobody can change. Three places show the rows, each to the people allowed to see them: a user's own activity, the admins' activity log, and the history of one product. Designed in the Workbench (`/pages/activity-mine`, `/pages/activity-log`, `/pages/product-history`), not built yet.
+
+## Requirements
+
+- **A row says who did what, to which item, what changed, when and from where.** Who: the user, or System for the app's own work, such as the AI's picture check. What: added, changed, deleted, signed in, failed to sign in, changed password, turned on two-factor, ended a session, granted a feature, added a member, exported personal data. The item: its kind (product, category, user group, user, account) and its name at the time. What changed: each field, with its value before and after. From where: the browser and operating system, and the IP address. A row about someone's account, such as an admin ending their session, also names whose account it is.
+  - Acceptance: changing a product's price from $42,990 to $39,990 writes one row with `Price: $42,990 → $39,990`, the user, the time, the device and the IP.
+- **What is recorded:** adding, changing and deleting products, categories, user groups and users; granting and revoking features and quotas; adding and removing a group's members; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
+  - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
+- **A secret never reaches a row.** A password, a token, a key or a one-time code is recorded as changed, never with its value.
+- **A failed sign-in is recorded on the account it tried**, with the device, the IP and why it failed, such as a wrong password or code. A failed attempt with an email or phone that has no account writes no row.
+  - Acceptance: a wrong password for an existing account writes a row the account's owner sees; a wrong password for an unknown email writes none.
+- **Your activity** (Settings › Activity, `/pages/activity-mine`) is every signed-in user's, without a feature: what they did, and what was done to their account, newest first and grouped by day, filtered to Everything, Changes, or Sign-ins and security, 8 more at a time. A row someone else wrote about their account, such as "Saleh ended your session" or "Zahra exported your personal data", shows who and when, but not that person's device or IP. A failed sign-in on their account shows its device, IP and reason.
+  - Acceptance: a user sees their own sign-in from a new device, their own price change, the admin who ended one of their sessions and a failed sign-in on their account, and never a row about someone else. `/pages/activity-mine?data=empty` shows the empty state.
+- **A sign-in from a new IP sends a New sign-in message.** When a user signs in from an IP that none of their sign-ins of the past year came from, the app sends the device, the IP, the time and a link to Sessions to every confirmed email and phone of theirs, the way it sends a sign-in code, and pushes it to their trusted sessions (`sessions.md`). The first sign-in after sign-up sends none. That sign-in's row in Your activity says the message went.
+  - Acceptance: signing in from an IP the user never used sends one email and one text; signing in again from it sends nothing.
+- **The activity log** (Management › Activity log, `/pages/activity-log`) needs `Audit_View`: the rows in a data grid with When, Who, Action, Item, Changes and From, filtered by person, kind of item, action, period (the last 30 days unless changed) and a search, paged on the server and exported to CSV or Excel. A row opens a panel with all its changes and a link to its item.
+<!--#if (multitenant == true)-->
+  It shows the rows of the tenant the user is signed into, a global admin's included.
+<!--#endif-->
+  - Acceptance: a user without `Audit_View` is refused the page and its endpoint. `/pages/activity-log?data=empty` shows the empty state.
+<!--#if (multitenant == true)-->
+  - Acceptance: a global admin signed into one tenant never sees another tenant's row until they switch into it.
+<!--#endif-->
+- **A product's history** (the History button on each row of the Products page, `/pages/product-history`) needs `Audit_View`: a panel with the product's rows, newest first, and Show in activity log, which opens the log filtered to that product. Without `Audit_View` the button isn't shown (`/pages/product-history?sw-access=none`).
+  - Acceptance: a product's history lists every change since it was added, its creation included. A user with `ProductCatalog_Manage` but not `Audit_View` sees no History button and is refused the endpoint.
+- **Rows are kept for a year** (`Audit:RetentionDays`, 365), then a daily background job deletes them. Nobody changes or deletes a row in the app.
+- **A deleted user's rows stay**, shown as by Deleted user, with the IP and device of the rows they wrote erased.
+- **A user's personal data export includes their own rows.**
+
+## Decisions
+
+- **The row is written in the same `SaveChanges` as the change**, so neither can happen without the other. A row sent to a background queue can be lost, and a row a database trigger writes doesn't know the user or the device.
+- **No library.** `AppDbContext.OnSavingChanges` already runs before every save, and EF Core's change tracker holds each field's value before and after. An entity is recorded when it implements `IAuditable`, and a property marked `[NotAudited]` is left out, as `Version` and `UpdatedAt` always are. Audit.NET would do the same with a model and settings of its own; temporal tables exist only on SQL Server and copy the whole row, without who or the IP. Sign-ins, failed sign-ins, password changes and ended sessions are written by `IdentityController` itself.
+- **One table, `AuditEntries`:** `Id` (a version 7 Guid), `TenantId`, `At`, `UserId` (empty for System and for a failed sign-in), `Action`, `ItemType`, `ItemId`, `ItemTitle` (the item's name at the time), `AboutUserId` (whose account the row touches), `Changes` (a JSON list of field, before and after; `jsonb` on PostgreSQL, text on the other databases), `Device` and `Ip`. `UserId` and `ItemId` have no foreign key, so a row outlives its user and its item. Indexes: (`TenantId`, `At`), (`ItemType`, `ItemId`, `At`), (`UserId`, `At`), (`AboutUserId`, `At`).
+- **Before and after for each field, not a copy of the whole item.** It shows what changed at a glance, and a field nobody touched takes no space.
+- **One feature, `Audit_View`, for the log and a product's history.** Whoever may see a product's history may see the log's rows about it, and a feature for each kind of item would multiply features with no case for it. Everyone sees their own activity without a feature, by the naming rule in `users-and-groups.md`.
+<!--#if (multitenant == true)-->
+- **One tenant at a time, so no `Audit_View_Global`.** The log shows the tenant the user is signed into, the way the Products page shows a global admin one tenant's products. A page that shows several tenants' rows together would be the place for `Audit_View_Global`.
+<!--#endif-->
+- **To-do items aren't recorded:** they are a user's own, and the to-do page already shows them.
+- **Reading isn't recorded**, except a personal data export. That one is a record of who answered which access request and when (GDPR Article 15), the accountability Article 5(2) asks for, and the user sees it in their own activity.
+- **A failed sign-in counts only on an account that exists.** Locking the account after a few failures already caps how many rows one account gets; attempts on unknown emails would let a bot fill the table.
+- **Another person's row about your account shows who and when, not their device or IP.** The user needs to know who acted on their account; the admin's device and address are the admin's own data.
+- **The alert compares IPs, not devices**, using the sign-in rows the log already keeps as the history. A stolen password used from the same kind of browser still alerts; a mobile network that hands out a new IP sends more of them.
+- **Rows can't be changed and expire after a year.** A row an admin could edit or delete would prove nothing, and keeping every row for ever grows the table for a reason most apps don't have. An app that must keep them longer raises the setting.
+- **The log filters and pages on the server** with OData, since every change of every user adds to it.
+
+## Open questions

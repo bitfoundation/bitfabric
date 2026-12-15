@@ -15,16 +15,16 @@ public partial class UserManagementController
     /// and therefore incomplete, answer to the one the user can produce themselves.
     /// </summary>
     [HttpGet("{userId}")]
-    [Authorize(Policy = AppFeatures.Management.Users_PersonalData_Export), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    [Authorize(Policy = AppFeatures.Management.PersonalData_Export), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task ExportPersonalData(Guid userId, CancellationToken cancellationToken)
     {
         //#if (multitenant == true)
         await EnsureUserIsInCurrentTenant(userId, cancellationToken);
 
-        // Global admins only: the export spans every tenant the account belongs to, so handing it to a tenant admin
+        // Users_Manage_Global only: the export spans every tenant the account belongs to, so handing it to a tenant admin
         // would tell them about tenants that are none of their business. Their answer is to escalate.
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
-            throw new ForbiddenException().WithData("Reason", "Only global admins may export an account, because the export spans every tenant the account belongs to.");
+        if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
+            throw new ForbiddenException().WithData("Reason", "Only Users_Manage_Global may export an account, because the export spans every tenant the account belongs to.");
         //#endif
 
         // Before the body streams, so a dropped connection still leaves the record. Interim: this belongs in a

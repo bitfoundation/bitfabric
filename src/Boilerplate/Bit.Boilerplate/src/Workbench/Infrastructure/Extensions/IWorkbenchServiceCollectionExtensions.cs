@@ -88,6 +88,11 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<SemanticSearchBoardStore>();
             //#endif
             //#endif
+            //#if (IsInsideProjectTemplate == true)
+            services.AddBitBlexStore<Components.Pages.Audit.MyActivityStore>();
+            services.AddBitBlexStore<Components.Pages.Audit.ActivityLogStore>();
+            services.AddBitBlexStore<Components.Pages.Audit.ProductHistoryStore>();
+            //#endif
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();
             services.AddBitBlexPersistence();

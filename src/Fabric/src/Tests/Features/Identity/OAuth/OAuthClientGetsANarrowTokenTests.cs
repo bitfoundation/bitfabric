@@ -130,7 +130,7 @@ public class OAuthClientGetsANarrowTokenTests
 
         Assert.AreEqual($"{issuer}/dev-mcp", token.Audiences.Single(), "The audience keeps a token handed to a third party out of the rest of the api.");
         Assert.AreEqual(issuer, token.Issuer);
-        Assert.AreSequenceEqual([AppFeatures.System.DevMcp], token.Claims.Where(claim => claim.Type is AppClaimTypes.FEATURES).Select(claim => claim.Value).ToArray(), SequenceOrder.InAnyOrder,
+        Assert.AreSequenceEqual([AppFeatures.System.DevMcp_Use], token.Claims.Where(claim => claim.Type is AppClaimTypes.FEATURES).Select(claim => claim.Value).ToArray(), SequenceOrder.InAnyOrder,
             "The scope is the ceiling: a global admin's consent must not hand out a token that manages users.");
         Assert.IsEmpty(token.Claims.Where(claim => claim.Type is ClaimTypes.Role).ToArray(),
             "A role claim would expand into every feature the role has.");

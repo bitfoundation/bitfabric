@@ -410,7 +410,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 var membership = await DbContext.TenantMemberships
                     .FirstOrDefaultAsync(tm => tm.UserId == user.Id && tm.TenantId == requestedTenantId, cancellationToken);
 
-                if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+                if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
                     throw new UnauthorizedException().WithData("Reason", "User doesn't have access to the requested tenant");
 
                 if (await DbContext.Tenants.AnyAsync(t => t.Id == requestedTenantId && t.IsActive, cancellationToken) is false)

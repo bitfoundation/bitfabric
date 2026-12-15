@@ -549,7 +549,7 @@ public static class ApiODataFacts
         {
             var query = DbContext.UserSessions.Where(us => us.UserId == userId);
 
-            if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+            if (User.HasFeature(AppFeatures.Management.Users_Manage_Global) is false)
             {
                 var tenantId = User.GetTenantId();
                 query = query.Where(us => us.TenantId == tenantId &&

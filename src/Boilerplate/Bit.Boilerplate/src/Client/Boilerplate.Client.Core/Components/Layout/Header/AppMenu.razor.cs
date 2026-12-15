@@ -236,7 +236,7 @@ public partial class AppMenu
         // accepts the invitation (See IdentityController.Refresh) - so they have to be told apart in the list rather
         // than offered as if they were memberships. A pending invitation is only relevant for regular users; a global
         // admin is listed every active tenant and always just switches (See ManageMyTenantsPage.IsPendingInvitation).
-        var isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenants_Manage_Global);
+        var isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
 
         var userTenants = await userController.GetTenants(CurrentCancellationToken);
 
