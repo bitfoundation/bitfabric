@@ -42,6 +42,9 @@
         --glass-elevated: #FFFFFF;
         --glass-sidebar: #FAFAFA;
         --glass-segment-selected: #FFFFFF;
+        // A field on its own, as macOS 27 draws it.
+        --glass-field: #FFFFFF;
+        --glass-field-border: rgb(0 0 0 / 0.05);
     }
     @else {
         --glass-bg: #000000;
@@ -64,6 +67,8 @@
         --glass-elevated: #2C2C2E;
         --glass-sidebar: #1C1C1E;
         --glass-segment-selected: #636366;
+        --glass-field: rgb(255 255 255 / 0.05);
+        --glass-field-border: rgb(255 255 255 / 0.1);
     }
 }
 

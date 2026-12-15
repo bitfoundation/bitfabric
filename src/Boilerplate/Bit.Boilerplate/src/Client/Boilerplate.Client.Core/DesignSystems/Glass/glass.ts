@@ -128,10 +128,12 @@ class Glass {
         });
     }
 
+    // A sheet that fills the screen (the large detent, a full-screen modal) turns opaque; an inspector at the side stays glass.
     private static readonly sheetObserver = new ResizeObserver(entries => {
         for (const entry of entries) {
             const sheet = entry.target as HTMLElement;
-            sheet.toggleAttribute('data-glass-opaque', sheet.getBoundingClientRect().height >= window.innerHeight * 0.9);
+            const box = sheet.getBoundingClientRect();
+            sheet.toggleAttribute('data-glass-opaque', box.height >= window.innerHeight * 0.9 && box.width >= window.innerWidth * 0.9);
         }
     });
 
