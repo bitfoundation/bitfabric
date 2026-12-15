@@ -156,8 +156,7 @@
     --bit-SearchBox-callout-radius: #{$bit-shape-radius-lg};
     --bit-SearchBox-callout-border-color: transparent;
 
-    // The fields below take the outlined text field's box: 56dp, 4dp corners, a 1dp outline that turns on-surface on
-    // hover, no fill when disabled, and body-large text; .m3-field-box draws the 2dp primary outline of focus.
+    // The fields below take the outlined text field's box; .m3-field-box draws its 2dp primary outline of focus.
     --bit-Dropdown-min-height: 3.5rem;
     --bit-Dropdown-font-size: 1rem;
     --bit-Dropdown-radius: 0.25rem;
@@ -225,8 +224,7 @@
     --bit-DatePicker-description-color: #{md(on-surface-variant)};
     --bit-DatePicker-description-font-size: 0.75rem;
     --bit-DatePicker-focus-color: #{md(secondary)};
-    // The docked date picker: surface-container-high, 16dp corners and level 3; 40dp round days in body-large, the selected
-    // one primary and today ringed in primary (.m3-today).
+    // The docked date picker, today ringed in primary (.m3-today).
     --bit-DatePicker-callout-background: #{md(surface-container-high)};
     --bit-DatePicker-callout-radius: #{$bit-shape-radius-lg};
     --bit-DatePicker-callout-shadow: var(--md-sys-elevation-level3);
@@ -417,8 +415,7 @@
     --bit-Toggle-thumb-active-scale: 1;
     --bit-Toggle-focus-color: #{md(secondary)};
 
-    // The checkbox and the radio button: 18dp and 20dp in on-surface-variant, primary once selected, 38% on-surface when
-    // disabled; their 40dp state layer is drawn by .m3-checkbox-layer and .m3-radio.
+    // The checkbox and the radio button; .m3-checkbox-layer and .m3-radio draw their 40dp state layer.
     --bit-Checkbox-border-color: #{md(on-surface-variant)};
     --bit-Checkbox-hover-border-color: #{md(on-surface)};
     --bit-Checkbox-hover-background: transparent;
@@ -534,8 +531,7 @@
     --bit-Panel-header-font-weight: 400;
     --bit-Panel-grabber-color: color-mix(in srgb, #{md(on-surface-variant)} 40%, transparent);
 
-    // The elevated card: surface-container-low at level 1, level 2 and an on-surface layer on hover; an outlined one
-    // takes an outline-variant edge.
+    // The elevated card rises a level on hover; an outlined one takes an outline-variant edge.
     --bit-Card-background: #{md(surface-container-low)};
     --bit-Card-border-color: #{md(outline-variant)};
     --bit-Card-hover-border-color: #{md(outline-variant)};
@@ -589,8 +585,7 @@
     --bit-Tag-outline-selected-border-color: transparent;
     --bit-Tag-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
     --bit-Tag-outline-disabled-border-color: #{md-on-surface(12%)};
-    // A tag without a color of its own is a chip: an outline-variant edge on surface-container-low, and a selected one a
-    // filter chip in secondary-container.
+    // A tag without a color of its own is an outlined chip, and a selected one a filter chip.
     --bit-Tag-fill-background: #{md(surface-container-low)};
     --bit-Tag-fill-border-color: #{md(outline-variant)};
     --bit-Tag-fill-color: #{md(on-surface-variant)};
@@ -643,8 +638,7 @@
     --bit-Link-focus-color: #{md(secondary)};
     --bit-Link-disabled-color: #{md-on-surface(38%)};
 
-    // The loaders in the circular progress indicator's colors and 4dp stroke; Material's shape-morphing loading indicator
-    // has no bit counterpart: https://github.com/bitfoundation/bitplatform/issues/15829
+    // The loaders as circular progress indicators, for want of the loading indicator: https://github.com/bitfoundation/bitplatform/issues/15829
     --bit-Loading-color: #{md(primary)};
     --bit-Loading-track-color: #{md(secondary-container)};
     --bit-Loading-thickness: 0.25rem;
@@ -657,8 +651,7 @@
     --bit-Badge-fill-background: #{md(error)};
     --bit-Badge-fill-color: #{md(on-error)};
 
-    // No Material counterpart: a drop area with 12dp corners whose call to action is a text button, a dragged file tints
-    // it secondary-container, and each file an outlined card with a linear progress indicator.
+    // No Material counterpart: a drop area whose call to action is a text button and whose files are outlined cards.
     --bit-FileUpload-drop-area-radius: #{$bit-shape-radius-md};
     --bit-FileUpload-drop-area-background: transparent;
     --bit-FileUpload-drop-area-border-color: #{md(outline)};
@@ -711,8 +704,7 @@
     --bit-FileUpload-batch-action-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
     --bit-FileUpload-spinner-color: #{md(primary)};
 
-    // No Material counterpart: the color roles in Material's shapes, a 12dp saturation area, full-pill tracks under
-    // round handles, outlined 4dp fields and round swatches ringed in primary once picked.
+    // No Material counterpart: the color picker in Material's roles and shapes, a picked swatch ringed in primary.
     --bit-ColorPicker-radius: #{$bit-shape-radius-md};
     --bit-ColorPicker-saturation-radius: #{$bit-shape-radius-md};
     --bit-ColorPicker-border-color: #{md(outline-variant)};
@@ -750,9 +742,7 @@
     --bit-BasicList-load-more-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
     --bit-BasicList-disabled-color: #{md-on-surface(38%)};
 
-    // No Material 3 counterpart: a data table in an outlined 12dp container, 52dp rows in body-medium, a title-small header
-    // on the same surface, an on-surface layer on hover and the selected row in secondary-container. Its filters are
-    // dense outlined fields (.m3-grid-filters).
+    // No Material 3 counterpart: a data table in an outlined 12dp container, with 52dp rows and dense outlined filters.
     --bit-DataGrid-background: transparent;
     --bit-DataGrid-color: #{md(on-surface)};
     --bit-DataGrid-border-color: #{md(outline-variant)};
@@ -776,8 +766,7 @@
     --bit-DataGrid-disabled-color: #{md-on-surface(38%)};
     --bit-DataGrid-focus-color: #{md(secondary)};
 
-    // The carousel: items 8dp apart, its arrows 40dp icon buttons on surface-container-high (.m3-carousel-button-icon),
-    // and the current page a primary pill among outline-variant dots.
+    // The carousel's arrows are 40dp icon buttons and its current page a primary pill among the dots.
     --bit-Carousel-gap: 0.5rem;
     --bit-Carousel-button-size: 1.5rem;
     --bit-Carousel-button-background: transparent;
@@ -812,15 +801,13 @@
     --bit-Chart-inactive-opacity: 0.38;
     --bit-Chart-focus-color: #{md(secondary)};
 
-    // A message box is the dialog's body: its title in headline-small, its text in body-medium on-surface-variant, and
-    // its actions text buttons 8dp apart (.m3-message-box).
+    // A message box is a dialog's body, its actions text buttons (.m3-message-box).
     --bit-MessageBox-title-color: #{md(on-surface)};
     --bit-MessageBox-body-color: #{md(on-surface-variant)};
     --bit-MessageBox-body-font-size: 0.875rem;
     --bit-MessageBox-actions-gap: 0.5rem;
 
-    // No Material counterpart: an editor is an outlined text field (.m3-editor) whose toolbar holds standard icon buttons,
-    // a format in use selected in secondary-container.
+    // No Material counterpart: an editor is an outlined text field whose toolbar holds standard icon buttons.
     --bit-MarkdownEditor-background: transparent;
     --bit-MarkdownEditor-color: #{md(on-surface)};
     --bit-MarkdownEditor-border-color: #{md(outline)};
@@ -868,9 +855,7 @@
     --bit-RichTextEditor-mention-background: #{md(secondary-container)};
     --bit-RichTextEditor-mention-color: #{md(on-secondary-container)};
 
-    // No Material counterpart: the chat's composer is an outlined field (.m3-prompt) and its command menu a menu, its empty
-    // state's heading in headline-small, its suggestions suggestion chips (.m3-suggestion) and its actions standard icon
-    // buttons (.m3-ai).
+    // No Material counterpart: the composer is an outlined field, its suggestions suggestion chips and its actions icon buttons.
     --bit-AiPromptInput-background: transparent;
     --bit-AiPromptInput-border-color: #{md(outline)};
     --bit-AiPromptInput-radius: #{$bit-shape-radius-xs};
@@ -1046,9 +1031,7 @@ $material-button-corner: 1.75rem;
         }
     }
 
-    // The other fields' labels sit above their box, so the label is lifted onto it the same way: it rests inside the box
-    // while the field is empty and floats onto the outline once it is focused or holds something to show. An inline
-    // calendar has no box to float onto.
+    // The other fields' labels float onto their outline too: https://github.com/bitfoundation/bitplatform/issues/15826
     .m3-float-contents {
         display: contents;
     }
@@ -1355,8 +1338,7 @@ $material-button-corner: 1.75rem;
         }
     }
 
-    // A message box's actions are a dialog's text buttons, whichever variant bit gives them, and its close button a
-    // standard icon button.
+    // A message box's actions are a dialog's text buttons, whichever variant bit gives them.
     .m3-message-box {
         @each $variant in fill, outline {
             --bit-Button-#{$variant}-background: transparent;
@@ -1381,8 +1363,7 @@ $material-button-corner: 1.75rem;
         --bit-Button-padding: 0.5rem 0.75rem;
     }
 
-    // An editor is an outlined field: on-surface under the pointer, 2dp primary while focused, its label following
-    // the field's, and no fill when disabled.
+    // An editor is an outlined field, its label following the field's.
     .m3-editor {
         --bit-clr-bg-dis: transparent;
 
