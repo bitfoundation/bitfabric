@@ -10,6 +10,9 @@ import { GoogleSignIn } from './GoogleSignIn';
 //#if (theme == "Material")
 import '../DesignSystems/Material/material';
 //#endif
+//#if (theme == "Glass")
+import '../DesignSystems/Glass/glass';
+//#endif
 //#if (ads == true)
 import { Ads } from './Ads';
 //#endif

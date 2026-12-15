@@ -1,0 +1,146 @@
+// Liquid Glass, after the iOS 27 UI kit's layer styles: Small for bars and their buttons, Medium for menus and popovers,
+// Large for alerts and sheets. It blurs, saturates and, in desktop Chromium, refracts what is behind it (glass.ts turns
+// refraction on); Safari, Firefox and Android WebViews get it frosted. Sketch's blur radius is twice CSS's deviation, so a
+// refracting glass blurs at half the kit's radius and a frosted one at the full radius.
+$glass-scope: '[data-design-system="glass"]';
+
+@mixin glass-material-tokens($theme) {
+    --glass-blur-sm: 6px;
+    --glass-blur-md: 15px;
+    --glass-blur-lg: 30px;
+
+    @if $theme == 1 {
+        --glass-sm-background: rgb(241 241 241 / 0.55);
+        --glass-sm-saturate: 200%;
+        --glass-sm-shadow: 0 8px 15px rgb(0 0 0 / 0.02), 0 0 0 0.5px rgb(0 0 0 / 0.14), inset 0 1px 0.5px -0.5px rgb(255 255 255 / 0.4), inset 0 -1px 0.5px -0.5px rgb(255 255 255 / 0.4);
+        --glass-md-background: rgb(244 244 244 / 0.6);
+        --glass-md-saturate: 140%;
+        --glass-md-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 18px 46px rgb(0 0 0 / 0.25);
+        --glass-lg-background: rgb(246 246 246 / 0.73);
+        --glass-lg-saturate: 140%;
+        --glass-lg-shadow: var(--glass-md-shadow);
+        // Opaque glass, for Reduce Transparency and Increase Contrast: Small and Medium on the card color, Large white.
+        --glass-opaque-sm: #FFFFFF;
+        --glass-opaque-lg: #FFFFFF;
+        // The thick material, where nothing can blur.
+        --glass-thick: rgb(255 255 255 / 0.92);
+        // A control that turns to glass while touched.
+        --glass-lens-background: rgb(255 255 255 / 0.3);
+        --glass-lens-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.7), inset 0 1px 1px rgb(255 255 255 / 0.8), 0 4px 12px rgb(0 0 0 / 0.12);
+    }
+    @else {
+        --glass-sm-background: rgb(153 153 153 / 0.17);
+        --glass-sm-saturate: 100%;
+        --glass-sm-shadow: 0 8px 15px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(255 255 255 / 0.25), inset 0 1px 0.5px -0.5px rgb(255 255 255 / 0.3), inset 0 -1px 0.5px -0.5px rgb(255 255 255 / 0.2);
+        --glass-md-background: rgb(46 46 46 / 0.56);
+        --glass-md-saturate: 120%;
+        --glass-md-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 18px 48px rgb(0 0 0 / 0.45);
+        --glass-lg-background: rgb(28 28 28 / 0.95);
+        --glass-lg-saturate: 120%;
+        --glass-lg-shadow: var(--glass-md-shadow);
+        --glass-opaque-sm: #1C1C1E;
+        --glass-opaque-lg: #2C2C2E;
+        --glass-thick: rgb(28 28 30 / 0.92);
+        --glass-lens-background: rgb(255 255 255 / 0.12);
+        --glass-lens-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.35), inset 0 1px 1px rgb(255 255 255 / 0.3), 0 4px 12px rgb(0 0 0 / 0.3);
+    }
+}
+
+// The surfaces of each glass: the classes GlassDesignSystem passes in, and the shell's own (_glass-chrome.scss).
+$glass-sm: '.glass-sm, .app-header .glass-button, .app-menu';
+$glass-md: '.glass-md';
+$glass-lg: '.glass-lg';
+$glass-surfaces: '#{$glass-sm}, #{$glass-md}, #{$glass-lg}';
+
+#{$glass-scope} {
+    :is(#{$glass-surfaces}) {
+        color: var(--glass-on-glass);
+        -webkit-backdrop-filter: var(--glass-filter);
+        backdrop-filter: var(--glass-filter);
+    }
+
+    :is(#{$glass-sm}) {
+        --glass-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-sm-saturate));
+        background: var(--glass-sm-background);
+        box-shadow: var(--glass-sm-shadow);
+    }
+
+    :is(#{$glass-md}) {
+        --glass-filter: blur(var(--glass-blur-md)) saturate(var(--glass-md-saturate));
+        background: var(--glass-md-background);
+        box-shadow: var(--glass-md-shadow);
+    }
+
+    :is(#{$glass-lg}) {
+        --glass-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-lg-saturate));
+        background: var(--glass-lg-background);
+        box-shadow: var(--glass-lg-shadow);
+    }
+}
+
+// Refraction bends the backdrop at the glass's edges through the SVG filter glass.ts adds, so the blur is halved.
+#{$glass-scope}[data-glass-refraction] {
+    --glass-blur-sm: 3px;
+    --glass-blur-md: 7.5px;
+    --glass-blur-lg: 15px;
+
+    :is(#{$glass-sm}) {
+        --glass-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-sm-saturate)) url(#glass-refraction);
+    }
+
+    :is(#{$glass-md}) {
+        --glass-filter: blur(var(--glass-blur-md)) saturate(var(--glass-md-saturate)) url(#glass-refraction);
+    }
+}
+
+@mixin glass-opaque {
+    :is(#{$glass-surfaces}) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    :is(#{$glass-sm}, #{$glass-md}) {
+        background: var(--glass-opaque-sm);
+    }
+
+    :is(#{$glass-lg}) {
+        background: var(--glass-opaque-lg);
+    }
+}
+
+// The thick material where nothing blurs: an engine without backdrop-filter, and a low-end Android WebView (glass.ts).
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    #{$glass-scope} :is(#{$glass-surfaces}) {
+        background: var(--glass-thick);
+    }
+}
+
+#{$glass-scope}[data-glass-lite] :is(#{$glass-surfaces}) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-thick);
+}
+
+// Reduce Transparency: the device's in Chromium, and the attribute the iOS and macOS app sets, since WebKit has no media
+// feature for it.
+@media (prefers-reduced-transparency: reduce) {
+    #{$glass-scope} {
+        @include glass-opaque;
+    }
+}
+
+#{$glass-scope}[data-reduce-transparency] {
+    @include glass-opaque;
+}
+
+// Increase Contrast: opaque, with a border in the label color.
+@media (prefers-contrast: more) {
+    #{$glass-scope} {
+        @include glass-opaque;
+
+        :is(#{$glass-surfaces}) {
+            outline: 1px solid var(--glass-label);
+            outline-offset: -1px;
+        }
+    }
+}

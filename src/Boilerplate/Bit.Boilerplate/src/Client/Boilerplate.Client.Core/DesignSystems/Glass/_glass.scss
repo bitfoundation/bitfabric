@@ -1,0 +1,87 @@
+@use "sass:map";
+
+// The Glass design system's layer over bit BlazorUI's fluent2 preset: Liquid Glass as iOS 27 and macOS 27 draw it. Its
+// selectors weigh what the preset's do, so a later rule of app.scss still overrides them, but for bit's color tokens,
+// which follow the roles of _glass-tokens.scss.
+@import 'glass-tokens';
+@import 'glass-materials';
+@import 'glass-components';
+@import 'glass-chrome';
+
+$glass-root: ':root:where([data-design-system="glass"])';
+$glass-dark: '[bit-theme$="dark"]';
+
+#{$glass-root}:not(#{$glass-dark}),
+#{$glass-root} [bit-theme]:not(#{$glass-dark}) {
+    @include glass-role-colors(1);
+    @include glass-status-text(1);
+    @include glass-tint($glass-seed, 1);
+    @include glass-material-tokens(1);
+}
+
+#{$glass-root}#{$glass-dark},
+#{$glass-root} #{$glass-dark} {
+    @include glass-role-colors(2);
+    @include glass-status-text(2);
+    @include glass-tint($glass-seed, 2);
+    @include glass-material-tokens(2);
+}
+
+// The tint of each accent the switcher offers, in light and in dark.
+@each $accent in map.keys($glass-tints) {
+    @if $accent != $glass-seed {
+        #{$glass-root}[bit-accent="#{$accent}"]:not(#{$glass-dark}),
+        #{$glass-root}[bit-accent="#{$accent}"] [bit-theme]:not(#{$glass-dark}) {
+            @include glass-tint($accent, 1);
+        }
+
+        #{$glass-root}[bit-accent="#{$accent}"]#{$glass-dark},
+        #{$glass-root}[bit-accent="#{$accent}"] #{$glass-dark} {
+            @include glass-tint($accent, 2);
+        }
+    }
+}
+
+// Increase Contrast: the accessible variants of the system colors.
+@media (prefers-contrast: more) {
+    #{$glass-root}:not(#{$glass-dark}),
+    #{$glass-root} [bit-theme]:not(#{$glass-dark}) {
+        @include glass-system-colors(3);
+        --glass-separator: var(--glass-separator-opaque);
+    }
+
+    #{$glass-root}#{$glass-dark},
+    #{$glass-root} #{$glass-dark} {
+        @include glass-system-colors(4);
+        --glass-separator: var(--glass-separator-opaque);
+    }
+}
+
+#{$glass-root}[bit-theme],
+#{$glass-root} [bit-theme] {
+    @include glass-sys-tokens;
+    @include glass-bit-tokens;
+    @include glass-component-variables;
+}
+
+// Safari's system font applies SF's own tracking, so Apple's WebKit, the only engine with these keywords, drops the table's.
+@supports (font: -apple-system-body) {
+    #{$glass-root}[bit-theme],
+    #{$glass-root} [bit-theme] {
+        --glass-tracking-34: 0;
+        --glass-tracking-28: 0;
+        --glass-tracking-22: 0;
+        --glass-tracking-20: 0;
+        --glass-tracking-17: 0;
+        --glass-tracking-16: 0;
+        --glass-tracking-15: 0;
+        --glass-tracking-13: 0;
+        --glass-tracking-11: 0;
+    }
+}
+
+// The body too, which carries the accent switcher's own palette.
+#{$glass-root},
+#{$glass-root} :is(body, [bit-theme]) {
+    @include glass-bit-colors;
+}

@@ -1747,6 +1747,11 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>Weitere Registerkarten</value>
   </data>
+    <!--#if (theme == "Glass") -->
+  <data name="MoreTab" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>Navigationsmenü öffnen</value>
   </data>
