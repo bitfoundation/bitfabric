@@ -2449,6 +2449,18 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Skicka appens fel till Sentry</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Appens utseende</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Varje utseende ger alla knappar, fält och menyer i din app en och samma stil, i ljust och mörkt läge. Välj det som ligger närmast det utseende du vill ha.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Osäker? Behåll Microsofts utseende, som redan är valt. Välj Basic om du har ett eget utseende i tankarna: din AI-agent bygger det på en enkel start.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Byt appens utseende till Material</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Vad kostar de olika alternativen?</value>
   </data>

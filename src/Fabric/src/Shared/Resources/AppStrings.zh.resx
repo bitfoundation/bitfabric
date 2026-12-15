@@ -2449,6 +2449,18 @@
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>将应用错误发送到 Sentry</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>应用的外观</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>每种风格都会让应用中的所有按钮、输入框和菜单保持统一，并支持浅色和深色模式。选择最接近你想要的那一种。</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>不确定？保留已选中的 Microsoft 风格。如果你心里有自己的风格，就选 Basic：你的 AI 智能体会在一个简洁的起点上把它做出来。</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>将应用的风格换成 Material</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>每种方式的费用是多少？</value>
   </data>

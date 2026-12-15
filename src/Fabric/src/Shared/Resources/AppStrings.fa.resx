@@ -2500,6 +2500,18 @@
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>خطاهای اپ را به Sentry بفرست</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>ظاهر اپ‌تان</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>هر ظاهر به همهٔ دکمه‌ها، فیلدها و منوهای اپ‌تان یک سبک یکدست می‌دهد، با حالت روشن و تیره. ظاهری را انتخاب کنید که به چیزی که در ذهن دارید نزدیک‌تر است.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>مطمئن نیستید؟ ظاهر Microsoft را که از قبل انتخاب شده نگه دارید. اگر ظاهری مخصوص خودتان در ذهن دارید Basic را انتخاب کنید: AI خودتان آن را روی یک شروع ساده می‌سازد.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>ظاهر اپ را به Material عوض کن</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>هر کدام چقدر هزینه دارد؟</value>
   </data>

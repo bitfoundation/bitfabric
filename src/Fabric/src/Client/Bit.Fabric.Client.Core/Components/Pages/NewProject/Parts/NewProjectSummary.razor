@@ -55,7 +55,19 @@
                     }
                 </span>
             </li>
-            <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(AppStrings.NewProjectSummaryLook), LookName(answers.Look)]</span></li>
+            <li>
+                <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
+                <span>
+                    @foreach (var (part, index) in LookParts.Select((part, index) => (part, index)))
+                    {
+                        if (index > 0)
+                        {
+                            <bdi dir="ltr" class="app-latin-digits">@LookName(answers.Look)</bdi>
+                        }
+                        @part
+                    }
+                </span>
+            </li>
             <li>
                 <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
                 <span>

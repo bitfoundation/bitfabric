@@ -2449,6 +2449,18 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Fehler der App an Sentry senden</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Der Look deiner App</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Jeder Look gibt allen Buttons, Feldern und Menüs deiner App einen einheitlichen Stil, im hellen und dunklen Modus. Wähle den, der dem gewünschten Look am nächsten kommt.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Nicht sicher? Behalte den Look von Microsoft, der schon ausgewählt ist. Wähle Basic, wenn du einen eigenen Look im Kopf hast: Dein KI-Agent baut ihn auf einem schlichten Start auf.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Look der App auf Material umstellen</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Was kostet die jeweilige Option?</value>
   </data>

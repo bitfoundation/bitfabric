@@ -105,6 +105,14 @@ public partial class NewProjectHelp
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsLater)], Localizer[nameof(AppStrings.NewProjectFaqErrorsLaterAnswer)])
             ]),
 
+        NewProjectHelpTopics.Look => new(
+            Localizer[nameof(AppStrings.NewProjectHelpLookTitle)],
+            Localizer[nameof(AppStrings.NewProjectHelpLookLead)],
+            Localizer[nameof(AppStrings.NewProjectHelpLookAdvice)],
+            Localizer[nameof(AppStrings.NewProjectHelpLookLater)],
+            [],
+            []),
+
         NewProjectHelpTopics.Devices => new(
             Localizer[nameof(AppStrings.NewProjectHelpDevicesTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpDevicesLead)],

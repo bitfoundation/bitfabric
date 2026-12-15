@@ -12,6 +12,7 @@ public static class NewProjectHelpTopics
     public const string Customers = "customers";
     public const string Features = "features";
     public const string Errors = "errors";
+    public const string Look = "look";
     public const string Devices = "devices";
     public const string Database = "database";
     public const string GitHub = "github";
@@ -20,5 +21,5 @@ public static class NewProjectHelpTopics
     public const string General = "general";
 
     /// <summary>Every topic, in the order the page asks its questions, which the page pre-renders hidden for crawlers.</summary>
-    public static readonly string[] All = [Name, Goal, Start, Customers, Features, Errors, Devices, Database, GitHub, Offline, Line, General];
+    public static readonly string[] All = [Name, Goal, Start, Customers, Features, Errors, Look, Devices, Database, GitHub, Offline, Line, General];
 }

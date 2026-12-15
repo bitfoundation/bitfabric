@@ -5,7 +5,14 @@
     }
     <span class="np-choice-text">
         <span class="np-choice-title">
-            @Text
+            @if (IsName)
+            {
+                <bdi dir="ltr" class="app-latin-digits">@Text</bdi>
+            }
+            else
+            {
+                @Text
+            }
             @if (Badge is not null)
             {
                 <span class="np-choice-badge">@Badge</span>

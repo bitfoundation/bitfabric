@@ -2449,6 +2449,18 @@
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>أرسل أخطاء التطبيق إلى Sentry</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>مظهر تطبيقك</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>يمنح كل مظهر أزرار تطبيقك وحقوله وقوائمه نمطًا واحدًا، في الوضعين الفاتح والداكن. اختر الأقرب إلى المظهر الذي تريده.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>غير متأكد؟ احتفظ بمظهر Microsoft المختار مسبقًا. اختر Basic إن كان في ذهنك مظهر خاص بك: يبنيه وكيل الذكاء الاصطناعي الخاص بك على بداية بسيطة.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>غيّر مظهر التطبيق إلى Material</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>ما تكلفة كل خيار؟</value>
   </data>

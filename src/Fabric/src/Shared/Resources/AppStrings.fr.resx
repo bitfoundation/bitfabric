@@ -2449,6 +2449,18 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Envoyer les erreurs de l’application à Sentry</value>
   </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>L’apparence de votre application</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Chaque apparence donne un même style à tous les boutons, champs et menus de votre application, en mode clair et sombre. Choisissez la plus proche de l’apparence que vous voulez.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Vous hésitez ? Gardez l’apparence de Microsoft, déjà choisie. Choisissez Basic si vous avez en tête une apparence bien à vous : votre agent IA la construit sur une base simple.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Passer l’apparence de l’application à Material</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Combien coûte chaque solution ?</value>
   </data>
