@@ -73,11 +73,17 @@ public static class GlassDesignSystem
             },
             new BitChartParams { Classes = new() { Loading = "glass-spinner-host" } },
             new BitMarkdownEditorParams { Classes = new() { Root = "glass-editor", Label = "glass-editor-label", TextArea = "glass-editor-input" } },
-            new BitRichTextEditorParams { Classes = new() { Root = "glass-editor", Label = "glass-editor-label", Editor = "glass-editor-input" } },
+            new BitRichTextEditorParams
+            {
+                Classes = new() { Root = "glass-editor", Label = "glass-editor-label", Toolbar = "glass-editor-toolbar", Button = "glass-editor-button", Panel = "glass-editor-panel", Editor = "glass-editor-input" }
+            },
             new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
             new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
-            new BitLoadingParams { Classes = new() { Root = "glass-loader", Container = "glass-activity" } },
-            new BitPullToRefreshParams { Classes = new() { Spinner = "glass-activity glass-activity-held", SpinnerRefreshing = "glass-activity-running" } }
+            new BitLoadingParams { Classes = new() { Root = "glass-loader", Container = "glass-activity", Child = "glass-activity-child" } },
+            new BitPullToRefreshParams
+            {
+                Classes = new() { SpinnerWrapper = "glass-sm", Spinner = "glass-activity glass-activity-held", SpinnerRefreshing = "glass-activity-running", SpinnerComplete = "glass-activity-done" }
+            }
         ];
     }
 
