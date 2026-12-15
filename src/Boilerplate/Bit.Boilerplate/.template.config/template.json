@@ -1088,13 +1088,15 @@
                 {
                     "condition": "(theme != Fluent2)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/DesignSystems/Fluent2/**"
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Fluent2/**",
+                        "src/WorkbenchTests/Features/Showcases/Fluent2UITests.cs"
                     ]
                 },
                 {
                     "condition": "(theme != Material)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**"
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**",
+                        "src/WorkbenchTests/Features/Showcases/MaterialUITests.cs"
                     ]
                 },
                 {
