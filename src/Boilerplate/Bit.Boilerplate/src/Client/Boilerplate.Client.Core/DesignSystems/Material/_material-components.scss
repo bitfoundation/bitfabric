@@ -308,7 +308,7 @@ $material-button-corner: 1.75rem;
     }
 
     // The outlined text field: the label rests inside the field in body-large and floats onto its border in body-small,
-    // over the surface behind it, once the field is focused or holds a value.
+    // over the surface behind it, once the field is focused or holds a value: https://github.com/bitfoundation/bitplatform/issues/15826
     .m3-field-wrapper {
         position: relative;
     }
@@ -445,7 +445,7 @@ $material-button-corner: 1.75rem;
     }
 
     // The switch's handle grows from 16dp to 24dp when on, and to 28dp while pressed.
-    // Material leaves 4dp of the surface between a determinate bar and its track.
+    // Material leaves 4dp of the surface between a determinate bar and its track: https://github.com/bitfoundation/bitplatform/issues/15828
     .m3-progress-bars[aria-valuenow] .m3-progress-bar {
         box-shadow: 0.25rem 0 0 var(--m3-surface, var(--bit-clr-bg-pri));
 

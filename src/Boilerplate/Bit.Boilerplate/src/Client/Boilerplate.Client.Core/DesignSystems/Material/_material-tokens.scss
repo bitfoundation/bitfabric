@@ -35,7 +35,7 @@
 }
 
 // The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
-// one, so the mapping wins with !important: ISSUE_ACCENT
+// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
 @mixin material-bit-color-family($name, $fill, $on, $fg, $tint) {
     --bit-clr-#{$name}: #{$fill} !important;
     --bit-clr-#{$name}-hover: #{md-layer($on, $fill, 8%)} !important;
@@ -64,7 +64,8 @@
 }
 
 @mixin material-bit-colors {
-    // Color=Secondary is M3's tonal pair, whose text uses keep the secondary role; a status color's text and tint are its
+    // Color=Secondary is M3's tonal pair (https://github.com/bitfoundation/bitplatform/issues/15827), whose text uses keep
+    // the secondary role; a status color's text and tint are its
     // on-container and container roles, the pair M3 draws a message in.
     @include material-bit-color-family(pri, md(primary), md(on-primary), md(primary), md(primary-container));
     @include material-bit-color-family(sec, md(secondary-container), md(on-secondary-container), md(secondary), md(secondary-container));
@@ -180,8 +181,8 @@ $material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.62
     --bit-siz-ctrl-pad-x-md-steps: 2;
     --bit-siz-ctrl-pad-x-lg-steps: 3;
     --bit-siz-ctrl-pad-y-sm-steps: 0.75;
-    --bit-siz-ctrl-pad-y-md-steps: 1.25;
-    --bit-siz-ctrl-pad-y-lg-steps: 2;
+    --bit-siz-ctrl-pad-y-md-steps: 1.125;
+    --bit-siz-ctrl-pad-y-lg-steps: 1.875;
     --bit-siz-ctrl-sm: initial;
     --bit-siz-ctrl-md: initial;
     --bit-siz-ctrl-lg: initial;

@@ -1,4 +1,5 @@
 using Bit.BlazorUI;
+using System.Text.Json;
 
 namespace Boilerplate.Tests.Internal.Features.Template;
 
@@ -82,5 +83,70 @@ public class ThemeColorLiteralTests
                     "paints - it is all the static host page has.");
             }
         }
+    }
+
+    /// <summary>
+    /// A project on another design system gets its key and backgrounds on the static host pages from template.json's switches,
+    /// which nothing else holds to the design system's own key and <see cref="AppDesignSystem.ThemePresets"/>.
+    /// </summary>
+    [TestMethod]
+    public void TheThemeSwitches_Should_WriteEachDesignSystemsKeyAndBackgrounds()
+    {
+        using var template = TemplateTree.LoadTemplateJson();
+
+        var symbols = template.RootElement.GetProperty("symbols");
+        var choices = symbols.GetProperty("theme").GetProperty("choices").EnumerateArray().Select(choice => choice.GetProperty("choice").GetString()!).ToArray();
+
+        Assert.HasCount(AppDesignSystems.All.Count, choices, "Every design system of the template tree is a --theme choice, and every choice is one of them.");
+
+        foreach (var choice in choices)
+        {
+            var designSystem = AppDesignSystems.Find(choice);
+
+            Assert.IsNotNull(designSystem, $"--theme {choice} names no design system of AppDesignSystems.All by its key.");
+
+            var backgrounds = designSystem.ThemePresets.ToDictionary(preset => preset.Name, preset => preset.BackgroundPrimary);
+
+            Assert.AreEqual($"{AppDesignSystem.AttributeName}=\"{designSystem.Key}\"", SwitchValue(symbols, "themeDesignSystemKey", choice));
+            Assert.Contains($"content=\"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeLightBackground", choice), choice);
+            Assert.Contains($"content=\"{backgrounds[AppThemePresets.Dark]}\"", SwitchValue(symbols, "themeDarkBackground", choice), choice);
+        }
+
+        foreach (var page in staticHostPages)
+        {
+            var html = File.ReadAllText(Path.Combine(TemplateTree.Root, page.Replace('/', Path.DirectorySeparatorChar)));
+
+            foreach (var symbol in (string[])["themeDesignSystemKey", "themeLightBackground", "themeDarkBackground"])
+            {
+                Assert.Contains(symbols.GetProperty(symbol).GetProperty("replaces").GetString()!, html,
+                    $"{page} no longer holds the text {symbol} replaces, so a project on another design system ships the default one's.");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Material's color roles are precomputed per accent of the accent switcher (<c>_material-colors.scss</c>), so a new
+    /// accent there needs its scheme, or picking it leaves Material's roles on the seed's.
+    /// </summary>
+    [TestMethod]
+    public void EveryAccentOfTheSwitcher_Should_HaveAMaterialScheme()
+    {
+        var colors = File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Core", "DesignSystems", "Material", "_material-colors.scss"));
+
+        foreach (var accent in BitAccentColorSwitcher.DefaultAccents)
+        {
+            Assert.Contains($"\"{accent.Color.TrimStart('#').ToLowerInvariant()}\": (", colors, $"_material-colors.scss has no tonal spot scheme for {accent.Color}.");
+        }
+    }
+
+    /// <summary>The value a switch generator writes for a --theme choice: its own case, or the default one without a condition.</summary>
+    private static string SwitchValue(JsonElement symbols, string symbol, string choice)
+    {
+        var cases = symbols.GetProperty(symbol).GetProperty("parameters").GetProperty("cases").EnumerateArray().ToArray();
+        var match = cases.Where(item => item.GetProperty("condition").GetString() == $"(theme == '{choice}')")
+                         .Concat(cases.Where(item => item.GetProperty("condition").GetString() is ""))
+                         .First();
+
+        return match.GetProperty("value").GetString()!;
     }
 }

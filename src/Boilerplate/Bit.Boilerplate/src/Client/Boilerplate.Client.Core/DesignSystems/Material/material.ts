@@ -93,7 +93,8 @@ class Material {
         return element.matches(':disabled, [aria-disabled="true"], [role="switch"]') || element.closest('[inert]') !== null;
     }
 
-    // An input without a placeholder never matches :placeholder-shown, so the label would read it as filled.
+    // An input without a placeholder never matches :placeholder-shown, so the label would read it as filled:
+    // https://github.com/bitfoundation/bitplatform/issues/15826
     private static markEmptyFields() {
         if (Material.isActive() === false) return;
 
