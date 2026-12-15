@@ -577,8 +577,9 @@
     --bit-Accordion-disabled-background: transparent;
     --bit-Accordion-disabled-color: #{md-on-surface(38%)};
 
+    // A chip is 32dp with its outline.
     --bit-Tag-radius: 0.5rem;
-    --bit-Tag-min-height: 2rem;
+    --bit-Tag-min-height: 1.875rem;
     --bit-Tag-font-weight: 500;
     --bit-Tag-outline-border-color: #{md(outline-variant)};
     --bit-Tag-outline-color: #{md(on-surface-variant)};
