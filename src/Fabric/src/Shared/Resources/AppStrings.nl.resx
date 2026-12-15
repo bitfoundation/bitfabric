@@ -1933,8 +1933,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Wat het doet</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Functies en uiterlijk</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Opties</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Je apparaten</value>

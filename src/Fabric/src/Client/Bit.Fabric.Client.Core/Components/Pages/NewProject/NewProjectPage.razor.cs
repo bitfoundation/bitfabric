@@ -32,7 +32,7 @@ public partial class NewProjectPage
     [
         Localizer[nameof(AppStrings.NewProjectStepProduct)],
         Localizer[nameof(AppStrings.NewProjectStepWhatItDoes)],
-        Localizer[nameof(AppStrings.NewProjectStepFeaturesAndLook)],
+        Localizer[nameof(AppStrings.NewProjectStepOptions)],
         Localizer[nameof(AppStrings.NewProjectStepDevices)],
         Localizer[nameof(AppStrings.NewProjectStepGetIt)]
     ];

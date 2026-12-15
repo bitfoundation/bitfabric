@@ -1981,8 +1981,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>What it does</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Features and look</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Options</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Your devices</value>

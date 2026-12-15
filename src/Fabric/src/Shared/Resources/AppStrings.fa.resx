@@ -1981,8 +1981,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>کارکرد</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>امکانات و ظاهر</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>گزینه‌ها</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>دستگاه‌های شما</value>

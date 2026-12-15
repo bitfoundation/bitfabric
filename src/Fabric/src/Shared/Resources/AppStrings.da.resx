@@ -1954,8 +1954,8 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Hvad det gør</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Funktioner og udseende</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Indstillinger</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Dine enheder</value>

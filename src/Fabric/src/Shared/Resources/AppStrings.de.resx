@@ -1933,8 +1933,8 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Was es tut</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Funktionen und Look</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Optionen</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Deine Geräte</value>

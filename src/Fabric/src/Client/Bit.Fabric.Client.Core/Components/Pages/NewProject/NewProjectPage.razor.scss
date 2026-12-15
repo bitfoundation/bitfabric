@@ -143,15 +143,17 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
     gap: 16px;
 }
 
+// The steps keep to one row: short of room, the lines between them shrink and the longest titles take a second line, and
+// beside the sketch on a small screen only the current step keeps its title, the others their number
 .np-stepper {
     display: grid;
     gap: 8px;
     margin-top: 6px;
+    container-type: inline-size;
 
     ol {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -159,14 +161,33 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
 
     li {
         display: flex;
+        flex: 1 1 0;
         align-items: center;
+        max-width: max-content;
 
         &:not(:last-child)::after {
             content: "";
+            flex: 0 1 auto;
             width: 18px;
+            min-width: 6px;
             height: 1px;
-            margin-inline: 2px;
+            margin-inline: 3px;
             background: $bit-color-border-secondary;
+        }
+    }
+
+    @container (max-width: 35rem) {
+        li:not(.is-current) .np-stepper-number {
+            margin-inline-end: 0;
+        }
+
+        li:not(.is-current) .np-stepper-title {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
         }
     }
 
@@ -178,11 +199,12 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
 }
 
 ::deep .np-stepper-step {
-    padding-inline: 8px;
+    padding-inline: 6px;
 }
 
 .np-stepper-number {
     display: inline-grid;
+    flex: none;
     place-items: center;
     width: 22px;
     height: 22px;
@@ -196,6 +218,8 @@ li:not(.is-current) ::deep .np-stepper-step:hover .np-stepper-number {
 
 .np-stepper-title {
     color: $bit-color-foreground-secondary;
+    text-align: start;
+    text-wrap: balance;
 }
 
 .is-done {

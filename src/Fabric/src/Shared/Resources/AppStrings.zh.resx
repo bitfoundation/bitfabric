@@ -1933,8 +1933,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>功能</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>功能与外观</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>选项</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>您的设备</value>
