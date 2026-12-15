@@ -371,13 +371,13 @@
            @bind-IsOpen="isDeleteUserDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteUser)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(DesignSystemClasses(new BitDialogClassStyles { Message = "app-latin-digits" }))" />
 
 <BitDialog OnOk="WrapHandled(RevokeAllSessions)"
            @bind-IsOpen="isRevokeAllUserSessionsDialogOpen"
            Title="@Localizer[nameof(AppStrings.RevokeAllSessions)]"
            Message="@Localizer.GetString(nameof(AppStrings.RevokeAllSessionsConfrimMessage), selectedUser?.DisplayName ?? "")"
-           Classes="@(new() { Message = "app-latin-digits" })" />
+           Classes="@(DesignSystemClasses(new BitDialogClassStyles { Message = "app-latin-digits" }))" />
 
 <BitDialog OnOk="WrapHandled(RevokeApplication)"
            @bind-IsOpen="isRevokeApplicationDialogOpen"

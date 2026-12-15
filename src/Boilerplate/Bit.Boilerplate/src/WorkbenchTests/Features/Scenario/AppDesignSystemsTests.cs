@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Bunit;
 using Boilerplate.Client.Core.Components;
 
@@ -59,5 +60,64 @@ public class AppDesignSystemsTests
 
         Assert.HasCount(1, cut.FindAll("button.probe-button"), "A default the app doesn't set comes from the design system.");
         Assert.HasCount(6, cut.FindAll("input"), "The app's own OTP length wins over the design system's.");
+    }
+
+    [TestMethod]
+    public void AnInstancesOwnClasses_Should_KeepTheDesignSystemsToo()
+    {
+        var probe = new AppDesignSystem("probe", "Probe")
+        {
+            CreateParameters = () => [new BitPanelParams { Classes = new() { Container = "probe-container", Header = "probe-header" } }]
+        };
+
+        var classes = probe.WithClasses(new BitPanelClassStyles { Container = "own-container", Body = "own-body" });
+
+        Assert.AreEqual("probe-container own-container", classes.Container);
+        Assert.AreEqual("probe-header", classes.Header);
+        Assert.AreEqual("own-body", classes.Body);
+
+        var own = new BitDialogClassStyles { Message = "own-message" };
+        Assert.AreSame(own, probe.WithClasses(own), "A component the design system gives no classes keeps the instance's as they are.");
+    }
+
+    /// <summary>
+    /// An instance's Classes replaces its BitParams' as a whole, so one that a design system gives classes to and that passes
+    /// classes of its own passes them through DesignSystemClasses, or it is drawn without the design system: a Glass panel with
+    /// no glass at all. Markup that names a design system's own classes is that design system's, and is left as it is.
+    /// </summary>
+    [TestMethod]
+    public void AnInstanceWithClassesOfItsOwn_Should_KeepTheDesignSystemsClasses()
+    {
+        var styled = AppDesignSystems.All
+            .SelectMany(designSystem => designSystem.CreateParameters())
+            .Where(parameters => parameters.GetType().GetProperty("Classes")?.GetValue(parameters) is not null)
+            .Select(parameters => parameters.Name.Split('.')[^1])
+            .ToHashSet();
+
+        Assert.Contains("BitPanel", styled, "No design system gives BitPanel classes, so this test can't tell its reading of them works.");
+
+        var src = ProjectSource();
+        var instance = new Regex(@"<(?<component>Bit\w+)\b[^<]*?\bClasses=""@\(new\(\)(?<classes>.*?\})\)""", RegexOptions.Singleline);
+
+        var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.razor", SearchOption.AllDirectories)
+                            .Concat(Directory.EnumerateFiles(Path.Combine(src, "Workbench", "Components", "Chrome"), "*.razor", SearchOption.AllDirectories))
+                        where file.Contains($"{Path.DirectorySeparatorChar}DesignSystems{Path.DirectorySeparatorChar}") is false
+                        from Match match in instance.Matches(File.ReadAllText(file))
+                        let component = match.Groups["component"].Value
+                        where styled.Contains(component) && Regex.IsMatch(match.Groups["classes"].Value, @"""(glass|m3|fluent2)-") is false
+                        select $"{Path.GetRelativePath(src, file)}: {component}").ToArray();
+
+        Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
+    }
+
+    private static string ProjectSource()
+    {
+        for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
+        {
+            if (File.Exists(Path.Combine(folder.FullName, "Workbench", "Boilerplate.Workbench.csproj")))
+                return folder.FullName;
+        }
+
+        throw new DirectoryNotFoundException("The src folder holding Workbench/Boilerplate.Workbench.csproj wasn't found above the test binaries.");
     }
 }

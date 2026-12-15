@@ -79,7 +79,7 @@ public static class MaterialDesignSystem
             //#if (signalR == true)
             new BitAiChatParams { Classes = new() { Root = "m3-ai", EmptyState = new() { Suggestion = new() { Root = "m3-suggestion" } } } },
             new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "m3-suggestion" } } },
-            new BitAiChatMessageParams { Classes = new() { Root = "m3-ai" } },
+            new BitAiChatMessageParams { Classes = new() { Root = "m3-ai", FollowUpButton = new() { Root = "m3-suggestion" } } },
             new BitAiPromptInputParams { Classes = new() { Root = "m3-ai m3-prompt" } }
             //#endif
         ];

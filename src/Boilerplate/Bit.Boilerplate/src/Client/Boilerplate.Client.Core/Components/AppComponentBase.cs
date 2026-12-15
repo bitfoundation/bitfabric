@@ -1,8 +1,13 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Boilerplate.Client.Core.Components;
 
 public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
 {
     [CascadingParameter] protected Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
+    /// <summary>The design system the component is drawn in: the app's own, or the one a Workbench view picks (See AppBitParams).</summary>
+    [CascadingParameter] private AppDesignSystem? AppliedDesignSystem { get; set; }
 
     [AutoInject] private IServiceProvider serviceProvider = default!;
 
@@ -64,6 +69,13 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
     }
 
     protected bool InPrerenderSession => AppPlatform.IsBlazorHybrid is false && RendererInfo.IsInteractive is false;
+
+    /// <summary>
+    /// <paramref name="own"/> after the classes the design system gives the component, for an instance that passes Classes of
+    /// its own (See AppDesignSystem.WithClasses).
+    /// </summary>
+    protected T DesignSystemClasses<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(T own)
+        where T : class, new() => (AppliedDesignSystem ?? AppDesignSystems.Current).WithClasses(own);
 
     protected sealed override void OnInitialized()
     {
