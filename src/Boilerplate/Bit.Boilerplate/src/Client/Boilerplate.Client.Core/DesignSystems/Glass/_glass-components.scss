@@ -507,6 +507,22 @@
     --bit-Card-border-color: transparent;
     --bit-Card-shadow: none;
     --bit-Card-radius: var(--glass-radius-card);
+    --bit-Card-color: #{glass(label)};
+    --bit-Card-hover-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 4%);
+    --bit-Card-hover-border-color: transparent;
+    --bit-Card-hover-shadow: none;
+    --bit-Card-hover-lift: 0px;
+    --bit-Card-active-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 8%);
+    --bit-Card-active-shadow: none;
+    --bit-Card-selected-color: #{glass(tint)};
+    --bit-Card-divider-color: #{glass(separator)};
+    --bit-Card-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-Card-title-font-size: #{glass-pt(17)};
+    --bit-Card-title-font-weight: 600;
+    --bit-Card-subtitle-color: #{glass(label-2)};
+    --bit-Card-subtitle-font-size: #{glass-pt(15)};
+    --bit-Card-skeleton-background: #{glass(fill-4)};
+    --bit-Card-skeleton-color: #{glass(fill-3)};
 
     --bit-Tag-radius: 9999px;
     --bit-Tag-min-height: 1.75rem;
@@ -550,6 +566,168 @@
     --bit-EmptyState-title-font-weight: 700;
     --bit-EmptyState-description-color: #{glass(label-2)};
     --bit-EmptyState-description-font-size: #{glass-pt(15)};
+
+    // An alert: title Semibold 17 and message in the secondary label, both leading, over 48pt capsules side by side
+    // (glass-alert-buttons), Cancel first, and no close button.
+    --bit-MessageBox-text-align: start;
+    --bit-MessageBox-gap: 0.75rem;
+    --bit-MessageBox-title-color: #{glass(label)};
+    --bit-MessageBox-title-font-size: #{glass-pt(17)};
+    --bit-MessageBox-title-font-weight: 600;
+    --bit-MessageBox-body-color: #{glass(label-2)};
+    --bit-MessageBox-body-font-size: #{glass-pt(17)};
+    --bit-MessageBox-actions-gap: 0.5rem;
+    --bit-MessageBox-icon-size: #{glass-pt(20)};
+
+    // An iPadOS table: rows on the secondary grouped background, split by hairlines with no column lines or stripes, its
+    // header in the secondary label, a selected row tinted.
+    --bit-DataGrid-background: #{glass(bg-2)};
+    --bit-DataGrid-color: #{glass(label)};
+    --bit-DataGrid-font-size: #{glass-pt(17)};
+    --bit-DataGrid-border-color: #{glass(separator)};
+    --bit-DataGrid-border-radius: var(--glass-radius-card);
+    --bit-DataGrid-cell-padding: 0.625rem 1rem;
+    --bit-DataGrid-header-background: #{glass(bg-2)};
+    --bit-DataGrid-header-color: #{glass(label-2)};
+    --bit-DataGrid-header-font-weight: 600;
+    --bit-DataGrid-stripe-background: #{glass(bg-2)};
+    --bit-DataGrid-hover-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 4%);
+    --bit-DataGrid-selected-background: color-mix(in srgb, #{glass(tint)} 15%, #{glass(bg-2)});
+    --bit-DataGrid-selected-color: #{glass(label)};
+    --bit-DataGrid-editing-background: color-mix(in srgb, #{glass(tint)} 8%, #{glass(bg-2)});
+    --bit-DataGrid-group-background: #{glass(bg)};
+    --bit-DataGrid-detail-background: #{glass(bg)};
+    --bit-DataGrid-footer-background: #{glass(bg-2)};
+    --bit-DataGrid-accent-color: #{glass(tint)};
+    --bit-DataGrid-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-DataGrid-placeholder-color: #{glass(label-3)};
+    --bit-DataGrid-disabled-color: #{glass(label-3)};
+
+    // Swift Charts: hairline grid and axes, labels and the empty and loading states in the secondary label, the tooltip an elevated card.
+    --bit-Chart-grid-color: #{glass(separator)};
+    --bit-Chart-axis-color: #{glass(separator)};
+    --bit-Chart-tick-color: #{glass(label-2)};
+    --bit-Chart-legend-color: #{glass(label-2)};
+    --bit-Chart-tooltip-background: #{glass(elevated)};
+    --bit-Chart-tooltip-color: #{glass(label)};
+    --bit-Chart-tooltip-radius: 0.8125rem;
+    --bit-Chart-tooltip-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    --bit-Chart-empty-color: #{glass(label-2)};
+    --bit-Chart-loading-color: #{glass(label-2)};
+    --bit-Chart-loading-spinner-color: #{glass(label-2)};
+    --bit-Chart-inactive-opacity: 0.3;
+    --bit-Chart-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+
+    // No iOS control: an editor is a text view in a card, its toolbar borderless buttons in the label color, the one that is
+    // on in the tint over its 15%.
+    @each $editor in MarkdownEditor, RichTextEditor {
+        --bit-#{$editor}-background: #{glass(field)};
+        --bit-#{$editor}-color: #{glass(label)};
+        --bit-#{$editor}-border-color: #{glass(field-border)};
+        --bit-#{$editor}-border-radius: 0.8125rem;
+        --bit-#{$editor}-divider-color: #{glass(separator)};
+        --bit-#{$editor}-error-color: #{glass(red)};
+        --bit-#{$editor}-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        --bit-#{$editor}-placeholder-color: #{glass(label-3)};
+        --bit-#{$editor}-toolbar-background: transparent;
+        --bit-#{$editor}-button-size: 2.25rem;
+        --bit-#{$editor}-button-radius: 9999px;
+        --bit-#{$editor}-button-color: #{glass(label)};
+        --bit-#{$editor}-button-hover-background: #{glass(fill-4)};
+        --bit-#{$editor}-button-active-color: #{glass(tint)};
+        --bit-#{$editor}-button-active-background: color-mix(in srgb, #{glass(tint)} 15%, transparent);
+        --bit-#{$editor}-font-size: #{glass-pt(17)};
+    }
+    --bit-MarkdownEditor-button-hover-color: #{glass(label)};
+    --bit-MarkdownEditor-preview-background: transparent;
+    --bit-MarkdownEditor-statusbar-background: transparent;
+    --bit-MarkdownEditor-statusbar-color: #{glass(label-2)};
+    --bit-RichTextEditor-description-color: #{glass(label-2)};
+    --bit-RichTextEditor-footer-background: transparent;
+    --bit-RichTextEditor-footer-color: #{glass(label-2)};
+    --bit-RichTextEditor-link-color: #{glass(tint)};
+    --bit-RichTextEditor-quote-border-color: #{glass(separator-opaque)};
+    --bit-RichTextEditor-table-border-color: #{glass(separator)};
+    --bit-RichTextEditor-code-background: #{glass(fill-4)};
+    --bit-RichTextEditor-find-background: color-mix(in srgb, #{glass(yellow)} 40%, transparent);
+    --bit-RichTextEditor-mention-background: color-mix(in srgb, #{glass(tint)} 15%, transparent);
+    --bit-RichTextEditor-mention-color: #{glass(tint)};
+
+    // A chat in Messages: the person's own messages in the tint's bubbles, the assistant's as plain text, the composer a
+    // field with 22 corners and its suggestions bordered capsules (glass-suggestion).
+    --bit-AiChatMessage-user-background: #{glass(tint-fill)};
+    --bit-AiChatMessage-user-color: #{glass(on-fill)};
+    --bit-AiChatMessage-user-radius: 1.125rem;
+    --bit-AiChatMessage-assistant-background: transparent;
+    --bit-AiChatMessage-assistant-color: #{glass(label)};
+    --bit-AiChatMessage-system-background: transparent;
+    --bit-AiChatMessage-system-border-color: transparent;
+    --bit-AiChatMessage-system-color: #{glass(label-2)};
+    --bit-AiPromptInput-background: #{glass(field)};
+    --bit-AiPromptInput-border-color: #{glass(field-border)};
+    --bit-AiPromptInput-radius: 1.375rem;
+    --bit-AiPromptInput-color: #{glass(label)};
+    --bit-AiPromptInput-font-size: #{glass-pt(17)};
+    --bit-AiPromptInput-placeholder-color: #{glass(label-3)};
+    --bit-AiPromptInput-hint-color: #{glass(label-2)};
+    --bit-AiPromptInput-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-AiPromptInput-disabled-background: #{glass(fill-4)};
+    --bit-AiPromptInput-disabled-color: #{glass(label-3)};
+    --bit-AiPromptInput-menu-background: #{glass(elevated)};
+    --bit-AiPromptInput-menu-border-color: transparent;
+    --bit-AiPromptInput-menu-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    --bit-AiPromptInput-item-hover-background: var(--glass-pressed);
+    --bit-AiPromptInput-near-limit-color: #{glass(orange)};
+    --bit-AiPromptInput-over-limit-color: #{glass(red)};
+    --bit-AiEmptyState-icon-color: #{glass(tint)};
+    --bit-AiEmptyState-title-color: #{glass(label)};
+    --bit-AiEmptyState-title-font-size: #{glass-pt(22)};
+    --bit-AiEmptyState-title-font-weight: 700;
+    --bit-AiEmptyState-description-color: #{glass(label-2)};
+    --bit-AiEmptyState-description-font-size: #{glass-pt(15)};
+    --bit-AiEmptyState-suggestions-gap: 0.5rem;
+    --bit-AiThinkingIndicator-color: #{glass(label-2)};
+    --bit-AiDataTable-background: #{glass(bg-2)};
+    --bit-AiDataTable-border-color: #{glass(separator)};
+    --bit-AiDataTable-divider-color: #{glass(separator)};
+    --bit-AiDataTable-header-background: #{glass(bg-2)};
+    --bit-AiDataTable-header-color: #{glass(label-2)};
+    --bit-AiDataTable-header-font-weight: 600;
+    --bit-AiDataTable-radius: 0.8125rem;
+    --bit-AiToolCallView-background: #{glass(bg-2)};
+    --bit-AiToolCallView-border-color: #{glass(separator)};
+    --bit-AiToolCallView-header-color: #{glass(label-2)};
+    --bit-AiToolCallView-radius: 0.8125rem;
+
+    // A disclosure group in an inset grouped card: a 52pt row in Body with the tint's chevron, no stroke or shadow.
+    --bit-Accordion-background: #{glass(bg-2)};
+    --bit-Accordion-border-color: transparent;
+    --bit-Accordion-border-width: 1px;
+    --bit-Accordion-radius: var(--glass-radius-card);
+    --bit-Accordion-shadow: none;
+    --bit-Accordion-hover-shadow: none;
+    --bit-Accordion-expanded-shadow: none;
+    --bit-Accordion-hover-background: #{glass(bg-2)};
+    --bit-Accordion-hover-border-color: transparent;
+    --bit-Accordion-expanded-background: #{glass(bg-2)};
+    --bit-Accordion-expanded-border-color: transparent;
+    --bit-Accordion-header-padding: 0.8125rem 1rem;
+    --bit-Accordion-header-hover-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 4%);
+    --bit-Accordion-header-active-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 8%);
+    --bit-Accordion-header-expanded-background: transparent;
+    --bit-Accordion-content-padding: 0 1rem 1rem;
+    --bit-Accordion-title-color: #{glass(label)};
+    --bit-Accordion-title-font-size: #{glass-pt(17)};
+    --bit-Accordion-title-font-weight: 400;
+    --bit-Accordion-description-color: #{glass(label-2)};
+    --bit-Accordion-icon-color: #{glass(tint)};
+    --bit-Accordion-expander-color: #{glass(tint)};
+    --bit-Accordion-divider-color: #{glass(separator)};
+    --bit-Accordion-disabled-background: #{glass(bg-2)};
+    --bit-Accordion-disabled-color: #{glass(label-3)};
+    --bit-Accordion-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
+    --bit-AccordionList-divider-color: #{glass(separator)};
+    --bit-AccordionList-empty-color: #{glass(label-2)};
 
     // The refresh control: the activity indicator alone above the content, with no disc behind it.
     --bit-PullToRefresh-color: #{glass(label-2)};
@@ -937,6 +1115,13 @@
 
 $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='black' stroke-width='4.4' stroke-linecap='round'%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(0 20 20)' opacity='1'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(45 20 20)' opacity='0.3'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(90 20 20)' opacity='0.35'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(135 20 20)' opacity='0.42'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(180 20 20)' opacity='0.5'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(225 20 20)' opacity='0.6'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(270 20 20)' opacity='0.72'/%3E%3Cline x1='20' y1='10.8' x2='20' y2='2.4' transform='rotate(315 20 20)' opacity='0.86'/%3E%3C/g%3E%3C/svg%3E");
 
+@mixin glass-activity {
+    background-color: #{glass(label-2)};
+    -webkit-mask: $glass-activity-spokes center / min(55%, 2.1875rem) no-repeat;
+    mask: $glass-activity-spokes center / min(55%, 2.1875rem) no-repeat;
+    animation: glass-activity 1s steps(8) infinite;
+}
+
 #{$glass-scope} {
     .glass-button,
     .glass-plain-button {
@@ -1258,6 +1443,113 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         }
     }
 
+    // A disclosure chevron points forward and turns down as its group opens.
+    .glass-disclosure {
+        transform: none;
+        transition: rotate var(--glass-spring-smooth-duration) var(--glass-spring-smooth);
+    }
+
+    .glass-disclosure-icon {
+        transform: none;
+
+        &:dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+
+    .glass-disclosure-open .glass-disclosure {
+        rotate: 90deg;
+
+        &:dir(rtl) {
+            rotate: -90deg;
+        }
+    }
+
+    // An alert's other buttons carry the label's color, not the tint.
+    .glass-alert-box {
+        --bit-Button-outline-color: #{glass(label)};
+        --bit-Button-outline-hover-color: #{glass(label)};
+        --bit-Button-outline-active-color: #{glass(label)};
+    }
+
+    // A table's toolbar holds bordered buttons, its filters are search fields and its pager borderless buttons.
+    .glass-grid-toolbar button {
+        border-color: transparent;
+        background-color: #{glass(fill-3)};
+        color: #{glass(tint)};
+
+        &:hover:not(:disabled) {
+            background-color: #{glass(fill-2)};
+        }
+
+        &:active:not(:disabled) {
+            background-color: #{glass(fill)};
+        }
+    }
+
+    .glass-grid-filters :is(input, select) {
+        border-color: transparent;
+        background-color: #{glass(fill-3)};
+    }
+
+    .glass-grid-pager {
+        button {
+            border-color: transparent;
+            background-color: transparent;
+            color: #{glass(tint)};
+
+            &:hover:not(:disabled) {
+                background-color: #{glass(fill-4)};
+            }
+
+            &:disabled {
+                color: #{glass(label-3)};
+            }
+        }
+
+        select {
+            border-color: transparent;
+            border-radius: 9999px;
+            background-color: #{glass(fill-3)};
+        }
+    }
+
+    // An editor rings itself as a field does, its label a row at the card's top.
+    .glass-editor {
+        transition: box-shadow var(--bit-mot-duration-short) var(--bit-mot-easing);
+
+        &:focus-within {
+            box-shadow: 0 0 0 0.21875rem color-mix(in srgb, #{glass(tint)} 50%, transparent);
+        }
+    }
+
+    .glass-editor-input:focus-visible {
+        outline: none;
+    }
+
+    .glass-editor:has(.glass-editor-input:is(:disabled, [aria-disabled="true"])) {
+        --bit-MarkdownEditor-button-color: #{glass(label-3)};
+        --bit-RichTextEditor-button-color: #{glass(label-3)};
+    }
+
+    .glass-editor-label {
+        padding: 0.625rem 1rem 0;
+        color: #{glass(label-2)};
+        font-size: #{glass-pt(15)};
+        font-weight: 400;
+    }
+
+    // A suggestion is a bordered capsule: the tertiary fill under the tint.
+    .glass-suggestion {
+        --bit-Button-fill-background: #{glass(fill-3)};
+        --bit-Button-fill-color: #{glass(tint)};
+        --bit-Button-fill-hover-background: #{glass(fill-2)};
+        --bit-Button-fill-hover-color: #{glass(tint)};
+        --bit-Button-fill-active-background: #{glass(fill)};
+        --bit-Button-fill-active-color: #{glass(tint)};
+        font-weight: 500;
+    }
+
     .glass-detail {
         color: #{glass(label-2)};
         font-size: #{glass-pt(15)};
@@ -1265,10 +1557,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
     // The activity indicator: eight spokes in the secondary label that step round, in place of bit's rings, dots and squares.
     .glass-activity {
-        background-color: #{glass(label-2)};
-        -webkit-mask: $glass-activity-spokes center / min(55%, 2.1875rem) no-repeat;
-        mask: $glass-activity-spokes center / min(55%, 2.1875rem) no-repeat;
-        animation: glass-activity 1s steps(8) infinite;
+        @include glass-activity;
     }
 
     .glass-activity > * {
@@ -1278,6 +1567,22 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     .glass-loader {
         --bit-Loading-color: transparent;
         --bit-Loading-track-color: transparent;
+    }
+
+    // These spinners have no part of their own (bitfoundation/bitplatform#15833), so the loading part's first span is the indicator.
+    .glass-spinner-host > span:first-of-type {
+        @include glass-activity;
+        border-color: transparent;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+    }
+
+    // A button's spinner is the indicator in the button's own label color.
+    .glass-activity-fit {
+        border-color: transparent;
+        background-color: currentColor;
+        -webkit-mask-size: contain;
+        mask-size: contain;
     }
 
     // The refresh control's spokes turn only once the refresh runs.
