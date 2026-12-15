@@ -61,11 +61,6 @@
         padding: 0 8px;
     }
 
-    .accent-color-swatch {
-        width: 20px;
-        height: 20px;
-    }
-
     // An account's name and email read in their own direction, so each is cut at its own end, yet line up on the page's side
     .account-text {
         unicode-bidi: plaintext;

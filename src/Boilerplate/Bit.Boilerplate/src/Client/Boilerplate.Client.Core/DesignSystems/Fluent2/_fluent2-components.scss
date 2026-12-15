@@ -136,6 +136,10 @@
     --bit-DatePicker-icon-color: var(--bit-clr-fg-ter);
     --bit-DatePicker-label-color: var(--bit-clr-fg-pri);
     --bit-DatePicker-callout-background: var(--bit-clr-bg-pri);
+    --bit-DatePicker-day-size: 1.5rem;
+    --bit-DatePicker-selected-background: #{fluent2(colorBrandBackgroundInvertedSelected)};
+    --bit-DatePicker-selected-color: #{fluent2(colorNeutralForeground1Static)};
+    --bit-DatePicker-selected-border-color: var(--bit-clr-pri);
 
     --bit-Label-color: var(--bit-clr-fg-pri);
 
@@ -148,6 +152,7 @@
     --bit-ChoiceGroup-item-color: var(--bit-clr-fg-ter);
     --bit-ChoiceGroup-item-checked-color: var(--bit-clr-fg-pri);
     --bit-ChoiceGroup-item-checked-font-weight: 400;
+    --bit-ChoiceGroup-disabled-color: var(--bit-clr-brd-dis);
     --bit-Toggle-track-border-color: var(--bit-clr-brd-pri);
     --bit-Toggle-hover-track-border-color: var(--bit-clr-brd-pri-hover);
     --bit-Toggle-thumb-color: var(--bit-clr-brd-pri);
@@ -180,6 +185,11 @@
     --bit-Nav-item-radius: #{$bit-shape-radius-sm};
 
     --bit-Card-background: var(--bit-clr-bg-pri);
+    --bit-Card-border-color: var(--bit-clr-brd-sec);
+    --bit-Card-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-Card-active-background: var(--bit-clr-bg-pri-active);
+    --bit-Card-skeleton-background: #{fluent2(colorNeutralStencil1)};
+    --bit-Card-skeleton-color: #{fluent2(colorNeutralStencil2)};
     --bit-Separator-color: var(--bit-clr-brd-ter);
 
     --bit-Link-active-color: var(--bit-clr-pri-active);
@@ -196,6 +206,15 @@
     --bit-Tag-outline-border-color: transparent;
     --bit-Tag-outline-color: var(--bit-clr-fg-sec);
     --bit-Tag-font-weight: 400;
+    --bit-Tag-min-height: 1.875rem;
+    --bit-Tag-fill-background: var(--bit-clr-bg-ter);
+    --bit-Tag-fill-border-color: transparent;
+    --bit-Tag-fill-color: var(--bit-clr-fg-sec);
+    --bit-Tag-fill-hover-background: var(--bit-clr-bg-ter-hover);
+    --bit-Tag-fill-active-background: var(--bit-clr-bg-ter-active);
+    --bit-Tag-fill-selected-background: var(--bit-clr-pri);
+    --bit-Tag-fill-selected-border-color: transparent;
+    --bit-Tag-fill-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
 
     --bit-Tooltip-background: var(--bit-clr-bg-pri);
     --bit-Tooltip-color: var(--bit-clr-fg-pri);
@@ -206,6 +225,13 @@
 
     --bit-Dialog-background: var(--bit-clr-bg-pri);
     --bit-Dialog-message-color: var(--bit-clr-fg-pri);
+    --bit-Dialog-cancel-button-background: var(--bit-clr-bg-pri);
+    --bit-Dialog-cancel-button-color: var(--bit-clr-fg-pri);
+    --bit-Dialog-cancel-button-border-color: var(--bit-clr-brd-sec);
+    --bit-Dialog-cancel-button-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-Dialog-cancel-button-hover-color: var(--bit-clr-fg-pri);
+    --bit-Dialog-cancel-button-active-background: var(--bit-clr-bg-pri-active);
+    --bit-Dialog-cancel-button-active-color: var(--bit-clr-fg-pri);
 
     --bit-DropMenu-callout-padding: 0.25rem;
     --bit-MenuButton-callout-padding: 0.25rem;
@@ -215,8 +241,12 @@
     --bit-MenuButton-item-padding: 0.375rem 0.5rem;
 
     --bit-Progress-track-color: #{fluent2(colorNeutralBackground6)};
+    --bit-Progress-thickness: 2px;
+    --bit-Progress-description-color: var(--bit-clr-fg-ter);
+    --bit-Progress-description-font-size: 0.75rem;
     --bit-Shimmer-background: #{fluent2(colorNeutralStencil1)};
     --bit-Shimmer-color: #{fluent2(colorNeutralStencil2)};
+    --bit-Shimmer-animation-duration: 3s;
 
     // Fluent's medium Spinner: a 32px ring (80% of the loader's box) on a light brand track, 3px thick, turning every 1.5s,
     // with a subtitle2 label 8px away. Fluent has no other loader, so the rest take the same color, size and pace.
@@ -414,6 +444,15 @@
         --bit-ToggleButton-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-ToggleButton-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-ToggleButton-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Tag-fill-selected-background: var(--bit-clr-pri-dark);
+        --bit-Dialog-ok-button-background: var(--bit-clr-pri-dark);
+        --bit-Dialog-ok-button-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Dialog-ok-button-active-background: var(--bit-clr-pri-dark-active);
+        --bit-Dialog-ok-button-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-DatePicker-today-background: var(--bit-clr-pri-dark);
+        --bit-DatePicker-today-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-DatePicker-today-active-background: var(--bit-clr-pri-dark-active);
+        --bit-DatePicker-today-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-FileUpload-fill-label-background: var(--bit-clr-pri-dark);
         --bit-FileUpload-fill-label-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-FileUpload-fill-label-active-background: var(--bit-clr-pri-dark-active);
@@ -510,6 +549,21 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Lower than an invalid or disabled field's own border, so those keep one color all round.
     .fluent2-field:where(:hover) {
         border-bottom-color: var(--bit-clr-brd-pri-hover);
+    }
+
+    // Fluent's disabled field keeps one #E0E0E0 edge all round, where some components draw none or their text color.
+    .fluent2-field:has(input:disabled) {
+        border-color: fluent2(colorNeutralStrokeDisabled);
+    }
+
+    // An open date picker draws its field's sides and icon in the brand; Fluent keeps them as at rest.
+    .fluent2-date-field:not(:hover, :focus-within, :has([aria-invalid="true"], :disabled)) {
+        border-top-color: var(--bit-clr-brd-sec);
+        border-inline-color: var(--bit-clr-brd-sec);
+    }
+
+    .fluent2-date-field:not(:has(:disabled)) .fluent2-date-icon {
+        color: var(--bit-clr-fg-ter);
     }
 
     // An editor's invalid frame weighs no more than .fluent2-field, so its content's aria-invalid marks it.
@@ -645,6 +699,21 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         }
     }
 
+    // Fluent's disabled checkbox and switch keep a #E0E0E0 edge on no fill, checked or not.
+    input:disabled ~ * .fluent2-checkbox-box {
+        border-color: fluent2(colorNeutralStrokeDisabled);
+        background-color: transparent;
+    }
+
+    .fluent2-toggle-track:disabled:not([aria-checked="true"]) {
+        background-color: transparent;
+    }
+
+    // A menu's popup is rounded all round, where bit squares the corners against its button.
+    .fluent2-menu-popup {
+        border-radius: $bit-shape-radius-popup;
+    }
+
     // A list's items: 4px from the popup's edge, 4px-rounded and regular.
     .fluent2-list {
         padding: 0.25rem;
@@ -708,6 +777,44 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Fluent's message bars and toasts keep the status color in the icon alone.
     .fluent2-status-text {
         color: var(--bit-clr-fg-pri);
+    }
+
+    .fluent2-status-dismiss {
+        color: var(--bit-clr-fg-sec);
+    }
+
+    // Fluent's skeleton has one stencil color, whatever background an instance asks for.
+    .fluent2-stencil {
+        background-color: fluent2(colorNeutralStencil1);
+    }
+
+    // Fluent pads the dialog's surface 24px and keeps its title, content and actions 8px apart.
+    .fluent2-dialog-header {
+        padding: 1.5rem 1.5rem 0.5rem;
+    }
+
+    .fluent2-dialog-title {
+        line-height: 1.75rem;
+    }
+
+    // The buttons' own 2px margin makes up the rest of the 8px.
+    .fluent2-dialog-message {
+        line-height: 1.25rem;
+        margin-bottom: 0.375rem;
+    }
+
+    .fluent2-dialog-actions {
+        padding: 0 1.25rem 1.375rem;
+    }
+
+    .fluent2-dialog-cancel {
+        &:hover {
+            border-color: var(--bit-clr-brd-sec-hover);
+        }
+
+        &:active {
+            border-color: var(--bit-clr-brd-sec-active);
+        }
     }
 }
 

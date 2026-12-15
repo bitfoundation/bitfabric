@@ -185,7 +185,7 @@
                                        Value="CurrentTheme == AppThemeType.Light" />
                         </BitStack>
                         
-                        <BitAccentColorSwitcher Class="accent-color-switcher" Classes="@(new() { Swatch = "accent-color-swatch" })" />
+                        <BitAccentColorSwitcher Class="accent-color-switcher" Styles="@(new() { Swatch = "width:20px;height:20px" })" />
 
                         <AuthorizeView>
                             @if (isPinSupported)

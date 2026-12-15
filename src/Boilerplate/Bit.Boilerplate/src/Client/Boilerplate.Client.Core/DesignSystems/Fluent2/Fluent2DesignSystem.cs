@@ -25,21 +25,42 @@ public static class Fluent2DesignSystem
             new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } },
             new BitSearchBoxParams { Classes = new() { InputContainer = "fluent2-field" } },
             new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field" } },
+            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon" } },
             DropdownParameters<BitDropdownItem<string>, string>(),
             DropdownParameters<BitDropdownOption<string>, string>(),
-            new BitMenuButtonParams { Classes = new() { ItemButton = "fluent2-list-item" } },
+            new BitMenuButtonParams { Classes = new() { Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },
+            new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } },
+            new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } },
             new BitMessageParams
             {
                 Variant = BitVariant.Outline,
                 Tinted = true,
-                Classes = new() { Root = "fluent2-message", ContentContainer = "fluent2-status-text" }
+                Classes = new()
+                {
+                    Root = "fluent2-message",
+                    ContentContainer = "fluent2-status-text",
+                    ExpanderButton = "fluent2-status-dismiss",
+                    DismissButton = "fluent2-status-dismiss"
+                }
             },
             new BitSnackBarParams
             {
                 Variant = BitVariant.Text,
                 ShowIcon = true,
-                Classes = new() { Title = "fluent2-status-text", Body = "fluent2-status-text" }
+                Classes = new() { Title = "fluent2-status-text", Body = "fluent2-status-text", DismissButton = "fluent2-status-dismiss" }
+            },
+            new BitShimmerParams { Classes = new() { ShimmerWrapper = "fluent2-stencil" } },
+            new BitDialogParams
+            {
+                Classes = new()
+                {
+                    Header = "fluent2-dialog-header",
+                    Title = "fluent2-dialog-title",
+                    Message = "fluent2-dialog-message",
+                    ButtonsContainer = "fluent2-dialog-actions",
+                    OkButton = "fluent2-button",
+                    CancelButton = "fluent2-button fluent2-dialog-cancel"
+                }
             },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses },
