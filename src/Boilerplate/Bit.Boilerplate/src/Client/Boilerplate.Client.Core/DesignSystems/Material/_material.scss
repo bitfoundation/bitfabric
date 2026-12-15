@@ -1,0 +1,54 @@
+@use "sass:map";
+
+// The Material design system's layer over bit BlazorUI's fluent2 preset: Material 3 Expressive as Compose Material3 1.5
+// draws it. Its selectors weigh what the preset's do, so a later rule of app.scss still overrides them.
+@import 'material-tokens';
+@import 'material-components';
+
+$material-root: ':root:where([data-design-system="material"])';
+$material-dark: '[bit-theme$="dark"]';
+
+// The roles of the project's seed, then of each accent the switcher offers, in light and in dark.
+#{$material-root}:not(#{$material-dark}),
+#{$material-root} [bit-theme]:not(#{$material-dark}) {
+    @include material-role-colors($material-seed, 1);
+}
+
+#{$material-root}#{$material-dark},
+#{$material-root} #{$material-dark} {
+    @include material-role-colors($material-seed, 2);
+}
+
+@each $accent in map.keys($material-schemes) {
+    @if $accent != $material-seed {
+        #{$material-root}[bit-accent="#{$accent}"]:not(#{$material-dark}),
+        #{$material-root}[bit-accent="#{$accent}"] [bit-theme]:not(#{$material-dark}) {
+            @include material-role-colors($accent, 1);
+        }
+
+        #{$material-root}[bit-accent="#{$accent}"]#{$material-dark},
+        #{$material-root}[bit-accent="#{$accent}"] #{$material-dark} {
+            @include material-role-colors($accent, 2);
+        }
+    }
+}
+
+#{$material-root}[bit-theme],
+#{$material-root} [bit-theme] {
+    @include material-sys-tokens;
+    @include material-bit-tokens;
+    @include material-component-variables;
+}
+
+@include lt-sm {
+    #{$material-root}[bit-theme],
+    #{$material-root} [bit-theme] {
+        @include material-bit-small-screen-tokens;
+    }
+}
+
+// The body too, which carries the accent switcher's own palette.
+#{$material-root},
+#{$material-root} :is(body, [bit-theme]) {
+    @include material-bit-colors;
+}

@@ -1,0 +1,515 @@
+// bit BlazorUI components drawn as Compose Material3 1.5 draws their counterparts, through each component's public
+// --bit-<Component>-* variables. What those can't reach is drawn by the classes MaterialDesignSystem passes in.
+@mixin material-component-variables {
+    // Outlined is neutral and text is primary; both press and hover with a state layer over a clear container.
+    --bit-Button-outline-border-color: #{md(outline-variant)};
+    --bit-Button-outline-color: #{md(on-surface-variant)};
+    --bit-Button-outline-hover-border-color: #{md(outline-variant)};
+    --bit-Button-outline-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-Button-outline-hover-color: #{md(on-surface-variant)};
+    --bit-Button-outline-active-border-color: #{md(outline-variant)};
+    --bit-Button-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-Button-outline-active-color: #{md(on-surface-variant)};
+    --bit-Button-outline-disabled-border-color: #{md-on-surface(12%)};
+    --bit-Button-text-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-Button-text-hover-color: #{md(primary)};
+    --bit-Button-text-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-Button-text-active-color: #{md(primary)};
+    --bit-Button-float-shadow: var(--md-sys-elevation-level3);
+
+    --bit-ActionButton-color: #{md(on-surface-variant)};
+    --bit-ActionButton-icon-color: #{md(on-surface-variant)};
+    --bit-ActionButton-hover-color: #{md(on-surface-variant)};
+    --bit-ActionButton-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-ActionButton-active-color: #{md(on-surface-variant)};
+    --bit-ActionButton-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+
+    // A toggle button is round while off and a 12dp square in primary while on.
+    --bit-ToggleButton-checked-background: #{md(primary)};
+    --bit-ToggleButton-checked-border-color: #{md(primary)};
+    --bit-ToggleButton-checked-color: #{md(on-primary)};
+    --bit-ToggleButton-checked-hover-background: #{md-layer(md(on-primary), md(primary), 8%)};
+    --bit-ToggleButton-checked-hover-border-color: #{md-layer(md(on-primary), md(primary), 8%)};
+    --bit-ToggleButton-checked-hover-color: #{md(on-primary)};
+    --bit-ToggleButton-checked-active-background: #{md-layer(md(on-primary), md(primary), 10%)};
+    --bit-ToggleButton-checked-active-border-color: #{md-layer(md(on-primary), md(primary), 10%)};
+    --bit-ToggleButton-checked-active-color: #{md(on-primary)};
+    --bit-ToggleButton-outline-border-color: #{md(outline-variant)};
+    --bit-ToggleButton-outline-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-outline-hover-border-color: #{md(outline-variant)};
+    --bit-ToggleButton-outline-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-ToggleButton-outline-hover-color: #{md(on-surface-variant)};
+    --bit-ToggleButton-outline-active-border-color: #{md(outline-variant)};
+    --bit-ToggleButton-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-ToggleButton-outline-active-color: #{md(on-surface-variant)};
+
+    --bit-MenuButton-outline-border-color: #{md(outline-variant)};
+    --bit-MenuButton-outline-color: #{md(on-surface-variant)};
+    --bit-MenuButton-outline-divider-color: #{md(outline-variant)};
+    --bit-MenuButton-outline-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-MenuButton-outline-hover-color: #{md(on-surface-variant)};
+    --bit-MenuButton-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-MenuButton-outline-active-color: #{md(on-surface-variant)};
+    --bit-MenuButton-text-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+    --bit-MenuButton-text-hover-color: #{md(primary)};
+    --bit-MenuButton-text-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+    --bit-MenuButton-text-active-color: #{md(primary)};
+    --bit-DropMenu-outline-border-color: #{md(outline-variant)};
+    --bit-DropMenu-outline-color: #{md(on-surface-variant)};
+    --bit-DropMenu-outline-hover-border-color: #{md(outline-variant)};
+    --bit-DropMenu-outline-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-DropMenu-outline-hover-color: #{md(on-surface-variant)};
+    --bit-DropMenu-outline-active-border-color: #{md(outline-variant)};
+    --bit-DropMenu-outline-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    --bit-DropMenu-outline-active-color: #{md(on-surface-variant)};
+
+    // Menus (Expressive): surface-container-low, 16dp corners, 4dp inside, 44dp items in body-large.
+    --bit-MenuButton-callout-background: #{md(surface-container-low)};
+    --bit-MenuButton-callout-padding: 0.25rem;
+    --bit-MenuButton-item-min-height: 2.75rem;
+    --bit-MenuButton-item-padding: 0 0.75rem;
+    --bit-MenuButton-item-color: #{md(on-surface)};
+    --bit-MenuButton-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-MenuButton-item-active-background: #{md-layer(md(on-surface), md(surface-container-low), 10%)};
+    --bit-MenuButton-item-checked-background: #{md(tertiary-container)};
+    --bit-MenuButton-item-checked-color: #{md(on-tertiary-container)};
+    --bit-DropMenu-callout-background: #{md(surface-container-low)};
+    --bit-DropMenu-callout-padding: 0.25rem;
+    --bit-Dropdown-callout-background: #{md(surface-container-low)};
+    --bit-Dropdown-item-height: 2.75rem;
+    --bit-Dropdown-item-font-size: 1rem;
+    --bit-Dropdown-item-color: #{md(on-surface)};
+    --bit-Dropdown-item-hover-background: #{md-layer(md(on-surface), md(surface-container-low), 8%)};
+    --bit-Dropdown-item-selected-background: #{md(tertiary-container)};
+    --bit-Dropdown-item-selected-color: #{md(on-tertiary-container)};
+    --bit-SearchBox-callout-background: #{md(surface-container-low)};
+
+    // Outlined text fields (Compose's OutlinedTextField): 56dp, 4dp corners, a 1dp outline that turns on-surface on hover
+    // and 2dp primary on focus.
+    --bit-TextField-min-height: 3.5rem;
+    --bit-TextField-font-size: 1rem;
+    --bit-TextField-background: transparent;
+    --bit-TextField-hover-background: transparent;
+    --bit-TextField-border-color: #{md(outline)};
+    --bit-TextField-hover-border-color: #{md(on-surface)};
+    --bit-TextField-focus-border-color: #{md(primary)};
+    --bit-TextField-placeholder-color: #{md(on-surface-variant)};
+    --bit-TextField-label-color: #{md(on-surface-variant)};
+    --bit-TextField-label-font-size: 1rem;
+    --bit-TextField-description-color: #{md(on-surface-variant)};
+    --bit-TextField-footer-font-size: 0.75rem;
+    --bit-TextField-icon-color: #{md(on-surface-variant)};
+    --bit-TextField-caret-color: #{md(primary)};
+    --bit-TextField-disabled-background: transparent;
+    --bit-TextField-disabled-border-color: #{md-on-surface(12%)};
+    --bit-TextField-affix-background: transparent;
+    --bit-TextField-affix-color: #{md(on-surface-variant)};
+
+    // The search bar: 56dp, a full pill in surface-container-high.
+    --bit-SearchBox-height: 3.5rem;
+    --bit-SearchBox-radius: #{$bit-shape-radius-full};
+    --bit-SearchBox-background: #{md(surface-container-high)};
+    --bit-SearchBox-border-color: transparent;
+    --bit-SearchBox-hover-border-color: transparent;
+    --bit-SearchBox-font-size: 1rem;
+    --bit-SearchBox-padding: 0 1rem;
+    --bit-SearchBox-icon-color: #{md(on-surface)};
+    --bit-SearchBox-placeholder-color: #{md(on-surface-variant)};
+
+    --bit-Dropdown-min-height: 3.5rem;
+    --bit-Dropdown-font-size: 1rem;
+    --bit-Dropdown-border-color: #{md(outline)};
+    --bit-Dropdown-hover-border-color: #{md(on-surface)};
+    --bit-Dropdown-background: transparent;
+    --bit-Dropdown-label-color: #{md(on-surface-variant)};
+    --bit-Dropdown-placeholder-color: #{md(on-surface-variant)};
+    --bit-Dropdown-icon-color: #{md(on-surface-variant)};
+    --bit-Dropdown-focus-color: #{md(primary)};
+
+    // The navigation bar: surface-container, a 56x32dp secondary-container pill behind the selected icon, and
+    // label-medium.
+    --bit-NavBar-background: #{md(surface-container)};
+    --bit-NavBar-item-color: #{md(on-surface-variant)};
+    --bit-NavBar-item-hover-color: #{md(on-surface)};
+    --bit-NavBar-item-hover-background: transparent;
+    --bit-NavBar-selected-color: #{md(on-secondary-container)};
+    --bit-NavBar-selected-font-weight: 600;
+    --bit-NavBar-indicator-color: #{md(secondary-container)};
+    --bit-NavBar-text-size: 0.75rem;
+    --bit-NavBar-icon-size: 1.5rem;
+    --bit-NavBar-focus-color: #{md(secondary)};
+
+    // The drawer and the expanded rail: 56dp full-pill items, the selected one in secondary-container.
+    --bit-Nav-item-radius: #{$bit-shape-radius-full};
+    --bit-Nav-item-min-height: 3.5rem;
+    --bit-Nav-item-padding: 0 1rem;
+    --bit-Nav-color: #{md(on-surface-variant)};
+    --bit-Nav-icon-color: #{md(on-surface-variant)};
+    --bit-Nav-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-Nav-hover-color: #{md(on-surface)};
+    --bit-Nav-hover-icon-color: #{md(on-surface)};
+    --bit-Nav-pressed-background: color-mix(in srgb, #{md(on-surface)} 10%, transparent);
+    --bit-Nav-selected-background: #{md(secondary-container)};
+    --bit-Nav-selected-color: #{md(on-secondary-container)};
+    --bit-Nav-selected-icon-color: #{md(on-secondary-container)};
+    --bit-Nav-selected-hover-background: #{md-layer(md(on-secondary-container), md(secondary-container), 8%)};
+    --bit-Nav-selected-hover-color: #{md(on-secondary-container)};
+    --bit-Nav-selected-hover-icon-color: #{md(on-secondary-container)};
+    --bit-Nav-selected-pressed-background: #{md-layer(md(on-secondary-container), md(secondary-container), 10%)};
+    --bit-Nav-indicator-width: 0;
+    --bit-Nav-font-size: 0.875rem;
+    --bit-NavPanel-background: #{md(surface-container-low)};
+
+    // Primary tabs: 48dp, title-small, the selected one primary over a 3dp primary indicator with rounded top corners.
+    --bit-Pivot-item-height: 3rem;
+    --bit-Pivot-font-size: 0.875rem;
+    --bit-Pivot-item-font-weight: 500;
+    --bit-Pivot-item-selected-font-weight: 500;
+    --bit-Pivot-item-color: #{md(on-surface-variant)};
+    --bit-Pivot-item-hover-color: #{md(on-surface)};
+    --bit-Pivot-item-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-Pivot-item-selected-color: #{md(primary)};
+    --bit-Pivot-indicator-color: #{md(primary)};
+    --bit-Pivot-indicator-thickness: 0.1875rem;
+    --bit-Pivot-indicator-radius: 0.1875rem 0.1875rem 0 0;
+    --bit-Pivot-divider-color: #{md(surface-variant)};
+    --bit-Pivot-item-radius: 0;
+
+    // The switch: a 52x32dp track with a 2dp outline, its handle 16dp while off, 24dp while on and 28dp while pressed.
+    --bit-Toggle-track-width: 3.25rem;
+    --bit-Toggle-track-height: 2rem;
+    --bit-Toggle-border-width: 0.125rem;
+    --bit-Toggle-track-background: #{md(surface-container-highest)};
+    --bit-Toggle-track-border-color: #{md(outline)};
+    --bit-Toggle-hover-track-background: #{md(surface-container-highest)};
+    --bit-Toggle-hover-track-border-color: #{md(outline)};
+    --bit-Toggle-thumb-color: #{md(outline)};
+    --bit-Toggle-hover-thumb-color: #{md(on-surface-variant)};
+    --bit-Toggle-checked-background: #{md(primary)};
+    --bit-Toggle-checked-border-color: #{md(primary)};
+    --bit-Toggle-checked-hover-background: #{md(primary)};
+    --bit-Toggle-checked-thumb-color: #{md(on-primary)};
+    --bit-Toggle-thumb-shadow: none;
+    --bit-Toggle-thumb-active-scale: 1;
+    --bit-Toggle-focus-color: #{md(secondary)};
+
+    --bit-Checkbox-border-color: #{md(on-surface-variant)};
+    --bit-Checkbox-hover-border-color: #{md(on-surface)};
+    --bit-Checkbox-border-width: 0.125rem;
+    --bit-Checkbox-radius: 0.125rem;
+    --bit-Checkbox-box-size: 1.125rem;
+    --bit-ChoiceGroup-circle-color: #{md(on-surface-variant)};
+    --bit-ChoiceGroup-circle-hover-color: #{md(on-surface)};
+    --bit-ChoiceGroup-circle-border-width: 0.125rem;
+
+    // The Expressive slider's 16dp track: primary where it is set, secondary-container beyond.
+    --bit-Slider-rail-size: 1rem;
+    --bit-Slider-rail-color: #{md(secondary-container)};
+    --bit-Slider-color: #{md(primary)};
+    --bit-Slider-hover-color: #{md(primary)};
+    --bit-Slider-active-color: #{md(primary)};
+    --bit-Slider-rail-radius: #{$bit-shape-radius-full};
+    --bit-Slider-thumb-background: #{md(primary)};
+    --bit-Slider-thumb-shadow: none;
+    --bit-Slider-mark-size: 0.25rem;
+    --bit-Slider-mark-color: #{md(primary)};
+    --bit-Slider-mark-active-color: #{md(on-primary)};
+    --bit-Slider-thumb-label-background: #{md(inverse-surface)};
+    --bit-Slider-thumb-label-color: #{md(inverse-on-surface)};
+
+    --bit-Progress-thickness: 0.25rem;
+    --bit-Progress-track-color: #{md(secondary-container)};
+    --bit-Progress-bar-color: #{md(primary)};
+    --bit-Progress-radius: #{$bit-shape-radius-full};
+
+    // The snackbar and the plain tooltip sit on the inverse surface.
+    --bit-SnackBar-background: #{md(inverse-surface)};
+    --bit-SnackBar-color: #{md(inverse-on-surface)};
+    --bit-SnackBar-border-color: transparent;
+    --bit-SnackBar-fill-background: #{md(inverse-surface)};
+    --bit-SnackBar-fill-color: #{md(inverse-on-surface)};
+    --bit-SnackBar-fill-border-color: transparent;
+    --bit-SnackBar-outline-background: #{md(inverse-surface)};
+    --bit-SnackBar-outline-color: #{md(inverse-on-surface)};
+    --bit-SnackBar-outline-border-color: transparent;
+    --bit-SnackBar-text-background: #{md(inverse-surface)};
+    --bit-SnackBar-text-color: #{md(inverse-on-surface)};
+    --bit-SnackBar-text-border-color: transparent;
+    --bit-SnackBar-radius: 0.25rem;
+    --bit-SnackBar-icon-color: #{md(inverse-on-surface)};
+    --bit-SnackBar-progress-color: #{md(inverse-primary)};
+    --bit-SnackBar-max-width: 37.5rem;
+    --bit-SnackBar-body-font-size: 0.875rem;
+    --bit-Tooltip-background: #{md(inverse-surface)};
+    --bit-Tooltip-color: #{md(inverse-on-surface)};
+    --bit-Tooltip-radius: 0.25rem;
+    --bit-Tooltip-padding: 0.25rem 0.5rem;
+    --bit-Tooltip-font-size: 0.75rem;
+    --bit-Tooltip-line-height: 1rem;
+
+    // Dialogs on surface-container-high with a 32% scrim.
+    --bit-Dialog-background: #{md(surface-container-high)};
+    --bit-Dialog-title-color: #{md(on-surface)};
+    --bit-Dialog-message-color: #{md(on-surface-variant)};
+    --bit-Modal-background: #{md(surface-container-high)};
+    --bit-Panel-background: #{md(surface-container-low)};
+
+    --bit-Card-background: #{md(surface-container-low)};
+    --bit-Card-border-color: transparent;
+    --bit-Card-shadow: var(--md-sys-elevation-level1);
+
+    --bit-Tag-radius: 0.5rem;
+    --bit-Tag-min-height: 2rem;
+    --bit-Tag-font-weight: 500;
+    --bit-Tag-outline-border-color: #{md(outline-variant)};
+    --bit-Tag-outline-color: #{md(on-surface-variant)};
+    --bit-Tag-outline-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-Tag-outline-selected-background: #{md(secondary-container)};
+    --bit-Tag-outline-selected-color: #{md(on-secondary-container)};
+    --bit-Tag-outline-selected-border-color: transparent;
+
+    --bit-Persona-coin-background: #{md(primary-container)};
+    --bit-Persona-coin-color: #{md(on-primary-container)};
+    --bit-Separator-color: #{md(outline-variant)};
+    --bit-Shimmer-background: #{md(surface-container-high)};
+    --bit-Shimmer-color: #{md(surface-container-highest)};
+    --bit-Message-radius: 0.75rem;
+    --bit-Badge-fill-background: #{md(error)};
+    --bit-Badge-fill-color: #{md(on-error)};
+}
+
+$material-scope: '[data-design-system="material"]';
+
+// The full corner as more than half of any button's height, so a press morphs to 8dp instead of jumping.
+$material-button-corner: 1.75rem;
+
+#{$material-scope} {
+    .m3-button {
+        --bit-Button-radius: #{$material-button-corner};
+        --bit-ActionButton-radius: #{$material-button-corner};
+        --bit-ToggleButton-radius: #{$material-button-corner};
+        transition: color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+                    border-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+                    background-color var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+                    border-radius var(--md-sys-motion-spring-default-effects-duration) var(--md-sys-motion-spring-default-effects),
+                    translate var(--bit-mot-duration-short) var(--bit-mot-easing);
+
+        &:active:not(:disabled, [aria-disabled="true"]) {
+            --bit-Button-radius: #{$bit-shape-radius-sm};
+            --bit-ActionButton-radius: #{$bit-shape-radius-sm};
+            --bit-ToggleButton-radius: #{$bit-shape-radius-sm};
+        }
+    }
+
+    .m3-toggle-button[aria-pressed="true"] {
+        --bit-ToggleButton-radius: #{$bit-shape-radius-md};
+    }
+
+    // The outlined text field: the label rests inside the field in body-large and floats onto its border in body-small,
+    // over the surface behind it, once the field is focused or holds a value.
+    .m3-field-wrapper {
+        position: relative;
+    }
+
+    .m3-field:has(.m3-field-label) .m3-field-wrapper {
+        padding-top: 0;
+    }
+
+    .m3-field-label {
+        position: absolute;
+        z-index: 1;
+        top: 1.75rem;
+        inset-inline-start: 0.75rem;
+        max-width: calc(100% - 1.5rem);
+        padding: 0 0.25rem;
+        translate: 0 -50%;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        color: #{md(on-surface-variant)};
+        background-color: var(--m3-field-surface, var(--bit-clr-bg-pri));
+        pointer-events: none;
+        transition: top var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    font-size var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    line-height var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial),
+                    color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+
+    .m3-field-wrapper:is(:focus-within, :has(:is(input, textarea):not(:placeholder-shown))) > .m3-field-label {
+        top: 0;
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    .m3-field-wrapper:focus-within > .m3-field-label {
+        color: #{md(primary)};
+    }
+
+    .m3-field-wrapper:has(> .m3-field-label):not(:focus-within) :is(input, textarea)::placeholder {
+        color: transparent;
+    }
+
+    .m3-field-box :is(input, textarea) {
+        padding-inline: 1rem;
+    }
+
+    .m3-field-box textarea {
+        padding-block: 1rem;
+    }
+
+    // An underlined field keeps its label beside it (material.ts marks it).
+    .m3-field-wrapper[data-m3-inline-label] > .m3-field-label {
+        position: static;
+        translate: none;
+        max-width: none;
+        padding-inline: 0;
+        background-color: transparent;
+    }
+
+    // Material shows a field's error in its outline, label and supporting text, all in the error role.
+    .m3-field[aria-invalid="true"] .m3-field-label,
+    .m3-field:has([aria-invalid="true"]) .m3-field-label {
+        color: #{md(error)};
+    }
+
+    // The filled text field: surface-container-highest with 4dp top corners and an active indicator that grows from
+    // 1dp on-surface-variant to 2dp primary.
+    .m3-field-filled {
+        --bit-TextField-background: #{md(surface-container-highest)};
+        --bit-TextField-hover-background: #{md-layer(md(on-surface), md(surface-container-highest), 8%)};
+        --bit-TextField-radius: #{$bit-shape-radius-xs} #{$bit-shape-radius-xs} 0 0;
+        --bit-TextField-border-color: transparent;
+        --bit-TextField-hover-border-color: transparent;
+        --bit-TextField-focus-border-color: transparent;
+        --m3-field-surface: transparent;
+
+        .m3-field-label {
+            top: 1.75rem;
+        }
+
+        .m3-field-wrapper:is(:focus-within, :has(:is(input, textarea):not(:placeholder-shown))) > .m3-field-label {
+            top: 0.5rem;
+            translate: 0 0;
+        }
+
+        .m3-field-box {
+            box-shadow: inset 0 -1px 0 #{md(on-surface-variant)};
+        }
+
+        .m3-field-box :is(input, textarea) {
+            padding-top: 1.25rem;
+        }
+
+        .m3-field-box:hover {
+            box-shadow: inset 0 -1px 0 #{md(on-surface)};
+        }
+    }
+
+    .m3-search {
+        --bit-clr-bg-pri: #{md(surface-container-high)};
+    }
+
+    // Each surface hands its own color to the outlined field's label, which cuts the outline with it.
+    .m3-surface-low {
+        --m3-field-surface: #{md(surface-container-low)};
+    }
+
+    .m3-surface-high {
+        --m3-field-surface: #{md(surface-container-high)};
+    }
+
+    .m3-nav-selected {
+        background-color: #{md(secondary-container)};
+        color: #{md(on-secondary-container)};
+    }
+
+    .m3-nav-item {
+        border-radius: #{$bit-shape-radius-full};
+    }
+
+    .m3-tab {
+        font-weight: 500;
+    }
+
+    // The switch's handle grows from 16dp to 24dp when on, and to 28dp while pressed.
+    .m3-switch {
+        --bit-Toggle-thumb-size: 1rem;
+        --bit-Toggle-thumb-inset: 0.375rem;
+        --bit-Toggle-transition-duration: var(--md-sys-motion-spring-fast-spatial-duration);
+    }
+
+    .m3-switch-checked {
+        --bit-Toggle-thumb-size: 1.5rem;
+        --bit-Toggle-thumb-inset: 0.125rem;
+    }
+
+    .m3-switch:active:not([aria-disabled="true"]) {
+        --bit-Toggle-thumb-size: 1.75rem;
+        --bit-Toggle-thumb-inset: 0;
+    }
+
+    // The Expressive slider's handle: a 4x44dp bar, 2dp while pressed, with 6dp of the surface cut out of the track
+    // around it.
+    .m3-slider-thumb {
+        width: 0.25rem;
+        height: 2.75rem;
+        border-radius: 0.125rem;
+        border: none;
+        box-shadow: 0 0 0 0.375rem var(--m3-field-surface, var(--bit-clr-bg-pri));
+        transition: width var(--md-sys-motion-spring-fast-spatial-duration) var(--md-sys-motion-spring-fast-spatial);
+
+        &:active,
+        &:focus-visible {
+            width: 0.125rem;
+        }
+    }
+
+    .m3-message {
+        color: inherit;
+    }
+
+    .m3-menu {
+        padding: 0.25rem;
+    }
+
+    .m3-menu-item {
+        border-radius: #{$bit-shape-radius-xs};
+        font-weight: 400;
+    }
+}
+
+// A focused outlined field draws its outline 2dp primary, inside the field, in place of bit's focus ring outside it.
+#{$material-scope} .m3-field-box.m3-field-box:focus-within {
+    box-shadow: inset 0 0 0 1px #{md(primary)};
+    border-color: #{md(primary)};
+}
+
+#{$material-scope} .m3-field-filled .m3-field-box.m3-field-box:focus-within {
+    box-shadow: inset 0 -2px 0 #{md(primary)};
+    border-color: transparent;
+}
+
+// The ripple's host and its wave (material.ts): the wave grows from the press point in the content color.
+#{$material-scope} {
+    [data-m3-ripple-host] {
+        position: relative;
+    }
+
+    .m3-ripple-surface {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+        contain: strict;
+    }
+
+    .m3-ripple-wave {
+        position: absolute;
+        border-radius: 50%;
+        background-color: currentColor;
+        pointer-events: none;
+    }
+}

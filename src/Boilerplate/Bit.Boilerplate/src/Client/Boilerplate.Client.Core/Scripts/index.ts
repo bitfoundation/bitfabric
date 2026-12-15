@@ -7,6 +7,9 @@ import './reconnect';
 import { App } from './App';
 import { WebInteropApp } from './WebInteropApp';
 import { GoogleSignIn } from './GoogleSignIn';
+//#if (theme == "Material")
+import '../DesignSystems/Material/material';
+//#endif
 //#if (ads == true)
 import { Ads } from './Ads';
 //#endif

@@ -1,4 +1,10 @@
+//+:cnd:noEmit
+//#if (theme == "Fluent2")
 using Boilerplate.Client.Core.DesignSystems.Fluent2;
+//#endif
+//#if (theme == "Material")
+using Boilerplate.Client.Core.DesignSystems.Material;
+//#endif
 
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
@@ -8,11 +14,34 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 /// </summary>
 public static class AppDesignSystems
 {
+    //#if (theme == "Fluent2")
     public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2") { CreateParameters = Fluent2DesignSystem.CreateParameters, ThemePresets = Fluent2DesignSystem.ThemePresets };
+    //#endif
+    //#if (theme == "Material")
+    public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets };
+    //#endif
 
+    //#if (theme == "Material")
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public static AppDesignSystem Current => Material;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
     public static AppDesignSystem Current => Fluent2;
+    //#endif
 
-    public static IReadOnlyList<AppDesignSystem> All { get; } = [Fluent2];
+    public static IReadOnlyList<AppDesignSystem> All { get; } =
+    [
+        //#if (theme == "Fluent2")
+        Fluent2,
+        //#endif
+        //#if (theme == "Material")
+        Material,
+        //#endif
+    ];
 
     /// <summary>The design system with this key, ignoring case, or null when the project has none by that key.</summary>
     public static AppDesignSystem? Find(string? key) => All.FirstOrDefault(designSystem => string.Equals(designSystem.Key, key, StringComparison.OrdinalIgnoreCase));
