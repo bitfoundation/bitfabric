@@ -149,11 +149,22 @@ the layer sets bit's `--bit-clr-*` tokens over anything else, so a brand's color
 lighter one for dark mode and the fill under white labels, with `$glass-seed` naming it. Glass stays on what floats over
 the content - bars, menus, popovers, sheets and alerts - and the font is the device's own, so a brand font replaces it
 only where the brand requires one. Every other decision below re-values the preset in place.
+<!--#elif (theme == "Basic")-->
+This app is drawn in bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`) alone, with no layer of the
+template's over it: `AppDesignSystems.Basic` sets no defaults and no page backgrounds, and there is no `DesignSystems/`
+folder. It is the start for a brand that reads as none of Fluent 2, Material and Glass.
 <!--#else-->
-This app is built on bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`), and every decision below
-re-values it in place. bit's other presets are sets of tokens too, so switching to one gains nothing a re-valued
-Fluent 2 lacks.
+This app is drawn in Fluent 2: the Fluent 2 layer (`DesignSystems/Fluent2/`) over bit BlazorUI's Fluent 2 preset
+(`fluent2-light` and `fluent2-dark`). Every decision below re-values the preset in place.
 <!--#endif-->
+
+Start from whichever of Fluent 2, Material and Glass is closest to the reference. When it isn't this app's own, switch
+the project to it first with the template-diff skill (`.github/agents/template-diff.agent.md`), from two projects made
+with `bit new` with only `--theme` switched. When none is close, switch to `--theme Basic` the same way and write the
+brand as a design system of its own in `DesignSystems/<Brand>/`, in the shape of the others: its tokens, a
+`CreateParameters` with the classes it passes in, SCSS on those classes and `ThemePresets` with its page backgrounds.
+Make it `AppDesignSystems.Current`, with its key in the static host pages' `data-design-system`, and put section 3.2's
+values in its tokens.
 
 ### 3.2 Where the values go
 

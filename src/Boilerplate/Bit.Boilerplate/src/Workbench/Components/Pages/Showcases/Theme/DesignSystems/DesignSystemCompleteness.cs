@@ -39,6 +39,7 @@ public static class DesignSystemCompleteness
 
     private static IReadOnlyList<DesignSystemComponent>? components;
 
+    /// <summary>The design systems with a layer of the template's own; Basic, bit BlazorUI's preset alone, has nothing here to complete.</summary>
     public static IReadOnlyList<DesignSystemColumn> Columns { get; } =
     [
         new(Fluent2Key, "Fluent 2", "https://fluent2.microsoft.design/", "Fluent UI React v9"),
