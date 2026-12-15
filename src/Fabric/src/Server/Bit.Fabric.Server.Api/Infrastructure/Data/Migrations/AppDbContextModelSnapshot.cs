@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214101500_AdminGroupsImplyQuotas";
+    public override string LastMigrationId => "20261215104553_AppSettings";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,6 +29,46 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.HasSequence<int>("ProductShortId")
             .StartsAt(10051L);
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.AppSettings.AppSetting", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasDefaultValueSql("uuidv7()");
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<Guid?>("TenantId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Value")
+                    .HasMaxLength(4096)
+                    .HasColumnType("character varying(4096)");
+
+                b.Property<uint>("Version")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("xid")
+                    .HasColumnName("xmin");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasFilter("\"TenantId\" IS NULL");
+
+                b.HasIndex("TenantId");
+
+                b.HasIndex("Key", "TenantId")
+                    .IsUnique()
+                    .HasFilter("\"TenantId\" IS NOT NULL");
+
+                b.ToTable("AppSettings");
+            });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Attachments.Attachment", b =>
             {
@@ -2395,6 +2435,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.ToTable("DataProtectionKeys");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.AppSettings.AppSetting", b =>
+            {
+                b.HasOne("Bit.Fabric.Server.Api.Features.Tenants.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId");
+
+                b.Navigation("Tenant");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Chatbot.SystemPrompt", b =>

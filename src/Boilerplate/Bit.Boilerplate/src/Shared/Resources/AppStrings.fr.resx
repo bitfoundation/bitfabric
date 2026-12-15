@@ -2725,4 +2725,182 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>La durée maximale d'un appel vocal avec le chatbot IA avant qu'il ne raccroche.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingsTitle" xml:space="preserve">
+    <value>Paramètres de l'app</value>
+  </data>
+  <data name="AppSettingsSubTitle" xml:space="preserve">
+    <value>Changez le fonctionnement de l'app, sans nouveau déploiement</value>
+  </data>
+  <data name="AppSettingsQuotasHint" xml:space="preserve">
+    <value>Un groupe d'utilisateurs ou un utilisateur peut aussi avoir ses propres limites, dans son onglet Quota :</value>
+  </data>
+  <data name="AppSettingsTechnicalHint" xml:space="preserve">
+    <value>Les paramètres techniques, comme les chaînes de connexion, les clés et les services d'e-mail et de SMS, ne sont pas ici. Un agent IA ou un développeur les change dans les secrets et variables du dépôt GitHub, puis déploie l'app sans interruption.</value>
+  </data>
+  <data name="AppSettingsSaved" xml:space="preserve">
+    <value>Enregistré. Le serveur l'applique sous 5 minutes, et les apps sur les appareils à leur prochain démarrage.</value>
+  </data>
+  <data name="AppSettingsChanged" xml:space="preserve">
+    <value>Modifié</value>
+  </data>
+  <data name="AppSettingsResetToDefault" xml:space="preserve">
+    <value>Rétablir la valeur par défaut</value>
+  </data>
+  <data name="AppSettingsSeconds" xml:space="preserve">
+    <value>secondes</value>
+  </data>
+  <data name="AppSettingsMinutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="AppSettingsHours" xml:space="preserve">
+    <value>heures</value>
+  </data>
+  <data name="AppSettingsDays" xml:space="preserve">
+    <value>jours</value>
+  </data>
+  <data name="AppSettingsOn" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="AppSettingsOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="AppSettingInvalidValue" xml:space="preserve">
+    <value>Ce n'est pas une valeur valide pour {0}.</value>
+  </data>
+  <data name="AppSettingGroupSecurity" xml:space="preserve">
+    <value>Sécurité</value>
+  </data>
+  <data name="AppSettingGroupAdvanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="FeatureAppSettingsManage" xml:space="preserve">
+    <value>Modifier les paramètres de l'app</value>
+  </data>
+  <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
+    <value>Modifier les paramètres métier, comme les règles de mot de passe et la durée des codes de connexion, sur la page Paramètres de l'app.</value>
+  </data>
+  <data name="AppSettingLlmsTxtName" xml:space="preserve">
+    <value>Nom pour les assistants IA</value>
+  </data>
+  <data name="AppSettingLlmsTxtNameDescription" xml:space="preserve">
+    <value>Le nom de l'app, tel que llms.txt le donne aux assistants IA et aux moteurs de réponse.</value>
+  </data>
+  <data name="AppSettingLlmsTxtSummary" xml:space="preserve">
+    <value>Résumé pour les assistants IA</value>
+  </data>
+  <data name="AppSettingLlmsTxtSummaryDescription" xml:space="preserve">
+    <value>Une ou deux phrases dans llms.txt sur ce que fait l'app et à qui elle s'adresse. Les assistants IA peuvent les reprendre quand ils parlent d'elle.</value>
+  </data>
+  <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
+    <value>Longueur minimale du mot de passe</value>
+  </data>
+  <data name="AppSettingPasswordRequireDigit" xml:space="preserve">
+    <value>Les mots de passe doivent contenir un chiffre</value>
+  </data>
+  <data name="AppSettingPasswordRequireUppercase" xml:space="preserve">
+    <value>Les mots de passe doivent contenir une majuscule</value>
+  </data>
+  <data name="AppSettingPasswordRequireLowercase" xml:space="preserve">
+    <value>Les mots de passe doivent contenir une minuscule</value>
+  </data>
+  <data name="AppSettingPasswordRequireNonAlphanumeric" xml:space="preserve">
+    <value>Les mots de passe doivent contenir un symbole</value>
+  </data>
+  <data name="AppSettingEmailTokenLifetime" xml:space="preserve">
+    <value>Durée de validité du code par e-mail</value>
+  </data>
+  <data name="AppSettingPhoneNumberTokenLifetime" xml:space="preserve">
+    <value>Durée de validité du code par SMS</value>
+  </data>
+  <data name="AppSettingResetPasswordTokenLifetime" xml:space="preserve">
+    <value>Durée de validité du code de réinitialisation du mot de passe</value>
+  </data>
+  <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
+    <value>Durée de validité du code de connexion en deux étapes</value>
+  </data>
+  <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
+    <value>Durée de validité du code de connexion</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetention" xml:space="preserve">
+    <value>Conserver les comptes non confirmés pendant</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
+    <value>Un compte qui n'a jamais confirmé son e-mail ou son numéro de téléphone, et ne s'est jamais connecté, est supprimé après ce délai.</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
+    <value>Appareils avec accès administrateur</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCountDescription" xml:space="preserve">
+    <value>Combien d'appareils d'un utilisateur peuvent ouvrir en même temps les pages qui demandent une session privilégiée, comme ces pages d'administration. Le quota d'un groupe d'utilisateurs ou d'un utilisateur l'emporte.</value>
+  </data>
+  <data name="AppSettingPrerenderEnabled" xml:space="preserve">
+    <value>Pré-rendre les pages</value>
+  </data>
+  <data name="AppSettingPrerenderEnabledDescription" xml:space="preserve">
+    <value>Le serveur envoie chaque page prête à lire, pour que les moteurs de recherche l'indexent et que les visiteurs la voient avant le chargement de l'app. Désactivé, le serveur travaille moins, mais la page reste vide jusqu'au démarrage de l'app.</value>
+  </data>
+  <data name="AppSettingServiceWorkerMode" xml:space="preserve">
+    <value>Chargement de l'app</value>
+  </data>
+  <data name="AppSettingServiceWorkerModeDescription" xml:space="preserve">
+    <value>Si les visiteurs voient une page pré-rendue pendant le téléchargement de l'app, et si elle fonctionne aussi hors ligne. Les modes avec une page pré-rendue demandent que Pré-rendre les pages soit activé. Chaque visiteur reçoit le changement à sa prochaine visite.</value>
+  </data>
+  <data name="ServiceWorkerModeNoPrerender" xml:space="preserve">
+    <value>Démarrer tout de suite, télécharger chaque page à son ouverture</value>
+  </data>
+  <data name="ServiceWorkerModeInitialPrerender" xml:space="preserve">
+    <value>Page pré-rendue à la première visite seulement</value>
+  </data>
+  <data name="ServiceWorkerModeAlwaysPrerender" xml:space="preserve">
+    <value>Page pré-rendue à chaque visite</value>
+  </data>
+  <data name="ServiceWorkerModeFullOffline" xml:space="preserve">
+    <value>Tout télécharger d'abord, puis fonctionner aussi hors ligne</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="AppSettingsWholeApp" xml:space="preserve">
+    <value>Toute l'app</value>
+  </data>
+  <data name="AppSettingsCurrentTenant" xml:space="preserve">
+    <value>Ce locataire</value>
+  </data>
+  <data name="AppSettingsWholeAppHint" xml:space="preserve">
+    <value>Ils s'appliquent à tous les locataires. Si un locataire a sa propre valeur pour un paramètre, elle l'emporte.</value>
+  </data>
+  <data name="AppSettingsTenantHint" xml:space="preserve">
+    <value>Ils s'appliquent à ce locataire seulement, à la place des valeurs de toute l'app.</value>
+  </data>
+  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
+    <value>Utiliser la valeur de toute l'app</value>
+  </data>
+  <data name="AppSettingMaxTenantsCount" xml:space="preserve">
+    <value>Locataires qu'un utilisateur peut créer</value>
+  </data>
+  <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
+    <value>De combien de locataires un utilisateur peut être administrateur. Le quota d'un groupe d'utilisateurs ou d'un utilisateur l'emporte.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="AppSettingGroupAI" xml:space="preserve">
+    <value>IA</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
+    <value>Appel vocal le plus long (minutes)</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>Aucun groupe d'utilisateurs ni utilisateur n'a d'appels vocaux IA plus longs, quel que soit son quota.</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDuration" xml:space="preserve">
+    <value>Durée d'un appel vocal</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDurationDescription" xml:space="preserve">
+    <value>La durée d'un appel vocal IA pour un utilisateur dont les groupes ne fixent pas de minutes d'appel vocal.</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetention" xml:space="preserve">
+    <value>Conserver les images du chat IA pendant</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetentionDescription" xml:space="preserve">
+    <value>Les images jointes aux messages du chat IA sont supprimées après ce délai.</value>
+  </data>
+    <!--#endif -->
 </root>

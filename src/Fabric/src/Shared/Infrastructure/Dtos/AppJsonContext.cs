@@ -1,3 +1,4 @@
+using Bit.Fabric.Shared.Features.AppSettings.Dtos;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Growth.Dtos;
@@ -48,6 +49,8 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(OAuthClientDto))]
 [JsonSerializable(typeof(List<OAuthClientDto>))]
 [JsonSerializable(typeof(RevokeOAuthClientRequestDto))]
+[JsonSerializable(typeof(AppSettingsDto))]
+[JsonSerializable(typeof(AppSettingRowDto))]
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 
 [JsonSerializable(typeof(MonitoringDto))]

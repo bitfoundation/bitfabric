@@ -82,7 +82,7 @@ public static class TestVoiceCall
 }
 
 /// <summary>The provider's side of a call: each call the server opens, what it was opened with, and its event channel.</summary>
-public sealed class TestRealtimeCallClient() : OpenAIRealtimeCallClient(new Server.Api.ServerApiSettings(), null!)
+public sealed class TestRealtimeCallClient() : OpenAIRealtimeCallClient(Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings()), null!)
 {
     public const string AnswerSdp = "v=0\r\no=- answer";
 

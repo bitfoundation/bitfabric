@@ -16,7 +16,7 @@ public static class DevMcpServiceCollectionExtensions
 
         services.AddHttpClient<DevMcpTelemetryReader>((serviceProvider, httpClient) =>
         {
-            var dashboard = serviceProvider.GetRequiredService<ServerApiSettings>().AspireDashboard;
+            var dashboard = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value.AspireDashboard;
 
             httpClient.Timeout = TimeSpan.FromSeconds(DevMcpLimits.CommandTimeoutSeconds);
 

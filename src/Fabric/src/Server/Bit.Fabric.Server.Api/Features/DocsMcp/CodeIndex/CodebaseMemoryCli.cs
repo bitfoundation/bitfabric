@@ -14,9 +14,9 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 /// needs nothing added. On Linux that is the static "portable" build, which runs on any distribution.
 /// </para>
 /// </summary>
-public class CodebaseMemoryCli(IHttpClientFactory httpClientFactory, ServerApiSettings settings, ILogger<CodebaseMemoryCli> logger)
+public class CodebaseMemoryCli(IHttpClientFactory httpClientFactory, IOptions<ServerApiSettings> settings, ILogger<CodebaseMemoryCli> logger)
 {
-    private DocsMcpCodeIndexOptions Options => settings.DocsMcp.CodeIndex;
+    private DocsMcpCodeIndexOptions Options => settings.Value.DocsMcp.CodeIndex;
 
     private string DataDirectory => Options.DataDirectoryPath!;
 

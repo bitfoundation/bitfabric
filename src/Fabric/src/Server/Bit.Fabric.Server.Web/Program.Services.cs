@@ -1,4 +1,5 @@
 using Bit.Bmotion;
+using Bit.Fabric.Client.Core;
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Client.Web;
@@ -131,7 +132,15 @@ public static partial class Program
             .Bind(configuration)
             .ValidateOnStart();
 
-        services.AddSingleton(sp => sp.GetRequiredService<IOptions<ServerWebSettings>>().Value);
+        services.AddSingleton(configuration.AddSavedAppSettings<ServerWebSettings>());
+        services.AddHostedService<ServerWebAppSettingsRefresher>();
+
+        // Scoped, so a page rendered after a value was saved on the App settings page has it. A singleton, or code that
+        // runs once at startup, reads IOptions<ServerWebSettings> instead.
+        services.AddScoped(sp => sp.GetRequiredService<IOptionsMonitor<ServerWebSettings>>().CurrentValue);
+        services.AddScoped<ClientWebSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+        services.AddScoped<ClientCoreSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+        services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
 
         AddBlazor(builder);
     }

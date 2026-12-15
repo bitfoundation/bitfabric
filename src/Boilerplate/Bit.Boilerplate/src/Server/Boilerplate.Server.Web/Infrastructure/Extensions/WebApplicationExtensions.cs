@@ -8,6 +8,8 @@ using Microsoft.Net.Http.Headers;
 using System.Text;
 using System.Text.RegularExpressions;
 using Boilerplate.Server.Web;
+using Microsoft.Extensions.Options;
+using Boilerplate.Client.Core.Components.Pages.Management;
 //#if(module == "Sales")
 using Boilerplate.Shared.Features.Products;
 //#endif
@@ -219,10 +221,9 @@ public static partial class WebApplicationExtensions
             // descriptions declared in PageUrls actually belong. It lists the pages sitemap.xml lists, the public ones a
             // reader can open, under the default culture's url, which answers without a redirect; its name and summary
             // come from the LlmsTxt section of appsettings.json.
-            var llmsTxtSettings = app.Services.GetRequiredService<ServerWebSettings>().LlmsTxt;
-
             app.MapGet("/llms.txt", [AppResponseCache(SharedMaxAge = 3600 * 24 * 7)] async (context) =>
             {
+                var llmsTxtSettings = context.RequestServices.GetRequiredService<ServerWebSettings>().LlmsTxt;
                 var baseUrl = context.Request.GetBaseUrl();
 
                 var pages = string.Join('\n', PageUrls.GetPages()
@@ -301,12 +302,23 @@ public static partial class WebApplicationExtensions
         }
 
         /// <summary>
+        /// The settings only Server.Web declares, for the App settings page when it runs in the browser, which has no
+        /// <see cref="ServerWebSettings"/> to find them in.
+        /// </summary>
+        public WebApplication MapAppSettingsCatalog()
+        {
+            app.MapGet(AppSettingsPage.ServerWebCatalogUrl, (IConfiguration configuration) => AppSettingsCatalog.ToDtos(typeof(ServerWebSettings), configuration));
+
+            return app;
+        }
+
+        /// <summary>
         /// <c>/.well-known/security.txt</c> (https://www.rfc-editor.org/rfc/rfc9116): whom to tell about a vulnerability.
         /// Mapped only once the SecurityTxt section of appsettings.json names a contact.
         /// </summary>
         public WebApplication MapSecurityTxt()
         {
-            var securityTxtSettings = app.Services.GetRequiredService<ServerWebSettings>().SecurityTxt;
+            var securityTxtSettings = app.Services.GetRequiredService<IOptions<ServerWebSettings>>().Value.SecurityTxt;
 
             if (securityTxtSettings.Contact is not { Length: > 0 })
                 return app;

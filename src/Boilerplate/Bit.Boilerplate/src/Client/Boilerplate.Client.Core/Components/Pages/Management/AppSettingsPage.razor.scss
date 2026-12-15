@@ -1,0 +1,40 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.app-settings-page {
+    gap: 1rem;
+    display: flex;
+    max-width: 52rem;
+    flex-direction: column;
+}
+
+.setting {
+    gap: 0.25rem;
+    display: flex;
+    padding: 1rem;
+    flex-direction: column;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+}
+
+::deep {
+    .technical-hint {
+        padding-top: 1rem;
+        border-top: 1px solid $bit-color-border-secondary;
+    }
+
+    .group {
+        padding-top: 0.5rem;
+    }
+
+    .inputs {
+        margin-block: 0.5rem 0.25rem;
+    }
+
+    .save {
+        margin-inline-start: auto;
+    }
+
+    .hint-link {
+        margin-inline-start: 0.5rem;
+    }
+}

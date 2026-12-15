@@ -191,6 +191,9 @@ public static partial class PageUrls
     [Description("Review and revoke the external applications authorized over OAuth. Requires sign-in.")]
     public const string OAuthClients = "/oauth-clients";
 
+    [Description("Change the app's business settings, such as password rules and code lifetimes, without a deployment. Requires sign-in.")]
+    public const string AppSettings = "/app-settings";
+
     [Description("Projects, Trials and Licenses over time, every team's together, as totals only. Requires sign-in.")]
     public const string Growth = "/growth";
 

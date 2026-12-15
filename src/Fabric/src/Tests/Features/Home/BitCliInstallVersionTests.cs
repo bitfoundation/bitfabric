@@ -81,7 +81,7 @@ public class BitCliInstallVersionTests
     }
 
     private sealed class TestServerBitCliInstallVersion(IHttpClientFactory httpClientFactory, ServerWebSettings settings, SettableClock clock)
-        : ServerBitCliInstallVersion(httpClientFactory, settings, clock, NullLogger<ServerBitCliInstallVersion>.Instance)
+        : ServerBitCliInstallVersion(httpClientFactory, Microsoft.Extensions.Options.Options.Create(settings), clock, NullLogger<ServerBitCliInstallVersion>.Instance)
     {
         public SettableClock Clock { get; } = clock;
     }

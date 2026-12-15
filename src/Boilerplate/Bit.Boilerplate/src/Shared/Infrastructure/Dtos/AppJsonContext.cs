@@ -19,6 +19,7 @@ using Boilerplate.Shared.Infrastructure.Dtos.SignalR;
 using Boilerplate.Shared.Features.Statistics;
 using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
+using Boilerplate.Shared.Features.AppSettings.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
@@ -67,6 +68,8 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(OAuthClientDto))]
 [JsonSerializable(typeof(List<OAuthClientDto>))]
 [JsonSerializable(typeof(RevokeOAuthClientRequestDto))]
+[JsonSerializable(typeof(AppSettingsDto))]
+[JsonSerializable(typeof(AppSettingRowDto))]
 //#if (notification == true)
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 //#endif

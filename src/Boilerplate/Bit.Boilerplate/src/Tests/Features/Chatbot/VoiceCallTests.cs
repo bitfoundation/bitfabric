@@ -44,7 +44,7 @@ public class VoiceCallTests
         var call = realtime.Calls.Single();
 
         Assert.AreEqual(TestRealtimeCallClient.AnswerSdp, answer.Sdp);
-        Assert.AreEqual(VoiceCallRunner.GetDefaultMaxCallDuration(server.ApiApp.Services.GetRequiredService<ServerApiSettings>()), answer.MaxDuration,
+        Assert.AreEqual(VoiceCallRunner.GetDefaultMaxCallDuration(server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value), answer.MaxDuration,
             "Without a quota of her own the call lasts the app's default, which the panel counts down from.");
         Assert.AreEqual(OfferSdp, call.OfferSdp);
         Assert.IsFalse(string.IsNullOrWhiteSpace((string?)call.Session["instructions"]), "The call gets the store's system prompt, which never leaves the server.");

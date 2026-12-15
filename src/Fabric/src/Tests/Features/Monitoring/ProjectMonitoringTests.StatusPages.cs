@@ -316,7 +316,8 @@ public partial class ProjectMonitoringTests
             Assert.AreEqual(TimeSpan.FromMinutes(1), response.Headers.CacheControl.SharedMaxAge, $"{path} isn't kept a minute on the edge: {response.Headers.CacheControl}");
             Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var tags), $"{path} names no tag to purge it by.");
 
-            return string.Concat(tags);
+            // The first tag is the page's own; the second, every response's (See AppResponseCachePolicy.AllResponsesCacheTag).
+            return string.Concat(tags).Split(',')[0];
         }
 
         var tag = await TagOf($"Get/{page.Slug}");

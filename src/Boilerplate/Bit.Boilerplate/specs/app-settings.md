@@ -1,0 +1,57 @@
+# App settings
+
+## Purpose
+
+An admin changes the app's business settings on the App settings page, without a developer and without a deployment: the password rules, how long a code sent by email or SMS lasts, how long unconfirmed accounts are kept, what `/llms.txt` says about the app, whether pages are prerendered and how the app loads.
+<!--#if (signalR == true)-->
+It also sets how long a voice call with the AI lasts.
+<!--#endif-->
+Technical settings, such as connection strings, keys and the email and SMS services, stay in `appsettings.json` and in the deployment's secrets and variables, and change with a deployment.
+
+## Requirements
+
+- **A setting is a property of one of the app's settings classes** (`ServerApiSettings`, `SharedSettings`, `ServerWebSettings`, `ClientCoreSettings` and the clients' own) that carries `[EditableSetting]`, with its group (`AppSettingGroup`) and the `AppStrings` keys of its name and, only where the name doesn't say enough, of its description. The property's `[Range]`, `[StringLength]`, `[RegularExpression]` and `[Required]` check a new value, on the page and on the server. A property of a class the app doesn't own, such as ASP.NET Core Identity's `PasswordOptions`, is marked on a metadata class that `[EditableSettingsMetadata]` names.
+  - Acceptance: a value outside a setting's range is refused with the range's message, and a key no class marks editable, such as `WebAppRender:BlazorMode`, never changes the app, whoever saves it.
+- **The page** (`/app-settings`, the `AppSettings_Manage` feature, a privileged session) lists the settings by group, each with its name, its description, its value and the value it goes back to when reset. A duration is a number with its unit, a switch a toggle, a choice a dropdown, and a number where `-1` means no limit has a "No limit" box. Each setting is saved or reset on its own, with elevated access (`sessions.md`), and a value someone else saved since the page loaded is refused.
+  - At its top it says that a user group or a user can get limits of its own on its Quota tab (`users-and-groups.md`), and links to the User groups and Users pages.
+  - At its bottom it says that technical settings are changed in the GitHub repository's secrets and variables, by an AI agent or a developer, with a deployment without downtime.
+  - Acceptance: an admin sets the minimum password length to 12, and the next password of 11 characters is refused; after a reset, `appsettings.json`'s value is back.
+<!--#if (multitenant == true)-->
+- **A tenant has values of its own** for the settings marked `Scope = AppSettingScope.Tenant`; every other setting is the whole app's (`Global`, the default). The `AppSettings` table's `TenantId` is null on the whole app's rows and a foreign key to its tenant on the others, unique indexes keep one row of a key for the whole app and one for each tenant, and a tenant's row overrides the whole app's for that tenant's members and for the anonymous visitors of its domain. Today's tenant settings:
+  - How many of a user's devices have admin access at once (`Identity:MaxPrivilegedSessionsCount`). It is the value of the tenant a session signs into, whatever domain the sign-in comes from.
+<!--#if (signalR == true)-->
+  - How long a voice call with the AI lasts (`AI:OpenAI:RealtimeMaxCallDuration`).
+<!--#endif-->
+  - A tenant admin sees and changes only their tenant's values of tenant settings. Only a global admin (`Tenant_Manage_Global`) sees the whole app's settings and changes the whole app's values, and with a tenant selected, they switch on the page between the whole app's values and the tenant's.
+  - Acceptance: a tenant's value reaches that tenant alone, while another tenant keeps the whole app's, and a tenant admin's attempt to change a whole app's value is refused.
+<!--#endif-->
+- **A saved value applies at once on the server that saved it**, and within 5 minutes on every other instance of the server and on Server.Web. The web app picks it up from the next page it loads, and the apps on devices from their next start: a running session keeps the settings it started with.
+  - Acceptance: after a change to a code's lifetime, the next email says the new lifetime, without a restart.
+- **A change to a whole app's value purges every cached response**, on the server and on the CDN's edge, and again once every instance has loaded it, since a page cached in between may carry the old value.
+<!--#if (multitenant == true)-->
+  - A tenant's value purges nothing: no tenant setting reaches a cached response.
+<!--#endif-->
+- **Turning Prerender pages on or off** changes the pages at once, but whether the server checks sign-in before it renders a protected page follows it only from the server's next start (`Program.Middlewares`). In between, the page's own check (`AppRoutes`) still refuses a visitor who isn't signed in.
+
+## Decisions
+
+- **The settings classes are the catalog.** The page and the server find the editable settings by reflection over the classes the app already reads them through, instead of a list of their own, so a new setting is one attribute on the property that already reads it. The api describes the server's settings, and the page adds those of the classes it runs with and, in the browser and the apps on devices, Server.Web's from its `/app-settings-catalog`.
+- **Business settings only.** A setting earns the attribute when someone who isn't a developer understands it. A business setting's default, and a quota's ceiling, live in configuration, never in code, and a value that both the client and the server read goes in `Shared/appsettings.json`.
+- **The server keeps every row in memory.** `AppSettingsStore` loads the table when the server starts, every 5 minutes (`AppSettingsRefresher`), so a save on another instance reaches this one, and at once after a save here. The whole app's values feed `AppSettingsConfigurationProvider`, the last configuration source, so `IConfiguration` and `IOptionsMonitor` see them. Only the keys the process's settings classes mark editable get through it, so a saved row never reaches a connection string or a key.
+- **`ServerApiSettings` and `ServerWebSettings` are scoped**, from `IOptionsMonitor<T>.CurrentValue`. `SharedSettings`, `ClientCoreSettings` and `ClientWebSettings` resolve to them. A singleton, a middleware that runs before authentication and code that runs once at startup read `IOptions<T>` instead.
+<!--#if (multitenant == true)-->
+  - `ServerApiSettings` has the request's tenant's values on top, bound once for each tenant until a value changes. A singleton that needs a tenant's value gets it from the request that starts its work.
+<!--#endif-->
+<!--#if (multitenant == true)-->
+- **A scope without a request gets the whole app's values**, such as a Hangfire job, or a SignalR call that doesn't set `IHttpContextAccessor`: a hub that reads a tenant setting sets it itself, as `AppHub.Chatbot` does.
+- **Only the server's own settings can be per tenant.** Server.Web and the clients read the whole app's values, so a test checks that none of the settings Server.Web reads, which include the ones it shares with the clients, is `Scope = Tenant`.
+<!--#endif-->
+- **Server.Web**: with the api integrated, it shares the api's configuration source; with the api standalone, `ServerWebAppSettingsRefresher` fetches the anonymous `GetClientValues` when it starts and every 5 minutes. Nothing in them is secret: `GetClientValues` leaves out the server's own settings.
+- **The clients never wait for the values at startup.** They read a stored copy synchronously, where it overrides the built-in `appsettings.json`: the web app from local storage, which every page Server.Web serves writes before Blazor starts, and the apps on devices from their own storage, which `SavedAppSettingsService` fetches in the background for the next start. The copy holds configuration keys and values, so it needs no version.
+- **No Azure App Configuration code.** `AppSettingsConfigurationProvider` is a plain configuration source, which a project that moves the whole app's values there replaces.
+
+## Open questions
+
+<!--#if (multitenant == true)-->
+- **A tenant setting that a client or a cached page reads** would need its tenant's values in the page and its tenant's cached responses purged by a tag of their own. None exists today.
+<!--#endif-->

@@ -2725,4 +2725,182 @@
     <value>بیشترین مدتی که یک تماس صوتی با چت‌بات AI طول می‌کشد، پیش از آن‌که تماس را قطع کند.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingsTitle" xml:space="preserve">
+    <value>تنظیمات اپ</value>
+  </data>
+  <data name="AppSettingsSubTitle" xml:space="preserve">
+    <value>نحوه‌ی کار اپ را بدون deploy عوض کنید</value>
+  </data>
+  <data name="AppSettingsQuotasHint" xml:space="preserve">
+    <value>هر گروه کاربری یا کاربر هم می‌تواند در تب ظرفیت خودش، محدودیت‌های خودش را داشته باشد:</value>
+  </data>
+  <data name="AppSettingsTechnicalHint" xml:space="preserve">
+    <value>تنظیمات فنی، مثل connection string ها، کلیدها و سرویس‌های ایمیل و SMS، اینجا نیستند. یک AI agent یا developer آن‌ها را در secret ها و variable های مخزن GitHub عوض می‌کند و بعد اپ را بدون downtime دوباره deploy می‌کند.</value>
+  </data>
+  <data name="AppSettingsSaved" xml:space="preserve">
+    <value>ذخیره شد. سرور تا ۵ دقیقه‌ی دیگر آن را اعمال می‌کند، و اپ‌های روی دستگاه‌ها از دفعه‌ی بعد که باز شوند.</value>
+  </data>
+  <data name="AppSettingsChanged" xml:space="preserve">
+    <value>تغییر کرده</value>
+  </data>
+  <data name="AppSettingsResetToDefault" xml:space="preserve">
+    <value>بازگشت به پیش‌فرض</value>
+  </data>
+  <data name="AppSettingsSeconds" xml:space="preserve">
+    <value>ثانیه</value>
+  </data>
+  <data name="AppSettingsMinutes" xml:space="preserve">
+    <value>دقیقه</value>
+  </data>
+  <data name="AppSettingsHours" xml:space="preserve">
+    <value>ساعت</value>
+  </data>
+  <data name="AppSettingsDays" xml:space="preserve">
+    <value>روز</value>
+  </data>
+  <data name="AppSettingsOn" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="AppSettingsOff" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="AppSettingInvalidValue" xml:space="preserve">
+    <value>این مقدار برای {0} معتبر نیست.</value>
+  </data>
+  <data name="AppSettingGroupSecurity" xml:space="preserve">
+    <value>امنیت</value>
+  </data>
+  <data name="AppSettingGroupAdvanced" xml:space="preserve">
+    <value>پیشرفته</value>
+  </data>
+  <data name="FeatureAppSettingsManage" xml:space="preserve">
+    <value>تغییر تنظیمات اپ</value>
+  </data>
+  <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
+    <value>تغییر تنظیمات کسب‌وکار، مثل قوانین رمز عبور و مدت اعتبار کدهای ورود، در صفحه‌ی تنظیمات اپ.</value>
+  </data>
+  <data name="AppSettingLlmsTxtName" xml:space="preserve">
+    <value>نام برای دستیارهای AI</value>
+  </data>
+  <data name="AppSettingLlmsTxtNameDescription" xml:space="preserve">
+    <value>نام اپ، آن‌طور که llms.txt به دستیارهای AI و موتورهای پاسخ‌گو می‌گوید.</value>
+  </data>
+  <data name="AppSettingLlmsTxtSummary" xml:space="preserve">
+    <value>خلاصه برای دستیارهای AI</value>
+  </data>
+  <data name="AppSettingLlmsTxtSummaryDescription" xml:space="preserve">
+    <value>یکی دو جمله در llms.txt درباره‌ی این‌که اپ چه می‌کند و برای چه کسانی است. دستیارهای AI ممکن است وقتی درباره‌ی اپ جواب می‌دهند، همین‌ها را تکرار کنند.</value>
+  </data>
+  <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
+    <value>حداقل طول رمز عبور</value>
+  </data>
+  <data name="AppSettingPasswordRequireDigit" xml:space="preserve">
+    <value>رمز عبور باید عدد داشته باشد</value>
+  </data>
+  <data name="AppSettingPasswordRequireUppercase" xml:space="preserve">
+    <value>رمز عبور باید حرف بزرگ داشته باشد</value>
+  </data>
+  <data name="AppSettingPasswordRequireLowercase" xml:space="preserve">
+    <value>رمز عبور باید حرف کوچک داشته باشد</value>
+  </data>
+  <data name="AppSettingPasswordRequireNonAlphanumeric" xml:space="preserve">
+    <value>رمز عبور باید نماد داشته باشد</value>
+  </data>
+  <data name="AppSettingEmailTokenLifetime" xml:space="preserve">
+    <value>مدت اعتبار کد ایمیل</value>
+  </data>
+  <data name="AppSettingPhoneNumberTokenLifetime" xml:space="preserve">
+    <value>مدت اعتبار کد پیامکی</value>
+  </data>
+  <data name="AppSettingResetPasswordTokenLifetime" xml:space="preserve">
+    <value>مدت اعتبار کد بازنشانی رمز عبور</value>
+  </data>
+  <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
+    <value>مدت اعتبار کد ورود دو مرحله‌ای</value>
+  </data>
+  <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
+    <value>مدت اعتبار کد ورود</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetention" xml:space="preserve">
+    <value>نگه‌داشتن حساب‌های تأییدنشده به مدت</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
+    <value>حسابی که هیچ‌وقت ایمیل یا شماره تلفنش را تأیید نکرده و هیچ‌وقت وارد نشده، بعد از این مدت حذف می‌شود.</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
+    <value>دستگاه‌های دارای دسترسی ادمین</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCountDescription" xml:space="preserve">
+    <value>چند دستگاه از یک کاربر می‌توانند هم‌زمان صفحه‌هایی را باز کنند که نشست امتیازدار لازم دارند، مثل همین صفحه‌های ادمین. ظرفیت گروه کاربری یا خود کاربر بر این مقدار مقدم است.</value>
+  </data>
+  <data name="AppSettingPrerenderEnabled" xml:space="preserve">
+    <value>Prerender صفحه‌ها</value>
+  </data>
+  <data name="AppSettingPrerenderEnabledDescription" xml:space="preserve">
+    <value>سرور هر صفحه را آماده‌ی خواندن می‌فرستد، تا موتورهای جستجو آن را index کنند و بازدیدکننده‌ها پیش از بارگذاری اپ آن را ببینند. اگر خاموش باشد، سرور کار کمتری می‌کند، ولی صفحه تا شروع اپ خالی می‌ماند.</value>
+  </data>
+  <data name="AppSettingServiceWorkerMode" xml:space="preserve">
+    <value>نحوه‌ی بارگذاری اپ</value>
+  </data>
+  <data name="AppSettingServiceWorkerModeDescription" xml:space="preserve">
+    <value>این‌که بازدیدکننده‌ها هنگام دانلود اپ یک صفحه‌ی Prerender شده ببینند یا نه، و این‌که اپ آفلاین هم کار کند یا نه. حالت‌هایی که صفحه‌ی Prerender شده دارند، به روشن بودن Prerender صفحه‌ها نیاز دارند. هر بازدیدکننده تغییر را از بازدید بعدی‌اش می‌گیرد.</value>
+  </data>
+  <data name="ServiceWorkerModeNoPrerender" xml:space="preserve">
+    <value>شروع فوری، دانلود هر صفحه وقتی باز می‌شود</value>
+  </data>
+  <data name="ServiceWorkerModeInitialPrerender" xml:space="preserve">
+    <value>صفحه‌ی Prerender شده فقط در اولین بازدید</value>
+  </data>
+  <data name="ServiceWorkerModeAlwaysPrerender" xml:space="preserve">
+    <value>صفحه‌ی Prerender شده در هر بازدید</value>
+  </data>
+  <data name="ServiceWorkerModeFullOffline" xml:space="preserve">
+    <value>اول دانلود همه‌چیز، بعد کار آفلاین هم</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="AppSettingsWholeApp" xml:space="preserve">
+    <value>کل اپ</value>
+  </data>
+  <data name="AppSettingsCurrentTenant" xml:space="preserve">
+    <value>این مستأجر</value>
+  </data>
+  <data name="AppSettingsWholeAppHint" xml:space="preserve">
+    <value>این‌ها برای همه‌ی مستأجرها اعمال می‌شوند. اگر تنظیمی برای مستأجر مقدار خودش را داشته باشد، آن مقدار مقدم است.</value>
+  </data>
+  <data name="AppSettingsTenantHint" xml:space="preserve">
+    <value>این‌ها فقط برای همین مستأجر، به‌جای مقادیر کل اپ، اعمال می‌شوند.</value>
+  </data>
+  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
+    <value>استفاده از مقدار کل اپ</value>
+  </data>
+  <data name="AppSettingMaxTenantsCount" xml:space="preserve">
+    <value>تعداد مستأجرهایی که یک کاربر می‌تواند بسازد</value>
+  </data>
+  <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
+    <value>یک کاربر ادمین چند مستأجر می‌تواند باشد. ظرفیت گروه کاربری یا خود کاربر بر این مقدار مقدم است.</value>
+  </data>
+    <!--#endif -->
+    <!--#if (signalR == true) -->
+  <data name="AppSettingGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
+    <value>طولانی‌ترین تماس صوتی (دقیقه)</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>هیچ گروه کاربری یا کاربری تماس صوتی AI طولانی‌تر از این ندارد، هر چه ظرفیتش بگوید.</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDuration" xml:space="preserve">
+    <value>مدت تماس صوتی</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDurationDescription" xml:space="preserve">
+    <value>مدت یک تماس صوتی AI برای کاربری که گروه‌های کاربری‌اش دقیقه‌های تماس صوتی را تعیین نکرده‌اند.</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetention" xml:space="preserve">
+    <value>نگه‌داشتن تصاویر چت AI به مدت</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetentionDescription" xml:space="preserve">
+    <value>تصاویری که به پیام‌های چت AI پیوست شده‌اند، بعد از این مدت حذف می‌شوند.</value>
+  </data>
+    <!--#endif -->
 </root>

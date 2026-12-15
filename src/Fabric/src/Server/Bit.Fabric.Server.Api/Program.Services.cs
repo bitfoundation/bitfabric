@@ -6,6 +6,7 @@ using AdsPush.Abstraction;
 using AdsPush.Abstraction.APNS;
 using Bit.Belemetry;
 using Bit.Bmage;
+using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.Diagnostic;
 using Bit.Fabric.Server.Api.Features.DocsMcp;
@@ -334,12 +335,31 @@ public static partial class Program
             .Bind(configuration)
             .ValidateOnStart();
 
-        services.AddSingleton(sp =>
+        services.AddSingleton(configuration.AddSavedAppSettings<ServerApiSettings>());
+        services.AddSingleton<AppSettingsStore>();
+        services.AddHostedService<AppSettingsRefresher>();
+
+        // Scoped, so it carries the values saved on the App settings page, the request's tenant's included. A singleton,
+        // or a middleware that runs before authentication, injects IOptions<ServerApiSettings> instead.
+        services.AddScoped(sp =>
         {
-            ServerApiSettings settings = new();
-            configuration.Bind(settings);
-            return settings;
+            var store = sp.GetRequiredService<AppSettingsStore>();
+
+            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null)
+            {
+                try
+                {
+                    return store.GetSettings(sp.GetRequiredService<TenantProvider>().GetCurrentTenantId());
+                }
+                catch (BadRequestException)
+                {
+                    // An anonymous request from a host no tenant has, such as a health probe: the whole app's settings.
+                }
+            }
+
+            return sp.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue;
         });
+        services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerApiSettings>());
 
         services.AddEndpointsApiExplorer();
 

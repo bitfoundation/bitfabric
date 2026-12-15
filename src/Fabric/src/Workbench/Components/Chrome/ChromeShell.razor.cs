@@ -118,13 +118,14 @@ public partial class ChromeShell
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
+        var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.AppSettings_Manage);
         var viewGrowth = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Growth_View);
 
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
         {
-            manageRoles = manageUsers = false;
+            manageRoles = manageUsers = manageAppSettings = false;
             manageAiPrompt = false;
         }
 
@@ -140,6 +141,11 @@ public partial class ChromeShell
         if (manageUsers)
         {
             management.Add(new(AppLocalizer[nameof(AppStrings.Users)], "#users", IconName: BitIconName.SecurityGroup));
+        }
+
+        if (manageAppSettings)
+        {
+            management.Add(new(AppLocalizer[nameof(AppStrings.AppSettingsTitle)], "#app-settings", IconName: BitIconName.Settings));
         }
 
         if (manageOAuthClients)

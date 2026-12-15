@@ -1,3 +1,4 @@
+using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Microsoft.AspNetCore.Authentication.BearerToken;
@@ -20,6 +21,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     [AutoInject] private IUserPhoneNumberStore<User> userPhoneNumberStore = default!;
     [AutoInject] private IOptionsMonitor<BearerTokenOptions> bearerTokenOptions = default!;
     [AutoInject] private AppUserClaimsPrincipalFactory userClaimsPrincipalFactory = default!;
+    [AutoInject] private AppSettingsStore appSettingsStore = default!;
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     [AutoInject] private PushNotificationService pushNotificationService = default!;
 
@@ -99,9 +101,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             userClaimsPrincipalFactory.SetTenantId(tenantId.Value);
         }
 
-        var userSession = await CreateUserSession(user.Id, cancellationToken);
-
-        userSession.TenantId = tenantId;
+        var userSession = await CreateUserSession(user.Id, tenantId, cancellationToken);
 
         bool isOtpSignIn = string.IsNullOrWhiteSpace(request.Otp) is false;
 
@@ -238,12 +238,13 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     /// <summary>
     /// Creates a user session and adds its ID to the access and refresh tokens, but only if the sign-in is successful <see cref="AppUserClaimsPrincipalFactory.SessionClaims"/>
     /// </summary>
-    private async Task<UserSession> CreateUserSession(Guid userId, CancellationToken cancellationToken)
+    private async Task<UserSession> CreateUserSession(Guid userId, Guid? tenantId, CancellationToken cancellationToken)
     {
         var userSession = new UserSession
         {
             Id = Guid.CreateSequentialGuid(),
             UserId = userId,
+            TenantId = tenantId,
             StartedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
             // Relying on Cloudflare cdn to retrieve address.
@@ -265,7 +266,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var maxPrivilegedSessionsClaimValues = await userClaimsService.GetClaimValues<int?>(userId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, cancellationToken);
 
-        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? AppSettings.Identity.MaxPrivilegedSessionsCount;
+        // The session's tenant's: a sign-in is anonymous, so AppSettings has the tenant of the domain it comes from instead.
+        var settings = appSettingsStore.GetSettings(userSession.TenantId);
+        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? settings.Identity.MaxPrivilegedSessionsCount;
 
         var hasUnlimitedPrivilegedSessions = maxPrivilegedSessionsClaimValues.Any(v => v is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS)
             || maxPrivilegedSessionsCount is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS;

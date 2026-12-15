@@ -183,7 +183,9 @@
                 })();
             </Script>
         }
-        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js?host=server-web-project" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
+        @* The values saved on the App settings page, which the WebAssembly app reads as it starts (See SavedAppSettingsService.Load). *@
+        <Script>@((MarkupString)SavedClientValuesScript())</Script>
+        <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@($"service-worker.js?host=server-web-project&mode={serverWebSettings.WebAppRender.ServiceWorkerMode}")" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.progress.js"></Script>
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>

@@ -23,6 +23,7 @@ using Boilerplate.Server.Api.Features.PushNotification;
 using Hangfire.EntityFrameworkCore;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
 using Boilerplate.Server.Api.Features.Attachments;
+using Boilerplate.Server.Api.Features.AppSettings;
 using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 //#if (offlineDb == true)
 using CommunityToolkit.Datasync.Server.EntityFrameworkCore;
@@ -75,6 +76,8 @@ public partial class AppDbContext
     public DbSet<OAuthGrant> OAuthGrants { get; set; } = default!;
 
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
+
+    public DbSet<AppSetting> AppSettings { get; set; } = default!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

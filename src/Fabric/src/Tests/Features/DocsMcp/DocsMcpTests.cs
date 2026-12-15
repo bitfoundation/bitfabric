@@ -196,7 +196,7 @@ public partial class DocsMcpTests
             var clock = new MovableClock();
 
             // Indexing is codebase-memory's own: what is under test is which tag gets indexed and served.
-            var codebaseMemory = A.Fake<CodebaseMemoryCli>(options => options.WithArgumentsForConstructor([A.Fake<IHttpClientFactory>(), new Server.Api.ServerApiSettings(), NullLogger<CodebaseMemoryCli>.Instance]));
+            var codebaseMemory = A.Fake<CodebaseMemoryCli>(options => options.WithArgumentsForConstructor([A.Fake<IHttpClientFactory>(), Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings()), NullLogger<CodebaseMemoryCli>.Instance]));
             A.CallTo(() => codebaseMemory.EnsureInstalled(A<CancellationToken>._)).Returns((string?)null);
             // It holds what it indexed, and the indexes of releases an earlier run of the server read.
             var indexed = new ConcurrentDictionary<string, bool>([new("project-v-10.7.0", true), new("project-v-10.6.2", true)]);
@@ -339,7 +339,7 @@ public partial class DocsMcpTests
 
         try
         {
-            Server.Api.ServerApiSettings settings = new() { DocsMcp = new() { CodeIndex = new() { DataDirectoryPath = directory.FullName } } };
+            var settings = Microsoft.Extensions.Options.Options.Create(new Server.Api.ServerApiSettings { DocsMcp = new() { CodeIndex = new() { DataDirectoryPath = directory.FullName } } });
 
             var tampered = new CodebaseMemoryCli(HttpClientFactoryOf(platform), settings, NullLogger<CodebaseMemoryCli>.Instance);
             Assert.AreEqual("codebase-memory 0.13.0 could not be installed", await tampered.EnsureInstalled(TestContext.CancellationToken));

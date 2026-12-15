@@ -17,7 +17,8 @@ public static partial class HttpRequestExtensions
 
         public Uri GetWebAppUrl()
         {
-            var settings = request.HttpContext.RequestServices.GetRequiredService<ServerApiSettings>();
+            // Not the scoped ServerApiSettings: resolving that asks TenantProvider for the tenant, which asks this method.
+            var settings = request.HttpContext.RequestServices.GetRequiredService<IOptions<ServerApiSettings>>().Value;
 
             var serverUrl = request.GetBaseUrl();
 

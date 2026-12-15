@@ -1,0 +1,388 @@
+//+:cnd:noEmit
+using Boilerplate.Shared.Features.AppSettings;
+using Boilerplate.Shared.Features.AppSettings.Dtos;
+
+namespace Boilerplate.Client.Core.Components.Pages.Management;
+
+/// <summary>
+/// The business settings an admin changes without a deployment (See <see cref="AppSettingsCatalog"/>): the server's,
+/// from the api, then those of the classes this app runs with, then Server.Web's, which a client doesn't have the
+/// classes of (See <see cref="ServerWebCatalogUrl"/>), each once.
+/// </summary>
+public partial class AppSettingsPage
+{
+    /// <summary>Where Server.Web lists its own settings, for the clients that don't have its classes.</summary>
+    public const string ServerWebCatalogUrl = "/app-settings-catalog";
+
+    [AutoInject] private IConfiguration configuration = default!;
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
+    [AutoInject] private IAuthorizationService authorizationService = default!;
+    [AutoInject] private IAppSettingsController appSettingsController = default!;
+    [AutoInject] private ILogger<AppSettingsPage> logger = default!;
+
+    private bool isLoading = true;
+    private bool canManageUserGroups;
+    private bool canManageUsers;
+    private List<EditableSettingDto> settings = [];
+    private List<AppSettingRowDto> rows = [];
+    private readonly Dictionary<string, SettingInput> inputs = new(StringComparer.OrdinalIgnoreCase);
+    //#if (multitenant == true)
+    private bool canChangeWholeApp;
+
+    /// <summary>A global admin switches between the whole app's values and the current tenant's; anyone else sees the tenant's alone.</summary>
+    private bool showWholeApp;
+    //#endif
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        var user = (await AuthenticationStateTask).User;
+
+        (canManageUserGroups, canManageUsers) = await (authorizationService.IsAuthorized(user, AppFeatures.UserGroupsPage),
+            authorizationService.IsAuthorized(user, AppFeatures.Management.Users_View));
+
+        //#if (multitenant == true)
+        showWholeApp = canChangeWholeApp = user.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
+        //#endif
+
+        await Load();
+    }
+
+    private async Task Load()
+    {
+        isLoading = true;
+
+        try
+        {
+            var fromServer = await appSettingsController.GetSettings(CurrentCancellationToken);
+
+            List<EditableSettingDto> all = [.. fromServer.Settings];
+
+            //#if (multitenant == true)
+            // The settings only Server.Web and the clients read are the whole app's alone, which only global admins see.
+            if (canChangeWholeApp)
+            {
+                //#endif
+                all.AddRange(configuration.SavedAppSettings?.Describe(configuration) ?? []);
+
+                // On the server the classes above are Server.Web's own; a client asks Server.Web for its settings.
+                if (AppPlatform.IsBlazorHybridOrBrowser)
+                {
+                    all.AddRange(await GetServerWebSettings());
+                }
+                //#if (multitenant == true)
+            }
+            //#endif
+
+            settings = [.. all.DistinctBy(setting => setting.Key, StringComparer.OrdinalIgnoreCase)];
+            rows = fromServer.Rows;
+
+            ResetInputs();
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    /// <summary>Server.Web's settings, or none where it doesn't run, such as a Blazor WebAssembly standalone app.</summary>
+    private async Task<List<EditableSettingDto>> GetServerWebSettings()
+    {
+        var webAppUrl = AppPlatform.IsBrowser ? new Uri(NavigationManager.BaseUri) : clientCoreSettings.WebAppUrl ?? AbsoluteServerAddress.GetAddress();
+
+        try
+        {
+            // A plain client: Server.Web's list needs none of the api's handlers, the access token included.
+            using HttpClient httpClient = new() { Timeout = TimeSpan.FromSeconds(10) };
+
+            return await httpClient.GetFromJsonAsync(new Uri(webAppUrl, ServerWebCatalogUrl.TrimStart('/')), JsonSerializerOptions.GetTypeInfo<List<EditableSettingDto>>(), CurrentCancellationToken) ?? [];
+        }
+        catch (Exception exp) when (exp is HttpRequestException or JsonException or NotSupportedException or TaskCanceledException && CurrentCancellationToken.IsCancellationRequested is false)
+        {
+            logger.LogInformation(exp, "Server.Web's settings aren't available at {WebAppUrl}.", webAppUrl);
+            return [];
+        }
+    }
+
+    private IEnumerable<IGrouping<AppSettingGroup, EditableSettingDto>> ShownGroups()
+    {
+        return settings.Where(IsShown).GroupBy(setting => setting.Group).OrderBy(group => group.Key);
+    }
+
+    private bool IsShown(EditableSettingDto setting)
+    {
+        //#if (multitenant == true)
+        if (IsTenantView && setting.Scope is not AppSettingScope.Tenant)
+            return false;
+
+        //#endif
+        return true;
+    }
+
+    //#if (multitenant == true)
+    private bool IsTenantView => showWholeApp is false;
+
+    //#endif
+
+    private AppSettingRowDto? Row(EditableSettingDto setting)
+    {
+        return rows.FirstOrDefault(row => string.Equals(row.Key, setting.Key, StringComparison.OrdinalIgnoreCase)
+            //#if (multitenant == true)
+            && row.IsTenantValue == IsTenantView
+            //#endif
+            );
+    }
+
+    /// <summary>What the setting is without a row of this view: the whole app's value for a tenant, else appsettings.json's.</summary>
+    private string? Fallback(EditableSettingDto setting)
+    {
+        //#if (multitenant == true)
+        if (IsTenantView)
+            return setting.WholeAppValue;
+
+        //#endif
+        return setting.DefaultValue;
+    }
+
+    private string? Effective(EditableSettingDto setting) => Row(setting) is { } row ? row.Value : Fallback(setting);
+
+    private bool IsChanged(EditableSettingDto setting) => Entered(setting) != Normalize(setting, Effective(setting));
+
+    /// <summary>The fields follow what is stored, after a load or a switch between the whole app and the tenant.</summary>
+    private void ResetInputs()
+    {
+        inputs.Clear();
+
+        foreach (var setting in settings)
+        {
+            inputs[setting.Key] = SettingInput.From(setting, Effective(setting));
+        }
+    }
+
+    //#if (multitenant == true)
+    private void SwitchView(string? key)
+    {
+        showWholeApp = key is nameof(AppStrings.AppSettingsWholeApp);
+
+        ResetInputs();
+    }
+
+    //#endif
+    private string? Entered(EditableSettingDto setting) => inputs[setting.Key].ToValue(setting);
+
+    private static string? Normalize(EditableSettingDto setting, string? value) => SettingInput.From(setting, value).ToValue(setting);
+
+    private async Task Save(EditableSettingDto setting)
+    {
+        var value = Entered(setting);
+
+        if (configuration.SavedAppSettings?.Find(setting.Key) is { } local && AppSettingsCatalog.Validate(local, value, Localizer) is { Count: > 0 } errors)
+        {
+            SnackBarService.Error(string.Join(Environment.NewLine, errors));
+            return;
+        }
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        var saved = await appSettingsController.Save(new()
+        {
+            Key = setting.Key,
+            Value = value,
+            //#if (multitenant == true)
+            IsTenantValue = IsTenantView,
+            //#endif
+            Version = Row(setting)?.Version ?? 0
+        }, CurrentCancellationToken);
+
+        if (Row(setting) is { } existing)
+        {
+            rows.Remove(existing);
+        }
+
+        rows.Add(saved);
+        inputs[setting.Key] = SettingInput.From(setting, saved.Value);
+
+        //#if (multitenant == true)
+        if (IsTenantView is false)
+        {
+            setting.WholeAppValue = saved.Value;
+        }
+
+        //#endif
+
+        SnackBarService.Success(Localizer[nameof(AppStrings.AppSettingsSaved)]);
+    }
+
+    private async Task Reset(EditableSettingDto setting)
+    {
+        if (Row(setting) is not { } row) return;
+
+        if (await AuthManager.TryEnterElevatedAccessMode(CurrentCancellationToken) is false) return;
+
+        await appSettingsController.Reset(row, CurrentCancellationToken);
+
+        rows.Remove(row);
+
+        //#if (multitenant == true)
+        if (IsTenantView is false)
+        {
+            setting.WholeAppValue = setting.DefaultValue;
+        }
+
+        //#endif
+        inputs[setting.Key] = SettingInput.From(setting, Fallback(setting));
+
+        SnackBarService.Success(Localizer[nameof(AppStrings.AppSettingsSaved)]);
+    }
+
+    private string ResetText()
+    {
+        //#if (multitenant == true)
+        if (IsTenantView)
+            return Localizer[nameof(AppStrings.AppSettingsResetToWholeApp)];
+
+        //#endif
+        return Localizer[nameof(AppStrings.AppSettingsResetToDefault)];
+    }
+
+    /// <summary>A value as the page shows it, in the current culture.</summary>
+    private string Show(EditableSettingDto setting, string? value)
+    {
+        var input = SettingInput.From(setting, value);
+
+        return setting.Kind switch
+        {
+            AppSettingKind.Boolean => Localizer[input.Boolean ? nameof(AppStrings.AppSettingsOn) : nameof(AppStrings.AppSettingsOff)],
+            AppSettingKind.Integer when input.Unlimited => Localizer[nameof(AppStrings.QuotaNoLimit)],
+            AppSettingKind.Integer => input.Integer?.ToString("N0", CultureInfo.CurrentCulture) ?? "",
+            AppSettingKind.Number => input.Number?.ToString(CultureInfo.CurrentCulture) ?? "",
+            AppSettingKind.Duration => input.Amount is null ? "" : $"{input.Amount.Value.ToString("N0", CultureInfo.CurrentCulture)} {UnitName(input.Unit)}",
+            AppSettingKind.Choice => ChoiceName(setting, input.Choice),
+            _ => value ?? ""
+        };
+    }
+
+    private string ChoiceName(EditableSettingDto setting, string? choice)
+    {
+        var index = Array.FindIndex(setting.Choices ?? [], c => string.Equals(c, choice, StringComparison.OrdinalIgnoreCase));
+
+        return index < 0 ? choice ?? "" : Localizer[setting.ChoiceNames![index]];
+    }
+
+    private List<BitDropdownItem<string>> ChoiceItems(EditableSettingDto setting)
+    {
+        return [.. (setting.Choices ?? []).Select(choice => new BitDropdownItem<string> { Value = choice, Text = ChoiceName(setting, choice) })];
+    }
+
+    private List<BitDropdownItem<string>> UnitItems() =>
+        [.. Enum.GetValues<DurationUnit>().Select(unit => new BitDropdownItem<string> { Value = unit.ToString(), Text = UnitName(unit) })];
+
+    private string UnitName(DurationUnit unit) => unit switch
+    {
+        DurationUnit.Seconds => Localizer[nameof(AppStrings.AppSettingsSeconds)],
+        DurationUnit.Minutes => Localizer[nameof(AppStrings.AppSettingsMinutes)],
+        DurationUnit.Hours => Localizer[nameof(AppStrings.AppSettingsHours)],
+        _ => Localizer[nameof(AppStrings.AppSettingsDays)]
+    };
+
+    private string GroupName(AppSettingGroup group) => group switch
+    {
+        AppSettingGroup.Security => Localizer[nameof(AppStrings.AppSettingGroupSecurity)],
+        //#if (signalR == true)
+        AppSettingGroup.AI => Localizer[nameof(AppStrings.AppSettingGroupAI)],
+        //#endif
+        AppSettingGroup.Advanced => Localizer[nameof(AppStrings.AppSettingGroupAdvanced)],
+        _ => Localizer[nameof(AppStrings.General)]
+    };
+
+    /// <summary>A number with "No limit" beside it, as the quotas have, for a setting whose range starts at <see cref="AppQuotas.UNLIMITED"/>.</summary>
+    private static bool AllowsUnlimited(EditableSettingDto setting) => setting.Kind is AppSettingKind.Integer && setting.Minimum == AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture);
+
+    private enum DurationUnit { Seconds, Minutes, Hours, Days }
+
+    /// <summary>What a setting's field holds, read from and written as the value configuration stores.</summary>
+    private class SettingInput
+    {
+        public bool Boolean { get; set; }
+
+        public long? Integer { get; set; }
+
+        public bool Unlimited { get; set; }
+
+        public double? Number { get; set; }
+
+        public string? Text { get; set; }
+
+        public long? Amount { get; set; }
+
+        public DurationUnit Unit { get; set; }
+
+        public string UnitKey
+        {
+            get => Unit.ToString();
+            set => Unit = Enum.TryParse<DurationUnit>(value, out var unit) ? unit : DurationUnit.Minutes;
+        }
+
+        public string? Choice { get; set; }
+
+        public static SettingInput From(EditableSettingDto setting, string? value)
+        {
+            var invariant = CultureInfo.InvariantCulture;
+            SettingInput input = new() { Unit = DurationUnit.Minutes };
+
+            switch (setting.Kind)
+            {
+                case AppSettingKind.Boolean:
+                    input.Boolean = bool.TryParse(value, out var boolean) && boolean;
+                    break;
+                case AppSettingKind.Integer:
+                    input.Integer = long.TryParse(value, NumberStyles.Integer, invariant, out var integer) ? integer : null;
+                    input.Unlimited = AllowsUnlimited(setting) && input.Integer == AppQuotas.UNLIMITED;
+                    if (input.Unlimited) input.Integer = null;
+                    break;
+                case AppSettingKind.Number:
+                    input.Number = double.TryParse(value, NumberStyles.Float, invariant, out var number) ? number : null;
+                    break;
+                case AppSettingKind.Duration when TimeSpan.TryParse(value, invariant, out var duration):
+                    // The largest unit the value is a whole number of.
+                    (input.Amount, input.Unit) = duration switch
+                    {
+                        _ when duration.Ticks % TimeSpan.TicksPerDay == 0 => (duration.Ticks / TimeSpan.TicksPerDay, DurationUnit.Days),
+                        _ when duration.Ticks % TimeSpan.TicksPerHour == 0 => (duration.Ticks / TimeSpan.TicksPerHour, DurationUnit.Hours),
+                        _ when duration.Ticks % TimeSpan.TicksPerMinute == 0 => (duration.Ticks / TimeSpan.TicksPerMinute, DurationUnit.Minutes),
+                        _ => ((long?)(duration.Ticks / TimeSpan.TicksPerSecond), DurationUnit.Seconds)
+                    };
+                    break;
+                case AppSettingKind.Choice:
+                    input.Choice = setting.Choices?.FirstOrDefault(c => string.Equals(c, value, StringComparison.OrdinalIgnoreCase)) ?? value;
+                    break;
+                case AppSettingKind.Text:
+                    input.Text = value;
+                    break;
+            }
+
+            return input;
+        }
+
+        public string? ToValue(EditableSettingDto setting)
+        {
+            return setting.Kind switch
+            {
+                AppSettingKind.Boolean => Boolean ? "true" : "false",
+                AppSettingKind.Integer when Unlimited => AppQuotas.UNLIMITED.ToString(CultureInfo.InvariantCulture),
+                AppSettingKind.Integer => Integer?.ToString(CultureInfo.InvariantCulture),
+                AppSettingKind.Number => Number?.ToString(CultureInfo.InvariantCulture),
+                AppSettingKind.Duration => Amount is null ? null : AppSettingsCatalog.Format(Unit switch
+                {
+                    DurationUnit.Seconds => TimeSpan.FromSeconds(Amount.Value),
+                    DurationUnit.Minutes => TimeSpan.FromMinutes(Amount.Value),
+                    DurationUnit.Hours => TimeSpan.FromHours(Amount.Value),
+                    _ => TimeSpan.FromDays(Amount.Value)
+                }),
+                AppSettingKind.Choice => Choice,
+                _ => string.IsNullOrEmpty(Text) ? null : Text
+            };
+        }
+    }
+}

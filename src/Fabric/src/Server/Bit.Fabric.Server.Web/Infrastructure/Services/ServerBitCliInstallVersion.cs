@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
+using Microsoft.Extensions.Options;
 
 namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 
@@ -11,7 +12,7 @@ namespace Bit.Fabric.Server.Web.Infrastructure.Services;
 /// is asked again every <see cref="Fresh"/>; when it doesn't answer, the line names no version, and it is asked again after
 /// <see cref="Retry"/>.
 /// </summary>
-public partial class ServerBitCliInstallVersion(IHttpClientFactory httpClientFactory, ServerWebSettings settings, TimeProvider timeProvider, ILogger<ServerBitCliInstallVersion> logger) : IBitCliInstallVersion
+public partial class ServerBitCliInstallVersion(IHttpClientFactory httpClientFactory, IOptions<ServerWebSettings> settings, TimeProvider timeProvider, ILogger<ServerBitCliInstallVersion> logger) : IBitCliInstallVersion
 {
     public const string HttpClientName = "nuget.org";
 
@@ -31,7 +32,7 @@ public partial class ServerBitCliInstallVersion(IHttpClientFactory httpClientFac
 
     public async Task<string?> Get(CancellationToken cancellationToken)
     {
-        if (settings.Install.BitCliVersion is { Length: > 0 } pinned)
+        if (settings.Value.Install.BitCliVersion is { Length: > 0 } pinned)
             return pinned;
 
         if (known is { } fresh && fresh.Until > timeProvider.GetUtcNow())

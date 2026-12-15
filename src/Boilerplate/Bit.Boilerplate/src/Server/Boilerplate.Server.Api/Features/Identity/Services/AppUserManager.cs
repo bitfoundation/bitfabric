@@ -14,8 +14,23 @@ public partial class AppUserManager(IUserStore<User> store,
     IConfiguration configuration,
     ServerApiSettings appSettings,
     TimeProvider timeProvider)
-    : UserManager<User>(store, optionsAccessor, passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services, logger)
+    : UserManager<User>(store, WithSavedPasswordRules(optionsAccessor.Value, appSettings.Identity), passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services, logger)
 {
+    /// <summary>The password rules as the App settings page last saved them; IOptions keeps the ones the server started with.</summary>
+    private static IOptions<IdentityOptions> WithSavedPasswordRules(IdentityOptions configured, AppIdentityOptions settings)
+    {
+        return Microsoft.Extensions.Options.Options.Create(new IdentityOptions
+        {
+            ClaimsIdentity = configured.ClaimsIdentity,
+            Lockout = configured.Lockout,
+            Password = settings.Password,
+            SignIn = configured.SignIn,
+            Stores = configured.Stores,
+            Tokens = configured.Tokens,
+            User = configured.User
+        });
+    }
+
     public override async Task<byte[]> CreateSecurityTokenAsync(User user)
     {
         // Plain Identity keys the codes on the stamp alone, safe there since its tokens are encrypted; ours are readable JWTs that carry the stamp (See AppJwtSecureDataFormat).

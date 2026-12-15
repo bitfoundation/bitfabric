@@ -25,6 +25,7 @@ public partial class AppClientCoordinator : AppComponentBase
     [AutoInject] private ILogger<AuthManager> authLogger = default!;
     [AutoInject] private ILogger<Navigator> navigatorLogger = default!;
     [AutoInject] private AccountSwitchService accountSwitchService = default!;
+    [AutoInject] private SavedAppSettingsService savedAppSettingsService = default!;
     [AutoInject] private ILogger<AppClientCoordinator> logger = default!;
     [AutoInject] private IPushNotificationService pushNotificationService = default!;
     [AutoInject] private NotificationPreferenceService notificationPreferenceService = default!;
@@ -76,6 +77,10 @@ public partial class AppClientCoordinator : AppComponentBase
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
                 _ = KeepSlowDevicesOnBlazorServer();
+            }
+            if (AppPlatform.IsBlazorHybridOrBrowser)
+            {
+                _ = savedAppSettingsService.Refresh(CurrentCancellationToken);
             }
             await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();

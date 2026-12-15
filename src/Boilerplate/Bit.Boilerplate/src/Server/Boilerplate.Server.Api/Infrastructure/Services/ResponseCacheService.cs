@@ -57,6 +57,12 @@ public partial class ResponseCacheService
         //#endif
     }
 
+    /// <summary>Every cached response of the app, on every tenant's host.</summary>
+    public async Task PurgeAllResponses()
+    {
+        await PurgeCacheTags(AppResponseCachePolicy.AllResponsesCacheTag);
+    }
+
     /// <summary>
     /// The template <see cref="AttachmentController.GetAttachment"/> is tagged by: one tag per attachment rather than
     /// per url, so every kind and every <c>?v=</c> of it is purged together and the tag survives an api version bump.

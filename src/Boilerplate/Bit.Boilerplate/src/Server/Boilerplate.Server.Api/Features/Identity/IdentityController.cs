@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Authentication.BearerToken;
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
 //#endif
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.AppSettings;
+//#endif
 
 namespace Boilerplate.Server.Api.Features.Identity;
 
@@ -22,6 +25,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     [AutoInject] private IUserPhoneNumberStore<User> userPhoneNumberStore = default!;
     [AutoInject] private IOptionsMonitor<BearerTokenOptions> bearerTokenOptions = default!;
     [AutoInject] private AppUserClaimsPrincipalFactory userClaimsPrincipalFactory = default!;
+    //#if (multitenant == true)
+    [AutoInject] private AppSettingsStore appSettingsStore = default!;
+    //#endif
     //#if (signalR == true)
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
     //#endif
@@ -114,11 +120,11 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         }
         //#endif
 
-        var userSession = await CreateUserSession(user.Id, cancellationToken);
-
-        //#if (multitenant == true)
-        userSession.TenantId = tenantId;
-        //#endif
+        var userSession = await CreateUserSession(user.Id,
+            //#if (multitenant == true)
+            tenantId,
+            //#endif
+            cancellationToken);
 
         bool isOtpSignIn = string.IsNullOrWhiteSpace(request.Otp) is false;
 
@@ -244,12 +250,19 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     /// <summary>
     /// Creates a user session and adds its ID to the access and refresh tokens, but only if the sign-in is successful <see cref="AppUserClaimsPrincipalFactory.SessionClaims"/>
     /// </summary>
-    private async Task<UserSession> CreateUserSession(Guid userId, CancellationToken cancellationToken)
+    private async Task<UserSession> CreateUserSession(Guid userId,
+        //#if (multitenant == true)
+        Guid? tenantId,
+        //#endif
+        CancellationToken cancellationToken)
     {
         var userSession = new UserSession
         {
             Id = Guid.CreateSequentialGuid(),
             UserId = userId,
+            //#if (multitenant == true)
+            TenantId = tenantId,
+            //#endif
             StartedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
             //#if (cloudflare == true)
@@ -273,7 +286,12 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         var maxPrivilegedSessionsClaimValues = await userClaimsService.GetClaimValues<int?>(userId, AppClaimTypes.MAX_PRIVILEGED_SESSIONS, cancellationToken);
 
-        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? AppSettings.Identity.MaxPrivilegedSessionsCount;
+        var settings = AppSettings;
+        //#if (multitenant == true)
+        // The session's tenant's: a sign-in is anonymous, so AppSettings has the tenant of the domain it comes from instead.
+        settings = appSettingsStore.GetSettings(userSession.TenantId);
+        //#endif
+        var maxPrivilegedSessionsCount = maxPrivilegedSessionsClaimValues.Max() ?? settings.Identity.MaxPrivilegedSessionsCount;
 
         var hasUnlimitedPrivilegedSessions = maxPrivilegedSessionsClaimValues.Any(v => v is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS)
             || maxPrivilegedSessionsCount is AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS;

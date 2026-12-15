@@ -7,7 +7,7 @@ namespace Boilerplate.Server.Api.Features.Identity.OAuth.Services;
 /// Validation for <see cref="AppAuthSchemes.OAUTH_BEARER"/>, the scheme accepting tokens issued to external apps. A
 /// configurator because the rules depend on the request: which origin the caller reached, and so which resources exist.
 /// </summary>
-public class AppOAuthBearerOptionsConfigurator(ServerApiSettings appSettings,
+public class AppOAuthBearerOptionsConfigurator(IOptions<ServerApiSettings> appSettings,
     IHostEnvironment env,
     IConfiguration configuration,
     IHttpContextAccessor httpContextAccessor) : IPostConfigureOptions<JwtBearerOptions>
@@ -20,7 +20,7 @@ public class AppOAuthBearerOptionsConfigurator(ServerApiSettings appSettings,
         options.MapInboundClaims = false; // Keep amr and the feature claims under the names they were written with.
 
         // Same keys, algorithm and trusted issuers as the app's own tokens; only what tells this class apart is set here.
-        var validationParameters = AppJwtSecureDataFormat.CreateValidationParameters(configuration, env, appSettings, httpContextAccessor);
+        var validationParameters = AppJwtSecureDataFormat.CreateValidationParameters(configuration, env, appSettings.Value, httpContextAccessor);
 
         validationParameters.ValidateLifetime = true;
 

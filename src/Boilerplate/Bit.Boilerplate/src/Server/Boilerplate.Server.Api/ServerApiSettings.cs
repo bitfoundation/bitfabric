@@ -45,6 +45,8 @@ public partial class ServerApiSettings : ServerSharedSettings
     /// How long an image attached to an AI chat message is kept before <c>AiChatImagesRetentionJobRunner</c> deletes it
     /// and its blob.
     /// </summary>
+    [Range(typeof(TimeSpan), "01:00:00", "365.00:00:00")]
+    [EditableSetting(nameof(AppStrings.AppSettingAiChatImagesRetention), AppSettingGroup.AI, Description = nameof(AppStrings.AppSettingAiChatImagesRetentionDescription))]
     public TimeSpan AiChatImagesRetention { get; set; }
     //#endif
 
@@ -165,6 +167,7 @@ public partial class ServerApiSettingsValidator : IValidateOptions<ServerApiSett
 {
 }
 
+[EditableSettingsMetadata(nameof(Password), typeof(PasswordSettingsMetadata))]
 public partial class AppIdentityOptions : IdentityOptions
 {
     /// <summary>
@@ -176,6 +179,8 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <summary>
     /// How long an unconfirmed, never-signed-in account is kept (See <see cref="Features.Identity.UnconfirmedUsersRetentionJobRunner"/>).
     /// </summary>
+    [Range(typeof(TimeSpan), "01:00:00", "365.00:00:00")]
+    [EditableSetting(nameof(AppStrings.AppSettingUnconfirmedUsersRetention), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingUnconfirmedUsersRetentionDescription))]
     public TimeSpan UnconfirmedUsersRetention { get; set; }
 
     [Required]
@@ -184,30 +189,75 @@ public partial class AppIdentityOptions : IdentityOptions
     /// <summary>
     /// To either confirm and/or change email
     /// </summary>
+    [Range(typeof(TimeSpan), TOKEN_LIFETIME_MINIMUM, TOKEN_LIFETIME_MAXIMUM)]
+    [EditableSetting(nameof(AppStrings.AppSettingEmailTokenLifetime), AppSettingGroup.Security)]
     public TimeSpan EmailTokenLifetime { get; set; }
     /// <summary>
     /// To either confirm and/or change phone number
     /// </summary>
+    [Range(typeof(TimeSpan), TOKEN_LIFETIME_MINIMUM, TOKEN_LIFETIME_MAXIMUM)]
+    [EditableSetting(nameof(AppStrings.AppSettingPhoneNumberTokenLifetime), AppSettingGroup.Security)]
     public TimeSpan PhoneNumberTokenLifetime { get; set; }
+    [Range(typeof(TimeSpan), TOKEN_LIFETIME_MINIMUM, TOKEN_LIFETIME_MAXIMUM)]
+    [EditableSetting(nameof(AppStrings.AppSettingResetPasswordTokenLifetime), AppSettingGroup.Security)]
     public TimeSpan ResetPasswordTokenLifetime { get; set; }
+    [Range(typeof(TimeSpan), TOKEN_LIFETIME_MINIMUM, TOKEN_LIFETIME_MAXIMUM)]
+    [EditableSetting(nameof(AppStrings.AppSettingTwoFactorTokenLifetime), AppSettingGroup.Security)]
     public TimeSpan TwoFactorTokenLifetime { get; set; }
 
     /// <summary>
     /// <see cref="SignInManagerExtensions.OtpSignIn"/>
     /// </summary>
+    [Range(typeof(TimeSpan), TOKEN_LIFETIME_MINIMUM, TOKEN_LIFETIME_MAXIMUM)]
+    [EditableSetting(nameof(AppStrings.AppSettingOtpTokenLifetime), AppSettingGroup.Security)]
     public TimeSpan OtpTokenLifetime { get; set; }
+
+    /// <summary>A code an email or a text message carries lasts long enough to arrive, and not long enough to be guessed.</summary>
+    private const string TOKEN_LIFETIME_MINIMUM = "00:00:30";
+    private const string TOKEN_LIFETIME_MAXIMUM = "1.00:00:00";
 
     /// <summary>
     /// <inheritdoc cref="AuthPolicies.PRIVILEGED_ACCESS"/>
     /// </summary>
+    [Range(AppQuotas.UNLIMITED, int.MaxValue)]
+    [EditableSetting(nameof(AppStrings.AppSettingMaxPrivilegedSessionsCount), AppSettingGroup.Security,
+        //#if (multitenant == true)
+        Scope = AppSettingScope.Tenant,
+        //#endif
+        Description = nameof(AppStrings.AppSettingMaxPrivilegedSessionsCountDescription))]
     public int MaxPrivilegedSessionsCount { get; set; }
 
     //#if (multitenant == true)
     /// <summary>
     /// <inheritdoc cref="AppQuotas.MaxTenants"/>
     /// </summary>
+    [Range(AppQuotas.UNLIMITED, int.MaxValue)]
+    [EditableSetting(nameof(AppStrings.AppSettingMaxTenantsCount), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingMaxTenantsCountDescription))]
     public int MaxTenantsCount { get; set; }
     //#endif
+}
+
+/// <summary>
+/// The password rules of ASP.NET Core Identity's <see cref="PasswordOptions"/> an admin changes on the App settings page.
+/// The sign-up and password pages refuse fewer than 8 characters on their own, so the minimum only goes up from there.
+/// </summary>
+public partial class PasswordSettingsMetadata
+{
+    [Range(8, 128)]
+    [EditableSetting(nameof(AppStrings.AppSettingPasswordRequiredLength), AppSettingGroup.Security)]
+    public int RequiredLength { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingPasswordRequireDigit), AppSettingGroup.Security)]
+    public bool RequireDigit { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingPasswordRequireUppercase), AppSettingGroup.Security)]
+    public bool RequireUppercase { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingPasswordRequireLowercase), AppSettingGroup.Security)]
+    public bool RequireLowercase { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingPasswordRequireNonAlphanumeric), AppSettingGroup.Security)]
+    public bool RequireNonAlphanumeric { get; set; }
 }
 
 //#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")
@@ -252,6 +302,12 @@ public class OpenAIOptions
     public string? RealtimeTranscriptionModel { get; set; }
 
     /// <summary>Calls are hung up after this; billed per minute.</summary>
+    [Range(typeof(TimeSpan), "00:00:30", "1.00:00:00")]
+    [EditableSetting(nameof(AppStrings.AppSettingRealtimeMaxCallDuration), AppSettingGroup.AI,
+        //#if (multitenant == true)
+        Scope = AppSettingScope.Tenant,
+        //#endif
+        Description = nameof(AppStrings.AppSettingRealtimeMaxCallDurationDescription))]
     public TimeSpan RealtimeMaxCallDuration { get; set; }
     //#endif
 }

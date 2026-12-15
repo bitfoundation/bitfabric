@@ -2,8 +2,10 @@ using System.Reflection;
 using System.Runtime.Loader;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.Client.Core.Components.Pages.Management;
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
+using Bit.Fabric.Server.Web;
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Endpoints;
@@ -362,6 +364,17 @@ public static partial class WebApplicationExtensions
 
                 await context.Response.WriteAsync(WithOrigin(securityTxt, context), context.RequestAborted);
             }).CacheOutput("AppResponseCachePolicy").WithTags("Sitemaps");
+
+            return app;
+        }
+
+        /// <summary>
+        /// The settings only Server.Web declares, for the App settings page when it runs in the browser, which has no
+        /// <see cref="ServerWebSettings"/> to find them in.
+        /// </summary>
+        public WebApplication MapAppSettingsCatalog()
+        {
+            app.MapGet(AppSettingsPage.ServerWebCatalogUrl, (IConfiguration configuration) => AppSettingsCatalog.ToDtos(typeof(ServerWebSettings), configuration));
 
             return app;
         }

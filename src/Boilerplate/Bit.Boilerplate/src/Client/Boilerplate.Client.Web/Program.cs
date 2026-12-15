@@ -13,13 +13,14 @@ public static partial class Program
     {
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
+        var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
+
         // Let automated tests pass configuration (e.g. the ServerAddress) into the Blazor WebAssembly app through a
         // `startupParams` JS function they inject before the app boots, overriding the app's own configuration, so that
         // the Playwright tests run under WebAssembly talk to the test server (See AppTestServer.Start).
         // More info: https://stackoverflow.com/questions/60831359/how-are-string-args-passed-to-program-main-in-a-blazor-webassembly-app
         try
         {
-            var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
             var startupParams = js.Invoke<string[]>("startupParams");
             var configData = startupParams.Select(p => p.Split('=', 2)).ToDictionary(p => p[0], p => p[1]);
             builder.Configuration.AddInMemoryCollection(configData!);
@@ -29,6 +30,13 @@ public static partial class Program
         AppEnvironment.Set(builder.HostEnvironment.Environment);
 
         builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Web");
+
+        var savedAppSettings = builder.Configuration.AddSavedAppSettings<ClientWebSettings>();
+        try
+        {
+            SavedAppSettingsService.Load(savedAppSettings, js.Invoke<string?>("localStorage.getItem", SavedAppSettingsService.StorageKey));
+        }
+        catch (JSException) { } // A browser that blocks local storage starts with appsettings.json's values.
 
         if (Environment.GetEnvironmentVariable("__BLAZOR_WEBASSEMBLY_WAIT_FOR_ROOT_COMPONENTS") != "true")
         {

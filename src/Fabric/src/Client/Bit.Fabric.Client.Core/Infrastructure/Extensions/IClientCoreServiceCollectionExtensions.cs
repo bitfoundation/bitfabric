@@ -62,6 +62,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<FileSaveService>();
             services.AddScoped<ClearAppFilesService>();
             services.AddScoped<ConsentService>();
+            services.AddScoped<SavedAppSettingsService>();
 
             if (Uri.TryCreate(configuration.GetServerAddress(), UriKind.Absolute, out var serverAddress))
             {

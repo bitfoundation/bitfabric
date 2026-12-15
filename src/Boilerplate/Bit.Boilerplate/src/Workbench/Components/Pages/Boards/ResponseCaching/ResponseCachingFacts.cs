@@ -252,7 +252,7 @@ public static class ResponseCachingFacts
             context.HttpContext.Response.Headers.Append(HeaderNames.Vary, "Origin, X-Origin");
 
             if (edgeCacheTtl > 0)
-                context.HttpContext.Response.Headers[CacheTagHeaderName] = cacheTag;
+                context.HttpContext.Response.Headers[CacheTagHeaderName] = $"{cacheTag},{AllResponsesCacheTag}";
             // ... OnStarting: no-store, private if the response turns out not cacheable, and this Cache-Control
             // again on one a shared cache keeps, over the no-store Blazor writes
         }
@@ -260,9 +260,10 @@ public static class ResponseCachingFacts
         if (outputCacheTtl > 0)
         {
             context.Tags.Add(cacheTag);
+            context.Tags.Add(AllResponsesCacheTag);
             context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);
         }
-        """, [2, 8, 9, 10, 11, 13, 16, 23]);
+        """, [2, 8, 9, 10, 11, 13, 16, 23, 24]);
 
     public static readonly GuideExcerpt NotCacheable = new(PolicyFile, """
         private static bool IsResponseCacheable(HttpResponse response)

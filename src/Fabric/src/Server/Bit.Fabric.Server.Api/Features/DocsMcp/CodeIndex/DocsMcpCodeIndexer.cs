@@ -12,7 +12,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 /// is the api's <c>docs-mcp</c> volume, so a deployment keeps them (See DockerComposePublishingExtensions).
 /// </para>
 /// </summary>
-public class DocsMcpCodeIndexer(ServerApiSettings settings,
+public class DocsMcpCodeIndexer(IOptions<ServerApiSettings> settings,
     BitPlatformTags bitPlatformTags,
     BitPlatformSources sources,
     CodebaseMemoryCli codebaseMemory,
@@ -23,7 +23,7 @@ public class DocsMcpCodeIndexer(ServerApiSettings settings,
     /// <summary>How soon a tag that could not be prepared, or a command line that could not be installed, is tried again.</summary>
     private static readonly TimeSpan retryInterval = TimeSpan.FromMinutes(15);
 
-    private DocsMcpCodeIndexOptions Options => settings.DocsMcp.CodeIndex;
+    private DocsMcpCodeIndexOptions Options => settings.Value.DocsMcp.CodeIndex;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
