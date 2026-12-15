@@ -582,7 +582,7 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     }
 
     // A lone input, such as a code cell or a color channel, drawn as a field: an <input> has no ::after, so its
-    // underline is its brand bottom border and a 1px line of its background over it.
+    // 2px underline is its brand bottom border and a 1px brand line its background draws above it.
     .fluent2-input:where(:enabled) {
         border-bottom-color: var(--bit-clr-brd-pri);
     }
