@@ -445,7 +445,7 @@ jobs:
       run: |
         bit new TestStandalone --framework net11.0 --api Standalone --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
         rm -r "TestStandalone"
-        bit new TestIntegrated --framework net11.0 --api Integrated --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
+        bit new TestIntegrated --framework net11.0 --api Integrated --theme Glass --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust --no-format --no-browsers
         rm -r "TestIntegrated"
 
     - name: Build sample configuration 1

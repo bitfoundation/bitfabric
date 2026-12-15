@@ -516,12 +516,19 @@
 }
 
 #{$glass-scope} {
-    // A bar's or a content's capsule button; its 44pt target reaches past a smaller box.
     .glass-button,
     .glass-plain-button {
         transition: background-color var(--glass-spring-smooth-duration) var(--glass-spring-smooth),
                     color var(--glass-spring-smooth-duration) var(--glass-spring-smooth),
                     scale var(--glass-spring-snappy-duration) var(--glass-spring-snappy);
+    }
+
+    // A capsule button's 44pt touch target reaches past a smaller box.
+    .glass-button::after,
+    .glass-plain-button::after {
+        content: "";
+        position: absolute;
+        inset: min(0px, calc(50% - 1.375rem)) min(0px, calc(50% - 1.375rem));
     }
 
     // A focused field rings itself in the tint at 50%, 3.5pt, outside its 1pt line of it.
@@ -601,7 +608,7 @@
     }
 
     // The switch's knob is a 38x24 capsule; bit sizes and moves it by one diameter, so its width and the travel that
-    // follows from it are set here: https://github.com/bitfoundation/bitplatform/issues/ISSUE-GLASS-PARTS
+    // follows from it are set here: https://github.com/bitfoundation/bitplatform/issues/15833
     .glass-switch-knob {
         width: 2.375rem;
         border-radius: 9999px;
@@ -666,7 +673,7 @@
         border-radius: 1.625rem;
     }
 
-    // A panel floats 8 from the screen's edges with 34 corners all round.
+    // A panel floats 8 from the screen's edges with 34 corners all round (no variable for it: same issue as the switch).
     .glass-panel {
         margin: 0.5rem;
         max-width: calc(100% - 1rem);

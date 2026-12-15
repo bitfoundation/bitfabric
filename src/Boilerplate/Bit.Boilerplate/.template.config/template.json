@@ -409,6 +409,10 @@
                 {
                     "choice": "Material",
                     "description": "Material 3 Expressive, as Google's Jetpack Compose Material3 draws it"
+                },
+                {
+                    "choice": "Glass",
+                    "description": "Liquid Glass, as Apple's iOS 27 and macOS 27 draw it"
                 }
             ],
             "description": "The design system the app's buttons, fields, menus and navigation are drawn in. A project gets only its own design system's folder."
@@ -426,6 +430,10 @@
                     {
                         "condition": "(theme == 'Material')",
                         "value": "data-design-system=\"material\""
+                    },
+                    {
+                        "condition": "(theme == 'Glass')",
+                        "value": "data-design-system=\"glass\""
                     },
                     {
                         "condition": "",
@@ -447,6 +455,10 @@
                         "value": "content=\"#F8F9FF\" media=\"(prefers-color-scheme: light)\""
                     },
                     {
+                        "condition": "(theme == 'Glass')",
+                        "value": "content=\"#F2F2F7\" media=\"(prefers-color-scheme: light)\""
+                    },
+                    {
                         "condition": "",
                         "value": "content=\"#FFFFFF\" media=\"(prefers-color-scheme: light)\""
                     }
@@ -464,6 +476,10 @@
                     {
                         "condition": "(theme == 'Material')",
                         "value": "content=\"#111418\""
+                    },
+                    {
+                        "condition": "(theme == 'Glass')",
+                        "value": "content=\"#000000\""
                     },
                     {
                         "condition": "",
@@ -484,6 +500,10 @@
                     {
                         "condition": "(theme == 'Material')",
                         "value": "\"theme_color\": \"#F8F9FF\""
+                    },
+                    {
+                        "condition": "(theme == 'Glass')",
+                        "value": "\"theme_color\": \"#F2F2F7\""
                     },
                     {
                         "condition": "",
@@ -1115,6 +1135,12 @@
                     "condition": "(theme != Material)",
                     "exclude": [
                         "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**"
+                    ]
+                },
+                {
+                    "condition": "(theme != Glass)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Glass/**"
                     ]
                 },
                 {

@@ -1,5 +1,6 @@
 using Bit.BlazorUI;
 using System.Text.Json;
+using Boilerplate.Client.Core.DesignSystems.Glass;
 using Boilerplate.Client.Core.DesignSystems.Material;
 
 namespace Boilerplate.Tests.Internal.Features.Template;
@@ -169,6 +170,42 @@ public class ThemeColorLiteralTests
         Assert.AreEqual(Role("surface").Dark, presets[AppThemePresets.Dark].BackgroundPrimary, ignoreCase: true);
         Assert.AreEqual(Role("surface-container-low").Light, presets[AppThemePresets.Light].BackgroundSecondary, ignoreCase: true);
         Assert.AreEqual(Role("surface-container-low").Dark, presets[AppThemePresets.Dark].BackgroundSecondary, ignoreCase: true);
+    }
+
+    /// <summary>
+    /// Glass's tint is precomputed per accent of the accent switcher (<c>_glass-colors.scss</c>), so a new accent there needs
+    /// its tints, or picking it leaves Glass on the seed's.
+    /// </summary>
+    [TestMethod]
+    public void EveryAccentOfTheSwitcher_Should_HaveAGlassTint()
+    {
+        var colors = File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Core", "DesignSystems", "Glass", "_glass-colors.scss"));
+
+        foreach (var accent in BitAccentColorSwitcher.DefaultAccents)
+        {
+            Assert.Contains($"\"{accent.Color.TrimStart('#').ToLowerInvariant()}\": (", colors, $"_glass-colors.scss has no tint for {accent.Color}.");
+        }
+    }
+
+    /// <summary>
+    /// The native chrome paints Glass's <see cref="GlassDesignSystem.ThemePresets"/>, while the page paints iOS's grouped
+    /// backgrounds, so the two must be the same colors or they meet in a seam.
+    /// </summary>
+    [TestMethod]
+    public void GlassThemePresets_Should_BeTheGroupedBackgrounds()
+    {
+        var tokens = File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Core", "DesignSystems", "Glass", "_glass-tokens.scss"));
+
+        var values = Regex.Matches(tokens, @"--glass-(?<role>bg|bg-2):\s*(?<color>#[0-9A-Fa-f]{6});")
+                          .GroupBy(match => match.Groups["role"].Value)
+                          .ToDictionary(group => group.Key, group => group.Select(match => match.Groups["color"].Value).ToArray());
+
+        var presets = GlassDesignSystem.ThemePresets.ToDictionary(preset => preset.Name);
+
+        Assert.AreEqual(values["bg"][0], presets[AppThemePresets.Light].BackgroundPrimary, ignoreCase: true);
+        Assert.AreEqual(values["bg"][1], presets[AppThemePresets.Dark].BackgroundPrimary, ignoreCase: true);
+        Assert.AreEqual(values["bg-2"][0], presets[AppThemePresets.Light].BackgroundSecondary, ignoreCase: true);
+        Assert.AreEqual(values["bg-2"][1], presets[AppThemePresets.Dark].BackgroundSecondary, ignoreCase: true);
     }
 
     /// <summary>The value a switch generator writes for a --theme choice: its own case, or the default one without a condition.</summary>

@@ -236,6 +236,10 @@ public static partial class MauiProgram
             {
                 webView.Inspectable = true;
             }
+
+            //#if (theme == "Glass")
+            UIApplication.Notifications.ObserveReduceTransparencyStatusDidChange((_, _) => ApplyReduceTransparency(webView));
+            //#endif
 #elif Android
             webView.OverScrollMode = Android.Views.OverScrollMode.Never;
 
@@ -288,7 +292,23 @@ public static partial class MauiProgram
                 decisionHandler.Invoke(WKNavigationActionPolicy.Allow, preferences);
             }
         }
+        //#if (theme == "Glass")
+
+        public override void DidFinishNavigation(WKWebView webView, WKNavigation navigation)
+        {
+            ApplyReduceTransparency(webView);
+        }
+        //#endif
     }
+    //#if (theme == "Glass")
+
+    // WebKit has no media feature for Reduce Transparency, so Glass's styles (_glass-materials.scss) read it from this attribute.
+    private static void ApplyReduceTransparency(WKWebView webView)
+    {
+        var enabled = UIAccessibility.IsReduceTransparencyEnabled ? "true" : "false";
+        webView.EvaluateJavaScript($"document.documentElement.toggleAttribute('data-reduce-transparency', {enabled})", static (_, _) => { });
+    }
+    //#endif
 #endif
 
 #if Linux

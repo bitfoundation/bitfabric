@@ -23,10 +23,10 @@ public static class GlassDesignSystem
         [
             new BitButtonParams { Classes = new() { Root = "glass-button" } },
             new BitActionButtonParams { Classes = new() { Root = "glass-plain-button" } },
-            new BitToggleButtonParams { Classes = new() { Root = "glass-button glass-toggle-button" } },
+            new BitToggleButtonParams { Classes = new() { Root = "glass-button" } },
             new BitTextFieldParams { Classes = new() { FieldGroup = "glass-field" } },
             new BitSearchBoxParams { Classes = new() { InputContainer = "glass-search" } },
-            new BitNumberFieldParams { Classes = new() { InputContainer = "glass-field", ButtonsContainer = "glass-stepper", IncrementButton = "glass-stepper-button", DecrementButton = "glass-stepper-button" } },
+            new BitNumberFieldParams { Classes = new() { InputContainer = "glass-field" } },
             new BitDatePickerParams { Classes = new() { InputContainer = "glass-field", Callout = "glass-md glass-popover" } },
             new BitDateRangePickerParams { Classes = new() { InputContainer = "glass-field", Callout = "glass-md glass-popover" } },
             DropdownParameters<BitDropdownItem<string>, string>(),

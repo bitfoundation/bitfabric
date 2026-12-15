@@ -11,8 +11,8 @@ $glass-above-tab-bar: calc(#{$glass-tab-bar-height} + #{$glass-tab-bar-bottom} +
 // Outweighs the shell's own scoped rules.
 $glass-chrome: ':root#{$glass-scope}';
 
-// The markup the Glass design system adds to the shell, which shows only under it.
-:root:not(#{$glass-scope}) :is(.glass-large-title, .glass-more) {
+// The markup the Glass design system adds to the shell, with the tab bar's footer that holds the More tab, shows only under it.
+:root:not(#{$glass-scope}) :is(.glass-large-title, :has(> .glass-more)) {
     display: none;
 }
 
