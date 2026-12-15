@@ -48,8 +48,7 @@ public sealed record TemplateParameter
 
 public sealed partial class TemplateManifest
 {
-    // workbenchSamples is for the Workbench demo only: unoffered, bit new still hands it to dotnet new as it is.
-    private static readonly string[] hiddenParameters = ["helpUrl", "workbenchSamples"];
+    private static readonly string[] hiddenParameters = ["helpUrl"];
 
     private static readonly JsonDocumentOptions documentOptions = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
 

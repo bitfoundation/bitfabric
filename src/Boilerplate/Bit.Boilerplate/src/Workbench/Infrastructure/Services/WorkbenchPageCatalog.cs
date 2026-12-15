@@ -85,7 +85,7 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
-        //#if (workbenchSamples == true)
+        //#if (IsInsideProjectTemplate == true)
         new("buildings",
             nameof(WorkbenchStrings.BuildingsTitle),
             nameof(WorkbenchStrings.BuildingsDescription),
@@ -124,7 +124,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAi),
             ["BitAiChat", "BitAiConversationList", "BitAiToolCallView", "BitAiGenerativeUiView", "BitAiArtifactView"],
             nameof(WorkbenchStrings.AssistantCaption)),
-        //#if (workbenchSamples == true)
+        //#if (IsInsideProjectTemplate == true)
         new("shifts",
             nameof(WorkbenchStrings.ShiftsTitle),
             nameof(WorkbenchStrings.ShiftsDescription),
