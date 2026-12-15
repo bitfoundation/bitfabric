@@ -150,6 +150,7 @@ html, body, #app-container {
     --bit-NavBar-background: transparent;
     --bit-NavBar-padding-block: 0;
     --bit-NavBar-padding-inline: 0;
+    --bit-NavBar-item-padding: 0.75rem;
     --bit-NavBar-text-size: #{$bit-typography-fs-md};
     --bit-NavBar-icon-size: 1.25rem;
     min-width: 12.5rem;
@@ -171,7 +172,7 @@ html, body, #app-container {
     }
 
     @include lt-sm {
-        padding-bottom: calc(#{$bit-env-inset-bottom} + 0.5rem);
+        padding: 0.5rem 0.5rem calc(#{$bit-env-inset-bottom} + 0.5rem);
     }
 }
 

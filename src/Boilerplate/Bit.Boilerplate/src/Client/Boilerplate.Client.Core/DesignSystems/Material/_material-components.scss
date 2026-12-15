@@ -1460,6 +1460,71 @@ $material-button-corner: 1.75rem;
     padding: 0.25rem 1rem;
 }
 
+// The bottom bar's More (See app.scss): a destination of the navigation bar, its state layer on the 56×32 pill around its
+// icon, and the pages it holds as the navigation drawer's rows: 56dp, a full pill and label-large, the current one on
+// secondary-container.
+#{$material-scope} {
+    .app-more {
+        --bit-DropMenu-hover-background: transparent;
+        --bit-DropMenu-active-background: transparent;
+    }
+
+    .app-more-icon {
+        box-sizing: content-box;
+        padding: 0.25rem 1rem;
+        border-radius: #{$bit-shape-radius-full};
+        transition: background-color var(--md-sys-motion-spring-fast-effects-duration) var(--md-sys-motion-spring-fast-effects);
+    }
+
+    .app-more-button:hover .app-more-icon {
+        background-color: #{md-on-surface(8%)};
+    }
+
+    .app-more-button:is(:active, [aria-expanded="true"]) .app-more-icon {
+        background-color: #{md-on-surface(10%)};
+    }
+
+    .app-more-sheet .app-more-list {
+        --bit-NavBar-item-min-size: 3.5rem;
+        --bit-NavBar-item-padding: 1rem;
+        --bit-NavBar-item-border-radius: #{$bit-shape-radius-full};
+        --bit-NavBar-text-size: 0.875rem;
+        --bit-NavBar-icon-size: 1.5rem;
+
+        .app-more-item {
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+    }
+}
+
+// On a phone the list is a modal bottom sheet: 28dp top corners, the 32×4dp drag handle and the scrim.
+@include lt-sm {
+    #{$material-scope} {
+        .app-more-sheet {
+            --bit-DropMenu-callout-radius: 1.75rem 1.75rem 0 0;
+            padding: 3rem 0.75rem calc(#{$bit-env-inset-bottom} + 0.75rem);
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 1.375rem;
+                inset-inline: 0;
+                width: 2rem;
+                height: 0.25rem;
+                margin-inline: auto;
+                border-radius: #{$bit-shape-radius-full};
+                background-color: #{md(on-surface-variant)};
+                opacity: 0.4;
+            }
+        }
+
+        .app-more-overlay {
+            --bit-DropMenu-overlay-background: color-mix(in srgb, #{md(scrim)} 32%, transparent);
+        }
+    }
+}
+
 // The ripple's host and its wave (material.ts): the wave grows from the press point in the content color.
 #{$material-scope} {
     [data-m3-ripple-host] {

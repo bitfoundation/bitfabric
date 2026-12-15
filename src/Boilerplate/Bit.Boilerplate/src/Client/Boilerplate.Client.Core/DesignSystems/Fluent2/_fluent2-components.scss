@@ -838,6 +838,73 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     }
 }
 
+// The bottom bar's More (See app.scss): a tab like the bar's, with their neutral line while hovered or pressed, and the pages
+// it holds in rows of a list, 48px with a 24px icon as Fluent's mobile lists draw them.
+#{$fluent2-scope} {
+    .app-more .app-more-button {
+        position: relative;
+
+        &:is(:hover, :active)::after {
+            content: "";
+            position: absolute;
+            inset-inline: 0.625rem;
+            bottom: 0;
+            height: 3px;
+            border-radius: $bit-shape-radius-full;
+            background-color: var(--bit-clr-brd-sec-hover);
+            pointer-events: none;
+        }
+
+        &:active::after {
+            background-color: var(--bit-clr-brd-sec-active);
+        }
+    }
+
+    .app-more-sheet .app-more-list {
+        --bit-NavBar-item-min-size: 3rem;
+        --bit-NavBar-item-padding: 0.75rem;
+        --bit-NavBar-item-border-radius: #{$bit-shape-radius-sm};
+        --bit-NavBar-text-size: 1rem;
+        --bit-NavBar-icon-size: 1.5rem;
+        --bit-NavBar-item-color: var(--bit-clr-fg-pri);
+        --bit-NavBar-item-hover-color: var(--bit-clr-fg-pri);
+        --bit-NavBar-item-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+        --bit-NavBar-selected-color: #{fluent2(colorBrandForeground1)};
+        --bit-NavBar-selected-background: #{fluent2(colorSubtleBackgroundSelected)};
+
+        .app-more-item {
+            gap: 0.75rem;
+        }
+    }
+}
+
+// On a phone the list is a bottom sheet, as Microsoft's mobile apps open theirs: 12px top corners, the 36x4 resizing handle
+// and the overlay dimming the page behind it.
+@include lt-sm {
+    #{$fluent2-scope} {
+        .app-more-sheet {
+            --bit-DropMenu-callout-radius: 0.75rem 0.75rem 0 0;
+            padding: 1.25rem 0.5rem calc(#{$bit-env-inset-bottom} + 0.5rem);
+
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0.5rem;
+                inset-inline: 0;
+                width: 2.25rem;
+                height: 0.25rem;
+                margin-inline: auto;
+                border-radius: 0.125rem;
+                background-color: fluent2(colorNeutralStrokeAccessible);
+            }
+        }
+
+        .app-more-overlay {
+            --bit-DropMenu-overlay-background: #{fluent2(colorBackgroundOverlay)};
+        }
+    }
+}
+
 // As heavy as the components' own focused border, which it follows. Fluent draws no ring around a focused field, only
 // the underline; the components' other parts keep their focus ring.
 #{$fluent2-scope} .fluent2-field.fluent2-field:focus-within {
