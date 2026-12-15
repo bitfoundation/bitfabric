@@ -161,8 +161,9 @@ This app is drawn in Fluent 2: the Fluent 2 layer (`DesignSystems/Fluent2/`) ove
 Start from whichever of Fluent 2, Material and Glass is closest to the reference. When it isn't this app's own, switch
 the project to it first with the template-diff skill (`.github/agents/template-diff.agent.md`), from two projects made
 with `bit new` with only `--theme` switched. When none is close, switch to `--theme Basic` the same way and write the
-brand as a design system of its own in `DesignSystems/<Brand>/`, in the shape of the others: its tokens, a
-`CreateParameters` with the classes it passes in, SCSS on those classes and `ThemePresets` with its page backgrounds.
+brand as a design system of its own in `DesignSystems/<Brand>/`, in the shape of the template's (a project made with
+`--theme Fluent2` has one in `DesignSystems/Fluent2/`): its tokens, a `CreateParameters` with the classes it passes in,
+SCSS on those classes and `ThemePresets` with its page backgrounds.
 Make it `AppDesignSystems.Current`, with its key in the static host pages' `data-design-system`, and put section 3.2's
 values in its tokens.
 
