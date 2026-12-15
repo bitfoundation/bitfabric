@@ -434,6 +434,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Dit e-mailadres of telefoonnummer is al in gebruik.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Adressen van wegwerp-e-maildiensten kunnen niet worden gebruikt. Gebruik een e-mailadres dat je houdt.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Toevoegen</value>
   </data>

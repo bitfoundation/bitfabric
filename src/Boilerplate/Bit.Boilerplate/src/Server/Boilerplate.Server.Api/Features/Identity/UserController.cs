@@ -1,5 +1,6 @@
 //+:cnd:noEmit
 using System.Text.Encodings.Web;
+using Bit.Bmail;
 using QRCoder;
 //#if (multitenant == true)
 using Boilerplate.Server.Api.Features.Tenants;
@@ -217,6 +218,10 @@ public partial class UserController : AppControllerBase, IUserController
     public async Task SendChangeEmailToken(SendEmailTokenRequestDto request, CancellationToken cancellationToken)
     {
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
+
+        // Before a code goes out to it; DisposableEmailValidator refuses it again when the change is saved
+        if (BmailAddress.IsDisposable(request.Email))
+            throw new BadRequestException(Localizer[nameof(AppStrings.DisposableEmailNotAllowed)]);
 
         await EnsureIdentifierIsAvailable(new() { Email = request.Email }, user!.Id, cancellationToken);
 

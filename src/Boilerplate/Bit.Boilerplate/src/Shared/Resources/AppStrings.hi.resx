@@ -434,6 +434,9 @@
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>यह ईमेल या फ़ोन नंबर पहले से लिया गया है।</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>अस्थायी ईमेल सेवाओं के पते इस्तेमाल नहीं किए जा सकते। कृपया वह ईमेल पता इस्तेमाल करें जिसे आप रखते हैं।</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>जोड़ें</value>
   </data>

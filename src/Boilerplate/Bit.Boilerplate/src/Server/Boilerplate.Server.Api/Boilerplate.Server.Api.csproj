@@ -72,6 +72,7 @@
         <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
         <PackageReference Include="QRCoder" />
         <PackageReference Include="Bit.Bmage" />
+        <PackageReference Include="Bit.Bmail" />
         <PackageReference Include="FluentEmail.Smtp" />
         <PackageReference Include="DnsClient" />
         <PackageReference Include="FluentStorage" />

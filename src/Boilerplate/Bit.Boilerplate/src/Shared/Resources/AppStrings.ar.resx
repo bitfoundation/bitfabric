@@ -434,6 +434,9 @@
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>هذا البريد الإلكتروني أو رقم الهاتف مستخدم بالفعل</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>لا يمكن استخدام عناوين خدمات البريد الإلكتروني المؤقتة. يُرجى استخدام عنوان بريد إلكتروني تحتفظ به.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>إضافة</value>
   </data>

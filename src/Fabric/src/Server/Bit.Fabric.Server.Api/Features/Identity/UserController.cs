@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using Bit.Bmail;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
@@ -205,7 +206,7 @@ public partial class UserController : AppControllerBase, IUserController
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
 
         // Before a code goes out to it; DisposableEmailValidator refuses it again when the change is saved
-        if (DisposableEmailDomains.IsDisposable(request.Email))
+        if (BmailAddress.IsDisposable(request.Email))
             throw new BadRequestException(Localizer[nameof(AppStrings.DisposableEmailNotAllowed)]);
 
         await EnsureIdentifierIsAvailable(new() { Email = request.Email }, user!.Id, cancellationToken);

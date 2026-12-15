@@ -434,6 +434,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Diese E-Mail oder Telefonnummer ist bereits vergeben.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Adressen von Wegwerf-E-Mail-Diensten können nicht verwendet werden. Bitte verwenden Sie eine E-Mail-Adresse, die Sie behalten.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
