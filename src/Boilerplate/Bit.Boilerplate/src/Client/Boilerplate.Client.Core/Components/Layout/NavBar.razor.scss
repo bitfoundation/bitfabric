@@ -13,8 +13,43 @@ section {
     max-width: $bit-env-width-available;
     background-color: $bit-color-background-primary;
     border-top: 1px solid $bit-color-border-tertiary;
+    // How far it goes to leave the screen: its height and the safe area under it. A design system whose bar floats higher
+    // or casts a shadow sets its own.
+    --app-bottom-bar-away: calc(100% + #{$bit-env-inset-bottom});
 
     @include gt-sm {
         display: none;
+    }
+}
+
+// It is there only at the top of the page: it slides away as the page scrolls down, following the scroll over its first
+// 10rem (--app-bottom-bar-range in app.scss), and comes back as the page returns to its top. The scroll timeline is
+// BitAppShell's scroller (See AppShell.razor); a browser without scroll-driven animations slides it away once the page
+// leaves its top (BitAppShell's TrackScrollState). What floats just above it goes down with it (See app.scss).
+@supports (animation-timeline: scroll()) {
+    section {
+        animation: leave linear both;
+        animation-timeline: --app-scroll;
+        animation-range: var(--app-bottom-bar-range);
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    section {
+        transition: transform $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    [data-bit-ash-scrolled] section {
+        transform: translateY(var(--app-bottom-bar-away));
+    }
+}
+
+@keyframes leave {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translateY(var(--app-bottom-bar-away));
     }
 }

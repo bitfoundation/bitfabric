@@ -51,7 +51,9 @@
 }
 
 <CascadingValue Value="this" IsFixed>
-    <BitAppShell PersistScroll ScrollPadding="5rem 0 4rem">
+    @* As the app's AppShell: the named scroll timeline and TrackScrollState let the phone's bottom bar slide away as the page
+       scrolls down (See ChromeShell.razor.scss). *@
+    <BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
         <main>
             <div class="main-container">
                 @* Nav panel: the app's pages, the showcases, and sign-in, tenant and version in its footer *@
