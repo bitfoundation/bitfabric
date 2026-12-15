@@ -218,6 +218,60 @@
     --bit-Shimmer-background: #{fluent2(colorNeutralStencil1)};
     --bit-Shimmer-color: #{fluent2(colorNeutralStencil2)};
 
+    // Fluent's medium Spinner: a 32px ring (80% of the loader's box) on a light brand track, 3px thick, turning every 1.5s,
+    // with a subtitle2 label 8px away. Fluent has no other loader, so the rest take the same color, size and pace.
+    --bit-Loading-track-color: #{fluent2(colorBrandStroke2Contrast)};
+    --bit-Loading-size: 2.5rem;
+    --bit-Loading-thickness: 3px;
+    --bit-Loading-speed: 0.8;
+    --bit-Loading-gap: 0.5rem;
+    --bit-Loading-label-font-size: 1rem;
+    --bit-Loading-label-font-weight: 600;
+
+    // Fluent's accordion is flat: no surface, border or hover of its own, a 44px header in regular body text and a 20px chevron.
+    --bit-Accordion-background: transparent;
+    --bit-Accordion-border-color: transparent;
+    --bit-Accordion-radius: #{$bit-shape-radius-sm};
+    --bit-Accordion-header-hover-background: transparent;
+    --bit-Accordion-header-active-background: transparent;
+    --bit-Accordion-header-padding: 0.71875rem 0.75rem;
+    --bit-Accordion-title-font-size: 0.875rem;
+    --bit-Accordion-title-font-weight: 400;
+    --bit-Accordion-icon-size: 1.25rem;
+    --bit-Accordion-content-padding: 0 0.75rem;
+    --bit-Accordion-disabled-background: transparent;
+    --bit-AccordionList-gap: 0px;
+
+    // Fluent's dialog and drawer: a 20px semibold title, and in a message box an 8px gap and the body in regular body text.
+    --bit-Modal-header-font-size: 1.25rem;
+    --bit-Panel-header-font-size: 1.25rem;
+    --bit-MessageBox-gap: 0.5rem;
+    --bit-MessageBox-actions-gap: 0.5rem;
+    --bit-MessageBox-body-color: var(--bit-clr-fg-pri);
+    --bit-MessageBox-body-font-size: 0.875rem;
+
+    // Fluent's avatar: neutral initials, and presence in Fluent's own palette on a ring of the surface.
+    --bit-Persona-coin-background: #{fluent2(colorNeutralBackground6)};
+    --bit-Persona-coin-color: #{fluent2(colorNeutralForeground3)};
+    --bit-Persona-presence-border-color: var(--bit-clr-bg-pri);
+    --bit-Persona-presence-online-color: #{fluent2(colorPaletteLightGreenForeground3)};
+    --bit-Persona-presence-away-color: #{fluent2(colorPaletteMarigoldBackground3)};
+    --bit-Persona-presence-busy-color: #{fluent2(colorPaletteRedBackground3)};
+    --bit-Persona-presence-dnd-color: #{fluent2(colorPaletteRedBackground3)};
+    --bit-Persona-presence-blocked-color: #{fluent2(colorPaletteRedBackground3)};
+    --bit-Persona-presence-out-of-office-color: #{fluent2(colorPaletteBerryForeground3)};
+    --bit-Persona-presence-offline-color: #{fluent2(colorNeutralForeground3)};
+    --bit-Persona-presence-unknown-color: #{fluent2(colorNeutralForeground3)};
+
+    // No Fluent counterpart: Fluent's largest regular icon, a subtitle1 title and body1 text.
+    --bit-EmptyState-icon-size: 3rem;
+    --bit-EmptyState-icon-color: var(--bit-clr-fg-ter);
+
+    // No Fluent counterpart: a 20px brand glyph on a shadow16 surface, as Fluent's spinner sits on its page.
+    --bit-PullToRefresh-color: var(--bit-clr-pri);
+    --bit-PullToRefresh-glyph-size: 1.25rem;
+    --bit-PullToRefresh-refreshing-background: var(--bit-clr-bg-pri);
+
     @if $theme == 1 {
         --bit-Link-color: var(--bit-clr-pri-hover);
         --bit-Link-hover-color: var(--bit-clr-pri-dark);
