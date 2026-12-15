@@ -25,7 +25,7 @@ public static class Fluent2DesignSystem
             new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } },
             new BitSearchBoxParams { Classes = new() { InputContainer = "fluent2-field" } },
             new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon" } },
+            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
             DropdownParameters<BitDropdownItem<string>, string>(),
             DropdownParameters<BitDropdownOption<string>, string>(),
             new BitMenuButtonParams { Classes = new() { Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },

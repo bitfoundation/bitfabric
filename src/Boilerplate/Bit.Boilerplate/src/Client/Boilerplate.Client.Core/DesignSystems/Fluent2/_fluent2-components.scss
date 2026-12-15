@@ -566,6 +566,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         color: var(--bit-clr-fg-ter);
     }
 
+    // Fluent's field fills nothing behind its buttons until they are hovered.
+    .fluent2-date-clear:not(:hover) {
+        background-color: transparent;
+    }
+
     // An editor's invalid frame weighs no more than .fluent2-field, so its content's aria-invalid marks it.
     .fluent2-field:has([aria-invalid="true"]) {
         border-bottom-color: fluent2(colorPaletteRedBorder2);
