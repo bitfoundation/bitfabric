@@ -45,7 +45,11 @@
     @* First after base and charset on purpose: the CSP has to be in force before anything else in the document runs. *@
     <AppHeadCoordinator @rendermode="null" InHead />
     @* And Belemetry has to be watching before blazor.web.js, so a crash while the app boots still gets reported. *@
-    <Bit.Belemetry.BelemetryScript />
+    @* Not on a team's own host name, whose visitors' browsers report nothing to bit Fabric. *@
+    @if (onStatusPageHost is false)
+    {
+        <Bit.Belemetry.BelemetryScript />
+    }
     @* [mirror] The PWA status bar / browser chrome color: BitThemeHead writes it for the theme painted first, and bit-theme-color-meta keeps it on the live --bit-clr-bg-pri. *@
     @* Keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html, src/Client/Bit.Fabric.Client.Maui/wwwroot/index.html, src/Client/Bit.Fabric.Client.Web/wwwroot/manifest.json *@
     <BitThemeHead PersistedPreference="@themePreference" Options="@themeOptions" ThemeColors="@BitExtraThemeSurfaces.BackgroundPrimary" />
@@ -138,7 +142,9 @@
     @* A benchmark run and a crawler both want the pre-rendered html on its own: the scripts would only cost the
        benchmark its score and give the crawler a bundle it does not need. But that is only true when this response
        actually carries pre-rendered html - otherwise the caller gets a page with no content AND no way to fetch any. *@
-    @if ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent)
+    @* A team's own host name runs none of them either: its status page needs only its follow button's script, and bit
+       Fabric's service worker would install there and download bit Fabric's whole app. *@
+    @if (onStatusPageHost is false && ((HttpContext.Request.IsLightHouseRequest() || HttpContext.Request.IsCrawlerClient()) is false || noPrerenderedContent))
     {
         @* Only a Blazor Server circuit drops and reconnects, so the WebAssembly and native hosts' index.html have none, and a
            visit Blazor Auto runs on WebAssembly keeps them hidden (See Client.Web's Program.cs). *@

@@ -93,6 +93,23 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain("favicon.ico", onTheirHost);
         Assert.DoesNotContain("manifest.json", onTheirHost);
         Assert.DoesNotContain("content=\"bit Fabric\"", onTheirHost);
+        Assert.DoesNotContain("bit-bswup", onTheirHost, "No service worker of bit Fabric's installs on their host.");
+        Assert.DoesNotContain("bit.blazor.web", onTheirHost, "Their status page runs none of bit Fabric's scripts.");
+        Assert.DoesNotContain("bit-belemetry", onTheirHost, "Their visitors' browsers report nothing to bit Fabric.");
+
+        // The page under its own path too, which its canonical link names.
+        Assert.DoesNotContain("favicon.ico", await Html($"/en-US/status/{page.Slug}", hostname));
+
+        // Any other page of bit Fabric's, another team's status page and the not-found page included, goes to theirs.
+        foreach (var (path, home) in new[] { ("/en-US/features", "/en-US/"), ("/en-US/sign-in", "/en-US/"), ("/en-US/not-found", "/en-US/"), ($"/en-US/status/{squattersPage.Slug}", "/en-US/") })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, path);
+            request.Headers.Host = hostname;
+            using var response = await http.SendAsync(request, TestContext.CancellationToken);
+            Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode, path);
+            Assert.IsNotNull(response.Headers.Location, path);
+            Assert.AreEqual(home, response.Headers.Location.OriginalString, path);
+        }
 
         var onBitFabric = await Html($"/en-US/status/{page.Slug}", null);
         Assert.Contains("--bit-clr-pri:#0f766e", onBitFabric, "The team's brand is on its page wherever it's read.");
