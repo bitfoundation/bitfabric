@@ -13,8 +13,8 @@ public class MaterialUITests : ShowcaseUITest
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
         .Locator(".state").Filter(new() { Has = Page.GetByText(state, new() { Exact = true }) });
 
-    private Task OpenTheThemePage(string section, string theme, string? accent = null)
-        => OpenPreview("theme", $"?sw-section={section}&design=material&theme={theme}{(accent is null ? null : $"&accent={accent}")}");
+    private Task OpenTheThemePage(string section, string theme, string? accent = null, string query = "")
+        => OpenPreview("theme", $"?sw-section={section}&design=material&theme={theme}{(accent is null ? null : $"&accent={accent}")}{query}");
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task TheColorRoles_Should_BeTheSeedsTonalSpotScheme(WorkbenchSurface surface)
@@ -120,5 +120,26 @@ public class MaterialUITests : ShowcaseUITest
         await Page.Mouse.UpAsync();
 
         await Expect(button.Locator(".m3-ripple-surface")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task APressWithReducedMotion_Should_SpreadNoRippleNorSlideTheLabel(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("buttons", "light", query: "&motion=reduce");
+
+        var button = StateOf($"BitButton · {BitVariant.Outline}", WorkbenchStrings.ThemeStateDefault).GetByRole(AriaRole.Button);
+        await button.HoverAsync(new() { Position = new() { X = 8, Y = 8 } });
+        await Page.Mouse.DownAsync();
+        await Page.WaitForTimeoutAsync(100);
+
+        Assert.AreEqual(0, await button.Locator(".m3-ripple-wave").CountAsync());
+
+        await Page.Mouse.UpAsync();
+
+        // The springs follow bit's motion factor, so a device that asks for less motion gets them too.
+        await Page.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
+        await OpenTheThemePage("inputs", "light");
+
+        Assert.AreEqual("1e-05s", await Page.Locator(".m3-field-label").First.EvaluateAsync<string>("label => getComputedStyle(label).transitionDuration.split(', ')[0]"));
     }
 }

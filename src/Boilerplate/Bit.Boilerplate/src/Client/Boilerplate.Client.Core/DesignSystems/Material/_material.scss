@@ -1,7 +1,8 @@
 @use "sass:map";
 
 // The Material design system's layer over bit BlazorUI's fluent2 preset: Material 3 Expressive as Compose Material3 1.5
-// draws it. Its selectors weigh what the preset's do, so a later rule of app.scss still overrides them.
+// draws it. Its selectors weigh what the preset's do, so a later rule of app.scss still overrides them, but for bit's color
+// tokens, which follow the roles of _material-colors.scss.
 @import 'material-tokens';
 @import 'material-components';
 
