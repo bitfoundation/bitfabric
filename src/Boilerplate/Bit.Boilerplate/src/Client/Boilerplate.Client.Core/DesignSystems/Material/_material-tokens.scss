@@ -289,7 +289,8 @@ $material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.62
     --bit-tpg-fw-semibold: 500;
     --bit-tpg-ctrl-letter-spacing: 0.00625rem;
     --bit-tpg-ctrl-text-transform: none;
-    --bit-tpg-dialog-title-font-size: var(--bit-tpg-fs-2xl);
+    // A dialog's title in headline-small.
+    --bit-tpg-dialog-title-font-size: 1.5rem;
     --bit-tpg-dialog-title-font-weight: var(--bit-tpg-fw-regular);
     --bit-tpg-field-label-font-weight: var(--bit-tpg-fw-regular);
     --bit-tpg-h1-font-size: 2.25rem;

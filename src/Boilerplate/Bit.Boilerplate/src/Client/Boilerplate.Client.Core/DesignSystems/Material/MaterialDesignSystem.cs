@@ -56,6 +56,7 @@ public static class MaterialDesignSystem
             new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } },
             new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } },
             new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } },
+            new BitDataGridParams { Classes = new() { FilterRow = "m3-grid-filters" } },
             new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } },
             new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
@@ -69,7 +70,15 @@ public static class MaterialDesignSystem
             new BitCardParams { Classes = new() { Root = "m3-surface-low" } },
             new BitPanelParams { Classes = new() { Root = "m3-surface-low" } },
             new BitDialogParams { Classes = new() { Root = "m3-surface-high" } },
-            new BitModalParams { Classes = new() { Root = "m3-surface-high" } }
+            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
+            // Material puts a dialog's confirming action last.
+            new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
+            new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
+            new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } },
+            new BitAiChatParams { Classes = new() { Root = "m3-ai", EmptyState = new() { Suggestion = new() { Root = "m3-suggestion" } } } },
+            new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "m3-suggestion" } } },
+            new BitAiChatMessageParams { Classes = new() { Root = "m3-ai" } },
+            new BitAiPromptInputParams { Classes = new() { Root = "m3-ai m3-prompt" } }
         ];
     }
 
