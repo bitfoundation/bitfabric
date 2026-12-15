@@ -78,6 +78,7 @@ $fluent2-colors: (
     @return var(--#{$name});
 }
 
+// Until the preset matches @fluentui/tokens: https://github.com/bitfoundation/bitplatform/issues/15816
 @mixin fluent2-bit-tokens($theme) {
     @include fluent2-color-tokens($theme);
 
