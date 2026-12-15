@@ -199,11 +199,11 @@ public static class BlazorHybridTourFacts
     public static readonly GuideStop Windows = new("windows", "Client.Windows", BitIconName.WindowsLogo, "Windows: Client.Windows or MAUI",
         "The project ships its Windows app from Boilerplate.Client.Windows, a Windows Forms app hosting WebView2.",
         [
-            new GuideText("`Boilerplate.Client.Maui` also builds for Windows, but the project's Windows app is `Boilerplate.Client.Windows`: the same pages in WebView2, hosted in a Windows Forms window by `Program.cs`."),
+            new GuideText("`Boilerplate.Client.Maui` also builds for Windows, but the project's Windows app is `Boilerplate.Client.Windows`: the same pages in WebView2, hosted in a Windows Forms window by `Program.cs` through `WindowsBlazorWebView`, a control on WebView2Aot that runs on Native AOT. The CD publishes it with Native AOT, as one executable; its Publish step says how to make the build for Windows 7."),
             new GuideCode(BlazorHybridFacts.WindowsHost),
             new GuideTable(["", "Client.Windows", "Client.Maui on Windows"],
             [
-                ["Windows versions", "Windows 7 SP1 and later, LTSC editions included", "Windows 10 version 1809 and later, and 11"],
+                ["Windows versions", "Windows 10 and later; Windows 7 SP1 and later from its Windows 7 build, LTSC editions included", "Windows 10 version 1809 and later, and 11"],
                 ["Speed", "Faster", "Slower"],
                 ["Updates", "Updates itself with Velopack, from `WindowsUpdate:FilesUrl`", "Only through the store it came from"],
                 ["Built by the CD", "Yes: a Velopack installer, which installs WebView2 where it's missing", "No"]
@@ -216,7 +216,7 @@ public static class BlazorHybridTourFacts
         ],
         new("old-windows", "A customer's shop PCs still run Windows 7 SP1. Which Windows app do you give them?",
         [
-            new("windows", "Client.Windows's installer", true, "It runs from Windows 7 SP1 on."),
+            new("windows", "Client.Windows's Windows 7 build", true, "It runs from Windows 7 SP1 on; the CD's Publish step says how to make it."),
             new("maui", "Client.Maui's Windows build", false, "It needs Windows 10 version 1809."),
             new("web", "Neither: only the web app runs there", false, "Client.Windows runs there too.")
         ]));

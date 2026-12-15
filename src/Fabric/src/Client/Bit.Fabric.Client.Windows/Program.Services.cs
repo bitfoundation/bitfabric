@@ -49,8 +49,7 @@ public static partial class Program
             services.AddSingleton(ITelemetryContext.Current!);
             services.AddSingleton<IPushNotificationService, WindowsPushNotificationService>();
 
-            services.AddWindowsFormsBlazorWebView();
-            services.AddBlazorWebViewDeveloperTools();
+            services.AddBlazorWebView();
 
             services.AddLogging(loggingBuilder =>
             {

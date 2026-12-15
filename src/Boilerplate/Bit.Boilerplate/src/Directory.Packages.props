@@ -45,6 +45,7 @@
         <PackageVersion Include="AspNetCore.HealthChecks.System" Version="9.0.0" />
         <PackageVersion Include="AspNetCore.HealthChecks.Hangfire" Version="9.0.0" />
         <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+        <PackageVersion Include="WebView2Aot" Version="1.7.0" />
         <PackageVersion Include="Microsoft.Windows.CsWin32" Version="0.3.371" />
         <PackageVersion Include="MSTest" Version="4.5.3" />
         <PackageVersion Include="Oscore.Maui.AppStoreInfo" Version="1.3.1" />
@@ -148,7 +149,6 @@
         <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.10" />
         <PackageVersion Include="Microsoft.AspNetCore.Components.WebView" Version="11.0.1" />
         <PackageVersion Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="11.0.10" />
-        <PackageVersion Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="11.0.10" />
         <PackageVersion Condition=" '$(signalR)' == 'true' OR '$(signalR)' == ''" Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.1" />
         <PackageVersion Condition=" '$(database)' == 'SqlServer' OR '$(database)' == '' " Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
         <PackageVersion Condition=" '$(database)' == 'PostgreSQL' OR '$(database)' == '' " Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
@@ -204,7 +204,6 @@
         <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.130" />
         <PackageVersion Include="Microsoft.AspNetCore.Components.WebView" Version="10.0.16" />
         <PackageVersion Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="10.0.130" />
-        <PackageVersion Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="10.0.130" />
         <PackageVersion Condition=" '$(signalR)' == 'true' OR '$(signalR)' == ''" Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
         <PackageVersion Condition=" '$(database)' == 'SqlServer' OR '$(database)' == '' " Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
         <PackageVersion Condition=" '$(database)' == 'PostgreSQL' OR '$(database)' == '' " Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />

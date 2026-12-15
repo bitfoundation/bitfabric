@@ -331,7 +331,8 @@ public static class WorkbenchBoardCatalog
                 new(1, "2026-12-05T22:30:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
                 new(2, "2026-12-10T09:02:00+01:00", "App links: the webcredentials entitlement, and the same files share the domain's passkeys with the apps."),
                 new(3, "2026-12-10T09:12:00+01:00", "Adds the Linux app, Client.Linux: how it builds Client.Maui's files on GTK 4, running it, and what it doesn't have yet."),
-                new(4, "2026-12-13T18:10:00+01:00", "Running the iOS app from Windows, with Visual Studio paired to a Mac on the network.")
+                new(4, "2026-12-13T18:10:00+01:00", "Running the iOS app from Windows, with Visual Studio paired to a Mac on the network."),
+                new(5, "2026-12-15T19:42:00+01:00", "Client.Windows hosts its pages with WindowsBlazorWebView on WebView2Aot and publishes with Native AOT; Windows 7 SP1 gets a build of its own.")
             ]
         },
         new("messaging", MessagingFacts.Title, MessagingFacts.Summary, BitIconName.Message, typeof(MessagingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)
