@@ -472,6 +472,26 @@
                 ]
             }
         },
+        // Lowercase in the app's manifest.json only, so the LandingPage's "#FFFFFF" keeps its own color.
+        "themeManifestColor": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "\"theme_color\": \"#ffffff\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": "\"theme_color\": \"#F8F9FF\""
+                    },
+                    {
+                        "condition": "",
+                        "value": "\"theme_color\": \"#FFFFFF\""
+                    }
+                ]
+            }
+        },
         "nameToLower": {
             "type": "generated",
             "generator": "casing",
