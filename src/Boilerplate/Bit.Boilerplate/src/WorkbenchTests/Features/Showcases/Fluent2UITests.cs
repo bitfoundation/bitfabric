@@ -83,5 +83,90 @@ public class Fluent2UITests : ShowcaseUITest
 
         Assert.AreEqual("400 | 4px | 6px 8px",
                         await item.EvaluateAsync<string>("item => { const style = getComputedStyle(item); return `${style.fontWeight} | ${style.borderRadius} | ${style.padding}`; }"));
+
+        // Rounded all round, the top corners included.
+        Assert.AreEqual("4px", await StateOf("BitMenuButton", WorkbenchStrings.ThemeStateDefault).Locator(".fluent2-menu-popup")
+                                         .EvaluateAsync<string>("popup => getComputedStyle(popup).borderRadius"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ADisabledCheckbox_Should_TakeTheDisabledStrokeAndNoFill(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("inputs", "light");
+
+        foreach (var state in new[] { WorkbenchStrings.ThemeDisabled, WorkbenchStrings.ThemeStateDisabledChecked })
+        {
+            var box = StateOf("BitCheckbox", state).Locator(".fluent2-checkbox-box");
+
+            Assert.AreEqual("rgba(0, 0, 0, 0) | rgb(224, 224, 224)",
+                            await box.EvaluateAsync<string>("box => { const style = getComputedStyle(box); return `${style.backgroundColor} | ${style.borderTopColor}`; }"), state);
+        }
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AFocusedCodeCell_Should_DrawTheBrandUnderlineAndNoRing(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("inputs", "light");
+
+        var cell = StateOf("BitOtpInput", WorkbenchStrings.ThemeStateEmpty).Locator(".fluent2-input").First;
+        const string strokes = "cell => { const style = getComputedStyle(cell); return `${style.borderTopColor} | ${style.borderBottomColor}`; }";
+
+        Assert.AreEqual("rgb(209, 209, 209) | rgb(97, 97, 97)", await cell.EvaluateAsync<string>(strokes));
+
+        await cell.FocusAsync();
+
+        await WorkbenchTestReviewer.WaitFor(() => cell.EvaluateAsync<string>(strokes), focused => focused is "rgb(179, 179, 179) | rgb(15, 108, 189)");
+
+        Assert.AreEqual(0, await cell.EvaluateAsync<int>("""
+            cell => getComputedStyle(cell).boxShadow.split(/,(?![^(]*\))/)
+                .filter(shadow => shadow.trim() !== 'none' && shadow.includes('rgba(0, 0, 0, 0)') === false && /0px 0px 0px 0px/.test(shadow) === false).length
+            """));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ATagWithoutAColor_Should_BeFluentsNeutralTag(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("notifications", "light");
+
+        var tag = StateOf("BitTag", WorkbenchStrings.ThemeNotificationsDismissible).Locator(".state-sample > *").First;
+
+        Assert.AreEqual("rgb(245, 245, 245) | rgba(0, 0, 0, 0) | rgb(66, 66, 66)", await tag.EvaluateAsync<string>(Colors));
+        Assert.AreEqual(32, await tag.EvaluateAsync<double>("tag => tag.getBoundingClientRect().height"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AShimmerInDark_Should_DrawFluentsStencil(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("progress", "dark");
+
+        var line = StateOf("BitShimmer", WorkbenchStrings.ThemeProgressLine).Locator(".fluent2-stencil").First;
+
+        Assert.AreEqual("rgb(87, 87, 87)", await line.EvaluateAsync<string>("line => getComputedStyle(line).backgroundColor"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ADialog_Should_PadItsSurfaceAndKeepItsCancelButtonNeutral(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("surfaces", "light");
+
+        await StateOf("BitDialog", WorkbenchStrings.ThemeSurfacesOpensFromAButton).GetByRole(AriaRole.Button).ClickAsync();
+
+        var cancel = Page.Locator(".fluent2-dialog-cancel").Filter(new() { Visible = true });
+        await Expect(cancel).ToBeVisibleAsync();
+
+        Assert.AreEqual("rgb(255, 255, 255) | rgb(209, 209, 209) | rgb(36, 36, 36)", await cancel.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("24px 24px 8px", await Page.Locator(".fluent2-dialog-header").Filter(new() { Visible = true })
+                                                   .EvaluateAsync<string>("header => getComputedStyle(header).padding"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ADataGridHeader_Should_BeRegularOnNoFill(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("extras", "light");
+
+        var header = StateOf("BitDataGrid", WorkbenchStrings.ThemeExtrasSortedByTotalOneOrder).GetByRole(AriaRole.Columnheader).Last;
+
+        Assert.AreEqual("400 | rgba(0, 0, 0, 0)",
+                        await header.EvaluateAsync<string>("header => { const style = getComputedStyle(header); return `${style.fontWeight} | ${style.backgroundColor}`; }"));
     }
 }
