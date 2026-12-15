@@ -6,7 +6,8 @@
 $glass-bar-height: 3.375rem;
 $glass-tab-bar-height: 3.875rem;
 $glass-tab-bar-inset: 1.3125rem;
-$glass-tab-bar-bottom: max(#{$glass-tab-bar-inset}, calc(#{$bit-env-inset-bottom} - 0.8125rem));
+// iOS lets the tab bar reach 13pt into the home indicator's inset, which bit's app shell paints over, so it stops above it.
+$glass-tab-bar-bottom: max(#{$glass-tab-bar-inset}, #{$bit-env-inset-bottom});
 $glass-above-tab-bar: calc(#{$glass-tab-bar-height} + #{$glass-tab-bar-bottom} + 0.75rem);
 // Outweighs the shell's own scoped rules.
 $glass-chrome: ':root#{$glass-scope}';
