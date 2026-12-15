@@ -137,12 +137,18 @@ class Glass {
         }
     });
 
-    private static readonly watched = new WeakSet<Element>();
+    private static readonly watched = new Set<Element>();
 
     private static watch() {
         if (Glass.isActive() === false) return;
 
         Glass.collapseTitles();
+
+        Glass.watched.forEach(sheet => {
+            if (sheet.isConnected) return;
+            Glass.sheetObserver.unobserve(sheet);
+            Glass.watched.delete(sheet);
+        });
 
         document.querySelectorAll('.glass-sheet').forEach(sheet => {
             if (Glass.watched.has(sheet)) return;
