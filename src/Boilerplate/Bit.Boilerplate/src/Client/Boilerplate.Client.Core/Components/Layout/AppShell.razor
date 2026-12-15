@@ -3,7 +3,9 @@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
-<BitAppShell PersistScroll ScrollPadding="5rem 0 4rem">
+@* The named scroll timeline lets the phone's bottom bar follow the scroll, and TrackScrollState takes it away once the page
+   leaves its top where the browser can't follow the scroll in CSS (See NavBar.razor.scss). *@
+<BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
     <main class="@GetMainCssClass()">
         <div class="main-container">
             @if (IsIdentityPage is not true)

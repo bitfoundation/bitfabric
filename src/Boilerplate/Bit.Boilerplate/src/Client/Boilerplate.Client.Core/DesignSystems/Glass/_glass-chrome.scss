@@ -102,7 +102,8 @@ $glass-chrome: ':root#{$glass-scope}';
         }
     }
 
-    // The tab bar floats 21pt from the screen's edges; the strip it sits in lets taps through.
+    // The tab bar floats 21pt from the screen's edges; the strip it sits in lets taps through. Sliding away, it goes past
+    // that gap and the scroll edge over it, which hides its shadow too.
     .app-bottom-bar {
         height: auto;
         padding-inline: $glass-tab-bar-inset;
@@ -110,6 +111,7 @@ $glass-chrome: ':root#{$glass-scope}';
         background: transparent;
         border-top: none;
         pointer-events: none;
+        --app-bottom-bar-away: calc(100% + #{$glass-tab-bar-bottom} + 1.5rem);
 
         > * {
             pointer-events: auto;
@@ -209,20 +211,17 @@ $glass-chrome: ':root#{$glass-scope}';
     }
 }
 
-// What floats over the page on a phone sits above the tab bar.
+// What floats over the page on a phone sits above the tab bar, and goes down with it to its corner, 1rem over the safe area
+// (See app.scss).
 @include lt-md {
     #{$glass-chrome} {
         .main-body > .body {
             padding-bottom: $glass-above-tab-bar;
         }
-
-        .open-panel-button {
-            bottom: $glass-above-tab-bar;
-        }
     }
 
-    #{$glass-chrome}:has(.app-bottom-bar) :is(.app-reconnect, .app-circuit-error) {
-        bottom: $glass-above-tab-bar;
+    #{$glass-chrome}:has(.app-bottom-bar) {
+        --app-bottom-bar-lift: calc(#{$glass-above-tab-bar} - 1rem - #{$bit-env-inset-bottom});
     }
 }
 
