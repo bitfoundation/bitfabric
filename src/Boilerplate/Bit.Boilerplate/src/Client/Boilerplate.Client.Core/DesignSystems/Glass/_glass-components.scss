@@ -603,11 +603,12 @@
     --bit-DataGrid-placeholder-color: #{glass(label-3)};
     --bit-DataGrid-disabled-color: #{glass(label-3)};
 
-    // Swift Charts: hairline grid and axes, labels and the empty and loading states in the secondary label, the tooltip an elevated card.
+    // Swift Charts on a card: hairline grid and axes, labels and the empty and loading states in the secondary label, the tooltip elevated.
     --bit-Chart-grid-color: #{glass(separator)};
     --bit-Chart-axis-color: #{glass(separator)};
     --bit-Chart-tick-color: #{glass(label-2)};
     --bit-Chart-legend-color: #{glass(label-2)};
+    --bit-Chart-surface-color: #{glass(bg-2)};
     --bit-Chart-tooltip-background: #{glass(elevated)};
     --bit-Chart-tooltip-color: #{glass(label)};
     --bit-Chart-tooltip-radius: 0.8125rem;
@@ -729,13 +730,10 @@
     --bit-AccordionList-divider-color: #{glass(separator)};
     --bit-AccordionList-empty-color: #{glass(label-2)};
 
-    // The refresh control: the activity indicator alone above the content, with no disc behind it.
+    // The refresh control: the activity indicator on a small glass disc, since bit's floats over the content.
     --bit-PullToRefresh-color: #{glass(label-2)};
-    --bit-PullToRefresh-indicator-background: transparent;
-    --bit-PullToRefresh-indicator-shadow: none;
-    --bit-PullToRefresh-refreshing-background: transparent;
-    --bit-PullToRefresh-complete-background: transparent;
-    --bit-PullToRefresh-glyph-size: 1.75rem;
+    --bit-PullToRefresh-indicator-size: 2.75rem;
+    --bit-PullToRefresh-glyph-size: 2.25rem;
 
     --bit-Loading-label-color: #{glass(label-2)};
     --bit-Loading-label-font-size: #{glass-pt(15)};
@@ -854,7 +852,6 @@
     --bit-PhoneInput-item-hover-background: var(--glass-pressed);
     --bit-PhoneInput-item-selected-background: transparent;
     --bit-PhoneInput-item-selected-color: #{glass(tint)};
-    --bit-PhoneInput-overlay-background: rgb(0 0 0 / 0.2);
     --bit-TimeZonePicker-min-height: 2.75rem;
     --bit-TimeZonePicker-font-size: #{glass-pt(17)};
     --bit-TimeZonePicker-color: #{glass(label)};
@@ -885,7 +882,6 @@
     --bit-TimeZonePicker-item-hover-background: var(--glass-pressed);
     --bit-TimeZonePicker-item-selected-background: transparent;
     --bit-TimeZonePicker-item-selected-color: #{glass(tint)};
-    --bit-TimeZonePicker-overlay-background: rgb(0 0 0 / 0.2);
 
     // macOS 27's checkbox and radio button at iPad size: an empty box or circle on the field's white, the tint under a white
     // check, dash or dot once on, and no preview of the mark under the pointer.
@@ -1532,6 +1528,33 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         --bit-RichTextEditor-button-color: #{glass(label-3)};
     }
 
+    // The formatting toolbar: borderless buttons, the selected one only filled, and the block style a bordered capsule.
+    .glass-editor-button {
+        border-color: transparent;
+    }
+
+    .glass-editor-toolbar select {
+        border-color: transparent;
+        border-radius: 9999px;
+        background-color: #{glass(fill-3)};
+        color: #{glass(label)};
+    }
+
+    // A tool panel's fields are fields and its buttons bordered: the tertiary fill under the tint.
+    .glass-editor-panel {
+        input:not([type="checkbox"], [type="radio"], [type="color"]) {
+            border-color: #{glass(field-border)};
+            background-color: #{glass(field)};
+            color: #{glass(label)};
+        }
+
+        button {
+            border-color: transparent;
+            background-color: #{glass(fill-3)};
+            color: #{glass(tint)};
+        }
+    }
+
     .glass-editor-label {
         padding: 0.625rem 1rem 0;
         color: #{glass(label-2)};
@@ -1560,7 +1583,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         @include glass-activity;
     }
 
-    .glass-activity > * {
+    .glass-activity-child {
         visibility: hidden;
     }
 
@@ -1585,9 +1608,21 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         mask-size: contain;
     }
 
-    // The refresh control's spokes turn only once the refresh runs.
+    // The refresh control's spokes, in place of its glyph, turn only once the refresh runs.
+    .glass-activity-held {
+        color: transparent;
+    }
+
     .glass-activity-held:not(.glass-activity-running) {
         animation-play-state: paused;
+    }
+
+    // A complete refresh keeps bit's checkmark.
+    .glass-activity-held.glass-activity-done {
+        background: none;
+        color: #{glass(label-2)};
+        -webkit-mask: none;
+        mask: none;
     }
 }
 
