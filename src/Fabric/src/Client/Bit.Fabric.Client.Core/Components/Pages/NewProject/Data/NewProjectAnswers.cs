@@ -33,6 +33,9 @@ public sealed record NewProjectAnswers
     /// <summary>The customer's own server unless the visitor picks a service, as it costs nothing more.</summary>
     public NewProjectErrors Errors { get; init; }
 
+    /// <summary>Fluent 2 unless the visitor picks another look, as bit CLI does.</summary>
+    public NewProjectLook Look { get; init; }
+
     /// <summary>The native apps the visitor asked for, including ones this computer can't build.</summary>
     public NewProjectDevice[] PickedDevices { get; init; } = [];
 
@@ -159,6 +162,7 @@ public sealed record NewProjectAnswers
 
                 if (value != option.CliDefault) args.AddRange([$"--{option.Name}", value]);
             }
+            if (Look is not NewProjectLook.Fluent2) args.AddRange(["--theme", Look.ToString()]);
             if (HasGitHubRepo) args.Add("--github-repo");
             if (Devices.Count > 0) args.AddRange(["--platforms", string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))]);
             args.Add("--yes");
@@ -227,6 +231,7 @@ public sealed record NewProjectAnswers
             {
                 if (TemplateOptions.TryGetValue(option.Name, out var value)) query.Add($"{option.Name}={Uri.EscapeDataString(value)}");
             }
+            if (Look is not NewProjectLook.Fluent2) query.Add($"theme={Look}");
 
             return $"{InstallerHost}/new{(query.Count == 0 ? string.Empty : "?" + string.Join('&', query))}";
         }

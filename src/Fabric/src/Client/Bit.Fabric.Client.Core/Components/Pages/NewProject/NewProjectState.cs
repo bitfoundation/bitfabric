@@ -22,6 +22,7 @@ public class NewProjectState
     public bool IsAssistantOff { get; private set; }
     public bool IsPushOff { get; private set; }
     public NewProjectErrors Errors { get; private set; }
+    public NewProjectLook Look { get; private set; }
     public bool IsGitHubRepoOff { get; private set; }
     public bool IsOffline { get; private set; }
     public NewProjectDevice[]? Devices { get; private set; }
@@ -56,6 +57,7 @@ public class NewProjectState
         HasAssistant = IsAssistantOff is false,
         HasPush = IsPushOff is false,
         Errors = Errors,
+        Look = Look,
         PickedDevices = Devices ?? [],
         Computer = Computer ?? DetectedComputer ?? NewProjectComputer.Windows,
         HasGitHubRepo = IsGitHubRepoOff is false,
@@ -105,6 +107,8 @@ public class NewProjectState
     public void SwitchPush(bool isOn) => Change(() => IsPushOff = isOn is false);
 
     public void SendErrorsTo(NewProjectErrors errors) => Change(() => Errors = errors);
+
+    public void PickLook(NewProjectLook look) => Change(() => Look = look);
 
     public void SwitchGitHubRepo(bool isOn) => Change(() => IsGitHubRepoOff = isOn is false);
 
@@ -161,6 +165,7 @@ public class NewProjectState
         IsAssistantOff = false;
         IsPushOff = false;
         Errors = NewProjectErrors.OwnServer;
+        Look = NewProjectLook.Fluent2;
         IsGitHubRepoOff = false;
         IsOffline = false;
         Devices = null;
@@ -183,15 +188,16 @@ public class NewProjectState
         Goal = query("goal") is "try" ? NewProjectGoal.Try : null;
         Start = Parse(query("start"), NewProjectStart.Blank);
         IsOneOrganization = query("customers") is "one";
-        Database = Enum.TryParse<NewProjectDatabase>(query("db"), ignoreCase: true, out var database) ? database : null;
+        Database = Named<NewProjectDatabase>(query("db"));
         IsAssistantOff = query("assistant") is "off";
         IsPushOff = query("push") is "off";
         Errors = Parse(query("errors"), NewProjectErrors.OwnServer);
+        Look = Parse(query("theme"), NewProjectLook.Fluent2);
         IsGitHubRepoOff = query("github") is "off";
         IsOffline = query("offline") is "on";
 
         var devices = (query("devices") ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries)
-            .Select(d => Enum.TryParse<NewProjectDevice>(d, ignoreCase: true, out var device) ? device : (NewProjectDevice?)null)
+            .Select(Named<NewProjectDevice>)
             .OfType<NewProjectDevice>()
             .Distinct()
             .ToArray();
@@ -205,7 +211,11 @@ public class NewProjectState
         Step = int.TryParse(query("step"), out var step) ? Math.Max(0, step) : 0;
     }
 
-    private static T Parse<T>(string? value, T fallback) where T : struct, Enum => Enum.TryParse<T>(value, ignoreCase: true, out var parsed) ? parsed : fallback;
+    private static T Parse<T>(string? value, T fallback) where T : struct, Enum => Named<T>(value) ?? fallback;
+
+    /// <summary>The choice a link names, or null: only a choice's name, never a number, which would pass any value on to the line.</summary>
+    private static T? Named<T>(string? value) where T : struct, Enum =>
+        Enum.GetValues<T>().Cast<T?>().FirstOrDefault(choice => string.Equals(choice.ToString(), value?.Trim(), StringComparison.OrdinalIgnoreCase));
 
     private void Change(Action change)
     {

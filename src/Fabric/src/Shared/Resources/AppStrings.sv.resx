@@ -1933,8 +1933,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Vad den gör</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Extra</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Funktioner och utseende</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Dina enheter</value>
@@ -2049,6 +2049,24 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>På din egen server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Hur ska din app se ut?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsofts utseende, som i Windows och Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Googles utseende, som i Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apples utseende, som på iPhone och Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>En enkel start för ett eget utseende.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Du kan ändra det när som helst: be din AI-agent att byta det, eller att få din app att likna en webbplats du gillar.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>Vad ska den ha från dag ett?</value>
@@ -2760,6 +2778,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Fel och loggar sparas på din egen server</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>{0}-utseendet, i ljust och mörkt läge</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>Webbappen konfigurerad på den här datorn, och alla fem appar i koden</value>
@@ -5266,9 +5287,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET-version</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Designsystem</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5286,9 +5304,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>Den version av .NET som projektet bygger på.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>Utseendet som appens knappar, fält och menyer börjar med. Vart och ett har ett ljust och ett mörkt läge.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Om API:t kan publiceras separat från webbappen när det behövs.</value>

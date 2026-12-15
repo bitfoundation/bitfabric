@@ -1,0 +1,15 @@
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+.np-look-later {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    color: $bit-color-foreground-secondary;
+    font-size: $bit-typography-fs-xs;
+}
+
+::deep .np-look-later-icon {
+    margin-top: 1px;
+    font-size: $bit-typography-fs-md;
+}

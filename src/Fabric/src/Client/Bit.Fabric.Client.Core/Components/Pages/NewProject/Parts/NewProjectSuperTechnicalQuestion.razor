@@ -4,7 +4,7 @@
     @Lead("intro")
 </BitText>
 
-@foreach (var option in ChoicesBeforeSwitches)
+@foreach (var option in Options(NewProjectOptionKind.Choice))
 {
     <NewProjectOptionQuestion Option="option" HeadingElement="@HeadingElement" />
 }
@@ -21,8 +21,3 @@
         }
     </div>
 </NewProjectQuestion>
-
-@foreach (var option in ChoicesAfterSwitches)
-{
-    <NewProjectOptionQuestion Option="option" HeadingElement="@HeadingElement" />
-}

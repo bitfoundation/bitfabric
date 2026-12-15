@@ -1981,8 +1981,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>کارکرد</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>امکانات بیشتر</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>امکانات و ظاهر</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>دستگاه‌های شما</value>
@@ -2097,6 +2097,24 @@
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>روی سرور خودتان</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>اپ‌تان چه ظاهری داشته باشد؟</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>ظاهر Microsoft، مثل Windows و Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>ظاهر Google، مثل Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>ظاهر Apple، مثل iPhone و Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>یک شروع ساده برای ظاهری مخصوص خودتان.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>هر وقت بخواهید می‌توانید عوضش کنید: از AI خودتان بخواهید ظاهر دیگری بگذارد، یا اپ را شبیه سایتی کند که دوستش دارید.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>از روز اول چه چیزهایی داشته باشد؟</value>
@@ -2820,6 +2838,9 @@
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>خطاها و لاگ‌ها روی سرور خودتان نگه داشته می‌شوند</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>ظاهر {0}، با حالت روشن و تیره</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>اپ وب آماده روی این کامپیوتر، و هر پنج اپ در کد</value>
@@ -5380,9 +5401,6 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>نسخهٔ C# .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Design system</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>میزبانی API</value>
   </data>
@@ -5400,9 +5418,6 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>اینکه API در صورت نیاز جدا از وب‌اپ منتشر شود یا نه.</value>

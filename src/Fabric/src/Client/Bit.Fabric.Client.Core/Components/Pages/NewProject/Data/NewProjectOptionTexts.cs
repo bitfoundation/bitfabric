@@ -12,7 +12,6 @@ public static class NewProjectOptionTexts
         "default" => localizer[nameof(AppStrings.NewProjectOptionDefault)],
         "builtIn" => localizer[nameof(AppStrings.NewProjectOptionBuiltIn)],
         "framework" => localizer[nameof(AppStrings.NewProjectOptionFramework)],
-        "theme" => localizer[nameof(AppStrings.NewProjectOptionTheme)],
         "api" => localizer[nameof(AppStrings.NewProjectOptionApi)],
         "filesStorage" => localizer[nameof(AppStrings.NewProjectOptionFilesStorage)],
         "captcha" => localizer[nameof(AppStrings.NewProjectOptionCaptcha)],
@@ -29,7 +28,6 @@ public static class NewProjectOptionTexts
         "intro" => localizer[nameof(AppStrings.NewProjectOptionIntroLead)],
         "builtIn" => localizer[nameof(AppStrings.NewProjectOptionBuiltInLead)],
         "framework" => localizer[nameof(AppStrings.NewProjectOptionFrameworkLead)],
-        "theme" => localizer[nameof(AppStrings.NewProjectOptionThemeLead)],
         "api" => localizer[nameof(AppStrings.NewProjectOptionApiLead)],
         "filesStorage" => localizer[nameof(AppStrings.NewProjectOptionFilesStorageLead)],
         "captcha" => localizer[nameof(AppStrings.NewProjectOptionCaptchaLead)],
@@ -45,7 +43,6 @@ public static class NewProjectOptionTexts
     {
         ("framework", "net10.0") => "C# .NET 10",
         ("framework", _) => "C# .NET 11",
-        ("theme", "Fluent2") => "Fluent 2",
         ("api", "Integrated") => localizer[nameof(AppStrings.NewProjectOptionApiIntegrated)],
         ("api", _) => localizer[nameof(AppStrings.NewProjectOptionApiStandalone)],
         ("filesStorage", "Local") => localizer[nameof(AppStrings.NewProjectOptionStorageLocal)],

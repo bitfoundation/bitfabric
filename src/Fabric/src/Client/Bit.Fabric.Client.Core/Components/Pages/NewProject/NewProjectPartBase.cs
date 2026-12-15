@@ -58,6 +58,9 @@ public partial class NewProjectPartBase : AppComponentBase
         _ => Localizer[nameof(AppStrings.NewProjectMacApp)]
     };
 
+    /// <summary>A look's name, the same in every language.</summary>
+    protected static string LookName(NewProjectLook look) => look is NewProjectLook.Fluent2 ? "Fluent 2" : look.ToString();
+
     /// <summary>Names one after another, with the comma the language writes: «،» in Persian and Arabic.</summary>
     protected static string ListOf(IEnumerable<string> names) => string.Join(IsRtl ? "، " : ", ", names);
 
