@@ -24,7 +24,7 @@ public static class AppDesignSystems
     public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets };
     //#endif
     //#if (theme == "Glass")
-    public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets };
+    public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets, MoreAsMenu = true };
     //#endif
     //#if (theme == "Basic")
     /// <summary>bit BlazorUI's Fluent 2 preset with no layer over it: no defaults and no page backgrounds of its own.</summary>

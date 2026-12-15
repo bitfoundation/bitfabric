@@ -1708,11 +1708,9 @@
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>زبانه‌های بیشتر</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>بیشتر</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>باز کردن منوی ناوبری</value>
   </data>

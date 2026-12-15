@@ -1708,11 +1708,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>Plus d'onglets</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>Plus</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>Ouvrir le menu de navigation</value>
   </data>

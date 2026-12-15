@@ -147,25 +147,27 @@
 
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
-                <BitNavBar FullWidth TItem="BitNavBarOption">
+                <BitNavBar FullWidth TItem="BitNavBarOption" Classes="@(DesignSystemClasses(new BitNavBarClassStyles { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" }))">
                     <Options>@navBarOptions</Options>
-                    @*#if (theme == "Glass")*@
+                    @* Past five pages, four and a More tab with the rest, as the app's NavBar. *@
                     <FooterTemplate>
                         <BitDropMenu NoChevron Transparent AutoClose
+                                     Responsive="CurrentDesignSystem.MoreAsMenu is false"
+                                     PanelPlacement="BitPlacement.Bottom"
                                      IconName="@BitIconName.More"
                                      Text="@AppLocalizer[nameof(AppStrings.MoreTab)]"
                                      Gap="12"
                                      Placement="BitPlacement.Top"
                                      Alignment="BitPlacement.End"
-                                     Classes="@(new() { Root = "glass-more", Button = "glass-more-button", Callout = "glass-md glass-menu" })">
+                                     Classes="@(DesignSystemClasses(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" }))">
                             <Body>
-                                <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Classes="@(new() { Root = "glass-more-list", ItemWrapper = "glass-more-row", Item = "glass-menu-item" })">
+                                <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
+                                           Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
                                     @navBarOptions
                                 </BitNavBar>
                             </Body>
                         </BitDropMenu>
                     </FooterTemplate>
-                    @*#endif*@
                 </BitNavBar>
             </section>
         </main>

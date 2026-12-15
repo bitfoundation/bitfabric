@@ -12,8 +12,8 @@ $glass-above-tab-bar: calc(#{$glass-tab-bar-height} + #{$glass-tab-bar-bottom} +
 // Outweighs the shell's own scoped rules.
 $glass-chrome: ':root#{$glass-scope}';
 
-// The markup the Glass design system adds to the shell, with the tab bar's footer that holds the More tab, shows only under it.
-:root:not(#{$glass-scope}) :is(.glass-large-title, :has(> .glass-more)) {
+// The markup the Glass design system adds to the shell shows only under it.
+:root:not(#{$glass-scope}) .glass-large-title {
     display: none;
 }
 
@@ -134,27 +134,10 @@ $glass-chrome: ':root#{$glass-scope}';
         .glass-tab-bar {
             min-height: $glass-tab-bar-height;
         }
-
-        .glass-tab-footer {
-            display: none;
-            padding: 0;
-        }
-
-        // Past five tabs: the first four and More, which holds the rest.
-        &:has(.glass-tab-wrapper:nth-child(6)) {
-            .glass-tab-wrapper:nth-child(n + 5) {
-                display: none;
-            }
-
-            .glass-tab-footer {
-                display: flex;
-                flex: 0 0 20%;
-            }
-        }
     }
 
     // More, drawn as a tab.
-    .glass-more {
+    .app-more {
         width: 100%;
         --bit-DropMenu-color: var(--glass-on-glass);
         --bit-DropMenu-hover-color: var(--glass-on-glass);
@@ -170,14 +153,8 @@ $glass-chrome: ':root#{$glass-scope}';
         --bit-DropMenu-icon-size: 1.375rem;
     }
 
-    .glass-more-button {
-        flex-direction: column;
-        justify-content: center;
-        width: 100%;
-    }
-
     // The tabs More holds: a menu's rows.
-    .glass-more-list {
+    .app-more-list {
         --bit-NavBar-background: transparent;
         --bit-NavBar-border-radius: 0;
         --bit-NavBar-padding-block: 0;
@@ -193,12 +170,8 @@ $glass-chrome: ':root#{$glass-scope}';
         min-width: 13.125rem;
     }
 
-    .glass-more-row:nth-child(-n + 4) {
-        display: none;
-    }
-
-    .glass-more-list .glass-menu-item {
-        justify-content: flex-start;
+    .app-more-item {
+        @include glass-menu-item;
     }
 
     // The sidebar of iPadOS and macOS 27, which reaches the window's edges.
