@@ -17,9 +17,9 @@ namespace Boilerplate.Client.Core.Components.Layout.AiChat;
 /// SignalR connection, through Bit.BlazorUI.AI.SignalR's transport, and the conversation stays on the device
 /// (AppAiChat.razor.History.cs).
 /// <para>
-/// AppAiChatPanel renders it only once the lazily loaded AI assemblies are. The router reads every type of this assembly
-/// as the app starts, before then, so no type here may derive from or implement one of theirs (AiChatStrings lives in
-/// Shared for that reason), and none of theirs appears in a public member here.
+/// AppAiChatPanel renders it only once the lazily loaded Bit.BlazorUI.AI.SignalR is. The router reads every type of this
+/// assembly as the app starts, before then, so no type here may derive from or implement one of its types, and none of
+/// them appears in a public member here.
 /// </para>
 /// </summary>
 public partial class AppAiChat : IAppAiChat
