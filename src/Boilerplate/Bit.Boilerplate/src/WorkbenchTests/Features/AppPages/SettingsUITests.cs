@@ -93,4 +93,21 @@ public class SettingsUITests : SettingsPageTest
         await Expect(SectionHeader(AppStrings.SessionsTitle)).ToHaveAttributeAsync("aria-expanded", "false");
         await Expect(Section(AppStrings.SessionsTitle)).Not.ToBeVisibleAsync();
     }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AnOpenSection_Should_InsetItsContentOnEverySideInEveryDesignSystem(WorkbenchSurface surface)
+    {
+        foreach (var designSystem in AppDesignSystems.All)
+        {
+            await OpenSection(AppStrings.SessionsTitle, $"?design={designSystem.Key}");
+
+            var section = Section(AppStrings.SessionsTitle);
+            var side = await section.EvaluateAsync<string>("region => getComputedStyle(region).paddingInlineStart");
+
+            // As far from its title's row as from the section's sides, so nothing starts right against the title.
+            Assert.AreNotEqual("0px", side, designSystem.Key);
+            await Expect(section).ToHaveCSSAsync("padding-top", side);
+            await Expect(section).ToHaveCSSAsync("padding-bottom", side);
+        }
+    }
 }
