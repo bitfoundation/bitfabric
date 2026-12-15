@@ -26,7 +26,9 @@
                         <AppFileSaveAnchor />
                         <AppConsentBanner />
 
-                        <AppAiChatPanel />
+                        <FeatureView Access="clientCoreSettings.FeatureSwitches.AiChat">
+                            <AppAiChatPanel />
+                        </FeatureView>
 
                     </CascadingValue>
                 </CascadingValue>

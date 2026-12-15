@@ -15,6 +15,9 @@ public partial class MainLayout : IAsyncDisposable
 
 
     [AutoInject] private Dom dom = default!;
+    //#if (signalR == true)
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
+    //#endif
     [AutoInject] private Document document = default!;
     [AutoInject] private Keyboard keyboard = default!;
     [AutoInject] private BevToolsLoader bevToolsLoader = default!;

@@ -13366,4 +13366,79 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="AppSettingsOff" xml:space="preserve">
     <value>Av</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Funktioner</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI-chatt</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Röstsamtal med AI:n</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Vem som kan prata med AI:n, så länge som kvoten för deras användargrupp tillåter. Samtal kostar mer än chatten, så att stänga av dem sänker den kostnaden direkt. De är avstängda när AI-chatten är det.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Öppen registrering</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>När den är avstängd får ingen ett nytt konto, varken genom att registrera sig eller genom att logga in med en kod, en länk eller en annan leverantör. Den som redan har ett konto loggar fortfarande in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Födelsedatum och kön i profilen</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>När det är avstängt frågar profilen inte längre efter dem, och det användarna redan har angett sparas.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Av för alla, även administratörer</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Inloggade användare</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Alla, även besökare</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Den här funktionen är avstängd.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Den här appen tar inte emot nya konton just nu.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Om du har blivit inbjuden loggar du in med den e-postadress eller det telefonnummer som inbjudan skickades till.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>Stäng av funktioner, sänk kostnaden</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>Driver AI:n upp notan? Stäng av röstsamtal, eller håll AI-chatten för inloggade användare, på din apps inställningssida. Servern avvisar nästa fråga eller samtal direkt, utan utvecklare och utan ny version.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>Din apps inställningssida har de här brytarna, och den AI du bygger med lägger till en för vilken funktion som helst av dina egna. De som driver verksamheten ändrar dem själva.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>Alla, bara inloggade användare, eller ingen.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>Inloggade användare eller ingen. Hur länge ett samtal varar bestämmer du också, för alla eller för varje användargrupp.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>Registrering</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>Öppen, eller bara via inbjudan.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>Födelsedatum och kön</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>Efterfrågas i profilen, eller inte, för att samla in färre personuppgifter.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>Servern upprätthåller varje brytare, så en app som redan är öppen kan inte ta sig runt den. Ett samtal som redan pågår avslutas vid sin tidsgräns.</value>
+  </data>
 </root>

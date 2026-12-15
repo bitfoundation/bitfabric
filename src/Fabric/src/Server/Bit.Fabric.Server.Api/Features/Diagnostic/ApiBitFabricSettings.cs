@@ -17,7 +17,7 @@ public static class ApiBitFabricSettings
         var apiSettings = services.GetRequiredService<ServerApiSettings>();
 
         settings.Security.PasskeysEnabled = services.GetService<IFido2>() is not null;
-        settings.Security.SignUpOpen = IsSignUpOpen(services.GetRequiredService<EndpointDataSource>());
+        settings.Security.SignUpOpen = apiSettings.FeatureSwitches.SignUp && IsSignUpOpen(services.GetRequiredService<EndpointDataSource>());
 
         settings.Apps.MinimumAndroidVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Android);
         settings.Apps.MinimumIosVersion = apiSettings.GetEnforcedMinimumAppVersion(AppPlatformType.Ios);

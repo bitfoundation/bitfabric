@@ -2903,4 +2903,118 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Billeder, der er vedhæftet beskeder i AI-chatten, slettes efter denne tid.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Funktioner</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Hvem der kan chatte med AI'en. AI-udbyderen tager betaling for hvert svar, så hvis chatten kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Taleopkald med AI'en</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Hvem der kan tale med AI'en, så længe deres brugergruppes kvote tillader det. Opkald koster mere end chatten, så når de slås fra, falder den udgift med det samme. De er slået fra, når AI-chatten er.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Åben tilmelding</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>Når den er slået fra, får ingen en ny konto, hverken ved at oprette en eller ved at logge ind med en kode, et link eller en anden udbyder. Folk, der allerede har en konto, kan stadig logge ind.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Fødselsdato og køn i profilen</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>Når det er slået fra, beder profilen ikke længere om dem, og det, brugerne allerede har angivet, bevares.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Fra for alle, også administratorer</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Brugere, der er logget ind</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Alle, også besøgende</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Denne funktion er slået fra.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Denne app tager ikke imod nye konti lige nu.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Hvis du er blevet inviteret, så log ind med den e-mail eller det telefonnummer, invitationen blev sendt til.</value>
+  </data>
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>Eksempler</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>Dette er eksempler på kvoter, som denne fane kan rumme, og de kan ikke ændres. En udvikler tilføjer rigtige kvoter i koden, i AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>Dette er eksempler på indstillinger, som denne side kan rumme, og de kan ikke ændres. En udvikler tilføjer rigtige indstillinger i koden, som en egenskab med [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>Dette er eksempler på funktionskontakter, som denne side kan rumme, og de kan ikke ændres. En udvikler tilføjer rigtige kontakter i koden, som en egenskab med [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>Projekter en bruger kan oprette</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>Hvor mange projekter hver bruger kan have ad gangen.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>Uploadplads i MB</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>Plads til de filer, hver bruger uploader.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>E-mails og SMS om måneden</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>Det, appen sender for hver bruger, f.eks. påmindelser.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>Vedligeholdelsesbanner</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>En linje øverst på hver side, f.eks. før planlagt arbejde.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>Appen er nede et kort stykke tid søndag aften på grund af vedligeholdelse.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>Support-e-mail</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>Vises i sidefoden, så kunderne kan skrive til den.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>Gratis prøveperiode i dage</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>Hvor længe en ny kunde bruger den betalte plan gratis.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>Nyt dashboard (beta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>Prøv en ny side med brugere, der er logget ind, før alle får den.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>Køb som gæst</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>Kunderne køber uden først at oprette en konto.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>Henvisningsprogram</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>Kunderne inviterer venner, og begge får en belønning.</value>
+  </data>
 </root>

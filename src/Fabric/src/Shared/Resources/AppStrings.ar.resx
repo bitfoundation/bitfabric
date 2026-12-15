@@ -13366,4 +13366,79 @@
   <data name="AppSettingsOff" xml:space="preserve">
     <value>إيقاف</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>الميزات</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>من يمكنه الدردشة مع الذكاء الاصطناعي. يحاسب مزوّد الذكاء الاصطناعي على كل إجابة، لذا فإن قصر الدردشة على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>المكالمات الصوتية مع الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>من يمكنه التحدث إلى الذكاء الاصطناعي بالصوت، للمدة التي تسمح بها حصة مجموعة المستخدمين الخاصة به. المكالمات أغلى من الدردشة، لذا فإن إيقافها يخفّض هذه التكلفة فورًا. وتتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>التسجيل مفتوح</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>عند الإيقاف، لا يحصل أحد على حساب جديد، سواء بإنشاء حساب أو بتسجيل الدخول برمز أو رابط أو مزوّد آخر. ويظل بإمكان من لديهم حساب تسجيل الدخول.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>تاريخ الميلاد والجنس في الملف الشخصي</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>عند الإيقاف، لا يطلبهما الملف الشخصي بعد الآن، ويُحتفظ بما أدخله المستخدمون من قبل.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>إيقاف للجميع، بما في ذلك المسؤولون</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>المستخدمون المسجّلون</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>الجميع، بمن فيهم الزوار</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>هذه الميزة متوقفة.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>لا يقبل هذا التطبيق حسابات جديدة حاليًا.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>إذا تمت دعوتك، فسجّل الدخول بالبريد الإلكتروني أو رقم الهاتف الذي أُرسلت إليه الدعوة.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>أوقف الميزات وخفّض التكلفة</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>هل يرفع الذكاء الاصطناعي فاتورتك؟ أوقف المكالمات الصوتية، أو اقصر دردشة الذكاء الاصطناعي على المستخدمين المسجّلين، من صفحة إعدادات تطبيقك. يرفض الخادم السؤال أو المكالمة التالية فورًا، دون مطوّر ودون إصدار جديد.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>تأتي صفحة إعدادات تطبيقك بهذه المفاتيح، ويضيف الذكاء الاصطناعي الذي تبني به مفتاحًا لأي ميزة من ميزاتك. ويغيّرها من يديرون العمل بأنفسهم.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>الجميع، أو المستخدمون المسجّلون فقط، أو لا أحد.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>المستخدمون المسجّلون أو لا أحد. وتحدد أنت أيضًا مدة المكالمة، للجميع أو لكل مجموعة مستخدمين.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>إنشاء الحسابات</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>مفتوح، أو بالدعوة فقط.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>تاريخ الميلاد والجنس</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>تُطلب في الملف الشخصي، أو لا تُطلب لجمع بيانات شخصية أقل.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>يفرض الخادم كل مفتاح، فلا يستطيع تطبيق مفتوح بالفعل الالتفاف عليه. والمكالمة الجارية تنتهي عند حدّها الزمني.</value>
+  </data>
 </root>

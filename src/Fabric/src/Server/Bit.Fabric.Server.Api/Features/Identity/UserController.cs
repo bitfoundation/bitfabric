@@ -135,6 +135,13 @@ public partial class UserController : AppControllerBase, IUserController
         var user = await userManager.FindByIdAsync(userId.ToString())
             ?? throw new ResourceNotFoundException();
 
+        if (AppSettings.FeatureSwitches.BirthDateAndGender is false)
+        {
+            // The profile doesn't ask for them, so what is stored stays.
+            userDto.BirthDate = user.BirthDate;
+            userDto.Gender = user.Gender;
+        }
+
         userDto.Patch(user);
 
         var result = await userManager.UpdateAsync(user);

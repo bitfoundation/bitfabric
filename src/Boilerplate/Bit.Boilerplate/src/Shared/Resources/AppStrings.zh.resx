@@ -2903,4 +2903,118 @@
     <value>附在 AI 聊天消息中的图片会在这段时间后被删除。</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI 聊天</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>与 AI 语音通话</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>谁可以与 AI 语音交谈，时长以其用户组配额允许的为限。通话比聊天更贵，因此关闭通话可立即降低这项费用。AI 聊天关闭时，通话也随之关闭。</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>开放注册</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>关闭后，任何人都无法获得新账户，无论是注册，还是通过验证码、链接或其他提供商登录。已有账户的人仍可登录。</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>个人资料中的出生日期和性别</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>关闭后，个人资料不再询问这两项，用户已填写的内容会保留。</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>对所有人关闭，包括管理员</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>已登录用户</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>所有人，包括访客</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>此功能已关闭。</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>此应用目前不接受新账户。</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
+  </data>
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>示例</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>这些是此选项卡可以包含的配额示例，无法更改。开发者在代码的 AppQuotas 中添加真正的配额。</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>这些是此页面可以包含的设置示例，无法更改。开发者在代码中以带 [EditableSetting] 的属性添加真正的设置。</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>这些是此页面可以包含的功能开关示例，无法更改。开发者在代码中以带 [EditableSetting] 的属性添加真正的开关。</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>用户可以创建的项目数</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>每个用户同时可以拥有多少个项目。</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>上传存储空间（MB）</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>每个用户上传文件的空间。</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>每月邮件和短信数</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>应用为每个用户发送的内容，例如提醒。</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>维护横幅</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>每个页面顶部的一行文字，例如在计划维护之前。</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>应用将于周日晚上短暂停机维护。</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>支持邮箱</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>显示在页脚，供客户来信。</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>免费试用天数</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>新客户可以免费使用付费方案多长时间。</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>新仪表板（测试版）</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>在所有人获得之前，先让已登录用户试用新页面。</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>访客结账</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>客户无需先创建账户即可购买。</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>推荐计划</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>客户邀请朋友，双方都能获得奖励。</value>
+  </data>
 </root>

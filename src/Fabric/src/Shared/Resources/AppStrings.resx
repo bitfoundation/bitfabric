@@ -13386,4 +13386,79 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="AppSettingsOff" xml:space="preserve">
     <value>Off</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI chat</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Voice calls with the AI</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Who can talk to the AI by voice, for as long as their user group's quota allows. Calls cost more than the chat, so turning them off cuts that cost at once. They are off whenever the AI chat is.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Open sign-up</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>When off, no one gets a new account, whether by signing up or by signing in with a code, a link or another provider. People who already have an account still sign in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Birthdate and gender in the profile</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>When off, the profile stops asking for them, and what users already entered is kept.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Off for everyone, admins included</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Signed-in users</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Everyone, visitors included</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>This feature is turned off.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>This app isn't taking new accounts right now.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>If you were invited, sign in with the email or phone number the invitation was sent to.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>Switch features off, cut the cost</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>Is the AI running up a bill? Turn off voice calls, or keep the AI chat to signed-in users, on your app's settings page. The server turns away the next question or call at once, with no developer and no new release.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>Your app's settings page comes with these switches, and the AI you build with adds one for any feature of yours. The people who run the business change them themselves.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>Everyone, signed-in users only, or no one.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>Signed-in users or no one. How long a call lasts is yours to set too, for everyone or for each user group.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>Sign-up</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>Open, or by invitation only.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>Birthdate and gender</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>Asked in the profile, or not, to collect less personal data.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>The server enforces every switch, so an app that is already open can't get around it. A call already under way ends at its time limit.</value>
+  </data>
 </root>

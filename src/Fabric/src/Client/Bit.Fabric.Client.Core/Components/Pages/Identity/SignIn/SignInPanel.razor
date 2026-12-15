@@ -136,7 +136,7 @@
                                     <BitLink OnClick="() => ChangeSignInPanelType(SignInPanelType.Otp)">@Localizer[nameof(AppStrings.SignInByOtp)]</BitLink>
                                 }
 
-                                @if (internalSignInPanelType is SignInPanelType.Full)
+                                @if (internalSignInPanelType is SignInPanelType.Full && FeatureSwitches.SignUp)
                                 {
                                     <BitText Align="BitTextAlign.Center" Typography="BitTypography.Body2">
                                         @Localizer[nameof(AppStrings.DontHaveAccountMessage)]

@@ -51,7 +51,7 @@
                                          Typography="BitTypography.Caption1">@speechTimeLeft.ToString(@"m\:ss")</BitText>
                             </BitStack>
                         }
-                        @if (isVoiceCallSupported)
+                        @if (isVoiceCallSupported && FeatureSwitches.VoiceCalls is not FeatureAccess.Off)
                         {
                             <BitButton IconOnly
                                        Variant="BitVariant.Text"

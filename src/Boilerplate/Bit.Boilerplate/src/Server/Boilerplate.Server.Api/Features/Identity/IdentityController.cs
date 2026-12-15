@@ -77,6 +77,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             return;
         }
 
+        EnsureSignUpIsOpen();
+
         var userToAdd = new User { LockoutEnabled = true };
 
         await userStore.SetUserNameAsync(userToAdd, request.UserName!, cancellationToken);
@@ -102,9 +104,24 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
         var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithMembersRole(request, request.Password); // Check out SignInModalService for more details
+                    ?? await CreateUser(request, request.Password); // Check out SignInModalService for more details
 
         await SignIn(request, user, cancellationToken);
+    }
+
+    /// <summary>The account a sign-in by a one-time code, a magic link or a password creates for someone who has none, unless sign-up is closed.</summary>
+    private async Task<User> CreateUser(IdentityRequestDto request, string? password = null)
+    {
+        EnsureSignUpIsOpen();
+
+        return await userManager.CreateUserWithMembersRole(request, password);
+    }
+
+    /// <summary>Closed sign-up (See <see cref="FeatureSwitches.SignUp"/>) creates no account here; one that exists, such as an invitee's, still signs in.</summary>
+    private void EnsureSignUpIsOpen()
+    {
+        if (AppSettings.FeatureSwitches.SignUp is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.SignUpClosed)]);
     }
 
     private async Task SignIn(SignInRequestDto request, User user, CancellationToken cancellationToken)
@@ -529,7 +546,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
         var user = await userManager.FindUser(request)
-                    ?? await userManager.CreateUserWithMembersRole(request); // Check out SignInModalService for more details
+                    ?? await CreateUser(request); // Check out SignInModalService for more details
 
         if (await userConfirmation.IsConfirmedAsync(userManager, user) is false)
         {

@@ -2903,4 +2903,118 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="AppSettingsOff" xml:space="preserve">
     <value>Off</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI chat</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Voice calls with the AI</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Who can talk to the AI by voice, for as long as their user group's quota allows. Calls cost more than the chat, so turning them off cuts that cost at once. They are off whenever the AI chat is.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Open sign-up</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>When off, no one gets a new account, whether by signing up or by signing in with a code, a link or another provider. People who already have an account still sign in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Birthdate and gender in the profile</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>When off, the profile stops asking for them, and what users already entered is kept.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Off for everyone, admins included</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Signed-in users</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Everyone, visitors included</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>This feature is turned off.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>This app isn't taking new accounts right now.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>If you were invited, sign in with the email or phone number the invitation was sent to.</value>
+  </data>
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>Examples</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>These are examples of quotas this tab can hold, and can't be changed. A developer adds real ones in code, in AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>These are examples of settings this page can hold, and can't be changed. A developer adds real ones in code, as a property with [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>These are examples of feature switches this page can hold, and can't be changed. A developer adds real ones in code, as a property with [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>Projects a user can create</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>How many projects each user can have at a time.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>Upload storage in MB</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>Space for the files each user uploads.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>Emails and SMS a month</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>What the app sends for each user, such as reminders.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>Maintenance banner</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>A line at the top of every page, such as before planned work.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>The app will be down for a short while on Sunday night for maintenance.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>Support email</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>Shown in the footer, for customers to write to.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>Free trial in days</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>How long a new customer uses the paid plan for free.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>New dashboard (beta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>Try a new page with signed-in users before everyone gets it.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>Guest checkout</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>Customers buy without making an account first.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>Referral program</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>Customers invite friends and both get a reward.</value>
+  </data>
 </root>

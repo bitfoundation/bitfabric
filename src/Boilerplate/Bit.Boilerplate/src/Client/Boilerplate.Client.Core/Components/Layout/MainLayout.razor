@@ -30,7 +30,9 @@
                         <AppConsentBanner />
 
                         @*#if (signalR == true)*@
-                        <AppAiChatPanel />
+                        <FeatureView Access="clientCoreSettings.FeatureSwitches.AiChat">
+                            <AppAiChatPanel />
+                        </FeatureView>
                         @*#endif*@
 
                     </CascadingValue>

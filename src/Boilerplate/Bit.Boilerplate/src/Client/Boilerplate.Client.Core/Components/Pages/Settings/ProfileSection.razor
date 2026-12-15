@@ -70,22 +70,25 @@
                                   Placeholder="@Localizer[nameof(AppStrings.FullName)]" />
                     <ValidationMessage For="@(() => editUserDto.FullName)" />
 
-                    <BitDatePicker Responsive @bind-Value="editUserDto.BirthDate"
-                                   DisableFuture
-                                   ShowClearButton
-                                   Label="@Localizer[nameof(AppStrings.BirthDate)]"
-                                   GoToTodayTitle="@Localizer[nameof(AppStrings.GoToToday)]"
-                                   Placeholder="@Localizer[nameof(AppStrings.SelectBirthDate)]" />
-                    <ValidationMessage For="@(() => editUserDto.BirthDate)" />
+                    @if (FeatureSwitches.BirthDateAndGender)
+                    {
+                        <BitDatePicker Responsive @bind-Value="editUserDto.BirthDate"
+                                       DisableFuture
+                                       ShowClearButton
+                                       Label="@Localizer[nameof(AppStrings.BirthDate)]"
+                                       GoToTodayTitle="@Localizer[nameof(AppStrings.GoToToday)]"
+                                       Placeholder="@Localizer[nameof(AppStrings.SelectBirthDate)]" />
+                        <ValidationMessage For="@(() => editUserDto.BirthDate)" />
 
-                    <BitChoiceGroup Horizontal
-                                    @bind-Value="editUserDto.Gender"
-                                    TItem="BitChoiceGroupOption<Gender?>" TValue="Gender?"
-                                    Label="@Localizer[nameof(AppStrings.Gender)]">
-                        <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Male" Text="@Localizer[nameof(AppStrings.GenderMale)]" />
-                        <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Female" Text="@Localizer[nameof(AppStrings.GenderFemale)]" />
-                        <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Other" Text="@Localizer[nameof(AppStrings.GenderOther)]" />
-                    </BitChoiceGroup>
+                        <BitChoiceGroup Horizontal
+                                        @bind-Value="editUserDto.Gender"
+                                        TItem="BitChoiceGroupOption<Gender?>" TValue="Gender?"
+                                        Label="@Localizer[nameof(AppStrings.Gender)]">
+                            <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Male" Text="@Localizer[nameof(AppStrings.GenderMale)]" />
+                            <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Female" Text="@Localizer[nameof(AppStrings.GenderFemale)]" />
+                            <BitChoiceGroupOption TValue="Gender?" Value="@Gender.Other" Text="@Localizer[nameof(AppStrings.GenderOther)]" />
+                        </BitChoiceGroup>
+                    }
 
                     <BitButton Loading="isSaving"
                                ButtonType="BitButtonType.Submit"

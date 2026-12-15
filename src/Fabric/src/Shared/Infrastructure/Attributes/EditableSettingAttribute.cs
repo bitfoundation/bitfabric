@@ -43,6 +43,7 @@ public partial class EditableSettingsMetadataAttribute(string propertyName, Type
 public enum AppSettingGroup
 {
     General,
+    Features,
     Security,
     AI,
     Advanced

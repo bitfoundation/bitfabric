@@ -50,6 +50,9 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
     /// </summary>
     [AutoInject] protected AbsoluteServerAddressProvider AbsoluteServerAddress { get; set; } = default!;
 
+    /// <summary>The features turned on or off on the App settings page, as this app started with them.</summary>
+    protected FeatureSwitches FeatureSwitches => field ??= serviceProvider.GetRequiredService<ClientCoreSettings>().FeatureSwitches;
+
 
     private CancellationTokenSource? cts = new();
     protected CancellationToken CurrentCancellationToken

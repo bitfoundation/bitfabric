@@ -1,0 +1,14 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.example {
+    gap: 0.25rem;
+    display: flex;
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    border: 1px dashed $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+}
+
+.value {
+    margin-top: 0.25rem;
+}

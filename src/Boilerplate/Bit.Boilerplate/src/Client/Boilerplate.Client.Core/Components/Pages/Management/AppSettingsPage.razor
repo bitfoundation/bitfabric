@@ -164,8 +164,15 @@
                         }
                     </section>
                 }
+
+                @if (group.Key is AppSettingGroup.Features)
+                {
+                    <CapabilityExamples Kind="CapabilityExampleKind.Switches" />
+                }
             </BitStack>
         }
+
+        <CapabilityExamples Kind="CapabilityExampleKind.Settings" />
     }
 
     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="technical-hint">

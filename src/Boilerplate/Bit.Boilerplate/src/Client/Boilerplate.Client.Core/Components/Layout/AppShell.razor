@@ -32,13 +32,16 @@
                                                      AriaLabel="@Localizer[nameof(AppStrings.SignInByModal)]">
                                         @Localizer[nameof(AppStrings.SignInByModal)]
                                     </BitActionButton>
-                                    <BitActionButton IconOnly="isNavPanelToggled"
-                                                     IconName="@BitIconName.AddFriend"
-                                                     Title="@Localizer[nameof(AppStrings.SignUp)]"
-                                                     AriaLabel="@Localizer[nameof(AppStrings.SignUp)]"
-                                                     Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                        @Localizer[nameof(AppStrings.SignUp)]
-                                    </BitActionButton>
+                                    @if (FeatureSwitches.SignUp)
+                                    {
+                                        <BitActionButton IconOnly="isNavPanelToggled"
+                                                         IconName="@BitIconName.AddFriend"
+                                                         Title="@Localizer[nameof(AppStrings.SignUp)]"
+                                                         AriaLabel="@Localizer[nameof(AppStrings.SignUp)]"
+                                                         Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
+                                            @Localizer[nameof(AppStrings.SignUp)]
+                                        </BitActionButton>
+                                    }
                                 </NotAuthorized>
                             </AuthorizeView>
                             @if (isNavPanelToggled is false)

@@ -60,6 +60,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             return;
         }
 
+        EnsureSignUpIsOpen();
+
         var userToAdd = new User { LockoutEnabled = true };
 
         await userStore.SetUserNameAsync(userToAdd, request.UserName!, cancellationToken);
@@ -170,9 +172,18 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     /// </summary>
     private async Task<User> CreateAtSignIn(IdentityRequestDto request, string? password = null)
     {
+        EnsureSignUpIsOpen();
+
         var user = await userManager.CreateUserWithMembersRole(request, password);
         GrowthMetrics.AccountCreated(GrowthMetrics.ViaSignIn);
         return user;
+    }
+
+    /// <summary>Closed sign-up (See <see cref="FeatureSwitches.SignUp"/>) creates no account here; one that exists, such as an invitee's, still signs in.</summary>
+    private void EnsureSignUpIsOpen()
+    {
+        if (AppSettings.FeatureSwitches.SignUp is false)
+            throw new BadRequestException(Localizer[nameof(AppStrings.SignUpClosed)]);
     }
 
     private BadRequestException UserLockedOutException(User user)

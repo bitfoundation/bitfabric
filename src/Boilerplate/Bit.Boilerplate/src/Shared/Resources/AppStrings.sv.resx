@@ -2903,4 +2903,118 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Bilder som bifogats meddelanden i AI-chatten tas bort efter denna tid.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Funktioner</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI-chatt</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Röstsamtal med AI:n</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Vem som kan prata med AI:n, så länge som kvoten för deras användargrupp tillåter. Samtal kostar mer än chatten, så att stänga av dem sänker den kostnaden direkt. De är avstängda när AI-chatten är det.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Öppen registrering</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>När den är avstängd får ingen ett nytt konto, varken genom att registrera sig eller genom att logga in med en kod, en länk eller en annan leverantör. Den som redan har ett konto loggar fortfarande in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Födelsedatum och kön i profilen</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>När det är avstängt frågar profilen inte längre efter dem, och det användarna redan har angett sparas.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Av för alla, även administratörer</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Inloggade användare</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Alla, även besökare</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Den här funktionen är avstängd.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Den här appen tar inte emot nya konton just nu.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Om du har blivit inbjuden loggar du in med den e-postadress eller det telefonnummer som inbjudan skickades till.</value>
+  </data>
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>Exempel</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>Det här är exempel på kvoter som den här fliken kan innehålla, och de går inte att ändra. En utvecklare lägger till riktiga kvoter i koden, i AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>Det här är exempel på inställningar som den här sidan kan innehålla, och de går inte att ändra. En utvecklare lägger till riktiga inställningar i koden, som en egenskap med [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>Det här är exempel på funktionsbrytare som den här sidan kan innehålla, och de går inte att ändra. En utvecklare lägger till riktiga brytare i koden, som en egenskap med [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>Projekt som en användare kan skapa</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>Hur många projekt varje användare kan ha samtidigt.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>Lagring för uppladdningar i MB</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>Utrymme för filerna som varje användare laddar upp.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>E-post och sms per månad</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>Det appen skickar för varje användare, till exempel påminnelser.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>Underhållsbanner</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>En rad högst upp på varje sida, till exempel före planerat arbete.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>Appen är nere en kort stund på söndagskvällen för underhåll.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>Supportadress</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>Visas i sidfoten så att kunderna kan skriva dit.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>Gratis provperiod i dagar</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>Hur länge en ny kund använder den betalda planen gratis.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>Ny instrumentpanel (beta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>Prova en ny sida med inloggade användare innan alla får den.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>Köp som gäst</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>Kunderna handlar utan att först skapa ett konto.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>Värvningsprogram</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>Kunderna bjuder in vänner och båda får en belöning.</value>
+  </data>
 </root>

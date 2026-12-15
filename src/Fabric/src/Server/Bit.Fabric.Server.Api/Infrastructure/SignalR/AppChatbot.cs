@@ -114,7 +114,7 @@ public partial class AppChatbot
                 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = culture;
             }
 
-            if (Refusal(request, out var retryAfter) is { } refusal)
+            if (Refusal(request, user, out var retryAfter) is { } refusal)
             {
                 await events.WriteAsync(Refused(refusal, retryAfter), cancellationToken);
                 return;
@@ -244,9 +244,12 @@ public partial class AppChatbot
     private static BitAiErrorEvent Failure(string? message, bool retryable) => new(new BitAiError(message ?? "The answer could not be written.") { IsRetryable = retryable });
 
     /// <summary>Why a question isn't answered, if it isn't, and - when that's the per-minute limit - how long until it would be.</summary>
-    private KnownException? Refusal(BitAiRequest request, out TimeSpan? retryAfter)
+    private KnownException? Refusal(BitAiRequest request, ClaimsPrincipal user, out TimeSpan? retryAfter)
     {
         retryAfter = null;
+
+        if (appSettings.FeatureSwitches.AiChat.Allows(user) is false)
+            return appSettings.FeatureSwitches.AiChat is FeatureAccess.Off ? new ForbiddenException(localizer[nameof(AppStrings.FeatureTurnedOff)]) : new UnauthorizedException();
 
         // The question is the last message, the user's; anything else is a request this panel never sends.
         if (request.Messages is not [.., { Role.IsUser: true } question] || question.GetText().Length > AiChatMessage.MaxContentLength)

@@ -96,6 +96,7 @@ public static partial class AppSettingsCatalog
             var range = setting.ValidationAttributes.OfType<RangeAttribute>().FirstOrDefault();
             var length = setting.ValidationAttributes.OfType<StringLengthAttribute>().FirstOrDefault();
             var configured = configuration.GetValueWithoutSavedAppSettings(setting.Key);
+            var choices = setting.Kind is AppSettingKind.Choice ? Choices(setting) : null;
 
             return new EditableSettingDto
             {
@@ -105,10 +106,8 @@ public static partial class AppSettingsCatalog
                 Group = setting.Attribute.Group,
                 Scope = setting.Attribute.Scope,
                 Kind = setting.Kind,
-                Choices = setting.Kind is AppSettingKind.Choice ? Enum.GetNames(setting.ValueType) : null,
-                ChoiceNames = setting.Kind is AppSettingKind.Choice
-                    ? [.. Enum.GetNames(setting.ValueType).Select(name => setting.ValueType.GetField(name)!.GetCustomAttribute<DisplayAttribute>()?.Name ?? name)]
-                    : null,
+                Choices = choices,
+                ChoiceNames = choices is null ? null : [.. choices.Select(name => setting.ValueType.GetField(name)!.GetCustomAttribute<DisplayAttribute>()?.Name ?? name)],
                 Minimum = range is null ? null : Format(range.Minimum),
                 Maximum = range is null ? null : Format(range.Maximum),
                 MinimumLength = length?.MinimumLength is > 0 ? length.MinimumLength : null,
@@ -119,6 +118,14 @@ public static partial class AppSettingsCatalog
                              : TryParse(setting, configured, out var parsed) ? Format(parsed) : configured
             };
         })];
+    }
+
+    /// <summary>The names of a choice's values, only those its <see cref="AllowedValuesAttribute"/> offers where it has one.</summary>
+    private static string[] Choices(EditableSetting setting)
+    {
+        var allowed = setting.ValidationAttributes.OfType<AllowedValuesAttribute>().FirstOrDefault();
+
+        return [.. Enum.GetNames(setting.ValueType).Where(name => allowed is null || allowed.IsValid(Enum.Parse(setting.ValueType, name)))];
     }
 
     /// <summary>Writes a value the way configuration writes it, which is how a row stores it.</summary>

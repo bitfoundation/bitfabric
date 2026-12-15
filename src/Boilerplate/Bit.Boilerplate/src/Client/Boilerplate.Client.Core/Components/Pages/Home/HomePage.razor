@@ -94,15 +94,18 @@
 
         @*#if (module == "Sales")*@
         @*#if (signalR == true)*@
-        <BitSearchBox ReadOnly
-                      Underlined
-                      ShowSearchButton
-                      Style="width:80%"
-                      Color="BitColor.Secondary"
-                      AriaLabel="@Localizer[nameof(AppStrings.SearchProducts)]"
-                      Placeholder="@Localizer[nameof(AppStrings.SearchProducts)]"
-                      OnSearch="WrapHandled(HandleOnSearchBoxClick)"
-                      @onclick="WrapHandled(HandleOnSearchBoxClick)" />
+        @* It opens the AI chat. *@
+        <FeatureView Access="FeatureSwitches.AiChat">
+            <BitSearchBox ReadOnly
+                          Underlined
+                          ShowSearchButton
+                          Style="width:80%"
+                          Color="BitColor.Secondary"
+                          AriaLabel="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          Placeholder="@Localizer[nameof(AppStrings.SearchProducts)]"
+                          OnSearch="WrapHandled(HandleOnSearchBoxClick)"
+                          @onclick="WrapHandled(HandleOnSearchBoxClick)" />
+        </FeatureView>
         @*#endif*@
 
         <ProductsCarousel />
