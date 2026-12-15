@@ -215,7 +215,7 @@
                                             OnRevoke="DeleteClaims" />
                         </BitPivotItem>
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Quota)]" Key="quota">
-                            <QuotasEditor Claims="selectedRoleClaims"
+                            <QuotasEditor Claims="@(isAdminRole ? AdminRoleQuotas(selectedRole.Name) : selectedRoleClaims)"
                                           Defaults="quotaDefaults"
                                           Disabled="@(IsSelectedRoleLoaded is false || isAdminRole)"
                                           Hint="@Localizer[nameof(AppStrings.UserGroupQuotaHint)]"

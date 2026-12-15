@@ -33,6 +33,7 @@ public partial class RolesPage
 
     [AutoInject] IRoleManagementController roleManagementController = default!;
     [AutoInject] Keyboard keyboard = default!;
+    [AutoInject] SharedSettings sharedSettings = default!;
 
 
     protected override async Task OnInitAsync()
@@ -257,6 +258,13 @@ public partial class RolesPage
     {
         return [.. AppFeatures.GetRoleImpliedFeatures(name => name == roleName)
                               .Select(f => new ClaimDto { ClaimType = AppClaimTypes.FEATURES, ClaimValue = f.Value })];
+    }
+
+    /// <summary>An admin group holds its quotas by its name too, each at its highest.</summary>
+    private List<ClaimDto> AdminRoleQuotas(string? roleName)
+    {
+        return [.. AppQuotas.GetRoleImpliedQuotas(name => name == roleName, sharedSettings)
+                            .Select(q => new ClaimDto { ClaimType = q.Quota.ClaimType, ClaimValue = q.Value.ToString(CultureInfo.InvariantCulture) })];
     }
 
     private async Task AddClaims(List<ClaimDto> claims)

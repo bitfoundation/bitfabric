@@ -11,6 +11,9 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 public record AppQuota(string ClaimType, string Name, string Description, int Min, bool AllowsUnlimited, string? RequiredFeature = null, Func<SharedSettings, int>? Max = null)
 {
     public int? MaxIn(SharedSettings settings) => Max?.Invoke(settings);
+
+    /// <summary>The most it gives: <see cref="AppQuotas.UNLIMITED"/> where it allows that, else its <see cref="Max"/>.</summary>
+    public int HighestIn(SharedSettings settings) => AllowsUnlimited ? AppQuotas.UNLIMITED : MaxIn(settings) ?? int.MaxValue;
 }
 
 /// <summary>
@@ -61,4 +64,20 @@ public static class AppQuotas
     ];
 
     public static AppQuota? Find(string? claimType) => All.FirstOrDefault(q => q.ClaimType == claimType);
+
+    /// <summary>
+    /// The quotas a role holds without a claim of its own: a role that implies features (See <see cref="AppFeatures.GetRoleImpliedFeatures"/>)
+    /// holds, at its highest, each quota whose <see cref="AppQuota.RequiredFeature"/>, if any, is among them. They are added to the
+    /// user's stored claims wherever those are read (UserClaimsService), so a new quota needs no stored number for the admin groups.
+    /// </summary>
+    public static (AppQuota Quota, int Value)[] GetRoleImpliedQuotas(Func<string, bool> containsRole, SharedSettings settings)
+    {
+        var features = AppFeatures.GetRoleImpliedFeatures(containsRole);
+
+        if (features.Length is 0)
+            return [];
+
+        return [.. All.Where(quota => quota.RequiredFeature is null || features.Any(feature => feature.Value == quota.RequiredFeature))
+                      .Select(quota => (quota, quota.HighestIn(settings)))];
+    }
 }

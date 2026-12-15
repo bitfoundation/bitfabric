@@ -25,7 +25,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Voice call minutes (`mx-v-c`), the longest voice call with the AI chatbot before it hangs up, default `AI:OpenAI:RealtimeMaxCallDuration`, 2 minutes. No `-1`, and at most `MaxVoiceCallMinutes` in the shared `appsettings.json`, 60, where the AI provider's realtime session ends. A call never outlasts that ceiling, even when a number stored before it was lowered, or the default, is higher.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it, and `g-admin` holds `-1`, since a global admin creates tenants from the All tenants page too.
+  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it.
 <!--#endif-->
   - Acceptance: a user in two groups with 2 and 5 has up to 5 privileged sessions, with `-1` in either one every session is privileged, and once both values are cleared they get the default again.
 - **A user's own features and quotas.** The Users page has Features and Quota tabs, the same as a group's, for whoever holds both `Users_View` and `Roles_Manage`. They show what the user's groups already give, and a feature that only a group gives can't be revoked there.
@@ -36,7 +36,14 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Each tenant's `t-admin` holds every feature but the `System` ones and managing every tenant.
 <!--#endif-->
   - `members` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
-  - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group.
+  - The admin groups also hold every quota at its highest, implied by their name like their features: `-1` where the quota allows it, else the most it takes. A quota only a feature's holders set goes only to an admin group that holds that feature.
+<!--#if (multitenant == true)-->
+    So a tenant's admin holds every quota but `mx-t`, and gives the tenant's users more than the default.
+<!--#endif-->
+  - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group. A global admin's own quotas are the highest.
+<!--#if (multitenant == true)-->
+    The admin of a tenant just created gives one of its users `-1` privileged sessions, but is refused any `mx-t`.
+<!--#endif-->
 - **Sample groups**, which an admin renames, changes or deletes like any other, show that a group is more than a level of access:
   - `premium` gets more of each quota, such as 5 privileged sessions.
   - `early-adopters` gets a new feature before everyone else: `Dashboard_Customize`, which `members` also has until the feature is meant for some people only.
@@ -63,6 +70,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **Features and quotas ride in the access token.** They are read again each time a token is issued, at sign-in and at every refresh, so checking one costs nothing per request. The price is that a change reaches a signed-in user at their next refresh, within the token's 5 minutes, not at once. A feature's value and a quota's claim type are short, like `1.1` or `mx-p-s`, because every one rides in every token, and each must be unique. A setting earns a quota only once code enforces it: a number nothing checks would mean nothing on a group or a user.
 - **Claims are an allow-list: features and the quotas in `AppQuotas`.** They are copied into their holders' tokens, so any other claim type a caller could store, like the role `g-admin`, would hand out every feature. `ClaimGrantRules` holds these rules once, for groups and users alike.
 - **Admins' features aren't stored.** They are added when the token is read, so what an admin can do changes with the code and needs no data migration.
+- **Admins' quotas aren't stored either.** They are added to the stored ones where those are read, when a token is issued (`UserClaimsService`), so a new quota reaches the admin groups at its highest with no seed row or data migration. Unlike the features, they aren't added when the token is read: a quota's ceiling can come from the settings, which the client's token reader doesn't have.
 - **A limit for some people is a quota, not the app-wide setting.** Raising the setting, or setting it to `-1`, lifts the limit for every user, not only the ones meant to get more. A group or a user carries the number, the highest wins, and the setting stays the default for everyone else.
 - **Booleans are features, numbers are quotas.** A switch that some people get is a feature, so the Quota tab only ever holds numbers. Settings for the whole app, and a feature on or off for everyone, are a later change.
 - **Early access, not A/B testing.** Giving a feature to a group first lets chosen people try it; nothing splits users at random or measures the result, so the texts never call it A/B testing.
