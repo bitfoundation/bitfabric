@@ -100,7 +100,7 @@ class Material {
     private static markEmptyFields() {
         if (Material.isActive() === false) return;
 
-        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.m3-field :is(input, textarea):not([placeholder])').forEach(input => {
+        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.m3-field :is(input, textarea):not([placeholder]), .m3-float input:not([placeholder])').forEach(input => {
             input.setAttribute('placeholder', ' ');
         });
 
