@@ -30,6 +30,8 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 - **Rows are kept for a year** (`Audit:RetentionDays`, 365), then a daily background job deletes them. Nobody changes or deletes a row in the app.
 - **A deleted user's rows stay**, shown as by Deleted user, with the IP and device of the rows they wrote erased.
 - **A user's personal data export includes their own rows.**
+- **A delete made on an old copy is refused.** A delete carries the `Version` the user loaded, so when someone changed the item since, it is refused with a conflict and writes no row, and the user reloads the item first. PostgreSQL and SQL Server check it in the database; on SQLite the check is welcome but not required.
+  - Acceptance: two users open the same category; the first renames it, then the second deletes it, which is refused: the category, its new name and the rename's row stay.
 
 ## Decisions
 
@@ -48,5 +50,6 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 - **The alert compares IPs, not devices**, using the sign-in rows the log already keeps as the history. A stolen password used from the same kind of browser still alerts; a mobile network that hands out a new IP sends more of them.
 - **Rows can't be changed and expire after a year.** A row an admin could edit or delete would prove nothing, and keeping every row for ever grows the table for a reason most apps don't have. An app that must keep them longer raises the setting.
 - **The log filters and pages on the server** with OData, since every change of every user adds to it.
+- **A delete a user makes goes through the change tracker, not `ExecuteDelete`.** `ExecuteDelete` skips `SaveChanges`, so it would write no row and has no values to show as before. The deletes users make from a page (a category, an ended session, a revoked feature or quota, a member taken out of a group or a tenant) load the item, take the `Version` the client sent where the item has one, as `ProductController.Delete` does, and `Remove` it, so `SaveChanges` refuses a stale one (2026-12-15, the founder's call). Retention jobs and personal data erasure keep `ExecuteDelete`: they aren't recorded.
 
 ## Open questions
