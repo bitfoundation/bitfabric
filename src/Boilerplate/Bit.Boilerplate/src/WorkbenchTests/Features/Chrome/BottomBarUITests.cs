@@ -77,6 +77,50 @@ public class BottomBarUITests : AppViewPageTest
         await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToBeVisibleAsync();
     }
 
+    // On a phone the bar takes room from the page only at its top: it leaves the screen as the page scrolls down and is back
+    // at the top, rather than covering the page all the way down.
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
+    public async Task OnAPhone_TheBottomBar_Should_LeaveAsThePageScrollsDownAndComeBackAtItsTop(WorkbenchSurface surface)
+    {
+        var bar = Page.Locator(".app-bottom-bar");
+        //#if (signalR == true)
+        var chatButton = Page.Locator(".open-panel-button");
+        //#endif
+
+        // How far past the screen's edge the bar goes: Glass draws a 1.5rem scroll edge over its tab bar, which would stay as a band.
+        foreach (var (design, beyond) in new[] { ("fluent2", 0), ("material", 0), ("glass", 24) })
+        {
+            await OpenPreview("settings", $"?design={design}");
+
+            await Expect(bar).ToBeInViewportAsync(new() { Ratio = 1 });
+            var barTop = await TopOf(bar);
+            //#if (signalR == true)
+            Assert.IsLessThanOrEqualTo(barTop, await BottomOf(chatButton), $"In {design}, the AI chat's button sits above the bar.");
+            //#endif
+
+            await ScrollThePageTo(400);
+
+            await WorkbenchTestReviewer.WaitFor(() => TopOf(bar), top => top >= Page.ViewportSize!.Height + beyond);
+            //#if (signalR == true)
+            // It comes down into the room the bar leaves rather than floating over it.
+            await WorkbenchTestReviewer.WaitFor(() => BottomOf(chatButton), bottom => bottom > barTop);
+            //#endif
+
+            await ScrollThePageTo(0);
+
+            await Expect(bar).ToBeInViewportAsync(new() { Ratio = 1 });
+            //#if (signalR == true)
+            await WorkbenchTestReviewer.WaitFor(() => BottomOf(chatButton), bottom => bottom <= barTop);
+            //#endif
+        }
+    }
+
+    private Task ScrollThePageTo(int top) => Page.EvaluateAsync($"top => document.getElementById('{BitAppShell.ContainerId}').scrollTo({{ top, behavior: 'instant' }})", top);
+
+    private static Task<double> TopOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().top");
+
+    private static Task<double> BottomOf(ILocator element) => element.EvaluateAsync<double>("element => element.getBoundingClientRect().bottom");
+
     // A phone's view is always narrow enough for the bottom bar, which goes away only in a wide view.
     [TestMethod, OnDesktops]
     public async Task AWideView_Should_HaveNoBottomBar(WorkbenchSurface surface)
