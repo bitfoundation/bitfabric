@@ -312,7 +312,6 @@
     --bit-SearchBox-border-color: transparent;
     --bit-SearchBox-hover-border-color: transparent;
     --bit-SearchBox-font-size: #{glass-pt(17)};
-    --bit-SearchBox-padding: 0.625rem;
     --bit-SearchBox-icon-color: #{glass(label-2)};
     --bit-SearchBox-placeholder-color: #{glass(label-2)};
 
@@ -1153,6 +1152,11 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
     .glass-search {
         border-width: 1px;
         border-radius: 9999px;
+    }
+
+    // Its text starts right past the magnifier and stops 10pt before the capsule's end.
+    .glass-search .glass-search-input {
+        padding-inline: 0 0.625rem;
     }
 
     .glass-search:focus-within {

@@ -26,7 +26,7 @@ public static class GlassDesignSystem
             new BitActionButtonParams { Classes = new() { Root = "glass-plain-button" } },
             new BitToggleButtonParams { Classes = new() { Root = "glass-button" } },
             new BitTextFieldParams { Classes = new() { FieldGroup = "glass-field" } },
-            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "glass-search", Callout = "glass-md glass-menu", SuggestItemButton = "glass-menu-item" } },
+            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "glass-search", Input = "glass-search-input", Callout = "glass-md glass-menu", SuggestItemButton = "glass-menu-item" } },
             new BitNumberFieldParams
             {
                 IncrementIconName = BitIconName.Add,
