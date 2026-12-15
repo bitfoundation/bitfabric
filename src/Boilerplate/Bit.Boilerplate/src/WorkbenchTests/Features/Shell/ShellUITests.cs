@@ -543,6 +543,27 @@ public class ShellUITests : ShellPageTest
     }
 
     [TestMethod, OnDesktops]
+    public async Task TheShellsMenus_Should_TakeTheProjectsDesignSystemsClasses(WorkbenchSurface surface)
+    {
+        var parameters = AppDesignSystems.Current.CreateParameters().ToArray();
+        var menuCallout = parameters.OfType<BitMenuButtonParams>().SingleOrDefault()?.Classes?.Callout;
+        var dropdownCallout = parameters.OfType<BitDropdownParams<BitDropdownItem<string>, string>>().SingleOrDefault()?.Classes?.Callout;
+
+        if (menuCallout is null || dropdownCallout is null) Assert.Inconclusive($"{AppDesignSystems.Current.Name} gives a menu's and a dropdown's callout no classes.");
+
+        await OpenWorkbench("theme");
+
+        // Its tokens reach the shell through the html's data-design-system, so its classes must too: Glass's tokens make a
+        // callout transparent for the glass its class draws.
+        await Page.Locator(".section-switcher").First.ClickAsync();
+        await Expect(Page.Locator($".section-switcher-callout.{menuCallout.Split(' ')[0]}")).ToBeVisibleAsync();
+        await Page.Keyboard.PressAsync("Escape");
+
+        await Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device }).ClickAsync();
+        await Expect(Page.Locator($".{dropdownCallout.Split(' ')[0]}").Filter(new() { Has = Page.GetByRole(AriaRole.Option).First })).ToBeVisibleAsync();
+    }
+
+    [TestMethod, OnDesktops]
     public async Task ADevice_Should_BePickedFromTheList(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme");
