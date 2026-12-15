@@ -427,6 +427,11 @@
     @if $theme == 1 {
         --bit-Link-color: var(--bit-clr-pri-hover);
         --bit-Link-hover-color: var(--bit-clr-pri-dark);
+        // A fill button a component colors itself, like a message box's Ok, is the brand too, as in dark.
+        --bit-Button-fill-background: var(--bit-clr-pri);
+        --bit-Button-fill-hover-background: var(--bit-clr-pri-hover);
+        --bit-Button-fill-active-background: var(--bit-clr-pri-active);
+        --bit-Button-fill-color: var(--bit-clr-pri-text);
     }
     @else {
         --bit-Link-color: var(--bit-clr-pri);
@@ -786,6 +791,16 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-status-dismiss {
         color: var(--bit-clr-fg-sec);
+    }
+
+    // Buttons a component colors for what they mean, like a chat's suggestions or a risky Allow, keep their own colors.
+    .fluent2-own-colors {
+        --bit-Button-fill-background: initial;
+        --bit-Button-fill-hover-background: initial;
+        --bit-Button-fill-active-background: initial;
+        --bit-Button-fill-color: initial;
+        --bit-Button-fill-hover-color: initial;
+        --bit-Button-fill-active-color: initial;
     }
 
     // Fluent's skeleton has one stencil color, whatever background an instance asks for.
