@@ -83,7 +83,8 @@ public class AppDesignSystemsTests
     /// <summary>
     /// An instance's Classes replaces its BitParams' as a whole, so one that a design system gives classes to and that passes
     /// classes of its own passes them through DesignSystemClasses, or it is drawn without the design system: a Glass panel with
-    /// no glass at all. Markup that names a design system's own classes is that design system's, and is left as it is.
+    /// no glass at all. Markup that names a design system's own classes, or classes the design systems' styles name, is
+    /// styled by them there, and is left as it is.
     /// </summary>
     [TestMethod]
     public void AnInstanceWithClassesOfItsOwn_Should_KeepTheDesignSystemsClasses()
@@ -98,13 +99,21 @@ public class AppDesignSystemsTests
 
         var src = ProjectSource();
         var instance = new Regex(@"<(?<component>Bit\w+)\b[^<]*?\bClasses=""@\(new\(\)(?<classes>.*?\})\)""", RegexOptions.Singleline);
+        var designSystemStyles = string.Concat(Directory.EnumerateFiles(Path.Combine(src, "Client", "Boilerplate.Client.Core", "DesignSystems"), "*.scss", SearchOption.AllDirectories)
+            .Select(File.ReadAllText));
+
+        bool StyledByTheDesignSystems(string classes) =>
+            Regex.IsMatch(classes, @"""(glass|m3|fluent2)-")
+            || Regex.Matches(classes, @"""(?<names>[^""]+)""")
+                .SelectMany(literal => literal.Groups["names"].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                .Any(name => Regex.IsMatch(designSystemStyles, $@"\.{Regex.Escape(name)}(?![\w-])"));
 
         var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.razor", SearchOption.AllDirectories)
                             .Concat(Directory.EnumerateFiles(Path.Combine(src, "Workbench", "Components", "Chrome"), "*.razor", SearchOption.AllDirectories))
                         where file.Contains($"{Path.DirectorySeparatorChar}DesignSystems{Path.DirectorySeparatorChar}") is false
                         from Match match in instance.Matches(File.ReadAllText(file))
                         let component = match.Groups["component"].Value
-                        where styled.Contains(component) && Regex.IsMatch(match.Groups["classes"].Value, @"""(glass|m3|fluent2)-") is false
+                        where styled.Contains(component) && StyledByTheDesignSystems(match.Groups["classes"].Value) is false
                         select $"{Path.GetRelativePath(src, file)}: {component}").ToArray();
 
         Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));

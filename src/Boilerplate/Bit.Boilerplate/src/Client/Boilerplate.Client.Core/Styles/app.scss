@@ -164,7 +164,8 @@ html, body, #app-container {
     }
 }
 
-// A sheet keeps clear of the home indicator, and a long list scrolls in it, as it does in the menu wider screens show.
+// A sheet keeps clear of the home indicator, and a long list scrolls in it, as it does in the menu wider screens show, which
+// keeps off the screen's edge the bar reaches.
 .app-more-sheet {
     .app-more-list {
         max-height: calc(100dvh - 6rem);
@@ -173,6 +174,14 @@ html, body, #app-container {
 
     @include lt-sm {
         padding: 0.5rem 0.5rem calc(#{$bit-env-inset-bottom} + 0.5rem);
+    }
+
+    @include gt-xs {
+        translate: -0.5rem 0;
+
+        &:dir(rtl) {
+            translate: 0.5rem 0;
+        }
     }
 }
 
