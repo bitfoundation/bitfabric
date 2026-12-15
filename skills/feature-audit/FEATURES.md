@@ -255,8 +255,8 @@ What today's apps are expected to have, whatever they're built with. Your own bu
 | email-in-language | Emails in the user's language | 2 | Each email is written in its reader's language. | code |
 | email-deliverability | Email deliverability | 3 | SPF, DKIM and DMARC are set, so emails don't land in spam. | you |
 | sms | Text messages | 3 | The app sends SMS for codes and alerts. | code |
-| whatsapp | WhatsApp messages | 2 | The app sends codes and notifications over WhatsApp. | code |
-| telegram | Telegram messages | 1 | The app sends notifications through a Telegram bot. | code |
+| whatsapp | WhatsApp messages | 2 | The app sends codes or notifications over WhatsApp. | code |
+| telegram | Telegram messages | 1 | The app sends codes or notifications through Telegram. | code |
 | web-push | Web push notifications | 3 | Notifications reach users through the browser, even with the site closed. | code |
 | android-push | Android push notifications | 4 | Notifications reach the Android app. | code |
 | ios-push | iOS push notifications | 4 | Notifications reach the iPhone and iPad app. | code |
