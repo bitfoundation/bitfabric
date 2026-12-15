@@ -34,7 +34,7 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
     /// <summary>
     /// One store never sees, keeps in a cache, links to or wakes another store's data: no browser or CDN holds an answer
-    /// filtered by a store for whoever comes next, a tenant admin can't manage another store's users nor learn who is a
+    /// filtered by a store for whoever comes next, a tenant admin can't see or manage another store's users without Users_Manage_Global, nor learn who is a
     /// global admin from trying, the database refuses a link across stores, a store's change reaches only its own open
     /// dashboards, and a member of a second store is served her own catalogue, even right after an anonymous visitor.
     /// </summary>
@@ -96,7 +96,7 @@ public partial class ATenantSeesOnlyItsOwnDataTests
         await using (var globalAdminClient = server.CreateAppClient())
         {
             // A store of her own makes her its admin, with every global admin feature but managing every store.
-            var (adminEmail, _) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
+            var (adminEmail, adminUserId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
             await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
 
             var tenant = await adminClient.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
@@ -128,6 +128,22 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
             await Assert.ThrowsExactlyAsync<BadRequestException>(() => userManagement.RevokeAllUserSessions(outsiderUserId, cancellationToken),
                 "Inside her store the global admin guard has to answer, or the assertions above pass for the wrong reason.");
+
+            // ---- Users_Manage_Global, not managing every store, is what lists every store's users ----
+            var theGlobalAdmin = new ODataQuery { Filter = $"Id eq {globalAdminUserId}" }.ToString()!;
+            Assert.IsEmpty((await userManagement.WithQuery(theGlobalAdmin).GetUsers(cancellationToken)).Items, "Her Users page lists a user outside her store.");
+
+            await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+            {
+                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+                await dbContext.UserClaims.AddAsync(new() { UserId = adminUserId, TenantId = tenant.Id, ClaimType = AppClaimTypes.FEATURES, ClaimValue = AppFeatures.Management.Users_Manage_Global }, cancellationToken);
+                await dbContext.SaveChangesAsync(cancellationToken);
+            }
+
+            var admin = IAuthTokenProvider.ParseAccessToken(await adminClient.AuthManager.RefreshToken(requestedBy: nameof(ATenantSeesOnlyItsOwnData)), validateExpiry: false);
+            Assert.IsFalse(admin.HasFeature(AppFeatures.Management.Tenant_Manage_Global), "The rest of this check would prove nothing about Users_Manage_Global.");
+
+            Assert.HasCount(1, (await userManagement.WithQuery(theGlobalAdmin).GetUsers(cancellationToken)).Items, "Users_Manage_Global doesn't list every store's users.");
         }
 
         //#if (module == "Admin" || module == "Sales")

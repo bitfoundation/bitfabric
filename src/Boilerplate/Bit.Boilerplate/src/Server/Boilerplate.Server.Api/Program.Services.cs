@@ -841,8 +841,12 @@ public static partial class Program
             .AddDefaultTokenProviders()
             .AddUserManager<AppUserManager>()
             .AddErrorDescriber<AppIdentityErrorDescriber>()
+            .AddUserValidator<DisposableEmailValidator>()
             .AddClaimsPrincipalFactory<AppUserClaimsPrincipalFactory>()
             .AddApiEndpoints();
+
+        // One inbox, one account: an email's lookup key is the inbox it reaches (See AppLookupNormalizer)
+        services.Replace(ServiceDescriptor.Singleton<ILookupNormalizer, AppLookupNormalizer>());
 
         services.AddScoped<UserClaimsService>();
         services.AddScoped<ClaimGrantRules>();

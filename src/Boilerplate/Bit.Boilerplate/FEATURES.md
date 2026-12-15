@@ -62,6 +62,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 <!--#else-->
 - **Bot protection on sign-up**: A CAPTCHA or similar check stops scripts from creating accounts. This project was created without it: the `template-diff` skill brings it in with `captcha == "reCaptcha"`.
 <!--#endif-->
+- **Disposable email blocking**: Sign-ups from throwaway email domains are refused.
 - **Stay signed in** (`specs/sessions.md`): Users stay signed in across visits until they sign out.
 - **Short-lived tokens that renew** (`specs/sessions.md`): Access expires quickly and renews silently, so a stolen token is worth little.
 - **Active sessions** (`specs/sessions.md`): Users see every device signed in to their account.
@@ -353,7 +354,11 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 <!--#else-->
 - **Live dashboard**: Key numbers and charts that update as they change. This project was created without it: the `template-diff` skill brings it in with `module == "Admin" && signalR == true`.
 <!--#endif-->
+<!--#if (multitenant == true)-->
+- **User management** (`specs/users-and-groups.md`): Staff find, view, lock, unlock and delete users, and a global admin sees every organization's users in one list.
+<!--#else-->
 - **User management** (`specs/users-and-groups.md`): Staff find, view, lock, unlock and delete users.
+<!--#endif-->
 - **A user's sessions for staff** (`specs/sessions.md`): Staff see and end a user's sessions.
 <!--#if (notification == true || signalR == true)-->
 - **Message users from the admin panel** (`specs/push-notifications.md`): Staff send a notification to a user or to everyone.

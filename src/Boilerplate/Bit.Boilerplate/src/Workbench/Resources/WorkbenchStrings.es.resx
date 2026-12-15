@@ -5771,4 +5771,57 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Copia esto en el chat de tu agente y pulsa Enter:</value>
     </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="AuditLogBoardTitle" xml:space="preserve">
+        <value>Registro de actividad: quién hizo qué, y cuándo</value>
+    </data>
+    <data name="AuditLogBoardSummary" xml:space="preserve">
+        <value>El diseño del registro de actividad en tres lugares, el aviso de inicio de sesión nuevo, su tabla y cómo se nombran las funciones.</value>
+    </data>
+    <data name="AuditLogBoardVersion1" xml:space="preserve">
+        <value>Primer diseño: tres lugares, Audit_View y la regla Resource_Action_Scope.</value>
+    </data>
+    <data name="AuditLogBoardVersion2" xml:space="preserve">
+        <value>Solo Audit_View; se registran los inicios de sesión fallidos y lo que otros hacen en mi cuenta; el aviso de IP nueva; RGPD; la tabla; tres nombres corregidos.</value>
+    </data>
+    <data name="AuditLogBoardVersion3" xml:space="preserve">
+        <value>La página Usuarios obtiene una función propia: Users_Manage_Global.</value>
+    </data>
+    <data name="ActivityMineTitle" xml:space="preserve">
+        <value>Tu actividad</value>
+    </data>
+    <data name="ActivityMineDescription" xml:space="preserve">
+        <value>Configuración &gt; Actividad: lo que hizo el usuario que inició sesión, desde cada dispositivo, día a día.</value>
+    </data>
+    <data name="ActivityMineCaption" xml:space="preserve">
+        <value>Mira lo que hiciste, en cada dispositivo</value>
+    </data>
+    <data name="ActivityLogTitle" xml:space="preserve">
+        <value>Registro de actividad</value>
+    </data>
+    <data name="ActivityLogDescription" xml:space="preserve">
+        <value>Administración &gt; Registro de actividad: quién hizo qué, y cuándo, con filtros y los detalles de cada fila.</value>
+    </data>
+    <data name="ActivityLogCaption" xml:space="preserve">
+        <value>Quién hizo qué, y cuándo</value>
+    </data>
+    <data name="ProductHistoryTitle" xml:space="preserve">
+        <value>Productos</value>
+    </data>
+    <data name="ProductHistoryDescription" xml:space="preserve">
+        <value>La página Productos con un botón History en cada fila, que abre todos los cambios de ese producto.</value>
+    </data>
+    <data name="ProductHistoryCaption" xml:space="preserve">
+        <value>Todos los cambios de un producto</value>
+    </data>
+    <data name="ProductHistoryAccess" xml:space="preserve">
+        <value>Acceso</value>
+    </data>
+    <data name="ProductHistoryWithAudit" xml:space="preserve">
+        <value>Con Audit_View</value>
+    </data>
+    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
+        <value>Sin Audit_View</value>
+    </data>
+    <!--#endif-->
 </root>

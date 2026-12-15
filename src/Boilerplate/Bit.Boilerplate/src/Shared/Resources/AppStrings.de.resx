@@ -434,6 +434,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Diese E-Mail oder Telefonnummer ist bereits vergeben.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Adressen von Wegwerf-E-Mail-Diensten können nicht verwendet werden. Bitte verwenden Sie eine E-Mail-Adresse, die Sie behalten.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
@@ -2599,10 +2602,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>Benutzer löschen und von ihren Geräten abmelden. Schließt das Ansehen ein.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Personenbezogene Daten von Benutzern exportieren</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Eine Kopie der personenbezogenen Daten eines Benutzers herunterladen, für eine Anfrage, die nicht über die App kam.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2617,10 +2620,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Die laufende App untersuchen</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2711,11 +2714,17 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Die Angaben des aktuellen Mandanten ändern. Schließt das Einladen von Personen ein.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Alle Mandanten verwalten</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Alle Mandanten der App sehen, sie ein- oder ausschalten und in jedem von ihnen handeln. Für globale Admins.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Benutzer aller Mandanten verwalten</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>Die Benutzer aller Mandanten zusammen sehen und verwalten. Das Löschen eines Benutzers löscht sein ganzes Konto. Für globale Admins.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>Personen in den Mandanten einladen</value>

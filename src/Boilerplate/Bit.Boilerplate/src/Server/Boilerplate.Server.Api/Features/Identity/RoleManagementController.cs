@@ -38,7 +38,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
     {
         //#if (multitenant == true)
         var currentTenantId = User.GetTenantId();
-        var canManageAllTenants = User.HasFeature(AppFeatures.Management.Tenants_Manage_Global);
+        var canManageAllTenants = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global);
 
         return roleManager.Roles
                           // Non Global admins may only see the roles of the current tenant.
@@ -72,7 +72,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         var query = userManager.Users.Where(u => u.Roles.Any(r => r.RoleId == roleId));
 
         //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             var tenantId = User.GetTenantId();
             query = query.Where(u => u.Roles.Any(r => r.RoleId == roleId && r.Role!.TenantId == tenantId)
@@ -97,7 +97,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
                           .Where(u => u.Roles.Any(r => r.RoleId == roleId) == false);
 
         //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             // Non Global admins may only see the users of the current tenant that have accepted their invitation.
             var tenantId = User.GetTenantId();
@@ -115,7 +115,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
         var query = DbContext.RoleClaims.Where(rc => rc.RoleId == roleId);
 
         //#if (multitenant == true)
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             // Non Global admins may only see the roles of the current tenant.
             var tenantId = User.GetTenantId();
@@ -321,7 +321,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         //#if (multitenant == true)
         // Non Global admins may only toggle roles on users of the current tenant that have accepted their invitation.
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
         {
             var tenantId = User.GetTenantId();
 
@@ -463,7 +463,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         //#if (multitenant == true)
         // Non Global admins may only manage the roles of the current tenant.
-        if (User.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false && role.TenantId != User.GetTenantId())
+        if (User.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false && role.TenantId != User.GetTenantId())
             throw new ResourceNotFoundException().WithData("Reason", "Role not found in the current tenant.");
         //#endif
 
@@ -480,7 +480,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantChangeSuperAdminRoleClaimsErrorMessage)]);
     }
 
-    /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features its name implies.</summary>
+    /// <summary>Joining a role hands over everything it grants, so the caller must be able to grant each of its claims and the features and quotas its name implies.</summary>
     private async Task EnsureCallerCanGrantRole(Role role, CancellationToken cancellationToken)
     {
         var roleClaims = await DbContext.RoleClaims
@@ -488,6 +488,6 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             .Select(rc => new ClaimDto { ClaimType = rc.ClaimType, ClaimValue = rc.ClaimValue })
             .ToListAsync(cancellationToken);
 
-        claimGrantRules.EnsureCallerCanGrant(User, ClaimGrantRules.ImpliedBy(role.Name, roleClaims));
+        claimGrantRules.EnsureCallerCanGrant(User, claimGrantRules.ImpliedBy(role.Name, roleClaims));
     }
 }

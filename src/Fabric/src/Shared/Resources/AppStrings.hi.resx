@@ -13090,11 +13090,17 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>वर्तमान टीम का विवरण बदलें। इसमें लोगों को उसमें आमंत्रित करना भी शामिल है।</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>सभी टीमें प्रबंधित करें</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>सभी टीमें देखें, उन्हें चालू या बंद करें, और उनमें से किसी में भी काम करें। ग्लोबल एडमिन के लिए।</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>सभी टीमों के उपयोगकर्ता प्रबंधित करें</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>सभी टीमों के उपयोगकर्ताओं को एक साथ देखें और प्रबंधित करें। किसी को हटाने से उसका पूरा खाता मिट जाता है। ग्लोबल एडमिन के लिए।</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>उपयोगकर्ता समूहों को सूचना भेजें</value>
@@ -13102,10 +13108,10 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>किसी उपयोगकर्ता समूह के हर सदस्य को एक संदेश भेजें, साथ में ऐप का एक पेज जिसे खोलना है।</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>उपयोगकर्ताओं का व्यक्तिगत डेटा निर्यात करें</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>किसी उपयोगकर्ता के व्यक्तिगत डेटा की एक कॉपी डाउनलोड करें, ऐसे अनुरोध के लिए जो ऐप के ज़रिए नहीं आया।</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13126,10 +13132,10 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>जॉब देखने, दोबारा चलाने या हटाने के लिए बैकग्राउंड जॉब डैशबोर्ड खोलें।</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>चल रहे ऐप की जांच करें</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले।</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

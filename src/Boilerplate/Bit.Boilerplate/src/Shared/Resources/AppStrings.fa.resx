@@ -434,6 +434,9 @@
     <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>این ایمیل یا شماره تلفن قبلا گرفته شده است.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>نشانی‌های سرویس‌های ایمیل یکبارمصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
+  </data>
     <data name="Add" xml:space="preserve">
     <value>اضافه کردن</value>
   </data>
@@ -2599,10 +2602,10 @@
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>حذف کاربران و خارج کردن آن‌ها از دستگاه‌هایشان. مشاهده آن‌ها را هم در بر دارد.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>خروجی گرفتن از اطلاعات شخصی کاربران</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>دریافت نسخه‌ای از اطلاعات شخصی یک کاربر، برای درخواستی که از طریق برنامه نیامده است.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2617,10 +2620,10 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>باز کردن داشبورد کارهای پس‌زمینه برای دیدن، اجرای دوباره یا حذف کارها.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>بررسی برنامه در حال اجرا</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2711,11 +2714,17 @@
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>تغییر مشخصات مستأجر فعلی. دعوت افراد به آن را هم در بر دارد.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>مدیریت همه مستأجرها</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>مشاهده همه مستأجرهای برنامه، روشن یا خاموش کردن آن‌ها و کار کردن در هر کدام از آن‌ها. برای مدیران کل.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>مدیریت کاربران همه مستأجرها</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>مشاهده و مدیریت کاربران همه مستأجرها با هم. حذف یک کاربر کل حساب او را پاک می‌کند. برای مدیران کل.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>دعوت افراد به مستأجر</value>

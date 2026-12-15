@@ -1,0 +1,163 @@
+@attribute [Authorize]
+@inherits WorkbenchComponentBase
+
+@* Management > Activity log (Audit_View): what everyone did in the tenant the user is signed into. *@
+<div class="activity-log">
+    <div class="header">
+        <div class="titles">
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Who did what, and when."]</BitText>
+        </div>
+        <BitSearchBox Value="@store.Search" ValueChanged="(string? text) => store.SearchFor(text)" Immediate DebounceTime="250" Class="search"
+                      Placeholder="@Localizer["Search items and people"]" AriaLabel="@Localizer["Search items and people"]" />
+    </div>
+
+    <div class="filters">
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="PersonItems" Value="@(store.Person ?? "")" ValueChanged="(string? v) => store.PickPerson(NullIfEmpty(v))"
+                     AriaLabel="@Localizer["Person"]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="KindItems" Value="@(store.Kind ?? "")" ValueChanged="(string? v) => store.PickKind(NullIfEmpty(v))"
+                     AriaLabel="@Localizer["Item"]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="ActionItems" Value="@(store.Action ?? "")" ValueChanged="(string? v) => store.PickAction(NullIfEmpty(v))"
+                     AriaLabel="@Localizer["Action"]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="PeriodItems" Value="@(store.Period ?? "30")" ValueChanged="(string? v) => store.PickPeriod(v)"
+                     AriaLabel="@Localizer["Period"]" Class="filter" />
+        @if (store.ItemId is not null)
+        {
+            <BitTag Text="@Localizer["Only {0}", store.ItemTitle ?? store.ItemId]" IconName="@BitIconName.Product" Variant="BitVariant.Outline" Size="BitSize.Small"
+                    OnDismiss="() => store.ClearItem()" />
+        }
+        <BitSpacer />
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="count app-latin-digits" aria-live="polite">
+            @if (status is AuditStatus.Ready)
+            {
+                @Localizer["{0} rows", Filtered.Count()]
+            }
+        </BitText>
+    </div>
+
+    @if (status is AuditStatus.Failed)
+    {
+        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer["The activity log could not be loaded."]" Description="@Localizer["Check your connection and try again."]">
+            <BitButton IconName="@BitIconName.Refresh" OnClick="Reload">@Localizer["Try again"]</BitButton>
+        </BitEmptyState>
+    }
+    else if (status is AuditStatus.Empty)
+    {
+        <BitEmptyState IconName="@BitIconName.History" Title="@Localizer["Nothing has happened yet"]" Description="@Localizer["When people add, change or delete something, or sign in, it shows up here."]" />
+    }
+    else
+    {
+        <div class="grid-container">
+            <BitDataGrid TItem="AuditEntry"
+                         Items="Filtered"
+                         Loading="status is AuditStatus.Loading"
+                         Pageable PageSize="10" Striped="false"
+                         OnRowClick="(AuditEntry entry) => store.Select(entry.Id)"
+                         RowClass="@(e => e.Id == store.SelectedId ? "selected-row" : null)"
+                         AriaLabel="@Localizer["Activity log"]">
+                <BitDataGridColumn Title="@Localizer["When"]" Width="110px" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        <div class="when app-latin-digits">
+                            <span>@AuditText.Time(entry.At)</span>
+                            <small>@AuditText.Day(Localizer, entry.At)</small>
+                        </div>
+                    </Template>
+                </BitDataGridColumn>
+                <BitDataGridColumn Title="@Localizer["Who"]" Width="140px" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        @if (entry.Actor.IsSystem || entry.Actor.IsSomeone)
+                        {
+                            <span class="who-other">
+                                <BitIcon IconName="@(entry.Actor.IsSystem ? BitIconName.Robot : BitIconName.UserWarning)" />
+                                @(entry.Actor.IsSystem ? Localizer["System"] : Localizer["Someone"])
+                            </span>
+                        }
+                        else
+                        {
+                            <BitPersona Size="BitPersonaSize.Size24" PrimaryText="@entry.Actor.Name" />
+                        }
+                    </Template>
+                </BitDataGridColumn>
+                <BitDataGridColumn Title="@Localizer["Action"]" Width="190px" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        <BitTag Text="@AuditText.ActionLabel(Localizer, entry.Action)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
+                                Variant="BitVariant.Text" Size="BitSize.Small" />
+                    </Template>
+                </BitDataGridColumn>
+                <BitDataGridColumn Title="@Localizer["Item"]" Width="210px" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        <div class="item">
+                            <BitIcon IconName="@AuditText.KindIcon(entry.Kind)" Class="item-icon" />
+                            <div class="item-text">
+                                <span class="item-title">@entry.ItemTitle</span>
+                                <small>@AuditText.KindLabel(Localizer, entry.Kind)</small>
+                            </div>
+                        </div>
+                    </Template>
+                </BitDataGridColumn>
+                <BitDataGridColumn Title="@Localizer["Changes"]" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        <span class="summary app-latin-digits" title="@AuditText.Summary(Localizer, entry)">@AuditText.Summary(Localizer, entry)</span>
+                    </Template>
+                </BitDataGridColumn>
+                <BitDataGridColumn Title="@Localizer["From"]" Width="170px" Sortable="false" Filterable="false">
+                    <Template Context="entry">
+                        <div class="from app-latin-digits">
+                            <span>@entry.Device</span>
+                            <small>@entry.Ip</small>
+                        </div>
+                    </Template>
+                </BitDataGridColumn>
+            </BitDataGrid>
+        </div>
+    }
+</div>
+
+<BitPanel IsOpen="Selected is not null" IsOpenChanged="(bool isOpen) => { if (isOpen is false) store.Select(null); }" Size="440" ShowCloseButton ModeFull
+          CloseButtonTitle="@Localizer["Close"]">
+    <Header>
+        @if (Selected is { } entry)
+        {
+            <div class="panel-header">
+                <BitTag Text="@AuditText.ActionLabel(Localizer, entry.Action)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
+                        Variant="BitVariant.Outline" Size="BitSize.Small" />
+                <BitText Typography="BitTypography.H6" Element="h2">@AuditText.KindLabel(Localizer, entry.Kind) · @entry.ItemTitle</BitText>
+            </div>
+        }
+    </Header>
+    <Body>
+        @if (Selected is { } entry)
+        {
+            <div class="details">
+                @if (entry.Actor.IsSomeone)
+                {
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["Someone tried to sign into {0} and failed.", entry.ItemTitle]</BitText>
+                }
+                else if (entry.Actor.IsSystem is false)
+                {
+                    <BitPersona Size="BitPersonaSize.Size40" PrimaryText="@entry.Actor.Name" SecondaryText="@entry.Actor.Email" />
+                }
+                <dl class="facts app-latin-digits">
+                    <dt>@Localizer["When"]</dt>
+                    <dd>@AuditText.Exact(entry.At)</dd>
+                    <dt>@Localizer["Device"]</dt>
+                    <dd>@entry.Device</dd>
+                    @if (string.IsNullOrEmpty(entry.Ip) is false)
+                    {
+                        <dt>@Localizer["IP address"]</dt>
+                        <dd>@entry.Ip</dd>
+                    }
+                </dl>
+                @if (entry.Changes.Length > 0)
+                {
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer["What changed"]</BitText>
+                    <AuditChanges Changes="entry.Changes" />
+                }
+                @if (entry.Kind is AuditItemKind.Product && entry.Action is not AuditAction.Deleted)
+                {
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.OpenInNewWindow" Class="open-item">@Localizer["Open product"]</BitButton>
+                }
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer["Rows can't be changed or deleted. They're removed after a year."]</BitText>
+            </div>
+        }
+    </Body>
+</BitPanel>

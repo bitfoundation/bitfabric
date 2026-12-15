@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Buffers.Text;
 using System.Collections.Concurrent;
 using System.Security.Cryptography;

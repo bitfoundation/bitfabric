@@ -4,7 +4,7 @@ using ModelContextProtocol.Server;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.DevMcp;
 
-[Authorize(Policy = AppFeatures.System.DevMcp)]
+[Authorize(Policy = AppFeatures.System.DevMcp_Use)]
 public partial class DevMcpSchemaTools
 {
     [AutoInject] private AppDbContext db = default!;

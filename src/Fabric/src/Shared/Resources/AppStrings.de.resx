@@ -13090,11 +13090,17 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Die Angaben des aktuellen Teams ändern. Schließt das Einladen von Personen ein.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Alle Teams verwalten</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Alle Teams sehen, sie ein- oder ausschalten und in jedem von ihnen handeln. Für globale Admins.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Benutzer aller Teams verwalten</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>Die Benutzer aller Teams zusammen sehen und verwalten. Das Löschen eines Benutzers löscht sein ganzes Konto. Für globale Admins.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>Benutzergruppen benachrichtigen</value>
@@ -13102,10 +13108,10 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>Allen Mitgliedern einer Benutzergruppe eine Nachricht senden, mit einer Seite der App zum Öffnen.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Personenbezogene Daten von Benutzern exportieren</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Eine Kopie der personenbezogenen Daten eines Benutzers herunterladen, für eine Anfrage, die nicht über die App kam.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13126,10 +13132,10 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Die laufende App untersuchen</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

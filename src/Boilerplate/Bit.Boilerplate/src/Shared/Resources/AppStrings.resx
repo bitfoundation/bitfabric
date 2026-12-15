@@ -434,6 +434,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>This email or phone number is already taken.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Addresses from throwaway email services can't be used. Please use an email address you keep.</value>
+  </data>
     <data name="Add" xml:space="preserve">
     <value>Add</value>
   </data>
@@ -2599,10 +2602,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>Delete users and sign them out of their devices. Includes seeing them.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Export users' personal data</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Download a copy of a user's personal data, for a request that didn't come through the app.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2617,10 +2620,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Open the background jobs dashboard to see, retry or delete jobs.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Inspect the running app</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Let an AI agent read the running app's logs, traces, database and settings through /dev-mcp, without changing anything.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2711,11 +2714,17 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Change the current tenant's details. Includes inviting people into it.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Manage every tenant</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>See every tenant of the app, turn them on or off, and act in any of them. For global admins.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Manage every tenant's users</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>See and manage the users of every tenant together. Deleting one erases their whole account. For global admins.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>Invite people into the tenant</value>

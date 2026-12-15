@@ -17,7 +17,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - `Tenant_Manage` includes `Tenant_Invite`, which invites people into the tenant.
 <!--#endif-->
   - `ProductCatalog_Manage` includes `ProductCatalog_View`, which sees the products and categories without changing them.
-  - `Users_PersonalData_Export` exports a user's personal data, and `Dashboard_Customize` moves, resizes and hides the dashboard's cards. No other feature includes them.
+  - `PersonalData_Export` exports a user's personal data, and `Dashboard_Customize` moves, resizes and hides the dashboard's cards. No other feature includes them.
   - Acceptance: a user with `Users_View` lists users and their sessions but is refused deleting one or revoking a session, and a user with `ProductCatalog_View` reads the catalog but is refused changing it.
 - **A quota is how much a user gets.** Each quota holds one number on a group or on a user. A user gets the highest among their own and their groups', `-1` is no limit where the quota allows it, and a user with none set gets the app-wide default in the server's settings. The quotas:
   - Max privileged sessions (`mx-p-s`, `sessions.md`), default `Identity:MaxPrivilegedSessionsCount`, 3.
@@ -25,7 +25,7 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Voice call minutes (`mx-v-c`), the longest voice call with the AI chatbot before it hangs up, default `AI:OpenAI:RealtimeMaxCallDuration`, 2 minutes. No `-1`, and at most `MaxVoiceCallMinutes` in the shared `appsettings.json`, 60, where the AI provider's realtime session ends. A call never outlasts that ceiling, even when a number stored before it was lowered, or the default, is higher.
 <!--#endif-->
 <!--#if (multitenant == true)-->
-  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it, and `g-admin` holds `-1`, since a global admin creates tenants from the All tenants page too.
+  - Tenants a user can create (`mx-t`, `tenants.md`): creating a tenant is refused once the user is the admin of this many. Default `Identity:MaxTenantsCount`, 5. Only global admins set it.
 <!--#endif-->
   - Acceptance: a user in two groups with 2 and 5 has up to 5 privileged sessions, with `-1` in either one every session is privileged, and once both values are cleared they get the default again.
 - **A user's own features and quotas.** The Users page has Features and Quota tabs, the same as a group's, for whoever holds both `Users_View` and `Roles_Manage`. They show what the user's groups already give, and a feature that only a group gives can't be revoked there.
@@ -36,13 +36,20 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
   - Each tenant's `t-admin` holds every feature but the `System` ones and managing every tenant.
 <!--#endif-->
   - `members` holds the features that are neither `System` nor `Management` ones, and everyone who signs up joins it.
-  - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group.
+  - The admin groups also hold every quota at its highest, implied by their name like their features: `-1` where the quota allows it, else the most it takes. A quota only a feature's holders set goes only to an admin group that holds that feature.
+<!--#if (multitenant == true)-->
+    So a tenant's admin holds every quota but `mx-t`, and gives the tenant's users more than the default.
+<!--#endif-->
+  - Acceptance: renaming or deleting a built-in group, or changing an admin group's features or quota, is refused with a message saying why. Removing the last global admin is refused, whether one member at a time or by emptying the group. A global admin's own quotas are the highest.
+<!--#if (multitenant == true)-->
+    The admin of a tenant just created gives one of its users `-1` privileged sessions, but is refused any `mx-t`.
+<!--#endif-->
 - **Sample groups**, which an admin renames, changes or deletes like any other, show that a group is more than a level of access:
   - `premium` gets more of each quota, such as 5 privileged sessions.
   - `early-adopters` gets a new feature before everyone else: `Dashboard_Customize`, which `members` also has until the feature is meant for some people only.
 - **Nobody grants more than they have.** Granting a feature to a group or a user, or adding someone to a group, needs the caller to hold every feature it gives. A quota above the caller's own, or `-1` when theirs is limited, is refused, except a quota that only a feature's holders set: they set it in any amount, and nobody else sets or removes it. Removing a feature or a quota needs the same: the feature itself, and for a quota, since its holder gets the default back, a number of the caller's own at least as high as the default. Only a global admin adds someone to `g-admin`, deletes a global admin or revokes their sessions.
   - Acceptance: someone who manages groups but lacks a feature can neither grant it, to a group or a user, nor add a member to a group that has it, and a user manager's attempt to revoke a global admin's sessions is refused. A group manager limited below the default can't remove that limit, from themselves or anyone.
-- **The Users page** (`Users_View`) lists the users as they scroll, searches them on the server and shows how many are online. A user's profile is read-only there. Their sessions list the device, the IP, the app version and whether each is privileged. With `Users_Manage` the admin revokes one or all of them, or deletes the user, and with `Users_PersonalData_Export` exports the user's data. Revoking and deleting need elevated access (`sessions.md`).
+- **The Users page** (`Users_View`) lists the users as they scroll, searches them on the server and shows how many are online. A user's profile is read-only there. Their sessions list the device, the IP, the app version and whether each is privileged. With `Users_Manage` the admin revokes one or all of them, or deletes the user, and with `PersonalData_Export` exports the user's data. Revoking and deleting need elevated access (`sessions.md`).
 - **The User groups page** (`AppFeatures.UserGroupsPage`: `Notifications_Send`, which `Roles_Manage` includes, or `Roles_Manage` in an app without notifications) lists the groups. With `Roles_Manage` it creates, renames and deletes them, and shows its other tabs:
   - **Members** adds and removes users, in lists searched and loaded as they scroll.
   - **Features** searches the features by name and description, shows how many are granted, and grants or revokes one, or every feature of one of their groups at once.
@@ -52,6 +59,8 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 <!--#endif-->
 - Both pages need a privileged session.
 <!--#if (multitenant == true)-->
+- **The Users page lists the tenant the admin is signed into**: its members who accepted their invitation, their sessions in it, and how many of them are online there. `Users_Manage_Global` lists every tenant's users together, with all their sessions, and includes `Users_Manage`: deleting a user there erases the account, where `Users_Manage` alone removes them from the tenant, and exporting a user's data, which spans every tenant of the account, needs it beside `PersonalData_Export`. Global admins hold it, and tenant admins don't.
+  - Acceptance: a tenant admin's Users page doesn't list a user outside their tenant until they are given `Users_Manage_Global`, without `Tenant_Manage_Global`, and then it does.
 - **Each tenant has its own groups** (`tenants.md`). A tenant admin sees and manages only their tenant's groups, and adds only the tenant's members who accepted their invitation. A global admin sees the selected tenant's groups and `g-admin`. A message from a tenant's group reaches its members only on the sessions signed into that tenant.
 - **A user's own features and quotas belong to the tenant they were given in**, and hold only while the user is signed into it. A quota that only a feature's holders set (`mx-t`) limits something beyond one tenant, so it is stored without one and holds in every tenant.
 <!--#endif-->
@@ -61,10 +70,21 @@ Who may do what in the app, and how much of it they get. Admins find the app's u
 - **Features and quotas ride in the access token.** They are read again each time a token is issued, at sign-in and at every refresh, so checking one costs nothing per request. The price is that a change reaches a signed-in user at their next refresh, within the token's 5 minutes, not at once. A feature's value and a quota's claim type are short, like `1.1` or `mx-p-s`, because every one rides in every token, and each must be unique. A setting earns a quota only once code enforces it: a number nothing checks would mean nothing on a group or a user.
 - **Claims are an allow-list: features and the quotas in `AppQuotas`.** They are copied into their holders' tokens, so any other claim type a caller could store, like the role `g-admin`, would hand out every feature. `ClaimGrantRules` holds these rules once, for groups and users alike.
 - **Admins' features aren't stored.** They are added when the token is read, so what an admin can do changes with the code and needs no data migration.
+- **Admins' quotas aren't stored either.** They are added to the stored ones where those are read, when a token is issued (`UserClaimsService`), so a new quota reaches the admin groups at its highest with no seed row or data migration. Unlike the features, they aren't added when the token is read: a quota's ceiling can come from the settings, which the client's token reader doesn't have.
 - **A limit for some people is a quota, not the app-wide setting.** Raising the setting, or setting it to `-1`, lifts the limit for every user, not only the ones meant to get more. A group or a user carries the number, the highest wins, and the setting stays the default for everyone else.
 - **Booleans are features, numbers are quotas.** A switch that some people get is a feature, so the Quota tab only ever holds numbers. Settings for the whole app, and a feature on or off for everyone, are a later change.
 - **Early access, not A/B testing.** Giving a feature to a group first lets chosen people try it; nothing splits users at random or measures the result, so the texts never call it A/B testing.
 - **An including feature, not a second grant.** `Users_Manage` includes `Users_View` in code, instead of both being stored for every group that had `Users_Manage`, so no data changes and a group can't end up with one without the other.
 - **Only a global admin acts on a global admin.** `Users_Manage` can be given to any group, and a user manager who could revoke a global admin's sessions could throw them out on every sign-in, before they reach the User groups page to take that feature back.
+- **A feature's name is `Resource_Action_Scope`.** The resource is what the action is done on, such as `Todo` in `Todo_Manage`. What every signed-in user may do gets no feature, so there is no `Todo_View_Self`. `_Self` limits the action to the user's own items: `Todo_Manage_Self` lets a user add, edit and delete their own to-do items.
+<!--#if (multitenant == true)-->
+  A name without a scope reaches every item of the tenant the user is signed into: `Todo_Manage`, given to a user or a group, would manage that tenant's to-do items. `_Global` is for a page that shows every tenant's items together: the Manage all tenants page of `Tenant_Manage_Global`, and the Users page of `Users_Manage_Global`. Everywhere else even a global admin switches into a tenant to see its items, the way the Products page shows one tenant's products, so a resource gets a `_Global` feature only once it has such a page. `System` features act on the whole deployment, which no tenant owns, so they take no scope. A tenant's `t-admin` gets every feature but the `_Global` and `System` ones. The comment on `AppFeatures` says the same.
+<!--#else-->
+  A name without a scope reaches every item: `Todo_Manage`, given to a user or a group, would manage every to-do item. The comment on `AppFeatures` says the same.
+<!--#endif-->
+<!--#if (multitenant == true)-->
+- **The Users page has a `_Global` feature of its own.** It shows every tenant's users together, so by the naming rule its reach is `Users_Manage_Global`, not `Tenant_Manage_Global`, which is about tenants. One feature sees and manages them, the way `Tenant_Manage_Global` sees and manages every tenant, and it includes `Users_Manage` so a group given it alone opens the page (2026-12-14, the founder's call).
+<!--#endif-->
 
 ## Open questions
+

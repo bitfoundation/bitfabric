@@ -75,14 +75,14 @@ public class PrivilegedSessionLimitTests : AppPageTest
             }
         }
 
-        await ATenantOfHerOwnDoesNotLiftTheLimit(otherDevicesServer, limit, cancellationToken);
+        await HerOwnTenantLiftsTheLimitOnlyThere(otherDevicesServer, limit, cancellationToken);
     }
 
     /// <summary>
-    /// A user at her limit in one tenant creates a tenant of her own, where she is its admin and can raise her own limit.
-    /// Creating it doesn't raise it, and raising it there doesn't follow her back into the tenant that sets it.
+    /// A user at her limit in one tenant creates a tenant of her own, where as its admin she has no limit. That doesn't follow
+    /// her back into the tenant that sets it.
     /// </summary>
-    private static async Task ATenantOfHerOwnDoesNotLiftTheLimit(AppTestServer server, int limit, CancellationToken cancellationToken)
+    private static async Task HerOwnTenantLiftsTheLimitOnlyThere(AppTestServer server, int limit, CancellationToken cancellationToken)
     {
         List<AppClient> devices = [];
 
@@ -116,24 +116,8 @@ public class PrivilegedSessionLimitTests : AppPageTest
             await TestAccountUtils.Elevate(cappedDevice, email, cancellationToken);
             var ownTenant = await cappedDevice.GetController<ITenantController>().Create(new() { Name = $"t{Guid.NewGuid():N}" }, cancellationToken);
 
-            Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "Creating a tenant lifted the limit.");
-
-            // As the tenant's admin she can give herself an unlimited number there...
-            await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-            {
-                var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                var tenantAdminRole = await dbContext.Roles.IgnoreQueryFilters().SingleAsync(role => role.TenantId == ownTenant.Id && role.Name == AppRoles.TenantAdmin, cancellationToken);
-
-                await dbContext.RoleClaims.AddAsync(new()
-                {
-                    RoleId = tenantAdminRole.Id,
-                    ClaimType = AppClaimTypes.MAX_PRIVILEGED_SESSIONS,
-                    ClaimValue = AppClaimTypes.UNLIMITED_PRIVILEGED_SESSIONS.ToString(CultureInfo.InvariantCulture)
-                }, cancellationToken);
-                await dbContext.SaveChangesAsync(cancellationToken);
-            }
-
-            Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)));
+            // As the tenant's admin she has no limit there...
+            Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "Her own tenant's admin group didn't lift the limit there.");
 
             // ...but back in the tenant that sets the limit, where it's already reached, she isn't privileged.
             Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, TenantConfiguration.FallbackTenantId, cancellationToken)),

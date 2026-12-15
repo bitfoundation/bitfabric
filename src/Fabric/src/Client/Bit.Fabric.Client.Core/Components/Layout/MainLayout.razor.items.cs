@@ -30,7 +30,7 @@ public partial class MainLayout
             manageAiPrompt = false;
         }
 
-        var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenants_Manage_Global);
+        var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenant_Manage_Global);
 
         // The bar shows Management only when there is one (See AppMenuSections)
         List<AppMenuLink> management = [];

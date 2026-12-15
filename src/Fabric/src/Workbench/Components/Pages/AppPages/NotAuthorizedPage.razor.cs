@@ -31,7 +31,7 @@ public partial class NotAuthorizedPage
         {
             lacksValidPrivilege = Case is PrivilegeCase;
             lacksSelectedTenant = Case is NoTenantCase or NoTenantsCase;
-            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenants_Manage_Global);
+            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
             tenants = Case is NoTenantCase ? GetSampleTenants() : [];
             return;
         }
@@ -43,7 +43,7 @@ public partial class NotAuthorizedPage
 
         if (lacksSelectedTenant)
         {
-            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenants_Manage_Global);
+            isGlobalAdmin = await AuthorizationService.IsAuthorized(user, AppFeatures.Management.Tenant_Manage_Global);
             tenants = GetSampleTenants();
         }
     }

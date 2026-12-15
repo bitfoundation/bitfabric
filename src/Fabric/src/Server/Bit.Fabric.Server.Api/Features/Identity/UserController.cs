@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using Bit.Bmail;
 using Bit.Fabric.Server.Api.Features.PushNotification;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
@@ -205,7 +206,7 @@ public partial class UserController : AppControllerBase, IUserController
         var user = await userManager.FindByIdAsync(User.GetUserId().ToString());
 
         // Before a code goes out to it; DisposableEmailValidator refuses it again when the change is saved
-        if (DisposableEmailDomains.IsDisposable(request.Email))
+        if (BmailAddress.IsDisposable(request.Email))
             throw new BadRequestException(Localizer[nameof(AppStrings.DisposableEmailNotAllowed)]);
 
         await EnsureIdentifierIsAvailable(new() { Email = request.Email }, user!.Id, cancellationToken);
@@ -569,7 +570,7 @@ public partial class UserController : AppControllerBase, IUserController
 
         // Global admins get all active tenants, so they can switch into any of them; regular users only get the tenants they
         // belong to, including not accepted (invited) ones, so they can accept the invitation by switching into them.
-        var query = User.HasFeature(AppFeatures.Management.Tenants_Manage_Global)
+        var query = User.HasFeature(AppFeatures.Management.Tenant_Manage_Global)
             ? DbContext.Tenants.Where(t => t.IsActive)
             : DbContext.Tenants.Where(t => t.IsActive && t.Memberships.Any(tm => tm.UserId == userId));
 

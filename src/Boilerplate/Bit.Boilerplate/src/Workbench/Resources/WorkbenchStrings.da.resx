@@ -5771,4 +5771,57 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopiér dette ind i din agents chat, og tryk på Enter:</value>
     </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="AuditLogBoardTitle" xml:space="preserve">
+        <value>Aktivitetslog: hvem gjorde hvad, og hvornår</value>
+    </data>
+    <data name="AuditLogBoardSummary" xml:space="preserve">
+        <value>Aktivitetslogens design tre steder, advarslen om nyt login, dens tabel og hvordan funktioner navngives.</value>
+    </data>
+    <data name="AuditLogBoardVersion1" xml:space="preserve">
+        <value>Første design: tre steder, Audit_View og reglen Resource_Action_Scope.</value>
+    </data>
+    <data name="AuditLogBoardVersion2" xml:space="preserve">
+        <value>Kun Audit_View; mislykkede logins og hvad andre gør ved min konto registreres; advarslen om ny IP; GDPR; tabellen; tre navne rettet.</value>
+    </data>
+    <data name="AuditLogBoardVersion3" xml:space="preserve">
+        <value>Siden Brugere får sin egen funktion: Users_Manage_Global.</value>
+    </data>
+    <data name="ActivityMineTitle" xml:space="preserve">
+        <value>Din aktivitet</value>
+    </data>
+    <data name="ActivityMineDescription" xml:space="preserve">
+        <value>Indstillinger &gt; Aktivitet: hvad den indloggede bruger gjorde, fra alle enheder, dag for dag.</value>
+    </data>
+    <data name="ActivityMineCaption" xml:space="preserve">
+        <value>Se hvad du har gjort, på alle enheder</value>
+    </data>
+    <data name="ActivityLogTitle" xml:space="preserve">
+        <value>Aktivitetslog</value>
+    </data>
+    <data name="ActivityLogDescription" xml:space="preserve">
+        <value>Administration &gt; Aktivitetslog: hvem gjorde hvad, og hvornår, med filtre og hver rækkes detaljer.</value>
+    </data>
+    <data name="ActivityLogCaption" xml:space="preserve">
+        <value>Hvem gjorde hvad, og hvornår</value>
+    </data>
+    <data name="ProductHistoryTitle" xml:space="preserve">
+        <value>Produkter</value>
+    </data>
+    <data name="ProductHistoryDescription" xml:space="preserve">
+        <value>Siden Produkter med en History-knap på hver række, som åbner alle ændringer af produktet.</value>
+    </data>
+    <data name="ProductHistoryCaption" xml:space="preserve">
+        <value>Alle ændringer af et produkt</value>
+    </data>
+    <data name="ProductHistoryAccess" xml:space="preserve">
+        <value>Adgang</value>
+    </data>
+    <data name="ProductHistoryWithAudit" xml:space="preserve">
+        <value>Med Audit_View</value>
+    </data>
+    <data name="ProductHistoryWithoutAudit" xml:space="preserve">
+        <value>Uden Audit_View</value>
+    </data>
+    <!--#endif-->
 </root>

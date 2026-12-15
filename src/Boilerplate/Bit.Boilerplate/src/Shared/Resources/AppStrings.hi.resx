@@ -434,6 +434,9 @@
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>यह ईमेल या फ़ोन नंबर पहले से लिया गया है।</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>अस्थायी ईमेल सेवाओं के पते इस्तेमाल नहीं किए जा सकते। कृपया वह ईमेल पता इस्तेमाल करें जिसे आप रखते हैं।</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>जोड़ें</value>
   </data>
@@ -2599,10 +2602,10 @@
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>उपयोगकर्ताओं को हटाएं और उन्हें उनके डिवाइस से साइन आउट करें। इसमें उन्हें देखना भी शामिल है।</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>उपयोगकर्ताओं का व्यक्तिगत डेटा निर्यात करें</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>किसी उपयोगकर्ता के व्यक्तिगत डेटा की एक कॉपी डाउनलोड करें, ऐसे अनुरोध के लिए जो ऐप के ज़रिए नहीं आया।</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2617,10 +2620,10 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>जॉब देखने, दोबारा चलाने या हटाने के लिए बैकग्राउंड जॉब डैशबोर्ड खोलें।</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>चल रहे ऐप की जांच करें</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले।</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2711,11 +2714,17 @@
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>मौजूदा टेनेंट का विवरण बदलें। इसमें लोगों को उसमें आमंत्रित करना भी शामिल है।</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>सभी टेनेंट्स प्रबंधित करें</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>ऐप के सभी टेनेंट्स देखें, उन्हें चालू या बंद करें, और उनमें से किसी में भी काम करें। ग्लोबल एडमिन के लिए।</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>सभी टेनेंट्स के उपयोगकर्ता प्रबंधित करें</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>सभी टेनेंट्स के उपयोगकर्ताओं को एक साथ देखें और प्रबंधित करें। किसी को हटाने से उसका पूरा खाता मिट जाता है। ग्लोबल एडमिन के लिए।</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>लोगों को टेनेंट में आमंत्रित करें</value>

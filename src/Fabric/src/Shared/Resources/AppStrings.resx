@@ -13110,11 +13110,17 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Change the current team's details. Includes inviting people into it.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Manage every team</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>See every team, turn them on or off, and act in any of them. For global admins.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Manage every team's users</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>See and manage the users of every team together. Deleting one erases their whole account. For global admins.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>Notify user groups</value>
@@ -13122,10 +13128,10 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>Send a message to every member of a user group, with a page of the app to open.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Export users' personal data</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Download a copy of a user's personal data, for a request that didn't come through the app.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13146,10 +13152,10 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Open the background jobs dashboard to see, retry or delete jobs.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Inspect the running app</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Let an AI agent read the running app's logs, traces, database and settings through /dev-mcp, without changing anything.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

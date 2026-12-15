@@ -410,7 +410,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 var membership = await DbContext.TenantMemberships
                     .FirstOrDefaultAsync(tm => tm.UserId == user.Id && tm.TenantId == requestedTenantId, cancellationToken);
 
-                if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenants_Manage_Global) is false)
+                if (membership is null && refreshTicket.Principal.HasFeature(AppFeatures.Management.Tenant_Manage_Global) is false)
                     throw new UnauthorizedException().WithData("Reason", "User doesn't have access to the requested tenant");
 
                 if (await DbContext.Tenants.AnyAsync(t => t.Id == requestedTenantId && t.IsActive, cancellationToken) is false)
@@ -426,7 +426,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 // The privileged flag is earned against the claims of ONE tenant: MAX_PRIVILEGED_SESSIONS lives on a
                 // role, and roles are tenant scoped (See UserClaimsService.GetClaims). It is also sticky, so without
                 // clearing it here a session that became privileged under one tenant's claims keeps it under every
-                // other tenant's - so a higher cap in one tenant (the seeded tenant's t-admins are unlimited) would
+                // other tenant's - so a higher cap in one tenant (a tenant's t-admins are unlimited there) would
                 // lift it in every tenant, once per device. Cleared so it is re-earned below against the tenant the
                 // session is actually moving into (See UpdateUserSessionPrivilegeStatus).
                 userSession.Privileged = false;

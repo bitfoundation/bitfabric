@@ -44,7 +44,7 @@ public partial class UserManagementController
         return new()
         {
             Claims = claims,
-            GroupClaims = [.. roles.SelectMany(role => ClaimGrantRules.ImpliedBy(role.Name, role.Claims)
+            GroupClaims = [.. roles.SelectMany(role => claimGrantRules.ImpliedBy(role.Name, role.Claims)
                                                       .Select(c => new UserGroupClaimDto { RoleName = role.Name, ClaimType = c.ClaimType, ClaimValue = c.ClaimValue }))]
         };
     }

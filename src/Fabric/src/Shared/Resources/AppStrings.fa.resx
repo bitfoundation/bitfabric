@@ -13110,11 +13110,17 @@
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>تغییر مشخصات تیم فعلی. دعوت افراد به آن را هم در بر دارد.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>مدیریت همه تیم‌ها</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>مشاهده همه تیم‌ها، روشن یا خاموش کردن آن‌ها و کار کردن در هر کدام از آن‌ها. برای مدیران کل.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>مدیریت کاربران همه تیم‌ها</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>مشاهده و مدیریت کاربران همه تیم‌ها با هم. حذف یک کاربر کل حساب او را پاک می‌کند. برای مدیران کل.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>ارسال اعلان به گروه‌های کاربری</value>
@@ -13122,10 +13128,10 @@
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>فرستادن پیام به همه اعضای یک گروه کاربری، همراه با صفحه‌ای از برنامه برای باز کردن.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>خروجی گرفتن از اطلاعات شخصی کاربران</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>دریافت نسخه‌ای از اطلاعات شخصی یک کاربر، برای درخواستی که از طریق برنامه نیامده است.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13146,10 +13152,10 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>باز کردن داشبورد کارهای پس‌زمینه برای دیدن، اجرای دوباره یا حذف کارها.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>بررسی برنامه در حال اجرا</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

@@ -182,11 +182,11 @@ public static class IdentityTourFacts
                 "With multi-tenancy, `t-id` carries the current tenant.",
                 //#endif
                 "The session id, the privileged flag, the elevation deadline and the tenant are per-session state, worked out at each sign-in. Never store them in `UserClaims` or `RoleClaims`, and never accept them from an external provider: a stored copy would be ignored, or worse, believed."),
-            new GuideText("The privileged cap is the exception, on purpose: it's a quota, which the User groups and Users pages store as a role or user claim, read back when the token is built. The seeded `g-admin` carries `-1`, unlimited"
+            new GuideText("The privileged cap is the exception, on purpose: it's a quota, which the User groups and Users pages store as a role or user claim, read back when the token is built. The admin groups store none: each holds every quota at its highest by its name, so the cap of `g-admin`"
                 //#if (multitenant == true)
-                + ", and so does the default tenant's `t-admin`; a tenant made later gets a `t-admin` without it, so the default cap applies"
+                + " and of every tenant's `t-admin`"
                 //#endif
-                + "."),
+                + " is `-1`, unlimited."),
             new GuideText($"Admins' features aren't stored at all: they're added while the token is read. {IdentityFacts.ImpliedFeatures} So what an admin can do changes in code, not with a data migration."),
             new GuideText("Everyone who signs up, or arrives from a provider other than Keycloak, gets the `members` role, which holds the non-admin features as stored role claims.")
         ],
@@ -493,7 +493,7 @@ public static class IdentityTourFacts
         new(BitIconName.Encryption, "The app mints RS256 JWTs: a 5-minute access token, and a 14-day refresh token with its own audience, replaced at each use."),
         new(BitIconName.LaptopSelected, "A UserSession row per device: delete it to revoke; the first 3 are privileged."),
         new(BitIconName.SecurityGroup, "Roles and features ride in the token; a change shows at the next refresh."),
-        new(BitIconName.Tag, "Per-session claims are the server's alone; the privileged cap is a role's default, admins' features come from code."),
+        new(BitIconName.Tag, "Per-session claims are the server's alone; the privileged cap is a role's default, admins' features and quotas come from code."),
         new(BitIconName.Shield, "PRIVILEGED_ACCESS counts devices, ELEVATED_ACCESS asks for a fresh proof, TFA_ENABLED for a 2FA session."),
         new(BitIconName.Fingerprint, "Secrets are pushed only to trusted sessions."),
         new(BitIconName.Stopwatch, "A RequestedOn timestamp makes each code single-use, short-lived and rate-limited."),

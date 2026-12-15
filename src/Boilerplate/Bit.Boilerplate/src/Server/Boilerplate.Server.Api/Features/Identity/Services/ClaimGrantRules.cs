@@ -143,12 +143,15 @@ public partial class ClaimGrantRules
         return claims.Where(c => IsSingleValued(c.ClaimType)).Select(c => c.ClaimType).Distinct();
     }
 
-    /// <summary>The features and quotas a role gives its members, including the features its name implies.</summary>
-    public static IEnumerable<ClaimDto> ImpliedBy(string? roleName, IEnumerable<ClaimDto> roleClaims)
+    /// <summary>The features and quotas a role gives its members, including the ones its name implies.</summary>
+    public IEnumerable<ClaimDto> ImpliedBy(string? roleName, IEnumerable<ClaimDto> roleClaims)
     {
         var impliedFeatures = AppFeatures.GetRoleImpliedFeatures(name => name == roleName)
             .Select(feature => new ClaimDto { ClaimType = AppClaimTypes.FEATURES, ClaimValue = feature.Value });
 
-        return [.. roleClaims.Where(c => GrantableClaimTypes.Contains(c.ClaimType)), .. impliedFeatures];
+        var impliedQuotas = AppQuotas.GetRoleImpliedQuotas(name => name == roleName, settings)
+            .Select(implied => new ClaimDto { ClaimType = implied.Quota.ClaimType, ClaimValue = implied.Value.ToString(CultureInfo.InvariantCulture) });
+
+        return [.. roleClaims.Where(c => GrantableClaimTypes.Contains(c.ClaimType)), .. impliedFeatures, .. impliedQuotas];
     }
 }

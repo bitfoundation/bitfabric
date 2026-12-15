@@ -13090,11 +13090,17 @@
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>تغيير تفاصيل الفريق الحالي. يشمل دعوة الأشخاص إليه.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>إدارة جميع الفرق</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>عرض جميع الفرق، وتفعيلها أو تعطيلها، والعمل داخل أي منها. للمسؤولين العامين.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>إدارة مستخدمي جميع الفرق</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>عرض مستخدمي جميع الفرق وإدارتهم معًا. حذف أحدهم يمحو حسابه بالكامل. للمسؤولين العامين.</value>
   </data>
   <data name="FeatureNotificationsSend" xml:space="preserve">
     <value>إرسال إشعار إلى مجموعات المستخدمين</value>
@@ -13102,10 +13108,10 @@
   <data name="FeatureNotificationsSendDescription" xml:space="preserve">
     <value>إرسال رسالة إلى كل أعضاء مجموعة مستخدمين، مع صفحة من التطبيق لفتحها.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>تصدير البيانات الشخصية للمستخدمين</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>تنزيل نسخة من البيانات الشخصية لمستخدم، لطلب لم يصل عبر التطبيق.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -13126,10 +13132,10 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>فتح لوحة تحكم المهام الخلفية لعرض المهام أو إعادة محاولتها أو حذفها.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>فحص التطبيق قيد التشغيل</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>السماح لوكيل الذكاء الاصطناعي بقراءة سجلات التطبيق قيد التشغيل وتتبّعاته وقاعدة بياناته وإعداداته عبر /dev-mcp، دون تغيير أي شيء.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">

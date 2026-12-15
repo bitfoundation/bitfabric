@@ -254,7 +254,7 @@ public partial class OAuthConsentTests : AppPageTest
         return (url, verifier);
     }
 
-    /// <summary>The seeded g-admin role, which holds System.DevMcp, written directly; disposing the handle revokes it.</summary>
+    /// <summary>The seeded g-admin role, which holds System.DevMcp_Use, written directly; disposing the handle revokes it.</summary>
     private async Task<TestAccountUtils.GlobalAdminGrant> GrantGlobalAdmin(AppTestServer server, Guid userId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();

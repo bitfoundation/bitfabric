@@ -32,6 +32,7 @@
         <PackageVersion Include="Bit.Belemetry.EntityFrameworkCore" Version="11.2.0-pre-01" />
         <PackageVersion Include="Bit.Belemetry.Hangfire" Version="11.2.0-pre-01" />
         <PackageVersion Include="Bit.BevTools.Belemetry" Version="11.2.0-pre-01" />
+        <PackageVersion Include="Bit.Bmail" Version="11.2.0-pre-01" />
         <PackageVersion Include="DistributedLock.FileSystem" Version="1.0.3" />
         <PackageVersion Include="Fido2.AspNet" Version="4.3.3" />
         <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />

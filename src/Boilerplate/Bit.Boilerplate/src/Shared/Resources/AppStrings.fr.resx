@@ -434,6 +434,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
     <value>Cette adresse e-mail ou ce numéro de téléphone est déjà utilisé.</value>
   </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Les adresses des services d’e-mail jetables ne sont pas acceptées. Utilisez une adresse e-mail que vous conservez.</value>
+  </data>
   <data name="Add" xml:space="preserve">
     <value>Ajouter</value>
   </data>
@@ -2599,10 +2602,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="FeatureUsersManageDescription" xml:space="preserve">
     <value>Supprimer des utilisateurs et les déconnecter de leurs appareils. Inclut leur consultation.</value>
   </data>
-  <data name="FeatureUsersPersonalDataExport" xml:space="preserve">
+  <data name="FeaturePersonalDataExport" xml:space="preserve">
     <value>Exporter les données personnelles des utilisateurs</value>
   </data>
-  <data name="FeatureUsersPersonalDataExportDescription" xml:space="preserve">
+  <data name="FeaturePersonalDataExportDescription" xml:space="preserve">
     <value>Télécharger une copie des données personnelles d'un utilisateur, pour une demande qui n'est pas passée par l'application.</value>
   </data>
   <data name="FeatureUsersView" xml:space="preserve">
@@ -2617,10 +2620,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Ouvrir le tableau de bord des tâches en arrière-plan pour voir, relancer ou supprimer des tâches.</value>
   </data>
-  <data name="FeatureDevMcp" xml:space="preserve">
+  <data name="FeatureDevMcpUse" xml:space="preserve">
     <value>Inspecter l'application en cours d'exécution</value>
   </data>
-  <data name="FeatureDevMcpDescription" xml:space="preserve">
+  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
     <value>Permettre à un agent IA de lire les journaux, les traces, la base de données et les paramètres de l'application en cours d'exécution via /dev-mcp, sans rien modifier.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
@@ -2711,11 +2714,17 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="FeatureTenantManageDescription" xml:space="preserve">
     <value>Modifier les informations du locataire actuel. Inclut l'invitation de personnes.</value>
   </data>
-  <data name="FeatureTenantsManageGlobal" xml:space="preserve">
+  <data name="FeatureTenantManageGlobal" xml:space="preserve">
     <value>Gérer tous les locataires</value>
   </data>
-  <data name="FeatureTenantsManageGlobalDescription" xml:space="preserve">
+  <data name="FeatureTenantManageGlobalDescription" xml:space="preserve">
     <value>Voir tous les locataires de l'application, les activer ou les désactiver, et agir dans n'importe lequel d'entre eux. Pour les administrateurs globaux.</value>
+  </data>
+  <data name="FeatureUsersManageGlobal" xml:space="preserve">
+    <value>Gérer les utilisateurs de tous les locataires</value>
+  </data>
+  <data name="FeatureUsersManageGlobalDescription" xml:space="preserve">
+    <value>Voir et gérer ensemble les utilisateurs de tous les locataires. En supprimer un efface tout son compte. Pour les administrateurs globaux.</value>
   </data>
   <data name="FeatureTenantInvite" xml:space="preserve">
     <value>Inviter des personnes dans le locataire</value>

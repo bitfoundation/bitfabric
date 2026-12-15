@@ -9,6 +9,18 @@ namespace Boilerplate.Shared.Infrastructure.Services;
 /// </summary>
 public class AppFeatures
 {
+    // A feature is named Resource_Action_Scope. The resource is what the action is done on, such as Todo in Todo_Manage_Self.
+    // What every signed-in user may do gets no feature, so there is no Todo_View_Self.
+    // _Self limits the action to the user's own items: Todo_Manage_Self adds, edits and deletes the user's own to-do items.
+    //#if (multitenant == true)
+    // No scope reaches every item of the tenant the user is signed into: Todo_Manage, given to a user or a group, would manage that tenant's to-do items.
+    // _Global is for a page that shows every tenant's items together: Tenant_Manage_Global's All tenants page and Users_Manage_Global's Users page. Everywhere
+    // else even a global admin switches into a tenant to see its items, so a resource gets a _Global feature only once it has such a page.
+    // System features act on the whole deployment, which no tenant owns, so they take no scope and tenant admins don't get them.
+    //#else
+    // No scope reaches every item: Todo_Manage, given to a user or a group, would manage every to-do item.
+    //#endif
+
     public class Management
     {
         /// <summary>
@@ -28,8 +40,8 @@ public class AppFeatures
         [Display(Name = nameof(AppStrings.FeatureTenantManage), Description = nameof(AppStrings.FeatureTenantManageDescription))]
         public const string Tenant_Manage = "1.3";
 
-        [Display(Name = nameof(AppStrings.FeatureTenantsManageGlobal), Description = nameof(AppStrings.FeatureTenantsManageGlobalDescription))]
-        public const string Tenants_Manage_Global = "1.4";
+        [Display(Name = nameof(AppStrings.FeatureTenantManageGlobal), Description = nameof(AppStrings.FeatureTenantManageGlobalDescription))]
+        public const string Tenant_Manage_Global = "1.4";
         //#endif
 
         //#if (notification == true || signalR == true)
@@ -37,8 +49,8 @@ public class AppFeatures
         public const string Notifications_Send = "1.5";
         //#endif
 
-        [Display(Name = nameof(AppStrings.FeatureUsersPersonalDataExport), Description = nameof(AppStrings.FeatureUsersPersonalDataExportDescription))]
-        public const string Users_PersonalData_Export = "1.6";
+        [Display(Name = nameof(AppStrings.FeaturePersonalDataExport), Description = nameof(AppStrings.FeaturePersonalDataExportDescription))]
+        public const string PersonalData_Export = "1.6";
 
         [Display(Name = nameof(AppStrings.FeatureUsersView), Description = nameof(AppStrings.FeatureUsersViewDescription))]
         public const string Users_View = "1.7";
@@ -46,6 +58,9 @@ public class AppFeatures
         //#if (multitenant == true)
         [Display(Name = nameof(AppStrings.FeatureTenantInvite), Description = nameof(AppStrings.FeatureTenantInviteDescription))]
         public const string Tenant_Invite = "1.8";
+
+        [Display(Name = nameof(AppStrings.FeatureUsersManageGlobal), Description = nameof(AppStrings.FeatureUsersManageGlobalDescription))]
+        public const string Users_Manage_Global = "1.9";
         //#endif
     }
 
@@ -57,8 +72,8 @@ public class AppFeatures
         /// <summary>
         /// Not 2.0: that value used to mean Logs_View.
         /// </summary>
-        [Display(Name = nameof(AppStrings.FeatureDevMcp), Description = nameof(AppStrings.FeatureDevMcpDescription))]
-        public const string DevMcp = "2.2";
+        [Display(Name = nameof(AppStrings.FeatureDevMcpUse), Description = nameof(AppStrings.FeatureDevMcpUseDescription))]
+        public const string DevMcp_Use = "2.2";
 
         /// <summary>
         /// A System feature rather than a Management one - an OAuth client is registered against the deployment, not a tenant - which is what makes
@@ -120,6 +135,7 @@ public class AppFeatures
         [Management.Users_Manage] = [Management.Users_View],
         //#if (multitenant == true)
         [Management.Tenant_Manage] = [Management.Tenant_Invite],
+        [Management.Users_Manage_Global] = [Management.Users_Manage, Management.Users_View],
         //#endif
         [AdminPanel.ProductCatalog_Manage] = [AdminPanel.ProductCatalog_View],
     };
@@ -161,12 +177,12 @@ public class AppFeatures
     //#if (multitenant == true)
     private static (string Name, string Value, Type Group)[]? tenantAdminFeatures;
     /// <summary>
-    /// Tenant admins have access to all features except <see cref="Management.Tenants_Manage_Global"/> and the <see cref="System"/>
-    /// features (Dev MCP / Jobs), because those aren't scoped to a tenant and are for global admins only.
+    /// Tenant admins have access to every feature but the _Global ones, such as <see cref="Management.Tenant_Manage_Global"/>, and the
+    /// <see cref="System"/> ones, because those aren't scoped to a tenant and are for global admins only.
     /// </summary>
     public static (string Name, string Value, Type Group)[] GetTenantAdminFeatures()
     {
-        return tenantAdminFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Value is not Management.Tenants_Manage_Global && f.Group != typeof(System))];
+        return tenantAdminFeatures ??= [.. GetGlobalAdminFeatures().Where(f => f.Name.EndsWith("_Global") is false && f.Group != typeof(System))];
     }
     //#endif
 
