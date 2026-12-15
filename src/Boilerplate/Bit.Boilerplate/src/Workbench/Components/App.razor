@@ -28,6 +28,11 @@
         DarkTheme = AppThemePresets.Dark,
         PersistedThemePair = isPreview ? null : HttpContext.Request.Cookies[BitThemeCookie.PairCookieName]
     };
+    var rootAttributes = new Dictionary<string, object>(BitThemeSsr.BuildRootThemeAttributeMap(themePreference, themeOptions));
+    foreach (var (name, value) in BitAccentColorSsr.BuildRootAccentAttributeMap(scenario?.Accent))
+    {
+        rootAttributes[name] = value;
+    }
     var (insetTop, insetBottom) = scenario?.DevicePreset.GetSafeArea(scenario.Rotated) ?? (0, 0);
     var insetStyle = scenario is null ? null : FormattableString.Invariant($"--bit-env-inset-top:{insetTop}px;--bit-env-inset-bottom:{insetBottom}px;--bit-env-inset-left:0px;--bit-env-inset-right:0px;{WorkbenchPreviewLook.GetRootStyle(scenario)}");
 }
@@ -39,7 +44,7 @@
       style="@insetStyle"
       data-wb-motion="@(scenario?.ReducedMotion is true ? "reduce" : null)"
       data-wb-vision="@scenario?.Vision?.ToString().ToLowerInvariant()"
-      @attributes="BitThemeSsr.BuildRootThemeAttributeMap(themePreference, themeOptions)">
+      @attributes="rootAttributes">
 
 <head>
     <base href="/" />
