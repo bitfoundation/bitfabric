@@ -6,6 +6,50 @@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor.items.cs *@
 @inherits WorkbenchComponentBase
 
+@{
+    RenderFragment navBarOptions = @<text>
+        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="#home" />
+
+        @*#if (offlineDb == true)*@
+        <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="#offline-todo" />
+        </AuthorizeView>
+        @*#elseif (sample == true)*@
+        <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="#todo" />
+        </AuthorizeView>
+        @*#endif*@
+
+        @*#if (module == "Admin" && multitenant == true)*@
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
+            <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
+                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
+            </AuthorizeView>
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
+            <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
+                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
+                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
+            </AuthorizeView>
+        </AuthorizeView>
+        @*#elseif (module == "Admin")*@
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
+        </AuthorizeView>
+        <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
+        </AuthorizeView>
+        @*#endif*@
+
+        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="#terms" />
+
+        @*#if (module != "Admin" && (sample != true && offlineDb != true))*@
+        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="#about" />
+        @*#endif*@
+    </text>;
+}
+
 <CascadingValue Value="this" IsFixed>
     <BitAppShell PersistScroll ScrollPadding="5rem 0 4rem">
         <main>
@@ -65,7 +109,7 @@
 
                 <div class="main-body">
                     @* Header: the menu button on phones, the page title and the account menu *@
-                    <header>
+                    <header class="app-header">
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
                             <BitButton IconOnly FixedColor
                                        Class="menu-btn"
@@ -86,6 +130,12 @@
                             <ChromeAppMenu />
                         </BitStack>
                     </header>
+                    @*#if (theme == "Glass")*@
+
+                    <div class="glass-large-title" aria-hidden="true">
+                        <BitText Typography="BitTypography.H1" Element="div">@Localizer[Page.TitleKey]</BitText>
+                    </div>
+                    @*#endif*@
 
                     <div class="body">
                         @ChildContent
@@ -96,44 +146,23 @@
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
                 <BitNavBar FullWidth TItem="BitNavBarOption">
-                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="#home" />
-
-                    @*#if (offlineDb == true)*@
-                    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-                        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="#offline-todo" />
-                    </AuthorizeView>
-                    @*#elseif (sample == true)*@
-                    <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-                        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="#todo" />
-                    </AuthorizeView>
-                    @*#endif*@
-
-                    @*#if (module == "Admin" && multitenant == true)*@
-                    <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
-                        <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
-                            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
-                        </AuthorizeView>
-                    </AuthorizeView>
-                    <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
-                        <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
-                            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
-                            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
-                        </AuthorizeView>
-                    </AuthorizeView>
-                    @*#elseif (module == "Admin")*@
-                    <AuthorizeView Policy="@AppFeatures.AdminPanel.Dashboard_View">
-                        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
-                    </AuthorizeView>
-                    <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
-                        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
-                        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
-                    </AuthorizeView>
-                    @*#endif*@
-
-                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="#terms" />
-
-                    @*#if (module != "Admin" && (sample != true && offlineDb != true))*@
-                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="#about" />
+                    <Options>@navBarOptions</Options>
+                    @*#if (theme == "Glass")*@
+                    <FooterTemplate>
+                        <BitDropMenu NoChevron Transparent AutoClose
+                                     IconName="@BitIconName.More"
+                                     Text="@AppLocalizer[nameof(AppStrings.MoreTab)]"
+                                     Gap="12"
+                                     Placement="BitPlacement.Top"
+                                     Alignment="BitPlacement.End"
+                                     Classes="@(new() { Root = "glass-more", Button = "glass-more-button", Callout = "glass-md glass-menu" })">
+                            <Body>
+                                <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Classes="@(new() { Root = "glass-more-list", ItemWrapper = "glass-more-row", Item = "glass-menu-item" })">
+                                    @navBarOptions
+                                </BitNavBar>
+                            </Body>
+                        </BitDropMenu>
+                    </FooterTemplate>
                     @*#endif*@
                 </BitNavBar>
             </section>

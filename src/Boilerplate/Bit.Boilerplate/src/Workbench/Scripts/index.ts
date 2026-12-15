@@ -8,6 +8,9 @@ import '../../Client/Boilerplate.Client.Core/Scripts/reconnect';
 //#if (theme == "Material")
 import '../../Client/Boilerplate.Client.Core/DesignSystems/Material/material';
 //#endif
+//#if (theme == "Glass")
+import '../../Client/Boilerplate.Client.Core/DesignSystems/Glass/glass';
+//#endif
 
 /** The window, typed loosely to reach Blazor and the workbench interop object. */
 const host = window as any;

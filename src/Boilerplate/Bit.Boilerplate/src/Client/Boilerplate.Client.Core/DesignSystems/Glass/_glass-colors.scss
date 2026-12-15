@@ -1,0 +1,27 @@
+// Apple's iOS 27 colors: the system colors of the Human Interface Guidelines (color, 2025-06-09) and the roles of the iOS 27
+// UI kit, each as (light, dark, increased contrast light, increased contrast dark).
+$glass-system-colors: (
+    "red": (#FF383C, #FF4245, #E9152D, #FF6165),
+    "orange": (#FF8D28, #FF9230, #C55300, #FFA056),
+    "yellow": (#FFCC00, #FFD600, #A16A00, #FEDF43),
+    "green": (#34C759, #30D158, #008932, #4AD968),
+    "indigo": (#6155F5, #6D7CFF, #564ADE, #A7AAFF),
+    "gray": (#8E8E93, #8E8E93, #6C6C70, #AEAEB2)
+);
+
+// The tint each accent of the accent switcher (BitAccentColorSwitcher.DefaultAccents) gives, keyed by its bit-accent token:
+// (tint light, tint dark, prominent fill dark). The light tint is the accent itself and the dark one is the lighter
+// variant bit's accent pipeline derives for dark (BitThemeFactory.CreateDarkThemeFromSeed). A prominent button's fill
+// keeps a white label at 4.5:1 or more and stands out 3:1 from the dark card, so in dark it stays the light tint unless
+// that is too dark against #1C1C1E.
+$glass-seed: "1276c6";
+
+$glass-tints: (
+    // #1276C6, the accent switcher's Default
+    "1276c6": (#1276C6, #4FA3F4, #1276C6),
+    "6750a4": (#6750A4, #9681D7, #705AAE),
+    "107c10": (#107C10, #51AD4D, #107C10),
+    "ca5010": (#CA5010, #F77D49, #CA5010),
+    "038387": (#038387, #4EAFB3, #038387),
+    "c239b3": (#C239B3, #EE69DC, #C239B3)
+);
