@@ -142,6 +142,13 @@ preset (`fluent2-light` and `fluent2-dark`). Its colors are Material's roles (`-
 sets bit's `--bit-clr-*` tokens over anything else, so a brand's colors re-value the roles: a new seed's tonal spot
 scheme in `_material-colors.scss`, made with Material Color Utilities, with `$material-seed` naming it. Every other
 decision below re-values the preset in place.
+<!--#elif (theme == "Glass")-->
+This app is drawn in Apple's Liquid Glass: the Glass layer (`DesignSystems/Glass/`) over bit BlazorUI's Fluent 2 preset
+(`fluent2-light` and `fluent2-dark`). Its colors are iOS's system colors and one tint (`_glass-colors.scss`), from which
+the layer sets bit's `--bit-clr-*` tokens over anything else, so a brand's color is a new tint: its light value, a
+lighter one for dark mode and the fill under white labels, with `$glass-seed` naming it. Glass stays on what floats over
+the content - bars, menus, popovers, sheets and alerts - and the font is the device's own, so a brand font replaces it
+only where the brand requires one. Every other decision below re-values the preset in place.
 <!--#else-->
 This app is built on bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`), and every decision below
 re-values it in place. bit's other presets are sets of tokens too, so switching to one gains nothing a re-valued

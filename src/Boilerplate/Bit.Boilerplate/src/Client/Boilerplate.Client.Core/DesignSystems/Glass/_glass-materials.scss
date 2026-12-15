@@ -46,7 +46,8 @@ $glass-scope: '[data-design-system="glass"]';
     }
 }
 
-// The surfaces of each glass: the classes GlassDesignSystem passes in, and the shell's own (_glass-chrome.scss).
+// The surfaces of each glass: the classes GlassDesignSystem passes in, and the shell's own (_glass-chrome.scss), since no
+// surface of bit's has a backdrop filter variable: https://github.com/bitfoundation/bitplatform/issues/15833
 $glass-sm: '.glass-sm, .app-header .glass-button, .app-menu';
 $glass-md: '.glass-md';
 $glass-lg: '.glass-lg';

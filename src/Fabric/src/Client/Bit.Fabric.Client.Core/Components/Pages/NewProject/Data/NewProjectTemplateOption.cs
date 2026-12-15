@@ -38,7 +38,7 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
         new("brouter", NewProjectOptionKind.Toggle, "true", "true", []),
         new("ads", NewProjectOptionKind.Toggle, "false", "false", []),
         // The last item of the section.
-        new("theme", NewProjectOptionKind.Choice, "Fluent2", "Fluent2", ["Fluent2", "Material"])
+        new("theme", NewProjectOptionKind.Choice, "Fluent2", "Fluent2", ["Fluent2", "Material", "Glass"])
     ];
 
     /// <summary>Whether the technical choices show it, rather than "Super technical".</summary>
