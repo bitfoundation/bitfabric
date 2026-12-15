@@ -1,6 +1,7 @@
 name: cd-demo-workbench
 
-# Makes the Workbench demo with bit new, from bit Boilerplate and bit CLI at the commit it runs on.
+# Makes the Workbench demo from bit Boilerplate's own tree at the commit it runs on, which has every design system and every
+# option a project can be made with, the Workbench demo's samples included.
 # cd-demos.yml runs it with the other demos. Only the builds run here, on GitHub's own runners; cd-fabric-dispatch.yml
 # then starts bitfabric-internal's cd-demos, whose jobs on the demos' own server put each site this run built in place.
 # The Demos environment, which holds the builds' keys, lets any branch of this repository use it; a pull request from a
@@ -57,25 +58,20 @@ jobs:
       with:
         project-folder: src/Boilerplate/Bit.Boilerplate
 
-    - name: Setup bit CLI
-      uses: ./.github/actions/setup-bit-cli
-
-    # --workbenchSamples brings in the sample boards, pages and Progress tasks, which only the demo has.
-    - name: Create project with bit new
-      run: bit new Bit.Boilerplate --framework net11.0 --module Admin --multitenant --appInsights --ads --cloudflare --workbenchSamples --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
-
     # bit Fabric's own Application Insights resource, not the demos': the Demos environment holds bit Fabric's connection
     # string under a name of its own, since APPLICATION_INSIGHTS_CONNECTION_STRING there is the demos' resource.
+    # The tree has the reCAPTCHA option on, whose site key the app requires outside Development.
     - name: Update core appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
       with:
-        files: 'Bit.Boilerplate/**/appsettings*json'
+        files: 'src/Boilerplate/Bit.Boilerplate/src/**/appsettings*json'
       env:
         ApplicationInsights.ConnectionString: ${{ secrets.FABRIC_APPLICATION_INSIGHTS_CONNECTION_STRING }}
+        GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
 
     - name: Publish
-      working-directory: Bit.Boilerplate
-      run: dotnet publish src/Workbench/Bit.Boilerplate.Workbench.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
+      working-directory: src/Boilerplate/Bit.Boilerplate
+      run: dotnet publish src/Workbench/Boilerplate.Workbench.csproj -c Release -o ${{ github.workspace }}/server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
 
     - name: Point screenshots at the shared browser folder
       shell: pwsh
