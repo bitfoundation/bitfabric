@@ -16,4 +16,10 @@ public interface ITenantManagementController : IAppController
     /// </summary>
     [HttpPut]
     Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// <inheritdoc cref="ITenantController.VerifyDomain"/>
+    /// </summary>
+    [HttpPost("{id}")]
+    Task<TenantDto> VerifyDomain(Guid id, CancellationToken cancellationToken);
 }

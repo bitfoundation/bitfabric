@@ -1804,6 +1804,33 @@
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>النطاق '{0}' محجوز ولا يمكن استخدامه.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>لا يوجد بعد سجل TXT في {0} يحمل قيمة هذا المستأجر. قد تستغرق تغييرات DNS بضع دقائق للانتشار، لذا حاول مرة أخرى بعد قليل.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>تم التحقق</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذا المستأجر.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>اسم سجل TXT</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} يفتح الآن هذا المستأجر.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (لم يتم التحقق)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>بقية الإعدادات في هذه الصفحة:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>لم تقم بتحديد أي مستأجر بعد. بدّل إلى أحد مستأجريك أو أنشئ مستأجرًا جديدًا للبدء.</value>
   </data>

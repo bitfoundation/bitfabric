@@ -1804,6 +1804,33 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>The domain '{0}' is reserved and cannot be used.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>No TXT record at {0} holds this tenant's value yet. DNS changes can take a few minutes to spread, so try again shortly.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>To prove {0} is yours, add this TXT record to its DNS, then verify it. Until then, the domain doesn't open this tenant.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>TXT record name</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} now opens this tenant.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (not verified)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>The rest of the settings are on this page:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>You haven't selected a tenant yet. Switch to one of your tenants or create a new one to get started.</value>
   </data>

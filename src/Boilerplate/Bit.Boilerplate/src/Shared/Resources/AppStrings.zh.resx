@@ -1804,6 +1804,33 @@
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>域名 '{0}' 为保留域名，无法使用。</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>{0} 上还没有包含此租户值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后重试。</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>已验证</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此租户。</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>TXT 记录名称</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>验证</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} 现在会打开此租户。</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0}（未验证）</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>其余设置在此页面：</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>您尚未选择任何租户。切换到您的某个租户，或创建一个新租户即可开始。</value>
   </data>

@@ -20,6 +20,7 @@ public partial class TenantController : AppControllerBase, ITenantController
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IdentityEmailService emailService = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
+    [AutoInject] private TenantDomains tenantDomains = default!;
 
     [HttpGet]
     public async Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
@@ -137,6 +138,23 @@ public partial class TenantController : AppControllerBase, ITenantController
         return entityToUpdate.Map();
     }
 
+    /// <summary>
+    /// <inheritdoc cref="ITenantController.VerifyDomain"/>
+    /// </summary>
+    [HttpPost]
+    [Authorize(Policy = AppFeatures.Management.Tenant_Manage), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task<TenantDto> VerifyDomain(CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+
+        var tenant = await DbContext.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        await tenantDomains.Verify(tenant, cancellationToken);
+
+        return tenant.Map();
+    }
+
     [HttpPost]
     [Authorize(Policy = AppFeatures.Management.Tenant_Invite), Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken)
@@ -197,12 +215,11 @@ public partial class TenantController : AppControllerBase, ITenantController
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
-        var entry = DbContext.Entry(tenant);
-
         // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
-        // SECURITY: this endpoint is self-service (tenant admins), and a custom domain wins over the sub domain during resolution.
-        // Enforcing uniqueness alone is NOT enough for production - verify domain ownership and add it to TrustedOrigins first.
+        // It serves the tenant only once verified (See TenantDomains).
         tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
+
+        var entry = DbContext.Entry(tenant);
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
             && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
@@ -220,7 +237,9 @@ public partial class TenantController : AppControllerBase, ITenantController
 
         if (tenant.Domain is not null
             && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain, cancellationToken))
+            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain && t.DomainVerifiedOn != null, cancellationToken))
             throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.DuplicateTenantDomain), tenant.Domain]]));
+
+        tenantDomains.OnDomainSaved(tenant);
     }
 }

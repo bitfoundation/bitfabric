@@ -4,6 +4,7 @@ using System.Net.Mail;
 using Bit.Bmage;
 using Bit.Belemetry;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Cors.Infrastructure;
 using Boilerplate.Server.Api.Features.Identity;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Services;
@@ -267,7 +268,8 @@ public static partial class Program
         services.AddSingleton(sp => (IProblemDetailsWriter)sp.GetRequiredService<ApiServerExceptionHandler>());
         services.AddProblemDetails();
 
-        services.AddCors(builder =>
+        services.AddCors();
+        services.AddOptions<CorsOptions>().Configure<IServiceProvider>((builder, serviceProvider) =>
         {
             builder.AddDefaultPolicy(policy =>
             {
@@ -279,7 +281,12 @@ public static partial class Program
                 ServerApiSettings settings = new();
                 configuration.Bind(settings);
 
-                policy.SetIsOriginAllowed(origin => Uri.TryCreate(origin, UriKind.Absolute, out var uri) && settings.IsTrustedOrigin(uri))
+                policy.SetIsOriginAllowed(origin => Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+                                                    && (settings.IsTrustedOrigin(uri)
+                                                        //#if (multitenant == true)
+                                                        || serviceProvider.GetRequiredService<TenantProvider>().IsVerifiedDomain(uri)
+                                                        //#endif
+                                                        ))
                       .AllowAnyHeader()
                       .AllowAnyMethod()
                       .WithExposedHeaders(HeaderNames.RequestId,
@@ -866,6 +873,8 @@ public static partial class Program
         services.AddScoped<ClaimGrantRules>();
         //#if (multitenant == true)
         services.AddSingleton<TenantProvider>();
+        services.AddSingleton<DomainVerification>();
+        services.AddScoped<Features.Tenants.TenantDomains>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
         services.Replace(ServiceDescriptor.Scoped<IRoleValidator<Features.Identity.Models.Role>, AppRoleValidator>());
         //#endif

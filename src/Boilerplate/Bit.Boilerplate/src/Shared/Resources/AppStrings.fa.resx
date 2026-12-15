@@ -1804,6 +1804,33 @@
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>دامنه '{0}' رزرو شده است و قابل استفاده نیست.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>هنوز هیچ رکورد TXT در {0} مقدار این مستأجر را ندارد. تغییرات DNS ممکن است چند دقیقه طول بکشد تا همه‌جا برسد، پس کمی بعد دوباره امتحان کنید.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>تأیید شده</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>برای اثبات اینکه {0} مال شماست، این رکورد TXT را به DNS آن اضافه کنید و بعد تأییدش کنید. تا آن موقع، این دامنه این مستأجر را باز نمی‌کند.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>نام رکورد TXT</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} حالا این مستأجر را باز می‌کند.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (تأیید نشده)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>بقیه‌ی تنظیمات در این صفحه است:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>شما هنوز مستأجری را انتخاب نکرده‌اید. به یکی از مستأجران خود تغییر دهید یا مستأجر جدیدی ایجاد کنید تا شروع کنید.</value>
   </data>

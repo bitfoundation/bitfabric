@@ -27,6 +27,13 @@ public interface ITenantController : IAppController
     Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken);
 
     /// <summary>
+    /// Looks up the TXT record that proves the current tenant's domain is its own (See <see cref="TenantDto.GetDomainVerificationRecordName"/>),
+    /// and once found, the domain serves the tenant.
+    /// </summary>
+    [HttpPost]
+    Task<TenantDto> VerifyDomain(CancellationToken cancellationToken);
+
+    /// <summary>
     /// Finds or creates the user by email/phone number, adds it to the current tenant and sends an invitation email/sms to her.
     /// </summary>
     [HttpPost]

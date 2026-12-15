@@ -1161,7 +1161,8 @@
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/TenantProvider.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Components/TenantInvitationTemplate.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Tenants/**",
-                        "src/Server/Boilerplate.Server.Api/Features/Identity/Services/AppRoleValidator.cs"
+                        "src/Server/Boilerplate.Server.Api/Features/Identity/Services/AppRoleValidator.cs",
+                        "src/Server/Boilerplate.Server.Api/Infrastructure/Services/DomainVerification.cs"
                     ]
                 },
                 {

@@ -1804,6 +1804,33 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>Domänen '{0}' är reserverad och kan inte användas.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Ingen TXT-post på {0} innehåller ännu den här tenantens värde. DNS-ändringar kan ta några minuter att spridas, så försök igen om en stund.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Verifierad</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>För att visa att {0} är ditt lägger du till den här TXT-posten i dess DNS och verifierar den sedan. Tills dess öppnar domänen inte den här tenanten.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>TXT-postens namn</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Värde</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Verifiera</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} öppnar nu den här tenanten.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (inte verifierad)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Resten av inställningarna finns på den här sidan:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Du har inte valt någon tenant ännu. Byt till en av dina tenants eller skapa en ny för att komma igång.</value>
   </data>

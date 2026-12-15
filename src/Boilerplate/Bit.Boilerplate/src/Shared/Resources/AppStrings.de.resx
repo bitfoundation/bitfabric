@@ -1804,6 +1804,33 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>Die Domain '{0}' ist reserviert und kann nicht verwendet werden.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Noch kein TXT-Eintrag unter {0} enthält den Wert dieses Mandanten. DNS-Änderungen brauchen ein paar Minuten, bis sie überall ankommen, also versuchen Sie es gleich noch einmal.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Bestätigt</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>Um zu zeigen, dass {0} Ihnen gehört, fügen Sie diesen TXT-Eintrag in seinem DNS hinzu und bestätigen ihn dann. Bis dahin öffnet die Domain diesen Mandanten nicht.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>Name des TXT-Eintrags</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} öffnet jetzt diesen Mandanten.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (nicht bestätigt)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Die übrigen Einstellungen sind auf dieser Seite:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Sie haben noch keinen Mandanten ausgewählt. Wechseln Sie zu einem Ihrer Mandanten oder erstellen Sie einen neuen, um loszulegen.</value>
   </data>

@@ -5,7 +5,7 @@ namespace Boilerplate.Server.Api.Features.Identity.Services;
 /// <summary>
 /// This singleton service resolves the tenant of the current request in the following order:
 /// 1. The <see cref="AppClaimTypes.TENANT_ID"/> claim of the signed-in user.
-/// 2. The tenant whose custom <see cref="Tenant.Domain"/> equals the complete host of the current request (custom/vanity domains).
+/// 2. The tenant whose verified custom <see cref="Tenant.Domain"/> equals the complete host of the current request (custom/vanity domains).
 /// 3. The tenant whose name is equal to the sub domain of the current request (For anonymous requests such as the sales module's product pages).
 /// 4. The default tenant created by <see cref="TenantConfiguration"/> as fallback.
 /// </summary>
@@ -67,6 +67,17 @@ public partial class TenantProvider
         return TenantConfiguration.FallbackTenantId;
     }
 
+    /// <summary>
+    /// Whether <paramref name="origin"/> is https on a tenant's verified domain, which makes it as trusted as a <c>TrustedOrigins</c>
+    /// entry: its owner proved the domain is theirs, so links, return urls and CORS may name it (See HttpRequestExtensions.GetWebAppUrl).
+    /// </summary>
+    public bool IsVerifiedDomain(Uri origin)
+    {
+        return origin.Scheme == Uri.UriSchemeHttps
+            && origin.IsDefaultPort
+            && GetTenantsLookup().IdsByDomain.ContainsKey(origin.Host);
+    }
+
     private TenantsLookup GetTenantsLookup()
     {
         return fusionCache.GetOrSet(TENANTS_CACHE_KEY, _ =>
@@ -74,11 +85,11 @@ public partial class TenantProvider
 #pragma warning disable NonAsyncEFCoreMethodsUsageAnalyzer
             using var dbContext = dbContextFactory.CreateDbContext();
             // Inactive tenants are excluded, so their sub domains / custom domains no longer serve their data to anonymous requests.
-            var tenants = dbContext.Tenants.Where(t => t.IsActive).Select(t => new { t.Id, t.Name, t.Domain }).ToArray();
+            var tenants = dbContext.Tenants.Where(t => t.IsActive).Select(t => new { t.Id, t.Name, t.Domain, t.DomainVerifiedOn }).ToArray();
 #pragma warning restore NonAsyncEFCoreMethodsUsageAnalyzer
             return new TenantsLookup(
                 IdsByName: tenants.ToDictionary(t => t.Name!.ToLowerInvariant(), t => t.Id, StringComparer.OrdinalIgnoreCase),
-                IdsByDomain: tenants.Where(t => string.IsNullOrWhiteSpace(t.Domain) is false)
+                IdsByDomain: tenants.Where(t => string.IsNullOrWhiteSpace(t.Domain) is false && t.DomainVerifiedOn is not null)
                                     .ToDictionary(t => t.Domain!.ToLowerInvariant(), t => t.Id, StringComparer.OrdinalIgnoreCase));
         },
         options => options.SetDuration(TimeSpan.FromHours(1)).SetPriority(CacheItemPriority.High));
@@ -86,7 +97,7 @@ public partial class TenantProvider
 
     /// <summary>
     /// The active tenants indexed for anonymous-request resolution: by <see cref="Tenant.Name"/> (sub domain) and by
-    /// <see cref="Tenant.Domain"/> (complete host). Cached as a single entry under <see cref="TENANTS_CACHE_KEY"/>.
+    /// verified <see cref="Tenant.Domain"/> (complete host). Cached as a single entry under <see cref="TENANTS_CACHE_KEY"/>.
     /// </summary>
     private sealed record TenantsLookup(Dictionary<string, Guid> IdsByName, Dictionary<string, Guid> IdsByDomain);
 }

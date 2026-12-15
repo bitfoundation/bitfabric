@@ -22,6 +22,7 @@ public partial class TenantConfiguration : IEntityTypeConfiguration<Tenant>
             Version = 1
         });
 
-        builder.HasUniqueIndexOnNullable(tenant => tenant.Domain);
+        // Unique among the verified only: an unverified claim can't keep the domain's real owner from verifying it.
+        builder.HasUniqueIndexOnNullable(tenant => tenant.Domain, filterColumn: tenant => tenant.DomainVerifiedOn);
     }
 }

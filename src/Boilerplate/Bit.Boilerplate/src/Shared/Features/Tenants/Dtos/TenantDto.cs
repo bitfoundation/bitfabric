@@ -39,6 +39,16 @@ public partial class TenantDto
     [RegularExpression(DOMAIN_REGEX_PATTERN, ErrorMessage = nameof(AppStrings.TenantDomainRegexPatternError))]
     public string? Domain { get; set; }
 
+    /// <summary>
+    /// What the domain's TXT record must hold before the domain serves this tenant. Set by the server whenever the domain changes.
+    /// </summary>
+    public string? DomainVerificationToken { get; set; }
+
+    /// <summary>
+    /// When the server found the TXT record. Until then the domain serves nothing.
+    /// </summary>
+    public DateTimeOffset? DomainVerifiedOn { get; set; }
+
     [Display(Name = nameof(AppStrings.Active))]
     public bool IsActive { get; set; } = true;
 
@@ -52,4 +62,12 @@ public partial class TenantDto
     public TenantMembershipStatus CurrentUserMembershipStatus { get; set; }
 
     public long Version { get; set; }
+
+    /// <summary>
+    /// Where the TXT record that proves the domain is the tenant's goes: under the domain, with a leading underscore so it
+    /// never clashes with the domain's own records.
+    /// </summary>
+    public string? GetDomainVerificationRecordName() => string.IsNullOrWhiteSpace(Domain) ? null : DomainVerificationRecordNameOf(Domain);
+
+    public static string DomainVerificationRecordNameOf(string domain) => $"_app-verification.{domain.Trim().ToLowerInvariant()}";
 }

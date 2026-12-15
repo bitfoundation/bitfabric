@@ -1817,6 +1817,13 @@ partial class _20261116101143_Initial
                     .HasMaxLength(253)
                     .HasColumnType("TEXT");
 
+                b.Property<string>("DomainVerificationToken")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<long?>("DomainVerifiedOn")
+                    .HasColumnType("INTEGER");
+
                 b.Property<bool>("IsActive")
                     .HasColumnType("INTEGER");
 
@@ -1837,7 +1844,7 @@ partial class _20261116101143_Initial
 
                 b.HasIndex("Domain")
                     .IsUnique()
-                    .HasFilter("[Domain] IS NOT NULL");
+                    .HasFilter("[DomainVerifiedOn] IS NOT NULL");
 
                 b.HasIndex("Name")
                     .IsUnique();

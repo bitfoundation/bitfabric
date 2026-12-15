@@ -1804,6 +1804,33 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>Het domein '{0}' is gereserveerd en kan niet worden gebruikt.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Nog geen TXT-record op {0} bevat de waarde van deze tenant. DNS-wijzigingen kunnen een paar minuten nodig hebben om door te komen, dus probeer het zo opnieuw.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Geverifieerd</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein deze tenant niet.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>Naam van het TXT-record</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Waarde</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Verifiëren</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} opent nu deze tenant.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (niet geverifieerd)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>De rest van de instellingen staat op deze pagina:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Je hebt nog geen tenant geselecteerd. Wissel naar een van je tenants of maak een nieuwe aan om te beginnen.</value>
   </data>
