@@ -7,13 +7,13 @@
     --bit-Button-font-weight: 500;
     --bit-Button-fill-background: #{glass(tint-fill)};
     --bit-Button-fill-border-color: transparent;
-    --bit-Button-fill-color: #FFFFFF;
+    --bit-Button-fill-color: #{glass(on-fill)};
     --bit-Button-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
     --bit-Button-fill-hover-border-color: transparent;
-    --bit-Button-fill-hover-color: #FFFFFF;
+    --bit-Button-fill-hover-color: #{glass(on-fill)};
     --bit-Button-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
     --bit-Button-fill-active-border-color: transparent;
-    --bit-Button-fill-active-color: #FFFFFF;
+    --bit-Button-fill-active-color: #{glass(on-fill)};
     --bit-Button-fill-disabled-background: #{glass(fill-4)};
     --bit-Button-fill-disabled-border-color: transparent;
     --bit-Button-fill-disabled-color: #{glass(label-3)};
@@ -81,9 +81,9 @@
 
     --bit-ButtonGroup-fill-background: #{glass(tint-fill)};
     --bit-ButtonGroup-fill-border-color: transparent;
-    --bit-ButtonGroup-fill-color: #FFFFFF;
+    --bit-ButtonGroup-fill-color: #{glass(on-fill)};
     --bit-ButtonGroup-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
-    --bit-ButtonGroup-fill-hover-color: #FFFFFF;
+    --bit-ButtonGroup-fill-hover-color: #{glass(on-fill)};
     --bit-ButtonGroup-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
     --bit-ButtonGroup-fill-separator-color: rgb(255 255 255 / 0.3);
     --bit-ButtonGroup-fill-disabled-background: #{glass(fill-4)};
@@ -114,23 +114,23 @@
 
     --bit-MenuButton-fill-background: #{glass(tint-fill)};
     --bit-MenuButton-fill-border-color: transparent;
-    --bit-MenuButton-fill-color: #FFFFFF;
+    --bit-MenuButton-fill-color: #{glass(on-fill)};
     --bit-MenuButton-fill-divider-color: rgb(255 255 255 / 0.3);
     --bit-MenuButton-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
-    --bit-MenuButton-fill-hover-color: #FFFFFF;
+    --bit-MenuButton-fill-hover-color: #{glass(on-fill)};
     --bit-MenuButton-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
-    --bit-MenuButton-fill-active-color: #FFFFFF;
+    --bit-MenuButton-fill-active-color: #{glass(on-fill)};
     --bit-MenuButton-fill-disabled-background: #{glass(fill-4)};
     --bit-MenuButton-fill-disabled-border-color: transparent;
     --bit-DropMenu-fill-background: #{glass(tint-fill)};
     --bit-DropMenu-fill-border-color: transparent;
-    --bit-DropMenu-fill-color: #FFFFFF;
+    --bit-DropMenu-fill-color: #{glass(on-fill)};
     --bit-DropMenu-fill-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
     --bit-DropMenu-fill-hover-border-color: transparent;
-    --bit-DropMenu-fill-hover-color: #FFFFFF;
+    --bit-DropMenu-fill-hover-color: #{glass(on-fill)};
     --bit-DropMenu-fill-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
     --bit-DropMenu-fill-active-border-color: transparent;
-    --bit-DropMenu-fill-active-color: #FFFFFF;
+    --bit-DropMenu-fill-active-color: #{glass(on-fill)};
     --bit-DropMenu-fill-disabled-background: #{glass(fill-4)};
     --bit-DropMenu-fill-disabled-border-color: transparent;
     --bit-DropMenu-fill-disabled-color: #{glass(label-3)};
@@ -270,7 +270,7 @@
     --bit-DatePicker-active-background: #{glass(fill-3)};
     --bit-DatePicker-selected-background: #{glass(tint-fill)};
     --bit-DatePicker-selected-border-color: transparent;
-    --bit-DatePicker-selected-color: #FFFFFF;
+    --bit-DatePicker-selected-color: #{glass(on-fill)};
     --bit-DateRangePicker-input-height: 2.75rem;
     --bit-DateRangePicker-label-color: #{glass(label-2)};
     --bit-DateRangePicker-label-font-size: #{glass-pt(15)};
@@ -293,7 +293,7 @@
     --bit-Calendar-active-background: #{glass(fill-3)};
     --bit-Calendar-selected-background: #{glass(tint-fill)};
     --bit-Calendar-selected-border-color: transparent;
-    --bit-Calendar-selected-color: #FFFFFF;
+    --bit-Calendar-selected-color: #{glass(on-fill)};
 
     // The search field in the content: a 36pt capsule in the tertiary fill.
     --bit-SearchBox-height: 2.25rem;
@@ -383,12 +383,12 @@
     --bit-Toggle-track-border-color: transparent;
     --bit-Toggle-hover-track-background: #{glass(label-3)};
     --bit-Toggle-hover-track-border-color: transparent;
-    --bit-Toggle-thumb-color: #FFFFFF;
-    --bit-Toggle-hover-thumb-color: #FFFFFF;
+    --bit-Toggle-thumb-color: #{glass(knob)};
+    --bit-Toggle-hover-thumb-color: #{glass(knob)};
     --bit-Toggle-checked-background: #{glass(green)};
     --bit-Toggle-checked-border-color: transparent;
     --bit-Toggle-checked-hover-background: #{glass(green)};
-    --bit-Toggle-checked-thumb-color: #FFFFFF;
+    --bit-Toggle-checked-thumb-color: #{glass(knob)};
     --bit-Toggle-thumb-size: 1.5rem;
     --bit-Toggle-thumb-inset: 0.125rem;
     --bit-Toggle-thumb-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 3px 1px rgb(0 0 0 / 0.06);
@@ -416,7 +416,7 @@
     --bit-Slider-active-color: #{glass(tint)};
     --bit-Slider-thumb-size: 1.5rem;
     --bit-Slider-thumb-border-width: 0;
-    --bit-Slider-thumb-background: #FFFFFF;
+    --bit-Slider-thumb-background: #{glass(knob)};
     --bit-Slider-thumb-shadow: 0 6px 13px rgb(0 0 0 / 0.12), 0 0.5px 4px rgb(0 0 0 / 0.12);
     --bit-Slider-mark-size: 0.25rem;
     --bit-Slider-mark-color: rgb(60 60 67 / 0.18);
@@ -462,12 +462,12 @@
     --bit-Dialog-color: var(--glass-on-glass);
     --bit-Dialog-overlay-background: rgb(0 0 0 / 0.2);
     --bit-Dialog-ok-button-background: #{glass(tint-fill)};
-    --bit-Dialog-ok-button-color: #FFFFFF;
+    --bit-Dialog-ok-button-color: #{glass(on-fill)};
     --bit-Dialog-ok-button-border-color: transparent;
     --bit-Dialog-ok-button-hover-background: color-mix(in srgb, #{glass(tint-fill)} 92%, #000000);
-    --bit-Dialog-ok-button-hover-color: #FFFFFF;
+    --bit-Dialog-ok-button-hover-color: #{glass(on-fill)};
     --bit-Dialog-ok-button-active-background: color-mix(in srgb, #{glass(tint-fill)} 80%, #000000);
-    --bit-Dialog-ok-button-active-color: #FFFFFF;
+    --bit-Dialog-ok-button-active-color: #{glass(on-fill)};
     --bit-Dialog-cancel-button-background: #{glass(fill-3)};
     --bit-Dialog-cancel-button-color: var(--glass-on-glass);
     --bit-Dialog-cancel-button-border-color: transparent;
@@ -511,7 +511,7 @@
     --bit-Shimmer-color: #{glass(fill-3)};
     --bit-Message-radius: 0.8125rem;
     --bit-Badge-fill-background: #{glass(red)};
-    --bit-Badge-fill-color: #FFFFFF;
+    --bit-Badge-fill-color: #{glass(on-fill)};
     --bit-Link-color: #{glass(tint)};
 }
 
