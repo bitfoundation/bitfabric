@@ -5317,6 +5317,9 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>نسخهٔ C# .NET</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Design system</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>میزبانی API</value>
   </data>
@@ -5334,6 +5337,9 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>نسخه‌ای از C# .NET که پروژه روی آن ساخته می‌شود. UI اپ شما در مرورگر اجرا می‌شود و در اپ‌ها داخل یک WebView، پس HTML، CSS و JavaScript آنجا کار می‌کنند و C# .NET هم: در مرورگر از راه WebAssembly و در اپ‌ها به‌صورت بومی. بیرون از مرورگر، کد اپ بومی اجرا می‌شود، پس کتابخانه‌های Java و Kotlin روی Android کار می‌کنند و کتابخانه‌های Swift و Objective-C روی iPhone، iPad و Mac.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>ظاهری که دکمه‌ها، فیلدها و منوهای اپ شما با آن شروع می‌کنند. هر کدام حالت روشن و تیره دارد.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>اینکه API در صورت نیاز جدا از وب‌اپ منتشر شود یا نه.</value>

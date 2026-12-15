@@ -5203,6 +5203,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET-versie</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Designsysteem</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5220,6 +5223,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>De versie van .NET waarop het project is gebouwd.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>De stijl waarmee de knoppen, velden en menu's van je app beginnen. Elk heeft een lichte en een donkere modus.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Of de API los van de webapp kan worden gepubliceerd wanneer dat nodig is.</value>

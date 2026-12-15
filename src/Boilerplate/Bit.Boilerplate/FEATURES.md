@@ -260,6 +260,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Responsive screens**: Every screen works on phones, tablets and desktops.
 - **Dark mode**: A dark theme that follows the device or the user's choice.
 - **Brand theme in one place**: Colors, fonts and shapes change from one place to fit a brand.
+- **Design systems**: The app is drawn in Fluent 2 or in Material 3 Expressive, picked when the project is made.
 - **Several languages** (`specs/languages.md`): The interface is translated and users pick their language.
 - **Right-to-left languages** (`specs/languages.md`): Arabic, Persian and Hebrew are shown mirrored and correct.
 - **Local dates, numbers and currencies** (`specs/languages.md`): Formats follow each user's language and region.

@@ -36,7 +36,9 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
         // Among the technical choices, as file storage is.
         new("cloudflare", NewProjectOptionKind.Toggle, "true", "true", []) { IsTechnical = true },
         new("brouter", NewProjectOptionKind.Toggle, "true", "true", []),
-        new("ads", NewProjectOptionKind.Toggle, "false", "false", [])
+        new("ads", NewProjectOptionKind.Toggle, "false", "false", []),
+        // The last item of the section.
+        new("theme", NewProjectOptionKind.Choice, "Fluent2", "Fluent2", ["Fluent2", "Material"])
     ];
 
     /// <summary>Whether the technical choices show it, rather than "Super technical".</summary>

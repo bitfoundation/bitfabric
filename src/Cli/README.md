@@ -56,6 +56,7 @@ Every option of the bit Boilerplate template works the same way:
 | `--api` | `Integrated`, `Standalone` | `Integrated` |
 | `--module` | `None`, `Admin`, `Sales` | `None` |
 | `--captcha` | `None`, `reCaptcha` | `None` |
+| `--theme` | `Fluent2`, `Material` | `Fluent2` |
 | `--aspire` | `true`, `false` | `true` |
 | `--multitenant` | `true`, `false` | `true` |
 | `--notification` | `true`, `false` | `true` |

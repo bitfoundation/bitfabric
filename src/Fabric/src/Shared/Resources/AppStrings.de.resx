@@ -5203,6 +5203,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET-Version</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Designsystem</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-Hosting</value>
   </data>
@@ -5220,6 +5223,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>Die .NET-Version, auf der das Projekt aufbaut.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>Der Look, mit dem die Buttons, Felder und Menüs deiner App starten. Jeder hat einen hellen und einen dunklen Modus.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Ob die API bei Bedarf getrennt von der Web-App veröffentlicht werden kann.</value>
