@@ -7,6 +7,10 @@ $space: calc(#{$bit-spacing-scaling-factor} * #{$bit-layout-density-scale});
     display: flex;
     min-height: 0;
     flex-direction: column;
+    // The greeting is two sentences of welcome, not a page heading.
+    --bit-AiEmptyState-icon-size: #{$bit-typography-fs-2xl};
+    --bit-AiEmptyState-title-font-size: #{$bit-typography-fs-md};
+    --bit-AiEmptyState-title-font-weight: #{$bit-typography-fw-medium};
 }
 
 ::deep {
