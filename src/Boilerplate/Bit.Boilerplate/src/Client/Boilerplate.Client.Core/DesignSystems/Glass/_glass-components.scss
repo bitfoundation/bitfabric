@@ -1126,7 +1126,13 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
                     scale var(--glass-spring-snappy-duration) var(--glass-spring-snappy);
     }
 
-    // A capsule button's 44pt touch target reaches past a smaller box.
+    // A capsule button's 44pt touch target reaches past a smaller box, drawn from the button's own box: a plain button
+    // isn't positioned, so without this its target would cover everything up to the nearest positioned ancestor, a whole
+    // menu or nav panel. :where keeps the rule weakest, so a button the app places itself stays where the app put it.
+    :where(.glass-plain-button) {
+        position: relative;
+    }
+
     .glass-button::after,
     .glass-plain-button::after {
         content: "";
