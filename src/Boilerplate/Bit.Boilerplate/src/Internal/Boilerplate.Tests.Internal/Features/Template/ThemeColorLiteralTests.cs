@@ -110,6 +110,7 @@ public class ThemeColorLiteralTests
             Assert.AreEqual($"{AppDesignSystem.AttributeName}=\"{designSystem.Key}\"", SwitchValue(symbols, "themeDesignSystemKey", choice));
             Assert.Contains($"content=\"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeLightBackground", choice), choice);
             Assert.Contains($"content=\"{backgrounds[AppThemePresets.Dark]}\"", SwitchValue(symbols, "themeDarkBackground", choice), choice);
+            Assert.Contains($"\"theme_color\": \"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeManifestColor", choice), choice);
         }
 
         foreach (var page in staticHostPages)
@@ -122,6 +123,11 @@ public class ThemeColorLiteralTests
                     $"{page} no longer holds the text {symbol} replaces, so a project on another design system ships the default one's.");
             }
         }
+
+        var manifest = File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Web", "wwwroot", "manifest.json"));
+
+        Assert.Contains(symbols.GetProperty("themeManifestColor").GetProperty("replaces").GetString()!, manifest,
+            "manifest.json no longer holds the text themeManifestColor replaces, so a project on another design system ships the default one's.");
     }
 
     /// <summary>
