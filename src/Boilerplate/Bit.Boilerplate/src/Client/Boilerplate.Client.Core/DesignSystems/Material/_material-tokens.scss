@@ -23,6 +23,11 @@
     @return color-mix(in srgb, #{md(on-surface)} #{$opacity}, transparent);
 }
 
+// A spring's duration under bit's reduced motion: 0.01ms rather than 0, so a transitionend still fires.
+@function md-duration($duration) {
+    @return calc(#{$duration} * #{$bit-motion-duration-factor} + 0.01ms * (1 - #{$bit-motion-duration-factor}));
+}
+
 @mixin material-role-colors($seed, $theme) {
     @each $role, $values in map.get($material-schemes, $seed) {
         @if string.index($role, "custom-") == 1 {
@@ -129,17 +134,17 @@ $material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.62
     --md-sys-state-dragged-state-layer-opacity: 0.16;
 
     --md-sys-motion-spring-fast-spatial: #{$material-spring-fast-spatial};
-    --md-sys-motion-spring-fast-spatial-duration: 350ms;
+    --md-sys-motion-spring-fast-spatial-duration: #{md-duration(350ms)};
     --md-sys-motion-spring-default-spatial: #{$material-spring-default-spatial};
-    --md-sys-motion-spring-default-spatial-duration: 500ms;
+    --md-sys-motion-spring-default-spatial-duration: #{md-duration(500ms)};
     --md-sys-motion-spring-slow-spatial: #{$material-spring-slow-spatial};
-    --md-sys-motion-spring-slow-spatial-duration: 650ms;
+    --md-sys-motion-spring-slow-spatial-duration: #{md-duration(650ms)};
     --md-sys-motion-spring-fast-effects: #{$material-spring-fast-effects};
-    --md-sys-motion-spring-fast-effects-duration: 150ms;
+    --md-sys-motion-spring-fast-effects-duration: #{md-duration(150ms)};
     --md-sys-motion-spring-default-effects: #{$material-spring-default-effects};
-    --md-sys-motion-spring-default-effects-duration: 200ms;
+    --md-sys-motion-spring-default-effects-duration: #{md-duration(200ms)};
     --md-sys-motion-spring-slow-effects: #{$material-spring-slow-effects};
-    --md-sys-motion-spring-slow-effects-duration: 300ms;
+    --md-sys-motion-spring-slow-effects-duration: #{md-duration(300ms)};
 
     --md-sys-elevation-level1: #{$material-shadow-1};
     --md-sys-elevation-level2: #{$material-shadow-2};

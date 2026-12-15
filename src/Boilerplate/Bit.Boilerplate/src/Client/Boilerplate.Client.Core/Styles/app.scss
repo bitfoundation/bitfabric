@@ -23,7 +23,8 @@
 // [mirror] The theme's backgrounds are the surface roles of DesignSystems/Material/_material-colors.scss. If you change one, also give
 // MaterialDesignSystem.ThemePresets the same value, so everything that paints the native chrome from BitExtraThemeSurfaces.BackgroundPrimary
 // carries it too, or it meets the page in a visible seam. The static theme-color tags still need a hand edit. Keep in sync with:
-// src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html.
+// src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
+// src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.
 //#endif
 
 * {

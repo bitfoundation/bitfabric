@@ -1,5 +1,6 @@
 using Bit.BlazorUI;
 using System.Text.Json;
+using Boilerplate.Client.Core.DesignSystems.Material;
 
 namespace Boilerplate.Tests.Internal.Features.Template;
 
@@ -143,6 +144,31 @@ public class ThemeColorLiteralTests
         {
             Assert.Contains($"\"{accent.Color.TrimStart('#').ToLowerInvariant()}\": (", colors, $"_material-colors.scss has no tonal spot scheme for {accent.Color}.");
         }
+    }
+
+    /// <summary>
+    /// The native chrome paints Material's <see cref="MaterialDesignSystem.ThemePresets"/>, while the page paints the
+    /// seed's surface roles, so the two must be the same colors or they meet in a seam.
+    /// </summary>
+    [TestMethod]
+    public void MaterialsThemePresets_Should_BeTheSeedsSurfaces()
+    {
+        var colors = File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Core", "DesignSystems", "Material", "_material-colors.scss"));
+
+        var seed = Regex.Match(colors, @"\$material-seed:\s*""(?<seed>[0-9a-f]{6})""").Groups["seed"].Value;
+        var scheme = colors[colors.IndexOf($"\"{seed}\": (", StringComparison.Ordinal)..];
+        (string Light, string Dark) Role(string role)
+        {
+            var match = Regex.Match(scheme, $@"\s{role}:\s*\((?<light>#[0-9A-Fa-f]{{6}}),\s*(?<dark>#[0-9A-Fa-f]{{6}})\)");
+            return (match.Groups["light"].Value, match.Groups["dark"].Value);
+        }
+
+        var presets = MaterialDesignSystem.ThemePresets.ToDictionary(preset => preset.Name);
+
+        Assert.AreEqual(Role("surface").Light, presets[AppThemePresets.Light].BackgroundPrimary, ignoreCase: true);
+        Assert.AreEqual(Role("surface").Dark, presets[AppThemePresets.Dark].BackgroundPrimary, ignoreCase: true);
+        Assert.AreEqual(Role("surface-container-low").Light, presets[AppThemePresets.Light].BackgroundSecondary, ignoreCase: true);
+        Assert.AreEqual(Role("surface-container-low").Dark, presets[AppThemePresets.Dark].BackgroundSecondary, ignoreCase: true);
     }
 
     /// <summary>The value a switch generator writes for a --theme choice: its own case, or the default one without a condition.</summary>

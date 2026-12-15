@@ -444,7 +444,6 @@ $material-button-corner: 1.75rem;
         font-weight: 500;
     }
 
-    // The switch's handle grows from 16dp to 24dp when on, and to 28dp while pressed.
     // Material leaves 4dp of the surface between a determinate bar and its track: https://github.com/bitfoundation/bitplatform/issues/15828
     .m3-progress-bars[aria-valuenow] .m3-progress-bar {
         box-shadow: 0.25rem 0 0 var(--m3-surface, var(--bit-clr-bg-pri));
@@ -454,6 +453,7 @@ $material-button-corner: 1.75rem;
         }
     }
 
+    // The switch's handle grows from 16dp to 24dp when on, and to 28dp while pressed.
     .m3-switch {
         --bit-Toggle-thumb-size: 1rem;
         --bit-Toggle-thumb-inset: 0.375rem;

@@ -33,10 +33,12 @@ class Material {
 
     private static ripple(e: PointerEvent) {
         if (e.button !== 0 || Material.isActive() === false) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         const host = (e.target as Element | null)?.closest?.(rippleTargets) as HTMLElement | null;
         if (host === null || host === undefined || Material.isDisabled(host)) return;
+
+        // bit's reduced motion, the device's or a view's, turns the factor to 0.
+        if (getComputedStyle(host).getPropertyValue('--bit-mot-duration-factor').trim() === '0') return;
 
         const rect = host.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
