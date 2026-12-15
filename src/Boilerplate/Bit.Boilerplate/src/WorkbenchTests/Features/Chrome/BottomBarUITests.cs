@@ -7,22 +7,29 @@ public class BottomBarUITests : AppViewPageTest
 {
     private ILocator BarLink(string name) => BottomBar.GetByRole(AriaRole.Link, new() { Name = name, Exact = true });
 
+    // Past five pages the bar shows four, and More holds the rest in a menu that leaves the bar for the end of the view's body.
+    private Task OpenMore() => Press(BottomBar.GetByRole(AriaRole.Button, new() { Name = AppStrings.MoreTab, Exact = true }));
+
+    private ILocator MoreLink(string name) => View().Locator(".app-more-list").GetByRole(AriaRole.Link, new() { Name = name, Exact = true });
+
     [TestMethod, EverySurface]
     public async Task TheBottomBar_Should_ListTheAppsOwnItemsOnly(WorkbenchSurface surface)
     {
         await OpenWorkbench("buildings");
 
-        foreach (var name in new[] { AppStrings.Home, AppStrings.Terms })
-        {
-            await Expect(BarLink(name)).ToBeVisibleAsync();
-        }
-
-        // The app's bar, as it ships; the Workbench adds no item of its own for the page in the view.
-        await Expect(BarLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
+        await Expect(BarLink(AppStrings.Home)).ToBeVisibleAsync();
 
         //#if (module == "Admin")
         await Expect(BarLink(AppStrings.Dashboard).First).ToBeVisibleAsync();
         //#endif
+
+        await OpenMore();
+
+        await Expect(MoreLink(AppStrings.Terms)).ToBeVisibleAsync();
+
+        // The app's bar, as it ships; the Workbench adds no item of its own for the page in the view.
+        await Expect(BarLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
+        await Expect(MoreLink(WorkbenchStrings.BuildingsTitle)).ToHaveCountAsync(0);
     }
 
     [TestMethod, EverySurface]
@@ -71,7 +78,8 @@ public class BottomBarUITests : AppViewPageTest
     {
         await OpenWorkbench("settings");
 
-        await Press(BarLink(AppStrings.Terms));
+        await OpenMore();
+        await Press(MoreLink(AppStrings.Terms));
 
         await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
         await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToBeVisibleAsync();
@@ -112,6 +120,29 @@ public class BottomBarUITests : AppViewPageTest
             //#if (signalR == true)
             await WorkbenchTestReviewer.WaitFor(() => BottomOf(chatButton), bottom => bottom <= barTop);
             //#endif
+        }
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
+    public async Task OnAPhone_PastFivePages_TheBottomBar_Should_ShowFourAndAMoreTabThatListsTheRest(WorkbenchSurface surface)
+    {
+        var tabs = Page.Locator(".app-bottom-bar .app-bottom-bar-tab");
+        var more = Page.Locator(".app-bottom-bar").GetByRole(AriaRole.Button, new() { Name = AppStrings.MoreTab, Exact = true });
+        var moreRows = Page.Locator(".app-more-list .app-more-row:visible");
+
+        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        {
+            await OpenPreview("settings", $"?design={design}");
+
+            var pages = (await tabs.AllTextContentsAsync()).Select(text => text.Trim()).ToArray();
+            Assert.IsGreaterThan(5, pages.Length, "The template's tree has more than five pages in its bar, which this test needs.");
+
+            await Expect(Page.Locator(".app-bottom-bar .app-bottom-bar-tab:visible")).ToHaveTextAsync(pages[..4]);
+            await Expect(more).ToBeVisibleAsync();
+
+            await Press(more);
+
+            await Expect(moreRows).ToHaveTextAsync(pages[4..]);
         }
     }
 
