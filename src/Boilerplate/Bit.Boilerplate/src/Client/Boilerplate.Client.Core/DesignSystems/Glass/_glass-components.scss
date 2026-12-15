@@ -206,6 +206,8 @@
     --bit-TextField-affix-background: transparent;
     --bit-TextField-affix-color: #{glass(label-2)};
     --bit-NumberField-height: 2.75rem;
+    --bit-NumberField-font-size: #{glass-pt(17)};
+    --bit-NumberField-label-font-size: #{glass-pt(15)};
     --bit-NumberField-background: #{glass(field)};
     --bit-NumberField-border-color: #{glass(field-border)};
     --bit-NumberField-hover-border-color: #{glass(field-border)};
@@ -233,6 +235,8 @@
     --bit-OtpInput-disabled-background: #{glass(fill-4)};
     --bit-OtpInput-disabled-border-color: transparent;
     --bit-TagsInput-min-height: 2.75rem;
+    --bit-TagsInput-font-size: #{glass-pt(17)};
+    --bit-TagsInput-tag-font-size: #{glass-pt(15)};
     --bit-TagsInput-background: #{glass(field)};
     --bit-TagsInput-border-color: #{glass(field-border)};
     --bit-TagsInput-hover-border-color: #{glass(field-border)};
@@ -241,6 +245,10 @@
     --bit-TagsInput-disabled-background: #{glass(fill-4)};
     --bit-TagsInput-tag-radius: 9999px;
     --bit-TimePicker-height: 2.75rem;
+    --bit-TimePicker-font-size: #{glass-pt(17)};
+    --bit-TimePicker-label-font-size: #{glass-pt(15)};
+    --bit-CircularTimePicker-input-font-size: #{glass-pt(17)};
+    --bit-CircularTimePicker-label-font-size: #{glass-pt(15)};
     --bit-TimePicker-background: #{glass(field)};
     --bit-TimePicker-border-color: #{glass(field-border)};
     --bit-TimePicker-hover-border-color: #{glass(field-border)};
@@ -253,6 +261,7 @@
     --bit-DatePicker-input-height: 2.75rem;
     --bit-DatePicker-label-color: #{glass(label-2)};
     --bit-DatePicker-label-font-size: #{glass-pt(15)};
+    --bit-DatePicker-input-font-size: #{glass-pt(17)};
     --bit-DatePicker-input-background: #{glass(field)};
     --bit-DatePicker-input-border-color: #{glass(field-border)};
     --bit-DatePicker-input-radius: var(--bit-shp-radius-control);
@@ -274,6 +283,7 @@
     --bit-DateRangePicker-input-height: 2.75rem;
     --bit-DateRangePicker-label-color: #{glass(label-2)};
     --bit-DateRangePicker-label-font-size: #{glass-pt(15)};
+    --bit-DateRangePicker-input-font-size: #{glass-pt(17)};
     --bit-DateRangePicker-input-background: #{glass(field)};
     --bit-DateRangePicker-input-border-color: #{glass(field-border)};
     --bit-DateRangePicker-input-radius: var(--bit-shp-radius-control);
