@@ -60,6 +60,12 @@ public static class Fluent2DesignSystem
                 }
             },
             new BitCarouselParams { Classes = new() { Buttons = "fluent2-carousel-button", ButtonIcons = "fluent2-carousel-button-icon" } },
+            new BitPhoneInputParams { Classes = new() { FieldGroup = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
+            new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
+            new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } },
+            new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } },
+            new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
+            new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
             new BitNavBarParams
             {
                 Indicator = BitNavBarIndicator.Line,

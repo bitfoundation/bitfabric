@@ -337,6 +337,63 @@
     --bit-NavBar-indicator-thickness: 3px;
     --bit-NavBar-indicator-inset: 0.625rem;
 
+    // Fluent's table: no header surface, regular header text, 44px rows and subtle hover.
+    --bit-DataGrid-header-background: transparent;
+    --bit-DataGrid-header-font-weight: 400;
+    --bit-DataGrid-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-DataGrid-cell-padding: 0.75rem 0.5rem;
+    --bit-DataGrid-line-height: 1.25rem;
+
+    // Fluent's input and combobox: the strokes and underline are drawn by .fluent2-field, the list like a dropdown's.
+    --bit-PhoneInput-border-color: var(--bit-clr-brd-sec);
+    --bit-PhoneInput-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-PhoneInput-separator-color: var(--bit-clr-brd-sec);
+    --bit-PhoneInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-PhoneInput-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-PhoneInput-disabled-background: transparent;
+    --bit-PhoneInput-dropdown-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-PhoneInput-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-PhoneInput-callout-border-color: transparent;
+    --bit-PhoneInput-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
+    --bit-TimeZonePicker-border-color: var(--bit-clr-brd-sec);
+    --bit-TimeZonePicker-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-TimeZonePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-TimeZonePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-TimeZonePicker-disabled-background: transparent;
+    --bit-TimeZonePicker-callout-border-color: transparent;
+    --bit-TimeZonePicker-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
+
+    // Fluent's textarea under a toolbar of subtle buttons, a toggled one on the subtle selected surface in the brand.
+    --bit-MarkdownEditor-border-color: var(--bit-clr-brd-sec);
+    --bit-MarkdownEditor-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-MarkdownEditor-error-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-MarkdownEditor-toolbar-background: transparent;
+    --bit-MarkdownEditor-divider-color: var(--bit-clr-brd-ter);
+    --bit-MarkdownEditor-button-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-MarkdownEditor-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-MarkdownEditor-button-active-color: var(--bit-clr-pri-fg);
+    --bit-MarkdownEditor-button-active-background: #{fluent2(colorSubtleBackgroundSelected)};
+    --bit-MarkdownEditor-statusbar-background: transparent;
+    --bit-RichTextEditor-border-color: var(--bit-clr-brd-sec);
+    --bit-RichTextEditor-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-RichTextEditor-error-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-RichTextEditor-toolbar-background: transparent;
+    --bit-RichTextEditor-divider-color: var(--bit-clr-brd-ter);
+    --bit-RichTextEditor-button-color: var(--bit-clr-fg-sec);
+    --bit-RichTextEditor-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-RichTextEditor-button-active-color: var(--bit-clr-pri-fg);
+    --bit-RichTextEditor-button-active-background: #{fluent2(colorSubtleBackgroundSelected)};
+    --bit-RichTextEditor-footer-background: transparent;
+
+    // No Fluent counterpart: a chart's tooltip is a Fluent tooltip, on the surface.
+    --bit-Chart-tooltip-background: var(--bit-clr-bg-pri);
+    --bit-Chart-tooltip-color: var(--bit-clr-fg-pri);
+
+    // The chat's composer is Fluent's large textarea, drawn by .fluent2-field.
+    --bit-AiPromptInput-border-color: var(--bit-clr-brd-sec);
+    --bit-AiPromptInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-AiPromptInput-menu-border-color: transparent;
+
     @if $theme == 1 {
         --bit-Link-color: var(--bit-clr-pri-hover);
         --bit-Link-hover-color: var(--bit-clr-pri-dark);
@@ -391,6 +448,11 @@
 }
 
 $fluent2-scope: '[data-design-system="fluent2"]';
+
+// Lower than any position of a component's own, so a field that has none holds its underline.
+:where(#{$fluent2-scope} .fluent2-field) {
+    position: relative;
+}
 
 // Until the components take these as variables: https://github.com/bitfoundation/bitplatform/issues/15818
 #{$fluent2-scope} {
@@ -448,6 +510,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Lower than an invalid or disabled field's own border, so those keep one color all round.
     .fluent2-field:where(:hover) {
         border-bottom-color: var(--bit-clr-brd-pri-hover);
+    }
+
+    // An editor's invalid frame weighs no more than .fluent2-field, so its content's aria-invalid marks it.
+    .fluent2-field:has([aria-invalid="true"]) {
+        border-bottom-color: fluent2(colorPaletteRedBorder2);
     }
 
     // A lone input, such as a code cell or a color channel, drawn as a field: an <input> has no ::after, so its
@@ -514,7 +581,8 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     // Fluent's swatches: no edge of their own, and a brand ring inside a ring of the surface on hover and when selected.
     .fluent2-swatch {
-        border-color: transparent;
+        position: relative;
+        border-width: 0;
 
         &:hover::before {
             content: "";
@@ -527,11 +595,19 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         }
     }
 
-    .fluent2-swatch-selected::before,
-    .fluent2-swatch-selected:hover::before {
-        inset: 0;
-        border: 3px solid var(--bit-clr-pri);
-        box-shadow: inset 0 0 0 2px var(--bit-clr-bg-pri);
+    .fluent2-swatch-selected {
+        outline: none;
+
+        &::before,
+        &:hover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+            border: 3px solid var(--bit-clr-pri);
+            box-shadow: inset 0 0 0 2px var(--bit-clr-bg-pri);
+        }
     }
 
     // Fluent's carousel buttons: round secondary buttons on a translucent surface.
