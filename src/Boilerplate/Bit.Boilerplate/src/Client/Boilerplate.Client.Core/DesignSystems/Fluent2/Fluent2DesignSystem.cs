@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.DesignSystems.Fluent2;
 
 /// <summary>
@@ -85,11 +86,13 @@ public static class Fluent2DesignSystem
             new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
             new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } },
             new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } },
+            //#if (signalR == true)
             new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
             new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestions = "fluent2-own-colors" }, ScrollToLatest = new() { Root = "fluent2-own-colors" } } },
             new BitAiEmptyStateParams { Classes = new() { Suggestions = "fluent2-own-colors" } },
             new BitAiScrollToLatestParams { Classes = new() { Root = "fluent2-own-colors" } },
             new BitAiToolApprovalParams { Classes = new() { Actions = "fluent2-own-colors" } },
+            //#endif
             new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
             new BitNavBarParams
             {

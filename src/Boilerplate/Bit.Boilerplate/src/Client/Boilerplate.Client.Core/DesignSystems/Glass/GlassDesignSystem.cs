@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.DesignSystems.Glass;
 
 /// <summary>
@@ -77,9 +78,11 @@ public static class GlassDesignSystem
             {
                 Classes = new() { Root = "glass-editor", Label = "glass-editor-label", Toolbar = "glass-editor-toolbar", Button = "glass-editor-button", Panel = "glass-editor-panel", Editor = "glass-editor-input" }
             },
+            //#if (signalR == true)
             new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
             new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
             new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } },
+            //#endif
             new BitLoadingParams { Classes = new() { Root = "glass-loader", Container = "glass-activity", Child = "glass-activity-child" } },
             new BitPullToRefreshParams
             {
