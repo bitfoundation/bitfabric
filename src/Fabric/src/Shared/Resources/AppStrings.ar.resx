@@ -5266,6 +5266,9 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>إصدار .NET</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>نظام التصميم</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>استضافة API</value>
   </data>
@@ -5283,6 +5286,9 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>إصدار .NET الذي يُبنى عليه المشروع.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>المظهر الذي تبدأ به أزرار تطبيقك وحقوله وقوائمه. لكلٍّ منها وضع فاتح وآخر داكن.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>هل يمكن نشر API بشكل منفصل عن تطبيق الويب عند الحاجة.</value>

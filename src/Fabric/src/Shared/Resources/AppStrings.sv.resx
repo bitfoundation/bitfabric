@@ -5266,6 +5266,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET-version</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Designsystem</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5283,6 +5286,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>Den version av .NET som projektet bygger på.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>Utseendet som appens knappar, fält och menyer börjar med. Vart och ett har ett ljust och ett mörkt läge.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Om API:t kan publiceras separat från webbappen när det behövs.</value>
