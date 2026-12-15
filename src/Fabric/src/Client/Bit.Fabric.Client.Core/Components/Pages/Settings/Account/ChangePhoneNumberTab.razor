@@ -58,6 +58,10 @@
                                  OnFill="WrapHandled(ChangePhoneNumber)"
                                  Label="@Localizer[nameof(AppStrings.PhoneToken)]" />
                     <ValidationMessage For="@(() => changeModel.Token)" />
+                    @if (phoneCodeSentTo is not null)
+                    {
+                        <PhoneCodeChannels @key="phoneCodeSentCount" PhoneNumber="@phoneCodeSentTo" Purpose="PhoneCodePurpose.ChangePhoneNumber" />
+                    }
 
                     <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">
                         @Localizer[nameof(AppStrings.PhoneTokenConfirmButtonText)]

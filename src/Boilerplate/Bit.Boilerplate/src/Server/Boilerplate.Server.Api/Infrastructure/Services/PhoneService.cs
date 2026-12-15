@@ -12,6 +12,7 @@ public partial class PhoneService
     [AutoInject] private readonly ILogger<PhoneService> phoneLogger = default!;
     [AutoInject] private readonly IHttpContextAccessor httpContextAccessor = default!;
     [AutoInject] private readonly IBackgroundJobClient backgroundJobClient = default!;
+    [AutoInject] private readonly PhoneCodeChannelsService phoneCodeChannels = default!;
 
     public virtual string? NormalizePhoneNumber(string? phoneNumber)
     {
@@ -57,6 +58,17 @@ public partial class PhoneService
         if (appSettings.Sms?.Configured is not true) return;
 
         backgroundJobClient.Enqueue<PhoneServiceJobsRunner>(x => x.SendSms(phoneNumber, messageText));
+    }
+
+    /// <summary>
+    /// Texts a code, and remembers it for its lifetime, so the page waiting for it can have the same code sent over WhatsApp
+    /// or Telegram too (See PhoneCodeChannelsService).
+    /// </summary>
+    public virtual async Task SendCode(string code, string smsMessage, string phoneNumber, PhoneCodePurpose purpose, Guid userId)
+    {
+        await SendSms(smsMessage, phoneNumber);
+
+        await phoneCodeChannels.Remember(purpose, phoneNumber, code, userId);
     }
 
     [LoggerMessage(Level = LogLevel.Information, Message = "SMS: {message} to {phoneNumber}.")]

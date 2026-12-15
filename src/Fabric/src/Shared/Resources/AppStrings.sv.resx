@@ -493,6 +493,39 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Skicka kod igen</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>Skicka via WhatsApp</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>Skicka via WhatsApp ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>Skicka via Telegram</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>Skicka via Telegram ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>Skickat till din WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>Skickat till din Telegram.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>Koden har redan skickats till WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>Koden har redan skickats till Telegram.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp är inte tillgängligt just nu. Använd koden från sms:et.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram är inte tillgängligt just nu. Använd koden från sms:et.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>Det här numret har inte Telegram.</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>Ditt telefonnummer ({0}) har bekräftats.</value>
   </data>

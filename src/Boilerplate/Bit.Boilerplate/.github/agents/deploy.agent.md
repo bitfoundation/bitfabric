@@ -317,6 +317,11 @@ there, and the setting or secret that carries it. Every environment gets its own
 <!--#endif-->
   provider rejects the mail or it lands in spam.
 - **SMS**: a Twilio account, or another provider SmsBridge supports, only if the app sends text messages.
+- **WhatsApp and Telegram**, optional: a page that texted a code offers to send it by WhatsApp or Telegram too, each only
+  once its settings are filled in. WhatsApp needs a WhatsApp Business Platform number with an Authentication template
+  that has a copy-code button, approved in every language the app ships (`WhatsApp` in `appsettings.json`); a new
+  business starts at 250 users a day until Meta verifies it. Telegram needs a Gateway API token from
+  <https://gateway.telegram.org> (`Telegram:AccessToken`), and pays per code sent.
 <!--#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")-->
 - **AI**: an OpenAI-compatible endpoint for chat and embeddings, with its key. That can be OpenAI itself or any
   compatible provider; `appsettings.json` lists samples. Each model has a key setting of its own under `AI:OpenAI`, and
@@ -382,6 +387,8 @@ row with its own link.
 | Azure Storage | File storage | <https://azure.microsoft.com/products/storage/blobs> |
 <!--#endif-->
 | Twilio | SMS, only if the app sends text messages | <https://www.twilio.com> |
+| WhatsApp Business Platform | The code by WhatsApp, optional | <https://business.whatsapp.com/products/business-platform> |
+| Telegram Gateway | The code by Telegram, optional | <https://core.telegram.org/gateway> |
 <!--#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")-->
 | OpenAI | The AI features | <https://platform.openai.com> |
 <!--#endif-->

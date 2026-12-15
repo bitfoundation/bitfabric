@@ -9,6 +9,12 @@ public partial class TfaPanel
     [Parameter] public EventCallback OnSendTfaToken { get; set; }
     [Parameter] public EventCallback OnTokenProvided { get; set; }
 
+    /// <summary>The number the last code was texted to, when the page knows it: after a password with a phone number.</summary>
+    [Parameter] public string? CodeSentToPhoneNumber { get; set; }
+
+    /// <summary>Changes with every code texted, so the WhatsApp and Telegram links start over for it.</summary>
+    [Parameter] public int CodeSentCount { get; set; }
+
     private string? otpCode;
     private string? recoveryCode;
 

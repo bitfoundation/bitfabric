@@ -108,6 +108,11 @@
                                                      Label="@Localizer[nameof(AppStrings.PhoneToken)]" />
                                         <ValidationMessage For="@(() => phoneModel.Token)" />
 
+                                        @if (phoneCodeSentTo is not null)
+                                        {
+                                            <PhoneCodeChannels @key="phoneCodeSentCount" PhoneNumber="@phoneCodeSentTo" Purpose="PhoneCodePurpose.ConfirmPhoneNumber" />
+                                        }
+
                                         <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">
                                             @Localizer[nameof(AppStrings.PhoneTokenConfirmButtonText)]
                                         </BitButton>

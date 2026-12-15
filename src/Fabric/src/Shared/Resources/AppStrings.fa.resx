@@ -496,6 +496,39 @@
     <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>ارسال دوباره توکن تلفن</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>ارسال با واتساپ</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>ارسال با واتساپ ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>ارسال با تلگرام</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>ارسال با تلگرام ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>به واتساپ شما فرستاده شد.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>به تلگرام شما فرستاده شد.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>کد پیش‌تر به واتساپ فرستاده شده است.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>کد پیش‌تر به تلگرام فرستاده شده است.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>واتساپ اکنون در دسترس نیست. از کدی که با پیامک آمده استفاده کنید.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>تلگرام اکنون در دسترس نیست. از کدی که با پیامک آمده استفاده کنید.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>این شماره تلگرام ندارد.</value>
+  </data>
     <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>شماره تلفن شما ({0}) تایید شد.</value>
   </data>
