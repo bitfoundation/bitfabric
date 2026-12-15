@@ -567,8 +567,7 @@
     --bit-EmptyState-description-color: #{glass(label-2)};
     --bit-EmptyState-description-font-size: #{glass-pt(15)};
 
-    // An alert: title Semibold 17 and message in the secondary label, both leading, over 48pt capsules side by side
-    // (glass-alert-buttons), Cancel first, and no close button.
+    // An alert: title Semibold 17 and message in the secondary label, both leading, over 48pt capsules side by side (glass-alert-buttons), Cancel first, and no close button.
     --bit-MessageBox-text-align: start;
     --bit-MessageBox-gap: 0.75rem;
     --bit-MessageBox-title-color: #{glass(label)};
@@ -579,8 +578,7 @@
     --bit-MessageBox-actions-gap: 0.5rem;
     --bit-MessageBox-icon-size: #{glass-pt(20)};
 
-    // An iPadOS table: rows on the secondary grouped background, split by hairlines with no column lines or stripes, its
-    // header in the secondary label, a selected row tinted.
+    // An iPadOS table: rows on the secondary grouped background, split by hairlines with no column lines or stripes, its header in the secondary label, a selected row tinted.
     --bit-DataGrid-background: #{glass(bg-2)};
     --bit-DataGrid-color: #{glass(label)};
     --bit-DataGrid-font-size: #{glass-pt(17)};
@@ -619,8 +617,7 @@
     --bit-Chart-inactive-opacity: 0.3;
     --bit-Chart-focus-color: color-mix(in srgb, #{glass(tint)} 50%, transparent);
 
-    // No iOS control: an editor is a text view in a card, its toolbar borderless buttons in the label color, the one that is
-    // on in the tint over its 15%.
+    // No iOS control: an editor is a text view in a card, its toolbar borderless buttons in the label color, the one that is on in the tint over its 15%.
     @each $editor in MarkdownEditor, RichTextEditor {
         --bit-#{$editor}-background: #{glass(field)};
         --bit-#{$editor}-color: #{glass(label)};
@@ -654,8 +651,7 @@
     --bit-RichTextEditor-mention-background: color-mix(in srgb, #{glass(tint)} 15%, transparent);
     --bit-RichTextEditor-mention-color: #{glass(tint)};
 
-    // A chat in Messages: the person's own messages in the tint's bubbles, the assistant's as plain text, the composer a
-    // field with 22 corners and its suggestions bordered capsules (glass-suggestion).
+    // A chat in Messages: the person's own messages in the tint's bubbles, the assistant's as plain text, the composer a field with 22 corners and its suggestions bordered capsules (glass-suggestion).
     --bit-AiChatMessage-user-background: #{glass(tint-fill)};
     --bit-AiChatMessage-user-color: #{glass(on-fill)};
     --bit-AiChatMessage-user-radius: 1.125rem;
@@ -738,8 +734,7 @@
     --bit-Loading-label-color: #{glass(label-2)};
     --bit-Loading-label-font-size: #{glass-pt(15)};
 
-    // A field's own parts: the clear and reveal buttons in the secondary label, errors in red, a red ring once an invalid
-    // field is focused.
+    // A field's own parts: the clear and reveal buttons in the secondary label, errors in red, a red ring once an invalid field is focused.
     --bit-TextField-button-color: #{glass(label-2)};
     --bit-TextField-button-hover-color: #{glass(label)};
     --bit-TextField-button-hover-background: transparent;
@@ -883,8 +878,7 @@
     --bit-TimeZonePicker-item-selected-background: transparent;
     --bit-TimeZonePicker-item-selected-color: #{glass(tint)};
 
-    // macOS 27's checkbox and radio button at iPad size: an empty box or circle on the field's white, the tint under a white
-    // check, dash or dot once on, and no preview of the mark under the pointer.
+    // macOS 27's checkbox and radio button at iPad size: an empty box or circle on the field's white, the tint under a white check, dash or dot once on, and no preview of the mark under the pointer.
     --bit-Checkbox-background: #{glass(field)};
     --bit-Checkbox-hover-background: #{glass(field)};
     --bit-Checkbox-checked-background: #{glass(tint-fill)};
@@ -938,8 +932,7 @@
     --bit-ChoiceGroup-item-checked-color: #{glass(label)};
     --bit-ChoiceGroup-text-item-background: transparent;
 
-    // No iOS control: a drop area on the card's white with a dashed opaque separator, its call to action a bordered button
-    // and its files the rows of an inset grouped card, each with the progress view's 4pt capsule.
+    // No iOS control: a drop area on the card's white with a dashed opaque separator, its call to action a bordered button and its files the rows of an inset grouped card, each with the progress view's 4pt capsule.
     --bit-FileUpload-drop-area-radius: var(--glass-radius-card);
     --bit-FileUpload-drop-area-background: #{glass(bg-2)};
     --bit-FileUpload-drop-area-border-color: #{glass(separator-opaque)};
@@ -1006,8 +999,7 @@
     --bit-FileUpload-batch-action-hover-background: #{glass(fill-4)};
     --bit-FileUpload-spinner-color: #{glass(label-2)};
 
-    // A color well's picker: a 9pt saturation square, capsule tracks with the white knob of a slider, round swatches ringed
-    // in the label color once picked, and fields as the content's fields.
+    // A color well's picker: a 9pt saturation square, capsule tracks with the white knob of a slider, round swatches ringed in the label color once picked, and fields as the content's fields.
     --bit-ColorPicker-radius: 0.8125rem;
     --bit-ColorPicker-background: transparent;
     --bit-ColorPicker-border-color: #{glass(separator)};
@@ -1048,8 +1040,7 @@
     --bit-BasicList-load-more-active-background: #{glass(fill-3)};
     --bit-BasicList-disabled-color: #{glass(label-3)};
 
-    // The page control: 8pt dots in the tertiary label, the current one in the label; the arrows are Small glass circles
-    // floating over the pages (glass-carousel-arrow).
+    // The page control: 8pt dots in the tertiary label, the current one in the label; the arrows are Small glass circles floating over the pages (glass-carousel-arrow).
     --bit-Carousel-gap: 0.5rem;
     --bit-Carousel-button-background: transparent;
     --bit-Carousel-button-hover-background: transparent;
@@ -1144,7 +1135,6 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         box-shadow: 0 0 0 0.21875rem color-mix(in srgb, #{glass(tint)} 50%, transparent);
     }
 
-    // An underlined search field is the same capsule.
     .glass-search {
         border-width: 1px;
         border-radius: 9999px;
@@ -1600,7 +1590,6 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         mask-size: contain;
     }
 
-    // A button's spinner is the indicator in the button's own label color.
     .glass-activity-fit {
         border-color: transparent;
         background-color: currentColor;
@@ -1617,7 +1606,6 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         animation-play-state: paused;
     }
 
-    // A complete refresh keeps bit's checkmark.
     .glass-activity-held.glass-activity-done {
         background: none;
         color: #{glass(label-2)};

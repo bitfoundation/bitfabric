@@ -268,7 +268,7 @@ public static class DesignSystemCompleteness
         new("BitAiChat", "ai",
             new(Complete, Fluent("textarea"), Storybook("components-textarea")),
             new(Complete, Material("text-fields")),
-            new(Complete, Hig("text-fields"))),
+            new(Workaround, Hig("text-fields"), Issue: GlassApiIssue)),
 
         new("BitAccentColorSwitcher", "theming",
             new(Complete, FluentPage("color/"), Storybook("components-swatchpicker")),

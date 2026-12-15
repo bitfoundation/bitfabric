@@ -13,7 +13,7 @@ public class GlassUITests : ShowcaseUITest
 
     private const string Spokes = "spinner => { const style = getComputedStyle(spinner); return `${style.maskImage.startsWith('url(\"data:image/svg+xml') ? 'spokes' : style.maskImage} | ${style.animationTimingFunction} | ${style.backgroundColor}`; }";
 
-    private const string Button = "button => { const style = getComputedStyle(button); return `${Math.round(button.getBoundingClientRect().height)} | ${style.backgroundColor} | ${style.color}`; }";
+    private const string HeightAndColors = "button => { const style = getComputedStyle(button); return `${Math.round(button.getBoundingClientRect().height)} | ${style.backgroundColor} | ${style.color}`; }";
 
     private ILocator StateOf(string component, string state) => Page.Locator(".component")
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
@@ -124,7 +124,6 @@ public class GlassUITests : ShowcaseUITest
 
         await OpenTheThemePage("buttons", "light");
 
-        // A loading button's in its own white label.
         var button = StateOf($"BitButton · {BitVariant.Fill}", WorkbenchStrings.ThemeStateLoading).Locator(".glass-activity");
         Assert.AreEqual("spokes | steps(8) | rgb(255, 255, 255)", await button.EvaluateAsync<string>(Spokes));
 
@@ -145,8 +144,8 @@ public class GlassUITests : ShowcaseUITest
 
         Assert.AreEqual($"{AppStrings.Cancel}, {AppStrings.Save}", string.Join(", ", await actions.AllInnerTextsAsync()));
         Assert.AreEqual(2, await messageBox.GetByRole(AriaRole.Button).CountAsync());
-        Assert.AreEqual("48 | rgba(118, 118, 128, 0.12) | rgb(0, 0, 0)", await actions.First.EvaluateAsync<string>(Button));
-        Assert.AreEqual("48 | rgb(18, 118, 198) | rgb(255, 255, 255)", await actions.Last.EvaluateAsync<string>(Button));
+        Assert.AreEqual("48 | rgba(118, 118, 128, 0.12) | rgb(0, 0, 0)", await actions.First.EvaluateAsync<string>(HeightAndColors));
+        Assert.AreEqual("48 | rgb(18, 118, 198) | rgb(255, 255, 255)", await actions.Last.EvaluateAsync<string>(HeightAndColors));
         Assert.AreEqual("17px | 600 | start", await messageBox.GetByRole(AriaRole.Heading).EvaluateAsync<string>("title => { const style = getComputedStyle(title); return `${style.fontSize} | ${style.fontWeight} | ${style.textAlign}`; }"));
 
         // A white card with the card's corners and no lines between its columns; its toolbar's buttons bordered.
