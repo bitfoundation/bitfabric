@@ -330,7 +330,7 @@ public class TemplateConfigurationTests
     }
 
     [TestMethod]
-    public void EveryCSharpFileWithAConditional_Should_TurnConditionalsOnFirst()
+    public void EveryConditionalInACSharpFile_Should_SitWhereConditionalsAreOn()
     {
         var (templateRoot, _) = LoadTemplateJson();
 
@@ -339,27 +339,35 @@ public class TemplateConfigurationTests
 
         foreach (var file in EnumerateTemplateFiles(templateRoot).Where(file => Path.GetExtension(file) is ".cs"))
         {
-            foreach (var line in File.ReadLines(file).Where(line => line.TrimStart().StartsWith("//", StringComparison.Ordinal)))
+            var on = false;
+            var lineNumber = 0;
+
+            foreach (var line in File.ReadLines(file))
             {
+                lineNumber++;
+
+                if (line.TrimStart().StartsWith("//", StringComparison.Ordinal) is false)
+                    continue;
+
                 if (line.Contains("+:cnd", StringComparison.Ordinal))
                 {
-                    guarded++;
-                    break;
+                    if (on is false && lineNumber == 1)
+                        guarded++;
+                    on = true;
                 }
-
-                if (line.Contains("-:cnd", StringComparison.Ordinal))
-                    break;
-
-                if (conditionalDirective.IsMatch(line))
+                else if (line.Contains("-:cnd", StringComparison.Ordinal))
                 {
-                    unguarded.Add(Path.GetRelativePath(templateRoot, file));
-                    break;
+                    on = false;
+                }
+                else if (on is false && line.TrimStart().StartsWith("//#", StringComparison.Ordinal) && conditionalDirective.IsMatch(line))
+                {
+                    unguarded.Add($"{Path.GetRelativePath(templateRoot, file)}:{lineNumber}");
                 }
             }
         }
 
         Assert.IsGreaterThan(100, guarded, $"Only {guarded} files turn conditionals on - the scan is not reaching the template's C# files.");
-        Assert.IsEmpty(unguarded, "The template engine keeps one conditional switch for every .cs file, and a file that ends with it off leaves it off for whichever file comes next, in the order of the file system. These files have to turn it on on their first line, or their conditionals stay in some generated projects: " + string.Join(", ", unguarded));
+        Assert.IsEmpty(unguarded, "The template engine keeps one conditional switch for every .cs file, and a file that ends with it off leaves it off for whichever file comes next, in the order of the file system. Each conditional has to sit after a +:cnd with no -:cnd between them, or it stays in the generated projects as a comment, and the code it guards with it: " + string.Join(", ", unguarded));
     }
 
     /// <summary>

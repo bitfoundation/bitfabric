@@ -238,10 +238,12 @@ public static partial class MauiProgram
             {
                 webView.Inspectable = true;
             }
-
+            //+:cnd:noEmit
             //#if (theme == "Glass")
+
             UIApplication.Notifications.ObserveReduceTransparencyStatusDidChange((_, _) => ApplyReduceTransparency(webView));
             //#endif
+//-:cnd:noEmit
 #elif Android
             webView.OverScrollMode = Android.Views.OverScrollMode.Never;
 
@@ -294,6 +296,7 @@ public static partial class MauiProgram
                 decisionHandler.Invoke(WKNavigationActionPolicy.Allow, preferences);
             }
         }
+        //+:cnd:noEmit
         //#if (theme == "Glass")
 
         public override void DidFinishNavigation(WKWebView webView, WKNavigation navigation)
@@ -311,6 +314,7 @@ public static partial class MauiProgram
         webView.EvaluateJavaScript($"document.documentElement.toggleAttribute('data-reduce-transparency', {enabled})", static (_, _) => { });
     }
     //#endif
+//-:cnd:noEmit
 #endif
 
 #if Linux
