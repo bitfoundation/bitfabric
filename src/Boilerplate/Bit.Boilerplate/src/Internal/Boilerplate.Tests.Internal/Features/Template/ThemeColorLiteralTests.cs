@@ -1,5 +1,6 @@
 using Bit.BlazorUI;
 using System.Text.Json;
+using System.Runtime.CompilerServices;
 using Boilerplate.Client.Core.DesignSystems.Glass;
 using Boilerplate.Client.Core.DesignSystems.Material;
 
@@ -36,6 +37,15 @@ public class ThemeColorLiteralTests
     private static readonly Regex presetAttribute = new(@"\sbit-theme-(?<scheme>light|dark)=""(?<preset>[^""]*)""", RegexOptions.Compiled);
 
     private static readonly Regex designSystemAttribute = new(@"\sdata-design-system=""(?<key>[^""]*)""", RegexOptions.Compiled);
+
+    /// <summary>
+    /// The page backgrounds of bit BlazorUI's own presets, which a design system without <see cref="AppDesignSystem.ThemePresets"/>
+    /// of its own, such as Basic, keeps. Read before any test registers the app's design system's over them.
+    /// </summary>
+    private static Dictionary<string, string> packagedBackgrounds = [];
+
+    [ModuleInitializer]
+    internal static void ReadThePackagedBackgrounds() => packagedBackgrounds = BitExtraThemeSurfaces.BackgroundPrimary.ToDictionary();
 
     /// <summary>The design system's styles apply under the root's attribute, which a static host page names as text too.</summary>
     [TestMethod]
@@ -107,7 +117,12 @@ public class ThemeColorLiteralTests
 
             Assert.IsNotNull(designSystem, $"--theme {choice} names no design system of AppDesignSystems.All by its key.");
 
-            var backgrounds = designSystem.ThemePresets.ToDictionary(preset => preset.Name, preset => preset.BackgroundPrimary);
+            var backgrounds = new Dictionary<string, string>(packagedBackgrounds);
+
+            foreach (var preset in designSystem.ThemePresets)
+            {
+                backgrounds[preset.Name] = preset.BackgroundPrimary;
+            }
 
             Assert.AreEqual($"{AppDesignSystem.AttributeName}=\"{designSystem.Key}\"", SwitchValue(symbols, "themeDesignSystemKey", choice));
             Assert.Contains($"content=\"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeLightBackground", choice), choice);
