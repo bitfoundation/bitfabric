@@ -32,6 +32,7 @@ public static class AppDesignSystems
     {
         CreateParameters = MaterialDesignSystem.CreateParameters,
         ThemePresets = MaterialDesignSystem.ThemePresets,
+        FloatingLabels = true,
         //#if (signalR == true)
         CreateAiChatParameters = MaterialDesignSystem.CreateAiChatParameters
         //#endif

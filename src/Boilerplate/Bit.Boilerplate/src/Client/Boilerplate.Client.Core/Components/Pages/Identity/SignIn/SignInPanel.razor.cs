@@ -25,6 +25,8 @@ public partial class SignInPanel
         return Uri.IsAppRelativeUrl(returnUrl, requireLeadingSlash: false) ? returnUrl : PageUrls.Home;
     }
 
+    private string ForgotPasswordUrl => $"{PageUrls.ForgotPassword}?return-url={Uri.EscapeDataString(GetSafeReturnUrl())}";
+
     [Parameter]
     public string? ReturnUrl { get; set; }
 
