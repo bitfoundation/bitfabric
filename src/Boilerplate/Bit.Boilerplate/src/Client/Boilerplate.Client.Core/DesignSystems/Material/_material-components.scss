@@ -509,8 +509,6 @@
     // Dialogs on surface-container-high with a 32% scrim, their title in headline-small and their actions text buttons.
     --bit-Dialog-background: #{md(surface-container-high)};
     --bit-Dialog-title-color: #{md(on-surface)};
-    --bit-Dialog-title-font-size: 1.5rem;
-    --bit-Dialog-title-font-weight: 400;
     --bit-Dialog-message-color: #{md(on-surface-variant)};
     --bit-Dialog-ok-button-background: transparent;
     --bit-Dialog-ok-button-border-color: transparent;
@@ -629,6 +627,21 @@
     --bit-Shimmer-background: #{md(surface-container-high)};
     --bit-Shimmer-color: #{md(surface-container-highest)};
 
+    // Pull to refresh: the progress indicator in a 40dp surface-container-high circle at level 1.
+    --bit-PullToRefresh-color: #{md(primary)};
+    --bit-PullToRefresh-indicator-size: 2.5rem;
+    --bit-PullToRefresh-indicator-radius: #{$bit-shape-radius-full};
+    --bit-PullToRefresh-indicator-background: #{md(surface-container-high)};
+    --bit-PullToRefresh-refreshing-background: #{md(surface-container-high)};
+    --bit-PullToRefresh-indicator-shadow: var(--md-sys-elevation-level1);
+    --bit-PullToRefresh-glyph-size: 1.5rem;
+
+    --bit-Link-color: #{md(primary)};
+    --bit-Link-hover-color: #{md(primary)};
+    --bit-Link-active-color: #{md(primary)};
+    --bit-Link-focus-color: #{md(secondary)};
+    --bit-Link-disabled-color: #{md-on-surface(38%)};
+
     // The loaders in the circular progress indicator's colors and 4dp stroke; Material's shape-morphing loading indicator
     // has no bit counterpart: https://github.com/bitfoundation/bitplatform/issues/15829
     --bit-Loading-color: #{md(primary)};
@@ -736,6 +749,32 @@
     --bit-BasicList-load-more-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
     --bit-BasicList-disabled-color: #{md-on-surface(38%)};
 
+    // No Material 3 counterpart: a data table in an outlined 12dp container, 52dp rows in body-medium, a title-small header
+    // on the same surface, an on-surface layer on hover and the selected row in secondary-container. Its filters are
+    // dense outlined fields (.m3-grid-filters).
+    --bit-DataGrid-background: transparent;
+    --bit-DataGrid-color: #{md(on-surface)};
+    --bit-DataGrid-border-color: #{md(outline-variant)};
+    --bit-DataGrid-border-radius: #{$bit-shape-radius-md};
+    --bit-DataGrid-font-size: 0.875rem;
+    --bit-DataGrid-line-height: 1.25rem;
+    --bit-DataGrid-cell-padding: 0.625rem 1rem;
+    --bit-DataGrid-header-background: transparent;
+    --bit-DataGrid-header-color: #{md(on-surface)};
+    --bit-DataGrid-header-font-weight: 500;
+    --bit-DataGrid-footer-background: transparent;
+    --bit-DataGrid-stripe-background: transparent;
+    --bit-DataGrid-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-DataGrid-selected-background: #{md(secondary-container)};
+    --bit-DataGrid-selected-color: #{md(on-secondary-container)};
+    --bit-DataGrid-group-background: #{md(surface-container-low)};
+    --bit-DataGrid-detail-background: #{md(surface-container-low)};
+    --bit-DataGrid-editing-background: #{md(surface-container-high)};
+    --bit-DataGrid-accent-color: #{md(primary)};
+    --bit-DataGrid-placeholder-color: #{md(on-surface-variant)};
+    --bit-DataGrid-disabled-color: #{md-on-surface(38%)};
+    --bit-DataGrid-focus-color: #{md(secondary)};
+
     // The carousel: items 8dp apart, its arrows 40dp icon buttons on surface-container-high (.m3-carousel-button-icon),
     // and the current page a primary pill among outline-variant dots.
     --bit-Carousel-gap: 0.5rem;
@@ -755,6 +794,100 @@
     --bit-Carousel-dot-current-hover-color: #{md(primary)};
     --bit-Carousel-dot-current-length: 1.5rem;
     --bit-Carousel-focus-color: #{md(secondary)};
+
+    // An accordion list's items are the outlined accordions above, 8dp apart.
+    --bit-AccordionList-gap: 0.5rem;
+    --bit-AccordionList-divider-color: #{md(outline-variant)};
+    --bit-AccordionList-empty-color: #{md(on-surface-variant)};
+
+    // No Material counterpart: a chart's data tip is the rich tooltip, on surface-container at level 2 with 12dp corners.
+    --bit-Chart-tooltip-background: #{md(surface-container)};
+    --bit-Chart-tooltip-color: #{md(on-surface-variant)};
+    --bit-Chart-tooltip-radius: #{$bit-shape-radius-md};
+    --bit-Chart-tooltip-shadow: var(--md-sys-elevation-level2);
+    --bit-Chart-empty-color: #{md(on-surface-variant)};
+    --bit-Chart-loading-color: #{md(on-surface-variant)};
+    --bit-Chart-loading-spinner-color: #{md(primary)};
+    --bit-Chart-inactive-opacity: 0.38;
+    --bit-Chart-focus-color: #{md(secondary)};
+
+    // A message box is the dialog's body: its title in headline-small, its text in body-medium on-surface-variant, and
+    // its actions text buttons 8dp apart (.m3-message-box).
+    --bit-MessageBox-title-color: #{md(on-surface)};
+    --bit-MessageBox-body-color: #{md(on-surface-variant)};
+    --bit-MessageBox-body-font-size: 0.875rem;
+    --bit-MessageBox-actions-gap: 0.5rem;
+
+    // No Material counterpart: an editor is an outlined text field (.m3-editor) whose toolbar holds standard icon buttons,
+    // a format in use selected in secondary-container.
+    --bit-MarkdownEditor-background: transparent;
+    --bit-MarkdownEditor-color: #{md(on-surface)};
+    --bit-MarkdownEditor-border-color: #{md(outline)};
+    --bit-MarkdownEditor-border-radius: #{$bit-shape-radius-xs};
+    --bit-MarkdownEditor-divider-color: #{md(outline-variant)};
+    --bit-MarkdownEditor-error-color: #{md(error)};
+    --bit-MarkdownEditor-focus-color: #{md(secondary)};
+    --bit-MarkdownEditor-padding: 1rem;
+    --bit-MarkdownEditor-placeholder-color: #{md(on-surface-variant)};
+    --bit-MarkdownEditor-toolbar-background: transparent;
+    --bit-MarkdownEditor-button-size: 2.5rem;
+    --bit-MarkdownEditor-button-radius: #{$bit-shape-radius-full};
+    --bit-MarkdownEditor-button-color: #{md(on-surface-variant)};
+    --bit-MarkdownEditor-button-hover-color: #{md(on-surface-variant)};
+    --bit-MarkdownEditor-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-MarkdownEditor-button-active-color: #{md(on-secondary-container)};
+    --bit-MarkdownEditor-button-active-background: #{md(secondary-container)};
+    --bit-MarkdownEditor-statusbar-background: transparent;
+    --bit-MarkdownEditor-statusbar-color: #{md(on-surface-variant)};
+    --bit-RichTextEditor-background: transparent;
+    --bit-RichTextEditor-color: #{md(on-surface)};
+    --bit-RichTextEditor-border-color: #{md(outline)};
+    --bit-RichTextEditor-border-radius: #{$bit-shape-radius-xs};
+    --bit-RichTextEditor-divider-color: #{md(outline-variant)};
+    --bit-RichTextEditor-error-color: #{md(error)};
+    --bit-RichTextEditor-focus-color: #{md(secondary)};
+    --bit-RichTextEditor-font-size: 1rem;
+    --bit-RichTextEditor-padding: 1rem;
+    --bit-RichTextEditor-placeholder-color: #{md(on-surface-variant)};
+    --bit-RichTextEditor-description-color: #{md(on-surface-variant)};
+    --bit-RichTextEditor-toolbar-background: transparent;
+    --bit-RichTextEditor-find-background: #{md(surface-container)};
+    --bit-RichTextEditor-button-size: 2.5rem;
+    --bit-RichTextEditor-button-radius: #{$bit-shape-radius-full};
+    --bit-RichTextEditor-button-color: #{md(on-surface-variant)};
+    --bit-RichTextEditor-button-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+    --bit-RichTextEditor-button-active-color: #{md(on-secondary-container)};
+    --bit-RichTextEditor-button-active-background: #{md(secondary-container)};
+    --bit-RichTextEditor-footer-background: transparent;
+    --bit-RichTextEditor-footer-color: #{md(on-surface-variant)};
+    --bit-RichTextEditor-link-color: #{md(primary)};
+    --bit-RichTextEditor-quote-border-color: #{md(outline-variant)};
+    --bit-RichTextEditor-table-border-color: #{md(outline-variant)};
+    --bit-RichTextEditor-code-background: #{md(surface-container)};
+    --bit-RichTextEditor-mention-background: #{md(secondary-container)};
+    --bit-RichTextEditor-mention-color: #{md(on-secondary-container)};
+
+    // No Material counterpart: the chat's composer is an outlined field (.m3-prompt) and its command menu a menu, its empty
+    // state's heading in headline-small, its suggestions suggestion chips (.m3-suggestion) and its actions standard icon
+    // buttons (.m3-ai).
+    --bit-AiPromptInput-background: transparent;
+    --bit-AiPromptInput-border-color: #{md(outline)};
+    --bit-AiPromptInput-radius: #{$bit-shape-radius-xs};
+    --bit-AiPromptInput-color: #{md(on-surface)};
+    --bit-AiPromptInput-font-size: 1rem;
+    --bit-AiPromptInput-placeholder-color: #{md(on-surface-variant)};
+    --bit-AiPromptInput-hint-color: #{md(on-surface-variant)};
+    --bit-AiPromptInput-disabled-background: transparent;
+    --bit-AiPromptInput-menu-background: #{md(surface-container)};
+    --bit-AiPromptInput-menu-border-color: transparent;
+    --bit-AiPromptInput-menu-shadow: var(--md-sys-elevation-level2);
+    --bit-AiPromptInput-item-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
+    --bit-AiEmptyState-icon-color: #{md(primary)};
+    --bit-AiEmptyState-title-color: #{md(on-surface)};
+    --bit-AiEmptyState-title-font-size: 1.5rem;
+    --bit-AiEmptyState-title-font-weight: 400;
+    --bit-AiEmptyState-description-color: #{md(on-surface-variant)};
+    --bit-AiEmptyState-suggestions-gap: 0.5rem;
 }
 
 $material-scope: '[data-design-system="material"]';
@@ -1173,6 +1306,23 @@ $material-button-corner: 1.75rem;
         padding-inline: 0.75rem 1rem;
     }
 
+    .m3-grid-filters :is(input, select) {
+        min-height: 2.5rem;
+        border-color: #{md(outline)};
+        color: #{md(on-surface)};
+        background-color: transparent;
+
+        &:hover:not(:focus, :disabled) {
+            border-color: #{md(on-surface)};
+        }
+
+        &:focus {
+            outline: none;
+            border-color: #{md(primary)};
+            box-shadow: inset 0 0 0 1px #{md(primary)};
+        }
+    }
+
     .m3-carousel-button-icon {
         display: inline-flex;
         align-items: center;
@@ -1197,14 +1347,114 @@ $material-button-corner: 1.75rem;
         padding-inline: 1rem;
         font-weight: 400;
 
+        // Expressive sets a selected item in the emphasized body-large.
         &:is([aria-selected="true"], [aria-checked="true"]) {
             border-radius: #{$bit-shape-radius-md};
+            font-weight: 500;
         }
+    }
+
+    // A message box's actions are a dialog's text buttons, whichever variant bit gives them, and its close button a
+    // standard icon button.
+    .m3-message-box {
+        @each $variant in fill, outline {
+            --bit-Button-#{$variant}-background: transparent;
+            --bit-Button-#{$variant}-border-color: transparent;
+            --bit-Button-#{$variant}-color: #{md(primary)};
+            --bit-Button-#{$variant}-hover-background: color-mix(in srgb, #{md(primary)} 8%, transparent);
+            --bit-Button-#{$variant}-hover-border-color: transparent;
+            --bit-Button-#{$variant}-hover-color: #{md(primary)};
+            --bit-Button-#{$variant}-active-background: color-mix(in srgb, #{md(primary)} 10%, transparent);
+            --bit-Button-#{$variant}-active-border-color: transparent;
+            --bit-Button-#{$variant}-active-color: #{md(primary)};
+        }
+
+        --bit-Button-text-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+        --bit-Button-text-active-color: #{md(on-surface-variant)};
+        --bit-Button-text-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    }
+
+    .m3-message-box-actions {
+        --bit-Button-padding: 0.5rem 0.75rem;
+    }
+
+    // An editor is an outlined field: on-surface under the pointer, 2dp primary while focused, its label following
+    // the field's, and no fill when disabled.
+    .m3-editor {
+        --bit-clr-bg-dis: transparent;
+
+        &:hover:not(:focus-within, :has(.m3-editor-input[aria-disabled="true"])) {
+            --bit-MarkdownEditor-border-color: #{md(on-surface)};
+            --bit-RichTextEditor-border-color: #{md(on-surface)};
+        }
+
+        &:focus-within {
+            --bit-MarkdownEditor-border-color: #{md(primary)};
+            --bit-RichTextEditor-border-color: #{md(primary)};
+            box-shadow: inset 0 0 0 1px #{md(primary)};
+        }
+
+        &:focus-within:has(.m3-editor-input[aria-invalid="true"]) {
+            box-shadow: inset 0 0 0 1px #{md(error)};
+        }
+    }
+
+    .m3-editor-input:focus-visible {
+        outline: none;
+    }
+
+    .m3-ai {
+        --bit-Button-text-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-color: #{md(on-surface-variant)};
+        --bit-Button-text-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+        --bit-Button-text-active-color: #{md(on-surface-variant)};
+        --bit-Button-text-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+    }
+
+    .m3-prompt:hover:not(:focus-within) {
+        --bit-AiPromptInput-border-color: #{md(on-surface)};
+    }
+
+    // A suggestion chip: 32dp, 8dp corners and an outline-variant edge, its label in label-large on-surface-variant.
+    .m3-suggestion {
+        --bit-Button-fill-background: transparent;
+        --bit-Button-fill-border-color: #{md(outline-variant)};
+        --bit-Button-fill-color: #{md(on-surface-variant)};
+        --bit-Button-fill-hover-background: color-mix(in srgb, #{md(on-surface-variant)} 8%, transparent);
+        --bit-Button-fill-hover-border-color: #{md(outline-variant)};
+        --bit-Button-fill-hover-color: #{md(on-surface-variant)};
+        --bit-Button-fill-active-background: color-mix(in srgb, #{md(on-surface-variant)} 10%, transparent);
+        --bit-Button-fill-active-border-color: #{md(outline-variant)};
+        --bit-Button-fill-active-color: #{md(on-surface-variant)};
+        --bit-Button-min-height: 2rem;
+        --bit-Button-padding: 0.25rem 1rem;
+        border-radius: #{$bit-shape-radius-sm};
+    }
+
+    .m3-editor-label {
+        padding-inline: 1rem;
+        color: #{md(on-surface-variant)};
+        font-size: 0.75rem;
+    }
+
+    .m3-editor:focus-within .m3-editor-label {
+        color: #{md(primary)};
+    }
+
+    .m3-editor:has(.m3-editor-input[aria-invalid="true"]) .m3-editor-label {
+        color: #{md(error)};
+    }
+
+    .m3-editor:has(.m3-editor-input[aria-disabled="true"]) .m3-editor-label {
+        color: inherit;
     }
 }
 
 // A focused outlined field draws its outline 2dp primary, inside the field, in place of bit's focus ring outside it.
-#{$material-scope} .m3-field-box.m3-field-box:focus-within {
+#{$material-scope} .m3-field-box.m3-field-box:focus-within,
+#{$material-scope} .m3-prompt.m3-prompt:focus-within {
     box-shadow: inset 0 0 0 1px #{md(primary)};
     border-color: #{md(primary)};
 }
