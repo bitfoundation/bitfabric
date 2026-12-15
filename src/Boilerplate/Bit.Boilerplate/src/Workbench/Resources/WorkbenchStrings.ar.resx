@@ -444,7 +444,7 @@
     <data name="PosStore" xml:space="preserve">
         <value>الفرع</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>البيانات والخرائط</value>
     </data>
@@ -452,7 +452,7 @@
     <data name="BuildingsTitle" xml:space="preserve">
         <value>المباني</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>جدول بيانات وخريطة متزامنان دائمًا. انقر نقرًا مزدوجًا على الخريطة لإضافة مبنى، وحدد مبنى واضغط Delete لإزالته. وتتوفر أيضًا ميزات متقدمة للخريطة، مثل تقييد الأماكن التي يمكن اختيار النقاط فيها.</value>
     </data>
@@ -475,7 +475,7 @@
     <data name="BuildingsMapView" xml:space="preserve">
         <value>خريطة</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>تعذر تحميل المباني</value>
     </data>
@@ -564,7 +564,7 @@
     <data name="Save" xml:space="preserve">
         <value>حفظ</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>متحف</value>
     </data>
@@ -731,7 +731,7 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>منضدة العمل جزء من كل مشروع يُنشأ من قالب مشاريع bit. وهي لا تعمل إلا على جهازك ما لم تختر نشرها.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>مبانيك على خريطة</value>
     </data>
@@ -1645,7 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>يوليا</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>التخطيط</value>
     </data>
@@ -1662,7 +1662,7 @@
     <data name="ShiftsHeading" xml:space="preserve">
         <value>جدول الموظفين</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} مناوبة و{1} ساعة هذا الأسبوع</value>
     </data>
@@ -1679,7 +1679,7 @@
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>خبّاز</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>أمين الصندوق</value>
     </data>
@@ -1696,7 +1696,7 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>الإغلاق</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>جرد المخزون، المقهى مغلق</value>
     </data>
@@ -1743,7 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>نماذج</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>مناوبة جديدة</value>
     </data>
@@ -1796,7 +1796,7 @@
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>يمكنك تغيير الأداة نفسها، لا صفحاتها فقط. اطلب من وكيل الذكاء الاصطناعي تغيير ميزات منضدة العمل أو إضافة الأدوات والأجهزة والحالات التي يحتاجها فريقك.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>لا أحد</value>
     </data>
@@ -2179,7 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>جدول</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>بطاقات</value>
     </data>
@@ -2286,7 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>لا توجد تعليقات بعد.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>إضافة مبنى</value>
     </data>
@@ -2597,7 +2597,7 @@
     <data name="AccentRose" xml:space="preserve">
         <value>وردي</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>عرض المباني كـ</value>
     </data>
@@ -4912,7 +4912,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>قبل {0} س</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>النشر إلى بيئتي الاختبار والإنتاج</value>
     </data>
@@ -5139,7 +5139,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>التقرير</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**السبب:** كان التقرير يجمع المبيعات حسب يوم الخادم الذي يعمل بتوقيت UTC، فكان الاسترداد الذي يتم بعد منتصف الليل في المتجر يُحسب في اليوم السابق.
 
@@ -5215,7 +5215,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>يضيف تطبيق Linux، وهو ملف AppImage يحدّث نفسه.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>استلام المدفوعات</value>
     </data>
@@ -5646,7 +5646,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>تصغير</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>من القائمة إلى النموذج والخريطة: صفحة المباني خطوة بخطوة.</value>
     </data>

@@ -444,7 +444,7 @@
     <data name="PosStore" xml:space="preserve">
         <value>Winkel</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Gegevens en kaarten</value>
     </data>
@@ -452,7 +452,7 @@
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Gebouwen</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Een gegevenstabel en een kaart die synchroon blijven. Dubbelklik op de kaart om een gebouw toe te voegen, selecteer er een en druk op Delete om het te verwijderen. Ook geavanceerde kaartfuncties zitten erin, zoals beperken waar punten gekozen kunnen worden.</value>
     </data>
@@ -475,7 +475,7 @@
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Kaart</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Kon de gebouwen niet laden</value>
     </data>
@@ -564,7 +564,7 @@
     <data name="Save" xml:space="preserve">
         <value>Opslaan</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -731,7 +731,7 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>De werkbank hoort bij elk project dat met de bit-projectsjabloon is gemaakt. Hij draait alleen op je eigen computer, tenzij je hem publiceert.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Je gebouwen, één kaart</value>
     </data>
@@ -1645,7 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planning</value>
     </data>
@@ -1662,7 +1662,7 @@
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Personeelsrooster</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} diensten en {1} uur deze week</value>
     </data>
@@ -1679,7 +1679,7 @@
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bakker</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kassamedewerker</value>
     </data>
@@ -1696,7 +1696,7 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Sluitdienst</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventarisatie, café gesloten</value>
     </data>
@@ -1743,7 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Voorbeelden</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Nieuwe dienst</value>
     </data>
@@ -1796,7 +1796,7 @@
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Je kunt de tool zelf veranderen, niet alleen de pagina's erin. Vraag je AI-agent om de functies van de werkbank te veranderen of de tools, apparaten en toestanden toe te voegen die je team nodig heeft.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Niemand</value>
     </data>
@@ -2179,7 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabel</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Tegels</value>
     </data>
@@ -2286,7 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Nog geen opmerkingen.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Een gebouw toevoegen</value>
     </data>
@@ -2597,7 +2597,7 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Roze</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Gebouwen tonen als</value>
     </data>
@@ -4912,7 +4912,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} uur geleden</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Uitrollen naar Test en Productie</value>
     </data>
@@ -5139,7 +5139,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Verslag</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Oorzaak:** het rapport deelde verkopen in op de dag van de server, die in UTC draait, dus een terugbetaling na middernacht in de winkel telde mee voor de dag ervoor.
 
@@ -5215,7 +5215,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>Voegt de Linux-app toe, een AppImage die zichzelf bijwerkt.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Betalingen ontvangen</value>
     </data>
@@ -5646,7 +5646,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Uitzoomen</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Van de lijst naar het formulier en de kaart: de gebouwenpagina, stap voor stap.</value>
     </data>

@@ -130,7 +130,7 @@ public static class WorkbenchBoardCatalog
             ]
         },
         //#endif
-        //#if (workbenchSamples == true)
+        //#if (IsInsideProjectTemplate == true)
         new("payments", nameof(WorkbenchStrings.PaymentsBoardTitle), nameof(WorkbenchStrings.PaymentsBoardSummary), BitIconName.PaymentCard, typeof(PaymentsBoard), new(2026, 11, 25), "success", WorkbenchBoardKind.Comparison)
         {
             Versions =
@@ -148,7 +148,7 @@ public static class WorkbenchBoardCatalog
                 new(2, "2026-12-08T20:00:00+01:00", nameof(WorkbenchStrings.DeployBoardVersion2))
             ]
         },
-        //#if (workbenchSamples == true)
+        //#if (IsInsideProjectTemplate == true)
         new("add-building", nameof(WorkbenchStrings.SampleFlowBuildings), nameof(WorkbenchStrings.AddBuildingBoardSummary), BitIconName.Flow, typeof(AddBuildingBoard), new(2026, 11, 25), "info", WorkbenchBoardKind.HowItWorks)
         {
             Versions = [new(1, "2026-11-27T20:46:54+01:00", nameof(WorkbenchStrings.AddBuildingBoardVersion1))]

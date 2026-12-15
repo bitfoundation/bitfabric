@@ -444,7 +444,7 @@
     <data name="PosStore" xml:space="preserve">
         <value>门店</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>数据与地图</value>
     </data>
@@ -452,7 +452,7 @@
     <data name="BuildingsTitle" xml:space="preserve">
         <value>建筑</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>数据表格与地图保持同步。双击地图即可添加建筑，选中一座后按 Delete 键即可删除。还包含高级地图功能，例如限制可选取点的范围。</value>
     </data>
@@ -475,7 +475,7 @@
     <data name="BuildingsMapView" xml:space="preserve">
         <value>地图</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>无法加载建筑</value>
     </data>
@@ -564,7 +564,7 @@
     <data name="Save" xml:space="preserve">
         <value>保存</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>博物馆</value>
     </data>
@@ -731,7 +731,7 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>工作台是每个用 bit 项目模板创建的项目的一部分。除非您选择发布，否则它只会在您的电脑上运行。</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>建筑一图尽览</value>
     </data>
@@ -1645,7 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>尤利娅</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>规划</value>
     </data>
@@ -1662,7 +1662,7 @@
     <data name="ShiftsHeading" xml:space="preserve">
         <value>员工排班</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>本周 {0} 个班次，共 {1} 小时</value>
     </data>
@@ -1679,7 +1679,7 @@
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>烘焙师</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>收银员</value>
     </data>
@@ -1696,7 +1696,7 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>打烊班</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>盘点，咖啡馆暂停营业</value>
     </data>
@@ -1743,7 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>示例</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>新建班次</value>
     </data>
@@ -1796,7 +1796,7 @@
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>可以修改的不只是其中的页面，还有这个工具本身。让你的 AI 智能体修改工作台的功能，或者添加团队需要的工具、设备和状态。</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>无人</value>
     </data>
@@ -2179,7 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>表格</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>卡片</value>
     </data>
@@ -2286,7 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>还没有评论。</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>添加建筑</value>
     </data>
@@ -2597,7 +2597,7 @@
     <data name="AccentRose" xml:space="preserve">
         <value>玫红色</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>建筑显示方式</value>
     </data>
@@ -4912,7 +4912,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} 小时前</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>部署到测试和生产环境</value>
     </data>
@@ -5139,7 +5139,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>报告</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**原因：** 报表按服务器的日期（UTC）汇总销售，所以门店午夜之后的退款被算到了前一天。
 
@@ -5215,7 +5215,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>添加 Linux 应用，一个能自动更新的 AppImage。</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>收款</value>
     </data>
@@ -5646,7 +5646,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>缩小</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>从列表到表单再到地图：一步步看懂建筑页面。</value>
     </data>
