@@ -159,7 +159,7 @@
                                      Gap="12"
                                      Placement="BitPlacement.Top"
                                      Alignment="BitPlacement.End"
-                                     Classes="@(DesignSystemClasses(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" }))">
+                                     Classes="@(DesignSystemClasses(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" }))">
                             <Body>
                                 <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
                                            Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
