@@ -11,12 +11,16 @@ public class GlassUITests : ShowcaseUITest
 
     private const string Material = "element => { const style = getComputedStyle(element); return `${style.backgroundColor} | ${style.backdropFilter.startsWith('blur(') ? 'blurred' : style.backdropFilter}`; }";
 
+    private const string Spokes = "spinner => { const style = getComputedStyle(spinner); return `${style.maskImage.startsWith('url(\"data:image/svg+xml') ? 'spokes' : style.maskImage} | ${style.animationTimingFunction} | ${style.backgroundColor}`; }";
+
+    private const string Button = "button => { const style = getComputedStyle(button); return `${Math.round(button.getBoundingClientRect().height)} | ${style.backgroundColor} | ${style.color}`; }";
+
     private ILocator StateOf(string component, string state) => Page.Locator(".component")
         .Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = component, Level = 3, Exact = true }) })
         .Locator(".state").Filter(new() { Has = Page.GetByText(state, new() { Exact = true }) });
 
-    private Task OpenTheThemePage(string section, string theme, string? accent = null)
-        => OpenPreview("theme", $"?sw-section={section}&design=glass&theme={theme}{(accent is null ? null : $"&accent={accent}")}");
+    private Task OpenTheThemePage(string section, string theme, string? accent = null, string query = "")
+        => OpenPreview("theme", $"?sw-section={section}&design=glass&theme={theme}{(accent is null ? null : $"&accent={accent}")}{query}");
 
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithoutAgent)]
     public async Task TheTabBar_Should_FloatAsGlassOverTheContent(WorkbenchSurface surface)
@@ -88,5 +92,92 @@ public class GlassUITests : ShowcaseUITest
         await Page.EvaluateAsync("() => document.documentElement.setAttribute('data-reduce-transparency', '')");
 
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ANumberFieldACheckboxAndARadio_Should_BeAStepperAndMarksInTheTint(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("inputs", "light");
+
+        // A 92x32 capsule of the tertiary fill, its halves split by a 24px line.
+        var stepper = StateOf("BitNumberField", BitSpinButtonMode.Inline.ToString());
+        Assert.AreEqual("92 | 32 | rgba(118, 118, 128, 0.12) | 24px",
+                        await stepper.EvaluateAsync<string>("state => { const minus = state.querySelector('.glass-stepper-minus'), plus = state.querySelector('.glass-stepper-plus'); const a = minus.getBoundingClientRect(), b = plus.getBoundingClientRect(); return `${Math.round(Math.max(a.right, b.right) - Math.min(a.left, b.left))} | ${Math.round(a.height)} | ${getComputedStyle(minus).backgroundColor} | ${getComputedStyle(plus, '::before').height}`; }"));
+
+        // macOS's mixed checkbox is a white dash on the tint, where bit draws a ringed square.
+        var mixed = StateOf("BitCheckbox", WorkbenchStrings.ThemeStateIndeterminate).Locator(".glass-checkbox-box");
+        Assert.AreEqual("rgb(18, 118, 198) | 10px | 2px | rgb(255, 255, 255)",
+                        await mixed.EvaluateAsync<string>("box => { const dash = getComputedStyle(box, '::after'); return `${getComputedStyle(box).backgroundColor} | ${dash.width} | ${dash.height} | ${dash.backgroundColor}`; }"));
+
+        var radio = StateOf("BitChoiceGroup", WorkbenchStrings.ThemeStateSelected).Locator(".glass-radio-checked .glass-radio");
+        Assert.AreEqual("rgb(18, 118, 198) | 50%", await radio.EvaluateAsync<string>("radio => { const style = getComputedStyle(radio); return `${style.backgroundColor} | ${style.borderTopLeftRadius}`; }"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task EverySpinner_Should_BeTheActivityIndicator(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("progress", "light");
+
+        // Eight spokes in the secondary label that step round, over whatever bit's loader draws.
+        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.6)", await Page.Locator(".glass-loader .glass-activity").First.EvaluateAsync<string>(Spokes));
+        Assert.AreEqual("hidden", await Page.Locator(".glass-activity-child").First.EvaluateAsync<string>("child => getComputedStyle(child).visibility"));
+
+        await OpenTheThemePage("buttons", "light");
+
+        // A loading button's in its own white label.
+        var button = StateOf($"BitButton · {BitVariant.Fill}", WorkbenchStrings.ThemeStateLoading).Locator(".glass-activity");
+        Assert.AreEqual("spokes | steps(8) | rgb(255, 255, 255)", await button.EvaluateAsync<string>(Spokes));
+
+        await OpenTheThemePage("extras", "light");
+
+        var grid = StateOf("BitDataGrid", WorkbenchStrings.ThemeStateLoading).Locator(".glass-spinner-host > span").First;
+        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.6)", await grid.EvaluateAsync<string>(Spokes));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AMessageBoxAndADataGrid_Should_BeAnAlertAndAnInsetGroupedTable(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("extras", "light");
+
+        // The alert's 48px capsules, the default action last in the tint, its title left-aligned, and no close button.
+        var messageBox = StateOf("BitMessageBox", WorkbenchStrings.ThemeStateDefault);
+        var actions = messageBox.Locator(".glass-alert-buttons").GetByRole(AriaRole.Button);
+
+        Assert.AreEqual($"{AppStrings.Cancel}, {AppStrings.Save}", string.Join(", ", await actions.AllInnerTextsAsync()));
+        Assert.AreEqual(2, await messageBox.GetByRole(AriaRole.Button).CountAsync());
+        Assert.AreEqual("48 | rgba(118, 118, 128, 0.12) | rgb(0, 0, 0)", await actions.First.EvaluateAsync<string>(Button));
+        Assert.AreEqual("48 | rgb(18, 118, 198) | rgb(255, 255, 255)", await actions.Last.EvaluateAsync<string>(Button));
+        Assert.AreEqual("17px | 600 | start", await messageBox.GetByRole(AriaRole.Heading).EvaluateAsync<string>("title => { const style = getComputedStyle(title); return `${style.fontSize} | ${style.fontWeight} | ${style.textAlign}`; }"));
+
+        // A white card with the card's corners and no lines between its columns; its toolbar's buttons bordered.
+        var grid = StateOf("BitDataGrid", WorkbenchStrings.ThemeExtrasSortedByTotalOneOrder).Locator(".orders-grid > *").First;
+        Assert.AreEqual("rgb(255, 255, 255) | 26px | none",
+                        await grid.EvaluateAsync<string>("grid => { const style = getComputedStyle(grid); const lined = [...grid.querySelectorAll('[role=gridcell], [role=cell]')].some(cell => { const line = getComputedStyle(cell); return line.borderInlineEndWidth !== '0px' && line.borderInlineEndColor !== 'rgba(0, 0, 0, 0)'; }); return `${style.backgroundColor} | ${style.borderTopLeftRadius} | ${lined ? 'lined' : 'none'}`; }"));
+        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(18, 118, 198)", await grid.Locator(".glass-grid-toolbar button").First.EvaluateAsync<string>(Colors));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AnOpenDisclosureGroup_Should_PointItsChevronDownInEitherDirection(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("extras", "light");
+
+        var list = StateOf("BitAccordionList", WorkbenchStrings.ThemeStateExpanded);
+        Assert.AreEqual("90deg, none, none", await list.EvaluateAsync<string>("state => [...state.querySelectorAll('.glass-disclosure')].map(icon => getComputedStyle(icon).rotate).join(', ')"));
+
+        // Right to left, the chevron points left when closed and turns the other way to point down.
+        await OpenTheThemePage("extras", "light", query: "&culture=fa-IR");
+
+        Assert.AreEqual("-90deg", await Page.Locator(".glass-disclosure-open .glass-disclosure").First.EvaluateAsync<string>("icon => getComputedStyle(icon).rotate"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task AChatSuggestion_Should_BeABorderedCapsule(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("ai", "light");
+
+        var suggestion = StateOf("BitAiChat", WorkbenchStrings.ThemeStateEmpty).Locator(".glass-suggestion").First;
+
+        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(18, 118, 198)", await suggestion.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("9999px", await suggestion.EvaluateAsync<string>("chip => getComputedStyle(chip).borderTopLeftRadius"));
     }
 }
