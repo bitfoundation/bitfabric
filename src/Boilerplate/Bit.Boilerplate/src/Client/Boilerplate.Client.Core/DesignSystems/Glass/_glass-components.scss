@@ -695,7 +695,8 @@
     --bit-AiToolCallView-header-color: #{glass(label-2)};
     --bit-AiToolCallView-radius: 0.8125rem;
 
-    // A disclosure group in an inset grouped card: a 52pt row in Body with the tint's chevron, no stroke or shadow.
+    // A disclosure group in an inset grouped card: a 52pt row in Body with the tint's chevron, no stroke or shadow, and what it
+    // discloses inset 16pt on every side below the separator.
     --bit-Accordion-background: #{glass(bg-2)};
     --bit-Accordion-border-color: transparent;
     --bit-Accordion-border-width: 1px;
@@ -711,7 +712,7 @@
     --bit-Accordion-header-hover-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 4%);
     --bit-Accordion-header-active-background: color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 8%);
     --bit-Accordion-header-expanded-background: transparent;
-    --bit-Accordion-content-padding: 0 1rem 1rem;
+    --bit-Accordion-content-padding: 1rem;
     --bit-Accordion-title-color: #{glass(label)};
     --bit-Accordion-title-font-size: #{glass-pt(17)};
     --bit-Accordion-title-font-weight: 400;
