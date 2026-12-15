@@ -101,7 +101,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Organization members** (`specs/tenants.md`): An organization's admins invite, manage and remove its members.
 - **Several organizations per user** (`specs/tenants.md`): One person works in several organizations and switches between them.
 - **Roles per organization** (`specs/users-and-groups.md`): A person can be an admin in one organization and a member in another.
-- **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own.
+- **Custom domain per customer** (`specs/tenants.md`): Each customer reaches the app on a domain of its own, once a DNS record proves it is theirs.
 <!--#else-->
 - **Multi-tenancy**: Several customer companies share one app, each seeing only its own data. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 - **Tenant isolation by default**: Every query is filtered by tenant automatically, so a forgotten filter leaks nothing. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
