@@ -136,7 +136,7 @@
                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.MembersUserGroupHint)]</BitText>
                 }
 
-                <BitPivot @key="selectedRole.Id" Classes="@(DesignSystemClasses(new BitPivotClassStyles { Root = "details-tabs", Body = "details-tabs-body" }))">
+                <BitPivot @key="selectedRole.Id" Classes="@(new() { Root = "details-tabs", Body = "details-tabs-body" })">
                     @if (canManageRoles)
                     {
                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Members)]" Key="members">
@@ -350,10 +350,10 @@
            @bind-IsOpen="isDeleteDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteRole)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDelete), selectedRole?.Name ?? "")"
-           Classes="@(DesignSystemClasses(new BitDialogClassStyles { Message = "app-latin-digits" }))" />
+           Classes="@(new() { Message = "app-latin-digits" })" />
 
 <BitDialog OnOk="WrapHandled(RemoveAllUsersFromRole)"
            @bind-IsOpen="isRemoveRoleFromAllUsersDialogOpen"
            Title="@Localizer[nameof(AppStrings.RemoveRoleFromAllUsers)]"
            Message="@Localizer.GetString(nameof(AppStrings.RemoveRoleFromAllUsersConfrimMessage), selectedRole?.Name ?? "")"
-           Classes="@(DesignSystemClasses(new BitDialogClassStyles { Message = "app-latin-digits" }))" />
+           Classes="@(new() { Message = "app-latin-digits" })" />

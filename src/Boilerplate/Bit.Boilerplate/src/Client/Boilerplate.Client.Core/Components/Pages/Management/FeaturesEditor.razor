@@ -33,7 +33,7 @@
                       Border="BitColorKind.Secondary"
                       Expanded="@(collapsedGroups.Contains(group.Key) is false)"
                       ExpandedChanged="@((bool expanded) => SetExpanded(group, expanded))"
-                      Classes="@(DesignSystemClasses(new BitAccordionClassStyles { Root = "group", Header = "group-header", Actions = "group-checkbox", Description = "app-latin-digits" }))">
+                      Classes="@(new() { Root = "group", Header = "group-header", Actions = "group-checkbox", Description = "app-latin-digits" })">
             <Actions>
                 <BitCheckbox Value="@(grantedCount == features.Length)"
                              Indeterminate="@(grantedCount > 0 && grantedCount < features.Length)"

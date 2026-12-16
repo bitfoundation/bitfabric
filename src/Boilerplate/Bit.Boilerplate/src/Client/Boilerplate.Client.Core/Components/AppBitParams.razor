@@ -1,6 +1,6 @@
 @inherits AppComponentBase
 
-@* The design system cascades too, for an instance that passes Classes of its own (See AppComponentBase.DesignSystemClasses). *@
+@* The design system cascades too, for what a component reads from it (See AppComponentBase.CurrentDesignSystem). *@
 <CascadingValue TValue="AppDesignSystem" Value="appliedDesignSystem">
     <BitParams Parameters="providedParameters">
         @ChildContent

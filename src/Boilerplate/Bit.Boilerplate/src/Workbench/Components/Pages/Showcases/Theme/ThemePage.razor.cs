@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Workbench.Components.Pages.Showcases.Theme;
 
 /// <summary>
@@ -32,6 +33,8 @@ public partial class ThemePage
     private bool isDialogOpen;
     private bool isModalOpen;
     private bool isPanelOpen;
+    // The design system's defaults for the AI components, which the app's chat sets on itself (See AppAiChat).
+    private IBitComponentParams[] aiChatParameters = [];
 
     [AutoInject] private BitAccentColorService accentColorService = default!;
 
@@ -58,6 +61,10 @@ public partial class ThemePage
         componentToShow = Scenario.GetSwitch(ComponentSwitch);
 
         readLook = (Scenario.Theme, Scenario.Accent);
+
+        //#if (signalR == true)
+        aiChatParameters = [.. CurrentDesignSystem.CreateAiChatParameters()];
+        //#endif
 
         // A theme or accent the view switches to in place changes the token values.
         ScenarioState.Changed += OnScenarioChanged;

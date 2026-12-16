@@ -10,7 +10,7 @@
                  MaxWidth="calc(100vw - 1rem)"
                  OnDismiss="ResetMenu"
                  AriaLabel="@AccountMenuLabel"
-                 Classes="@(DesignSystemClasses(new BitDropMenuClassStyles { Callout = "app-menu-callout" }))">
+                 Classes="@(new() { Callout = "app-menu-callout" })">
         @* The menu's button: the user's name and photo, or a contact icon when signed out *@
         <Template>
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.Info" Class="menu-chevron" />

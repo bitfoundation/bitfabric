@@ -10,7 +10,7 @@
                  OnDismiss="OnDropMenuDismiss"
                  OnOpen="WrapHandled(OnDropMenuOpen)"
                  AriaLabel="@AccountMenuLabel"
-                 Classes="@(DesignSystemClasses(new BitDropMenuClassStyles { Callout = "app-menu-callout" }))">
+                 Classes="@(new() { Callout = "app-menu-callout" })">
         <Template>
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.Info" Class="menu-chevron" />
             <AuthorizeView>

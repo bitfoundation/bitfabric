@@ -1,7 +1,4 @@
 //+:cnd:noEmit
-using System.Collections.Concurrent;
-using System.Diagnostics.CodeAnalysis;
-
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 /// <summary>
@@ -43,42 +40,4 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// the field instead.
     /// </summary>
     public bool FloatingLabels { get; init; }
-
-    private static readonly ConcurrentDictionary<(string DesignSystem, Type Classes), object?> defaultClasses = new();
-
-    /// <summary>
-    /// The classes a component instance passes, after the ones this design system's defaults give its component: an instance's
-    /// Classes replaces its BitParams' as a whole (See specs/workarounds.md), so an instance that passes classes of its own
-    /// passes them through here, as AppComponentBase.DesignSystemClasses does.
-    /// </summary>
-    public T WithClasses<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(T own)
-        where T : class, new()
-    {
-        if (defaultClasses.GetOrAdd((Key, typeof(T)), _ => FindClasses(typeof(T))) is not T defaults) return own;
-
-        var merged = new T();
-
-        foreach (var property in typeof(T).GetProperties().Where(property => property.CanWrite))
-        {
-            var ownValue = property.GetValue(own);
-            var defaultValue = property.GetValue(defaults);
-
-            property.SetValue(merged, ownValue is string ownClasses && defaultValue is string designSystemClasses ? $"{designSystemClasses} {ownClasses}" : ownValue ?? defaultValue);
-        }
-
-        return merged;
-    }
-
-    [UnconditionalSuppressMessage("Trimming", "IL2075", Justification = "Every BitXParams keeps all its members, through the DynamicDependency of its constructor.")]
-    private object? FindClasses(Type classesType)
-    {
-        foreach (var parameters in CreateParameters())
-        {
-            var classes = parameters.GetType().GetProperty("Classes");
-
-            if (classes?.PropertyType == classesType) return classes.GetValue(parameters);
-        }
-
-        return null;
-    }
 }
