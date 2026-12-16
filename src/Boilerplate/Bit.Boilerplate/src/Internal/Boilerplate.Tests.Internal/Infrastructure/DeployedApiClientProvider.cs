@@ -223,7 +223,7 @@ public static class DeployedApiClientProvider
             options.UseNpgsql(sp.GetRequiredService<NpgsqlDataSource>(), dbOptions =>
             {
                 dbOptions.UseVector();
-                dbOptions.SetPostgresVersion(18, 0);
+                dbOptions.SetPostgresVersion(19, 0);
             });
         });
 
