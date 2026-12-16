@@ -1933,8 +1933,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>ما الذي يفعله</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>إضافات</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>الميزات والمظهر</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>أجهزتك</value>
@@ -2049,6 +2049,24 @@
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>على خادمك الخاص</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>كيف تريد أن يبدو تطبيقك؟</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>مظهر Microsoft، كما في Windows وOffice.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>مظهر Google، كما في Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>مظهر Apple، كما في iPhone وMac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>بداية بسيطة لمظهر خاص بك.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>يمكنك تغييره في أي وقت: اطلب من وكيل الذكاء الاصطناعي الخاص بك أن يبدّله، أو أن يجعل تطبيقك يشبه موقعًا يعجبك.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>ما الذي ينبغي أن يحتوي عليه منذ اليوم الأول؟</value>
@@ -2760,6 +2778,9 @@
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>الأخطاء والسجلات محفوظة على خادمك الخاص</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>مظهر {0}، بالوضعين الفاتح والداكن</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>تطبيق الويب مُعدّ على هذا الحاسوب، والتطبيقات الخمسة كلها في الشفرة</value>
@@ -5266,9 +5287,6 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>إصدار .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>نظام التصميم</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>استضافة API</value>
   </data>
@@ -5286,9 +5304,6 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>إصدار .NET الذي يُبنى عليه المشروع.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>المظهر الذي تبدأ به أزرار تطبيقك وحقوله وقوائمه. لكلٍّ منها وضع فاتح وآخر داكن.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>هل يمكن نشر API بشكل منفصل عن تطبيق الويب عند الحاجة.</value>

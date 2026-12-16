@@ -1933,8 +1933,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>功能</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>附加功能</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>功能与外观</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>您的设备</value>
@@ -2049,6 +2049,24 @@
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>在您自己的服务器上</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>你的应用应该是什么样子？</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Microsoft 的风格，就像 Windows 和 Office。</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Google 的风格，就像 Android。</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Apple 的风格，就像 iPhone 和 Mac。</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>一个简洁的起点，打造你自己的风格。</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>你可以随时更改：让你的 AI 智能体换一种风格，或让你的应用看起来像你喜欢的某个网站。</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>从第一天起应该具备什么？</value>
@@ -2760,6 +2778,9 @@
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>错误和日志保存在你自己的服务器上</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>{0} 风格，支持浅色和深色模式</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>Web 应用已在这台电脑上设置完成，代码中包含全部五个应用</value>
@@ -5266,9 +5287,6 @@
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET 版本</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>设计系统</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API 托管</value>
   </data>
@@ -5286,9 +5304,6 @@
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>项目所基于的 .NET 版本。</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>你的应用中按钮、输入框和菜单的初始外观。每种都有浅色和深色模式。</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>在需要时，API 是否可以与 Web 应用分开发布。</value>

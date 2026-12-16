@@ -1933,8 +1933,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Wat het doet</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Extra's</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Functies en uiterlijk</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Je apparaten</value>
@@ -2049,6 +2049,24 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>Op je eigen server</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>Hoe moet je app eruitzien?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>Het uiterlijk van Microsoft, zoals in Windows en Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>Het uiterlijk van Google, zoals in Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>Het uiterlijk van Apple, zoals op de iPhone en de Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>Een eenvoudig begin voor een eigen uiterlijk.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Je kunt het altijd wijzigen: vraag je AI-agent om een ander te kiezen, of om je app te laten lijken op een site die je mooi vindt.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>Wat moet het vanaf dag één hebben?</value>
@@ -2760,6 +2778,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Fouten en logboeken worden op je eigen server bewaard</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>Het {0}-uiterlijk, in lichte en donkere modus</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>De webapp ingesteld op deze computer en alle vijf apps in de code</value>
@@ -5266,9 +5287,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>.NET-versie</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Designsysteem</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API-hosting</value>
   </data>
@@ -5286,9 +5304,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>De versie van .NET waarop het project is gebouwd.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>De stijl waarmee de knoppen, velden en menu's van je app beginnen. Elk heeft een lichte en een donkere modus.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Of de API los van de webapp kan worden gepubliceerd wanneer dat nodig is.</value>

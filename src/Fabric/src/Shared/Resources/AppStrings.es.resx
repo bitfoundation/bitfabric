@@ -1933,8 +1933,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Qué hace</value>
   </data>
-    <data name="NewProjectStepExtras" xml:space="preserve">
-    <value>Extras</value>
+    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
+    <value>Funciones y aspecto</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Tus dispositivos</value>
@@ -2049,6 +2049,24 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectErrorsOwnServer" xml:space="preserve">
     <value>En tu propio servidor</value>
+  </data>
+    <data name="NewProjectLookTitle" xml:space="preserve">
+    <value>¿Qué aspecto debería tener tu aplicación?</value>
+  </data>
+    <data name="NewProjectLookFluent2Text" xml:space="preserve">
+    <value>El aspecto de Microsoft, como en Windows y Office.</value>
+  </data>
+    <data name="NewProjectLookMaterialText" xml:space="preserve">
+    <value>El aspecto de Google, como en Android.</value>
+  </data>
+    <data name="NewProjectLookGlassText" xml:space="preserve">
+    <value>El aspecto de Apple, como en el iPhone y el Mac.</value>
+  </data>
+    <data name="NewProjectLookBasicText" xml:space="preserve">
+    <value>Un punto de partida sencillo para un aspecto propio.</value>
+  </data>
+    <data name="NewProjectLookChangeLater" xml:space="preserve">
+    <value>Puedes cambiarlo cuando quieras: pide a tu agente de IA que lo cambie o que haga que tu aplicación se parezca a un sitio que te guste.</value>
   </data>
     <data name="NewProjectFeaturesTitle" xml:space="preserve">
     <value>¿Qué debería tener desde el primer día?</value>
@@ -2760,6 +2778,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectSummaryOwnServer" xml:space="preserve">
     <value>Errores y registros almacenados en tu propio servidor</value>
+  </data>
+    <data name="NewProjectSummaryLook" xml:space="preserve">
+    <value>El aspecto {0}, en modo claro y oscuro</value>
   </data>
     <data name="NewProjectSummaryWebOnly" xml:space="preserve">
     <value>La aplicación web configurada en este ordenador y las cinco aplicaciones en el código</value>
@@ -5266,9 +5287,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>Versión de .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Sistema de diseño</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>Alojamiento de la API</value>
   </data>
@@ -5286,9 +5304,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>La versión de .NET sobre la que se construye el proyecto.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>El aspecto con el que empiezan los botones, campos y menús de tu aplicación. Cada uno tiene modo claro y oscuro.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Si la API puede publicarse aparte de la aplicación web cuando haga falta.</value>

@@ -1,0 +1,23 @@
+@inherits NewProjectPartBase
+
+<NewProjectQuestion Title="@Localizer[nameof(AppStrings.NewProjectLookTitle)]" HeadingElement="@HeadingElement">
+    <BitChoiceGroup TItem="BitChoiceGroupOption<NewProjectLook>" TValue="NewProjectLook"
+                    AriaLabel="@Localizer[nameof(AppStrings.NewProjectLookTitle)]"
+                    Variant="BitVariant.Outline" FullWidth
+                    Value="@Answers.Look"
+                    OnChange="WrapHandled((NewProjectLook look) => Store.PickLook(look))">
+        <ItemLabelTemplate Context="option">
+            <NewProjectChoiceLabel IconName="@Icon(option.Value)" Text="@option.Text" Description="@Description(option.Value)" />
+        </ItemLabelTemplate>
+        <Options>
+            @foreach (var look in Enum.GetValues<NewProjectLook>())
+            {
+                <BitChoiceGroupOption Value="look" Text="@LookName(look)" />
+            }
+        </Options>
+    </BitChoiceGroup>
+    <div class="np-look-later">
+        <BitIcon IconName="@BitIconName.History" Class="np-look-later-icon" />
+        <span>@Localizer[nameof(AppStrings.NewProjectLookChangeLater)]</span>
+    </div>
+</NewProjectQuestion>
