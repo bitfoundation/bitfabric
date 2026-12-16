@@ -5,6 +5,9 @@ using Boilerplate.Client.Core.DesignSystems.Fluent2;
 //#if (theme == "Material")
 using Boilerplate.Client.Core.DesignSystems.Material;
 //#endif
+//#if (theme == "Glass")
+using Boilerplate.Client.Core.DesignSystems.Glass;
+//#endif
 
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
@@ -20,12 +23,23 @@ public static class AppDesignSystems
     //#if (theme == "Material")
     public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets };
     //#endif
+    //#if (theme == "Glass")
+    public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets };
+    //#endif
 
     //#if (theme == "Material")
     //#if (IsInsideProjectTemplate == true)
     /*
     //#endif
     public static AppDesignSystem Current => Material;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#elif (theme == "Glass")
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public static AppDesignSystem Current => Glass;
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
@@ -40,6 +54,9 @@ public static class AppDesignSystems
         //#endif
         //#if (theme == "Material")
         Material,
+        //#endif
+        //#if (theme == "Glass")
+        Glass,
         //#endif
     ];
 

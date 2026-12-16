@@ -1747,6 +1747,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>Meer tabbladen</value>
   </data>
+    <!--#if (theme == "Glass") -->
+  <data name="MoreTab" xml:space="preserve">
+    <value>Meer</value>
+  </data>
+    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>Navigatiemenu openen</value>
   </data>

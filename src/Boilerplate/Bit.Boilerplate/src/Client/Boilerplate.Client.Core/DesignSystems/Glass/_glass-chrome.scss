@@ -1,0 +1,233 @@
+// The app's chrome as iOS 27 and iPadOS 27 draw it: a navigation bar with no background of its own, only glass buttons over
+// a soft blur where the page scrolls under it, a large title that collapses into the bar (glass.ts), a floating glass tab
+// bar on phones with four tabs and More past five, and a sidebar that reaches the window's edges on wide screens.
+
+// The bar's height without the status bar, and the tab bar's, with its distance from the screen's edges.
+$glass-bar-height: 3.375rem;
+$glass-tab-bar-height: 3.875rem;
+$glass-tab-bar-inset: 1.3125rem;
+// iOS lets the tab bar reach 13pt into the home indicator's inset, which bit's app shell paints over, so it stops above it.
+$glass-tab-bar-bottom: max(#{$glass-tab-bar-inset}, #{$bit-env-inset-bottom});
+$glass-above-tab-bar: calc(#{$glass-tab-bar-height} + #{$glass-tab-bar-bottom} + 0.75rem);
+// Outweighs the shell's own scoped rules.
+$glass-chrome: ':root#{$glass-scope}';
+
+// The markup the Glass design system adds to the shell, with the tab bar's footer that holds the More tab, shows only under it.
+:root:not(#{$glass-scope}) :is(.glass-large-title, :has(> .glass-more)) {
+    display: none;
+}
+
+#{$glass-chrome} {
+    .app-header {
+        min-height: $glass-bar-height;
+        padding: 0.3125rem 1rem;
+        background: transparent;
+
+        // The scroll edge: what scrolls under the bar blurs and fades rather than meeting a band.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 -1rem;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(to bottom, color-mix(in srgb, #{glass(bg)} 70%, transparent), transparent);
+            -webkit-backdrop-filter: blur(0.375rem);
+            backdrop-filter: blur(0.375rem);
+            -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+            mask-image: linear-gradient(to bottom, #000 40%, transparent);
+        }
+
+        // 44pt glass circles: the menu and back buttons.
+        .glass-button {
+            width: 2.75rem;
+            min-width: 2.75rem;
+            height: 2.75rem;
+            min-height: 2.75rem;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            color: var(--glass-on-glass);
+            font-size: #{glass-pt(17)};
+        }
+
+        // The inline title, Headline centered in the bar, shows once the large title has gone under it.
+        h1 {
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            width: fit-content;
+            max-width: calc(100% - 9rem);
+            margin-inline: auto;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            translate: 0 -50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--bit-mot-duration-short) var(--glass-spring-smooth);
+        }
+
+        &[data-glass-collapsed] h1 {
+            opacity: 1;
+        }
+
+        // The subtitle shows under the large title; the bar keeps it for a screen reader.
+        .app-header-subtitle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+    }
+
+    // The account menu: a glass capsule at the bar's trailing end.
+    .app-menu {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding-inline: 0.25rem;
+        border-radius: 9999px;
+    }
+
+    .glass-large-title {
+        padding: 0 1rem 0.5rem;
+        color: #{glass(label)};
+
+        > * {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    // The tab bar floats 21pt from the screen's edges; the strip it sits in lets taps through.
+    .app-bottom-bar {
+        height: auto;
+        padding-inline: $glass-tab-bar-inset;
+        bottom: $glass-tab-bar-bottom;
+        background: transparent;
+        border-top: none;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
+
+        // The scroll edge above the tab bar.
+        &::before {
+            content: "";
+            position: absolute;
+            inset: -1.5rem 0 calc(-1 * #{$glass-tab-bar-bottom});
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(to top, color-mix(in srgb, #{glass(bg)} 70%, transparent), transparent);
+            -webkit-backdrop-filter: blur(0.375rem);
+            backdrop-filter: blur(0.375rem);
+            -webkit-mask-image: linear-gradient(to top, #000 40%, transparent);
+            mask-image: linear-gradient(to top, #000 40%, transparent);
+        }
+
+        .glass-tab-bar {
+            min-height: $glass-tab-bar-height;
+        }
+
+        .glass-tab-footer {
+            display: none;
+            padding: 0;
+        }
+
+        // Past five tabs: the first four and More, which holds the rest.
+        &:has(.glass-tab-wrapper:nth-child(6)) {
+            .glass-tab-wrapper:nth-child(n + 5) {
+                display: none;
+            }
+
+            .glass-tab-footer {
+                display: flex;
+                flex: 0 0 20%;
+            }
+        }
+    }
+
+    // More, drawn as a tab.
+    .glass-more {
+        width: 100%;
+        --bit-DropMenu-color: var(--glass-on-glass);
+        --bit-DropMenu-hover-color: var(--glass-on-glass);
+        --bit-DropMenu-active-color: #{glass(tint)};
+        --bit-DropMenu-hover-background: #{glass(fill-4)};
+        --bit-DropMenu-active-background: rgb(120 120 128 / 0.16);
+        --bit-DropMenu-radius: 1.6875rem;
+        --bit-DropMenu-min-height: 3.375rem;
+        --bit-DropMenu-padding: 0.25rem;
+        --bit-DropMenu-gap: 0.125rem;
+        --bit-DropMenu-font-size: 0.625rem;
+        --bit-DropMenu-font-weight: 600;
+        --bit-DropMenu-icon-size: 1.375rem;
+    }
+
+    .glass-more-button {
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+    }
+
+    // The tabs More holds: a menu's rows.
+    .glass-more-list {
+        --bit-NavBar-background: transparent;
+        --bit-NavBar-border-radius: 0;
+        --bit-NavBar-padding-block: 0;
+        --bit-NavBar-padding-inline: 0;
+        --bit-NavBar-item-min-size: 2.625rem;
+        --bit-NavBar-item-border-radius: 1.25rem;
+        --bit-NavBar-item-padding: 0 0.75rem;
+        --bit-NavBar-text-size: #{glass-pt(17)};
+        --bit-NavBar-icon-size: 1.25rem;
+        --bit-NavBar-selected-background: transparent;
+        --bit-NavBar-selected-font-weight: 400;
+        --bit-NavBar-item-hover-background: var(--glass-pressed);
+        min-width: 13.125rem;
+    }
+
+    .glass-more-row:nth-child(-n + 4) {
+        display: none;
+    }
+
+    .glass-more-list .glass-menu-item {
+        justify-content: flex-start;
+    }
+
+    // The sidebar of iPadOS and macOS 27, which reaches the window's edges.
+    .nav-panel {
+        --bit-NavPanel-padding: 0;
+        --bit-NavPanel-radius: 0;
+        --bit-NavPanel-container-padding: 0.75rem;
+        --bit-NavPanel-border-width: 1px;
+        --bit-NavPanel-border-color: #{glass(separator)};
+    }
+}
+
+// What floats over the page on a phone sits above the tab bar.
+@include lt-md {
+    #{$glass-chrome} {
+        .main-body > .body {
+            padding-bottom: $glass-above-tab-bar;
+        }
+
+        .open-panel-button {
+            bottom: $glass-above-tab-bar;
+        }
+    }
+
+    #{$glass-chrome}:has(.app-bottom-bar) :is(.app-reconnect, .app-circuit-error) {
+        bottom: $glass-above-tab-bar;
+    }
+}
+
+// Where nothing blurs, the scroll edges fade into the page's own color.
+#{$glass-chrome}[data-glass-lite] :is(.app-header, .app-bottom-bar)::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}

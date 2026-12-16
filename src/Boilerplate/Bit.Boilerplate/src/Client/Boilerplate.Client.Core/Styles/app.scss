@@ -8,6 +8,9 @@
 //#if (theme == "Material")
 @import '../DesignSystems/Material/_material.scss';
 //#endif
+//#if (theme == "Glass")
+@import '../DesignSystems/Glass/_glass.scss';
+//#endif
 
 //#if (theme == "Fluent2")
 // [mirror] Uncomment to override the theme's dark background. If you do, also give the dark preset of the design system's
@@ -22,6 +25,13 @@
 //#if (theme == "Material")
 // [mirror] The theme's backgrounds are the surface roles of DesignSystems/Material/_material-colors.scss. If you change one, also give
 // MaterialDesignSystem.ThemePresets the same value, so everything that paints the native chrome from BitExtraThemeSurfaces.BackgroundPrimary
+// carries it too, or it meets the page in a visible seam. The static theme-color tags still need a hand edit. Keep in sync with:
+// src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
+// src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.
+//#endif
+//#if (theme == "Glass")
+// [mirror] The theme's backgrounds are the grouped backgrounds of DesignSystems/Glass/_glass-tokens.scss. If you change one, also give
+// GlassDesignSystem.ThemePresets the same value, so everything that paints the native chrome from BitExtraThemeSurfaces.BackgroundPrimary
 // carries it too, or it meets the page in a visible seam. The static theme-color tags still need a hand edit. Keep in sync with:
 // src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
 // src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.

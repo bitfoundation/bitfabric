@@ -3,10 +3,8 @@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase;
 
-@* app-bottom-bar: the reconnect card (AppReconnectIndicator) sits above it rather than over it. *@
-<section class="app-bottom-bar">
-    <BitNavBar FullWidth TItem="BitNavBarOption">
-
+@{
+    RenderFragment options = @<text>
         <BitNavBarOption Text="@Localizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="@UrlOf(PageUrls.Home)" AdditionalUrls="@AddressesOf(PageUrls.Home)" />
 
         @*#if (offlineDb == true)*@
@@ -46,6 +44,30 @@
         @*#if (module != "Admin" && (sample != true && offlineDb != true))*@
         <BitNavBarOption Text="@Localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@UrlOf(PageUrls.About)" AdditionalUrls="@AddressesOf(PageUrls.About)" />
         @*#endif*@
+    </text>;
+}
 
+@* app-bottom-bar: the reconnect card (AppReconnectIndicator) sits above it rather than over it. *@
+<section class="app-bottom-bar">
+    <BitNavBar FullWidth TItem="BitNavBarOption">
+        <Options>@options</Options>
+        @*#if (theme == "Glass")*@
+        @* Past five tabs, the Glass design system shows four and a More tab with the rest. *@
+        <FooterTemplate>
+            <BitDropMenu NoChevron Transparent AutoClose
+                         IconName="@BitIconName.More"
+                         Text="@Localizer[nameof(AppStrings.MoreTab)]"
+                         Gap="12"
+                         Placement="BitPlacement.Top"
+                         Alignment="BitPlacement.End"
+                         Classes="@(new() { Root = "glass-more", Button = "glass-more-button", Callout = "glass-md glass-menu" })">
+                <Body>
+                    <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Classes="@(new() { Root = "glass-more-list", ItemWrapper = "glass-more-row", Item = "glass-menu-item" })">
+                        @options
+                    </BitNavBar>
+                </Body>
+            </BitDropMenu>
+        </FooterTemplate>
+        @*#endif*@
     </BitNavBar>
 </section>

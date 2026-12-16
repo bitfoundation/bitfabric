@@ -1,0 +1,378 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+// iOS 27's roles under their own names (--glass-*), from Apple's iOS 27 UI kit and Human Interface Guidelines, and bit
+// BlazorUI's theme tokens set from them. Sizes are iPadOS's on every screen: 17pt body, 44pt targets.
+@import 'glass-colors';
+
+@function glass($role) {
+    @return var(--glass-#{$role});
+}
+
+// $theme is 1 for light and 2 for dark; increased contrast adds 2.
+@mixin glass-system-colors($theme) {
+    @each $name, $values in $glass-system-colors {
+        --glass-#{$name}: #{list.nth($values, $theme)};
+    }
+}
+
+@mixin glass-role-colors($theme) {
+    @include glass-system-colors($theme);
+    // A switch's and a slider's knob, and the label on a tinted fill or a badge, stay white in dark.
+    --glass-knob: #FFFFFF;
+    --glass-on-fill: #FFFFFF;
+
+    @if $theme == 1 {
+        --glass-bg: #F2F2F7;
+        --glass-bg-2: #FFFFFF;
+        --glass-bg-3: #F2F2F7;
+        --glass-label: #000000;
+        --glass-label-2: rgb(60 60 67 / 0.6);
+        --glass-label-3: rgb(60 60 67 / 0.3);
+        --glass-label-4: rgb(60 60 67 / 0.18);
+        --glass-fill: rgb(120 120 128 / 0.2);
+        --glass-fill-2: rgb(120 120 128 / 0.16);
+        --glass-fill-3: rgb(118 118 128 / 0.12);
+        --glass-fill-4: rgb(116 116 128 / 0.08);
+        --glass-separator: rgb(0 0 0 / 0.12);
+        --glass-separator-opaque: #C6C6C8;
+        // Labels on Liquid Glass are opaque, so they read over whatever is behind it.
+        --glass-on-glass: #1A1A1A;
+        --glass-on-glass-2: #727272;
+        --glass-on-glass-3: #BFBFBF;
+        --glass-pressed: rgb(0 0 0 / 0.08);
+        --glass-elevated: #FFFFFF;
+        --glass-sidebar: #FAFAFA;
+        --glass-segment-selected: #FFFFFF;
+        // A field on its own, as macOS 27 draws it.
+        --glass-field: #FFFFFF;
+        --glass-field-border: rgb(0 0 0 / 0.05);
+    }
+    @else {
+        --glass-bg: #000000;
+        --glass-bg-2: #1C1C1E;
+        --glass-bg-3: #2C2C2E;
+        --glass-label: #FFFFFF;
+        --glass-label-2: rgb(235 235 245 / 0.6);
+        --glass-label-3: rgb(235 235 245 / 0.3);
+        --glass-label-4: rgb(235 235 245 / 0.16);
+        --glass-fill: rgb(120 120 128 / 0.36);
+        --glass-fill-2: rgb(120 120 128 / 0.32);
+        --glass-fill-3: rgb(118 118 128 / 0.24);
+        --glass-fill-4: rgb(118 118 128 / 0.18);
+        --glass-separator: rgb(255 255 255 / 0.12);
+        --glass-separator-opaque: #38383A;
+        --glass-on-glass: #EDEDED;
+        --glass-on-glass-2: #8A8A8A;
+        --glass-on-glass-3: #404040;
+        --glass-pressed: rgb(255 255 255 / 0.1);
+        --glass-elevated: #2C2C2E;
+        --glass-sidebar: #1C1C1E;
+        --glass-segment-selected: #636366;
+        --glass-field: rgb(255 255 255 / 0.05);
+        --glass-field-border: rgb(255 255 255 / 0.1);
+    }
+}
+
+@mixin glass-tint($accent, $theme) {
+    $tints: map.get($glass-tints, $accent);
+
+    @if $theme == 1 {
+        --glass-tint: #{list.nth($tints, 1)};
+        --glass-tint-fill: #{list.nth($tints, 1)};
+        --glass-on-tint: #FFFFFF;
+    }
+    @else {
+        --glass-tint: #{list.nth($tints, 2)};
+        --glass-tint-fill: #{list.nth($tints, 3)};
+        --glass-on-tint: #000000;
+    }
+}
+
+// The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
+// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
+@mixin glass-bit-color-family($name, $fill, $on, $fg) {
+    --bit-clr-#{$name}: #{$fill} !important;
+    --bit-clr-#{$name}-hover: color-mix(in srgb, #{$fill} 92%, #000000) !important;
+    --bit-clr-#{$name}-active: color-mix(in srgb, #{$fill} 84%, #000000) !important;
+    --bit-clr-#{$name}-dark: color-mix(in srgb, #{$fill} 80%, #000000) !important;
+    --bit-clr-#{$name}-dark-hover: color-mix(in srgb, #{$fill} 74%, #000000) !important;
+    --bit-clr-#{$name}-dark-active: color-mix(in srgb, #{$fill} 70%, #000000) !important;
+    --bit-clr-#{$name}-light: color-mix(in srgb, #{$fill} 50%, #{glass(bg-2)}) !important;
+    --bit-clr-#{$name}-light-hover: color-mix(in srgb, #{$fill} 45%, #{glass(bg-2)}) !important;
+    --bit-clr-#{$name}-light-active: color-mix(in srgb, #{$fill} 40%, #{glass(bg-2)}) !important;
+    --bit-clr-#{$name}-text: #{$on} !important;
+    --bit-clr-#{$name}-dis: #{glass(fill-4)} !important;
+    --bit-clr-#{$name}-dis-text: #{glass(label-3)} !important;
+    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 50%, transparent) !important;
+    --bit-clr-#{$name}-fg: #{$fg} !important;
+    --bit-clr-#{$name}-tint: color-mix(in srgb, #{$fill} 15%, #{glass(bg-2)}) !important;
+}
+
+@mixin glass-bit-neutral($name, $base, $hover, $active) {
+    --bit-clr-#{$name}: #{$base} !important;
+    --bit-clr-#{$name}-hover: #{$hover} !important;
+    --bit-clr-#{$name}-active: #{$active} !important;
+    --bit-clr-#{$name}-dis: #{glass(fill-4)} !important;
+    --bit-clr-#{$name}-dis-text: #{glass(label-3)} !important;
+    --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 50%, transparent) !important;
+}
+
+// The system colors for the status roles, their text on a surface in the increased-contrast variant so it reads at 4.5:1,
+// and a light tint of each for a message's card.
+@mixin glass-bit-colors {
+    // In dark the tint is light, so what sits on it is black; a prominent button keeps its white label on --glass-tint-fill.
+    @include glass-bit-color-family(pri, glass(tint), glass(on-tint), glass(tint));
+    @include glass-bit-color-family(sec, glass(fill-3), glass(tint), glass(label-2));
+    @include glass-bit-color-family(ter, glass(indigo), #FFFFFF, glass(indigo));
+    @include glass-bit-color-family(err, glass(red), #FFFFFF, glass(red-text));
+    @include glass-bit-color-family(suc, glass(green), #FFFFFF, glass(green-text));
+    @include glass-bit-color-family(wrn, glass(yellow), #000000, glass(yellow-text));
+    @include glass-bit-color-family(swr, glass(orange), #000000, glass(orange-text));
+    @include glass-bit-color-family(inf, glass(gray), #FFFFFF, glass(label-2));
+    --bit-clr-req: #{glass(red)} !important;
+
+    @include glass-bit-neutral(fg-pri, glass(label), glass(label), glass(label));
+    @include glass-bit-neutral(fg-sec, glass(label-2), glass(label), glass(label));
+    @include glass-bit-neutral(fg-ter, glass(label-3), glass(label-2), glass(label-2));
+    --bit-clr-fg-dis: #{glass(label-3)} !important;
+
+    @include glass-bit-neutral(bg-pri, glass(bg), color-mix(in srgb, #{glass(bg)}, #{glass(label)} 4%), color-mix(in srgb, #{glass(bg)}, #{glass(label)} 8%));
+    @include glass-bit-neutral(bg-sec, glass(bg-2), color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 4%), color-mix(in srgb, #{glass(bg-2)}, #{glass(label)} 8%));
+    @include glass-bit-neutral(bg-ter, glass(bg-3), color-mix(in srgb, #{glass(bg-3)}, #{glass(label)} 4%), color-mix(in srgb, #{glass(bg-3)}, #{glass(label)} 8%));
+    --bit-clr-bg-dis: #{glass(fill-4)} !important;
+    --bit-clr-bg-overlay: rgb(0 0 0 / 0.2) !important;
+
+    @include glass-bit-neutral(brd-pri, glass(separator-opaque), glass(label-3), glass(label-3));
+    @include glass-bit-neutral(brd-sec, glass(separator), glass(separator-opaque), glass(separator-opaque));
+    @include glass-bit-neutral(brd-ter, glass(separator), glass(separator-opaque), glass(separator-opaque));
+    --bit-clr-brd-dis: #{glass(fill-4)} !important;
+
+    --bit-clr-tooltip-bg: #{glass(elevated)} !important;
+    --bit-clr-tooltip-fg: #{glass(label)} !important;
+}
+
+// Each system color's text on a surface: its increased-contrast variant, which reads at 4.5:1 where the plain one doesn't.
+@mixin glass-status-text($theme) {
+    @each $name, $values in $glass-system-colors {
+        --glass-#{$name}-text: #{list.nth($values, $theme + 2)};
+    }
+}
+
+// The springs of SwiftUI (Spring(duration:bounce:): mass 1, stiffness (2π/duration)², damping 4π(1 − bounce)/duration)
+// sampled until they settle within 0.1%.
+$glass-spring-smooth: linear(0, 0.057, 0.18, 0.321, 0.455, 0.573, 0.671, 0.75, 0.812, 0.86, 0.896, 0.924, 0.944, 0.96, 0.971, 0.979, 0.985, 0.989, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1);
+$glass-spring-snappy: linear(0, 0.054, 0.176, 0.322, 0.467, 0.597, 0.707, 0.794, 0.862, 0.912, 0.947, 0.971, 0.987, 0.997, 1.002, 1.005, 1.006, 1.006, 1.005, 1.005, 1.004, 1.003, 1.002, 1.001, 1);
+$glass-spring-bouncy: linear(0, 0.075, 0.241, 0.436, 0.62, 0.772, 0.887, 0.965, 1.013, 1.037, 1.046, 1.044, 1.037, 1.028, 1.02, 1.012, 1.006, 1.002, 1, 0.999, 0.998, 0.998, 0.998, 0.999, 1);
+
+// A duration under bit's reduced motion: 0.01ms rather than 0, so a transitionend still fires.
+@function glass-duration($duration) {
+    @return calc(#{$duration} * #{$bit-motion-duration-factor} + 0.01ms * (1 - #{$bit-motion-duration-factor}));
+}
+
+// A size of the iOS type ramp at the default text size (Large), following the size the user picked (the browser's in rem,
+// iOS's through glass.ts) up to the largest before the accessibility sizes, where Body is 23.
+@function glass-pt($size) {
+    @return min(calc(var(--glass-text-scale, 1) * #{math.div($size, 16)}rem), #{math.div(math.round(math.div($size * 2300, 17)), 100)}px);
+}
+
+@mixin glass-sys-tokens {
+    --glass-spring-smooth: #{$glass-spring-smooth};
+    --glass-spring-smooth-duration: #{glass-duration(734ms)};
+    --glass-spring-snappy: #{$glass-spring-snappy};
+    --glass-spring-snappy-duration: #{glass-duration(696ms)};
+    --glass-spring-bouncy: #{$glass-spring-bouncy};
+    --glass-spring-bouncy-duration: #{glass-duration(818ms)};
+    --glass-radius-card: 1.625rem;
+    --glass-radius-menu: 2rem;
+    --glass-radius-alert: 2.125rem;
+    --glass-radius-sheet: 2.375rem;
+    --glass-sheet-inset: 0.5rem;
+}
+
+@mixin glass-bit-tokens {
+    --bit-shp-brd-radius: 0.5625rem;
+    --bit-shp-radius-none: 0;
+    --bit-shp-radius-xs: 0.375rem;
+    --bit-shp-radius-sm: 0.5625rem;
+    --bit-shp-radius-md: 0.8125rem;
+    --bit-shp-radius-lg: 1.625rem;
+    --bit-shp-radius-xl: 2.125rem;
+    --bit-shp-radius-2xl: 2.375rem;
+    --bit-shp-radius-full: 9999px;
+    // Buttons, tags, toggles and search fields are capsules; a text field on its own is 9pt; cards 26, menus 32,
+    // alerts 34 and the large sheet 38, concentric with what they hold.
+    --bit-shp-radius-control: 0.5625rem;
+    --bit-shp-radius-surface: 1.625rem;
+    --bit-shp-radius-popup: 2rem;
+    --bit-shp-radius-dialog: 2.125rem;
+    --bit-shp-radius-button: 9999px;
+    --bit-shp-radius-chip: 9999px;
+    --bit-shp-radius-selection: 1.25rem;
+    --bit-shp-radius-tab-indicator: 9999px;
+    --bit-shp-radius-tab-indicator-base: 9999px;
+    --bit-shp-radius-sheet: 2.375rem;
+    --bit-shp-radius-progress: 9999px;
+    // The focus ring: the tint at 50%, 3.5pt.
+    --bit-shp-focus-ring-width: 0.21875rem;
+    --bit-shp-focus-ring-offset: 0.0625rem;
+
+    // Buttons: Small 28, Medium 34, Large 50, padded 10 / 12 / 20.
+    --bit-siz-ctrl-sm: 1.75rem;
+    --bit-siz-ctrl-md: 2.125rem;
+    --bit-siz-ctrl-lg: 3.125rem;
+    --bit-siz-ctrl-pad-x-sm: 0.625rem;
+    --bit-siz-ctrl-pad-x-md: 0.75rem;
+    --bit-siz-ctrl-pad-x-lg: 1.25rem;
+    --bit-siz-ctrl-pad-y-sm: 0.25rem;
+    --bit-siz-ctrl-pad-y-md: 0.375rem;
+    --bit-siz-ctrl-pad-y-lg: 0.75rem;
+    --bit-siz-icon-sm: 0.9375rem;
+    --bit-siz-icon-md: 1.0625rem;
+    --bit-siz-icon-lg: 1.375rem;
+    // List rows 52 (44 at least), the tab bar's items 54, menu rows 42.
+    --bit-siz-item-sm: 2.75rem;
+    --bit-siz-item-md: 2.75rem;
+    --bit-siz-item-lg: 3.25rem;
+    --bit-siz-tab: 2rem;
+    --bit-siz-track-sm: 0.25rem;
+    --bit-siz-track-md: 0.25rem;
+    --bit-siz-track-lg: 0.375rem;
+    // The switch: a 64x28 track around a 38x24 capsule knob (the knob's width is the glass-switch-knob class's).
+    --bit-siz-switch-w-sm: 3.25rem;
+    --bit-siz-switch-w-md: 4rem;
+    --bit-siz-switch-w-lg: 4rem;
+    --bit-siz-switch-h-sm: 1.5rem;
+    --bit-siz-switch-h-md: 1.75rem;
+    --bit-siz-switch-h-lg: 1.75rem;
+    --bit-siz-switch-thumb-sm: 1.25rem;
+    --bit-siz-switch-thumb-md: 1.5rem;
+    --bit-siz-switch-thumb-lg: 1.5rem;
+    --bit-siz-slider-thumb-sm: 1.5rem;
+    --bit-siz-slider-thumb-md: 1.5rem;
+    --bit-siz-slider-thumb-lg: 1.5rem;
+    --bit-siz-chip-sm: 1.75rem;
+    --bit-siz-chip-md: 1.75rem;
+    --bit-siz-chip-lg: 2.125rem;
+    --bit-siz-dialog-max-width: 18.75rem;
+
+    --bit-spa-dialog: 0.875rem;
+    --bit-spa-card-sm: 0.75rem;
+    --bit-spa-card-md: 1rem;
+    --bit-spa-card-lg: 1.25rem;
+    --bit-layout-dialog-actions-direction: row;
+    --bit-layout-dialog-actions-justify: stretch;
+    --bit-layout-dialog-actions-align: stretch;
+    --bit-layout-dialog-text-align: start;
+
+    // The system font, which is SF only on Apple devices, whose license covers it; elsewhere the platform's own
+    // (Segoe UI Variable, Roboto, the distribution's sans). Never SF Pro by name: it is licensed for Apple platforms only.
+    --bit-tpg-font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --bit-tpg-font-family-mono: ui-monospace, Menlo, Consolas, "Cascadia Mono", "Liberation Mono", monospace;
+    --bit-tpg-font-weight: 400;
+    --bit-tpg-fw-semibold: 600;
+    --bit-tpg-ctrl-letter-spacing: var(--glass-tracking-17);
+    --bit-tpg-ctrl-text-transform: none;
+    --bit-tpg-fs-2xs: #{glass-pt(11)};
+    --bit-tpg-fs-xs: #{glass-pt(13)};
+    --bit-tpg-fs-sm: #{glass-pt(15)};
+    --bit-tpg-fs-md: #{glass-pt(17)};
+    --bit-tpg-fs-lg: #{glass-pt(20)};
+    --bit-tpg-fs-xl: #{glass-pt(22)};
+    --bit-tpg-fs-2xl: #{glass-pt(28)};
+    --bit-tpg-fs-3xl: #{glass-pt(34)};
+    --bit-tpg-dialog-title-font-size: #{glass-pt(17)};
+    --bit-tpg-dialog-title-font-weight: 600;
+    --bit-tpg-field-label-font-weight: 400;
+    // Large Title, Title 1 to 3 and Headline, emphasized as navigation titles and section headers are.
+    --bit-tpg-h1-font-size: #{glass-pt(34)};
+    --bit-tpg-h1-font-weight: 700;
+    --bit-tpg-h1-line-height: 1.206;
+    --bit-tpg-h1-letter-spacing: var(--glass-tracking-34);
+    --bit-tpg-h2-font-size: #{glass-pt(28)};
+    --bit-tpg-h2-font-weight: 700;
+    --bit-tpg-h2-line-height: 1.214;
+    --bit-tpg-h2-letter-spacing: var(--glass-tracking-28);
+    --bit-tpg-h3-font-size: #{glass-pt(22)};
+    --bit-tpg-h3-font-weight: 700;
+    --bit-tpg-h3-line-height: 1.273;
+    --bit-tpg-h3-letter-spacing: var(--glass-tracking-22);
+    --bit-tpg-h4-font-size: #{glass-pt(20)};
+    --bit-tpg-h4-font-weight: 600;
+    --bit-tpg-h4-line-height: 1.25;
+    --bit-tpg-h4-letter-spacing: var(--glass-tracking-20);
+    --bit-tpg-h5-font-size: #{glass-pt(17)};
+    --bit-tpg-h5-font-weight: 600;
+    --bit-tpg-h5-line-height: 1.294;
+    --bit-tpg-h5-letter-spacing: var(--glass-tracking-17);
+    --bit-tpg-h6-font-size: #{glass-pt(17)};
+    --bit-tpg-h6-font-weight: 600;
+    --bit-tpg-h6-line-height: 1.294;
+    --bit-tpg-h6-letter-spacing: var(--glass-tracking-17);
+    --bit-tpg-subtitle1-font-size: #{glass-pt(16)};
+    --bit-tpg-subtitle1-font-weight: 600;
+    --bit-tpg-subtitle1-line-height: 1.313;
+    --bit-tpg-subtitle1-letter-spacing: var(--glass-tracking-16);
+    --bit-tpg-subtitle2-font-size: #{glass-pt(15)};
+    --bit-tpg-subtitle2-font-weight: 600;
+    --bit-tpg-subtitle2-line-height: 1.333;
+    --bit-tpg-subtitle2-letter-spacing: var(--glass-tracking-15);
+    --bit-tpg-body1-font-size: #{glass-pt(17)};
+    --bit-tpg-body1-font-weight: 400;
+    --bit-tpg-body1-line-height: 1.294;
+    --bit-tpg-body1-letter-spacing: var(--glass-tracking-17);
+    --bit-tpg-body2-font-size: #{glass-pt(15)};
+    --bit-tpg-body2-font-weight: 400;
+    --bit-tpg-body2-line-height: 1.333;
+    --bit-tpg-body2-letter-spacing: var(--glass-tracking-15);
+    --bit-tpg-button-font-size: #{glass-pt(17)};
+    --bit-tpg-button-font-weight: 400;
+    --bit-tpg-button-line-height: 1.294;
+    --bit-tpg-button-letter-spacing: var(--glass-tracking-17);
+    --bit-tpg-button-text-transform: none;
+    --bit-tpg-caption1-font-size: #{glass-pt(13)};
+    --bit-tpg-caption1-font-weight: 400;
+    --bit-tpg-caption1-line-height: 1.385;
+    --bit-tpg-caption1-letter-spacing: var(--glass-tracking-13);
+    --bit-tpg-caption2-font-size: #{glass-pt(12)};
+    --bit-tpg-caption2-font-weight: 400;
+    --bit-tpg-caption2-line-height: 1.333;
+    --bit-tpg-caption2-letter-spacing: 0;
+    --bit-tpg-overline-font-size: #{glass-pt(11)};
+    --bit-tpg-overline-font-weight: 400;
+    --bit-tpg-overline-line-height: 1.182;
+    --bit-tpg-overline-letter-spacing: var(--glass-tracking-11);
+    --bit-tpg-overline-text-transform: none;
+
+    // SF's tracking table in em (pt ÷ size); Safari's system font already tracks itself, so Apple's WebKit drops it below.
+    --glass-tracking-34: 0.0118em;
+    --glass-tracking-28: 0.0136em;
+    --glass-tracking-22: -0.0118em;
+    --glass-tracking-20: -0.0225em;
+    --glass-tracking-17: -0.0253em;
+    --glass-tracking-16: -0.0194em;
+    --glass-tracking-15: -0.0153em;
+    --glass-tracking-13: -0.0062em;
+    --glass-tracking-11: 0.0055em;
+
+    --bit-mot-duration-short-full: 350ms;
+    --bit-mot-duration-full: 500ms;
+    --bit-mot-duration-long-full: 734ms;
+    --bit-mot-easing: #{$glass-spring-smooth};
+    --bit-mot-easing-decelerate: #{$glass-spring-smooth};
+    --bit-mot-easing-accelerate: #{$glass-spring-smooth};
+
+    // The content layer casts no shadow; the floating layer's shadows are its glass recipe's.
+    --bit-shd-card: none;
+    --bit-shd-card-hover: none;
+    --bit-shd-popup: 0 18px 46px rgb(0 0 0 / 0.25);
+    --bit-shd-dialog: 0 18px 46px rgb(0 0 0 / 0.25);
+    --bit-shd-sheet: 0 15px 50px rgb(0 0 0 / 0.18);
+    --bit-shd-tooltip: 0 2px 8px rgb(0 0 0 / 0.2), 0 0 2px rgb(0 0 0 / 0.4);
+    --bit-shd-snackbar: 0 18px 46px rgb(0 0 0 / 0.25);
+    --bit-shd-appbar-top: none;
+    --bit-shd-appbar-bottom: none;
+    --bit-shd-cal: 0 18px 46px rgb(0 0 0 / 0.25);
+    --bit-shd-cal2: 0 18px 46px rgb(0 0 0 / 0.25);
+}

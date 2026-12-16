@@ -1,8 +1,9 @@
+@*+:cnd:noEmit*@
 @* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
-<header>
+<header class="app-header">
     <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
         <BitButton IconOnly FixedColor
                    Class="menu-btn"
@@ -30,7 +31,7 @@
             </BitStack>
             @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
             {
-                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
+                <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-header-subtitle">
                     @pageSubtitle
                 </BitText>
             }
@@ -41,3 +42,17 @@
         <AppMenu />
     </BitStack>
 </header>
+@*#if (theme == "Glass")*@
+
+@* The large title, which scrolls under the bar and hands over to the bar's own title (glass.ts); a screen reader reads the bar's. *@
+@if (string.IsNullOrWhiteSpace(pageTitle) is false)
+{
+    <div class="glass-large-title" aria-hidden="true">
+        <BitText Typography="BitTypography.H1" Element="div">@pageTitle</BitText>
+        @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+        {
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@pageSubtitle</BitText>
+        }
+    </div>
+}
+@*#endif*@

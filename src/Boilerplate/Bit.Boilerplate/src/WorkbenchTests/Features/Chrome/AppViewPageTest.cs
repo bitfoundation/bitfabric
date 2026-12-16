@@ -55,7 +55,7 @@ public abstract class AppViewPageTest : WorkbenchPageTest
     /// <summary>Closes the account menu by pressing beside it, on the overlay it draws over the page.</summary>
     protected async Task CloseAccountMenu()
     {
-        var overlay = View().Locator(".bit-drm-ovl").First;
+        var overlay = View().Locator(".app-menu .bit-drm-ovl");
         var beside = new Position { X = 5, Y = 300 };
 
         if (IsPhone)
