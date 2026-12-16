@@ -34,9 +34,6 @@
     display: flex;
     list-style: none;
     flex-direction: column;
-    border: $bit-shape-border-width solid $bit-color-border-tertiary;
-    border-radius: $bit-shape-border-radius;
-    background-color: $bit-color-background-primary;
 }
 
 .row {

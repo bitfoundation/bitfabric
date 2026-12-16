@@ -80,6 +80,24 @@ public class AppDesignSystemsTests
         Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
     }
 
+    /// <summary>
+    /// A design system sets a Fill button's own colors (--bit-Button-fill-*), which BitButton reads ahead of the ones every
+    /// variant shares, so the app's own styles recolor a button through its variant's, as Google's and Apple's buttons do.
+    /// </summary>
+    [TestMethod]
+    public void TheAppsStyles_Should_RecolorAButtonThroughItsVariantsOwnVariables()
+    {
+        var src = ProjectSource();
+        var sharedColor = new Regex(@"--bit-Button-(?:(?:hover|active|disabled)-)?(?:color|background|border-color)\s*:");
+
+        var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.scss", SearchOption.AllDirectories)
+                        where file.Contains($"{Path.DirectorySeparatorChar}DesignSystems{Path.DirectorySeparatorChar}") is false
+                        from Match match in sharedColor.Matches(File.ReadAllText(file))
+                        select $"{Path.GetRelativePath(src, file)}: {match.Value}").ToArray();
+
+        Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
+    }
+
     private static string ProjectSource()
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)

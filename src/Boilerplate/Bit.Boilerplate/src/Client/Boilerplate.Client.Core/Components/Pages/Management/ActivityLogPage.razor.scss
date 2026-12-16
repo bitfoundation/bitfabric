@@ -43,8 +43,9 @@
         display: none;
     }
 
-    ::deep .selected-row {
-        background-color: $bit-color-primary-tint;
+    ::deep .selected-row > * {
+        color: var(--bit-DataGrid-selected-color, inherit);
+        background-color: var(--bit-DataGrid-selected-background, #{$bit-color-primary-tint});
     }
 }
 

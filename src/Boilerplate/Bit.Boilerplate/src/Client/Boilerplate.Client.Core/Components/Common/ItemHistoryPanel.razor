@@ -6,7 +6,7 @@
           Size="420" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
     <Header>
         <div class="panel-header">
-            <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
+            <BitText Typography="BitTypography.Inherit" Element="h2">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
             @if (status is AuditListStatus.Ready)
             {
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
@@ -40,14 +40,8 @@
                     @foreach (var entry in history)
                     {
                         <li @key="entry.Id" class="event">
-                            @if (AuditText.IsBySystem(entry))
-                            {
-                                <span class="system-avatar"><BitIcon IconName="@BitIconName.Robot" /></span>
-                            }
-                            else
-                            {
-                                <BitPersona Size="BitPersonaSize.Size32" HidePersonaDetails PrimaryText="@Text.WhoName(entry)" />
-                            }
+                            <BitPersona Size="BitPersonaSize.Size32" HidePersonaDetails PrimaryText="@Text.WhoName(entry)"
+                                        CoinIconName="@(AuditText.IsBySystem(entry) ? BitIconName.Robot : null)" />
                             <div class="event-body">
                                 @{ var (before, after) = Text.HistorySentence(entry); }
                                 <BitText Typography="BitTypography.Body2">@before<b>@Text.WhoName(entry)</b>@after</BitText>
