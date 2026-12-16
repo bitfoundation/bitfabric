@@ -1,0 +1,56 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+// BevTools paints its panels in a theme of its own; this one shows the app's components, so it takes the app's.
+.panel {
+    min-height: 100%;
+    color: $bit-color-foreground-primary;
+    background-color: $bit-color-background-primary;
+}
+
+section {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 48rem;
+    align-self: stretch;
+    flex-direction: column;
+}
+
+::deep .section-title {
+    color: $bit-color-foreground-secondary;
+}
+
+::deep .group-title {
+    margin-top: 0.5rem;
+    color: $bit-color-foreground-secondary;
+}
+
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid $bit-color-border-secondary;
+    border-radius: $bit-shape-radius-surface;
+}
+
+.row {
+    gap: 0.5rem;
+    display: grid;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    & + & {
+        border-top: 1px solid $bit-color-border-secondary;
+    }
+}
+
+.name {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+::deep .key {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}
