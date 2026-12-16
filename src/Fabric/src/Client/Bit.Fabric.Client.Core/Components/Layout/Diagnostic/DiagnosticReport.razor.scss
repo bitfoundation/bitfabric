@@ -14,7 +14,7 @@
 }
 
 .value {
-    font-family: Consolas, 'Courier New', monospace;
+    font-family: $bit-typography-font-family-mono;
     overflow-wrap: anywhere;
 }
 
@@ -30,7 +30,7 @@
     border-radius: 0.25rem;
     border-left: 2px solid $bit-color-primary;
     background-color: $bit-color-background-secondary;
-    font-family: Consolas, 'Courier New', monospace;
+    font-family: $bit-typography-font-family-mono;
     font-size: 0.8rem;
     line-height: 1.5;
     overflow-x: auto;
