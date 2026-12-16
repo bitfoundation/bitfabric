@@ -1,0 +1,44 @@
+@using Boilerplate.Shared.Features.Tenants.Dtos
+@inherits AppComponentBase
+
+@* A custom domain serves its tenant only once a TXT record proves it is the tenant's (See TenantDomains on the server). *@
+@if (string.IsNullOrWhiteSpace(Tenant.Domain) is false && Tenant.DomainVerificationToken is not null)
+{
+    @if (Tenant.DomainVerifiedOn is not null)
+    {
+        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem" FitHeight>
+            <BitTag Variant="BitVariant.Outline" Color="BitColor.Success" IconName="@BitIconName.SkypeCircleCheck"
+                    Text="@Localizer[nameof(AppStrings.TenantDomainVerified)]" />
+            <BitText Typography="BitTypography.Body2" Class="app-latin-digits">@Tenant.Domain</BitText>
+        </BitStack>
+    }
+    else
+    {
+        <BitMessage Color="BitColor.Warning" Multiline>
+            <BitStack Gap="0.5rem">
+                <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.TenantDomainAddTxtRecord), Tenant.Domain]</BitText>
+                @foreach (var (label, value) in Record)
+                {
+                    <BitCard FullWidth>
+                        <BitStack Horizontal VerticalAlign="BitAlignment.Center">
+                            <BitStack Gap="0" Grows>
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@label</BitText>
+                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits" Style="word-break:break-all">@value</BitText>
+                            </BitStack>
+                            <BitButton IconOnly Variant="BitVariant.Text"
+                                       OnClick="WrapHandled(() => Copy(value))"
+                                       IconName="@(copied == value ? BitIconName.Clipboard : BitIconName.Copy)"
+                                       Title="@Localizer[copied == value ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]"
+                                       AriaLabel="@Localizer[copied == value ? nameof(AppStrings.Copied) : nameof(AppStrings.Copy)]" />
+                        </BitStack>
+                    </BitCard>
+                }
+                <BitStack Horizontal FitHeight>
+                    <BitButton AutoLoading Variant="BitVariant.Outline" IconName="@BitIconName.Refresh" OnClick="WrapHandled(VerifyDomain)">
+                        @Localizer[nameof(AppStrings.TenantDomainVerify)]
+                    </BitButton>
+                </BitStack>
+            </BitStack>
+        </BitMessage>
+    }
+}

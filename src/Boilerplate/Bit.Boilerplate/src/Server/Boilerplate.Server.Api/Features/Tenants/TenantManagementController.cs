@@ -20,6 +20,7 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
     //#endif
     [AutoInject] private IFusionCache fusionCache = default!;
     [AutoInject] private ServerSharedSettings serverSharedSettings = default!;
+    [AutoInject] private TenantDomains tenantDomains = default!;
 
     [HttpGet, EnableQuery]
     public IQueryable<TenantDto> Get()
@@ -64,6 +65,18 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
         return entityToUpdate.Map();
     }
 
+    [HttpPost("{id}")]
+    [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
+    public async Task<TenantDto> VerifyDomain(Guid id, CancellationToken cancellationToken)
+    {
+        var tenant = await DbContext.Tenants.FindAsync([id], cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        await tenantDomains.Verify(tenant, cancellationToken);
+
+        return tenant.Map();
+    }
+
     /// <summary>
     /// Deactivating a tenant revokes all sessions that are currently signed into it immediately,
     /// while the users' sessions that are signed into other tenants (or none) are left intact.
@@ -88,10 +101,10 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
     private async Task Validate(Tenant tenant, CancellationToken cancellationToken)
     {
-        var entry = DbContext.Entry(tenant);
-
         // The custom domain is matched against the request host (case-insensitive), so it's stored as a lowercase host; a blank one becomes null.
         tenant.Domain = string.IsNullOrWhiteSpace(tenant.Domain) ? null : tenant.Domain.Trim().ToLowerInvariant();
+
+        var entry = DbContext.Entry(tenant);
 
         if ((entry.State is EntityState.Added || entry.Property(t => t.Name).IsModified)
             && ReservedTenantNames.IsReserved(tenant.Name, [Request.GetBaseUrl().Host, Request.GetWebAppUrl().Host, ConfiguredWebAppHost, .. serverSharedSettings.TrustedOrigins.Select(ServerSharedSettings.GetTrustedOriginHost)]))
@@ -108,7 +121,9 @@ public partial class TenantManagementController : AppControllerBase, ITenantMana
 
         if (tenant.Domain is not null
             && (entry.State is EntityState.Added || entry.Property(t => t.Domain).IsModified)
-            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain, cancellationToken))
+            && await DbContext.Tenants.AnyAsync(t => t.Id != tenant.Id && t.Domain == tenant.Domain && t.DomainVerifiedOn != null, cancellationToken))
             throw new ResourceValidationException((nameof(TenantDto.Domain), [Localizer[nameof(AppStrings.DuplicateTenantDomain), tenant.Domain]]));
+
+        tenantDomains.OnDomainSaved(tenant);
     }
 }

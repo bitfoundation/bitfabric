@@ -33,7 +33,7 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
             Id = Guid.Parse("7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"),
             Name = AppRoles.TenantAdmin,
             NormalizedName = AppRoles.TenantAdmin.ToUpperInvariant(),
-            TenantId = TenantConfiguration.FallbackTenantId,
+            TenantId = TenantConfiguration.SeededTenantId,
             ConcurrencyStamp = "7ff71671-a1d6-5f97-abb9-d87d7b47d6e9"
         });
         builder.HasData(new Role
@@ -50,7 +50,7 @@ public partial class RoleConfiguration : IEntityTypeConfiguration<Role>
             Name = AppRoles.Members,
             NormalizedName = AppRoles.Members.ToUpperInvariant(),
             ConcurrencyStamp = "9ff71672-a1d5-4f97-abb7-d87d6b47d5e8",
-            TenantId = TenantConfiguration.FallbackTenantId
+            TenantId = TenantConfiguration.SeededTenantId
         });
     }
 }

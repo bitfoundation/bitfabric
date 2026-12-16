@@ -96,11 +96,11 @@ public class PrivilegedSessionLimitTests : AppPageTest
             await using (var scope = server.ApiApp.Services.CreateAsyncScope())
             {
                 var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-                await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+                await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.SeededTenantId, UserId = userId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
                 await dbContext.SaveChangesAsync(cancellationToken);
             }
 
-            await SwitchTenant(firstDevice, TenantConfiguration.FallbackTenantId, cancellationToken);
+            await SwitchTenant(firstDevice, TenantConfiguration.SeededTenantId, cancellationToken);
 
             for (var device = 1; device < limit; device++)
             {
@@ -120,7 +120,7 @@ public class PrivilegedSessionLimitTests : AppPageTest
             Assert.AreEqual("true", PrivilegedClaim(await SwitchTenant(cappedDevice, ownTenant.Id, cancellationToken)), "Her own tenant's admin group didn't lift the limit there.");
 
             // ...but back in the tenant that sets the limit, where it's already reached, she isn't privileged.
-            Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, TenantConfiguration.FallbackTenantId, cancellationToken)),
+            Assert.AreEqual("false", PrivilegedClaim(await SwitchTenant(cappedDevice, TenantConfiguration.SeededTenantId, cancellationToken)),
                 "The privilege earned in her own tenant followed her back into one that limits it.");
         }
         finally

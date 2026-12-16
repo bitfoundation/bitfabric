@@ -49,6 +49,17 @@ public partial class StatusPage : ITenantAware
     [MaxLength(64)]
     public string? CustomHostnameState { get; set; }
 
+    /// <summary>
+    /// What the TXT record at <c>_bitfabric-verification.{CustomHostname}</c> must hold before the host name is handed to
+    /// Cloudflare (See DomainVerification). A CNAME alone proves nothing here: a host name one customer points at bit Fabric
+    /// for their own page would otherwise serve whichever team connected it first.
+    /// </summary>
+    [MaxLength(64)]
+    public string? CustomHostnameToken { get; set; }
+
+    /// <summary>When the TXT record was found. Only a verified host name serves the page.</summary>
+    public DateTimeOffset? CustomHostnameVerifiedOn { get; set; }
+
     public List<StatusComponent> Components { get; set; } = [];
 
     public long Version { get; set; }

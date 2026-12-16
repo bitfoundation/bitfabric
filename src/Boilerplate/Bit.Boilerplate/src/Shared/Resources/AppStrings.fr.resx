@@ -1837,6 +1837,33 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>Le domaine '{0}' est réservé et ne peut pas être utilisé.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Aucun enregistrement TXT sur {0} ne contient encore la valeur de ce locataire. Les changements DNS peuvent mettre quelques minutes à se propager : réessayez dans un instant.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Vérifié</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>Pour prouver que {0} vous appartient, ajoutez cet enregistrement TXT à son DNS, puis vérifiez-le. D'ici là, le domaine n'ouvre pas ce locataire.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>Nom de l'enregistrement TXT</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Vérifier</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} ouvre désormais ce locataire.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (non vérifié)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Le reste des paramètres se trouve sur cette page :</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Vous n'avez pas encore sélectionné de locataire. Passez à l'un de vos locataires ou créez-en un nouveau pour commencer.</value>
   </data>

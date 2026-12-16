@@ -10,4 +10,6 @@ public sealed class WorkbenchAttachmentController(WorkbenchScenarioState scenari
     : WorkbenchStandIn(scenarioState, "settings"), IAttachmentController
 {
     public Task DeleteUserProfileImage(CancellationToken cancellationToken) => Save(account.RemovePicture, cancellationToken);
+
+    public Task DeleteTeamLogo(CancellationToken cancellationToken) => Task.CompletedTask;
 }

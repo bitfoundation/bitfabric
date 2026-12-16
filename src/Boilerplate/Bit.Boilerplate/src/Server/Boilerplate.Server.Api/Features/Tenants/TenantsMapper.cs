@@ -11,6 +11,9 @@ public static partial class TenantsMapper
     public static partial IQueryable<TenantDto> Project(this IQueryable<Tenant> query);
 
     public static partial TenantDto Map(this Tenant source);
+    // The server alone writes the verification token and when the domain was verified.
+    [MapperIgnoreTarget(nameof(@Tenant.DomainVerificationToken)), MapperIgnoreTarget(nameof(@Tenant.DomainVerifiedOn))]
     public static partial Tenant Map(this TenantDto source);
+    [MapperIgnoreTarget(nameof(@Tenant.DomainVerificationToken)), MapperIgnoreTarget(nameof(@Tenant.DomainVerifiedOn))]
     public static partial void Patch(this TenantDto source, Tenant destination);
 }

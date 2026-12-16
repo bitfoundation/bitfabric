@@ -142,6 +142,8 @@ public partial class _20261116101143_Initial : Migration
                 Name = table.Column<string>(type: "TEXT", maxLength: 63, nullable: false),
                 Title = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
                 Domain = table.Column<string>(type: "TEXT", maxLength: 253, nullable: true),
+                DomainVerificationToken = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                DomainVerifiedOn = table.Column<long>(type: "INTEGER", nullable: true),
                 IsActive = table.Column<bool>(type: "INTEGER", nullable: false),
                 Version = table.Column<long>(type: "INTEGER", nullable: false)
             },
@@ -731,8 +733,8 @@ public partial class _20261116101143_Initial : Migration
 
         migrationBuilder.InsertData(
             table: "Tenants",
-            columns: new[] { "Id", "Domain", "IsActive", "Name", "Title", "Version" },
-            values: new object[] { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), null, true, "store", "Store", 1L });
+            columns: new[] { "Id", "Domain", "DomainVerificationToken", "DomainVerifiedOn", "IsActive", "Name", "Title", "Version" },
+            values: new object[] { new Guid("b1f71671-a1d6-4f97-abb9-d87d7b47d6e1"), null, null, null, true, "store", "Store", 1L });
 
         migrationBuilder.InsertData(
             table: "Users",
@@ -1097,7 +1099,7 @@ public partial class _20261116101143_Initial : Migration
             table: "Tenants",
             column: "Domain",
             unique: true,
-            filter: "[Domain] IS NOT NULL");
+            filter: "[DomainVerifiedOn] IS NOT NULL");
 
         migrationBuilder.CreateIndex(
             name: "IX_Tenants_Name",

@@ -34,6 +34,14 @@
     <BitStack Class="root-stack" Gap="1rem">
         <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.ManageMyTenants)]</BitText>
 
+        @* A tenant's business settings, such as its quotas' defaults, are on the App settings page. *@
+        <AuthorizeView Policy="@AppFeatures.Management.AppSettings_Manage">
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                @Localizer[nameof(AppStrings.TenantMoreSettingsHint)]
+                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.AppSettings)">@Localizer[nameof(AppStrings.AppSettingsTitle)]</BitLink>
+            </BitText>
+        </AuthorizeView>
+
         @if (isLoading)
         {
             <BitStack HorizontalAlign="BitAlignment.Center" Padding="3rem">
@@ -113,6 +121,10 @@
                                 </BitStack>
                             </BitStack>
                         </EditForm>
+                        @if (currentTenant is not null)
+                        {
+                            <TenantDomainVerification Tenant="currentTenant" Verify="tenantController.VerifyDomain" OnVerified="WrapHandled<TenantDto>(_ => LoadTenants())" />
+                        }
                     </BitAccordionListOption>
 
                 </AuthorizeView>
@@ -156,7 +168,9 @@
                                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@tenant.Name</BitText>
                                     @if (string.IsNullOrWhiteSpace(tenant.Domain) is false)
                                     {
-                                        <BitText Typography="BitTypography.Caption2" Color="BitColor.SecondaryForeground">@tenant.Domain</BitText>
+                                        <BitText Typography="BitTypography.Caption2" Color="@(tenant.DomainVerifiedOn is null ? BitColor.Warning : BitColor.SecondaryForeground)">
+                                            @(tenant.DomainVerifiedOn is null ? Localizer[nameof(AppStrings.TenantDomainNotVerified), tenant.Domain] : tenant.Domain)
+                                        </BitText>
                                     }
                                 </BitStack>
 

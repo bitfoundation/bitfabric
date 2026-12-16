@@ -21,6 +21,9 @@ public static class AppHomeNumbers
     /// <summary>The template's Workbench on sample data, with its pages, boards and a Progress task, open to anyone.</summary>
     public const string WorkbenchDemoUrl = "https://workbench.bitfabric.co";
 
+    /// <summary>The Admin demo's status page on bit platform's own domain, with bit platform's logo and color (See Tenant.LogoId).</summary>
+    public const string WhiteLabelDemoUrl = "https://status.bitplatform.dev";
+
     /// <summary>The Admin demo's public status page, on bitfabric.co, in the visitor's language: the demos are watched by Production only.</summary>
     public static string DemoStatusPageUrl => $"https://bitfabric.co/{CultureInfo.CurrentUICulture.Name}/status/bit-adminpanel";
 

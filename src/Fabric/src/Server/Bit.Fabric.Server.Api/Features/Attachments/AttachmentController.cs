@@ -1,6 +1,7 @@
 using System.Diagnostics.Metrics;
 using Bit.Bmage;
 using Bit.Fabric.Server.Api.Features.Identity;
+using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Attachments;
 using FluentStorage.Storage;
@@ -22,6 +23,8 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     [AutoInject] private IHubContext<AppHub> appHubContext = default!;
 
     [AutoInject] private ResponseCacheService responseCacheService = default!;
+
+    [AutoInject] private StatusPageService statusPages = default!;
 
     [AutoInject] private IConfiguration configuration = default!;
 
@@ -64,6 +67,59 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
         var result = await UploadAttachment(attachmentId, [AttachmentKind.AiChatImage], file, cancellationToken);
 
         return result is OkObjectResult ? Ok(attachmentId.ToString()) : result;
+    }
+
+    /// <summary>
+    /// Takes the current team's logo (See Tenant.LogoId) and answers with the id it was stored under: a new one each time,
+    /// so the edge and browsers, which keep a logo a week, show the new one at once.
+    /// </summary>
+    [HttpPost]
+    [RequestSizeLimit(MaxUploadSizeBytes)]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    public async Task<IActionResult> UploadTeamLogo(IFormFile? file, CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+        var tenant = await DbContext.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        var logoId = Guid.CreateSequentialGuid();
+
+        var result = await UploadAttachment(logoId, [AttachmentKind.TeamLogo], file, cancellationToken);
+
+        if (result is not OkObjectResult)
+            return result;
+
+        var previous = tenant.LogoId;
+        tenant.LogoId = logoId;
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        if (previous is { } previousId)
+        {
+            await DeleteAttachment(previousId, [AttachmentKind.TeamLogo], cancellationToken);
+        }
+
+        await statusPages.PurgeTeam(tenant.Id, cancellationToken);
+
+        return Ok(logoId.ToString());
+    }
+
+    [HttpDelete]
+    [Authorize(Policy = AuthPolicies.TENANT_SELECTED), Authorize(Policy = AppFeatures.Management.Tenant_Manage)]
+    public async Task DeleteTeamLogo(CancellationToken cancellationToken)
+    {
+        var tenantId = User.GetTenantId();
+        var tenant = await DbContext.Tenants.FirstOrDefaultAsync(t => t.Id == tenantId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.TenantCouldNotBeFound)]);
+
+        if (tenant.LogoId is not { } logoId)
+            return;
+
+        tenant.LogoId = null;
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        await DeleteAttachment(logoId, [AttachmentKind.TeamLogo], cancellationToken);
+
+        await statusPages.PurgeTeam(tenant.Id, cancellationToken);
     }
 
     [AllowAnonymous]
@@ -190,6 +246,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
                 // Whatever the user had on screen when they attached it - a crop, a screenshot, a phone photo - so
                 // there is no size below which it is not worth showing the model.
                 AttachmentKind.AiChatImage => (true, 512, 512, true),
+                AttachmentKind.TeamLogo => (true, 512, 512, true),
                 _ => (false, 0, 0, false)
             };
 
@@ -302,6 +359,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
             AttachmentKind.AiChatImage => appSettings.AiChatImagesDir,
             AttachmentKind.UserProfileImageSmall or AttachmentKind.UserProfileImageOriginal => appSettings.UserProfileImagesDir,
             AttachmentKind.ProjectIcon => appSettings.ProjectIconsDir,
+            AttachmentKind.TeamLogo => appSettings.TeamLogosDir,
             _ => throw new NotImplementedException()
         };
 

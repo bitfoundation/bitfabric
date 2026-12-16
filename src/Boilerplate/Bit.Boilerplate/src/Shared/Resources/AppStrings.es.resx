@@ -1837,6 +1837,33 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>El dominio '{0}' está reservado y no se puede utilizar.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Aún no hay ningún registro TXT en {0} con el valor de este inquilino. Los cambios de DNS pueden tardar unos minutos en propagarse, así que vuelve a intentarlo en breve.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Verificado</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>Para demostrar que {0} es tuyo, añade este registro TXT a su DNS y luego verifícalo. Hasta entonces, el dominio no abre este inquilino.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>Nombre del registro TXT</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} ahora abre este inquilino.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (sin verificar)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>El resto de la configuración está en esta página:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Aún no has seleccionado ningún inquilino. Cambia a uno de tus inquilinos o crea uno nuevo para comenzar.</value>
   </data>

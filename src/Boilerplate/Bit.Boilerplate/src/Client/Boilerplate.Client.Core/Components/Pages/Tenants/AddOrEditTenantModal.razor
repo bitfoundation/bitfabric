@@ -1,3 +1,4 @@
+@using Boilerplate.Shared.Features.Tenants.Dtos
 @inherits AppPageBase
 
 @if (isOpen)
@@ -54,6 +55,11 @@
                                       Placeholder="@Localizer[nameof(AppStrings.EnterTenantDomain)]" />
                         <ValidationMessage For="() => tenant.Domain" />
                         <br />
+                        @if (tenant.Id != default)
+                        {
+                            <TenantDomainVerification Tenant="savedTenant" Verify="ct => tenantManagementController.VerifyDomain(tenant.Id, ct)" OnVerified="WrapHandled<TenantDto>(OnDomainVerified)" />
+                            <br />
+                        }
                         @if (tenant.Id != default)
                         {
                             @* Deactivating a tenant kicks out all of its accepted users immediately. *@

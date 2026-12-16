@@ -1441,9 +1441,6 @@
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>نام تیم '{0}' تکراری است.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>نام تیم '{0}' رزرو شده است و قابل استفاده نیست.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>تیم مورد نظر پیدا نشد.</value>
   </data>
@@ -1456,20 +1453,32 @@
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>عنوان تیم را وارد کنید</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>دامنه</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>بقیه‌ی تنظیمات در این صفحه است:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>دامنهٔ اختصاصی تیم را وارد کنید (مثلا myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>صفحه‌های وضعیت شما لوگو، رنگ و وب‌سایت تیمتان را نشان می‌دهند. روی دامنه‌ی خودتان، هیچ نشانی از bit Fabric در آن‌ها نیست.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} باید یک نام دامنه معتبر بدون طرح (scheme) یا مسیر باشد (مثلا myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>لوگو</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>دامنه '{0}' تکراری است.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>بارگذاری لوگو</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>دامنه '{0}' رزرو شده است و قابل استفاده نیست.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>وب‌سایت</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>نشانی کامل را وارد کنید که با https:// شروع شود</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>رنگ تأکید</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>یک رنگ انتخاب کنید، مثل #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>استفاده از رنگ پیش‌فرض</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>شما هنوز تیمی را انتخاب نکرده‌اید. به یکی از تیم‌هایتان بروید یا تیم جدیدی بسازید تا شروع کنید.</value>
@@ -4507,6 +4516,21 @@
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>صفحهٔ وضعیت</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>White-labeling</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>صفحه‌ی وضعیت با لوگو، رنگ و دامنه‌ی خودتان، بدون هیچ نشانی از bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>لوگو، رنگ و وب‌سایت تیمتان را یک بار تنظیم کنید تا همه‌ی صفحه‌های وضعیتتان آن‌ها را نشان دهند. دامنه‌ی خودتان، مثل status.yourapp.com، را وصل کنید تا هیچ چیز در صفحه از bit Fabric نام نبرد.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>صفحه‌ی وضعیت دموی پنل مدیریت، با لوگو و رنگ bit platform.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>صفحه‌ی وضعیت CrystaCode.ai، به‌زودی.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>AI به‌عنوان توسعه‌دهندهٔ شما</value>
   </data>
@@ -6922,6 +6946,21 @@
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>یک رکورد CNAME برای {0} بسازید که به {1} اشاره کند. Cloudflare آن را بررسی می‌کند و گواهی SSL آن را صادر می‌کند؛ این کار چند دقیقه طول می‌کشد.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>برای اینکه نشان دهید {0} مال شماست، این رکورد TXT را جایی که DNS دامنه‌تان مدیریت می‌شود اضافه کنید و دوباره بررسی کنید. وقتی پیدا شد، یک رکورد CNAME اضافه می‌کنید.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>نام رکورد</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>مقدار رکورد</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>هنوز تأیید نشده</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>هنوز هیچ رکورد TXT در {0} این مقدار را ندارد. ممکن است تغییر DNS چند دقیقه طول بکشد تا همه‌جا برسد؛ کمی بعد دوباره امتحان کنید.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>در انتظار: {0}</value>

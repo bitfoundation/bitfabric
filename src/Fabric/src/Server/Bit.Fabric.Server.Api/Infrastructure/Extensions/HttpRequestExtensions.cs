@@ -17,7 +17,7 @@ public static partial class HttpRequestExtensions
 
         public Uri GetWebAppUrl()
         {
-            // Not the scoped ServerApiSettings: resolving that asks TenantProvider for the tenant, which asks this method.
+            // The options rather than the scoped ServerApiSettings: WebAppUrl and TrustedOrigins are the whole app's, never a team's.
             var settings = request.HttpContext.RequestServices.GetRequiredService<IOptions<ServerApiSettings>>().Value;
 
             var serverUrl = request.GetBaseUrl();

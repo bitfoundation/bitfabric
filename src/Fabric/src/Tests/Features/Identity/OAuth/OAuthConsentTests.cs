@@ -167,7 +167,7 @@ public partial class OAuthConsentTests : AppPageTest
         // A workspace she never joined is refused, even when the request names it.
         var (_, otherTenantChallenge) = NewPkcePair();
         var namingAnotherTenant = Request(server, otherTenantChallenge, OAuthScopes.Chat, "/mcp");
-        namingAnotherTenant.TenantId = TenantConfiguration.FallbackTenantId.ToString();
+        namingAnotherTenant.TenantId = TenantConfiguration.SeededTenantId.ToString();
 
         using (var httpClient = server.CreateRawHttpClient())
         using (var approve = new HttpRequestMessage(HttpMethod.Post, "api/v1/OAuth/Approve") { Content = JsonContent.Create(namingAnotherTenant, JsonOptions(server).GetTypeInfo<OAuthAuthorizeRequestDto>()) })

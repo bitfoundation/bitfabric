@@ -25,12 +25,18 @@ public partial class AppSharePreview
     /// <summary>What the page's own card shows, for those who can't see it.</summary>
     [Parameter] public string? CardAlt { get; set; }
 
+    /// <summary>The site the page belongs to, in place of bit Fabric, on a page a team serves on its own host name.</summary>
+    [Parameter] public string? SiteName { get; set; }
+
+    /// <summary>A square logo, absolute, shown as a small preview in place of any card, on a page a team serves on its own host name.</summary>
+    [Parameter] public string? Logo { get; set; }
+
     /// <summary>Absolute, as the networks read it: the page's own canonical url, culture kept, query dropped.</summary>
     private string Url => new Uri(navigationManager.Uri).GetCanonicalUrl();
 
-    private string Image => new Uri(new Uri(navigationManager.BaseUri), Card ?? DefaultCard).ToString();
+    private string Image => Logo ?? new Uri(new Uri(navigationManager.BaseUri), Card ?? DefaultCard).ToString();
 
-    private string ImageAlt => Card is null ? localizer[nameof(AppStrings.AppSharePreviewImageAlt)] : CardAlt ?? Title;
+    private string ImageAlt => Logo is not null ? SiteName ?? Title : Card is null ? localizer[nameof(AppStrings.AppSharePreviewImageAlt)] : CardAlt ?? Title;
 
     /// <summary>Open Graph writes a locale with an underscore: fa_IR, en_US.</summary>
     private static string OpenGraphLocale(CultureInfo culture) => culture.Name.Replace('-', '_');

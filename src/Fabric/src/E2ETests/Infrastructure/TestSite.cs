@@ -36,6 +36,9 @@ public static class TestSite
 
     public static Uri WindowsUpdateFeed { get; } = Address("TestSite:WindowsUpdateFeed");
 
+    /// <summary>The White-labeling card's demo, which Production serves, so its test only reads it (See appsettings.json).</summary>
+    public static Uri WhiteLabelStatusPage { get; } = Address("TestSite:WhiteLabelStatusPage");
+
     /// <summary>
     /// Null while <c>TestSite:Android</c> is off, which skips every Android test: the one switch that turns them on
     /// (See appsettings.json).

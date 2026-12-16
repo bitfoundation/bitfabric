@@ -298,8 +298,7 @@ public partial class ProjectMonitoringTests
 
         await Assert.ThrowsAsync<Exception>(() => ConnectToMcp(server, "not-a-token"));
 
-        // Signed in without a team: a project belongs to one, so the tools say what to do instead of answering for the
-        // fallback tenant every team-less user shares.
+        // Signed in without a team: a project belongs to one, so the tools say what to do instead.
         var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
         await using var client = server.CreateAppClient();
         await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);

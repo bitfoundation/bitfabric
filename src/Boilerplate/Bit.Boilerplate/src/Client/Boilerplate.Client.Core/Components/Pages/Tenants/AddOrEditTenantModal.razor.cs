@@ -17,6 +17,8 @@ public partial class AddOrEditTenantModal
     private bool isOpen;
     private bool isSaving;
     private TenantDto tenant = new();
+    // The tenant as last saved: the domain verification shows its saved domain, not one still being typed.
+    private TenantDto savedTenant = new();
     private EditForm editForm = default!;
     private AppDataAnnotationsValidator validatorRef = default!;
 
@@ -29,6 +31,7 @@ public partial class AddOrEditTenantModal
             isOpen = true;
             tenant = new();
             tenantToShow.Patch(tenant);
+            savedTenant = tenantToShow;
             StateHasChanged();
         });
     }
@@ -69,6 +72,15 @@ public partial class AddOrEditTenantModal
         {
             isSaving = false;
         }
+    }
+
+    private async Task OnDomainVerified(TenantDto verified)
+    {
+        savedTenant = verified;
+        tenant.DomainVerifiedOn = verified.DomainVerifiedOn;
+        tenant.Version = verified.Version;
+
+        await OnSave.InvokeAsync(verified);
     }
 
     private void OnNavigation(LocationChangingContext args)

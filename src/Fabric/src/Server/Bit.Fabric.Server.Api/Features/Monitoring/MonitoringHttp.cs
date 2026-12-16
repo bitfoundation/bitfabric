@@ -20,6 +20,7 @@ public static class MonitoringHttp
         services.AddScoped<ProjectAlerter>();
         services.AddScoped<StatusPageService>();
         services.AddScoped<CloudflareCustomHostnames>();
+        services.AddScoped<StatusPageHostNames>();
         services.AddScoped<ProjectProbeJobRunner>();
         services.AddScoped<ProjectProbesRetentionJobRunner>();
         services.AddScoped<ProjectEscalationJobRunner>();

@@ -211,9 +211,10 @@ public partial class StatusPageConfiguration : IEntityTypeConfiguration<StatusPa
     {
         builder.HasIndex(page => page.MonitoringId).IsUnique();
 
-        // Across every tenant: a slug and a host name lead to one page.
+        // Across every tenant: a slug and a verified host name lead to one page. Anyone may claim a host name, so a claim
+        // nobody verified can't keep the name's owner from verifying it.
         builder.HasIndex(page => page.Slug).IsUnique();
-        builder.HasIndex(page => page.CustomHostname).IsUnique().HasFilter($"\"{nameof(StatusPage.CustomHostname)}\" IS NOT NULL");
+        builder.HasIndex(page => page.CustomHostname).IsUnique().HasFilter($"\"{nameof(StatusPage.CustomHostnameVerifiedOn)}\" IS NOT NULL");
 
         builder.HasOne(page => page.Monitoring)
                .WithMany()

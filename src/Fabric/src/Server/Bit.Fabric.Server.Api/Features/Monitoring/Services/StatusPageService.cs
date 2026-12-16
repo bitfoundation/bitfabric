@@ -59,6 +59,12 @@ public partial class StatusPageService
         ("Integrations", localizer => localizer[nameof(AppStrings.MonitoringComponentConnectedServices)])
     ];
 
+    /// <summary>A team's brand changed: every one of its pages shows it, so none may keep the old one for the minute they are kept.</summary>
+    public async Task PurgeTeam(Guid tenantId, CancellationToken cancellationToken)
+    {
+        await PurgePublic([.. await dbContext.StatusPages.IgnoreQueryFilters().Where(page => page.TenantId == tenantId).Select(page => page.Slug).ToArrayAsync(cancellationToken)]);
+    }
+
     /// <summary>The project's page as it is, untracked, or null when its team never opened the Status page tab, which makes it.</summary>
     public async Task<StatusPage?> Find(Guid monitoringId, CancellationToken cancellationToken)
         => await dbContext.StatusPages.AsNoTracking().Include(page => page.Components)
@@ -173,9 +179,11 @@ public partial class StatusPageService
 
     /// <summary>Where a visitor reaches the page: the customer's host name once its certificate is active.</summary>
     public string PublicUrlOf(StatusPage page)
-        => page is { CustomHostname: { } host, CustomHostnameState: "active" }
-            ? $"https://{host}"
-            : $"{settings.WebAppUrl?.TrimEnd('/')}/status/{page.Slug}";
+        => OwnHostNameOf(page) is { } host ? $"https://{host}" : $"{settings.WebAppUrl?.TrimEnd('/')}/status/{page.Slug}";
+
+    /// <summary>The team's own host name, once it is verified and its certificate active; null until then.</summary>
+    public static string? OwnHostNameOf(StatusPage page)
+        => page is { CustomHostname: { } host, CustomHostnameState: "active", CustomHostnameVerifiedOn: not null } ? host : null;
 
     /// <summary>The components an incident is about: those its team named, or those made of its parts.</summary>
     public static IEnumerable<StatusComponent> ComponentsOf(ProjectIncident incident, IReadOnlyCollection<StatusComponent> components)
@@ -257,12 +265,20 @@ public partial class StatusPageService
         var medianMs = times.Select(time => time.Ms).ToList();
         var visitorMs = times.Where(time => time.VisitorMs is not null).Select(time => time.VisitorMs!.Value).ToList();
 
+        var team = await dbContext.Tenants.AsNoTracking().Where(tenant => tenant.Id == page.TenantId)
+            .Select(tenant => new { tenant.LogoId, tenant.AccentColor, tenant.WebsiteUrl })
+            .FirstOrDefaultAsync(cancellationToken);
+
         return new()
         {
             Slug = page.Slug,
             Name = project.Name,
             AppAddress = project.Address,
             IconId = project.IconId,
+            TeamLogoId = team?.LogoId,
+            AccentColor = team?.AccentColor,
+            TeamWebsite = team?.WebsiteUrl,
+            OwnHostName = OwnHostNameOf(page),
             State = isStale ? ProjectHealth.NoData : active.Select(incident => ImpactNow(incident, null, components, failingNow)).DefaultIfEmpty(ProjectHealth.Operational).Max(),
             InMaintenance = windows.Any(window => window.Covers(now)),
             Culture = culture,

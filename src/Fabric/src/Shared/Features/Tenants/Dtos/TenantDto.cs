@@ -3,24 +3,12 @@ namespace Bit.Fabric.Shared.Features.Tenants.Dtos;
 [DtoResourceType(typeof(AppStrings))]
 public partial class TenantDto
 {
-    /// <summary>
-    /// The tenant's name must match sub domain name restrictions, so the tenant
-    /// can get resolved from the sub domain for anonymous requests (See TenantProvider).
-    /// <para>
-    /// SECURITY: this is a <b>shape</b> check only, and it also runs client-side. It deliberately does not know
-    /// which labels are already taken by the deployment itself - the server rejects those separately
-    /// (See <c>ReservedTenantNames</c>), because the name is the sub domain resolution key and creating a
-    /// tenant is self-service. Do not treat matching this pattern as sufficient.
-    /// </para>
-    /// </summary>
+    /// <summary>The team's unique short name: lowercase letters, digits and hyphens.</summary>
     public const string NAME_REGEX_PATTERN = "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$";
 
-    /// <summary>
-    /// A tenant's optional custom domain must be a valid host (FQDN with at least one dot, e.g. <c>myapp.com</c>),
-    /// with no scheme, port or path, so the tenant can be resolved from the complete request host (See TenantProvider).
-    /// Case-insensitive on input; it's stored lowercased by the server.
-    /// </summary>
-    public const string DOMAIN_REGEX_PATTERN = "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,}$";
+    public const string ACCENT_COLOR_REGEX_PATTERN = "^#[0-9a-fA-F]{6}$";
+
+    public const string WEBSITE_REGEX_PATTERN = "^https://[^\\s/?#]+\\.[^\\s]+$";
 
     public Guid Id { get; set; }
 
@@ -34,10 +22,18 @@ public partial class TenantDto
     [MaxLength(64, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
     public string? Title { get; set; }
 
-    [Display(Name = nameof(AppStrings.Domain))]
-    [MaxLength(253, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
-    [RegularExpression(DOMAIN_REGEX_PATTERN, ErrorMessage = nameof(AppStrings.TenantDomainRegexPatternError))]
-    public string? Domain { get; set; }
+    /// <summary>The team's logo, served as an attachment (<c>api/v1/Attachment/GetAttachment/{LogoId}/TeamLogo</c>). Read only: set through <c>UploadTeamLogo</c>.</summary>
+    public Guid? LogoId { get; set; }
+
+    [Display(Name = nameof(AppStrings.TeamAccentColor))]
+    [MaxLength(7, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
+    [RegularExpression(ACCENT_COLOR_REGEX_PATTERN, ErrorMessage = nameof(AppStrings.TeamAccentColorError))]
+    public string? AccentColor { get; set; }
+
+    [Display(Name = nameof(AppStrings.TeamWebsite))]
+    [MaxLength(200, ErrorMessage = nameof(AppStrings.MaxLengthAttribute_ValidationError))]
+    [RegularExpression(WEBSITE_REGEX_PATTERN, ErrorMessage = nameof(AppStrings.TeamWebsiteError))]
+    public string? WebsiteUrl { get; set; }
 
     [Display(Name = nameof(AppStrings.Active))]
     public bool IsActive { get; set; } = true;

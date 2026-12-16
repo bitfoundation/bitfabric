@@ -1837,6 +1837,33 @@
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>डोमेन '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>{0} पर अभी कोई TXT रिकॉर्ड इस टेनेंट का मान नहीं रखता। DNS बदलावों को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर से कोशिश करें।</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>सत्यापित</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>{0} आपका है, यह साबित करने के लिए इसके DNS में यह TXT रिकॉर्ड जोड़ें, फिर इसे सत्यापित करें। तब तक यह डोमेन इस टेनेंट को नहीं खोलता।</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>TXT रिकॉर्ड का नाम</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>मान</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>सत्यापित करें</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} अब इस टेनेंट को खोलता है।</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (सत्यापित नहीं)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>आपने अभी तक कोई टेनेंट नहीं चुना है। शुरू करने के लिए अपने किसी टेनेंट पर स्विच करें या एक नया टेनेंट बनाएं।</value>
   </data>

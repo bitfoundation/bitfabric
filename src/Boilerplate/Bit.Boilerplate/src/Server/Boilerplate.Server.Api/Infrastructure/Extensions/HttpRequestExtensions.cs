@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Text.RegularExpressions;
 using Boilerplate.Server.Api;
 
@@ -48,6 +49,11 @@ public static partial class HttpRequestExtensions
 
             if ((origin == serverUrl && IsUnderWebAppUrl(serverUrl, settings.WebAppUrl)) || settings.IsTrustedOrigin(origin))
                 return origin;
+
+            //#if (multitenant == true)
+            if (request.HttpContext.RequestServices.GetRequiredService<TenantProvider>().IsVerifiedDomain(origin))
+                return origin;
+            //#endif
 
             throw new BadRequestException($"Invalid origin {origin}");
         }

@@ -19,21 +19,28 @@ public partial class Tenant
     public string? DisplayName => string.IsNullOrWhiteSpace(Title) ? Name : Title;
 
     /// <summary>
-    /// Optional custom/vanity host (e.g. <c>myapp.com</c>) that resolves to this tenant for anonymous requests.
+    /// Optional custom/vanity host (e.g. <c>myapp.com</c>) that resolves to this tenant for anonymous requests once its
+    /// owner proves it is theirs (See <see cref="DomainVerifiedOn"/>).
     /// Unlike <see cref="Name"/> (matched against the request's sub domain), this is matched against the complete request
     /// host and takes precedence over the sub domain match (See <see cref="TenantDto.DOMAIN_REGEX_PATTERN"/> and TenantProvider).
-    /// Stored as a lowercase host with no scheme/port. Uniqueness is enforced by TenantController/TenantManagementController.
-    /// <para>
-    /// SECURITY: because a custom domain wins over the sub domain during resolution, a tenant that sets its <see cref="Domain"/>
-    /// to another tenant's <c>{Name}.{baseHost}</c> (or to any host it doesn't actually own) would hijack that host's anonymous
-    /// traffic. This starter only enforces uniqueness, so before exposing custom domains in production you MUST:
-    /// 1) verify domain ownership out-of-band (e.g. a DNS TXT / CNAME challenge, an ACME http-01 challenge, or an admin-only
-    ///    approval step) and only persist the domain once verified, and
-    /// 2) add the verified host to <c>TrustedOrigins</c> so links, CORS and forwarded-headers treat it as trusted.
-    /// </para>
+    /// Stored as a lowercase host with no scheme/port. Several tenants may claim a domain; only one can verify it.
     /// </summary>
     [MaxLength(253)]
     public string? Domain { get; set; }
+
+    /// <summary>
+    /// What the TXT record at <see cref="TenantDto.GetDomainVerificationRecordName"/> must hold before <see cref="Domain"/>
+    /// serves this tenant. A new one is made whenever the domain changes, so a token published for an earlier claim proves nothing.
+    /// </summary>
+    [MaxLength(64)]
+    public string? DomainVerificationToken { get; set; }
+
+    /// <summary>
+    /// When the TXT record was found. Only a verified domain resolves to this tenant, and it is then trusted the way a
+    /// <c>TrustedOrigins</c> entry is (See TenantProvider.IsVerifiedDomain): without the check, a tenant could take another
+    /// tenant's sub domain, or any host it doesn't own, along with that host's anonymous traffic.
+    /// </summary>
+    public DateTimeOffset? DomainVerifiedOn { get; set; }
 
     /// <summary>
     /// Inactive tenants can't be signed into / switched into.

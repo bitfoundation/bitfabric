@@ -128,7 +128,27 @@
                     <BitTextField @bind-Value="hostname" Immediate Label="@Localizer[nameof(AppStrings.MonitoringHostName)]" Placeholder="status.yourapp.com" Dir="BitDir.Ltr" MaxLength="253" Class="hostname" />
                     <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Globe" Loading="isConnecting" Disabled="@string.IsNullOrWhiteSpace(hostname)" OnClick="WrapHandled(Connect)">@Localizer[nameof(AppStrings.MonitoringConnect)]</BitButton>
                 </div>
-                @if (statusPage.CustomHostname is { } connected)
+                @if (statusPage.CustomHostname is { } claimed && statusPage.CustomHostnameVerificationToken is { } token)
+                {
+                    @* First the TXT record, which proves the host name is the team's: Cloudflare gets it only after that. *@
+                    <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.MonitoringAddATxtRecord), claimed]</BitText>
+                    @foreach (var (label, value) in new[] { (Localizer[nameof(AppStrings.MonitoringTxtRecordName)].Value, statusPage.CustomHostnameVerificationRecord!), (Localizer[nameof(AppStrings.MonitoringTxtRecordValue)].Value, token) })
+                    {
+                        <div class="snippet">
+                            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@label</BitText>
+                            <div class="snippet-row">
+                                <code class="ltr app-latin-digits">@value</code>
+                                <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@(copied == value ? BitIconName.CheckMark : BitIconName.Copy)" OnClick="WrapHandled(() => Copy(value))">@Localizer[nameof(AppStrings.Copy)]</BitButton>
+                            </div>
+                        </div>
+                    }
+                    <div class="row">
+                        <BitTag Variant="BitVariant.Outline" Color="BitColor.Warning" Text="@Localizer[nameof(AppStrings.MonitoringHostNameNotVerified)]" />
+                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Refresh" OnClick="WrapHandled(Refresh)">@Localizer[nameof(AppStrings.MonitoringCheckAgain)]</BitButton>
+                        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" Color="BitColor.Error" OnClick="WrapHandled(Disconnect)">@Localizer[nameof(AppStrings.MonitoringDisconnect)]</BitButton>
+                    </div>
+                }
+                else if (statusPage.CustomHostname is { } connected)
                 {
                     <BitText Typography="BitTypography.Body2">
                         @Localizer[nameof(AppStrings.MonitoringAddACnameRecord), connected, statusPage.CnameTarget]

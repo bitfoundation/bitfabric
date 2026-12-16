@@ -353,16 +353,10 @@ public static partial class Program
         {
             var store = sp.GetRequiredService<AppSettingsStore>();
 
-            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null)
+            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null
+                && sp.GetRequiredService<TenantProvider>().GetCurrentTenantId() is Guid tenantId)
             {
-                try
-                {
-                    return store.GetSettings(sp.GetRequiredService<TenantProvider>().GetCurrentTenantId());
-                }
-                catch (BadRequestException)
-                {
-                    // An anonymous request from a host no tenant has, such as a health probe: the whole app's settings.
-                }
+                return store.GetSettings(tenantId);
             }
 
             return sp.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue;
@@ -720,6 +714,7 @@ public static partial class Program
         services.AddScoped<UserClaimsService>();
         services.AddScoped<ClaimGrantRules>();
         services.AddSingleton<TenantProvider>();
+        services.AddSingleton<DomainVerification>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
         services.Replace(ServiceDescriptor.Scoped<IRoleValidator<Features.Identity.Models.Role>, AppRoleValidator>());
         services.AddScoped<IUserConfirmation<User>, AppUserConfirmation>();

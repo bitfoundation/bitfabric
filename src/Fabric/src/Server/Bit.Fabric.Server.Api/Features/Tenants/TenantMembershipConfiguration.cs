@@ -18,7 +18,7 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e2"),
-            TenantId = TenantConfiguration.FallbackTenantId,
+            TenantId = TenantConfiguration.SeededTenantId,
             UserId = storeAdminUserId,
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });
@@ -26,7 +26,7 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e3"),
-            TenantId = TenantConfiguration.FallbackTenantId,
+            TenantId = TenantConfiguration.SeededTenantId,
             UserId = defaultTestUserId,
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });
@@ -36,7 +36,7 @@ public partial class TenantMembershipConfiguration : IEntityTypeConfiguration<Te
         builder.HasData(new TenantMembership
         {
             Id = Guid.Parse("5ff71671-a1d6-4f97-abb9-d87d7b47d6e1"),
-            TenantId = TenantConfiguration.FallbackTenantId,
+            TenantId = TenantConfiguration.SeededTenantId,
             UserId = storeUserUserId,
             AcceptedOn = new DateTimeOffset(new DateOnly(2023, 1, 1), default, default)
         });

@@ -135,8 +135,7 @@ public sealed class TestAiChatPanel : IAsyncDisposable
     }
 
     /// <summary>
-    /// <c>AppChatbot</c> reads <c>IHttpContextAccessor</c> for the <c>{{WebAppUrl}}</c> variable and the rate limit, and -
-    /// under multitenancy - <c>TenantProvider</c> reads it again while the seeded system prompt is resolved.
+    /// <c>AppChatbot</c> reads <c>IHttpContextAccessor</c> for the <c>{{WebAppUrl}}</c> variable and the rate limit.
     /// <c>AppHub.StreamAsync</c> performs this same assignment for the same reason, because Azure SignalR never populates
     /// the accessor itself.
     /// </summary>

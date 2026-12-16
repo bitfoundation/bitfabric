@@ -6,14 +6,31 @@
 
 <AppPageData Title="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
              PageTitle="@(status is null ? Localizer[nameof(AppStrings.AppHomeStatus)] : Localizer[nameof(AppStrings.MonitoringAppStatus), status.Name ?? ""])"
-             Description="@(status is null ? null : Localizer[nameof(AppStrings.MonitoringStatusPageDescription), status.Name ?? ""].Value)" />
+             Description="@(status is null ? null : Localizer[nameof(AppStrings.MonitoringStatusPageDescription), status.Name ?? ""].Value)"
+             ShareSiteName="@(OnOwnHost ? status?.Name : null)"
+             ShareLogo="@(OnOwnHost ? TeamLogoUrl ?? IconUrl : null)">
+    <Head>
+        @if (OnOwnHost && (TeamLogoUrl ?? IconUrl) is { } ownIcon)
+        {
+            <link rel="icon" href="@ownIcon" />
+            <link rel="apple-touch-icon" href="@ownIcon" />
+        }
+    </Head>
+</AppPageData>
 
-<div class="status-site">
+<div class="status-site" style="@AccentStyle">
     @if (status is not null)
     {
         <header class="site-bar">
             <div class="brand">
-                @if (IconUrl is { } iconUrl)
+                @if (TeamLogoUrl is { } teamLogoUrl)
+                {
+                    @* The team's own logo, linked to its website, in place of the app's icon (See Tenant.LogoId). *@
+                    <a class="team-logo" href="@(status.TeamWebsite ?? (OnOwnHost ? "/" : null))" target="@(status.TeamWebsite is null ? null : "_blank")" rel="noopener">
+                        <BitImage Src="@teamLogoUrl" Alt="@status.Name" Height="2.5rem" ImageFit="BitImageFit.Contain" />
+                    </a>
+                }
+                else if (IconUrl is { } iconUrl)
                 {
                     <BitImage Src="@iconUrl" Alt="" Width="2.5rem" Height="2.5rem" Rounded ImageFit="BitImageFit.Contain" Class="app-icon">
                         <ErrorTemplate><span class="monogram" aria-hidden="true">@Monogram</span></ErrorTemplate>
@@ -224,7 +241,11 @@
                 }
             </nav>
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringTimesAreIn), TimeZoneService.CurrentTimeZone.DisplayName]</BitText>
-            <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringWatchedBy)] <a href="https://bitfabric.co" target="_blank" rel="noopener">bit Fabric</a></BitText>
+            @* On the team's own host name the page is the team's alone (See PublicStatusDto.OwnHostName). *@
+            @if (OnOwnHost is false)
+            {
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringWatchedBy)] <a href="https://bitfabric.co" target="_blank" rel="noopener">bit Fabric</a></BitText>
+            }
         </footer>
 
         @* The one script the page runs: following it by push (See wwwroot/status-follow.js). *@

@@ -98,9 +98,9 @@ public static class TestAccountUtils
         var userController = client.GetController<IUserController>();
 
         var tenants = await userController.GetTenants(cancellationToken);
-        Assert.Contains(tenant => tenant.Id == TenantConfiguration.FallbackTenantId, tenants, "A global admin should see every active tenant, the seeded one included.");
+        Assert.Contains(tenant => tenant.Id == TenantConfiguration.SeededTenantId, tenants, "A global admin should see every active tenant, the seeded one included.");
 
-        Assert.IsTrue(await client.AuthManager.SwitchTenant(TenantConfiguration.FallbackTenantId, cancellationToken),
+        Assert.IsTrue(await client.AuthManager.SwitchTenant(TenantConfiguration.SeededTenantId, cancellationToken),
             "Switching into the seeded tenant should succeed for a global admin.");
 
         return new GlobalAdminGrant(client.Server, userId);

@@ -15,6 +15,11 @@ public static partial class HttpRequestExtensions
             if (request.Headers.UserAgent.ToString().StartsWith(PageMarkdown.UserAgent, StringComparison.Ordinal))
                 return true;
 
+            // A team's own host name: the head names the team only once the status page's data is in, and a streamed
+            // first part would name bit Fabric.
+            if (request.HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.RewrittenKey))
+                return true;
+
             // Both predicates, because App.razor omits the scripts for both - and everything streaming defers is
             // delivered in <blazor-ssr> blocks that only the scripts can apply. A caller without them would be handed
             // a document whose deferred half never arrives.

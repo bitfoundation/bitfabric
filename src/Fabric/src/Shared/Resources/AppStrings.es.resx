@@ -1438,9 +1438,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>El nombre de equipo '{0}' ya está en uso.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>El nombre de equipo '{0}' está reservado y no se puede utilizar.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>No se pudo encontrar el equipo.</value>
   </data>
@@ -1453,20 +1450,32 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>Introduce el título del equipo</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>Dominio</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>El resto de la configuración está en esta página:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Introduce el dominio personalizado del equipo (p. ej. myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>Tus páginas de estado muestran el logotipo, el color y el sitio web de tu equipo. En tu propio dominio no muestran nada de bit Fabric.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} debe ser un nombre de dominio válido sin esquema ni ruta (p. ej. myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>Logotipo</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>El dominio '{0}' ya está en uso.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>Subir logotipo</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>El dominio '{0}' está reservado y no se puede utilizar.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>Sitio web</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>Escribe la dirección completa, empezando por https://</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>Color de acento</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>Elige un color, como #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>Usar el color predeterminado</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Aún no has seleccionado ningún equipo. Cambia a uno de tus equipos o crea uno nuevo para comenzar.</value>
@@ -4444,6 +4453,21 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>Una página de estado</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>Marca blanca</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>Tu página de estado con tu logotipo, tu color y tu propio dominio, sin rastro de bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>Configura una vez el logotipo, el color y el sitio web de tu equipo, y todas tus páginas de estado los muestran. Conecta tu propio dominio, como status.yourapp.com, y nada en la página menciona bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>La página de estado de la demo del panel de administración, con el logotipo y el color de bit platform.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>La página de estado de CrystaCode.ai, muy pronto.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>La IA como tu desarrollador</value>
   </data>
@@ -6753,6 +6777,21 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>Agrega un registro CNAME para {0} que apunte a {1}. Cloudflare lo comprueba y emite su certificado, lo que tarda unos minutos.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>Para demostrar que {0} es tuyo, añade este registro TXT donde gestionas el DNS de tu dominio y vuelve a comprobarlo. Cuando se encuentre, añadirás un registro CNAME.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>Nombre del registro</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>Valor del registro</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>Aún no verificado</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>Todavía no hay ningún registro TXT en {0} con el valor. Un cambio de DNS puede tardar unos minutos en propagarse, así que vuelve a intentarlo en breve.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>En espera: {0}</value>

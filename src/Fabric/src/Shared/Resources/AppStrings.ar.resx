@@ -1438,9 +1438,6 @@
     <data name="DuplicateTenantName" xml:space="preserve">
     <value>اسم الفريق '{0}' مستخدم بالفعل.</value>
   </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>اسم الفريق '{0}' محجوز ولا يمكن استخدامه.</value>
-  </data>
     <data name="TenantCouldNotBeFound" xml:space="preserve">
     <value>لم يتم العثور على الفريق.</value>
   </data>
@@ -1453,20 +1450,32 @@
     <data name="EnterTenantTitle" xml:space="preserve">
     <value>أدخل عنوان الفريق</value>
   </data>
-    <data name="Domain" xml:space="preserve">
-    <value>النطاق</value>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>بقية الإعدادات في هذه الصفحة:</value>
   </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>أدخل النطاق المخصص للفريق (مثل myapp.com)</value>
+    <data name="TeamBrandHint" xml:space="preserve">
+    <value>تعرض صفحات الحالة لديك شعار فريقك ولونه وموقعه. وعلى نطاقك الخاص، لا تعرض شيئًا من bit Fabric.</value>
   </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>يجب أن يكون {0} اسم نطاق صالحًا بدون مخطط أو مسار (مثل myapp.com).</value>
+    <data name="TeamLogo" xml:space="preserve">
+    <value>الشعار</value>
   </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>النطاق '{0}' مستخدم بالفعل.</value>
+    <data name="UploadTeamLogo" xml:space="preserve">
+    <value>رفع الشعار</value>
   </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>النطاق '{0}' محجوز ولا يمكن استخدامه.</value>
+    <data name="TeamWebsite" xml:space="preserve">
+    <value>الموقع الإلكتروني</value>
+  </data>
+    <data name="TeamWebsiteError" xml:space="preserve">
+    <value>أدخل العنوان كاملًا بدءًا بـ https://</value>
+  </data>
+    <data name="TeamAccentColor" xml:space="preserve">
+    <value>لون التمييز</value>
+  </data>
+    <data name="TeamAccentColorError" xml:space="preserve">
+    <value>اختر لونًا، مثل #2563eb</value>
+  </data>
+    <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>استخدام اللون الافتراضي</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>لم تقم بتحديد أي فريق بعد. بدّل إلى أحد فرقك أو أنشئ فريقًا جديدًا للبدء.</value>
@@ -4444,6 +4453,21 @@
     <data name="AppHomeAStatusPage" xml:space="preserve">
     <value>صفحة حالة</value>
   </data>
+    <data name="AppHomeWhiteLabel" xml:space="preserve">
+    <value>العلامة البيضاء</value>
+  </data>
+    <data name="AppHomeWhiteLabelText" xml:space="preserve">
+    <value>صفحة الحالة بشعارك ولونك ونطاقك الخاص، دون أي أثر لـ bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelLead" xml:space="preserve">
+    <value>اضبط شعار فريقك ولونه وموقعه مرة واحدة، فتعرضها كل صفحات الحالة لديك. اربط نطاقك الخاص، مثل status.yourapp.com، ولن يذكر أي شيء في الصفحة bit Fabric.</value>
+  </data>
+    <data name="AppHomeWhiteLabelDemo" xml:space="preserve">
+    <value>صفحة حالة العرض التوضيحي للوحة الإدارة، بشعار bit platform ولونه.</value>
+  </data>
+    <data name="AppHomeWhiteLabelCrysta" xml:space="preserve">
+    <value>صفحة حالة CrystaCode.ai، قريبًا.</value>
+  </data>
     <data name="AppHomeAIDLC" xml:space="preserve">
     <value>الذكاء الاصطناعي مطوّرك</value>
   </data>
@@ -6753,6 +6777,21 @@
   </data>
   <data name="MonitoringAddACnameRecord" xml:space="preserve">
     <value>أضف سجل CNAME لـ {0} يشير إلى {1}. يتحقق Cloudflare منه ويُصدر شهادته، وهذا يستغرق بضع دقائق.</value>
+  </data>
+    <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا حيث تُدار إعدادات DNS لنطاقك، ثم تحقّق مرة أخرى. بعد العثور عليه، ستضيف سجل CNAME.</value>
+  </data>
+    <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>اسم السجل</value>
+  </data>
+    <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>قيمة السجل</value>
+  </data>
+    <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>لم يتم التحقق بعد</value>
+  </data>
+    <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>لا يوجد بعد سجل TXT في {0} يحمل القيمة. قد يستغرق انتشار تغيير DNS بضع دقائق، لذا حاول مرة أخرى بعد قليل.</value>
   </data>
   <data name="MonitoringWaitingState" xml:space="preserve">
     <value>قيد الانتظار: {0}</value>

@@ -1837,6 +1837,33 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <data name="ReservedTenantDomain" xml:space="preserve">
     <value>Domænet '{0}' er reserveret og kan ikke bruges.</value>
   </data>
+    <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>Ingen TXT-post på {0} indeholder endnu denne tenants værdi. DNS-ændringer kan tage et par minutter om at slå igennem, så prøv igen om lidt.</value>
+  </data>
+    <data name="TenantDomainVerified" xml:space="preserve">
+    <value>Bekræftet</value>
+  </data>
+    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>For at bevise, at {0} er dit, skal du tilføje denne TXT-post til dets DNS og derefter bekræfte den. Indtil da åbner domænet ikke denne tenant.</value>
+  </data>
+    <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>Navn på TXT-post</value>
+  </data>
+    <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>Værdi</value>
+  </data>
+    <data name="TenantDomainVerify" xml:space="preserve">
+    <value>Bekræft</value>
+  </data>
+    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} åbner nu denne tenant.</value>
+  </data>
+    <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (ikke bekræftet)</value>
+  </data>
+    <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>Resten af indstillingerne er på denne side:</value>
+  </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Du har ikke valgt en tenant endnu. Skift til en af dine tenants, eller opret en ny for at komme i gang.</value>
   </data>

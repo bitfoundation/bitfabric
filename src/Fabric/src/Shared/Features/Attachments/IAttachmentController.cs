@@ -6,4 +6,8 @@ public interface IAttachmentController : IAppController
     [HttpDelete]
     Task DeleteUserProfileImage(CancellationToken cancellationToken);
 
+    /// <summary>Removes the current team's logo, so its status pages show the app's icon again.</summary>
+    [HttpDelete]
+    Task DeleteTeamLogo(CancellationToken cancellationToken);
+
 }
