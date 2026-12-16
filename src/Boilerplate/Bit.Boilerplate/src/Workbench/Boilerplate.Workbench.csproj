@@ -20,6 +20,7 @@
         <!--#endif-->
 
         <PackageReference Include="Bit.BlazorUI.AI" />
+        <PackageReference Condition="'$(signalR)' == 'true' OR '$(signalR)' == ''" Include="Bit.BlazorUI.AI.Server" />
         <PackageReference Include="Bit.Bmotion" />
         <PackageReference Include="Bit.Blex" />
         <PackageReference Include="Bit.Bcrdt" />

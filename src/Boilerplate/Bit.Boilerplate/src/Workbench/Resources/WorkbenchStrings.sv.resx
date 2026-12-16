@@ -5892,4 +5892,7 @@
         <value>Färdig</value>
     </data>
     <!--#endif-->
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>Det här är ett exempelsvar. I appen kommer svaret från din servers AI-modell, som också kan öppna sidor, byta tema eller språk och visa produkter.</value>
+    </data>
 </root>

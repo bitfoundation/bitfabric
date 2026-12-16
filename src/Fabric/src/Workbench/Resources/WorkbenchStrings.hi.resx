@@ -5376,4 +5376,7 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>इसे कॉपी करके अपने एजेंट की चैट में डालें और Enter दबाएँ:</value>
     </data>
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>यह एक नमूना उत्तर है। ऐप में उत्तर सर्वर के AI मॉडल से आता है, जो पेज खोल सकता है और थीम या भाषा बदल सकता है।</value>
+    </data>
 </root>

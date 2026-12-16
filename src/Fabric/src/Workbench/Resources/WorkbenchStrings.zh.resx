@@ -5376,4 +5376,7 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>把这段复制到您的智能体的聊天中，然后按 Enter：</value>
     </data>
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>这是一个示例回答。在应用中，回答来自服务器上的 AI 模型，它还可以打开页面，以及切换主题或语言。</value>
+    </data>
 </root>

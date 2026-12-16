@@ -5376,4 +5376,7 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>این را کپی کنید، در چت عاملتان بچسبانید و Enter را بزنید:</value>
     </data>
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>این یک پاسخ نمونه است. در اپ، پاسخ از مدل AI سرور می‌آید، که می‌تواند صفحه‌ها را هم باز کند و تم یا زبان را عوض کند.</value>
+    </data>
 </root>

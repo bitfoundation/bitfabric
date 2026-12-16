@@ -1,6 +1,7 @@
+//+:cnd:noEmit
 using Bit.Belemetry;
-using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Identity;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Boilerplate.Workbench;
 
@@ -23,8 +24,13 @@ public static partial class Program
             services.AddClientCoreProjectServices(configuration);
 
             services.AddHttpContextAccessor();
-            // Stand-ins for what the app's client projects provide: device features, storage, sign-in state and error handling.
+            // Stand-ins for what the app's client projects provide: device features, permissions, updates, push notifications, storage, sign-in state and error handling.
             services.AddScoped<IBitDeviceCoordinator, WorkbenchDeviceCoordinator>();
+            services.AddScoped<IPermissionService, WorkbenchPermissionService>();
+            services.AddScoped<IAppUpdateService, WorkbenchAppUpdateService>();
+            //#if (notification == true)
+            services.AddScoped<IPushNotificationService, WorkbenchPushNotificationService>();
+            //#endif
             services.AddScoped<WorkbenchStorageService>();
             services.AddScoped<IStorageService, WorkbenchViewStorage>();
             services.AddScoped<AuthenticationStateProvider, WorkbenchAuthenticationStateProvider>();
@@ -51,10 +57,13 @@ public static partial class Program
                 var request = sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request;
                 var export = ActivatorUtilities.CreateInstance<WorkbenchExportHandler>(sp);
                 export.InnerHandler = new SocketsHttpHandler();
-                return new HttpClient(new WorkbenchBearerHandler(sp.GetRequiredService<IAuthTokenProvider>()) { InnerHandler = export })
+                var origin = request is null ? "http://localhost" : $"{request.Scheme}://{request.Host}";
+                var httpClient = new HttpClient(new WorkbenchBearerHandler(sp.GetRequiredService<IAuthTokenProvider>()) { InnerHandler = export })
                 {
-                    BaseAddress = request is null ? new Uri("http://localhost/") : new Uri($"{request.Scheme}://{request.Host}/")
+                    BaseAddress = new Uri($"{origin}/")
                 };
+                httpClient.DefaultRequestHeaders.Add("X-Origin", origin);
+                return httpClient;
             });
 
             services.AddBitBmotionServices(options =>

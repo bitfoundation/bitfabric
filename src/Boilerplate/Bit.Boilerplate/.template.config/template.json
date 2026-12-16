@@ -1032,6 +1032,7 @@
                         "src/Shared/Features/Chatbot/**",
                         "src/Shared/Infrastructure/Services/SharedAppMessages.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/SignalR/**",
+                        "src/Workbench/Infrastructure/Services/StandIns/WorkbenchAiChatHub.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Chatbot/**",
                         "src/Server/Boilerplate.Server.Api/Features/Attachments/AiChatImagesRetentionJobRunner.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Configurations/UserSessionConfiguration.cs",
@@ -1085,6 +1086,7 @@
                         "src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebPushNotificationService.cs",
                         "src/Client/Boilerplate.Client.Windows/Infrastructure/Services/WindowsPushNotificationService.cs",
                         "src/Client/Boilerplate.Client.Linux/Infrastructure/Services/LinuxPushNotificationService.cs",
+                        "src/Workbench/Infrastructure/Services/StandIns/WorkbenchPushNotificationService.cs",
                         "src/Server/Boilerplate.Server.Api/Features/PushNotification/**",
                         "src/Shared/Features/PushNotification/**"
                     ]

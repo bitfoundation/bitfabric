@@ -5892,4 +5892,7 @@
         <value>पूरा</value>
     </data>
     <!--#endif-->
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>यह एक नमूना उत्तर है। ऐप में उत्तर आपके सर्वर के AI मॉडल से आता है, जो पेज खोल सकता है, थीम या भाषा बदल सकता है और उत्पाद दिखा सकता है।</value>
+    </data>
 </root>
