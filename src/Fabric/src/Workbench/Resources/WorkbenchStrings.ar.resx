@@ -5376,4 +5376,7 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>انسخ هذا إلى محادثة وكيلك واضغط Enter:</value>
     </data>
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>هذه إجابة نموذجية. في التطبيق تأتي الإجابة من نموذج الذكاء الاصطناعي على الخادم، والذي يمكنه أيضًا فتح الصفحات وتبديل السمة أو اللغة.</value>
+    </data>
 </root>

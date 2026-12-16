@@ -5892,4 +5892,7 @@
         <value>Vollständig</value>
     </data>
     <!--#endif-->
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>Das ist eine Beispielantwort. In der App kommt die Antwort vom KI-Modell Ihres Servers, das auch Seiten öffnen, Design oder Sprache wechseln und Produkte zeigen kann.</value>
+    </data>
 </root>

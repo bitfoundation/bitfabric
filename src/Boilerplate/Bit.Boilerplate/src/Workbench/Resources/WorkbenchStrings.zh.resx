@@ -5892,4 +5892,7 @@
         <value>已完成</value>
     </data>
     <!--#endif-->
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>这是一个示例回答。在应用中，回答来自你服务器上的 AI 模型，它还可以打开页面、切换主题或语言，以及展示商品。</value>
+    </data>
 </root>

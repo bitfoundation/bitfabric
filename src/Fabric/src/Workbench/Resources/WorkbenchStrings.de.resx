@@ -5376,4 +5376,7 @@
     <data name="DeleteByAiBody" xml:space="preserve">
         <value>Kopieren Sie dies in den Chat Ihres Agenten und drücken Sie Enter:</value>
     </data>
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>Das ist eine Beispielantwort. In der App kommt die Antwort vom KI-Modell des Servers, das auch Seiten öffnen und Design oder Sprache wechseln kann.</value>
+    </data>
 </root>

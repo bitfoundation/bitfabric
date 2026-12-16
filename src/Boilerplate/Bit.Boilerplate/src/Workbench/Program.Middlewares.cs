@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Microsoft.AspNetCore.Localization;
 
 namespace Boilerplate.Workbench;
@@ -78,6 +79,9 @@ public static partial class Program
             }));
 
             app.MapWorkbenchEndpoints();
+            //#if (signalR == true)
+            app.MapHub<WorkbenchAiChatHub>("/app-hub");
+            //#endif
 
             app.MapRazorComponents<Components.App>()
                 .AddInteractiveServerRenderMode();

@@ -5892,4 +5892,7 @@
         <value>کامل</value>
     </data>
     <!--#endif-->
+    <data name="AiChatSampleAnswer" xml:space="preserve">
+        <value>این یک پاسخ نمونه است. در اپ، پاسخ از مدل AI سرور شما می‌آید، که می‌تواند صفحه‌ها را هم باز کند، تم یا زبان را عوض کند و محصولات را نشان دهد.</value>
+    </data>
 </root>

@@ -17,6 +17,7 @@
         <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
 
         <PackageReference Include="Bit.BlazorUI.AI" />
+        <PackageReference Include="Bit.BlazorUI.AI.Server" />
         <PackageReference Include="Bit.Bmotion" />
         <PackageReference Include="Bit.Blex" />
         <PackageReference Include="Bit.Bcrdt" />

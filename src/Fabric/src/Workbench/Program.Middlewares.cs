@@ -78,6 +78,7 @@ public static partial class Program
             }));
 
             app.MapWorkbenchEndpoints();
+            app.MapHub<WorkbenchAiChatHub>("/app-hub");
 
             // Docker's health check of a deployed Workbench (See the app host's DockerComposePublishingExtensions).
             app.MapGet("/alive", () => Results.Ok());
