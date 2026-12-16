@@ -2906,6 +2906,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Funktioner</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI-chat</value>
   </data>
@@ -2918,6 +2919,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Hvem der kan tale med AI'en, så længe deres brugergruppes kvote tillader det. Opkald koster mere end chatten, så når de slås fra, falder den udgift med det samme. De er slået fra, når AI-chatten er.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Åben tilmelding</value>
   </data>
@@ -2945,9 +2947,11 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="SignUpClosed" xml:space="preserve">
     <value>Denne app tager ikke imod nye konti lige nu.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Hvis du er blevet inviteret, så log ind med den e-mail eller det telefonnummer, invitationen blev sendt til.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Eksempler</value>
   </data>

@@ -2906,6 +2906,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>الميزات</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>دردشة الذكاء الاصطناعي</value>
   </data>
@@ -2918,6 +2919,7 @@
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>من يمكنه التحدث إلى الذكاء الاصطناعي بالصوت، للمدة التي تسمح بها حصة مجموعة المستخدمين الخاصة به. المكالمات أغلى من الدردشة، لذا فإن إيقافها يخفّض هذه التكلفة فورًا. وتتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>التسجيل مفتوح</value>
   </data>
@@ -2945,9 +2947,11 @@
   <data name="SignUpClosed" xml:space="preserve">
     <value>لا يقبل هذا التطبيق حسابات جديدة حاليًا.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>إذا تمت دعوتك، فسجّل الدخول بالبريد الإلكتروني أو رقم الهاتف الذي أُرسلت إليه الدعوة.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>أمثلة</value>
   </data>

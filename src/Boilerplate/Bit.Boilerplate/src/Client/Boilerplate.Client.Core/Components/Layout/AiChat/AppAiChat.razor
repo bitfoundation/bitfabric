@@ -51,17 +51,19 @@
                                          Typography="BitTypography.Caption1">@speechTimeLeft.ToString(@"m\:ss")</BitText>
                             </BitStack>
                         }
-                        @if (isVoiceCallSupported && FeatureSwitches.VoiceCalls is not FeatureAccess.Off)
+                        @if (isVoiceCallSupported)
                         {
-                            <BitButton IconOnly
-                                       Variant="BitVariant.Text"
-                                       Loading="isVoiceCallConnecting"
-                                       OnClick="WrapHandled(ToggleVoiceCall)"
-                                       Class="voice-call-button"
-                                       IconName="@(isInVoiceCall ? BitIconName.DeclineCall : BitIconName.Phone)"
-                                       Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.SecondaryForeground)"
-                                       Title="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])"
-                                       AriaLabel="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])" />
+                            <FeatureView Access="FeatureSwitches.VoiceCalls">
+                                <BitButton IconOnly
+                                           Variant="BitVariant.Text"
+                                           Loading="isVoiceCallConnecting"
+                                           OnClick="WrapHandled(ToggleVoiceCall)"
+                                           Class="voice-call-button"
+                                           IconName="@(isInVoiceCall ? BitIconName.DeclineCall : BitIconName.Phone)"
+                                           Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.SecondaryForeground)"
+                                           Title="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])"
+                                           AriaLabel="@(isInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelStartVoiceCall)])" />
+                            </FeatureView>
                         }
                     </ComposerSuffixTemplate>
                 </BitAiChat>

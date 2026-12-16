@@ -2906,6 +2906,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>फ़ीचर</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI चैट</value>
   </data>
@@ -2918,6 +2919,7 @@
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>कौन AI से आवाज़ में बात कर सकता है, उतनी देर तक जितनी उनके उपयोगकर्ता समूह का कोटा अनुमति देता है। कॉल चैट से महंगी होती हैं, इसलिए इन्हें बंद करने से यह खर्च तुरंत घटता है। जब AI चैट बंद होती है, कॉल भी बंद रहती हैं।</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>खुला साइन अप</value>
   </data>
@@ -2945,9 +2947,11 @@
   <data name="SignUpClosed" xml:space="preserve">
     <value>यह ऐप अभी नए खाते नहीं ले रहा है।</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>अगर आपको आमंत्रित किया गया है, तो उसी ईमेल या फ़ोन नंबर से साइन इन करें जिस पर आमंत्रण भेजा गया था।</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>उदाहरण</value>
   </data>

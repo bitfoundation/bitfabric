@@ -17,6 +17,7 @@ public partial class MainLayout : IAsyncDisposable
     [AutoInject] private Dom dom = default!;
     //#if (signalR == true)
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
+    private FeatureSwitches FeatureSwitches => clientCoreSettings.FeatureSwitches;
     //#endif
     [AutoInject] private Document document = default!;
     [AutoInject] private Keyboard keyboard = default!;

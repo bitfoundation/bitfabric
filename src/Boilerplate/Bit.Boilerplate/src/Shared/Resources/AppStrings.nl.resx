@@ -2906,6 +2906,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Functies</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI-chat</value>
   </data>
@@ -2918,6 +2919,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Wie met de AI kan praten, zo lang als het quotum van hun gebruikersgroep toestaat. Gesprekken kosten meer dan de chat, dus ze uitzetten verlaagt die kosten meteen. Ze staan uit zodra de AI-chat uit staat.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Open registratie</value>
   </data>
@@ -2945,9 +2947,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SignUpClosed" xml:space="preserve">
     <value>Deze app neemt nu geen nieuwe accounts aan.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Ben je uitgenodigd? Log dan in met het e-mailadres of telefoonnummer waar de uitnodiging naartoe is gestuurd.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Voorbeelden</value>
   </data>

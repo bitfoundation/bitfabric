@@ -46,12 +46,7 @@ public partial class CapabilityExamples
         new()
         {
             Value = access.ToString(),
-            Text = Localizer[access switch
-            {
-                FeatureAccess.Off => nameof(AppStrings.FeatureAccessOff),
-                FeatureAccess.SignedIn => nameof(AppStrings.FeatureAccessSignedIn),
-                _ => nameof(AppStrings.FeatureAccessEveryone)
-            }]
+            Text = Localizer[typeof(FeatureAccess).GetField(access.ToString())!.GetCustomAttribute<DisplayAttribute>()!.Name!]
         }
     ];
 }

@@ -2906,6 +2906,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Features</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI chat</value>
   </data>
@@ -2918,6 +2919,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Who can talk to the AI by voice, for as long as their user group's quota allows. Calls cost more than the chat, so turning them off cuts that cost at once. They are off whenever the AI chat is.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Open sign-up</value>
   </data>
@@ -2945,9 +2947,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="SignUpClosed" xml:space="preserve">
     <value>This app isn't taking new accounts right now.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>If you were invited, sign in with the email or phone number the invitation was sent to.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Examples</value>
   </data>

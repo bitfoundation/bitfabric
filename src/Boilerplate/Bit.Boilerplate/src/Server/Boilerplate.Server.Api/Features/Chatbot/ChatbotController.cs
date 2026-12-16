@@ -61,10 +61,9 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<TranscribeSpeechResponseDto> TranscribeSpeech(IFormFile? file, CancellationToken cancellationToken)
     {
-        EnsureTurnedOn(AppSettings.FeatureSwitches.AiChat);
-
         if (file is null || file.Length is 0)
             throw new BadRequestException().WithData("Reason", "No recording provided.");
 
@@ -115,10 +114,9 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<IActionResult> SynthesizeSpeech(SynthesizeSpeechRequestDto request, CancellationToken cancellationToken)
     {
-        EnsureTurnedOn(AppSettings.FeatureSwitches.AiChat);
-
         // Before anything is read or reduced: whatever the answer turns out to be worth saying, this caller has to be
         // handing back words this assistant wrote.
         if (answerSigner.Verify(request.Text, request.Signature) is false)
@@ -170,12 +168,11 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     /// </summary>
     [HttpPost]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    // A call is the chat's, so turning the chat off ends calls too.
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    [FeatureSwitch(nameof(FeatureSwitches.VoiceCalls))]
     public async Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
     {
-        // A call is the chat's, so turning the chat off ends calls too.
-        EnsureTurnedOn(AppSettings.FeatureSwitches.AiChat);
-        EnsureTurnedOn(AppSettings.FeatureSwitches.VoiceCalls);
-
         var voiceCallRunner = serviceProvider.GetService<VoiceCallRunner>()
             ?? throw new InvalidOperationException($"No {nameof(VoiceCallRunner)} is registered. Set AI:OpenAI:RealtimeApiKey to enable voice calls.");
 
@@ -243,12 +240,5 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
         }
 
         return joined;
-    }
-
-    /// <summary>A feature switch that leaves the caller out (See <see cref="FeatureSwitches"/>) refuses them, whatever their app still shows.</summary>
-    private void EnsureTurnedOn(FeatureAccess access)
-    {
-        if (access.Allows(User) is false)
-            throw new ForbiddenException(Localizer[nameof(AppStrings.FeatureTurnedOff)]);
     }
 }

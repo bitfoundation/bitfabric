@@ -2906,6 +2906,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Funciones</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>Chat con IA</value>
   </data>
@@ -2918,6 +2919,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Quién puede hablar con la IA por voz, durante el tiempo que permita la cuota de su grupo de usuarios. Las llamadas cuestan más que el chat, así que desactivarlas reduce ese costo al instante. Están desactivadas siempre que el chat con IA lo esté.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Registro abierto</value>
   </data>
@@ -2945,9 +2947,11 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="SignUpClosed" xml:space="preserve">
     <value>Esta aplicación no acepta cuentas nuevas en este momento.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Si te invitaron, inicia sesión con el correo electrónico o el número de teléfono al que se envió la invitación.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Ejemplos</value>
   </data>

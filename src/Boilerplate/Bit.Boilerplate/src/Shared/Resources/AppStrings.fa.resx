@@ -2906,6 +2906,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>قابلیت‌ها</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>چت AI</value>
   </data>
@@ -2918,6 +2919,7 @@
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که سهمیه‌ی گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>ثبت نام باز</value>
   </data>
@@ -2945,9 +2947,11 @@
   <data name="SignUpClosed" xml:space="preserve">
     <value>این اپ فعلاً حساب جدید نمی‌پذیرد.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>اگر دعوت شده‌اید، با همان ایمیل یا شماره تلفنی وارد شوید که دعوت‌نامه به آن ارسال شده است.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>نمونه‌ها</value>
   </data>

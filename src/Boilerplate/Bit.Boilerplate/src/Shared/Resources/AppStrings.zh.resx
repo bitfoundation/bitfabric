@@ -2906,6 +2906,7 @@
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>功能</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI 聊天</value>
   </data>
@@ -2918,6 +2919,7 @@
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>谁可以与 AI 语音交谈，时长以其用户组配额允许的为限。通话比聊天更贵，因此关闭通话可立即降低这项费用。AI 聊天关闭时，通话也随之关闭。</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>开放注册</value>
   </data>
@@ -2945,9 +2947,11 @@
   <data name="SignUpClosed" xml:space="preserve">
     <value>此应用目前不接受新账户。</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>示例</value>
   </data>
