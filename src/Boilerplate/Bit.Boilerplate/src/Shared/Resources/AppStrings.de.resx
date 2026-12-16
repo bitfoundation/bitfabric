@@ -2933,6 +2933,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Funktionen</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>KI-Chat</value>
   </data>
@@ -2945,6 +2946,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Wer per Sprache mit der KI sprechen kann, so lange, wie das Kontingent der eigenen Benutzergruppe erlaubt. Anrufe kosten mehr als der Chat, daher senkt das Ausschalten diese Kosten sofort. Sie sind aus, wann immer der KI-Chat aus ist.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Offene Registrierung</value>
   </data>
@@ -2972,9 +2974,11 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="SignUpClosed" xml:space="preserve">
     <value>Diese App nimmt derzeit keine neuen Konten an.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Wenn Sie eingeladen wurden, melden Sie sich mit der E-Mail-Adresse oder Telefonnummer an, an die die Einladung ging.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Beispiele</value>
   </data>

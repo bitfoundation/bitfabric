@@ -59,6 +59,7 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// </summary>
     [HttpPost]
     [RequestSizeLimit(MaxUploadSizeBytes)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<IActionResult> UploadAiChatImage(IFormFile? file, CancellationToken cancellationToken)
     {
         var attachmentId = Guid.CreateSequentialGuid();

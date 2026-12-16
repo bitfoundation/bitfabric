@@ -2933,6 +2933,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Fonctionnalités</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>Chat IA</value>
   </data>
@@ -2945,6 +2946,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Qui peut parler à l’IA de vive voix, aussi longtemps que le quota de son groupe d’utilisateurs le permet. Les appels coûtent plus cher que le chat : les désactiver réduit ce coût aussitôt. Ils sont désactivés dès que le chat IA l’est.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Inscription ouverte</value>
   </data>
@@ -2972,9 +2974,11 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="SignUpClosed" xml:space="preserve">
     <value>Cette application n’accepte pas de nouveaux comptes pour le moment.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Si vous avez été invité, connectez-vous avec l’adresse e-mail ou le numéro de téléphone auquel l’invitation a été envoyée.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Exemples</value>
   </data>
