@@ -18,8 +18,9 @@ dependency-update skill adds a row when a version fails, with what failed, and d
 | Xamarin.Firebase.Messaging | 125.1.2 |  | Through Play Services Basement 118.11.0 it brings `Fragment` 1.9.0, as 125.1.3 does. |
 | Xamarin.Firebase.Messaging | 125.1.1.1 |  | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.GooglePlayServices.Auth.Api.Phone` 118.3.1.1 does. |
 | Xamarin.GooglePlayServices.Auth.Api.Phone | 118.3.1.1 |  | Through Play Services Basement 118.10.0.3 it brings `Fragment` 1.9.0, as `Xamarin.Firebase.Messaging` 126.0.1 does. |
-| Microsoft.Extensions.* | 11.0.1 | net10.0 | Their 11.x builds bring `Microsoft.Extensions.Logging.Abstractions` 11 into .NET 10 server projects, whose targets file turns the framework's logging generator back on, and the build fails with CS0757. |
+| Xamarin.Firebase.Messaging | 126.0.2 |  | Through Play Services Basement 118.12.1 it brings `Fragment` 1.9.1, while MAUI 11.0.20 still brings `Fragment.Ktx` 1.8.9.4, and D8 fails the Android build with `FragmentKt is defined multiple times`. |
+| Xamarin.GooglePlayServices.Auth.Api.Phone | 118.3.1.2 |  | Through Play Services Basement 118.12.1 it brings `Fragment` 1.9.1, as `Xamarin.Firebase.Messaging` 126.0.2 does. |
+| Microsoft.Extensions.* | 11.0.1 | net10.0 | With them, a .NET 10 server project's build failed with CS0757. dotnet/extensions' packages build there from 11.1.0 (dotnet/extensions#7062), `Microsoft.Extensions.Logging.Abstractions` 11.0.1 included, so the runtime's own 11.0.1 packages are what this row still holds. |
 | Microsoft.Extensions.* | 11.0.0 | net10.0 | The same, for the packages whose newest is 11.0.0. |
 | CommunityToolkit.Datasync.* | 10.2.0 | net10.0 | The client brings `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5, while `Bit.Bsqlite` for .NET 10 asks for `SQLitePCLRaw.core` [2.1.13, 3.0.0), and the restore fails with NU1107. |
-| Microsoft.Agents.AI | 1.29.0 | net10.0 | It asks for `Microsoft.Extensions.AI` 11.0.1, while the .NET 10 group stays on 10.11.1 (the `Microsoft.Extensions.*` rows), and the restore fails with NU1605. |
-| Microsoft.Agents.AI.Hosting | 1.29.0-preview.261207.1 | net10.0 | The same, through `Microsoft.Agents.AI` 1.29.0. |
+| CommunityToolkit.Datasync.* | 10.2.1 | net10.0 | The client still brings `SQLitePCLRaw.bundle_e_sqlite3` 3.0.5, and the restore next to `Bit.Bsqlite` 11.2.0-pre-01 fails with NU1107, as with 10.2.0. |

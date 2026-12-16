@@ -443,7 +443,7 @@ public static partial class Program
             options.UseNpgsql(sp.GetRequiredService<Npgsql.NpgsqlDataSource>(), dbOptions =>
             {
                 dbOptions.UseVector();
-                dbOptions.SetPostgresVersion(18, 0);
+                dbOptions.SetPostgresVersion(19, 0);
                 // dbOptions.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery);
                 dbOptions.EnableRetryOnFailure(
                     maxRetryCount: 3,
@@ -802,7 +802,9 @@ public static partial class Program
                 //#else
                 hangfireConfiguration.UseEFCoreStorage(optionsBuilder => AddDbContext(sp, optionsBuilder), new()
                 {
+                    //#if (database != "MySql")
                     Schema = "jobs",
+                    //#endif
                     QueuePollInterval = new TimeSpan(0, 0, 1)
                 }).WithJobExpirationTimeout(hangfireOptions.JobExpiration);
                 //#endif

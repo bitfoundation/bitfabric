@@ -853,7 +853,8 @@
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Categories/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.
-                        "src/Tests/Features/Products/ProductImageLifecycleTests.cs"
+                        "src/Tests/Features/Products/ProductImageLifecycleTests.cs",
+                        "src/Tests/Features/Products/ProductShortIdTests.cs"
                         // Renders Pages/Categories, which this same rule removes.
                     ]
                 },

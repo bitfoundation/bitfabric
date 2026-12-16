@@ -3,8 +3,8 @@ using Bit.Fabric.Server.Api.Features.Tenants;
 namespace Bit.Fabric.Tests.Features.Data;
 
 /// <summary>
-/// <c>DoNotParallelize</c>: a product is created through the real <c>ProductController.Create</c>, whose ShortId comes from
-/// a coarse clock reading on a provider without its sequence, so two creates close together collide.
+/// <c>DoNotParallelize</c>: a product is created through the real <c>ProductController.Create</c>, whose ShortId follows
+/// the highest one on a provider without its sequence, so two creates at the same moment collide.
 /// </summary>
 [TestClass, DoNotParallelize]
 public class StaleEditIsRefusedTests
