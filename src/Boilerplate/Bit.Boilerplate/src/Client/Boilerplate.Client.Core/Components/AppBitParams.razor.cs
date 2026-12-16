@@ -28,8 +28,9 @@ public partial class AppBitParams
                 InputMode = BitInputMode.Tel
             },
             new BitNumberFieldParams { NormalizeDigits = true },
-            // What is searched for, such as an email or a user name, keeps the digits it was typed with in Persian too
-            new BitSearchBoxParams { Classes = new() { Input = "app-latin-digits" } },
+            // What is searched for, such as an email or a user name, keeps the digits it was typed with in Persian too; a search
+            // box with a Class of its own adds app-latin-digits to it
+            new BitSearchBoxParams { Class = "app-latin-digits" },
             new BitPhoneInputParams
             {
                 FullWidth = true,

@@ -1,0 +1,403 @@
+// bit BlazorUI components drawn as Fluent UI React v9 draws its counterparts, through each component's public
+// --bit-<Component>-* variables. What those can't reach is drawn by the classes Fluent2DesignSystem passes in.
+@mixin fluent2-component-variables($theme) {
+    // Outline is Fluent's default (secondary) button, Text its subtle one; every appearance turns neutral when disabled.
+    --bit-Button-fill-border-color: transparent;
+    --bit-Button-fill-hover-border-color: transparent;
+    --bit-Button-fill-active-border-color: transparent;
+    --bit-Button-fill-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-Button-outline-background: var(--bit-clr-bg-pri);
+    --bit-Button-outline-border-color: var(--bit-clr-brd-sec);
+    --bit-Button-outline-color: var(--bit-clr-fg-pri);
+    --bit-Button-outline-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-Button-outline-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-Button-outline-hover-color: var(--bit-clr-fg-pri);
+    --bit-Button-outline-active-background: var(--bit-clr-bg-pri-active);
+    --bit-Button-outline-active-border-color: var(--bit-clr-brd-sec-active);
+    --bit-Button-outline-active-color: var(--bit-clr-fg-pri);
+    --bit-Button-outline-disabled-background: var(--bit-clr-bg-dis);
+    --bit-Button-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-Button-text-color: var(--bit-clr-fg-sec);
+    --bit-Button-text-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-Button-text-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-Button-text-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+    --bit-Button-text-active-color: var(--bit-clr-fg-sec-active);
+
+    --bit-ToggleButton-checked-background: #{fluent2(colorNeutralBackground1Selected)};
+    --bit-ToggleButton-checked-border-color: var(--bit-clr-brd-sec);
+    --bit-ToggleButton-checked-color: var(--bit-clr-fg-pri);
+    --bit-ToggleButton-checked-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-ToggleButton-checked-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-ToggleButton-checked-hover-color: var(--bit-clr-fg-pri);
+    --bit-ToggleButton-checked-active-background: var(--bit-clr-bg-pri-active);
+    --bit-ToggleButton-checked-active-border-color: var(--bit-clr-brd-sec-active);
+    --bit-ToggleButton-checked-active-color: var(--bit-clr-fg-pri);
+
+    --bit-MenuButton-fill-border-color: transparent;
+    --bit-MenuButton-fill-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-MenuButton-outline-background: var(--bit-clr-bg-pri);
+    --bit-MenuButton-outline-border-color: var(--bit-clr-brd-sec);
+    --bit-MenuButton-outline-color: var(--bit-clr-fg-pri);
+    --bit-MenuButton-outline-divider-color: var(--bit-clr-brd-sec);
+    --bit-MenuButton-outline-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-MenuButton-outline-hover-color: var(--bit-clr-fg-pri);
+    --bit-MenuButton-outline-active-background: var(--bit-clr-bg-pri-active);
+    --bit-MenuButton-outline-active-color: var(--bit-clr-fg-pri);
+    --bit-MenuButton-outline-disabled-background: var(--bit-clr-bg-dis);
+    --bit-MenuButton-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-MenuButton-text-color: var(--bit-clr-fg-sec);
+    --bit-MenuButton-text-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-MenuButton-text-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-MenuButton-text-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+    --bit-MenuButton-text-active-color: var(--bit-clr-fg-sec-active);
+
+    --bit-DropMenu-fill-border-color: transparent;
+    --bit-DropMenu-fill-hover-border-color: transparent;
+    --bit-DropMenu-fill-active-border-color: transparent;
+    --bit-DropMenu-fill-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-DropMenu-outline-background: var(--bit-clr-bg-pri);
+    --bit-DropMenu-outline-border-color: var(--bit-clr-brd-sec);
+    --bit-DropMenu-outline-color: var(--bit-clr-fg-pri);
+    --bit-DropMenu-outline-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-DropMenu-outline-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-DropMenu-outline-hover-color: var(--bit-clr-fg-pri);
+    --bit-DropMenu-outline-active-background: var(--bit-clr-bg-pri-active);
+    --bit-DropMenu-outline-active-border-color: var(--bit-clr-brd-sec-active);
+    --bit-DropMenu-outline-active-color: var(--bit-clr-fg-pri);
+    --bit-DropMenu-outline-disabled-background: var(--bit-clr-bg-dis);
+    --bit-DropMenu-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-DropMenu-text-color: var(--bit-clr-fg-sec);
+    --bit-DropMenu-text-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-DropMenu-text-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-DropMenu-text-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+    --bit-DropMenu-text-active-color: var(--bit-clr-fg-sec-active);
+
+    --bit-ActionButton-color: var(--bit-clr-fg-sec);
+    --bit-ActionButton-icon-color: var(--bit-clr-fg-sec);
+    --bit-ActionButton-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-ActionButton-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-ActionButton-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+    --bit-ActionButton-active-color: var(--bit-clr-fg-sec-active);
+    --bit-ActionButton-disabled-color: var(--bit-clr-fg-dis);
+
+    // Fields: the strokes, the underline and the absence of a ring are drawn by .fluent2-field.
+    --bit-TextField-background: var(--bit-clr-bg-pri);
+    --bit-TextField-color: var(--bit-clr-fg-pri);
+    --bit-TextField-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-TextField-border-color: var(--bit-clr-brd-sec);
+    --bit-TextField-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-TextField-focus-border-color: var(--bit-clr-brd-sec-active);
+    --bit-TextField-invalid-border-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-TextField-disabled-background: transparent;
+    --bit-TextField-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-TextField-disabled-color: var(--bit-clr-fg-dis);
+    --bit-TextField-label-color: var(--bit-clr-fg-pri);
+    --bit-TextField-line-height: 1.25rem;
+    --bit-SearchBox-background: var(--bit-clr-bg-pri);
+    --bit-SearchBox-color: var(--bit-clr-fg-pri);
+    --bit-SearchBox-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-SearchBox-border-color: var(--bit-clr-brd-sec);
+    --bit-SearchBox-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-SearchBox-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-SearchBox-disabled-background: transparent;
+    --bit-SearchBox-disabled-color: var(--bit-clr-fg-dis);
+    --bit-SearchBox-icon-color: var(--bit-clr-fg-ter);
+    --bit-SearchBox-hover-icon-color: var(--bit-clr-fg-ter);
+    --bit-SearchBox-label-color: var(--bit-clr-fg-pri);
+    --bit-NumberField-background: var(--bit-clr-bg-pri);
+    --bit-NumberField-color: var(--bit-clr-fg-pri);
+    --bit-NumberField-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-NumberField-border-color: var(--bit-clr-brd-sec);
+    --bit-NumberField-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-NumberField-error-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-NumberField-disabled-background: transparent;
+    --bit-NumberField-disabled-color: var(--bit-clr-fg-dis);
+    --bit-NumberField-label-color: var(--bit-clr-fg-pri);
+    --bit-Dropdown-background: var(--bit-clr-bg-pri);
+    --bit-Dropdown-color: var(--bit-clr-fg-pri);
+    --bit-Dropdown-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-Dropdown-border-color: var(--bit-clr-brd-sec);
+    --bit-Dropdown-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-Dropdown-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-Dropdown-disabled-background: transparent;
+    --bit-Dropdown-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-Dropdown-disabled-color: var(--bit-clr-fg-dis);
+    --bit-Dropdown-icon-color: var(--bit-clr-fg-ter);
+    --bit-Dropdown-label-color: var(--bit-clr-fg-pri);
+    --bit-Dropdown-callout-background: var(--bit-clr-bg-pri);
+    --bit-Dropdown-item-color: var(--bit-clr-fg-pri);
+    --bit-Dropdown-item-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-Dropdown-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
+    --bit-Dropdown-item-selected-color: var(--bit-clr-fg-pri);
+    --bit-DatePicker-input-background: var(--bit-clr-bg-pri);
+    --bit-DatePicker-input-color: var(--bit-clr-fg-pri);
+    --bit-DatePicker-input-border-color: var(--bit-clr-brd-sec);
+    --bit-DatePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-DatePicker-icon-color: var(--bit-clr-fg-ter);
+    --bit-DatePicker-label-color: var(--bit-clr-fg-pri);
+    --bit-DatePicker-callout-background: var(--bit-clr-bg-pri);
+
+    --bit-Label-color: var(--bit-clr-fg-pri);
+
+    --bit-Checkbox-border-color: var(--bit-clr-brd-pri);
+    --bit-Checkbox-hover-border-color: var(--bit-clr-brd-pri-hover);
+    --bit-Checkbox-check-color: var(--bit-clr-pri-text);
+    --bit-ChoiceGroup-circle-color: var(--bit-clr-brd-pri);
+    --bit-ChoiceGroup-circle-hover-color: var(--bit-clr-brd-pri-hover);
+    --bit-ChoiceGroup-dot-hover-color: transparent;
+    --bit-ChoiceGroup-item-color: var(--bit-clr-fg-ter);
+    --bit-ChoiceGroup-item-checked-color: var(--bit-clr-fg-pri);
+    --bit-ChoiceGroup-item-checked-font-weight: 400;
+    --bit-Toggle-track-border-color: var(--bit-clr-brd-pri);
+    --bit-Toggle-hover-track-border-color: var(--bit-clr-brd-pri-hover);
+    --bit-Toggle-thumb-color: var(--bit-clr-brd-pri);
+    --bit-Toggle-hover-thumb-color: var(--bit-clr-brd-pri-hover);
+    --bit-Toggle-checked-thumb-color: var(--bit-clr-pri-text);
+    --bit-Toggle-thumb-size: 1.125rem;
+
+    --bit-Pivot-item-color: var(--bit-clr-fg-sec);
+    --bit-Pivot-item-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-Pivot-item-hover-background: transparent;
+    --bit-Pivot-item-selected-color: var(--bit-clr-fg-pri);
+    --bit-Pivot-item-selected-background: transparent;
+    --bit-Pivot-item-font-weight: 400;
+    --bit-Pivot-item-selected-font-weight: 600;
+    --bit-Pivot-item-padding-inline: 0.625rem;
+    --bit-Pivot-item-radius: #{$bit-shape-radius-sm};
+    --bit-Pivot-indicator-inset: 0.625rem;
+
+    --bit-Nav-color: var(--bit-clr-fg-sec);
+    --bit-Nav-icon-color: var(--bit-clr-fg-sec);
+    --bit-Nav-hover-background: #{fluent2(colorNeutralBackground4)};
+    --bit-Nav-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-Nav-hover-icon-color: var(--bit-clr-fg-sec-hover);
+    --bit-Nav-pressed-color: var(--bit-clr-fg-sec-active);
+    --bit-Nav-selected-color: var(--bit-clr-fg-sec-hover);
+    --bit-Nav-selected-icon-color: var(--bit-clr-pri);
+    --bit-Nav-selected-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-Nav-indicator-color: transparent;
+    --bit-Nav-item-min-height: 2.5rem;
+    --bit-Nav-item-radius: #{$bit-shape-radius-sm};
+
+    --bit-Card-background: var(--bit-clr-bg-pri);
+    --bit-Separator-color: var(--bit-clr-brd-ter);
+
+    --bit-Link-active-color: var(--bit-clr-pri-active);
+
+    --bit-Message-icon-size: 1.25rem;
+    --bit-Message-title-font-weight: 600;
+
+    --bit-SnackBar-text-background: var(--bit-clr-bg-pri);
+    --bit-SnackBar-padding: 0.75rem;
+    --bit-SnackBar-title-font-size: 0.875rem;
+    --bit-SnackBar-title-font-weight: 600;
+
+    --bit-Tag-outline-background: var(--bit-clr-bg-ter);
+    --bit-Tag-outline-border-color: transparent;
+    --bit-Tag-outline-color: var(--bit-clr-fg-sec);
+    --bit-Tag-font-weight: 400;
+
+    --bit-Tooltip-background: var(--bit-clr-bg-pri);
+    --bit-Tooltip-color: var(--bit-clr-fg-pri);
+    // Fluent's 4px 11px 6px inside its 1px transparent border, for which the tooltip has no variable.
+    --bit-Tooltip-padding: 0.3125rem 0.75rem 0.4375rem;
+    --bit-Tooltip-font-weight: 400;
+    --bit-Tooltip-line-height: 1rem;
+
+    --bit-Dialog-background: var(--bit-clr-bg-pri);
+    --bit-Dialog-message-color: var(--bit-clr-fg-pri);
+
+    --bit-DropMenu-callout-padding: 0.25rem;
+    --bit-MenuButton-callout-padding: 0.25rem;
+    --bit-MenuButton-callout-background: var(--bit-clr-bg-pri);
+    --bit-MenuButton-item-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-MenuButton-item-active-background: var(--bit-clr-bg-pri-active);
+    --bit-MenuButton-item-padding: 0.375rem 0.5rem;
+
+    --bit-Progress-track-color: #{fluent2(colorNeutralBackground6)};
+    --bit-Shimmer-background: #{fluent2(colorNeutralStencil1)};
+    --bit-Shimmer-color: #{fluent2(colorNeutralStencil2)};
+
+    @if $theme == 1 {
+        --bit-Link-color: var(--bit-clr-pri-hover);
+        --bit-Link-hover-color: var(--bit-clr-pri-dark);
+    }
+    @else {
+        --bit-Link-color: var(--bit-clr-pri);
+        --bit-Link-hover-color: var(--bit-clr-pri-hover);
+        // Fluent fills a primary surface with the brand background and white text, not with the lighter compound brand.
+        --bit-Button-fill-background: var(--bit-clr-pri-dark);
+        --bit-Button-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Button-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-Button-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Button-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Button-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ToggleButton-fill-background: var(--bit-clr-pri-dark);
+        --bit-ToggleButton-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-ToggleButton-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-ToggleButton-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ToggleButton-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ToggleButton-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-MenuButton-fill-background: var(--bit-clr-pri-dark);
+        --bit-MenuButton-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-MenuButton-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-MenuButton-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-MenuButton-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-MenuButton-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-DropMenu-fill-background: var(--bit-clr-pri-dark);
+        --bit-DropMenu-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-DropMenu-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-DropMenu-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-DropMenu-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-DropMenu-fill-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Badge-fill-background: var(--bit-clr-pri-dark);
+        --bit-Badge-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Badge-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-Badge-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ButtonGroup-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Pagination-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Pagination-fill-button-background: var(--bit-clr-pri-dark);
+        --bit-Pagination-fill-button-border-color: var(--bit-clr-pri-dark);
+        --bit-Pagination-fill-button-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Pagination-button-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Pagination-button-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Pagination-button-active-background: var(--bit-clr-pri-dark-active);
+        --bit-Pagination-button-active-color: #{fluent2(colorNeutralForegroundOnBrand)};
+    }
+}
+
+$fluent2-scope: '[data-design-system="fluent2"]';
+
+// Until the components take these as variables: https://github.com/bitfoundation/bitplatform/issues/15818
+#{$fluent2-scope} {
+    // Fluent's type ramp for a control: 12px on 16px, 14px on 20px and 16px on 22px.
+    .fluent2-control-text {
+        line-height: min(calc(2em - 0.5rem), calc(1em + 0.375rem));
+    }
+
+    // Fluent's focus is drawn inside the control: its border and a 1px line inside it, with a light line inside that on a fill.
+    .fluent2-button {
+        &:focus-visible {
+            border-color: var(--bit-clr-pri-focus);
+            box-shadow: inset 0 0 0 1px var(--bit-clr-pri-focus), inset 0 0 0 2px fluent2(colorNeutralForegroundOnBrand);
+        }
+    }
+
+    // A borderless button draws the same 2px inside its edge.
+    .fluent2-subtle-button {
+        &:focus-visible {
+            box-shadow: inset 0 0 0 2px var(--bit-clr-pri-focus);
+        }
+    }
+
+    // A field's sides take the control stroke and its bottom the darker accessible one, and focus draws a 2px brand
+    // underline that grows from the middle, inside the field.
+    .fluent2-field {
+        border-bottom-color: var(--bit-clr-brd-pri);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline: -1px;
+            bottom: -1px;
+            height: max(2px, var(--bit-shp-radius-control));
+            box-sizing: border-box;
+            border-bottom: 2px solid var(--bit-clr-pri);
+            border-end-start-radius: var(--bit-shp-radius-control);
+            border-end-end-radius: var(--bit-shp-radius-control);
+            clip-path: inset(calc(100% - 2px) 0 0 0);
+            pointer-events: none;
+            transform: scaleX(0);
+            transition: transform calc(50ms * #{$bit-motion-duration-factor}) cubic-bezier(0.7, 0, 1, 0.5);
+        }
+
+        &:focus-within::after {
+            transform: scaleX(1);
+            transition: transform $bit-motion-duration $bit-motion-easing-decelerate;
+        }
+
+        &:focus-within:active::after {
+            border-bottom-color: var(--bit-clr-pri-active);
+        }
+    }
+
+    // Lower than an invalid or disabled field's own border, so those keep one color all round.
+    .fluent2-field:where(:hover) {
+        border-bottom-color: var(--bit-clr-brd-pri-hover);
+    }
+
+    // A list's items: 4px from the popup's edge, 4px-rounded and regular.
+    .fluent2-list {
+        padding: 0.25rem;
+    }
+
+    .fluent2-list-item {
+        border-radius: $bit-shape-radius-sm;
+        padding: 0.375rem 0.5rem;
+        // A menu item takes the preset's semibold: https://github.com/bitfoundation/bitplatform/issues/15819
+        font-weight: 400;
+    }
+
+    // Fluent's selected nav item: a 4x20px brand pill at its start, and semibold text.
+    .fluent2-nav-selected {
+        position: relative;
+        background-color: fluent2(colorNeutralBackground4);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            top: 50%;
+            width: 0.25rem;
+            height: 1.25rem;
+            translate: 0 -50%;
+            border-radius: $bit-shape-radius-full;
+            background-color: var(--bit-clr-pri);
+        }
+    }
+
+    .fluent2-nav-selected-text {
+        font-weight: 600;
+    }
+
+    // Fluent's tab shows a neutral underline while an unselected tab is hovered or pressed.
+    .fluent2-tab {
+        position: relative;
+
+        &:not([aria-selected="true"]):hover::after {
+            content: "";
+            position: absolute;
+            inset-inline: 0.625rem;
+            bottom: 0;
+            height: 0.1875rem;
+            border-radius: $bit-shape-radius-full;
+            background-color: var(--bit-clr-brd-sec-hover);
+            pointer-events: none;
+        }
+
+        &:not([aria-selected="true"]):active::after {
+            background-color: var(--bit-clr-brd-sec-active);
+        }
+    }
+
+    // A tinted bar: the status color only in the icon, a light border of it, and neutral text.
+    .fluent2-message {
+        border-color: color-mix(in srgb, currentColor var(--fluent2-message-border-strength), transparent);
+        padding-inline-start: 0.75rem;
+    }
+
+    // Fluent's message bars and toasts keep the status color in the icon alone.
+    .fluent2-status-text {
+        color: var(--bit-clr-fg-pri);
+    }
+}
+
+// As heavy as the components' own focused border, which it follows. Fluent draws no ring around a focused field, only
+// the underline; the components' other parts keep their focus ring.
+#{$fluent2-scope} .fluent2-field.fluent2-field:focus-within {
+    box-shadow: none;
+    border-top-color: var(--bit-clr-brd-sec-active);
+    border-left-color: var(--bit-clr-brd-sec-active);
+    border-right-color: var(--bit-clr-brd-sec-active);
+    border-bottom-color: var(--bit-clr-brd-pri-active);
+}

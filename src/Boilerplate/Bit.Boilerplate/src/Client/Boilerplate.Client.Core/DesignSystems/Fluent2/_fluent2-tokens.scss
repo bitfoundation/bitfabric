@@ -1,0 +1,153 @@
+@use "sass:list";
+
+// Microsoft's Fluent 2 tokens (@fluentui/tokens, webLightTheme and webDarkTheme) under their own names, and bit BlazorUI's
+// theme tokens set from them. Each value is (light, dark).
+$fluent2-colors: (
+    colorNeutralForeground1: (#242424, #FFFFFF),
+    colorNeutralForeground2: (#424242, #D6D6D6),
+    colorNeutralForeground2Hover: (#242424, #FFFFFF),
+    colorNeutralForeground2Pressed: (#242424, #FFFFFF),
+    colorNeutralForeground3: (#616161, #ADADAD),
+    colorNeutralForeground3Hover: (#424242, #D6D6D6),
+    colorNeutralForeground4: (#707070, #999999),
+    colorNeutralForegroundDisabled: (#BDBDBD, #5C5C5C),
+    colorNeutralForegroundOnBrand: (#FFFFFF, #FFFFFF),
+    colorNeutralForegroundInverted: (#FFFFFF, #242424),
+    colorNeutralBackground1: (#FFFFFF, #292929),
+    colorNeutralBackground1Hover: (#F5F5F5, #3D3D3D),
+    colorNeutralBackground1Pressed: (#E0E0E0, #1F1F1F),
+    colorNeutralBackground1Selected: (#EBEBEB, #383838),
+    colorNeutralBackground2: (#FAFAFA, #1F1F1F),
+    colorNeutralBackground2Hover: (#F0F0F0, #333333),
+    colorNeutralBackground2Pressed: (#DBDBDB, #141414),
+    colorNeutralBackground3: (#F5F5F5, #141414),
+    colorNeutralBackground3Hover: (#EBEBEB, #292929),
+    colorNeutralBackground3Pressed: (#D6D6D6, #0A0A0A),
+    colorNeutralBackground4: (#F0F0F0, #0A0A0A),
+    colorNeutralBackground6: (#E6E6E6, #333333),
+    colorNeutralBackgroundInverted: (#292929, #FFFFFF),
+    colorNeutralBackgroundDisabled: (#F0F0F0, #141414),
+    colorSubtleBackgroundHover: (#F5F5F5, #383838),
+    colorSubtleBackgroundPressed: (#E0E0E0, #2E2E2E),
+    colorSubtleBackgroundSelected: (#EBEBEB, #333333),
+    colorBackgroundOverlay: (rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)),
+    colorNeutralStencil1: (#E6E6E6, #575757),
+    colorNeutralStencil2: (#FAFAFA, #333333),
+    colorNeutralStroke1: (#D1D1D1, #666666),
+    colorNeutralStroke1Hover: (#C7C7C7, #757575),
+    colorNeutralStroke1Pressed: (#B3B3B3, #6B6B6B),
+    colorNeutralStroke1Selected: (#BDBDBD, #707070),
+    colorNeutralStroke2: (#E0E0E0, #525252),
+    colorNeutralStroke3: (#F0F0F0, #3D3D3D),
+    colorNeutralStrokeAccessible: (#616161, #ADADAD),
+    colorNeutralStrokeAccessibleHover: (#575757, #BDBDBD),
+    colorNeutralStrokeAccessiblePressed: (#4D4D4D, #B3B3B3),
+    colorNeutralStrokeDisabled: (#E0E0E0, #424242),
+    colorStrokeFocus1: (#FFFFFF, #000000),
+    colorStrokeFocus2: (#000000, #FFFFFF),
+    colorBrandBackground: (#0F6CBD, #115EA3),
+    colorBrandBackgroundHover: (#115EA3, #0F6CBD),
+    colorBrandBackgroundPressed: (#0C3B5E, #0C3B5E),
+    colorBrandBackground2: (#EBF3FC, #082338),
+    colorCompoundBrandBackground: (#0F6CBD, #479EF5),
+    colorCompoundBrandBackgroundHover: (#115EA3, #62ABF5),
+    colorCompoundBrandBackgroundPressed: (#0F548C, #2886DE),
+    colorBrandForeground1: (#0F6CBD, #479EF5),
+    colorBrandForegroundLink: (#115EA3, #479EF5),
+    colorBrandForegroundLinkHover: (#0F548C, #62ABF5),
+    colorBrandForegroundLinkPressed: (#0C3B5E, #2886DE),
+    colorBrandStroke2: (#B4D6FA, #0E4775),
+    colorStatusSuccessBackground1: (#F1FAF1, #052505),
+    colorStatusSuccessForeground1: (#0E700E, #54B054),
+    colorStatusWarningBackground1: (#FFF9F5, #4A1E04),
+    colorStatusWarningBackground3: (#F7630C, #F7630C),
+    colorStatusWarningForeground1: (#BC4B09, #FAA06B),
+    colorStatusDangerBackground1: (#FDF3F4, #3B0509),
+    colorStatusDangerForeground1: (#B10E1C, #DC626D),
+    colorPaletteRedBorder2: (#D13438, #E37D80),
+    colorPaletteRedForeground3: (#D13438, #E37D80),
+);
+
+@mixin fluent2-color-tokens($theme) {
+    @each $name, $values in $fluent2-colors {
+        --#{$name}: #{list.nth($values, $theme)};
+    }
+}
+
+@function fluent2($name) {
+    @return var(--#{$name});
+}
+
+// Until the preset matches @fluentui/tokens: https://github.com/bitfoundation/bitplatform/issues/15816
+@mixin fluent2-bit-tokens($theme) {
+    @include fluent2-color-tokens($theme);
+
+    --bit-clr-fg-pri: #{fluent2(colorNeutralForeground1)};
+    --bit-clr-fg-sec: #{fluent2(colorNeutralForeground2)};
+    --bit-clr-fg-sec-hover: #{fluent2(colorNeutralForeground2Hover)};
+    --bit-clr-fg-sec-active: #{fluent2(colorNeutralForeground2Pressed)};
+    --bit-clr-fg-ter: #{fluent2(colorNeutralForeground3)};
+    --bit-clr-fg-ter-hover: #{fluent2(colorNeutralForeground3Hover)};
+    --bit-clr-fg-dis: #{fluent2(colorNeutralForegroundDisabled)};
+
+    --bit-clr-bg-pri: #{fluent2(colorNeutralBackground1)};
+    --bit-clr-bg-pri-hover: #{fluent2(colorNeutralBackground1Hover)};
+    --bit-clr-bg-pri-active: #{fluent2(colorNeutralBackground1Pressed)};
+    --bit-clr-bg-sec: #{fluent2(colorNeutralBackground2)};
+    --bit-clr-bg-sec-hover: #{fluent2(colorNeutralBackground2Hover)};
+    --bit-clr-bg-sec-active: #{fluent2(colorNeutralBackground2Pressed)};
+    --bit-clr-bg-ter: #{fluent2(colorNeutralBackground3)};
+    --bit-clr-bg-ter-hover: #{fluent2(colorNeutralBackground3Hover)};
+    --bit-clr-bg-ter-active: #{fluent2(colorNeutralBackground3Pressed)};
+    --bit-clr-bg-dis: #{fluent2(colorNeutralBackgroundDisabled)};
+    --bit-clr-bg-overlay: #{fluent2(colorBackgroundOverlay)};
+
+    --bit-clr-brd-pri: #{fluent2(colorNeutralStrokeAccessible)};
+    --bit-clr-brd-pri-hover: #{fluent2(colorNeutralStrokeAccessibleHover)};
+    --bit-clr-brd-pri-active: #{fluent2(colorNeutralStrokeAccessiblePressed)};
+    --bit-clr-brd-sec: #{fluent2(colorNeutralStroke1)};
+    --bit-clr-brd-sec-hover: #{fluent2(colorNeutralStroke1Hover)};
+    --bit-clr-brd-sec-active: #{fluent2(colorNeutralStroke1Pressed)};
+    --bit-clr-brd-ter: #{fluent2(colorNeutralStroke2)};
+    --bit-clr-brd-dis: #{fluent2(colorNeutralStrokeDisabled)};
+
+    // The primary is Fluent's compound brand, which checkboxes, radios, switches, tabs and links draw with; a filled
+    // surface such as a primary button takes the brand background instead (see the components' fill variables).
+    --bit-clr-pri: #{fluent2(colorCompoundBrandBackground)};
+    --bit-clr-pri-hover: #{fluent2(colorCompoundBrandBackgroundHover)};
+    --bit-clr-pri-text: #{fluent2(colorNeutralForegroundInverted)};
+    --bit-clr-pri-dis: #{fluent2(colorNeutralBackgroundDisabled)};
+    --bit-clr-pri-dis-text: #{fluent2(colorNeutralForegroundDisabled)};
+    --bit-clr-pri-focus: #{fluent2(colorStrokeFocus2)};
+    --bit-clr-pri-fg: #{fluent2(colorBrandForeground1)};
+    --bit-clr-pri-tint: #{fluent2(colorBrandBackground2)};
+
+    @if $theme == 1 {
+        --bit-clr-pri-active: #{fluent2(colorBrandBackgroundPressed)};
+        --bit-clr-pri-dark: #{fluent2(colorBrandForegroundLinkHover)};
+    }
+    @else {
+        --bit-clr-pri-active: #{fluent2(colorCompoundBrandBackgroundPressed)};
+        --bit-clr-pri-dark: #{fluent2(colorBrandBackground)};
+        --bit-clr-pri-dark-hover: #{fluent2(colorBrandBackgroundHover)};
+        --bit-clr-pri-dark-active: #{fluent2(colorBrandBackgroundPressed)};
+    }
+
+    --bit-clr-wrn: #{fluent2(colorStatusWarningBackground3)};
+    --bit-clr-wrn-hover: color-mix(in srgb, #{fluent2(colorStatusWarningBackground3)} 90%, #000000);
+    --bit-clr-wrn-active: color-mix(in srgb, #{fluent2(colorStatusWarningBackground3)} 80%, #000000);
+    --bit-clr-wrn-fg: #{fluent2(colorStatusWarningForeground1)};
+    --bit-clr-wrn-tint: #{fluent2(colorStatusWarningBackground1)};
+    --bit-clr-suc-fg: #{fluent2(colorStatusSuccessForeground1)};
+    --bit-clr-suc-tint: #{fluent2(colorStatusSuccessBackground1)};
+    --bit-clr-err-fg: #{fluent2(colorStatusDangerForeground1)};
+    --bit-clr-err-tint: #{fluent2(colorStatusDangerBackground1)};
+    --bit-clr-inf-fg: #{fluent2(colorNeutralForeground3)};
+    --bit-clr-inf-tint: #{fluent2(colorNeutralBackground3)};
+    --bit-clr-req: #{fluent2(colorPaletteRedForeground3)};
+
+    --bit-tpg-font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    --bit-tpg-font-family-mono: Consolas, "Courier New", Courier, monospace;
+    // Fluent draws its general focus indicator as a 2px stroke right against the control.
+    --bit-shp-focus-ring-offset: 0px;
+}

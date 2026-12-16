@@ -143,7 +143,8 @@ Fluent 2 lacks.
 ### 3.2 Where the values go
 
 Re-value the base preset's light and dark themes in place, in one new file, `Styles/_brand.scss`, imported from
-`Styles/app.scss` after the abstracts. Use the preset's own selectors - `:root[bit-theme="..."]` for each of its two
+`Styles/app.scss` after the abstracts and the design system's layer (`DesignSystems/<Name>/`), whose components read
+the same `--bit-clr-*` tokens. Use the preset's own selectors - `:root[bit-theme="..."]` for each of its two
 theme names, each paired with its descendant twin `:root [bit-theme="..."]` - as the presets chapter prescribes for
 authoring a preset. `app.css` loads after the preset, so equal specificity wins, and theme persistence, the
 server-rendered first paint and the light/dark toggle keep working with no C# change.
@@ -152,7 +153,8 @@ server-rendered first paint and the light/dark toggle keep working with no C# ch
 - Style hacks, if any, go to `Styles/_brand-hacks.scss`, imported right after `_brand.scss`, never into it.
 - If `_brand.scss` already exists, revise it rather than stacking a second layer on top.
 - If `app.scss` holds a commented-out background override with a `[mirror]` note, replace it with the import and move
-  the note to `_brand.scss`, which now owns the page background.
+  the note to `_brand.scss`, which now owns the page background, and give the design system's `ThemePresets` the same
+  page backgrounds.
 - Keep the reasons for your values in the spec and the report, not in comments.
 - `Styles/abstracts/_bit-css-variables.scss` only maps tokens to SCSS variables, so it follows the brand on its own:
   don't edit it to re-skin.
