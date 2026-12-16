@@ -1747,11 +1747,9 @@
   <data name="MoreTabsTitle" xml:space="preserve">
     <value>और टैब</value>
   </data>
-    <!--#if (theme == "Glass") -->
   <data name="MoreTab" xml:space="preserve">
     <value>और</value>
   </data>
-    <!--#endif -->
   <data name="OpenNavigationMenuTitle" xml:space="preserve">
     <value>नेविगेशन मेनू खोलें</value>
   </data>

@@ -32,6 +32,12 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// </summary>
     public IReadOnlyList<BitThemePreset> ThemePresets { get; init; } = [];
 
+    /// <summary>
+    /// Whether the More tab of a phone's bottom bar opens the pages it holds in a menu over the tab, rather than in a sheet
+    /// that rises from the bottom of the screen.
+    /// </summary>
+    public bool MoreAsMenu { get; init; }
+
     private static readonly ConcurrentDictionary<(string DesignSystem, Type Classes), object?> defaultClasses = new();
 
     /// <summary>

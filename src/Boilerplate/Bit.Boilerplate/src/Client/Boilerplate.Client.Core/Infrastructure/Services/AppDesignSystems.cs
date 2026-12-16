@@ -42,6 +42,7 @@ public static class AppDesignSystems
     {
         CreateParameters = GlassDesignSystem.CreateParameters,
         ThemePresets = GlassDesignSystem.ThemePresets,
+        MoreAsMenu = true,
         //#if (signalR == true)
         CreateAiChatParameters = GlassDesignSystem.CreateAiChatParameters
         //#endif

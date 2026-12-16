@@ -73,12 +73,15 @@ public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable
 
     protected bool InPrerenderSession => AppPlatform.IsBlazorHybrid is false && RendererInfo.IsInteractive is false;
 
+    /// <summary>The design system the component is drawn in.</summary>
+    protected AppDesignSystem CurrentDesignSystem => AppliedDesignSystem ?? AppDesignSystems.Current;
+
     /// <summary>
     /// <paramref name="own"/> after the classes the design system gives the component, for an instance that passes Classes of
     /// its own (See AppDesignSystem.WithClasses).
     /// </summary>
     protected T DesignSystemClasses<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(T own)
-        where T : class, new() => (AppliedDesignSystem ?? AppDesignSystems.Current).WithClasses(own);
+        where T : class, new() => CurrentDesignSystem.WithClasses(own);
 
     protected sealed override void OnInitialized()
     {
