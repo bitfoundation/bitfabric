@@ -1,7 +1,7 @@
 @inherits WorkbenchComponentBase
 
 @* Blocking, so only Close, Cancel, Save or Delete close it and a stray tap keeps the draft. *@
-<BitModal @bind-IsOpen="isOpen" Blocking MaxWidth="30rem" Classes="@(new BitModalClassStyles { Content = "editor-modal" })">
+<BitModal @bind-IsOpen="isOpen" Blocking MaxWidth="30rem" Classes="@(new() { Content = "editor-modal" })">
     @if (isOpen)
     {
         <div class="editor">

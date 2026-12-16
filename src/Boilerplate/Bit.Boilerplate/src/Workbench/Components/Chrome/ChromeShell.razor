@@ -147,7 +147,7 @@
 
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
-                <BitNavBar FullWidth TItem="BitNavBarOption" Classes="@(new BitNavBarClassStyles { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
+                <BitNavBar FullWidth TItem="BitNavBarOption" Classes="@(new() { ItemWrapper = "app-bottom-bar-tab", Footer = "app-bottom-bar-footer" })">
                     <Options>@navBarOptions</Options>
                     @* Past five pages, four and a More tab with the rest, as the app's NavBar. *@
                     <FooterTemplate>
@@ -159,7 +159,7 @@
                                      Gap="12"
                                      Placement="BitPlacement.Top"
                                      Alignment="BitPlacement.End"
-                                     Classes="@(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" })">
+                                     Classes="@(new() { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" })">
                             <Body>
                                 <BitParams Parameters="moreListParameters">
                                     <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
