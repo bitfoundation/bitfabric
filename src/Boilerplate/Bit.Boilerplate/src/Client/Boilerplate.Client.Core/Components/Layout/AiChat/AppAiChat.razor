@@ -41,7 +41,7 @@
                                              Class="speech-timer-progress"
                                              Percent="100 - speechPercent"
                                              Color="SpeechTimerColor"
-                                             Classes="@(DesignSystemClasses(new BitProgressClassStyles { Bar = "speech-timer-bar" }))"
+                                             Classes="@(new BitProgressClassStyles { Bar = "speech-timer-bar" })"
                                              AriaValueText="@speechTimeLeft.ToString(@"m\:ss")"
                                              AriaLabel="@Localizer[nameof(AppStrings.AiChatPanelVoiceCallTimeLeft)]" />
                                 @* Over the whole pill rather than inside the fill, which gets too narrow to hold it near the end. *@

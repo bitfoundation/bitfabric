@@ -26,7 +26,7 @@
                          Href="@product.PageUrl"
                          Title="@name"
                          Subtitle="@product.CategoryName"
-                         Classes="@(DesignSystemClasses(new BitCardClassStyles { Title = "product-name", Cover = "product-cover" }))">
+                         Classes="@(new BitCardClassStyles { Title = "product-name", Cover = "product-cover" })">
                     <FloatingActions>
                         <BitTag Size="BitSize.Small" Color="BitColor.Primary" Text="@Localizer[nameof(AppStrings.AiChatProductsBestMatch)]" />
                     </FloatingActions>
@@ -82,7 +82,7 @@
                      Href="@product.PageUrl"
                      Title="@name"
                      Subtitle="@($"{product.FormattedPrice} · {product.CategoryName}")"
-                     Classes="@(DesignSystemClasses(new BitCardClassStyles { Title = "product-name", Cover = "product-cover" }))">
+                     Classes="@(new BitCardClassStyles { Title = "product-name", Cover = "product-cover" })">
                 <Cover>
                     <BitImage MaximizeFrame
                               ImageFit="BitImageFit.Contain"
