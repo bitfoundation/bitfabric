@@ -412,8 +412,8 @@
             ],
             "description": "The design system the app's buttons, fields, menus and navigation are drawn in. A project gets only its own design system's folder, and Basic gets none."
         },
-        // The static host pages have no C# to read AppDesignSystems with, so the design system's key and its page
-        // backgrounds (the theme-color tags) are rewritten here.
+        // The static host pages have no C# to read AppDesignSystems with, so the design system's key, its icon set and
+        // its page backgrounds (the theme-color tags) are rewritten here.
         "themeDesignSystemKey": {
             "type": "generated",
             "generator": "switch",
@@ -437,6 +437,34 @@
                     {
                         "condition": "",
                         "value": "data-design-system=\"fluent2\""
+                    }
+                ]
+            }
+        },
+        // Basic keeps Fabric MDL2, so its root names no icon set.
+        "themeIconSet": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": " bit-icons=\"fluent\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": " bit-icons=\"material\""
+                    },
+                    {
+                        "condition": "(theme == 'Glass')",
+                        "value": " bit-icons=\"phosphor\""
+                    },
+                    {
+                        "condition": "(theme == 'Basic')",
+                        "value": ""
+                    },
+                    {
+                        "condition": "",
+                        "value": " bit-icons=\"fluent\""
                     }
                 ]
             }

@@ -11,7 +11,7 @@
 -->
 
 <html bit-theme-system bit-theme-persist bit-theme-view-transition bit-theme-color-meta
-      bit-theme-light="fluent2-light" bit-theme-dark="fluent2-dark" data-design-system="fluent2">
+      bit-theme-light="fluent2-light" bit-theme-dark="fluent2-dark" data-design-system="fluent2" bit-icons="fluent">
 <head>
     <base href="/">
     <meta charset="utf-8">
@@ -47,6 +47,15 @@
 <body class="bit-css-clr-bg-pri bit-css-clr-fg-pri bit-blazor-web">
     <link href="_content/Bit.BlazorUI/styles/bit.blazorui.css" rel="stylesheet" />
     <link href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" rel="stylesheet" />
+    <!--#if (theme == "Fluent2")-->
+    <link href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.fluent.css" rel="stylesheet" />
+    <!--#endif-->
+    <!--#if (theme == "Material")-->
+    <link href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.material.css" rel="stylesheet" />
+    <!--#endif-->
+    <!--#if (theme == "Glass")-->
+    <link href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.phosphor.css" rel="stylesheet" />
+    <!--#endif-->
     <link href="_content/Bit.BlazorUI.Assets/styles/bit.blazorui.assets.css" rel="stylesheet" />
     <link href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css" rel="stylesheet" />
     <!--#if (signalR == true)-->

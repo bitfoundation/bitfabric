@@ -22,6 +22,7 @@ public static class AppDesignSystems
     {
         CreateParameters = Fluent2DesignSystem.CreateParameters,
         ThemePresets = Fluent2DesignSystem.ThemePresets,
+        IconSet = "fluent",
         //#if (signalR == true)
         CreateAiChatParameters = Fluent2DesignSystem.CreateAiChatParameters
         //#endif
@@ -32,6 +33,7 @@ public static class AppDesignSystems
     {
         CreateParameters = MaterialDesignSystem.CreateParameters,
         ThemePresets = MaterialDesignSystem.ThemePresets,
+        IconSet = "material",
         FloatingLabels = true,
         //#if (signalR == true)
         CreateAiChatParameters = MaterialDesignSystem.CreateAiChatParameters
@@ -43,6 +45,8 @@ public static class AppDesignSystems
     {
         CreateParameters = GlassDesignSystem.CreateParameters,
         ThemePresets = GlassDesignSystem.ThemePresets,
+        // Phosphor's line is the closest to SF Symbols that every platform can draw.
+        IconSet = "phosphor",
         MoreAsMenu = true,
         //#if (signalR == true)
         CreateAiChatParameters = GlassDesignSystem.CreateAiChatParameters
@@ -50,7 +54,7 @@ public static class AppDesignSystems
     };
     //#endif
     //#if (theme == "Basic")
-    /// <summary>bit BlazorUI's Fluent 2 preset with no layer over it: no defaults and no page backgrounds of its own.</summary>
+    /// <summary>bit BlazorUI's Fluent 2 preset with no layer over it: no defaults, no page backgrounds and no icon set of its own.</summary>
     public static AppDesignSystem Basic { get; } = new("basic", "Basic");
     //#endif
 

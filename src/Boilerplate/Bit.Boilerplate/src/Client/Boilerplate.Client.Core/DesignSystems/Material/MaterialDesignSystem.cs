@@ -26,7 +26,7 @@ public static class MaterialDesignSystem
 
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
-        BitNavClassStyles navClasses = new() { Item = "m3-nav-item", SelectedItemContainer = "m3-nav-selected" };
+        BitNavClassStyles navClasses = new() { Item = "m3-nav-item", SelectedItemContainer = "m3-nav-selected bit-icon-filled" };
 
         return
         [
@@ -62,7 +62,7 @@ public static class MaterialDesignSystem
             new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked", Thumb = "m3-switch-thumb" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
             new BitSnackBarParams { Classes = new() { Container = "m3-snackbar" } },
-            new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected" } },
+            new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected bit-icon-filled" } },
             new BitNavParams { Classes = navClasses },
             new BitNavPanelParams { NavClasses = navClasses },
             new BitPivotParams { Classes = new() { HeaderItem = "m3-tab" } },

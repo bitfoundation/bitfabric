@@ -38,6 +38,8 @@ public class ThemeColorLiteralTests
 
     private static readonly Regex designSystemAttribute = new(@"\sdata-design-system=""(?<key>[^""]*)""", RegexOptions.Compiled);
 
+    private static readonly Regex iconSetAttribute = new(@"\sbit-icons=""(?<set>[^""]*)""", RegexOptions.Compiled);
+
     /// <summary>
     /// The page backgrounds of bit BlazorUI's own presets, which a design system without <see cref="AppDesignSystem.ThemePresets"/>
     /// of its own, such as Basic, keeps. Read before any test registers the app's design system's over them.
@@ -57,6 +59,26 @@ public class ThemeColorLiteralTests
 
             Assert.AreEqual(AppDesignSystems.Current.Key, designSystemAttribute.Match(html).Groups["key"].Value,
                 $"{page} names another design system than AppDesignSystems.Current on its root, so the app is drawn without its layer.");
+
+            Assert.AreEqual(AppDesignSystems.Current.IconSet ?? "", iconSetAttribute.Match(html).Groups["set"].Value,
+                $"{page} names another icon set than AppDesignSystems.Current's on its root, so its icons are drawn in another set.");
+        }
+    }
+
+    /// <summary>A set draws only where its stylesheet is linked, which every host page does under its design system's condition.</summary>
+    [TestMethod]
+    public void EveryHostPage_Should_LinkEachDesignSystemsIconSet()
+    {
+        string[] hostPages = [.. staticHostPages, "src/Server/Boilerplate.Server.Web/Components/App.razor", "src/Workbench/Components/App.razor"];
+
+        foreach (var page in hostPages)
+        {
+            var source = File.ReadAllText(Path.Combine(TemplateTree.Root, page.Replace('/', Path.DirectorySeparatorChar)));
+
+            foreach (var iconSet in AppDesignSystems.All.Select(designSystem => designSystem.IconSet).OfType<string>())
+            {
+                Assert.Contains($"_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.{iconSet}.css", source, $"{page} doesn't link the {iconSet} icon set.");
+            }
         }
     }
 
@@ -125,6 +147,7 @@ public class ThemeColorLiteralTests
             }
 
             Assert.AreEqual($"{AppDesignSystem.AttributeName}=\"{designSystem.Key}\"", SwitchValue(symbols, "themeDesignSystemKey", choice));
+            Assert.AreEqual(designSystem.IconSet is null ? "" : $" {AppDesignSystem.IconSetAttributeName}=\"{designSystem.IconSet}\"", SwitchValue(symbols, "themeIconSet", choice));
             Assert.Contains($"content=\"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeLightBackground", choice), choice);
             Assert.Contains($"content=\"{backgrounds[AppThemePresets.Dark]}\"", SwitchValue(symbols, "themeDarkBackground", choice), choice);
             Assert.Contains($"\"theme_color\": \"{backgrounds[AppThemePresets.Light]}\"", SwitchValue(symbols, "themeManifestColor", choice), choice);
@@ -134,7 +157,7 @@ public class ThemeColorLiteralTests
         {
             var html = File.ReadAllText(Path.Combine(TemplateTree.Root, page.Replace('/', Path.DirectorySeparatorChar)));
 
-            foreach (var symbol in (string[])["themeDesignSystemKey", "themeLightBackground", "themeDarkBackground"])
+            foreach (var symbol in (string[])["themeDesignSystemKey", "themeIconSet", "themeLightBackground", "themeDarkBackground"])
             {
                 Assert.Contains(symbols.GetProperty(symbol).GetProperty("replaces").GetString()!, html,
                     $"{page} no longer holds the text {symbol} replaces, so a project on another design system ships the default one's.");

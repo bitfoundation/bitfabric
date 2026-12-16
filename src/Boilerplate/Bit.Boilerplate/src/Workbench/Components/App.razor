@@ -41,6 +41,7 @@
 <html lang="@CultureInfo.CurrentUICulture.Name"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
       data-design-system="@((scenario?.DesignSystem ?? AppDesignSystems.Current).Key)"
+      bit-icons="@((scenario?.DesignSystem ?? AppDesignSystems.Current).IconSet)"
       style="@insetStyle"
       data-wb-motion="@(scenario?.ReducedMotion is true ? "reduce" : null)"
       data-wb-vision="@scenario?.Vision?.ToString().ToLowerInvariant()"
@@ -59,6 +60,15 @@
 <body class="@BitCss.Class.Color.Background.Primary.Main @BitCss.Class.Color.Foreground.Primary.Main @(isPreview ? "wb-preview-body" : "wb-body") @(scenario is { Backdrop: null } && scenario.DevicePreset.IsHandheld ? "bit-blazor-hybrid wb-touch" : null)">
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI/styles/bit.blazorui.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.css" />
+    @*#if (theme == "Fluent2")*@
+    <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.fluent.css" />
+    @*#endif*@
+    @*#if (theme == "Material")*@
+    <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.material.css" />
+    @*#endif*@
+    @*#if (theme == "Glass")*@
+    <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Icons/styles/bit.blazorui.icons.phosphor.css" />
+    @*#endif*@
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Assets/styles/bit.blazorui.assets.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css" />
     <Link rel="stylesheet" Href="_content/Bit.BlazorUI.Extras/styles/bit.blazorui.fluent2.css" />
