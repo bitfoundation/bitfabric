@@ -10,6 +10,7 @@ $fluent2-colors: (
     colorNeutralForeground3: (#616161, #ADADAD),
     colorNeutralForeground3Hover: (#424242, #D6D6D6),
     colorNeutralForeground4: (#707070, #999999),
+    colorNeutralForeground1Static: (#242424, #242424),
     colorNeutralForegroundDisabled: (#BDBDBD, #5C5C5C),
     colorNeutralForegroundOnBrand: (#FFFFFF, #FFFFFF),
     colorNeutralForegroundInverted: (#FFFFFF, #242424),
@@ -26,6 +27,7 @@ $fluent2-colors: (
     colorNeutralBackground4: (#F0F0F0, #0A0A0A),
     colorNeutralBackground6: (#E6E6E6, #333333),
     colorNeutralBackgroundInverted: (#292929, #FFFFFF),
+    colorNeutralBackgroundAlpha: (rgba(255, 255, 255, 0.5), rgba(26, 26, 26, 0.5)),
     colorNeutralBackgroundDisabled: (#F0F0F0, #141414),
     colorSubtleBackgroundHover: (#F5F5F5, #383838),
     colorSubtleBackgroundPressed: (#E0E0E0, #2E2E2E),
@@ -49,6 +51,7 @@ $fluent2-colors: (
     colorBrandBackgroundHover: (#115EA3, #0F6CBD),
     colorBrandBackgroundPressed: (#0C3B5E, #0C3B5E),
     colorBrandBackground2: (#EBF3FC, #082338),
+    colorBrandBackgroundInvertedSelected: (#CFE4FA, #CFE4FA),
     colorCompoundBrandBackground: (#0F6CBD, #479EF5),
     colorCompoundBrandBackgroundHover: (#115EA3, #62ABF5),
     colorCompoundBrandBackgroundPressed: (#0F548C, #2886DE),
@@ -56,7 +59,7 @@ $fluent2-colors: (
     colorBrandForegroundLink: (#115EA3, #479EF5),
     colorBrandForegroundLinkHover: (#0F548C, #62ABF5),
     colorBrandForegroundLinkPressed: (#0C3B5E, #2886DE),
-    colorBrandStroke2: (#B4D6FA, #0E4775),
+    colorBrandStroke2Contrast: (#B4D6FA, #0E4775),
     colorStatusSuccessBackground1: (#F1FAF1, #052505),
     colorStatusSuccessForeground1: (#0E700E, #54B054),
     colorStatusWarningBackground1: (#FFF9F5, #4A1E04),
@@ -66,6 +69,10 @@ $fluent2-colors: (
     colorStatusDangerForeground1: (#B10E1C, #DC626D),
     colorPaletteRedBorder2: (#D13438, #E37D80),
     colorPaletteRedForeground3: (#D13438, #E37D80),
+    colorPaletteRedBackground3: (#D13438, #D13438),
+    colorPaletteMarigoldBackground3: (#EAA300, #EAA300),
+    colorPaletteLightGreenForeground3: (#13A10E, #3DB838),
+    colorPaletteBerryForeground3: (#C239B3, #D161C4),
 );
 
 @mixin fluent2-color-tokens($theme) {
