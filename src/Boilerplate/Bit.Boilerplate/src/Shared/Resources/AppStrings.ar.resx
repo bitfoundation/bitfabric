@@ -2933,7 +2933,7 @@
     <value>{0} صفوف</value>
   </data>
   <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>صف واحد</value>
+    <value>{0} صف</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>عرض التغييرات</value>
@@ -2999,7 +2999,7 @@
     <value>{0} تغييرات منذ {1}</value>
   </data>
   <data name="AuditChangesSinceOne" xml:space="preserve">
-    <value>تغيير واحد منذ {1}</value>
+    <value>{0} تغيير منذ {1}</value>
   </data>
   <data name="AuditHistoryFailed" xml:space="preserve">
     <value>تعذّر تحميل السجل.</value>

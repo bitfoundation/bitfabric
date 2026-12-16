@@ -13610,7 +13610,7 @@
     <value>{0} صفوف</value>
   </data>
   <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>صف واحد</value>
+    <value>{0} صف</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>عرض التغييرات</value>
