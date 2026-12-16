@@ -75,7 +75,7 @@ public static partial class MauiProgram
         //#endif
         //-:cnd:noEmit
 
-        SavedAppSettingsService.Load(builder.Configuration.AddSavedAppSettings<ClientMauiSettings>(), Preferences.Get(SavedAppSettingsService.StorageKey, null));
+        SavedAppSettingsService.Load(builder.Configuration.AddSavedAppSettings<ClientMauiSettings>(), () => Preferences.Get(SavedAppSettingsService.StorageKey, null));
 
         builder.ConfigureServices();
 
