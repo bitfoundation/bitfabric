@@ -35,6 +35,9 @@
         <Using Include="Boilerplate.Server.Api.Features.Identity.HealthChecks" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Resources" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Components" />
+        <Using Include="Boilerplate.Server.Api.Features.Audit" />
+        <Using Include="Boilerplate.Shared.Features.Audit" />
+        <Using Include="Boilerplate.Shared.Features.Audit.Dtos" />
         <Using Include="Microsoft.EntityFrameworkCore.Migrations" />
         <Using Include="Microsoft.EntityFrameworkCore.Metadata.Builders" />
         <Using Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />

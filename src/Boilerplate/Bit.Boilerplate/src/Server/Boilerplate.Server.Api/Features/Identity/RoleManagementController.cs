@@ -251,6 +251,14 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
 
         foreach (var claim in claims)
         {
+            var existing = await (ClaimGrantRules.IsSingleValued(claim.ClaimType)
+                ? DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType)
+                : DbContext.RoleClaims.Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType && rc.ClaimValue == claim.ClaimValue)).ToListAsync(cancellationToken);
+
+            if (existing is [var same] && same.ClaimValue == claim.ClaimValue)
+                continue;
+
+            DbContext.RoleClaims.RemoveRange(existing);
             await DbContext.RoleClaims.AddAsync(new()
             {
                 RoleId = role.Id,
@@ -259,30 +267,7 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             }, cancellationToken);
         }
 
-        await DbContext.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
-        {
-            await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
-
-            foreach (var claim in claims)
-            {
-                if (ClaimGrantRules.IsSingleValued(claim.ClaimType))
-                {
-                    await DbContext.RoleClaims
-                        .Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType)
-                        .ExecuteDeleteAsync(cancellationToken);
-                }
-                else
-                {
-                    await DbContext.RoleClaims
-                        .Where(rc => rc.RoleId == role.Id && rc.ClaimType == claim.ClaimType && rc.ClaimValue == claim.ClaimValue)
-                        .ExecuteDeleteAsync(cancellationToken);
-                }
-            }
-
-            await DbContext.SaveChangesAsync(cancellationToken); // Saves Added role claims above.
-
-            await transaction.CommitAsync(cancellationToken);
-        });
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     [HttpPost("{roleId}")]
@@ -403,7 +388,10 @@ public partial class RoleManagementController : AppControllerBase, IRoleManageme
             throw new BadRequestException(Localizer[nameof(AppStrings.UserCantUnassignAllGlobalAdminsErrorMessage)]);
         }
 
-        await DbContext.UserRoles.Where(ur => ur.RoleId == role.Id).ExecuteDeleteAsync(cancellationToken);
+        // With their users, so each member's row names them without a query of its own.
+        DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.RoleId == role.Id).Include(ur => ur.User).ToListAsync(cancellationToken));
+
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     //#if (notification == true || signalR == true)

@@ -5787,6 +5787,9 @@
     <data name="AuditLogBoardVersion3" xml:space="preserve">
         <value>صفحه‌ی Users فیچر خودش را گرفت: Users_Manage_Global.</value>
     </data>
+    <data name="AuditLogBoardVersion4" xml:space="preserve">
+        <value>در اپ ساخته شد: صفحه‌ها حالا صفحه‌های خودِ اپ‌اند.</value>
+    </data>
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>فعالیت‌های شما</value>
     </data>
@@ -5822,6 +5825,30 @@
     </data>
     <data name="ProductHistoryWithoutAudit" xml:space="preserve">
         <value>بدون Audit_View</value>
+    </data>
+    <data name="ActivityLogItem" xml:space="preserve">
+        <value>ردیف‌ها</value>
+    </data>
+    <data name="ActivityLogItemAll" xml:space="preserve">
+        <value>همه‌ی موارد</value>
+    </data>
+    <data name="ActivityLogItemProduct" xml:space="preserve">
+        <value>یک محصول (Model 3)</value>
+    </data>
+    <data name="ActivityLogRow" xml:space="preserve">
+        <value>جزئیات ردیف</value>
+    </data>
+    <data name="ProductHistoryPanel" xml:space="preserve">
+        <value>پنل تاریخچه</value>
+    </data>
+    <data name="AuditPanelClosed" xml:space="preserve">
+        <value>بسته</value>
+    </data>
+    <data name="AuditPanelOpen" xml:space="preserve">
+        <value>باز</value>
+    </data>
+    <data name="SettingsSectionActivity" xml:space="preserve">
+        <value>فعالیت شما</value>
     </data>
     <!--#endif-->
 </root>

@@ -133,6 +133,11 @@ public static partial class Program
                                                                        Cron.Daily);
         scheduled.Add(UserSessionsRetentionJobRunner.RecurringJobId);
 
+        recurringJobManager.AddOrUpdate<Features.Audit.AuditEntriesRetentionJobRunner>(Features.Audit.AuditEntriesRetentionJobRunner.RecurringJobId,
+                                                                                      runner => runner.EnforceRetention(CancellationToken.None),
+                                                                                      Cron.Daily);
+        scheduled.Add(Features.Audit.AuditEntriesRetentionJobRunner.RecurringJobId);
+
         recurringJobManager.AddOrUpdate<UnconfirmedUsersRetentionJobRunner>(UnconfirmedUsersRetentionJobRunner.RecurringJobId,
                                                                            runner => runner.EnforceRetention(CancellationToken.None),
                                                                            Cron.Daily);

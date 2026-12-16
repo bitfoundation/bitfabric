@@ -114,6 +114,8 @@ public partial class AppDbContext
         {
             OnSavingChanges();
 
+            RecordAuditEntries(async: false, CancellationToken.None).AsTask().GetAwaiter().GetResult();
+
 #pragma warning disable NonAsyncEFCoreMethodsUsageAnalyzer
             return base.SaveChanges(acceptAllChangesOnSuccess);
 #pragma warning restore NonAsyncEFCoreMethodsUsageAnalyzer
@@ -129,6 +131,8 @@ public partial class AppDbContext
         try
         {
             OnSavingChanges();
+
+            await RecordAuditEntries(async: true, cancellationToken);
 
             return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
         }

@@ -126,7 +126,8 @@ public static class WorkbenchBoardCatalog
             [
                 new(1, "2026-12-14T17:18:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion1)),
                 new(2, "2026-12-14T19:30:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion2)),
-                new(3, "2026-12-14T22:30:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion3))
+                new(3, "2026-12-14T22:30:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion3)),
+                new(4, "2026-12-16T16:45:00+01:00", nameof(WorkbenchStrings.AuditLogBoardVersion4))
             ]
         },
         //#endif

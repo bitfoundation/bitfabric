@@ -11,6 +11,7 @@ public class SettingsUITests : SettingsPageTest
         AppStrings.AccountTitle,
         AppStrings.TfaTitle,
         AppStrings.SessionsTitle,
+        AppStrings.AuditActivityTitle,
         AppStrings.PrivacyTitle,
         //#if (ads == true)
         AppStrings.UpgradeTitle,

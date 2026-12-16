@@ -1,0 +1,71 @@
+@using Boilerplate.Shared.Features.Audit
+@inherits AppComponentBase
+
+@* Every row of one item, newest first: who changed what, and from which device, with a link to the activity log on it. *@
+<BitPanel IsOpen="IsOpen" IsOpenChanged="WrapHandled(async (bool isOpen) => await IsOpenChanged.InvokeAsync(isOpen))"
+          Size="420" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
+    <Header>
+        <div class="panel-header">
+            <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
+            @if (status is AuditListStatus.Ready)
+            {
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
+                    @Localizer[totalCount == 1 ? nameof(AppStrings.AuditChangesSinceOne) : nameof(AppStrings.AuditChangesSince), totalCount, Text.ShortDate(history[^1].At)]
+                </BitText>
+            }
+        </div>
+    </Header>
+    <Body>
+        @switch (status)
+        {
+            case AuditListStatus.Loading:
+                @for (var i = 0; i < 3; i++)
+                {
+                    <div class="event placeholder">
+                        <BitShimmer Circle Height="2rem" Width="2rem" />
+                        <div class="placeholder-lines"><BitShimmer Height="0.875rem" Width="60%" /><BitShimmer Height="0.75rem" Width="40%" /></div>
+                    </div>
+                }
+                break;
+            case AuditListStatus.Failed:
+                <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditHistoryFailed)]">
+                    <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Load)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+                </BitEmptyState>
+                break;
+            case AuditListStatus.Empty:
+                <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditHistoryEmpty)]" Description="@Localizer[nameof(AppStrings.AuditHistoryEmptyDescription)]" />
+                break;
+            default:
+                <ol class="events">
+                    @foreach (var entry in history)
+                    {
+                        <li @key="entry.Id" class="event">
+                            @if (AuditText.IsBySystem(entry))
+                            {
+                                <span class="system-avatar"><BitIcon IconName="@BitIconName.Robot" /></span>
+                            }
+                            else
+                            {
+                                <BitPersona Size="BitPersonaSize.Size32" HidePersonaDetails PrimaryText="@Text.WhoName(entry)" />
+                            }
+                            <div class="event-body">
+                                @{ var (before, after) = Text.HistorySentence(entry); }
+                                <BitText Typography="BitTypography.Body2">@before<b>@Text.WhoName(entry)</b>@after</BitText>
+                                <AuditChanges Changes="entry.Changes" />
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
+                                    @Text.Day(entry.At), @Text.Time(entry.At)@if (string.IsNullOrEmpty(entry.Device) is false)
+                                    {
+                                        <text> · </text><bdi>@entry.Device</bdi>
+                                    }
+                                </BitText>
+                            </div>
+                        </li>
+                    }
+                </ol>
+                break;
+        }
+    </Body>
+    <Footer>
+        <BitButton Variant="BitVariant.Text" IconName="@BitIconName.FullHistory" Href="@ActivityLogUrl">@Localizer[nameof(AppStrings.AuditShowInActivityLog)]</BitButton>
+    </Footer>
+</BitPanel>

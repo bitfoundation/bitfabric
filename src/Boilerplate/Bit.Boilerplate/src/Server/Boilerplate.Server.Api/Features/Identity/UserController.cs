@@ -89,6 +89,7 @@ public partial class UserController : AppControllerBase, IUserController
             .FirstOrDefaultAsync(us => us.Id == id && us.UserId == userId, cancellationToken) ?? throw new ResourceNotFoundException().WithData("Reason", "User session not found.");
 
         DbContext.UserSessions.Remove(userSession);
+        await DbContext.AuditSessionRevoked(userSession, cancellationToken);
         await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
@@ -194,6 +195,9 @@ public partial class UserController : AppControllerBase, IUserController
 
             throw new ResourceValidationException(result.Errors.Select(err => new LocalizedString(err.Code, err.Description)).ToArray());
         }
+
+        DbContext.AuditAccount(AuditAction.PasswordChanged, user!);
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     /// <summary>
@@ -413,10 +417,14 @@ public partial class UserController : AppControllerBase, IUserController
             else if (await userManager.VerifyTwoFactorTokenAsync(user, userManager.Options.Tokens.AuthenticatorTokenProvider, request.TwoFactorCode) is false)
                 throw new BadRequestException(Localizer[nameof(AppStrings.TfaInvalidCodeError)]);
 
+            if (user.TwoFactorEnabled is false)
+                DbContext.AuditAccount(AuditAction.TwoFactorEnabled, user);
             await userManager.SetTwoFactorEnabledAsync(user, true);
         }
         else if (request.Enable is false || request.ResetSharedKey)
         {
+            if (user.TwoFactorEnabled)
+                DbContext.AuditAccount(AuditAction.TwoFactorDisabled, user);
             await userManager.SetTwoFactorEnabledAsync(user, false);
         }
 
@@ -649,7 +657,6 @@ public partial class UserController : AppControllerBase, IUserController
         var userId = User.GetUserId();
 
         var membership = await DbContext.TenantMemberships
-            .AsNoTracking()
             .FirstOrDefaultAsync(tm => tm.UserId == userId && tm.TenantId == tenantId, cancellationToken)
             ?? throw new ResourceNotFoundException().WithData("Reason", "Tenant user not found.");
 
@@ -667,16 +674,16 @@ public partial class UserController : AppControllerBase, IUserController
         {
             await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
 
-            var membershipToLeave = DbContext.TenantMemberships.Where(tm => tm.UserId == userId && tm.TenantId == tenantId);
-
             if (isDecliningAPendingInvitation)
             {
-                await membershipToLeave.ExecuteDeleteAsync(cancellationToken);
+                DbContext.TenantMemberships.Remove(membership);
             }
             else
             {
-                await membershipToLeave.ExecuteUpdateAsync(tm => tm.SetProperty(t => t.AcceptedOn, (DateTimeOffset?)null), cancellationToken);
+                membership.AcceptedOn = null;
             }
+
+            await DbContext.SaveChangesAsync(acceptAllChangesOnSuccess: false, cancellationToken);
 
             var grantedSessionIds = DbContext.OAuthGrants.Select(grant => grant.UserSessionId);
 
@@ -690,6 +697,8 @@ public partial class UserController : AppControllerBase, IUserController
 
             await transaction.CommitAsync(cancellationToken);
         });
+
+        DbContext.ChangeTracker.AcceptAllChanges();
     }
     //#endif
 

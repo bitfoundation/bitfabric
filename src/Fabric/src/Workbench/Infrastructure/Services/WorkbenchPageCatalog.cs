@@ -1,3 +1,4 @@
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Bit.Fabric.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -120,6 +121,7 @@ public static class WorkbenchPageCatalog
                     new(PageUrls.SettingsSections.Account, nameof(WorkbenchStrings.SettingsSectionAccount)),
                     new(PageUrls.SettingsSections.Tfa, nameof(WorkbenchStrings.SettingsSectionTfa)),
                     new(PageUrls.SettingsSections.Sessions, nameof(WorkbenchStrings.SettingsSectionSessions)),
+                    new(PageUrls.SettingsSections.Activity, "Your activity"),
                     new(PageUrls.SettingsSections.Privacy, nameof(WorkbenchStrings.SettingsSectionPrivacy)),
                 ]),
                 new(SettingsSampleAccount.TwoFactorSwitch, nameof(WorkbenchStrings.SettingsSwitchTwoFactor),
@@ -137,6 +139,34 @@ public static class WorkbenchPageCatalog
                 [
                     new("recent", nameof(WorkbenchStrings.SettingsConfirmRecent)),
                     new(WorkbenchElevation.AskCase, nameof(WorkbenchStrings.SettingsConfirmAsk))
+                ])
+            ]
+        },
+        new("activity-mine",
+            "Your activity",
+            "Settings > Activity: what the signed-in user did and what was done to their account, from every device, by day",
+            BitIconName.History,
+            // The app's own section of its settings page, on the activity log's sample rows (See ActivityHost).
+            typeof(ActivityHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitButton", "BitShimmer", "BitEmptyState", "BitPersona"],
+            "See what you did, on every device"),
+        new(ActivityLogHost.PageKey,
+            "Activity log",
+            "Management > Activity log: who in the team did what to its projects, alerts, status pages, incidents, settings and members, and when, with filters and each row's details",
+            BitIconName.FullHistory,
+            // The app's own page, on the activity log's sample rows (See ActivityLogHost).
+            typeof(ActivityLogHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitDropdown", "BitPanel", "BitTag"],
+            "Who did what, and when")
+        {
+            Switches =
+            [
+                new(ActivityLogHost.RowSwitch, "Row details",
+                [
+                    new("closed", "Closed"),
+                    new(ActivityLogHost.Open, "Open")
                 ])
             ]
         },

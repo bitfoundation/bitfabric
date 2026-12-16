@@ -155,6 +155,8 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         userClaimsPrincipalFactory.SessionClaims.Add(new(AppClaimTypes.SESSION_ID, userSession.Id.ToString()));
 
+        var wasLockedOut = await userManager.IsLockedOutAsync(user);
+
         var (signInResult, firstStepAuthenticationMethod) = isOtpSignIn
             ? await signInManager.OtpSignIn(user, request.Otp!)
             : (await signInManager.PasswordSignInAsync(user, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password");
@@ -170,17 +172,29 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsNotConfirmed)]).WithData("UserId", user.Id);
         }
 
+        var failure = isOtpSignIn ? "WrongCode" : "WrongPassword";
+
         if (signInResult.IsLockedOut)
+        {
+            if (wasLockedOut is false)
+                await RecordFailedSignIn(user, failure, cancellationToken);
             throw UserLockedOutException(user);
+        }
+
+        string? secondFactor = null;
 
         if (signInResult.RequiresTwoFactor)
         {
             if (string.IsNullOrWhiteSpace(request.TwoFactorCode) is false)
             {
-                signInResult = await TwoFactorSignIn(user, request.TwoFactorCode);
+                failure = "WrongTwoFactorCode";
+                (signInResult, secondFactor) = await TwoFactorSignIn(user, request.TwoFactorCode);
 
                 if (signInResult.IsLockedOut)
+                {
+                    await RecordFailedSignIn(user, failure, cancellationToken);
                     throw UserLockedOutException(user);
+                }
             }
             else
             {
@@ -190,7 +204,10 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         }
 
         if (signInResult.Succeeded is false)
+        {
+            await RecordFailedSignIn(user, failure, cancellationToken);
             throw new UnauthorizedException(Localizer[nameof(AppStrings.InvalidUserCredentials)]).WithData(new() { { "UserId", user.Id }, { "Identifier", request } });
+        }
 
         userSession.AuthenticationMethod = firstStepAuthenticationMethod;
         // Success with two-factor on means the second step just passed - SignInOrTwoFactorAsync allows no other way.
@@ -198,7 +215,15 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
         await DbContext.UserSessions.AddAsync(userSession, cancellationToken);
         user.TwoFactorTokenRequestedOn = null;
+        var signInRow = await RecordSignIn(user,
+            //#if (multitenant == true)
+            tenantId,
+            //#endif
+            firstStepAuthenticationMethod, secondFactor, cancellationToken);
         await DbContext.SaveChangesAsync(cancellationToken);
+
+        if (signInRow.Alerted)
+            await SendNewSignInAlert(user, signInRow, cancellationToken);
 
         await EnforcePrivilegedSessionsCap(userSession, cancellationToken);
     }
@@ -209,19 +234,21 @@ public partial class IdentityController : AppControllerBase, IIdentityController
         return new BadRequestException(Localizer[nameof(AppStrings.UserLockedOut), tryAgainIn.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("UserId", user.Id).WithExtensionData("TryAgainIn", tryAgainIn);
     }
 
-    private async Task<Microsoft.AspNetCore.Identity.SignInResult> TwoFactorSignIn(User user, string code)
+    /// <summary>The result, and the second factor that passed: a recovery code, the code the app sent, or an authenticator app's.</summary>
+    private async Task<(Microsoft.AspNetCore.Identity.SignInResult result, string? secondFactor)> TwoFactorSignIn(User user, string code)
     {
         var result = await signInManager.TwoFactorRecoveryCodeSignInAsync(code);
+        string? secondFactor = "RecoveryCode";
 
         if (result.Succeeded is false)
         {
             var authenticatorProvider = userManager.Options.Tokens.AuthenticatorTokenProvider;
 
-            result = await userManager.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultPhoneProvider, code)
-                ? await signInManager.TwoFactorSignInAsync(TokenOptions.DefaultPhoneProvider, code, false, false)
+            (result, secondFactor) = await userManager.VerifyTwoFactorTokenAsync(user, TokenOptions.DefaultPhoneProvider, code)
+                ? (await signInManager.TwoFactorSignInAsync(TokenOptions.DefaultPhoneProvider, code, false, false), "Code")
                 : await userManager.VerifyTwoFactorTokenAsync(user, authenticatorProvider, code)
-                    ? await signInManager.TwoFactorAuthenticatorSignInAsync(code, false, false)
-                    : await FailedTwoFactorSignIn(user);
+                    ? (await signInManager.TwoFactorAuthenticatorSignInAsync(code, false, false), "Authenticator")
+                    : (await FailedTwoFactorSignIn(user), null);
         }
 
         if (result.Succeeded is true && user.OtpRequestedOn != null)
@@ -233,7 +260,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
                 throw new ResourceValidationException(updateResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
         }
 
-        return result;
+        return (result, result.Succeeded ? secondFactor : null);
     }
 
     /// <summary>
@@ -626,7 +653,11 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             : (await signInManager.PasswordSignInAsync(user!, request.Password!, isPersistent: false, lockoutOnFailure: true), authenticationMethod: "Password");
 
         if (signInResult.RequiresTwoFactor is false)
+        {
+            if (signInResult.Succeeded is false && signInResult.IsNotAllowed is false)
+                await RecordFailedSignIn(user, isOtpSignIn ? "WrongCode" : "WrongPassword", cancellationToken);
             throw new BadRequestException().WithData("UserId", user.Id);
+        }
 
         var tryAgainIn = AppSettings.Identity.TwoFactorTokenLifetime - (TimeProvider.GetUtcNow() - user.TwoFactorTokenRequestedOn);
 

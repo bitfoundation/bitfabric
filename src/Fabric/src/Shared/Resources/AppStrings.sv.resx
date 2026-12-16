@@ -13324,6 +13324,12 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>Ändra affärsinställningar, som lösenordsregler och hur länge inloggningskoder gäller, på sidan Appinställningar.</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>Visa aktivitetsloggen</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>Se vem som ändrade vad och när, i aktivitetsloggen.</value>
+  </data>
   <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
     <value>Minsta lösenordslängd</value>
   </data>
@@ -13359,6 +13365,12 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>Ett konto som aldrig har bekräftat sin e-post eller sitt telefonnummer och aldrig har loggat in tas bort efter denna tid.</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>Spara aktivitetsloggen i</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>En rad i aktivitetsloggen tas bort efter detta.</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>Enheter med administratörsåtkomst</value>
@@ -13512,5 +13524,383 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
     <value>Servern upprätthåller varje brytare, så en app som redan är öppen kan inte ta sig runt den. Ett samtal som redan pågår avslutas vid sin tidsgräns.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>Din aktivitet</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>Dina ändringar, inloggningar och säkerhetshändelser</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>Vad du har gjort och vad som har gjorts med ditt konto. Sparas i ett år.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>Visa</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>Inloggningar och säkerhet</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>Din aktivitet kunde inte läsas in.</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>Kontrollera din anslutning och försök igen.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>Inget här än</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>Det du lägger till, ändrar eller tar bort visas här, liksom dina inloggningar och säkerhetsändringar.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>Ny IP: vi har skickat ett e-postmeddelande och ett sms till dig</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>Visa äldre</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>Det är allt från det senaste året.</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>Aktivitetslogg</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>Vem gjorde vad, och när.</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>Sök objekt och personer</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>Person</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>Objekt</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>Alla</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>Alla objekt</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>Alla åtgärder</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>I dag</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>I går</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>Senaste 7 dagarna</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>Senaste 30 dagarna</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>Senaste året</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} rader</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} rad</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>Visa ändringar</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>Dölj ändringar</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>Före</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>Efter</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>Aktivitetsloggen kunde inte läsas in.</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>Inget har hänt än</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>När någon lägger till, ändrar eller tar bort något, eller loggar in, visas det här.</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>När</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>Vem</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>Ändringar</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>Från</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>Enhet</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>IP-adress</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>Vad som ändrades</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>Öppna {0}</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>Rader kan inte ändras eller tas bort. De rensas efter ett år.</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>Någon försökte logga in på {0} men misslyckades.</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>blev</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>Återställd</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>Tillagd</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>Ändrad</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>Borttagen</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>Loggade in</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>Misslyckad inloggning</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>Bytte lösenord</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>Aktiverade tvåfaktor</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>Inaktiverade tvåfaktor</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>Avslutade en session</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>Gav en funktion</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>Tog bort en funktion</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>Ändrade en kvot</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>Lade till en medlem</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>Tog bort en medlem</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>Exporterade personuppgifter</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>Gav en funktion till</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>Tog bort en funktion från</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>Ändrade en kvot för</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>Lade till en medlem i</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>Tog bort en medlem från</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>skapade ditt konto</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>ändrade ditt konto</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>avslutade din session</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>exporterade dina personuppgifter</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>lade till dig i</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>tog bort dig från</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>gav dig en funktion</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>tog bort en funktion från dig</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>ändrade din kvot</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>Lade till {0}</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>Ändrade {0}</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>Raderade {0}</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>Återställde {0}</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>Användare</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>Användargrupp</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>Inställning</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>Någon</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>Borttagen användare</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>Värde</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>Funktion</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>Medlem</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>Metod</value>
+  </data>
+  <data name="AuditFieldChannels" xml:space="preserve">
+    <value>Kod skickad via</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>Andra faktor</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>Orsak</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>Utelåst</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>E-postkod</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>Telefonkod</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>Pushnotis</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>Extern inloggning</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>Nyckel</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>Autentiseringsapp</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>Skickad kod</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>Fel lösenord</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>Fel kod</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>Fel tvåfaktorkod</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>Obegränsat</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>Nej</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>+{0} till</value>
+  </data>
+  <data name="AuditItemAlertRoute" xml:space="preserve">
+    <value>Larmväg</value>
+  </data>
+  <data name="AuditItemMaintenanceWindow" xml:space="preserve">
+    <value>Underhållsfönster</value>
+  </data>
+  <data name="AuditItemIncident" xml:space="preserve">
+    <value>Incident</value>
+  </data>
+  <data name="AuditItemStatusComponent" xml:space="preserve">
+    <value>Del av statussidan</value>
+  </data>
+  <data name="AuditItemSlaSettings" xml:space="preserve">
+    <value>SLA-inställningar</value>
+  </data>
+  <data name="AuditItemScanSettings" xml:space="preserve">
+    <value>Skanningsinställningar</value>
+  </data>
+  <data name="AuditItemLicense" xml:space="preserve">
+    <value>Licens</value>
+  </data>
+  <data name="AuditFieldConnection" xml:space="preserve">
+    <value>Anslutning</value>
+  </data>
+  <data name="AuditFieldStep" xml:space="preserve">
+    <value>Steg</value>
+  </data>
+  <data name="AuditFieldWebhookFormat" xml:space="preserve">
+    <value>Webhook-format</value>
+  </data>
+  <data name="AuditFieldStartsAt" xml:space="preserve">
+    <value>Börjar</value>
+  </data>
+  <data name="AuditFieldEndsAt" xml:space="preserve">
+    <value>Slutar</value>
+  </data>
+  <data name="AuditFieldLanguages" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="AuditFieldUpdate" xml:space="preserve">
+    <value>Uppdatering</value>
+  </data>
+  <data name="AuditFieldPlan" xml:space="preserve">
+    <value>Plan</value>
   </data>
 </root>

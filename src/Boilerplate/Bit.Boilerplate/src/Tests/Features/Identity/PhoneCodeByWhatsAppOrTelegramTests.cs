@@ -4,6 +4,7 @@ using System.Collections.Concurrent;
 using Microsoft.Extensions.Time.Testing;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Server.Api;
@@ -211,7 +212,7 @@ public class PhoneCodeByWhatsAppOrTelegramTests
             await identityController.SendResetPasswordToken(new() { PhoneNumber = n }, cancellationToken);
         }
 
-        clock.Advance(server.ApiApp.Services.GetRequiredService<ServerApiSettings>().Identity.ResetPasswordTokenLifetime - TimeSpan.FromSeconds(5));
+        clock.Advance(server.ApiApp.Services.GetRequiredService<IOptions<ServerApiSettings>>().Value.Identity.ResetPasswordTokenLifetime - TimeSpan.FromSeconds(5));
         await Tap(PhoneCodeChannel.WhatsApp);
         await Tap(PhoneCodeChannel.Telegram);
 

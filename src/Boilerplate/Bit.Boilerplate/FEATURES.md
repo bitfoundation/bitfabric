@@ -67,6 +67,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Short-lived tokens that renew** (`specs/sessions.md`): Access expires quickly and renews silently, so a stolen token is worth little.
 - **Active sessions** (`specs/sessions.md`): Users see every device signed in to their account.
 - **Sign out other devices** (`specs/sessions.md`): Users end any session, or all of them, from anywhere.
+- **New sign-in alerts** (`specs/audit-log.md`): Users are told by email, text and push when their account is signed into from an IP address it hasn't used.
+- **Your activity** (`specs/audit-log.md`): Users see their own changes, sign-ins and failed sign-ins, and what others did to their account.
 - **Password change ends other sessions** (`specs/sessions.md`): Changing the password or revoking a session invalidates every token issued before.
 - **Sign-out across tabs**: Signing out in one tab signs out every open tab.
 - **Limit on devices** (`specs/sessions.md`): Caps how many devices one account may use at once.
@@ -121,7 +123,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Database schema stays private**: Clients get shaped data objects, never the database tables themselves.
 - **Validation on the server**: Every input is checked on the server, whatever the client did.
 - **One set of validation rules**: Forms show the same rules the server enforces, written once.
-- **Edit conflict protection**: Two people editing one record can't silently overwrite each other.
+- **Edit conflict protection**: Two people editing one record can't silently overwrite each other, or delete a copy someone changed since.
+- **Change history** (`specs/audit-log.md`): Each record keeps who changed what and when, each field with its value before and after.
 - **Migration rollback on a failed deploy**: A release that fails takes its schema change back with it.
 - **Paging, filtering and sorting on the server**: Long lists load page by page, with filters and sorting done by the database.
 <!--#if ((module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer"))-->
@@ -374,6 +377,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Customer organizations for staff**: Staff see and manage the customer organizations. This project was created without it: the `template-diff` skill brings it in with `multitenant == true`.
 <!--#endif-->
 - **A user's data for staff** (`specs/profile-and-privacy.md`): Staff export a user's personal data when the user asks for it by email.
+- **Audit log** (`specs/audit-log.md`): Who did what, and when, for staff to look up, filter and export to CSV or Excel.
 - **Diagnostics screen**: One screen shows the version, settings and checks needed to troubleshoot.
 
 ## Security
@@ -394,7 +398,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Secure storage on devices**: Tokens on phones and desktops sit in the system's secure storage.
 - **Key rotation**: Signing keys and certificates are replaced without signing everyone out.
 - **No account enumeration**: Sign-in and reset answers don't reveal which emails have accounts.
-- **Security event log**: Sign-ins, failures and permission changes are recorded.
+- **Security event log** (`specs/audit-log.md`): Sign-ins, failures and permission changes are recorded.
 - **Two-factor required where it matters**: Staff areas and sensitive actions can demand a second factor.
 - **Vulnerable package alerts**: Packages with known vulnerabilities are flagged automatically.
 - **Scans of the live app** (bit Fabric): The deployed app is checked regularly for weaknesses visitors could find.
@@ -425,6 +429,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Opt out of processing**: Users refuse marketing, analytics or profiling, and the app honors it. This project was created without it: the `template-diff` skill brings it in with `appInsights == true || ads == true`.
 <!--#endif-->
 - **Retention rules**: Data is deleted automatically once it's no longer needed.
+- **Record of data exports** (`specs/audit-log.md`): Each export of personal data records who took whose data, and when.
 - **Data residency**: You choose the country where data is stored.
 - **iOS privacy manifest**: The iOS app declares the data and APIs it uses, as Apple requires.
 - **Sign-in data kept out of device backups**: Tokens aren't copied into the phone's cloud backup.

@@ -102,25 +102,34 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
                 throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringEachAlertNeedsATarget)]);
         }
 
+        // The environment tracked too, so the activity log names each route by it.
+        await DbContext.Monitorings.Where(monitoring => monitoring.Id == project.Id).LoadAsync(cancellationToken);
+
+        // Changed in place, so the activity log shows what changed on each route rather than all of them deleted and added.
         var existing = await DbContext.ProjectAlertRoutes.Where(route => route.MonitoringId == project.Id).ToListAsync(cancellationToken);
         var culture = CultureInfo.CurrentUICulture.Name;
 
-        DbContext.ProjectAlertRoutes.RemoveRange(existing);
-        await DbContext.ProjectAlertRoutes.AddRangeAsync(alertSettings.Routes.Select(route => new ProjectAlertRoute
+        DbContext.ProjectAlertRoutes.RemoveRange(existing.Where(old => alertSettings.Routes.Any(route => route.Id == old.Id) is false));
+
+        foreach (var route in alertSettings.Routes)
         {
-            Id = Guid.CreateSequentialGuid(),
-            MonitoringId = project.Id,
-            TenantId = project.TenantId,
-            Step = route.Step,
+            var saved = existing.FirstOrDefault(old => old.Id == route.Id);
+
+            if (saved is null)
+            {
+                // A new route takes its maker's language; one already there keeps the language it was made in.
+                saved = new() { Id = Guid.CreateSequentialGuid(), MonitoringId = project.Id, TenantId = project.TenantId, Culture = culture };
+                await DbContext.ProjectAlertRoutes.AddAsync(saved, cancellationToken);
+            }
+
+            saved.Step = route.Step;
             // Step 0 goes out at once.
-            DelayMinutes = route.Step is 0 ? 0 : route.DelayMinutes,
-            Channel = route.Channel,
-            UserId = route.Channel is ProjectAlertChannel.Webhook ? null : route.UserId,
-            Address = route.Channel is ProjectAlertChannel.Webhook ? route.Address!.Trim() : null,
-            WebhookFormat = route.Channel is ProjectAlertChannel.Webhook ? route.WebhookFormat : null,
-            // A route keeps the language it was made in; a new one takes its maker's.
-            Culture = existing.FirstOrDefault(old => old.Id == route.Id)?.Culture ?? culture
-        }), cancellationToken);
+            saved.DelayMinutes = route.Step is 0 ? 0 : route.DelayMinutes;
+            saved.Channel = route.Channel;
+            saved.UserId = route.Channel is ProjectAlertChannel.Webhook ? null : route.UserId;
+            saved.Address = route.Channel is ProjectAlertChannel.Webhook ? route.Address!.Trim() : null;
+            saved.WebhookFormat = route.Channel is ProjectAlertChannel.Webhook ? route.WebhookFormat : null;
+        }
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
@@ -187,6 +196,11 @@ public partial class ProjectIncidentsController : AppControllerBase, IProjectInc
             .Where(project => project.Id == projectSettings.Id)
             .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.Environment, environment)
                                                   .SetProperty(project => project.TimeZoneId, projectSettings.TimeZoneId), cancellationToken);
+
+        DbContext.AuditChanged(AuditAction.Updated, AuditItemType.Monitoring, monitoring.Id, monitoring.Name,
+            (nameof(ProjectMonitoring.Environment), monitoring.Environment, environment),
+            (nameof(ProjectMonitoring.TimeZoneId), monitoring.TimeZoneId, projectSettings.TimeZoneId));
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         // The project's name, which every environment of it is called by (See ProjectMonitoring.Name).
         await projectsService.Rename(monitoring.ProjectId, projectSettings.Name!, cancellationToken);

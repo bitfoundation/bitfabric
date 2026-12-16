@@ -42,10 +42,12 @@ public partial class StatusPage : ITenantAware
     public string? CustomHostname { get; set; }
 
     /// <summary>Cloudflare's id of the custom host name, to read its state and remove it.</summary>
+    [NotAudited]
     [MaxLength(64)]
     public string? CustomHostnameId { get; set; }
 
     /// <summary>Cloudflare's state of the host name and its certificate, such as "pending" or "active".</summary>
+    [NotAudited]
     [MaxLength(64)]
     public string? CustomHostnameState { get; set; }
 
@@ -54,10 +56,12 @@ public partial class StatusPage : ITenantAware
     /// Cloudflare (See DomainVerification). A CNAME alone proves nothing here: a host name one customer points at bit Fabric
     /// for their own page would otherwise serve whichever team connected it first.
     /// </summary>
+    [NotAudited]
     [MaxLength(64)]
     public string? CustomHostnameToken { get; set; }
 
     /// <summary>When the TXT record was found. Only a verified host name serves the page.</summary>
+    [NotAudited]
     public DateTimeOffset? CustomHostnameVerifiedOn { get; set; }
 
     public List<StatusComponent> Components { get; set; } = [];
@@ -81,6 +85,7 @@ public partial class StatusComponent : ITenantAware
 
     public Tenant? Tenant { get; set; }
 
+    [NotAudited]
     public int Order { get; set; }
 
     public List<ProjectText> Name { get; set; } = [];

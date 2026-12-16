@@ -18,6 +18,9 @@ public static partial class PageUrls
         [Description("View all devices/browsers you are signed in on and revoke sessions remotely. Requires sign-in.")]
         public static readonly string Sessions = nameof(Sessions).ToLower();
 
+        [Description("See what you did and what was done to your account: your changes, sign-ins and security events. Requires sign-in.")]
+        public static readonly string Activity = nameof(Activity).ToLower();
+
         [Description("Download a copy of everything the app holds about you. Requires sign-in.")]
         public static readonly string Privacy = nameof(Privacy).ToLower();
 

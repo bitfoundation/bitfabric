@@ -1,4 +1,5 @@
-using Boilerplate.Workbench.Components.Pages.Audit;
+using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
+using Boilerplate.Workbench.Components.Pages.AppPages.Products;
 
 namespace Boilerplate.Workbench.Components.Pages.Boards.AuditLog;
 
@@ -22,16 +23,15 @@ public partial class AuditLogBoard
 
     private static BoardFlowScreen[] MineScreens =>
     [
-        new("all", "activity-mine", "همه‌ی کارهای من، روز به روز", phone),
-        new("security", "activity-mine", "ورودها، ورودِ ناموفق و کارِ دیگران روی حسابم", phone, """{"audit-mine":{"Filter":"security"}}""")
+        new("all", "activity-mine", "همه‌ی کارهای من، روز به روز", phone)
     ];
 
-    private static BoardFlowLink[] MineLinks => [new("all", "security", "Sign-ins and security")];
+    private static BoardFlowLink[] MineLinks => [];
 
     private static BoardFlowScreen[] AdminScreens =>
     [
         new("log", "activity-log", "کارهای همه در tenant جاری، با فیلتر", desktop),
-        new("row", "activity-log", "جزئیات یک ردیف: قبل و بعدِ هر فیلد", desktop, """{"audit-log":{"SelectedId":1}}""")
+        new("row", "activity-log", "جزئیات یک ردیف: قبل و بعدِ هر فیلد", desktop.WithSwitch(ActivityLogHost.RowSwitch, ActivityLogHost.Open))
     ];
 
     private static BoardFlowLink[] AdminLinks => [new("log", "row", "کلیک روی ردیف")];
@@ -39,9 +39,9 @@ public partial class AuditLogBoard
     private static BoardFlowScreen[] ProductScreens =>
     [
         new("grid", "product-history", "دکمه‌ی History روی هر ردیف", desktop),
-        new("panel", "product-history", "همه‌ی تغییرهای Model 3، تازه‌ترین بالا", desktop, """{"audit-products":{"HistoryId":"p-model3"}}"""),
-        new("log", "activity-log", "همان ردیف‌ها در گزارش فعالیت", desktop, """{"audit-log":{"ItemId":"p-model3","ItemTitle":"Model 3"}}"""),
-        new("none", "product-history", "بدون Audit_View، دکمه‌ی History نیست", desktop.WithSwitch(ProductHistoryPage.AccessSwitch, ProductHistoryPage.NoAuditAccess))
+        new("panel", "product-history", "همه‌ی تغییرهای Model 3، تازه‌ترین بالا", desktop.WithSwitch(ProductsHost.HistorySwitch, ActivityLogHost.Open)),
+        new("log", "activity-log", "همان ردیف‌ها در گزارش فعالیت", desktop.WithSwitch(ActivityLogHost.ItemSwitch, ActivityLogHost.OneProduct)),
+        new("none", "product-history", "بدون Audit_View، دکمه‌ی History نیست", desktop.WithSwitch(ProductsHost.AccessSwitch, ProductsHost.NoAuditAccess))
     ];
 
     private static BoardFlowLink[] ProductLinks =>

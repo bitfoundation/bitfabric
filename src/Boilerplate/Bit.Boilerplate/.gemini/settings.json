@@ -50,6 +50,7 @@
             "run_shell_command(docker images)",
             "run_shell_command(docker start)",
             "run_shell_command(docker stop)",
+            "mcp_bitfabric_GetActivity",
             "mcp_bitfabric_GetAppPages",
             "mcp_bitfabric_GetChecksMap",
             "mcp_bitfabric_GetDeployments",

@@ -6,15 +6,29 @@ namespace Boilerplate.Client.Core.Components.Pages.Products;
 public partial class ProductsPage
 {
     private bool isLoading;
+    private bool canManage;
+    private bool canSeeHistory;
     private bool isSmallScreen;
+    private bool isHistoryOpen;
     private bool isDeleteDialogOpen;
     private ProductDto? deletingProduct;
+    private ProductDto? historyProduct;
 
     private BitDataGrid<ProductDto>? dataGrid;
 
 
     [AutoInject] IProductController productController = default!;
 
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        var user = (await AuthenticationStateTask).User;
+
+        (canManage, canSeeHistory) = await (AuthorizationService.IsAuthorized(user, AppFeatures.AdminPanel.ProductCatalog_Manage),
+            AuthorizationService.IsAuthorized(user, AppFeatures.Management.Audit_View));
+    }
 
     private async Task<BitDataGridReadResult<ProductDto>> LoadProducts(BitDataGridReadRequest req)
     {

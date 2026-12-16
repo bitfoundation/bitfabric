@@ -121,6 +121,8 @@ public partial class MainLayout
 
         var manageAppSettings = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.AppSettings_Manage);
 
+        var viewActivityLog = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Audit_View);
+
         //#if (signalR == true)
         var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.SystemPrompts_Write);
         //#endif
@@ -128,7 +130,7 @@ public partial class MainLayout
         //#if (multitenant == true)
         if (tenantIsSelected is false)
         {
-            manageRoles = manageUsers = manageAppSettings = false;
+            manageRoles = manageUsers = manageAppSettings = viewActivityLog = false;
             //#if (signalR == true)
             manageAiPrompt = false;
             //#endif
@@ -138,7 +140,7 @@ public partial class MainLayout
         //#endif
 
         // Every flag in this condition has to be able to contribute a child item below, or the group renders empty.
-        if (manageRoles || manageUsers || manageOAuthClients || manageAppSettings
+        if (manageRoles || manageUsers || manageOAuthClients || manageAppSettings || viewActivityLog
             //#if (signalR == true)
             || manageAiPrompt
             //#endif
@@ -183,6 +185,16 @@ public partial class MainLayout
                     Text = localizer[nameof(AppStrings.AppSettingsTitle)],
                     IconName = BitIconName.Settings,
                     Url = PageUrls.AppSettings,
+                });
+            }
+
+            if (viewActivityLog)
+            {
+                managementItem.ChildItems.Add(new()
+                {
+                    Text = localizer[nameof(AppStrings.AuditLogTitle)],
+                    IconName = BitIconName.FullHistory,
+                    Url = PageUrls.ActivityLog,
                 });
             }
 

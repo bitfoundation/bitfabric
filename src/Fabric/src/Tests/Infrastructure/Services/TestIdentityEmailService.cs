@@ -73,6 +73,12 @@ public partial class TestIdentityEmailService : IdentityEmailService
         return Task.CompletedTask;
     }
 
+    public override Task SendNewSignIn(User user, string device, string ip, DateTimeOffset at, Uri sessionsLink, CancellationToken cancellationToken)
+    {
+        captureStore.Add(new() { Kind = CapturedEmailKind.NewSignIn, ToEmailAddress = user.Email!, Link = sessionsLink });
+        return Task.CompletedTask;
+    }
+
     public override Task SendTenantInvitation(User user, string inviterDisplayName, string tenantTitle, Uri link, CancellationToken cancellationToken)
     {
         captureStore.Add(new() { Kind = CapturedEmailKind.TenantInvitation, ToEmailAddress = user.Email!, Link = link });

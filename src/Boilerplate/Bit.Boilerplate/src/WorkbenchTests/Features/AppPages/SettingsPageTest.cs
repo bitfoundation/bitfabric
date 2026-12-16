@@ -18,6 +18,7 @@ public abstract class SettingsPageTest : AppViewPageTest
         _ when title == AppStrings.AccountTitle => PageUrls.SettingsSections.Account,
         _ when title == AppStrings.TfaTitle => PageUrls.SettingsSections.Tfa,
         _ when title == AppStrings.SessionsTitle => PageUrls.SettingsSections.Sessions,
+        _ when title == AppStrings.AuditActivityTitle => PageUrls.SettingsSections.Activity,
         _ when title == AppStrings.PrivacyTitle => PageUrls.SettingsSections.Privacy,
         //#if (ads == true)
         _ when title == AppStrings.UpgradeTitle => PageUrls.SettingsSections.UpgradeAccount,

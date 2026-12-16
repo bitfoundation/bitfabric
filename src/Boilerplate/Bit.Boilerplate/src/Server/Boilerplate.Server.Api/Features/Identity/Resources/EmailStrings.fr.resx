@@ -279,4 +279,25 @@
     <value>Vous recevez cet e-mail parce que {0} a saisi votre adresse e-mail. Si vous ne connaissez pas cette personne, vous pouvez ignorer cet e-mail.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>Nouvelle connexion à votre compte</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Quelqu'un s'est connecté depuis une adresse IP que vous n'aviez jamais utilisée.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Quelqu'un s'est connecté à votre compte depuis une adresse IP que vous n'aviez jamais utilisée :</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>Si c'était vous, vous n'avez rien à faire. Sinon, mettez fin à cette session et changez votre mot de passe.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Voir vos sessions</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>Nous envoyons ce message quand quelqu'un se connecte à votre compte depuis une adresse IP qui n'a pas été utilisée au cours de l'année écoulée.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>Nouvelle connexion à votre compte depuis {0} ({1}). Ce n'était pas vous ? Voir vos sessions : {2}</value>
+  </data>
 </root>

@@ -4,9 +4,13 @@ using Bit.Bcrdt;
 using Microsoft.Extensions.Localization;
 using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Attachments;
+using Boilerplate.Shared.Features.Audit;
+using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
 //#if (module == "Admin")
 using Boilerplate.Shared.Features.Dashboard;
+using Boilerplate.Shared.Features.Products;
 using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Products.Data;
 //#endif
 
 namespace Boilerplate.Workbench.Infrastructure.Extensions;
@@ -33,7 +37,8 @@ public static class IWorkbenchServiceCollectionExtensions
             //#endif
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
-            // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.
+            // user and attachment controllers and the device's passkeys, the dashboard on a sample product catalog, and the
+            // activity log and the Products page on the activity log's sample rows.
             services.AddScoped<SettingsSampleAccount>();
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
@@ -42,8 +47,10 @@ public static class IWorkbenchServiceCollectionExtensions
             //#if (ads == true)
             services.AddScoped<IAdsService, WorkbenchAdsService>();
             //#endif
+            services.AddScoped<IAuditController, WorkbenchAuditController>();
             //#if (module == "Admin")
             services.AddScoped<IDashboardController, WorkbenchDashboardController>();
+            services.AddScoped<IProductController, WorkbenchProductController>();
             //#endif
 
             // The assistant page's chat runs on the sample replies of AssistantService.
@@ -87,11 +94,6 @@ public static class IWorkbenchServiceCollectionExtensions
             //#if (module == "Admin" || module == "Sales")
             services.AddBitBlexStore<SemanticSearchBoardStore>();
             //#endif
-            //#endif
-            //#if (IsInsideProjectTemplate == true)
-            services.AddBitBlexStore<Components.Pages.Audit.MyActivityStore>();
-            services.AddBitBlexStore<Components.Pages.Audit.ActivityLogStore>();
-            services.AddBitBlexStore<Components.Pages.Audit.ProductHistoryStore>();
             //#endif
             services.AddBitBlexStore<WorkbenchDeviceStore>();
             services.AddScoped<IBlexStorage, WorkbenchStateStorage>();

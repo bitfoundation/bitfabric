@@ -279,4 +279,25 @@
     <value>You got this because {0} entered your email address. If you don't know them, you can ignore this email.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>New sign-in to your account</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Someone signed in from an IP address you haven't used before.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Someone signed into your account from an IP address you haven't used before:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>If it was you, there's nothing to do. If it wasn't, end that session and change your password.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Review your sessions</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>We send this when your account is signed into from an IP address it hasn't used in the past year.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>New sign-in to your account from {0} ({1}). Not you? Review your sessions: {2}</value>
+  </data>
 </root>

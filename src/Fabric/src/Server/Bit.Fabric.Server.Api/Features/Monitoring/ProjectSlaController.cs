@@ -42,6 +42,8 @@ public partial class ProjectSlaController : AppControllerBase, IProjectSlaContro
             || settings.Credits.DistinctBy(credit => credit.BelowPercent).Count() != settings.Credits.Length)
             throw new BadRequestException(Localizer[nameof(AppStrings.MonitoringSlaInvalidCredits), MaxCredits]);
 
+        // The environment tracked too, so the activity log names the settings by it.
+        await DbContext.Monitorings.Where(monitoring => monitoring.Id == project.Id).LoadAsync(cancellationToken);
         var saved = await DbContext.ProjectSlaSettings.FirstOrDefaultAsync(row => row.MonitoringId == project.Id, cancellationToken);
 
         if (saved is null)

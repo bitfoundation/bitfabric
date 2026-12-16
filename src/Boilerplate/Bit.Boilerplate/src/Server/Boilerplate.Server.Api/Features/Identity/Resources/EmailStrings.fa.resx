@@ -279,4 +279,25 @@
     <value>این ایمیل را دریافت کرده‌اید چون {0} آدرس ایمیل شما را وارد کرده است. اگر ایشان را نمی‌شناسید، می‌توانید این ایمیل را نادیده بگیرید.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>ورود تازه به حساب شما</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>کسی از IPای وارد شد که پیش‌تر از آن استفاده نکرده بودید.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>کسی از IPای که پیش‌تر از آن استفاده نکرده بودید وارد حساب شما شد:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>اگر خودتان بودید، کاری لازم نیست. اگر نه، آن نشست را ببندید و رمز عبورتان را عوض کنید.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>دیدن نشست‌ها</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>این ایمیل را وقتی می‌فرستیم که از IPای وارد حساب شما شوند که در یک سال گذشته از آن استفاده نشده است.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>ورود تازه به حساب شما از {0} ({1}). شما نبودید؟ نشست‌هایتان را ببینید: {2}</value>
+  </data>
 </root>

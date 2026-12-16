@@ -1,0 +1,55 @@
+@using Bit.Fabric.Shared.Features.Audit.Dtos
+@inherits AppComponentBase
+
+<dl class="audit-changes">
+    @foreach (var change in Changes)
+    {
+        var before = Text.Value(change.Field, change.Before);
+        var after = Text.Value(change.Field, change.After);
+        <div class="change">
+            <dt>@Text.FieldLabel(change.Field)</dt>
+            @if (AuditText.IsLongText(change))
+            {
+                var isOpen = opened.Contains(change);
+                <dd>
+                    <span class="after">@Text.LongTextChange(change)</span>
+                    <BitButton Variant="BitVariant.Text" Size="BitSize.Small" aria-expanded="@(isOpen ? "true" : "false")" OnClick="WrapHandled(() => Toggle(change))">
+                        @Localizer[isOpen ? nameof(AppStrings.AuditHideChanges) : nameof(AppStrings.AuditShowChanges)]
+                    </BitButton>
+                    @if (isOpen)
+                    {
+                        <div class="texts">
+                            @if (before is not null)
+                            {
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditBefore)]</BitText>
+                                <p class="text before-text">@before</p>
+                            }
+                            @if (after is not null)
+                            {
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditAfter)]</BitText>
+                                <p class="text">@after</p>
+                            }
+                        </div>
+                    }
+                </dd>
+            }
+            else
+            {
+                <dd class="@(AuditText.HasLatinDigits(change.Field) ? "app-latin-digits" : null)">
+                    @if (before is not null)
+                    {
+                        <span class="before @(after is null ? "removed" : null)">@before</span>
+                    }
+                    @if (before is not null && after is not null)
+                    {
+                        <BitIcon IconName="@BitIconName.Forward" Class="arrow" aria-label="@Localizer[nameof(AppStrings.AuditBecame)]" />
+                    }
+                    @if (after is not null)
+                    {
+                        <span class="after">@after</span>
+                    }
+                </dd>
+            }
+        </div>
+    }
+</dl>

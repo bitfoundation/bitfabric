@@ -279,4 +279,25 @@
     <value>Recibes este correo porque {0} ingresó tu dirección de correo. Si no conoces a esta persona, puedes ignorar este correo.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>Nuevo inicio de sesión en tu cuenta</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Alguien inició sesión desde una dirección IP que no habías usado antes.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Alguien inició sesión en tu cuenta desde una dirección IP que no habías usado antes:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>Si fuiste tú, no tienes que hacer nada. Si no, cierra esa sesión y cambia tu contraseña.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Revisa tus sesiones</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>Te enviamos esto cuando se inicia sesión en tu cuenta desde una dirección IP que no se ha usado en el último año.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>Nuevo inicio de sesión en tu cuenta desde {0} ({1}). ¿No fuiste tú? Revisa tus sesiones: {2}</value>
+  </data>
 </root>

@@ -18,7 +18,7 @@ public sealed record AuditColumn(string Name, string Type, string Note);
 
 /// <summary>
 /// The board's content, in Persian: how the activity log is designed, before it is built. The samples match the Workbench
-/// pages it shows (Components/Pages/Audit).
+/// pages it shows (Components/Pages/AppPages/Audit).
 /// </summary>
 public static class AuditLogFacts
 {

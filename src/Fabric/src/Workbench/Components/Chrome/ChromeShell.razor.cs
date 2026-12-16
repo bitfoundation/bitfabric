@@ -2,6 +2,7 @@
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor.items.cs
 using System.Security.Claims;
 using Bit.Fabric.Client.Core.Components.Layout.Header;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.Site;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -105,6 +106,7 @@ public partial class ChromeShell
         PageUrls.Projects => PageUrl("projects", "#projects"),
         PageUrls.Settings => PageUrl("settings", "#settings"),
         PageUrls.Growth => PageUrl("growth", "#growth"),
+        PageUrls.ActivityLog => PageUrl(ActivityLogHost.PageKey, "#activity-log"),
         _ => $"#{pageUrl.Trim('/').Replace('/', '-')}"
     };
 
@@ -119,13 +121,14 @@ public partial class ChromeShell
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
         var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.AppSettings_Manage);
+        var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
         var viewGrowth = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Growth_View);
 
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
         {
-            manageRoles = manageUsers = manageAppSettings = false;
+            manageRoles = manageUsers = manageAppSettings = viewActivityLog = false;
         }
 
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
@@ -145,6 +148,11 @@ public partial class ChromeShell
         if (manageAppSettings)
         {
             management.Add(new(AppLocalizer[nameof(AppStrings.AppSettingsTitle)], "#app-settings", IconName: BitIconName.Settings));
+        }
+
+        if (viewActivityLog)
+        {
+            management.Add(new(AppLocalizer[nameof(AppStrings.AuditLogTitle)], LinkTo(PageUrls.ActivityLog), IconName: BitIconName.FullHistory));
         }
 
         if (manageOAuthClients)

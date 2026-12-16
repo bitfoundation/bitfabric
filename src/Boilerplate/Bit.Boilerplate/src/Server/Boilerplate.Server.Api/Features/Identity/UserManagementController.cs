@@ -148,6 +148,7 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         //#endif
 
         DbContext.Remove(entityToDelete);
+        await DbContext.AuditSessionRevoked(entityToDelete, cancellationToken);
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
@@ -185,16 +186,18 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         }
         //#endif
 
-        //#if (signalR == true)
-        var userSessionsToRevoke = await sessionsToRevokeQuery.Where(us => us.SignalRConnectionId != null)
-                                                              .Select(us => new { us.Id, us.SignalRConnectionId })
-                                                              .ToListAsync(cancellationToken);
-        //#endif
+        var userSessionsToRevoke = await sessionsToRevokeQuery.ToListAsync(cancellationToken);
 
-        await sessionsToRevokeQuery.ExecuteDeleteAsync(cancellationToken);
+        foreach (var userSession in userSessionsToRevoke)
+        {
+            DbContext.UserSessions.Remove(userSession);
+            await DbContext.AuditSessionRevoked(userSession, cancellationToken);
+        }
+
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
-        await RevokeSessions(userSessionsToRevoke.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
+        await RevokeSessions(userSessionsToRevoke.Where(us => us.SignalRConnectionId is not null).Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);
         //#endif
     }
 
@@ -263,13 +266,16 @@ public partial class UserManagementController : AppControllerBase, IUserManageme
         {
             await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
 
-            await DbContext.TenantMemberships.Where(tm => tm.UserId == userId && tm.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
-            await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
-            await DbContext.UserClaims.Where(uc => uc.UserId == userId && uc.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
+            DbContext.TenantMemberships.RemoveRange(await DbContext.TenantMemberships.Where(tm => tm.UserId == userId && tm.TenantId == tenantId).ToListAsync(cancellationToken));
+            DbContext.UserRoles.RemoveRange(await DbContext.UserRoles.Where(ur => ur.UserId == userId && ur.TenantId == tenantId).ToListAsync(cancellationToken));
+            DbContext.UserClaims.RemoveRange(await DbContext.UserClaims.Where(uc => uc.UserId == userId && uc.TenantId == tenantId).ToListAsync(cancellationToken));
+            await DbContext.SaveChangesAsync(acceptAllChangesOnSuccess: false, cancellationToken);
             await DbContext.UserSessions.Where(us => us.UserId == userId && us.TenantId == tenantId).ExecuteDeleteAsync(cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
         });
+
+        DbContext.ChangeTracker.AcceptAllChanges();
 
         //#if (signalR == true)
         await RevokeSessions(userSessionsInTenant.Select(us => (us.Id, us.SignalRConnectionId!)), cancellationToken);

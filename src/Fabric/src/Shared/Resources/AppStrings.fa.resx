@@ -13344,6 +13344,12 @@
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>تغییر تنظیمات کسب‌وکار، مثل قوانین رمز عبور و مدت اعتبار کدهای ورود، در صفحه‌ی تنظیمات اپ.</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>دیدن گزارش فعالیت</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>ببینید چه کسی، چه چیزی را و کی تغییر داده است؛ در گزارش فعالیت.</value>
+  </data>
   <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
     <value>حداقل طول رمز عبور</value>
   </data>
@@ -13379,6 +13385,12 @@
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>حسابی که هیچ‌وقت ایمیل یا شماره تلفنش را تأیید نکرده و هیچ‌وقت وارد نشده، بعد از این مدت حذف می‌شود.</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>نگه‌داشتن گزارش فعالیت به مدت</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>هر ردیف گزارش فعالیت بعد از این مدت حذف می‌شود.</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>دستگاه‌های دارای دسترسی ادمین</value>
@@ -13532,5 +13544,383 @@
   </data>
   <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
     <value>سرور هر کلید را اجرا می‌کند، پس اپی که از قبل باز است نمی‌تواند دورش بزند. تماسی که در جریان است، سر حد زمانی‌اش تمام می‌شود.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>فعالیت شما</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>تغییرات، ورودها و رویدادهای امنیتی شما</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>کارهایی که انجام داده‌اید و کارهایی که روی حساب شما انجام شده است. تا یک سال نگه داشته می‌شود.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>نمایش</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>ورودها و امنیت</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>فعالیت شما بارگذاری نشد.</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>اتصال خود را بررسی کنید و دوباره تلاش کنید.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>هنوز چیزی اینجا نیست</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>هر چه اضافه، تغییر یا حذف کنید اینجا نشان داده می‌شود، و ورودها و تغییرات امنیتی شما هم.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>IP جدید: برایتان ایمیل و پیامک فرستادیم</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>نمایش قدیمی‌ترها</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>این همه‌ی موارد یک سال گذشته است.</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>گزارش فعالیت</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>چه کسی، چه کاری را و کی انجام داد.</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>جستجوی موارد و افراد</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>شخص</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>مورد</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>بازه</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>همه‌ی افراد</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>همه‌ی موارد</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>همه‌ی کارها</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>امروز</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>دیروز</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>۷ روز گذشته</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>۳۰ روز گذشته</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>یک سال گذشته</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} ردیف</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} ردیف</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>نمایش تغییرها</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>پنهان کردن تغییرها</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>گزارش فعالیت بارگذاری نشد.</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>هنوز اتفاقی نیفتاده است</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>وقتی افراد چیزی را اضافه، تغییر یا حذف کنند یا وارد شوند، اینجا نشان داده می‌شود.</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>زمان</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>چه کسی</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>تغییرات</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>از کجا</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>دستگاه</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>آدرس IP</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>چه چیزی تغییر کرد</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>باز کردن {0}</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>ردیف‌ها قابل تغییر یا حذف نیستند. پس از یک سال پاک می‌شوند.</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>کسی تلاش کرد وارد {0} شود و موفق نشد.</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>شد</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>بازنشانی شد</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>اضافه شد</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>تغییر کرد</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>حذف شد</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>وارد شد</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>ورود ناموفق</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>رمز عبور را تغییر داد</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>ورود دومرحله‌ای را روشن کرد</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>ورود دومرحله‌ای را خاموش کرد</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>یک نشست را پایان داد</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>یک قابلیت داد</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>یک قابلیت را گرفت</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>سهمیه را تغییر داد</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>عضو اضافه کرد</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>عضو را حذف کرد</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>از داده‌های شخصی خروجی گرفت</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>یک قابلیت داد به</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>یک قابلیت را گرفت از</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>سهمیه را تغییر داد برای</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>عضو اضافه کرد به</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>عضو را حذف کرد از</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>حساب شما را ساخت</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>حساب شما را تغییر داد</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>نشست شما را پایان داد</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>از داده‌های شخصی شما خروجی گرفت</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>شما را اضافه کرد به</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>شما را حذف کرد از</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>به شما یک قابلیت داد</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>یک قابلیت را از شما گرفت</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>سهمیه‌ی شما را تغییر داد</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>{0} را اضافه کردید</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>{0} را تغییر دادید</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>{0} را حذف کردید</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>{0} را بازنشانی کردید</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>حساب</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>کاربر</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>گروه کاربری</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>تنظیم</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>کسی</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>کاربر حذف‌شده</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>مقدار</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>قابلیت</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>عضو</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>نشست</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>روش</value>
+  </data>
+  <data name="AuditFieldChannels" xml:space="preserve">
+    <value>کد ارسال‌شده با</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>عامل دوم</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>دلیل</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>قفل شد</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>کد ایمیل</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>کد تلفن</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>اعلان</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>ورود با حساب دیگر</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>Passkey</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>اپ Authenticator</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>کدِ ارسال‌شده</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>رمز عبور اشتباه</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>کد اشتباه</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>کد ورود دومرحله‌ای اشتباه</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>نامحدود</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>بله</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>خیر</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>+{0} مورد دیگر</value>
+  </data>
+  <data name="AuditItemAlertRoute" xml:space="preserve">
+    <value>مسیر هشدار</value>
+  </data>
+  <data name="AuditItemMaintenanceWindow" xml:space="preserve">
+    <value>بازهٔ نگهداری</value>
+  </data>
+  <data name="AuditItemIncident" xml:space="preserve">
+    <value>رخداد</value>
+  </data>
+  <data name="AuditItemStatusComponent" xml:space="preserve">
+    <value>بخش صفحهٔ وضعیت</value>
+  </data>
+  <data name="AuditItemSlaSettings" xml:space="preserve">
+    <value>تنظیمات SLA</value>
+  </data>
+  <data name="AuditItemScanSettings" xml:space="preserve">
+    <value>تنظیمات اسکن</value>
+  </data>
+  <data name="AuditItemLicense" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="AuditFieldConnection" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="AuditFieldStep" xml:space="preserve">
+    <value>مرحله</value>
+  </data>
+  <data name="AuditFieldWebhookFormat" xml:space="preserve">
+    <value>قالب Webhook</value>
+  </data>
+  <data name="AuditFieldStartsAt" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="AuditFieldEndsAt" xml:space="preserve">
+    <value>پایان</value>
+  </data>
+  <data name="AuditFieldLanguages" xml:space="preserve">
+    <value>زبان‌ها</value>
+  </data>
+  <data name="AuditFieldUpdate" xml:space="preserve">
+    <value>به‌روزرسانی</value>
+  </data>
+  <data name="AuditFieldPlan" xml:space="preserve">
+    <value>پلن</value>
   </data>
 </root>

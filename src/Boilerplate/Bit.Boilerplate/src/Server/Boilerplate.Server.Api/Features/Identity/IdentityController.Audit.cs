@@ -1,0 +1,108 @@
+//+:cnd:noEmit
+//#if (notification == true)
+using Boilerplate.Server.Api.Features.PushNotification;
+//#endif
+
+namespace Boilerplate.Server.Api.Features.Identity;
+
+/// <summary>The activity log's sign-in rows and the New sign-in message (See specs/audit-log.md).</summary>
+public partial class IdentityController
+{
+    [AutoInject] private IStringLocalizer<EmailStrings> emailLocalizer = default!;
+
+    /// <summary>Added before the sign-in's SaveChanges, so the session and its row are saved together.</summary>
+    private async Task<AuditEntry> RecordSignIn(User user,
+        //#if (multitenant == true)
+        Guid? tenantId,
+        //#endif
+        string? method, string? secondFactor, CancellationToken cancellationToken)
+    {
+        List<AuditChangeDto> changes = [new("Method", null, method)];
+
+        if (method is "Sms" && user.PhoneNumber is not null
+            && await phoneCodeChannels.SentTo(PhoneCodePurpose.SignIn, user.PhoneNumber, user.Id, cancellationToken) is { Length: > 0 } channels)
+        {
+            changes.Add(new("Channels", null, string.Join(", ", channels)));
+        }
+
+        if (secondFactor is not null)
+        {
+            changes.Add(new("SecondFactor", null, secondFactor));
+        }
+
+        var row = DbContext.Audit(AuditAction.SignedIn, AuditItemType.Account, user.Id.ToString(), user.DisplayName, aboutUserId: user.Id, changes);
+        row.UserId = user.Id;
+        //#if (multitenant == true)
+        row.TenantId = tenantId;
+        //#endif
+
+        // Each distinct answer of "was it this IP?" among the user's earlier sign-ins: none means a first sign-in, which alerts nobody.
+        var fromThisIp = await DbContext.AuditEntries
+            .Where(e => e.UserId == user.Id && e.Action == AuditAction.SignedIn)
+            .Select(e => e.Ip == row.Ip)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
+        row.Alerted = fromThisIp is [false];
+
+        return row;
+    }
+
+    /// <summary>
+    /// Only on a confirmed account: a sign-in with a code to an unknown email or phone creates an unconfirmed one, and a bot
+    /// trying those would otherwise fill the table.
+    /// </summary>
+    private async Task RecordFailedSignIn(User user, string reason, CancellationToken cancellationToken)
+    {
+        if (await userConfirmation.IsConfirmedAsync(userManager, user) is false)
+            return;
+
+        List<AuditChangeDto> changes = [new("Reason", null, reason)];
+
+        if (await userManager.IsLockedOutAsync(user))
+        {
+            changes.Add(new("LockedOut", null, "true"));
+        }
+
+        var row = DbContext.Audit(AuditAction.SignInFailed, AuditItemType.Account, user.Id.ToString(), user.DisplayName, aboutUserId: user.Id, changes);
+        //#if (multitenant == true)
+        row.TenantId = await GetTenantId(user.Id, cancellationToken);
+        //#endif
+
+        await DbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    /// <summary>
+    /// To every confirmed email and phone of the user, and to their trusted sessions. The phone gets a text: WhatsApp and
+    /// Telegram carry only sign-in codes.
+    /// </summary>
+    private async Task SendNewSignInAlert(User user, AuditEntry row, CancellationToken cancellationToken)
+    {
+        var sessionsLink = new Uri(HttpContext.Request.GetWebAppUrl(), $"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}");
+        var device = row.Device ?? "?";
+        var ip = row.Ip ?? "?";
+        var message = emailLocalizer[nameof(EmailStrings.NewSignInShortText), device, ip, sessionsLink.ToString()].ToString();
+
+        List<Task> sendMessagesTasks = [];
+
+        if (await userManager.IsEmailConfirmedAsync(user))
+        {
+            sendMessagesTasks.Add(emailService.SendNewSignIn(user, device, ip, row.At, sessionsLink, cancellationToken));
+        }
+
+        if (await userManager.IsPhoneNumberConfirmedAsync(user))
+        {
+            sendMessagesTasks.Add(phoneService.SendSms(message, user.PhoneNumber!));
+        }
+
+        //#if (notification == true)
+        sendMessagesTasks.Add(pushNotificationService.RequestPush(new()
+        {
+            Message = message,
+            UserRelatedPush = true
+        }, customSubscriptionFilter: s => s.UserSession!.UserId == user.Id && s.UserSession.Trusted, cancellationToken: cancellationToken));
+        //#endif
+
+        await Task.WhenAll(sendMessagesTasks);
+    }
+}

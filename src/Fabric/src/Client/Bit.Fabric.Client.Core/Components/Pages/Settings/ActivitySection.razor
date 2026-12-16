@@ -1,0 +1,115 @@
+@using Bit.Fabric.Shared.Features.Audit
+@inherits AppComponentBase
+
+@* What the signed-in user did, from every device, and what was done to their account. Every signed-in user has it. *@
+<section class="my-activity">
+    <div class="header">
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditMineSubtitle)]</BitText>
+    </div>
+
+    <div class="filters" role="group" aria-label="@Localizer[nameof(AppStrings.AuditShow)]">
+        @foreach (var (key, label) in Filters)
+        {
+            <BitButton @key="key"
+                       Size="BitSize.Small"
+                       Variant="@(filter == key ? BitVariant.Fill : BitVariant.Outline)"
+                       OnClick="WrapHandled(() => Pick(key))"
+                       aria-pressed="@(filter == key ? "true" : "false")">@label</BitButton>
+        }
+    </div>
+
+    @switch (status)
+    {
+        case AuditListStatus.Loading:
+            <div class="rows" aria-busy="true">
+                @for (var i = 0; i < 5; i++)
+                {
+                    <div class="row placeholder">
+                        <BitShimmer Circle Height="2.25rem" Width="2.25rem" />
+                        <div class="placeholder-lines">
+                            <BitShimmer Height="0.875rem" Width="55%" />
+                            <BitShimmer Height="0.75rem" Width="35%" />
+                        </div>
+                    </div>
+                }
+            </div>
+            break;
+        case AuditListStatus.Failed:
+            <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditMineFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
+                <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Reload)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+            </BitEmptyState>
+            break;
+        case AuditListStatus.Empty:
+            <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditMineEmpty)]" Description="@Localizer[nameof(AppStrings.AuditMineEmptyDescription)]" />
+            break;
+        default:
+            @foreach (var day in entries.GroupBy(e => Text.Day(e.At)))
+            {
+                <section @key="day.Key" class="day" aria-label="@day.Key">
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3" Class="day-title">@day.Key</BitText>
+                    <ol class="rows">
+                        @foreach (var entry in day)
+                        {
+                            var byName = IsByOther(entry);
+                            var isSignIn = AuditText.IsSignIn(entry);
+                            var isGroup = IsGroup(entry);
+                            <li @key="entry.Id" class="row">
+                                @if (byName)
+                                {
+                                    <BitPersona Size="BitPersonaSize.Size32" PrimaryText="@Text.WhoName(entry)" HidePersonaDetails Class="actor" />
+                                }
+                                else
+                                {
+                                    <span class="action-icon @(entry.Action is AuditAction.SignInFailed ? "warning" : AuditText.IsAccountEvent(entry) ? "account" : null)"><BitIcon IconName="@AuditText.ActionIcon(entry.Action)" /></span>
+                                }
+                                <div class="row-body">
+                                    <BitText Typography="BitTypography.Body1" Class="sentence">
+                                        @if (byName)
+                                        {
+                                            <b>@Text.WhoName(entry)</b>@(" ")@Text.DoneToYou(entry.Action)@if (isGroup)
+                                            {
+                                                @(" ")<span class="kind">@Text.KindInSentence(entry.ItemType)</span>@(" ")<b>@Text.ItemTitle(entry)</b>
+                                            }
+                                        }
+                                        else if (AuditText.IsAccountEvent(entry))
+                                        {
+                                            @Text.SentenceVerb(entry)
+                                        }
+                                        else
+                                        {
+                                            var (before, after) = Text.YourSentence(entry);
+                                            <text>@before<span class="kind">@(before.Length == 0 ? Text.KindLabel(entry.ItemType) : Text.KindInSentence(entry.ItemType))</span>@(" ")<b>@Text.ItemTitle(entry)</b>@after</text>
+                                        }
+                                    </BitText>
+                                    @if (entry.Changes.Count > 0 && isSignIn is false && (byName && isGroup) is false)
+                                    {
+                                        <AuditChanges Changes="entry.Changes" />
+                                    }
+                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta app-latin-digits">
+                                        @Text.Time(entry.At)@foreach (var part in MetaParts(entry, byName, isSignIn))
+                                        {
+                                            <span> · <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi></span>
+                                        }
+                                    </BitText>
+                                    @if (entry.Alerted)
+                                    {
+                                        <BitTag Text="@Localizer[nameof(AppStrings.AuditNewIpAlerted)]" IconName="@BitIconName.Mail" Color="BitColor.Warning"
+                                                Variant="BitVariant.Outline" Size="BitSize.Small" Class="alerted" />
+                                    }
+                                </div>
+                            </li>
+                        }
+                    </ol>
+                </section>
+            }
+            @if (entries.Count < totalCount)
+            {
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChevronDown" Class="more" OnClick="WrapHandled(ShowOlder)" Loading="isLoadingMore">@Localizer[nameof(AppStrings.AuditShowOlder)]</BitButton>
+            }
+            else
+            {
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="end">@Localizer[nameof(AppStrings.AuditMineEnd)]</BitText>
+            }
+            break;
+    }
+</section>

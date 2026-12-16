@@ -172,13 +172,15 @@ public partial class StatusPagesController : AppControllerBase, IStatusPagesCont
             await DbContext.ProjectIncidents.AddAsync(incident, cancellationToken);
         }
 
-        incident.Updates.Add(new()
+        ProjectIncidentUpdate update = new()
         {
             At = now,
             Phase = request.Phase,
             Author = author,
             Text = TextsOf(request.Text, page.Languages)
-        });
+        };
+        incident.Updates.Add(update);
+        incident.AuditPost(DbContext, update, opened: request.IncidentId is null);
 
         await DbContext.SaveChangesAsync(cancellationToken);
         await statusPages.PurgePublic(page.Slug);

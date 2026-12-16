@@ -21,3 +21,7 @@ section {
 ::deep .products-grid {
     width: 100%;
 }
+
+::deep .selected-row {
+    background-color: $bit-color-primary-tint;
+}

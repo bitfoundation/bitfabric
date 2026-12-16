@@ -14,6 +14,7 @@
             "mcp__playwright",
             "mcp__dev-mcp-test",
             "mcp__dev-mcp-production",
+            "mcp__bitfabric__GetActivity",
             "mcp__bitfabric__GetAppPages",
             "mcp__bitfabric__GetChecksMap",
             "mcp__bitfabric__GetDeployments",

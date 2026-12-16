@@ -289,4 +289,25 @@
   <data name="AlertEmailWhy" xml:space="preserve">
     <value>تصلك هذه الرسالة لأن تنبيهات {0} مضبوطة لمراسلتك بالبريد الإلكتروني. لتغيير ذلك، افتح علامة تبويب التنبيهات الخاصة به.</value>
   </data>
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>تسجيل دخول جديد إلى حسابك</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>سجّل أحدهم الدخول من عنوان IP لم تستخدمه من قبل.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>سجّل أحدهم الدخول إلى حسابك من عنوان IP لم تستخدمه من قبل:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>إذا كنت أنت، فلا داعي لفعل أي شيء. وإن لم تكن أنت، فأنهِ تلك الجلسة وغيّر كلمة المرور.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>راجع جلساتك</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>نرسل هذه الرسالة عند تسجيل الدخول إلى حسابك من عنوان IP لم يُستخدم خلال العام الماضي.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>تسجيل دخول جديد إلى حسابك من {0} ({1}). لست أنت؟ راجع جلساتك: {2}</value>
+  </data>
 </root>

@@ -833,11 +833,8 @@
                         // from the template's tree in its CI, not in a generated project.
                         "src/WorkbenchTests/**",
                         "src/LandingPage/Boilerplate.LandingPage.Tests/**",
-                        // The activity log is a design in the template's own Workbench, not built yet, so a project gets
-                        // neither its pages, its board nor its spec.
-                        "src/Workbench/Components/Pages/Audit/**",
-                        "src/Workbench/Components/Pages/Boards/AuditLog/**",
-                        "specs/audit-log.md"
+                        // The activity log's design board, kept for the template's own Workbench.
+                        "src/Workbench/Components/Pages/Boards/AuditLog/**"
                     ]
                 },
                 {
@@ -852,6 +849,7 @@
                         "src/Shared/Features/Products/IProductController.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Dashboard/**",
                         "src/Workbench/Components/Pages/AppPages/Dashboard/**",
+                        "src/Workbench/Components/Pages/AppPages/Products/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Categories/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.

@@ -99,6 +99,8 @@ public partial class ProjectScanReader
     /// </summary>
     public async Task<ProjectScanSettingsDto> SaveSettings(ProjectMonitoring project, ProjectScanSettingsDto settings, CancellationToken cancellationToken)
     {
+        // The environment tracked too, so the activity log names the settings by it.
+        await dbContext.Monitorings.Where(monitoring => monitoring.Id == project.Id).LoadAsync(cancellationToken);
         var saved = await dbContext.ProjectScanSettings.FirstOrDefaultAsync(row => row.MonitoringId == project.Id, cancellationToken);
 
         if (saved is null)

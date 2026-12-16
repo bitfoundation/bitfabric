@@ -279,4 +279,25 @@
     <value>आपको यह ईमेल इसलिए मिला है क्योंकि {0} ने आपका ईमेल पता दर्ज किया है। अगर आप उन्हें नहीं जानते, तो आप इस ईमेल को अनदेखा कर सकते हैं।</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>आपके खाते में नया साइन-इन</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>किसी ने ऐसे IP पते से साइन इन किया जिसका आपने पहले उपयोग नहीं किया।</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>किसी ने आपके खाते में ऐसे IP पते से साइन इन किया जिसका आपने पहले उपयोग नहीं किया:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>अगर यह आप थे, तो कुछ करने की ज़रूरत नहीं। अगर नहीं, तो उस सत्र को समाप्त करें और अपना पासवर्ड बदलें।</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>अपने सत्र देखें</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>हम यह तब भेजते हैं जब आपके खाते में ऐसे IP पते से साइन इन होता है जिसका पिछले एक साल में उपयोग नहीं हुआ।</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>आपके खाते में {0} ({1}) से नया साइन-इन। आप नहीं थे? अपने सत्र देखें: {2}</value>
+  </data>
 </root>
