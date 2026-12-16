@@ -66,7 +66,7 @@ public partial class AndroidOneTapSignInService : IOneTapSignInService
 
         ICredentialManager.Create(activity).GetCredentialAsync(activity, request, cancellationSignal, ContextCompat.GetMainExecutor(activity), new Callback(result));
 
-        return await result.Task;
+        return await result.Task.WaitAsync(cancellationToken);
     }
 
     private sealed class Callback(TaskCompletionSource<GetCredentialResponse> result) : Java.Lang.Object, ICredentialManagerCallback

@@ -1,5 +1,9 @@
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
 
+.one-tap {
+    width: 100%;
+}
+
 .google-button {
     width: 100%;
     min-height: $bit-size-control-lg;
@@ -7,7 +11,7 @@
     justify-content: center;
 }
 
-::deep {
+.one-tap ::deep {
     .native-google, .native-apple {
         --bit-Button-min-height: #{$bit-size-control-lg};
         --bit-Button-font-weight: #{$bit-typography-fw-medium};

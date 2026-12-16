@@ -35,7 +35,7 @@ public partial class ExternalIdTokenValidator
             ValidIssuers = issuers,
             ValidAudience = audience,
             ConfigurationManager = configurationManagers.GetOrAdd(provider, _ => new(metadataAddress, new OpenIdConnectConfigurationRetriever(), new DocumentRetriever(httpClientFactory)))
-        });
+        }).WaitAsync(cancellationToken);
 
         object? Claim(string type) => result.Claims.TryGetValue(type, out var value) ? value : null;
 

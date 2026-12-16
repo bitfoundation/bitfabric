@@ -1,5 +1,10 @@
+using Bunit;
 using System.Web;
+using Bit.BlazorUI;
 using System.Collections.Specialized;
+using Microsoft.AspNetCore.Components.Authorization;
+using Boilerplate.Client.Core.Components.Pages.Identity.SignIn;
+using Boilerplate.Client.Core.Components.Pages.Identity.Components;
 
 namespace Boilerplate.Tests.Features.Identity;
 
@@ -11,7 +16,7 @@ namespace Boilerplate.Tests.Features.Identity;
 [TestClass]
 public class IdTokenSignInTests
 {
-    public TestContext TestContext { get; set; } = default!;
+    public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
     public async Task IdTokenSignIn()
@@ -46,6 +51,26 @@ public class IdTokenSignInTests
         var user = await ReadUser(server, newcomer);
         Assert.IsTrue(user.EmailConfirmed);
         Assert.AreEqual("Sara Newcomer", user.FullName);
+
+        // On the sign-in page she came to from Settings, the panel signs her in with the button's code and takes her back,
+        // whichever tab she picked before tapping it.
+        await using (var ctx = server.CreateBunitContext())
+        {
+            ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
+            var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
+            navigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(PageUrls.Settings)}");
+
+            var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>(panel => panel.Add(p => p.SignInPanelType, SignInPanelType.Full)));
+
+            var phoneTab = cut.FindComponents<BitPivotItem>().Single(item => item.Instance.Key == nameof(SignInPanelTab.Phone)).Instance;
+            await cut.InvokeAsync(() => cut.FindComponent<BitPivot>().Instance.OnChange.InvokeAsync(phoneTab));
+
+            var oneTapButton = cut.FindComponent<OneTapSignInButton>().Instance;
+            signInPage = await SignInWith("Google", providers.Google(googleSubject, newcomer), returnUrl: oneTapButton.ReturnUrl);
+            await cut.InvokeAsync(() => oneTapButton.OnSignInPage.InvokeAsync(signInPage));
+
+            cut.WaitForAssertion(() => Assert.AreEqual(PageUrls.Settings, new Uri(navigationManager.Uri).AbsolutePath), TimeSpan.FromSeconds(10));
+        }
 
         // The same Google account finds the account it made, whatever email it has now, as the Google icon does.
         Assert.AreEqual(newcomer, QueryOf(await SignInWith("Google", providers.Google(googleSubject, MagicLinkSignInUtils.NewTestEmail())))["email"]);

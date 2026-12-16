@@ -69,6 +69,9 @@ public partial class SignInPanel
                 (string.IsNullOrWhiteSpace(model.Email) is false ||
                  string.IsNullOrWhiteSpace(model.PhoneNumber) is false))
             {
+                // CleanModel keeps only the identifier of the tab picked, so the tab follows the one this code came with.
+                currentTab = string.IsNullOrWhiteSpace(model.Email) ? SignInPanelTab.Phone : SignInPanelTab.Email;
+
                 await DoSignIn();
 
                 // The one-time code is spent, whether or not it worked. It has no input of its own while the
