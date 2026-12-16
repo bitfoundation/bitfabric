@@ -89,9 +89,10 @@ public partial class AppAiChat : IAppAiChat
         // Through BitParams (See AppAiChat.razor): BitAiChat renders the prompt input, the voice input, the approval card
         // and an answer's steps itself, and has no parameters of its own for these. Here rather than in AppBitParams, which
         // renders as the app starts: Bit.BlazorUI.AI loads only once the user reaches for the chat, so nothing at startup can
-        // name its types.
+        // name its types. The design system's defaults for them come first, so the chat's own refine them.
         parameters =
         [
+            .. AppDesignSystems.Current.CreateAiChatParameters(),
             // Accept only narrows the file dialog; the composer checks a drop and a paste against it too
             new BitAiPromptInputParams { Accept = ImageUploadContentTypes.Accept, MaxAttachments = MaxImagesPerMessage },
             new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize },

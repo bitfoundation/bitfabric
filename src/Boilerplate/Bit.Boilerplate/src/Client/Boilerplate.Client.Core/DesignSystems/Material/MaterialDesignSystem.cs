@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.DesignSystems.Material;
 
 /// <summary>
@@ -74,13 +75,19 @@ public static class MaterialDesignSystem
             // Material puts a dialog's confirming action last.
             new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
             new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
-            new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } },
-            new BitAiChatParams { Classes = new() { Root = "m3-ai", EmptyState = new() { Suggestion = new() { Root = "m3-suggestion" } } } },
-            new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "m3-suggestion" } } },
-            new BitAiChatMessageParams { Classes = new() { Root = "m3-ai" } },
-            new BitAiPromptInputParams { Classes = new() { Root = "m3-ai m3-prompt" } }
+            new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } }
         ];
     }
+
+    //#if (signalR == true)
+    public static IEnumerable<IBitComponentParams> CreateAiChatParameters() =>
+    [
+        new BitAiChatParams { Classes = new() { Root = "m3-ai", EmptyState = new() { Suggestion = new() { Root = "m3-suggestion" } } } },
+        new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "m3-suggestion" } } },
+        new BitAiChatMessageParams { Classes = new() { Root = "m3-ai" } },
+        new BitAiPromptInputParams { Classes = new() { Root = "m3-ai m3-prompt" } }
+    ];
+    //#endif
 
     // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
     private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()

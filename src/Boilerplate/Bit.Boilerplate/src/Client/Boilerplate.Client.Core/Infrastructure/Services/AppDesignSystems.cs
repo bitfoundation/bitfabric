@@ -18,13 +18,34 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 public static class AppDesignSystems
 {
     //#if (theme == "Fluent2")
-    public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2") { CreateParameters = Fluent2DesignSystem.CreateParameters, ThemePresets = Fluent2DesignSystem.ThemePresets };
+    public static AppDesignSystem Fluent2 { get; } = new("fluent2", "Fluent 2")
+    {
+        CreateParameters = Fluent2DesignSystem.CreateParameters,
+        ThemePresets = Fluent2DesignSystem.ThemePresets,
+        //#if (signalR == true)
+        CreateAiChatParameters = Fluent2DesignSystem.CreateAiChatParameters
+        //#endif
+    };
     //#endif
     //#if (theme == "Material")
-    public static AppDesignSystem Material { get; } = new("material", "Material") { CreateParameters = MaterialDesignSystem.CreateParameters, ThemePresets = MaterialDesignSystem.ThemePresets };
+    public static AppDesignSystem Material { get; } = new("material", "Material")
+    {
+        CreateParameters = MaterialDesignSystem.CreateParameters,
+        ThemePresets = MaterialDesignSystem.ThemePresets,
+        //#if (signalR == true)
+        CreateAiChatParameters = MaterialDesignSystem.CreateAiChatParameters
+        //#endif
+    };
     //#endif
     //#if (theme == "Glass")
-    public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets };
+    public static AppDesignSystem Glass { get; } = new("glass", "Glass")
+    {
+        CreateParameters = GlassDesignSystem.CreateParameters,
+        ThemePresets = GlassDesignSystem.ThemePresets,
+        //#if (signalR == true)
+        CreateAiChatParameters = GlassDesignSystem.CreateAiChatParameters
+        //#endif
+    };
     //#endif
     //#if (theme == "Basic")
     /// <summary>bit BlazorUI's Fluent 2 preset with no layer over it: no defaults and no page backgrounds of its own.</summary>
