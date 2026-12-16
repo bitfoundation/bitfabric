@@ -13,6 +13,9 @@ public partial class NewProjectChoiceLabel
 
     [Parameter] public string? Text { get; set; }
 
+    /// <summary>Whether the choice is a product's name, such as Fluent 2 or C# .NET 11, whose digits stay Latin in Persian.</summary>
+    [Parameter] public bool IsName { get; set; }
+
     [Parameter] public string? Badge { get; set; }
 
     [Parameter] public string? Description { get; set; }

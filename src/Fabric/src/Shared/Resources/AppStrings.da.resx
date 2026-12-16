@@ -1954,8 +1954,8 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Hvad det gør</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Funktioner og udseende</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Indstillinger</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Dine enheder</value>
@@ -2472,6 +2472,18 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Send appens fejl til Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Din apps udseende</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Hvert udseende giver alle knapper, felter og menuer i din app én stil, i lys og mørk tilstand. Vælg det, der ligger tættest på det udseende, du ønsker.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Ikke sikker? Behold Microsofts udseende, som allerede er valgt. Vælg Basic, hvis du har dit eget udseende i tankerne: din AI-agent bygger det på en enkel start.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Skift appens udseende til Material</value>
   </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Hvad koster hver af dem?</value>

@@ -1933,8 +1933,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>Qué hace</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Funciones y aspecto</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Opciones</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Tus dispositivos</value>
@@ -2448,6 +2448,18 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Enviar los errores de la aplicación a Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>El aspecto de tu aplicación</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Cada aspecto da a todos los botones, campos y menús de tu aplicación un mismo estilo, en modo claro y oscuro. Elige el más cercano al aspecto que buscas.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>¿No estás seguro? Mantén el aspecto de Microsoft, que ya está elegido. Elige Basic si tienes en mente un aspecto propio: tu agente de IA lo construye sobre un punto de partida sencillo.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Cambiar el aspecto de la aplicación a Material</value>
   </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>¿Cuánto cuesta cada opción?</value>

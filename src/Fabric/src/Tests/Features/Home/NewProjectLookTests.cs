@@ -76,6 +76,9 @@ public class NewProjectLookTests
 
         Assert.Contains(AppStrings.NewProjectLookTitle, step.Markup);
         Assert.Contains(AppStrings.NewProjectLookChangeLater, step.Markup);
+        Assert.Contains(help => help.GetAttribute("aria-label") == string.Format(AppStrings.NewProjectHelpMeChooseFor, AppStrings.NewProjectLookTitle),
+            step.FindAll(".np-question-help"), "The look question has its Help me choose.");
+        Assert.Contains(name => name.TextContent == "Fluent 2", step.FindAll("bdi.app-latin-digits"), "Fluent 2 keeps its Latin digit in Persian and Arabic.");
         var material = step.FindAll("input[type=radio]").Single(radio => step.Find($"label[for='{radio.Id}']").TextContent.Contains("Material"));
         material.Change(true);
 

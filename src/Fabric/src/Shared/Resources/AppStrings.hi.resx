@@ -1933,8 +1933,8 @@
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>यह क्या करता है</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>सुविधाएँ और रूप</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>विकल्प</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>आपके डिवाइस</value>
@@ -2448,6 +2448,18 @@
   </data>
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>ऐप की त्रुटियाँ Sentry को भेजें</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>आपके ऐप का रूप</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>हर रूप आपके ऐप के सभी बटन, फ़ील्ड और मेन्यू को एक जैसी शैली देता है, लाइट और डार्क मोड में। वह चुनें जो आपके मनचाहे रूप के सबसे क़रीब हो।</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>पक्का नहीं? Microsoft का रूप रखें, जो पहले से चुना हुआ है। अगर आपके मन में अपना खुद का रूप है तो Basic चुनें: आपका AI एजेंट उसे एक सादी शुरुआत पर बनाता है।</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>ऐप का रूप Material में बदलें</value>
   </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>हर विकल्प की लागत क्या है?</value>

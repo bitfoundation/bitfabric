@@ -7,7 +7,7 @@
                     Value="@Answers.Option(Option.Name)"
                     OnChange="WrapHandled((string? value) => Store.SetTemplateOption(Option.Name, value))">
         <ItemLabelTemplate Context="choice">
-            <NewProjectChoiceLabel Text="@choice.Text"
+            <NewProjectChoiceLabel Text="@choice.Text" IsName="@(Option.Name is "framework")"
                                    Badge="@(choice.Value == Option.Default ? DefaultBadge ?? Title("default") : null)"
                                    Description="@NewProjectOptionTexts.ChoiceDescription(Localizer, Option.Name, choice.Value)" />
         </ItemLabelTemplate>

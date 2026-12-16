@@ -1981,8 +1981,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectStepWhatItDoes" xml:space="preserve">
     <value>What it does</value>
   </data>
-    <data name="NewProjectStepFeaturesAndLook" xml:space="preserve">
-    <value>Features and look</value>
+    <data name="NewProjectStepOptions" xml:space="preserve">
+    <value>Options</value>
   </data>
     <data name="NewProjectStepDevices" xml:space="preserve">
     <value>Your devices</value>
@@ -2499,6 +2499,18 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectHelpErrorsLater" xml:space="preserve">
     <value>Send the app's errors to Sentry</value>
+  </data>
+    <data name="NewProjectHelpLookTitle" xml:space="preserve">
+    <value>Your app's look</value>
+  </data>
+    <data name="NewProjectHelpLookLead" xml:space="preserve">
+    <value>Each look gives every button, field and menu in your app one style, in light and dark mode. Pick the one closest to the look you want.</value>
+  </data>
+    <data name="NewProjectHelpLookAdvice" xml:space="preserve">
+    <value>Not sure? Keep Microsoft's look, the one already picked. Pick Basic if you have a look of your own in mind: your AI agent builds it on a plain start.</value>
+  </data>
+    <data name="NewProjectHelpLookLater" xml:space="preserve">
+    <value>Switch the app's look to Material</value>
   </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>What does each one cost?</value>

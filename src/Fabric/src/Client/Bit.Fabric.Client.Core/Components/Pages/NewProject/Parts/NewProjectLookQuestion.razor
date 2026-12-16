@@ -1,13 +1,13 @@
 @inherits NewProjectPartBase
 
-<NewProjectQuestion Title="@Localizer[nameof(AppStrings.NewProjectLookTitle)]" HeadingElement="@HeadingElement">
+<NewProjectQuestion Title="@Localizer[nameof(AppStrings.NewProjectLookTitle)]" Topic="@NewProjectHelpTopics.Look" HeadingElement="@HeadingElement">
     <BitChoiceGroup TItem="BitChoiceGroupOption<NewProjectLook>" TValue="NewProjectLook"
                     AriaLabel="@Localizer[nameof(AppStrings.NewProjectLookTitle)]"
                     Variant="BitVariant.Outline" FullWidth
                     Value="@Answers.Look"
                     OnChange="WrapHandled((NewProjectLook look) => Store.PickLook(look))">
         <ItemLabelTemplate Context="option">
-            <NewProjectChoiceLabel IconName="@Icon(option.Value)" Text="@option.Text" Description="@Description(option.Value)" />
+            <NewProjectChoiceLabel IconName="@Icon(option.Value)" Text="@option.Text" IsName Description="@Description(option.Value)" />
         </ItemLabelTemplate>
         <Options>
             @foreach (var look in Enum.GetValues<NewProjectLook>())
