@@ -801,7 +801,9 @@ public static partial class Program
                 //#else
                 hangfireConfiguration.UseEFCoreStorage(optionsBuilder => AddDbContext(sp, optionsBuilder), new()
                 {
+                    //#if (database != "MySql")
                     Schema = "jobs",
+                    //#endif
                     QueuePollInterval = new TimeSpan(0, 0, 1)
                 }).WithJobExpirationTimeout(hangfireOptions.JobExpiration);
                 //#endif

@@ -97,7 +97,19 @@ public partial class AppDbContext
         }
         //#endif
 
+        //#if (database != "MySql")
         modelBuilder.OnHangfireModelCreating("jobs");
+        //#endif
+        //#if (IsInsideProjectTemplate == true)
+        /*
+        //#endif
+        //#if (database == "MySql")
+        // A MySQL schema is a database of its own, which the app's user may not be allowed to create, so Hangfire's tables stay in the app's.
+        modelBuilder.OnHangfireModelCreating();
+        //#endif
+        //#if (IsInsideProjectTemplate == true)
+        */
+        //#endif
 
         //#if (IsInsideProjectTemplate == true)
         /*

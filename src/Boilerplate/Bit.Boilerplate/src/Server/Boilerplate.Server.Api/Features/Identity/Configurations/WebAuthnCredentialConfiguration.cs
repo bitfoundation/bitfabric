@@ -20,7 +20,11 @@ public class WebAuthnCredentialConfiguration : IEntityTypeConfiguration<WebAuthn
         //#if (database == "MySql")
         builder.Property(credential => credential.Transports).HasConversion(
             v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
-            v => JsonSerializer.Deserialize<AuthenticatorTransport[]>(v, JsonSerializerOptions.Default));
+            v => JsonSerializer.Deserialize<AuthenticatorTransport[]>(v, JsonSerializerOptions.Default),
+            new Microsoft.EntityFrameworkCore.ChangeTracking.ValueComparer<AuthenticatorTransport[]?>(
+                (a, b) => a == null ? b == null : b != null && a.SequenceEqual(b),
+                v => v == null ? 0 : v.Aggregate(0, (hash, transport) => HashCode.Combine(hash, transport)),
+                v => v == null ? null : v.ToArray()));
         //#endif
         //#if (IsInsideProjectTemplate == true)
         */

@@ -19,7 +19,11 @@ public class PushNotificationSubscriptionConfiguration : IEntityTypeConfiguratio
         //#if (database == "MySql")
         builder.Property(sub => sub.Tags).HasConversion(
             v => JsonSerializer.Serialize(v, JsonSerializerOptions.Default),
-            v => JsonSerializer.Deserialize<string[]>(v, JsonSerializerOptions.Default)!);
+            v => JsonSerializer.Deserialize<string[]>(v, JsonSerializerOptions.Default)!,
+            new Microsoft.EntityFrameworkCore.ChangeTracking.ValueComparer<string[]>(
+                (a, b) => a!.SequenceEqual(b!),
+                v => v.Aggregate(0, (hash, tag) => HashCode.Combine(hash, tag)),
+                v => v.ToArray()));
         //#endif
         //#if (IsInsideProjectTemplate == true)
         */
