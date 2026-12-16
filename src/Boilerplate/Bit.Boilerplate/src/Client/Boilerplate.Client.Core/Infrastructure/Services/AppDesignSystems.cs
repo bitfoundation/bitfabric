@@ -35,6 +35,7 @@ public static class AppDesignSystems
         ThemePresets = MaterialDesignSystem.ThemePresets,
         IconSet = "material",
         FloatingLabels = true,
+        PillButtons = true,
         //#if (signalR == true)
         CreateAiChatParameters = MaterialDesignSystem.CreateAiChatParameters
         //#endif
@@ -48,6 +49,7 @@ public static class AppDesignSystems
         // Phosphor's line is the closest to SF Symbols that every platform can draw.
         IconSet = "phosphor",
         MoreAsMenu = true,
+        PillButtons = true,
         //#if (signalR == true)
         CreateAiChatParameters = GlassDesignSystem.CreateAiChatParameters
         //#endif

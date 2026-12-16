@@ -49,4 +49,7 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// the field instead.
     /// </summary>
     public bool FloatingLabels { get; init; }
+
+    /// <summary>Whether its buttons are pills, a shape Google's own sign-in button can take too.</summary>
+    public bool PillButtons { get; init; }
 }

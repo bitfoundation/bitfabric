@@ -17,7 +17,7 @@ export class GoogleSignIn {
     private static buttons = new Map<string, { dotnetObj: DotNetObject, themeListener: AbortController }>();
     private static states = new WeakMap<HTMLElement, string>();
 
-    public static async render(element: HTMLElement, clientId: string, isSignUp: boolean, locale: string, dotnetObj: DotNetObject) {
+    public static async render(element: HTMLElement, clientId: string, isSignUp: boolean, locale: string, shape: 'pill' | 'rectangular', dotnetObj: DotNetObject) {
         try {
             await (GoogleSignIn.script ??= GoogleSignIn.loadScript());
         } catch {
@@ -43,7 +43,7 @@ export class GoogleSignIn {
         const render = () => google.accounts.id.renderButton(element, {
             type: 'standard',
             size: 'large',
-            shape: 'rectangular',
+            shape,
             logo_alignment: 'center',
             theme: (document.documentElement.getAttribute('bit-theme') || '').endsWith('dark') ? 'filled_black' : 'outline',
             text: isSignUp ? 'signup_with' : 'signin_with',

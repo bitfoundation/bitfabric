@@ -47,7 +47,8 @@ public partial class OneTapSignInButton
             if (supportedProviders.Contains("Google"))
             {
                 dotnetObj = DotNetObjectReference.Create(this);
-                showsGoogleButton = await JSRuntime.InvokeAsync<bool>("GoogleSignIn.render", googleButtonRef, settings.GoogleClientId, IsSignUp, CultureInfo.CurrentUICulture.Name, dotnetObj);
+                showsGoogleButton = await JSRuntime.InvokeAsync<bool>("GoogleSignIn.render", googleButtonRef, settings.GoogleClientId, IsSignUp, CultureInfo.CurrentUICulture.Name,
+                    CurrentDesignSystem.PillButtons ? "pill" : "rectangular", dotnetObj);
             }
             else
             {

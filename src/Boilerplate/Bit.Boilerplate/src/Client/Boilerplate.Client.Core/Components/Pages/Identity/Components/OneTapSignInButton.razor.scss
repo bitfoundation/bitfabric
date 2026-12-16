@@ -20,21 +20,27 @@
 
     // Google's neutral button: the page's own background, with Google's colored logo.
     .native-google {
-        --bit-Button-color: #{$bit-color-foreground-primary};
-        --bit-Button-hover-color: #{$bit-color-foreground-primary};
-        --bit-Button-background: #{$bit-color-background-primary};
-        --bit-Button-hover-background: #{$bit-color-background-primary-hover};
-        --bit-Button-active-background: #{$bit-color-background-primary-active};
-        --bit-Button-border-color: #{$bit-color-border-primary};
+        --bit-Button-fill-color: #{$bit-color-foreground-primary};
+        --bit-Button-fill-hover-color: #{$bit-color-foreground-primary};
+        --bit-Button-fill-active-color: #{$bit-color-foreground-primary};
+        --bit-Button-fill-background: #{$bit-color-background-primary};
+        --bit-Button-fill-hover-background: #{$bit-color-background-primary-hover};
+        --bit-Button-fill-active-background: #{$bit-color-background-primary-active};
+        --bit-Button-fill-border-color: #{$bit-color-border-primary};
+        --bit-Button-fill-hover-border-color: #{$bit-color-border-primary};
+        --bit-Button-fill-active-border-color: #{$bit-color-border-primary};
     }
 
     // Apple's button is black on a light page and white on a dark one.
     .native-apple {
-        --bit-Button-color: #{$bit-color-background-primary};
-        --bit-Button-hover-color: #{$bit-color-background-primary};
-        --bit-Button-background: #{$bit-color-foreground-primary};
-        --bit-Button-hover-background: #{$bit-color-foreground-primary-hover};
-        --bit-Button-active-background: #{$bit-color-foreground-primary-active};
-        --bit-Button-border-color: #{$bit-color-foreground-primary};
+        --bit-Button-fill-color: #{$bit-color-background-primary};
+        --bit-Button-fill-hover-color: #{$bit-color-background-primary};
+        --bit-Button-fill-active-color: #{$bit-color-background-primary};
+        --bit-Button-fill-background: #{$bit-color-foreground-primary};
+        --bit-Button-fill-hover-background: #{$bit-color-foreground-primary-hover};
+        --bit-Button-fill-active-background: #{$bit-color-foreground-primary-active};
+        --bit-Button-fill-border-color: #{$bit-color-foreground-primary};
+        --bit-Button-fill-hover-border-color: #{$bit-color-foreground-primary-hover};
+        --bit-Button-fill-active-border-color: #{$bit-color-foreground-primary-active};
     }
 }
