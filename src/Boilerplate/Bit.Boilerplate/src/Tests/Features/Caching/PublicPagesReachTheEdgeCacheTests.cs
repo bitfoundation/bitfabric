@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Tests.Features.Caching;
 
 /// <summary>
@@ -39,7 +40,11 @@ public class PublicPagesReachTheEdgeCacheTests
             {
                 var html = await page.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
+                //#if (module == "Sales")
+                Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroMessage), CultureInfo.InvariantCulture)!, html);
+                //#else
                 Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), CultureInfo.InvariantCulture)!, html);
+                //#endif
                 Assert.DoesNotContain("<blazor-ssr", html, StringComparison.OrdinalIgnoreCase, "A streamed page is stored, and every later visitor gets half of it.");
 
                 if (CultureInfoManager.InvariantGlobalization is false)

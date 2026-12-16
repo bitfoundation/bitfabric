@@ -8,13 +8,15 @@ section {
     justify-content: center;
 }
 
-::deep .root-stack {
-    //#if(module == "Sales")
-    // A store shows more products side by side than a page of text holds lines.
-    max-width: 76rem;
-    //#else
-    max-width: 60rem;
-    //#endif
+::deep {
+    .root-stack {
+        //#if(module == "Sales")
+        // A store shows more products side by side than a page of text holds lines.
+        max-width: 76rem;
+        //#else
+        max-width: 60rem;
+        //#endif
+    }
 }
 //#if(module == "Sales")
 
@@ -107,7 +109,7 @@ section {
     justify-content: center;
     color: $bit-color-primary;
     border-radius: $bit-shape-radius-md;
-    background-color: $bit-color-background-secondary;
+    background-color: $bit-color-primary-tint;
 }
 
 .promise-text {

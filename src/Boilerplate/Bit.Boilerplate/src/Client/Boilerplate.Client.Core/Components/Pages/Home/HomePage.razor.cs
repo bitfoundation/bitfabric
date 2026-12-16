@@ -114,7 +114,7 @@ public partial class HomePage
     //#endif
     //#if (module == "Sales" && signalR == true)
 
-    /// <summary>The AI chat searches by meaning what the box holds, or a sample question of its own when it's empty.</summary>
+    /// <summary>The AI chat takes what the box holds, or a sample question of its own when it's empty.</summary>
     private void AskAiAssistant()
     {
         PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);

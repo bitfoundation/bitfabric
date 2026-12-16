@@ -291,7 +291,14 @@ public partial class CrawlersGetAWorkingDescribedPageTests
     /// <summary><paramref name="page"/> under the default culture, where the build is culture-prefixed.</summary>
     private static string CulturePath(string page) => CultureInfoManager.InvariantGlobalization ? page : $"/{CultureInfoManager.DefaultCulture.Name}{page}";
 
-    private static string HomeMessage(CultureInfo culture) => AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), culture)!;
+    private static string HomeMessage(CultureInfo culture)
+    {
+        //#if (module == "Sales")
+        return AppStrings.ResourceManager.GetString(nameof(AppStrings.StoreHeroMessage), culture)!;
+        //#else
+        return AppStrings.ResourceManager.GetString(nameof(AppStrings.HomeMessage), culture)!;
+        //#endif
+    }
 
     private async Task<string> GetPage(HttpClient httpClient, string path, string userAgent, string? cookie = null)
     {
