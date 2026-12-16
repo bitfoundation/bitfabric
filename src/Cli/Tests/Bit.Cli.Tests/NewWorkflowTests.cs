@@ -638,7 +638,7 @@ public class NewWorkflowTests
             return new ProcessResult { ExitCode = 0 };
         });
 
-        var source = new TemplateSource(host.Environment, host.Runner);
+        var source = new TemplateSource(host.Environment, host.Runner, host.Services.Http);
         var first = await source.EnsureInstalledAsync(null, package, null, CancellationToken.None);
         var again = await source.EnsureInstalledAsync(null, package, null, CancellationToken.None);
         File.SetLastWriteTimeUtc(package, File.GetLastWriteTimeUtc(package).AddMinutes(1));
@@ -665,7 +665,7 @@ public class NewWorkflowTests
             return new ProcessResult { ExitCode = 0 };
         });
 
-        var source = new TemplateSource(host.Environment, host.Runner);
+        var source = new TemplateSource(host.Environment, host.Runner, host.Services.Http);
         var (package, _) = await source.EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
         var (again, _) = await source.EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
 
@@ -682,7 +682,7 @@ public class NewWorkflowTests
         File.WriteAllText(Path.Combine(outside, "keep.txt"), "mine");
         var version = Path.GetRelativePath(Path.Combine(host.Environment.BitDirectory, "templates"), outside);
 
-        var (package, result) = await new TemplateSource(host.Environment, host.Runner).EnsureInstalledAsync(version, null, null, CancellationToken.None);
+        var (package, result) = await new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync(version, null, null, CancellationToken.None);
 
         Assert.IsNull(package);
         StringAssert.Contains(result.Output, "isn't a bit Boilerplate version");
@@ -699,7 +699,7 @@ public class NewWorkflowTests
         File.Copy(FakeTemplatePackage(host), installed);
         File.WriteAllText(Path.Combine(hive, "packages.json"), $$"""{"Packages":[{"MountPointUri":{{System.Text.Json.JsonSerializer.Serialize(installed)}}}]}""");
 
-        var (package, _) = await new TemplateSource(host.Environment, host.Runner).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
+        var (package, _) = await new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
 
         Assert.AreEqual(installed, package?.PackagePath);
         Assert.IsEmpty(host.Runner.Calls, Calls(host));
@@ -720,8 +720,8 @@ public class NewWorkflowTests
         });
 
         var results = await Task.WhenAll(
-            Task.Run(() => new TemplateSource(host.Environment, host.Runner).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None)),
-            Task.Run(() => new TemplateSource(host.Environment, host.Runner).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None)));
+            Task.Run(() => new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None)),
+            Task.Run(() => new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None)));
 
         Assert.IsTrue(results.All(r => r.Package is not null), Calls(host));
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.Take(2).SequenceEqual(["new", "install"])), Calls(host));
@@ -741,7 +741,7 @@ public class NewWorkflowTests
 
         File.WriteAllText(Path.Combine(folder, "global.json"), "{ \"sdk\": { \"version\": \"10.0.300\" } }");
 
-        var source = new TemplateSource(host.Environment, host.Runner);
+        var source = new TemplateSource(host.Environment, host.Runner, host.Services.Http);
         var first = await source.EnsureInstalledAsync(null, folder, null, CancellationToken.None);
         var again = await source.EnsureInstalledAsync(null, folder, null, CancellationToken.None);
 
@@ -751,6 +751,42 @@ public class NewWorkflowTests
         Assert.AreEqual(folder, install.Arguments[2]);
         Assert.IsNotNull(TemplateSource.ReadManifest(folder));
         StringAssert.Contains(TemplateSource.ReadEntry(folder, "Bit.Boilerplate/global.json"), "10.0.300");
+    }
+
+    [TestMethod]
+    public async Task ATemplateVersionNuGetOrgDoesntServe_Should_ComeFromItsGitHubRelease()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var release = new GitHubRelease(File.ReadAllBytes(FakeTemplatePackage(host)));
+        host.Runner.On("dotnet", "new install", spec =>
+        {
+            var arguments = spec.Arguments.ToList();
+            var packages = Directory.CreateDirectory(Path.Combine(arguments[arguments.IndexOf("--debug:custom-hive") + 1], "packages")).FullName;
+            File.Copy(arguments[2], Path.Combine(packages, Path.GetFileName(arguments[2])));
+            return new ProcessResult { ExitCode = 0 };
+        });
+        host.Runner.On("dotnet", "new install Bit.Boilerplate@10.7.0", 103, "Bit.Boilerplate@10.7.0 could not be installed, the package does not exist.");
+
+        var (package, _) = await new TemplateSource(host.Environment, host.Runner, release).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
+
+        Assert.AreEqual("https://github.com/bitfoundation/bitfabric/releases/download/v-10.7.0/Bit.Boilerplate.10.7.0.nupkg", release.Asked);
+        Assert.IsTrue(package?.FromGitHubRelease, Calls(host));
+        Assert.IsNotNull(TemplateSource.ReadManifest(package!.PackagePath));
+        Assert.IsEmpty(Directory.GetFiles(Path.Combine(host.Environment.BitDirectory, "templates"), "*.nupkg"), "The download was left behind.");
+    }
+
+    [TestMethod]
+    public async Task ATemplateVersionNeitherNuGetOrgNorGitHubHas_Should_SayWhatNuGetOrgSaid()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.Runner.On("dotnet", "new install", 103, "Bit.Boilerplate@10.7.0 could not be installed, the package does not exist.");
+
+        var (package, result) = await new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync("10.7.0", null, null, CancellationToken.None);
+
+        Assert.IsNull(package);
+        StringAssert.Contains(result.Output, "the package does not exist");
+        StringAssert.Contains(result.Output, "releases/download/v-10.7.0");
+        Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.Take(2).SequenceEqual(["new", "install"])), Calls(host));
     }
 
     private static IDisposable DenyWrites(string directory) => OperatingSystem.IsWindows() ? DenyWindowsWrites(directory) : DenyUnixWrites(directory);
@@ -868,4 +904,15 @@ public class NewWorkflowTests
     }
 
     private static string Calls(TestHost host) => string.Join(Environment.NewLine, host.Runner.Calls.Select(c => c.CommandLine));
+
+    private sealed class GitHubRelease(byte[] package) : HttpMessageHandler
+    {
+        public string? Asked { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Asked = request.RequestUri?.ToString();
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(package) });
+        }
+    }
 }

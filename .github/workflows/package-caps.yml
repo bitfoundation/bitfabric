@@ -52,15 +52,15 @@ jobs:
       env:
         VERSION: ${{ inputs.version }}
       run: |
-        # A version cd-release.yml just pushed takes NuGet a while to index; a pull request takes the newest one.
+        # A version cd-release.yml just pushed takes NuGet a while to index; a pull request takes the newest one. Only bit CLI
+        # has to be on NuGet: bit new falls back to bit Boilerplate's GitHub release, which the merge below reads.
         for ($attempt = 1; $attempt -le 60; $attempt++) {
-          $listed = @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json).versions)
           $cli = @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.cli/index.json).versions)
-          $version = if ($env:VERSION) { $env:VERSION } else { $listed[-1] }
+          $version = if ($env:VERSION) { $env:VERSION } else { @((Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/bit.boilerplate/index.json).versions)[-1] }
 
-          if ($listed -contains $version -and $cli -contains $version) {
+          if ($cli -contains $version) {
             "version=$version" >> $env:GITHUB_OUTPUT
-            Write-Host "bit Boilerplate and bit CLI $version are on NuGet."
+            Write-Host "bit CLI $version is on NuGet."
             exit 0
           }
 
@@ -68,7 +68,7 @@ jobs:
           Start-Sleep -Seconds 60
         }
 
-        throw "bit Boilerplate or bit CLI $env:VERSION didn't reach NuGet within an hour."
+        throw "bit CLI $env:VERSION didn't reach NuGet within an hour."
 
   restore:
     name: restore (${{ matrix.os }}, ${{ matrix.framework }})
@@ -148,8 +148,7 @@ jobs:
         VERSION: ${{ needs.version.outputs.version }}
       run: |
         $package = Join-Path $env:RUNNER_TEMP 'bit.boilerplate.nupkg'
-        $lower = $env:VERSION.ToLowerInvariant()
-        Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/bit.boilerplate/$lower/bit.boilerplate.$lower.nupkg" -OutFile $package
+        Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/v-$env:VERSION/Bit.Boilerplate.$env:VERSION.nupkg" -OutFile $package
         Expand-Archive $package -DestinationPath (Join-Path $env:RUNNER_TEMP 'template')
         $file = "src/Fabric/src/Server/Bit.Fabric.Server.Shared/Features/ReleaseNotes/package-caps/$env:VERSION.json"
 

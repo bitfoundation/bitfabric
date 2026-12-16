@@ -477,7 +477,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
     private async Task CreateAsync(StepRunner steps, ProjectContext context, TemplateSelection selection, NewRequest request, Guid? projectId, CancellationToken cancellationToken)
     {
-        var source = new TemplateSource(cli.Environment, cli.Runner);
+        var source = new TemplateSource(cli.Environment, cli.Runner, cli.Http);
         TemplatePackage? package = null;
 
         await steps.RunAsync("template", "Getting bit Boilerplate", async (progress, ct) =>
@@ -488,7 +488,7 @@ public sealed partial class NewWorkflow(CliServices cli)
 
             return installed is null
                 ? StepResult.FromProcess(result.Succeeded ? result with { ExitCode = 1 } : result, "", "Couldn't get bit Boilerplate", request.TemplatePackage is null ? $"dotnet new install Bit.Boilerplate@{request.TemplateVersion ?? BuildInfo.Version}" : null)
-                : StepResult.Succeeded(installed.Version is TemplateSource.FolderVersion ? "Got bit Boilerplate" : $"Got bit Boilerplate {installed.Version}", request.TemplatePackage is null ? "from nuget.org" : installed.Version is TemplateSource.FolderVersion ? "from its folder" : "from the local package");
+                : StepResult.Succeeded(installed.Version is TemplateSource.FolderVersion ? "Got bit Boilerplate" : $"Got bit Boilerplate {installed.Version}", request.TemplatePackage is null ? installed.FromGitHubRelease ? "from its GitHub release" : "from nuget.org" : installed.Version is TemplateSource.FolderVersion ? "from its folder" : "from the local package");
         }, cancellationToken);
 
         if (package is null)

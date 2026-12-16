@@ -116,7 +116,7 @@ public sealed class TemplateDiff(CliServices cli)
         cli.Console.Out.WriteLine();
 
         var steps = new StepRunner(cli);
-        var source = new TemplateSource(cli.Environment, cli.Runner);
+        var source = new TemplateSource(cli.Environment, cli.Runner, cli.Http);
 
         await steps.RunAsync("git", "Creating a git repository", async (_, ct) =>
         {

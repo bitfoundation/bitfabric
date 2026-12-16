@@ -38,7 +38,7 @@ public sealed class CliServices : IDisposable
 
     public Licensing.LicenseOptions License { get; } = new();
 
-    /// <summary>What answers the requests bit outdated sends to the registries; null sends them for real. The tests set it.</summary>
+    /// <summary>What answers the requests bit sends to the registries and GitHub; null sends them for real. The tests set it.</summary>
     public HttpMessageHandler? Http { get; set; }
 
     /// <summary>Whether a host name resolves to an address in DNS yet, such as the one of a new bit share link. The tests set it.</summary>
