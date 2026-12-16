@@ -5,7 +5,7 @@ using ModelContextProtocol.Server;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.DevMcp;
 
-[Authorize(Policy = AppFeatures.System.DevMcp_Use)]
+[Authorize(Policy = AppFeatures.System.DevTools_Use)]
 public partial class DevMcpHangfireTools
 {
     [AutoInject] private JobStorage jobStorage = default!;

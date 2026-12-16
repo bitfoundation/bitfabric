@@ -43,7 +43,7 @@ Before you look for the cause, check each of these, and walk the user through ge
 - **The environment's state**, through its dev-mcp: health, effective configuration, applied migrations, the database
   schema and rows, the background jobs, and the logs and traces that the Aspire dashboard next to the app keeps
   (`ListLogs`, `ListTraces` and `GetTrace`). The first call opens the app's sign-in and consent page: the user signs in
-  with an account that has the dev-mcp feature and two-factor sign-in on, and approves the agent.
+  with an account that has the `DevTools_Use` feature and two-factor sign-in on, and approves the agent.
 <!--#if (sentry == true)-->
 - **The errors and crashes**, in Sentry: help the user add Sentry's MCP server to the project's MCP files and sign in
   to it, so the exceptions, the crashes, their stack traces and the users they hit can be read here.

@@ -13201,11 +13201,11 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Abrir el tablero de trabajos en segundo plano para ver, reintentar o eliminar trabajos.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Inspeccionar la app en ejecución</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Usar las herramientas de desarrollo</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Permitir que un agente de IA lea los registros, las trazas, la base de datos y la configuración de la app en ejecución a través de /dev-mcp, sin cambiar nada, desde una sesión iniciada con autenticación de dos factores, y abrir las herramientas de desarrollo integradas en la app, BevTools, en Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Administrar aplicaciones conectadas</value>

@@ -2656,11 +2656,11 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>जॉब देखने, दोबारा चलाने या हटाने के लिए बैकग्राउंड जॉब डैशबोर्ड खोलें।</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>चल रहे ऐप की जांच करें</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>डेवलपर टूल्स का उपयोग करें</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले।</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>किसी AI एजेंट को /dev-mcp के ज़रिए चल रहे ऐप के लॉग, ट्रेस, डेटाबेस और सेटिंग्स पढ़ने दें, बिना कुछ बदले, दो-कारक प्रमाणीकरण से साइन इन किए गए सेशन से, और Blazor Server पर ऐप के अंदर के डेवलपर टूल्स, BevTools, खोलें।</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>कनेक्ट किए गए एप्लिकेशन प्रबंधित करें</value>

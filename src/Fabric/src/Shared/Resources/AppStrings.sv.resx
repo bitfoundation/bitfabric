@@ -13201,11 +13201,11 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Öppna översikten över bakgrundsjobb för att se, köra om eller ta bort jobb.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Inspektera den körande appen</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Använd utvecklarverktygen</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Låt en AI-agent läsa den körande appens loggar, spårningar, databas och inställningar via /dev-mcp, utan att ändra något.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Låt en AI-agent läsa den körande appens loggar, spårningar, databas och inställningar via /dev-mcp, utan att ändra något, från en session inloggad med tvåfaktorsautentisering, och öppna appens inbyggda utvecklarverktyg, BevTools, på Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Hantera anslutna applikationer</value>

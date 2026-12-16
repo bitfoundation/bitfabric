@@ -7,7 +7,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.DevMcp;
 
-[Authorize(Policy = AppFeatures.System.DevMcp_Use)]
+[Authorize(Policy = AppFeatures.System.DevTools_Use)]
 public partial class DevMcpDiagnosticTools
 {
     [AutoInject] private ServerApiSettings settings = default!;

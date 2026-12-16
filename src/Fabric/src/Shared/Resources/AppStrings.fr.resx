@@ -13201,11 +13201,11 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Ouvrir le tableau de bord des tâches en arrière-plan pour voir, relancer ou supprimer des tâches.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Inspecter l'application en cours d'exécution</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Utiliser les outils de développement</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Permettre à un agent IA de lire les journaux, les traces, la base de données et les paramètres de l'application en cours d'exécution via /dev-mcp, sans rien modifier.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Permettre à un agent IA de lire les journaux, les traces, la base de données et les paramètres de l'application en cours d'exécution via /dev-mcp, sans rien modifier, depuis une session connectée avec l'authentification à deux facteurs, et ouvrir les outils de développement intégrés à l'application, BevTools, sous Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Gérer les applications connectées</value>

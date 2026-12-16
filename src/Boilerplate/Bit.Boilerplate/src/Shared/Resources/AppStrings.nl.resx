@@ -2656,11 +2656,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Het dashboard voor achtergrondtaken openen om taken te bekijken, opnieuw te proberen of te verwijderen.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>De draaiende app inspecteren</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>De ontwikkelaarstools gebruiken</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen, vanuit een sessie die met twee-factor-authenticatie is aangemeld, en de ingebouwde ontwikkelaarstools van de app, BevTools, openen op Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Gekoppelde applicaties beheren</value>
