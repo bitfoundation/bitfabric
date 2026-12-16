@@ -3483,4 +3483,72 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Les clients invitent des amis et tous deux reçoivent une récompense.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Trouvez votre prochaine voiture</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Chaque modèle à un prix clair, livré à votre porte, et de l'aide dès que vous en avez besoin.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Acheter maintenant</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Nouveautés</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Pourquoi acheter chez nous</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Livraison gratuite</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>À votre porte en 3 à 5 jours ouvrés.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Retours faciles</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Vous avez changé d'avis ? Renvoyez-le sous 30 jours.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>De l'aide à tout moment</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Notre assistant IA répond à vos questions, jour et nuit.</value>
+    <!--#else -->
+    <value>Notre équipe répond à vos questions dans la journée.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Tous les produits</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Acheter par catégorie</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} produits</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 produit</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Résultats pour « {0} »</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Aucun produit ne correspond à « {0} ».</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Afficher plus</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Demander à notre assistant IA</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
 </root>

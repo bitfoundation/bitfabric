@@ -80,8 +80,8 @@ public partial class WebTenantIsolationTests : AppTestBase
         // (See AuthDelegatingHandler).
         ODataQuery[] homeQueries =
         [
-            new() { Top = 6, OrderBy = nameof(ProductDto.Name) },
-            new() { Top = 10, Skip = 0, OrderBy = nameof(ProductDto.Name) }
+            new() { Top = 6, OrderBy = $"{nameof(ProductDto.ShortId)} desc" },
+            new() { Top = 12, Skip = 0, OrderBy = nameof(ProductDto.Name) }
         ];
 
         await using (var anonymousApiClient = DeployedApiClientProvider.CreateApiClientFor(DeployedApps.Sales))

@@ -1,3 +1,5 @@
+using Boilerplate.Shared.Features.Categories;
+
 namespace Boilerplate.Shared.Features.Products;
 
 [Route("api/v1/[controller]/[action]/")]
@@ -14,4 +16,7 @@ public interface IProductViewController : IAppController
 
     [HttpGet("{id}")]
     Task<List<ProductDto>> GetSiblings(int id, CancellationToken cancellationToken) => default!;
+
+    [HttpGet]
+    Task<List<CategoryDto>> GetCategories(CancellationToken cancellationToken);
 }

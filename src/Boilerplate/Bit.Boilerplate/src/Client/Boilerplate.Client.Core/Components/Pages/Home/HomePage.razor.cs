@@ -75,10 +75,49 @@ public partial class HomePage
         (BitIconName.Shield, Localizer[nameof(AppStrings.HomeFeatureSecure)], Localizer[nameof(AppStrings.HomeFeatureSecureText)])
     ];
     //#endif
-    //#if (module == "Sales" && signalR == true)
-    private async Task HandleOnSearchBoxClick()
+    //#if (module == "Sales")
+    private ProductsSection productsSection = default!;
+
+    /// <summary>What the search box holds, typed but not yet searched for.</summary>
+    private string? searchText;
+
+    /// <summary>What the products below are searched for.</summary>
+    private string? appliedSearchText;
+
+    private (string IconName, string Title, string Text)[] Promises =>
+    [
+        (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]),
+        (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]),
+        //#if (signalR == true)
+        (BitIconName.Robot, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)])
+        //#else
+        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)])
+        //#endif
+    ];
+
+    private (string Title, string Text, string? Href)[] BitFabricPoints =>
+    [
+        (Localizer[nameof(AppStrings.StartYourOwn)], Localizer[nameof(AppStrings.StartYourOwnMessage)], null),
+        (Localizer[nameof(AppStrings.WorksWithYourAIAgent)], Localizer[nameof(AppStrings.WorksWithYourAIAgentMessage)], "https://bitfabric.co/for"),
+        (Localizer[nameof(AppStrings.YoursFromTheStart)], Localizer[nameof(AppStrings.YoursFromTheStartMessage)], "https://bitfabric.co")
+    ];
+
+    private void Search(string? text)
     {
-        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS);
+        searchText = text;
+        appliedSearchText = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
+    }
+
+    private void ClearSearch() => Search(null);
+
+    private Task ShopNow() => productsSection.ScrollIntoView();
+    //#endif
+    //#if (module == "Sales" && signalR == true)
+
+    /// <summary>The AI chat searches by meaning what the box holds, or a sample question of its own when it's empty.</summary>
+    private void AskAiAssistant()
+    {
+        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);
     }
     //#endif
 }

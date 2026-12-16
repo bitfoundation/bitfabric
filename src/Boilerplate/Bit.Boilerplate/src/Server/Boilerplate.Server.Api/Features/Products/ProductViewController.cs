@@ -1,3 +1,5 @@
+using Boilerplate.Shared.Features.Categories;
+using Boilerplate.Server.Api.Features.Categories;
 using Boilerplate.Shared.Features.Products;
 
 namespace Boilerplate.Server.Api.Features.Products;
@@ -47,5 +49,18 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
 
         return siblings;
     }
-}
 
+    /// <summary>
+    /// The categories a shopper browses by: those that hold a product, with how many. Anonymous, unlike
+    /// CategoryController, which is for the people who run the store.
+    /// </summary>
+    [HttpGet, AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
+    public async Task<List<CategoryDto>> GetCategories(CancellationToken cancellationToken)
+    {
+        return await DbContext.Categories
+            .Where(c => c.Products.Any())
+            .OrderBy(c => c.Name)
+            .Project()
+            .ToListAsync(cancellationToken);
+    }
+}

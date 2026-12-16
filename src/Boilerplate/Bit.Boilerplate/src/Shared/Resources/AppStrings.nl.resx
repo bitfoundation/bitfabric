@@ -3483,4 +3483,72 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Klanten nodigen vrienden uit en beiden krijgen een beloning.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Vind uw volgende auto</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Elk model met een duidelijke prijs, bij u thuis bezorgd, en hulp wanneer u die nodig hebt.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Nu shoppen</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Nieuw binnen</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Waarom bij ons kopen</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Gratis bezorging</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>Bij u thuis in 3 tot 5 werkdagen.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Eenvoudig retourneren</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Van gedachten veranderd? Stuur het binnen 30 dagen terug.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>Altijd hulp</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Onze AI-assistent beantwoordt uw vragen, dag en nacht.</value>
+    <!--#else -->
+    <value>Ons team beantwoordt uw vragen binnen een dag.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alle producten</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Shop per categorie</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} producten</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 product</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Resultaten voor ‘{0}’</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Geen producten gevonden voor ‘{0}’.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Zoekopdracht wissen</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Meer tonen</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Vraag het onze AI-assistent</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
 </root>

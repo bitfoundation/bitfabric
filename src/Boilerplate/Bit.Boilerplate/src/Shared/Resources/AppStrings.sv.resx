@@ -3483,4 +3483,72 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunderna bjuder in vänner och båda får en belöning.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Hitta din nästa bil</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Varje modell med ett tydligt pris, levererad till din dörr, och hjälp när du behöver den.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Handla nu</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Nyheter</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Därför handlar du hos oss</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Fri frakt</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>Till din dörr inom 3 till 5 arbetsdagar.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Enkla returer</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Ångrat dig? Skicka tillbaka inom 30 dagar.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>Hjälp när som helst</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Vår AI-assistent svarar på dina frågor, dygnet runt.</value>
+    <!--#else -->
+    <value>Vårt team svarar på dina frågor inom en dag.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alla produkter</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Handla efter kategori</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} produkter</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 produkt</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Resultat för ”{0}”</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Inga produkter matchar ”{0}”.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Rensa sökningen</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Visa fler</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Fråga vår AI-assistent</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
 </root>

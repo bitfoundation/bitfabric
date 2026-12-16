@@ -862,6 +862,7 @@
                         "src/Shared/Features/Products/IProductViewController.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsCarousel.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSection.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Common/ProductCard.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ProductPage.*"
                     ]
                 },
@@ -918,7 +919,8 @@
                     "condition": "(module != Sales)",
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
-                        "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs"
+                        "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
+                        "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs"
                     ]
                 },
                 {
