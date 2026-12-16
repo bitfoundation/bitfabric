@@ -3,6 +3,7 @@ namespace Bit.Fabric.Server.Api.Features.AppSettings;
 /// <summary>
 /// Loads <see cref="AppSettingsStore"/> before the server takes its first request, then every 5 minutes, which is how a
 /// value saved through another server or instance reaches this one. A failed load keeps the values the server has.
+/// A hosted service, not a Hangfire job: Hangfire runs a job on one instance, and every instance keeps its own copy.
 /// </summary>
 public partial class AppSettingsRefresher : BackgroundService
 {

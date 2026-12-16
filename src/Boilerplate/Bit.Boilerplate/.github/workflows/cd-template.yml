@@ -769,7 +769,7 @@ jobs:
     if: false
     needs: ci
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -830,13 +830,16 @@ jobs:
           subscription-id: ${{ secrets.CODE_SIGNING_SUBSCRIPTION_ID }}
 
       - name: Publish
-        timeout-minutes: 20
+        timeout-minutes: 40
         env:
           # Read from the environment, so no character of the title is read as part of the script.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
         run: |
           cd src\Client\Boilerplate.Client.Windows\
+          # A self-contained publish is Native AOT: one 64-bit executable, which starts fastest, for Windows 10 and later.
+          # For Windows 7 and 8, add -r win-x86 -p:PublishAot=false here and use -r win-x86 on vpk pack: the app then runs on CoreCLR, in 32-bit.
+          # Adding -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=true to that build precompiles it, so it starts faster.
           dotnet publish Boilerplate.Client.Windows.csproj -c Release -o .\publish-result --self-contained -p:Environment=${{ inputs.ENV_NAME }}
           $version = dotnet msbuild Boilerplate.Client.Windows.csproj -getProperty:Version
           if ($env:BUILD_NUMBER) { $version = "$version-build.$env:BUILD_NUMBER" }

@@ -30,6 +30,8 @@ namespace Bit.Fabric.Shared.Features.Identity;
 [JsonSerializable(typeof(TwoFactorAuthRequestDto))]
 [JsonSerializable(typeof(TwoFactorAuthResponseDto))]
 [JsonSerializable(typeof(ElevatedAccessTokenSentDto))]
+[JsonSerializable(typeof(SendPhoneCodeRequestDto))]
+[JsonSerializable(typeof(PhoneCodeChannel[]))]
 [JsonSerializable(typeof(List<UserSessionDto>))]
 [JsonSerializable(typeof(RoleDto))]
 [JsonSerializable(typeof(PagedResponse<RoleDto>))]

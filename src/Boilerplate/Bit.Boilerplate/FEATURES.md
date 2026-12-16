@@ -296,6 +296,8 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Emails in the user's language** (`specs/languages.md`): Each email is written in its reader's language.
 - **Email deliverability**: SPF, DKIM and DMARC are set, so emails don't land in spam.
 - **Text messages** (`specs/sign-in.md`): The app sends SMS for codes and alerts.
+- **WhatsApp messages**: The app sends codes or notifications over WhatsApp.
+- **Telegram messages**: The app sends codes or notifications through Telegram.
 <!--#if (notification == true)-->
 - **Web push notifications** (`specs/push-notifications.md`): Notifications reach users through the browser, even with the site closed.
 - **Android push notifications** (`specs/push-notifications.md`): Notifications reach the Android app.

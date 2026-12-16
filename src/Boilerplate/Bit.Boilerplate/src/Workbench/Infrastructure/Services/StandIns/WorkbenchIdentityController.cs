@@ -8,8 +8,9 @@ namespace Boilerplate.Workbench.Infrastructure.Services.StandIns;
 
 /// <summary>
 /// The stand-in for the app's <see cref="IIdentityController"/>, for what a signed-in page asks of it: confirming it's the
-/// user with a code or a passkey (the refresh the app's ElevatedAccessModal makes), and the passkey ceremony's options and
-/// its check. A code is any six digits, as no message carries one here; a passkey always passes.
+/// user with a code or a passkey (the refresh the app's ElevatedAccessModal makes), the passkey ceremony's options and its
+/// check, and the WhatsApp and Telegram links under a texted code. A code is any six digits, as no message carries one
+/// here; a passkey always passes, and both links show and send nothing.
 /// </summary>
 public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioState,
                                                 WorkbenchElevation elevation,
@@ -48,6 +49,11 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
     public Task<JsonElement> VerifyWebAuthAssertion(JsonElement clientResponse, CancellationToken cancellationToken)
         => Task.FromResult(clientResponse);
+
+    public Task<PhoneCodeChannel[]> GetPhoneCodeChannels(string? phoneNumber = null, CancellationToken cancellationToken = default)
+        => Task.FromResult<PhoneCodeChannel[]>([PhoneCodeChannel.WhatsApp, PhoneCodeChannel.Telegram]);
+
+    public Task SendPhoneCode(SendPhoneCodeRequestDto request, CancellationToken cancellationToken) => Task.CompletedTask;
 
     public Task SendConfirmEmailToken(SendEmailTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 

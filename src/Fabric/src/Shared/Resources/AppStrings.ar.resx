@@ -493,6 +493,39 @@
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>إعادة إرسال الكود</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>إرسال عبر واتساب</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>إرسال عبر واتساب ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>إرسال عبر تيليجرام</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>إرسال عبر تيليجرام ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>أُرسل إلى واتساب الخاص بك.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>أُرسل إلى تيليجرام الخاص بك.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>أُرسل الرمز إلى واتساب من قبل.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>أُرسل الرمز إلى تيليجرام من قبل.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>واتساب غير متاح الآن. استخدم الرمز الذي وصلك في الرسالة النصية.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>تيليجرام غير متاح الآن. استخدم الرمز الذي وصلك في الرسالة النصية.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>لا يوجد حساب تيليجرام لهذا الرقم.</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>تم تأكيد رقم هاتفك ({0})</value>
   </data>

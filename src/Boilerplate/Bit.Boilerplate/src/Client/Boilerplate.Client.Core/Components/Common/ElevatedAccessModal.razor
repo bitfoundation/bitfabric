@@ -73,6 +73,11 @@
                              Description="@CodeDescription"
                              OnChange="@(_ => isCodeInvalid = false)"
                              OnFill="WrapHandled(async (string? _) => await Verify())" />
+
+                @if (phoneCodeSentCount > 0)
+                {
+                    <PhoneCodeChannels @key="phoneCodeSentCount" Purpose="PhoneCodePurpose.ElevatedAccess" />
+                }
             </BitStack>
 
             <BitStack Horizontal Wrap Gap="0.5rem" AutoHeight VerticalAlign="BitAlignment.Center" Class="actions-stack">

@@ -139,6 +139,12 @@ public class HealthReportForOperatorsTests
             Assert.Contains(registration => registration.Name == name, standIns, $"Outside Development, an unconfigured '{name}' goes unreported.");
         }
 
+        // The SMS still carries the code, so an unconfigured WhatsApp or Telegram is only noted, as Healthy (below).
+        foreach (var name in new[] { "whatsapp", "telegram" })
+        {
+            Assert.Contains(registration => registration.Name == name, standIns, $"Outside Development, an unconfigured '{name}' isn't reported as not configured.");
+        }
+
         foreach (var registration in standIns)
         {
             var result = await registration.Factory(productionServices).CheckHealthAsync(new HealthCheckContext { Registration = registration }, TestContext.CancellationToken);
@@ -187,7 +193,7 @@ public class HealthReportForOperatorsTests
             "AdsPushAPNS:P8PrivateKey", "AI:OpenAI:ChatApiKey", "AI:OpenAI:EmbeddingApiKey", "AI:HuggingFace:EmbeddingEndpoint",
             "AI:OpenAI:SpeechToTextApiKey", "AI:OpenAI:TextToSpeechApiKey", "AI:OpenAI:RealtimeApiKey", "Sentry:Dsn",
             "AdsPushVapid:PrivateKey", "ApplicationInsights:ConnectionString", "OTEL_EXPORTER_OTLP_ENDPOINT",
-            "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT", "Belemetry:OtlpEndpoint", "AspireDashboard:Url"
+            "OTEL_EXPORTER_OTLP_LOGS_ENDPOINT", "Belemetry:OtlpEndpoint", "AspireDashboard:Url", "WhatsApp:AccessToken", "Telegram:AccessToken"
         })
         {
             builder.Configuration[key] = "";

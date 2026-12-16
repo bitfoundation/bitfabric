@@ -22,6 +22,10 @@
                              Label="@Localizer[nameof(AppStrings.Code)]"
                              OnFill="WrapHandled(async (string? otp) => await OnSignIn.InvokeAsync(otp))" />
                 <ValidationMessage For="@(() => Model.Otp)" />
+                @if (hasEmail is false)
+                {
+                    <PhoneCodeChannels @key="CodeSentCount" PhoneNumber="@Model.PhoneNumber" Purpose="CodePurpose" />
+                }
             </BitStack>
 
             <BitButton Loading="IsWaiting"

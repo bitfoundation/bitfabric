@@ -509,6 +509,39 @@
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>कोड पुनः भेजें</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>WhatsApp से भेजें</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>WhatsApp से भेजें ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>Telegram से भेजें</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>Telegram से भेजें ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>आपके WhatsApp पर भेज दिया गया।</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>आपके Telegram पर भेज दिया गया।</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>कोड पहले ही WhatsApp पर भेजा जा चुका है।</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>कोड पहले ही Telegram पर भेजा जा चुका है।</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp अभी उपलब्ध नहीं है। SMS से आया कोड इस्तेमाल करें।</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram अभी उपलब्ध नहीं है। SMS से आया कोड इस्तेमाल करें।</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>इस नंबर पर Telegram नहीं है।</value>
+  </data>
   <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>आपका फ़ोन नंबर ({0}) पुष्टि हो गया है।</value>
   </data>

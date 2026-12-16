@@ -9,11 +9,13 @@ using System.Diagnostics.CodeAnalysis;
 
 using Boilerplate.Client.Core.Components;
 using Boilerplate.Client.Windows.Infrastructure.Services;
+using Boilerplate.Client.Windows.Infrastructure.WebView;
 
 using Microsoft.Extensions.Options;
-using Microsoft.Web.WebView2.Core;
 using Microsoft.AspNetCore.Components.Web;
-using Microsoft.AspNetCore.Components.WebView.WindowsForms;
+
+using WebView2;
+using WebView2.Utilities;
 
 namespace Boilerplate.Client.Windows;
 
@@ -32,6 +34,11 @@ public partial class Program
         ApplicationConfiguration.Initialize();
 
         AppPlatform.IsBlazorHybrid = true;
+        if (AppPlatform.IsAot)
+        {
+            BlazorWebViewJsonContext.Include();
+        }
+        WebView2Utilities.Initialize();
         ITelemetryContext.Current = new WindowsTelemetryContext();
 
         var configurationBuilder = new ConfigurationBuilder()
@@ -44,7 +51,7 @@ public partial class Program
         services.AddClientWindowsProjectServices(configuration);
         Services = services.BuildServiceProvider();
 
-        SavedAppSettingsService.Load(savedAppSettings, Services.GetRequiredService<IStorageService>().GetItem(SavedAppSettingsService.StorageKey).GetAwaiter().GetResult());
+        SavedAppSettingsService.Load(savedAppSettings, () => Services.GetRequiredService<IStorageService>().GetItem(SavedAppSettingsService.StorageKey).GetAwaiter().GetResult());
 
         //#if (framework == 'net11.0')
         foreach (var startupValidator in Services.GetServices<IAsyncStartupValidator>())
@@ -156,46 +163,51 @@ public partial class Program
 
         Environment.SetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", $"{Environment.GetEnvironmentVariable("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS")} --unsafely-treat-insecure-origin-as-secure=https://0.0.0.1 --enable-notifications".Trim());
 
-        var blazorWebView = new BlazorWebView
+        var blazorWebView = new WindowsBlazorWebView
         {
             Dock = DockStyle.Fill,
             Services = Services,
             HostPage = @"wwwroot\index.html",
-            BackColor = backgroundColor
+            BackColor = backgroundColor,
+            DefaultBackgroundColor = backgroundColor
         };
 
-        blazorWebView.WebView.DefaultBackgroundColor = backgroundColor;
+        blazorWebView.AddRootComponent("head::after", typeof(HeadOutlet));
+        blazorWebView.AddRootComponent("#app-container", typeof(Routes));
 
-        blazorWebView.RootComponents.Add(new RootComponent("head::after", typeof(HeadOutlet), null));
-        blazorWebView.RootComponents.Add(new RootComponent("#app-container", typeof(Routes), null));
-
-        blazorWebView.BlazorWebViewInitialized += delegate
+        blazorWebView.PermissionRequested += (sender, args) =>
         {
-            blazorWebView.WebView.CoreWebView2.PermissionRequested += (sender, args) =>
-            {
-                if (args.PermissionKind is not (CoreWebView2PermissionKind.Microphone
-                             or CoreWebView2PermissionKind.ClipboardRead
-                             or CoreWebView2PermissionKind.Notifications)) return;
+            if (args.PermissionKind is not (COREWEBVIEW2_PERMISSION_KIND.COREWEBVIEW2_PERMISSION_KIND_MICROPHONE
+                         or COREWEBVIEW2_PERMISSION_KIND.COREWEBVIEW2_PERMISSION_KIND_CLIPBOARD_READ
+                         or COREWEBVIEW2_PERMISSION_KIND.COREWEBVIEW2_PERMISSION_KIND_NOTIFICATIONS)) return;
 
-                args.Handled = true;
-                args.State = CoreWebView2PermissionState.Allow;
-            };
+            args.Handled = true;
+            args.State = COREWEBVIEW2_PERMISSION_STATE.COREWEBVIEW2_PERMISSION_STATE_ALLOW;
+        };
+        //#if (framework == 'net11.0')
+
+        if (isKiosk)
+        {
+            // A second window would be one the lockdown does not own, and its chrome is the way back to the desktop.
+            blazorWebView.NewWindowRequested += (_, args) => args.Handled = true;
+        }
+        //#endif
+
+        blazorWebView.WebViewInitialized += delegate
+        {
             //#if (framework == 'net11.0')
-
             if (isKiosk)
             {
-                var webViewSettings = blazorWebView.WebView.CoreWebView2.Settings;
+                using var webViewSettings = blazorWebView.CoreWebView2!.Settings!;
                 webViewSettings.AreDefaultContextMenusEnabled = false;
                 webViewSettings.AreBrowserAcceleratorKeysEnabled = false;
                 webViewSettings.IsZoomControlEnabled = false;
                 webViewSettings.IsSwipeNavigationEnabled = false;
                 webViewSettings.IsStatusBarEnabled = false;
-                blazorWebView.WebView.AllowExternalDrop = false;
-                // A second window would be one the lockdown does not own, and its chrome is the way back to the desktop.
-                blazorWebView.WebView.CoreWebView2.NewWindowRequested += (_, args) => args.Handled = true;
+                blazorWebView.Controller!.AllowExternalDrop = false;
             }
-            //#endif
 
+            //#endif
             _ = StartBlazor(blazorWebView);
         };
 
@@ -217,9 +229,9 @@ public partial class Program
             : Application.SystemColorMode is SystemColorMode.Dark; // 2- OS Settings
     }
 
-    static async Task StartBlazor(BlazorWebView blazorWebView)
+    static async Task StartBlazor(WindowsBlazorWebView blazorWebView)
     {
-        while (await blazorWebView.WebView.ExecuteScriptAsync("Blazor.start()") is "null")
+        while (await blazorWebView.ExecuteScriptAsync("Blazor.start()") is "null")
         {
             await Task.Yield();
         }

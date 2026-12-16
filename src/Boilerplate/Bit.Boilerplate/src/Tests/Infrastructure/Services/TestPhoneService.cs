@@ -25,9 +25,10 @@ public partial class TestPhoneService : PhoneService
         IHostEnvironment hostEnvironment,
         IHttpContextAccessor httpContextAccessor,
         IStringLocalizer<AppStrings> localizer,
+        PhoneCodeChannelsService phoneCodeChannels,
         ILogger<PhoneService> phoneLogger,
         PhoneNumberUtil phoneNumberUtil)
-        : base(appSettings, backgroundJobClient, hostEnvironment, httpContextAccessor, localizer, phoneLogger, phoneNumberUtil)
+        : base(appSettings, backgroundJobClient, hostEnvironment, httpContextAccessor, localizer, phoneCodeChannels, phoneLogger, phoneNumberUtil)
     {
         this.captureStore = captureStore;
     }

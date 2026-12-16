@@ -1,3 +1,5 @@
+// [mirror] the types BlazorWebView serializes - keep in sync with:
+// - src/Client/Boilerplate.Client.Windows/Infrastructure/WebView/BlazorWebViewJsonContext.cs
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.JSInterop;

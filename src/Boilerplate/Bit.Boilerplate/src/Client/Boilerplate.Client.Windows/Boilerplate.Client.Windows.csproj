@@ -23,21 +23,19 @@
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Environment)' != 'Development'">
-        <PublishTrimmed>true</PublishTrimmed>
-        <TrimMode>partial</TrimMode>
-        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-        <_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
         <CompressionEnabled>false</CompressionEnabled>
         <!-- Enabling compression generates `.br` and `.gz` files for static assets.
         While this is beneficial for Blazor WebAssembly, it only adds to the app bundle size in MAUI without offering any advantages. -->
     </PropertyGroup>
 
-    <!-- Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun their methods are compiled as the app starts. -->
-    <PropertyGroup Condition="'$(Environment)' != 'Development' And '$(SelfContained)' == 'true'">
+    <!-- A self-contained publish is Native AOT. Windows 7 and 8 can't start a Native AOT exe, so a build for them adds -p:PublishAot=false
+    and runs on CoreCLR, untrimmed: trimming WebView2Aot's deep COM interface chains doesn't finish (dotnet/runtime#136766). -->
+    <PropertyGroup Condition="'$(Environment)' != 'Development' And '$(SelfContained)' == 'true' And '$(PublishAot)' != 'false'">
         <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-        <PublishReadyToRun>true</PublishReadyToRun>
-        <PublishReadyToRunComposite>true</PublishReadyToRunComposite>
+        <PublishAot>true</PublishAot>
+        <TrimMode>partial</TrimMode>
+        <_SuppressWinFormsTrimError>true</_SuppressWinFormsTrimError>
     </PropertyGroup>
 
     <ItemGroup>
@@ -52,9 +50,10 @@
         <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
         <PackageReference Include="Microsoft.Extensions.Logging.EventLog" />
         <PackageReference Include="Microsoft.Extensions.Logging.EventSource" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebView" />
-        <PackageReference Include="Microsoft.Web.WebView2" />
+        <PackageReference Include="WebView2Aot" />
+        <!-- Only for WebView2Loader.dll, which finds and starts the WebView2 runtime: WebView2Aot calls WebView2 itself. -->
+        <PackageReference Include="Microsoft.Web.WebView2" ExcludeAssets="all" GeneratePathProperty="true" />
         <PackageReference Include="Velopack" />
         <!-- Generates the webauthn.dll calls NativeMethods.txt lists, for WindowsWebAuthnService. -->
         <PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" />
@@ -64,6 +63,14 @@
         <Content Include="..\Boilerplate.Client.Web\wwwroot\web-interop-app.html" Link="wwwroot\web-interop-app.html">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Content>
+    </ItemGroup>
+
+    <!-- A build for no runtime, such as Development's, runs on any processor, so it gets each one's loader where WebView2Aot looks for it. -->
+    <ItemGroup Condition="'$(RuntimeIdentifier)' != ''">
+        <None Include="$(PkgMicrosoft_Web_WebView2)\runtimes\$(RuntimeIdentifier)\native\WebView2Loader.dll" Link="WebView2Loader.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(RuntimeIdentifier)' == ''">
+        <None Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-*\native\WebView2Loader.dll" Link="runtimes\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
     </ItemGroup>
 
     <ItemGroup>
@@ -85,6 +92,14 @@
 
     <Target Name="BuildCssFiles">
         <Exec Command="../Boilerplate.Client.Core/node_modules/.bin/sass Components:Components --style compressed --silence-deprecation=import --update --color" StandardOutputImportance="high" StandardErrorImportance="high" LogStandardErrorAsError="true" />
+    </Target>
+
+    <!-- Native AOT compiles in only this project's own satellite assemblies, so it adds the referenced projects' ones,
+         which hold AppStrings in every language but English. -->
+    <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_ComputeIlcCompileInputs">
+        <ItemGroup>
+            <IlcSatelliteAssembly Include="@(ResolvedFileToPublish)" Exclude="@(IlcSatelliteAssembly)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').EndsWith('.resources.dll'))" />
+        </ItemGroup>
     </Target>
 
     <Target Name="RemoveFilesAfterPublish" AfterTargets="Publish">

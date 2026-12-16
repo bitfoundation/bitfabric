@@ -14,6 +14,11 @@
                      OnFill="WrapHandled(OnTokenProvided.InvokeAsync)"
                      Label="@Localizer[nameof(AppStrings.Code)]" />
 
+        @if (CodeSentToPhoneNumber is not null)
+        {
+            <PhoneCodeChannels @key="CodeSentCount" PhoneNumber="@CodeSentToPhoneNumber" Purpose="PhoneCodePurpose.TwoFactor" />
+        }
+
         <BitTextField NoValidate
                       Immediate
                       @bind-Value="recoveryCode"

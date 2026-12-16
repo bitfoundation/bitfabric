@@ -1,0 +1,29 @@
+@inherits AppComponentBase
+
+@if (shown)
+{
+    <BitStack Horizontal Wrap HorizontalAlign="BitAlignment.Center" VerticalAlign="BitAlignment.Center" Gap="1.5rem" AutoHeight>
+        @foreach (var channel in channels)
+        {
+            var outcome = outcomes.GetValueOrDefault(channel);
+
+            if (outcome is not { Sent: true })
+            {
+                <BitLink IconName="@(channel is PhoneCodeChannel.WhatsApp ? BitIconName.Chat : BitIconName.Send)"
+                         Disabled="@(secondsLeft > 0 || sending is not null || outcome is { Final: true })"
+                         OnClick="WrapHandled(() => Send(channel))">
+                    @LabelOf(channel)
+                </BitLink>
+            }
+
+            if (outcome is not null)
+            {
+                <BitText Typography="BitTypography.Body2"
+                         Color="@(outcome.Sent ? BitColor.Success : BitColor.Error)"
+                         role="@(outcome.Sent ? "status" : "alert")">
+                    @outcome.Message
+                </BitText>
+            }
+        }
+    </BitStack>
+}
