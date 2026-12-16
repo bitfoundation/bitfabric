@@ -27,7 +27,7 @@ export class GoogleSignIn {
             callback: (response: { credential: string }) => dotnetObj.invokeMethodAsync('SignIn', response.credential)
         });
 
-        google.accounts.id.renderButton(element, {
+        const render = () => google.accounts.id.renderButton(element, {
             type: 'standard',
             size: 'large',
             shape: 'rectangular',
@@ -37,6 +37,11 @@ export class GoogleSignIn {
             width: Math.min(400, Math.max(200, element.clientWidth)),
             locale
         });
+
+        render();
+
+        const onThemeChange = () => element.isConnected ? render() : document.removeEventListener('bit-theme-change', onThemeChange);
+        document.addEventListener('bit-theme-change', onThemeChange);
 
         return true;
     }
