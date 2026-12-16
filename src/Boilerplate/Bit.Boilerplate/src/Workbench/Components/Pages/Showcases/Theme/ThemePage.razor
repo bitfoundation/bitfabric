@@ -45,7 +45,7 @@
             <BitPivotItem Key="surfaces" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeSurfaces)]"><SurfacesSection /></BitPivotItem>
             <BitPivotItem Key="utilities" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeUtilities)]"><UtilitiesSection /></BitPivotItem>
             <BitPivotItem Key="extras" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeExtras)]"><ExtrasSection /></BitPivotItem>
-            <BitPivotItem Key="ai" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeAi)]"><AiSection /></BitPivotItem>
+            <BitPivotItem Key="ai" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeAi)]"><BitParams Parameters="aiChatParameters"><AiSection /></BitParams></BitPivotItem>
             <BitPivotItem Key="theming" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeTheming)]"><ThemingSection /></BitPivotItem>
             @*#if (IsInsideProjectTemplate == true)*@
             <BitPivotItem Key="design-systems" HeaderText="@Localizer[nameof(WorkbenchStrings.DesignSystems)]"><Boilerplate.Workbench.Components.Pages.Showcases.Theme.DesignSystems.DesignSystemsSection /></BitPivotItem>
