@@ -1238,7 +1238,9 @@ $material-button-corner: 1.75rem;
         }
     }
 
-    // The switch's handle grows from 16dp to 24dp when on, and to 28dp while pressed.
+    // The switch's handle grows from 16dp to 24dp as it slides across, in one motion that doesn't overshoot. M3's 28dp
+    // while pressed is left out: the new state lands a render after the press, so the handle would jump, shrink back
+    // and grow again on the way.
     .m3-switch {
         --bit-Toggle-thumb-size: 1rem;
         --bit-Toggle-thumb-inset: 0.375rem;
@@ -1250,9 +1252,11 @@ $material-button-corner: 1.75rem;
         --bit-Toggle-thumb-inset: 0.125rem;
     }
 
-    .m3-switch:active:not([aria-disabled="true"]) {
-        --bit-Toggle-thumb-size: 1.75rem;
-        --bit-Toggle-thumb-inset: 0;
+    .m3-switch-thumb {
+        $duration: var(--md-sys-motion-spring-fast-spatial-duration);
+        $easing: var(--md-sys-motion-spring-fast-effects);
+        transition: inset-inline-start $duration $easing, width $duration $easing, height $duration $easing,
+                    background-color $duration $easing;
     }
 
     // The Expressive slider's handle: a 4x44dp bar, 2dp while pressed, with 6dp of the surface cut out of the track

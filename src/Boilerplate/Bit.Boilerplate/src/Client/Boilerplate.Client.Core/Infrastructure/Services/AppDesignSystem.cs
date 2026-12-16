@@ -38,6 +38,12 @@ public sealed record AppDesignSystem(string Key, string Name)
     /// </summary>
     public bool MoreAsMenu { get; init; }
 
+    /// <summary>
+    /// Whether a field's label floats inside the field, where a link beside it can't be reached, so the link goes under
+    /// the field instead.
+    /// </summary>
+    public bool FloatingLabels { get; init; }
+
     private static readonly ConcurrentDictionary<(string DesignSystem, Type Classes), object?> defaultClasses = new();
 
     /// <summary>

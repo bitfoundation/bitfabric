@@ -59,7 +59,7 @@ public static class MaterialDesignSystem
             new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } },
             new BitDataGridParams { Classes = new() { FilterRow = "m3-grid-filters" } },
             new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } },
-            new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked" } },
+            new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked", Thumb = "m3-switch-thumb" } },
             new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
             new BitSnackBarParams { Classes = new() { Container = "m3-snackbar" } },
             new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected" } },

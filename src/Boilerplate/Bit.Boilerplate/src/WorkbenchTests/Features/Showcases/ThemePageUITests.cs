@@ -51,6 +51,22 @@ public class ThemePageUITests : ShowcaseUITest
         await Expect(Section(name)).ToBeVisibleAsync();
     }
 
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ASearchBoxsText_Should_SitInTheMiddleOfItsFieldInEveryDesignSystem(WorkbenchSurface surface)
+    {
+        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        {
+            await OpenPreview(PageKey, $"?sw-section=inputs&design={design}&theme=light");
+
+            var input = Page.Locator(".component").Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BitSearchBox", Level = 3, Exact = true }) })
+                            .Locator(".state").Filter(new() { Has = Page.GetByText(WorkbenchStrings.ThemeStateEmpty, new() { Exact = true }) })
+                            .GetByRole(AriaRole.Searchbox);
+
+            Assert.AreEqual("same", await input.EvaluateAsync<string>("input => { const style = getComputedStyle(input); return style.paddingTop === style.paddingBottom ? 'same' : `${style.paddingTop} above, ${style.paddingBottom} below`; }"),
+                            $"In {design}, the search box pads its text unevenly.");
+        }
+    }
+
     [TestMethod, EverySurface]
     public async Task TheColors_Should_ShowEveryTokenWithItsValue(WorkbenchSurface surface)
     {

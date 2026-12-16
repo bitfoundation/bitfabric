@@ -325,6 +325,28 @@ public class AccountSectionUITests : SettingsPageTest
         await Expect(Snack(AppStrings.PasswordChangedSuccessfullyMessage)).ToHaveCountAsync(0);
     }
 
+    // Material floats a field's label inside the field, where a link in the label would sit under the input.
+    [TestMethod, OnDesktops]
+    public async Task ThePasswordTabsForgotPasswordLink_Should_BeWhatAClickOnItReachesInEveryDesignSystem(WorkbenchSurface surface)
+    {
+        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        {
+            await OpenSection(AppStrings.AccountTitle, $"?design={design}");
+            await OpenTab(AppStrings.Password);
+
+            var link = Panel(AppStrings.Password).GetByRole(AriaRole.Link, new() { Name = AppStrings.ForgotPasswordLink, Exact = true });
+
+            await Expect(link).ToBeVisibleAsync();
+            Assert.IsTrue(await link.EvaluateAsync<bool>("""
+                link => {
+                    const box = link.getBoundingClientRect();
+                    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+                    return hit !== null && link.contains(hit);
+                }
+                """), $"In {design}, a click on Forgot password reaches something else.");
+        }
+    }
+
     [TestMethod, EverySurface]
     public async Task AValidPassword_Should_SayItChangedAndEmptyTheForm(WorkbenchSurface surface)
     {
