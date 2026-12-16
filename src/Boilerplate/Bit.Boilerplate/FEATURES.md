@@ -477,6 +477,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Store rating prompt** (`specs/apps.md`): Happy users are asked to rate the app at the right moment.
 - **Feature flags** (`specs/users-and-groups.md`): Features turn on or off for some users without a release.
 - **Remote configuration** (`specs/app-settings.md`): The app's behavior changes from the server without a store release.
+- **Kill switch** (`specs/app-settings.md`): A broken or costly feature is turned off at once, for everyone, from the App settings page.
 - **Versioned releases**: Every release has a version number tied to its code.
 
 ## Performance & scale

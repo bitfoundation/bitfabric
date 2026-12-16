@@ -13399,4 +13399,79 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="AppSettingsOff" xml:space="preserve">
     <value>बंद</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>फ़ीचर</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI चैट</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>कौन AI से चैट कर सकता है। AI प्रदाता हर जवाब का शुल्क लेता है, इसलिए चैट को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है।</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>AI के साथ वॉइस कॉल</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>कौन AI से आवाज़ में बात कर सकता है, उतनी देर तक जितनी उनके उपयोगकर्ता समूह का कोटा अनुमति देता है। कॉल चैट से महंगी होती हैं, इसलिए इन्हें बंद करने से यह खर्च तुरंत घटता है। जब AI चैट बंद होती है, कॉल भी बंद रहती हैं।</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>खुला साइन अप</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>बंद होने पर किसी को नया खाता नहीं मिलता, न साइन अप करके और न ही कोड, लिंक या किसी दूसरे प्रदाता से साइन इन करके। जिनके पास पहले से खाता है, वे साइन इन करते रहते हैं।</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>प्रोफ़ाइल में जन्मतिथि और लिंग</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>बंद होने पर प्रोफ़ाइल इन्हें नहीं पूछती, और उपयोगकर्ताओं ने जो पहले भरा है वह रखा रहता है।</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>सभी के लिए बंद, एडमिन भी</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>साइन इन किए हुए उपयोगकर्ता</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>सभी, विज़िटर भी</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>यह फ़ीचर बंद है।</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>यह ऐप अभी नए खाते नहीं ले रहा है।</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>अगर आपको आमंत्रित किया गया है, तो उसी ईमेल या फ़ोन नंबर से साइन इन करें जिस पर आमंत्रण भेजा गया था।</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>फ़ीचर बंद करें, खर्च घटाएँ</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>क्या AI बिल बढ़ा रहा है? अपने ऐप के सेटिंग पेज पर वॉइस कॉल बंद करें, या AI चैट को साइन इन किए हुए उपयोगकर्ताओं तक रखें। सर्वर अगला सवाल या कॉल तुरंत रोक देता है, बिना डेवलपर और बिना नए रिलीज़ के।</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>आपके ऐप के सेटिंग पेज पर ये स्विच पहले से होते हैं, और जिस AI से आप ऐप बनाते हैं, वह आपके किसी भी फ़ीचर के लिए एक स्विच जोड़ देता है। कारोबार चलाने वाले लोग इन्हें खुद बदलते हैं।</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>सभी, केवल साइन इन किए हुए उपयोगकर्ता, या कोई नहीं।</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>साइन इन किए हुए उपयोगकर्ता या कोई नहीं। कॉल कितनी देर चले, यह भी आप तय करते हैं, सभी के लिए या हर उपयोगकर्ता समूह के लिए।</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>साइन अप</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>खुला, या केवल आमंत्रण से।</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>जन्मतिथि और लिंग</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>प्रोफ़ाइल में पूछे जाएँ, या नहीं, ताकि कम निजी डेटा इकट्ठा हो।</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>सर्वर हर स्विच लागू करता है, इसलिए पहले से खुला ऐप भी इससे बच नहीं सकता। जो कॉल चल रही है, वह अपनी समय सीमा पर खत्म होती है।</value>
+  </data>
 </root>

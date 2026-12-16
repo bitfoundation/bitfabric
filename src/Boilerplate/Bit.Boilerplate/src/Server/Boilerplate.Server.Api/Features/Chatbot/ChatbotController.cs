@@ -61,6 +61,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<TranscribeSpeechResponseDto> TranscribeSpeech(IFormFile? file, CancellationToken cancellationToken)
     {
         if (file is null || file.Length is 0)
@@ -113,6 +114,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     [HttpPost]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
     public async Task<IActionResult> SynthesizeSpeech(SynthesizeSpeechRequestDto request, CancellationToken cancellationToken)
     {
         // Before anything is read or reduced: whatever the answer turns out to be worth saying, this caller has to be
@@ -166,6 +168,9 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     /// </summary>
     [HttpPost]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
+    // A call is the chat's, so turning the chat off ends calls too.
+    [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    [FeatureSwitch(nameof(FeatureSwitches.VoiceCalls))]
     public async Task<StartVoiceCallResponseDto> StartVoiceCall(StartVoiceCallRequestDto request, CancellationToken cancellationToken)
     {
         var voiceCallRunner = serviceProvider.GetService<VoiceCallRunner>()

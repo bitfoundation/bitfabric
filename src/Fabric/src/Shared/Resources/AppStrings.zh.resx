@@ -13399,4 +13399,79 @@
   <data name="AppSettingsOff" xml:space="preserve">
     <value>关</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI 聊天</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>与 AI 语音通话</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>谁可以与 AI 语音交谈，时长以其用户组配额允许的为限。通话比聊天更贵，因此关闭通话可立即降低这项费用。AI 聊天关闭时，通话也随之关闭。</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>开放注册</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>关闭后，任何人都无法获得新账户，无论是注册，还是通过验证码、链接或其他提供商登录。已有账户的人仍可登录。</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>个人资料中的出生日期和性别</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>关闭后，个人资料不再询问这两项，用户已填写的内容会保留。</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>对所有人关闭，包括管理员</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>已登录用户</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>所有人，包括访客</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>此功能已关闭。</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>此应用目前不接受新账户。</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>关闭功能，削减成本</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>AI 让账单越来越高？在应用的设置页面关闭语音通话，或只让已登录用户使用 AI 聊天。服务器会立即拒绝下一个问题或通话，无需开发人员，也无需发布新版本。</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>应用的设置页面自带这些开关，你用来构建应用的 AI 还能为你的任何功能添加一个开关。经营业务的人可以自己修改。</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>所有人、仅已登录用户，或任何人都不可用。</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>已登录用户，或任何人都不可用。通话时长也由你设定，可针对所有人或每个用户组。</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>注册</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>开放，或仅限受邀。</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>出生日期和性别</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>在个人资料中询问，或不询问，以收集更少的个人数据。</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>服务器会强制执行每个开关，因此已打开的应用也无法绕过。正在进行的通话会在达到时长上限时结束。</value>
+  </data>
 </root>

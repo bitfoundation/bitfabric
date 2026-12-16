@@ -261,6 +261,7 @@ public partial class AppSettingsPage
 
     private string GroupName(AppSettingGroup group) => group switch
     {
+        AppSettingGroup.Features => Localizer[nameof(AppStrings.AppSettingGroupFeatures)],
         AppSettingGroup.Security => Localizer[nameof(AppStrings.AppSettingGroupSecurity)],
         AppSettingGroup.AI => Localizer[nameof(AppStrings.AppSettingGroupAI)],
         AppSettingGroup.Advanced => Localizer[nameof(AppStrings.AppSettingGroupAdvanced)],

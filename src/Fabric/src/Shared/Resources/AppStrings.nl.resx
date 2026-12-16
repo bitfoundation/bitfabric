@@ -13399,4 +13399,79 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="AppSettingsOff" xml:space="preserve">
     <value>Uit</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Functies</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot ingelogde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Spraakgesprekken met de AI</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Wie met de AI kan praten, zo lang als het quotum van hun gebruikersgroep toestaat. Gesprekken kosten meer dan de chat, dus ze uitzetten verlaagt die kosten meteen. Ze staan uit zodra de AI-chat uit staat.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Open registratie</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>Als dit uit staat, krijgt niemand een nieuw account, niet door te registreren en niet door in te loggen met een code, een link of een andere aanbieder. Wie al een account heeft, logt gewoon in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Geboortedatum en geslacht in het profiel</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>Als dit uit staat, vraagt het profiel er niet meer om, en wat gebruikers al hebben ingevuld, blijft bewaard.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Uit voor iedereen, ook beheerders</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Ingelogde gebruikers</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Iedereen, ook bezoekers</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Deze functie staat uit.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Deze app neemt nu geen nieuwe accounts aan.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Ben je uitgenodigd? Log dan in met het e-mailadres of telefoonnummer waar de uitnodiging naartoe is gestuurd.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>Zet functies uit, verlaag de kosten</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>Jaagt de AI de rekening op? Zet spraakgesprekken uit, of houd de AI-chat voor ingelogde gebruikers, op de instellingenpagina van je app. De server weigert de volgende vraag of het volgende gesprek meteen, zonder ontwikkelaar en zonder nieuwe release.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>De instellingenpagina van je app heeft deze schakelaars al, en de AI waarmee je bouwt voegt er een toe voor elke functie van jezelf. Wie het bedrijf runt, past ze zelf aan.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>Iedereen, alleen ingelogde gebruikers, of niemand.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>Ingelogde gebruikers of niemand. Hoe lang een gesprek duurt, bepaal je ook zelf, voor iedereen of per gebruikersgroep.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>Registratie</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>Open, of alleen op uitnodiging.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>Geboortedatum en geslacht</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>Gevraagd in het profiel, of niet, om minder persoonsgegevens te verzamelen.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>De server dwingt elke schakelaar af, dus een app die al open is kan er niet omheen. Een gesprek dat al bezig is, eindigt bij zijn tijdslimiet.</value>
+  </data>
 </root>

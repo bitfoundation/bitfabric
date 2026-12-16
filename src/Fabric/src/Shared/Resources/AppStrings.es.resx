@@ -13399,4 +13399,79 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="AppSettingsOff" xml:space="preserve">
     <value>Desactivado</value>
   </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Funciones</value>
+  </data>
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>Chat con IA</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Quién puede chatear con la IA. El proveedor de IA cobra cada respuesta, así que limitar el chat a los usuarios con sesión iniciada, o desactivarlo, reduce ese costo al instante.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Llamadas de voz con la IA</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Quién puede hablar con la IA por voz, durante el tiempo que permita la cuota de su grupo de usuarios. Las llamadas cuestan más que el chat, así que desactivarlas reduce ese costo al instante. Están desactivadas siempre que el chat con IA lo esté.</value>
+  </data>
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Registro abierto</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>Si está desactivado, nadie obtiene una cuenta nueva, ni registrándose ni iniciando sesión con un código, un enlace u otro proveedor. Quienes ya tienen una cuenta siguen iniciando sesión.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Fecha de nacimiento y género en el perfil</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>Si está desactivado, el perfil deja de pedirlos y se conserva lo que los usuarios ya ingresaron.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Desactivado para todos, incluidos los administradores</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Usuarios con sesión iniciada</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Todos, incluidos los visitantes</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Esta función está desactivada.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Esta aplicación no acepta cuentas nuevas en este momento.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Si te invitaron, inicia sesión con el correo electrónico o el número de teléfono al que se envió la invitación.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOff" xml:space="preserve">
+    <value>Apaga funciones y recorta el costo</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffText" xml:space="preserve">
+    <value>¿La IA está disparando la factura? Apaga las llamadas de voz o deja el chat con IA solo para usuarios con sesión iniciada, desde la página de ajustes de tu aplicación. El servidor rechaza al instante la siguiente pregunta o llamada, sin desarrolladores y sin una nueva versión.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffLead" xml:space="preserve">
+    <value>La página de ajustes de tu aplicación trae estos interruptores, y la IA con la que construyes añade uno para cualquier función tuya. Quienes llevan el negocio los cambian por sí mismos.</value>
+  </data>
+  <data name="AppHomeSwitchAiChatDetail" xml:space="preserve">
+    <value>Todos, solo usuarios con sesión iniciada o nadie.</value>
+  </data>
+  <data name="AppHomeSwitchVoiceCallsDetail" xml:space="preserve">
+    <value>Usuarios con sesión iniciada o nadie. Cuánto dura una llamada también lo decides tú, para todos o para cada grupo de usuarios.</value>
+  </data>
+  <data name="AppHomeSwitchSignUp" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="AppHomeSwitchSignUpDetail" xml:space="preserve">
+    <value>Abierto, o solo por invitación.</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGender" xml:space="preserve">
+    <value>Fecha de nacimiento y género</value>
+  </data>
+  <data name="AppHomeSwitchBirthDateAndGenderDetail" xml:space="preserve">
+    <value>Se piden en el perfil, o no, para recoger menos datos personales.</value>
+  </data>
+  <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
+    <value>El servidor aplica cada interruptor, así que una aplicación ya abierta no puede saltárselo. Una llamada en curso termina al llegar a su límite de tiempo.</value>
+  </data>
 </root>

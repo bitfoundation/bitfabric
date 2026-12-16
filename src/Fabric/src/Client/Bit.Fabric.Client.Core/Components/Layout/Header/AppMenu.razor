@@ -66,11 +66,14 @@
                                                  OnClick="WrapHandled(ModalSignIn)">
                                     @Localizer[nameof(AppStrings.SignIn)]
                                 </BitActionButton>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.AddFriend"
-                                                 Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                    @Localizer[nameof(AppStrings.SignUp)]
-                                </BitActionButton>
+                                @if (FeatureSwitches.SignUp)
+                                {
+                                    <BitActionButton FullWidth
+                                                     IconName="@BitIconName.AddFriend"
+                                                     Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignUp)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
+                                        @Localizer[nameof(AppStrings.SignUp)]
+                                    </BitActionButton>
+                                }
                             </NotAuthorized>
                         </AuthorizeView>
 

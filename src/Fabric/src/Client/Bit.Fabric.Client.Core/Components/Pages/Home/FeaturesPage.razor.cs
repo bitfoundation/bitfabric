@@ -269,6 +269,7 @@ public partial class FeaturesPage
         new("admin", Localizer[nameof(AppStrings.AppHomeAnAdminPanelThatKeepsUp)], Localizer[nameof(AppStrings.AppHomeForThePeopleWhoRunTheBusinessEvery)],
         [
             new("live-dashboard", BitIconName.BarChartVerticalFill, Localizer[nameof(AppStrings.AppHomeALiveDashboard)], Localizer[nameof(AppStrings.AppHomeNumbersUpdateByThemselvesAsThings)]),
+            new("feature-switches", BitIconName.PowerButton, Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOff)], Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOffText)], Note: FeatureSwitchesNote),
             new("concurrency", BitIconName.People, Localizer[nameof(AppStrings.AppHomeNoLostChanges)], Localizer[nameof(AppStrings.AppHomeWhenTwoPeopleEditTheSameThingThe)]),
             new("database", BitIconName.Database, Localizer[nameof(AppStrings.AppHomeYourChoiceOfDatabase)], Localizer[nameof(AppStrings.AppHomeSQLServerPostgreSQLMySQLOrSQLite)], Note: DatabaseNote)
         ]),
@@ -340,6 +341,16 @@ public partial class FeaturesPage
         // What each agent reads in the project, and a page for each
         LinkText: Localizer[nameof(AppStrings.ForSeeEveryAgent)], LinkUrl: CultureInfoManager.GetCurrentCultureUrl(PageUrls.For))
     ];
+
+    private AppHomeNote FeatureSwitchesNote => field ??= new(
+        Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOffLead)],
+        [
+            (Localizer[nameof(AppStrings.AppSettingAiChat)], Localizer[nameof(AppStrings.AppHomeSwitchAiChatDetail)]),
+            (Localizer[nameof(AppStrings.AppSettingVoiceCalls)], Localizer[nameof(AppStrings.AppHomeSwitchVoiceCallsDetail)]),
+            (Localizer[nameof(AppStrings.AppHomeSwitchSignUp)], Localizer[nameof(AppStrings.AppHomeSwitchSignUpDetail)]),
+            (Localizer[nameof(AppStrings.AppHomeSwitchBirthDateAndGender)], Localizer[nameof(AppStrings.AppHomeSwitchBirthDateAndGenderDetail)])
+        ],
+        Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOffAfter)]);
 
     /// <summary>A few lines rather than a film.</summary>
     private AppHomeNote DatabaseNote => field ??= new(

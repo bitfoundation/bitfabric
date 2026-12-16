@@ -2936,4 +2936,122 @@
     <value>تُحذف الصور المرفقة برسائل دردشة الذكاء الاصطناعي بعد هذه المدة.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>الميزات</value>
+  </data>
+    <!--#if (signalR == true) -->
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>من يمكنه الدردشة مع الذكاء الاصطناعي. يحاسب مزوّد الذكاء الاصطناعي على كل إجابة، لذا فإن قصر الدردشة على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>المكالمات الصوتية مع الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>من يمكنه التحدث إلى الذكاء الاصطناعي بالصوت، للمدة التي تسمح بها حصة مجموعة المستخدمين الخاصة به. المكالمات أغلى من الدردشة، لذا فإن إيقافها يخفّض هذه التكلفة فورًا. وتتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
+  </data>
+    <!--#endif -->
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>التسجيل مفتوح</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>عند الإيقاف، لا يحصل أحد على حساب جديد، سواء بإنشاء حساب أو بتسجيل الدخول برمز أو رابط أو مزوّد آخر. ويظل بإمكان من لديهم حساب تسجيل الدخول.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>تاريخ الميلاد والجنس في الملف الشخصي</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>عند الإيقاف، لا يطلبهما الملف الشخصي بعد الآن، ويُحتفظ بما أدخله المستخدمون من قبل.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>إيقاف للجميع، بما في ذلك المسؤولون</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>المستخدمون المسجّلون</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>الجميع، بمن فيهم الزوار</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>هذه الميزة متوقفة.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>لا يقبل هذا التطبيق حسابات جديدة حاليًا.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>إذا تمت دعوتك، فسجّل الدخول بالبريد الإلكتروني أو رقم الهاتف الذي أُرسلت إليه الدعوة.</value>
+  </data>
+    <!--#endif -->
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>أمثلة</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>هذه أمثلة على الحصص التي يمكن أن يضمها هذا التبويب، ولا يمكن تغييرها. يضيف المطوّر الحصص الحقيقية في الكود، في AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>هذه أمثلة على الإعدادات التي يمكن أن تضمها هذه الصفحة، ولا يمكن تغييرها. يضيف المطوّر الإعدادات الحقيقية في الكود، كخاصية تحمل [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>هذه أمثلة على مفاتيح الميزات التي يمكن أن تضمها هذه الصفحة، ولا يمكن تغييرها. يضيف المطوّر المفاتيح الحقيقية في الكود، كخاصية تحمل [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>المشاريع التي يمكن للمستخدم إنشاؤها</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>عدد المشاريع التي يمكن أن يملكها كل مستخدم في وقت واحد.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>مساحة التحميل بالميغابايت</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>مساحة للملفات التي يرفعها كل مستخدم.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>رسائل البريد الإلكتروني وSMS شهريًا</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>ما يرسله التطبيق لكل مستخدم، مثل التذكيرات.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>شريط الصيانة</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>سطر أعلى كل صفحة، مثلًا قبل أعمال مخطط لها.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>سيتوقف التطبيق لفترة قصيرة مساء الأحد للصيانة.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>بريد الدعم</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>يظهر في تذييل الصفحة ليراسله العملاء.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>الفترة التجريبية المجانية بالأيام</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>المدة التي يستخدم فيها العميل الجديد الخطة المدفوعة مجانًا.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>لوحة المعلومات الجديدة (تجريبية)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>جرّب صفحة جديدة مع المستخدمين المسجّلين قبل أن يحصل عليها الجميع.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>الشراء كضيف</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>يشتري العملاء دون إنشاء حساب أولًا.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>برنامج الإحالة</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
+  </data>
 </root>

@@ -3,8 +3,8 @@ namespace Boilerplate.Shared.Infrastructure.Attributes;
 
 /// <summary>
 /// A business setting an admin changes on the App settings page, without a deployment (See <see cref="AppSettingsCatalog"/>).
-/// The property's own <see cref="RangeAttribute"/>, <see cref="StringLengthAttribute"/>, <see cref="RegularExpressionAttribute"/>
-/// and <see cref="RequiredAttribute"/> validate a new value, on the page and on the server.
+/// The property's own <see cref="RangeAttribute"/>, <see cref="StringLengthAttribute"/>, <see cref="RegularExpressionAttribute"/>,
+/// <see cref="AllowedValuesAttribute"/> and <see cref="RequiredAttribute"/> validate a new value, on the page and on the server.
 /// Only a setting a customer who isn't a developer understands earns it: a technical one stays in appsettings.json and
 /// the deployment's secrets and variables.
 /// </summary>
@@ -46,6 +46,7 @@ public partial class EditableSettingsMetadataAttribute(string propertyName, Type
 public enum AppSettingGroup
 {
     General,
+    Features,
     Security,
     //#if (signalR == true)
     AI,

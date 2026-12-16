@@ -2936,4 +2936,122 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Afbeeldingen bij berichten in de AI-chat worden hierna verwijderd.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Functies</value>
+  </data>
+    <!--#if (signalR == true) -->
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot ingelogde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Spraakgesprekken met de AI</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Wie met de AI kan praten, zo lang als het quotum van hun gebruikersgroep toestaat. Gesprekken kosten meer dan de chat, dus ze uitzetten verlaagt die kosten meteen. Ze staan uit zodra de AI-chat uit staat.</value>
+  </data>
+    <!--#endif -->
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Open registratie</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>Als dit uit staat, krijgt niemand een nieuw account, niet door te registreren en niet door in te loggen met een code, een link of een andere aanbieder. Wie al een account heeft, logt gewoon in.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Geboortedatum en geslacht in het profiel</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>Als dit uit staat, vraagt het profiel er niet meer om, en wat gebruikers al hebben ingevuld, blijft bewaard.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Uit voor iedereen, ook beheerders</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Ingelogde gebruikers</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Iedereen, ook bezoekers</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Deze functie staat uit.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Deze app neemt nu geen nieuwe accounts aan.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Ben je uitgenodigd? Log dan in met het e-mailadres of telefoonnummer waar de uitnodiging naartoe is gestuurd.</value>
+  </data>
+    <!--#endif -->
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>Voorbeelden</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>Dit zijn voorbeelden van quota die dit tabblad kan bevatten, en ze zijn niet te wijzigen. Een ontwikkelaar voegt echte quota toe in de code, in AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>Dit zijn voorbeelden van instellingen die deze pagina kan bevatten, en ze zijn niet te wijzigen. Een ontwikkelaar voegt echte instellingen toe in de code, als een eigenschap met [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>Dit zijn voorbeelden van functieschakelaars die deze pagina kan bevatten, en ze zijn niet te wijzigen. Een ontwikkelaar voegt echte schakelaars toe in de code, als een eigenschap met [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>Projecten die een gebruiker kan maken</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>Hoeveel projecten elke gebruiker tegelijk kan hebben.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>Uploadopslag in MB</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>Ruimte voor de bestanden die elke gebruiker uploadt.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>E-mails en sms'jes per maand</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>Wat de app voor elke gebruiker verstuurt, zoals herinneringen.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>Onderhoudsbanner</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>Een regel bovenaan elke pagina, bijvoorbeeld vóór gepland werk.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>De app is zondagavond even niet beschikbaar wegens onderhoud.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>Support-e-mail</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>Staat in de voettekst, zodat klanten kunnen mailen.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>Gratis proefperiode in dagen</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>Hoe lang een nieuwe klant het betaalde abonnement gratis gebruikt.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>Nieuw dashboard (bèta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>Probeer een nieuwe pagina uit met ingelogde gebruikers voordat iedereen hem krijgt.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>Afrekenen als gast</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>Klanten kopen zonder eerst een account aan te maken.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>Verwijzingsprogramma</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>Klanten nodigen vrienden uit en beiden krijgen een beloning.</value>
+  </data>
 </root>

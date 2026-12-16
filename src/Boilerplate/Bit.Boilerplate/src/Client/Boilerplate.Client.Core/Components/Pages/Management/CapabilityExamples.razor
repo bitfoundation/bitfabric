@@ -1,0 +1,49 @@
+@inherits AppComponentBase
+
+@if (shown.Length > 0)
+{
+    <BitAccordion Title="@Localizer[nameof(AppStrings.CapabilityExamples)]"
+                  Size="BitSize.Small"
+                  IconName="@BitIconName.Lightbulb"
+                  NoBorder
+                  LazyContent>
+        <BitStack Gap="0.75rem" AutoHeight FillContent>
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[Note]</BitText>
+
+            @foreach (var example in shown)
+            {
+                var name = Localizer[example.Name].Value;
+                <section class="example" @key="example.Name">
+                    <BitText Typography="BitTypography.Subtitle2" Color="BitColor.SecondaryForeground">@name</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[example.Description]</BitText>
+                    <div class="value">
+                        @switch (example.Value)
+                        {
+                            case int number:
+                                <BitNumberField TValue="int" Value="number" Disabled AriaLabel="@name" Styles="@(new() { Root = "width:12rem" })" />
+                                break;
+                            case bool on:
+                                <BitToggle Value="on"
+                                           Disabled
+                                           AriaLabel="@name"
+                                           OnText="@Localizer[nameof(AppStrings.AppSettingsOn)]"
+                                           OffText="@Localizer[nameof(AppStrings.AppSettingsOff)]" />
+                                break;
+                            case FeatureAccess access:
+                                <BitDropdown TItem="BitDropdownItem<string>" TValue="string"
+                                             Items="AccessItems(access)"
+                                             Value="@access.ToString()"
+                                             Disabled
+                                             AriaLabel="@name"
+                                             Styles="@(new() { Root = "width:min(100%, 26rem)" })" />
+                                break;
+                            case string text:
+                                <BitTextField Value="@Localizer[text]" Disabled AriaLabel="@name" Styles="@(new() { Root = "width:min(100%, 32rem)" })" />
+                                break;
+                        }
+                    </div>
+                </section>
+            }
+        </BitStack>
+    </BitAccordion>
+}

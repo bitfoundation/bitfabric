@@ -6,6 +6,7 @@ An admin changes the app's business settings on the App settings page, without a
 <!--#if (signalR == true)-->
 It also sets how long a voice call with the AI lasts.
 <!--#endif-->
+Its Features group switches features off, or keeps them to signed-in users, the moment the business needs it, such as to cut a cost or close sign-up.
 Technical settings, such as connection strings, keys and the email and SMS services, stay in `appsettings.json` and in the deployment's secrets and variables, and change with a deployment.
 
 ## Requirements
@@ -25,6 +26,16 @@ Technical settings, such as connection strings, keys and the email and SMS servi
   - A tenant admin sees and changes only their tenant's values of tenant settings. Only a global admin (`Tenant_Manage_Global`) sees the whole app's settings and changes the whole app's values, and with a tenant selected, they switch on the page between the whole app's values and the tenant's.
   - Acceptance: a tenant's value reaches that tenant alone, while another tenant keeps the whole app's, and a tenant admin's attempt to change a whole app's value is refused.
 <!--#endif-->
+- **Feature switches**, in the Features group, are the whole app's. A switch is a `bool`, on or off, or a `FeatureAccess`: Off, which keeps the feature from everyone, admins included; Signed-in users, who still need what their user group or user gives them, such as a call's minutes; or Everyone, visitors who aren't signed in included. `[AllowedValues]` on the property leaves out a state that makes no sense for it, on the page and on the server. The server enforces every switch, and the clients hide what a switch turns off, from the same values. A server action names a `FeatureAccess` switch in `[FeatureSwitch]`, which answers "This feature is turned off" while it is off and asks a visitor to sign in while it is for signed-in users, and a page wraps what it shows in `FeatureView`. Today's switches:
+<!--#if (signalR == true)-->
+  - **AI chat** (`FeatureSwitches:AiChat`, Everyone): Off hides the chat and the buttons that open it, and refuses its questions, images, dictation and read aloud; Signed-in users refuses visitors (`ai-chat.md`).
+  - **Voice calls with the AI** (`FeatureSwitches:VoiceCalls`, Signed-in users; Off or Signed-in users only, since a visitor can't be given a call billed by the minute): The call button shows only to whom the switch lets call, so never to a visitor, and the server refuses anyone else a new call. The chat turned off turns calls off too. A call already under way isn't cut: it ends at its time limit.
+<!--#endif-->
+  - **Sign-up** (`FeatureSwitches:SignUp`, on): off, no way in creates an account (`sign-in.md`).
+  - **Birthdate and gender** (`FeatureSwitches:BirthDateAndGender`, on): off, the profile doesn't ask for them, and what a user saved before stays (`profile-and-privacy.md`).
+  - Acceptance: with sign-up off, signing up, or asking a one-time code or a magic link for a new address, creates no account, while an account that exists still confirms and signs in<!--#if (signalR == true)-->; with voice calls off, a new call is refused and never reaches the AI provider; with the AI chat for signed-in users, a visitor's question never reaches the model<!--#endif-->.
+- **BevTools' Features tab** (`AppFeaturesPanel`) shows each switch and each feature of `AppFeatures`, and whether it is on for the signed-in user now, for whoever supports a user. The switches are the values the app read when it started.
+- **Read-only examples.** The Quota tab of the User groups and Users pages, and the App settings page, for settings and for feature switches, each have a collapsed Examples area: a few ideas of what the page can hold, such as projects a user can create, a maintenance banner or guest checkout, with a line saying they are examples and that a developer adds real ones in code. They can't be changed or saved. They are one list, `CapabilityExamples`' `examples`: a project deletes its rows to take them away.
 - **A saved value applies at once on the server that saved it**, and within 5 minutes on every other instance of the server and on Server.Web. The web app picks it up from the next page it loads, and the apps on devices from their next start: a running session keeps the settings it started with.
   - Acceptance: after a change to a code's lifetime, the next email says the new lifetime, without a restart.
 - **A change to a whole app's value purges every cached response**, on the server and on the CDN's edge, and again once every instance has loaded it, since a page cached in between may carry the old value.
@@ -48,6 +59,8 @@ Technical settings, such as connection strings, keys and the email and SMS servi
 <!--#endif-->
 - **Server.Web**: with the api integrated, it shares the api's configuration source; with the api standalone, `ServerWebAppSettingsRefresher` fetches the anonymous `GetClientValues` when it starts and every 5 minutes. Nothing in them is secret: `GetClientValues` leaves out the server's own settings.
 - **The clients never wait for the values at startup.** They read a stored copy synchronously, where it overrides the built-in `appsettings.json`: the web app from local storage, which every page Server.Web serves writes before Blazor starts, and the apps on devices from their own storage, which `SavedAppSettingsService` fetches in the background for the next start. A copy a client can't read, whatever the reason, is written to its console, and the client starts with its built-in values. The copy holds configuration keys and values, so it needs no version.
+- **Feature switches are settings**, not a system of their own: a switch is one `[EditableSetting]` property of `SharedSettings.FeatureSwitches`, so it reaches the server, Server.Web and the clients the way every setting does, and a project adds one the same way. Who has a feature stays with the user groups and users (`users-and-groups.md`); a switch decides whether the feature runs at all, and whether visitors get it, which a user group can't say.
+- **No team values for switches.** A tenant's value overrides the whole app's, so a tenant could turn on what the whole app turned off. A switch that a tenant may only turn off would need a rule of its own.
 - **No Azure App Configuration code.** `AppSettingsConfigurationProvider` is a plain configuration source, which a project that moves the whole app's values there replaces.
 
 ## Open questions

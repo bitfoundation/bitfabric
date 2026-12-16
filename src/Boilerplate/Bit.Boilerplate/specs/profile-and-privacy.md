@@ -6,7 +6,7 @@ What users keep about themselves, and what they control about their data. In Set
 
 ## Requirements
 
-- **Profile** (`/settings/profile`): full name (required), birth date (never in the future), gender (male, female, other) and a picture. The picture is a JPEG, PNG, WebP, GIF, AVIF or BMP of up to 10 MB and at least 256 x 256, which the user crops and rotates in the image editor first or keeps as it is, and can remove. The app stores it upright, at full size and as a copy of at most 256 x 256 for beside the name, without its location and camera data, and serves it to anyone who has the user's id.
+- **Profile** (`/settings/profile`): full name (required), birth date (never in the future), gender (male, female, other) and a picture. Birth date and gender are asked only while their switch on the App settings page is on (`app-settings.md`); with it off, what a user saved before stays. The picture is a JPEG, PNG, WebP, GIF, AVIF or BMP of up to 10 MB and at least 256 x 256, which the user crops and rotates in the image editor first or keeps as it is, and can remove. The app stores it upright, at full size and as a copy of at most 256 x 256 for beside the name, without its location and camera data, and serves it to anyone who has the user's id.
   - Acceptance: a picture that is too small, isn't a picture, or is an SVG or a TIFF is refused with a reason, and the picture the user had stays. A new picture replaces the old one rather than being added beside it. `/pages/settings?sw-section=profile&data=loading` shows placeholders where the picture and the fields go.
 <!--#if (signalR == true)-->
 - **A profile change reaches the user's other devices at once**: a new name or picture shows in the header of every other signed-in device, without a reload.
@@ -57,3 +57,4 @@ What users keep about themselves, and what they control about their data. In Set
 
 - The terms page names bit platform as the controller, with its address, phone and email, and leaves the retention of technical logs unstated. A project replaces both before it ships.
 - An admin's export of a user's data is recorded only as a warning in the logs. A record of it that deleting the account doesn't erase doesn't exist yet.
+- **Can a user remove a birth date or gender they saved while the switch is off?** The profile no longer shows them and the server keeps them, so today only deleting the account removes them.

@@ -2936,4 +2936,122 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Les images jointes aux messages du chat IA sont supprimées après ce délai.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Fonctionnalités</value>
+  </data>
+    <!--#if (signalR == true) -->
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>Chat IA</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>Appels vocaux avec l’IA</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>Qui peut parler à l’IA de vive voix, aussi longtemps que le quota de son groupe d’utilisateurs le permet. Les appels coûtent plus cher que le chat : les désactiver réduit ce coût aussitôt. Ils sont désactivés dès que le chat IA l’est.</value>
+  </data>
+    <!--#endif -->
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>Inscription ouverte</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>Désactivée, personne n’obtient de nouveau compte, ni en s’inscrivant, ni en se connectant avec un code, un lien ou un autre fournisseur. Les personnes qui ont déjà un compte se connectent toujours.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>Date de naissance et genre dans le profil</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>Désactivé, le profil ne les demande plus, et ce que les utilisateurs ont déjà saisi est conservé.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>Désactivé pour tous, administrateurs compris</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>Utilisateurs connectés</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>Tout le monde, visiteurs compris</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>Cette fonctionnalité est désactivée.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Cette application n’accepte pas de nouveaux comptes pour le moment.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Si vous avez été invité, connectez-vous avec l’adresse e-mail ou le numéro de téléphone auquel l’invitation a été envoyée.</value>
+  </data>
+    <!--#endif -->
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>Exemples</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>Voici des exemples de quotas que cet onglet peut contenir ; ils ne peuvent pas être modifiés. Un développeur ajoute les vrais dans le code, dans AppQuotas.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>Voici des exemples de paramètres que cette page peut contenir ; ils ne peuvent pas être modifiés. Un développeur ajoute les vrais dans le code, comme une propriété avec [EditableSetting].</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>Voici des exemples d'interrupteurs de fonctionnalités que cette page peut contenir ; ils ne peuvent pas être modifiés. Un développeur ajoute les vrais dans le code, comme une propriété avec [EditableSetting].</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>Projets qu'un utilisateur peut créer</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>Combien de projets chaque utilisateur peut avoir à la fois.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>Stockage des envois en Mo</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>Espace pour les fichiers que chaque utilisateur envoie.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>E-mails et SMS par mois</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>Ce que l'application envoie pour chaque utilisateur, comme des rappels.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>Bannière de maintenance</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>Une ligne en haut de chaque page, par exemple avant une intervention prévue.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>L'application sera indisponible quelques instants dimanche soir pour maintenance.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>E-mail du support</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>Affiché dans le pied de page, pour que les clients écrivent.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>Essai gratuit en jours</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>Combien de temps un nouveau client utilise gratuitement l'offre payante.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>Nouveau tableau de bord (bêta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>Essayez une nouvelle page avec les utilisateurs connectés avant que tout le monde l'ait.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>Achat sans compte</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>Les clients achètent sans créer de compte d'abord.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>Programme de parrainage</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>Les clients invitent des amis et tous deux reçoivent une récompense.</value>
+  </data>
 </root>

@@ -2936,4 +2936,122 @@
     <value>تصاویری که به پیام‌های چت AI پیوست شده‌اند، بعد از این مدت حذف می‌شوند.</value>
   </data>
     <!--#endif -->
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>قابلیت‌ها</value>
+  </data>
+    <!--#if (signalR == true) -->
+  <data name="AppSettingAiChat" xml:space="preserve">
+    <value>چت AI</value>
+  </data>
+  <data name="AppSettingAiChatDescription" xml:space="preserve">
+    <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند.</value>
+  </data>
+  <data name="AppSettingVoiceCalls" xml:space="preserve">
+    <value>تماس صوتی با AI</value>
+  </data>
+  <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
+    <value>چه کسانی با AI صوتی صحبت کنند، به اندازه‌ای که سهمیه‌ی گروه کاربری‌شان اجازه می‌دهد. تماس از چت گران‌تر است، پس خاموش کردنش این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، تماس هم خاموش است.</value>
+  </data>
+    <!--#endif -->
+  <data name="AppSettingSignUp" xml:space="preserve">
+    <value>ثبت نام باز</value>
+  </data>
+  <data name="AppSettingSignUpDescription" xml:space="preserve">
+    <value>وقتی خاموش است، هیچ کس حساب جدید نمی‌گیرد، نه با ثبت نام و نه با ورود با کد، لینک یا سرویس دیگر. کسانی که حساب دارند همچنان وارد می‌شوند.</value>
+  </data>
+  <data name="AppSettingBirthDateAndGender" xml:space="preserve">
+    <value>تاریخ تولد و جنسیت در پروفایل</value>
+  </data>
+  <data name="AppSettingBirthDateAndGenderDescription" xml:space="preserve">
+    <value>وقتی خاموش است، پروفایل دیگر آن‌ها را نمی‌پرسد و آنچه کاربران قبلاً وارد کرده‌اند حفظ می‌شود.</value>
+  </data>
+  <data name="FeatureAccessOff" xml:space="preserve">
+    <value>خاموش برای همه، حتی ادمین‌ها</value>
+  </data>
+  <data name="FeatureAccessSignedIn" xml:space="preserve">
+    <value>کاربران واردشده</value>
+  </data>
+  <data name="FeatureAccessEveryone" xml:space="preserve">
+    <value>همه، حتی بازدیدکنندگان</value>
+  </data>
+  <data name="FeatureTurnedOff" xml:space="preserve">
+    <value>این قابلیت خاموش است.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>این اپ فعلاً حساب جدید نمی‌پذیرد.</value>
+  </data>
+    <!--#if (multitenant == true) -->
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>اگر دعوت شده‌اید، با همان ایمیل یا شماره تلفنی وارد شوید که دعوت‌نامه به آن ارسال شده است.</value>
+  </data>
+    <!--#endif -->
+  <data name="CapabilityExamples" xml:space="preserve">
+    <value>نمونه‌ها</value>
+  </data>
+  <data name="CapabilityExamplesQuotasNote" xml:space="preserve">
+    <value>این‌ها نمونه‌هایی از سهمیه‌هایی هستند که این تب می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس سهمیه‌های واقعی را در کد، در AppQuotas، اضافه می‌کند.</value>
+  </data>
+  <data name="CapabilityExamplesSettingsNote" xml:space="preserve">
+    <value>این‌ها نمونه‌هایی از تنظیماتی هستند که این صفحه می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس تنظیمات واقعی را در کد، به شکل یک property با [EditableSetting]، اضافه می‌کند.</value>
+  </data>
+  <data name="CapabilityExamplesSwitchesNote" xml:space="preserve">
+    <value>این‌ها نمونه‌هایی از سوییچ‌های قابلیت هستند که این صفحه می‌تواند داشته باشد و قابل تغییر نیستند. برنامه‌نویس سوییچ‌های واقعی را در کد، به شکل یک property با [EditableSetting]، اضافه می‌کند.</value>
+  </data>
+  <data name="ExampleQuotaProjects" xml:space="preserve">
+    <value>پروژه‌هایی که هر کاربر می‌تواند بسازد</value>
+  </data>
+  <data name="ExampleQuotaProjectsDescription" xml:space="preserve">
+    <value>هر کاربر هم‌زمان چند پروژه می‌تواند داشته باشد.</value>
+  </data>
+  <data name="ExampleQuotaStorage" xml:space="preserve">
+    <value>فضای آپلود به MB</value>
+  </data>
+  <data name="ExampleQuotaStorageDescription" xml:space="preserve">
+    <value>فضا برای فایل‌هایی که هر کاربر آپلود می‌کند.</value>
+  </data>
+  <data name="ExampleQuotaMessages" xml:space="preserve">
+    <value>ایمیل و SMS در ماه</value>
+  </data>
+  <data name="ExampleQuotaMessagesDescription" xml:space="preserve">
+    <value>آنچه اپ برای هر کاربر می‌فرستد، مثل یادآوری‌ها.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBanner" xml:space="preserve">
+    <value>بنر نگهداری</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerDescription" xml:space="preserve">
+    <value>یک خط بالای همه‌ی صفحه‌ها، مثلاً پیش از کارهای برنامه‌ریزی‌شده.</value>
+  </data>
+  <data name="ExampleSettingMaintenanceBannerValue" xml:space="preserve">
+    <value>اپ یکشنبه شب برای نگهداری مدت کوتاهی در دسترس نیست.</value>
+  </data>
+  <data name="ExampleSettingSupportEmail" xml:space="preserve">
+    <value>ایمیل پشتیبانی</value>
+  </data>
+  <data name="ExampleSettingSupportEmailDescription" xml:space="preserve">
+    <value>در پایین صفحه نشان داده می‌شود تا مشتری‌ها به آن ایمیل بزنند.</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDays" xml:space="preserve">
+    <value>دوره‌ی آزمایشی رایگان به روز</value>
+  </data>
+  <data name="ExampleSettingFreeTrialDaysDescription" xml:space="preserve">
+    <value>مشتری تازه چه مدت پلن پولی را رایگان استفاده می‌کند.</value>
+  </data>
+  <data name="ExampleSwitchNewDashboard" xml:space="preserve">
+    <value>داشبورد جدید (beta)</value>
+  </data>
+  <data name="ExampleSwitchNewDashboardDescription" xml:space="preserve">
+    <value>یک صفحه‌ی جدید را پیش از همه، با کاربرانِ واردشده امتحان کنید.</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckout" xml:space="preserve">
+    <value>خرید بدون حساب</value>
+  </data>
+  <data name="ExampleSwitchGuestCheckoutDescription" xml:space="preserve">
+    <value>مشتری‌ها بدون ساختن حساب خرید می‌کنند.</value>
+  </data>
+  <data name="ExampleSwitchReferralProgram" xml:space="preserve">
+    <value>برنامه‌ی معرفی دوستان</value>
+  </data>
+  <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
+    <value>مشتری‌ها دوستانشان را دعوت می‌کنند و هر دو پاداش می‌گیرند.</value>
+  </data>
 </root>
