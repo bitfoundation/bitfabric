@@ -61,7 +61,7 @@ public static class BlazorHybridFacts
         ["iOS", "iOS 15", "`SupportedOSPlatformVersion` 15.0"],
         ["macOS (Mac Catalyst)", "Mac Catalyst 17", "`SupportedOSPlatformVersion` 17.0"],
         ["Windows, from Client.Maui", "Windows 10 version 1809", "`TargetPlatformMinVersion` 10.0.17763.0"],
-        ["Windows, from Client.Windows", "Windows 7 SP1", "`net11.0-windows`, with WebView2"],
+        ["Windows, from Client.Windows", "Windows 10, or Windows 7 SP1 from its Windows 7 build", "`net11.0-windows`, with WebView2: Native AOT, or `-p:PublishAot=false` for Windows 7"],
         ["Linux, from Client.Linux", "A distribution with GTK 4.12 or newer and WebKitGTK 6.0", "`net11.0`, with maui-labs' GTK 4 packages"]
     ];
 
@@ -353,19 +353,18 @@ public static class BlazorHybridFacts
         """, [1, 2]);
 
     public static readonly GuideExcerpt WindowsHost = new(WindowsProgramFile, """
-        var blazorWebView = new BlazorWebView
+        var blazorWebView = new WindowsBlazorWebView
         {
             Dock = DockStyle.Fill,
             Services = Services,
             HostPage = @"wwwroot\index.html",
-            BackColor = backgroundColor
+            BackColor = backgroundColor,
+            DefaultBackgroundColor = backgroundColor
         };
 
-        blazorWebView.WebView.DefaultBackgroundColor = backgroundColor;
-
-        blazorWebView.RootComponents.Add(new RootComponent("head::after", typeof(HeadOutlet), null));
-        blazorWebView.RootComponents.Add(new RootComponent("#app-container", typeof(Routes), null));
-        """, [1, 5, 12]);
+        blazorWebView.AddRootComponent("head::after", typeof(HeadOutlet));
+        blazorWebView.AddRootComponent("#app-container", typeof(Routes));
+        """, [1, 5, 11]);
 
     public static readonly GuideExcerpt WindowsUpdate = new(WindowsUpdateFile, """
         var updateManager = new UpdateManager(windowsUpdateSettings.FilesUrl);

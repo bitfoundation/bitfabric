@@ -95,6 +95,14 @@ public static partial class Program
         services.AddScoped<EmailServiceJobsRunner>();
         services.AddScoped<PhoneService>();
         services.AddScoped<PhoneServiceJobsRunner>();
+        services.AddScoped<PhoneCodeChannelsService>();
+        services.AddScoped<WhatsAppCodeSender>();
+        services.AddScoped<TelegramCodeSender>();
+#pragma warning disable EXTEXP0001 // RemoveAllResilienceHandlers is still marked experimental.
+        // No retries: a retried send could deliver the code twice, while the user waits for the answer on the page.
+        services.AddHttpClient(WhatsAppCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15)).RemoveAllResilienceHandlers();
+        services.AddHttpClient(TelegramCodeSender.HttpClientName, httpClient => httpClient.Timeout = TimeSpan.FromSeconds(15)).RemoveAllResilienceHandlers();
+#pragma warning restore EXTEXP0001
         services.AddScoped<UserErasureService>();
         services.AddScoped<UserSessionsRetentionJobRunner>();
         services.AddScoped<UnconfirmedUsersRetentionJobRunner>();
@@ -983,6 +991,15 @@ public static partial class Program
         AddCachedCheckIfConfigured("sms", HealthCheckCategories.Messaging, appSettings.Sms?.Configured is true, "Sms",
             sp => ActivatorUtilities.CreateInstance<TwilioHealthCheck>(sp), cacheDuration: TimeSpan.FromSeconds(30), timeout: TimeSpan.FromSeconds(5), degradedWhenNotConfigured: true);
         healthChecksBuilder.TalksTo("sms", "Twilio", "api.twilio.com");
+
+        // Optional, as the SMS still carries the code without them.
+        AddCachedCheckIfConfigured("whatsapp", HealthCheckCategories.Messaging, appSettings.WhatsApp?.Configured is true, "WhatsApp",
+            sp => ActivatorUtilities.CreateInstance<WhatsAppHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+        healthChecksBuilder.TalksTo("whatsapp", "WhatsApp", "graph.facebook.com");
+
+        AddCachedCheckIfConfigured("telegram", HealthCheckCategories.Messaging, appSettings.Telegram?.Configured is true, "Telegram",
+            sp => ActivatorUtilities.CreateInstance<TelegramHealthCheck>(sp), cacheDuration: TimeSpan.FromMinutes(5), timeout: TimeSpan.FromSeconds(10));
+        healthChecksBuilder.TalksTo("telegram", "Telegram", "gatewayapi.telegram.org");
 
         var backupsConnectionString = configuration.GetConnectionString("backups");
 

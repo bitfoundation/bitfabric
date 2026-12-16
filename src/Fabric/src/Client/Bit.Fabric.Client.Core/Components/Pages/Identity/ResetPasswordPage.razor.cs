@@ -24,6 +24,8 @@ public partial class ResetPasswordPage
     private bool isTokenEntered;
     private bool isPasswordChanged;
     private bool requiresTwoFactor;
+    private int phoneCodeSentCount;
+    private string? phoneCodeSentTo;
     private ResetPasswordRequestDto model = new();
 
     private const string EmailKey = nameof(EmailKey);
@@ -47,6 +49,12 @@ public partial class ResetPasswordPage
         else if (string.IsNullOrWhiteSpace(PhoneNumberQueryString) is false)
         {
             showPhone = true;
+
+            // The forgot password page that sent the user here just texted the code.
+            if (string.IsNullOrWhiteSpace(TokenQueryString))
+            {
+                phoneCodeSentTo = PhoneNumberQueryString;
+            }
         }
         else
         {
@@ -59,6 +67,7 @@ public partial class ResetPasswordPage
     private void OnSelectedKeyChanged(string key)
     {
         selectedKey = key;
+        phoneCodeSentTo = null;
 
         if (key == EmailKey)
         {
@@ -122,6 +131,12 @@ public partial class ResetPasswordPage
             };
 
             await identityController.SendResetPasswordToken(resendModel, CurrentCancellationToken);
+
+            if (string.IsNullOrWhiteSpace(model.Email) && string.IsNullOrWhiteSpace(model.PhoneNumber) is false)
+            {
+                phoneCodeSentTo = model.PhoneNumber;
+                phoneCodeSentCount++;
+            }
 
             SnackBarService.Success(Localizer[nameof(AppStrings.SuccessfulSendTokenMessage)]);
         }

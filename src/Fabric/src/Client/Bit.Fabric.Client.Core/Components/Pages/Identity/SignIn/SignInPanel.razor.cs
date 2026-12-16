@@ -4,6 +4,9 @@ public partial class SignInPanel
 {
     private bool isWaiting;
     private bool isOtpSent;
+    private int otpSentCount;
+    private int tfaCodeSentCount;
+    private string? tfaCodeSentToPhoneNumber;
     private bool isNewUser; // Assume the user is existing unless they provide an email or phone number that doesn't exists in database.
     private bool showWebAuthn;
     private bool successfulSignIn;
@@ -104,6 +107,7 @@ public partial class SignInPanel
 
         requiresTwoFactor = false;
         model.TwoFactorCode = null;
+        tfaCodeSentToPhoneNumber = null;
 
         await InvokeAsync(StateHasChanged);
     }
@@ -313,6 +317,7 @@ public partial class SignInPanel
             await identityController.SendOtp(request, GetSafeReturnUrl(), CurrentCancellationToken);
 
             isOtpSent = true;
+            otpSentCount++;
         }
         catch (TooManyRequestsException e)
         {
@@ -343,6 +348,13 @@ public partial class SignInPanel
                 CleanModel();
 
                 await identityController.SendTwoFactorToken(model, CurrentCancellationToken);
+
+                // After an SMS code the server texts no second one, and after a passkey the page doesn't know the number.
+                if (string.IsNullOrWhiteSpace(model.Otp) && model.PhoneNumber is not null)
+                {
+                    tfaCodeSentToPhoneNumber = model.PhoneNumber;
+                    tfaCodeSentCount++;
+                }
             }
             else
             {
@@ -393,6 +405,7 @@ public partial class SignInPanel
     {
         isNewUser = true;
         isOtpSent = true;
+        otpSentCount++;
     }
 
     protected override async ValueTask DisposeAsync(bool disposing)

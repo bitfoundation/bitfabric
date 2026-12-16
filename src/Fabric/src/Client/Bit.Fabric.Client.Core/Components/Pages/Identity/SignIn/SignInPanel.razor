@@ -151,6 +151,8 @@
                         <OtpPanel Model="model"
                                   OnSignIn="DoSignIn"
                                   IsWaiting="isWaiting"
+                                  CodeSentCount="otpSentCount"
+                                  CodePurpose="@(isNewUser ? PhoneCodePurpose.ConfirmPhoneNumber : PhoneCodePurpose.SignIn)"
                                   OnResendOtp="WrapHandled(() => SendOtp(resend:true))" />
                     }
                 }
@@ -158,6 +160,8 @@
                 {
                     <TfaPanel model="model"
                               IsWaiting="isWaiting"
+                              CodeSentCount="tfaCodeSentCount"
+                              CodeSentToPhoneNumber="@tfaCodeSentToPhoneNumber"
                               OnTokenProvided="DoSignIn"
                               OnSendTfaToken="WrapHandled(SendTfaToken)" />
                 }

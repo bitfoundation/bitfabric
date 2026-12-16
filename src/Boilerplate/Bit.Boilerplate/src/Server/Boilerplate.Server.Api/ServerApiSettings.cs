@@ -34,6 +34,12 @@ public partial class ServerApiSettings : ServerSharedSettings
 
     public SmsOptions? Sms { get; set; }
 
+    /// <summary>Optional: sends a texted code over WhatsApp too when the user asks for it (See PhoneCodeChannelsService).</summary>
+    public WhatsAppOptions? WhatsApp { get; set; }
+
+    /// <summary>Optional: sends a texted code over Telegram too when the user asks for it (See PhoneCodeChannelsService).</summary>
+    public TelegramOptions? Telegram { get; set; }
+
     [Required]
     public string UserProfileImagesDir { get; set; } = default!;
 
@@ -394,6 +400,40 @@ public partial class SmsOptions
 public partial class SmsProvidersOptions
 {
     public TwilioProviderConfig? Twilio { get; set; }
+}
+
+/// <summary>
+/// The WhatsApp Business Platform's Cloud API: https://developers.facebook.com/documentation/business-messaging/whatsapp/
+/// </summary>
+public partial class WhatsAppOptions
+{
+    /// <summary>The business phone number's id in WhatsApp Manager, not the number itself.</summary>
+    public string? PhoneNumberId { get; set; }
+
+    /// <summary>A system user's permanent access token with the whatsapp_business_messaging permission.</summary>
+    public string? AccessToken { get; set; }
+
+    /// <summary>
+    /// An Authentication template with a copy-code button, approved in each language the app ships under Meta's code for
+    /// it: ar, da, de, en, es, fa, fr, hi, nl, sv and zh_CN.
+    /// </summary>
+    public string? TemplateName { get; set; }
+
+    public bool Configured => string.IsNullOrWhiteSpace(PhoneNumberId) is false &&
+                              string.IsNullOrWhiteSpace(AccessToken) is false &&
+                              string.IsNullOrWhiteSpace(TemplateName) is false;
+}
+
+/// <summary>
+/// Telegram's Gateway API, which sends a code to a phone number from Telegram's own "Verification Codes" account, with
+/// no bot: https://core.telegram.org/gateway
+/// </summary>
+public partial class TelegramOptions
+{
+    /// <summary>The Gateway's token, from https://gateway.telegram.org/account/api.</summary>
+    public string? AccessToken { get; set; }
+
+    public bool Configured => string.IsNullOrWhiteSpace(AccessToken) is false;
 }
 
 public class HangfireOptions

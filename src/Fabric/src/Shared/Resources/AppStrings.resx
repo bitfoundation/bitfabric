@@ -496,6 +496,39 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>Resend code</value>
   </data>
+  <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
+    <value>Send by WhatsApp</value>
+  </data>
+  <data name="SendPhoneCodeByWhatsAppCountdown" xml:space="preserve">
+    <value>Send by WhatsApp ({0})</value>
+  </data>
+  <data name="SendPhoneCodeByTelegram" xml:space="preserve">
+    <value>Send by Telegram</value>
+  </data>
+  <data name="SendPhoneCodeByTelegramCountdown" xml:space="preserve">
+    <value>Send by Telegram ({0})</value>
+  </data>
+  <data name="PhoneCodeSentToWhatsApp" xml:space="preserve">
+    <value>Sent to your WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeSentToTelegram" xml:space="preserve">
+    <value>Sent to your Telegram.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToWhatsApp" xml:space="preserve">
+    <value>The code already went to WhatsApp.</value>
+  </data>
+  <data name="PhoneCodeAlreadySentToTelegram" xml:space="preserve">
+    <value>The code already went to Telegram.</value>
+  </data>
+  <data name="PhoneCodeWhatsAppUnavailable" xml:space="preserve">
+    <value>WhatsApp isn't available right now. Use the code the SMS brings.</value>
+  </data>
+  <data name="PhoneCodeTelegramUnavailable" xml:space="preserve">
+    <value>Telegram isn't available right now. Use the code the SMS brings.</value>
+  </data>
+  <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
+    <value>This number has no Telegram.</value>
+  </data>
     <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
     <value>Your phone number ({0}) has been confirmed.</value>
   </data>

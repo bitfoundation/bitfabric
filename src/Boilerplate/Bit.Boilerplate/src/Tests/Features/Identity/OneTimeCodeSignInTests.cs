@@ -144,6 +144,7 @@ public class OneTimeCodeSignInTests
         var texted = await server.WaitForCapturedSms(numbers[^1].Normalized, cancellationToken);
         var phoneTokens = await identityController.ConfirmPhone(new() { PhoneNumber = numbers[^1].Typed, Token = Regex.Match(texted.MessageText, @"\d{6}").Value }, cancellationToken);
         Assert.IsFalse(string.IsNullOrWhiteSpace(phoneTokens.AccessToken), "The texted code didn't sign her in.");
+        Assert.IsEmpty(await identityController.GetPhoneCodeChannels(numbers[^1].Typed, cancellationToken), "WhatsApp or Telegram is offered with no settings for it.");
 
         foreach (var notANumber in (string[])["+1", "+999999999999999999"])
         {

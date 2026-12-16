@@ -13,7 +13,10 @@ public partial class IdentityController
         var user = await userManager.FindByPhoneNumber(request.PhoneNumber!);
 
         if (user is null || await userManager.IsPhoneNumberConfirmedAsync(user))
+        {
+            await phoneCodeChannels.Remember(PhoneCodePurpose.ConfirmPhoneNumber, request.PhoneNumber!, code: null, userId: null, cancellationToken);
             return;
+        }
 
         await SendConfirmPhoneToken(user, cancellationToken);
     }
@@ -79,6 +82,6 @@ public partial class IdentityController
 
         var message = Localizer[nameof(AppStrings.ConfirmPhoneTokenShortText), token];
         var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
-        await phoneService.SendSms(smsMessage, phoneNumber);
+        await phoneService.SendCode(token, smsMessage, phoneNumber, PhoneCodePurpose.ConfirmPhoneNumber, user.Id);
     }
 }

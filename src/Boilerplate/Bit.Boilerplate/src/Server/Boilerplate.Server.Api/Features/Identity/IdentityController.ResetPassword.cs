@@ -56,7 +56,7 @@ public partial class IdentityController
         if (await userManager.IsPhoneNumberConfirmedAsync(user))
         {
             var smsMessage = $"{message}{Environment.NewLine}@{HttpContext.Request.GetWebAppUrl().Host} #{token}" /* Web OTP */;
-            sendMessagesTasks.Add(phoneService.SendSms(smsMessage, user.PhoneNumber!));
+            sendMessagesTasks.Add(phoneService.SendCode(token, smsMessage, user.PhoneNumber!, PhoneCodePurpose.ResetPassword, user.Id));
         }
 
         //#if (signalR == true)
@@ -148,6 +148,11 @@ public partial class IdentityController
             throw new TooManyRequestsException(Localizer[nameof(AppStrings.WaitForResetPasswordTokenRequestResendDelay), tryAgainIn.Value.Humanize(culture: CultureInfo.CurrentUICulture)]).WithData("Identifier", request.ToString()).WithExtensionData("TryAgainIn", tryAgainIn.Value);
 
         await cache.SetAsync(GetUnknownAccountResetPasswordCacheKey(request), TimeProvider.GetUtcNow(), options => options.SetDuration(AppSettings.Identity.ResetPasswordTokenLifetime), token: cancellationToken);
+
+        if (request.PhoneNumber is not null)
+        {
+            await phoneCodeChannels.Remember(PhoneCodePurpose.ResetPassword, request.PhoneNumber, code: null, userId: null, cancellationToken);
+        }
     }
 
     private async Task<DateTimeOffset?> GetUnknownAccountResetPasswordTokenRequestedOn(IdentityRequestDto request, CancellationToken cancellationToken)
