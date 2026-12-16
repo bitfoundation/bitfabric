@@ -40,18 +40,6 @@
     flex-direction: column;
 }
 
-.system-avatar {
-    width: 2rem;
-    height: 2rem;
-    flex: none;
-    display: flex;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    background-color: $bit-color-background-tertiary;
-    --bit-Icon-color: #{$bit-color-foreground-secondary};
-}
-
 .event-body {
     flex: 1;
     gap: 0.25rem;

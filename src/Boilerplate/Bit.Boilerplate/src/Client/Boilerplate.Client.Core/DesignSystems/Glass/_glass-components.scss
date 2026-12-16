@@ -1307,7 +1307,7 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 
     .glass-panel[data-glass-opaque] {
         margin: 0;
-        max-width: none;
+        max-width: 100%;
         max-height: none;
         border-radius: 2.375rem 2.375rem 0 0;
     }

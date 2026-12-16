@@ -20,18 +20,20 @@
     @switch (status)
     {
         case AuditListStatus.Loading:
-            <div class="rows" aria-busy="true">
-                @for (var i = 0; i < 5; i++)
-                {
-                    <div class="row placeholder">
-                        <BitShimmer Circle Height="2.25rem" Width="2.25rem" />
-                        <div class="placeholder-lines">
-                            <BitShimmer Height="0.875rem" Width="55%" />
-                            <BitShimmer Height="0.75rem" Width="35%" />
+            <BitCard FullWidth NoPadding>
+                <div class="rows" aria-busy="true">
+                    @for (var i = 0; i < 5; i++)
+                    {
+                        <div class="row placeholder">
+                            <BitShimmer Circle Height="2.25rem" Width="2.25rem" />
+                            <div class="placeholder-lines">
+                                <BitShimmer Height="0.875rem" Width="55%" />
+                                <BitShimmer Height="0.75rem" Width="35%" />
+                            </div>
                         </div>
-                    </div>
-                }
-            </div>
+                    }
+                </div>
+            </BitCard>
             break;
         case AuditListStatus.Failed:
             <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditMineFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
@@ -46,59 +48,61 @@
             {
                 <section class="day" aria-label="@day.Key">
                     <BitText Typography="BitTypography.Subtitle2" Element="h3" Class="day-title">@day.Key</BitText>
-                    <ol class="rows">
-                        @foreach (var entry in day)
-                        {
-                            var byName = IsByOther(entry);
-                            var isSignIn = AuditText.IsSignIn(entry);
-                            var isGroup = IsGroup(entry);
-                            <li @key="entry.Id" class="row">
-                                @if (byName)
-                                {
-                                    <BitPersona Size="BitPersonaSize.Size32" PrimaryText="@Text.WhoName(entry)" HidePersonaDetails Class="actor" />
-                                }
-                                else
-                                {
-                                    <span class="action-icon @(entry.Action is AuditAction.SignInFailed ? "warning" : AuditText.IsAccountEvent(entry) ? "account" : null)"><BitIcon IconName="@AuditText.ActionIcon(entry.Action)" /></span>
-                                }
-                                <div class="row-body">
-                                    <BitText Typography="BitTypography.Body1" Class="sentence">
-                                        @if (byName)
-                                        {
-                                            <b>@Text.WhoName(entry)</b>@(" ")@Text.DoneToYou(entry.Action)@if (isGroup)
+                    <BitCard FullWidth NoPadding>
+                        <ol class="rows">
+                            @foreach (var entry in day)
+                            {
+                                var byName = IsByOther(entry);
+                                var isSignIn = AuditText.IsSignIn(entry);
+                                var isGroup = IsGroup(entry);
+                                <li @key="entry.Id" class="row">
+                                    @if (byName)
+                                    {
+                                        <BitPersona Size="BitPersonaSize.Size32" PrimaryText="@Text.WhoName(entry)" HidePersonaDetails Class="actor" />
+                                    }
+                                    else
+                                    {
+                                        <span class="action-icon @(entry.Action is AuditAction.SignInFailed ? "warning" : AuditText.IsAccountEvent(entry) ? "account" : null)"><BitIcon IconName="@AuditText.ActionIcon(entry.Action)" /></span>
+                                    }
+                                    <div class="row-body">
+                                        <BitText Typography="BitTypography.Body1" Class="sentence">
+                                            @if (byName)
                                             {
-                                                @(" ")<span class="kind">@Text.KindInSentence(entry.ItemType)</span>@(" ")<b>@Text.ItemTitle(entry)</b>
+                                                <b>@Text.WhoName(entry)</b>@(" ")@Text.DoneToYou(entry.Action)@if (isGroup)
+                                                {
+                                                    @(" ")<span class="kind">@Text.KindInSentence(entry.ItemType)</span>@(" ")<b>@Text.ItemTitle(entry)</b>
+                                                }
                                             }
-                                        }
-                                        else if (AuditText.IsAccountEvent(entry))
+                                            else if (AuditText.IsAccountEvent(entry))
+                                            {
+                                                @Text.SentenceVerb(entry)
+                                            }
+                                            else
+                                            {
+                                                var (before, after) = Text.YourSentence(entry);
+                                                <text>@before<span class="kind">@(before.Length == 0 ? Text.KindLabel(entry.ItemType) : Text.KindInSentence(entry.ItemType))</span>@(" ")<b>@Text.ItemTitle(entry)</b>@after</text>
+                                            }
+                                        </BitText>
+                                        @if (entry.Changes.Count > 0 && isSignIn is false && (byName && isGroup) is false)
                                         {
-                                            @Text.SentenceVerb(entry)
+                                            <AuditChanges Changes="entry.Changes" />
                                         }
-                                        else
+                                        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta app-latin-digits">
+                                            @Text.Time(entry.At)@foreach (var part in MetaParts(entry, byName, isSignIn))
+                                            {
+                                                <span> · <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi></span>
+                                            }
+                                        </BitText>
+                                        @if (entry.Alerted)
                                         {
-                                            var (before, after) = Text.YourSentence(entry);
-                                            <text>@before<span class="kind">@(before.Length == 0 ? Text.KindLabel(entry.ItemType) : Text.KindInSentence(entry.ItemType))</span>@(" ")<b>@Text.ItemTitle(entry)</b>@after</text>
+                                            <BitTag Text="@Localizer[nameof(AppStrings.AuditNewIpAlerted)]" IconName="@BitIconName.Mail" Color="BitColor.Warning"
+                                                    Variant="BitVariant.Outline" Size="BitSize.Small" Class="alerted" />
                                         }
-                                    </BitText>
-                                    @if (entry.Changes.Count > 0 && isSignIn is false && (byName && isGroup) is false)
-                                    {
-                                        <AuditChanges Changes="entry.Changes" />
-                                    }
-                                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta app-latin-digits">
-                                        @Text.Time(entry.At)@foreach (var part in MetaParts(entry, byName, isSignIn))
-                                        {
-                                            <span> · <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi></span>
-                                        }
-                                    </BitText>
-                                    @if (entry.Alerted)
-                                    {
-                                        <BitTag Text="@Localizer[nameof(AppStrings.AuditNewIpAlerted)]" IconName="@BitIconName.Mail" Color="BitColor.Warning"
-                                                Variant="BitVariant.Outline" Size="BitSize.Small" Class="alerted" />
-                                    }
-                                </div>
-                            </li>
-                        }
-                    </ol>
+                                    </div>
+                                </li>
+                            }
+                        </ol>
+                    </BitCard>
                 </section>
             }
             @if (entries.Count < totalCount)
