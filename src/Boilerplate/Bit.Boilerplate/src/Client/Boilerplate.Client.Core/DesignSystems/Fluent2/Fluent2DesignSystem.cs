@@ -16,7 +16,7 @@ public static class Fluent2DesignSystem
 
     public static IEnumerable<IBitComponentParams> CreateParameters()
     {
-        BitNavClassStyles navClasses = new() { SelectedItemContainer = "fluent2-nav-selected", SelectedItem = "fluent2-nav-selected-text" };
+        BitNavClassStyles navClasses = new() { SelectedItemContainer = "fluent2-nav-selected bit-icon-filled", SelectedItem = "fluent2-nav-selected-text" };
 
         return
         [
@@ -90,7 +90,7 @@ public static class Fluent2DesignSystem
             new BitNavBarParams
             {
                 Indicator = BitNavBarIndicator.Line,
-                Classes = new() { Item = "fluent2-navbar-item", SelectedItem = "fluent2-navbar-selected" }
+                Classes = new() { Item = "fluent2-navbar-item", SelectedItem = "fluent2-navbar-selected bit-icon-filled" }
             }
         ];
     }

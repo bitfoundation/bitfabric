@@ -164,8 +164,9 @@ with `bit new` with only `--theme` switched. When none is close, switch to `--th
 brand as a design system of its own in `DesignSystems/<Brand>/`, in the shape of the template's (a project made with
 `--theme Fluent2` has one in `DesignSystems/Fluent2/`): its tokens, a `CreateParameters` with the classes it passes in,
 SCSS on those classes and `ThemePresets` with its page backgrounds.
-Make it `AppDesignSystems.Current`, with its key in the static host pages' `data-design-system`, and put section 3.2's
-values in its tokens.
+Make it `AppDesignSystems.Current`, with its key in the static host pages' `data-design-system`, the bit BlazorUI icon
+set closest to the brand's icons as its `IconSet` (linked on every host page and named in their `bit-icons`), and put
+section 3.2's values in its tokens.
 
 ### 3.2 Where the values go
 
