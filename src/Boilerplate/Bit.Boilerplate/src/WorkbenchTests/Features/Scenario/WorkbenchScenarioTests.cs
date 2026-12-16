@@ -23,6 +23,7 @@ public class WorkbenchScenarioTests
         {
             Data = WorkbenchDataState.Mixed,
             Theme = WorkbenchThemeMode.Dark,
+            Design = AppDesignSystems.Current.Key,
             Culture = "fa-IR",
             Chrome = false,
             Auth = WorkbenchAuthState.SignedIn,
@@ -62,6 +63,7 @@ public class WorkbenchScenarioTests
     [DataRow("?user=-1&text=-100&accent=red&variant=Not%20A%20Token")]
     [DataRow("?data=42&theme=7&auth=1&backdrop=3&vision=2")]
     [DataRow("?data=live,error&theme=-1")]
+    [DataRow("?design=no-such-design")]
     public void AnInvalidValue_Should_KeepItsDefault(string query)
     {
         var scenario = WorkbenchScenario.Parse(query);
@@ -73,13 +75,22 @@ public class WorkbenchScenarioTests
     [TestCategory("Localization")]
     public void TheEnumValues_Should_BeReadIgnoringCase()
     {
-        var scenario = WorkbenchScenario.Parse("?data=EMPTY&theme=Dark&auth=SignedOut&device=IPAD-MINI&culture=FA-ir");
+        var scenario = WorkbenchScenario.Parse($"?data=EMPTY&theme=Dark&auth=SignedOut&device=IPAD-MINI&culture=FA-ir&design={AppDesignSystems.Current.Key.ToUpperInvariant()}");
 
         Assert.AreEqual(WorkbenchDataState.Empty, scenario.Data);
         Assert.AreEqual(WorkbenchThemeMode.Dark, scenario.Theme);
         Assert.AreEqual(WorkbenchAuthState.SignedOut, scenario.Auth);
         Assert.AreEqual("ipad-mini", scenario.Device);
         Assert.AreEqual("fa-IR", scenario.Culture);
+        Assert.AreEqual(AppDesignSystems.Current.Key, scenario.Design);
+    }
+
+    [TestMethod]
+    public void AViewWithoutADesignSystem_Should_BeDrawnInTheAppsOwn()
+    {
+        Assert.IsNull(new WorkbenchScenario().Design);
+        Assert.AreSame(AppDesignSystems.Current, new WorkbenchScenario().DesignSystem);
+        Assert.AreSame(AppDesignSystems.Current, WorkbenchScenario.Parse("?design=no-such-design").DesignSystem);
     }
 
     [TestMethod]

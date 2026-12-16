@@ -146,51 +146,54 @@ public partial class PreviewPane
     }
 
     /// <summary>A short label for each setting of this view that differs from the default, shown in its header.</summary>
-    private IEnumerable<string> GetChips()
+    private IEnumerable<(string Text, bool LatinDigits)> GetChips()
     {
         var scenario = Pane.Scenario;
 
         if (scenario.Theme is not WorkbenchThemeMode.System)
-            yield return Localizer[$"Theme{scenario.Theme}"];
+            yield return (Localizer[$"Theme{scenario.Theme}"], false);
+
+        if (scenario.DesignSystem != AppDesignSystems.Current)
+            yield return (scenario.DesignSystem.Name, true);
 
         if (scenario.Culture is not null)
-            yield return CultureInfoManager.SupportedCultures.FirstOrDefault(sc => sc.Culture.Name == scenario.Culture).DisplayName ?? scenario.Culture;
+            yield return (CultureInfoManager.SupportedCultures.FirstOrDefault(sc => sc.Culture.Name == scenario.Culture).DisplayName ?? scenario.Culture, false);
 
         if (scenario.Data is not WorkbenchDataState.Live)
-            yield return Localizer[$"Data{scenario.Data}"];
+            yield return (Localizer[$"Data{scenario.Data}"], false);
 
         if (scenario.Auth is not WorkbenchAuthState.MultiAccount)
-            yield return Localizer[scenario.Auth.ToString()];
+            yield return (Localizer[scenario.Auth.ToString()], false);
 
         if (scenario.Auth is not WorkbenchAuthState.SignedOut && scenario.User != 0)
-            yield return Localizer[WorkbenchDemoUsers.Find(scenario.User).RoleKey];
+            yield return (Localizer[WorkbenchDemoUsers.Find(scenario.User).RoleKey], false);
 
         if (scenario.Chrome is false && Page.HasAppShell)
-            yield return Localizer[nameof(WorkbenchStrings.NoChrome)];
+            yield return (Localizer[nameof(WorkbenchStrings.NoChrome)], false);
 
         if (scenario.Backdrop is { } backdrop)
-            yield return Localizer[$"Backdrop{backdrop}"];
+            yield return (Localizer[$"Backdrop{backdrop}"], false);
 
         if (scenario.Variant is not null && Page.Variants.FirstOrDefault(v => v.Key == scenario.Variant) is { } variant)
-            yield return Localizer[variant.NameKey];
+            yield return (Localizer[variant.NameKey], false);
 
         foreach (var pageSwitch in Page.Switches)
         {
             if (pageSwitch.Resolve(scenario) is var option && option != pageSwitch.Default)
-                yield return Localizer[option.TextKey];
+                yield return (Localizer[option.TextKey], false);
         }
 
         if (scenario.Accent is not null)
-            yield return Localizer[nameof(WorkbenchStrings.AccentColor)];
+            yield return (Localizer[nameof(WorkbenchStrings.AccentColor)], false);
 
         if (scenario.TextScale != 100)
-            yield return FormattableString.Invariant($"{Localizer[nameof(WorkbenchStrings.TextSize)]} {scenario.TextScale}%");
+            yield return (FormattableString.Invariant($"{Localizer[nameof(WorkbenchStrings.TextSize)]} {scenario.TextScale}%"), false);
 
         if (scenario.ReducedMotion)
-            yield return Localizer[nameof(WorkbenchStrings.ReduceMotion)];
+            yield return (Localizer[nameof(WorkbenchStrings.ReduceMotion)], false);
 
         if (scenario.Vision is { } vision)
-            yield return Localizer[$"Vision{vision}"];
+            yield return (Localizer[$"Vision{vision}"], false);
     }
 
     private Task Select() => OnSelect.InvokeAsync(Pane);

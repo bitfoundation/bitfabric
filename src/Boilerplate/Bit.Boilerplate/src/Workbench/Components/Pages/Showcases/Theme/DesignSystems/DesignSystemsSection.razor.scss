@@ -1,0 +1,101 @@
+@import '../../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import '../../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
+
+.summaries {
+    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+
+.summary {
+    gap: 0.375rem;
+    display: flex;
+    min-width: 0;
+    padding: 0.875rem;
+    flex-direction: column;
+    border-radius: $bit-shape-radius-surface;
+    border: 1px solid $bit-color-border-tertiary;
+}
+
+.matrix {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+}
+
+.matrix-row {
+    gap: 0.75rem;
+    display: grid;
+    align-items: start;
+    padding: 0.625rem 0.25rem;
+    grid-template-columns: minmax(9rem, 1fr) repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid $bit-color-border-tertiary;
+}
+
+.column-header {
+    font-weight: $bit-typography-fw-semibold;
+    color: $bit-color-foreground-secondary;
+}
+
+.group-row {
+    padding: 1rem 0.25rem 0.375rem;
+    border-bottom: 1px solid $bit-color-border-secondary;
+}
+
+.matrix ::deep .component-name {
+    overflow-wrap: anywhere;
+    font-family: $bit-typography-font-family-mono;
+}
+
+.cell {
+    gap: 0.375rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.links {
+    gap: 0.25rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+// On the desktop each cell sits under its column's header; on a phone it names its column itself, and the header row
+// stays for screen readers.
+.matrix ::deep .cell-label {
+    display: none;
+}
+
+@include lt-sm {
+    .matrix-head {
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+
+    .matrix-row {
+        gap: 0.5rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cell {
+        gap: 0.25rem 0.5rem;
+        display: grid;
+        justify-items: start;
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+
+    .links {
+        grid-column: 2;
+    }
+
+    .matrix ::deep .cell-label {
+        display: block;
+        grid-row: span 2;
+        padding-top: 0.25rem;
+    }
+}

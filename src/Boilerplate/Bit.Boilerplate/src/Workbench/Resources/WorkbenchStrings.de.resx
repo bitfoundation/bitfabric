@@ -5851,4 +5851,45 @@
         <value>Ihre Aktivität</value>
     </data>
     <!--#endif-->
+    <data name="DesignSystems" xml:space="preserve">
+        <value>Designsysteme</value>
+    </data>
+    <!--#if (IsInsideProjectTemplate == true)-->
+    <data name="ThemeDesignSystemsHint" xml:space="preserve">
+        <value>Wie vollständig jede Komponente, die die App zeichnet, in jedem Designsystem ist, geprüft an den offiziellen Richtlinien des jeweiligen Designsystems. Ein Status eines Designsystems, das dieses Projekt hat, öffnet die Komponente darin.</value>
+    </data>
+    <data name="ThemeDesignSystemsTable" xml:space="preserve">
+        <value>Wie vollständig jede Komponente in jedem Designsystem ist</value>
+    </data>
+    <data name="ThemeDesignSystemsComponent" xml:space="preserve">
+        <value>Komponente</value>
+    </data>
+    <data name="ThemeDesignSystemsCompleteCount" xml:space="preserve">
+        <value>{0} von {1} vollständig</value>
+    </data>
+    <data name="ThemeDesignSystemsNotInProject" xml:space="preserve">
+        <value>Noch nicht in diesem Projekt</value>
+    </data>
+    <data name="ThemeDesignSystemsGuidelines" xml:space="preserve">
+        <value>Richtlinien</value>
+    </data>
+    <data name="ThemeDesignSystemsIssue" xml:space="preserve">
+        <value>Gemeldetes Problem</value>
+    </data>
+    <data name="ThemeDesignSystemsOpen" xml:space="preserve">
+        <value>Öffnet {0} in {1}</value>
+    </data>
+    <data name="DesignSystemNotStarted" xml:space="preserve">
+        <value>Nicht begonnen</value>
+    </data>
+    <data name="DesignSystemPartial" xml:space="preserve">
+        <value>Teilweise</value>
+    </data>
+    <data name="DesignSystemWorkaround" xml:space="preserve">
+        <value>Umgehungslösung</value>
+    </data>
+    <data name="DesignSystemComplete" xml:space="preserve">
+        <value>Vollständig</value>
+    </data>
+    <!--#endif-->
 </root>

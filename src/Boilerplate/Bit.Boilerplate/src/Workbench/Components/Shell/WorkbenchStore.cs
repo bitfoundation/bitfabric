@@ -10,7 +10,7 @@ namespace Boilerplate.Workbench.Components.Shell;
 public partial class WorkbenchStore
 {
     // The query keys that carry a scenario; an address without any of them leaves the saved views as they are.
-    private static readonly string[] scenarioKeys = ["data", "theme", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
+    private static readonly string[] scenarioKeys = ["data", "theme", "design", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
 
     [BlexState] private WorkbenchPane[] _panes = [new("1", new())];
     [BlexState] private string _selectedPaneId = "1";
@@ -226,8 +226,8 @@ public partial class WorkbenchStore
     }
 
     /// <summary>
-    /// Replaces the views with the selected scenario spread over devices, themes, languages, data states or sign-in
-    /// states; "single" keeps only the selected view.
+    /// Replaces the views with the selected scenario spread over devices, themes, design systems, languages, data states or
+    /// sign-in states; "single" keeps only the selected view.
     /// </summary>
     [BlexAction]
     private void OnCompare(string mode)
@@ -238,6 +238,7 @@ public partial class WorkbenchStore
         {
             "devices" => [source with { Device = DevicePresets.DefaultKey }, source with { Device = "ipad-pro-11" }, source with { Device = "desktop-1536" }],
             "themes" => [source with { Theme = WorkbenchThemeMode.Light }, source with { Theme = WorkbenchThemeMode.Dark }],
+            "designs" => [.. AppDesignSystems.All.Select(designSystem => source with { Design = designSystem == AppDesignSystems.Current ? null : designSystem.Key })],
             "languages" => [.. GetCompareCultures().Select(culture => source with { Culture = culture })],
             "states" => [source with { Data = WorkbenchDataState.Live }, source with { Data = WorkbenchDataState.Loading }, source with { Data = WorkbenchDataState.Empty }, source with { Data = WorkbenchDataState.Error }],
             "accounts" => [source with { Auth = WorkbenchAuthState.SignedOut }, source with { Auth = WorkbenchAuthState.SignedIn }, source with { Auth = WorkbenchAuthState.MultiAccount }],
@@ -290,6 +291,7 @@ public partial class WorkbenchStore
         {
             Data = previous.Data != current.Data ? current.Data : target.Data,
             Theme = previous.Theme != current.Theme ? current.Theme : target.Theme,
+            Design = previous.Design != current.Design ? current.Design : target.Design,
             Culture = previous.Culture != current.Culture ? current.Culture : target.Culture,
             Chrome = previous.Chrome != current.Chrome ? current.Chrome : target.Chrome,
             Auth = previous.Auth != current.Auth ? current.Auth : target.Auth,

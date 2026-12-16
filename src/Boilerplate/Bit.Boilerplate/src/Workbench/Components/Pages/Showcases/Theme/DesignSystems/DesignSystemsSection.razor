@@ -1,0 +1,90 @@
+@inherits WorkbenchComponentBase
+
+<ThemeSection Id="design-systems" Title="@Localizer[nameof(WorkbenchStrings.DesignSystems)]" Hint="@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsHint)]">
+    <div class="summaries">
+        @foreach (var column in DesignSystemCompleteness.Columns)
+        {
+            var complete = Count(column, DesignSystemStatus.Complete);
+            var completeText = Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsCompleteCount), complete, Total].Value;
+            <div class="summary">
+                <BitText Typography="BitTypography.Subtitle1" Element="h3" Class="app-latin-digits">@column.Name</BitText>
+                <BitProgress Value="complete"
+                             Buffer="@(Total - Count(column, DesignSystemStatus.NotStarted))"
+                             Max="Total"
+                             Color="BitColor.Success"
+                             Size="BitSize.Large"
+                             AriaValueText="@completeText"
+                             AriaLabel="@column.Name" />
+                <BitText Typography="BitTypography.Body2">@completeText</BitText>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@StatusCounts(column)</BitText>
+                @if (column.DesignSystem is null)
+                {
+                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsNotInProject)]</BitText>
+                }
+                <BitLink Href="@column.Reference" Target="_blank" IconName="@BitIconName.OpenInNewWindow" IconPlacement="BitPlacement.End">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsGuidelines)]</BitLink>
+            </div>
+        }
+    </div>
+
+    <div class="matrix" role="table" aria-label="@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsTable)]">
+        <div class="matrix-head" role="rowgroup">
+            <div class="matrix-row" role="row">
+                <span class="column-header" role="columnheader">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsComponent)]</span>
+                @foreach (var column in DesignSystemCompleteness.Columns)
+                {
+                    <span class="column-header app-latin-digits" role="columnheader">@column.Name</span>
+                }
+            </div>
+        </div>
+        @foreach (var (sectionTitle, rows) in Groups)
+        {
+            <div class="matrix-group" role="rowgroup">
+                <div class="group-row" role="row">
+                    <BitText Typography="BitTypography.Subtitle2" role="cell" aria-colspan="@(DesignSystemCompleteness.Columns.Count + 1)">@sectionTitle</BitText>
+                </div>
+                @foreach (var row in rows)
+                {
+                    <div class="matrix-row" role="row">
+                        <BitText Typography="BitTypography.Body2" Class="component-name" role="rowheader">@row.Name</BitText>
+                        @foreach (var column in DesignSystemCompleteness.Columns)
+                        {
+                            var cell = row[column.Key];
+                            <div class="cell" role="cell">
+                                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="cell-label app-latin-digits" aria-hidden="true">@column.Name</BitText>
+                                @if (column.DesignSystem is { } designSystem)
+                                {
+                                    <BitTag Text="@StatusText(cell.Status)"
+                                            IconName="@StatusIconName(cell.Status)"
+                                            Color="StatusColor(cell.Status)"
+                                            Variant="BitVariant.Outline"
+                                            Size="BitSize.Small"
+                                            AriaDescription="@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsOpen), row.Name, column.Name]"
+                                            OnClick="() => Open(row, designSystem)" />
+                                }
+                                else
+                                {
+                                    <BitTag Text="@StatusText(cell.Status)"
+                                            IconName="@StatusIconName(cell.Status)"
+                                            Color="StatusColor(cell.Status)"
+                                            Variant="BitVariant.Outline"
+                                            Size="BitSize.Small" />
+                                }
+                                <span class="links">
+                                    <BitLink Href="@cell.Reference" Target="_blank" Size="BitSize.Small">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsGuidelines)]</BitLink>
+                                    @if (cell.Code is not null)
+                                    {
+                                        <BitLink Href="@cell.Code" Target="_blank" Size="BitSize.Small">@column.CodeName</BitLink>
+                                    }
+                                    @if (cell.Issue is not null)
+                                    {
+                                        <BitLink Href="@cell.Issue" Target="_blank" Size="BitSize.Small" Color="BitColor.SevereWarning">@Localizer[nameof(WorkbenchStrings.ThemeDesignSystemsIssue)]</BitLink>
+                                    }
+                                </span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</ThemeSection>

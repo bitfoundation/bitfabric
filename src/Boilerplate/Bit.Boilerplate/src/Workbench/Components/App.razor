@@ -5,7 +5,7 @@
 @* - src/Client/Boilerplate.Client.Maui/wwwroot/index.html *@
 @using Microsoft.AspNetCore.Http
 
-@* A /preview page takes its theme, safe-area insets and look from the scenario in its query string and never saves the theme; the shell keeps the theme the user picked, which a view set to System shows. *@
+@* A /preview page takes its theme, design system, safe-area insets and look from the scenario in its query string and never saves the theme; the shell keeps the theme the user picked, which a view set to System shows. *@
 @{
     var isPreview = HttpContext.Request.Path.StartsWithSegments("/preview");
     var scenario = isPreview ? WorkbenchScenario.Parse(HttpContext.Request.QueryString.Value) : null;
@@ -35,6 +35,7 @@
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.Name"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
+      data-design-system="@((scenario?.DesignSystem ?? AppDesignSystems.Current).Key)"
       style="@insetStyle"
       data-wb-motion="@(scenario?.ReducedMotion is true ? "reduce" : null)"
       data-wb-vision="@scenario?.Vision?.ToString().ToLowerInvariant()"

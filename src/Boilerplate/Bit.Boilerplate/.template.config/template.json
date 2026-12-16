@@ -666,7 +666,9 @@
                         "src/WorkbenchTests/**",
                         "src/LandingPage/Boilerplate.LandingPage.Tests/**",
                         // The activity log's design board, kept for the template's own Workbench.
-                        "src/Workbench/Components/Pages/Boards/AuditLog/**"
+                        "src/Workbench/Components/Pages/Boards/AuditLog/**",
+                        // How complete the template's design systems are, which a project with one design system has no use for.
+                        "src/Workbench/Components/Pages/Showcases/Theme/DesignSystems/**"
                     ]
                 },
                 {

@@ -33,6 +33,21 @@ public class ThemeColorLiteralTests
 
     private static readonly Regex presetAttribute = new(@"\sbit-theme-(?<scheme>light|dark)=""(?<preset>[^""]*)""", RegexOptions.Compiled);
 
+    private static readonly Regex designSystemAttribute = new(@"\sdata-design-system=""(?<key>[^""]*)""", RegexOptions.Compiled);
+
+    /// <summary>The design system's styles apply under the root's attribute, which a static host page names as text too.</summary>
+    [TestMethod]
+    public void EveryStaticHostPage_Should_NameTheAppsDesignSystem()
+    {
+        foreach (var page in staticHostPages)
+        {
+            var html = File.ReadAllText(Path.Combine(TemplateTree.Root, page.Replace('/', Path.DirectorySeparatorChar)));
+
+            Assert.AreEqual(AppDesignSystems.Current.Key, designSystemAttribute.Match(html).Groups["key"].Value,
+                $"{page} names another design system than AppDesignSystems.Current on its root, so the app is drawn without its layer.");
+        }
+    }
+
     [TestMethod]
     public void EveryHardCodedThemeColor_Should_MatchTheBackgroundBitBlazorUiPaints()
     {
