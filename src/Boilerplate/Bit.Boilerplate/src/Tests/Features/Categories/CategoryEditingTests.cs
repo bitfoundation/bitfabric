@@ -8,8 +8,8 @@ using Boilerplate.Client.Core.Components.Pages.Categories;
 namespace Boilerplate.Tests.Features.Categories;
 
 /// <summary>
-/// <c>DoNotParallelize</c>: a product is created through the real <c>ProductController.Create</c>, whose ShortId comes from
-/// a coarse clock reading on a provider without its sequence, so two creates close together collide.
+/// <c>DoNotParallelize</c>: a product is created through the real <c>ProductController.Create</c>, whose ShortId follows
+/// the highest one on a provider without its sequence, so two creates at the same moment collide.
 /// </summary>
 [TestClass, DoNotParallelize, Retry(2)]
 public class CategoryEditingTests

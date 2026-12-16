@@ -20,7 +20,7 @@ public static partial class ProductsMapper
     public static partial ProductDto Map(this Product source);
 
     //#if(module == "Admin")
-    // ShortId is allocated by the server (See Product.ShortId) and HasPrimaryImage is written by AttachmentController
+    // ShortId is allocated by the server (See ProductController.Create) and HasPrimaryImage is written by AttachmentController
     // and by ProductController.Create, so neither may come from the client. PrimaryImageAltText is deliberately NOT in
     // that list: the admin form offers it as an editable field, seeded from the image analysis agent when one runs.
     [MapperIgnoreSource(nameof(Product.ShortId))]
