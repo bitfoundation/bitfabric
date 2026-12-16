@@ -5266,6 +5266,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>Version de .NET</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Système de design</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>Hébergement de l’API</value>
   </data>
@@ -5283,6 +5286,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>La version de .NET sur laquelle le projet est construit.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>L’apparence de départ des boutons, champs et menus de votre application. Chacun a un mode clair et un mode sombre.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Si l’API peut être publiée séparément de l’application web lorsque c’est nécessaire.</value>

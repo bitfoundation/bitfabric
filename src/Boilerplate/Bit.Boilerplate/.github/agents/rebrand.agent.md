@@ -136,9 +136,17 @@ at least its chapters on design tokens, presets, and color derivation and contra
 
 ### 3.1 The base preset
 
+<!--#if (theme == "Material")-->
+This app is drawn in Material 3 Expressive: the Material layer (`DesignSystems/Material/`) over bit BlazorUI's Fluent 2
+preset (`fluent2-light` and `fluent2-dark`). Its colors are Material's roles (`--md-sys-color-*`), from which the layer
+sets bit's `--bit-clr-*` tokens over anything else, so a brand's colors re-value the roles: a new seed's tonal spot
+scheme in `_material-colors.scss`, made with Material Color Utilities, with `$material-seed` naming it. Every other
+decision below re-values the preset in place.
+<!--#else-->
 This app is built on bit BlazorUI's Fluent 2 preset (`fluent2-light` and `fluent2-dark`), and every decision below
 re-values it in place. bit's other presets are sets of tokens too, so switching to one gains nothing a re-valued
 Fluent 2 lacks.
+<!--#endif-->
 
 ### 3.2 Where the values go
 

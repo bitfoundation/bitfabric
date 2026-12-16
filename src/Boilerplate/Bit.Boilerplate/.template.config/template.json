@@ -395,6 +395,103 @@
             "defaultValue": "true",
             "description": "Replaces the built-in Blazor Router with bit Brouter, bringing advanced routing features - nested routes, route guards, data loaders, keep-alive pages and view transitions - inspired by the routers of Vue.js, React and Angular."
         },
+        "theme": {
+            "displayName": "Design system",
+            "type": "parameter",
+            "datatype": "choice",
+            "replaces": "bit-option-theme",
+            "defaultValue": "Fluent2",
+            "choices": [
+                {
+                    "choice": "Fluent2",
+                    "description": "Fluent 2, as Microsoft's Fluent UI React v9 draws it"
+                },
+                {
+                    "choice": "Material",
+                    "description": "Material 3 Expressive, as Google's Jetpack Compose Material3 draws it"
+                }
+            ],
+            "description": "The design system the app's buttons, fields, menus and navigation are drawn in. A project gets only its own design system's folder."
+        },
+        // The static host pages have no C# to read AppDesignSystems with, so the design system's key and its page
+        // backgrounds (the theme-color tags) are rewritten here.
+        "themeDesignSystemKey": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "data-design-system=\"fluent2\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": "data-design-system=\"material\""
+                    },
+                    {
+                        "condition": "",
+                        "value": "data-design-system=\"fluent2\""
+                    }
+                ]
+            }
+        },
+        "themeLightBackground": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "content=\"#FFFFFF\" media=\"(prefers-color-scheme: light)\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": "content=\"#F8F9FF\" media=\"(prefers-color-scheme: light)\""
+                    },
+                    {
+                        "condition": "",
+                        "value": "content=\"#FFFFFF\" media=\"(prefers-color-scheme: light)\""
+                    }
+                ]
+            }
+        },
+        "themeDarkBackground": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "content=\"#292929\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": "content=\"#111418\""
+                    },
+                    {
+                        "condition": "",
+                        "value": "content=\"#292929\""
+                    }
+                ]
+            }
+        },
+        // Lowercase in the app's manifest.json only, so the LandingPage's "#FFFFFF" keeps its own color.
+        "themeManifestColor": {
+            "type": "generated",
+            "generator": "switch",
+            "replaces": "\"theme_color\": \"#ffffff\"",
+            "parameters": {
+                "evaluator": "C++",
+                "datatype": "string",
+                "cases": [
+                    {
+                        "condition": "(theme == 'Material')",
+                        "value": "\"theme_color\": \"#F8F9FF\""
+                    },
+                    {
+                        "condition": "",
+                        "value": "\"theme_color\": \"#FFFFFF\""
+                    }
+                ]
+            }
+        },
         "nameToLower": {
             "type": "generated",
             "generator": "casing",
@@ -1007,6 +1104,18 @@
                         "src/Client/Boilerplate.Client.Core/Scripts/Ads.ts",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/Contracts/IAdsService.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AdsService.cs"
+                    ]
+                },
+                {
+                    "condition": "(theme != Fluent2)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Fluent2/**"
+                    ]
+                },
+                {
+                    "condition": "(theme != Material)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**"
                     ]
                 },
                 {

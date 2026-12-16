@@ -5380,6 +5380,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>C# .NET version</value>
   </data>
+    <data name="NewProjectOptionTheme" xml:space="preserve">
+    <value>Design system</value>
+  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>API hosting</value>
   </data>
@@ -5397,6 +5400,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>The version of C# .NET the project is built on. Your app's UI runs in the browser and, in its apps, in a WebView, so HTML, CSS and JavaScript work there, and so does C# .NET: through WebAssembly in the browser and natively in the apps. Outside the browser its code runs natively, so Java and Kotlin libraries work on Android, and Swift and Objective-C libraries on iPhone, iPad and Mac.</value>
+  </data>
+    <data name="NewProjectOptionThemeLead" xml:space="preserve">
+    <value>The look your app's buttons, fields and menus start with. Each has a light and a dark mode.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Whether the API can be published apart from the web app when it needs to be.</value>

@@ -17,7 +17,9 @@ public static partial class Program
             var configuration = builder.Configuration;
 
             // Wins over Client.Core's, which only tries to add one: a view's accent color comes from its own store, not the browser.
-            services.AddSingleton(new BitAccentColorConfig { Persistence = BitAccentColorPersistence.None, FirstPaintStrategy = BitAccentColorFirstPaintStrategy.None });
+            // StaticCss puts the view's accent on the root's bit-accent attribute, which a design system's styles can key on;
+            // no stylesheet of bit's reads it here.
+            services.AddSingleton(new BitAccentColorConfig { Persistence = BitAccentColorPersistence.None, FirstPaintStrategy = BitAccentColorFirstPaintStrategy.StaticCss });
             services.AddClientCoreProjectServices(configuration);
 
             services.AddHttpContextAccessor();

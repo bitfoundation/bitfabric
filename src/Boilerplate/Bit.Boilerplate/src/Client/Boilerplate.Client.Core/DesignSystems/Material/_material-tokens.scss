@@ -1,0 +1,411 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:string";
+
+// Material 3 Expressive's tokens under their own names (--md-sys-*), as Jetpack Compose Material3 1.5 ships them, and bit
+// BlazorUI's theme tokens set from them.
+@import 'material-colors';
+
+@function md($role) {
+    @return var(--md-sys-color-#{$role});
+}
+
+@function md-custom($role) {
+    @return var(--md-custom-color-#{$role});
+}
+
+// A state layer: the content color laid over the container.
+@function md-layer($content, $container, $opacity) {
+    @return color-mix(in srgb, #{$content} #{$opacity}, #{$container});
+}
+
+@function md-on-surface($opacity) {
+    @return color-mix(in srgb, #{md(on-surface)} #{$opacity}, transparent);
+}
+
+// A spring's duration under bit's reduced motion: 0.01ms rather than 0, so a transitionend still fires.
+@function md-duration($duration) {
+    @return calc(#{$duration} * #{$bit-motion-duration-factor} + 0.01ms * (1 - #{$bit-motion-duration-factor}));
+}
+
+@mixin material-role-colors($seed, $theme) {
+    @each $role, $values in map.get($material-schemes, $seed) {
+        @if string.index($role, "custom-") == 1 {
+            --md-custom-color-#{string.slice($role, 8)}: #{list.nth($values, $theme)};
+        }
+        @else {
+            --md-sys-color-#{$role}: #{list.nth($values, $theme)};
+        }
+    }
+}
+
+// The accent switcher sets bit's tokens from its own palette, inline on the body and in a stylesheet that outranks this
+// one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
+@mixin material-bit-color-family($name, $fill, $on, $fg, $tint) {
+    --bit-clr-#{$name}: #{$fill} !important;
+    --bit-clr-#{$name}-hover: #{md-layer($on, $fill, 8%)} !important;
+    --bit-clr-#{$name}-active: #{md-layer($on, $fill, 10%)} !important;
+    --bit-clr-#{$name}-dark: color-mix(in srgb, #{$fill} 80%, #000000) !important;
+    --bit-clr-#{$name}-dark-hover: color-mix(in srgb, #{$fill} 74%, #000000) !important;
+    --bit-clr-#{$name}-dark-active: color-mix(in srgb, #{$fill} 70%, #000000) !important;
+    --bit-clr-#{$name}-light: color-mix(in srgb, #{$fill} 50%, #FFFFFF) !important;
+    --bit-clr-#{$name}-light-hover: color-mix(in srgb, #{$fill} 45%, #FFFFFF) !important;
+    --bit-clr-#{$name}-light-active: color-mix(in srgb, #{$fill} 40%, #FFFFFF) !important;
+    --bit-clr-#{$name}-text: #{$on} !important;
+    --bit-clr-#{$name}-dis: #{md-on-surface(10%)} !important;
+    --bit-clr-#{$name}-dis-text: #{md-on-surface(38%)} !important;
+    --bit-clr-#{$name}-focus: #{md(secondary)} !important;
+    --bit-clr-#{$name}-fg: #{$fg} !important;
+    --bit-clr-#{$name}-tint: #{$tint} !important;
+}
+
+@mixin material-bit-neutral($name, $base, $hover, $active) {
+    --bit-clr-#{$name}: #{$base} !important;
+    --bit-clr-#{$name}-hover: #{$hover} !important;
+    --bit-clr-#{$name}-active: #{$active} !important;
+    --bit-clr-#{$name}-dis: #{md-on-surface(10%)} !important;
+    --bit-clr-#{$name}-dis-text: #{md-on-surface(38%)} !important;
+    --bit-clr-#{$name}-focus: #{md(secondary)} !important;
+}
+
+@mixin material-bit-colors {
+    // Color=Secondary is M3's tonal pair (https://github.com/bitfoundation/bitplatform/issues/15827), whose text uses keep
+    // the secondary role; a status color's text and tint are its
+    // on-container and container roles, the pair M3 draws a message in.
+    @include material-bit-color-family(pri, md(primary), md(on-primary), md(primary), md(primary-container));
+    @include material-bit-color-family(sec, md(secondary-container), md(on-secondary-container), md(secondary), md(secondary-container));
+    @include material-bit-color-family(ter, md(tertiary), md(on-tertiary), md(tertiary), md(tertiary-container));
+    @include material-bit-color-family(err, md(error), md(on-error), md(on-error-container), md(error-container));
+    @include material-bit-color-family(suc, md-custom(success), md-custom(on-success), md-custom(on-success-container), md-custom(success-container));
+    @include material-bit-color-family(wrn, md-custom(warning), md-custom(on-warning), md-custom(on-warning-container), md-custom(warning-container));
+    @include material-bit-color-family(swr, md-custom(severe), md-custom(on-severe), md-custom(on-severe-container), md-custom(severe-container));
+    @include material-bit-color-family(inf, md-custom(info), md-custom(on-info), md-custom(on-info-container), md-custom(info-container));
+    --bit-clr-req: #{md(error)} !important;
+
+    @include material-bit-neutral(fg-pri, md(on-surface), md(on-surface), md(on-surface));
+    @include material-bit-neutral(fg-sec, md(on-surface-variant), md(on-surface), md(on-surface));
+    @include material-bit-neutral(fg-ter, md(outline), md(on-surface-variant), md(on-surface-variant));
+    --bit-clr-fg-dis: #{md-on-surface(38%)} !important;
+
+    @include material-bit-neutral(bg-pri, md(surface), md-layer(md(on-surface), md(surface), 8%), md-layer(md(on-surface), md(surface), 10%));
+    @include material-bit-neutral(bg-sec, md(surface-container-low), md-layer(md(on-surface), md(surface-container-low), 8%), md-layer(md(on-surface), md(surface-container-low), 10%));
+    @include material-bit-neutral(bg-ter, md(surface-container-highest), md-layer(md(on-surface), md(surface-container-highest), 8%), md-layer(md(on-surface), md(surface-container-highest), 10%));
+    --bit-clr-bg-dis: #{md-on-surface(10%)} !important;
+    --bit-clr-bg-overlay: color-mix(in srgb, #{md(scrim)} 32%, transparent) !important;
+
+    @include material-bit-neutral(brd-pri, md(outline), md(on-surface), md(on-surface));
+    @include material-bit-neutral(brd-sec, md(outline-variant), md(outline), md(outline));
+    @include material-bit-neutral(brd-ter, md(outline-variant), md(outline), md(outline));
+    --bit-clr-brd-dis: #{md-on-surface(12%)} !important;
+
+    --bit-clr-tooltip-bg: #{md(inverse-surface)} !important;
+    --bit-clr-tooltip-fg: #{md(inverse-on-surface)} !important;
+}
+
+$material-shadow-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+$material-shadow-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+$material-shadow-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+$material-shadow-4: 0 2px 3px 0 rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+$material-shadow-5: 0 4px 4px 0 rgb(0 0 0 / 0.3), 0 8px 12px 6px rgb(0 0 0 / 0.15);
+
+// The springs of MaterialExpressiveTheme sampled as linear() curves over the durations m3.material.io gives the web.
+$material-spring-fast-spatial: linear(0, 0.007 1.3%, 0.033 2.8%, 0.127 5.8%, 0.246 8.5%, 0.641 16.8%, 0.756 19.5%, 0.846 22%, 0.921 24.5%, 0.981 27%, 1.026 29.5%, 1.061 32.3%, 1.089 36.3%, 1.094 40.8%, 1.081 46%, 1.019 60.3%, 0.999 68.5%, 0.991 80%, 1);
+$material-spring-default-spatial: linear(0, 0.007 1.3%, 0.026 2.5%, 0.099 5.3%, 0.199 8%, 0.54 16.5%, 0.644 19.5%, 0.726 22.3%, 0.802 25.3%, 0.862 28.2%, 0.909 31.3%, 0.948 34.5%, 0.994 41.3%, 1.014 49.8%, 1);
+$material-spring-slow-spatial: linear(0, 0.023 2.5%, 0.097 5.5%, 0.2 8.5%, 0.54 17.5%, 0.639 20.5%, 0.724 23.5%, 0.796 26.5%, 0.854 29.5%, 0.904 32.8%, 0.942 36%, 0.992 43.3%, 1.013 52%, 1);
+$material-spring-fast-effects: linear(0, 0.019 2.3%, 0.079 5%, 0.162 7.8%, 0.466 17%, 0.639 23.5%, 0.707 26.8%, 0.768 30.3%, 0.861 37.5%, 0.929 46.8%, 0.971 58.5%, 0.991 73.8%, 1);
+$material-spring-default-effects: linear(0, 0.021 2.8%, 0.084 6%, 0.455 19.3%, 0.62 26.3%, 0.744 33.3%, 0.836 40.8%, 0.911 50.5%, 0.959 62.3%, 0.984 76.3%, 1);
+$material-spring-slow-effects: linear(0, 0.02 2.5%, 0.08 5.5%, 0.458 18.3%, 0.626 25%, 0.754 32%, 0.848 39.5%, 0.919 49%, 0.964 60.8%, 0.988 75.5%, 1);
+
+@mixin material-sys-tokens {
+    --md-sys-shape-corner-none: 0;
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-large-increased: 20px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-extra-large-increased: 32px;
+    --md-sys-shape-corner-extra-extra-large: 48px;
+    --md-sys-shape-corner-full: 9999px;
+
+    --md-sys-state-hover-state-layer-opacity: 0.08;
+    --md-sys-state-focus-state-layer-opacity: 0.1;
+    --md-sys-state-pressed-state-layer-opacity: 0.1;
+    --md-sys-state-dragged-state-layer-opacity: 0.16;
+
+    --md-sys-motion-spring-fast-spatial: #{$material-spring-fast-spatial};
+    --md-sys-motion-spring-fast-spatial-duration: #{md-duration(350ms)};
+    --md-sys-motion-spring-default-spatial: #{$material-spring-default-spatial};
+    --md-sys-motion-spring-default-spatial-duration: #{md-duration(500ms)};
+    --md-sys-motion-spring-slow-spatial: #{$material-spring-slow-spatial};
+    --md-sys-motion-spring-slow-spatial-duration: #{md-duration(650ms)};
+    --md-sys-motion-spring-fast-effects: #{$material-spring-fast-effects};
+    --md-sys-motion-spring-fast-effects-duration: #{md-duration(150ms)};
+    --md-sys-motion-spring-default-effects: #{$material-spring-default-effects};
+    --md-sys-motion-spring-default-effects-duration: #{md-duration(200ms)};
+    --md-sys-motion-spring-slow-effects: #{$material-spring-slow-effects};
+    --md-sys-motion-spring-slow-effects-duration: #{md-duration(300ms)};
+
+    --md-sys-elevation-level1: #{$material-shadow-1};
+    --md-sys-elevation-level2: #{$material-shadow-2};
+    --md-sys-elevation-level3: #{$material-shadow-3};
+}
+
+// bit's own Material preset (Bit.BlazorUI.Extras/Styles/Material/tokens.material.scss) as the base, moved to Compose
+// Material3 1.5 where it is a step behind: 16dp button padding, 20dp button icons, 16dp menus, the 0.2 tracking of
+// title-medium and body-medium, and the springs.
+@mixin material-bit-tokens {
+    --bit-shp-brd-radius: 0.25rem;
+    --bit-shp-radius-none: 0;
+    --bit-shp-radius-xs: 0.25rem;
+    --bit-shp-radius-sm: 0.5rem;
+    --bit-shp-radius-md: 0.75rem;
+    --bit-shp-radius-lg: 1rem;
+    --bit-shp-radius-xl: 1.75rem;
+    --bit-shp-radius-2xl: 2rem;
+    --bit-shp-radius-full: 9999px;
+    --bit-shp-radius-control: 0.25rem;
+    --bit-shp-radius-surface: 0.75rem;
+    --bit-shp-radius-popup: 1rem;
+    --bit-shp-radius-dialog: 1.75rem;
+    --bit-shp-radius-button: var(--bit-shp-radius-full);
+    --bit-shp-radius-chip: 0.5rem;
+    --bit-shp-radius-selection: 0.125rem;
+    --bit-shp-radius-tab-indicator: 0.1875rem;
+    --bit-shp-radius-sheet: 1rem;
+    --bit-shp-radius-tab-indicator-base: 0;
+    --bit-shp-radius-progress: 9999px;
+    --bit-shp-focus-ring-width: 0.1875rem;
+    --bit-shp-focus-ring-offset: 0.125rem;
+
+    // Small, Medium and Large are M3's extra-small (32dp), small (40dp) and medium (56dp) sizes.
+    --bit-siz-ctrl-sm-steps: 4;
+    --bit-siz-ctrl-md-steps: 5;
+    --bit-siz-ctrl-lg-steps: 7;
+    --bit-siz-ctrl-pad-x-sm-steps: 1.5;
+    --bit-siz-ctrl-pad-x-md-steps: 2;
+    --bit-siz-ctrl-pad-x-lg-steps: 3;
+    --bit-siz-ctrl-pad-y-sm-steps: 0.75;
+    --bit-siz-ctrl-pad-y-md-steps: 1.125;
+    --bit-siz-ctrl-pad-y-lg-steps: 1.875;
+    --bit-siz-ctrl-sm: initial;
+    --bit-siz-ctrl-md: initial;
+    --bit-siz-ctrl-lg: initial;
+    --bit-siz-ctrl-pad-x-sm: initial;
+    --bit-siz-ctrl-pad-x-md: initial;
+    --bit-siz-ctrl-pad-x-lg: initial;
+    --bit-siz-ctrl-pad-y-sm: initial;
+    --bit-siz-ctrl-pad-y-md: initial;
+    --bit-siz-ctrl-pad-y-lg: initial;
+    --bit-siz-ctrl-min-width-steps: 6;
+    --bit-siz-ctrl-min-width: initial;
+    --bit-siz-icon-sm: 1rem;
+    --bit-siz-icon-md: 1.25rem;
+    --bit-siz-icon-lg: 1.5rem;
+    --bit-siz-sel-sm-steps: 2;
+    --bit-siz-sel-md-steps: 2.25;
+    --bit-siz-sel-lg-steps: 2.5;
+    --bit-siz-item-sm-steps: 5;
+    --bit-siz-item-md-steps: 5.5;
+    --bit-siz-item-lg-steps: 7;
+    --bit-siz-tab-steps: 6;
+    --bit-siz-sel-sm: initial;
+    --bit-siz-sel-md: initial;
+    --bit-siz-sel-lg: initial;
+    --bit-siz-item-sm: initial;
+    --bit-siz-item-md: initial;
+    --bit-siz-item-lg: initial;
+    --bit-siz-tab: initial;
+    --bit-siz-tab-indicator: 0.1875rem;
+    --bit-siz-tab-divider: var(--bit-siz-divider);
+    --bit-siz-track-sm: 0.25rem;
+    --bit-siz-track-md: 0.25rem;
+    --bit-siz-track-lg: 0.5rem;
+    --bit-siz-spinner-stroke: 0.25rem;
+    --bit-siz-switch-w-sm-steps: 5.5;
+    --bit-siz-switch-w-md-steps: 6.5;
+    --bit-siz-switch-w-lg-steps: 7.5;
+    --bit-siz-switch-h-sm-steps: 3.5;
+    --bit-siz-switch-h-md-steps: 4;
+    --bit-siz-switch-h-lg-steps: 4.5;
+    --bit-siz-switch-thumb-sm-steps: 2.5;
+    --bit-siz-switch-thumb-md-steps: 3;
+    --bit-siz-switch-thumb-lg-steps: 3.5;
+    --bit-siz-switch-w-sm: initial;
+    --bit-siz-switch-w-md: initial;
+    --bit-siz-switch-w-lg: initial;
+    --bit-siz-switch-h-sm: initial;
+    --bit-siz-switch-h-md: initial;
+    --bit-siz-switch-h-lg: initial;
+    --bit-siz-switch-thumb-sm: initial;
+    --bit-siz-switch-thumb-md: initial;
+    --bit-siz-switch-thumb-lg: initial;
+    --bit-siz-slider-thumb-sm-steps: 2;
+    --bit-siz-slider-thumb-md-steps: 2.5;
+    --bit-siz-slider-thumb-lg-steps: 3;
+    --bit-siz-slider-thumb-sm: initial;
+    --bit-siz-slider-thumb-md: initial;
+    --bit-siz-slider-thumb-lg: initial;
+    --bit-siz-badge-sm-steps: 1.75;
+    --bit-siz-badge-md-steps: 2;
+    --bit-siz-badge-lg-steps: 2.5;
+    --bit-siz-badge-dot-sm-steps: 0.625;
+    --bit-siz-badge-dot-md-steps: 0.75;
+    --bit-siz-badge-dot-lg-steps: 1;
+    --bit-siz-badge-sm: initial;
+    --bit-siz-badge-md: initial;
+    --bit-siz-badge-lg: initial;
+    --bit-siz-badge-dot-sm: initial;
+    --bit-siz-badge-dot-md: initial;
+    --bit-siz-badge-dot-lg: initial;
+    --bit-siz-chip-sm-steps: 3;
+    --bit-siz-chip-md-steps: 4;
+    --bit-siz-chip-lg-steps: 5;
+    --bit-siz-chip-sm: initial;
+    --bit-siz-chip-md: initial;
+    --bit-siz-chip-lg: initial;
+
+    --bit-opa-dis: 0.38;
+
+    --bit-spa-dialog-steps: 3;
+    --bit-spa-dialog: initial;
+    --bit-spa-card-sm-steps: 1.5;
+    --bit-spa-card-md-steps: 2;
+    --bit-spa-card-lg-steps: 3;
+    --bit-spa-card-sm: initial;
+    --bit-spa-card-md: initial;
+    --bit-spa-card-lg: initial;
+    --bit-layout-dialog-actions-direction: row;
+    --bit-layout-dialog-actions-justify: flex-end;
+    --bit-layout-dialog-actions-align: center;
+    --bit-layout-dialog-text-align: start;
+    --bit-siz-dialog-max-width: 35rem;
+
+    // Roboto, the face M3 applies to every component; the Assets package ships its variable Latin file.
+    --bit-tpg-font-family: Roboto, "Noto Sans", "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+    --bit-tpg-font-family-mono: "Roboto Mono", "DejaVu Sans Mono", "Liberation Mono", Consolas, "Courier New", monospace;
+    // Controls and labels set in label-large and title-small, both medium.
+    --bit-tpg-font-weight: 500;
+    --bit-tpg-fw-semibold: 500;
+    --bit-tpg-ctrl-letter-spacing: 0.00625rem;
+    --bit-tpg-ctrl-text-transform: none;
+    --bit-tpg-dialog-title-font-size: var(--bit-tpg-fs-2xl);
+    --bit-tpg-dialog-title-font-weight: var(--bit-tpg-fw-regular);
+    --bit-tpg-field-label-font-weight: var(--bit-tpg-fw-regular);
+    --bit-tpg-h1-font-size: 2.25rem;
+    --bit-tpg-h1-font-weight: 400;
+    --bit-tpg-h1-line-height: 1.222;
+    --bit-tpg-h1-letter-spacing: 0;
+    --bit-tpg-h2-font-size: 2rem;
+    --bit-tpg-h2-font-weight: 400;
+    --bit-tpg-h2-line-height: 1.25;
+    --bit-tpg-h2-letter-spacing: 0;
+    --bit-tpg-h3-font-size: 1.75rem;
+    --bit-tpg-h3-font-weight: 400;
+    --bit-tpg-h3-line-height: 1.286;
+    --bit-tpg-h3-letter-spacing: 0;
+    --bit-tpg-h4-font-size: 1.5rem;
+    --bit-tpg-h4-font-weight: 400;
+    --bit-tpg-h4-line-height: 1.333;
+    --bit-tpg-h4-letter-spacing: 0;
+    --bit-tpg-h5-font-size: 1.375rem;
+    --bit-tpg-h5-font-weight: 400;
+    --bit-tpg-h5-line-height: 1.273;
+    --bit-tpg-h5-letter-spacing: 0;
+    --bit-tpg-h6-font-size: 1rem;
+    --bit-tpg-h6-font-weight: 500;
+    --bit-tpg-h6-line-height: 1.5;
+    --bit-tpg-h6-letter-spacing: 0.0125rem;
+    --bit-tpg-subtitle1-font-size: 1rem;
+    --bit-tpg-subtitle1-font-weight: 500;
+    --bit-tpg-subtitle1-line-height: 1.5;
+    --bit-tpg-subtitle1-letter-spacing: 0.0125rem;
+    --bit-tpg-subtitle2-font-size: 0.875rem;
+    --bit-tpg-subtitle2-font-weight: 500;
+    --bit-tpg-subtitle2-line-height: 1.429;
+    --bit-tpg-subtitle2-letter-spacing: 0.00625rem;
+    --bit-tpg-body1-font-size: 1rem;
+    --bit-tpg-body1-font-weight: 400;
+    --bit-tpg-body1-line-height: 1.5;
+    --bit-tpg-body1-letter-spacing: 0.03125rem;
+    --bit-tpg-body2-font-size: 0.875rem;
+    --bit-tpg-body2-font-weight: 400;
+    --bit-tpg-body2-line-height: 1.429;
+    --bit-tpg-body2-letter-spacing: 0.0125rem;
+    --bit-tpg-button-font-size: 0.875rem;
+    --bit-tpg-button-font-weight: 500;
+    --bit-tpg-button-line-height: 1.429;
+    --bit-tpg-button-letter-spacing: 0.00625rem;
+    --bit-tpg-button-text-transform: none;
+    --bit-tpg-caption1-font-size: 0.75rem;
+    --bit-tpg-caption1-font-weight: 400;
+    --bit-tpg-caption1-line-height: 1.333;
+    --bit-tpg-caption1-letter-spacing: 0.025rem;
+    --bit-tpg-caption2-font-size: 0.6875rem;
+    --bit-tpg-caption2-font-weight: 500;
+    --bit-tpg-caption2-line-height: 1.455;
+    --bit-tpg-caption2-letter-spacing: 0.03125rem;
+    --bit-tpg-overline-font-size: 0.6875rem;
+    --bit-tpg-overline-font-weight: 500;
+    --bit-tpg-overline-line-height: 1.455;
+    --bit-tpg-overline-letter-spacing: 0.03125rem;
+
+    // Effects (color, opacity) never overshoot; what enters moves on the default spatial spring.
+    --bit-mot-duration-short-full: 150ms;
+    --bit-mot-duration-full: 200ms;
+    --bit-mot-duration-long-full: 300ms;
+    --bit-mot-easing: #{$material-spring-default-effects};
+    --bit-mot-easing-decelerate: #{$material-spring-default-spatial};
+    --bit-mot-easing-accelerate: #{$material-spring-fast-effects};
+    --bit-mot-duration-spinner-full: 1568ms;
+    --bit-mot-easing-spinner-full: linear;
+
+    --bit-shd-card: #{$material-shadow-1};
+    --bit-shd-card-hover: #{$material-shadow-2};
+    --bit-shd-popup: #{$material-shadow-2};
+    --bit-shd-dialog: #{$material-shadow-3};
+    --bit-shd-sheet: #{$material-shadow-1};
+    --bit-shd-tooltip: none;
+    --bit-shd-snackbar: #{$material-shadow-3};
+    --bit-shd-appbar-top: #{$material-shadow-2};
+    --bit-shd-appbar-bottom: 0 -1px 2px 0 rgb(0 0 0 / 0.3), 0 -2px 6px 2px rgb(0 0 0 / 0.15);
+    --bit-shd-cal: #{$material-shadow-2};
+    --bit-shd-cal2: #{$material-shadow-3};
+    --bit-shd-sm: #{$material-shadow-1};
+    --bit-shd-nm: #{$material-shadow-2};
+    --bit-shd-md: #{$material-shadow-3};
+    --bit-shd-lg: #{$material-shadow-4};
+    --bit-shd-xl: #{$material-shadow-5};
+    --bit-shd-2xl: #{$material-shadow-5};
+    --bit-shd-inner: inset 0 1px 3px 1px rgb(0 0 0 / 0.15);
+
+    @for $i from 1 through 24 {
+        @if $i <= 5 {
+            --bit-shd-#{$i}: #{$material-shadow-1};
+        }
+        @else if $i <= 10 {
+            --bit-shd-#{$i}: #{$material-shadow-2};
+        }
+        @else if $i <= 15 {
+            --bit-shd-#{$i}: #{$material-shadow-3};
+        }
+        @else if $i <= 20 {
+            --bit-shd-#{$i}: #{$material-shadow-4};
+        }
+        @else {
+            --bit-shd-#{$i}: #{$material-shadow-5};
+        }
+    }
+}
+
+// Headings one step down on phones, as bit's Material preset does.
+@mixin material-bit-small-screen-tokens {
+    --bit-tpg-h1-font-size: 2rem;
+    --bit-tpg-h1-line-height: 1.25;
+    --bit-tpg-h2-font-size: 1.75rem;
+    --bit-tpg-h2-line-height: 1.286;
+    --bit-tpg-h3-font-size: 1.5rem;
+    --bit-tpg-h3-line-height: 1.333;
+    --bit-tpg-h4-font-size: 1.375rem;
+    --bit-tpg-h4-line-height: 1.273;
+}
