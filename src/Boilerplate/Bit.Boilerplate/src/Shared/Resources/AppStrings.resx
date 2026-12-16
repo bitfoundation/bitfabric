@@ -704,6 +704,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="AppleSignInButtonText" xml:space="preserve">
     <value>Sign in with Apple</value>
   </data>
+    <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>Sign up with Google</value>
+  </data>
+    <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>Sign up with Apple</value>
+  </data>
     <data name="KeycloakSignInButtonText" xml:space="preserve">
     <value>Sign in with Enterprise SSO</value>
   </data>

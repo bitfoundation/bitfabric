@@ -44,6 +44,7 @@ namespace Bit.Fabric.Shared.Features.Identity;
 [JsonSerializable(typeof(UpdateUserSessionRequestDto))]
 [JsonSerializable(typeof(SendNotificationToRoleDto))]
 [JsonSerializable(typeof(VerifyWebAuthnAndSignInRequestDto))]
+[JsonSerializable(typeof(IdTokenSignInRequestDto))]
 [JsonSerializable(typeof(WebAuthnAssertionOptionsRequestDto))]
 public partial class IdentityJsonContext : JsonSerializerContext
 {

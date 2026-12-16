@@ -704,6 +704,12 @@
   <data name="AppleSignInButtonText" xml:space="preserve">
     <value>تسجيل الدخول بـ Apple</value>
   </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>التسجيل بـ Google</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>التسجيل بـ Apple</value>
+  </data>
   <data name="KeycloakSignInButtonText" xml:space="preserve">
     <value>تسجيل الدخول بـ SSO المؤسسي</value>
   </data>

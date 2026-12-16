@@ -33,7 +33,7 @@ export class GoogleSignIn {
             shape: 'rectangular',
             logo_alignment: 'center',
             theme: (document.documentElement.getAttribute('bit-theme') || '').endsWith('dark') ? 'filled_black' : 'outline',
-            text: isSignUp ? 'signup_with' : 'continue_with',
+            text: isSignUp ? 'signup_with' : 'signin_with',
             width: Math.min(400, Math.max(200, element.clientWidth)),
             locale
         });

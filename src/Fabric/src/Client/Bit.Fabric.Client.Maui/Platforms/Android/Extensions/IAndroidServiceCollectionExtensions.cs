@@ -16,6 +16,7 @@ public static partial class IAndroidServiceCollectionExtensions
             // Services being registered here can get injected in Maui/Android.
 
             services.AddSingleton<IAndroidAppWebOtpService, AndroidAppWebOtpService>();
+            services.AddSingleton<IOneTapSignInService, AndroidOneTapSignInService>();
 
             services.AddSingleton<IPushNotificationService, AndroidPushNotificationService>();
 

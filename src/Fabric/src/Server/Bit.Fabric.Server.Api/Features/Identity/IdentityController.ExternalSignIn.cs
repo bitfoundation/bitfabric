@@ -1,4 +1,5 @@
 using Bit.Fabric.Server.Api.Features.Growth;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Bit.Fabric.Server.Api.Features.Identity;
 
@@ -6,6 +7,7 @@ public partial class IdentityController
 {
     [AutoInject] private ApiServerExceptionHandler serverExceptionHandler = default!;
     [AutoInject] private IAuthenticationSchemeProvider authenticationSchemeProvider = default!;
+    [AutoInject] private ExternalIdTokenValidator externalIdTokenValidator = default!;
 
     /// <summary>
     /// Deliberately not cached: the returned URL embeds the caller's origin, which GetWebAppUrl resolves from the X-Origin
@@ -54,116 +56,7 @@ public partial class IdentityController
         try
         {
             info = await signInManager.GetExternalLoginInfoAsync() ?? throw new BadRequestException().WithData("Reason", "External login info is missing.");
-            var email = info.Principal.GetEmail();
-            var phoneNumber = phoneService.NormalizePhoneNumber(info.Principal.Claims.FirstOrDefault(c => c.Type is ClaimTypes.HomePhone or ClaimTypes.MobilePhone or ClaimTypes.OtherPhone)?.Value);
-
-            var user = await userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
-
-            var isLinked = user is not null;
-
-            if (user is null && (string.IsNullOrWhiteSpace(email) is false || string.IsNullOrWhiteSpace(phoneNumber) is false))
-            {
-                user = await userManager.FindUser(new() { Email = email, PhoneNumber = phoneNumber });
-            }
-
-            var isNewUser = user is null;
-            var wasConfirmed = user is not null && await userConfirmation.IsConfirmedAsync(userManager, user);
-
-            if (user is null)
-            {
-                EnsureSignUpIsOpen();
-
-                var name = info.Principal.FindFirstValue("preferred_username") ?? info.Principal.FindFirstValue(ClaimTypes.Name) ?? info.Principal.FindFirstValue(ClaimTypes.NameIdentifier) ?? info.Principal.FindFirstValue("name");
-                // Instead of automatically creating a user here, you can navigate to the sign-up page and pass the email and phone number in the query string.
-
-                user = new()
-                {
-                    FullName = name,
-                    LockoutEnabled = true
-                };
-
-                await userStore.SetUserNameAsync(user, Guid.CreateVersion7().ToString(), cancellationToken);
-
-                if (string.IsNullOrWhiteSpace(email) is false)
-                {
-                    await userEmailStore.SetEmailAsync(user, email, cancellationToken);
-                }
-
-                if (string.IsNullOrWhiteSpace(phoneNumber) is false)
-                {
-                    await userPhoneNumberStore.SetPhoneNumberAsync(user, phoneNumber!, cancellationToken);
-                }
-
-                user.CreatedOn = TimeProvider.GetUtcNow();
-
-                // External sign-in providers like Google, Facebook, Twitter etc. are typically used for consumer sign-ups.
-                // Therefore, we assign a role to these users by default.
-                await userManager.CreateUser(user);
-            }
-
-            if (isLinked is false)
-            {
-                var addLoginResult = await userManager.AddLoginAsync(user, info);
-
-                if (addLoginResult.Succeeded is false)
-                {
-                    if (isNewUser)
-                    {
-                        // Only this request could reach that row: a provider asserting neither an email nor a phone
-                        // number leaves the identifier fallback above nothing to match it by, so without the login it
-                        // would be unreachable forever and every retry would add another one.
-                        await userManager.DeleteAsync(user);
-                    }
-
-                    throw new ResourceValidationException(addLoginResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
-                }
-            }
-
-            if (isNewUser)
-            {
-                GrowthMetrics.AccountCreated(GrowthMetrics.ViaExternal, info.LoginProvider);
-            }
-
-            if (isNewUser is false && wasConfirmed is false)
-            {
-                await SetUnconfirmedAccountPassword(user, password: null, cancellationToken);
-            }
-
-            // Confirmation is only as good as the provider's own verification of the identifier
-            if (string.IsNullOrWhiteSpace(email) is false && string.Equals(email, user.Email, StringComparison.OrdinalIgnoreCase) && await userManager.IsEmailConfirmedAsync(user) is false)
-            {
-                await userEmailStore.SetEmailConfirmedAsync(user, true, cancellationToken);
-                await userManager.UpdateAsync(user);
-            }
-
-            if (string.IsNullOrWhiteSpace(phoneNumber) is false && string.Equals(phoneNumber, user.PhoneNumber, StringComparison.OrdinalIgnoreCase) && await userManager.IsPhoneNumberConfirmedAsync(user) is false)
-            {
-                await userPhoneNumberStore.SetPhoneNumberConfirmedAsync(user, true, cancellationToken);
-                await userManager.UpdateAsync(user);
-            }
-
-            // Using these tokens (if provided by external provider) for further API calls to the provider on behalf of the user.
-            // Example: Getting more profile data from the provider, posting on behalf of the user or getting user claims updates, etc.
-            var idToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "id_token")?.Value;
-            var refreshToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "refresh_token")?.Value;
-            var accessToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "access_token")?.Value;
-            var expiresAt = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "expires_at")?.Value;
-            if (string.IsNullOrWhiteSpace(idToken) is false)
-            {
-                await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "id_token", idToken);
-            }
-            if (string.IsNullOrWhiteSpace(refreshToken) is false)
-            {
-                await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "refresh_token", refreshToken);
-            }
-            if (string.IsNullOrWhiteSpace(accessToken) is false)
-            {
-                await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "access_token", accessToken);
-            }
-            if (string.IsNullOrWhiteSpace(expiresAt) is false)
-            {
-                await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "expires_at", expiresAt);
-            }
+            var user = await FindOrCreateExternalUser(info, cancellationToken);
 
             (_, signInPageUri) = await GenerateAutomaticSignInLink(user, returnUrl, originalAuthenticationMethod: "External"); // Sign in with a magic link, and 2FA will be prompted if already enabled.
         }
@@ -187,6 +80,138 @@ public partial class IdentityController
             return Redirect(new Uri(new Uri($"http://localhost:{localHttpPort}"), $"{redirectRelativeUrl}&localHttpNonce={localHttpNonceValue:N}").ToString()); // Check out Client.web/wwwroot/web-interop-app.html's comments.
 
         return Redirect(new Uri(Request.HttpContext.Request.GetWebAppUrl(), redirectRelativeUrl).ToString());
+    }
+
+    [HttpPost, EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
+    public async Task<string> SignInWithIdToken(IdTokenSignInRequestDto request, CancellationToken cancellationToken)
+    {
+        var info = await externalIdTokenValidator.Validate(request.Provider!, request.IdToken!, request.FullName, cancellationToken);
+
+        var user = await FindOrCreateExternalUser(info, cancellationToken);
+
+        var (_, signInPageUri) = await GenerateAutomaticSignInLink(user, request.ReturnUrl, originalAuthenticationMethod: "External");
+
+        return signInPageUri;
+    }
+
+    /// <summary>
+    /// The account an outside provider's sign-in names: the one it signed in before, else the one with its verified email or
+    /// phone number, else a new one when sign-up is open. It links the provider to the account and confirms what the provider verified.
+    /// </summary>
+    private async Task<User> FindOrCreateExternalUser(ExternalLoginInfo info, CancellationToken cancellationToken)
+    {
+        var email = info.Principal.GetEmail();
+        var phoneNumber = phoneService.NormalizePhoneNumber(info.Principal.Claims.FirstOrDefault(c => c.Type is ClaimTypes.HomePhone or ClaimTypes.MobilePhone or ClaimTypes.OtherPhone)?.Value);
+
+        var user = await userManager.FindByLoginAsync(info.LoginProvider, info.ProviderKey);
+
+        var isLinked = user is not null;
+
+        if (user is null && (string.IsNullOrWhiteSpace(email) is false || string.IsNullOrWhiteSpace(phoneNumber) is false))
+        {
+            user = await userManager.FindUser(new() { Email = email, PhoneNumber = phoneNumber });
+        }
+
+        var isNewUser = user is null;
+        var wasConfirmed = user is not null && await userConfirmation.IsConfirmedAsync(userManager, user);
+
+        if (user is null)
+        {
+            EnsureSignUpIsOpen();
+
+            var name = info.Principal.FindFirstValue("preferred_username") ?? info.Principal.FindFirstValue(ClaimTypes.Name) ?? info.Principal.FindFirstValue(ClaimTypes.NameIdentifier) ?? info.Principal.FindFirstValue("name");
+            // Instead of automatically creating a user here, you can navigate to the sign-up page and pass the email and phone number in the query string.
+
+            user = new()
+            {
+                FullName = name,
+                LockoutEnabled = true
+            };
+
+            await userStore.SetUserNameAsync(user, Guid.CreateVersion7().ToString(), cancellationToken);
+
+            if (string.IsNullOrWhiteSpace(email) is false)
+            {
+                await userEmailStore.SetEmailAsync(user, email, cancellationToken);
+            }
+
+            if (string.IsNullOrWhiteSpace(phoneNumber) is false)
+            {
+                await userPhoneNumberStore.SetPhoneNumberAsync(user, phoneNumber!, cancellationToken);
+            }
+
+            user.CreatedOn = TimeProvider.GetUtcNow();
+
+            // External sign-in providers like Google, Facebook, Twitter etc. are typically used for consumer sign-ups.
+            // Therefore, we assign a role to these users by default.
+            await userManager.CreateUser(user);
+        }
+
+        if (isLinked is false)
+        {
+            var addLoginResult = await userManager.AddLoginAsync(user, info);
+
+            if (addLoginResult.Succeeded is false)
+            {
+                if (isNewUser)
+                {
+                    // Only this request could reach that row: a provider asserting neither an email nor a phone
+                    // number leaves the identifier fallback above nothing to match it by, so without the login it
+                    // would be unreachable forever and every retry would add another one.
+                    await userManager.DeleteAsync(user);
+                }
+
+                throw new ResourceValidationException(addLoginResult.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray()).WithData("UserId", user.Id);
+            }
+        }
+
+        if (isNewUser)
+        {
+            GrowthMetrics.AccountCreated(GrowthMetrics.ViaExternal, info.LoginProvider);
+        }
+
+        if (isNewUser is false && wasConfirmed is false)
+        {
+            await SetUnconfirmedAccountPassword(user, password: null, cancellationToken);
+        }
+
+        // Confirmation is only as good as the provider's own verification of the identifier
+        if (string.IsNullOrWhiteSpace(email) is false && string.Equals(email, user.Email, StringComparison.OrdinalIgnoreCase) && await userManager.IsEmailConfirmedAsync(user) is false)
+        {
+            await userEmailStore.SetEmailConfirmedAsync(user, true, cancellationToken);
+            await userManager.UpdateAsync(user);
+        }
+
+        if (string.IsNullOrWhiteSpace(phoneNumber) is false && string.Equals(phoneNumber, user.PhoneNumber, StringComparison.OrdinalIgnoreCase) && await userManager.IsPhoneNumberConfirmedAsync(user) is false)
+        {
+            await userPhoneNumberStore.SetPhoneNumberConfirmedAsync(user, true, cancellationToken);
+            await userManager.UpdateAsync(user);
+        }
+
+        // Using these tokens (if provided by external provider) for further API calls to the provider on behalf of the user.
+        // Example: Getting more profile data from the provider, posting on behalf of the user or getting user claims updates, etc.
+        var idToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "id_token")?.Value;
+        var refreshToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "refresh_token")?.Value;
+        var accessToken = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "access_token")?.Value;
+        var expiresAt = info.AuthenticationTokens?.FirstOrDefault(t => t.Name == "expires_at")?.Value;
+        if (string.IsNullOrWhiteSpace(idToken) is false)
+        {
+            await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "id_token", idToken);
+        }
+        if (string.IsNullOrWhiteSpace(refreshToken) is false)
+        {
+            await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "refresh_token", refreshToken);
+        }
+        if (string.IsNullOrWhiteSpace(accessToken) is false)
+        {
+            await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "access_token", accessToken);
+        }
+        if (string.IsNullOrWhiteSpace(expiresAt) is false)
+        {
+            await userManager.SetAuthenticationTokenAsync(user, info.LoginProvider, "expires_at", expiresAt);
+        }
+
+        return user;
     }
 
     [HttpGet]

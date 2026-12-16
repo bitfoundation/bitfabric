@@ -479,6 +479,9 @@ public static partial class Program
         });
 
 
+        services.AddSingleton<ExternalIdTokenValidator>();
+        services.AddHttpClient(nameof(ExternalIdTokenValidator), c => c.Timeout = TimeSpan.FromSeconds(10));
+
         services.AddHttpClient<NugetStatisticsService>(c =>
         {
             c.Timeout = TimeSpan.FromSeconds(5);
