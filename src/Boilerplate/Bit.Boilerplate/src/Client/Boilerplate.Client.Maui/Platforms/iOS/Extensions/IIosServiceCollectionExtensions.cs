@@ -5,9 +5,7 @@
 // - src/Client/Boilerplate.Client.Maui/Platforms/Windows/Extensions/IWindowsServiceCollectionExtensions.cs
 // - src/Client/Boilerplate.Client.Linux/Infrastructure/Extensions/ILinuxServiceCollectionExtensions.cs
 
-//#if (notification == true)
 using Boilerplate.Client.Maui.Platforms.iOS.Services;
-//#endif
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +16,8 @@ public static partial class IIosServiceCollectionExtensions
         public IServiceCollection AddClientMauiProjectIosServices(IConfiguration configuration)
         {
             // Services registered in this class can be injected in iOS.
+
+            services.AddSingleton<IOneTapSignInService, iOSOneTapSignInService>();
 
             //#if (notification == true)
             services.AddSingleton<IPushNotificationService, iOSPushNotificationService>();

@@ -34,6 +34,12 @@ public partial class ClientCoreSettings : SharedSettings
     /// </summary>
     public string? StatusPageSummaryUrl { get; set; }
 
+    /// <summary>
+    /// Server.Api's Authentication:Google:ClientId, for the one-tap button on the sign-in pages: Google's own button on the
+    /// web, and Android's own sign-in sheet in the Android app. Empty shows no such button.
+    /// </summary>
+    public string? GoogleClientId { get; set; }
+
     public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var validationResults = base.Validate(validationContext).ToList();

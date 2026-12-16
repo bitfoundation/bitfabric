@@ -704,6 +704,12 @@
     <data name="AppleSignInButtonText" xml:space="preserve">
     <value>ورود با اپل</value>
   </data>
+    <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>ثبت‌نام با گوگل</value>
+  </data>
+    <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>ثبت‌نام با اپل</value>
+  </data>
     <data name="SignOut" xml:space="preserve">
     <value>خروج از سیستم</value>
   </data>

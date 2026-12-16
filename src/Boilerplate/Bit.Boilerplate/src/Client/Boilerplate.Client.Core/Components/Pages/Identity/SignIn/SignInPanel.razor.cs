@@ -69,6 +69,9 @@ public partial class SignInPanel
                 (string.IsNullOrWhiteSpace(model.Email) is false ||
                  string.IsNullOrWhiteSpace(model.PhoneNumber) is false))
             {
+                // CleanModel keeps only the identifier of the tab picked, so the tab follows the one this code came with.
+                currentTab = string.IsNullOrWhiteSpace(model.Email) ? SignInPanelTab.Phone : SignInPanelTab.Email;
+
                 await DoSignIn();
 
                 // The one-time code is spent, whether or not it worked. It has no input of its own while the
@@ -217,42 +220,7 @@ public partial class SignInPanel
         try
         {
             pubSubUnsubscribe?.Invoke();
-            pubSubUnsubscribe = PubSubService.Subscribe(ClientAppMessages.EXTERNAL_SIGN_IN_CALLBACK, async (uriString) =>
-            {
-                var uri = uriString?.ToString();
-                if (Uri.IsAppRelativeUrl(uri) is false) return;
-
-                var queryIndex = uri.IndexOf('?');
-                if (queryIndex < 0) return; // No query string means nothing to apply; `uri[-1..]` would throw.
-                var queryParams = AppQueryStringCollection.Parse(uri[queryIndex..]);
-
-                static string? GetValue(object? value)
-                {
-                    var valueAsString = value?.ToString();
-
-                    return string.IsNullOrWhiteSpace(valueAsString) ? null : valueAsString;
-                }
-
-                queryParams.TryGetValue("return-url", out var returnUrl);
-                var returnUrlValue = GetValue(returnUrl);
-                ReturnUrlQueryString = Uri.IsAppRelativeUrl(returnUrlValue, requireLeadingSlash: false) ? returnUrlValue : PageUrls.Home;
-                queryParams.TryGetValue("email", out var email);
-                EmailQueryString = GetValue(email);
-                queryParams.TryGetValue("phoneNumber", out var phoneNumber);
-                PhoneNumberQueryString = GetValue(phoneNumber);
-                queryParams.TryGetValue("otp", out var otp);
-                OtpQueryString = GetValue(otp);
-                queryParams.TryGetValue("error", out var error);
-                ErrorQueryString = null;
-
-                await InvokeAsync(OnInitAsync);
-
-                if (GetValue(error) is string errorKey)
-                {
-                    var message = Localizer[errorKey];
-                    await InvokeAsync(() => SnackBarService.Error(message.ResourceNotFound ? Localizer[nameof(AppStrings.ExternalSignInUnknownError)] : message));
-                }
-            });
+            pubSubUnsubscribe = PubSubService.Subscribe(ClientAppMessages.EXTERNAL_SIGN_IN_CALLBACK, uri => ApplySignInPage(uri?.ToString()));
 
             var port = localHttpServer.EnsureStarted();
 
@@ -263,6 +231,46 @@ public partial class SignInPanel
         catch (KnownException e)
         {
             SnackBarService.Error(e.Message);
+        }
+    }
+
+    /// <summary>
+    /// Signs in with the sign-in page's address and one-time code an outside provider's sign-in ends with, the icon's
+    /// redirect and the one-tap button alike, or shows its error.
+    /// </summary>
+    private async Task ApplySignInPage(string? uri)
+    {
+        if (Uri.IsAppRelativeUrl(uri) is false) return;
+
+        var queryIndex = uri.IndexOf('?');
+        if (queryIndex < 0) return; // No query string means nothing to apply; `uri[-1..]` would throw.
+        var queryParams = AppQueryStringCollection.Parse(uri[queryIndex..]);
+
+        static string? GetValue(object? value)
+        {
+            var valueAsString = value?.ToString();
+
+            return string.IsNullOrWhiteSpace(valueAsString) ? null : valueAsString;
+        }
+
+        queryParams.TryGetValue("return-url", out var returnUrl);
+        var returnUrlValue = GetValue(returnUrl);
+        ReturnUrlQueryString = Uri.IsAppRelativeUrl(returnUrlValue, requireLeadingSlash: false) ? returnUrlValue : PageUrls.Home;
+        queryParams.TryGetValue("email", out var email);
+        EmailQueryString = GetValue(email);
+        queryParams.TryGetValue("phoneNumber", out var phoneNumber);
+        PhoneNumberQueryString = GetValue(phoneNumber);
+        queryParams.TryGetValue("otp", out var otp);
+        OtpQueryString = GetValue(otp);
+        queryParams.TryGetValue("error", out var error);
+        ErrorQueryString = null;
+
+        await InvokeAsync(OnInitAsync);
+
+        if (GetValue(error) is string errorKey)
+        {
+            var message = Localizer[errorKey];
+            await InvokeAsync(() => SnackBarService.Error(message.ResourceNotFound ? Localizer[nameof(AppStrings.ExternalSignInUnknownError)] : message));
         }
     }
 

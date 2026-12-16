@@ -59,6 +59,8 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
     public Task<TokenResponseDto> ConfirmEmail(ConfirmEmailRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
+    public Task<string> SignInWithIdToken(IdTokenSignInRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+
     public Task SendConfirmPhoneToken(SendPhoneTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
     public Task<TokenResponseDto> ConfirmPhone(ConfirmPhoneRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();

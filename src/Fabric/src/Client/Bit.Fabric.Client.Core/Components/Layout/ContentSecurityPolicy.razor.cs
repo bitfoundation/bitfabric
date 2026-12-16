@@ -62,6 +62,15 @@ public partial class ContentSecurityPolicy
         connectSrc.Add(apiUrl.Replace("http:", "ws:").Replace("https:", "wss:"));
         mediaSrc.Add("blob:");
 
+        if (string.IsNullOrWhiteSpace(settings.GoogleClientId) is false)
+        {
+            // --- Add Google's sign-in button (See OneTapSignInButton) ---
+            scriptSrc.Add("https://accounts.google.com/gsi/client");
+            styleSrc.Add("https://accounts.google.com/gsi/style");
+            frameSrc.Add("https://accounts.google.com/gsi/");
+            connectSrc.Add("https://accounts.google.com/gsi/");
+        }
+
         // GitHub's api, which IStatisticsController.GetGitHubStats calls from the browser.
         connectSrc.Add("https://api.github.com");
 

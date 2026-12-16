@@ -115,6 +115,8 @@
         <AndroidResource Include="Platforms\Android\Resources\**\styles.xml" />
         <GoogleServicesJson Condition="Exists('Platforms\Android\google-services.json')" Include="Platforms\Android\google-services.json" />
         <PackageReference Include="Xamarin.GooglePlayServices.Auth.Api.Phone" />
+        <PackageReference Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" />
+        <PackageReference Include="Xamarin.Google.Android.Libraries.Identity.GoogleId" />
         <PackageReference Include="Xamarin.Firebase.Messaging" />
     </ItemGroup>
 

@@ -16,6 +16,12 @@ public partial class ClientCoreSettings : SharedSettings
     public string GoogleRecaptchaSiteKey { get; set; } = default!;
     //#endif
 
+    /// <summary>
+    /// Server.Api's Authentication:Google:ClientId, for the one-tap button on the sign-in pages: Google's own button on the
+    /// web, and Android's own sign-in sheet in the Android app. Empty shows no such button.
+    /// </summary>
+    public string? GoogleClientId { get; set; }
+
     //#if (ads == true)
     /// <summary>
     /// The advertisement's unit path of the google ads from the Google Ad Manager panel.

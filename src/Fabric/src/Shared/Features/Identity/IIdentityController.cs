@@ -56,6 +56,13 @@ public interface IIdentityController : IAppController
     [HttpPost]
     Task VerifyWebAuthAndSendTwoFactorToken(JsonElement clientResponse, CancellationToken cancellationToken) => default!;
 
+    /// <summary>
+    /// Signs in with the ID token of a device's own sign-in, Google's or Apple's, and answers with the sign-in page's address
+    /// and its one-time code, as an outside provider's sign-in ends.
+    /// </summary>
+    [HttpPost]
+    Task<string> SignInWithIdToken(IdTokenSignInRequestDto request, CancellationToken cancellationToken);
+
     [HttpGet]
     Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken);
 

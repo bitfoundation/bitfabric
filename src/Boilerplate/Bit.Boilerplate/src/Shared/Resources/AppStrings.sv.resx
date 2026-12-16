@@ -704,6 +704,12 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AppleSignInButtonText" xml:space="preserve">
     <value>Logga in med Apple</value>
   </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>Registrera dig med Google</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>Registrera dig med Apple</value>
+  </data>
   <data name="KeycloakSignInButtonText" xml:space="preserve">
     <value>Logga in med Enterprise SSO</value>
   </data>

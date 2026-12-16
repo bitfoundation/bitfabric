@@ -664,6 +664,12 @@
   <data name="AppleSignInButtonText" xml:space="preserve">
     <value>使用 Apple 登录</value>
   </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>使用 Google 注册</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>使用 Apple 注册</value>
+  </data>
   <data name="AzureEntraSignInButtonText" xml:space="preserve">
     <value>使用 Azure Entra 登录</value>
   </data>

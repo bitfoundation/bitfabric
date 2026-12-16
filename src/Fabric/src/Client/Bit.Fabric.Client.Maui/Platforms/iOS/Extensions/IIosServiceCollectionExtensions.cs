@@ -15,6 +15,7 @@ public static partial class IIosServiceCollectionExtensions
         {
             // Services registered in this class can be injected in iOS.
 
+            services.AddSingleton<IOneTapSignInService, iOSOneTapSignInService>();
             services.AddSingleton<IPushNotificationService, iOSPushNotificationService>();
 
             return services;

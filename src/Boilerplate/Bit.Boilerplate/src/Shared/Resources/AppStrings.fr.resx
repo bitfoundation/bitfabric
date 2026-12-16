@@ -704,6 +704,12 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="AppleSignInButtonText" xml:space="preserve">
     <value>Se connecter avec Apple</value>
   </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>S'inscrire avec Google</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>S'inscrire avec Apple</value>
+  </data>
   <data name="KeycloakSignInButtonText" xml:space="preserve">
     <value>Se connecter avec SSO d'entreprise</value>
   </data>

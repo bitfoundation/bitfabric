@@ -126,6 +126,8 @@
                                     </BitButton>
                                 }
 
+                                <OneTapSignInButton IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
+
                                 @if (internalSignInPanelType is SignInPanelType.Otp)
                                 {
                                     <BitLink OnClick="() => ChangeSignInPanelType(SignInPanelType.Password)">@Localizer[nameof(AppStrings.SignInByPassword)]</BitLink>

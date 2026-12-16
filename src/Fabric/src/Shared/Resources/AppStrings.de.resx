@@ -664,6 +664,12 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="AppleSignInButtonText" xml:space="preserve">
     <value>Mit Apple anmelden</value>
   </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>Mit Google registrieren</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>Mit Apple registrieren</value>
+  </data>
   <data name="AzureEntraSignInButtonText" xml:space="preserve">
     <value>Mit Azure Entra anmelden</value>
   </data>

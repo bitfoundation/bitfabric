@@ -640,7 +640,7 @@ public class KeysTests
     }
 
     [TestMethod]
-    public void TheTemplatesIosApp_Should_NeedAssociatedDomainsAndPushNotificationsOutsideDevelopment()
+    public void TheTemplatesIosApp_Should_NeedAssociatedDomainsSignInWithAppleAndPushNotificationsOutsideDevelopment()
     {
         var template = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "Boilerplate.slnx"))!;
 
@@ -648,7 +648,7 @@ public class KeysTests
 
         Assert.IsNotNull(entitlements);
         Assert.AreEqual(Path.Combine(template, "src", "Client", "Boilerplate.Client.Maui", "Platforms", "iOS", "Entitlements.Production.plist"), entitlements.FilePath);
-        CollectionAssert.AreEqual(new[] { "ASSOCIATED_DOMAINS", "PUSH_NOTIFICATIONS" }, entitlements.Capabilities.Select(c => c.Type).ToArray());
+        CollectionAssert.AreEqual(new[] { "ASSOCIATED_DOMAINS", "APPLE_ID_AUTH", "PUSH_NOTIFICATIONS" }, entitlements.Capabilities.Select(c => c.Type).ToArray());
         Assert.IsEmpty(entitlements.Unknown);
     }
 

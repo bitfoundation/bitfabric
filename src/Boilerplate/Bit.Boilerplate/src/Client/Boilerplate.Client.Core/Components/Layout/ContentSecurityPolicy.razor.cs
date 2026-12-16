@@ -74,6 +74,15 @@ public partial class ContentSecurityPolicy
         frameSrc.Add("https://www.google.com/recaptcha/");
         //#endif
 
+        if (string.IsNullOrWhiteSpace(settings.GoogleClientId) is false)
+        {
+            // --- Add Google's sign-in button (See OneTapSignInButton) ---
+            scriptSrc.Add("https://accounts.google.com/gsi/client");
+            styleSrc.Add("https://accounts.google.com/gsi/style");
+            frameSrc.Add("https://accounts.google.com/gsi/");
+            connectSrc.Add("https://accounts.google.com/gsi/");
+        }
+
         //#if (ads == true)
         // --- Add Google Ads ---
         scriptSrc.Add("https://www.googleadservices.com https://googleads.g.doubleclick.net https://securepubads.g.doubleclick.net https://*.adtrafficquality.google https://*.googlesyndication.com");

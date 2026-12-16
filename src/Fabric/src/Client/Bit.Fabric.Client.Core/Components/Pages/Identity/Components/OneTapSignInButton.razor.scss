@@ -1,0 +1,40 @@
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+.one-tap {
+    width: 100%;
+}
+
+.google-button {
+    width: 100%;
+    min-height: $bit-size-control-lg;
+    display: flex;
+    justify-content: center;
+}
+
+.one-tap ::deep {
+    .native-google, .native-apple {
+        --bit-Button-min-height: #{$bit-size-control-lg};
+        --bit-Button-font-weight: #{$bit-typography-fw-medium};
+        --bit-Button-text-transform: none;
+    }
+
+    // Google's neutral button: the page's own background, with Google's colored logo.
+    .native-google {
+        --bit-Button-color: #{$bit-color-foreground-primary};
+        --bit-Button-hover-color: #{$bit-color-foreground-primary};
+        --bit-Button-background: #{$bit-color-background-primary};
+        --bit-Button-hover-background: #{$bit-color-background-primary-hover};
+        --bit-Button-active-background: #{$bit-color-background-primary-active};
+        --bit-Button-border-color: #{$bit-color-border-primary};
+    }
+
+    // Apple's button is black on a light page and white on a dark one.
+    .native-apple {
+        --bit-Button-color: #{$bit-color-background-primary};
+        --bit-Button-hover-color: #{$bit-color-background-primary};
+        --bit-Button-background: #{$bit-color-foreground-primary};
+        --bit-Button-hover-background: #{$bit-color-foreground-primary-hover};
+        --bit-Button-active-background: #{$bit-color-foreground-primary-active};
+        --bit-Button-border-color: #{$bit-color-foreground-primary};
+    }
+}
