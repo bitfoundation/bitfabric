@@ -13,13 +13,14 @@ public class DesignSystemCompletenessTests
         DesignSystemCompleteness.Components.SelectMany(row => DesignSystemCompleteness.Columns.Select(column => (row, column, row[column.Key])));
 
     [TestMethod]
-    public void EveryDesignSystemOfTheProject_Should_HaveAColumn()
+    public void EveryDesignSystemWithALayer_Should_HaveAColumn()
     {
         var keys = DesignSystemCompleteness.Columns.Select(column => column.Key).ToArray();
 
         Assert.AreAllDistinct(keys);
+        Assert.DoesNotContain(AppDesignSystems.Basic.Key, keys);
 
-        foreach (var designSystem in AppDesignSystems.All)
+        foreach (var designSystem in AppDesignSystems.All.Where(designSystem => designSystem != AppDesignSystems.Basic))
         {
             Assert.Contains(designSystem.Key, keys);
         }

@@ -413,9 +413,13 @@
                 {
                     "choice": "Glass",
                     "description": "Liquid Glass, as Apple's iOS 27 and macOS 27 draw it"
+                },
+                {
+                    "choice": "Basic",
+                    "description": "bit BlazorUI's Fluent 2 preset without a layer of the template's own, for a project that will be rebranded"
                 }
             ],
-            "description": "The design system the app's buttons, fields, menus and navigation are drawn in. A project gets only its own design system's folder."
+            "description": "The design system the app's buttons, fields, menus and navigation are drawn in. A project gets only its own design system's folder, and Basic gets none."
         },
         // The static host pages have no C# to read AppDesignSystems with, so the design system's key and its page
         // backgrounds (the theme-color tags) are rewritten here.
@@ -434,6 +438,10 @@
                     {
                         "condition": "(theme == 'Glass')",
                         "value": "data-design-system=\"glass\""
+                    },
+                    {
+                        "condition": "(theme == 'Basic')",
+                        "value": "data-design-system=\"basic\""
                     },
                     {
                         "condition": "",
@@ -459,6 +467,10 @@
                         "value": "content=\"#F2F2F7\" media=\"(prefers-color-scheme: light)\""
                     },
                     {
+                        "condition": "(theme == 'Basic')",
+                        "value": "content=\"#FFFFFF\" media=\"(prefers-color-scheme: light)\""
+                    },
+                    {
                         "condition": "",
                         "value": "content=\"#FFFFFF\" media=\"(prefers-color-scheme: light)\""
                     }
@@ -480,6 +492,10 @@
                     {
                         "condition": "(theme == 'Glass')",
                         "value": "content=\"#000000\""
+                    },
+                    {
+                        "condition": "(theme == 'Basic')",
+                        "value": "content=\"#131313\""
                     },
                     {
                         "condition": "",
@@ -504,6 +520,10 @@
                     {
                         "condition": "(theme == 'Glass')",
                         "value": "\"theme_color\": \"#F2F2F7\""
+                    },
+                    {
+                        "condition": "(theme == 'Basic')",
+                        "value": "\"theme_color\": \"#FFFFFF\""
                     },
                     {
                         "condition": "",

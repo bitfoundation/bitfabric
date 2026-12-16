@@ -36,6 +36,14 @@
 // src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
 // src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.
 //#endif
+//#if (theme == "Basic")
+// [mirror] The theme's backgrounds are those of bit BlazorUI's Fluent 2 preset. If you re-value one, also give the app's design
+// system (AppDesignSystems.Current) ThemePresets with the same value, so everything that paints the native chrome from
+// BitExtraThemeSurfaces.BackgroundPrimary carries it too, or it meets the page in a visible seam. The static theme-color tags
+// still need a hand edit. Keep in sync with:
+// src/Client/Boilerplate.Client.Maui/wwwroot/index.html, src/Client/Boilerplate.Client.Web/wwwroot/index.html,
+// src/Client/Boilerplate.Client.Web/wwwroot/manifest.json.
+//#endif
 
 * {
     box-sizing: border-box;

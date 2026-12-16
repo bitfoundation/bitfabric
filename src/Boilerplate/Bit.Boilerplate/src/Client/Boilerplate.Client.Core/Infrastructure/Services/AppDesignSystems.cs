@@ -26,6 +26,10 @@ public static class AppDesignSystems
     //#if (theme == "Glass")
     public static AppDesignSystem Glass { get; } = new("glass", "Glass") { CreateParameters = GlassDesignSystem.CreateParameters, ThemePresets = GlassDesignSystem.ThemePresets };
     //#endif
+    //#if (theme == "Basic")
+    /// <summary>bit BlazorUI's Fluent 2 preset with no layer over it: no defaults and no page backgrounds of its own.</summary>
+    public static AppDesignSystem Basic { get; } = new("basic", "Basic");
+    //#endif
 
     //#if (theme == "Material")
     //#if (IsInsideProjectTemplate == true)
@@ -43,6 +47,14 @@ public static class AppDesignSystems
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
+    //#elif (theme == "Basic")
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public static AppDesignSystem Current => Basic;
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
     //#else
     public static AppDesignSystem Current => Fluent2;
     //#endif
@@ -57,6 +69,9 @@ public static class AppDesignSystems
         //#endif
         //#if (theme == "Glass")
         Glass,
+        //#endif
+        //#if (theme == "Basic")
+        Basic,
         //#endif
     ];
 
