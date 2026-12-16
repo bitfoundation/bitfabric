@@ -737,12 +737,13 @@ jobs:
     - name: Setup bit CLI
       uses: ./.github/actions/setup-bit-cli
 
+    # Its iOS app builds on .NET 11 until the xcode-27 image has the Xcode 27.3 that .NET 10's iOS pack asks for (#762).
     - name: Create project with bit new
       uses: ./.github/actions/new-demo-project
       with:
         project-id: ${{ env.DEMO_PROJECT_ID }}
         license: ${{ secrets.DEMO_TODO_LICENSE }}
-        arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --theme Glass --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms ios --no-build --no-format --no-migration --no-trust
+        arguments: TodoSample --framework net11.0 --database PostgreSQL --sample --sentry --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --multitenant false --theme Glass --template-package "$BIT_TEMPLATE_PACKAGE" --yes --platforms ios --no-build --no-format --no-migration --no-trust
       
     - name: Translate .resx files
       run: |
@@ -798,12 +799,11 @@ jobs:
   
     - name: Build ipa
       working-directory: TodoSample
-      # .NET 10's iOS pack asks for Xcode 27.3, which the xcode-27 image doesn't have yet (#762).
-      run: dotnet publish src/Client/TodoSample.Client.Maui/TodoSample.Client.Maui.csproj -p:RuntimeIdentifier=ios-arm64 -c Release -p:ArchiveOnBuild=true -p:CodesignKey="iPhone Distribution" -p:CodesignProvision="TodoTemplate" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="Todo" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -p:ValidateXcodeVersion=false -f net10.0-ios
+      run: dotnet publish src/Client/TodoSample.Client.Maui/TodoSample.Client.Maui.csproj -p:RuntimeIdentifier=ios-arm64 -c Release -p:ArchiveOnBuild=true -p:CodesignKey="iPhone Distribution" -p:CodesignProvision="TodoTemplate" -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationTitle="Todo" -p:ApplicationId="${{ env.APP_BUNDLE_ID }}" -f net11.0-ios
 
     - name: Locate ipa
       id: ipa
-      run: echo "path=$(ls TodoSample/src/Client/TodoSample.Client.Maui/bin/release/net10.0-ios/ios-arm64/publish/*.ipa | head -n 1)" >> $GITHUB_OUTPUT
+      run: echo "path=$(ls TodoSample/src/Client/TodoSample.Client.Maui/bin/release/net11.0-ios/ios-arm64/publish/*.ipa | head -n 1)" >> $GITHUB_OUTPUT
 
     - name: Upload artifact
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
