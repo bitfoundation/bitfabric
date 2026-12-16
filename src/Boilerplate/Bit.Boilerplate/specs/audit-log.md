@@ -2,20 +2,24 @@
 
 ## Purpose
 
-Who did what, and when. Every change to the app's data, and every sign-in and security event, becomes a row nobody can change. Three places show the rows, each to the people allowed to see them: a user's own activity, the admins' activity log, and the history of one product. Designed in the Workbench (`/pages/activity-mine`, `/pages/activity-log`, `/pages/product-history`), not built yet.
+Who did what, and when. Every change to the app's data, and every sign-in and security event, becomes a row nobody can change. Three places show the rows, each to the people allowed to see them: a user's own activity, the admins' activity log, and the history of one product. Designed in the Workbench (`/pages/activity-mine`, `/pages/activity-log`, `/pages/product-history`).
 
 ## Requirements
 
 - **A row says who did what, to which item, what changed, when and from where.** Who: the user, or System for the app's own work, such as the AI's picture check. What: added, changed, deleted, signed in, failed to sign in, changed password, turned on two-factor, ended a session, granted a feature, added a member, exported personal data. The item: its kind (product, category, user group, user, account) and its name at the time. What changed: each field, with its value before and after. From where: the browser and operating system, and the IP address. A row about someone's account, such as an admin ending their session, also names whose account it is.
   - Acceptance: changing a product's price from $42,990 to $39,990 writes one row with `Price: $42,990 → $39,990`, the user, the time, the device and the IP.
-- **What is recorded:** adding, changing and deleting products, categories, user groups and users; granting and revoking features and quotas; adding and removing a group's members; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
+- **What is recorded:** adding, changing and deleting products, categories, user groups and users; granting and revoking features and quotas; adding and removing a group's members; saving and resetting a setting on the App settings page (`app-settings.md`), the whole app's value or a tenant's; sign-ins, failed sign-ins, password changes, two-factor turned on or off, ended sessions; and exporting personal data, by the user or by an admin.
+<!--#if (multitenant == true)-->
+  Also creating, editing and deleting a tenant, inviting someone into it and taking a member out.
+<!--#endif-->
   - Acceptance: opening a page or a product writes no row, and neither does adding a to-do item.
 - **A secret never reaches a row.** A password, a token, a key or a one-time code is recorded as changed, never with its value.
+- **A sign-in row says how the user signed in:** a password, a code by email, a code by text, WhatsApp or Telegram (the user's phone code channel), a magic link, a passkey or an external provider, and whether a second factor followed.
 - **A failed sign-in is recorded on the account it tried**, with the device, the IP and why it failed, such as a wrong password or code. A failed attempt with an email or phone that has no account writes no row.
   - Acceptance: a wrong password for an existing account writes a row the account's owner sees; a wrong password for an unknown email writes none.
 - **Your activity** (Settings › Activity, `/pages/activity-mine`) is every signed-in user's, without a feature: what they did, and what was done to their account, newest first and grouped by day, filtered to Everything, Changes, or Sign-ins and security, 8 more at a time. A row someone else wrote about their account, such as "Saleh ended your session" or "Zahra exported your personal data", shows who and when, but not that person's device or IP. A failed sign-in on their account shows its device, IP and reason.
   - Acceptance: a user sees their own sign-in from a new device, their own price change, the admin who ended one of their sessions and a failed sign-in on their account, and never a row about someone else. `/pages/activity-mine?data=empty` shows the empty state.
-- **A sign-in from a new IP sends a New sign-in message.** When a user signs in from an IP that none of their sign-ins of the past year came from, the app sends the device, the IP, the time and a link to Sessions to every confirmed email and phone of theirs, the way it sends a sign-in code, and pushes it to their trusted sessions (`sessions.md`). The first sign-in after sign-up sends none. That sign-in's row in Your activity says the message went.
+- **A sign-in from a new IP sends a New sign-in message.** When a user signs in from an IP that none of their sign-ins of the past year came from, the app sends the device, the IP, the time and a link to Sessions to every confirmed email and phone of theirs, the phone by the channel it gets its sign-in codes on (text, WhatsApp or Telegram), and pushes it to their trusted sessions (`sessions.md`). The first sign-in after sign-up sends none. That sign-in's row in Your activity says the message went.
   - Acceptance: signing in from an IP the user never used sends one email and one text; signing in again from it sends nothing.
 - **The activity log** (Management › Activity log, `/pages/activity-log`) needs `Audit_View`: the rows in a data grid with When, Who, Action, Item, Changes and From, filtered by person, kind of item, action, period (the last 30 days unless changed) and a search, paged on the server and exported to CSV or Excel. A row opens a panel with all its changes and a link to its item.
 <!--#if (multitenant == true)-->
@@ -27,8 +31,8 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 <!--#endif-->
 - **A product's history** (the History button on each row of the Products page, `/pages/product-history`) needs `Audit_View`: a panel with the product's rows, newest first, and Show in activity log, which opens the log filtered to that product. Without `Audit_View` the button isn't shown (`/pages/product-history?sw-access=none`).
   - Acceptance: a product's history lists every change since it was added, its creation included. A user with `ProductCatalog_Manage` but not `Audit_View` sees no History button and is refused the endpoint.
-- **Rows are kept for a year** (`Audit:RetentionDays`, 365), then a daily background job deletes them. Nobody changes or deletes a row in the app.
-- **A deleted user's rows stay**, shown as by Deleted user, with the IP and device of the rows they wrote erased.
+- **Rows are kept for a year** (`Audit:RetentionDays`, 365, a `Global` setting in the Security group of the App settings page), then a daily background job deletes them. Nobody changes or deletes a row in the app.
+- **A deleted user's rows stay**, shown as by Deleted user, with the IP and device of the rows they wrote erased. The rows about their own account (their sign-ins, their profile's changes) also lose the account's name and the values before and after, which are theirs.
 - **A user's personal data export includes their own rows.**
 - **A delete made on an old copy is refused.** A delete carries the `Version` the user loaded, so when someone changed the item since, it is refused with a conflict and writes no row, and the user reloads the item first. PostgreSQL and SQL Server check it in the database; on SQLite the check is welcome but not required.
   - Acceptance: two users open the same category; the first renames it, then the second deletes it, which is refused: the category, its new name and the rename's row stay.
@@ -50,6 +54,8 @@ Who did what, and when. Every change to the app's data, and every sign-in and se
 - **The alert compares IPs, not devices**, using the sign-in rows the log already keeps as the history. A stolen password used from the same kind of browser still alerts; a mobile network that hands out a new IP sends more of them.
 - **Rows can't be changed and expire after a year.** A row an admin could edit or delete would prove nothing, and keeping every row for ever grows the table for a reason most apps don't have. An app that must keep them longer raises the setting.
 - **The log filters and pages on the server** with OData, since every change of every user adds to it.
+- **The device is read from the request**, not from the session: the browser and operating system in the `User-Agent` for the web app, and the platform the app sends in `X-App-Platform` for the apps on devices, such as "Chrome on Windows" or "Android app". A failed sign-in has no session, and a new one has no device yet, and both still need it.
+- **A setting's row names the setting as the page does**, with its value before and after, and says whether it was the whole app's value or a tenant's.
 - **A delete a user makes goes through the change tracker, not `ExecuteDelete`.** `ExecuteDelete` skips `SaveChanges`, so it would write no row and has no values to show as before. The deletes users make from a page (a category, an ended session, a revoked feature or quota, a member taken out of a group or a tenant) load the item, take the `Version` the client sent where the item has one, as `ProductController.Delete` does, and `Remove` it, so `SaveChanges` refuses a stale one (2026-12-15, the founder's call). Retention jobs and personal data erasure keep `ExecuteDelete`: they aren't recorded.
 
 ## Open questions
