@@ -38,24 +38,28 @@ public partial class OneTapSignInButton
     {
         await base.OnAfterFirstRenderAsync();
 
+        if (showsGoogleButton is false && nativeSignIn is not { IsSupported: true }) return;
+
+        var supportedProviders = await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+
         if (showsGoogleButton)
         {
-            dotnetObj = DotNetObjectReference.Create(this);
-
-            if (await JSRuntime.InvokeAsync<bool>("GoogleSignIn.render", googleButtonRef, settings.GoogleClientId, IsSignUp, CultureInfo.CurrentUICulture.Name, dotnetObj) is false)
+            if (supportedProviders.Contains("Google"))
+            {
+                dotnetObj = DotNetObjectReference.Create(this);
+                showsGoogleButton = await JSRuntime.InvokeAsync<bool>("GoogleSignIn.render", googleButtonRef, settings.GoogleClientId, IsSignUp, CultureInfo.CurrentUICulture.Name, dotnetObj);
+            }
+            else
             {
                 showsGoogleButton = false;
-                StateHasChanged();
             }
+
+            if (showsGoogleButton is false) StateHasChanged();
 
             return;
         }
 
-        if (nativeSignIn is not { IsSupported: true }) return;
-
-        var supportedProviders = await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
-
-        if (supportedProviders.Contains(nativeSignIn.Provider))
+        if (supportedProviders.Contains(nativeSignIn!.Provider))
         {
             nativeProvider = nativeSignIn.Provider;
             StateHasChanged();
@@ -95,6 +99,15 @@ public partial class OneTapSignInButton
 
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        if (showsGoogleButton && dotnetObj is not null)
+        {
+            try
+            {
+                await JSRuntime.InvokeVoidAsync("GoogleSignIn.dispose", googleButtonRef);
+            }
+            catch (JSDisconnectedException) { } // The circuit is gone, and the page's listener with it.
+        }
+
         dotnetObj?.Dispose();
 
         await base.DisposeAsync(disposing);

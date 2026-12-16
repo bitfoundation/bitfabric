@@ -301,10 +301,10 @@ jobs:
 #if (api == "Standalone")
           SERVER_API_ADDRESS: ${{ vars.SERVER_API_ADDRESS }}
 #endif
+          APP_ID: ${{ vars.APP_ID }}
 #if (notification == true)
           VAPID_PRIVATE_KEY: ${{ secrets.PRIVATE_VAPIDKEY }}
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
-          APP_ID: ${{ vars.APP_ID }}
 #endif
         run: |
           project="$(printf '%s' "boilerplate-$ENV_NAME" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9_\n-' '-')"

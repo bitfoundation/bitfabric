@@ -10,6 +10,7 @@ declare const google: {
 /** Google's own sign-in button, from Google Identity Services: Chrome and Edge show the account's name and picture on it. */
 export class GoogleSignIn {
     private static script: Promise<void> | undefined;
+    private static themeListeners = new WeakMap<HTMLElement, AbortController>();
 
     public static async render(element: HTMLElement, clientId: string, isSignUp: boolean, locale: string, dotnetObj: DotNetObject) {
         try {
@@ -40,10 +41,16 @@ export class GoogleSignIn {
 
         render();
 
-        const onThemeChange = () => element.isConnected ? render() : document.removeEventListener('bit-theme-change', onThemeChange);
-        document.addEventListener('bit-theme-change', onThemeChange);
+        const themeListener = new AbortController();
+        GoogleSignIn.themeListeners.set(element, themeListener);
+        document.addEventListener('bit-theme-change', render, { signal: themeListener.signal });
 
         return true;
+    }
+
+    public static dispose(element: HTMLElement) {
+        GoogleSignIn.themeListeners.get(element)?.abort();
+        GoogleSignIn.themeListeners.delete(element);
     }
 
     private static loadScript() {

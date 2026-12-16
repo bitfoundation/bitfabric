@@ -2,7 +2,7 @@
 
 .google-button {
     width: 100%;
-    min-height: 44px;
+    min-height: $bit-size-control-lg;
     display: flex;
     justify-content: center;
 }
@@ -10,7 +10,7 @@
 ::deep {
     .native-google, .native-apple {
         --bit-Button-min-height: #{$bit-size-control-lg};
-        --bit-Button-font-weight: 500;
+        --bit-Button-font-weight: #{$bit-typography-fw-medium};
         --bit-Button-text-transform: none;
     }
 
