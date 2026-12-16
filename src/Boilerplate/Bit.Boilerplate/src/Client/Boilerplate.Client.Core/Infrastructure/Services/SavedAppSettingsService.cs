@@ -16,18 +16,21 @@ public partial class SavedAppSettingsService
     [AutoInject] private ILogger<SavedAppSettingsService> logger = default!;
 
     /// <summary>Applies the values <see cref="Refresh"/> stored, if any, before anything reads the app's settings.</summary>
-    public static void Load(AppSettingsConfigurationProvider provider, string? storedValues)
+    public static void Load(AppSettingsConfigurationProvider provider, Func<string?> readStoredValues)
     {
-        if (string.IsNullOrEmpty(storedValues))
-            return;
-
         try
         {
+            var storedValues = readStoredValues();
+
+            if (string.IsNullOrEmpty(storedValues))
+                return;
+
             provider.Set(JsonSerializer.Deserialize(storedValues, AppJsonContext.Default.DictionaryStringString) ?? []);
         }
-        catch (JsonException)
+        catch (Exception exp)
         {
-            // Not what Refresh writes: the next refresh replaces it.
+            // Whatever failed, the app still starts, with its built-in values, and the next refresh stores new ones.
+            System.Console.Error.WriteLine(exp);
         }
     }
 

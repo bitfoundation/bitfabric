@@ -44,7 +44,7 @@ public partial class Program
         services.AddClientWindowsProjectServices(configuration);
         Services = services.BuildServiceProvider();
 
-        SavedAppSettingsService.Load(savedAppSettings, Services.GetRequiredService<IStorageService>().GetItem(SavedAppSettingsService.StorageKey).GetAwaiter().GetResult());
+        SavedAppSettingsService.Load(savedAppSettings, () => Services.GetRequiredService<IStorageService>().GetItem(SavedAppSettingsService.StorageKey).GetAwaiter().GetResult());
 
         //#if (framework == 'net11.0')
         foreach (var startupValidator in Services.GetServices<IAsyncStartupValidator>())

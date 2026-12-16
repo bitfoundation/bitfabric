@@ -32,11 +32,7 @@ public static partial class Program
         builder.Configuration.AddClientConfigurations(clientEntryAssemblyName: "Boilerplate.Client.Web");
 
         var savedAppSettings = builder.Configuration.AddSavedAppSettings<ClientWebSettings>();
-        try
-        {
-            SavedAppSettingsService.Load(savedAppSettings, js.Invoke<string?>("localStorage.getItem", SavedAppSettingsService.StorageKey));
-        }
-        catch (JSException) { } // A browser that blocks local storage starts with appsettings.json's values.
+        SavedAppSettingsService.Load(savedAppSettings, () => js.Invoke<string?>("localStorage.getItem", SavedAppSettingsService.StorageKey));
 
         if (Environment.GetEnvironmentVariable("__BLAZOR_WEBASSEMBLY_WAIT_FOR_ROOT_COMPONENTS") != "true")
         {
