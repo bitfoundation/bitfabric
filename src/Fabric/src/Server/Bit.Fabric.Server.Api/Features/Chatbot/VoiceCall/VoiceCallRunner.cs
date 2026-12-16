@@ -16,12 +16,14 @@ namespace Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
 /// </summary>
 public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     OpenAIRealtimeCallClient realtimeCallClient,
-    ServerApiSettings appSettings,
+    IOptions<ServerApiSettings> appSettingsOptions,
     IHostApplicationLifetime applicationLifetime,
     ILogger<VoiceCallRunner> logger)
 {
     /// <summary>One call per user: each open call is billed by the minute.</summary>
     private readonly ConcurrentDictionary<Guid, CancellationTokenSource> callsByUser = new();
+
+    private readonly ServerApiSettings appSettings = appSettingsOptions.Value;
 
     private OpenAIOptions Options => appSettings.AI?.OpenAI ?? throw new InvalidOperationException("The AI:OpenAI configuration section is required.");
 

@@ -20,13 +20,15 @@ public partial class MainLayout
 
         var manageOAuthClients = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.OAuthClients_Manage);
 
+        var manageAppSettings = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.AppSettings_Manage);
+
         var viewGrowth = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.Growth_View);
 
         var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
         {
-            manageRoles = manageUsers = false;
+            manageRoles = manageUsers = manageAppSettings = false;
             manageAiPrompt = false;
         }
 
@@ -43,6 +45,11 @@ public partial class MainLayout
         if (manageUsers)
         {
             management.Add(Link(localizer[nameof(AppStrings.Users)], BitIconName.SecurityGroup, PageUrls.Users));
+        }
+
+        if (manageAppSettings)
+        {
+            management.Add(Link(localizer[nameof(AppStrings.AppSettingsTitle)], BitIconName.Settings, PageUrls.AppSettings));
         }
 
         if (manageOAuthClients)

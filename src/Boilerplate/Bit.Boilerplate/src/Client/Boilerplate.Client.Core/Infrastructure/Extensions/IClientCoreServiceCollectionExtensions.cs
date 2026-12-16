@@ -61,6 +61,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<FileSaveService>();
             services.AddScoped<ClearAppFilesService>();
             services.AddScoped<ConsentService>();
+            services.AddScoped<SavedAppSettingsService>();
             //#if (ads == true)
             services.AddScoped<IAdsService, AdsService>();
             //#endif

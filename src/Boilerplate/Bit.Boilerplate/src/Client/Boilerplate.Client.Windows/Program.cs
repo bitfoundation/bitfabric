@@ -41,14 +41,17 @@ public partial class Program
         WebView2Utilities.Initialize();
         ITelemetryContext.Current = new WindowsTelemetryContext();
 
-        var configuration = new ConfigurationBuilder()
+        var configurationBuilder = new ConfigurationBuilder()
             .AddClientConfigurations(clientEntryAssemblyName: typeof(Program).Assembly.GetName().Name!)
-            .AddEnvironmentVariables()
-            .Build();
+            .AddEnvironmentVariables();
+        var savedAppSettings = configurationBuilder.AddSavedAppSettings<ClientWindowsSettings>();
+        var configuration = configurationBuilder.Build();
 
         var services = new ServiceCollection();
         services.AddClientWindowsProjectServices(configuration);
         Services = services.BuildServiceProvider();
+
+        SavedAppSettingsService.Load(savedAppSettings, () => Services.GetRequiredService<IStorageService>().GetItem(SavedAppSettingsService.StorageKey).GetAwaiter().GetResult());
 
         //#if (framework == 'net11.0')
         foreach (var startupValidator in Services.GetServices<IAsyncStartupValidator>())

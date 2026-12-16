@@ -21,7 +21,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
     CodebaseMemoryCli codebaseMemory,
     DocsMcpVersions versions,
-    ServerApiSettings settings,
+    IOptions<ServerApiSettings> settings,
     TimeProvider timeProvider,
     ILoggerFactory loggerFactory,
     ILogger<DocsMcpProxy> logger) : IAsyncDisposable
@@ -456,7 +456,7 @@ public class DocsMcpProxy(IHttpClientFactory httpClientFactory,
                     // The data directory the indexes were built in, which no other client on this machine holds.
                     EnvironmentVariables = codebaseMemory.Environment,
                     // Nothing to watch: the version served sits on a tag and never moves.
-                    WorkingDirectory = settings.DocsMcp.CodeIndex.DataDirectoryPath
+                    WorkingDirectory = settings.Value.DocsMcp.CodeIndex.DataDirectoryPath
                 }, loggerFactory);
 
             return upstream.Client = await McpClient.CreateAsync(transport, new()

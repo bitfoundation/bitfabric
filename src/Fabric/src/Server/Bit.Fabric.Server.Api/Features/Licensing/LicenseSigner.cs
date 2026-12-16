@@ -21,11 +21,11 @@ public sealed partial class LicenseSigner : IHostedService, IDisposable
 
     private readonly ECDsa key;
 
-    public LicenseSigner(ServerApiSettings settings, IHostEnvironment environment, ILogger<LicenseSigner> logger)
+    public LicenseSigner(IOptions<ServerApiSettings> settings, IHostEnvironment environment, ILogger<LicenseSigner> logger)
     {
-        if (string.IsNullOrWhiteSpace(settings.Licensing.PrivateKey) is false)
+        if (string.IsNullOrWhiteSpace(settings.Value.Licensing.PrivateKey) is false)
         {
-            key = ImportPrivateKey(Convert.FromBase64String(settings.Licensing.PrivateKey));
+            key = ImportPrivateKey(Convert.FromBase64String(settings.Value.Licensing.PrivateKey));
             PublicKey = Convert.ToBase64String(key.ExportSubjectPublicKeyInfo());
         }
         else if (environment.IsDevelopment())

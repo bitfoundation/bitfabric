@@ -20,6 +20,43 @@ partial class _20261116101143_Initial
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.0-rc.3.26522.148");
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.AppSettings.AppSetting", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Key")
+                    .IsRequired()
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("TenantId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Value")
+                    .HasMaxLength(4096)
+                    .HasColumnType("TEXT");
+
+                b.Property<long>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Key")
+                    .IsUnique()
+                    .HasFilter("[TenantId] IS NULL");
+
+                b.HasIndex("TenantId");
+
+                b.HasIndex("Key", "TenantId")
+                    .IsUnique()
+                    .HasFilter("[TenantId] IS NOT NULL");
+
+                b.ToTable("AppSettings");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Attachments.Attachment", b =>
             {
                 b.Property<Guid>("Id")
@@ -2161,6 +2198,15 @@ partial class _20261116101143_Initial
                 b.HasKey("Id");
 
                 b.ToTable("DataProtectionKeys");
+            });
+
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.AppSettings.AppSetting", b =>
+            {
+                b.HasOne("Boilerplate.Server.Api.Features.Tenants.Tenant", "Tenant")
+                    .WithMany()
+                    .HasForeignKey("TenantId");
+
+                b.Navigation("Tenant");
             });
 
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Categories.Category", b =>

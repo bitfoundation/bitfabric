@@ -49,7 +49,7 @@ public class RetentionJobsTests
             Assert.Contains(recurringJobId, scheduled, $"'{recurringJobId}' isn't scheduled, so its retention is never enforced. Scheduled: {string.Join(", ", scheduled)}");
         }
 
-        var settings = server.ApiApp.Services.GetRequiredService<ServerApiSettings>();
+        var settings = server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value;
         var now = DateTimeOffset.UtcNow;
 
         // Accounts made for someone who never confirmed them go once their time is up; a real account never does.

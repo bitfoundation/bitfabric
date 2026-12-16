@@ -30,6 +30,7 @@ public partial class AppClientCoordinator : AppComponentBase
     [AutoInject] private ILogger<AuthManager> authLogger = default!;
     [AutoInject] private ILogger<Navigator> navigatorLogger = default!;
     [AutoInject] private AccountSwitchService accountSwitchService = default!;
+    [AutoInject] private SavedAppSettingsService savedAppSettingsService = default!;
     [AutoInject] private ILogger<AppClientCoordinator> logger = default!;
     [AutoInject] private BitAccentColorService accentColorService = default!;
     //#if (notification == true)
@@ -94,6 +95,10 @@ public partial class AppClientCoordinator : AppComponentBase
                 //#if (offlineDb != true)
                 _ = KeepSlowDevicesOnBlazorServer();
                 //#endif
+            }
+            if (AppPlatform.IsBlazorHybridOrBrowser)
+            {
+                _ = savedAppSettingsService.Refresh(CurrentCancellationToken);
             }
             await TimeZoneService.ApplyPreferredTimeZone();
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();

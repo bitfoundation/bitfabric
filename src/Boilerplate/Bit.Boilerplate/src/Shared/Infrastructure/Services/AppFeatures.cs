@@ -62,6 +62,9 @@ public class AppFeatures
         [Display(Name = nameof(AppStrings.FeatureUsersManageGlobal), Description = nameof(AppStrings.FeatureUsersManageGlobalDescription))]
         public const string Users_Manage_Global = "1.9";
         //#endif
+
+        [Display(Name = nameof(AppStrings.FeatureAppSettingsManage), Description = nameof(AppStrings.FeatureAppSettingsManageDescription))]
+        public const string AppSettings_Manage = "1.10";
     }
 
     public class System

@@ -1,0 +1,169 @@
+@using Bit.Fabric.Shared.Features.AppSettings.Dtos
+@attribute [Route(PageUrls.AppSettings)]
+@attribute [Route("{culture?}" + PageUrls.AppSettings)]
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+@attribute [Authorize(Policy = AppFeatures.Management.AppSettings_Manage)]
+@inherits AppPageBase
+
+<AppPageData Title="@Localizer[nameof(AppStrings.AppSettingsTitle)]"
+             PageTitle="@Localizer[nameof(AppStrings.AppSettingsTitle)]" />
+
+<section class="app-settings-page">
+    <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
+        @Localizer[nameof(AppStrings.AppSettingsSubTitle)]
+    </BitText>
+
+    @if (canManageUserGroups || canManageUsers)
+    {
+        <BitMessage Color="BitColor.Info" Multiline>
+            @Localizer[nameof(AppStrings.AppSettingsQuotasHint)]
+            @if (canManageUserGroups)
+            {
+                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Roles)" Class="hint-link">@Localizer[nameof(AppStrings.UserGroups)]</BitLink>
+            }
+            @if (canManageUsers)
+            {
+                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Users)" Class="hint-link">@Localizer[nameof(AppStrings.Users)]</BitLink>
+            }
+        </BitMessage>
+    }
+
+    @if (canChangeWholeApp)
+    {
+        <BitPivot HeaderOnly
+                  SelectedKey="@(showWholeApp ? nameof(AppStrings.AppSettingsWholeApp) : nameof(AppStrings.AppSettingsCurrentTenant))"
+                  SelectedKeyChanged="SwitchView">
+            <BitPivotItem Key="@nameof(AppStrings.AppSettingsWholeApp)" HeaderText="@Localizer[nameof(AppStrings.AppSettingsWholeApp)]" />
+            <BitPivotItem Key="@nameof(AppStrings.AppSettingsCurrentTenant)" HeaderText="@Localizer[nameof(AppStrings.AppSettingsCurrentTenant)]" />
+        </BitPivot>
+    }
+    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+        @Localizer[showWholeApp ? nameof(AppStrings.AppSettingsWholeAppHint) : nameof(AppStrings.AppSettingsTenantHint)]
+    </BitText>
+
+    @if (isLoading)
+    {
+        <BitRollingSquareLoading Size="BitSize.Small" />
+    }
+    else
+    {
+        @foreach (var group in ShownGroups())
+        {
+            <BitStack Gap="0.75rem" AutoHeight FillContent Class="group" @key="group.Key">
+                <BitText Typography="BitTypography.H6" Element="h2">@GroupName(group.Key)</BitText>
+
+                @foreach (var setting in group)
+                {
+                    var input = inputs[setting.Key];
+                    var row = Row(setting);
+                    var name = Localizer[setting.Name].Value;
+                    <section class="setting" @key="setting.Key">
+                        <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                            <BitText Typography="BitTypography.Subtitle2">@name</BitText>
+                            @if (row is not null)
+                            {
+                                <BitTag Size="BitSize.Small" Color="BitColor.Info" Variant="BitVariant.Outline">@Localizer[nameof(AppStrings.AppSettingsChanged)]</BitTag>
+                            }
+                        </BitStack>
+                        @if (setting.Description is not null)
+                        {
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@Localizer[setting.Description]</BitText>
+                        }
+
+                        <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem 1rem" Class="inputs">
+                            @switch (setting.Kind)
+                            {
+                                case AppSettingKind.Boolean:
+                                    <BitToggle @bind-Value="input.Boolean"
+                                               AriaLabel="@name"
+                                               OnText="@Localizer[nameof(AppStrings.AppSettingsOn)]"
+                                               OffText="@Localizer[nameof(AppStrings.AppSettingsOff)]" />
+                                    break;
+                                case AppSettingKind.Integer:
+                                    <BitNumberField TValue="long?"
+                                                    @bind-Value="input.Integer"
+                                                    Immediate
+                                                    Min="@(AllowsUnlimited(setting) ? "0" : setting.Minimum)"
+                                                    Max="@setting.Maximum"
+                                                    Disabled="input.Unlimited"
+                                                    AriaLabel="@name"
+                                                    Styles="@(new() { Root = "width:12rem" })" />
+                                    @if (AllowsUnlimited(setting))
+                                    {
+                                        <BitCheckbox @bind-Value="input.Unlimited" Label="@Localizer[nameof(AppStrings.QuotaNoLimit)]" />
+                                    }
+                                    break;
+                                case AppSettingKind.Number:
+                                    <BitNumberField TValue="double?"
+                                                    @bind-Value="input.Number"
+                                                    Immediate
+                                                    Min="@setting.Minimum"
+                                                    Max="@setting.Maximum"
+                                                    AriaLabel="@name"
+                                                    Styles="@(new() { Root = "width:12rem" })" />
+                                    break;
+                                case AppSettingKind.Duration:
+                                    <BitNumberField TValue="long?"
+                                                    @bind-Value="input.Amount"
+                                                    Immediate
+                                                    Min="0"
+                                                    AriaLabel="@name"
+                                                    Styles="@(new() { Root = "width:8rem" })" />
+                                    <BitDropdown TItem="BitDropdownItem<string>" TValue="string"
+                                                 Items="UnitItems()"
+                                                 @bind-Value="input.UnitKey"
+                                                 AriaLabel="@name"
+                                                 Styles="@(new() { Root = "width:8rem" })" />
+                                    break;
+                                case AppSettingKind.Choice:
+                                    <BitDropdown TItem="BitDropdownItem<string>" TValue="string"
+                                                 Items="ChoiceItems(setting)"
+                                                 @bind-Value="input.Choice"
+                                                 AriaLabel="@name"
+                                                 Styles="@(new() { Root = "width:min(100%, 26rem)" })" />
+                                    break;
+                                default:
+                                    <BitTextField @bind-Value="input.Text"
+                                                  Immediate
+                                                  Multiline="@(setting.MaximumLength > 100)"
+                                                  Rows="3"
+                                                  MaxLength="@(setting.MaximumLength ?? -1)"
+                                                  AriaLabel="@name"
+                                                  Styles="@(new() { Root = "width:min(100%, 32rem)" })" />
+                                    break;
+                            }
+                            <BitButton AutoLoading
+                                       Class="save"
+                                       Variant="BitVariant.Outline"
+                                       Disabled="@(IsChanged(setting) is false)"
+                                       OnClick="WrapHandled(() => Save(setting))">
+                                @Localizer[nameof(AppStrings.Save)]
+                            </BitButton>
+                        </BitStack>
+
+                        @if (row is not null)
+                        {
+                            <BitStack Horizontal Wrap AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.25rem 0.75rem">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
+                                    @Localizer[nameof(AppStrings.QuotaDefaultPlaceholder), Show(setting, Fallback(setting))]
+                                </BitText>
+                                <BitButton AutoLoading
+                                           Size="BitSize.Small"
+                                           Variant="BitVariant.Text"
+                                           IconName="@BitIconName.Undo"
+                                           OnClick="WrapHandled(() => Reset(setting))">
+                                    @ResetText()
+                                </BitButton>
+                            </BitStack>
+                        }
+                    </section>
+                }
+            </BitStack>
+        }
+    }
+
+    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="technical-hint">
+        @Localizer[nameof(AppStrings.AppSettingsTechnicalHint)]
+    </BitText>
+</section>

@@ -13237,4 +13237,166 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="MaxFreeLicensesDescription" xml:space="preserve">
     <value>किसी उपयोगकर्ता को कितने प्रोजेक्ट के लिए मुफ़्त लाइसेंस मिलता है। यह हर टीम में गिना जाता है, चाहे कोई भी टीम इसे दे। इसे केवल वही सेट करते हैं जिनके पास “मुफ़्त लाइसेंस दें” है।</value>
   </data>
+  <data name="AppSettingsTitle" xml:space="preserve">
+    <value>ऐप सेटिंग्स</value>
+  </data>
+  <data name="AppSettingsSubTitle" xml:space="preserve">
+    <value>बिना नए डिप्लॉयमेंट के बदलें कि ऐप कैसे काम करता है</value>
+  </data>
+  <data name="AppSettingsQuotasHint" xml:space="preserve">
+    <value>किसी उपयोगकर्ता समूह या उपयोगकर्ता की अपनी सीमाएँ भी हो सकती हैं, उसके कोटा टैब पर:</value>
+  </data>
+  <data name="AppSettingsTechnicalHint" xml:space="preserve">
+    <value>तकनीकी सेटिंग्स, जैसे कनेक्शन स्ट्रिंग, कुंजियाँ और ईमेल व SMS सेवाएँ, यहाँ नहीं हैं। कोई AI एजेंट या डेवलपर उन्हें GitHub रिपॉज़िटरी के सीक्रेट्स और वेरिएबल्स में बदलता है, फिर बिना डाउनटाइम के ऐप को डिप्लॉय करता है।</value>
+  </data>
+  <data name="AppSettingsSaved" xml:space="preserve">
+    <value>सहेज लिया गया। सर्वर इसे 5 मिनट के भीतर लागू करता है, और डिवाइसों पर ऐप्स अपनी अगली शुरुआत से।</value>
+  </data>
+  <data name="AppSettingsChanged" xml:space="preserve">
+    <value>बदला गया</value>
+  </data>
+  <data name="AppSettingsResetToDefault" xml:space="preserve">
+    <value>डिफ़ॉल्ट पर लौटाएँ</value>
+  </data>
+  <data name="AppSettingsSeconds" xml:space="preserve">
+    <value>सेकंड</value>
+  </data>
+  <data name="AppSettingsMinutes" xml:space="preserve">
+    <value>मिनट</value>
+  </data>
+  <data name="AppSettingsHours" xml:space="preserve">
+    <value>घंटे</value>
+  </data>
+  <data name="AppSettingsDays" xml:space="preserve">
+    <value>दिन</value>
+  </data>
+  <data name="AppSettingInvalidValue" xml:space="preserve">
+    <value>यह {0} के लिए मान्य मान नहीं है।</value>
+  </data>
+  <data name="AppSettingGroupSecurity" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="AppSettingGroupAdvanced" xml:space="preserve">
+    <value>उन्नत</value>
+  </data>
+  <data name="FeatureAppSettingsManage" xml:space="preserve">
+    <value>ऐप सेटिंग्स बदलें</value>
+  </data>
+  <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
+    <value>ऐप सेटिंग्स पेज पर व्यावसायिक सेटिंग्स बदलें, जैसे पासवर्ड के नियम और साइन-इन कोड कितनी देर मान्य रहते हैं।</value>
+  </data>
+  <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
+    <value>पासवर्ड की न्यूनतम लंबाई</value>
+  </data>
+  <data name="AppSettingPasswordRequireDigit" xml:space="preserve">
+    <value>पासवर्ड में एक अंक होना चाहिए</value>
+  </data>
+  <data name="AppSettingPasswordRequireUppercase" xml:space="preserve">
+    <value>पासवर्ड में एक बड़ा अक्षर होना चाहिए</value>
+  </data>
+  <data name="AppSettingPasswordRequireLowercase" xml:space="preserve">
+    <value>पासवर्ड में एक छोटा अक्षर होना चाहिए</value>
+  </data>
+  <data name="AppSettingPasswordRequireNonAlphanumeric" xml:space="preserve">
+    <value>पासवर्ड में एक चिह्न होना चाहिए</value>
+  </data>
+  <data name="AppSettingEmailTokenLifetime" xml:space="preserve">
+    <value>ईमेल कोड की वैधता</value>
+  </data>
+  <data name="AppSettingPhoneNumberTokenLifetime" xml:space="preserve">
+    <value>SMS कोड की वैधता</value>
+  </data>
+  <data name="AppSettingResetPasswordTokenLifetime" xml:space="preserve">
+    <value>पासवर्ड रीसेट कोड की वैधता</value>
+  </data>
+  <data name="AppSettingTwoFactorTokenLifetime" xml:space="preserve">
+    <value>दो-चरणीय साइन-इन कोड की वैधता</value>
+  </data>
+  <data name="AppSettingOtpTokenLifetime" xml:space="preserve">
+    <value>साइन-इन कोड की वैधता</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetention" xml:space="preserve">
+    <value>अपुष्ट खातों को इतने समय तक रखें</value>
+  </data>
+  <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
+    <value>जिस खाते ने कभी अपना ईमेल या फ़ोन नंबर पुष्ट नहीं किया और कभी साइन इन नहीं किया, वह इतने समय बाद हटा दिया जाता है।</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
+    <value>एडमिन एक्सेस वाले डिवाइस</value>
+  </data>
+  <data name="AppSettingMaxPrivilegedSessionsCountDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता के कितने डिवाइस एक साथ वे पेज खोल सकते हैं जिन्हें विशेषाधिकार सत्र चाहिए, जैसे ये एडमिन पेज। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
+  </data>
+  <data name="AppSettingPrerenderEnabled" xml:space="preserve">
+    <value>पेजों को प्रीरेंडर करें</value>
+  </data>
+  <data name="AppSettingPrerenderEnabledDescription" xml:space="preserve">
+    <value>सर्वर हर पेज पढ़ने के लिए तैयार भेजता है, ताकि सर्च इंजन उसे इंडेक्स करें और विज़िटर ऐप लोड होने से पहले उसे देखें। बंद करने पर सर्वर कम काम करता है, पर ऐप शुरू होने तक पेज खाली रहता है।</value>
+  </data>
+  <data name="AppSettingServiceWorkerMode" xml:space="preserve">
+    <value>ऐप कैसे लोड होता है</value>
+  </data>
+  <data name="AppSettingServiceWorkerModeDescription" xml:space="preserve">
+    <value>क्या विज़िटर ऐप डाउनलोड होते समय प्रीरेंडर किया हुआ पेज देखते हैं, और क्या यह ऑफ़लाइन भी काम करता है। प्रीरेंडर किए पेज वाले मोड के लिए पेजों को प्रीरेंडर करें चालू होना चाहिए। विज़िटर को बदलाव उसकी अगली विज़िट से मिलता है।</value>
+  </data>
+  <data name="ServiceWorkerModeNoPrerender" xml:space="preserve">
+    <value>तुरंत शुरू करें, हर पेज खुलने पर डाउनलोड करें</value>
+  </data>
+  <data name="ServiceWorkerModeInitialPrerender" xml:space="preserve">
+    <value>सिर्फ़ पहली विज़िट पर प्रीरेंडर किया हुआ पेज</value>
+  </data>
+  <data name="ServiceWorkerModeAlwaysPrerender" xml:space="preserve">
+    <value>हर विज़िट पर प्रीरेंडर किया हुआ पेज</value>
+  </data>
+  <data name="ServiceWorkerModeFullOffline" xml:space="preserve">
+    <value>पहले सब कुछ डाउनलोड करें, फिर ऑफ़लाइन भी काम करें</value>
+  </data>
+  <data name="AppSettingsWholeApp" xml:space="preserve">
+    <value>पूरा ऐप</value>
+  </data>
+  <data name="AppSettingsCurrentTenant" xml:space="preserve">
+    <value>यह टीम</value>
+  </data>
+  <data name="AppSettingsWholeAppHint" xml:space="preserve">
+    <value>ये हर टीम पर लागू होती हैं। अगर किसी सेटिंग का टीम का अपना मान है, तो वही लागू होता है।</value>
+  </data>
+  <data name="AppSettingsTenantHint" xml:space="preserve">
+    <value>ये पूरे ऐप के मानों की जगह, सिर्फ़ इस टीम पर लागू होती हैं।</value>
+  </data>
+  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
+    <value>पूरे ऐप का मान इस्तेमाल करें</value>
+  </data>
+  <data name="AppSettingMaxTenantsCount" xml:space="preserve">
+    <value>उपयोगकर्ता द्वारा बनाई जा सकने वाली टीमें</value>
+  </data>
+  <data name="AppSettingMaxTenantsCountDescription" xml:space="preserve">
+    <value>कोई उपयोगकर्ता कितनी टीमों का एडमिन हो सकता है। उपयोगकर्ता समूह या उपयोगकर्ता का कोटा इस पर भारी पड़ता है।</value>
+  </data>
+  <data name="AppSettingGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
+    <value>सबसे लंबी वॉइस कॉल (मिनट)</value>
+  </data>
+  <data name="AppSettingMaxVoiceCallMinutesDescription" xml:space="preserve">
+    <value>किसी उपयोगकर्ता समूह या उपयोगकर्ता को इससे लंबी AI वॉइस कॉल नहीं मिलती, चाहे उनका कोटा कुछ भी कहे।</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDuration" xml:space="preserve">
+    <value>वॉइस कॉल की अवधि</value>
+  </data>
+  <data name="AppSettingRealtimeMaxCallDurationDescription" xml:space="preserve">
+    <value>उस उपयोगकर्ता के लिए AI वॉइस कॉल कितनी देर चलती है जिसके उपयोगकर्ता समूह वॉइस कॉल के मिनट तय नहीं करते।</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetention" xml:space="preserve">
+    <value>AI चैट की इमेज इतने समय तक रखें</value>
+  </data>
+  <data name="AppSettingAiChatImagesRetentionDescription" xml:space="preserve">
+    <value>AI चैट संदेशों के साथ जुड़ी इमेज इतने समय बाद हटा दी जाती हैं।</value>
+  </data>
+  <data name="AppSettingsOn" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="AppSettingsOff" xml:space="preserve">
+    <value>बंद</value>
+  </data>
 </root>

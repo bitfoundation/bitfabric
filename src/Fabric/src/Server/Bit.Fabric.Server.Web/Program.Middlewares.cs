@@ -3,6 +3,7 @@ using System.Runtime.Loader;
 using Microsoft.AspNetCore.Components.Endpoints;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using Yarp.ReverseProxy.Transforms;
 
 namespace Bit.Fabric.Server.Web;
@@ -19,7 +20,7 @@ public static partial class Program
             var configuration = app.Configuration;
             var env = app.Environment;
 
-            var settings = app.Services.GetRequiredService<ServerWebSettings>();
+            var settings = app.Services.GetRequiredService<IOptions<ServerWebSettings>>().Value;
 
             app.UseAppForwardedHeaders();
 
@@ -180,6 +181,8 @@ public static partial class Program
             }
 
             app.UseSiteMap();
+
+            app.MapAppSettingsCatalog();
 
             // Handle the rest of requests with blazor
             var blazorApp = app.MapRazorComponents<Components.App>()

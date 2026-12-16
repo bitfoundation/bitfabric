@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using System.Net;
 using System.Runtime.Loader;
+using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Components.Endpoints;
@@ -39,7 +40,7 @@ public static partial class Program
             var configuration = app.Configuration;
             var env = app.Environment;
 
-            var settings = app.Services.GetRequiredService<ServerWebSettings>();
+            var settings = app.Services.GetRequiredService<IOptions<ServerWebSettings>>().Value;
 
             app.UseAppForwardedHeaders();
 
@@ -299,6 +300,8 @@ public static partial class Program
             app.UseSiteMap();
 
             app.MapSecurityTxt();
+
+            app.MapAppSettingsCatalog();
 
             // Handle the rest of requests with blazor
             var blazorApp = app.MapRazorComponents<Components.App>()

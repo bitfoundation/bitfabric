@@ -1,6 +1,7 @@
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Bit.Fabric.Server.Web;
+using Microsoft.Extensions.Options;
 
 namespace Microsoft.AspNetCore.Builder;
 
@@ -19,7 +20,7 @@ public static class InstallerEndpoints
     {
         public WebApplication MapInstallers()
         {
-            var options = app.Services.GetRequiredService<ServerWebSettings>().Install;
+            var options = app.Services.GetRequiredService<IOptions<ServerWebSettings>>().Value.Install;
 
             // The settings go into the scripts once, at startup; InstallOptions allows only a version's characters in them
             var powerShell = Read("install.ps1", options);

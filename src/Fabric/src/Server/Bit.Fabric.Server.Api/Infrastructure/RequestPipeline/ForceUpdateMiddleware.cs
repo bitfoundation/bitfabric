@@ -1,9 +1,13 @@
 namespace Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 
-public class ForceUpdateMiddleware(RequestDelegate next, ServerApiSettings settings)
+/// <summary>
+/// Runs before authentication, so it reads the whole app's settings rather than the request's scoped
+/// <see cref="ServerApiSettings"/>, whose tenant isn't known yet.
+/// </summary>
+public class ForceUpdateMiddleware(RequestDelegate next, IOptions<ServerApiSettings> settings)
 {
     private readonly RequestDelegate next = next;
-    private readonly ServerApiSettings settings = settings;
+    private readonly ServerApiSettings settings = settings.Value;
 
     public async Task InvokeAsync(HttpContext context)
     {

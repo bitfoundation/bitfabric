@@ -56,7 +56,7 @@ public static class MonitoringHttp
         // follows a registry's redirect; its connections still go through the guard.
         services.AddHttpClient(RdapDomainRegistrationLookup.ClientName, (serviceProvider, httpClient) =>
         {
-            httpClient.Timeout = serviceProvider.GetRequiredService<ServerApiSettings>().Monitoring.ScanRequestTimeout;
+            httpClient.Timeout = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value.Monitoring.ScanRequestTimeout;
             httpClient.MaxResponseContentBufferSize = 1024 * 1024;
             httpClient.DefaultRequestHeaders.Accept.ParseAdd("application/rdap+json, application/json");
             httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("bitFabric-Monitoring/1.0 (+https://bitfabric.co)");
@@ -72,7 +72,7 @@ public static class MonitoringHttp
         // and no retries or attempt timeouts, since a page's run takes a minute and running it twice costs a Chrome.
         services.AddHttpClient(LighthouseClient.ClientName, (serviceProvider, httpClient) =>
         {
-            var settings = serviceProvider.GetRequiredService<ServerApiSettings>();
+            var settings = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value;
             if (string.IsNullOrWhiteSpace(settings.Monitoring.LighthouseUrl) is false)
             {
                 httpClient.BaseAddress = new Uri($"{settings.Monitoring.LighthouseUrl.TrimEnd('/')}/");
@@ -84,7 +84,7 @@ public static class MonitoringHttp
 
         services.AddHttpClient(ClientName, (serviceProvider, httpClient) =>
         {
-            var settings = serviceProvider.GetRequiredService<ServerApiSettings>();
+            var settings = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value;
             httpClient.Timeout = settings.Monitoring.RequestTimeout;
             // A report is a few KB; anything far bigger isn't one.
             httpClient.MaxResponseContentBufferSize = 1024 * 1024;
@@ -93,7 +93,7 @@ public static class MonitoringHttp
         // Configuring the shared handler rather than replacing it keeps ConfigureHttpClientDefaults' TLS floor here.
         .UseSocketsHttpHandler((handler, serviceProvider) =>
         {
-            var allowLocalAddresses = serviceProvider.GetRequiredService<ServerApiSettings>().Monitoring.AllowLocalAddresses;
+            var allowLocalAddresses = serviceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value.Monitoring.AllowLocalAddresses;
 
             // A redirect would arrive somewhere the guard never saw; the app's own address must answer.
             handler.AllowAutoRedirect = false;

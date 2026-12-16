@@ -24,7 +24,7 @@ public class PrivilegedSessionLimitTests : AppPageTest
         await using var otherDevicesServer = new AppTestServer();
         await otherDevicesServer.Build().Start(cancellationToken);
 
-        var limit = server.ApiApp.Services.GetRequiredService<ServerApiSettings>().Identity.MaxPrivilegedSessionsCount;
+        var limit = server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value.Identity.MaxPrivilegedSessionsCount;
         var user = await TestUser.Create(server, cancellationToken);
 
         // Confirming the account signed her in once; she starts on no device.

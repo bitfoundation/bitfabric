@@ -213,7 +213,7 @@ public class UserFeaturesAndQuotasTests
         await server.Build().Start(cancellationToken);
 
         //#if (signalR == true)
-        var maxVoiceCallMinutes = server.ApiApp.Services.GetRequiredService<ServerApiSettings>().MaxVoiceCallMinutes;
+        var maxVoiceCallMinutes = server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value.MaxVoiceCallMinutes;
         //#endif
 
         await using var adminClient = server.CreateAppClient();

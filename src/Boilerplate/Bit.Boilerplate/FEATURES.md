@@ -176,6 +176,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Public API for customers**: Your customers' developers integrate through a documented API.
 - **Resilient outside calls**: Calls to other services retry briefly and back off from one that's down.
 - **Configuration per environment**: Settings differ between development, test and production without code changes.
+- **Settings changed at runtime** (`specs/app-settings.md`): Admins change settings without a new release.
 - **Graceful shutdown**: Work in progress finishes when the server restarts.
 
 ## AI features
@@ -475,6 +476,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Client version known** (`specs/apps.md`): The server knows which app version each request comes from.
 - **Store rating prompt** (`specs/apps.md`): Happy users are asked to rate the app at the right moment.
 - **Feature flags** (`specs/users-and-groups.md`): Features turn on or off for some users without a release.
+- **Remote configuration** (`specs/app-settings.md`): The app's behavior changes from the server without a store release.
 - **Versioned releases**: Every release has a version number tied to its code.
 
 ## Performance & scale

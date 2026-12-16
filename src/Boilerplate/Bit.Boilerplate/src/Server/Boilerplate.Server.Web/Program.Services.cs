@@ -15,6 +15,7 @@ using StackExchange.Redis;
 //#endif
 //#endif
 using Boilerplate.Client.Web;
+using Boilerplate.Client.Core;
 using Boilerplate.Server.Shared;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Components.Server.Circuits;
@@ -147,7 +148,26 @@ public static partial class Program
             .Bind(configuration)
             .ValidateOnStart();
 
-        services.AddSingleton(sp => sp.GetRequiredService<IOptions<ServerWebSettings>>().Value);
+        //#if (api == "Integrated")
+        // The api's AppSettingsStore fills the source, and lets this process's settings through it too.
+        configuration.AddSavedAppSettings<ServerWebSettings>();
+        //#else
+        //#if (IsInsideProjectTemplate)
+        /*
+        //#endif
+        services.AddSingleton(configuration.AddSavedAppSettings<ServerWebSettings>());
+        services.AddHostedService<ServerWebAppSettingsRefresher>();
+        //#if (IsInsideProjectTemplate)
+        */
+        //#endif
+        //#endif
+
+        // Scoped, so a page rendered after a value was saved on the App settings page has it. A singleton, or code that
+        // runs once at startup, reads IOptions<ServerWebSettings> instead.
+        services.AddScoped(sp => sp.GetRequiredService<IOptionsMonitor<ServerWebSettings>>().CurrentValue);
+        services.AddScoped<ClientWebSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+        services.AddScoped<ClientCoreSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
+        services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerWebSettings>());
 
         AddBlazor(builder);
     }

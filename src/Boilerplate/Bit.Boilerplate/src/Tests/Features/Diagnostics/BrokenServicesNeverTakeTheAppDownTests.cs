@@ -247,7 +247,7 @@ public class BrokenServicesNeverTakeTheAppDownTests
     }
     //#if (signalR == true)
 
-    private sealed class FailingRealtimeCallClient() : OpenAIRealtimeCallClient(new ServerApiSettings(), null!)
+    private sealed class FailingRealtimeCallClient() : OpenAIRealtimeCallClient(Microsoft.Extensions.Options.Options.Create(new ServerApiSettings()), null!)
     {
         public override Task CreateClientSecret(JsonObject session, CancellationToken cancellationToken)
             => Task.FromException(new HttpRequestException("insufficient_quota"));

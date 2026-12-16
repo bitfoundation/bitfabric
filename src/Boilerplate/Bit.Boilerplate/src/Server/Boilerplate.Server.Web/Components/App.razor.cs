@@ -1,3 +1,5 @@
+using System.Text.Encodings.Web;
+using Boilerplate.Client.Web;
 using Boilerplate.Client.Core;
 using Boilerplate.Client.Core.Components.Layout;
 using Microsoft.AspNetCore.Components;
@@ -36,6 +38,18 @@ public partial class App
                                                 CookieRequestCultureProvider.MakeCookieValue(new(CultureInfo.CurrentUICulture)),
                                                 new() { IsEssential = true });
         }
+    }
+
+    /// <summary>
+    /// Stores the whole app's values the web client reads, as <see cref="SavedAppSettingsService"/> does. Written even when
+    /// there are none, so a value reset since the last visit is gone.
+    /// </summary>
+    private string SavedClientValuesScript()
+    {
+        var values = configuration.SavedAppSettings?.ValuesOf<ClientWebSettings>() ?? [];
+        var json = JsonSerializer.Serialize(values, AppJsonContext.Default.DictionaryStringString);
+
+        return $"localStorage.setItem('{SavedAppSettingsService.StorageKey}', '{JavaScriptEncoder.Default.Encode(json)}');";
     }
 }
 

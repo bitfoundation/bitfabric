@@ -88,7 +88,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
         // The server stops supporting the app's version, as after a deployment that raises the minimum, and the app's next
         // api call shows the panel that asks to update it.
         var appVersion = typeof(AppTelemetryContext).Assembly.GetName().Version ?? new Version(1, 0, 0);
-        var serverSettings = server.ApiApp.Services.GetRequiredService<ServerApiSettings>();
+        var serverSettings = server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value;
         serverSettings.SupportedAppVersions ??= new();
         serverSettings.SupportedAppVersions.MinimumSupportedWebAppVersion = new Version(appVersion.Major + 1, 0, 0);
 

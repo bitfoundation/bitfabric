@@ -151,6 +151,26 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "AppSettings",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                TenantId = table.Column<Guid>(type: "TEXT", nullable: true),
+                Key = table.Column<string>(type: "TEXT", maxLength: 256, nullable: false),
+                Value = table.Column<string>(type: "TEXT", maxLength: 4096, nullable: true),
+                Version = table.Column<long>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AppSettings", x => x.Id);
+                table.ForeignKey(
+                    name: "FK_AppSettings_Tenants_TenantId",
+                    column: x => x.TenantId,
+                    principalTable: "Tenants",
+                    principalColumn: "Id");
+            });
+
+        migrationBuilder.CreateTable(
             name: "Users",
             columns: table => new
             {
@@ -852,6 +872,25 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateIndex(
+            name: "IX_AppSettings_Key",
+            table: "AppSettings",
+            column: "Key",
+            unique: true,
+            filter: "[TenantId] IS NULL");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AppSettings_TenantId",
+            table: "AppSettings",
+            column: "TenantId");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AppSettings_Key_TenantId",
+            table: "AppSettings",
+            columns: new[] { "Key", "TenantId" },
+            unique: true,
+            filter: "[TenantId] IS NOT NULL");
+
+        migrationBuilder.CreateIndex(
             name: "IX_Categories_TenantId_Name",
             table: "Categories",
             columns: new[] { "TenantId", "Name" },
@@ -1171,6 +1210,9 @@ public partial class _20261116101143_Initial : Migration
     /// <inheritdoc />
     protected override void Down(MigrationBuilder migrationBuilder)
     {
+        migrationBuilder.DropTable(
+            name: "AppSettings");
+
         migrationBuilder.DropForeignKey(
             name: "FK_HangfireJob_HangfireState_StateId",
             schema: "jobs",

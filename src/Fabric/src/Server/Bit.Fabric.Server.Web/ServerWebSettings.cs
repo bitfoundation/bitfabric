@@ -53,7 +53,12 @@ public partial class ServerWebSettingsValidator : IValidateOptions<ServerWebSett
 
 public partial class WebAppRenderOptions
 {
+    [EditableSetting(nameof(AppStrings.AppSettingPrerenderEnabled), AppSettingGroup.Advanced, Description = nameof(AppStrings.AppSettingPrerenderEnabledDescription))]
     public bool PrerenderEnabled { get; set; }
+
+    /// <summary>How the service worker loads the app, which App.razor passes to it in its url (See service-worker.published.js).</summary>
+    [EditableSetting(nameof(AppStrings.AppSettingServiceWorkerMode), AppSettingGroup.Advanced, Description = nameof(AppStrings.AppSettingServiceWorkerModeDescription))]
+    public ServiceWorkerMode ServiceWorkerMode { get; set; }
 
     public BlazorWebAppMode BlazorMode { get; set; }
 
@@ -92,6 +97,28 @@ public partial class WebAppRenderOptions
         BlazorWebAppMode.BlazorSsr => null,
         _ => throw new NotImplementedException(),
     };
+}
+
+/// <summary>
+/// The modes of bit Bswup's service worker. The modes that fetch the document need <see cref="WebAppRenderOptions.PrerenderEnabled"/>.
+/// </summary>
+public enum ServiceWorkerMode
+{
+    /// <summary>Starts at once and downloads what each page needs as it is opened.</summary>
+    [Display(Name = nameof(AppStrings.ServiceWorkerModeNoPrerender))]
+    NoPrerender,
+
+    /// <summary>Shows the prerendered page on the first visit while the app downloads, and starts at once after that.</summary>
+    [Display(Name = nameof(AppStrings.ServiceWorkerModeInitialPrerender))]
+    InitialPrerender,
+
+    /// <summary>Shows the prerendered page on every visit while the app starts, at the cost of a prerender each time.</summary>
+    [Display(Name = nameof(AppStrings.ServiceWorkerModeAlwaysPrerender))]
+    AlwaysPrerender,
+
+    /// <summary>Downloads the whole app first, then runs it, offline too.</summary>
+    [Display(Name = nameof(AppStrings.ServiceWorkerModeFullOffline))]
+    FullOffline
 }
 
 /// <summary>

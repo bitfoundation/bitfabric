@@ -68,6 +68,7 @@ using Medallion.Threading;
 using CommunityToolkit.Datasync.Server;
 //#endif
 using Boilerplate.Server.Api.Features.Statistics;
+using Boilerplate.Server.Api.Features.AppSettings;
 using Boilerplate.Shared.Infrastructure.Resources;
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
@@ -470,12 +471,33 @@ public static partial class Program
             .Bind(configuration)
             .ValidateOnStart();
 
-        services.AddSingleton(sp =>
+        services.AddSingleton(configuration.AddSavedAppSettings<ServerApiSettings>());
+        services.AddSingleton<AppSettingsStore>();
+        services.AddHostedService<AppSettingsRefresher>();
+
+        // Scoped, so it carries the values saved on the App settings page, the request's tenant's included. A singleton,
+        // or a middleware that runs before authentication, injects IOptions<ServerApiSettings> instead.
+        services.AddScoped(sp =>
         {
-            ServerApiSettings settings = new();
-            configuration.Bind(settings);
-            return settings;
+            //#if (multitenant == true)
+            var store = sp.GetRequiredService<AppSettingsStore>();
+
+            if (store.HasTenantValues && sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not null)
+            {
+                try
+                {
+                    return store.GetSettings(sp.GetRequiredService<TenantProvider>().GetCurrentTenantId());
+                }
+                catch (BadRequestException)
+                {
+                    // An anonymous request from a host no tenant has, such as a health probe: the whole app's settings.
+                }
+            }
+
+            //#endif
+            return sp.GetRequiredService<IOptionsMonitor<ServerApiSettings>>().CurrentValue;
         });
+        services.AddScoped<SharedSettings>(sp => sp.GetRequiredService<ServerApiSettings>());
 
         services.AddEndpointsApiExplorer();
 

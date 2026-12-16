@@ -18,7 +18,7 @@ public partial class AppJwtSecureDataFormat
     private readonly ILogger<AppJwtSecureDataFormat> logger;
     private readonly TokenValidationParameters validationParameters;
 
-    public AppJwtSecureDataFormat(ServerApiSettings appSettings,
+    public AppJwtSecureDataFormat(IOptions<ServerApiSettings> appSettingsOptions,
         IHostEnvironment env,
         IConfiguration configuration,
         IHttpContextAccessor httpContextAccessor,
@@ -28,7 +28,7 @@ public partial class AppJwtSecureDataFormat
     {
         this.logger = logger;
         this.tokenType = tokenType;
-        this.appSettings = appSettings;
+        appSettings = appSettingsOptions.Value;
         this.timeProvider = timeProvider;
         this.httpContextAccessor = httpContextAccessor;
 

@@ -209,8 +209,11 @@ domain and the services of section 5. Then go through the steps with them.
 ## 4. How the web app is served
 
 Settle this with the user before the pipeline, since it decides what gets built and deployed. Ask in terms of their
-business, and only what the project doesn't answer by itself. It decides prerendering, the response cache and the
-service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js`).
+business, and only what the project doesn't answer by itself. It decides the response cache, and the starting values
+of prerendering (`WebAppRender:PrerenderEnabled`) and of the service worker's mode (`WebAppRender:ServiceWorkerMode`),
+which App.razor passes to `src/Client/Boilerplate.Client.Web/wwwroot/service-worker.published.js`. Those two are also on
+the App settings page (`specs/app-settings.md`), under Advanced, where a global admin changes them later without a
+deployment; the response cache isn't, so settle it here even when prerendering starts off.
 
 - **Should search engines find this app's pages?** Look at the project first. An app whose pages all sit behind
   sign-in, such as an admin panel or an internal tool, doesn't need them, and that takes no question. Ask only when
@@ -218,11 +221,11 @@ service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service
   you mean this app's own pages: the user may already run another site, on WordPress for instance, that this choice
   doesn't touch.
 <!--#if (offlineDb == true)-->
-- **Not needed** (the template's default): prerendering stays off and `self.mode` stays `FullOffline`, which downloads
+- **Not needed** (the template's default): prerendering stays off and the mode stays `FullOffline`, which downloads
   every file first so the app works offline. If the user wants the interface itself served from a CDN, the standalone
   client (`src/Client/Boilerplate.Client.Web`) can go to
 <!--#else-->
-- **Not needed** (the template's default): prerendering stays off and `self.mode` stays `NoPrerender`. If the user
+- **Not needed** (the template's default): prerendering stays off and the mode stays `NoPrerender`. If the user
   wants the interface itself served from a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
 <!--#endif-->
   Cloudflare Pages or Azure Static Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that
@@ -230,7 +233,7 @@ service worker's `self.mode` (`src/Client/Boilerplate.Client.Web/wwwroot/service
   site's origin in `TrustedOrigins`, and the sitemaps, the per-page titles and real 404 pages are gone. Recommend it
   only when that trade is worth it to the user.
 - **Needed**: prerendering on (`WebAppRender:PrerenderEnabled`), so crawlers and link previews get each page's title,
-  description and structured data, and visitors see the page before the app has loaded, with `self.mode` at
+  description and structured data, and visitors see the page before the app has loaded, with the mode at
   `InitialPrerender`, or `AlwaysPrerender` to prerender every load, not only the first.
 <!--#if (offlineDb == true)-->
   Both download files only as pages ask for them, so the app no longer works offline the way `FullOffline` makes it.
@@ -482,8 +485,8 @@ have taken requests, so a failure from then on leaves the database ahead and und
 - Check that the workflows still do this, since a team may have changed them since the project was created, and that
   the Test CD runs on a `test-<commit>` tag, and the Production CD on a `v<Version>` tag of `main`.
 - Set every variable and secret the CD reads for this project's options (section 6).
-- Carry what section 4 decided into the settings: prerendering and the caching flags, each a secret of its own
-  (section 6), and `self.mode` into `service-worker.published.js`.
+- Carry what section 4 decided into the settings: prerendering, the service worker's mode and the caching flags, each
+  a secret of its own (section 6).
 - If section 4 chose a static host for the client, add a job that publishes `src/Client/Boilerplate.Client.Web` and
   uploads its `wwwroot` there.
 - The first deployment needs the project's first migration, which `bit new` creates as `Initial`.

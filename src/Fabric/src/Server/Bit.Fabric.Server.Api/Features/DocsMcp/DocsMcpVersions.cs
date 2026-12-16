@@ -5,10 +5,10 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 /// DocsMcpCodeIndexer finishes indexing it. Every source code tool call reads it. None until the first one is ready, and on
 /// a server with no index configured, when <see cref="Unavailable"/> says why.
 /// </summary>
-public sealed class DocsMcpVersions(ServerApiSettings settings)
+public sealed class DocsMcpVersions(IOptions<ServerApiSettings> settings)
 {
     // One record, so a reader never sees a new generation next to the version served before it.
-    private Snapshot snapshot = new(null, 0, string.IsNullOrWhiteSpace(settings.DocsMcp.CodeIndex.DataDirectoryPath)
+    private Snapshot snapshot = new(null, 0, string.IsNullOrWhiteSpace(settings.Value.DocsMcp.CodeIndex.DataDirectoryPath)
         ? "this server has no source code index configured"
         : "the source code index is still being built; retry in a few minutes");
 

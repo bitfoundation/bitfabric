@@ -8,9 +8,9 @@ namespace Boilerplate.Server.Api.Features.Chatbot.VoiceCall;
 /// OpenAI Realtime calls: created from the browser's offer with the server's key, then joined over a sideband WebSocket
 /// (https://developers.openai.com/api/docs/guides/voice-server-controls). Virtual, so tests can stand in for the provider.
 /// </summary>
-public class OpenAIRealtimeCallClient(ServerApiSettings appSettings, IHttpClientFactory httpClientFactory)
+public class OpenAIRealtimeCallClient(IOptions<ServerApiSettings> appSettings, IHttpClientFactory httpClientFactory)
 {
-    private OpenAIOptions Options => appSettings.AI?.OpenAI ?? throw new InvalidOperationException("The AI:OpenAI configuration section is required.");
+    private OpenAIOptions Options => appSettings.Value.AI?.OpenAI ?? throw new InvalidOperationException("The AI:OpenAI configuration section is required.");
 
     public virtual async Task<RealtimeCall> CreateCall(string offerSdp, JsonObject session, string safetyIdentifier, CancellationToken cancellationToken)
     {

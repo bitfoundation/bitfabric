@@ -1,4 +1,5 @@
 using System.Reflection;
+using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Attachments;
 using Bit.Fabric.Server.Api.Features.Identity.OAuth.Models;
 using Bit.Fabric.Server.Api.Features.Licensing.Models;
@@ -46,6 +47,8 @@ public partial class AppDbContext
     public DbSet<OAuthGrant> OAuthGrants { get; set; } = default!;
 
     public DbSet<DataProtectionKey> DataProtectionKeys { get; set; } = default!;
+
+    public DbSet<AppSetting> AppSettings { get; set; } = default!;
 
     /// <summary>The teams' projects, and who works on each (See Project).</summary>
     public DbSet<Project> Projects { get; set; } = default!;

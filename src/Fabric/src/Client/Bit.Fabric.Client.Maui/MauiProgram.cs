@@ -51,6 +51,8 @@ public static partial class MauiProgram
             builder.UseLocalNotification();
         }
 
+        SavedAppSettingsService.Load(builder.Configuration.AddSavedAppSettings<ClientMauiSettings>(), () => Preferences.Get(SavedAppSettingsService.StorageKey, null));
+
         builder.ConfigureServices();
 
         builder.ConfigureLifecycleEvents(lifecycle =>

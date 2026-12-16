@@ -9,7 +9,7 @@ namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 /// The one tool of /public-mcp that writes rather than reads: it emails what an agent reports to the team that maintains the
 /// bit platform, at <see cref="DocsMcpOptions.FeedbackEmailAddress"/>. A singleton, for the limit it keeps per caller.
 /// </summary>
-public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeedbackTool> logger) : IDisposable
+public class DocsMcpFeedbackTool(IOptions<ServerApiSettings> settings, ILogger<DocsMcpFeedbackTool> logger) : IDisposable
 {
     public const string ToolName = "SendBitPlatformFeedback";
 
@@ -86,7 +86,7 @@ public class DocsMcpFeedbackTool(ServerApiSettings settings, ILogger<DocsMcpFeed
     /// <param name="cancellationToken">Ends the call.</param>
     public async ValueTask<CallToolResult> Call(CallToolRequestParams request, DocsMcpConnection connection, IServiceProvider requestServices, CancellationToken cancellationToken)
     {
-        var teamAddress = settings.DocsMcp.FeedbackEmailAddress;
+        var teamAddress = settings.Value.DocsMcp.FeedbackEmailAddress;
 
         if (string.IsNullOrWhiteSpace(teamAddress))
             return DocsMcpToolResults.Failed($"This server has no channel to the team configured, so nothing was sent. Open an issue on {IssuesUrl} instead.");

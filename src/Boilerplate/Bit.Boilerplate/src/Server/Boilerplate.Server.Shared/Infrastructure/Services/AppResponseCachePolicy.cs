@@ -26,6 +26,12 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
     private const int MaxCacheTagLength = 1024;
 
     /// <summary>
+    /// The second tag of every cached response, which purges them all at once, such as after a setting every page may
+    /// show changed on the App settings page. A path tag starts with a slash, so none is ever the same.
+    /// </summary>
+    public const string AllResponsesCacheTag = "all-responses";
+
+    /// <summary>
     /// The tag both the ASP.NET Core output cache entry and the CDN edge entry are stored under, so that a single
     /// <c>ResponseCacheService.PurgeCache("/product/5")</c> invalidates both.
     /// </summary>
@@ -249,7 +255,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
                 // What ResponseCacheService.PurgeCache purges the edge entry by. Unlike a purge by URL, a purge by tag
                 // reaches every query string variant the URL was cached under and every hostname of the zone in a
                 // single API call, which also keeps the purge within the rate limit of Cloudflare's free plan.
-                context.HttpContext.Response.Headers[CacheTagHeaderName] = cacheTag;
+                context.HttpContext.Response.Headers[CacheTagHeaderName] = $"{cacheTag},{AllResponsesCacheTag}";
             }
 
             context.HttpContext.Response.OnStarting(static state =>
@@ -283,6 +289,7 @@ public partial class AppResponseCachePolicy(IHostEnvironment env, ServerSharedSe
         if (outputCacheTtl > 0)
         {
             context.Tags.Add(cacheTag);
+            context.Tags.Add(AllResponsesCacheTag);
             context.AllowCacheLookup = true;
             context.AllowCacheStorage = true;
             context.ResponseExpirationTimeSpan = TimeSpan.FromSeconds(outputCacheTtl);
