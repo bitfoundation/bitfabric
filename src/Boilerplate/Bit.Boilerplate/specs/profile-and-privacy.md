@@ -57,3 +57,4 @@ What users keep about themselves, and what they control about their data. In Set
 
 - The terms page names bit platform as the controller, with its address, phone and email, and leaves the retention of technical logs unstated. A project replaces both before it ships.
 - An admin's export of a user's data is recorded only as a warning in the logs. A record of it that deleting the account doesn't erase doesn't exist yet.
+- **Can a user remove a birth date or gender they saved while the switch is off?** The profile no longer shows them and the server keeps them, so today only deleting the account removes them.

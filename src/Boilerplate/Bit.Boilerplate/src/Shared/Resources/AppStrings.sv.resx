@@ -2933,6 +2933,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AppSettingGroupFeatures" xml:space="preserve">
     <value>Funktioner</value>
   </data>
+    <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI-chatt</value>
   </data>
@@ -2945,6 +2946,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AppSettingVoiceCallsDescription" xml:space="preserve">
     <value>Vem som kan prata med AI:n, så länge som kvoten för deras användargrupp tillåter. Samtal kostar mer än chatten, så att stänga av dem sänker den kostnaden direkt. De är avstängda när AI-chatten är det.</value>
   </data>
+    <!--#endif -->
   <data name="AppSettingSignUp" xml:space="preserve">
     <value>Öppen registrering</value>
   </data>
@@ -2972,9 +2974,11 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="SignUpClosed" xml:space="preserve">
     <value>Den här appen tar inte emot nya konton just nu.</value>
   </data>
+    <!--#if (multitenant == true) -->
   <data name="SignUpClosedInvitationHint" xml:space="preserve">
     <value>Om du har blivit inbjuden loggar du in med den e-postadress eller det telefonnummer som inbjudan skickades till.</value>
   </data>
+    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Exempel</value>
   </data>

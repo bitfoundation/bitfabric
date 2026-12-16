@@ -91,6 +91,11 @@
     align-self: start;
 }
 
+// A visitor the AI chat switch leaves out has no assistant to ask, so the prompt takes the whole row.
+.afc-step:not(.afc-step-side):last-child {
+    grid-column: 1 / -1;
+}
+
 .afc-prompt {
     gap: 0.5rem;
     display: flex;

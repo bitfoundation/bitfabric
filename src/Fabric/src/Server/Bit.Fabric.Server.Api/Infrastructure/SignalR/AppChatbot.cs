@@ -248,8 +248,8 @@ public partial class AppChatbot
     {
         retryAfter = null;
 
-        if (appSettings.FeatureSwitches.AiChat.Allows(user) is false)
-            return appSettings.FeatureSwitches.AiChat is FeatureAccess.Off ? new ForbiddenException(localizer[nameof(AppStrings.FeatureTurnedOff)]) : new UnauthorizedException();
+        if (FeatureSwitchAttribute.Refusal(appSettings.FeatureSwitches.AiChat, user, localizer) is { } turnedOff)
+            return turnedOff;
 
         // The question is the last message, the user's; anything else is a request this panel never sends.
         if (request.Messages is not [.., { Role.IsUser: true } question] || question.GetText().Length > AiChatMessage.MaxContentLength)

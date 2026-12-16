@@ -344,7 +344,6 @@ public partial class FeaturesPage
         LinkText: Localizer[nameof(AppStrings.ForSeeEveryAgent)], LinkUrl: CultureInfoManager.GetCurrentCultureUrl(PageUrls.For))
     ];
 
-    /// <summary>A few lines rather than a film.</summary>
     private AppHomeNote FeatureSwitchesNote => field ??= new(
         Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOffLead)],
         [
@@ -355,6 +354,7 @@ public partial class FeaturesPage
         ],
         Localizer[nameof(AppStrings.AppHomeSwitchFeaturesOffAfter)]);
 
+    /// <summary>A few lines rather than a film.</summary>
     private AppHomeNote DatabaseNote => field ??= new(
         Localizer[nameof(AppStrings.AppHomeYourAppComesWithPostgreSQLFastProven)],
         [],

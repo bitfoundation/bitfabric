@@ -24,9 +24,30 @@ public class FeatureSwitchesTests
         Assert.IsEmpty(AppSettingsCatalog.Filter(typeof(SharedSettings), [new("FeatureSwitches:VoiceCalls", "Everyone")]));
     }
 
+    /// <summary>A chat that is off takes no image either, whatever an older app still sends.</summary>
+    [TestMethod]
+    public async Task ATurnedOffChatTakesNoImage()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestConfiguration: configuration => configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Off)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+        using var form = new MultipartFormDataContent();
+        using var picture = new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 64, 64));
+        picture.Headers.ContentType = new("image/png");
+        form.Add(picture, "file", "picture.png");
+
+        await Assert.ThrowsExactlyAsync<ForbiddenException>(() => client.HttpClient.PostAsync("api/v1/Attachment/UploadAiChatImage", form, cancellationToken));
+    }
+
     /// <summary>
-    /// With sign-up closed, no way in creates an account: signing up, nor a one-time code or a magic link for an address
-    /// that has none. An account that exists, such as an invitee's, still confirms and signs in.
+    /// With sign-up closed, no way in creates an account: signing up, nor a password, a one-time code or a magic link for
+    /// an address that has none. Signing up answers an address that has an account the same, so it tells no one which
+    /// have one, and that account, such as an invitee's, still confirms and signs in.
     /// </summary>
     [TestMethod]
     public async Task ClosedSignUpCreatesNoAccount()
@@ -41,12 +62,15 @@ public class FeatureSwitchesTests
 
         var newcomer = MagicLinkSignInUtils.NewTestEmail();
 
-        await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SignUp(new()
+        Task SignUp(string email) => identityController.SignUp(new()
         {
             UserName = Guid.NewGuid().ToString(),
-            Email = newcomer,
+            Email = email,
             Password = "Newcomer-Password-1"
-        }, cancellationToken));
+        }, cancellationToken);
+
+        var refusedNewcomer = await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignUp(newcomer));
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SignIn(new() { Email = newcomer, Password = "Newcomer-Password-1" }, cancellationToken));
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { Email = newcomer }, null, cancellationToken));
         Assert.IsFalse(await HasAccount(server, newcomer), "Closed sign-up created an account.");
 
@@ -64,6 +88,9 @@ public class FeatureSwitchesTests
             await scope.ServiceProvider.GetRequiredService<UserManager<User>>().CreateUserWithMembersRole(new IdentityRequestDto { Email = invitee });
         }
 
+        var refusedInvitee = await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignUp(invitee));
+        Assert.AreEqual(refusedNewcomer.Message, refusedInvitee.Message, "Signing up told an address that has an account from one that has none.");
+
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { Email = invitee }, null, cancellationToken), "An unconfirmed account is asked to confirm first.");
         var confirmation = await server.WaitForCapturedEmail(invitee, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
         var tokens = await identityController.ConfirmEmail(new() { Email = invitee, Token = confirmation.Token }, cancellationToken);
@@ -71,7 +98,7 @@ public class FeatureSwitchesTests
         Assert.IsFalse(string.IsNullOrEmpty(tokens.AccessToken), "The invitee couldn't sign in.");
     }
 
-    /// <summary>With the switch off, the profile keeps the birth date and gender it has, whatever an older app still sends.</summary>
+    /// <summary>With the switch off, the profile keeps the birth date and gender it has, whatever an older app still sends, other values or none.</summary>
     [TestMethod]
     public async Task BirthDateAndGenderStayWhenTheSwitchIsOff()
     {
@@ -81,21 +108,34 @@ public class FeatureSwitchesTests
         await server.Build(configureTestConfiguration: configuration => configuration["FeatureSwitches:BirthDateAndGender"] = "false").Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
-        await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+        var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
+
+        var birthDate = new DateTimeOffset(1990, 5, 4, 0, 0, 0, TimeSpan.Zero);
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var user = await dbContext.Users.IgnoreQueryFilters().SingleAsync(u => u.Id == userId, cancellationToken);
+            user.BirthDate = birthDate;
+            user.Gender = Gender.Female;
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
 
         var userController = client.GetController<IUserController>();
 
-        var updated = await userController.Update(new() { FullName = "Sara", BirthDate = new DateTimeOffset(1990, 5, 4, 0, 0, 0, TimeSpan.Zero), Gender = Gender.Female }, cancellationToken);
+        var updated = await userController.Update(new() { FullName = "Sara", BirthDate = new DateTimeOffset(2001, 1, 1, 0, 0, 0, TimeSpan.Zero), Gender = Gender.Male }, cancellationToken);
 
         Assert.AreEqual("Sara", updated.FullName);
-        Assert.IsNull(updated.BirthDate);
-        Assert.IsNull(updated.Gender);
+        Assert.AreEqual(birthDate, updated.BirthDate);
+        Assert.AreEqual(Gender.Female, updated.Gender);
+
+        updated = await userController.Update(new() { FullName = "Sara" }, cancellationToken);
+
+        Assert.AreEqual(birthDate, updated.BirthDate, "An update without a birth date cleared it.");
+        Assert.AreEqual(Gender.Female, updated.Gender, "An update without a gender cleared it.");
     }
 
-    /// <summary>
-    /// The server refuses what a switch turns off, whatever the app still shows: a call while calls or the chat are off,
-    /// and a question in the chat from a visitor who isn't signed in while the chat is for signed-in users.
-    /// </summary>
+    /// <summary>The server refuses a call while calls or the chat are off, whatever the app still shows.</summary>
     [TestMethod]
     [DataRow("FeatureSwitches:VoiceCalls")]
     [DataRow("FeatureSwitches:AiChat")]
@@ -115,6 +155,7 @@ public class FeatureSwitchesTests
         Assert.IsEmpty(realtime.Calls, "A call reached the provider while it was off.");
     }
 
+    /// <summary>A chat for signed-in users answers no question from a visitor who isn't signed in, whatever the app still shows.</summary>
     [TestMethod]
     public async Task AChatForSignedInUsersAnswersNoVisitor()
     {

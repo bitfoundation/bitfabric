@@ -35,6 +35,9 @@ public partial class IdentityController : AppControllerBase, IIdentityController
     {
         request.PhoneNumber = phoneService.NormalizePhoneNumber(request.PhoneNumber);
 
+        // Before the lookup, so a closed sign-up answers every address alike and tells no one which have an account.
+        EnsureSignUpIsOpen();
+
         // Attempt to locate an existing user using either their email address or phone number. The enforcement of a unique username policy is integral to the aspnetcore identity framework.
         var existingUser = await userManager.FindUser(new() { Email = request.Email, PhoneNumber = request.PhoneNumber });
         if (existingUser is not null)
@@ -59,8 +62,6 @@ public partial class IdentityController : AppControllerBase, IIdentityController
 
             return;
         }
-
-        EnsureSignUpIsOpen();
 
         var userToAdd = new User { LockoutEnabled = true };
 

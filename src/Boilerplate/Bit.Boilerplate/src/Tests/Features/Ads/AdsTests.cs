@@ -132,6 +132,7 @@ public class AdsTests
         ctx.Services.AddSingleton<IConfiguration>(configuration);
         ctx.Services.AddLogging();
         ctx.Services.AddClientWebProjectServices(configuration);
+        ctx.Services.AddCascadingAuthenticationState();
         ctx.Services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
         ctx.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("http://localhost/") });
         ctx.Services.AddBrowserlessClientServices();
