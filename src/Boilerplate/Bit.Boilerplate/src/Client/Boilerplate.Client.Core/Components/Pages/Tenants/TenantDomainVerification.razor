@@ -9,7 +9,7 @@
         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem" FitHeight>
             <BitTag Variant="BitVariant.Outline" Color="BitColor.Success" IconName="@BitIconName.SkypeCircleCheck"
                     Text="@Localizer[nameof(AppStrings.TenantDomainVerified)]" />
-            <BitText Typography="BitTypography.Body2" Class="app-latin-digits">@Tenant.Domain</BitText>
+            <BitText Typography="BitTypography.Body2" Class="app-latin-digits"><bdi dir="ltr">@Tenant.Domain</bdi></BitText>
         </BitStack>
     }
     else
@@ -23,7 +23,7 @@
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                             <BitStack Gap="0" Grows>
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@label</BitText>
-                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits" Style="word-break:break-all">@value</BitText>
+                                <BitText Typography="BitTypography.Body2" Class="app-latin-digits" Style="word-break:break-all"><bdi dir="ltr">@value</bdi></BitText>
                             </BitStack>
                             <BitButton IconOnly Variant="BitVariant.Text"
                                        OnClick="WrapHandled(() => Copy(value))"
