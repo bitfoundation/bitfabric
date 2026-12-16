@@ -47,6 +47,7 @@ namespace Boilerplate.Shared.Features.Identity;
 [JsonSerializable(typeof(SendNotificationToRoleDto))]
 //#endif
 [JsonSerializable(typeof(VerifyWebAuthnAndSignInRequestDto))]
+[JsonSerializable(typeof(IdTokenSignInRequestDto))]
 [JsonSerializable(typeof(WebAuthnAssertionOptionsRequestDto))]
 public partial class IdentityJsonContext : JsonSerializerContext
 {

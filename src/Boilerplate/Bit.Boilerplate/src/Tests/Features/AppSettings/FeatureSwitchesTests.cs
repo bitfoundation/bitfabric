@@ -51,22 +51,28 @@ public class FeatureSwitchesTests
     //#endif
 
     /// <summary>
-    /// With sign-up closed, no way in creates an account: signing up, nor a password, a one-time code or a magic link for
-    /// an address that has none. Signing up answers an address that has an account the same, so it tells no one which
+    /// With sign-up closed, no way in creates an account: signing up, nor a password, a one-time code, a magic link or
+    /// Google's or Apple's own sign-in for an address that has none. Signing up answers an address that has an account the same, so it tells no one which
     /// have one, and that account, such as an invitee's, still confirms and signs in.
     /// </summary>
     [TestMethod]
     public async Task ClosedSignUpCreatesNoAccount()
     {
         var cancellationToken = TestContext.CancellationToken;
+        using var providers = new Identity.IdTokenStandIn();
 
         await using var server = new AppTestServer();
         await server.Build(configureTestServices: services =>
         {
+            providers.Serve(services);
             //#if (captcha == "reCaptcha")
             Identity.RecaptchaStandIn.AcceptEveryAnswer(services);
             //#endif
-        }, configureTestConfiguration: configuration => configuration["FeatureSwitches:SignUp"] = "false").Start(cancellationToken);
+        }, configureTestConfiguration: configuration =>
+        {
+            providers.Configure(configuration);
+            configuration["FeatureSwitches:SignUp"] = "false";
+        }).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         var identityController = client.GetController<IIdentityController>();
@@ -86,6 +92,7 @@ public class FeatureSwitchesTests
         var refusedNewcomer = await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignUp(newcomer));
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SignIn(new() { Email = newcomer, Password = "Newcomer-Password-1" }, cancellationToken));
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { Email = newcomer }, null, cancellationToken));
+        await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SignInWithIdToken(new() { Provider = "Google", IdToken = providers.Google(Guid.NewGuid().ToString("N"), newcomer) }, cancellationToken));
         Assert.IsFalse(await HasAccount(server, newcomer), "Closed sign-up created an account.");
 
         // ---- An account made another way, as an invitation makes one, still confirms and signs in ----

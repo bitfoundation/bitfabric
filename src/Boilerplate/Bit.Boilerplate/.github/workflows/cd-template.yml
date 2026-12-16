@@ -455,6 +455,12 @@ jobs:
             jq -r 'to_entries[] | select(.key | contains("__") or . == "APP_VERSION") | "variable\t\(.key)\t\(.value | @base64)"' <<< "$VARIABLES"
             jq -r 'to_entries[] | select(.key | contains("__") or . == "APP_VERSION") | "secret\t\(.key)\t\(.value | @base64)"' <<< "$SECRETS"
           )
+
+          # Apple's sign-in sheet in the iOS app names its tokens for the bundle id the iOS job builds the app with, unless a setting of its own names another.
+          apple_bundle="${settings_file[SERVERAPI]}:AUTHENTICATION__APPLE__APPBUNDLEIDENTIFIER"
+          if [[ -n "$APP_ID" && -z "${set_by[$apple_bundle]:-}" ]]; then
+            setting "${settings_file[SERVERAPI]}" Authentication__Apple__AppBundleIdentifier "$APP_ID" APP_ID
+          fi
           #if (notification == true)
 
           # iOS pushes go to the bundle id the iOS job builds the app with, unless a setting of its own names another.
