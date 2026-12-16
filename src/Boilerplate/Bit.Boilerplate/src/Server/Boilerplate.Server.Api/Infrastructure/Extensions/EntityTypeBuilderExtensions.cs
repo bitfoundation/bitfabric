@@ -26,6 +26,22 @@ public static class EntityTypeBuilderExtensions
             index.HasFilter($"[{columnName}] IS NOT NULL");
             //#endif
             //#endif
+            //#if (IsInsideProjectTemplate == true)
+            /*
+            //#endif
+            //#if (database == "MySql")
+            // MySQL has no filtered index: one filtered on a column it doesn't hold can't stay unique, so the app keeps those rows single.
+            var body = property.Body is UnaryExpression { NodeType: ExpressionType.Convert } unary ? unary.Operand : property.Body;
+            string[] indexedColumns = body is NewExpression { Members: { } members } ? [.. members.Select(member => member.Name)] : [GetMemberName(property)];
+
+            if (filterColumn is not null && indexedColumns.Contains(GetMemberName(filterColumn)) is false)
+            {
+                index.IsUnique(false);
+            }
+            //#endif
+            //#if (IsInsideProjectTemplate == true)
+            */
+            //#endif
 
             return index;
         }
