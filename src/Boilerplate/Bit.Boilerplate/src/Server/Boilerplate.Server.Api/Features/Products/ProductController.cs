@@ -88,6 +88,11 @@ public partial class ProductController : AppControllerBase, IProductController
         entityToAdd.HasPrimaryImage = await DbContext.Attachments
             .AnyAsync(att => att.Id == entityToAdd.Id && att.Kind == AttachmentKind.ProductPrimaryImageMedium, cancellationToken);
 
+        //#if (database != "PostgreSQL" && database != "SqlServer")
+        // Without a database sequence, the ShortId follows the highest one, and the unique index refuses a second product that read the same.
+        entityToAdd.ShortId = (await DbContext.Products.IgnoreQueryFilters().MaxAsync(p => (int?)p.ShortId, cancellationToken) ?? 0) + 1;
+        //#endif
+
         await DbContext.Products.AddAsync(entityToAdd, cancellationToken);
 
         await Validate(entityToAdd, cancellationToken);

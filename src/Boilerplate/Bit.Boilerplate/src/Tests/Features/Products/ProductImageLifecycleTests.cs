@@ -12,8 +12,8 @@ using Boilerplate.Server.Shared.Infrastructure.Services;
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// <c>DoNotParallelize</c>: products are created through the real <c>ProductController.Create</c>, whose ShortId comes
-/// from a coarse clock reading on a provider without its sequence, so two creates close together collide.
+/// <c>DoNotParallelize</c>: products are created through the real <c>ProductController.Create</c>, whose ShortId follows
+/// the highest one on a provider without its sequence, so two creates at the same moment collide.
 /// </summary>
 [TestClass, DoNotParallelize]
 public class ProductImageLifecycleTests
