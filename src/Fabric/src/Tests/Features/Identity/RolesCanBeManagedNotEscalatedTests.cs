@@ -93,13 +93,13 @@ public class RolesCanBeManagedNotEscalatedTests
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.FallbackTenantId, UserId = managerId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
+            await dbContext.TenantMemberships.AddAsync(new() { TenantId = TenantConfiguration.SeededTenantId, UserId = managerId, AcceptedOn = DateTimeOffset.UtcNow }, cancellationToken);
             await dbContext.SaveChangesAsync(cancellationToken);
         }
 
         await roles.ToggleUserRole(new() { UserId = managerId, RoleId = managersRoleId }, cancellationToken);
 
-        Assert.IsTrue(await managerClient.AuthManager.SwitchTenant(TenantConfiguration.FallbackTenantId, cancellationToken));
+        Assert.IsTrue(await managerClient.AuthManager.SwitchTenant(TenantConfiguration.SeededTenantId, cancellationToken));
 
         await TestAccountUtils.Elevate(managerClient, managerEmail, cancellationToken);
         var managersRoles = managerClient.GetController<IRoleManagementController>();
@@ -115,7 +115,7 @@ public class RolesCanBeManagedNotEscalatedTests
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
             tenantAdminRoleId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Roles.IgnoreQueryFilters()
-                .Where(role => role.Name == AppRoles.TenantAdmin && role.TenantId == TenantConfiguration.FallbackTenantId)
+                .Where(role => role.Name == AppRoles.TenantAdmin && role.TenantId == TenantConfiguration.SeededTenantId)
                 .Select(role => role.Id)
                 .SingleAsync(cancellationToken);
         }

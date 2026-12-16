@@ -4,8 +4,7 @@ namespace Bit.Fabric.Shared.Features.Monitoring;
 
 /// <summary>
 /// The current tenant's monitored projects: adding one through its own app's approval, and reading how each is doing
-/// (bitfabric-internal/specs/monitoring.md). Every action needs a selected tenant, since a project belongs to a team, never
-/// to the fallback tenant.
+/// (bitfabric-internal/specs/monitoring.md). Every action needs a selected tenant, since a project belongs to a team.
 /// </summary>
 [Route("api/v1/[controller]/[action]/"), AuthorizedApi]
 public interface IMonitoringsController : IAppController

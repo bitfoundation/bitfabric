@@ -428,7 +428,7 @@ public partial class ProjectMonitoringTests
         await using var client = server.CreateAppClient();
         await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
 
-        // Without a tenant of their own a project would land in the fallback tenant every tenant-less user shares.
+        // A project belongs to a team, so someone in none has no projects to read.
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => client.GetController<IMonitoringsController>().GetMonitorings(null, TestContext.CancellationToken));
     }
 

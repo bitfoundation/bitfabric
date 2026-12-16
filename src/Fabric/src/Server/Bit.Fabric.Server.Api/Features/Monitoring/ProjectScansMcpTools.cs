@@ -185,7 +185,7 @@ public partial class ProjectScansMcpTools : IAsyncDisposable
 
     /// <summary>
     /// The current team's project the user named: by id, by its name, or by its address or host. Like the controllers'
-    /// TENANT_SELECTED policy, nothing is read without a team, which would be the fallback tenant every team-less user shares.
+    /// TENANT_SELECTED policy, nothing is read without a team.
     /// </summary>
     private async Task<(ProjectMonitoring? Project, string? Problem)> Find(string named, CancellationToken cancellationToken)
     {

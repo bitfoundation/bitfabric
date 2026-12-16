@@ -10,8 +10,8 @@ using Microsoft.AspNetCore.WebUtilities;
 namespace Bit.Fabric.Server.Api.Features.Monitoring;
 
 /// <summary>
-/// The current tenant's monitored projects (bitfabric-internal/specs/monitoring.md). A selected tenant is required: without
-/// one a write would land in the fallback tenant every tenant-less user shares.
+/// The current tenant's monitored projects (bitfabric-internal/specs/monitoring.md). A selected tenant is required, since a
+/// project belongs to a team.
 /// </summary>
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]"), Authorize(Policy = AuthPolicies.TENANT_SELECTED)]

@@ -134,7 +134,7 @@ public class AppSettingsTests
 
         var appSettings = adminClient.GetController<IAppSettingsController>();
         var store = server.ApiApp.Services.GetRequiredService<AppSettingsStore>();
-        var wholeAppValue = store.GetSettings(TenantConfiguration.FallbackTenantId).Identity.MaxPrivilegedSessionsCount;
+        var wholeAppValue = store.GetSettings(TenantConfiguration.SeededTenantId).Identity.MaxPrivilegedSessionsCount;
 
         var settings = (await appSettings.GetSettings(cancellationToken)).Settings;
         Assert.Contains(s => s.Key == PrivilegedDevices, settings);
@@ -146,7 +146,7 @@ public class AppSettingsTests
         var saved = await appSettings.Save(new() { Key = PrivilegedDevices, Value = "3", IsTenantValue = true }, cancellationToken);
         Assert.IsTrue(saved.IsTenantValue);
         Assert.AreEqual(3, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);
-        Assert.AreEqual(wholeAppValue, store.GetSettings(TenantConfiguration.FallbackTenantId).Identity.MaxPrivilegedSessionsCount, "Another tenant got her value.");
+        Assert.AreEqual(wholeAppValue, store.GetSettings(TenantConfiguration.SeededTenantId).Identity.MaxPrivilegedSessionsCount, "Another tenant got her value.");
 
         await appSettings.Reset(saved, cancellationToken);
         Assert.AreEqual(wholeAppValue, store.GetSettings(tenant.Id).Identity.MaxPrivilegedSessionsCount);

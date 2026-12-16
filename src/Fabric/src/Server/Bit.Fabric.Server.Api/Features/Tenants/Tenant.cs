@@ -8,7 +8,7 @@ public partial class Tenant
 
     /// <summary>
     /// The team's unique short name (See <see cref="TenantDto.NAME_REGEX_PATTERN"/>). A team answers on no host of its own:
-    /// a signed-in user's team comes from their token, and an anonymous request gets the fallback team (See TenantProvider).
+    /// a signed-in user's team comes from their token, and any other request has none (See TenantProvider).
     /// </summary>
     [Required, MaxLength(63)]
     public string? Name { get; set; }

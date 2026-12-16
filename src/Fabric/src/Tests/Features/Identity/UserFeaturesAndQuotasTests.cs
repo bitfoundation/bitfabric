@@ -146,7 +146,7 @@ public class UserFeaturesAndQuotasTests
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             var tenantIds = await dbContext.UserClaims.Where(uc => uc.UserId == memberId).ToDictionaryAsync(uc => $"{uc.ClaimType}={uc.ClaimValue}", uc => uc.TenantId, cancellationToken);
 
-            Assert.AreEqual(TenantConfiguration.FallbackTenantId, tenantIds[$"{AppClaimTypes.FEATURES}={AppFeatures.Management.Notifications_Send}"]);
+            Assert.AreEqual(TenantConfiguration.SeededTenantId, tenantIds[$"{AppClaimTypes.FEATURES}={AppFeatures.Management.Notifications_Send}"]);
             Assert.IsNull(tenantIds[$"{AppClaimTypes.MAX_TENANTS}=1"]);
         }
 
@@ -244,7 +244,7 @@ public class UserFeaturesAndQuotasTests
         return IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
     }
 
-    private Task JoinTheSeededTenant(AppTestServer server, AppClient client, Guid userId) => JoinTenant(server, client, userId, TenantConfiguration.FallbackTenantId);
+    private Task JoinTheSeededTenant(AppTestServer server, AppClient client, Guid userId) => JoinTenant(server, client, userId, TenantConfiguration.SeededTenantId);
 
     private async Task JoinTenant(AppTestServer server, AppClient client, Guid userId, Guid tenantId)
     {

@@ -24,12 +24,11 @@ public partial class MainLayout
 
         var viewGrowth = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.Growth_View);
 
-        var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.SystemPrompts_Write);
+        var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
         {
             manageRoles = manageUsers = manageAppSettings = false;
-            manageAiPrompt = false;
         }
 
         var manageTenantsGlobally = await authorizationService.IsAuthorized(authUser!, AppFeatures.Management.Tenant_Manage_Global);

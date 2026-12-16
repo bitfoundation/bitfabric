@@ -20,9 +20,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
     [HttpGet]
     [EnableQuery]
-    [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
-    [Authorize(Policy = AppFeatures.Management.SystemPrompts_Write)]
+    [Authorize(Policy = AppFeatures.System.SystemPrompts_Write)]
     public IQueryable<SystemPromptDto> GetSystemPrompts()
     {
         return DbContext.SystemPrompts
@@ -30,9 +29,8 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     }
 
     [HttpPost]
-    [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
     [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
-    [Authorize(Policy = AppFeatures.Management.SystemPrompts_Write)]
+    [Authorize(Policy = AppFeatures.System.SystemPrompts_Write)]
     [Authorize(Policy = AuthPolicies.ELEVATED_ACCESS)]
     public async Task<SystemPromptDto> UpdateSystemPrompt(SystemPromptDto dto, CancellationToken cancellationToken)
     {
@@ -43,8 +41,7 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
         await DbContext.SaveChangesAsync(cancellationToken);
 
-        // Invalidate cache for the updated system prompt
-        await cache.RemoveAsync($"SystemPrompt_{TenantProvider.GetCurrentTenantId()}_{dto.PromptKind}");
+        await cache.RemoveAsync(SystemPromptProvider.CacheKey(dto.PromptKind), token: cancellationToken);
 
         return entityToUpdate.Map();
     }

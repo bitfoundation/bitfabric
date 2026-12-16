@@ -79,13 +79,7 @@ public class FeatureSwitchesTests
 
         await using (var scope = server.ApiApp.Services.CreateAsyncScope())
         {
-            // The members role it gets is the team of the request's domain.
-            var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
-            httpContext.Request.Scheme = server.WebAppAddress.Scheme;
-            httpContext.Request.Host = new HostString(server.WebAppAddress.Authority);
-            scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
-
-            await scope.ServiceProvider.GetRequiredService<UserManager<User>>().CreateUserWithMembersRole(new IdentityRequestDto { Email = invitee });
+            await scope.ServiceProvider.GetRequiredService<UserManager<User>>().CreateUser(new IdentityRequestDto { Email = invitee });
         }
 
         var refusedInvitee = await Assert.ThrowsExactlyAsync<BadRequestException>(() => SignUp(invitee));

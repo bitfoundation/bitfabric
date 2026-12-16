@@ -1,6 +1,5 @@
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bit.Fabric.Server.Api.Features.Monitoring.Services;
-using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
@@ -93,11 +92,6 @@ public partial class TenantController : AppControllerBase, ITenantController
             AcceptedOn = TimeProvider.GetUtcNow()
         }, cancellationToken);
 
-        // Each new tenant gets the default system prompts upon creation.
-        await DbContext.SystemPrompts.AddRangeAsync([
-            new() { PromptKind = PromptKind.Support, Markdown = SystemPromptConfiguration.GetInitialSystemPromptMarkdown(), TenantId = tenantToAdd.Id },
-        ], cancellationToken);
-
         await DbContext.SaveChangesAsync(cancellationToken);
 
         return tenantToAdd.Map();
@@ -151,7 +145,7 @@ public partial class TenantController : AppControllerBase, ITenantController
         if (user is null)
         {
             // Creates the user with a random password. The user can reset it later.
-            user = await userManager.CreateUserWithMembersRole(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
+            user = await userManager.CreateUser(new IdentityRequestDto { Email = request.Email, PhoneNumber = request.PhoneNumber });
             GrowthMetrics.AccountCreated(GrowthMetrics.ViaInvitation);
         }
 
@@ -159,9 +153,7 @@ public partial class TenantController : AppControllerBase, ITenantController
             throw new BadRequestException(Localizer[nameof(AppStrings.UserIsAlreadyInTenantErrorMessage)]);
 
         // Grant the tenant's members role so that once she accepts the invitation she actually gets its
-        // features (e.g. the Dashboard). Freshly-created users already got it from CreateUserWithMembersRole above, but an
-        // already-existing user (e.g. one who had signed in elsewhere first) would otherwise land in the tenant without
-        // any role. AssignMembersRole is idempotent, so calling it for both is safe (See UserManagerExtensions.AssignMembersRole).
+        // features (e.g. the Dashboard). An account belongs to no team when it is created, so new and existing invitees alike need it.
         await userManager.AssignMembersRole(user.Id, tenantId);
 
         var invitationLink = new Uri(HttpContext.Request.GetWebAppUrl(), PageUrls.ManageMyTenants);

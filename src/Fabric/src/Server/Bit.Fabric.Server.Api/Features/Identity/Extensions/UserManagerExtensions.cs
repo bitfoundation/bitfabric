@@ -37,7 +37,7 @@ public static partial class UserManagerExtensions
             return userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == phoneNumber);
         }
 
-        public async Task<User> CreateUserWithMembersRole(IdentityRequestDto request, string? password = null)
+        public async Task<User> CreateUser(IdentityRequestDto request, string? password = null)
         {
             // Auto-provisioning needs an identifier the confirmation can be delivered to. A userName-only request
             // would otherwise commit a row that can never be confirmed or contacted, while permanently taking that
@@ -49,7 +49,7 @@ public static partial class UserManagerExtensions
             if (string.IsNullOrWhiteSpace(request.Email) is false && string.IsNullOrWhiteSpace(request.PhoneNumber) is false)
                 throw new BadRequestException(nameof(AppStrings.EitherProvideEmailOrPhoneNumber));
 
-            return await userManager.CreateUserWithMembersRole(new User
+            return await userManager.CreateUser(new User
             {
                 Email = request.Email,
                 PhoneNumber = request.PhoneNumber,
@@ -57,7 +57,7 @@ public static partial class UserManagerExtensions
             }, password);
         }
 
-        public async Task<User> CreateUserWithMembersRole(User userToAdd, string? password = null)
+        public async Task<User> CreateUser(User userToAdd, string? password = null)
         {
             if (string.IsNullOrEmpty(password))
             {
@@ -76,10 +76,6 @@ public static partial class UserManagerExtensions
             if (result.Succeeded is false)
                 throw new ResourceValidationException(result.Errors.Select(e => new LocalizedString(e.Code, e.Description)).ToArray());
 
-            // The freshly-created user gets the current tenant's members role (See AssignMembersRole).
-            var tenantId = userManager.ServiceProvider.GetRequiredService<TenantProvider>().GetCurrentTenantId();
-            await userManager.AssignMembersRole(userToAdd.Id, tenantId);
-
             return userToAdd;
         }
 
@@ -88,9 +84,9 @@ public static partial class UserManagerExtensions
         /// Members is a per-tenant role (See RoleConfiguration and TenantController.Create), so its name isn't globally
         /// unique and userManager.AddToRoleAsync (which resolves the role by its name) can't be used; the tenant's members
         /// role is assigned directly instead (like RoleManagementController.ToggleUserRole manages UserRoles).
-        /// Both freshly-created users (See CreateUserWithMembersRole) and already-existing invitees (See
-        /// TenantController.InviteUser) go through here, so accepting an invitation actually unlocks the tenant's members
-        /// features (e.g. the Dashboard). If that tenant happens to have no members role, the user is simply left without one.
+        /// An account belongs to no team when it is created; TenantController.InviteUser assigns this to every invitee, new or
+        /// existing, so accepting an invitation actually unlocks the tenant's members features (e.g. the Dashboard).
+        /// If that tenant happens to have no members role, the user is simply left without one.
         /// </summary>
         public async Task AssignMembersRole(Guid userId, Guid tenantId)
         {
@@ -104,8 +100,8 @@ public static partial class UserManagerExtensions
             if (membersRoleId is null)
                 return;
 
-            // Adding it twice would violate the UserRoles primary key, so skip if she already has it (e.g. she was just
-            // created with it, then invited into the same tenant).
+            // Adding it twice would violate the UserRoles primary key, so skip if she already has it (e.g. she was invited
+            // into the same tenant before).
             if (await dbContext.UserRoles.AnyAsync(ur => ur.UserId == userId && ur.RoleId == membersRoleId.Value))
                 return;
 

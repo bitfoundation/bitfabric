@@ -84,8 +84,8 @@ public partial class AuthDelegatingHandler(IJSRuntime jsRuntime,
 
     /// <summary>
     /// The server answers a signed-in caller from the tenant in its token, and an anonymous caller of the very same url from
-    /// the tenant its host resolves to (See TenantProvider). The CDN edge and the browser's http cache key on the url alone,
-    /// so the anonymous answer they keep, the host store's catalogue for one, would be handed to this caller as its own.
+    /// no tenant (See TenantProvider). The CDN edge and the browser's http cache key on the url alone, so the anonymous
+    /// answer they keep would be handed to this caller as its own.
     /// With its tenant in the url the caller never asks for a url an anonymous caller asks for, and the server turns the
     /// request away when that tenant is not its token's (See TenantInUrlMiddleware).
     /// </summary>

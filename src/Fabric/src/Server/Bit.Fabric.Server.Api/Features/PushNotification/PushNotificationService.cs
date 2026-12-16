@@ -8,7 +8,6 @@ public partial class PushNotificationService
 {
     [AutoInject] private AppDbContext dbContext = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
-    [AutoInject] private TenantProvider tenantProvider = default!;
     [AutoInject] private ServerApiSettings serverApiSettings = default!;
     [AutoInject] private IHttpContextAccessor httpContextAccessor = default!;
     [AutoInject] private IBackgroundJobClient backgroundJobClient = default!;
@@ -80,7 +79,6 @@ public partial class PushNotificationService
 
         subscription.Tags = [.. tags];
         subscription.UserSessionId = userSessionId;
-        subscription.TenantId = tenantProvider.GetCurrentTenantId();
 
         // Kept on the row rather than read through UserSession, which an anonymous visitor has none of.
         var request = httpContextAccessor.HttpContext!.Request;
@@ -147,7 +145,7 @@ public partial class PushNotificationService
 
     /// <returns>How many subscriptions this push was queued for, so a caller may report what it actually reached.</returns>
     public async Task<int> RequestPush(PushNotificationRequest request,
-        Expression<Func<PushNotificationSubscription, bool>>? customSubscriptionFilter = null,
+        Expression<Func<PushNotificationSubscription, bool>> customSubscriptionFilter,
         CancellationToken cancellationToken = default)
     {
         var now = timeProvider.GetUtcNow().ToUnixTimeSeconds();
@@ -160,25 +158,10 @@ public partial class PushNotificationService
         var query = dbContext.PushNotificationSubscriptions
             .Where(sub => sub.ExpirationTime > now)
             .Where(sub => sub.UserSessionId == null || sub.UserSession!.NotificationStatus == UserSessionNotificationStatus.Allowed)
-            .WhereIf(customSubscriptionFilter is not null, customSubscriptionFilter!)
+            .Where(customSubscriptionFilter)
             .WhereIf(request.UserRelatedPush is true, sub => (now - sub.RenewedOn) < serverApiSettings.Identity.RefreshTokenExpiration.TotalSeconds);
 
-        if (customSubscriptionFilter is null)
-        {
-            var tenantId = tenantProvider.GetCurrentTenantId();
-            query = query.Where(sub => sub.UserSessionId != null
-                ? sub.UserSession!.TenantId == tenantId
-                : sub.TenantId == tenantId);
-        }
-
-        var idsQuery = query.GroupBy(sub => sub.DeviceId).Select(device => device.Max(sub => sub.Id));
-
-        if (customSubscriptionFilter is null)
-        {
-            idsQuery = idsQuery.OrderBy(_ => EF.Functions.Random()).Take(100);
-        }
-
-        var pushNotificationSubscriptionIds = await idsQuery.ToArrayAsync(cancellationToken);
+        var pushNotificationSubscriptionIds = await query.GroupBy(sub => sub.DeviceId).Select(device => device.Max(sub => sub.Id)).ToArrayAsync(cancellationToken);
 
         if (pushNotificationSubscriptionIds.Length is 0)
             return 0;

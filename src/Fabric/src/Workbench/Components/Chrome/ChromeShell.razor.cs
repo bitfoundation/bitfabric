@@ -121,12 +121,11 @@ public partial class ChromeShell
         var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.AppSettings_Manage);
         var viewGrowth = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Growth_View);
 
-        var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.SystemPrompts_Write);
+        var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
         {
             manageRoles = manageUsers = manageAppSettings = false;
-            manageAiPrompt = false;
         }
 
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
