@@ -1,5 +1,8 @@
 @inherits AppComponentBase
 
-<BitParams Parameters="providedParameters">
-    @ChildContent
-</BitParams>
+@* The design system cascades too, for an instance that passes Classes of its own (See AppComponentBase.DesignSystemClasses). *@
+<CascadingValue TValue="AppDesignSystem" Value="appliedDesignSystem">
+    <BitParams Parameters="providedParameters">
+        @ChildContent
+    </BitParams>
+</CascadingValue>

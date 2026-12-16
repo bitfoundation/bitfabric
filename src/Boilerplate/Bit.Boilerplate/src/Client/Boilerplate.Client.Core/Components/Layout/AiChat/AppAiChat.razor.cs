@@ -92,7 +92,7 @@ public partial class AppAiChat : IAppAiChat
         // name its types. The design system's defaults for them come first, so the chat's own refine them.
         parameters =
         [
-            .. AppDesignSystems.Current.CreateAiChatParameters(),
+            .. CurrentDesignSystem.CreateAiChatParameters(),
             // Accept only narrows the file dialog; the composer checks a drop and a paste against it too
             new BitAiPromptInputParams { Accept = ImageUploadContentTypes.Accept, MaxAttachments = MaxImagesPerMessage },
             new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize },

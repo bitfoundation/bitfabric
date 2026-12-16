@@ -29,7 +29,7 @@
                   ModeFull="isSmallScreen is true"
                   Modeless="isSmallScreen is false"
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
-                  Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
+                  Classes="@(DesignSystemClasses(new BitPanelClassStyles { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" }))">
             <Header>
                 <BitStack Horizontal Alignment="BitAlignment.Center">
                     <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(AppStrings.AiChatPanelTitle)]</BitText>

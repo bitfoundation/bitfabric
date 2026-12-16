@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 
@@ -25,6 +26,13 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     [CascadingParameter] protected BitDir? CurrentDir { get; set; }
 
     [CascadingParameter] protected Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
+
+    /// <summary>The design system of the view the component runs in (See AppBitParams).</summary>
+    [CascadingParameter] private AppDesignSystem? AppliedDesignSystem { get; set; }
+
+    /// <summary>As the app's AppComponentBase.DesignSystemClasses: <paramref name="own"/> after the classes the design system gives the component.</summary>
+    protected T DesignSystemClasses<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] T>(T own)
+        where T : class, new() => (AppliedDesignSystem ?? AppDesignSystems.Current).WithClasses(own);
 
     /// <summary>
     /// Cancelled when the component is disposed, and stays cancelled after it; pass it to loads and delays, and check it
