@@ -152,6 +152,9 @@
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeInputsPrefixSuffixSteps)]">
             <BitNumberField TValue="decimal" Label="@Localizer[nameof(WorkbenchStrings.ThemeInputsPrice)]" Value="12.50m" Step="0.25m" Min="0m" Prefix="€" Suffix="@Localizer[nameof(WorkbenchStrings.ThemeInputsPerKg)]" />
         </StateSample>
+        <StateSample Name="@BitSpinButtonMode.Inline.ToString()">
+            <BitNumberField TValue="int" Label="@QuantityLabel" Value="3" Min="0" Mode="BitSpinButtonMode.Inline" />
+        </StateSample>
     </ComponentStates>
 
     <ComponentStates Name="BitOtpInput" Wide>
