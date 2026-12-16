@@ -211,7 +211,7 @@ public class PhoneCodeByWhatsAppOrTelegramTests
             await identityController.SendResetPasswordToken(new() { PhoneNumber = n }, cancellationToken);
         }
 
-        clock.Advance(server.ApiApp.Services.GetRequiredService<ServerApiSettings>().Identity.ResetPasswordTokenLifetime - TimeSpan.FromSeconds(5));
+        clock.Advance(server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value.Identity.ResetPasswordTokenLifetime - TimeSpan.FromSeconds(5));
         await Tap(PhoneCodeChannel.WhatsApp);
         await Tap(PhoneCodeChannel.Telegram);
 
