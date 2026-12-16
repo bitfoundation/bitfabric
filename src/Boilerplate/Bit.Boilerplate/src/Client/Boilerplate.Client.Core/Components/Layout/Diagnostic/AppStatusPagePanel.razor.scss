@@ -53,14 +53,14 @@ section {
 }
 
 .address {
-    font-family: monospace;
+    font-family: $bit-typography-font-family-mono;
     font-size: 0.8125rem;
     user-select: all;
 }
 
 .error {
     padding: 0.5rem 0.75rem;
-    font-family: monospace;
+    font-family: $bit-typography-font-family-mono;
     font-size: 0.8125rem;
     overflow-wrap: anywhere;
     color: $bit-color-error-text;

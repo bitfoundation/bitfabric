@@ -51,6 +51,6 @@ section {
 }
 
 ::deep .key {
-    font-family: monospace;
+    font-family: $bit-typography-font-family-mono;
     overflow-wrap: anywhere;
 }

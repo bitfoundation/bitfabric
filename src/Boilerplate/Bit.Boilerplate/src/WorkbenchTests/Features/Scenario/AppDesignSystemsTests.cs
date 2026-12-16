@@ -119,6 +119,24 @@ public class AppDesignSystemsTests
         Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
     }
 
+    /// <summary>
+    /// Each design system sets the monospace font of keys, addresses and reports (--bit-tpg-font-family-mono), so the app's
+    /// own styles take it from there rather than naming one.
+    /// </summary>
+    [TestMethod]
+    public void TheAppsStyles_Should_TakeTheDesignSystemsMonospaceFont()
+    {
+        var src = ProjectSource();
+        var ownFont = new Regex(@"font-family:[^;]*\bmonospace\b");
+
+        var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.scss", SearchOption.AllDirectories)
+                        where file.Contains($"{Path.DirectorySeparatorChar}DesignSystems{Path.DirectorySeparatorChar}") is false
+                        from Match match in ownFont.Matches(File.ReadAllText(file))
+                        select $"{Path.GetRelativePath(src, file)}: {match.Value}").ToArray();
+
+        Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
+    }
+
     private static string ProjectSource()
     {
         for (var folder = new DirectoryInfo(AppContext.BaseDirectory); folder is not null; folder = folder.Parent)
