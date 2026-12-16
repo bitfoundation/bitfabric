@@ -1,0 +1,51 @@
+@inherits AppComponentBase
+
+@* The Features tab in BevTools (See AppBevTools): which features this user can use now, from the App settings page's
+   switches and from the features the user's groups or the user hold. A green dot is on for this user. *@
+<div class="panel">
+    <BitStack Gap="1rem" AutoHeight Padding="1rem">
+        <section>
+            <BitText Typography="BitTypography.Subtitle2" Class="section-title">Switches</BitText>
+            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                The whole app's, as this app read them when it started: a change on the App settings page shows from its next start.
+            </BitText>
+            <ul class="rows">
+                @foreach (var item in switches)
+                {
+                    <li class="row">
+                        <BitIcon IconName="@BitIconName.CircleFill" Size="BitSize.Small" Color="@ColorOf(item.IsOn)" />
+                        <div class="name">
+                            <BitText Typography="BitTypography.Body2" Dir="BitDir.Auto">@item.Name</BitText>
+                            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="key">@item.Key</BitText>
+                        </div>
+                        <BitText Typography="BitTypography.Caption1" Color="@ColorOf(item.IsOn)">@item.Value</BitText>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section>
+            <BitText Typography="BitTypography.Subtitle2" Class="section-title">Features of this user</BitText>
+            <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
+                @($"{groups.Sum(g => g.Features.Count(f => f.IsOn))} of {groups.Sum(g => g.Features.Length)}, from the user's groups, the user's own and the user's roles.")
+            </BitText>
+            @foreach (var group in groups)
+            {
+                <BitText Typography="BitTypography.Caption1" Class="group-title" Dir="BitDir.Auto">@group.Name</BitText>
+                <ul class="rows">
+                    @foreach (var item in group.Features)
+                    {
+                        <li class="row">
+                            <BitIcon IconName="@BitIconName.CircleFill" Size="BitSize.Small" Color="@ColorOf(item.IsOn)" />
+                            <div class="name">
+                                <BitText Typography="BitTypography.Body2" Dir="BitDir.Auto">@item.Name</BitText>
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" Class="key">@item.Key</BitText>
+                            </div>
+                            <BitText Typography="BitTypography.Caption1" Color="@ColorOf(item.IsOn)">@(item.IsOn ? "Yes" : "No")</BitText>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </BitStack>
+</div>
