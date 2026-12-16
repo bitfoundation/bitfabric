@@ -7,9 +7,9 @@ using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Templates;
 
-public sealed record TemplatePackage(string Version, string PackagePath, string HiveDirectory);
+public sealed record TemplatePackage(string Version, string PackagePath, string HiveDirectory, bool FromGitHubRelease = false);
 
-public sealed partial class TemplateSource(CliEnvironment environment, IProcessRunner runner)
+public sealed partial class TemplateSource(CliEnvironment environment, IProcessRunner runner, HttpMessageHandler? http)
 {
     public const string PackageId = "Bit.Boilerplate";
 
@@ -73,13 +73,26 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
 
         var result = await InstallAsync($"{PackageId}@{version}", hive, onOutput, cancellationToken);
         var installed = FindPackage(hive);
+        var fromGitHubRelease = false;
 
         if (result.Succeeded is false || installed is null)
-            return (null, result);
+        {
+            var released = await InstallFromGitHubReleaseAsync(version, hive, onOutput, cancellationToken);
+            installed = FindPackage(hive);
+
+            if (released.Succeeded is false || installed is null)
+                return (null, result with { Output = $"{result.Output}\n{released.Output}".Trim() });
+
+            result = released;
+            fromGitHubRelease = true;
+        }
 
         File.WriteAllText(Path.Combine(hive, InstalledMarker), installed);
-        return (new TemplatePackage(version, installed, hive), result);
+        return (new TemplatePackage(version, installed, hive, fromGitHubRelease), result);
     }
+
+    /// <summary>Every release carries the package on its GitHub release too, for a version nuget.org doesn't serve.</summary>
+    private static string GitHubReleaseUrl(string version) => $"{BuildInfo.RepositoryUrl}/releases/download/v-{version}/{PackageId}.{version}.nupkg";
 
     public Task<ProcessResult> CreateAsync(TemplatePackage package, TemplateManifest manifest, string name, string outputDirectory, IEnumerable<string> templateArguments, Action<string>? onOutput, CancellationToken cancellationToken)
     {
@@ -199,6 +212,45 @@ public sealed partial class TemplateSource(CliEnvironment environment, IProcessR
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {
             return false;
+        }
+    }
+
+    private async Task<ProcessResult> InstallFromGitHubReleaseAsync(string version, string hive, Action<string>? onOutput, CancellationToken cancellationToken)
+    {
+        var url = GitHubReleaseUrl(version);
+        var download = Path.Combine(TemplatesDirectory, $"{PackageId}.{version}.nupkg");
+        onOutput?.Invoke($"Getting it from {url}");
+
+        try
+        {
+            using var ownHandler = http is null ? new HttpClientHandler() : null;
+            using var client = new HttpClient(http ?? ownHandler!, disposeHandler: false) { Timeout = TimeSpan.FromMinutes(5) };
+            client.DefaultRequestHeaders.UserAgent.ParseAdd($"bit-cli/{BuildInfo.Version.Split('+')[0]}");
+            using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+
+            if (response.IsSuccessStatusCode is false)
+                return new ProcessResult { ExitCode = -1, Output = $"{url} answered {(int)response.StatusCode}." };
+
+            await using (var file = File.Create(download))
+            {
+                await response.Content.CopyToAsync(file, cancellationToken);
+            }
+
+            return await InstallAsync(download, hive, onOutput, cancellationToken);
+        }
+        catch (Exception exp) when (exp is HttpRequestException or IOException or UnauthorizedAccessException || (exp is TaskCanceledException && cancellationToken.IsCancellationRequested is false))
+        {
+            return new ProcessResult { ExitCode = -1, Output = $"Couldn't download {url}: {exp.Message}" };
+        }
+        finally
+        {
+            try
+            {
+                File.Delete(download);
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+            }
         }
     }
 
