@@ -17,8 +17,10 @@
         --bit-Button-min-height: 2.5rem;
         --bit-Button-icon-size: 1.5rem;
 
+        // Just above the phone's bottom bar while it is there (--app-bottom-bar-lift), and down to its corner with the bar as
+        // the bar slides away (See app.scss).
         @include lt-md {
-            bottom: 4rem;
+            bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
             inset-inline-end: 1rem;
         }
 
@@ -48,6 +50,27 @@
             &.in-call {
                 animation: none;
             }
+        }
+
+        @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
+            animation: app-bottom-bar-drop linear both;
+            animation-timeline: --app-scroll;
+            animation-range: var(--app-bottom-bar-range);
+
+            &.in-call {
+                animation: open-panel-in-call calc(1.6s * #{$bit-motion-loop-factor}) $bit-motion-easing-decelerate infinite, app-bottom-bar-drop linear both;
+                animation-timeline: auto, --app-scroll;
+                animation-range: normal, var(--app-bottom-bar-range);
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation-name: none, app-bottom-bar-drop;
+                }
+            }
+        }
+
+        @supports not (animation-timeline: scroll()) {
+            translate: 0 var(--app-bottom-bar-drop, 0rem);
+            transition: translate $bit-motion-duration-long $bit-motion-easing;
         }
     }
 

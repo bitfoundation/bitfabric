@@ -70,10 +70,40 @@ header {
     max-width: $bit-env-width-available;
     background-color: $bit-color-background-primary;
     border-top: 1px solid $bit-color-border-tertiary;
+    --app-bottom-bar-away: calc(100% + #{$bit-env-inset-bottom});
 
     // The bottom bar is for phone widths only.
     @include gt-sm {
         display: none;
+    }
+}
+
+// As the app's NavBar: there only at the top of the page, sliding away as the page scrolls down.
+@supports (animation-timeline: scroll()) {
+    .nav-bar {
+        animation: leave linear both;
+        animation-timeline: --app-scroll;
+        animation-range: var(--app-bottom-bar-range);
+    }
+}
+
+@supports not (animation-timeline: scroll()) {
+    .nav-bar {
+        transition: transform $bit-motion-duration-long $bit-motion-easing;
+    }
+
+    [data-bit-ash-scrolled] .nav-bar {
+        transform: translateY(var(--app-bottom-bar-away));
+    }
+}
+
+@keyframes leave {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translateY(var(--app-bottom-bar-away));
     }
 }
 
