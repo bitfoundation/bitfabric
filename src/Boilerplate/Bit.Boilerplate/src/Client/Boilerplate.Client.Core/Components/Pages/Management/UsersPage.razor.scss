@@ -148,7 +148,7 @@
     }
 
     .user-id {
-        font-family: monospace;
+        font-family: $bit-typography-font-family-mono;
     }
 
     .session-card {
@@ -178,7 +178,7 @@
         overflow: hidden;
         line-height: 1.25;
         white-space: nowrap;
-        font-family: monospace;
+        font-family: $bit-typography-font-family-mono;
         text-overflow: ellipsis;
         font-size: 0.75rem;
         color: $bit-color-foreground-secondary;
