@@ -13804,9 +13804,6 @@
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>方式</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>验证码发送方式</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>第二因素</value>
   </data>

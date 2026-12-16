@@ -3175,9 +3175,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Metod</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Kod skickad via</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Andra faktor</value>
   </data>

@@ -13824,9 +13824,6 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Method</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code sent by</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Second factor</value>
   </data>

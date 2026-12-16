@@ -109,14 +109,6 @@ public partial class PhoneCodeChannelsService
             throw new BadRequestException(localizer[nameof(AppStrings.PhoneNumberHasNoTelegram)]).WithData("Channel", channel);
     }
 
-    /// <summary>The channels besides SMS that a step's code went to, such as for the sign-in's row in the activity log.</summary>
-    public async Task<PhoneCodeChannel[]> SentTo(PhoneCodePurpose purpose, string phoneNumber, Guid? userId, CancellationToken cancellationToken)
-    {
-        if (ConfiguredChannels is []) return [];
-
-        return [.. (await Find(CacheKey(purpose, phoneNumber, userId), cancellationToken))?.SentTo ?? []];
-    }
-
     [AutomaticRetry(Attempts = 0)]
     public async Task SendInBackground(PhoneCodeChannel channel, string phoneNumber, string protectedCode, DateTimeOffset expiresOn, CancellationToken cancellationToken)
     {

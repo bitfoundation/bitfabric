@@ -260,7 +260,6 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "Member" => localizer[nameof(AppStrings.AuditFieldMember)],
         "Session" => localizer[nameof(AppStrings.AuditFieldSession)],
         "Method" => localizer[nameof(AppStrings.AuditFieldMethod)],
-        "Channels" => localizer[nameof(AppStrings.AuditFieldChannels)],
         "SecondFactor" => localizer[nameof(AppStrings.AuditFieldSecondFactor)],
         "Reason" => localizer[nameof(AppStrings.AuditFieldReason)],
         "LockedOut" => localizer[nameof(AppStrings.AuditFieldLockedOut)],

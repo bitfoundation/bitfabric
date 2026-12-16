@@ -483,7 +483,6 @@ public partial class AppClientCoordinator : AppComponentBase
         await userController.UpdateSession(new()
         {
             AppVersion = TelemetryContext.AppVersion,
-            DeviceInfo = TelemetryContext.Platform,
             CultureName = CultureInfoManager.InvariantGlobalization ? null : CultureInfo.CurrentUICulture.Name,
             NotificationStatus = await notificationPreferenceService.GetSessionStatus(),
             PlatformType = AppPlatform.Type

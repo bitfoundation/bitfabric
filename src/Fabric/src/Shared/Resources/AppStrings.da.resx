@@ -13804,9 +13804,6 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Metode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Kode sendt via</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Anden faktor</value>
   </data>

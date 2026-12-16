@@ -13804,9 +13804,6 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Méthode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code envoyé par</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Second facteur</value>
   </data>

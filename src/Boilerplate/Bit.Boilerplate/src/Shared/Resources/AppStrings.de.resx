@@ -3175,9 +3175,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Methode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code gesendet per</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Zweiter Faktor</value>
   </data>

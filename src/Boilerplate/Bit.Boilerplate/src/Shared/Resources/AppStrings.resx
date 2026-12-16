@@ -3169,9 +3169,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Method</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code sent by</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Second factor</value>
   </data>

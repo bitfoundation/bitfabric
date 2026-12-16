@@ -188,10 +188,10 @@ public sealed class SettingsSampleAccount(WorkbenchScenarioState scenarioState, 
 
         List<UserSessionDto> sessions =
         [
-            Session(WorkbenchClaims.CurrentSessionId, "Amsterdam, Netherlands", "203.0.113.24", "Chrome 141 on Windows 11", now, privileged: true, notifications: true),
-            Session(new(2, 0, 0, new byte[8]), "Rotterdam, Netherlands", "2001:db8:85a3::8a2e:370:7334", "Safari on iPhone, iOS 26", now.AddMinutes(-9), privileged: true, notifications: true),
-            Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "Boilerplate 4.2 on Android 16", now.AddHours(-26), privileged: false, notifications: false),
-            Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox 144 on Linux", now.AddDays(-4), privileged: false, notifications: false),
+            Session(WorkbenchClaims.CurrentSessionId, "Amsterdam, Netherlands", "203.0.113.24", "Chrome on Windows", now, privileged: true, notifications: true),
+            Session(new(2, 0, 0, new byte[8]), "Rotterdam, Netherlands", "2001:db8:85a3::8a2e:370:7334", "Safari on iPhone", now.AddMinutes(-9), privileged: true, notifications: true),
+            Session(new(3, 0, 0, new byte[8]), "Utrecht, Netherlands", "198.51.100.7", "App on Google Android 16", now.AddHours(-26), privileged: false, notifications: false),
+            Session(new(4, 0, 0, new byte[8]), "Berlin, Germany", "198.51.100.82", "Firefox on Linux", now.AddDays(-4), privileged: false, notifications: false),
             // bit Fabric, which the user let read the app's health report and settings under /bitfabric, signing in as an external application.
             Session(new(5, 0, 0, new byte[8]), "Amsterdam, Netherlands", "203.0.113.91", null, now.AddDays(-2), privileged: false, notifications: false,
                     oAuthClient: ("bitfabric.co", "bit Fabric", OAuthScopes.BitFabric))

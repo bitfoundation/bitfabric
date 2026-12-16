@@ -282,6 +282,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             TenantId = tenantId,
             StartedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
+            DeviceInfo = Request.GetDeviceInfo(),
             // Relying on Cloudflare cdn to retrieve address.
             // https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-visitor-location-headers
             Address = $"{Request.Headers["cf-ipcountry"]}, {Request.Headers["cf-ipcity"]}"

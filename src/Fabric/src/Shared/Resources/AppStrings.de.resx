@@ -13804,9 +13804,6 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Methode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code gesendet per</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Zweiter Faktor</value>
   </data>

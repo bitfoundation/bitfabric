@@ -13824,9 +13824,6 @@
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>روش</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>کد ارسال‌شده با</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>عامل دوم</value>
   </data>

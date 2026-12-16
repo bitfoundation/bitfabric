@@ -13804,9 +13804,6 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>तरीका</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>कोड भेजा गया</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>दूसरा फ़ैक्टर</value>
   </data>

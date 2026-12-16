@@ -111,10 +111,11 @@ public partial class UserController : AppControllerBase, IUserController
 
         // The client sends the version as text; anything unrepresentable becomes null.
         var appVersionCode = AppVersionCodes.TryEncode(request.AppVersion);
+        var deviceInfo = Request.GetDeviceInfo();
 
         var affectedRows = await DbContext.UserSessions.Where(us => us.Id == User.GetSessionId()).ExecuteUpdateAsync(us =>
             us.SetProperty(x => x.AppVersionCode, appVersionCode)
-                .SetProperty(x => x.DeviceInfo, request.DeviceInfo)
+                .SetProperty(x => x.DeviceInfo, deviceInfo)
                 .SetProperty(x => x.PlatformType, request.PlatformType)
                 //#if (signalR == true || notification == true)
                 .SetProperty(x => x.NotificationStatus, request.NotificationStatus)
@@ -702,17 +703,10 @@ public partial class UserController : AppControllerBase, IUserController
     }
     //#endif
 
-    /// <summary>
-    /// A missing, duplicated or unrecognised X-App-Platform header means "not a web client", not a server fault.
-    /// Every shipped client always sends it (See RequestHeadersDelegatingHandler), but an API consumer need not, and
-    /// Enum.Parse(Headers[...].Single()) turned that into a 500 logged at Critical - after the endpoint had already
-    /// committed its write. ApiServerExceptionHandler reads the same header defensively.
-    /// </summary>
+    /// <summary>A missing or unrecognised X-App-Platform header means "not a web client", not a server fault.</summary>
     private bool IsWebPlatformRequest()
     {
-        return HttpContext.Request.Headers.TryGetValue("X-App-Platform", out var values)
-            && Enum.TryParse<AppPlatformType>(values.FirstOrDefault(), ignoreCase: true, out var appPlatformType)
-            && appPlatformType is AppPlatformType.Web;
+        return HttpContext.Request.GetAppPlatform() is AppPlatformType.Web;
     }
 
     /// <summary>

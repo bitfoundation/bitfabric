@@ -310,6 +310,7 @@ public partial class IdentityController : AppControllerBase, IIdentityController
             //#endif
             StartedOn = TimeProvider.GetUtcNow().ToUnixTimeSeconds(),
             IP = HttpContext.Connection.RemoteIpAddress?.ToString(),
+            DeviceInfo = Request.GetDeviceInfo(),
             //#if (cloudflare == true)
             // Relying on Cloudflare cdn to retrieve address.
             // https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-visitor-location-headers

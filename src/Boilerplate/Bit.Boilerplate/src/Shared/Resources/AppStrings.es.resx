@@ -3175,9 +3175,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Método</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Código enviado por</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Segundo factor</value>
   </data>

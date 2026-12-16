@@ -12,12 +12,6 @@ public partial class IdentityController
     {
         List<AuditChangeDto> changes = [new("Method", null, method)];
 
-        if (method is "Sms" && user.PhoneNumber is not null
-            && await phoneCodeChannels.SentTo(PhoneCodePurpose.SignIn, user.PhoneNumber, user.Id, cancellationToken) is { Length: > 0 } channels)
-        {
-            changes.Add(new("Channels", null, string.Join(", ", channels)));
-        }
-
         if (secondFactor is not null)
         {
             changes.Add(new("SecondFactor", null, secondFactor));

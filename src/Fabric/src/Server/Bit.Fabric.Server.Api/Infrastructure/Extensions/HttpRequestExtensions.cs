@@ -51,6 +51,62 @@ public static partial class HttpRequestExtensions
 
             throw new BadRequestException($"Invalid origin {origin}");
         }
+
+        /// <summary>The platform a shipped client sends in X-App-Platform (See RequestHeadersDelegatingHandler); null when it's missing or none.</summary>
+        public AppPlatformType? GetAppPlatform()
+        {
+            // TryParse also accepts numeric strings, e.g. "999", which are not real platforms.
+            return Enum.TryParse<AppPlatformType>(request.Headers["X-App-Platform"].FirstOrDefault(), ignoreCase: true, out var platform)
+                && Enum.IsDefined(platform) ? platform : null;
+        }
+
+        /// <summary>
+        /// The device a session and an activity log row show, so the two name it alike: "Chrome on Windows" from a
+        /// browser's User-Agent, and "App on Google Android 16" from an app on a device, whose User-Agent is the device
+        /// as the app describes it (See RequestHeadersDelegatingHandler).
+        /// </summary>
+        public string? GetDeviceInfo()
+        {
+            var userAgent = request.Headers.UserAgent.ToString().Trim();
+
+            if (request.GetAppPlatform() is { } platform && platform is not AppPlatformType.Web)
+                return Shorten(userAgent.Length is 0
+                    ? $"{platform switch { AppPlatformType.Ios => "iOS", AppPlatformType.MacOS => "macOS", _ => platform.ToString() }} app"
+                    : $"App on {userAgent}");
+
+            if (userAgent.Length is 0)
+                return null;
+
+            string? browser = userAgent switch
+            {
+                _ when userAgent.Contains("Edg/", StringComparison.Ordinal) => "Edge",
+                _ when userAgent.Contains("OPR/", StringComparison.Ordinal) => "Opera",
+                _ when userAgent.Contains("Firefox/", StringComparison.Ordinal) || userAgent.Contains("FxiOS/", StringComparison.Ordinal) => "Firefox",
+                _ when userAgent.Contains("Chrome/", StringComparison.Ordinal) || userAgent.Contains("CriOS/", StringComparison.Ordinal) => "Chrome",
+                _ when userAgent.Contains("Safari/", StringComparison.Ordinal) => "Safari",
+                _ => null
+            };
+
+            string? system = userAgent switch
+            {
+                _ when userAgent.Contains("iPhone", StringComparison.Ordinal) => "iPhone",
+                _ when userAgent.Contains("iPad", StringComparison.Ordinal) => "iPad",
+                _ when userAgent.Contains("Android", StringComparison.Ordinal) => "Android",
+                _ when userAgent.Contains("Windows", StringComparison.Ordinal) => "Windows",
+                _ when userAgent.Contains("CrOS", StringComparison.Ordinal) => "ChromeOS",
+                _ when userAgent.Contains("Mac OS X", StringComparison.Ordinal) => "macOS",
+                _ when userAgent.Contains("Linux", StringComparison.Ordinal) => "Linux",
+                _ => null
+            };
+
+            return (browser, system) switch
+            {
+                (not null, not null) => $"{browser} on {system}",
+                (not null, null) => browser,
+                (null, not null) => system,
+                _ => Shorten(userAgent)
+            };
+        }
     }
 
     // With WebAppUrl https://app.example.com: https://app.example.com and https://t1.app.example.com are true, while
@@ -66,4 +122,6 @@ public static partial class HttpRequestExtensions
             && (string.Equals(url.Host, configuredWebAppUrl.Host, StringComparison.OrdinalIgnoreCase)
                 || url.Host.EndsWith($".{configuredWebAppUrl.Host}", StringComparison.OrdinalIgnoreCase));
     }
+
+    private static string Shorten(string text) => text.Length > 128 ? text[..128] : text;
 }

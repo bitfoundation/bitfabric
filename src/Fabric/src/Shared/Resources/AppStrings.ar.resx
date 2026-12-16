@@ -13804,9 +13804,6 @@
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>الطريقة</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>أُرسل الرمز عبر</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>العامل الثاني</value>
   </data>

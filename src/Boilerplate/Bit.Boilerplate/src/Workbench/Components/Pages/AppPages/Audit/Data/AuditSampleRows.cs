@@ -25,7 +25,7 @@ public static class AuditSampleRows
     private const string SalehIp = "94.182.33.90";
     private const string ZahraPc = "Edge on Windows";
     private const string ZahraIp = "5.160.71.22";
-    private const string MinaMac = "Firefox on Mac";
+    private const string MinaMac = "Firefox on macOS";
     private const string MinaIp = "2.144.18.203";
 
     //#if (module == "Admin" || module == "Sales")
@@ -129,7 +129,7 @@ public static class AuditSampleRows
         yield return Account(3, "20:31", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Email")], YasPhone, YasPhoneIp);
         yield return Row(3, "11:00", Mina, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(2), "early-adopters", [C("Member", null, "Zahra")], MinaMac, MinaIp, about: Zahra);
         yield return Row(3, "10:40", Saleh, AuditAction.MemberAdded, AuditItemType.UserGroup, GroupId(1), "premium", [C("Member", null, "Yas")], YasPc, SalehIp, about: Yas);
-        yield return Account(4, "08:20", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Sms"), C("Channels", null, "WhatsApp, Telegram")], YasPhone, YasPhoneIp);
+        yield return Account(4, "08:20", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Sms")], YasPhone, YasPhoneIp);
         yield return Account(5, "12:30", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "Password"), C("SecondFactor", null, "Authenticator")], YasPc, YasPcIp);
         yield return Account(9, "08:05", Yas, AuditAction.SignedIn, Yas, [C("Method", null, "WebAuthn")], YasPc, YasPcIp);
 

@@ -3175,9 +3175,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Méthode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code envoyé par</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Second facteur</value>
   </data>

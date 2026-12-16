@@ -49,7 +49,6 @@ public partial class AppDevToolsPanel
         await userController.UpdateSession(new()
         {
             AppVersion = TelemetryContext.AppVersion,
-            DeviceInfo = TelemetryContext.Platform,
             CultureName = CultureInfoManager.InvariantGlobalization ? null : CultureInfo.CurrentUICulture.Name,
             NotificationStatus = await notificationPreferenceService.GetSessionStatus(), // Left out, it would mute the session.
             PlatformType = AppPlatform.Type

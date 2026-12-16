@@ -154,6 +154,13 @@ public partial class AppDbContext
             //#if (database == "PostgreSQL")
             modelBuilder.Entity<Features.Audit.AuditEntry>().Property(e => e.Changes).HasColumnType("jsonb");
         //#endif
+
+        //#if (IsInsideProjectTemplate == true)
+        if (Database.ProviderName!.EndsWith("SqlServer", StringComparison.InvariantCulture))
+            //#endif
+            //#if (database == "SqlServer")
+            modelBuilder.Entity<Features.Audit.AuditEntry>().Property(e => e.Changes).HasColumnType("json");
+        //#endif
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)

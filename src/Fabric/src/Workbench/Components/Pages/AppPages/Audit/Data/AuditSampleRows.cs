@@ -110,7 +110,7 @@ public static class AuditSampleRows
                          [new("Updates", null, "Monitoring: The new password is deployed. Watching the next checks before we call it fixed.")], DanielMac, DanielIp);
         yield return Row(0, "10:58", daniel, AuditAction.Updated, AuditItemType.Incident, MonitoringNoise.IdOf("fieldnote:incident:email"), "Email not working properly",
                          [new("Updates", null, "Identified: Our email provider rotated the password last night. We're putting the new one in the app's settings.")], DanielMac, DanielIp);
-        yield return Account(0, "10:05", saleh, AuditAction.SessionRevoked, yas, [new("Session", "Chrome 140 on Android 15 · 192.0.2.61", null)], SalehPc, SalehIp);
+        yield return Account(0, "10:05", saleh, AuditAction.SessionRevoked, yas, [new("Session", "Chrome on Android · 192.0.2.61", null)], SalehPc, SalehIp);
         yield return Account(0, "09:12", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), YasPc, YasPcIp);
         yield return Account(0, "08:30", saleh, AuditAction.SignedIn, saleh, [new("Method", null, "WebAuthn")], SalehPc, SalehIp);
         yield return Account(0, "03:12", null, AuditAction.SignInFailed, yas, [new("Reason", null, "WrongPassword")], "Chrome on Linux", "192.0.2.147");
@@ -119,14 +119,14 @@ public static class AuditSampleRows
         yield return Account(1, "21:05", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), YasPhone, YasPhoneIp);
         yield return Row(1, "17:20", yas, AuditAction.Updated, AuditItemType.Project, MonitoringNoise.IdOf("project:ledgerline"), "Ledgerline",
                          [new("Name", "Ledger Line", "Ledgerline")], YasPc, YasPcIp);
-        yield return Account(1, "13:10", zahra, AuditAction.SignedIn, zahra, [new("Method", null, "Sms"), new("Channels", null, "WhatsApp, Telegram")], ZahraPhone, ZahraIp);
+        yield return Account(1, "13:10", zahra, AuditAction.SignedIn, zahra, [new("Method", null, "Sms")], ZahraPhone, ZahraIp);
 
         // Two days ago
         yield return Row(2, "16:44", yas, AuditAction.Updated, AuditItemType.StatusPage, MonitoringNoise.IdOf("yourapp-test:status-page"), MonitoringSamples.VisitorTestStatusSlug,
                          [new("IsPublished", "false", "true")], YasPc, YasPcIp);
         yield return Row(2, "11:30", saleh, AuditAction.MemberAdded, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store",
                          [new("Member", null, zahra.Name)], SalehPc, SalehIp, about: zahra);
-        yield return Account(2, "07:48", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), "Android app", "198.51.100.7", alerted: true);
+        yield return Account(2, "07:48", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), "App on Google Android 16", "198.51.100.7", alerted: true);
 
         // Four days ago and before
         yield return Account(4, "19:40", yas, AuditAction.SignedIn, yas, PasswordAndAuthenticator(), "Firefox on Linux", "198.51.100.82");

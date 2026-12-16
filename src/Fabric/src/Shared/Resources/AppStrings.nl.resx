@@ -13804,9 +13804,6 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Methode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code verzonden via</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Tweede factor</value>
   </data>

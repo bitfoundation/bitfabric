@@ -73,5 +73,6 @@ Where a user is signed in, and how much each of those places may do. Every sign-
 - **Elevated access for one action, a two-factor session for what stays open.** Elevation expires in minutes; a capability held for long would outlive it.
 - **A reused refresh token ends the session**, as only a stolen copy is used twice. The seconds of grace cover a device whose answer was lost and which retries with the token it still holds.
 - **Old sessions go after the refresh token's lifetime**, when they could no longer produce a working token anyway. Nothing else removes one but the user, so every device simply closed would keep its IP, place and device name forever.
+- **The server names a session's device from the request**, as it does for the activity log's rows (`audit-log.md`), rather than taking a name the client sends, so both read alike: "Chrome on Windows", or "App on" and the device an app describes, such as "App on Google Android 16" (2026-12-16, the founder's review).
 
 ## Open questions

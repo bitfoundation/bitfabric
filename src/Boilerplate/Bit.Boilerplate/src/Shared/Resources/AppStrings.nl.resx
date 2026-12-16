@@ -3175,9 +3175,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Methode</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Code verzonden via</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Tweede factor</value>
   </data>

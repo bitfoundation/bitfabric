@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Audit.Dtos;
+using Bit.Fabric.Shared.Features.Identity.Dtos;
 
 namespace Bit.Fabric.Tests.Features.Audit;
 
@@ -45,6 +46,51 @@ public class ActivityLogTests
     }
 
     [TestMethod]
+    [DataRow("Web", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/125.0.0.0", "Opera on Windows", DisplayName = "a browser")]
+    [DataRow("Android", "Google Android 16", "App on Google Android 16", DisplayName = "the Android app")]
+    public async Task ASessionAndItsSignInRowNameTheDeviceAlike(string platform, string userAgent, string device)
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        var user = await TestUser.Create(server, cancellationToken);
+        var jsonOptions = server.WebApp.Services.GetRequiredService<JsonSerializerOptions>();
+
+        // A raw client, as the app's own HttpClient sends the test host's platform and no User-Agent.
+        using var httpClient = server.CreateRawHttpClient();
+        httpClient.DefaultRequestHeaders.Add("X-App-Platform", platform);
+        httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
+
+        using var signInResponse = await httpClient.PostAsync("api/v1/Identity/SignIn",
+            JsonContent.Create(new SignInRequestDto { Email = user.Email, Password = user.Password }, jsonOptions.GetTypeInfo<SignInRequestDto>()), cancellationToken);
+        signInResponse.EnsureSuccessStatusCode();
+        var accessToken = (await signInResponse.Content.ReadFromJsonAsync(jsonOptions.GetTypeInfo<SignInResponseDto>(), cancellationToken))!.AccessToken!;
+
+        // What the app sends right after it signs in.
+        using (var updateSession = new HttpRequestMessage(HttpMethod.Post, "api/v1/User/UpdateSession")
+        {
+            Content = JsonContent.Create(new UpdateUserSessionRequestDto { PlatformType = Enum.Parse<AppPlatformType>(platform) }, jsonOptions.GetTypeInfo<UpdateUserSessionRequestDto>())
+        })
+        {
+            updateSession.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+            (await httpClient.SendAsync(updateSession, cancellationToken)).EnsureSuccessStatusCode();
+        }
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var sessionId = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false).GetSessionId();
+
+        var session = await dbContext.UserSessions.IgnoreQueryFilters().SingleAsync(session => session.Id == sessionId, cancellationToken);
+        var signIn = await dbContext.AuditEntries.IgnoreQueryFilters().Where(e => e.UserId == user.Id && e.Action == AuditAction.SignedIn)
+            .OrderByDescending(e => e.At).FirstAsync(cancellationToken);
+
+        Assert.AreEqual(device, session.DeviceInfo);
+        Assert.AreEqual(device, signIn.Device, "The activity log names the device otherwise than the sessions list.");
+    }
+
+    [TestMethod]
     public async Task ASignInFromANewIpSendsOneNewSignInMessage()
     {
         var cancellationToken = TestContext.CancellationToken;
@@ -82,6 +128,13 @@ public class ActivityLogTests
 
         var alerts = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured.Count(captured => captured.Kind is CapturedEmailKind.NewSignIn && captured.IsTo(user.Email));
         Assert.AreEqual(1, alerts, "A sign-in from a new IP sends one New sign-in email, and the next one from it none.");
+    }
+
+    private static async Task<Guid> SessionIdOf(AppClient client)
+    {
+        var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");
+
+        return IAuthTokenProvider.ParseAccessToken(accessToken!, validateExpiry: false).GetSessionId();
     }
 
     private static AuditChangeDto Change(AuditEntryDto row, string field) => row.Changes.Single(change => change.Field == field);

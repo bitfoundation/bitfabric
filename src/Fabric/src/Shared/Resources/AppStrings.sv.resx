@@ -13804,9 +13804,6 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="AuditFieldMethod" xml:space="preserve">
     <value>Metod</value>
   </data>
-  <data name="AuditFieldChannels" xml:space="preserve">
-    <value>Kod skickad via</value>
-  </data>
   <data name="AuditFieldSecondFactor" xml:space="preserve">
     <value>Andra faktor</value>
   </data>

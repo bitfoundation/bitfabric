@@ -12,7 +12,7 @@ public partial class AppSetting : IAuditable
 
     AuditItemType IAuditable.AuditItemType => AuditItemType.Setting;
 
-    string? IAuditable.AuditTitle => AppSettingsCatalog.Find(typeof(ServerApiSettings), Key)?.Attribute.Name ?? Key;
+    string? IAuditable.AuditTitle => Key is null ? null : AppSettingsCatalog.Find(typeof(ServerApiSettings), Key)?.Attribute.Name ?? Key;
 
     string? IAuditable.AuditItemId => Key;
 }
