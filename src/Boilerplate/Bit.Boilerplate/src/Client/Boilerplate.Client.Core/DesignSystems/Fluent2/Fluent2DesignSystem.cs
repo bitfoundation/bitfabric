@@ -86,13 +86,6 @@ public static class Fluent2DesignSystem
             new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
             new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } },
             new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } },
-            //#if (signalR == true)
-            new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
-            new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestions = "fluent2-own-colors" }, ScrollToLatest = new() { Root = "fluent2-own-colors" } } },
-            new BitAiEmptyStateParams { Classes = new() { Suggestions = "fluent2-own-colors" } },
-            new BitAiScrollToLatestParams { Classes = new() { Root = "fluent2-own-colors" } },
-            new BitAiToolApprovalParams { Classes = new() { Actions = "fluent2-own-colors" } },
-            //#endif
             new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
             new BitNavBarParams
             {
@@ -101,6 +94,17 @@ public static class Fluent2DesignSystem
             }
         ];
     }
+
+    //#if (signalR == true)
+    public static IEnumerable<IBitComponentParams> CreateAiChatParameters() =>
+    [
+        new BitAiPromptInputParams { Classes = new() { Root = "fluent2-field" } },
+        new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestions = "fluent2-own-colors" }, ScrollToLatest = new() { Root = "fluent2-own-colors" } } },
+        new BitAiEmptyStateParams { Classes = new() { Suggestions = "fluent2-own-colors" } },
+        new BitAiScrollToLatestParams { Classes = new() { Root = "fluent2-own-colors" } },
+        new BitAiToolApprovalParams { Classes = new() { Actions = "fluent2-own-colors" } }
+    ];
+    //#endif
 
     // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
     private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()

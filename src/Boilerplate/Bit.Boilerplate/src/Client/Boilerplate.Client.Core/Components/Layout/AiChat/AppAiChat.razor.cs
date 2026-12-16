@@ -17,9 +17,9 @@ namespace Boilerplate.Client.Core.Components.Layout.AiChat;
 /// SignalR connection, through Bit.BlazorUI.AI.SignalR's transport, and the conversation stays on the device
 /// (AppAiChat.razor.History.cs).
 /// <para>
-/// AppAiChatPanel renders it only once the lazily loaded Bit.BlazorUI.AI.SignalR is. The router reads every type of this
-/// assembly as the app starts, before then, so no type here may derive from or implement one of its types, and none of
-/// them appears in a public member here.
+/// AppAiChatPanel renders it only once the lazily loaded AI assemblies are. The router reads every type of this assembly
+/// as the app starts, before then, so no type here may derive from or implement one of theirs (AiChatStrings lives in
+/// Shared for that reason), and none of theirs appears in a public member here.
 /// </para>
 /// </summary>
 public partial class AppAiChat : IAppAiChat
@@ -87,9 +87,12 @@ public partial class AppAiChat : IAppAiChat
         };
 
         // Through BitParams (See AppAiChat.razor): BitAiChat renders the prompt input, the voice input, the approval card
-        // and an answer's steps itself, and has no parameters of its own for these.
+        // and an answer's steps itself, and has no parameters of its own for these. Here rather than in AppBitParams, which
+        // renders as the app starts: Bit.BlazorUI.AI loads only once the user reaches for the chat, so nothing at startup can
+        // name its types. The design system's defaults for them come first, so the chat's own refine them.
         parameters =
         [
+            .. AppDesignSystems.Current.CreateAiChatParameters(),
             // Accept only narrows the file dialog; the composer checks a drop and a paste against it too
             new BitAiPromptInputParams { Accept = ImageUploadContentTypes.Accept, MaxAttachments = MaxImagesPerMessage },
             new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize },

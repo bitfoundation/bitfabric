@@ -78,11 +78,6 @@ public static class GlassDesignSystem
             {
                 Classes = new() { Root = "glass-editor", Label = "glass-editor-label", Toolbar = "glass-editor-toolbar", Button = "glass-editor-button", Panel = "glass-editor-panel", Editor = "glass-editor-input" }
             },
-            //#if (signalR == true)
-            new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
-            new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
-            new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } },
-            //#endif
             new BitLoadingParams { Classes = new() { Root = "glass-loader", Container = "glass-activity", Child = "glass-activity-child" } },
             new BitPullToRefreshParams
             {
@@ -90,6 +85,15 @@ public static class GlassDesignSystem
             }
         ];
     }
+
+    //#if (signalR == true)
+    public static IEnumerable<IBitComponentParams> CreateAiChatParameters() =>
+    [
+        new BitAiChatParams { Classes = new() { EmptyState = new() { Suggestion = new() { Root = "glass-suggestion" } } } },
+        new BitAiEmptyStateParams { Classes = new() { Suggestion = new() { Root = "glass-suggestion" } } },
+        new BitAiPromptInputParams { Classes = new() { Menu = "glass-md glass-menu", MenuItem = "glass-menu-item" } }
+    ];
+    //#endif
 
     // A dropdown takes the params of its own item and value types, so only the string ones the template's dropdowns use get these.
     private static BitDropdownParams<TItem, TValue> DropdownParameters<TItem, TValue>() where TItem : class, new()

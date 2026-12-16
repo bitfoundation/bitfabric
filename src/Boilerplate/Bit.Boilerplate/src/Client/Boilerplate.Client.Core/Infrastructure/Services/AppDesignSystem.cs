@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 /// <summary>
@@ -13,6 +14,14 @@ public sealed record AppDesignSystem(string Key, string Name)
 
     /// <summary>New params objects on each call, as a render may change the ones it was given.</summary>
     public Func<IEnumerable<IBitComponentParams>> CreateParameters { get; init; } = () => [];
+
+    //#if (signalR == true)
+    /// <summary>
+    /// The defaults of the AI chat's own components, which AppAiChat sets on the chat rather than AppBitParams on the app:
+    /// Bit.BlazorUI.AI loads only once the user reaches for the chat, so nothing that runs as the app starts can name its types.
+    /// </summary>
+    public Func<IEnumerable<IBitComponentParams>> CreateAiChatParameters { get; init; } = () => [];
+    //#endif
 
     /// <summary>
     /// The page surfaces of the bit BlazorUI presets it repaints, which the native chrome and the first paint take before
