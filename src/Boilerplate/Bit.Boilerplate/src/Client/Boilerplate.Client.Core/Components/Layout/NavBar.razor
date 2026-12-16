@@ -66,10 +66,12 @@
                          Classes="@(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" })">
                 <Body>
                     @* Rows of a list rather than tabs, so it takes none of the bar's classes. *@
-                    <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
-                               Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
-                        @options
-                    </BitNavBar>
+                    <BitParams Parameters="moreListParameters">
+                        <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
+                                   Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
+                            @options
+                        </BitNavBar>
+                    </BitParams>
                 </Body>
             </BitDropMenu>
         </FooterTemplate>

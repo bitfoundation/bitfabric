@@ -2,6 +2,9 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 public partial class NavBar
 {
+    /// <summary>An instance's Classes add to its BitParams' rather than replace them, so the More list clears the bar's.</summary>
+    private static readonly IBitComponentParams[] moreListParameters = [new BitNavBarParams { Classes = new() }];
+
     /// <summary>
     /// The page under the current culture, which an option links to so a search engine that follows it meets no redirect
     /// (See <see cref="CultureInfoManager.GetCurrentCultureUrl"/>).

@@ -161,10 +161,12 @@
                                      Alignment="BitPlacement.End"
                                      Classes="@(new BitDropMenuClassStyles { Root = "app-more", Button = "app-more-button", Icon = "app-more-icon", Overlay = "app-more-overlay", Callout = CurrentDesignSystem.MoreAsMenu ? "app-more-menu" : "app-more-sheet" })">
                             <Body>
-                                <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
-                                           Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
-                                    @navBarOptions
-                                </BitNavBar>
+                                <BitParams Parameters="moreListParameters">
+                                    <BitNavBar Vertical InlineText FullWidth TItem="BitNavBarOption" Indicator="BitNavBarIndicator.None"
+                                               Classes="@(new() { Root = "app-more-list", ItemWrapper = "app-more-row", Item = "app-more-item", SelectedItem = "app-more-selected" })">
+                                        @navBarOptions
+                                    </BitNavBar>
+                                </BitParams>
                             </Body>
                         </BitDropMenu>
                     </FooterTemplate>

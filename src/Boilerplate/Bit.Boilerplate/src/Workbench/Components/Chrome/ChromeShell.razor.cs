@@ -13,6 +13,9 @@ namespace Boilerplate.Workbench.Components.Chrome;
 /// </summary>
 public partial class ChromeShell
 {
+    /// <summary>As the app's NavBar: the More list's rows take none of the bar's classes.</summary>
+    private static readonly IBitComponentParams[] moreListParameters = [new BitNavBarParams { Classes = new() }];
+
     /// <summary>The view's own address, so the nav items for this page link back to it with its settings.</summary>
     private string currentPageUrl = string.Empty;
     private List<BitNavItem> navPanelItems = [];
