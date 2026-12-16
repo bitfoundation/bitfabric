@@ -109,7 +109,7 @@ public class AppDesignSystemsTests
                 .Any(name => Regex.IsMatch(designSystemStyles, $@"\.{Regex.Escape(name)}(?![\w-])"));
 
         var failures = (from file in Directory.EnumerateFiles(Path.Combine(src, "Client"), "*.razor", SearchOption.AllDirectories)
-                            .Concat(Directory.EnumerateFiles(Path.Combine(src, "Workbench", "Components", "Chrome"), "*.razor", SearchOption.AllDirectories))
+                            .Concat(Directory.EnumerateFiles(Path.Combine(src, "Workbench", "Components"), "*.razor", SearchOption.AllDirectories))
                         where file.Contains($"{Path.DirectorySeparatorChar}DesignSystems{Path.DirectorySeparatorChar}") is false
                         from Match match in instance.Matches(File.ReadAllText(file))
                         let component = match.Groups["component"].Value

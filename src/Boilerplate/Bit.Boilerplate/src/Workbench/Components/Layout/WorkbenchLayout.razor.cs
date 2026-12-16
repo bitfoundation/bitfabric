@@ -9,4 +9,7 @@ public partial class WorkbenchLayout
 {
     // Right-to-left for a right-to-left culture; null leaves the bit components' default.
     private readonly BitDir? currentDir = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
+
+    // The project's design system's defaults alone, not the app's own (a data grid's toolbar, a nav's accent).
+    private readonly IBitComponentParams[] designSystemParameters = [.. AppDesignSystems.Current.CreateParameters()];
 }

@@ -1,24 +1,27 @@
 @inherits LayoutComponentBase
 
 <CascadingValue Value="currentDir">
-    <div class="wb-shell">
-        @* A page that throws shows an error with a reload button instead of stopping the whole shell *@
-        <PageErrorBoundary>
-            <ChildContent>
-                @Body
-            </ChildContent>
-            <ErrorContent>
-                <LayoutError />
-            </ErrorContent>
-        </PageErrorBoundary>
-    </div>
-    <BitModalContainer />
-    <ReplyNotifier />
-    <ProgressNotifier />
-    <ShareDialog />
-    <ShareNotifier />
-    <AgentNotice />
-    <BonboardingRoot>
-        <GuideCard Model="context" />
-    </BonboardingRoot>
+    @* The design system's BitParams, as the html has its key: its tokens and its classes come together. *@
+    <BitParams Parameters="designSystemParameters">
+        <div class="wb-shell">
+            @* A page that throws shows an error with a reload button instead of stopping the whole shell *@
+            <PageErrorBoundary>
+                <ChildContent>
+                    @Body
+                </ChildContent>
+                <ErrorContent>
+                    <LayoutError />
+                </ErrorContent>
+            </PageErrorBoundary>
+        </div>
+        <BitModalContainer />
+        <ReplyNotifier />
+        <ProgressNotifier />
+        <ShareDialog />
+        <ShareNotifier />
+        <AgentNotice />
+        <BonboardingRoot>
+            <GuideCard Model="context" />
+        </BonboardingRoot>
+    </BitParams>
 </CascadingValue>
