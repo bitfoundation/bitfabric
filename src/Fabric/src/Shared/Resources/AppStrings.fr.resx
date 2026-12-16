@@ -5266,9 +5266,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectOptionFramework" xml:space="preserve">
     <value>Version de .NET</value>
   </data>
-    <data name="NewProjectOptionTheme" xml:space="preserve">
-    <value>Système de design</value>
-  </data>
     <data name="NewProjectOptionApi" xml:space="preserve">
     <value>Hébergement de l’API</value>
   </data>
@@ -5286,9 +5283,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectOptionFrameworkLead" xml:space="preserve">
     <value>La version de .NET sur laquelle le projet est construit.</value>
-  </data>
-    <data name="NewProjectOptionThemeLead" xml:space="preserve">
-    <value>L’apparence de départ des boutons, champs et menus de votre application. Chacun a un mode clair et un mode sombre.</value>
   </data>
     <data name="NewProjectOptionApiLead" xml:space="preserve">
     <value>Si l’API peut être publiée séparément de l’application web lorsque c’est nécessaire.</value>
@@ -5337,9 +5331,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
     <data name="NewProjectOptionNet11Text" xml:space="preserve">
     <value>La version la plus récente, avec une période de support plus courte.</value>
-  </data>
-    <data name="NewProjectOptionExperimental" xml:space="preserve">
-    <value>Expérimental</value>
   </data>
     <data name="NewProjectOptionApiIntegratedText" xml:space="preserve">
     <value>L’API fait partie du projet de l’application web : les deux sont donc toujours publiées ensemble.</value>

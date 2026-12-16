@@ -20,7 +20,6 @@
         "offlineDb": "bit-option-offlineDb",
         "cloudflare": "bit-option-cloudflare",
         "ads": "bit-option-ads",
-        "brouter": "bit-option-brouter",
-        "theme": "bit-option-theme"
+        "brouter": "bit-option-brouter"
     }
 }
