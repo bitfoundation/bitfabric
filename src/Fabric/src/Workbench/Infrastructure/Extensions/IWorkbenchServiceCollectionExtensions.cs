@@ -114,7 +114,8 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton<WorkbenchTextEdits>();
             services.AddTransient(typeof(IStringLocalizer<>), typeof(WorkbenchRecordingLocalizer<>));
 
-            // Inspect mode: each bit BlazorUI component is recorded as it's created, so a click in a view finds it, and its tag in the code takes parameter changes.
+            // Inspect mode: each bit BlazorUI component is recorded as it's created and renders its unique id on its root, so a click in a view finds it, and its tag in the code takes parameter changes.
+            BitComponentBase.DefaultAutoId = true;
             services.AddSingleton<WorkbenchComponentInstances>();
             services.AddScoped<IComponentActivator, WorkbenchComponentActivator>();
             services.AddSingleton<WorkbenchComponentEdits>();
