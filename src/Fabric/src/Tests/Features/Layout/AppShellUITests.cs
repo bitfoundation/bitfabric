@@ -371,7 +371,7 @@ public partial class AppShellUITests : AppPageTest
         await Page.Keyboard.PressAsync("Escape");
         await Expect(AppShellPage.AccountMenu(Page)).ToBeHiddenAsync();
 
-        foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
+        foreach (var title in new[] { AppStrings.UserGroups, AppStrings.Users, AppStrings.AuditLogTitle, AppStrings.OAuthClients, AppStrings.GrowthTitle, AppStrings.SystemPromptsTitle, AppStrings.ManageAllTenants })
         {
             var tile = await AppShellPage.MenuPage(Page, AppStrings.Management, title);
             await Expect(tile).ToBeVisibleAsync();

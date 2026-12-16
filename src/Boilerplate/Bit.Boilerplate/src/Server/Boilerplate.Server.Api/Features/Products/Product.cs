@@ -16,7 +16,7 @@ public partial class Product
     /// <summary>
     /// The product's ShortId is used to create a more human-friendly URL.
     /// </summary>
-    [Range(0, int.MaxValue)]
+    [Range(0, int.MaxValue), NotAudited]
     public int ShortId { get; set; }
 
     [Required, MaxLength(64)]
@@ -39,12 +39,14 @@ public partial class Product
     [MaxLength(8)]
     public string? CurrencySymbol { get; set; }
 
-    [MaxLength(4096)]
+    /// <summary>The activity log records <see cref="DescriptionText"/> instead: a change of words reads there, one of markup doesn't.</summary>
+    [MaxLength(4096), NotAudited]
     public string? DescriptionHTML { get; set; }
 
     [MaxLength(4096)]
     public string? DescriptionText { get; set; }
 
+    [NotAudited]
     public DateTimeOffset CreatedOn { get; set; }
 
     [ForeignKey(nameof(CategoryId))]

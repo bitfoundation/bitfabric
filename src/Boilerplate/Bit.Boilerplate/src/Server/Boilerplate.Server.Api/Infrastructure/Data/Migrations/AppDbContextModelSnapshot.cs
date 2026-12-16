@@ -78,6 +78,72 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Attachments");
             });
 
+        modelBuilder.Entity("Boilerplate.Server.Api.Features.Audit.AuditEntry", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("AboutUserId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Action")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<bool>("Alerted")
+                    .HasColumnType("INTEGER");
+
+                b.Property<long>("At")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Changes")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Device")
+                    .HasMaxLength(128)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Ip")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ItemId")
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ItemTitle")
+                    .HasMaxLength(256)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("ItemType")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("TenantId")
+                    .HasColumnType("TEXT");
+
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("At");
+
+                b.HasIndex("AboutUserId", "At");
+
+                b.HasIndex("TenantId", "At");
+
+                b.HasIndex("UserId", "At");
+
+                b.HasIndex("ItemType", "ItemId", "At");
+
+                b.ToTable("AuditEntries");
+            });
+
         modelBuilder.Entity("Boilerplate.Server.Api.Features.Categories.Category", b =>
             {
                 b.Property<Guid>("Id")

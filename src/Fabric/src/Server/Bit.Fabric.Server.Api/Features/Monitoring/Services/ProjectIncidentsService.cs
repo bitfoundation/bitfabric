@@ -163,12 +163,14 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
             incident.AcknowledgedByUserId = userId;
             incident.AcknowledgedBy = name;
             incident.NextEscalationAt = null;
-            incident.Updates.Add(new()
+            ProjectIncidentUpdate update = new()
             {
                 At = incident.AcknowledgedAt.Value,
                 Phase = ProjectIncidentPhase.Identified,
                 Text = texts.InEveryLanguage(inLanguage => inLanguage[nameof(AppStrings.MonitoringIsOnItUpdate), name])
-            });
+            };
+            incident.Updates.Add(update);
+            incident.AuditPost(dbContext, update, opened: false);
 
             await dbContext.SaveChangesAsync(cancellationToken);
             await statusPages.PurgePublicOf(incident.MonitoringId, cancellationToken);
@@ -188,14 +190,16 @@ public partial class ProjectIncidentsService(AppDbContext dbContext,
             throw new BadRequestException(localizer[nameof(AppStrings.MonitoringAutomaticIncidentClosesByItself)]);
 
         incident.Version = request.Version;
-        incident.Updates.Add(new()
+        ProjectIncidentUpdate update = new()
         {
             At = timeProvider.GetUtcNow(),
             Phase = request.Phase,
             Author = author,
             // In the language it was written in; a reader in another one gets it as it is.
             Text = [new() { Culture = CultureInfo.CurrentUICulture.Name, Text = request.Text!.Trim() }]
-        });
+        };
+        incident.Updates.Add(update);
+        incident.AuditPost(dbContext, update, opened: false);
 
         await dbContext.SaveChangesAsync(cancellationToken);
         await statusPages.PurgePublicOf(incident.MonitoringId, cancellationToken);

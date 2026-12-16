@@ -32,7 +32,7 @@ public partial class Tenant
     /// What the TXT record at <see cref="TenantDto.GetDomainVerificationRecordName"/> must hold before <see cref="Domain"/>
     /// serves this tenant. A new one is made whenever the domain changes, so a token published for an earlier claim proves nothing.
     /// </summary>
-    [MaxLength(64)]
+    [MaxLength(64), NotAudited]
     public string? DomainVerificationToken { get; set; }
 
     /// <summary>

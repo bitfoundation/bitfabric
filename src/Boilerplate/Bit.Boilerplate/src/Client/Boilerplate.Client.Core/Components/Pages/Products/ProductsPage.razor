@@ -6,6 +6,7 @@
 @attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
 @*#endif*@
 @attribute [Authorize(Policy = AppFeatures.AdminPanel.ProductCatalog_View)]
+@using Boilerplate.Shared.Features.Audit
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.Products)]"
@@ -43,6 +44,7 @@
                              Class="products-grid"
                              AriaLabel="@Localizer[nameof(AppStrings.Products)]"
                              OnRead="LoadProducts"
+                             RowClass="@(p => isHistoryOpen && p.Id == historyProduct?.Id ? "selected-row" : null)"
                              Loading="isLoading">
                     <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Name)]"
                                        Property="p => p.Name"
@@ -59,27 +61,39 @@
                                        Filterable="false"
                                        Format="@($"N{CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalDigits}")" />
 
-                    <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_Manage">
+                    @if (canManage || canSeeHistory)
+                    {
                         <BitDataGridColumn Title="@Localizer[(nameof(AppStrings.Action))]"
                                            Align="BitTextAlign.Center"
-                                           Width="110px"
+                                           Width="@(canManage ? (canSeeHistory ? "150px" : "110px") : "70px")"
                                            Sortable="false"
                                            Filterable="false">
                             <Template Context="product">
-                                <BitButton Variant="BitVariant.Text"
-                                           IconName="@BitIconName.Edit"
-                                           Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                           AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
-                                           Href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")" />
-                                <BitButton Color="BitColor.Error"
-                                           Variant="BitVariant.Text"
-                                           IconName="@BitIconName.Delete"
-                                           Title="@Localizer[(nameof(AppStrings.Delete))]"
-                                           AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
-                                           OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
+                                @if (canSeeHistory)
+                                {
+                                    <BitButton Variant="BitVariant.Text"
+                                               IconName="@BitIconName.History"
+                                               Title="@Localizer[nameof(AppStrings.AuditHistory)]"
+                                               AriaLabel="@Localizer[nameof(AppStrings.AuditHistoryOf), product.Name ?? string.Empty]"
+                                               OnClick="WrapHandled(() => { historyProduct = product; isHistoryOpen = true; })" />
+                                }
+                                @if (canManage)
+                                {
+                                    <BitButton Variant="BitVariant.Text"
+                                               IconName="@BitIconName.Edit"
+                                               Title="@Localizer[(nameof(AppStrings.Edit))]"
+                                               AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                               Href="@($"{PageUrls.AddOrEditProduct}/{product.Id}")" />
+                                    <BitButton Color="BitColor.Error"
+                                               Variant="BitVariant.Text"
+                                               IconName="@BitIconName.Delete"
+                                               Title="@Localizer[(nameof(AppStrings.Delete))]"
+                                               AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
+                                               OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingProduct = product; })" />
+                                }
                             </Template>
                         </BitDataGridColumn>
-                    </AuthorizeView>
+                    }
                 </BitDataGrid>
             </div>
         </BitStack>
@@ -90,3 +104,8 @@
            @bind-IsOpen="isDeleteDialogOpen"
            Title="@Localizer[nameof(AppStrings.DeleteProduct)]"
            Message="@Localizer.GetString(nameof(AppStrings.AreYouSureWannaDeleteProduct), deletingProduct?.Name ?? "")" />
+
+@if (canSeeHistory)
+{
+    <ItemHistoryPanel @bind-IsOpen="isHistoryOpen" ItemType="AuditItemType.Product" ItemId="@historyProduct?.Id.ToString()" ItemTitle="@historyProduct?.Name" />
+}

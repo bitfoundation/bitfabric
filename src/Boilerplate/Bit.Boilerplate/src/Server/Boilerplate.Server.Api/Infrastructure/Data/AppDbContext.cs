@@ -147,6 +147,20 @@ public partial class AppDbContext
         //#if (database != "SQLite" && database != "MySql")
         ConfigureRowVersion(modelBuilder);
         //#endif
+
+        //#if (IsInsideProjectTemplate == true)
+        if (Database.ProviderName!.EndsWith("PostgreSQL", StringComparison.InvariantCulture))
+            //#endif
+            //#if (database == "PostgreSQL")
+            modelBuilder.Entity<Features.Audit.AuditEntry>().Property(e => e.Changes).HasColumnType("jsonb");
+        //#endif
+
+        //#if (IsInsideProjectTemplate == true)
+        if (Database.ProviderName!.EndsWith("SqlServer", StringComparison.InvariantCulture))
+            //#endif
+            //#if (database == "SqlServer")
+            modelBuilder.Entity<Features.Audit.AuditEntry>().Property(e => e.Changes).HasColumnType("json");
+        //#endif
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
@@ -154,6 +168,8 @@ public partial class AppDbContext
         try
         {
             OnSavingChanges();
+
+            RecordAuditEntries(async: false, CancellationToken.None).AsTask().GetAwaiter().GetResult();
 
 #pragma warning disable NonAsyncEFCoreMethodsUsageAnalyzer
             return base.SaveChanges(acceptAllChangesOnSuccess);
@@ -170,6 +186,8 @@ public partial class AppDbContext
         try
         {
             OnSavingChanges();
+
+            await RecordAuditEntries(async: true, cancellationToken);
 
             return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
         }

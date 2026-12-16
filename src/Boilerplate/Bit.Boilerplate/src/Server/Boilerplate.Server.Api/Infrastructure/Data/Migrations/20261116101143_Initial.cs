@@ -209,6 +209,29 @@ public partial class _20261116101143_Initial : Migration
             });
 
         migrationBuilder.CreateTable(
+            name: "AuditEntries",
+            columns: table => new
+            {
+                Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                TenantId = table.Column<Guid>(type: "TEXT", nullable: true),
+                At = table.Column<long>(type: "INTEGER", nullable: false),
+                UserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                Action = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                ItemType = table.Column<string>(type: "TEXT", maxLength: 64, nullable: false),
+                ItemId = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                ItemTitle = table.Column<string>(type: "TEXT", maxLength: 256, nullable: true),
+                AboutUserId = table.Column<Guid>(type: "TEXT", nullable: true),
+                Changes = table.Column<string>(type: "TEXT", nullable: false),
+                Device = table.Column<string>(type: "TEXT", maxLength: 128, nullable: true),
+                Ip = table.Column<string>(type: "TEXT", maxLength: 64, nullable: true),
+                Alerted = table.Column<bool>(type: "INTEGER", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_AuditEntries", x => x.Id);
+            });
+
+        migrationBuilder.CreateTable(
             name: "Categories",
             columns: table => new
             {
@@ -893,6 +916,31 @@ public partial class _20261116101143_Initial : Migration
             filter: "[TenantId] IS NOT NULL");
 
         migrationBuilder.CreateIndex(
+            name: "IX_AuditEntries_AboutUserId_At",
+            table: "AuditEntries",
+            columns: new[] { "AboutUserId", "At" });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AuditEntries_At",
+            table: "AuditEntries",
+            column: "At");
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AuditEntries_ItemType_ItemId_At",
+            table: "AuditEntries",
+            columns: new[] { "ItemType", "ItemId", "At" });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AuditEntries_TenantId_At",
+            table: "AuditEntries",
+            columns: new[] { "TenantId", "At" });
+
+        migrationBuilder.CreateIndex(
+            name: "IX_AuditEntries_UserId_At",
+            table: "AuditEntries",
+            columns: new[] { "UserId", "At" });
+
+        migrationBuilder.CreateIndex(
             name: "IX_Categories_TenantId_Name",
             table: "Categories",
             columns: new[] { "TenantId", "Name" },
@@ -1214,6 +1262,9 @@ public partial class _20261116101143_Initial : Migration
     {
         migrationBuilder.DropTable(
             name: "AppSettings");
+
+        migrationBuilder.DropTable(
+            name: "AuditEntries");
 
         migrationBuilder.DropForeignKey(
             name: "FK_HangfireJob_HangfireState_StateId",

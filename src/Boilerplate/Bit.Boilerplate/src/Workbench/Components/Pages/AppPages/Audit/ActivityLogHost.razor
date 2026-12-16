@@ -1,0 +1,21 @@
+@*+:cnd:noEmit*@
+@* The app's own activity log (src/Client/Boilerplate.Client.Core/Components/Pages/Management/ActivityLogPage.razor) on the activity log's sample rows, *@
+@* authorized as the app's page is, so a user without Audit_View gets the not-authorized page. *@
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@*#if (multitenant == true)*@
+@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+@*#endif*@
+@attribute [Authorize(Policy = AppFeatures.Management.Audit_View)]
+@inherits WorkbenchComponentBase
+
+@if (isReady is false)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <Boilerplate.Client.Core.Components.Pages.Management.ActivityLogPage Item="Item?.ItemType" ItemKey="@Item?.ItemId" ItemName="@Item?.ItemTitle" />
+
+    @* The panel a click on a row opens, on the newest row, for the Row switch. *@
+    <Boilerplate.Client.Core.Components.Common.AuditEntryPanel Entry="OpenRow" EntryChanged="CloseRow" />
+}

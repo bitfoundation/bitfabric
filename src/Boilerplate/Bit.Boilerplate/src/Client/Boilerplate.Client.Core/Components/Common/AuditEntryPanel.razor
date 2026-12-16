@@ -1,0 +1,59 @@
+@using Boilerplate.Shared.Features.Audit
+@inherits AppComponentBase
+
+@* A row of the activity log with all its changes, who wrote it and from where, and a link to its item. *@
+<BitPanel IsOpen="Entry is not null" IsOpenChanged="WrapHandled(async (bool isOpen) => { if (isOpen is false) await EntryChanged.InvokeAsync(null); })"
+          Size="440" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
+    <Header>
+        @if (Entry is { } entry)
+        {
+            <div class="panel-header">
+                <BitTag Text="@Text.ActionLabel(entry)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
+                        Variant="BitVariant.Outline" Size="BitSize.Small" />
+                <BitText Typography="BitTypography.H6" Element="h2">@Text.KindLabel(entry.ItemType) · @Text.ItemTitle(entry)</BitText>
+            </div>
+        }
+    </Header>
+    <Body>
+        @if (Entry is { } entry)
+        {
+            <div class="details">
+                @if (AuditText.IsBySomeone(entry))
+                {
+                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditSomeoneFailedToSignIn), Text.ItemTitle(entry)]</BitText>
+                }
+                else if (AuditText.IsBySystem(entry) is false)
+                {
+                    <BitPersona Size="BitPersonaSize.Size40" PrimaryText="@Text.WhoName(entry)" SecondaryText="@entry.UserEmail" />
+                }
+                <dl class="facts app-latin-digits">
+                    <dt>@Localizer[nameof(AppStrings.AuditWhen)]</dt>
+                    <dd>@Text.Exact(entry.At)</dd>
+                    @if (string.IsNullOrEmpty(entry.Device) is false)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.AuditDevice)]</dt>
+                        <dd><bdi>@entry.Device</bdi></dd>
+                    }
+                    @if (string.IsNullOrEmpty(entry.Ip) is false)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.AuditIpAddress)]</dt>
+                        <dd><bdi dir="ltr">@entry.Ip</bdi></dd>
+                    }
+                </dl>
+                @if (entry.Changes.Count > 0)
+                {
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3">@Localizer[nameof(AppStrings.AuditWhatChanged)]</BitText>
+                    <AuditChanges Changes="entry.Changes" />
+                }
+                @if (AuditText.ItemUrl(entry) is { } url)
+                {
+                    <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.OpenInNewWindow" Class="open-item"
+                               Href="@CultureInfoManager.GetCurrentCultureUrl(url)">
+                        @Localizer[nameof(AppStrings.AuditOpenItem), Text.KindInSentence(entry.ItemType)]
+                    </BitButton>
+                }
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditRowsAreKept)]</BitText>
+            </div>
+        }
+    </Body>
+</BitPanel>

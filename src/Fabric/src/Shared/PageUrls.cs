@@ -194,6 +194,9 @@ public static partial class PageUrls
     [Description("Change the app's business settings, such as password rules and code lifetimes, without a deployment. Requires sign-in.")]
     public const string AppSettings = "/app-settings";
 
+    [Description("See who in your team changed what, and when: every change, sign-in and security event. Requires sign-in.")]
+    public const string ActivityLog = "/activity-log";
+
     [Description("Projects, Trials and Licenses over time, every team's together, as totals only. Requires sign-in.")]
     public const string Growth = "/growth";
 

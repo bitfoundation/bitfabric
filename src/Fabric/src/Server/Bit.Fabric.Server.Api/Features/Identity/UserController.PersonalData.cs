@@ -19,6 +19,12 @@ public partial class UserController
     [EnableRateLimiting(RateLimitOptionsExtensions.IDENTITY)]
     public async Task ExportPersonalData(CancellationToken cancellationToken)
     {
-        await personalDataExportService.WriteTo(User.GetUserId(), Response, cancellationToken);
+        var user = await userManager.FindByIdAsync(User.GetUserId().ToString())
+            ?? throw new ResourceNotFoundException();
+
+        DbContext.AuditAccount(AuditAction.PersonalDataExported, user);
+        await DbContext.SaveChangesAsync(cancellationToken);
+
+        await personalDataExportService.WriteTo(user.Id, Response, cancellationToken);
     }
 }

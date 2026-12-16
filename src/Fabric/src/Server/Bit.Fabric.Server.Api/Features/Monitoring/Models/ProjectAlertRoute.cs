@@ -33,7 +33,11 @@ public partial class ProjectAlertRoute : ITenantAware
 
     public User? User { get; set; }
 
-    /// <summary>A webhook's address; https and public, as every address bit Fabric calls (See PublicAddressGuard).</summary>
+    /// <summary>
+    /// A webhook's address; https and public, as every address bit Fabric calls (See PublicAddressGuard). A secret to the
+    /// activity log, as whoever has a Slack webhook's address can post to its channel.
+    /// </summary>
+    [AuditSecret]
     [MaxLength(500)]
     public string? Address { get; set; }
 

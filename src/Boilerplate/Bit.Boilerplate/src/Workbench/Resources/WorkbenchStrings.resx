@@ -5787,6 +5787,9 @@
     <data name="AuditLogBoardVersion3" xml:space="preserve">
         <value>The Users page gets a feature of its own: Users_Manage_Global.</value>
     </data>
+    <data name="AuditLogBoardVersion4" xml:space="preserve">
+        <value>Built in the app: the screens are now the app's own pages.</value>
+    </data>
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Your activity</value>
     </data>
@@ -5822,6 +5825,30 @@
     </data>
     <data name="ProductHistoryWithoutAudit" xml:space="preserve">
         <value>Without Audit_View</value>
+    </data>
+    <data name="ActivityLogItem" xml:space="preserve">
+        <value>Rows</value>
+    </data>
+    <data name="ActivityLogItemAll" xml:space="preserve">
+        <value>Every item</value>
+    </data>
+    <data name="ActivityLogItemProduct" xml:space="preserve">
+        <value>One product (Model 3)</value>
+    </data>
+    <data name="ActivityLogRow" xml:space="preserve">
+        <value>Row details</value>
+    </data>
+    <data name="ProductHistoryPanel" xml:space="preserve">
+        <value>History panel</value>
+    </data>
+    <data name="AuditPanelClosed" xml:space="preserve">
+        <value>Closed</value>
+    </data>
+    <data name="AuditPanelOpen" xml:space="preserve">
+        <value>Open</value>
+    </data>
+    <data name="SettingsSectionActivity" xml:space="preserve">
+        <value>Your activity</value>
     </data>
     <!--#endif-->
 </root>

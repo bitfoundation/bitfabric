@@ -2839,6 +2839,393 @@
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>تغيير إعدادات العمل، مثل قواعد كلمة المرور ومدة صلاحية رموز تسجيل الدخول، في صفحة إعدادات التطبيق.</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>عرض سجل النشاط</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>اعرف من غيّر ماذا ومتى، في سجل النشاط وفي سجل كل عنصر.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>نشاطك</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>تغييراتك وعمليات تسجيل دخولك وأحداث الأمان</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>ما فعلته، وما حدث لحسابك. يُحتفظ به لمدة عام.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>تسجيلات الدخول والأمان</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>تعذّر تحميل نشاطك.</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>تحقّق من اتصالك وحاول مرة أخرى.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>لا شيء هنا بعد</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>ما تضيفه أو تغيّره أو تحذفه يظهر هنا، وكذلك عمليات تسجيل دخولك وتغييرات الأمان.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>عنوان IP جديد: أرسلنا إليك بريدًا إلكترونيًا ورسالة نصية</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>عرض الأقدم</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>هذا كل شيء من العام الماضي.</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>سجل النشاط</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>من فعل ماذا، ومتى.</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>ابحث في العناصر والأشخاص</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>الشخص</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>العنصر</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>أي شخص</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>أي عنصر</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>أي إجراء</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>أمس</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>آخر 7 أيام</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>آخر 30 يومًا</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>العام الماضي</value>
+  </data>
+  <data name="AuditOnlyItem" xml:space="preserve">
+    <value>{0} فقط</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} صفوف</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} صف</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>عرض التغييرات</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>إخفاء التغييرات</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>قبل</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>تعذّر تحميل سجل النشاط.</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>لم يحدث شيء بعد</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>عندما يضيف الأشخاص شيئًا أو يغيّرونه أو يحذفونه، أو يسجّلون الدخول، يظهر ذلك هنا.</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>التغييرات</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>من أين</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>الجهاز</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>عنوان IP</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>ما الذي تغيّر</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>فتح {0}</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>لا يمكن تغيير الصفوف أو حذفها. تُزال بعد عام.</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>حاول شخص ما تسجيل الدخول إلى {0} وفشل.</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>أصبح</value>
+  </data>
+  <data name="AuditHistory" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="AuditHistoryOf" xml:space="preserve">
+    <value>سجل {0}</value>
+  </data>
+  <data name="AuditChangesSince" xml:space="preserve">
+    <value>{0} تغييرات منذ {1}</value>
+  </data>
+  <data name="AuditChangesSinceOne" xml:space="preserve">
+    <value>{0} تغيير منذ {1}</value>
+  </data>
+  <data name="AuditHistoryFailed" xml:space="preserve">
+    <value>تعذّر تحميل السجل.</value>
+  </data>
+  <data name="AuditHistoryEmpty" xml:space="preserve">
+    <value>لا يوجد سجل بعد</value>
+  </data>
+  <data name="AuditHistoryEmptyDescription" xml:space="preserve">
+    <value>التغييرات التي تُجرى من الآن فصاعدًا تظهر هنا.</value>
+  </data>
+  <data name="AuditShowInActivityLog" xml:space="preserve">
+    <value>عرض في سجل النشاط</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>أُعيد للافتراضي</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>أُضيف</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>تغيّر</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>حُذف</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>سجّل الدخول</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>فشل تسجيل الدخول</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>غيّر كلمة المرور</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>فعّل المصادقة الثنائية</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>أوقف المصادقة الثنائية</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>أنهى جلسة</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>منح ميزة</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>سحب ميزة</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>غيّر حصة</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>أضاف عضوًا</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>أزال عضوًا</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>صدّر البيانات الشخصية</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>منح ميزة إلى</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>سحب ميزة من</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>غيّر حصة</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>أضاف عضوًا إلى</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>أزال عضوًا من</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>أنشأ حسابك</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>غيّر حسابك</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>أنهى جلستك</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>صدّر بياناتك الشخصية</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>أضافك إلى</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>أزالك من</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>منحك ميزة</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>سحب منك ميزة</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>غيّر حصتك</value>
+  </data>
+  <data name="AuditHistoryCreated" xml:space="preserve">
+    <value>{0} أضافه</value>
+  </data>
+  <data name="AuditHistoryUpdated" xml:space="preserve">
+    <value>{0} غيّر {1}</value>
+  </data>
+  <data name="AuditHistoryDeleted" xml:space="preserve">
+    <value>{0} حذفه</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>أضفتَ {0}</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>غيّرتَ {0}</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>حذفتَ {0}</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>أعدتَ تعيين {0}</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>الحساب</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>المستخدم</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>مجموعة المستخدمين</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>الإعداد</value>
+  </data>
+  <data name="AuditItemProduct" xml:space="preserve">
+    <value>المنتج</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>شخص ما</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>مستخدم محذوف</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>القيمة</value>
+  </data>
+  <data name="AuditFieldCurrency" xml:space="preserve">
+    <value>العملة</value>
+  </data>
+  <data name="AuditFieldPicture" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="AuditFieldPictureAltText" xml:space="preserve">
+    <value>وصف الصورة</value>
+  </data>
+  <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
+    <value>تاريخ التحقق من النطاق</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>الميزة</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>العضو</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>الجلسة</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>الطريقة</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>العامل الثاني</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>السبب</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>تم القفل</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>رمز البريد الإلكتروني</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>رمز الهاتف</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>إشعار فوري</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>تسجيل دخول خارجي</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>مفتاح المرور</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>تطبيق المصادقة</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>رمز أرسلناه</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>كلمة مرور خاطئة</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>رمز خاطئ</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>رمز المصادقة الثنائية خاطئ</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>غير محدود</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>+{0} أخرى</value>
+  </data>
   <data name="AppSettingLlmsTxtName" xml:space="preserve">
     <value>الاسم لمساعدي الذكاء الاصطناعي</value>
   </data>
@@ -2886,6 +3273,12 @@
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>الحساب الذي لم يؤكد بريده الإلكتروني أو رقم هاتفه قط، ولم يسجّل الدخول قط، يُحذف بعد هذه المدة.</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>الاحتفاظ بسجل النشاط لمدة</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>يُحذف صف سجل النشاط بعد هذه المدة.</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>الأجهزة ذات صلاحية المسؤول</value>

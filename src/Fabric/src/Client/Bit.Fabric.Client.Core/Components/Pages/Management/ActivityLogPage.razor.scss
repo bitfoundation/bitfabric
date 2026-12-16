@@ -1,0 +1,96 @@
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+.activity-log {
+    gap: 1rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    gap: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    ::deep .search {
+        width: 18rem;
+    }
+}
+
+.titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.filters {
+    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    ::deep .filter {
+        width: 10.5rem;
+    }
+}
+
+.grid-container {
+    min-width: 0;
+    overflow-x: auto;
+
+    &.hidden {
+        display: none;
+    }
+
+    ::deep .selected-row {
+        background-color: $bit-color-primary-tint;
+    }
+}
+
+.when,
+.from,
+.item-text {
+    display: flex;
+    line-height: 1.25;
+    flex-direction: column;
+
+    small {
+        color: $bit-color-foreground-secondary;
+    }
+}
+
+.who-other {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    color: $bit-color-foreground-secondary;
+    --bit-Icon-color: #{$bit-color-foreground-secondary};
+}
+
+.item {
+    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+
+    ::deep .item-icon {
+        --bit-Icon-color: #{$bit-color-foreground-secondary};
+    }
+}
+
+.item-title {
+    font-weight: 600;
+    unicode-bidi: plaintext;
+}
+
+.summary {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.more {
+    margin-inline-start: 0.5rem;
+    color: $bit-color-foreground-secondary;
+}

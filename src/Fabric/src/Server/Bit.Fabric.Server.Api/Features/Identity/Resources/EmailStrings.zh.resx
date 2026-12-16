@@ -289,4 +289,25 @@
   <data name="AlertEmailWhy" xml:space="preserve">
     <value>您收到此邮件，是因为 {0} 的提醒设置为通过电子邮件通知您。如需更改，请打开其“提醒”选项卡。</value>
   </data>
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>您的账户有新的登录</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>有人从您以前未使用过的 IP 地址登录。</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>有人从您以前未使用过的 IP 地址登录了您的账户：</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>如果是您本人，无需任何操作。如果不是，请结束该会话并更改密码。</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>查看您的会话</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>当您的账户从过去一年未使用过的 IP 地址登录时，我们会发送此邮件。</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>您的账户有来自 {0}（{1}）的新登录。不是您？查看您的会话：{2}</value>
+  </data>
 </root>

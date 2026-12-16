@@ -1,0 +1,20 @@
+//+:cnd:noEmit
+namespace Boilerplate.Shared.Features.Audit;
+
+/// <summary>What kind of thing a row of the activity log is about. Stored by name.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter<AuditItemType>))]
+public enum AuditItemType
+{
+    /// <summary>Someone's sign-ins and security: the row's item is the user's own account.</summary>
+    Account,
+    User,
+    UserGroup,
+    Setting,
+    //#if (multitenant == true)
+    Tenant,
+    //#endif
+    //#if (module == "Admin" || module == "Sales")
+    Product,
+    Category,
+    //#endif
+}

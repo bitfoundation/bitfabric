@@ -2839,6 +2839,393 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>Modifier les paramètres métier, comme les règles de mot de passe et la durée des codes de connexion, sur la page Paramètres de l'app.</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>Voir le journal d'activité</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>Voyez qui a modifié quoi et quand, dans le journal d'activité et dans l'historique d'un élément.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>Votre activité</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>Vos modifications, connexions et événements de sécurité</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>Ce que vous avez fait, et ce qui a été fait sur votre compte. Conservé un an.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>Tout</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>Connexions et sécurité</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>Votre activité n'a pas pu être chargée.</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>Rien pour l'instant</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>Ce que vous ajoutez, modifiez ou supprimez s'affiche ici, tout comme vos connexions et vos changements de sécurité.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>Nouvelle IP : nous vous avons envoyé un e-mail et un SMS</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>Afficher plus ancien</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>C'est tout pour l'année écoulée.</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>Journal d'activité</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>Qui a fait quoi, et quand.</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher des éléments et des personnes</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>Personne</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>Élément</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>Période</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>Tout le monde</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>Tous les éléments</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>Toutes les actions</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>Aujourd'hui</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>Hier</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>Dernière année</value>
+  </data>
+  <data name="AuditOnlyItem" xml:space="preserve">
+    <value>Uniquement {0}</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} lignes</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} ligne</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>Afficher les modifications</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>Masquer les modifications</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>Avant</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>Après</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>Le journal d'activité n'a pas pu être chargé.</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>Rien ne s'est encore passé</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>Quand quelqu'un ajoute, modifie ou supprime quelque chose, ou se connecte, cela s'affiche ici.</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>Quand</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>Qui</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>Modifications</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>Depuis</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>Appareil</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>Adresse IP</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>Ce qui a changé</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>Ouvrir {0}</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>Les lignes ne peuvent être ni modifiées ni supprimées. Elles sont effacées au bout d'un an.</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>Quelqu'un a tenté de se connecter à {0} sans succès.</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>est devenu</value>
+  </data>
+  <data name="AuditHistory" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="AuditHistoryOf" xml:space="preserve">
+    <value>Historique de {0}</value>
+  </data>
+  <data name="AuditChangesSince" xml:space="preserve">
+    <value>{0} modifications depuis le {1}</value>
+  </data>
+  <data name="AuditChangesSinceOne" xml:space="preserve">
+    <value>{0} modification depuis le {1}</value>
+  </data>
+  <data name="AuditHistoryFailed" xml:space="preserve">
+    <value>L'historique n'a pas pu être chargé.</value>
+  </data>
+  <data name="AuditHistoryEmpty" xml:space="preserve">
+    <value>Pas encore d'historique</value>
+  </data>
+  <data name="AuditHistoryEmptyDescription" xml:space="preserve">
+    <value>Les modifications faites à partir de maintenant s'affichent ici.</value>
+  </data>
+  <data name="AuditShowInActivityLog" xml:space="preserve">
+    <value>Afficher dans le journal d'activité</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>Réinitialisé</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>Ajouté</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>Modifié</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>Supprimé</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>Échec de connexion</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>Mot de passe modifié</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>Double authentification activée</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>Double authentification désactivée</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>Session terminée</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>Fonctionnalité accordée</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>Fonctionnalité retirée</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>Quota modifié</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>Membre ajouté</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>Membre retiré</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>Données personnelles exportées</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>Fonctionnalité accordée à</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>Fonctionnalité retirée à</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>Quota modifié pour</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>Membre ajouté à</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>Membre retiré de</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>a créé votre compte</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>a modifié votre compte</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>a mis fin à votre session</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>a exporté vos données personnelles</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>vous a ajouté à</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>vous a retiré de</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>vous a accordé une fonctionnalité</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>vous a retiré une fonctionnalité</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>a modifié votre quota</value>
+  </data>
+  <data name="AuditHistoryCreated" xml:space="preserve">
+    <value>{0} l'a ajouté</value>
+  </data>
+  <data name="AuditHistoryUpdated" xml:space="preserve">
+    <value>{0} a modifié {1}</value>
+  </data>
+  <data name="AuditHistoryDeleted" xml:space="preserve">
+    <value>{0} l'a supprimé</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>Vous avez ajouté {0}</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>Vous avez modifié {0}</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>Vous avez supprimé {0}</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>Vous avez réinitialisé {0}</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>Utilisateur</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>Groupe d'utilisateurs</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>Paramètre</value>
+  </data>
+  <data name="AuditItemProduct" xml:space="preserve">
+    <value>Produit</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>Quelqu'un</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>Utilisateur supprimé</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="AuditFieldCurrency" xml:space="preserve">
+    <value>Devise</value>
+  </data>
+  <data name="AuditFieldPicture" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="AuditFieldPictureAltText" xml:space="preserve">
+    <value>Description de l'image</value>
+  </data>
+  <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
+    <value>Domaine vérifié le</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>Fonctionnalité</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>Membre</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>Méthode</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>Second facteur</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>Raison</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>Verrouillé</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>Code par e-mail</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>Code par téléphone</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>Notification push</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>Connexion externe</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>Clé d'accès</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>Application d'authentification</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>Code envoyé</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>Mot de passe incorrect</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>Code incorrect</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>Code de double authentification incorrect</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>Illimité</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>+{0} de plus</value>
+  </data>
   <data name="AppSettingLlmsTxtName" xml:space="preserve">
     <value>Nom pour les assistants IA</value>
   </data>
@@ -2886,6 +3273,12 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>Un compte qui n'a jamais confirmé son e-mail ou son numéro de téléphone, et ne s'est jamais connecté, est supprimé après ce délai.</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>Conserver le journal d'activité pendant</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>Une ligne du journal d'activité est supprimée après cette durée.</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>Appareils avec accès administrateur</value>

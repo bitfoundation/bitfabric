@@ -2839,6 +2839,393 @@
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>ऐप सेटिंग्स पेज पर व्यावसायिक सेटिंग्स बदलें, जैसे पासवर्ड के नियम और साइन-इन कोड कितनी देर मान्य रहते हैं।</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>गतिविधि लॉग देखें</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>देखें कि किसने क्या और कब बदला, गतिविधि लॉग में और किसी आइटम के इतिहास में।</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>आपकी गतिविधि</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>आपके बदलाव, साइन-इन और सुरक्षा घटनाएँ</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>आपने क्या किया, और आपके खाते के साथ क्या किया गया। एक साल तक रखा जाता है।</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>दिखाएँ</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>सब कुछ</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>साइन-इन और सुरक्षा</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>आपकी गतिविधि लोड नहीं हो सकी।</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>अपना कनेक्शन जाँचें और फिर से कोशिश करें।</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>अभी यहाँ कुछ नहीं है</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>आप जो जोड़ते, बदलते या हटाते हैं, वह यहाँ दिखता है, और आपके साइन-इन और सुरक्षा बदलाव भी।</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>नया IP: हमने आपको एक ईमेल और एक SMS भेजा है</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>पुराने दिखाएँ</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>पिछले एक साल का बस इतना ही है।</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>गतिविधि लॉग</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>किसने क्या किया, और कब।</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>आइटम और लोग खोजें</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>व्यक्ति</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>आइटम</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>कोई भी</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>कोई भी आइटम</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>कोई भी कार्रवाई</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>कल</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>पिछले 7 दिन</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>पिछले 30 दिन</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>पिछला एक साल</value>
+  </data>
+  <data name="AuditOnlyItem" xml:space="preserve">
+    <value>केवल {0}</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} पंक्तियाँ</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} पंक्ति</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>बदलाव दिखाएँ</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>बदलाव छिपाएँ</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>पहले</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>बाद में</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>गतिविधि लॉग लोड नहीं हो सका।</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>अभी तक कुछ नहीं हुआ है</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>जब लोग कुछ जोड़ते, बदलते या हटाते हैं, या साइन इन करते हैं, तो वह यहाँ दिखता है।</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>कौन</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>बदलाव</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>कहाँ से</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>डिवाइस</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>IP पता</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>क्या बदला</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>{0} खोलें</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>पंक्तियाँ बदली या हटाई नहीं जा सकतीं। एक साल बाद वे हटा दी जाती हैं।</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>किसी ने {0} में साइन इन करने की कोशिश की और विफल रहा।</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>बन गया</value>
+  </data>
+  <data name="AuditHistory" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="AuditHistoryOf" xml:space="preserve">
+    <value>{0} का इतिहास</value>
+  </data>
+  <data name="AuditChangesSince" xml:space="preserve">
+    <value>{1} से {0} बदलाव</value>
+  </data>
+  <data name="AuditChangesSinceOne" xml:space="preserve">
+    <value>{1} से {0} बदलाव</value>
+  </data>
+  <data name="AuditHistoryFailed" xml:space="preserve">
+    <value>इतिहास लोड नहीं हो सका।</value>
+  </data>
+  <data name="AuditHistoryEmpty" xml:space="preserve">
+    <value>अभी कोई इतिहास नहीं</value>
+  </data>
+  <data name="AuditHistoryEmptyDescription" xml:space="preserve">
+    <value>अब से किए गए बदलाव यहाँ दिखेंगे।</value>
+  </data>
+  <data name="AuditShowInActivityLog" xml:space="preserve">
+    <value>गतिविधि लॉग में दिखाएँ</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>रीसेट किया</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>जोड़ा</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>बदला</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>हटाया</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>साइन इन किया</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>विफल साइन-इन</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>पासवर्ड बदला</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>टू-फ़ैक्टर चालू किया</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>टू-फ़ैक्टर बंद किया</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>एक सत्र समाप्त किया</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>एक सुविधा दी</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>एक सुविधा हटाई</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>कोटा बदला</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>सदस्य जोड़ा</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>सदस्य हटाया</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>व्यक्तिगत डेटा निर्यात किया</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>सुविधा दी:</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>सुविधा हटाई:</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>कोटा बदला:</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>सदस्य जोड़ा:</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>सदस्य हटाया:</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>ने आपका खाता बनाया</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>ने आपका खाता बदला</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>ने आपका सत्र समाप्त किया</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>ने आपका व्यक्तिगत डेटा निर्यात किया</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>ने आपको जोड़ा:</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>ने आपको हटाया:</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>ने आपको एक सुविधा दी</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>ने आपसे एक सुविधा हटाई</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>ने आपका कोटा बदला</value>
+  </data>
+  <data name="AuditHistoryCreated" xml:space="preserve">
+    <value>{0} ने इसे जोड़ा</value>
+  </data>
+  <data name="AuditHistoryUpdated" xml:space="preserve">
+    <value>{0} ने {1} बदला</value>
+  </data>
+  <data name="AuditHistoryDeleted" xml:space="preserve">
+    <value>{0} ने इसे हटाया</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>{0} जोड़ा</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>{0} बदला</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>{0} हटाया</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>{0} रीसेट किया</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>खाता</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>उपयोगकर्ता समूह</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="AuditItemProduct" xml:space="preserve">
+    <value>उत्पाद</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>कोई</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>हटाया गया उपयोगकर्ता</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>मान</value>
+  </data>
+  <data name="AuditFieldCurrency" xml:space="preserve">
+    <value>मुद्रा</value>
+  </data>
+  <data name="AuditFieldPicture" xml:space="preserve">
+    <value>चित्र</value>
+  </data>
+  <data name="AuditFieldPictureAltText" xml:space="preserve">
+    <value>चित्र का विवरण</value>
+  </data>
+  <data name="AuditFieldDomainVerifiedOn" xml:space="preserve">
+    <value>डोमेन सत्यापन तिथि</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>सुविधा</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>सदस्य</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>तरीका</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>दूसरा फ़ैक्टर</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>कारण</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>लॉक किया गया</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>ईमेल कोड</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>फ़ोन कोड</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>पुश सूचना</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>बाहरी साइन-इन</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>पासकी</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>ऑथेंटिकेटर ऐप</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>भेजा गया कोड</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>गलत पासवर्ड</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>गलत कोड</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>गलत टू-फ़ैक्टर कोड</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>असीमित</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>हाँ</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>नहीं</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>+{0} और</value>
+  </data>
   <data name="AppSettingLlmsTxtName" xml:space="preserve">
     <value>AI सहायकों के लिए नाम</value>
   </data>
@@ -2886,6 +3273,12 @@
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>जिस खाते ने कभी अपना ईमेल या फ़ोन नंबर पुष्ट नहीं किया और कभी साइन इन नहीं किया, वह इतने समय बाद हटा दिया जाता है।</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>गतिविधि लॉग इतने समय तक रखें</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>इसके बाद गतिविधि लॉग की पंक्ति हटा दी जाती है।</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>एडमिन एक्सेस वाले डिवाइस</value>

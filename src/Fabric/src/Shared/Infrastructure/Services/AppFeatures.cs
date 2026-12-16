@@ -51,6 +51,9 @@ public class AppFeatures
 
         [Display(Name = nameof(AppStrings.FeatureAppSettingsManage), Description = nameof(AppStrings.FeatureAppSettingsManageDescription))]
         public const string AppSettings_Manage = "1.10";
+
+        [Display(Name = nameof(AppStrings.FeatureAuditView), Description = nameof(AppStrings.FeatureAuditViewDescription))]
+        public const string Audit_View = "1.11";
     }
 
     public class System

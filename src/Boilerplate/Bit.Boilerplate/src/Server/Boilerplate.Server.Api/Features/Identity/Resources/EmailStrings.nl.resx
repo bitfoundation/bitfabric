@@ -279,4 +279,25 @@
     <value>Je krijgt deze e-mail omdat {0} je e-mailadres heeft ingevoerd. Als je deze persoon niet kent, kun je deze e-mail negeren.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>Nieuwe aanmelding bij je account</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Iemand meldde zich aan vanaf een IP-adres dat je nog niet eerder gebruikte.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Iemand meldde zich aan bij je account vanaf een IP-adres dat je nog niet eerder gebruikte:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>Was jij het, dan hoef je niets te doen. Zo niet, beëindig die sessie en wijzig je wachtwoord.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Bekijk je sessies</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>We sturen dit wanneer er bij je account wordt aangemeld vanaf een IP-adres dat het afgelopen jaar niet is gebruikt.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>Nieuwe aanmelding bij je account vanaf {0} ({1}). Niet jij? Bekijk je sessies: {2}</value>
+  </data>
 </root>

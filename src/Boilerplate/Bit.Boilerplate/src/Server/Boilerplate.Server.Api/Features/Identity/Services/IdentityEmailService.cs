@@ -117,6 +117,31 @@ public partial class IdentityEmailService
         await SendEmail(body, user.Email!, user.DisplayName!, subject);
     }
 
+    public virtual async Task SendNewSignIn(User user, string device, string ip, DateTimeOffset at, Uri sessionsLink, CancellationToken cancellationToken)
+    {
+        var subject = emailLocalizer[nameof(EmailStrings.NewSignInSubject)];
+
+        if (hostEnvironment.IsDevelopment())
+        {
+            LogSendEmail(logger, subject, user.Email!, "NewSignIn", sessionsLink.ToString());
+        }
+
+        var body = await BuildBody<NewSignInTemplate>(new Dictionary<string, object?>()
+        {
+            [nameof(NewSignInTemplate.Model)] = new NewSignInTemplateModel
+            {
+                DisplayName = user.DisplayName!,
+                Device = device,
+                Ip = ip,
+                At = $"{at.UtcDateTime.ToString("g", CultureInfo.CurrentUICulture)} UTC",
+                SessionsLink = sessionsLink
+            },
+            [nameof(NewSignInTemplate.HttpContext)] = httpContextAccessor.HttpContext
+        });
+
+        await SendEmail(body, user.Email!, user.DisplayName!, subject);
+    }
+
     public virtual async Task SendAccountAlreadyExists(User user, Uri signInLink, Uri forgotPasswordLink, CancellationToken cancellationToken)
     {
         var subject = emailLocalizer[nameof(EmailStrings.AccountExistsSubject)];

@@ -105,6 +105,7 @@ public static partial class Program
 #pragma warning restore EXTEXP0001
         services.AddScoped<UserErasureService>();
         services.AddScoped<UserSessionsRetentionJobRunner>();
+        services.AddScoped<Features.Audit.AuditEntriesRetentionJobRunner>();
         services.AddScoped<UnconfirmedUsersRetentionJobRunner>();
         services.AddScoped<ServerDiagnosticService>();
 
@@ -713,6 +714,7 @@ public static partial class Program
 
         services.AddScoped<UserClaimsService>();
         services.AddScoped<ClaimGrantRules>();
+        services.AddSingleton<Features.Audit.AuditActor>();
         services.AddSingleton<TenantProvider>();
         services.AddSingleton<DomainVerification>();
         // Replaces the default RoleValidator to scope the role name uniqueness by the role's TenantId.
@@ -880,6 +882,7 @@ public static partial class Program
         services.AddScoped<IPersonalDataSource, IdentityPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, UserSessionsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, AttachmentsPersonalDataSource>();
+        services.AddScoped<IPersonalDataSource, Features.Audit.AuditEntriesPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, PushNotificationsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, TenantsPersonalDataSource>();
         services.AddScoped<IPersonalDataSource, LicensingPersonalDataSource>();

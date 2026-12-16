@@ -1,9 +1,11 @@
 using Bit.Bcrdt;
 using Bit.Bonboarding;
 using Bit.Fabric.Shared.Features.Attachments;
+using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Tenants;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit.Data;
 using Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 using Microsoft.Extensions.Localization;
 
@@ -57,6 +59,9 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
             services.AddScoped<IWebAuthnService, WorkbenchWebAuthnService>();
             services.AddScoped<WorkbenchScenarioSignOut>();
+
+            // The settings page's Your activity and the activity log, on the activity log's sample rows.
+            services.AddScoped<IAuditController, WorkbenchAuditController>();
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
             // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.

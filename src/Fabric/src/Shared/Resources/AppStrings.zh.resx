@@ -13324,6 +13324,12 @@
   <data name="FeatureAppSettingsManageDescription" xml:space="preserve">
     <value>在应用设置页面更改业务设置，例如密码规则和登录验证码的有效时长。</value>
   </data>
+  <data name="FeatureAuditView" xml:space="preserve">
+    <value>查看活动日志</value>
+  </data>
+  <data name="FeatureAuditViewDescription" xml:space="preserve">
+    <value>在活动日志中，查看谁在何时更改了什么。</value>
+  </data>
   <data name="AppSettingPasswordRequiredLength" xml:space="preserve">
     <value>密码最短长度</value>
   </data>
@@ -13359,6 +13365,12 @@
   </data>
   <data name="AppSettingUnconfirmedUsersRetentionDescription" xml:space="preserve">
     <value>从未确认电子邮件或手机号、也从未登录过的账户，会在这段时间后被删除。</value>
+  </data>
+  <data name="AppSettingAuditRetention" xml:space="preserve">
+    <value>活动日志保留时长</value>
+  </data>
+  <data name="AppSettingAuditRetentionDescription" xml:space="preserve">
+    <value>活动日志中的记录在此时长后删除。</value>
   </data>
   <data name="AppSettingMaxPrivilegedSessionsCount" xml:space="preserve">
     <value>拥有管理员访问权限的设备</value>
@@ -13512,5 +13524,380 @@
   </data>
   <data name="AppHomeSwitchFeaturesOffAfter" xml:space="preserve">
     <value>服务器会强制执行每个开关，因此已打开的应用也无法绕过。正在进行的通话会在达到时长上限时结束。</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>您的活动</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>您的更改、登录和安全事件</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>您做过的事，以及对您账户做过的事。保留一年。</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="AuditFilterSecurity" xml:space="preserve">
+    <value>登录与安全</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>无法加载您的活动。</value>
+  </data>
+  <data name="AuditCheckConnection" xml:space="preserve">
+    <value>请检查网络连接后重试。</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>暂无内容</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>您添加、更改或删除的内容会显示在这里，您的登录和安全更改也一样。</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>新 IP：我们已向您发送电子邮件和短信</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>显示更早的</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>以上是过去一年的全部内容。</value>
+  </data>
+  <data name="AuditLogTitle" xml:space="preserve">
+    <value>活动日志</value>
+  </data>
+  <data name="AuditLogSubtitle" xml:space="preserve">
+    <value>谁在何时做了什么。</value>
+  </data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve">
+    <value>搜索项目和人员</value>
+  </data>
+  <data name="AuditPerson" xml:space="preserve">
+    <value>人员</value>
+  </data>
+  <data name="AuditItem" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="AuditPeriod" xml:space="preserve">
+    <value>时间段</value>
+  </data>
+  <data name="AuditAnyone" xml:space="preserve">
+    <value>任何人</value>
+  </data>
+  <data name="AuditAnyItem" xml:space="preserve">
+    <value>任何项目</value>
+  </data>
+  <data name="AuditAnyAction" xml:space="preserve">
+    <value>任何操作</value>
+  </data>
+  <data name="AuditToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="AuditYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="AuditLast7Days" xml:space="preserve">
+    <value>过去 7 天</value>
+  </data>
+  <data name="AuditLast30Days" xml:space="preserve">
+    <value>过去 30 天</value>
+  </data>
+  <data name="AuditLastYear" xml:space="preserve">
+    <value>过去一年</value>
+  </data>
+  <data name="AuditRowsCount" xml:space="preserve">
+    <value>{0} 行</value>
+  </data>
+  <data name="AuditRowsCountOne" xml:space="preserve">
+    <value>{0} 行</value>
+  </data>
+  <data name="AuditShowChanges" xml:space="preserve">
+    <value>显示更改</value>
+  </data>
+  <data name="AuditHideChanges" xml:space="preserve">
+    <value>隐藏更改</value>
+  </data>
+  <data name="AuditBefore" xml:space="preserve">
+    <value>之前</value>
+  </data>
+  <data name="AuditAfter" xml:space="preserve">
+    <value>之后</value>
+  </data>
+  <data name="AuditLogFailed" xml:space="preserve">
+    <value>无法加载活动日志。</value>
+  </data>
+  <data name="AuditLogEmpty" xml:space="preserve">
+    <value>尚无任何活动</value>
+  </data>
+  <data name="AuditLogEmptyDescription" xml:space="preserve">
+    <value>当有人添加、更改或删除内容或登录时，就会显示在这里。</value>
+  </data>
+  <data name="AuditWhen" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="AuditWho" xml:space="preserve">
+    <value>操作人</value>
+  </data>
+  <data name="AuditChanges" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="AuditFrom" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="AuditDevice" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="AuditIpAddress" xml:space="preserve">
+    <value>IP 地址</value>
+  </data>
+  <data name="AuditWhatChanged" xml:space="preserve">
+    <value>更改内容</value>
+  </data>
+  <data name="AuditOpenItem" xml:space="preserve">
+    <value>打开{0}</value>
+  </data>
+  <data name="AuditRowsAreKept" xml:space="preserve">
+    <value>记录无法更改或删除，一年后会被清除。</value>
+  </data>
+  <data name="AuditSomeoneFailedToSignIn" xml:space="preserve">
+    <value>有人尝试登录 {0} 但失败了。</value>
+  </data>
+  <data name="AuditBecame" xml:space="preserve">
+    <value>变为</value>
+  </data>
+  <data name="AuditActionReset" xml:space="preserve">
+    <value>已重置</value>
+  </data>
+  <data name="AuditActionCreated" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+  <data name="AuditActionUpdated" xml:space="preserve">
+    <value>已更改</value>
+  </data>
+  <data name="AuditActionDeleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="AuditActionSignedIn" xml:space="preserve">
+    <value>已登录</value>
+  </data>
+  <data name="AuditActionSignInFailed" xml:space="preserve">
+    <value>登录失败</value>
+  </data>
+  <data name="AuditActionPasswordChanged" xml:space="preserve">
+    <value>更改了密码</value>
+  </data>
+  <data name="AuditActionTwoFactorEnabled" xml:space="preserve">
+    <value>开启了双重验证</value>
+  </data>
+  <data name="AuditActionTwoFactorDisabled" xml:space="preserve">
+    <value>关闭了双重验证</value>
+  </data>
+  <data name="AuditActionSessionRevoked" xml:space="preserve">
+    <value>结束了一个会话</value>
+  </data>
+  <data name="AuditActionFeatureGranted" xml:space="preserve">
+    <value>授予了功能</value>
+  </data>
+  <data name="AuditActionFeatureRevoked" xml:space="preserve">
+    <value>撤销了功能</value>
+  </data>
+  <data name="AuditActionQuotaChanged" xml:space="preserve">
+    <value>更改了配额</value>
+  </data>
+  <data name="AuditActionMemberAdded" xml:space="preserve">
+    <value>添加了成员</value>
+  </data>
+  <data name="AuditActionMemberRemoved" xml:space="preserve">
+    <value>移除了成员</value>
+  </data>
+  <data name="AuditActionPersonalDataExported" xml:space="preserve">
+    <value>导出了个人数据</value>
+  </data>
+  <data name="AuditVerbFeatureGranted" xml:space="preserve">
+    <value>授予功能：</value>
+  </data>
+  <data name="AuditVerbFeatureRevoked" xml:space="preserve">
+    <value>撤销功能：</value>
+  </data>
+  <data name="AuditVerbQuotaChanged" xml:space="preserve">
+    <value>更改配额：</value>
+  </data>
+  <data name="AuditVerbMemberAdded" xml:space="preserve">
+    <value>添加成员：</value>
+  </data>
+  <data name="AuditVerbMemberRemoved" xml:space="preserve">
+    <value>移除成员：</value>
+  </data>
+  <data name="AuditDoneToYouCreated" xml:space="preserve">
+    <value>创建了您的账户</value>
+  </data>
+  <data name="AuditDoneToYouUpdated" xml:space="preserve">
+    <value>更改了您的账户</value>
+  </data>
+  <data name="AuditDoneToYouSessionRevoked" xml:space="preserve">
+    <value>结束了您的会话</value>
+  </data>
+  <data name="AuditDoneToYouPersonalDataExported" xml:space="preserve">
+    <value>导出了您的个人数据</value>
+  </data>
+  <data name="AuditDoneToYouMemberAdded" xml:space="preserve">
+    <value>将您添加到</value>
+  </data>
+  <data name="AuditDoneToYouMemberRemoved" xml:space="preserve">
+    <value>将您移出</value>
+  </data>
+  <data name="AuditDoneToYouFeatureGranted" xml:space="preserve">
+    <value>授予了您一项功能</value>
+  </data>
+  <data name="AuditDoneToYouFeatureRevoked" xml:space="preserve">
+    <value>撤销了您的一项功能</value>
+  </data>
+  <data name="AuditDoneToYouQuotaChanged" xml:space="preserve">
+    <value>更改了您的配额</value>
+  </data>
+  <data name="AuditYouCreated" xml:space="preserve">
+    <value>添加了{0}</value>
+  </data>
+  <data name="AuditYouUpdated" xml:space="preserve">
+    <value>更改了{0}</value>
+  </data>
+  <data name="AuditYouDeleted" xml:space="preserve">
+    <value>删除了{0}</value>
+  </data>
+  <data name="AuditYouReset" xml:space="preserve">
+    <value>重置了{0}</value>
+  </data>
+  <data name="AuditItemAccount" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="AuditItemUser" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="AuditItemUserGroup" xml:space="preserve">
+    <value>用户组</value>
+  </data>
+  <data name="AuditItemSetting" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="AuditSomeone" xml:space="preserve">
+    <value>某人</value>
+  </data>
+  <data name="AuditSystem" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="AuditDeletedUser" xml:space="preserve">
+    <value>已删除的用户</value>
+  </data>
+  <data name="AuditFieldValue" xml:space="preserve">
+    <value>值</value>
+  </data>
+  <data name="AuditFieldFeature" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="AuditFieldMember" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="AuditFieldSession" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="AuditFieldMethod" xml:space="preserve">
+    <value>方式</value>
+  </data>
+  <data name="AuditFieldSecondFactor" xml:space="preserve">
+    <value>第二因素</value>
+  </data>
+  <data name="AuditFieldReason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="AuditFieldLockedOut" xml:space="preserve">
+    <value>已锁定</value>
+  </data>
+  <data name="AuditMethodEmail" xml:space="preserve">
+    <value>电子邮件验证码</value>
+  </data>
+  <data name="AuditMethodSms" xml:space="preserve">
+    <value>手机验证码</value>
+  </data>
+  <data name="AuditMethodPush" xml:space="preserve">
+    <value>推送通知</value>
+  </data>
+  <data name="AuditMethodExternal" xml:space="preserve">
+    <value>外部登录</value>
+  </data>
+  <data name="AuditMethodWebAuthn" xml:space="preserve">
+    <value>通行密钥</value>
+  </data>
+  <data name="AuditSecondFactorAuthenticator" xml:space="preserve">
+    <value>身份验证器应用</value>
+  </data>
+  <data name="AuditSecondFactorCode" xml:space="preserve">
+    <value>发送的验证码</value>
+  </data>
+  <data name="AuditReasonWrongPassword" xml:space="preserve">
+    <value>密码错误</value>
+  </data>
+  <data name="AuditReasonWrongCode" xml:space="preserve">
+    <value>验证码错误</value>
+  </data>
+  <data name="AuditReasonWrongTwoFactorCode" xml:space="preserve">
+    <value>双重验证码错误</value>
+  </data>
+  <data name="AuditValueUnlimited" xml:space="preserve">
+    <value>无限制</value>
+  </data>
+  <data name="AuditValueYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="AuditValueNo" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="AuditMoreChanges" xml:space="preserve">
+    <value>另外 {0} 项</value>
+  </data>
+  <data name="AuditItemAlertRoute" xml:space="preserve">
+    <value>警报路由</value>
+  </data>
+  <data name="AuditItemMaintenanceWindow" xml:space="preserve">
+    <value>维护窗口</value>
+  </data>
+  <data name="AuditItemIncident" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="AuditItemStatusComponent" xml:space="preserve">
+    <value>状态页部分</value>
+  </data>
+  <data name="AuditItemSlaSettings" xml:space="preserve">
+    <value>SLA 设置</value>
+  </data>
+  <data name="AuditItemScanSettings" xml:space="preserve">
+    <value>扫描设置</value>
+  </data>
+  <data name="AuditItemLicense" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="AuditFieldConnection" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="AuditFieldStep" xml:space="preserve">
+    <value>步骤</value>
+  </data>
+  <data name="AuditFieldWebhookFormat" xml:space="preserve">
+    <value>Webhook 格式</value>
+  </data>
+  <data name="AuditFieldStartsAt" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="AuditFieldEndsAt" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="AuditFieldLanguages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="AuditFieldUpdate" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="AuditFieldPlan" xml:space="preserve">
+    <value>套餐</value>
   </data>
 </root>

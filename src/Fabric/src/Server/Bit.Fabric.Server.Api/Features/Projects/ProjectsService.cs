@@ -44,12 +44,12 @@ public partial class ProjectsService(AppDbContext dbContext,
     {
         name = name.Trim();
 
-        // Not by the row's Version: a name is a field a person edits now and then, and the last edit stands.
-        var updated = await dbContext.Projects.Where(project => project.Id == id)
-                                              .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.Name, name), cancellationToken);
+        // Not by the Version the client read: a name is a field a person edits now and then, and the last edit stands.
+        var project = await dbContext.Projects.FirstOrDefaultAsync(project => project.Id == id, cancellationToken)
+                      ?? throw new ResourceNotFoundException(localizer[nameof(AppStrings.ResourceNotFoundException)]);
 
-        if (updated is 0)
-            throw new ResourceNotFoundException(localizer[nameof(AppStrings.ResourceNotFoundException)]);
+        project.Name = name;
+        await dbContext.SaveChangesAsync(cancellationToken);
 
         await RenameEnvironments(id, name, cancellationToken);
     }

@@ -63,11 +63,10 @@ public static partial class UserSessionDtoExtensions
     }
 
     /// <summary>
-    /// The session's <see cref="UserSessionDto.DeviceInfo"/> is the platform its app reports: the MAUI app's
-    /// manufacturer, platform and version (Google Android 16, Apple iOS 26.1, Dell Inc. WinUI 10.0.26100), Client.Windows'
-    /// OS description (Microsoft Windows 10.0.26100), Client.Linux's distribution (Linux Ubuntu 26.04 LTS) and, on the
-    /// web, the manufacturer, OS and browser Butil reads off the user agent, where a Linux is often only its
-    /// distribution's name (Ubuntu Firefox browser).
+    /// The session's <see cref="UserSessionDto.DeviceInfo"/> is the device the server names it by (See
+    /// HttpRequestExtensions.GetDeviceInfo): "App on" and the device an app describes (Google Android 16, Apple iOS 26.1,
+    /// Dell Inc. WinUI 10.0.26100, Microsoft Windows 10.0.26100, Linux Ubuntu 26.04 LTS), or a browser and its OS, such
+    /// as Chrome on Windows or Safari on iPhone.
     /// </summary>
     private static string GetOsImage(string? deviceInfo)
     {

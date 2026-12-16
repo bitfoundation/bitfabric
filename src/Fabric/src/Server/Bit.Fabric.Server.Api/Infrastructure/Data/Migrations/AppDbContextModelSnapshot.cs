@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215183910_OneSystemPromptNoDefaultTeam";
+    public override string LastMigrationId => "20261216151149_AuditEntries";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -89,6 +89,73 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id", "Kind");
 
                 b.ToTable("Attachments");
+            });
+
+        modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Audit.AuditEntry", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasDefaultValueSql("uuidv7()");
+
+                b.Property<Guid?>("AboutUserId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Action")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<bool>("Alerted")
+                    .HasColumnType("boolean");
+
+                b.Property<DateTimeOffset>("At")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("Changes")
+                    .IsRequired()
+                    .HasColumnType("jsonb");
+
+                b.Property<string>("Device")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<string>("Ip")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("ItemId")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<string>("ItemTitle")
+                    .HasMaxLength(256)
+                    .HasColumnType("character varying(256)");
+
+                b.Property<string>("ItemType")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<Guid?>("TenantId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("At");
+
+                b.HasIndex("AboutUserId", "At");
+
+                b.HasIndex("TenantId", "At");
+
+                b.HasIndex("UserId", "At");
+
+                b.HasIndex("ItemType", "ItemId", "At");
+
+                b.ToTable("AuditEntries");
             });
 
         modelBuilder.Entity("Bit.Fabric.Server.Api.Features.Chatbot.SystemPrompt", b =>

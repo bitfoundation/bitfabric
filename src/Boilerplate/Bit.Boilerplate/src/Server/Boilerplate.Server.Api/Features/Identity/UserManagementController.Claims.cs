@@ -91,25 +91,20 @@ public partial class UserManagementController
 
         ClaimGrantRules.EnsureSingleValuedClaimsAreNotRepeated(claims);
 
-        await DbContext.UserClaims.AddRangeAsync(claims.Select(claim => NewUserClaim(userId, claim)), cancellationToken);
-
-        await DbContext.Database.CreateExecutionStrategy().ExecuteAsync(async () =>
+        foreach (var claim in claims)
         {
-            await using var transaction = await DbContext.Database.BeginTransactionAsync(cancellationToken);
+            var existing = await (ClaimGrantRules.IsSingleValued(claim.ClaimType)
+                ? UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType)
+                : UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue)).ToListAsync(cancellationToken);
 
-            foreach (var claim in claims)
-            {
-                var existing = ClaimGrantRules.IsSingleValued(claim.ClaimType)
-                    ? UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType)
-                    : UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue);
+            if (existing is [var same] && same.ClaimValue == claim.ClaimValue)
+                continue;
 
-                await existing.ExecuteDeleteAsync(cancellationToken);
-            }
+            DbContext.UserClaims.RemoveRange(existing);
+            await DbContext.UserClaims.AddAsync(NewUserClaim(userId, claim), cancellationToken);
+        }
 
-            await DbContext.SaveChangesAsync(cancellationToken); // Saves the claims added above.
-
-            await transaction.CommitAsync(cancellationToken);
-        });
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     [HttpPost("{userId}")]
@@ -122,9 +117,11 @@ public partial class UserManagementController
 
         foreach (var claim in claims)
         {
-            await UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue)
-                                      .ExecuteDeleteAsync(cancellationToken);
+            DbContext.UserClaims.RemoveRange(await UserClaimsOf(userId).Where(uc => uc.ClaimType == claim.ClaimType && uc.ClaimValue == claim.ClaimValue)
+                                                                       .ToListAsync(cancellationToken));
         }
+
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     private async Task EnsureUserExists(Guid userId, CancellationToken cancellationToken)

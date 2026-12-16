@@ -1,0 +1,140 @@
+@using Bit.Fabric.Shared.Features.Audit
+@using Bit.Fabric.Shared.Features.Audit.Dtos
+@attribute [Route(PageUrls.ActivityLog)]
+@attribute [Route("{culture?}" + PageUrls.ActivityLog)]
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AuthPolicies.TENANT_SELECTED)]
+@attribute [Authorize(Policy = AppFeatures.Management.Audit_View)]
+@inherits AppPageBase
+
+<AppPageData Title="@Localizer[nameof(AppStrings.AuditLogTitle)]"
+             PageTitle="@Localizer[nameof(AppStrings.AuditLogTitle)]" />
+
+<section class="activity-log">
+    <div class="header">
+        <div class="titles">
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AuditLogSubtitle)]</BitText>
+        </div>
+        <BitSearchBox Immediate DebounceTime="250" Class="search"
+                      OnChange="WrapHandled(async (string? text) => await Search(text))"
+                      Placeholder="@Localizer[nameof(AppStrings.AuditSearchPlaceholder)]" AriaLabel="@Localizer[nameof(AppStrings.AuditSearchPlaceholder)]" />
+    </div>
+
+    <div class="filters">
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="PersonItems" Value="@(person ?? "")"
+                     ValueChanged="WrapHandled(async (string? value) => { person = NullIfEmpty(value); await Refresh(); })"
+                     AriaLabel="@Localizer[nameof(AppStrings.AuditPerson)]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="KindItems" Value="@(kind ?? "")"
+                     ValueChanged="WrapHandled(async (string? value) => { kind = NullIfEmpty(value); await Refresh(); })"
+                     AriaLabel="@Localizer[nameof(AppStrings.AuditItem)]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="ActionItems" Value="@(action ?? "")"
+                     ValueChanged="WrapHandled(async (string? value) => { action = NullIfEmpty(value); await Refresh(); })"
+                     AriaLabel="@Localizer[nameof(AppStrings.Action)]" Class="filter" />
+        <BitDropdown TItem="BitDropdownItem<string>" TValue="string" Items="PeriodItems" Value="@period"
+                     ValueChanged="WrapHandled(async (string? value) => { period = value ?? DefaultPeriod; await Refresh(); })"
+                     AriaLabel="@Localizer[nameof(AppStrings.AuditPeriod)]" Class="filter" />
+        <BitSpacer />
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="count app-latin-digits" aria-live="polite">
+            @if (status is AuditListStatus.Ready)
+            {
+                @Localizer[totalCount == 1 ? nameof(AppStrings.AuditRowsCountOne) : nameof(AppStrings.AuditRowsCount), totalCount]
+            }
+        </BitText>
+    </div>
+
+    @if (status is AuditListStatus.Failed)
+    {
+        <BitEmptyState IconName="@BitIconName.Error" Title="@Localizer[nameof(AppStrings.AuditLogFailed)]" Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]">
+            <BitButton IconName="@BitIconName.Refresh" OnClick="WrapHandled(Refresh)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+        </BitEmptyState>
+    }
+    else if (status is AuditListStatus.Empty)
+    {
+        <BitEmptyState IconName="@BitIconName.History" Title="@Localizer[nameof(AppStrings.AuditLogEmpty)]" Description="@Localizer[nameof(AppStrings.AuditLogEmptyDescription)]" />
+    }
+
+    @* Kept while a message stands in its place, so a filter or Try again reads the rows again. *@
+    <div class="grid-container @(status is AuditListStatus.Failed or AuditListStatus.Empty ? "hidden" : null)">
+        <BitDataGrid @ref="dataGrid"
+                     TItem="AuditEntryDto"
+                     OnRead="LoadRows"
+                     Loading="status is AuditListStatus.Loading"
+                     Filterable="false"
+                     Striped="false"
+                     ExportFileName="activity-log"
+                     OnRowClick="WrapHandled((AuditEntryDto entry) => selected = entry)"
+                     RowClass="@(e => e.Id == selected?.Id ? "selected-row" : null)"
+                     AriaLabel="@Localizer[nameof(AppStrings.AuditLogTitle)]">
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.At)" Title="@Localizer[nameof(AppStrings.AuditWhen)]" Width="110px" Sortable="false"
+                               ExportValue="@(e => Text.Local(e.At).DateTime)" Format="yyyy-MM-dd HH:mm">
+                <Template Context="entry">
+                    <div class="when app-latin-digits">
+                        <span>@Text.Time(entry.At)</span>
+                        <small>@Text.Day(entry.At, brief: true)</small>
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.UserName)" Title="@Localizer[nameof(AppStrings.AuditWho)]" Width="140px" Sortable="false"
+                               ExportValue="@(e => Text.WhoName(e))">
+                <Template Context="entry">
+                    @if (entry.UserId is null)
+                    {
+                        <span class="who-other">
+                            <BitIcon IconName="@(AuditText.IsBySystem(entry) ? BitIconName.Robot : BitIconName.UserWarning)" />
+                            @Text.WhoName(entry)
+                        </span>
+                    }
+                    else
+                    {
+                        <BitPersona Size="BitPersonaSize.Size24" PrimaryText="@Text.WhoName(entry)" Styles="@(new() { PrimaryTextContainer = "unicode-bidi:plaintext" })" />
+                    }
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Action)" Title="@Localizer[nameof(AppStrings.Action)]" Width="190px" Sortable="false"
+                               ExportValue="@(e => Text.ActionLabel(e))">
+                <Template Context="entry">
+                    <BitTag Text="@Text.ActionLabel(entry)" IconName="@AuditText.ActionIcon(entry.Action)" Color="AuditText.ActionColor(entry.Action)"
+                            Variant="BitVariant.Text" Size="BitSize.Small" />
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.ItemTitle)" Title="@Localizer[nameof(AppStrings.AuditItem)]" Width="210px" Sortable="false"
+                               ExportValue="@(e => $"{Text.KindLabel(e.ItemType)}: {Text.ItemTitle(e)}")">
+                <Template Context="entry">
+                    <div class="item">
+                        <BitIcon IconName="@AuditText.KindIcon(entry.ItemType)" Class="item-icon" />
+                        <div class="item-text">
+                            <span class="item-title">@Text.ItemTitle(entry)</span>
+                            <small>@Text.KindLabel(entry.ItemType)</small>
+                        </div>
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Changes)" Title="@Localizer[nameof(AppStrings.AuditChanges)]" Sortable="false"
+                               ExportValue="@(e => string.Join("; ", e.Changes.Select(c => Text.Describe(c))))">
+                <Template Context="entry">
+                    <span class="summary" title="@Text.Summary(entry)">
+                        @if (entry.Changes.Count > 0)
+                        {
+                            <bdi class="@(AuditText.HasLatinDigits(entry.Changes[0].Field) ? "app-latin-digits" : null)">@Text.Describe(entry.Changes[0], isolated: true)</bdi>
+                        }
+                        @if (entry.Changes.Count > 1)
+                        {
+                            <span class="more">@Localizer[nameof(AppStrings.AuditMoreChanges), entry.Changes.Count - 1]</span>
+                        }
+                    </span>
+                </Template>
+            </BitDataGridColumn>
+            <BitDataGridColumn ColumnId="@nameof(AuditEntryDto.Device)" Title="@Localizer[nameof(AppStrings.AuditFrom)]" Width="170px" Sortable="false"
+                               ExportValue="@(e => string.Join(" ", new[] { e.Device, e.Ip }.Where(part => string.IsNullOrEmpty(part) is false)))">
+                <Template Context="entry">
+                    <div class="from app-latin-digits">
+                        <span><bdi>@entry.Device</bdi></span>
+                        <small><bdi dir="ltr">@entry.Ip</bdi></small>
+                    </div>
+                </Template>
+            </BitDataGridColumn>
+        </BitDataGrid>
+    </div>
+</section>
+
+<AuditEntryPanel @bind-Entry="selected" />

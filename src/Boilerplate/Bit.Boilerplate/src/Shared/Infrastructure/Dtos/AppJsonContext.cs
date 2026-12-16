@@ -20,6 +20,7 @@ using Boilerplate.Shared.Features.Statistics;
 using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 using Boilerplate.Shared.Features.AppSettings.Dtos;
+using Boilerplate.Shared.Features.Audit.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
@@ -70,6 +71,8 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(RevokeOAuthClientRequestDto))]
 [JsonSerializable(typeof(AppSettingsDto))]
 [JsonSerializable(typeof(AppSettingRowDto))]
+[JsonSerializable(typeof(PagedResponse<AuditEntryDto>))]
+[JsonSerializable(typeof(List<AuditPersonDto>))]
 //#if (notification == true)
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 //#endif

@@ -401,13 +401,16 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         // In the order the page lists them, each once.
         string[] locations = [.. NetworkLocations.All.Select(location => location.Code).Where(request.Locations.Contains)];
 
+        var before = await DbContext.Monitorings.AsNoTracking().FirstOrDefaultAsync(project => project.Id == request.MonitoringId, cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
+
         // Without the Version check the other updates make: the probe job writes the row every minute, so the Version the
         // page read would be stale within a minute, and the locations are a whole set the request replaces.
-        var updated = await DbContext.Monitorings.Where(project => project.Id == request.MonitoringId)
-                                              .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.Locations, locations), cancellationToken);
+        await DbContext.Monitorings.Where(project => project.Id == request.MonitoringId)
+                                   .ExecuteUpdateAsync(setters => setters.SetProperty(project => project.Locations, locations), cancellationToken);
 
-        if (updated is 0)
-            throw new ResourceNotFoundException(Localizer[nameof(AppStrings.ResourceNotFoundException)]);
+        DbContext.AuditChanged(AuditAction.Updated, AuditItemType.Monitoring, before.Id, before.Name, (nameof(ProjectMonitoring.Locations), before.Locations, locations));
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         return (await DbContext.Monitorings.AsNoTracking().FirstAsync(project => project.Id == request.MonitoringId, cancellationToken)).Map();
     }
@@ -433,6 +436,8 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         if (disconnected is not 0)
         {
             GrowthMetrics.Disconnected(problem: null, monitoring.Environment);
+            DbContext.AuditChanged(AuditAction.Updated, AuditItemType.Monitoring, monitoring.Id, monitoring.Name, (nameof(ProjectMonitoring.ConnectionStatus), null, ProjectConnectionStatus.Disconnected));
+            await DbContext.SaveChangesAsync(cancellationToken);
         }
 
         // The approval's tokens go: bit Fabric keeps no key to an app it no longer watches. The app has no way to be told
@@ -485,10 +490,13 @@ public partial class MonitoringsController : AppControllerBase, IMonitoringsCont
         await statusPages.PurgePublic(slug);
 
         // A project goes with its last environment, unless it holds a license, which names it.
-        await DbContext.Projects.Where(parent => parent.Id == project.ProjectId
-                                                 && parent.Monitorings.Any() == false
-                                                 && parent.Licenses.Any() == false)
-                                .ExecuteDeleteAsync(cancellationToken);
+        if (await DbContext.Projects.FirstOrDefaultAsync(parent => parent.Id == project.ProjectId
+                                                                   && parent.Monitorings.Any() == false
+                                                                   && parent.Licenses.Any() == false, cancellationToken) is { } emptied)
+        {
+            DbContext.Projects.Remove(emptied);
+            await DbContext.SaveChangesAsync(cancellationToken);
+        }
     }
 
     internal static string PendingKey(string state) => $"monitoring-connect:{state}";

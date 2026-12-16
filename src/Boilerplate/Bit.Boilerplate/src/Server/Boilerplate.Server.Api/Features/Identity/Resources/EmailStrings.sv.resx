@@ -279,4 +279,25 @@
     <value>Du får det här mejlet eftersom {0} angav din e-postadress. Om du inte känner personen kan du ignorera det här mejlet.</value>
   </data>
   <!--#endif-->
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>Ny inloggning på ditt konto</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Någon loggade in från en IP-adress som du inte har använt tidigare.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Någon loggade in på ditt konto från en IP-adress som du inte har använt tidigare:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>Om det var du behöver du inte göra något. Om inte, avsluta den sessionen och byt lösenord.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Granska dina sessioner</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>Vi skickar detta när någon loggar in på ditt konto från en IP-adress som inte har använts under det senaste året.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>Ny inloggning på ditt konto från {0} ({1}). Inte du? Granska dina sessioner: {2}</value>
+  </data>
 </root>

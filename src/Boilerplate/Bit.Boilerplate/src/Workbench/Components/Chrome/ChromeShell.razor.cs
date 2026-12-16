@@ -149,7 +149,7 @@ public partial class ChromeShell
                 adminPanelItem.ChildItems.AddRange(
                 [
                     new() { Text = AppLocalizer[nameof(AppStrings.Categories)], IconName = BitIconName.BuildQueue, Url = "#categories" },
-                    new() { Text = AppLocalizer[nameof(AppStrings.Products)], IconName = BitIconName.Product, Url = "#products" }
+                    new() { Text = AppLocalizer[nameof(AppStrings.Products)], IconName = BitIconName.Product, Url = PageUrl("product-history", "#products") }
                 ]);
             }
         }
@@ -172,6 +172,7 @@ public partial class ChromeShell
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
+        var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
 
         //#if (signalR == true)
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.SystemPrompts_Write);
@@ -180,7 +181,7 @@ public partial class ChromeShell
         //#if (multitenant == true)
         if (tenantIsSelected is false)
         {
-            manageRoles = manageUsers = false;
+            manageRoles = manageUsers = viewActivityLog = false;
             //#if (signalR == true)
             manageAiPrompt = false;
             //#endif
@@ -189,7 +190,7 @@ public partial class ChromeShell
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 
-        if (manageRoles || manageUsers || manageOAuthClients
+        if (manageRoles || manageUsers || manageOAuthClients || viewActivityLog
             //#if (signalR == true)
             || manageAiPrompt
             //#endif
@@ -215,6 +216,11 @@ public partial class ChromeShell
             if (manageUsers)
             {
                 managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.Users)], IconName = BitIconName.SecurityGroup, Url = "#users" });
+            }
+
+            if (viewActivityLog)
+            {
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.AuditLogTitle)], IconName = BitIconName.FullHistory, Url = PageUrl("activity-log", "#activity-log") });
             }
 
             if (manageOAuthClients)

@@ -1,0 +1,15 @@
+@* The app's own Your activity (src/Client/Boilerplate.Client.Core/Components/Pages/Settings/ActivitySection.razor), a section of its settings page, *@
+@* on the activity log's sample rows: the view's demo user's, and what was done to their account. *@
+@attribute [Authorize]
+@inherits WorkbenchComponentBase
+
+@if (isReady is false)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <div class="activity-host">
+        <Boilerplate.Client.Core.Components.Pages.Settings.ActivitySection />
+    </div>
+}

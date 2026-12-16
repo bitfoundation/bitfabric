@@ -289,4 +289,25 @@
   <data name="AlertEmailWhy" xml:space="preserve">
     <value>Sie erhalten diese E-Mail, weil die Alarme von {0} so eingestellt sind, dass Sie per E-Mail benachrichtigt werden. Um das zu ändern, öffnen Sie dort den Tab „Alarme“.</value>
   </data>
+  <data name="NewSignInSubject" xml:space="preserve">
+    <value>Neue Anmeldung bei Ihrem Konto</value>
+  </data>
+  <data name="NewSignInPreheader" xml:space="preserve">
+    <value>Jemand hat sich von einer IP-Adresse angemeldet, die Sie noch nie verwendet haben.</value>
+  </data>
+  <data name="NewSignInBody" xml:space="preserve">
+    <value>Jemand hat sich bei Ihrem Konto von einer IP-Adresse angemeldet, die Sie noch nie verwendet haben:</value>
+  </data>
+  <data name="NewSignInIfNotYou" xml:space="preserve">
+    <value>Falls Sie das waren, müssen Sie nichts tun. Falls nicht, beenden Sie diese Sitzung und ändern Sie Ihr Passwort.</value>
+  </data>
+  <data name="NewSignInButton" xml:space="preserve">
+    <value>Sitzungen ansehen</value>
+  </data>
+  <data name="NewSignInWhy" xml:space="preserve">
+    <value>Wir senden diese E-Mail, wenn sich jemand bei Ihrem Konto von einer IP-Adresse anmeldet, die im letzten Jahr nicht verwendet wurde.</value>
+  </data>
+  <data name="NewSignInShortText" xml:space="preserve">
+    <value>Neue Anmeldung bei Ihrem Konto von {0} ({1}). Nicht Sie? Sitzungen ansehen: {2}</value>
+  </data>
 </root>

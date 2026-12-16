@@ -43,6 +43,11 @@ public partial class ServerApiSettings : ServerSharedSettings
     [Required]
     public string UserProfileImagesDir { get; set; } = default!;
 
+    /// <summary>How long the activity log keeps a row before <c>AuditEntriesRetentionJobRunner</c> deletes it.</summary>
+    [Range(typeof(TimeSpan), "30.00:00:00", "3650.00:00:00")]
+    [EditableSetting(nameof(AppStrings.AppSettingAuditRetention), AppSettingGroup.Security, Description = nameof(AppStrings.AppSettingAuditRetentionDescription))]
+    public TimeSpan AuditRetention { get; set; }
+
     //#if (signalR == true)
     [Required]
     public string AiChatImagesDir { get; set; } = default!;

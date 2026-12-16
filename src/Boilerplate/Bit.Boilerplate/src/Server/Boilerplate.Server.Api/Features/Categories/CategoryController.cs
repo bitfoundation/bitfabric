@@ -88,14 +88,14 @@ public partial class CategoryController : AppControllerBase, ICategoryController
             throw new BadRequestException(Localizer[nameof(AppStrings.CategoryNotEmpty)]);
         }
 
-        if (await DbContext.Categories
-            .Where(c => c.Id == id && c.Version == version)
-            .ExecuteDeleteAsync(cancellationToken) == 0)
-        {
-            // This could be also because of Conflict, when another user has updated the entity in the meantime,
-            // but it doesn't worth to check for that
-            throw new ResourceNotFoundException(Localizer[nameof(AppStrings.CategoryCouldNotBeFound)]);
-        }
+        var entityToDelete = await DbContext.Categories.FindAsync([id], cancellationToken)
+            ?? throw new ResourceNotFoundException(Localizer[nameof(AppStrings.CategoryCouldNotBeFound)]);
+
+        entityToDelete.Version = version;
+
+        DbContext.Remove(entityToDelete);
+
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         //#if (signalR == true)
         await PublishDashboardDataChanged(cancellationToken);

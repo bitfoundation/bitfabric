@@ -157,7 +157,7 @@ public partial class TenantInvitationTests : AppPageTest
         using (var httpClient = server.CreateRawHttpClient())
         using (var updateSession = new HttpRequestMessage(HttpMethod.Post, "api/v1/User/UpdateSession")
         {
-            Content = JsonContent.Create(new UpdateUserSessionRequestDto { CultureName = "fa-IR", AppVersion = "1.0.0-test", DeviceInfo = "test-device", PlatformType = AppPlatform.Type },
+            Content = JsonContent.Create(new UpdateUserSessionRequestDto { CultureName = "fa-IR", AppVersion = "1.0.0-test", PlatformType = AppPlatform.Type },
                 server.WebApp.Services.GetRequiredService<JsonSerializerOptions>().GetTypeInfo<UpdateUserSessionRequestDto>())
         })
         {

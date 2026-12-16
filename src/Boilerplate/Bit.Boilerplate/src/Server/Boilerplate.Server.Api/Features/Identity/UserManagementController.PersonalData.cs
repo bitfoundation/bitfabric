@@ -5,7 +5,6 @@ namespace Boilerplate.Server.Api.Features.Identity;
 
 public partial class UserManagementController
 {
-    [AutoInject] private ILogger<UserManagementController> logger = default!;
     [AutoInject] private PersonalDataExportService personalDataExportService = default!;
 
     /// <summary>
@@ -27,9 +26,12 @@ public partial class UserManagementController
             throw new ForbiddenException().WithData("Reason", "Only Users_Manage_Global may export an account, because the export spans every tenant the account belongs to.");
         //#endif
 
-        // Before the body streams, so a dropped connection still leaves the record. Interim: this belongs in a
-        // PersonalDataAccessLog table that an erasure does not empty, which does not exist yet.
-        logger.LogWarning("Personal data of user {SubjectUserId} was exported by user {ActorUserId}.", userId, User.GetUserId());
+        var subject = await userManager.FindByIdAsync(userId.ToString())
+            ?? throw new ResourceNotFoundException().WithData("Reason", "User not found.");
+
+        // Before the body streams, so a dropped connection still leaves the record, which an erasure keeps.
+        DbContext.AuditAccount(AuditAction.PersonalDataExported, subject);
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         await personalDataExportService.WriteTo(userId, Response, cancellationToken);
     }

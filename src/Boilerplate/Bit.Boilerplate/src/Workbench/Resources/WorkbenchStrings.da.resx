@@ -5787,6 +5787,9 @@
     <data name="AuditLogBoardVersion3" xml:space="preserve">
         <value>Siden Brugere får sin egen funktion: Users_Manage_Global.</value>
     </data>
+    <data name="AuditLogBoardVersion4" xml:space="preserve">
+        <value>Bygget i appen: skærmene er nu appens egne sider.</value>
+    </data>
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Din aktivitet</value>
     </data>
@@ -5822,6 +5825,30 @@
     </data>
     <data name="ProductHistoryWithoutAudit" xml:space="preserve">
         <value>Uden Audit_View</value>
+    </data>
+    <data name="ActivityLogItem" xml:space="preserve">
+        <value>Rækker</value>
+    </data>
+    <data name="ActivityLogItemAll" xml:space="preserve">
+        <value>Alle elementer</value>
+    </data>
+    <data name="ActivityLogItemProduct" xml:space="preserve">
+        <value>Ét produkt (Model 3)</value>
+    </data>
+    <data name="ActivityLogRow" xml:space="preserve">
+        <value>Rækkedetaljer</value>
+    </data>
+    <data name="ProductHistoryPanel" xml:space="preserve">
+        <value>Historikpanel</value>
+    </data>
+    <data name="AuditPanelClosed" xml:space="preserve">
+        <value>Lukket</value>
+    </data>
+    <data name="AuditPanelOpen" xml:space="preserve">
+        <value>Åben</value>
+    </data>
+    <data name="SettingsSectionActivity" xml:space="preserve">
+        <value>Din aktivitet</value>
     </data>
     <!--#endif-->
 </root>

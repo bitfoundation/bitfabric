@@ -1,7 +1,9 @@
 //+:cnd:noEmit
 //#if (module == "Admin")
 using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard;
+using Boilerplate.Workbench.Components.Pages.AppPages.Products;
 //#endif
+using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -140,38 +142,63 @@ public static class WorkbenchPageCatalog
             ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],
             nameof(WorkbenchStrings.AppDashboardCaption)),
         //#endif
-        //#if (IsInsideProjectTemplate == true)
         new("activity-mine",
             nameof(WorkbenchStrings.ActivityMineTitle),
             nameof(WorkbenchStrings.ActivityMineDescription),
             BitIconName.History,
-            typeof(Components.Pages.Audit.MyActivityPage),
-            nameof(WorkbenchStrings.ActivityLogTitle),
+            // The app's own section of its settings page, on the activity log's sample rows (See ActivityHost).
+            typeof(ActivityHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
             ["BitButton", "BitShimmer", "BitEmptyState"],
             nameof(WorkbenchStrings.ActivityMineCaption)),
-        new("activity-log",
+        new(ActivityLogHost.PageKey,
             nameof(WorkbenchStrings.ActivityLogTitle),
             nameof(WorkbenchStrings.ActivityLogDescription),
             BitIconName.FullHistory,
-            typeof(Components.Pages.Audit.ActivityLogPage),
-            nameof(WorkbenchStrings.ActivityLogTitle),
+            // The app's own page, on the activity log's sample rows (See ActivityLogHost).
+            typeof(ActivityLogHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
             ["BitDataGrid", "BitDropdown", "BitPanel", "BitTag"],
-            nameof(WorkbenchStrings.ActivityLogCaption)),
+            nameof(WorkbenchStrings.ActivityLogCaption))
+        {
+            Switches =
+            [
+                //#if (module == "Admin" || module == "Sales")
+                new(ActivityLogHost.ItemSwitch, nameof(WorkbenchStrings.ActivityLogItem),
+                [
+                    new("all", nameof(WorkbenchStrings.ActivityLogItemAll)),
+                    new(ActivityLogHost.OneProduct, nameof(WorkbenchStrings.ActivityLogItemProduct))
+                ]),
+                //#endif
+                new(ActivityLogHost.RowSwitch, nameof(WorkbenchStrings.ActivityLogRow),
+                [
+                    new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
+                    new(ActivityLogHost.Open, nameof(WorkbenchStrings.AuditPanelOpen))
+                ])
+            ]
+        },
+        //#if (module == "Admin")
         new("product-history",
             nameof(WorkbenchStrings.ProductHistoryTitle),
             nameof(WorkbenchStrings.ProductHistoryDescription),
             BitIconName.History,
-            typeof(Components.Pages.Audit.ProductHistoryPage),
-            nameof(WorkbenchStrings.ActivityLogTitle),
+            // The app's own page, on the activity log's sample catalog (See ProductsHost).
+            typeof(ProductsHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
             ["BitDataGrid", "BitPanel", "BitPersona"],
             nameof(WorkbenchStrings.ProductHistoryCaption))
         {
             Switches =
             [
-                new(Components.Pages.Audit.ProductHistoryPage.AccessSwitch, nameof(WorkbenchStrings.ProductHistoryAccess),
+                new(ProductsHost.AccessSwitch, nameof(WorkbenchStrings.ProductHistoryAccess),
                 [
                     new("audit", nameof(WorkbenchStrings.ProductHistoryWithAudit)),
-                    new(Components.Pages.Audit.ProductHistoryPage.NoAuditAccess, nameof(WorkbenchStrings.ProductHistoryWithoutAudit))
+                    new(ProductsHost.NoAuditAccess, nameof(WorkbenchStrings.ProductHistoryWithoutAudit))
+                ]),
+                new(ProductsHost.HistorySwitch, nameof(WorkbenchStrings.ProductHistoryPanel),
+                [
+                    new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
+                    new(ActivityLogHost.Open, nameof(WorkbenchStrings.AuditPanelOpen))
                 ])
             ]
         },
@@ -194,6 +221,7 @@ public static class WorkbenchPageCatalog
                     new(PageUrls.SettingsSections.Account, nameof(WorkbenchStrings.SettingsSectionAccount)),
                     new(PageUrls.SettingsSections.Tfa, nameof(WorkbenchStrings.SettingsSectionTfa)),
                     new(PageUrls.SettingsSections.Sessions, nameof(WorkbenchStrings.SettingsSectionSessions)),
+                    new(PageUrls.SettingsSections.Activity, nameof(WorkbenchStrings.SettingsSectionActivity)),
                     new(PageUrls.SettingsSections.Privacy, nameof(WorkbenchStrings.SettingsSectionPrivacy)),
                     //#if (ads == true)
                     new(PageUrls.SettingsSections.UpgradeAccount, nameof(WorkbenchStrings.SettingsSectionUpgrade)),
