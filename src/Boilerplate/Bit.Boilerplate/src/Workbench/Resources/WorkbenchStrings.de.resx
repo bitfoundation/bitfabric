@@ -444,7 +444,7 @@
     <data name="PosStore" xml:space="preserve">
         <value>Filiale</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>Daten und Karten</value>
     </data>
@@ -452,7 +452,7 @@
     <data name="BuildingsTitle" xml:space="preserve">
         <value>Gebäude</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>Eine Datentabelle und eine Karte, die synchron bleiben. Doppelklicken Sie auf die Karte, um ein Gebäude hinzuzufügen, wählen Sie eines aus und drücken Sie Entf, um es zu entfernen. Auch erweiterte Kartenfunktionen sind dabei, etwa die Einschränkung, wo Punkte gewählt werden können.</value>
     </data>
@@ -475,7 +475,7 @@
     <data name="BuildingsMapView" xml:space="preserve">
         <value>Karte</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>Die Gebäude konnten nicht geladen werden</value>
     </data>
@@ -564,7 +564,7 @@
     <data name="Save" xml:space="preserve">
         <value>Speichern</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>Museum</value>
     </data>
@@ -731,7 +731,7 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>Die Werkbank gehört zu jedem Projekt, das aus der bit-Projektvorlage erstellt wird. Sie läuft nur auf Ihrem Rechner, sofern Sie sie nicht veröffentlichen.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>Alle Gebäude, eine Karte</value>
     </data>
@@ -1645,7 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>Julia</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>Planung</value>
     </data>
@@ -1662,7 +1662,7 @@
     <data name="ShiftsHeading" xml:space="preserve">
         <value>Dienstplan</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>{0} Schichten und {1} Stunden diese Woche</value>
     </data>
@@ -1679,7 +1679,7 @@
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>Bäcker</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>Kassierer</value>
     </data>
@@ -1696,7 +1696,7 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>Spätschicht</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>Inventur, Café geschlossen</value>
     </data>
@@ -1743,7 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>Beispielseiten</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>Neue Schicht</value>
     </data>
@@ -1796,7 +1796,7 @@
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>Sie können das Werkzeug selbst ändern, nicht nur die Seiten darin. Bitten Sie Ihren KI-Agenten, die Funktionen der Werkbank zu ändern oder die Werkzeuge, Geräte und Zustände hinzuzufügen, die Ihr Team braucht.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>Niemand</value>
     </data>
@@ -2179,7 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>Tabelle</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>Kacheln</value>
     </data>
@@ -2286,7 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>Noch keine Kommentare.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>Ein Gebäude hinzufügen</value>
     </data>
@@ -2597,7 +2597,7 @@
     <data name="AccentRose" xml:space="preserve">
         <value>Rosé</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>Gebäude anzeigen als</value>
     </data>
@@ -4912,7 +4912,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>vor {0} Std.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Auf Test und Produktion bereitstellen</value>
     </data>
@@ -5139,7 +5139,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>Bericht</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**Ursache:** Der Bericht ordnete Verkäufe nach dem Tag des Servers, der in UTC läuft, sodass eine Rückerstattung nach Mitternacht im Laden auf den Vortag fiel.
 
@@ -5215,7 +5215,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>Fügt die Linux-App hinzu, ein AppImage, das sich selbst aktualisiert.</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>Zahlungen annehmen</value>
     </data>
@@ -5646,7 +5646,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>Verkleinern</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>Von der Liste über das Formular zur Karte: die Gebäudeseite, Schritt für Schritt.</value>
     </data>

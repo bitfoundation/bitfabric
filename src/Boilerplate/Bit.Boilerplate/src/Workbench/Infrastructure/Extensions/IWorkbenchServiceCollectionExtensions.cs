@@ -31,7 +31,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton(_ => new WorkbenchScreenshotLimiter(configuration));
             services.AddSingleton<WorkbenchSnapshots>();
             services.AddScoped<AssistantService>();
-            //#if (workbenchSamples == true)
+            //#if (IsInsideProjectTemplate == true)
             services.AddScoped<BuildingsService>();
             services.AddScoped<ShiftsService>();
             //#endif
@@ -78,7 +78,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexStore<MinimalLandingStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
-            //#if (workbenchSamples == true)
+            //#if (IsInsideProjectTemplate == true)
             services.AddBitBlexStore<BuildingsStore>();
             services.AddBitBlexStore<ShiftsStore>();
             services.AddBitBlexStore<PaymentsBoardStore>();
@@ -101,7 +101,7 @@ public static class IWorkbenchServiceCollectionExtensions
             // What the reader picks on a board goes to a file of the board's too, where the agent that built it reads it.
             services.AddSingleton<WorkbenchBoardFiles>();
             services.AddScoped<IBitAccentColorStore, ChromeAccentStore>();
-            //#if (workbenchSamples == true)
+            //#if (IsInsideProjectTemplate == true)
             services.AddAuthorizationCore(options => options.AddPolicy(WorkbenchPolicies.ManageBuildings, policy => policy.RequireRole(WorkbenchPolicies.AdminRoles)));
             //#endif
 

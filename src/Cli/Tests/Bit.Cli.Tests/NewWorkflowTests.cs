@@ -28,33 +28,17 @@ public class NewWorkflowTests
     }
 
     [TestMethod]
-    public async Task TheWorkbenchDemosSamples_Should_ReachDotnetNewWithoutBeingOffered()
-    {
-        var newCommand = CliApp.BuildRootCommand(() => throw new InvalidOperationException()).Subcommands.Single(c => c.Name is "new");
-        Assert.IsFalse(newCommand.Options.Any(o => o.Name is "--workbenchSamples"));
-
-        using var host = new TestHost(HostOs.Linux);
-        GeneratesProjects(host);
-
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--workbenchSamples", "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
-        Assert.DoesNotContain("Workbench samples", host.Output);
-
-        var create = host.Runner.Calls.Single(c => c.Arguments.Take(2).SequenceEqual(["new", "bit-bp"]));
-        Assert.Contains("--workbenchSamples", create.Arguments);
-    }
-
-    [TestMethod]
     public async Task AnOptionBitDoesntOffer_Should_ReachDotnetNewAfterABareYesNoOption()
     {
-        CollectionAssert.AreEqual(new[] { "--module", "Admin", "--multitenant", "true", "--appInsights", "true", "--cloudflare", "true", "--ads", "true", "--workbenchSamples" },
-            await TemplateArgumentsAsync("Contoso", "--module", "Admin", "--multitenant", "--appInsights", "--ads", "--cloudflare", "--workbenchSamples"));
+        CollectionAssert.AreEqual(new[] { "--module", "Admin", "--multitenant", "true", "--appInsights", "true", "--cloudflare", "true", "--ads", "true", "--previewOption" },
+            await TemplateArgumentsAsync("Contoso", "--module", "Admin", "--multitenant", "--appInsights", "--ads", "--cloudflare", "--previewOption"));
 
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--ads", "true", "--workbenchSamples", "true", "-x" },
-            await TemplateArgumentsAsync("Contoso", "--cloudflare", "--workbenchSamples", "true", "--ads", "-x"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--ads", "true", "--previewOption", "true", "-x" },
+            await TemplateArgumentsAsync("Contoso", "--cloudflare", "--previewOption", "true", "--ads", "-x"));
 
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--workbenchSamples" }, await TemplateArgumentsAsync("--cloudflare", "--workbenchSamples", "Contoso"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--previewOption" }, await TemplateArgumentsAsync("--cloudflare", "--previewOption", "Contoso"));
         CollectionAssert.AreEqual(new[] { "--cloudflare", "true" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "-p:EnforceCodeStyleInBuild=true"));
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "false", "--ads", "true", "--workbenchSamples" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "false", "--workbenchSamples", "--ads", "true"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "false", "--ads", "true", "--previewOption" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "false", "--previewOption", "--ads", "true"));
 
         using var host = new TestHost(HostOs.Linux);
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--cloudflare", "maybe", "--yes", "--no-setup"), host.Output);

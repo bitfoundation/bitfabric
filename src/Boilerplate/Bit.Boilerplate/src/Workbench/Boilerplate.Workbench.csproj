@@ -15,7 +15,7 @@
     <ItemGroup>
         <Content Remove="appsettings*.json" />
         <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
-        <!--#if (workbenchSamples == true)-->
+        <!--#if (IsInsideProjectTemplate == true)-->
         <EmbeddedResource Include="Components\Pages\Showcases\Buildings\Data\netherlands.geojson" />
         <!--#endif-->
 
@@ -57,7 +57,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.LandingPages.Minimal" />
-        <!--#if (workbenchSamples == true)-->
+        <!--#if (IsInsideProjectTemplate == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AddBuilding" />
         <!--#endif-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.AgentSkills" />
@@ -81,7 +81,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Logging" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Mapperly" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Messaging" />
-        <!--#if (workbenchSamples == true)-->
+        <!--#if (IsInsideProjectTemplate == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.Payments" />
         <!--#endif-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.ProjectFiles" />
@@ -97,7 +97,7 @@
         <Using Include="Boilerplate.Workbench.Components.Pages.Boards.WebAuthn" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant.Data" />
-        <!--#if (workbenchSamples == true)-->
+        <!--#if (IsInsideProjectTemplate == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings.Data" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Shifts" />

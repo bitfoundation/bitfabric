@@ -444,7 +444,7 @@
     <data name="PosStore" xml:space="preserve">
         <value>स्टोर</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryDataAndMaps" xml:space="preserve">
         <value>डेटा और मैप</value>
     </data>
@@ -452,7 +452,7 @@
     <data name="BuildingsTitle" xml:space="preserve">
         <value>इमारतें</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsDescription" xml:space="preserve">
         <value>एक टेबल और एक मैप, जो हमेशा एक-दूसरे के साथ तालमेल में रहते हैं। इमारत जोड़ने के लिए मैप पर डबल-क्लिक करें, किसी इमारत को चुनें और उसे हटाने के लिए Delete दबाएँ। मैप की एडवांस सुविधाएँ भी मौजूद हैं, जैसे यह सीमित करना कि पॉइंट कहाँ चुने जा सकते हैं।</value>
     </data>
@@ -475,7 +475,7 @@
     <data name="BuildingsMapView" xml:space="preserve">
         <value>मैप</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsFailedTitle" xml:space="preserve">
         <value>इमारतें लोड नहीं हो सकीं</value>
     </data>
@@ -564,7 +564,7 @@
     <data name="Save" xml:space="preserve">
         <value>सहेजें</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingTypeMuseum" xml:space="preserve">
         <value>संग्रहालय</value>
     </data>
@@ -731,7 +731,7 @@
     <data name="HomeFooter" xml:space="preserve">
         <value>वर्कबेंच bit प्रोजेक्ट टेम्पलेट से बने हर प्रोजेक्ट का हिस्सा है। यह सिर्फ़ आपकी मशीन पर चलती है, जब तक आप इसे पब्लिश करने का फ़ैसला न करें।</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsCaption" xml:space="preserve">
         <value>सारी इमारतें, एक मैप</value>
     </data>
@@ -1645,7 +1645,7 @@
     <data name="PosStaffJulia" xml:space="preserve">
         <value>जूलिया</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="CategoryPlanning" xml:space="preserve">
         <value>प्लानिंग</value>
     </data>
@@ -1662,7 +1662,7 @@
     <data name="ShiftsHeading" xml:space="preserve">
         <value>स्टाफ़ शेड्यूल</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsSummary" xml:space="preserve">
         <value>इस हफ़्ते {0} शिफ़्ट और {1} घंटे</value>
     </data>
@@ -1679,7 +1679,7 @@
     <data name="ShiftsRoleBaker" xml:space="preserve">
         <value>बेकर</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsRoleCashier" xml:space="preserve">
         <value>कैशियर</value>
     </data>
@@ -1696,7 +1696,7 @@
     <data name="ShiftsClosing" xml:space="preserve">
         <value>क्लोज़िंग</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsStocktake" xml:space="preserve">
         <value>स्टॉक की गिनती, कैफ़े बंद</value>
     </data>
@@ -1743,7 +1743,7 @@
     <data name="NavShowcases" xml:space="preserve">
         <value>शोकेस</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsAddTitle" xml:space="preserve">
         <value>नई शिफ़्ट</value>
     </data>
@@ -1796,7 +1796,7 @@
     <data name="HomeWhyCustomizeText" xml:space="preserve">
         <value>सिर्फ़ इसके पेज ही नहीं, यह टूल भी आप बदल सकते हैं। अपने AI एजेंट से वर्कबेंच की सुविधाएँ बदलने या वे टूल, डिवाइस और स्थितियाँ जोड़ने को कहें जिनकी आपकी टीम को ज़रूरत है।</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="ShiftsNoStaff" xml:space="preserve">
         <value>कोई नहीं</value>
     </data>
@@ -2179,7 +2179,7 @@
     <data name="BuildingsVariantTable" xml:space="preserve">
         <value>टेबल</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsVariantCards" xml:space="preserve">
         <value>कार्ड</value>
     </data>
@@ -2286,7 +2286,7 @@
     <data name="NoCommentsYet" xml:space="preserve">
         <value>अभी कोई टिप्पणी नहीं।</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFlowBuildings" xml:space="preserve">
         <value>इमारत जोड़ना</value>
     </data>
@@ -2597,7 +2597,7 @@
     <data name="AccentRose" xml:space="preserve">
         <value>गुलाबी</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="BuildingsViewSwitch" xml:space="preserve">
         <value>इमारतें इस रूप में दिखाएँ</value>
     </data>
@@ -4912,7 +4912,7 @@
     <data name="TimeHoursAgo" xml:space="preserve">
         <value>{0} घंटे पहले</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleDeployTitle" xml:space="preserve">
         <value>Test और Production पर डिप्लॉय करें</value>
     </data>
@@ -5139,7 +5139,7 @@
     <data name="ProgressReport" xml:space="preserve">
         <value>रिपोर्ट</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="SampleFixReport" xml:space="preserve">
         <value>**कारण:** रिपोर्ट बिक्री को सर्वर के दिन के हिसाब से गिनती थी, जो UTC पर चलता है, इसलिए स्टोर में आधी रात के बाद किया गया रिफ़ंड पिछले दिन में गिना जाता था।
 
@@ -5215,7 +5215,7 @@
     <data name="DeployBoardVersion2" xml:space="preserve">
         <value>Linux ऐप जोड़ता है, एक AppImage जो खुद अपडेट होता है।</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="PaymentsBoardTitle" xml:space="preserve">
         <value>भुगतान लेना</value>
     </data>
@@ -5646,7 +5646,7 @@
     <data name="ZoomOut" xml:space="preserve">
         <value>ज़ूम आउट</value>
     </data>
-    <!--#if (workbenchSamples == true)-->
+    <!--#if (IsInsideProjectTemplate == true)-->
     <data name="AddBuildingBoardSummary" xml:space="preserve">
         <value>सूची से फ़ॉर्म और मैप तक: इमारतों वाला पेज, कदम-दर-कदम।</value>
     </data>

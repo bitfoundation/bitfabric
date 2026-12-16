@@ -41,7 +41,7 @@ public sealed partial class WorkbenchReviewSession
 
             WorkbenchProgressTask[] tasks =
             [
-                //#if (workbenchSamples == true)
+                //#if (IsInsideProjectTemplate == true)
                 .. WorkbenchSampleTasks.Create(localizer)
                 //#endif
             ];
