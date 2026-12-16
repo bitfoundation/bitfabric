@@ -74,6 +74,9 @@
                         <BitButton Loading="isWaiting" ButtonType="BitButtonType.Submit">
                             @Localizer[nameof(AppStrings.SignUp)]
                         </BitButton>
+
+                        <OneTapSignInButton IsSignUp IsWaiting="isWaiting" ReturnUrl="@ReturnUrlQueryString"
+                                            OnSignInPage="WrapHandled((string url) => NavigationManager.NavigateTo(url, replace: true))" />
                     </BitStack>
                 </EditForm>
             }

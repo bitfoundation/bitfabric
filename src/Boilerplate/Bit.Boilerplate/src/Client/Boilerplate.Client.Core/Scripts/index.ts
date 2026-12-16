@@ -6,6 +6,7 @@ import './events';
 import './reconnect';
 import { App } from './App';
 import { WebInteropApp } from './WebInteropApp';
+import { GoogleSignIn } from './GoogleSignIn';
 //#if (ads == true)
 import { Ads } from './Ads';
 //#endif
@@ -16,3 +17,4 @@ import { Ads } from './Ads';
 //#endif
 (window as any).App = App;
 (window as any).WebInteropApp = WebInteropApp;
+(window as any).GoogleSignIn = GoogleSignIn;
