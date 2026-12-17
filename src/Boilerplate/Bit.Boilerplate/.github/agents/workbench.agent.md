@@ -55,6 +55,10 @@ architecture or a report, is a board, in the Workbench's Boards section: the **b
 - The home page lists the pages. `/pages/<key>` opens one with its tools, and `/pages` the first; `/preview/<key>` renders it alone, with
   the scenario in the query string. Pages are prerendered, as in the app.
 - You reach the review over HTTP on the Workbench's own address, under `/api/review` (section 7).
+- Send the body of every request you make to it from a UTF-8 file (`curl --data-binary @<file>`, or
+  `Invoke-RestMethod -InFile <file>`), never as text on the command line: on Windows a program gets its command line in
+  the system's legacy code page, which turns every letter it lacks, like Persian's, Arabic's or Chinese's, into a
+  question mark. The Workbench refuses text that arrived so and says why.
 - A chat that designs or reviews pages starts listening the moment the Workbench runs in dev mode, before it hands anything
   over and without being asked: the user can pin a comment as soon as a page is open, and one nobody is listening for gets
   no answer. Listen for the pages you work on, with `pages=<key>,<key>` on both calls below, so a comment reaches the one
@@ -301,7 +305,7 @@ as its host here. The rest of this section is for a page of the Workbench's own.
   pull request, a dashboard.
 - Details, notes, log lines, the plan and the report are Markdown, so a run, an issue or a commit is a link or `code` there
   rather than a bare address; the plan and the report also take headings, tables, task lists and GitHub's alerts. Titles, step texts and the summary are plain text.
-- Write the task in the user's language.
+- Write the task in the user's language, and send each update from a UTF-8 file, as section 1 says.
 - Ask on the page rather than in the chat whenever the answer is a choice or a few words: `asks`, each with `id`,
   `question`, `kind` (`text`, `choice`, `choices`, `confirm` or `secret`), `options` for a choice and an optional `detail`,
   `placeholder` and `suggestion`: the answer you expect, in the words you would want back, which the field shows faded
