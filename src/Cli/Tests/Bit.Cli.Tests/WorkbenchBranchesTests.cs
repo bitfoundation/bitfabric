@@ -131,6 +131,22 @@ public class WorkbenchBranchesTests
     }
 
     [TestMethod]
+    public void AnEntryCutOffMidway_Should_BeSkipped_AndTheOthersRead()
+    {
+        var entries = WorkbenchCatalogSource.Entries("""
+            public static class WorkbenchBoardCatalog
+            {
+                private static IEnumerable<WorkbenchBoard> Build() =>
+                [
+                    new("deploy", nameof(WorkbenchStrings.DeployBoardTitle)),
+                    new("orders"
+            """);
+
+        CollectionAssert.AreEqual(new[] { "deploy" }, WorkbenchCatalogSource.Boards(entries, key => key, _ => null).Select(b => b.Id).ToArray(),
+            "A commit made while an entry was being written still lists the entries before it.");
+    }
+
+    [TestMethod]
     public async Task AGitReadThatFails_Should_LeaveTheBranchesAsLastRead_AndBeTriedAgain()
     {
         using var host = new TestHost();

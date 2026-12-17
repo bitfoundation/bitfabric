@@ -254,11 +254,13 @@ public static partial class WorkbenchCatalogSource
         {
             var end = Next(code, i, close);
             var item = code[i..end].Trim();
+            var created = NewRegex().Match(item);
+            var arguments = created.Index + created.Length - 1;
+            var argumentsEnd = created.Success ? Closing(item, arguments) : item.Length;
 
-            if (NewRegex().Match(item) is { Success: true } created)
+            // An entry cut off before its closing bracket, as in a commit made while it was being written, is skipped.
+            if (argumentsEnd < item.Length)
             {
-                var arguments = created.Index + created.Length - 1;
-                var argumentsEnd = Closing(item, arguments);
                 var rest = item[(argumentsEnd + 1)..].Trim();
                 var initializer = rest.StartsWith('{') && rest.EndsWith('}') ? rest[1..^1] : null;
 
