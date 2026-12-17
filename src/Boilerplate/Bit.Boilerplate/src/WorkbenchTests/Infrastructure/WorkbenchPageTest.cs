@@ -36,6 +36,13 @@ public class WorkbenchPageTest : PageTest
 
         await Context.RouteAsync(url => new Uri(url).IsLoopback is false, route => route.AbortAsync());
 
+        if (IsPhone)
+        {
+            // A Pixel 7's eight cores and 8 GB rather than the machine's: on a CI runner's four cores, Glass takes it for a
+            // low-end Android and draws its glass without blur (glass.ts).
+            await Context.AddInitScriptAsync("for (const [name, value] of [['hardwareConcurrency', 8], ['deviceMemory', 8]]) Object.defineProperty(Navigator.prototype, name, { get: () => value });");
+        }
+
         Context.RequestFailed += (_, request) =>
         {
             if (new Uri(request.Url).IsLoopback)
