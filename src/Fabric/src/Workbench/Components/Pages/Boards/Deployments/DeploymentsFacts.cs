@@ -144,8 +144,7 @@ public static class DeploymentsFacts
         new("Template demos", "Made with bit new from bit Boilerplate on each cd-demos run, all on PostgreSQL.",
         [
             new("adminpanel-web", "AdminPanel", "adminpanel.bitfabric.co", BitIconName.Website,
-                ["web", "net11", "auto", "interpreter", "mono", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"],
-                "Not prerendered: the site's own settings turn prerendering off."),
+                ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"]),
             new("adminpanel-api", "AdminPanel api", "adminpanel-api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"]),
             new("adminpanel-standalone", "AdminPanel standalone", "adminpanel-standalone.bitfabric.co", BitIconName.Globe,
