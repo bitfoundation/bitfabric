@@ -45,10 +45,13 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (signalR == true)-->
   - Its search box opens the AI chat (`ai-chat.md`).
 <!--#endif-->
-- **A product's page** (`/product/<short number>`) shows its picture, name, category, description, price and Buy, then up to ten similar products and ten others of its category. An unknown number shows the not-found page.
+- **A product's page** (`/product/<short number>`) reads like a store's: a breadcrumb through its category, its picture, name, rating, price, stock, description, then a quantity and Buy, with what happens after buying and the delivery, returns and payment terms. Specifications, reviews with their rating breakdown, up to ten more from its category and up to ten similar products follow. An unknown number shows the not-found page.
+  - On a phone, the quantity and Buy stay at the bottom of the screen, above the tab bar, wherever the page is scrolled.
+  - The name, picture, category, price, description and the two lists come from the server. What the server has no data for (the rating and reviews, stock and delivery times, the specifications beyond category and item number, the terms) is sample content written as a real store would, in every language, all in `ProductPage.SampleContent.cs`, the one file a project replaces with its own data.
+  - Acceptance: the page shows the server's name, price, category and picture; Buy is in view and pressable on a phone after scrolling to the reviews and the similar products; a similar product opens its own page; an unknown number shows the not-found page without Buy.
 - **Buy** asks a shopper who isn't signed in to sign in, in a dialog, then confirms the purchase.
   - Acceptance: a signed-out shopper presses Buy, signs in with the code in the dialog, and the purchase goes through. Signing in from the header by the email's link brings them back to the product page (`sign-in.md`).
-- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price and currency. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
+- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price and currency, without the sample rating and reviews. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
 <!--#if (multitenant == true)-->
 - **The store follows the address.** A shopper who isn't signed in sees the store of the address they opened, by its domain or sub domain, or else the default tenant's (`tenants.md`).
 <!--#endif-->
@@ -68,6 +71,8 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
+- **The product page fills what the server lacks with sample content, never with blanks.** A store page without a rating, terms or specifications reads as unfinished, so the template ships believable ones and keeps them in one file. The schema.org Product leaves them out: a search engine would show the sample rating as the product's own.
+- **Similar products are a random pick from the whole catalog.** OData's stable ordering is off on that list: it would sort it by id ahead of the random order, and show the same products as the category's.
 <!--#endif-->
 
 ## Open questions
@@ -75,6 +80,8 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one.
 - Similar products are a random pick of the others, until the business says what similar means.
+- The rating, reviews, stock, delivery and specifications on the product page are samples, the same for every product, until the project stores its own.
+- The quantity is chosen on the page, but Buy doesn't send it anywhere yet.
 - Buy only confirms: there is no cart, order or payment.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.
 <!--#endif-->

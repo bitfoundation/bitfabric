@@ -1169,9 +1169,6 @@
     <data name="SimilarProducts" xml:space="preserve">
     <value>محصولات مشابه</value>
   </data>
-    <data name="SiblingProducts" xml:space="preserve">
-    <value>محصولات در همین دسته</value>
-  </data>
     <data name="Buy" xml:space="preserve">
     <value>خرید</value>
   </data>
@@ -3483,4 +3480,141 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>مشتری‌ها دوستانشان را دعوت می‌کنند و هر دو پاداش می‌گیرند.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>تعداد</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>موجود</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>تحویل و مرجوعی</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>مشخصات</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>نظرها</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} نظر)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>بر اساس {0} نظر</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>نظرهای {0} ستاره</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>امتیاز {0} از {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>مالک تأییدشده</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>شماره‌ی کالا</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>دیگر محصولات {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>تحویل ظرف ۵ تا ۱۰ روز کاری</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>پس از خرید، سفارشتان را ایمیل می‌کنیم و ظرف یک روز برای هماهنگی تحویل با شما تماس می‌گیریم.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>نو</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>رنگ بدنه</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>مشکی ابسیدین</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>داخل کابین</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>چرم مشکی</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>گیربکس</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>اتوماتیک</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>گارانتی</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>۴ سال</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>امداد خودرو</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>شبانه‌روزی، به مدت ۴ سال</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>تحویل رایگان درِ منزل</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>ظرف ۵ تا ۱۰ روز کاری درِ منزل شما، همراه با آشنایی با همه‌ی امکانات.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>۷ روز مهلت مرجوعی</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>نظرتان عوض شد؟ تا ۷ روز برگردانید و تمام مبلغ را پس بگیرید.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>پرداخت امن</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>با کارت یا انتقال بانکی پرداخت کنید. پولتان تا زمان تحویل محفوظ است.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>سارا م.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>۲ هفته پیش</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>بهتر از تست‌درایو</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>درست سر وقت تحویل شد و کارشناس همه‌ی امکانات را برایم توضیح داد. بی‌صدا، نرم و در سفرهای طولانی لذت‌بخش.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>دانیال ک.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>۱ ماه پیش</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>راحت‌ترین خرید خودروی عمرم</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>دوشنبه سفارش دادم و هفته‌ی بعد جلوی خانه‌ام بود. همه‌ی کارهای اداری آنلاین انجام شد.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>پریا ر.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>۳ ماه پیش</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>خودروی عالی، تحویل کمی دیر شد</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>همه چیز همان بود که می‌خواستم. تحویل به‌جای هفت روز نُه روز طول کشید، ولی در تمام مدت در جریانم گذاشتند.</value>
+  </data>
+  <!--#endif -->
 </root>

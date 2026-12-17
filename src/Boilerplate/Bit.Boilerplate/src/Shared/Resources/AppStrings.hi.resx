@@ -1169,9 +1169,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>समान उत्पाद</value>
   </data>
-  <data name="SiblingProducts" xml:space="preserve">
-    <value>एक ही श्रेणी के उत्पाद</value>
-  </data>
   <data name="Buy" xml:space="preserve">
     <value>खरीदें</value>
   </data>
@@ -3483,4 +3480,141 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>ग्राहक दोस्तों को बुलाते हैं और दोनों को इनाम मिलता है।</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>मात्रा</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>स्टॉक में</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>डिलीवरी और वापसी</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>विवरण</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>समीक्षाएँ</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} समीक्षाएँ)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>{0} समीक्षाओं के आधार पर</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>{0} स्टार वाली समीक्षाएँ</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>{1} में से {0} रेटिंग</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>सत्यापित मालिक</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>आइटम नंबर</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>{0} से और</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>5 से 10 कार्यदिवसों में डिलीवरी</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>खरीदने के बाद हम आपका ऑर्डर ईमेल करते हैं और डिलीवरी तय करने के लिए एक दिन के भीतर आपको कॉल करते हैं।</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>नई</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>बाहरी रंग</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>ऑब्सिडियन ब्लैक</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>इंटीरियर</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>काला लेदर</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>ट्रांसमिशन</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>ऑटोमैटिक</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>वारंटी</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 वर्ष</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>रोडसाइड सहायता</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>4 वर्षों तक चौबीसों घंटे</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>मुफ़्त होम डिलीवरी</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>5 से 10 कार्यदिवसों में आपके दरवाज़े तक, हर फ़ीचर की पूरी जानकारी के साथ।</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>7 दिन में वापसी</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>मन बदल गया? 7 दिनों के भीतर लौटाएँ और पूरा पैसा वापस पाएँ।</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>सुरक्षित भुगतान</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>कार्ड या बैंक ट्रांसफ़र से भुगतान करें। डिलीवरी तक आपका पैसा सुरक्षित रहता है।</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>सारा एम.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>2 हफ़्ते पहले</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>टेस्ट ड्राइव से भी बेहतर</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>बिल्कुल समय पर डिलीवरी हुई और विशेषज्ञ ने हर फ़ीचर समझाया। शांत, आरामदायक और लंबी यात्राओं में मज़ेदार।</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>डेनियल के.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>1 महीने पहले</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>अब तक की सबसे आसान कार ख़रीद</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>मैंने सोमवार को ऑर्डर किया और अगले हफ़्ते कार मेरे घर पर थी। सारी कागज़ी कार्रवाई ऑनलाइन हुई।</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>प्रिया आर.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>3 महीने पहले</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>शानदार कार, डिलीवरी थोड़ी देर से हुई</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>जैसी उम्मीद थी, बिल्कुल वैसी। डिलीवरी में सात की जगह नौ दिन लगे, पर उन्होंने हर कदम पर जानकारी दी।</value>
+  </data>
+  <!--#endif -->
 </root>

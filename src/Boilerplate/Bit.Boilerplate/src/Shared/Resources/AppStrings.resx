@@ -1169,9 +1169,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="SimilarProducts" xml:space="preserve">
     <value>Similar products</value>
   </data>
-    <data name="SiblingProducts" xml:space="preserve">
-    <value>Products in the same category</value>
-  </data>
     <data name="Buy" xml:space="preserve">
     <value>Buy</value>
   </data>
@@ -3483,4 +3480,141 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Customers invite friends and both get a reward.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>In stock</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>Delivery and returns</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>Specifications</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} reviews)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>Based on {0} reviews</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>{0}-star reviews</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>Rated {0} out of {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>Verified owner</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>Item number</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>More from {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>Delivered in 5 to 10 business days</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>After you buy, we email your order and call you within a day to arrange delivery.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>Exterior color</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>Obsidian black</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>Interior</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>Black leather</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>Transmission</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>Warranty</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 years</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>Roadside assistance</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>Around the clock for 4 years</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>Free home delivery</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>To your door in 5 to 10 business days, with a walk-through of every feature.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>7-day returns</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>Changed your mind? Return it within 7 days for a full refund.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>Secure payment</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>Pay by card or bank transfer. Your money is protected until delivery.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>Sarah M.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>2 weeks ago</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>Better than the test drive</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>Delivered right on time, and the specialist walked me through every feature. Quiet, smooth and a joy on long trips.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>Daniel K.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>1 month ago</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>The easiest car I've ever bought</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>I ordered on a Monday and it was in my driveway the next week. All the paperwork was done online.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>Priya R.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>3 months ago</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>Great car, delivery ran a little late</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>Everything I hoped for. Delivery took nine days instead of seven, but they kept me posted the whole way.</value>
+  </data>
+  <!--#endif -->
 </root>

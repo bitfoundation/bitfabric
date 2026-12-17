@@ -1169,9 +1169,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="SimilarProducts" xml:space="preserve">
     <value>Productos similares</value>
   </data>
-  <data name="SiblingProducts" xml:space="preserve">
-    <value>Productos en la misma categoría</value>
-  </data>
   <data name="Buy" xml:space="preserve">
     <value>Comprar</value>
   </data>
@@ -3483,4 +3480,141 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Los clientes invitan a amigos y ambos reciben una recompensa.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>En stock</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>Entrega y devoluciones</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>Especificaciones</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>Opiniones</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} opiniones)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>Según {0} opiniones</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>Valoraciones de {0} sobre 5</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>Valoración de {0} sobre {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>Propietario verificado</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>Número de artículo</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>Más de {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>Entrega en 5 a 10 días hábiles</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>Después de comprar, te enviamos tu pedido por correo y te llamamos en un día para acordar la entrega.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>Color exterior</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>Negro obsidiana</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>Interior</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>Cuero negro</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>Transmisión</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>Automática</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>Garantía</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 años</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>Asistencia en carretera</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>Las 24 horas durante 4 años</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>Entrega gratis a domicilio</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>En tu puerta en 5 a 10 días hábiles, con un recorrido por cada función.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>Devolución en 7 días</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>¿Cambiaste de opinión? Devuélvelo en 7 días y te reembolsamos todo.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>Pago seguro</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>Paga con tarjeta o transferencia. Tu dinero está protegido hasta la entrega.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>Sara M.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>hace 2 semanas</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>Mejor que la prueba de manejo</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>Llegó justo a tiempo y el especialista me explicó cada función. Silencioso, suave y un placer en viajes largos.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>Daniel K.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>hace 1 mes</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>El coche más fácil que he comprado</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>Lo pedí un lunes y la semana siguiente ya estaba en mi garaje. Todo el papeleo se hizo en línea.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>Priya R.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>hace 3 meses</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>Gran coche, la entrega se retrasó un poco</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>Todo lo que esperaba. La entrega tardó nueve días en vez de siete, pero me mantuvieron informada en todo momento.</value>
+  </data>
+  <!--#endif -->
 </root>

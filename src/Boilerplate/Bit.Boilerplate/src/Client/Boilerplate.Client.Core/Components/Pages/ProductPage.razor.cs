@@ -15,7 +15,9 @@ public partial class ProductPage
     [AutoInject] private IProductViewController productViewController = default!;
 
 
+    private int loadedId;
     private ProductDto? product;
+    private int quantity = 1;
     private List<ProductDto>? similarProducts;
     private List<ProductDto>? siblingProducts;
     private bool isLoadingProduct = true;
@@ -23,9 +25,18 @@ public partial class ProductPage
     private bool isLoadingSiblingProducts = true;
 
 
-    protected override async Task OnInitAsync()
+    protected override async Task OnParamsSetAsync()
     {
-        await base.OnInitAsync();
+        await base.OnParamsSetAsync();
+
+        // A similar product opens in this same page, with only its Id changed.
+        if (Id == loadedId) return;
+        loadedId = Id;
+
+        product = null;
+        similarProducts = siblingProducts = null;
+        quantity = 1;
+        isLoadingProduct = isLoadingSimilarProducts = isLoadingSiblingProducts = true;
 
         await Task.WhenAll(LoadProduct(), LoadSimilarProducts(), LoadSiblingProducts());
     }
@@ -90,6 +101,39 @@ public partial class ProductPage
 
     private string? GetProductImageUrl(ProductDto? product) => product?.GetPrimaryMediumImageUrl(AbsoluteServerAddress);
 
+    private BitBreadcrumbItem[] BreadcrumbItems =>
+    [
+        new() { Text = Localizer[nameof(AppStrings.Home)], Href = CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home) },
+        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<BitBreadcrumbItem>() : [new() { Text = product.CategoryName }],
+        new() { Text = product.Name, IsSelected = true }
+    ];
+
+    private IEnumerable<ProductSpecification> Specifications =>
+    [
+        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<ProductSpecification>() : [new(Localizer[nameof(AppStrings.Category)], product.CategoryName)],
+        new(Localizer[nameof(AppStrings.ProductItemNumber)], product.ShortId.ToString(CultureInfo.InvariantCulture)),
+        .. SampleSpecifications
+    ];
+
+    /// <summary>
+    /// More from the product's category, then similar products, each only once it has any.
+    /// </summary>
+    private IEnumerable<(string Id, string Title, List<ProductDto> Products)> Shelves
+    {
+        get
+        {
+            if (product is not null && siblingProducts is { Count: > 0 })
+                yield return ("siblings-title", Localizer[nameof(AppStrings.MoreFromCategory), product.CategoryName ?? string.Empty], siblingProducts);
+
+            if (similarProducts is { Count: > 0 })
+                yield return ("similar-title", Localizer[nameof(AppStrings.SimilarProducts)], similarProducts);
+        }
+    }
+
+    private static string FormatRating(double rating) => rating.ToString("0.0", CultureInfo.CurrentCulture);
+
+    private string GetRatingAriaLabel(double rating, double max) => Localizer[nameof(AppStrings.ProductRatingAriaLabel), FormatRating(rating), max];
+
     /// <summary>
     /// An og:image may not be empty - several unfurlers draw a broken image rather than falling back - so a product
     /// with no picture shares the placeholder. It is a static asset of the web app, hence the page's own base url.
@@ -123,6 +167,8 @@ public partial class ProductPage
                 ["availability"] = "https://schema.org/InStock"
             }
         };
+
+        // No aggregateRating or review: the page's are samples, and a search engine reads them as the product's real reviews.
 
         // Absent rather than null: a null is reported as an invalid property, a missing one is fine.
         if (string.IsNullOrWhiteSpace(product.DescriptionText) is false)

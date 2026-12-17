@@ -1169,9 +1169,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SimilarProducts" xml:space="preserve">
     <value>Vergelijkbare producten</value>
   </data>
-  <data name="SiblingProducts" xml:space="preserve">
-    <value>Producten in dezelfde categorie</value>
-  </data>
   <data name="Buy" xml:space="preserve">
     <value>Koop</value>
   </data>
@@ -3483,4 +3480,141 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Klanten nodigen vrienden uit en beiden krijgen een beloning.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>Aantal</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>Op voorraad</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>Levering en retour</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>Specificaties</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>Beoordelingen</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} beoordelingen)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>Op basis van {0} beoordelingen</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>{0}-sterrenbeoordelingen</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>Beoordeeld met {0} van {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>Geverifieerde eigenaar</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>Artikelnummer</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>Meer van {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>Geleverd binnen 5 tot 10 werkdagen</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>Na je aankoop mailen we je bestelling en bellen we je binnen een dag om de levering af te spreken.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>Staat</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>Kleur carrosserie</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>Obsidiaanzwart</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>Interieur</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>Zwart leder</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>Transmissie</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>Automaat</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>Garantie</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 jaar</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>Pechhulp</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>Dag en nacht, 4 jaar lang</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>Gratis thuisbezorgd</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>Binnen 5 tot 10 werkdagen aan je deur, met uitleg over elke functie.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>7 dagen retour</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>Toch niet wat je zocht? Stuur het binnen 7 dagen terug en krijg alles terug.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>Veilig betalen</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>Betaal met je kaart of via een overboeking. Je geld is beschermd tot de levering.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>Sarah M.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>2 weken geleden</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>Beter dan de proefrit</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>Precies op tijd geleverd en de specialist liep elke functie met me door. Stil, soepel en heerlijk op lange ritten.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>Daniel K.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>1 maand geleden</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>De makkelijkste auto die ik ooit kocht</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>Op een maandag besteld en de week erna stond hij op mijn oprit. Al het papierwerk ging online.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>Priya R.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>3 maanden geleden</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>Geweldige auto, levering liep iets uit</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>Alles wat ik hoopte. De levering duurde negen dagen in plaats van zeven, maar ik werd de hele tijd op de hoogte gehouden.</value>
+  </data>
+  <!--#endif -->
 </root>

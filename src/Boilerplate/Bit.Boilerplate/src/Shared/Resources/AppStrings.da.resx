@@ -1169,9 +1169,6 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="SimilarProducts" xml:space="preserve">
     <value>Lignende produkter</value>
   </data>
-  <data name="SiblingProducts" xml:space="preserve">
-    <value>Produkter i samme kategori</value>
-  </data>
   <data name="Buy" xml:space="preserve">
     <value>Køb</value>
   </data>
@@ -3483,4 +3480,141 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunderne inviterer venner, og begge får en belønning.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>Antal</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>På lager</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>Levering og returnering</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>Specifikationer</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>Anmeldelser</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} anmeldelser)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>Baseret på {0} anmeldelser</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>{0}-stjernede anmeldelser</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>Bedømt {0} ud af {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>Bekræftet ejer</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>Varenummer</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>Mere fra {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>Leveres på 5 til 10 hverdage</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>Når du har købt, sender vi din ordre på e-mail og ringer inden for en dag for at aftale levering.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>Stand</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>Ny</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>Udvendig farve</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>Obsidiansort</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>Interiør</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>Sort læder</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>Gearkasse</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>Garanti</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 år</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>Vejhjælp</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>Døgnet rundt i 4 år</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>Gratis levering til døren</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>Til din dør på 5 til 10 hverdage, med en gennemgang af alle funktioner.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>7 dages returret</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>Fortrudt? Returner den inden for 7 dage, og få alle pengene tilbage.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>Sikker betaling</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>Betal med kort eller bankoverførsel. Dine penge er beskyttet indtil levering.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>Sarah M.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>for 2 uger siden</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>Bedre end prøveturen</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>Leveret præcis til tiden, og specialisten viste mig alle funktioner. Stille, blød og en fornøjelse på lange ture.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>Daniel K.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>for 1 måned siden</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>Den nemmeste bil, jeg nogensinde har købt</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>Jeg bestilte en mandag, og ugen efter holdt den i indkørslen. Alt papirarbejdet foregik online.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>Priya R.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>for 3 måneder siden</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>Fantastisk bil, leveringen var lidt forsinket</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>Alt, hvad jeg håbede på. Leveringen tog ni dage i stedet for syv, men de holdt mig orienteret hele vejen.</value>
+  </data>
+  <!--#endif -->
 </root>
