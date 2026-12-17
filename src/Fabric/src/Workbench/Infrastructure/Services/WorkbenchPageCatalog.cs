@@ -1,4 +1,6 @@
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Bit.Fabric.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -167,6 +169,36 @@ public static class WorkbenchPageCatalog
                 [
                     new("closed", "Closed"),
                     new(ActivityLogHost.Open, "Open")
+                ])
+            ]
+        },
+        new(BackgroundJobsHost.PageKey,
+            "Background jobs",
+            "Management > Background jobs: the app's jobs counted and charted by state, each state's list with a job's details, Retry and Delete, the recurring jobs with Run now, and the servers that run them",
+            BitIconName.TaskManager,
+            // The app's own page, on the sample jobs (See BackgroundJobsHost).
+            typeof(BackgroundJobsHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitChart", "BitPanel", "BitTimeline"],
+            "What waits, runs, succeeded and failed")
+        {
+            Switches =
+            [
+                new(BackgroundJobsSamples.FailuresSwitch, "Failures",
+                [
+                    new(BackgroundJobsSamples.SomeFailures, "A few"),
+                    new(BackgroundJobsSamples.NoFailures, "None"),
+                    new(BackgroundJobsSamples.ManyFailures, "A bad hour")
+                ]),
+                new(BackgroundJobsSamples.ServersSwitch, "Servers",
+                [
+                    new(BackgroundJobsSamples.ServersRunning, "Two running"),
+                    new(BackgroundJobsSamples.ServersStopped, "None running")
+                ]),
+                new(BackgroundJobsHost.JobSwitch, "Job details",
+                [
+                    new("closed", "Closed"),
+                    new(BackgroundJobsHost.Open, "A failed job")
                 ])
             ]
         },

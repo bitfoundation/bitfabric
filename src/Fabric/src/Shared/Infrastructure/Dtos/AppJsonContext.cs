@@ -1,5 +1,6 @@
 using Bit.Fabric.Shared.Features.AppSettings.Dtos;
 using Bit.Fabric.Shared.Features.Audit.Dtos;
+using Bit.Fabric.Shared.Features.BackgroundJobs.Dtos;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Growth.Dtos;
@@ -54,6 +55,11 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(AppSettingRowDto))]
 [JsonSerializable(typeof(PagedResponse<AuditEntryDto>))]
 [JsonSerializable(typeof(List<AuditPersonDto>))]
+[JsonSerializable(typeof(BackgroundJobsOverviewDto))]
+[JsonSerializable(typeof(BackgroundJobsHistoryDto))]
+[JsonSerializable(typeof(PagedResponse<BackgroundJobDto>))]
+[JsonSerializable(typeof(BackgroundJobDetailsDto))]
+[JsonSerializable(typeof(List<RecurringJobDto>))]
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 
 [JsonSerializable(typeof(MonitoringDto))]

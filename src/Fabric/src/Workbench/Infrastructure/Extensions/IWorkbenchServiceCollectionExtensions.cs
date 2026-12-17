@@ -63,6 +63,9 @@ public static class IWorkbenchServiceCollectionExtensions
             // The settings page's Your activity and the activity log, on the activity log's sample rows.
             services.AddScoped<IAuditController, WorkbenchAuditController>();
 
+            // The Background jobs page, on the sample jobs of BackgroundJobsSamples.
+            services.AddScoped<Bit.Fabric.Shared.Features.BackgroundJobs.IBackgroundJobsController, Components.Pages.AppPages.BackgroundJobs.Data.WorkbenchBackgroundJobsController>();
+
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
             // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.
             services.AddScoped<SettingsSampleAccount>();
