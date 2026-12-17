@@ -14069,7 +14069,7 @@
     <value>运行时不带参数。</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>参数可能包含验证码和地址，因此服务器会记录谁打开过它们。</value>
+    <value>参数可能包含验证码和地址，因此活动日志会记录谁打开过它们。</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>历史记录</value>
@@ -14169,5 +14169,14 @@
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>每{0} {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>已查看</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>状态</value>
   </data>
 </root>

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Reflection;
 using Hangfire.Common;
 using Hangfire.States;
@@ -10,19 +11,19 @@ namespace Boilerplate.Server.Api.Features.BackgroundJobs;
 
 /// <summary>
 /// The Background jobs page's (specs/background-jobs.md): Hangfire's jobs read through its monitoring api,
-/// whichever storage keeps them, and paged by that storage. Global admins only (<see cref="AppFeatures.System.Jobs_Manage"/>).
+/// whichever storage keeps them, and paged by that storage. Global admins only (<see cref="AppFeatures.System.Jobs_Manage"/>), and
+/// each read of a job's arguments and each change goes into the activity log.
 /// </summary>
 [ApiVersion(1)]
 [ApiController, Route("api/v{v:apiVersion}/[controller]/[action]")]
-[Authorize(Policy = AppFeatures.System.Jobs_Manage)]
+[Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS), Authorize(Policy = AppFeatures.System.Jobs_Manage)]
 public partial class BackgroundJobsController : AppControllerBase, IBackgroundJobsController
 {
     private const int MaxTake = 100;
 
     [AutoInject] private JobStorage jobStorage = default!;
     [AutoInject] private IBackgroundJobClient backgroundJobClient = default!;
-    [AutoInject] private IRecurringJobManager recurringJobManager = default!;
-    [AutoInject] private ILogger<BackgroundJobsController> logger = default!;
+    [AutoInject] private IRecurringJobManagerV2 recurringJobManager = default!;
 
     private sealed record JobsList(long Total, Func<int, int, List<BackgroundJobDto>> Read);
 
@@ -107,19 +108,20 @@ public partial class BackgroundJobsController : AppControllerBase, IBackgroundJo
     }
 
     [HttpGet("{id}")]
-    public Task<BackgroundJobDetailsDto?> GetJob(string id, CancellationToken cancellationToken)
+    public async Task<BackgroundJobDetailsDto?> GetJob(string id, CancellationToken cancellationToken)
     {
         var details = jobStorage.GetMonitoringApi().JobDetails(id);
 
         if (details is null)
-            return Task.FromResult<BackgroundJobDetailsDto?>(null);
+            return null;
 
         // A job's arguments carry what it sends, such as a sign-in code in an email's body.
-        logger.LogInformation("{UserId} read the arguments of background job {JobId}.", User.GetUserId(), id);
+        AuditJob(AuditAction.Viewed, id, HangfireText.NameOf(details.Job, details.InvocationData));
+        await DbContext.SaveChangesAsync(cancellationToken);
 
         var history = (details.History ?? []).OrderByDescending(change => change.CreatedAt).ToList();
 
-        return Task.FromResult<BackgroundJobDetailsDto?>(new()
+        return new()
         {
             Id = id,
             Name = HangfireText.NameOf(details.Job, details.InvocationData),
@@ -138,7 +140,7 @@ public partial class BackgroundJobsController : AppControllerBase, IBackgroundJo
                 Data = change.Data?.ToDictionary(pair => pair.Key, pair => (string?)pair.Value) ?? []
             })],
             LoadError = details.LoadException?.InnerException?.Message ?? details.LoadException?.Message
-        });
+        };
     }
 
     [HttpGet]
@@ -161,40 +163,63 @@ public partial class BackgroundJobsController : AppControllerBase, IBackgroundJo
         })]);
     }
 
+    /// <summary>Puts the jobs back in their queues; a running one is left to finish, so it never runs twice at once.</summary>
     [HttpPost]
-    public Task Retry(string[] ids, CancellationToken cancellationToken)
+    public async Task Retry(string[] ids, CancellationToken cancellationToken)
     {
+        using var connection = jobStorage.GetConnection();
+
         foreach (var id in ids)
         {
-            backgroundJobClient.Requeue(id);
+            if (connection.GetJobData(id) is not { } job || job.State == ProcessingState.StateName)
+                continue;
+
+            if (backgroundJobClient.Requeue(id, job.State))
+            {
+                AuditJob(AuditAction.Updated, id, HangfireText.NameOf(job.Job, null), [new("JobState", job.State, EnqueuedState.StateName)]);
+            }
         }
 
-        logger.LogInformation("{UserId} put background jobs {JobIds} back in their queues.", User.GetUserId(), ids);
-
-        return Task.CompletedTask;
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     [HttpPost]
-    public Task Delete(string[] ids, CancellationToken cancellationToken)
+    public async Task Delete(string[] ids, CancellationToken cancellationToken)
     {
+        using var connection = jobStorage.GetConnection();
+
         foreach (var id in ids)
         {
-            backgroundJobClient.Delete(id);
+            if (connection.GetJobData(id) is not { } job || job.State == ProcessingState.StateName || job.State == DeletedState.StateName)
+                continue;
+
+            if (backgroundJobClient.Delete(id, job.State))
+            {
+                AuditJob(AuditAction.Deleted, id, HangfireText.NameOf(job.Job, null));
+            }
         }
 
-        logger.LogInformation("{UserId} deleted background jobs {JobIds}.", User.GetUserId(), ids);
-
-        return Task.CompletedTask;
+        await DbContext.SaveChangesAsync(cancellationToken);
     }
 
     [HttpPost("{id}")]
-    public Task RunRecurringJob(string id, CancellationToken cancellationToken)
+    public async Task RunRecurringJob(string id, CancellationToken cancellationToken)
     {
-        recurringJobManager.Trigger(id);
+        if (recurringJobManager.TriggerJob(id) is not { } jobId)
+            return;
 
-        logger.LogInformation("{UserId} ran recurring job {RecurringJobId} now.", User.GetUserId(), id);
+        using var connection = jobStorage.GetConnection();
+        AuditJob(AuditAction.Created, jobId, HangfireText.NameOf(connection.GetJobData(jobId)?.Job, null) ?? id);
+        await DbContext.SaveChangesAsync(cancellationToken);
+    }
 
-        return Task.CompletedTask;
+    /// <summary>A row of the activity log about a job. Jobs belong to no tenant, so the row is in the whole app's log, whichever tenant the admin has open.</summary>
+    private void AuditJob(AuditAction action, string id, string? name, IEnumerable<AuditChangeDto>? changes = null)
+    {
+        var row = DbContext.Audit(action, AuditItemType.BackgroundJob, id, name, changes: changes);
+        //#if (multitenant == true)
+        row.TenantId = null;
+        //#endif
     }
 
     /// <summary>A state's list as the storage pages it; the enqueued jobs of every queue, one queue after another in name order.</summary>

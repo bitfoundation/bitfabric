@@ -1,4 +1,5 @@
 using Boilerplate.Client.Core.Components.Pages.Management.BackgroundJobs;
+using Boilerplate.Shared.Features.BackgroundJobs;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 
 namespace Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
@@ -12,6 +13,7 @@ public partial class BackgroundJobsHost
 
     [AutoInject] private TimeZoneService timeZoneService = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
+    [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
 
     private bool isReady;
 
@@ -29,6 +31,18 @@ public partial class BackgroundJobsHost
         await WhenStateRestored();
 
         isReady = true;
+    }
+
+    private async Task Requeue(string id)
+    {
+        await backgroundJobsController.Retry([id], CurrentCancellationToken);
+        await CloseJob(null);
+    }
+
+    private async Task Delete(string id)
+    {
+        await backgroundJobsController.Delete([id], CurrentCancellationToken);
+        await CloseJob(null);
     }
 
     private async Task CloseJob(string? id)

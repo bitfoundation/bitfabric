@@ -73,16 +73,17 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         _ => BitCss.Var.Color.Foreground.Secondary.Main
     };
 
-    /// <summary>What putting a job of this state back in its queue is called; null where it is already there.</summary>
+    /// <summary>What putting a job of this state back in its queue is called; null where it is already there, or still running.</summary>
     public string? RequeueLabel(BackgroundJobState state) => state switch
     {
         BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsRetry)].Value,
         BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsRunNow)].Value,
-        BackgroundJobState.Enqueued => null,
+        BackgroundJobState.Enqueued or BackgroundJobState.Processing => null,
         _ => localizer[nameof(AppStrings.BackgroundJobsRunAgain)].Value
     };
 
-    public static bool CanDelete(BackgroundJobState state) => state is not BackgroundJobState.Deleted;
+    /// <summary>A running job is left to finish: the server refuses to delete or requeue it.</summary>
+    public static bool CanDelete(BackgroundJobState state) => state is not (BackgroundJobState.Deleted or BackgroundJobState.Processing);
 
     /// <summary>"Send email" and "EmailServiceJobsRunner" from <c>EmailServiceJobsRunner.SendEmail</c>.</summary>
     public static (string Method, string? Type) SplitName(string? name)
@@ -149,22 +150,22 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
             if (minute == "*")
                 return localizer[nameof(AppStrings.BackgroundJobsEveryMinute)];
 
-            if (minute.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(minute[2..], out var everyMinutes))
+            if (minute.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(minute[2..], NumberStyles.None, CultureInfo.InvariantCulture, out var everyMinutes))
                 return localizer[nameof(AppStrings.BackgroundJobsEveryMinutes), everyMinutes];
 
-            if (int.TryParse(minute, out var atMinute))
+            if (int.TryParse(minute, NumberStyles.None, CultureInfo.InvariantCulture, out var atMinute))
                 return localizer[nameof(AppStrings.BackgroundJobsEveryHourAtMinute), atMinute];
 
             return null;
         }
 
-        if (int.TryParse(minute, out var m) is false)
+        if (int.TryParse(minute, NumberStyles.None, CultureInfo.InvariantCulture, out var m) is false)
             return null;
 
-        if (hour.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(hour[2..], out var everyHours) && weekDay == "*")
+        if (hour.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(hour[2..], NumberStyles.None, CultureInfo.InvariantCulture, out var everyHours) && weekDay == "*")
             return localizer[nameof(AppStrings.BackgroundJobsEveryHoursAtMinute), everyHours, m];
 
-        if (int.TryParse(hour, out var h) is false)
+        if (int.TryParse(hour, NumberStyles.None, CultureInfo.InvariantCulture, out var h) is false)
             return null;
 
         var time = new TimeOnly(h, m).ToString("HH:mm", CultureInfo.InvariantCulture);
@@ -172,7 +173,7 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         if (weekDay == "*")
             return localizer[nameof(AppStrings.BackgroundJobsEveryDayAt), time];
 
-        if (int.TryParse(weekDay, out var dayOfWeek) && dayOfWeek is >= 0 and <= 6)
+        if (int.TryParse(weekDay, NumberStyles.None, CultureInfo.InvariantCulture, out var dayOfWeek) && dayOfWeek is >= 0 and <= 6)
             return localizer[nameof(AppStrings.BackgroundJobsEveryWeekdayAt), CultureInfo.CurrentCulture.DateTimeFormat.GetDayName((DayOfWeek)dayOfWeek), time];
 
         return null;

@@ -3631,7 +3631,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Det kører uden argumenter.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argumenter kan indeholde koder og adresser, så serveren logger, hvem der åbnede dem.</value>
+    <value>Argumenter kan indeholde koder og adresser, så aktivitetsloggen registrerer, hvem der åbnede dem.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Historik</value>
@@ -3731,5 +3731,14 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Hver {0} kl. {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Baggrundsjob</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Tilstand</value>
   </data>
 </root>

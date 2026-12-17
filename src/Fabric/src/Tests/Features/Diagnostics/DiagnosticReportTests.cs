@@ -1,5 +1,5 @@
-using Bunit;
 using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
+using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Diagnostics;
 

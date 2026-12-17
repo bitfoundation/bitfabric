@@ -3631,7 +3631,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>De taak loopt zonder argumenten.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argumenten kunnen codes en adressen bevatten, dus de server legt vast wie ze heeft geopend.</value>
+    <value>Argumenten kunnen codes en adressen bevatten, dus het activiteitenlog legt vast wie ze heeft geopend.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Geschiedenis</value>
@@ -3731,5 +3731,14 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Elke {0} om {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Bekeken</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Achtergrondtaak</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
   </data>
 </root>

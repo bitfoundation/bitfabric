@@ -14089,7 +14089,7 @@
     <value>بدون آرگومان اجرا می‌شود.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>آرگومان‌ها ممکن است کد و آدرس داشته باشند، برای همین سرور ثبت می‌کند چه کسی آن‌ها را باز کرده است.</value>
+    <value>آرگومان‌ها ممکن است کد و آدرس داشته باشند، برای همین گزارش فعالیت ثبت می‌کند چه کسی آن‌ها را باز کرده است.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>تاریخچه</value>
@@ -14189,5 +14189,14 @@
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>هر {0} ساعت {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>مشاهده شد</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>کار پس‌زمینه</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>وضعیت</value>
   </data>
 </root>

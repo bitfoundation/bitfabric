@@ -1,4 +1,5 @@
 using Bit.Fabric.Client.Core.Components.Pages.Management.BackgroundJobs;
+using Bit.Fabric.Shared.Features.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 
 namespace Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
@@ -12,6 +13,7 @@ public partial class BackgroundJobsHost
 
     [AutoInject] private TimeZoneService timeZoneService = default!;
     [AutoInject] private TimeProvider timeProvider = default!;
+    [AutoInject] private IBackgroundJobsController backgroundJobsController = default!;
 
     private bool isReady;
 
@@ -29,6 +31,18 @@ public partial class BackgroundJobsHost
         await WhenStateRestored();
 
         isReady = true;
+    }
+
+    private async Task Requeue(string id)
+    {
+        await backgroundJobsController.Retry([id], CurrentCancellationToken);
+        await CloseJob(null);
+    }
+
+    private async Task Delete(string id)
+    {
+        await backgroundJobsController.Delete([id], CurrentCancellationToken);
+        await CloseJob(null);
     }
 
     private async Task CloseJob(string? id)

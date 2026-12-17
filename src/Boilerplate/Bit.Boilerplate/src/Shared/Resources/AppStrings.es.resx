@@ -3631,7 +3631,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Se ejecuta sin argumentos.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Los argumentos pueden contener códigos y direcciones, así que el servidor registra quién los abrió.</value>
+    <value>Los argumentos pueden contener códigos y direcciones, así que el registro de actividad anota quién los abrió.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Historial</value>
@@ -3731,5 +3731,14 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Cada {0} a las {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Visto</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Trabajo en segundo plano</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Estado</value>
   </data>
 </root>

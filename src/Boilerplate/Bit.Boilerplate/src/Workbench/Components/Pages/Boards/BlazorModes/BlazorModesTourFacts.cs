@@ -201,7 +201,7 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.ServerHandled),
             new GuideList(
             [
-                "the api (`/api/`, `/odata/`, `/core/`), Hangfire's and the health checks' dashboards, the health endpoints `/health` and `/alive`, and what bit Fabric reads (`/bitfabric/`);",
+                "the api (`/api/`, `/odata/`, `/core/`), the health checks' dashboard, the health endpoints `/health` and `/alive`, and what bit Fabric reads (`/bitfabric/`);",
                 "the api's documentation (`/swagger`, `/scalar`), the external sign-in callbacks (`/signin-*`) and OAuth (`/oauth/`);",
                 "what the server writes: `/.well-known`, the sitemaps, `llms.txt` and `web-interop-app.html`.",
                 //#if (module == "Sales")

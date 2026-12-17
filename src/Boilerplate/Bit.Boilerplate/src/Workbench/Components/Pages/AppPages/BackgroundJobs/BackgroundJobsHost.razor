@@ -14,5 +14,5 @@ else
     <BackgroundJobsPage />
 
     @* The panel a click on a row opens, on the newest failed job, for the Job details switch. *@
-    <BackgroundJobPanel JobId="@OpenJobId" JobIdChanged="CloseJob" Text="Text" />
+    <BackgroundJobPanel JobId="@OpenJobId" JobIdChanged="CloseJob" Text="Text" OnRequeue="Requeue" OnDelete="Delete" />
 }

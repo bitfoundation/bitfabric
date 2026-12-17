@@ -14069,7 +14069,7 @@
     <value>تُشغَّل من دون وسائط.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>قد تحمل الوسائط رموزًا وعناوين، لذا يسجّل الخادم من فتحها.</value>
+    <value>قد تحمل الوسائط رموزًا وعناوين، لذا يسجّل سجل النشاط من فتحها.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>السجل</value>
@@ -14169,5 +14169,14 @@
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>كل يوم {0} الساعة {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>عُرض</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>مهمة خلفية</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>الحالة</value>
   </data>
 </root>

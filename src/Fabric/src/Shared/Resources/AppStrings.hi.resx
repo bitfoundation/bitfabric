@@ -14069,7 +14069,7 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
     <value>यह बिना किसी आर्गुमेंट के चलता है।</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>आर्गुमेंट में कोड और पते हो सकते हैं, इसलिए सर्वर दर्ज करता है कि उन्हें किसने खोला।</value>
+    <value>आर्गुमेंट में कोड और पते हो सकते हैं, इसलिए गतिविधि लॉग दर्ज करता है कि उन्हें किसने खोला।</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>इतिहास</value>
@@ -14169,5 +14169,14 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>हर {0} को {1} बजे</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>देखा</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>बैकग्राउंड जॉब</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>स्थिति</value>
   </data>
 </root>

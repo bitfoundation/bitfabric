@@ -14069,7 +14069,7 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
     <value>Er läuft ohne Argumente.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argumente können Codes und Adressen enthalten, daher protokolliert der Server, wer sie geöffnet hat.</value>
+    <value>Argumente können Codes und Adressen enthalten, daher hält das Aktivitätsprotokoll fest, wer sie geöffnet hat.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Verlauf</value>
@@ -14169,5 +14169,14 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Jeden {0} um {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Angesehen</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Hintergrundjob</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
   </data>
 </root>

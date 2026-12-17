@@ -14069,7 +14069,7 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
     <value>Elle s'exécute sans argument.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Les arguments peuvent contenir des codes et des adresses : le serveur enregistre donc qui les a ouverts.</value>
+    <value>Les arguments peuvent contenir des codes et des adresses : le journal d'activité enregistre donc qui les a ouverts.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Historique</value>
@@ -14169,5 +14169,14 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Chaque {0} à {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Consulté</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Tâche en arrière-plan</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>État</value>
   </data>
 </root>

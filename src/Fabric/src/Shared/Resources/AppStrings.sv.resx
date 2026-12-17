@@ -14069,7 +14069,7 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
     <value>Det körs utan argument.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argument kan innehålla koder och adresser, så servern loggar vem som öppnade dem.</value>
+    <value>Argument kan innehålla koder och adresser, så aktivitetsloggen registrerar vem som öppnade dem.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>Historik</value>
@@ -14169,5 +14169,14 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Varje {0} kl. {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Visad</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Bakgrundsjobb</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
   </data>
 </root>

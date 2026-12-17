@@ -1,14 +1,18 @@
+using System.Collections.Concurrent;
+using Bit.Fabric.Server.Api.Features.Audit;
 using Bit.Fabric.Server.Api.Features.Identity;
 using Bit.Fabric.Server.Api.Infrastructure.Services;
+using Bit.Fabric.Shared.Features.Audit;
 using Bit.Fabric.Shared.Features.BackgroundJobs;
 using Hangfire;
+using Hangfire.States;
 
 namespace Bit.Fabric.Tests.Features.Jobs;
 
 /// <summary>
 /// The Background jobs page's api (bit Boilerplate's specs/background-jobs.md) as a global admin uses it, on the test
-/// server's own Hangfire: the counts, a state's list in either order of time, a job's details with its arguments, and
-/// Run now, Delete and a recurring job run now.
+/// server's own Hangfire: the counts, a state's list in either order of time, a job's details with its arguments, Retry,
+/// Delete and a recurring job run now, each in the activity log.
 /// </summary>
 [TestClass]
 public class BackgroundJobsTests
@@ -50,10 +54,15 @@ public class BackgroundJobsTests
         Assert.Contains("Your code is 482910", details.Arguments);
         Assert.AreEqual("Scheduled", details.History[0].State);
 
+        var read = await AuditRow(server, AuditAction.Viewed, soon);
+        Assert.AreEqual("EmailServiceJobsRunner.SendEmailJob", read.ItemTitle);
+        Assert.IsNull(read.TenantId, "Jobs belong to no team: the row is in the whole app's log.");
+
         await jobs.Delete([later], TestContext.CancellationToken);
         var deleted = await jobs.GetJobs(BackgroundJobState.Deleted, 0, 20, null, TestContext.CancellationToken);
         Assert.Contains(later, deleted.Items!.Select(job => job.Id).ToArray());
         Assert.AreEqual(1, (await jobs.GetOverview(TestContext.CancellationToken)).Scheduled);
+        await AuditRow(server, AuditAction.Deleted, later);
 
         var recurring = await jobs.GetRecurringJobs(TestContext.CancellationToken);
         var sessions = recurring.Single(job => job.Id == UserSessionsRetentionJobRunner.RecurringJobId);
@@ -63,10 +72,42 @@ public class BackgroundJobsTests
         await jobs.RunRecurringJob(UserSessionsRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
         var run = await server.WaitForBackgroundJob<UserSessionsRetentionJobRunner>(null, TestContext.CancellationToken);
         await server.WaitForBackgroundJobToSucceed(run.Id, TestContext.CancellationToken);
+        Assert.AreEqual("UserSessionsRetentionJobRunner.EnforceRetention", (await AuditRow(server, AuditAction.Created, run.Id)).ItemTitle);
 
         Assert.IsNull(await jobs.GetJob("no-such-job", TestContext.CancellationToken));
         Assert.HasCount(24, (await jobs.GetHistory(BackgroundJobsPeriod.Day, TestContext.CancellationToken)).Starts);
         Assert.HasCount(7, (await jobs.GetHistory(BackgroundJobsPeriod.Week, TestContext.CancellationToken)).Starts);
+    }
+
+    /// <summary>A failed job put back in its queue runs again; a running one is left to finish.</summary>
+    [TestMethod]
+    public async Task AFailedJob_Should_RunAgain_OnceRetried()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var admin = await SignInAsGlobalAdmin(server);
+        var jobs = admin.GetController<IBackgroundJobsController>();
+
+        var key = Guid.NewGuid().ToString();
+        var failed = server.ApiApp.Services.GetRequiredService<IBackgroundJobClient>().Enqueue<FailsOnce>(job => job.Run(key));
+        await WaitForState(server, failed, FailedState.StateName);
+        Assert.Contains(failed, (await jobs.GetJobs(BackgroundJobState.Failed, 0, 20, null, TestContext.CancellationToken)).Items!.Select(job => job.Id).ToArray());
+
+        await jobs.Retry([failed], TestContext.CancellationToken);
+        await WaitForState(server, failed, SucceededState.StateName);
+
+        var retried = await AuditRow(server, AuditAction.Updated, failed);
+        Assert.AreEqual("FailsOnce.Run", retried.ItemTitle);
+        var change = retried.Changes.Single();
+        Assert.AreEqual(("JobState", FailedState.StateName, EnqueuedState.StateName), (change.Field, change.Before, change.After));
+
+        var running = server.ApiApp.Services.GetRequiredService<IBackgroundJobClient>().Enqueue<RunsUntilReleased>(job => job.Run(key));
+        await WaitForState(server, running, ProcessingState.StateName);
+        await jobs.Retry([running], TestContext.CancellationToken);
+        await jobs.Delete([running], TestContext.CancellationToken);
+        Assert.AreEqual(ProcessingState.StateName, (await jobs.GetJob(running, TestContext.CancellationToken))!.History[0].State);
+        RunsUntilReleased.Release(key);
+        await WaitForState(server, running, SucceededState.StateName);
     }
 
     /// <summary>A job's arguments carry what it sends, a sign-in code among them: only the global admin reads or runs them.</summary>
@@ -97,6 +138,52 @@ public class BackgroundJobsTests
         using var http = server.CreateRawHttpClient();
         using var dashboard = await http.GetAsync("hangfire", TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.NotFound, dashboard.StatusCode);
+    }
+
+    /// <summary>The one row of the activity log about the job that the action wrote.</summary>
+    private async Task<AuditEntry> AuditRow(AppTestServer server, AuditAction action, string jobId)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        return await scope.ServiceProvider.GetRequiredService<AppDbContext>().AuditEntries.IgnoreQueryFilters()
+            .SingleAsync(entry => entry.ItemType == AuditItemType.BackgroundJob && entry.Action == action && entry.ItemId == jobId, TestContext.CancellationToken);
+    }
+
+    private async Task WaitForState(AppTestServer server, string jobId, string state)
+    {
+        using var connection = server.ApiApp.Services.GetRequiredService<JobStorage>().GetConnection();
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(30);
+
+        while (connection.GetJobData(jobId)?.State != state)
+        {
+            if (DateTimeOffset.UtcNow >= deadline)
+                Assert.Fail($"Background job {jobId} is {connection.GetJobData(jobId)?.State}, not {state}, after 30 seconds.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(250), TestContext.CancellationToken);
+        }
+    }
+
+    /// <summary>Runs until the test releases it, so the test can act on a job while it runs.</summary>
+    public class RunsUntilReleased
+    {
+        private static readonly ConcurrentDictionary<string, TaskCompletionSource> gates = new();
+
+        public static void Release(string key) => gates.GetOrAdd(key, _ => new(TaskCreationOptions.RunContinuationsAsynchronously)).TrySetResult();
+
+        public async Task Run(string key) => await gates.GetOrAdd(key, _ => new(TaskCreationOptions.RunContinuationsAsynchronously)).Task.WaitAsync(TimeSpan.FromMinutes(1));
+    }
+
+    /// <summary>Fails its first run and succeeds the next, with none of Hangfire's own retries in between.</summary>
+    public class FailsOnce
+    {
+        private static readonly ConcurrentDictionary<string, int> runs = new();
+
+        [AutomaticRetry(Attempts = 0)]
+        public void Run(string key)
+        {
+            if (runs.AddOrUpdate(key, 1, (_, count) => count + 1) is 1)
+                throw new InvalidOperationException("The first run fails.");
+        }
     }
 
     /// <summary>An account of its own in the seeded g-admin role, signed in after it joined, so its token carries the role.</summary>

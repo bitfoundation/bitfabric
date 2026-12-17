@@ -14089,7 +14089,7 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <value>It runs with none.</value>
   </data>
   <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Arguments can hold codes and addresses, so the server logs who opened them.</value>
+    <value>Arguments can hold codes and addresses, so the activity log records who opened them.</value>
   </data>
   <data name="BackgroundJobsHistory" xml:space="preserve">
     <value>History</value>
@@ -14189,5 +14189,14 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   </data>
   <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
     <value>Every {0} at {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Viewed</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Background job</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>State</value>
   </data>
 </root>
