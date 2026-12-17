@@ -246,6 +246,15 @@ public static class DockerComposePublishingExtensions
                 //#if (api == "Standalone")
                 composeFile.Services[serverWebProject.Resource.Name].DependsOn[serverApiProject.Resource.Name] = new() { Condition = "service_started" };
                 //#endif
+                //#if (api == "Standalone" && redis != true)
+
+                // With no database or Redis, Server.Web keeps its data-protection keys under its home folder: on a volume they
+                // outlive a deployment, so a page kept from before still starts its circuit. A new volume takes the folder's
+                // owner, `app`, from the image.
+                var serverWebHome = VolumeNameGenerator.Generate(serverWebProject, "home");
+                composeFile.AddVolume(new Volume { Name = serverWebHome, Driver = "local" });
+                composeFile.Services[serverWebProject.Resource.Name].AddVolume(new Volume { Name = serverWebHome, Type = "volume", Source = serverWebHome, Target = "/home/app", ReadOnly = false });
+                //#endif
 
                 // Aspire writes WaitFor as `service_started`: wait for health instead wherever the dependency reports it.
                 foreach (var service in composeFile.Services.Values)
