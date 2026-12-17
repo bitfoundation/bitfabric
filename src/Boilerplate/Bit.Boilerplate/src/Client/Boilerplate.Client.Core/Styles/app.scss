@@ -89,14 +89,17 @@ html, body, #app-container {
 }
 
 // A page's own bar along the bottom of a phone's screen, such as a product's Buy, marks it app-bottom-dock: edge to edge with
-// the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. What floats
-// in a corner sits --app-bottom-dock higher, above it.
+// the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. Its buttons
+// and fields are large, for the thumb, and what floats in a corner sits --app-bottom-dock higher, above them.
 @include lt-sm {
     :root:has(.app-bottom-dock) {
-        --app-bottom-dock: calc(#{$bit-size-control-md} + 1.25rem);
+        --app-bottom-dock: calc(#{$bit-size-control-lg} + 1.25rem);
     }
 
     .app-bottom-dock {
+        --bit-Button-min-height: #{$bit-size-control-lg};
+        --bit-NumberField-height: #{$bit-size-control-lg};
+
         bottom: 0;
         margin: 0;
         position: fixed;
