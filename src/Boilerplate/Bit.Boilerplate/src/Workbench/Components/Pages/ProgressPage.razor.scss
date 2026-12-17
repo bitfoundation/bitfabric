@@ -232,7 +232,7 @@
     background-color: $bit-color-background-primary;
 }
 
-// What waits for the user stands out: a border in the warning color around a neutral wash, since a wash of it turns brown on the dark theme.
+// What waits for the user stands out: the warning color around a lighter tint of it.
 .your-turn {
     gap: 0.875rem;
     display: flex;
@@ -240,8 +240,8 @@
     flex-direction: column;
     border-radius: $bit-shape-radius-surface;
     border: 1px solid color-mix(in srgb, #{$bit-color-warning} 55%, transparent);
-    background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 9%, #{$bit-color-background-primary});
-    box-shadow: 0 0 0 4px color-mix(in srgb, #{$bit-color-foreground-secondary} 10%, transparent);
+    background-color: color-mix(in srgb, #{$bit-color-warning} 9%, #{$bit-color-background-primary});
+    box-shadow: 0 0 0 4px color-mix(in srgb, #{$bit-color-warning} 10%, transparent);
 }
 
 .turn-count {

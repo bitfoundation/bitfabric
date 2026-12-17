@@ -3,31 +3,26 @@
 .map-details {
     .tone-healthy {
         --tone: #{$bit-color-success};
-        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-success-foreground};
     }
 
     .tone-degraded {
         --tone: #{$bit-color-warning};
-        --tone-wash: #{$bit-color-foreground-secondary};
         --tone-text: #{$bit-color-warning-foreground};
     }
 
     .tone-failing {
         --tone: #{$bit-color-error};
-        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-error-foreground};
     }
 
     .tone-notconfigured {
         --tone: #{$bit-color-info};
-        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-info-foreground};
     }
 
     .tone-neutral {
         --tone: #{$bit-color-neutrals-gray60};
-        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-foreground-secondary};
     }
 }
@@ -40,7 +35,7 @@
     height: 2.5rem;
     font-size: 1.125rem;
     color: var(--tone-text);
-    background: color-mix(in srgb, var(--tone-wash, var(--tone)) 14%, transparent);
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
     border-radius: 50%;
 }
 

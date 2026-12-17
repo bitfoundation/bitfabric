@@ -33,7 +33,7 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (signalR == true)-->
   - With a chat model configured (`AI:OpenAI:ChatApiKey`), an AI checks each picture: one that doesn't show a car is refused, and the AI writes the alt text of one that does. Its instructions are a system prompt (`ai-chat.md`).
 <!--#endif-->
-- **The Dashboard** shows KPIs, revenue by month, products per category, top models and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
+- **The Dashboard** shows KPIs, each with its icon on a neutral tile in the primary color as Home's features have it, revenue by month, products per category, top models and recent orders. Products per category comes from the database; the other figures are sample data, and the page says so. In edit mode the user reorders, resizes and hides widgets, and the layout is kept on the device.
 <!--#if (signalR == true)-->
   - Products per category updates live as anyone adds, changes or deletes a product or a category.
 <!--#endif-->

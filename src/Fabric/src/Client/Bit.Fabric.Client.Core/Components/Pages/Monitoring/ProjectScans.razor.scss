@@ -49,7 +49,7 @@
     height: 100%;
     border: 1px solid color-mix(in srgb, var(--tone) 35%, #{$bit-color-border-secondary});
     border-top: 3px solid var(--tone);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--tone-wash, var(--tone)) 10%, transparent), transparent 55%), #{$bit-color-background-primary};
+    background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 10%, transparent), transparent 55%), #{$bit-color-background-primary};
 
     // Performance holds the Core Web Vitals, so it takes two of the three columns.
     &.wide {
@@ -150,7 +150,7 @@
     font-weight: $bit-typography-fw-semibold;
     font-variant-numeric: tabular-nums;
     border: 1px solid color-mix(in srgb, var(--tone) 30%, #{$bit-color-border-secondary});
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 8%, #{$bit-color-background-primary});
+    background-color: color-mix(in srgb, var(--tone) 8%, #{$bit-color-background-primary});
 
     .verdict {
         font-size: $bit-typography-fs-xs;
@@ -167,7 +167,7 @@
     place-items: center;
     border-radius: $bit-shape-radius-md;
     color: var(--tone);
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 14%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
 }
 
 ::deep .kind-name {

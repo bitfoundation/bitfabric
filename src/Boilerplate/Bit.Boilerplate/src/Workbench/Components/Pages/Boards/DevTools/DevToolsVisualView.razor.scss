@@ -163,7 +163,7 @@ code {
 
         .icon {
             --bit-Icon-color: #{$bit-color-warning};
-            background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 12%, transparent);
+            background-color: color-mix(in srgb, #{$bit-color-warning} 12%, transparent);
         }
     }
 }

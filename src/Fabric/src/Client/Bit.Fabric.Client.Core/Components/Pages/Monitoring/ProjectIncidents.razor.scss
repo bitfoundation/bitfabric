@@ -50,7 +50,7 @@
     place-items: center;
     border-radius: 0.5rem;
     color: var(--tone);
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 14%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
 }
 
 .incident-title {

@@ -75,7 +75,7 @@
     }
 
     &.warning {
-        background-color: $bit-color-background-tertiary;
+        background-color: $bit-color-warning-tint;
         --bit-Icon-color: #{$bit-color-warning};
     }
 }

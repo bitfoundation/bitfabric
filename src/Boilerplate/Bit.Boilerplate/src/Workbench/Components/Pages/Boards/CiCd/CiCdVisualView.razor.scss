@@ -37,7 +37,7 @@ code {
     flex-shrink: 0;
     place-items: center;
     border-radius: $bit-shape-radius-lg;
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 12%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 12%, transparent);
 }
 
 // ---- Pipeline: the rows of jobs down the page, each joined to the next by the tone's line.
@@ -138,7 +138,6 @@ code {
 
     &.warning {
         --tone: #{$bit-color-warning};
-        --tone-wash: #{$bit-color-foreground-secondary};
     }
 }
 

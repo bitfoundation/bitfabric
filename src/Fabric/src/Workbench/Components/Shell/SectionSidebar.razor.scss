@@ -45,7 +45,6 @@
 
 .item {
     --tone: #{$bit-color-primary};
-    --tone-wash: var(--tone);
     gap: 0.75rem;
     display: flex;
     flex-shrink: 0;
@@ -72,32 +71,26 @@
 
 .tone-secondary {
     --tone: #{$bit-color-secondary};
-    --tone-wash: var(--tone);
 }
 
 .tone-tertiary {
     --tone: #{$bit-color-tertiary};
-    --tone-wash: var(--tone);
 }
 
 .tone-info {
     --tone: #{$bit-color-info};
-    --tone-wash: var(--tone);
 }
 
 .tone-success {
     --tone: #{$bit-color-success};
-    --tone-wash: var(--tone);
 }
 
 .tone-warning {
     --tone: #{$bit-color-warning};
-    --tone-wash: #{$bit-color-foreground-secondary};
 }
 
 .tone-error {
     --tone: #{$bit-color-error};
-    --tone-wash: var(--tone);
 }
 
 .item-icon {
@@ -110,7 +103,7 @@
     flex-shrink: 0;
     place-items: center;
     border-radius: 0.5rem;
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 14%, transparent);
+    background-color: color-mix(in srgb, var(--tone) 14%, transparent);
 }
 
 .item-text {

@@ -44,7 +44,7 @@
 
     &.big {
         border-color: color-mix(in srgb, var(--tone) 40%, #{$bit-color-border-secondary});
-        background: linear-gradient(135deg, color-mix(in srgb, var(--tone-wash, var(--tone)) 13%, transparent), transparent 60%), #{$bit-color-background-primary};
+        background: linear-gradient(135deg, color-mix(in srgb, var(--tone) 13%, transparent), transparent 60%), #{$bit-color-background-primary};
     }
 }
 

@@ -166,7 +166,7 @@
     border-radius: 1rem;
     color: $bit-color-foreground-primary;
     border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
-    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 12%, #{$bit-color-background-primary});
+    background-color: color-mix(in srgb, var(--tone) 12%, #{$bit-color-background-primary});
 }
 
 .banner-icon {

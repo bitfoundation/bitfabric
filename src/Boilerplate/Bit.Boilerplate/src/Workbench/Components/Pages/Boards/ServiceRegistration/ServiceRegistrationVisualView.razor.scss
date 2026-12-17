@@ -173,7 +173,7 @@ code {
     &.wrong {
         --verdict: #{$bit-color-warning};
         border-color: $bit-color-warning;
-        background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 8%, #{$bit-color-background-primary});
+        background-color: color-mix(in srgb, #{$bit-color-warning} 8%, #{$bit-color-background-primary});
     }
 }
 

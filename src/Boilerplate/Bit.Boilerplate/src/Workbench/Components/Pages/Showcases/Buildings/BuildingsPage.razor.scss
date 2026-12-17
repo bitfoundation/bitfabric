@@ -118,7 +118,7 @@
 
         &.warning {
             color: $bit-color-warning;
-            background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 14%, transparent);
+            background-color: color-mix(in srgb, #{$bit-color-warning} 14%, transparent);
         }
     }
 }

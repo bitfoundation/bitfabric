@@ -3,7 +3,6 @@
 // A card's level colors only its dot, its pill and its line: the number stays the theme's own text.
 .card {
     --level: #{$bit-color-foreground-tertiary};
-    --level-wash: var(--level);
     gap: 0.5rem;
     position: relative;
     height: 100%;
@@ -19,23 +18,19 @@
 
     &.level-good {
         --level: #{$bit-color-success};
-        --level-wash: var(--level);
     }
 
     &.level-watch {
         --level: #{$bit-color-warning};
-        --level-wash: #{$bit-color-foreground-secondary};
     }
 
     &.level-bad {
         --level: #{$bit-color-error};
-        --level-wash: var(--level);
         border-color: color-mix(in srgb, #{$bit-color-error} 45%, transparent);
     }
 
     &.level-info {
         --level: #{$bit-color-primary};
-        --level-wash: var(--level);
     }
 
     // A card the customer's AI added carries the primary color on its edge.
@@ -218,7 +213,7 @@
     }
 
     .area {
-        fill: color-mix(in srgb, var(--level-wash, var(--level)) 14%, transparent);
+        fill: color-mix(in srgb, var(--level) 14%, transparent);
     }
 }
 
@@ -234,7 +229,6 @@
 
 .row {
     --level: #{$bit-color-foreground-tertiary};
-    --level-wash: var(--level);
     gap: 0.5rem;
     display: flex;
     font-size: 13px;
@@ -244,17 +238,14 @@
 
     &.level-good {
         --level: #{$bit-color-success};
-        --level-wash: var(--level);
     }
 
     &.level-watch {
         --level: #{$bit-color-warning};
-        --level-wash: #{$bit-color-foreground-secondary};
     }
 
     &.level-bad {
         --level: #{$bit-color-error};
-        --level-wash: var(--level);
     }
 }
 
@@ -331,7 +322,7 @@
     padding: 0.125rem 0.5rem;
     border-radius: 999px;
     color: $bit-color-foreground-primary;
-    background-color: color-mix(in srgb, var(--level-wash, var(--level)) 12%, transparent);
+    background-color: color-mix(in srgb, var(--level) 12%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

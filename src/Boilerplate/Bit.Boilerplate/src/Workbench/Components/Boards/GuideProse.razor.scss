@@ -64,7 +64,7 @@
 
     &.warning {
         --bit-Icon-color: #{$bit-color-warning};
-        background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 10%, transparent);
+        background-color: color-mix(in srgb, #{$bit-color-warning} 10%, transparent);
     }
 }
 

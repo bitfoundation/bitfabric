@@ -186,7 +186,6 @@ code {
 
 .chip {
     --state: #{$bit-color-success};
-    --state-wash: var(--state);
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.35;
@@ -194,16 +193,14 @@ code {
     padding: 0.25rem 0.5rem;
     color: $bit-color-foreground-primary;
     border: 1px solid color-mix(in srgb, var(--state) 45%, transparent);
-    background-color: color-mix(in srgb, var(--state-wash, var(--state)) 12%, transparent);
+    background-color: color-mix(in srgb, var(--state) 12%, transparent);
 
     &.staged {
         --state: #{$bit-color-primary};
-        --state-wash: var(--state);
     }
 
     &.pre {
         --state: #{$bit-color-warning};
-        --state-wash: #{$bit-color-foreground-secondary};
     }
 }
 
@@ -243,7 +240,6 @@ code {
 
 .state {
     --state: #{$bit-color-warning};
-    --state-wash: #{$bit-color-foreground-secondary};
     gap: 0.5rem;
     display: flex;
     padding: 0.875rem;
@@ -252,17 +248,15 @@ code {
 
     &:nth-child(2) {
         --state: #{$bit-color-primary};
-        --state-wash: var(--state);
     }
 
     &:nth-child(3) {
         --state: #{$bit-color-success};
-        --state-wash: var(--state);
     }
 
     .icon {
         --bit-Icon-color: var(--state);
-        background-color: color-mix(in srgb, var(--state-wash, var(--state)) 12%, transparent);
+        background-color: color-mix(in srgb, var(--state) 12%, transparent);
     }
 }
 
