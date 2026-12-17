@@ -125,10 +125,10 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
                .DistinctBy(x => x.Task.Title.Trim(), StringComparer.CurrentCultureIgnoreCase)];
 
     /// <summary>
-    /// Each board once, in the order the Workbenches list them: a board two of them have, as two branches may, is the one
-    /// with the newer version (bitfabric#826); on a tie, the one listed first.
+    /// Each board once, in the order the Workbenches and the branches list them: a board two of them have, as two branches
+    /// may, is the one with the newer version (bitfabric#826); on a tie, the one listed first.
     /// </summary>
-    public static IReadOnlyList<(RunningWorkbench? Running, WorkbenchBoard Board)> NewestBoards(IEnumerable<(RunningWorkbench? Running, WorkbenchBoard Board)> boards)
+    public static IReadOnlyList<(T Source, WorkbenchBoard Board)> NewestBoards<T>(IEnumerable<(T Source, WorkbenchBoard Board)> boards)
     {
         var listed = boards.ToList();
         var newest = listed.GroupBy(x => x.Board.Id).ToDictionary(g => g.Key, g => g

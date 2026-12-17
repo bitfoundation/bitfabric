@@ -592,6 +592,12 @@
   <data name="Open the page “{0}”" xml:space="preserve">
     <value>صفحه‌ی «{0}» رو باز کن</value>
   </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”" xml:space="preserve">
+    <value>اگه هیچ پوشه‌ای برنچ «{0}» رو نداره checkoutش کن، Workbenchش رو اجرا کن و بورد «{1}» رو باز کن</value>
+  </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”" xml:space="preserve">
+    <value>اگه هیچ پوشه‌ای برنچ «{0}» رو نداره checkoutش کن، Workbenchش رو اجرا کن و صفحه‌ی «{1}» رو باز کن</value>
+  </data>
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>VS Code مدل‌های خودتان را چطور می‌گیرد، در سایت خودش</value>
   </data>

@@ -419,7 +419,7 @@ public class ExtensionTests
         var running = new RunningWorkbench("http://localhost:6031", null, "main", true, [], [], []);
         WorkbenchBoard Board(string id, int version, string at) => new(id, id, null, "comparison", null, new(version, DateTimeOffset.Parse(at, System.Globalization.CultureInfo.InvariantCulture), null), "Comparisons");
 
-        var boards = WorkbenchFinder.NewestBoards(
+        var boards = WorkbenchFinder.NewestBoards<RunningWorkbench?>(
         [
             (running, Board("payments", 1, "2026-12-10T10:00:00Z")),
             (running, Board("orders", 3, "2026-12-11T10:00:00Z")),
@@ -429,9 +429,9 @@ public class ExtensionTests
 
         CollectionAssert.AreEqual(new[] { "payments", "orders" }, boards.Select(b => b.Board.Id).ToArray(), "Each board once, in the order the Workbenches list them.");
         Assert.AreEqual(2, boards[0].Board.Version!.Number, "The payments board of the other branch is newer (bitfabric#826).");
-        Assert.IsNull(boards[0].Running, "It opens on its own Workbench, faded while that one is stopped.");
+        Assert.IsNull(boards[0].Source, "It opens on its own Workbench, faded while that one is stopped.");
         Assert.AreEqual(3, boards[1].Board.Version!.Number);
-        Assert.AreSame(running, boards[1].Running);
+        Assert.AreSame(running, boards[1].Source);
     }
 
     [TestMethod]
