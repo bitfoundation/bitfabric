@@ -138,6 +138,17 @@ public class DiffTests
     }
 
     [TestMethod]
+    public async Task ALocalTemplateWhoseBitJsonHoldsNoVersion_Should_StayInsideTheDiffFolder()
+    {
+        using var host = new Infrastructure.TestHost(HostOs.Linux);
+        ComparesWith(host, "10.6.0", EmbeddedTemplateJson());
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "x/../../victim")), host.Output);
+
+        Assert.AreEqual(Path.Combine(host.Environment.BitDirectory, "diff", "Shop-10.6.0-local"), host.Runner.Calls.First(c => c.FileName is "git").WorkingDirectory);
+    }
+
+    [TestMethod]
     public async Task AnOptionTheOlderVersionLacks_Should_BeNamedWhereTheSummarySaysWhatDiffers()
     {
         using var host = new Infrastructure.TestHost(HostOs.Linux);

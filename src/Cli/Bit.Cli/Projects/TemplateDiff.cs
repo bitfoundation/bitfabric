@@ -219,7 +219,7 @@ public sealed class TemplateDiff(CliServices cli)
     {
         var version = TemplateSource.ReadEntry(Path.GetFullPath(packagePath, cli.Environment.CurrentDirectory), "Bit.Boilerplate/bit.json") is { } json ? ReadBitJson(json)?.Version : null;
 
-        return version is null ? TemplateSource.FolderVersion : $"{version} ({TemplateSource.FolderVersion})";
+        return version is not null && TemplateSource.IsVersion(version) ? $"{version} ({TemplateSource.FolderVersion})" : TemplateSource.FolderVersion;
     }
 
     public static (List<string> Arguments, List<string> Unknown) TemplateArguments(TemplateManifest manifest, IReadOnlyDictionary<string, string> options)
