@@ -32,8 +32,7 @@ public class SalesTopBarTests : AppPageTest
 
         foreach (var (name, url) in comingSoon)
         {
-            await Section(AppStrings.NavMenuStore).HoverAsync();
-            var tile = Tile(SectionMenu(), name);
+            var tile = Tile(await OpenSection(AppStrings.NavMenuStore), name);
             await Expect(tile).ToContainTextAsync(AppStrings.NavMenuSoon);
             await tile.ClickAsync();
 
@@ -50,8 +49,7 @@ public class SalesTopBarTests : AppPageTest
         Assert.AreEqual(AppStrings.NavMenuStore, sections[0].Trim());
         Assert.AreEqual(AppStrings.Management, sections[^1].Trim());
 
-        await Section(AppStrings.Management).HoverAsync();
-        await Tile(SectionMenu(), AppStrings.OAuthClients).ClickAsync();
+        await Tile(await OpenSection(AppStrings.Management), AppStrings.OAuthClients).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.OAuthClients}$"));
     }
 
@@ -108,6 +106,30 @@ public class SalesTopBarTests : AppPageTest
 
     /// <summary>The menu of the section open now; the others wait in the page, hidden.</summary>
     private ILocator SectionMenu() => Page.Locator(".section-callout:visible");
+
+    /// <summary>
+    /// Opens a section's menu the way a mouse does, by pointing at it. A pointer that reaches the section before the app has
+    /// taken over the prerendered bar opens nothing until it moves onto it again, so it moves off and back until the menu shows.
+    /// </summary>
+    private async Task<ILocator> OpenSection(string text)
+    {
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
+
+        while (true)
+        {
+            await Page.Mouse.MoveAsync(1, 1);
+            await Section(text).HoverAsync();
+
+            try
+            {
+                await SectionMenu().WaitForAsync(new() { Timeout = (float)TimeSpan.FromSeconds(5).TotalMilliseconds });
+                return SectionMenu();
+            }
+            catch (TimeoutException) when (DateTimeOffset.UtcNow < deadline)
+            {
+            }
+        }
+    }
 
     /// <summary>A page in a menu or in the sheet, by its name: its link's own name goes on with its "Soon" mark and its line.</summary>
     private ILocator Tile(ILocator scope, string text) => scope.GetByRole(AriaRole.Link).Filter(new() { Has = Page.GetByText(text, new() { Exact = true }) });
