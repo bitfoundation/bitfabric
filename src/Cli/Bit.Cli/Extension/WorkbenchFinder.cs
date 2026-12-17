@@ -154,15 +154,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
         foreach (var file in Directory.EnumerateFiles(folder, "*.json"))
         {
-            KnownWorkbench? known = null;
-
-            try
-            {
-                known = JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json);
-            }
-            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
-            {
-            }
+            var known = ReadKnown(file);
 
             if (known is null || SameFolder(known.GitCommonDir, project.GitCommonDirectory) is false)
                 continue;
@@ -275,8 +267,24 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
         var isThisFolder = workingTree is not null && project.WorkingTree is not null && SameFolder(workingTree, project.WorkingTree);
 
+        // A list that didn't come, such as Progress past its timeout, is the one bit last read, so it is neither emptied
+        // on the page nor forgotten for when the Workbench stops; a list that came empty is empty.
+        var known = (boards.Result is null || pages.Result is null || tasks.Result is null) && workingTree is not null ? ReadKnown(KnownFile(workingTree)) : null;
+
         return new RunningWorkbench(registration.Url.TrimEnd('/'), workingTree, workingTree is null ? null : ExtensionProject.ReadBranch(workingTree), isThisFolder,
-            boards.Result ?? [], pages.Result ?? [], tasks.Result ?? []);
+            boards.Result ?? known?.Boards ?? [], pages.Result ?? known?.Pages ?? [], tasks.Result ?? known?.Tasks ?? []);
+    }
+
+    private static KnownWorkbench? ReadKnown(string file)
+    {
+        try
+        {
+            return File.Exists(file) ? JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json) : null;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return null;
+        }
     }
 
     private static string? ProjectFolderOf(string workingTree) => Projects.ProjectKey.GitCommonDirectory(workingTree);

@@ -328,6 +328,15 @@ public class ExtensionTests
         var running = await finder.FindAsync(TestContext.CancellationToken);
         Assert.IsEmpty(finder.Stopped(running), "A Workbench that runs isn't listed as stopped too.");
 
+        var progress = answers["/api/progress"];
+        answers["/api/progress"] = "[]";
+        Assert.IsEmpty((await finder.FindAsync(TestContext.CancellationToken)).Single().Tasks, "Progress that came empty is empty.");
+        answers["/api/progress"] = progress;
+        await finder.FindAsync(TestContext.CancellationToken);
+        answers.Remove("/api/progress");
+        Assert.AreEqual("Bookings page", (await finder.FindAsync(TestContext.CancellationToken)).Single().Tasks.Single().Title,
+            "Progress that didn't come, such as past its timeout, is what bit last read, not an empty list.");
+
         File.Delete(registration);
         answers.Clear();
         var stopped = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, clone), http);
