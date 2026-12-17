@@ -419,6 +419,7 @@ public class ExtensionTests
             Assert.IsNull(tasks.Single(t => t.Task.Id == "b1").Running, "The stopped Workbench's task is listed, faded.");
             Assert.IsNull(tasks.Single(t => t.Task.Id == "b3").Running, "The newer of two tasks of the same name is listed, even when its Workbench has stopped.");
             Assert.AreEqual("http://localhost:6031", tasks.Single(t => t.Task.Id == "a1").Running?.Url, "A running Workbench's task opens on it.");
+            Assert.AreEqual("feat/reminders", finder.Stopped(running).Single().Branch, "The stopped Workbench's branch, which the AI is asked to start its Workbench on.");
         }
     }
 

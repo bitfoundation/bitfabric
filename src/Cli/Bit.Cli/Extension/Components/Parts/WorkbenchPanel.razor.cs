@@ -148,9 +148,9 @@ public partial class WorkbenchPanel
         [
             .. workbenches!.Where(w => w.IsThisFolder).Select(w => new Source(w, null, w.Boards, w.Pages)),
             .. stopped.Where(k => k.IsThisFolder).Select(k => new Source(null, null, k.Boards, k.Pages)),
-            .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => new Source(w, null, w.Boards, w.Pages)),
-            .. stopped.Where(k => k.IsThisFolder is false).Select(k => new Source(null, null, k.Boards, k.Pages)),
-            .. branches.Select(b => new Source(null, b, b.Boards, b.Pages))
+            .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => new Source(w, null, w.Boards, w.Pages) { Elsewhere = w.Branch }),
+            .. stopped.Where(k => k.IsThisFolder is false).Select(k => new Source(null, null, k.Boards, k.Pages) { Elsewhere = k.Branch }),
+            .. branches.Select(b => new Source(null, b, b.Boards, b.Pages) { Elsewhere = ElsewhereThan(b) })
         ];
 
         // A task of a stopped Workbench shows faded, as it was last read; only one that runs can take the user's answer.
@@ -165,7 +165,7 @@ public partial class WorkbenchPanel
         boards = Section.Of("boards", WorkbenchFinder.NewestBoards(sources.SelectMany(s => s.Boards.Select(b => (s, b))))
             .Select(x => new Entry($"board:{x.Board.Id}", x.Board.Title, x.Board.Summary, Meta(x.Board.Version is { } version ? $"v{version.Number}" : null, x.Source.Branch),
                                    BitIconName.BulletedList, x.Source.Running, BoardsPath + x.Board.Id,
-                                   ElsewhereThan(x.Source.Branch) is { } branch
+                                   x.Source.Elsewhere is { } branch
                                        ? L["Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”", branch, x.Board.Title]
                                        : L["Open the board “{0}”", x.Board.Title],
                                    x.Board.Group,
@@ -176,7 +176,7 @@ public partial class WorkbenchPanel
             .DistinctBy(x => x.Page.Key)
             .Select(x => new Entry($"page:{x.Page.Key}", x.Page.Title, null, Meta(x.Page.StatusText is { } status ? L[status].Value : null, x.Source.Branch),
                                    BitIconName.Page, x.Source.Running, PagesPath + x.Page.Key,
-                                   ElsewhereThan(x.Source.Branch) is { } branch
+                                   x.Source.Elsewhere is { } branch
                                        ? L["Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”", branch, x.Page.Title]
                                        : L["Open the page “{0}”", x.Page.Title],
                                    x.Page.Group,
@@ -310,8 +310,14 @@ public partial class WorkbenchPanel
 
     private sealed record Group(string Key, string? Title, IReadOnlyList<Entry> Entries);
 
-    /// <summary>Where boards and pages come from: a running Workbench, one bit saw run, or a branch as git has it.</summary>
-    private sealed record Source(RunningWorkbench? Running, WorkbenchBranch? Branch, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages);
+    /// <summary>
+    /// Where boards and pages come from: a running Workbench, one bit saw run, or a branch as git has it. <see cref="Elsewhere"/>
+    /// is the branch whose Workbench the AI starts for one of its rows, when that isn't this folder's.
+    /// </summary>
+    private sealed record Source(RunningWorkbench? Running, WorkbenchBranch? Branch, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
+    {
+        public string? Elsewhere { get; init; }
+    }
 
     private sealed record Section(IReadOnlyList<Group> Groups)
     {

@@ -52,6 +52,10 @@ public sealed record KnownWorkbench(string WorkingTree, string? GitCommonDir, IR
 
     [JsonIgnore]
     public bool IsThisFolder { get; init; }
+
+    /// <summary>The branch its folder has checked out now, which the AI starts its Workbench on; null on a detached HEAD.</summary>
+    [JsonIgnore]
+    public string? Branch { get; init; }
 }
 
 /// <summary>
@@ -167,7 +171,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
             if (known.Tasks.Count + known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
             {
-                stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree) });
+                stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree), Branch = ExtensionProject.ReadBranch(known.WorkingTree) });
             }
         }
 
