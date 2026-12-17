@@ -186,21 +186,22 @@
         if (renderMode is InteractiveAutoRenderMode)
         {
             @* Without its blazor-resource-hash keys (blazor-resource-hash and blazor-resource-hash:<assembly>), Blazor Auto runs a
-               visit on Blazor Server. They go before every start of a device AppClientCoordinator found too slow for WebAssembly,
-               since the download Auto still runs on such a visit writes them back, except on the load the error card's Reload
-               asks for, which starts on WebAssembly as the circuit couldn't start. What they hold then tells that Reload when the
-               download is done (See reconnect.ts). *@
+               visit on Blazor Server. Before every start of a device AppClientCoordinator found too slow for WebAssembly they are
+               set aside under the same names with .bak, since the download Auto still runs on such a visit writes them back,
+               except on the load the error card's Reload asks for: the Reload puts them back and that load starts on
+               WebAssembly, as the circuit couldn't start (See reconnect.ts). *@
             <Script>
                 (() => {
                     const start = Blazor.start;
-                    const resourceHashKeys = () => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash'));
                     Blazor.start = options => {
                         if (sessionStorage.getItem('@AppReconnectIndicator.StartOnWebAssemblyKey')) {
                             sessionStorage.removeItem('@AppReconnectIndicator.StartOnWebAssemblyKey');
                         } else if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                            resourceHashKeys().forEach(k => localStorage.removeItem(k));
+                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
+                                localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
+                                localStorage.removeItem(k);
+                            });
                         }
-                        window.blazorAutoStart = { resourceHashes: Object.fromEntries(resourceHashKeys().map(k => [k, localStorage.getItem(k)])) };
                         return start(options);
                     };
                 })();

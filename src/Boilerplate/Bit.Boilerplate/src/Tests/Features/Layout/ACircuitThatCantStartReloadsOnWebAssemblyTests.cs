@@ -5,14 +5,17 @@ using Boilerplate.Client.Core.Components.Layout;
 namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
-/// Under Blazor Auto, a page whose circuit can't start shows the error card, and the WebAssembly app keeps downloading
-/// meanwhile. The card's Reload waits for that download, then starts the page on WebAssembly, which needs no circuit,
-/// on a device kept on Blazor Server too (See reconnect.ts and App.razor). The test refuses every connection of a
-/// circuit; only its negotiation reaches the server.
+/// Under Blazor Auto, a device kept on Blazor Server has the WebAssembly app's blazor-resource-hash keys set aside with
+/// .bak before each start (See App.razor), so a page whose circuit can't start shows the error card. Its Reload puts the
+/// keys back and the page starts on WebAssembly, which needs no circuit (See reconnect.ts). The test refuses every
+/// connection of a circuit; only its negotiation reaches the server.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
 {
+    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
+    private const string ResourceHashSetAside = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak'))";
+
     [TestMethod]
     public async Task ACircuitThatCantStartReloadsOnWebAssembly()
     {
@@ -33,24 +36,30 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         // Long polling, the transport SignalR falls back to.
         await Page.RouteAsync(new Regex(@"/_blazor\?"), route => route.AbortAsync());
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
-
         var errorCard = Page.Locator("#blazor-error-ui");
+
+        // The first visit downloads the WebAssembly app while its circuit fails to start.
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
         await Expect(errorCard).ToBeVisibleAsync();
+        await Page.WaitForFunctionAsync(ResourceHashWritten, null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
         Assert.Contains(1, circuits, "The first visit tried to start a circuit.");
 
-        // A plain reload of a device kept on Blazor Server would try a circuit again.
         await Page.EvaluateAsync($"() => localStorage.setItem('{AppClientCoordinator.StayOnBlazorServerKey}', 'true')");
 
-        // A circuit that couldn't start isn't tried again, so any circuit from here on is the next load's.
         visit = 2;
-        // The Reload waits for Blazor Auto to finish downloading the WebAssembly app, then reloads.
-        await Page.RunAndWaitForNavigationAsync(() => errorCard.GetByRole(AriaRole.Button).ClickAsync(),
-            new() { WaitUntil = WaitUntilState.Commit, Timeout = (float)TimeSpan.FromMinutes(3).TotalMilliseconds });
+        await Page.ReloadAsync();
+        await Expect(errorCard).ToBeVisibleAsync();
+        Assert.Contains(2, circuits, "A device kept on Blazor Server tries a circuit.");
+        Assert.IsTrue(await Page.EvaluateAsync<bool>(ResourceHashSetAside), "App.razor set the keys aside rather than removing them.");
+
+        // A circuit that couldn't start isn't tried again, so any circuit from here on is the next load's.
+        visit = 3;
+        await Page.RunAndWaitForNavigationAsync(() => errorCard.GetByRole(AriaRole.Button).ClickAsync(), new() { WaitUntil = WaitUntilState.Commit });
 
         await Page.WaitForBlazorInteractive();
-        Assert.DoesNotContain(2, circuits, "The Reload started the page on WebAssembly.");
+        Assert.DoesNotContain(3, circuits, "The Reload started the page on WebAssembly.");
         await Expect(errorCard).ToBeHiddenAsync();
+        Assert.IsFalse(await Page.EvaluateAsync<bool>(ResourceHashSetAside), "The Reload put the keys back.");
         Assert.IsNull(await Page.EvaluateAsync<string?>($"() => sessionStorage.getItem('{AppReconnectIndicator.StartOnWebAssemblyKey}')"),
             "Only the load the Reload asked for starts on WebAssembly that way.");
     }

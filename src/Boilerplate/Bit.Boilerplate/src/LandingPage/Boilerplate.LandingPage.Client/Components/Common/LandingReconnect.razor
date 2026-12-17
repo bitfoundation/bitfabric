@@ -29,14 +29,13 @@
 </div>
 
 @* What Blazor shows instead when the circuit can't start, or ends on an error the page doesn't catch, so the page doesn't
-   freeze without a word. Blazor shows it by setting its display. Its Reload empties the service
-   worker's caches first (See landing.js): the page the worker kept may carry a ticket the server can no longer read. *@
+   freeze without a word. Blazor shows it by setting its display, and its Reload reloads the page (See landing.js). *@
 <div id="blazor-error-ui" class="lp-circuit-error" role="alert" data-nosnippet data-permanent>
     <div class="lp-circuit-error-card">
         <span class="lp-reconnect-down" aria-hidden="true">
             <BitIcon IconName="@BitIconName.ErrorBadge" Color="BitColor.Error" />
         </span>
         <strong>@Localizer[nameof(LandingStrings.ErrorPageTitle)]</strong>
-        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" data-reconnect-action="reload-fresh">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
+        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" data-reconnect-action="reload-after-error">@Localizer[nameof(LandingStrings.ReconnectReload)]</BitButton>
     </div>
 </div>

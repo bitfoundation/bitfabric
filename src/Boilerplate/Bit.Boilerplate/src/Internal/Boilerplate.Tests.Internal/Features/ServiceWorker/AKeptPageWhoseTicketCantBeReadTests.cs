@@ -34,9 +34,9 @@ public class AKeptPageWhoseTicketCantBeReadTests : AppPageTest
         var errorCard = Page.Locator("#blazor-error-ui");
         await Expect(errorCard).ToBeVisibleAsync(new() { Timeout = (float)TimeSpan.FromMinutes(1).TotalMilliseconds });
 
-        // The Reload waits for Blazor Auto to finish downloading the WebAssembly app, then reloads.
-        await Page.RunAndWaitForNavigationAsync(() => errorCard.GetByRole(AriaRole.Button).ClickAsync(),
-            new() { WaitUntil = WaitUntilState.Commit, Timeout = (float)TimeSpan.FromMinutes(3).TotalMilliseconds });
+        // Blazor Auto downloads the WebAssembly app meanwhile; the Reload starts the page on it once the browser has it.
+        await Page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+        await Page.RunAndWaitForNavigationAsync(() => errorCard.GetByRole(AriaRole.Button).ClickAsync(), new() { WaitUntil = WaitUntilState.Commit });
 
         var circuitStarted = false;
         Page.WebSocket += (_, webSocket) =>

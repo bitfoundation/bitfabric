@@ -95,17 +95,18 @@ public static class BlazorModesFacts
 
     public static readonly GuideExcerpt StayOnServer = new(AppRazorFile, """
         const start = Blazor.start;
-        const resourceHashKeys = () => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash'));
         Blazor.start = options => {
             if (sessionStorage.getItem('@AppReconnectIndicator.StartOnWebAssemblyKey')) {
                 sessionStorage.removeItem('@AppReconnectIndicator.StartOnWebAssemblyKey');
             } else if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                resourceHashKeys().forEach(k => localStorage.removeItem(k));
+                Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
+                    localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
+                    localStorage.removeItem(k);
+                });
             }
-            window.blazorAutoStart = { resourceHashes: Object.fromEntries(resourceHashKeys().map(k => [k, localStorage.getItem(k)])) };
             return start(options);
         };
-        """, [6, 7]);
+        """, [5, 6, 7, 8, 9]);
 
     //#endif
     /// <summary>A first load with pre-rendering off.</summary>

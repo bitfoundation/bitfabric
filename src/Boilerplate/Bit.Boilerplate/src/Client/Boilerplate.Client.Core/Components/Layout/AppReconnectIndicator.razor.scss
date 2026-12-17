@@ -71,12 +71,6 @@
 
 .app-circuit-error-card {
     @extend %card;
-
-    // Its Reload waits for Blazor Auto to download the WebAssembly app (See reconnect.ts).
-    &:not(.app-circuit-error-starting) .busy,
-    &.app-circuit-error-starting .down {
-        display: none;
-    }
 }
 
 // On a phone the app's bottom bar (NavBar, and ChromeShell's in the Workbench) runs along the bottom: the card sits just

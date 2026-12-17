@@ -11,7 +11,7 @@ namespace Boilerplate.Tests.Features.ServerWeb;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
 {
-    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))";
+    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
 
     [TestMethod]
     public async Task SlowDeviceStaysOnBlazorServer()

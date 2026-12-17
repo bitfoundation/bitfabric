@@ -162,50 +162,39 @@ document.addEventListener('components-reconnect-state-changed', event => {
 /** Read by App.razor's start of Blazor Auto (AppReconnectIndicator.StartOnWebAssemblyKey). */
 const startOnWebAssemblyKey = 'start-on-webassembly';
 
-/** The longest the error card's Reload waits for Blazor Auto to download the WebAssembly app. */
-const webAssemblyDownloadWait = 2 * 60 * 1000;
+/** What App.razor adds to the blazor-resource-hash keys it sets aside on a device kept on Blazor Server. */
+const setAsideSuffix = '.bak';
 
 /**
  * The error card's Reload. A circuit can't start when the server is out of reach, or when the page the service worker
- * kept carries a ticket whose key the server no longer has, and a plain reload would get that same page back. Under
- * Blazor Auto the page downloads the WebAssembly app meanwhile, which needs no circuit: once Blazor notes its hash in
- * blazor-resource-hash (.NET 10 under blazor-resource-hash:<assembly> only), the page reloads, and Auto starts it on
- * WebAssembly from the service worker's cache, a device kept on Blazor Server included. Under Blazor Server, with no
- * WebAssembly app to start, bit Bswup empties the caches.
+ * kept carries a ticket the server can no longer read, and WebAssembly needs neither. Blazor Auto starts it when the
+ * browser holds the WebAssembly app's hash under keys starting with blazor-resource-hash, which App.razor sets aside on a
+ * device kept on Blazor Server: this puts them back, and marks the next load so App.razor leaves them. Without any, the
+ * browser has never downloaded the WebAssembly app, and it only reloads.
  */
-async function reloadFresh(card: HTMLElement | null) {
-    const autoStart = window.blazorAutoStart;
-    if (autoStart === undefined) {
-        if (window.BitBswup) {
-            window.BitBswup.forceRefresh();
-        } else {
-            location.reload();
+function reloadAfterError() {
+    const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
+
+    for (const setAside of keys.filter(key => key.endsWith(setAsideSuffix))) {
+        const key = setAside.slice(0, -setAsideSuffix.length);
+        // A hash Auto's download wrote back on this visit is the newer one.
+        if (localStorage.getItem(key) === null) {
+            localStorage.setItem(key, localStorage.getItem(setAside)!);
         }
-        return;
+        localStorage.removeItem(setAside);
     }
 
-    card?.classList.add('app-circuit-error-starting');
-    card?.setAttribute('aria-busy', 'true');
-
-    const downloaded = () => Object.keys(localStorage)
-        .some(key => key.startsWith('blazor-resource-hash') && localStorage.getItem(key) !== autoStart.resourceHashes[key]);
-
-    const until = Date.now() + webAssemblyDownloadWait;
-    while (downloaded() === false && Date.now() < until) {
-        await new Promise(resolve => setTimeout(resolve, 500));
+    if (keys.length > 0) {
+        sessionStorage.setItem(startOnWebAssemblyKey, 'true');
     }
 
-    sessionStorage.setItem(startOnWebAssemblyKey, 'true');
     location.reload();
 }
 
 document.addEventListener('click', event => {
     const action = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-reconnect-action]') : null;
-    if (action?.dataset.reconnectAction === 'reload-fresh') {
-        const card = action.closest<HTMLElement>('.app-circuit-error-card');
-        if (card?.classList.contains('app-circuit-error-starting') !== true) {
-            reloadFresh(card);
-        }
+    if (action?.dataset.reconnectAction === 'reload-after-error') {
+        reloadAfterError();
         return;
     }
 

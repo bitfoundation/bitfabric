@@ -31,17 +31,14 @@
 @* What Blazor shows instead of the card above when the circuit can't start, or ends on an error no error boundary catches:
    one thrown while a component is disposed, in the page's head or in the error boundary's own view. Without it the page
    would freeze without a word. Blazor shows it by setting its display. Under Blazor Auto its Reload starts the page on
-   WebAssembly once the browser has it, and spins until then (See reconnect.ts): the page the worker kept may carry a
-   ticket the server can no longer read. *@
+   WebAssembly once the browser has downloaded it (See reconnect.ts): the page the worker kept may carry a ticket the
+   server can no longer read. *@
 <div id="blazor-error-ui" class="app-circuit-error" role="alert" data-nosnippet data-permanent>
     <div class="app-circuit-error-card">
-        <span class="busy" aria-hidden="true">
-            <BitProgress Circular Indeterminate Size="BitSize.Small" />
-        </span>
         <span class="down" aria-hidden="true">
             <BitIcon IconName="@BitIconName.ErrorBadge" Color="BitColor.Error" />
         </span>
         <BitText Typography="BitTypography.Subtitle2" Element="span">@localizer[nameof(AppStrings.SomethingWentWrong)]</BitText>
-        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" data-reconnect-action="reload-fresh">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
+        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline" data-reconnect-action="reload-after-error">@localizer[nameof(AppStrings.ReconnectReload)]</BitButton>
     </div>
 </div>
