@@ -131,6 +131,10 @@ header {
         gap: 0.25rem;
         display: flex;
         align-items: center;
+
+        &.full {
+            width: 100%;
+        }
     }
 
     .sign-in {

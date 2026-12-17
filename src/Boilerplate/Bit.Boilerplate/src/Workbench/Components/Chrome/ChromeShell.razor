@@ -70,7 +70,7 @@
                         <BitStack Class="footer-stack">
                             @if (IsSignedIn is false)
                             {
-                                <div class="sign-in-item">
+                                <div class="sign-in-item @(chromeStore.IsNavPanelToggled ? null : "full")">
                                     <BitActionButton FullWidth="chromeStore.IsNavPanelToggled is false"
                                                      IconOnly="chromeStore.IsNavPanelToggled"
                                                      Class="sign-in"
