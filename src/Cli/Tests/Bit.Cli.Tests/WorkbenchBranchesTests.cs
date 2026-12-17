@@ -197,6 +197,32 @@ public class WorkbenchBranchesTests
         CollectionAssert.AreEqual(new[] { "deploy", "payments", "docs-start" }, branch.Boards.Select(b => b.Id).ToArray(), "Not kept as a catalog with nothing in it.");
     }
 
+    [TestMethod]
+    public async Task AFetchInAnyWorktree_Should_Count_SoNoWindowFetchesAgainSoon()
+    {
+        using var host = new TestHost();
+        var shop = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        var gitDir = Directory.CreateDirectory(Path.Combine(shop, ".git")).FullName;
+
+        // git writes FETCH_HEAD in the git folder of the worktree it fetches in, not in the one its worktrees share.
+        var fetchHead = Path.Combine(Directory.CreateDirectory(Path.Combine(gitDir, "worktrees", "reminders")).FullName, "FETCH_HEAD");
+        File.WriteAllText(fetchHead, "");
+
+        async Task<bool> FetchesAsync()
+        {
+            host.Runner.Calls.Clear();
+            var reader = new WorkbenchBranches(host.Services, new ExtensionProject(host.Services, shop));
+            await reader.ReadAsync(TestContext.CancellationToken);
+            await reader.Fetching;
+            return host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "fetch");
+        }
+
+        Assert.IsFalse(await FetchesAsync(), "A fetch in the reminders worktree a moment ago counts in the main clone's window too.");
+
+        File.SetLastWriteTimeUtc(fetchHead, DateTime.UtcNow - WorkbenchBranches.FetchEvery - TimeSpan.FromMinutes(1));
+        Assert.IsTrue(await FetchesAsync(), "Once it is older than the wait, the window fetches.");
+    }
+
     private static readonly (string Name, string Value)[] english =
     [
         ("DeployBoardTitle", "Deploy"),

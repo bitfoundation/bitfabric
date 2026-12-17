@@ -262,7 +262,8 @@ public sealed class WorkbenchBranches(CliServices cli, ExtensionProject project)
 
     /// <summary>
     /// Starts a fetch of every remote when none ran for <see cref="FetchEvery"/>, from this window or any other, or the user's
-    /// own: git writes FETCH_HEAD on each. It never asks for a password; one that needs it fails and is tried again later.
+    /// own, in any worktree: git writes the FETCH_HEAD of the worktree it fetches in. It never asks for a password; one that
+    /// needs it fails and is tried again later.
     /// </summary>
     private void FetchWhenDue(string root)
     {
@@ -271,10 +272,14 @@ public sealed class WorkbenchBranches(CliServices cli, ExtensionProject project)
 
         try
         {
-            var fetchHead = project.GitCommonDirectory is { } common ? Path.Combine(common, "FETCH_HEAD") : null;
+            if (project.GitCommonDirectory is { } common)
+            {
+                var worktrees = Path.Combine(common, "worktrees");
+                IEnumerable<string> gitDirs = Directory.Exists(worktrees) ? Directory.EnumerateDirectories(worktrees).Prepend(common) : [common];
 
-            if (fetchHead is not null && File.Exists(fetchHead) && DateTime.UtcNow - File.GetLastWriteTimeUtc(fetchHead) < FetchEvery)
-                return;
+                if (gitDirs.Select(gitDir => Path.Combine(gitDir, "FETCH_HEAD")).Any(fetchHead => File.Exists(fetchHead) && DateTime.UtcNow - File.GetLastWriteTimeUtc(fetchHead) < FetchEvery))
+                    return;
+            }
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
         {
