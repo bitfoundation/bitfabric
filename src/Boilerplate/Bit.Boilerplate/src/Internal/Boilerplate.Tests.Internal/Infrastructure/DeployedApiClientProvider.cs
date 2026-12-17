@@ -214,6 +214,10 @@ public static class DeployedApiClientProvider
             return dataSourceBuilder.Build();
         });
 
+        // AppDbContext's activity log reads who acts through these, as in Server.Api; with no request here, that is the app itself.
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddSingleton<Server.Api.Features.Audit.AuditActor>();
+
         // A factory, not a scoped context: nothing here serves a request, and a test may hold one open for a journey.
         builder.Services.AddDbContextFactory<AppDbContext>((sp, options) =>
         {
