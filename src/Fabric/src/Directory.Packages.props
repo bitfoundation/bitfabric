@@ -104,7 +104,7 @@
         <PackageVersion Include="Microsoft.Identity.Web" Version="4.19.0" />
         <PackageVersion Include="ReverseMarkdown" Version="6.4.1" />
         <PackageVersion Include="Riok.Mapperly" Version="4.3.1" />
-        <PackageVersion Include="SmsBridge" Version="0.12.0" />
+        <PackageVersion Include="SmsBridge" Version="0.13.0" />
         <PackageVersion Include="FakeItEasy" Version="9.0.1" />
         <PackageVersion Include="Microsoft.Playwright" Version="1.66.0" />
         <PackageVersion Include="Microsoft.Playwright.MSTest.v4" Version="1.66.0" />
@@ -157,7 +157,7 @@
         <PackageVersion Include="Microsoft.Extensions.Telemetry" Version="11.1.0" />
         <PackageVersion Include="Microsoft.Extensions.AI" Version="11.1.0" />
         <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
-        <PackageVersion Include="Anthropic" Version="13.21.0" />
+        <PackageVersion Include="Anthropic" Version="13.22.0" />
         <PackageVersion Include="AspNet.Security.OAuth.Apple" Version="11.0.0" />
         <PackageVersion Include="AspNet.Security.OAuth.GitHub" Version="11.0.0" />
         <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
