@@ -105,7 +105,8 @@
     }
 }
 
-// While a modal dialog is open, such as the sign-in popup a phone shows full screen, the button would cover what it shows.
-:root:has([role="dialog"][aria-modal="true"]) section ::deep .open-panel-button {
+// While a popup of the modal service is open, such as the sign-in popup a phone shows full screen, the button would cover what it
+// shows. MainLayout gives each one the modal class: [aria-modal] alone also matches the closed calendar a date picker keeps in the page.
+:root:has(.modal:not([inert])) section ::deep .open-panel-button {
     visibility: hidden;
 }
