@@ -64,6 +64,23 @@ public class DashboardUITests : AppViewPageTest
         await Expect(RecentOrders.GetByText(AppStrings.DashboardOrderDelivered, new() { Exact = true }).First).ToBeVisibleAsync();
     }
 
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task TheFigures_Should_ShareOneTileInEitherTheme(WorkbenchSurface surface)
+    {
+        foreach (var dark in new[] { false, true })
+        {
+            await OpenWorkbench("dashboard", dark ? "?theme=dark" : "");
+            await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex(dark ? "dark" : "light"));
+
+            // Each figure had a wash of its own color once, and the warning one turned brown on the dark theme.
+            var tiles = await KeyFigures.Locator(".kpi-icon").EvaluateAllAsync<string[]>("icons => icons.map(icon => getComputedStyle(icon).backgroundColor)");
+
+            Assert.HasCount(4, tiles);
+            Assert.HasCount(1, tiles.Distinct().ToArray(), $"The figures' tiles differ: {string.Join(", ", tiles)}.");
+            Assert.AreNotEqual("rgba(0, 0, 0, 0)", tiles[0]);
+        }
+    }
+
     [TestMethod, EverySurface]
     public async Task ASignedOutVisitor_Should_SeeTheNotAuthorizedPage(WorkbenchSurface surface)
     {
