@@ -112,7 +112,7 @@ public static class DevToolsTourFacts
     public static readonly GuideStop Report = new("report", "The report", BitIconName.DiagnosticDataViewerApp, "The App tab's diagnostic report",
         "The device's facts, then what the server makes of the call, ready to copy into a support ticket.",
         [
-            new GuideText("The App tab is the app's own, `AppDevToolsPanel`, added by `AppBevTools.Configure`. It shows the same report as the `/diagnostic` page, `DiagnosticReport`. It opens on the telemetry context, read on the device; Show more asks `DiagnosticController.PerformDiagnostic`, which builds the server's part with `ServerDiagnosticService`, and the device's runtime facts follow."),
+            new GuideText("The App tab is the app's own, `AppDevToolsPanel`, added by `AppBevTools.Configure`. It shows the same report as the `/diagnostic` page, `DiagnosticReport`. It opens on the telemetry context and the runtime's facts, read where the app runs; Show more asks `DiagnosticController.PerformDiagnostic`, which builds the server's part with `ServerDiagnosticService`."),
             new GuideText(DevToolsFacts.ShowMoreWhy),
             new GuideVisual(DevToolsVisuals.Report),
             new GuideList(

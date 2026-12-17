@@ -5,7 +5,7 @@ using Boilerplate.Shared.Features.Diagnostic;
 namespace Boilerplate.Client.Core.Components.Layout.Diagnostic;
 
 /// <summary>
-/// The device's own telemetry context, plus what the api says about the request. Routable at
+/// The device's own telemetry context and runtime, plus what the api says about the request. Routable at
 /// <see cref="PageUrls.Diagnostic"/>, which is not part of the app's navigation and not for search engines.
 /// </summary>
 public partial class DiagnosticReport
@@ -39,7 +39,6 @@ public partial class DiagnosticReport
     [AutoInject] private ILogger<DiagnosticReport> logger = default!;
 
     private readonly List<string> serverLines = [];
-    private readonly List<string> clientLines = [];
 
     private Dictionary<string, object?> context = [];
 
@@ -59,8 +58,8 @@ public partial class DiagnosticReport
 
     private void BuildContext()
     {
-        context = telemetryContext.ToDictionary();
-        context.Remove(nameof(ITelemetryContext.PageUrl));
+        // A new dictionary rather than Remove, which would hand PageUrl's place to the first key added after it.
+        context = new(telemetryContext.ToDictionary().Where(pair => pair.Key is not nameof(ITelemetryContext.PageUrl)));
 
         if (InPrerenderSession)
         {
@@ -68,15 +67,37 @@ public partial class DiagnosticReport
             // anonymous page.
             context[nameof(ITelemetryContext.Platform)] = "Generic Server";
         }
+
+        AddRuntime();
+    }
+
+    private void AddRuntime()
+    {
+        try
+        {
+            context[nameof(RuntimeFeature.IsDynamicCodeCompiled)] = RuntimeFeature.IsDynamicCodeCompiled;
+            context[nameof(RuntimeFeature.IsDynamicCodeSupported)] = RuntimeFeature.IsDynamicCodeSupported;
+            context["Is Aot"] = AppPlatform.IsAot;
+            context["Privileged process"] = Environment.IsPrivilegedProcess;
+
+            var gcConfiguration = GC.GetConfigurationVariables();
+
+            if (gcConfiguration.TryGetValue("ServerGC", out var serverGC))
+                context["ServerGC"] = serverGC;
+
+            if (gcConfiguration.TryGetValue("ConcurrentGC", out var concurrentGC))
+                context["ConcurrentGC"] = concurrentGC;
+        }
+        catch (Exception exp)
+        {
+            context["Runtime"] = $"Error while getting diagnostic data: {exp.Message}";
+        }
     }
 
     private async Task Run()
     {
         serverLines.Clear();
-        clientLines.Clear();
         BuildContext();
-
-        AddClientLines();
         StateHasChanged();
 
         string? signalRConnectionId = null;
@@ -124,43 +145,13 @@ public partial class DiagnosticReport
     private async Task RunOverSignalR()
     {
         serverLines.Clear();
-        clientLines.Clear();
         BuildContext();
-
-        AddClientLines();
         StateHasChanged();
 
         // Throws with its own message when the connection is not up, which is what the user needs to be told anyway.
         serverLines.AddRange(await hubConnection.InvokeAsync<string[]>(SharedAppMessages.GetDiagnosticReport, CurrentCancellationToken));
     }
     //#endif
-
-    private void AddClientLines()
-    {
-        StringBuilder runtime = new();
-
-        try
-        {
-            // Static, Server, WebAssembly or WebView: under Blazor Auto the same page runs on Server or WebAssembly, and the api is reached another way on each.
-            runtime.AppendLine($"Renderer: {RendererInfo.Name}");
-            runtime.AppendLine($"IsDynamicCodeCompiled: {RuntimeFeature.IsDynamicCodeCompiled}");
-            runtime.AppendLine($"IsDynamicCodeSupported: {RuntimeFeature.IsDynamicCodeSupported}");
-            runtime.AppendLine($"Is Aot: {AppPlatform.IsAot}");
-            runtime.AppendLine($"Privileged process: {Environment.IsPrivilegedProcess}");
-
-            if (GC.GetConfigurationVariables().TryGetValue("ServerGC", out var serverGC))
-                runtime.AppendLine($"ServerGC: {serverGC}");
-
-            if (GC.GetConfigurationVariables().TryGetValue("ConcurrentGC", out var concurrentGC))
-                runtime.AppendLine($"ConcurrentGC: {concurrentGC}");
-        }
-        catch (Exception exp)
-        {
-            runtime.AppendLine($"Error while getting diagnostic data: {exp.Message}");
-        }
-
-        clientLines.Add(runtime.ToString().TrimEnd());
-    }
 
     private async Task Copy()
     {
@@ -171,7 +162,7 @@ public partial class DiagnosticReport
             all.AppendLine($"{key}: {value}");
         }
 
-        foreach (var line in serverLines.Concat(clientLines))
+        foreach (var line in serverLines)
         {
             all.AppendLine();
             all.AppendLine(line);
