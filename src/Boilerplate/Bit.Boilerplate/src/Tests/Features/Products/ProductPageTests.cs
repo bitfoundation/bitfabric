@@ -94,6 +94,37 @@ public class ProductPageTests : AppPageTest
     }
 
     /// <summary>
+    /// The name shows once at a time: the header carries no title while the name heads the page, and takes it once the name
+    /// has scrolled under the header, like a large title.
+    /// </summary>
+    [TestMethod]
+    public async Task TheProductsName_Should_MoveIntoTheHeader_OnceItScrollsAway_OnAPhone()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(cancellationToken);
+
+        var (product, _) = await AddProductWithAPicture(server);
+
+        await Page.SetViewportSizeAsync(390, 844);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/{product.ShortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var name = Page.GetByRole(AriaRole.Heading, new() { Name = product.Name, Level = 2, Exact = true });
+        var headerTitle = Page.GetByRole(AriaRole.Heading, new() { Level = 1 });
+
+        await Expect(name).ToBeInViewportAsync(new() { Ratio = 1 });
+        await Expect(headerTitle).ToHaveCSSAsync("opacity", "0");
+
+        await Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.ProductSpecifications, Exact = true }).ScrollIntoViewIfNeededAsync();
+
+        await Expect(name).Not.ToBeInViewportAsync();
+        await Expect(headerTitle).ToHaveTextAsync(product.Name!);
+        await Expect(headerTitle).ToHaveCSSAsync("opacity", "1");
+    }
+
+    /// <summary>
     /// In Persian the app draws 0-9 as Persian digits (See _rtl-fonts.scss), which suits a price but not a name the store
     /// typed: "BMW X3 SAV" read "BMW X۳ SAV" on its page.
     /// </summary>
@@ -131,6 +162,7 @@ public class ProductPageTests : AppPageTest
 
         Assert.IsTrue(await heading.EvaluateAsync<bool>("element => element.closest('.app-latin-digits') !== null"), "The product's name isn't in app-latin-digits.");
         Assert.AreNotEqual(PersianDigitsFont, await FirstFont(heading), "The product's name is drawn with Persian digits.");
+        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })), "The header's title, which shows the name once it scrolls away, draws it with Persian digits.");
         Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".info .price")), "The price no longer shows the page's own digits, so the page proves nothing.");
     }
 
