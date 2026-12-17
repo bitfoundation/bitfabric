@@ -238,9 +238,10 @@ public partial class ProductResponseCacheTests
             Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var cacheTag),
                 "An edge cacheable response must tell the CDN which tag to store it under, otherwise it could never be purged.");
 
-            var tag = string.Concat(cacheTag!);
-            Assert.AreEqual($"/api/v1/productview/get/{productShortId}", tag);
-            Assert.AreEqual(AppResponseCachePolicy.CreateCacheTag(requestPath), tag,
+            // The path's own tag, then the one that purges every cached response at once (See AppResponseCachePolicy.AllResponsesCacheTag).
+            var tags = string.Concat(cacheTag!);
+            Assert.AreEqual($"/api/v1/productview/get/{productShortId},{AppResponseCachePolicy.AllResponsesCacheTag}", tags);
+            Assert.AreEqual(AppResponseCachePolicy.CreateCacheTag(requestPath), tags.Split(',')[0],
                 "The tag on the response must be the one ResponseCacheService purges the path by.");
 
             // The very same read in Persian. An API takes its culture from Accept-Language rather than from a path segment,
@@ -252,7 +253,7 @@ public partial class ProductResponseCacheTests
             faResponse.EnsureSuccessStatusCode();
 
             Assert.IsTrue(faResponse.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var faCacheTag));
-            Assert.AreEqual(tag, string.Concat(faCacheTag!),
+            Assert.AreEqual(tags, string.Concat(faCacheTag!),
                 "The culture a response was produced in must not be part of the tag it is purged by.");
 
             // A non-ASCII route reaches CreateCacheTag escaped when the policy reads it out of Uri.AbsolutePath, but raw
@@ -330,7 +331,8 @@ public partial class ProductResponseCacheTests
                     "Every culture of the page must carry the same tag, or a purge of the bare path would leave some cultures stranded on the edge.");
             }
 
-            Assert.AreEqual(AppResponseCachePolicy.CreateCacheTag($"{PageUrls.Product}/{productShortId}"), enCacheTag,
+            // The bare path's tag, then the one that purges every cached response at once (See AppResponseCachePolicy.AllResponsesCacheTag).
+            Assert.AreEqual($"{AppResponseCachePolicy.CreateCacheTag($"{PageUrls.Product}/{productShortId}")},{AppResponseCachePolicy.AllResponsesCacheTag}", enCacheTag,
                 "The tag on the page must be the bare, culture-less path ResponseCacheService purges it by.");
         }
         finally
