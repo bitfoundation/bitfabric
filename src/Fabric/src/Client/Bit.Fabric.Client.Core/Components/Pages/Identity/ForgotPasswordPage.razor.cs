@@ -14,6 +14,20 @@ public partial class ForgotPasswordPage
     private const string EmailKey = nameof(EmailKey);
     private const string PhoneKey = nameof(PhoneKey);
 
+    [Parameter, SupplyParameterFromQuery(Name = "email")]
+    public string? EmailQueryString { get; set; }
+
+    [Parameter, SupplyParameterFromQuery(Name = "phoneNumber")]
+    public string? PhoneNumberQueryString { get; set; }
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        // The sign-in page sends the address typed there, so it isn't typed again.
+        model.Email = EmailQueryString;
+        model.PhoneNumber = string.IsNullOrWhiteSpace(EmailQueryString) ? PhoneNumberQueryString : null;
+    }
 
     private void OnPivotChange(BitPivotItem item)
     {

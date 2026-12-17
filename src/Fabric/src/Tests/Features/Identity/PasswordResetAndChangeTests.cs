@@ -1,12 +1,15 @@
 using System.Net.Http.Json;
+using Bit.Fabric.Server.Api;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
 /// A user who signed up with a mailed code has no password, so "forgot password" is how she sets her first one. She
 /// changes it later in the settings, and the password she replaced stops working. A reset asked for from another site's
-/// origin sends nothing and costs her nothing.
+/// origin sends nothing and costs her nothing. The "forgot password" link takes the address she typed on the sign-in page,
+/// and a code that runs out before she uses it brings her back to the code, with Resend beside it.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class PasswordResetAndChangeTests : AppPageTest
@@ -76,6 +79,59 @@ public class PasswordResetAndChangeTests : AppPageTest
 
         await SubmitCredentials(email, SecondPassword);
         await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
+    }
+
+    [TestMethod]
+    public async Task ForgotPasswordTakesTheTypedEmail_And_AnExpiredCodeGoesBackToResend()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(cancellationToken);
+
+        var email = MagicLinkSignInUtils.NewTestEmail();
+        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, email, cancellationToken);
+        await SignOut();
+
+        // A wrong password is refused, and the "forgot password" link opens on the email tab with her address in it.
+        await SubmitCredentials(email, FirstPassword);
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ForgotPasswordLink }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.ForgotPassword), RegexOptions.IgnoreCase));
+        await Expect(Page.GetByPlaceholder(AppStrings.EmailPlaceholder)).ToHaveValueAsync(email);
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.ResetPassword), RegexOptions.IgnoreCase));
+
+        // Her code runs out while she types the new password.
+        var expired = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ResetPassword, cancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(Page, expired.Token!);
+        await ExpireResetPasswordCode(server, email);
+
+        await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(FirstPassword);
+        await Page.GetByPlaceholder(AppStrings.ConfirmPassword).FillEnsuringStable(FirstPassword);
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ResetPasswordButtonText }).ClickAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.ExpiredToken)).ToBeVisibleAsync();
+
+        // She is back at the code: Resend mails a new one, and the password she typed is still there.
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Resend }).ClickAsync();
+        var fresh = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ResetPassword && ReferenceEquals(e, expired) is false, cancellationToken);
+        await BitOtpInputUtils.FillOtpInputs(Page, fresh.Token!);
+
+        await Expect(Page.GetByPlaceholder(AppStrings.PasswordPlaceholder)).ToHaveValueAsync(FirstPassword);
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ResetPasswordButtonText }).ClickAsync();
+        await Expect(Page.GetByText(AppStrings.ResetPasswordSuccessTitle)).ToBeVisibleAsync();
+    }
+
+    private static async Task ExpireResetPasswordCode(AppTestServer server, string email)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+        var lifetime = scope.ServiceProvider.GetRequiredService<IOptions<ServerApiSettings>>().Value.Identity.ResetPasswordTokenLifetime;
+
+        var user = await userManager.FindByEmailAsync(email);
+        user!.ResetPasswordTokenRequestedOn -= lifetime + TimeSpan.FromMinutes(1);
+        await userManager.UpdateAsync(user);
     }
 
     private static Regex SignInPageUrl => new(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase);
