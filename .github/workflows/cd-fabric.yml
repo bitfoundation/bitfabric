@@ -595,7 +595,7 @@ jobs:
 
       - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: '27.2'
+          xcode-version: '27.3'
 
       # A time limit of its own, as in the ci job.
       - name: Prepare this machine with bit setup
