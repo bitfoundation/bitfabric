@@ -25,11 +25,13 @@ var embedding = builder.ExecutionContext.IsRunMode ? builder.AddTextEmbeddingsIn
 // The performance and accessibility scans: Lighthouse and Chrome in a container of bit Fabric's own, which the api calls.
 var lighthouse = builder.AddLighthouse();
 
-// AddProject stays, though obsolete: Aspire's watch doesn't hot reload AddDotnetProject's projects yet (See
+// AddProject stays, its obsolete warning suppressed: Aspire's watch doesn't hot reload AddDotnetProject's projects yet (See
 // bitfabric-internal/specs/workarounds.md).
+#pragma warning disable CS0618
 var serverWebProject = builder.AddProject("serverweb", "../Bit.Fabric.Server.Web/Bit.Fabric.Server.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithSingleProcessRebuild();
+#pragma warning restore CS0618
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -38,8 +40,10 @@ if (builder.Environment.IsDevelopment())
     serverWebProject.WithHttpHealthCheck("/alive");
 }
 
+#pragma warning disable CS0618
 var serverApiProject = builder.AddProject("serverapi", "../Bit.Fabric.Server.Api/Bit.Fabric.Server.Api.csproj")
     .WithExternalHttpEndpoints();
+#pragma warning restore CS0618
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -79,9 +83,11 @@ builder.ConfigureDbGate();
 
 // The Workbench is deployed to Test only, open to everyone like the template's Workbench demo (See the deploy skill). In run
 // mode it isn't a resource: it runs with dotnet watch in its own folder (See the workbench skill).
+#pragma warning disable CS0618
 var deployedWorkbench = builder.ExecutionContext.IsPublishMode && builder.Environment.EnvironmentName is "Test"
     ? builder.AddProject("workbench", "../../Workbench/Bit.Fabric.Workbench.csproj").WithExternalHttpEndpoints()
     : null;
+#pragma warning restore CS0618
 
 // Publish mode only: the registry the images go to, the migrations service, health checks, restart policies, the
 // dashboards on the server's loopback and the settings the deployed server reads from the deploy job.
@@ -95,10 +101,12 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
 {
     // Blazor WebAssembly Standalone project. Its dev server listens on its launch profile's address itself, not on a port
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
+#pragma warning disable CS0618
     builder.AddProject("clientwebwasm", "../../Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj")
         .WithEndpoint("http", endpoint => endpoint.IsProxied = false)
         .WithExplicitStart()
         .WithSingleProcessRebuild();
+#pragma warning restore CS0618
 
     var mailpit = builder.AddMailPit("smtp") // For testing purposes only, in production, you would use a real SMTP server.
         .WithOtlpExporter()
@@ -109,8 +117,10 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     if (OperatingSystem.IsWindows())
     {
         // Blazor Hybrid Windows project.
+#pragma warning disable CS0618
         builder.AddProject("clientwindows", "../../Client/Bit.Fabric.Client.Windows/Bit.Fabric.Client.Windows.csproj")
             .WithExplicitStart();
+#pragma warning restore CS0618
     }
 
     // Without Docker or Podman the projects still run, only the containers are missing.
