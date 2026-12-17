@@ -43,11 +43,13 @@ var keycloak = builder.ExecutionContext.IsRunMode ? builder.AddKeycloak() : null
 var embedding = builder.ExecutionContext.IsRunMode ? builder.AddTextEmbeddingsInference() : null;
 //#endif
 
-// AddProject stays, though obsolete: Aspire's watch doesn't hot reload AddDotnetProject's projects yet (See
+// AddProject stays, its obsolete warning suppressed: Aspire's watch doesn't hot reload AddDotnetProject's projects yet (See
 // specs/workarounds.md).
+#pragma warning disable CS0618
 var serverWebProject = builder.AddProject("serverweb", "../Boilerplate.Server.Web/Boilerplate.Server.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithSingleProcessRebuild();
+#pragma warning restore CS0618
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -56,9 +58,11 @@ if (builder.Environment.IsDevelopment())
     serverWebProject.WithHttpHealthCheck("/alive");
 }
 
+#pragma warning disable CS0618
 var landingPageProject = builder.AddProject("landingpage", "../../LandingPage/Boilerplate.LandingPage.Server/Boilerplate.LandingPage.Server.csproj")
     .WithExternalHttpEndpoints()
     .WithSingleProcessRebuild();
+#pragma warning restore CS0618
 
 if (builder.ExecutionContext.IsRunMode)
 {
@@ -72,8 +76,10 @@ if (builder.Environment.IsDevelopment())
 }
 
 //#if (api == "Standalone")
+#pragma warning disable CS0618
 var serverApiProject = builder.AddProject("serverapi", "../Boilerplate.Server.Api/Boilerplate.Server.Api.csproj")
     .WithExternalHttpEndpoints();
+#pragma warning restore CS0618
 
 // Adding health checks endpoints to applications in non-development environments has security implications.
 // See https://aka.ms/dotnet/aspire/healthchecks for details before enabling these endpoints in non-development environments.
@@ -179,10 +185,12 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
 {
     // Blazor WebAssembly Standalone project. Its dev server listens on its launch profile's address itself, not on a port
     // Aspire gives it, so that endpoint has no proxy in front of it, which would hold the same port.
+#pragma warning disable CS0618
     builder.AddProject("clientwebwasm", "../../Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj")
         .WithEndpoint("http", endpoint => endpoint.IsProxied = false)
         .WithExplicitStart()
         .WithSingleProcessRebuild();
+#pragma warning restore CS0618
 
     var mailpit = builder.AddMailPit("smtp") // For testing purposes only, in production, you would use a real SMTP server.
         .WithOtlpExporter()
@@ -198,8 +206,10 @@ if (builder.ExecutionContext.IsRunMode) // The following project is only added f
     if (OperatingSystem.IsWindows())
     {
         // Blazor Hybrid Windows project.
+#pragma warning disable CS0618
         builder.AddProject("clientwindows", "../../Client/Boilerplate.Client.Windows/Boilerplate.Client.Windows.csproj")
             .WithExplicitStart();
+#pragma warning restore CS0618
     }
 
     // Without Docker or Podman the projects still run, only the containers are missing.

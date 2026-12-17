@@ -69,7 +69,7 @@ internal sealed class ContainersKeeper(string stateDirectory, ResourceNotificati
     {
         var keeperDirectory = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "aspire-containers-keeper"));
 
-        if (OperatingSystem.IsWindows() is false)
+        if (!OperatingSystem.IsWindows())
         {
             if (keeperDirectory.LinkTarget is not null)
                 return false;
