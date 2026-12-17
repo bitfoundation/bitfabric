@@ -47,7 +47,7 @@ public class NavPanelTests : AppPageTest
         var panel = Page.Locator(".nav-panel");
         await Expect(panel.GetByRole(AriaRole.Link, new() { Name = AppStrings.About, Exact = true })).ToBeVisibleAsync();
         var shown = await ShownItems();
-        CollectionAssert.AreEqual(new[] { AppStrings.Home, AppStrings.Terms, AppStrings.About }, shown);
+        Assert.AreSequenceEqual([AppStrings.Home, AppStrings.Terms, AppStrings.About], shown);
 
         // The seeded test account, the global admin: Management and Settings show up after the rest, and still take their places.
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
@@ -59,7 +59,7 @@ public class NavPanelTests : AppPageTest
 
         shown = await ShownItems();
         CollectionAssert.IsSubsetOf(new[] { AppStrings.Home, AppStrings.Terms, AppStrings.About, AppStrings.Management, AppStrings.OAuthClients, AppStrings.Settings }, shown);
-        CollectionAssert.AreEqual(declared.Where(shown.Contains).ToArray(), shown, $"The panel shows {string.Join(", ", shown)}.");
+        Assert.AreSequenceEqual(declared.Where(shown.Contains), shown, $"The panel shows {string.Join(", ", shown)}.");
     }
 
     /// <summary>The names of the items the panel shows, in the order it shows them, its footer's buttons left out.</summary>
