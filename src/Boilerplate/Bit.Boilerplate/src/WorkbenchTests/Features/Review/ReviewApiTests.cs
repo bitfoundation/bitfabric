@@ -166,6 +166,25 @@ public class ReviewApiTests
     }
 
     [TestMethod]
+    public async Task AReplyOrAChecklistWhoseLettersWereLostOnTheWay_Should_BeRefusedSayingHowToSendIt()
+    {
+        var id = await reviewer.Comment(server, "settings", "این برچسب درست است؟");
+
+        var reply = await client.PostAsJsonAsync($"api/review/{id}/reply", new { text = "???? ??? ?? ?????? ????.", agent = "Claude Code" }, TestContext.CancellationToken);
+        var checklist = await client.PutAsJsonAsync($"api/review/{id}/tasks", new { tasks = new[] { new { text = "????? ???? ?????", done = false } } }, TestContext.CancellationToken);
+
+        Assert.AreEqual(HttpStatusCode.BadRequest, reply.StatusCode);
+        Assert.Contains("UTF-8 file", await reply.Content.ReadAsStringAsync(TestContext.CancellationToken));
+        Assert.AreEqual(HttpStatusCode.BadRequest, checklist.StatusCode);
+        Assert.AreEqual(HttpStatusCode.NoContent, (await client.PostAsJsonAsync($"api/review/{id}/reply", new { text = "بله، با برنامه یکی است.", agent = "Claude Code" }, TestContext.CancellationToken)).StatusCode);
+
+        var thread = await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(reviewer.Session.Threads.Single(t => t.Id == id)), t => t.Messages.Length == 2);
+
+        Assert.AreEqual("بله، با برنامه یکی است.", thread.Messages[1].Text, "Only the reply sent as UTF-8 reaches the reviewer.");
+        Assert.IsEmpty(thread.Tasks, "Nor does the checklist whose letters were lost.");
+    }
+
+    [TestMethod]
     public async Task Working_Should_ShowTheAgentOnTheCommentAndDoneShouldCloseIt()
     {
         var id = await reviewer.Comment(server, "buildings", "Put the search next to the title");

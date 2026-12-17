@@ -122,6 +122,9 @@ public static partial class WorkbenchProgressDocument
         if (existing is null && string.IsNullOrWhiteSpace(update.Title))
             return "Give the task a title.";
 
+        if (WorkbenchLostLetters.Check(Texts(update)) is { } lost)
+            return lost;
+
         if (update.Status is { } status && TryParse<WorkbenchProgressStatus>(status, out _) is false)
             return $"The status \"{status}\" is none of working, done, failed or stopped.";
 
@@ -234,6 +237,16 @@ public static partial class WorkbenchProgressDocument
 
         return null;
     }
+
+    /// <summary>Every text of an update the agent wrote for the user to read.</summary>
+    private static IEnumerable<string?> Texts(WorkbenchProgressUpdate update) =>
+    [
+        update.Title, update.Summary, update.Log, update.Report, update.Plan,
+        .. (update.Steps ?? []).SelectMany(s => (string?[])[s.Text, s.Detail]),
+        .. (update.Notes ?? []).Select(n => n.Text),
+        .. (update.Links ?? []).Select(l => l.Label),
+        .. (update.Asks ?? []).SelectMany(a => (string?[])[a.Question, a.Detail, a.Placeholder, a.Suggestion, a.Recommended, .. a.Options ?? []])
+    ];
 
     /// <summary>What is wrong with where a secret question's answer goes, or null when it can go there.</summary>
     private static string? CheckSecret(WorkbenchProgressAskUpdate ask, WorkbenchProgressAsk? asked)

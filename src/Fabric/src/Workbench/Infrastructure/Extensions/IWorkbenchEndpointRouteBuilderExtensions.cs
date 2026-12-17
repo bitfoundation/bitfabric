@@ -292,6 +292,9 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
                 if (string.IsNullOrWhiteSpace(request.Text))
                     return Results.BadRequest();
 
+                if (WorkbenchLostLetters.Check([request.Text]) is { } lost)
+                    return Results.BadRequest(lost);
+
                 return await agent.Reply(AgentName(request.Agent), id, request.Text, cancellationToken) ? Results.NoContent() : Results.NotFound();
             });
 
@@ -305,6 +308,9 @@ public static class IWorkbenchEndpointRouteBuilderExtensions
 
             review.MapPut("{id}/tasks", async (string id, WorkbenchReviewTasksRequest request, WorkbenchReviewAgent agent, CancellationToken cancellationToken) =>
             {
+                if (WorkbenchLostLetters.Check([.. (request.Tasks ?? []).Select(t => t.Text)]) is { } lost)
+                    return Results.BadRequest(lost);
+
                 return await agent.SetTasks(AgentName(request.Agent), id, request.Tasks ?? [], cancellationToken) ? Results.NoContent() : Results.NotFound();
             });
 

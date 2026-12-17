@@ -113,6 +113,40 @@ public class WorkbenchProgressDocumentTests
         Assert.Contains(reason, WorkbenchProgressDocument.Check(update, Task())!);
     }
 
+    /// <summary>
+    /// On Windows a body sent as text on the command line reaches the Workbench in the system's legacy code page, with a
+    /// question mark for each Persian letter: the update is refused with how to send it, rather than shown as "??? ???".
+    /// </summary>
+    [TestMethod]
+    [DataRow("{\"log\":\"??? ???: Product Owner. ?????????? ????? ????? ???? ????????.\"}")]
+    [DataRow("{\"title\":\"???? MyApp.Old ?? MyApp ????\"}")]
+    [DataRow("{\"summary\":\"???????\"}")]
+    [DataRow("{\"steps\":[{\"id\":\"x\",\"text\":\"Deploy\",\"detail\":\"(?????) ?? ????? ???.\"}]}")]
+    [DataRow("{\"notes\":[{\"kind\":\"info\",\"text\":\"????? ?? bit 11.2 ???.\"}]}")]
+    [DataRow("{\"asks\":[{\"id\":\"q\",\"question\":\"Role?\",\"kind\":\"choice\",\"options\":[\"Developer\",\"????? ?????\"]}]}")]
+    public void AnUpdateWhoseLettersWereLostOnTheWay_Should_BeRefusedSayingHowToSendIt(string json)
+    {
+        Create(Update("Task"));
+
+        var update = System.Text.Json.JsonSerializer.Deserialize<WorkbenchProgressUpdate>(json, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web))!;
+
+        Assert.AreEqual(WorkbenchLostLetters.Problem, WorkbenchProgressDocument.Check(update, Task()));
+        Assert.Contains("from a UTF-8 file", WorkbenchLostLetters.Problem);
+    }
+
+    [TestMethod]
+    [DataRow("نقش شما: Product Owner. قابلیت‌های اضافه پروژه جدید می‌مانند.")]
+    [DataRow("Why?? It worked yesterday??")]
+    [DataRow("Use `settings ?? defaults` and `name ?? \"\"` there.")]
+    [DataRow("The status reads ??? until the job starts.")]
+    [DataRow("| Stage | Result |\n| --- | --- |\n| CI | ? |")]
+    public void TextWithQuestionMarksOfItsOwn_Should_BeTakenAsWritten(string text)
+    {
+        Create(Update("Task"));
+
+        Assert.IsNull(WorkbenchProgressDocument.Check(Update(log: text, steps: [new("s", text, null, null, text, null)]), Task()));
+    }
+
     [TestMethod]
     public void ANewTaskWithoutATitle_Should_BeRefused()
     {
