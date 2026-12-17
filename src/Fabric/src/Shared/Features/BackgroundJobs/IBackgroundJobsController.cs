@@ -15,9 +15,13 @@ public interface IBackgroundJobsController : IAppController
     [HttpGet("{period}")]
     Task<BackgroundJobsHistoryDto> GetHistory(BackgroundJobsPeriod period, CancellationToken cancellationToken);
 
-    /// <summary>One page of one state's jobs, newest first; enqueued jobs follow their queues in name order.</summary>
-    [HttpGet("{state}/{skip}/{take}")]
-    Task<PagedResponse<BackgroundJobDto>> GetJobs(BackgroundJobState state, int skip, int take, CancellationToken cancellationToken);
+    /// <summary>
+    /// One page of one state's jobs, in the order Hangfire's storage keeps them, or by <see cref="BackgroundJobDto.At"/> when
+    /// <paramref name="ascending"/> is set: the storage pages each state by time and nothing else, so time is the one order and
+    /// there is no filter. Enqueued jobs follow their queues in name order.
+    /// </summary>
+    [HttpGet("{state}/{skip}/{take}/{?ascending}")]
+    Task<PagedResponse<BackgroundJobDto>> GetJobs(BackgroundJobState state, int skip, int take, bool? ascending, CancellationToken cancellationToken);
 
     /// <summary>Null once the job has expired. Its arguments carry what the job sends, so every read is logged.</summary>
     [HttpGet("{id}")]

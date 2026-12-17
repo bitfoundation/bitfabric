@@ -72,7 +72,7 @@ public partial class MainLayout
 
         if (manageJobs)
         {
-            management.Add(Link(localizer["Background jobs"], BitIconName.TaskManager, PageUrls.BackgroundJobs));
+            management.Add(Link(localizer[nameof(AppStrings.BackgroundJobsTitle)], BitIconName.TaskManager, PageUrls.BackgroundJobs));
         }
 
         if (manageAiPrompt)

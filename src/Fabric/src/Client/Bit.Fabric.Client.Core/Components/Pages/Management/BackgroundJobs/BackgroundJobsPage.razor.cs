@@ -44,14 +44,14 @@ public partial class BackgroundJobsPage
 
     private string WhenTitle => selected switch
     {
-        BackgroundJobState.Scheduled => Localizer["Runs"],
-        BackgroundJobState.Processing => Localizer["Started"],
-        BackgroundJobState.Enqueued => Localizer["Queued"],
-        _ => Localizer["When"]
+        BackgroundJobState.Scheduled => Localizer[nameof(AppStrings.BackgroundJobsRuns)],
+        BackgroundJobState.Processing => Localizer[nameof(AppStrings.BackgroundJobsStarted)],
+        BackgroundJobState.Enqueued => Localizer[nameof(AppStrings.BackgroundJobsQueued)],
+        _ => Localizer[nameof(AppStrings.AuditWhen)]
     };
 
     private string? HistoryDescription => history is null ? null
-        : Localizer["{0} succeeded and {1} failed", history.Succeeded.Sum().ToString("N0", CultureInfo.CurrentCulture), history.Failed.Sum().ToString("N0", CultureInfo.CurrentCulture)].Value;
+        : Localizer[nameof(AppStrings.BackgroundJobsHistorySummary), history.Succeeded.Sum().ToString("N0", CultureInfo.CurrentCulture), history.Failed.Sum().ToString("N0", CultureInfo.CurrentCulture)].Value;
 
     /// <summary>In a right-to-left language the chart's legend and tooltip read from the right, while time runs left to right.</summary>
     private static BitDir? ChartDir => CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null;
@@ -160,7 +160,10 @@ public partial class BackgroundJobsPage
     {
         try
         {
-            var page = await backgroundJobsController.GetJobs(selected, request.Skip, request.Take ?? 1000, request.CancellationToken);
+            var byTime = request.Sorts.FirstOrDefault(sort => sort.ColumnId == nameof(BackgroundJobDto.At));
+            bool? ascending = byTime is null ? null : byTime.Direction is BitDataGridSortDirection.Ascending;
+
+            var page = await backgroundJobsController.GetJobs(selected, request.Skip, request.Take ?? 100, ascending, request.CancellationToken);
 
             // Rows that left the list since they were selected can no longer be acted on here.
             selectedJobs = [.. selectedJobs.Where(job => page.Items.Any(item => item.Id == job.Id))];
@@ -238,7 +241,7 @@ public partial class BackgroundJobsPage
     {
         await backgroundJobsController.Retry(ids, CurrentCancellationToken);
 
-        SnackBarService.Success(ids.Length == 1 ? Localizer["Job #{0} is back in its queue.", ids[0]] : Localizer["{0} jobs are back in their queues.", ids.Length]);
+        SnackBarService.Success(ids.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsRequeuedOne), ids[0]] : Localizer[nameof(AppStrings.BackgroundJobsRequeuedMany), ids.Length]);
 
         await AfterChange(ids);
     }
@@ -255,7 +258,7 @@ public partial class BackgroundJobsPage
 
         await backgroundJobsController.Delete(ids, CurrentCancellationToken);
 
-        SnackBarService.Success(ids.Length == 1 ? Localizer["Job #{0} was deleted.", ids[0]] : Localizer["{0} jobs were deleted.", ids.Length]);
+        SnackBarService.Success(ids.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsDeletedOne), ids[0]] : Localizer[nameof(AppStrings.BackgroundJobsDeletedMany), ids.Length]);
 
         await AfterChange(ids);
     }
@@ -276,7 +279,7 @@ public partial class BackgroundJobsPage
     {
         await backgroundJobsController.RunRecurringJob(job.Id, CurrentCancellationToken);
 
-        SnackBarService.Success(Localizer["{0} started.", job.Id]);
+        SnackBarService.Success(Localizer[nameof(AppStrings.BackgroundJobsRecurringStarted), job.Id]);
 
         await Refresh(showErrors: true);
     }
@@ -298,7 +301,7 @@ public partial class BackgroundJobsPage
             {
                 new()
                 {
-                    Label = Localizer["Failed"],
+                    Label = Localizer[nameof(AppStrings.BackgroundJobsStateFailed)],
                     Type = BitChartType.Bar,
                     YAxisID = "failed",
                     Data = [.. data.Failed.Select(value => (double?)value)],
@@ -309,7 +312,7 @@ public partial class BackgroundJobsPage
                 },
                 new()
                 {
-                    Label = Localizer["Succeeded"],
+                    Label = Localizer[nameof(AppStrings.BackgroundJobsStateSucceeded)],
                     YAxisID = "y",
                     Data = [.. data.Succeeded.Select(value => (double?)value)],
                     BorderColor = $"var({succeededColor})",

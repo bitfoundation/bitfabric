@@ -182,7 +182,6 @@ public static partial class MonitoringSamples
                 ],
                 _ =>
                 [
-                    (ScanFindings.HangfireOpen, ScanFindingSeverity.Urgent, [], [$"{project.ServerAddress ?? project.Address}/jobs"]),
                     (ScanFindings.DevMcpOpen, ScanFindingSeverity.Urgent, [], [$"{project.ServerAddress ?? project.Address}/mcp"]),
                     (ScanFindings.CspUnsafeInline, ScanFindingSeverity.Important, [], [project.Address]),
                     (ScanFindings.ServerVersionDisclosed, ScanFindingSeverity.Improvement, ["Server: Kestrel"], [project.Address])

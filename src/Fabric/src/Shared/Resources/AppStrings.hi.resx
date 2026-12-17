@@ -8299,15 +8299,6 @@
   <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
     <value>/bitfabric/v1/health को उसके authorization के पीछे रखें, जैसे template उसे map करता है: AppFeatures.System.Operations_View के साथ MapBitFabricEndpoints। केवल /health और /alive को anonymous छोड़ें।</value>
   </data>
-  <data name="ScanFindingHangfireOpen" xml:space="preserve">
-    <value>बैकग्राउंड जॉब्स डैशबोर्ड (/hangfire) सभी के लिए खुला है</value>
-  </data>
-  <data name="ScanFindingHangfireOpenWhy" xml:space="preserve">
-    <value>कोई भी आपके ऐप के बैकग्राउंड जॉब्स देख, फिर से चला और हटा सकता है, और उनके arguments पढ़ सकता है।</value>
-  </data>
-  <data name="ScanFindingHangfireOpenFix" xml:space="preserve">
-    <value>Server.Api में UseHangfireDashboard के विकल्पों में HangfireDashboardAuthorizationFilter रखें, और उसे ऐसे filter से न बदलें जो सबको अंदर आने दे।</value>
-  </data>
   <data name="ScanFindingDevMcpOpen" xml:space="preserve">
     <value>dev-mcp किसी से साइन इन करने को कहे बिना जवाब देता है</value>
   </data>
@@ -13929,5 +13920,254 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   </data>
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>प्लान</value>
+  </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>बैकग्राउंड जॉब</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>ईमेल, SMS, सूचनाएँ और बार-बार होने वाले काम, जिन्हें ऐप बैकग्राउंड में चलाता है।</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>लोड हो रहा है…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>{0} अपडेट हुआ</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>अपने-आप रीफ़्रेश</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>बैकग्राउंड जॉब पढ़े नहीं जा सके</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>स्थिति के अनुसार जॉब</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>आवर्ती</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>सफल और विफल</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 घंटे</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 दिन</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>सर्वर और क्यू</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} वर्कर</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>कोई सर्वर जॉब नहीं चला रहा: वे किसी सर्वर के शुरू होने तक इंतज़ार करते हैं।</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} वर्कर · {1} शुरू हुआ · {2} देखा गया</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} इंतज़ार में, {1} चल रहे हैं</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>आवर्ती जॉब</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>वह काम जो ऐप अपने लिए तय करता है। "अभी चलाएँ" उसे तुरंत शुरू करता है और उसका शेड्यूल बनाए रखता है।</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>कोई आवर्ती जॉब नहीं</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>जॉब</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>शेड्यूल</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>अगला रन</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>पिछला रन</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>अभी चलाएँ</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} चुने गए</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>अभी यहाँ कोई जॉब नहीं</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>हाल में चले हर जॉब ने अपना काम पूरा किया।</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>क्यू</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>लगा समय</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>जॉब हटाएँ</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>जॉब #{0} हटाएँ? यह नहीं चलेगा।</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} जॉब हटाएँ? ये नहीं चलेंगे।</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>चलने का समय</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>शुरू हुआ</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>क्यू में डाला गया</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} सफल और {1} विफल</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>जॉब #{0} अपनी क्यू में वापस है।</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} जॉब अपनी क्यू में वापस हैं।</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>जॉब #{0} हटा दिया गया।</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} जॉब हटा दिए गए।</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} शुरू हुआ।</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>यह जॉब अब नहीं है</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>समय पूरा होने पर Hangfire जॉब हटा देता है।</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>बनाया गया</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>कब तक रखा जाएगा</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>सर्वर को वह कोड नहीं मिल रहा जिसे यह जॉब चलाता है, इसलिए इसके ठीक होने तक यह नहीं चलेगा: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>स्टैक ट्रेस</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>आर्गुमेंट</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>यह बिना किसी आर्गुमेंट के चलता है।</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>आर्गुमेंट में कोड और पते हो सकते हैं, इसलिए सर्वर दर्ज करता है कि उन्हें किसने खोला।</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>सर्वर</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>इंतज़ार</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>नतीजा</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>क्यू में</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>निर्धारित</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>सफल</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>विफल</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>प्रतीक्षारत</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>अपनी क्यू में किसी खाली वर्कर का इंतज़ार कर रहे हैं।</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>अपने समय का इंतज़ार कर रहे हैं, जैसे किसी विफल जॉब की अगली कोशिश।</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>अभी किसी सर्वर पर चल रहे हैं।</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>पूरे हो गए। Hangfire इन्हें कुछ समय रखता है, फिर हटा देता है।</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>कोशिशें खत्म। जब तक आप इन्हें दोबारा न चलाएँ या हटा न दें, ये यहीं रहेंगे।</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>किसी ने या Hangfire ने हटाया। कुछ समय रखे जाते हैं, फिर चले जाते हैं।</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>फिर से चलाएँ</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} सेकंड</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} मिनट</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} घंटे</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>{0} में</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0} पहले</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} मि.से.</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} मिनट {1} सेकंड</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} घंटे {1} मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>हर मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>हर {0} मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>हर घंटे, मिनट {0} पर</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>हर {0} घंटे, मिनट {1} पर</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>हर दिन {0} बजे</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>हर {0} को {1} बजे</value>
   </data>
 </root>

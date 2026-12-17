@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Hangfire.Storage;
 using Hangfire.Storage.Monitoring;
 using ModelContextProtocol.Server;
+using Boilerplate.Server.Api.Features.BackgroundJobs;
 
 namespace Boilerplate.Server.Api.Infrastructure.DevMcp;
 
@@ -106,7 +107,7 @@ public partial class DevMcpHangfireTools
                     job.Id,
                     job.State,
                     Method = job.Job is null ? null : $"{job.Job.Type.FullName}.{job.Job.Method.Name}",
-                    Arguments = job.Job?.Args.Select(DevMcpHangfireReader.FormatArgument).ToArray(),
+                    Arguments = job.Job?.Args.Select(HangfireText.FormatArgument).ToArray(),
                     job.At,
                     job.Exception
                 }),
@@ -145,7 +146,7 @@ public partial class DevMcpHangfireTools
             if (details.Job is not null)
             {
                 method = $"{details.Job.Type.FullName}.{details.Job.Method.Name}";
-                arguments = details.Job.Args.Select(DevMcpHangfireReader.FormatArgument).ToArray();
+                arguments = details.Job.Args.Select(HangfireText.FormatArgument).ToArray();
             }
         }
         catch (Exception exception)

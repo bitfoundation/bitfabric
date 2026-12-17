@@ -410,21 +410,6 @@ public static class DevToolsFacts
         }
         """, [1, 3, 5, 11, 15]);
 
-    public static readonly GuideExcerpt Hangfire = new(AppDevToolsPanelFile, """
-        private async Task OpenHangfireDashboard()
-        {
-            await AuthManager.RefreshToken(requestedBy: nameof(OpenHangfireDashboard));
-
-            await userController.UpdateSession(new()
-            {
-                AppVersion = TelemetryContext.AppVersion,
-                // ...
-            }, CurrentCancellationToken);
-
-            await externalNavigationService.NavigateTo(NavigationManager.ToAbsoluteUri("hangfire").ToString());
-        }
-        """, [3, 5, 11]);
-
     public static readonly GuideExcerpt Configure = new(AppBevToolsFile, """
         public static class AppBevTools
         {

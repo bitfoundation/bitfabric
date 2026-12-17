@@ -9,29 +9,29 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
 
     public string StateLabel(BackgroundJobState state) => state switch
     {
-        BackgroundJobState.Enqueued => localizer["Enqueued"],
-        BackgroundJobState.Scheduled => localizer["Scheduled"],
-        BackgroundJobState.Processing => localizer["Processing"],
-        BackgroundJobState.Succeeded => localizer["Succeeded"],
-        BackgroundJobState.Failed => localizer["Failed"],
-        _ => localizer["Deleted"]
+        BackgroundJobState.Enqueued => localizer[nameof(AppStrings.BackgroundJobsStateEnqueued)],
+        BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsStateScheduled)],
+        BackgroundJobState.Processing => localizer[nameof(AppStrings.BackgroundJobsStateProcessing)],
+        BackgroundJobState.Succeeded => localizer[nameof(AppStrings.BackgroundJobsStateSucceeded)],
+        BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsStateFailed)],
+        _ => localizer[nameof(AppStrings.AuditActionDeleted)]
     };
 
     /// <summary>What the list of a state says it holds, under its name.</summary>
     public string StateDescription(BackgroundJobState state) => state switch
     {
-        BackgroundJobState.Enqueued => localizer["Waiting in their queues for a free worker."],
-        BackgroundJobState.Scheduled => localizer["Waiting for their time, such as a failed job's next try."],
-        BackgroundJobState.Processing => localizer["Running on a server right now."],
-        BackgroundJobState.Succeeded => localizer["Finished. Hangfire keeps them for a while, then deletes them."],
-        BackgroundJobState.Failed => localizer["Out of tries. They stay here until you retry or delete them."],
-        _ => localizer["Deleted by someone or by Hangfire. Kept for a while, then gone."]
+        BackgroundJobState.Enqueued => localizer[nameof(AppStrings.BackgroundJobsStateEnqueuedDescription)],
+        BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsStateScheduledDescription)],
+        BackgroundJobState.Processing => localizer[nameof(AppStrings.BackgroundJobsStateProcessingDescription)],
+        BackgroundJobState.Succeeded => localizer[nameof(AppStrings.BackgroundJobsStateSucceededDescription)],
+        BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsStateFailedDescription)],
+        _ => localizer[nameof(AppStrings.BackgroundJobsStateDeletedDescription)]
     };
 
     /// <summary>Hangfire's own state names, as a job's history and a recurring job's last run carry them.</summary>
     public string StateLabel(string? hangfireState) => Parse(hangfireState) is { } state ? StateLabel(state) : hangfireState switch
     {
-        "Awaiting" => localizer["Awaiting"],
+        "Awaiting" => localizer[nameof(AppStrings.BackgroundJobsStateAwaiting)],
         null or "" => "",
         _ => hangfireState
     };
@@ -76,10 +76,10 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
     /// <summary>What putting a job of this state back in its queue is called; null where it is already there.</summary>
     public string? RequeueLabel(BackgroundJobState state) => state switch
     {
-        BackgroundJobState.Failed => localizer["Retry"],
-        BackgroundJobState.Scheduled => localizer["Run now"],
+        BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsRetry)],
+        BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsRunNow)],
         BackgroundJobState.Enqueued => null,
-        _ => localizer["Run again"]
+        _ => localizer[nameof(AppStrings.BackgroundJobsRunAgain)]
     };
 
     public static bool CanDelete(BackgroundJobState state) => state is not BackgroundJobState.Deleted;
@@ -110,14 +110,14 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         var length = span.Duration();
 
         if (length < TimeSpan.FromSeconds(10))
-            return localizer["just now"];
+            return localizer[nameof(AppStrings.StatusNoticeJustNow)];
 
-        var amount = length.TotalMinutes < 1 ? localizer["{0} s", (int)length.TotalSeconds]
-            : length.TotalHours < 1 ? localizer["{0} min", (int)length.TotalMinutes]
-            : length.TotalDays < 1 ? localizer["{0} h", (int)length.TotalHours]
-            : localizer["{0} d", (int)length.TotalDays];
+        var amount = length.TotalMinutes < 1 ? localizer[nameof(AppStrings.BackgroundJobsSeconds), (int)length.TotalSeconds]
+            : length.TotalHours < 1 ? localizer[nameof(AppStrings.BackgroundJobsMinutes), (int)length.TotalMinutes]
+            : length.TotalDays < 1 ? localizer[nameof(AppStrings.BackgroundJobsHours), (int)length.TotalHours]
+            : localizer[nameof(AppStrings.BackgroundJobsDays), (int)length.TotalDays];
 
-        return future ? localizer["in {0}", amount] : localizer["{0} ago", amount];
+        return future ? localizer[nameof(AppStrings.BackgroundJobsInFuture), amount] : localizer[nameof(AppStrings.BackgroundJobsAgo), amount];
     }
 
     public string Duration(TimeSpan? duration)
@@ -125,10 +125,10 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         if (duration is not { } d)
             return "–";
 
-        return d.TotalSeconds < 1 ? localizer["{0} ms", (int)d.TotalMilliseconds]
-            : d.TotalMinutes < 1 ? localizer["{0} s", d.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture)]
-            : d.TotalHours < 1 ? localizer["{0} min {1} s", (int)d.TotalMinutes, d.Seconds]
-            : localizer["{0} h {1} min", (int)d.TotalHours, d.Minutes];
+        return d.TotalSeconds < 1 ? localizer[nameof(AppStrings.BackgroundJobsMilliseconds), (int)d.TotalMilliseconds]
+            : d.TotalMinutes < 1 ? localizer[nameof(AppStrings.BackgroundJobsSeconds), d.TotalSeconds.ToString("0.#", CultureInfo.CurrentCulture)]
+            : d.TotalHours < 1 ? localizer[nameof(AppStrings.BackgroundJobsMinutesSeconds), (int)d.TotalMinutes, d.Seconds]
+            : localizer[nameof(AppStrings.BackgroundJobsHoursMinutes), (int)d.TotalHours, d.Minutes];
     }
 
     /// <summary>A cron schedule in words for the common shapes Hangfire's <c>Cron</c> helpers write; null for any other.</summary>
@@ -147,13 +147,13 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         if (hour == "*" && weekDay == "*")
         {
             if (minute == "*")
-                return localizer["Every minute"];
+                return localizer[nameof(AppStrings.BackgroundJobsEveryMinute)];
 
             if (minute.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(minute[2..], out var everyMinutes))
-                return localizer["Every {0} minutes", everyMinutes];
+                return localizer[nameof(AppStrings.BackgroundJobsEveryMinutes), everyMinutes];
 
             if (int.TryParse(minute, out var atMinute))
-                return localizer["Every hour, at minute {0}", atMinute];
+                return localizer[nameof(AppStrings.BackgroundJobsEveryHourAtMinute), atMinute];
 
             return null;
         }
@@ -162,7 +162,7 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
             return null;
 
         if (hour.StartsWith("*/", StringComparison.Ordinal) && int.TryParse(hour[2..], out var everyHours) && weekDay == "*")
-            return localizer["Every {0} hours, at minute {1}", everyHours, m];
+            return localizer[nameof(AppStrings.BackgroundJobsEveryHoursAtMinute), everyHours, m];
 
         if (int.TryParse(hour, out var h) is false)
             return null;
@@ -170,10 +170,10 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         var time = new TimeOnly(h, m).ToString("HH:mm", CultureInfo.InvariantCulture);
 
         if (weekDay == "*")
-            return localizer["Every day at {0}", time];
+            return localizer[nameof(AppStrings.BackgroundJobsEveryDayAt), time];
 
         if (int.TryParse(weekDay, out var dayOfWeek) && dayOfWeek is >= 0 and <= 6)
-            return localizer["Every {0} at {1}", CultureInfo.CurrentCulture.DateTimeFormat.GetDayName((DayOfWeek)dayOfWeek), time];
+            return localizer[nameof(AppStrings.BackgroundJobsEveryWeekdayAt), CultureInfo.CurrentCulture.DateTimeFormat.GetDayName((DayOfWeek)dayOfWeek), time];
 
         return null;
     }

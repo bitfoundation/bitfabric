@@ -10,7 +10,8 @@ Whoever runs the app sees and manages its background jobs - the emails and texts
   - Acceptance: a global admin opens the page from the menu; a member without `Jobs_Manage` sees no menu item, gets the not-authorized page at `/background-jobs`, and a 403 from its endpoints.
 - **Counts first.** The top of the page counts the jobs by state - enqueued, scheduled, processing, succeeded, failed, deleted - with the recurring jobs and the servers that run them. Failed stands out while it isn't zero. Selecting a count opens that state's list.
 - **What happened lately.** A chart shows how many jobs succeeded and failed, by hour over the last 24 hours, or by day over the last 7 days.
-- **A list per state**, newest first and paged on the server through Hangfire's own paging, so a long history never loads whole: the job's name, its queue, when it reached the state, how long it ran (succeeded) and its error (failed).
+- **A list per state**, paged on the server through Hangfire's own paging, so a long history never loads whole, and sorted by time either way: the job's name, its queue, when it reached the state, how long it ran (succeeded) and its error (failed).
+  - Acceptance: two scheduled jobs list earliest first and latest first, and the second page of one, latest first, is the earlier job.
 - **A job's details**: its arguments, the history of its states with each one's reason, and the full exception of a failure. Retry puts it back in its queue, and Delete deletes it. In the failed list, several can be selected and retried or deleted at once.
   - Acceptance: retrying a failed job moves it to enqueued and it runs again; deleting one moves it to deleted.
 - **Recurring jobs**: each one's id, schedule, time zone and queue, its last run with that run's state, its next run, and the error that stops it, if any. Run now starts it at once, without changing its schedule.
@@ -25,6 +26,6 @@ Whoever runs the app sees and manages its background jobs - the emails and texts
 - **The app's own page replaces Hangfire's dashboard.** Hangfire's dashboard is a separate site inside the app, with its own look, English only, and reached from the app through a cookie handshake that works only in the browser. Turned down: keeping `/hangfire` beside the page.
 - **`Jobs_Manage` decides who opens it**, the feature that opened Hangfire's dashboard, so nothing new is granted. It is a `System` feature: global admins only.
 - **Polled, not pushed**: the page reads the counts again every few seconds while it is open, so it works with or without SignalR, and only `Jobs_Manage` holders ever open it.
-- **No search across jobs**: Hangfire's storage can't search a job's arguments or its time, and a scan would read every job.
+- **Sorted by time, never filtered**: Hangfire's storage, Redis included, pages each state by time and nothing else, so the list sorts by time either way on the server - the other order reads its page from the far end of the list - and has no filter or search: one by name, queue, error or argument would read every job of a state.
 
 ## Open questions

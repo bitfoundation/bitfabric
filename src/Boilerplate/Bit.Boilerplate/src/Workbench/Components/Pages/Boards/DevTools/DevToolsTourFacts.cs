@@ -154,14 +154,14 @@ public static class DevToolsTourFacts
         ]));
 
     public static readonly GuideStop AppTab = new("app-tab", "App tab buttons", BitIconName.Settings, "What a support session asks the app to do",
-        "Throw a test error, clear the app's files, update it, and open Hangfire's dashboard.",
+        "Throw a test error, clear the app's files, update it, and open the Background jobs page.",
         [
             new GuideTable(["Button", "Does"],
             [
                 ["Throw test error", $"Throws an exception nothing handles, to prove {DevToolsFacts.Trackers}."],
                 ["Clear app files", "Signs out and clears what the app keeps on this device, then reloads."],
                 ["Update app", "Checks for an update and installs it now, through `IAppUpdateService.ForceUpdate()` (the Force update board, `/boards/force-update`)."],
-                ["Hangfire dashboard", "Opens `/hangfire` in a new tab, signed in, for a user who holds `AppFeatures.System.Jobs_Manage`."]
+                ["Background jobs", "Opens the app's Background jobs page, `/background-jobs`, for a user who holds `AppFeatures.System.Jobs_Manage` (the Cancellation and background jobs board, `/boards/background-jobs`)."]
             ]),
             new GuideText("Throw test error alternates between an unknown exception, `InvalidOperationException`, and a known one, `DomainLogicException`, both with test data. Its button is deliberately not wrapped in `WrapHandled`, which would catch the very exception it exists to throw."),
             new GuideCode(DevToolsFacts.ThrowTestError),
@@ -180,15 +180,13 @@ public static class DevToolsTourFacts
                 "The chatbot's `ClearAppFiles` tool asks a user's device for the same over SignalR (`CLEAR_APP_FILES`), once the user approves it on screen."
                 //#endif
             ]),
-            new GuideText("Hangfire's dashboard signs the user in by the `access_token` cookie, which has to land on the app's own origin. So the button shows only where the browser itself runs the app and the app's server serves it, Blazor WebAssembly or Auto: Blazor Server, a hybrid app and a statically hosted web app don't show it. It refreshes the token, has `IUserController.UpdateSession` write the cookie, then opens the dashboard:"),
-            new GuideCode(DevToolsFacts.Hangfire),
             new GuideText("The Status tab beside it, `AppStatusPagePanel`, reads the app's status page the moment it opens: its components, open incidents, planned maintenance, and the notice the app shows its users for them (the Logging, OpenTelemetry and health checks board, `/boards/logging-telemetry-health`).")
         ],
-        new("hangfire", "An admin with Jobs_Manage opens BevTools in the Windows app and finds no Hangfire button. Why?",
+        new("jobs", "An admin with Jobs_Manage opens BevTools in the Windows app and taps Background jobs. What opens?",
         [
-            new("hybrid", "A hybrid app can't put the dashboard's cookie in the browser that would open it", true, "The cookie has to land in the browser that runs the app, on the app's own origin; open the web app instead."),
-            new("2fa", "They haven't signed in with two-factor authentication", false, "The button asks for Jobs_Manage alone; the platform is what hides it."),
-            new("production", "The dashboard is turned off in Production", false, "The server maps /hangfire in every environment, behind Jobs_Manage.")
+            new("page", "The app's own Background jobs page, in the app", true, "It's a page of the app, so it works the same on the web, on Blazor Server and in the native apps."),
+            new("browser", "Hangfire's dashboard, in the system browser", false, "The app serves no Hangfire dashboard: its own page took its place."),
+            new("nothing", "Nothing: the button shows only in a browser", false, "It shows on every platform, for a user who holds Jobs_Manage.")
         ]));
 
     public static readonly GuideStop YourTab = new("your-tab", "Your own tab", BitIconName.Add, "Adding a tab of your own",
@@ -219,11 +217,11 @@ public static class DevToolsTourFacts
         new(BitIconName.Bug, "BevTools runs inside the app, in every environment and on every platform: the first stop of a support session."),
         new(BitIconName.TouchPointer, "7 taps on the header's empty space, Ctrl+Shift+D, App.showDevTools() and the error page's button all publish SHOW_DEV_TOOLS."),
         new(BitIconName.Devices3, "Development and the native apps load it at startup; a browser elsewhere downloads it on first open, and keeps the logs from the start."),
-        new(BitIconName.Blocked, "Not on Blazor Server outside Development; the /diagnostic page still works there."),
+        new(BitIconName.Lock, "On Blazor Server outside Development, only for a user with DevTools_Use; the /diagnostic page works for everyone."),
         new(BitIconName.TextDocument, "Logs filter by text, /regex/, level:, category: and trace:; the BevTools logging section decides what they get."),
         new(BitIconName.DiagnosticDataViewerApp, "The App tab's report: the device's context, then the call as the server sees it, credentials redacted, ready to copy."),
         new(BitIconName.Org, "One service answers every path to the report: compare them when a proxy is in between."),
-        new(BitIconName.Settings, "Throw test error, Clear app files, Update app and Hangfire's dashboard, each for a support session."),
+        new(BitIconName.Settings, "Throw test error, Clear app files, Update app and the Background jobs page, each for a support session."),
         new(BitIconName.Add, "A tab of your own: AddPanel in AppBevTools.Configure, a plain component, never a public Bit.BevTools type.")
     ];
 }

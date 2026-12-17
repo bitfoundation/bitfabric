@@ -248,7 +248,7 @@ public partial class ProjectMonitoringTests
     public async Task TheWeeklyScansEmail_Should_GoToEachMemberOnceAWeek_InTheirLanguage_AndNotOnceTurnedOff()
     {
         var customerApp = new FakeCustomerApp();
-        customerApp.OpenPaths.Add("/hangfire");
+        customerApp.OpenPaths.Add("/dev-mcp");
         await using var server = await StartServer(customerApp);
         await using var client = await SignInWithATeamOfTheirOwn(server);
         var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
@@ -285,7 +285,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual("Test team: this week's scans", owners.Subject);
         Assert.Contains("Customer app", owners.Body);
         Assert.Contains("customer.example", owners.Body);
-        Assert.Contains("The background jobs dashboard (/hangfire) is open to everyone", owners.Body, "The urgent findings, in plain words from their keys.");
+        Assert.Contains("dev-mcp answers without asking anyone to sign in", owners.Body, "The urgent findings, in plain words from their keys.");
         Assert.Contains($"/en-US/projects/{project.ProjectId}/{project.Id}?tab=scans", owners.Body, "Each project with a link to its Scans tab.");
 
         var colleagues = ScansEmails().Single(email => email.To == colleague);

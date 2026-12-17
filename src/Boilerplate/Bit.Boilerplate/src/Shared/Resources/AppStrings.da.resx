@@ -3483,4 +3483,253 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunderne inviterer venner, og begge får en belønning.</value>
   </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>Baggrundsjob</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>De e-mails, sms'er, notifikationer og tilbagevendende opgaver, som appen kører i baggrunden.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Indlæser…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Opdateret {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Automatisk opdatering</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>Baggrundsjobbene kunne ikke læses</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Job efter status</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Tilbagevendende</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Lykkedes og mislykkedes</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 timer</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 dage</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Servere og køer</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} workers</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Ingen server kører job: de venter, til en starter.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} workers · startet {1} · set {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} venter, {1} køres</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Tilbagevendende job</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Det arbejde, appen planlægger for sig selv. »Kør nu« starter et med det samme og beholder dets tidsplan.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Ingen tilbagevendende job</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Tidsplan</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Næste kørsel</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Seneste kørsel</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Kør nu</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} valgt</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Ingen job her lige nu</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Alle job, der har kørt for nylig, gjorde deres arbejde.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>Kø</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Varighed</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Slet job</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Slet job #{0}? Det bliver ikke kørt.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>Slet {0} job? De bliver ikke kørt.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Kørsel</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Startet</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>Sat i kø</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} lykkedes, og {1} mislykkedes</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>Job #{0} er tilbage i sin kø.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} job er tilbage i deres køer.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>Job #{0} blev slettet.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} job blev slettet.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} er startet.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Dette job findes ikke længere</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire sletter et job, når dets tid er gået.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Oprettet</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Gemmes til</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>Serveren kan ikke finde den kode, dette job kører, så det kører ikke, før det er rettet: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stacktrace</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Argumenter</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>Det kører uden argumenter.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Argumenter kan indeholde koder og adresser, så serveren logger, hvem der åbnede dem.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Ventetid</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Resultat</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>I kø</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Planlagt</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>Kører</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Lykkedes</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Mislykkedes</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>Afventer</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Venter i deres køer på en ledig worker.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Venter på deres tidspunkt, fx et mislykket jobs næste forsøg.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>Kører på en server lige nu.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Færdige. Hangfire gemmer dem et stykke tid og sletter dem derefter.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Ikke flere forsøg. De bliver her, til du prøver igen eller sletter dem.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Slettet af nogen eller af Hangfire. Gemmes et stykke tid og forsvinder så.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Kør igen</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} min.</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} t</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>om {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>for {0} siden</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} min. {1} s</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} t {1} min.</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Hvert minut</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Hvert {0}. minut</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Hver time, i minut {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Hver {0}. time, i minut {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Hver dag kl. {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Hver {0} kl. {1}</value>
+  </data>
 </root>

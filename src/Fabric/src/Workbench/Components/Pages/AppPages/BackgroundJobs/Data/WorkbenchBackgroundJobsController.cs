@@ -36,8 +36,8 @@ public sealed class WorkbenchBackgroundJobsController(WorkbenchScenarioState sce
     public Task<BackgroundJobsHistoryDto> GetHistory(BackgroundJobsPeriod period, CancellationToken cancellationToken)
         => Load("history", () => Samples.History(period), () => BackgroundJobsSamples.EmptyHistory(period), cancellationToken);
 
-    public Task<PagedResponse<BackgroundJobDto>> GetJobs(BackgroundJobState state, int skip, int take, CancellationToken cancellationToken)
-        => Load("list", () => Samples.Page(state, skip, take), () => new([], 0), cancellationToken);
+    public Task<PagedResponse<BackgroundJobDto>> GetJobs(BackgroundJobState state, int skip, int take, bool? ascending, CancellationToken cancellationToken)
+        => Load("list", () => Samples.Page(state, skip, take, ascending), () => new([], 0), cancellationToken);
 
     public Task<BackgroundJobDetailsDto?> GetJob(string id, CancellationToken cancellationToken)
         => Load("job", () => Samples.Find(id), () => null, cancellationToken);

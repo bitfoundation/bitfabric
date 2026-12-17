@@ -34,8 +34,8 @@
         }
         else if (job is null)
         {
-            <BitEmptyState IconName="@BitIconName.Delete" Title="@Localizer["This job is gone"]"
-                           Description="@Localizer["Hangfire deletes a job once its time is up."]" />
+            <BitEmptyState IconName="@BitIconName.Delete" Title="@Localizer[nameof(AppStrings.BackgroundJobsGone)]"
+                           Description="@Localizer[nameof(AppStrings.BackgroundJobsGoneDescription)]" />
         }
         else
         {
@@ -50,27 +50,27 @@
                         @if (BackgroundJobsText.CanDelete(current))
                         {
                             <BitButton Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Delete"
-                                       OnClick="WrapHandled(async () => await OnDelete.InvokeAsync(job.Id))">@Localizer["Delete"]</BitButton>
+                                       OnClick="WrapHandled(async () => await OnDelete.InvokeAsync(job.Id))">@Localizer[nameof(AppStrings.Delete)]</BitButton>
                         }
                     </div>
                 }
 
                 <dl class="facts app-latin-digits">
-                    <dt>@Localizer["Job"]</dt>
+                    <dt>@Localizer[nameof(AppStrings.BackgroundJobsJob)]</dt>
                     <dd>#@job.Id</dd>
                     @if (string.IsNullOrEmpty(job.Queue) is false)
                     {
-                        <dt>@Localizer["Queue"]</dt>
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsQueue)]</dt>
                         <dd><bdi dir="ltr">@job.Queue</bdi></dd>
                     }
                     @if (job.CreatedAt is { } createdAt)
                     {
-                        <dt>@Localizer["Created"]</dt>
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsCreated)]</dt>
                         <dd>@Text.Exact(createdAt)</dd>
                     }
                     @if (job.ExpireAt is { } expireAt)
                     {
-                        <dt>@Localizer["Kept until"]</dt>
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsKeptUntil)]</dt>
                         <dd>@Text.Exact(expireAt)</dd>
                     }
                 </dl>
@@ -78,7 +78,7 @@
                 @if (string.IsNullOrEmpty(job.LoadError) is false)
                 {
                     <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline">
-                        @Localizer["The server can't find the code this job runs, so it won't run until that's fixed: {0}", job.LoadError]
+                        @Localizer[nameof(AppStrings.BackgroundJobsLoadError), job.LoadError]
                     </BitMessage>
                 }
 
@@ -90,17 +90,17 @@
                     </BitMessage>
                     @if (Data(failure, "ExceptionDetails") is { Length: > 0 } details)
                     {
-                        <BitAccordion Title="@Localizer["Stack trace"]" LazyContent Size="BitSize.Small" MaxHeight="20rem">
+                        <BitAccordion Title="@Localizer[nameof(AppStrings.BackgroundJobsStackTrace)]" LazyContent Size="BitSize.Small" MaxHeight="20rem">
                             <pre class="code" dir="ltr">@details</pre>
                         </BitAccordion>
                     }
                 }
 
                 <section class="block" aria-labelledby="job-arguments">
-                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-arguments">@Localizer["Arguments"]</BitText>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-arguments">@Localizer[nameof(AppStrings.BackgroundJobsArguments)]</BitText>
                     @if (job.Arguments.Length is 0)
                     {
-                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer["It runs with none."]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.BackgroundJobsNoArguments)]</BitText>
                     }
                     else
                     {
@@ -112,17 +112,17 @@
                         </ol>
                     }
                     <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
-                        @Localizer["Arguments can hold codes and addresses, so the server logs who opened them."]
+                        @Localizer[nameof(AppStrings.BackgroundJobsArgumentsLogged)]
                     </BitText>
                 </section>
 
                 <section class="block" aria-labelledby="job-history">
-                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-history">@Localizer["History"]</BitText>
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-history">@Localizer[nameof(AppStrings.BackgroundJobsHistory)]</BitText>
                     <BitTimeline TItem="BitTimelineOption" LinePlacement="BitPlacement.Start" DotAlignment="BitPlacement.Start" Size="BitSize.Small"
                                  TruncateLine="BitTimelineTruncateLine.Both" Class="history">
                         @foreach (var change in job.History)
                         {
-                            <BitTimelineOption Color="BackgroundJobsText.StateColor(change.State)" IconName="@BackgroundJobsText.StateIcon(change.State)">
+                            <BitTimelineOption @key="change" Color="BackgroundJobsText.StateColor(change.State)" IconName="@BackgroundJobsText.StateIcon(change.State)">
                                 <PrimaryContent>
                                     <div class="change">
                                         <div class="change-head">

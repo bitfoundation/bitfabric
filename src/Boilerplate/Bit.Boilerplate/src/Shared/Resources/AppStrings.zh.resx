@@ -3483,4 +3483,253 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>客户邀请朋友，双方都能获得奖励。</value>
   </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>应用在后台运行的电子邮件、短信、通知和定期任务。</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>加载中…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>{0}更新</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>自动刷新</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>无法读取后台作业</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>按状态分类的作业</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>定期</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>成功与失败</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 小时</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>服务器和队列</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} 个工作线程</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>没有服务器在运行作业：作业会等到有服务器启动。</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} 个工作线程 · {1}启动 · {2}活跃</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} 个等待中，{1} 个运行中</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>定期作业</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>应用为自己安排的工作。“立即运行”会马上启动一次，并保留其计划。</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>没有定期作业</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>作业</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>下次运行</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>上次运行</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>已选 {0} 个</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>此处暂无作业</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>最近运行的作业都已完成。</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>队列</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>删除作业</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>删除作业 #{0}？它将不会运行。</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>删除 {0} 个作业？它们将不会运行。</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>运行时间</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>入队时间</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} 个成功，{1} 个失败</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>作业 #{0} 已回到其队列。</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} 个作业已回到各自的队列。</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>作业 #{0} 已删除。</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>已删除 {0} 个作业。</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} 已启动。</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>此作业已不存在</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>作业到期后，Hangfire 会将其删除。</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>保留至</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>服务器找不到此作业要运行的代码，修复之前它不会运行：{0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>堆栈跟踪</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>运行时不带参数。</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>参数可能包含验证码和地址，因此服务器会记录谁打开过它们。</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>等待时间</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>已计划</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>处理中</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>已成功</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>在各自队列中等待空闲的工作线程。</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>等待预定时间，例如失败作业的下一次重试。</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>正在服务器上运行。</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>已完成。Hangfire 会保留一段时间，然后删除。</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>已用完重试次数。它们会留在这里，直到你重试或删除。</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>由某人或 Hangfire 删除。会保留一段时间，然后消失。</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>再次运行</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>{0}后</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0}前</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} 毫秒</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>每分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>每 {0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>每小时第 {0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>每 {0} 小时的第 {1} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>每天 {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>每{0} {1}</value>
+  </data>
 </root>

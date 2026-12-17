@@ -3483,4 +3483,253 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
   </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>المهام الخلفية</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>الرسائل الإلكترونية والرسائل النصية والإشعارات والأعمال المتكررة التي يشغّلها التطبيق في الخلفية.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>جارٍ التحميل…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>حُدّث {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>تحديث تلقائي</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>تعذّرت قراءة المهام الخلفية</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>المهام حسب الحالة</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>المتكررة</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>الناجحة والفاشلة</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 ساعة</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 أيام</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>الخوادم وقوائم الانتظار</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>العمّال: {0}</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>لا يوجد خادم يشغّل المهام: ستنتظر حتى يبدأ أحدها.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>العمّال: {0}، بدأ {1}، آخر ظهور {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} في الانتظار، {1} قيد التشغيل</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>المهام المتكررة</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>الأعمال التي يجدولها التطبيق لنفسه. «تشغيل الآن» يبدأ إحداها فورًا ويُبقي على جدولها.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>لا توجد مهام متكررة</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>المهمة</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>الجدول</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>التشغيل التالي</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>آخر تشغيل</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>تشغيل الآن</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>تم تحديد {0}</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>لا توجد مهام هنا الآن</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>كل مهمة شُغّلت مؤخرًا أدّت عملها.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>قائمة الانتظار</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>المدة</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>حذف المهام</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>حذف المهمة #{0}؟ لن تُشغَّل.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>حذف {0} مهمة؟ لن تُشغَّل.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>موعد التشغيل</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>بدأ</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>دخل قائمة الانتظار</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>نجحت {0} وفشلت {1}</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>عادت المهمة #{0} إلى قائمة انتظارها.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>عادت {0} مهمة إلى قوائم انتظارها.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>حُذفت المهمة #{0}.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>حُذفت {0} مهمة.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>بدأ {0}.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>لم تعد هذه المهمة موجودة</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>يحذف Hangfire المهمة عند انتهاء مدتها.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>تاريخ الإنشاء</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>محفوظة حتى</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>لا يجد الخادم الشيفرة التي تشغّلها هذه المهمة، لذا لن تُشغَّل حتى يُصلَح ذلك: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>تتبّع المكدس</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>الوسائط</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>تُشغَّل من دون وسائط.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>قد تحمل الوسائط رموزًا وعناوين، لذا يسجّل الخادم من فتحها.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>الخادم</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>مدة الانتظار</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>النتيجة</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>في قائمة الانتظار</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>مجدول</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>نجح</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>بانتظار</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>تنتظر في قوائم انتظارها عاملًا متاحًا.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>تنتظر موعدها، مثل المحاولة التالية لمهمة فاشلة.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>تعمل على خادم الآن.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>اكتملت. يحتفظ بها Hangfire مدةً ثم يحذفها.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>استنفدت محاولاتها. تبقى هنا حتى تعيد محاولتها أو تحذفها.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>حذفها شخص ما أو Hangfire. تُحفظ مدةً ثم تختفي.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>تشغيل مرة أخرى</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} ث</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} دقيقة</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} ساعة</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} يوم</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>بعد {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>منذ {0}</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} مللي ثانية</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} دقيقة و{1} ث</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} ساعة و{1} دقيقة</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>كل دقيقة</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>كل {0} دقيقة</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>كل ساعة، عند الدقيقة {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>كل {0} ساعة، عند الدقيقة {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>يوميًا الساعة {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>كل يوم {0} الساعة {1}</value>
+  </data>
 </root>

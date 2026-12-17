@@ -398,7 +398,7 @@
     <value>خانه</value>
   </data>
     <data name="Refresh" xml:space="preserve">
-    <value>تلاش مجدد</value>
+    <value>بارگذاری مجدد</value>
   </data>
     <data name="Recover" xml:space="preserve">
     <value>بازیابی</value>
@@ -7850,15 +7850,6 @@
   <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
     <value>‏/bitfabric/v1/health را پشت مجوزش نگه دارید، همان‌طور که template آن را map می‌کند: MapBitFabricEndpoints با AppFeatures.System.Operations_View. فقط /health و /alive را بدون ورود باز بگذارید.</value>
   </data>
-  <data name="ScanFindingHangfireOpen" xml:space="preserve">
-    <value>داشبورد کارهای پس‌زمینه (‎/hangfire) برای همه باز است</value>
-  </data>
-  <data name="ScanFindingHangfireOpenWhy" xml:space="preserve">
-    <value>هر کسی می‌تواند کارهای پس‌زمینهٔ اپ شما را ببیند، دوباره اجرا یا حذف کند و آرگومان‌هایشان را بخواند.</value>
-  </data>
-  <data name="ScanFindingHangfireOpenFix" xml:space="preserve">
-    <value>در Server.Api فیلتر HangfireDashboardAuthorizationFilter را در تنظیمات UseHangfireDashboard نگه دارید و آن را با فیلتری که همه را راه می‌دهد عوض نکنید.</value>
-  </data>
   <data name="ScanFindingDevMcpOpen" xml:space="preserve">
     <value>dev-mcp بدون اینکه کسی وارد شود جواب می‌دهد</value>
   </data>
@@ -13949,5 +13940,254 @@
   </data>
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>پلن</value>
+  </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>کارهای پس‌زمینه</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>ایمیل‌ها، پیامک‌ها، اعلان‌ها و کارهای تکرارشونده‌ای که اپ در پس‌زمینه اجرا می‌کند.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>در حال بارگذاری…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>به‌روز شده {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>به‌روزرسانی خودکار</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>کارهای پس‌زمینه خوانده نشد</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>کارها بر اساس وضعیت</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>تکرارشونده</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>موفق و ناموفق</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 ساعت</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 روز</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>سرورها و صف‌ها</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} worker</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>هیچ سروری کارها را اجرا نمی‌کند: تا وقتی یکی روشن شود منتظر می‌مانند.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} worker، شروع {1}، آخرین حضور {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} در انتظار، {1} در حال اجرا</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>کارهای تکرارشونده</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>کارهایی که اپ برای خودش زمان‌بندی می‌کند. «اجرای فوری» یکی را همین حالا شروع می‌کند و زمان‌بندی‌اش را نگه می‌دارد.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>کار تکرارشونده‌ای نیست</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>کار</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>زمان‌بندی</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>اجرای بعدی</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>آخرین اجرا</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>اجرای فوری</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} انتخاب شده</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>فعلاً کاری اینجا نیست</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>همهٔ کارهایی که اخیراً اجرا شدند، با موفقیت انجام شدند.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>صف</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>مدت اجرا</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>حذف کارها</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>کار #{0} حذف شود؟ دیگر اجرا نمی‌شود.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} کار حذف شود؟ دیگر اجرا نمی‌شوند.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>زمان اجرا</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>ورود به صف</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} موفق و {1} ناموفق</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>کار #{0} به صفش برگشت.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} کار به صف‌هایشان برگشتند.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>کار #{0} حذف شد.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} کار حذف شد.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} شروع شد.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>این کار دیگر وجود ندارد</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire هر کار را وقتی مهلتش تمام شود حذف می‌کند.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>زمان ایجاد</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>نگهداری تا</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>سرور کدی را که این کار اجرا می‌کند پیدا نمی‌کند، پس تا رفع این مشکل اجرا نمی‌شود: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stack trace</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>آرگومان‌ها</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>بدون آرگومان اجرا می‌شود.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>آرگومان‌ها ممکن است کد و آدرس داشته باشند، برای همین سرور ثبت می‌کند چه کسی آن‌ها را باز کرده است.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>تاریخچه</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>سرور</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>مدت انتظار</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>نتیجه</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>در صف</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>زمان‌بندی‌شده</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>در حال اجرا</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>موفق</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>ناموفق</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>منتظر</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>در صف‌هایشان منتظر یک worker آزادند.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>منتظر زمان خودشان‌اند، مثل تلاش بعدی یک کار ناموفق.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>همین حالا روی یک سرور در حال اجرا هستند.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>تمام شده‌اند. Hangfire مدتی نگهشان می‌دارد و بعد حذفشان می‌کند.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>تلاش‌هایشان تمام شده. تا وقتی دوباره اجرا یا حذفشان نکنید، اینجا می‌مانند.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>کسی یا Hangfire حذفشان کرده. مدتی نگه داشته می‌شوند و بعد از بین می‌روند.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>تلاش دوباره</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>اجرای دوباره</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} ثانیه</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} دقیقه</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} ساعت</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} روز</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>{0} دیگر</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0} پیش</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} میلی‌ثانیه</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} دقیقه و {1} ثانیه</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} ساعت و {1} دقیقه</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>هر دقیقه</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>هر {0} دقیقه</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>هر ساعت، در دقیقهٔ {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>هر {0} ساعت، در دقیقهٔ {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>هر روز ساعت {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>هر {0} ساعت {1}</value>
   </data>
 </root>

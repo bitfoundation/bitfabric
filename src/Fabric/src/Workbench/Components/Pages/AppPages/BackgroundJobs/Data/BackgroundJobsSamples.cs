@@ -177,11 +177,16 @@ public sealed class BackgroundJobsSamples
         };
     }
 
-    public PagedResponse<BackgroundJobDto> Page(BackgroundJobState state, int skip, int take)
+    public PagedResponse<BackgroundJobDto> Page(BackgroundJobState state, int skip, int take, bool? ascending)
     {
-        var list = jobs[state];
+        IEnumerable<Job> list = jobs[state];
 
-        return new([.. list.Skip(skip).Take(take).Select(Row)], list.Count);
+        if (ascending is { } up)
+        {
+            list = up ? list.OrderBy(job => job.At) : list.OrderByDescending(job => job.At);
+        }
+
+        return new([.. list.Skip(skip).Take(take).Select(Row)], jobs[state].Count);
     }
 
     public BackgroundJobDetailsDto? Find(string id)

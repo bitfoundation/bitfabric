@@ -82,12 +82,6 @@ public static partial class Program
 
         if (WritesOpenApiDocument is false)
         {
-            app.UseHangfireDashboard(options: new()
-            {
-                DarkModeEnabled = true,
-                Authorization = [new HangfireDashboardAuthorizationFilter()]
-            });
-
             app.ScheduleAppRecurringJobs();
         }
 

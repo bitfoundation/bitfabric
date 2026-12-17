@@ -170,7 +170,7 @@ public partial class ChromeShell
 
         if (manageJobs)
         {
-            management.Add(new(AppLocalizer["Background jobs"], LinkTo(PageUrls.BackgroundJobs), IconName: BitIconName.TaskManager));
+            management.Add(new(AppLocalizer[nameof(AppStrings.BackgroundJobsTitle)], LinkTo(PageUrls.BackgroundJobs), IconName: BitIconName.TaskManager));
         }
 
         if (manageAiPrompt)

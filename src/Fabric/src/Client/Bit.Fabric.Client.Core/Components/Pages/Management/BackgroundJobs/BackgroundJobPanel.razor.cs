@@ -73,25 +73,25 @@ public partial class BackgroundJobPanel
             switch (key)
             {
                 case "Queue":
-                    yield return (Localizer["Queue"], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsQueue)], value);
                     break;
                 case "ServerId":
-                    yield return (Localizer["Server"], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsServer)], value);
                     break;
                 case "EnqueueAt" when DateTimeOffset.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var runsAt):
-                    yield return (Localizer["Runs"], Text.Exact(runsAt));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsRuns)], Text.Exact(runsAt));
                     break;
                 case "Latency" when long.TryParse(value, CultureInfo.InvariantCulture, out var waited):
-                    yield return (Localizer["Waited"], Text.Duration(TimeSpan.FromMilliseconds(waited)));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsWaited)], Text.Duration(TimeSpan.FromMilliseconds(waited)));
                     break;
                 case "PerformanceDuration" when long.TryParse(value, CultureInfo.InvariantCulture, out var took):
-                    yield return (Localizer["Took"], Text.Duration(TimeSpan.FromMilliseconds(took)));
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsTook)], Text.Duration(TimeSpan.FromMilliseconds(took)));
                     break;
                 case "Result":
-                    yield return (Localizer["Result"], value);
+                    yield return (Localizer[nameof(AppStrings.BackgroundJobsResult)], value);
                     break;
                 case "ExceptionMessage" when change != LastFailure:
-                    yield return (Localizer["Error"], value);
+                    yield return (Localizer[nameof(AppStrings.Error)], value);
                     break;
             }
         }
