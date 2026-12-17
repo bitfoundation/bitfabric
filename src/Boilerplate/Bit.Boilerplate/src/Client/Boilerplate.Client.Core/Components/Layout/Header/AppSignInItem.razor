@@ -1,7 +1,7 @@
 @inherits AppComponentBase
 
 @* One way in: Sign in opens the quick sign-in dialog, and the arrow at its end the sign-in page *@
-<div class="sign-in-item">
+<div class="sign-in-item @(IconOnly ? null : "full")">
     <BitActionButton FullWidth="IconOnly is false"
                      IconOnly="IconOnly"
                      Class="sign-in"
