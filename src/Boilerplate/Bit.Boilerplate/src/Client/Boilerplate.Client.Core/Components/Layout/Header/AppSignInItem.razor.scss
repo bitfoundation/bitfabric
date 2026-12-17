@@ -1,0 +1,9 @@
+.sign-in-item {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+}
+
+::deep .sign-in {
+    min-width: 0;
+}

@@ -173,7 +173,7 @@ public class AccountUITests : AppViewPageTest
 
         await OpenAccountMenu();
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.SignInByModal, AppStrings.SignUp, AppStrings.Language })
+        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp, AppStrings.Language })
         {
             await Expect(MenuItem(name)).ToBeVisibleAsync();
         }
@@ -193,7 +193,7 @@ public class AccountUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", "?auth=signedout");
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.SignInByModal, AppStrings.SignUp })
+        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
         {
             await OpenAccountMenu();
             await Press(MenuItem(name));
@@ -255,7 +255,7 @@ public class AccountUITests : AppViewPageTest
 
         var note = Page.GetByText(WorkbenchStrings.SignInNote);
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.SignInByModal, AppStrings.SignUp })
+        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
         {
             await Press(Page.Locator("header .persona").First);
             await Press(Page.Locator(".app-menu-card").GetByRole(AriaRole.Button, new() { Name = name, Exact = true }));

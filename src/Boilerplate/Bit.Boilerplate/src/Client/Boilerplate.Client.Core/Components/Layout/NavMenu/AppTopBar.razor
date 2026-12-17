@@ -1,7 +1,7 @@
 @inherits AppComponentBase
 
-@* The sections in the middle, the way in and the account menu at the end. On a phone the sections move into a sheet that
-   rises from the bottom, opened from the bar's start. *@
+@* The sections in the middle and the account menu at the end. On a phone the sections move into a sheet that rises from
+   the bottom, opened from the bar's start. *@
 <header class="top-bar">
     <BitButton IconOnly
                Class="menu-button"
@@ -57,14 +57,6 @@
 
     <BitSpacer />
 
-    <AuthorizeView>
-        <NotAuthorized>
-            <BitButton Variant="BitVariant.Text" Href="@SignInUrl" Class="wide-only">
-                @Localizer[nameof(AppStrings.SignIn)]
-            </BitButton>
-        </NotAuthorized>
-    </AuthorizeView>
-
     <AppMenu />
 </header>
 
@@ -94,9 +86,7 @@
     <Footer>
         <AuthorizeView>
             <NotAuthorized>
-                <BitButton FullWidth Variant="BitVariant.Outline" IconName="@BitIconName.Signin" Href="@SignInUrl">
-                    @Localizer[nameof(AppStrings.SignIn)]
-                </BitButton>
+                <AppSignInItem OnClick="WrapHandled(SheetSignIn)" />
             </NotAuthorized>
         </AuthorizeView>
     </Footer>

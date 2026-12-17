@@ -26,6 +26,7 @@ public partial class AppTopBar
 
 
     [AutoInject] private History history = default!;
+    [AutoInject] private SignInModalService signInModalService = default!;
 
 
     private bool sectionsAreStale = true;
@@ -38,6 +39,8 @@ public partial class AppTopBar
     /// <summary>A page picked in the sheet, opened once the sheet's entries are gone from the history.</summary>
     private string? pendingAddress;
     private string? pendingState;
+    /// <summary>Sign in tapped in the sheet: the dialog opens once the sheet's entries are gone, since a navigation closes it.</summary>
+    private bool pendingSignIn;
     private IDisposable? locationChangingRegistration;
     private string currentPath = "/";
 
@@ -53,8 +56,6 @@ public partial class AppTopBar
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
     }
 
-
-    private string SignInUrl => $"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}";
 
     /// <summary>
     /// Built when the bar renders, once for all the entries that showed up since its last render: a group of the menu is a
@@ -113,6 +114,12 @@ public partial class AppTopBar
         sheetSection = section;
         sheetEntries = 2;
         NavigationManager.NavigateTo(NavigationManager.Uri, new NavigationOptions { HistoryEntryState = $"{SheetState}/{section.Key}" });
+    }
+
+    private async Task SheetSignIn()
+    {
+        pendingSignIn = true;
+        await history.Go(-sheetEntries);
     }
 
     /// <summary>The sheet's own back button does what the device's does.</summary>
@@ -209,6 +216,17 @@ public partial class AppTopBar
                 var address = pendingAddress;
                 pendingAddress = null;
                 NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = pendingState });
+            }
+
+            if (pendingSignIn)
+            {
+                pendingSignIn = false;
+                // After every other handler of this navigation, SignInModalService's among them, which closes its dialog on any.
+                _ = InvokeAsync(WrapHandled(async () =>
+                {
+                    await Task.Yield();
+                    await signInModalService.SignIn();
+                }));
             }
         }
 

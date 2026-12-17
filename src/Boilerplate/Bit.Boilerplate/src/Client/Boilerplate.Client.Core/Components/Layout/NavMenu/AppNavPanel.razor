@@ -13,20 +13,7 @@
         <BitStack Class="footer-stack">
             <AuthorizeView>
                 <NotAuthorized>
-                    <BitActionButton IconOnly="isNavPanelToggled"
-                                     IconName="@BitIconName.Signin"
-                                     Title="@Localizer[nameof(AppStrings.SignIn)]"
-                                     AriaLabel="@Localizer[nameof(AppStrings.SignIn)]"
-                                     Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                        @Localizer[nameof(AppStrings.SignIn)]
-                    </BitActionButton>
-                    <BitActionButton IconOnly="isNavPanelToggled"
-                                     IconName="@BitIconName.UserWindow"
-                                     OnClick="WrapHandled(ModalSignIn)"
-                                     Title="@Localizer[nameof(AppStrings.SignInByModal)]"
-                                     AriaLabel="@Localizer[nameof(AppStrings.SignInByModal)]">
-                        @Localizer[nameof(AppStrings.SignInByModal)]
-                    </BitActionButton>
+                    <AppSignInItem IconOnly="isNavPanelToggled" OnClick="WrapHandled(ModalSignIn)" />
                     @if (FeatureSwitches.SignUp)
                     {
                         <BitActionButton IconOnly="isNavPanelToggled"

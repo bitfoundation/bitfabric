@@ -126,6 +126,17 @@ header {
         position: relative;
     }
 
+    // Sign in, with the arrow to the sign-in page at its end, as the app's AppSignInItem
+    .sign-in-item {
+        gap: 0.25rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .sign-in {
+        min-width: 0;
+    }
+
     .app-version {
         position: absolute;
         inset-block-end: 0;

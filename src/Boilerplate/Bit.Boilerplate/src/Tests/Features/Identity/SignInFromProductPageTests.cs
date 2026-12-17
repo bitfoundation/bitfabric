@@ -27,11 +27,11 @@ public class SignInFromProductPageTests : AppPageTest
         Assert.AreNotEqual(0, productShortId, "There is no product to open.");
         var productPage = new Uri(server.WebAppAddress, $"{PageUrls.Product}/{productShortId}").ToString();
 
-        // From the header's Sign in, the link in the sign-in e-mail brings her back to the product page, signed in.
+        // From the sign-in page the account menu's arrow opens, the link in the sign-in e-mail brings her back to the product page, signed in.
         await Page.GotoAsync(productPage, new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
         await Page.Locator("header .app-menu .bit-drm-btn").First.ClickAsync();
-        await Page.Locator(".app-menu-callout").GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).ClickAsync();
+        await Page.Locator(".app-menu-callout").GetByRole(AriaRole.Link, new() { Name = AppStrings.OpenSignInPage, Exact = true }).ClickAsync();
 
         var email = MagicLinkSignInUtils.NewTestEmail();
         await MagicLinkSignInUtils.RequestMagicLinkAndOtpOnCurrentPanel(Page, email);

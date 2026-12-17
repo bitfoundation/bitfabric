@@ -1,0 +1,24 @@
+@inherits AppComponentBase
+
+@* One way in: Sign in opens the quick sign-in dialog, and the arrow at its end the sign-in page *@
+<div class="sign-in-item">
+    <BitActionButton FullWidth="IconOnly is false"
+                     IconOnly="IconOnly"
+                     Class="sign-in"
+                     IconName="@BitIconName.Signin"
+                     OnClick="WrapHandled(() => OnClick.InvokeAsync())"
+                     Title="@Localizer[nameof(AppStrings.SignIn)]"
+                     AriaLabel="@Localizer[nameof(AppStrings.SignIn)]">
+        @Localizer[nameof(AppStrings.SignIn)]
+    </BitActionButton>
+    @if (IconOnly is false)
+    {
+        <BitButton IconOnly
+                   Size="BitSize.Small"
+                   Variant="BitVariant.Text"
+                   Href="@SignInPageUrl"
+                   IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ArrowTallUpLeft : BitIconName.ArrowTallUpRight)"
+                   Title="@Localizer[nameof(AppStrings.OpenSignInPage)]"
+                   AriaLabel="@Localizer[nameof(AppStrings.OpenSignInPage)]" />
+    }
+</div>

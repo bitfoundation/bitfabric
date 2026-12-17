@@ -770,8 +770,8 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="SignIn" xml:space="preserve">
     <value>Sign in</value>
   </data>
-    <data name="SignInByModal" xml:space="preserve">
-    <value>Sign in (Popup)</value>
+    <data name="OpenSignInPage" xml:space="preserve">
+    <value>Open the sign-in page</value>
   </data>
     <data name="Confirm" xml:space="preserve">
     <value>Confirm</value>

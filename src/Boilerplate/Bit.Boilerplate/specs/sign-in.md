@@ -53,7 +53,7 @@ How people get an account and into it on every platform the app runs on: a passw
   - The code also reaches the user's trusted devices.
 <!--#endif-->
   - Acceptance: a reset asked for from another site's origin is refused and mails nothing.
-- **The sign-in page and the sign-in dialog.** The page (`SignInPanelType.Full`) has the password, the code, the providers, Forgot password and Sign up. The dialog (`SignInModalService`) signs in without leaving the page: it leads with a one-time code, switches to a password, and creates the account for a new address. The header's menu (Sign in (Popup), Add account) and the not-authorized page open it.
+- **The sign-in page and the sign-in dialog.** The page (`SignInPanelType.Full`) has the password, the code, the providers, Forgot password and Sign up. The dialog (`SignInModalService`) signs in without leaving the page: it leads with a one-time code, switches to a password, and creates the account for a new address. Sign in, in the account menu and the app's menu, opens it, as do Add account and the not-authorized page; the arrow at its end opens the page.
 <!--#if (module == "Sales")-->
   - So does Buy on a product page. Acceptance: a shopper signs in from a product page by the mailed link or by the code in Buy's dialog, is back on it, and the purchase goes through.
 <!--#endif-->

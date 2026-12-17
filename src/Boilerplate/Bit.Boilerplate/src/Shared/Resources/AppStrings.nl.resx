@@ -770,8 +770,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SignIn" xml:space="preserve">
     <value>Aanmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Aanmelden (Popup)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Aanmeldpagina openen</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bevestigen</value>

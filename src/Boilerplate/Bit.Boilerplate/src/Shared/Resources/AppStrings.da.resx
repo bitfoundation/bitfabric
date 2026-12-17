@@ -770,8 +770,8 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="SignIn" xml:space="preserve">
     <value>Log ind</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Log ind (pop op)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Åbn login-siden</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bekræft</value>

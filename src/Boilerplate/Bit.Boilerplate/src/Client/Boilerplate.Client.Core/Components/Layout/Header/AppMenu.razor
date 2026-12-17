@@ -54,16 +54,7 @@
                                             Presence="@(IsOnline is null ? BitPersonaPresence.None : IsOnline is true ? BitPersonaPresence.Online : BitPersonaPresence.Offline)" />
                             </Authorized>
                             <NotAuthorized>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.Signin"
-                                                 Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                    @Localizer[nameof(AppStrings.SignIn)]
-                                </BitActionButton>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.UserWindow"
-                                                 OnClick="WrapHandled(ModalSignIn)">
-                                    @Localizer[nameof(AppStrings.SignInByModal)]
-                                </BitActionButton>
+                                <AppSignInItem OnClick="WrapHandled(ModalSignIn)" />
                                 @if (FeatureSwitches.SignUp)
                                 {
                                     <BitActionButton FullWidth

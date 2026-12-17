@@ -770,8 +770,8 @@
   <data name="SignIn" xml:space="preserve">
     <value>登录</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>登录（弹出窗口）</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>打开登录页面</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>确认</value>

@@ -69,12 +69,6 @@
     --bit-DropMenu-text-background: #{$bit-color-background-secondary};
 }
 
-::deep .wide-only {
-    @include lt-md {
-        display: none;
-    }
-}
-
 ::deep .menu-button {
     @include gt-sm {
         display: none;
