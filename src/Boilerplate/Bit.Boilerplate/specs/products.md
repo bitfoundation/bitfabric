@@ -58,6 +58,7 @@ The product catalog: categories and the products in them. A project has one of t
 
 - **A price is never converted by language.** Formatting it with the viewer's own currency symbol would re-denominate the price, not translate it. The symbol is stored beside the ISO code, so no table of currency symbols lives in code.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
+- **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so BMW X3 stays X3 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
 - **A new or removed picture moves the product's version**, even when nothing else on it changes, so a form opened before it can't save over it. The open form takes the new version itself and keeps what was typed.
 - **The dashboard's other figures are samples until the app has real ones.** Products per category shows how a widget loads its own.
