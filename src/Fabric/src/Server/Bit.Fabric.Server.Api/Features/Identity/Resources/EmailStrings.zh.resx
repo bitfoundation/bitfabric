@@ -158,7 +158,7 @@
     <value>确认您的电子邮件地址</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>在 bit Fabric 中输入验证码，或一键确认。</value>
+    <value>您的验证码是 {0}。在 bit Fabric 中输入验证码，或一键确认。</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>在 bit Fabric 中输入此验证码以确认 {0}：</value>
@@ -179,7 +179,7 @@
     <value>重置您的密码</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>在重置页面输入验证码，或一键重置。</value>
+    <value>您的验证码是 {0}。在重置页面输入验证码，或一键重置。</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>我们收到了重置您密码的请求。请在重置页面输入此验证码：</value>
@@ -200,7 +200,7 @@
     <value>您的登录验证码</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>在登录页面输入验证码，或一键登录。</value>
+    <value>您的验证码是 {0}。在登录页面输入验证码，或一键登录。</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>请在登录页面输入此验证码：</value>
@@ -218,7 +218,7 @@
     <value>完成登录</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>输入此验证码以完成登录。</value>
+    <value>您的验证码是 {0}。输入此验证码以完成登录。</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>输入此验证码以完成登录：</value>
@@ -233,7 +233,7 @@
     <value>确认是您本人</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>输入此验证码，继续对您的账户进行重要更改。</value>
+    <value>您的验证码是 {0}。输入此验证码，继续对您的账户进行重要更改。</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>为了保护您的账户安全，bit Fabric 会在进行重要更改前要求输入此验证码。请在 bit Fabric 中输入：</value>

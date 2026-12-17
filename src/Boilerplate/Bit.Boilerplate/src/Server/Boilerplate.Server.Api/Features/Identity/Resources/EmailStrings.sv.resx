@@ -155,7 +155,7 @@
     <value>Bekräfta din e-postadress</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Ange koden i Boilerplate eller bekräfta med ett klick.</value>
+    <value>Din kod är {0}. Ange koden i Boilerplate eller bekräfta med ett klick.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Ange den här koden i Boilerplate för att bekräfta {0}:</value>
@@ -176,7 +176,7 @@
     <value>Återställ ditt lösenord</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Ange koden på återställningssidan eller återställ lösenordet med ett klick.</value>
+    <value>Din kod är {0}. Ange koden på återställningssidan eller återställ lösenordet med ett klick.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>Vi har fått en begäran om att återställa ditt lösenord. Ange den här koden på återställningssidan:</value>
@@ -197,7 +197,7 @@
     <value>Din inloggningskod</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Ange koden på inloggningssidan eller logga in med ett klick.</value>
+    <value>Din kod är {0}. Ange koden på inloggningssidan eller logga in med ett klick.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Ange den här koden på inloggningssidan:</value>
@@ -215,7 +215,7 @@
     <value>Slutför inloggningen</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Ange den här koden för att slutföra inloggningen.</value>
+    <value>Din kod är {0}. Ange den här koden för att slutföra inloggningen.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Ange den här koden för att slutföra inloggningen:</value>
@@ -230,7 +230,7 @@
     <value>Bekräfta att det är du</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Ange den här koden för att fortsätta med en viktig ändring av ditt konto.</value>
+    <value>Din kod är {0}. Ange den här koden för att fortsätta med en viktig ändring av ditt konto.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>För att skydda ditt konto ber Boilerplate om den här koden före en viktig ändring. Ange den i Boilerplate:</value>

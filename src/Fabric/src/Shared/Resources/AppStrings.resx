@@ -2512,6 +2512,12 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>Switch the app's look to Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Make my app look like grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Name any site whose look you like.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>What does each one cost?</value>
   </data>

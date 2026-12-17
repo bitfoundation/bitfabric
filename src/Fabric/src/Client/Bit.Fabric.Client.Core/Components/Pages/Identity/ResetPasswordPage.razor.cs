@@ -105,6 +105,13 @@ public partial class ResetPasswordPage
             requiresTwoFactor = true;
             SnackBarService.Info(e.Message);
         }
+        catch (BadRequestException e) when (e.Key is nameof(AppStrings.ExpiredToken) or nameof(AppStrings.InvalidToken))
+        {
+            // Back to the code, with Resend beside it; the new password stays typed.
+            model.Token = null;
+            isTokenEntered = false;
+            SnackBarService.Error(e.Message);
+        }
         catch (KnownException e)
         {
             SnackBarService.Error(e.Message);

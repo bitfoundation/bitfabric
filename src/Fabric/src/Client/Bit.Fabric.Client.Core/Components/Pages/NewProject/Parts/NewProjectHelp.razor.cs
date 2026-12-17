@@ -4,7 +4,7 @@ using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
 namespace Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
 
 /// <summary>
-/// The side panel behind every "Help me choose": what the question means in plain words, our advice, the prompt that changes
+/// The side panel behind every "Help me choose": what the question means in plain words, our advice, the prompts that change
 /// the answer later, the live demos and the common questions. Its content is written for someone who has never set up a
 /// project: what the choice means for their product, never how the template implements it.
 /// </summary>
@@ -13,9 +13,10 @@ public partial class NewProjectHelp
     private sealed record HelpContent(string Title,
                                       string? Lead,
                                       string? Advice,
-                                      string? Later,
+                                      IReadOnlyList<string> Later,
                                       IReadOnlyList<(string Text, string Url)> Demos,
-                                      IReadOnlyList<(string Question, string Answer)> Faq);
+                                      IReadOnlyList<(string Question, string Answer)> Faq,
+                                      string? LaterNote = null);
 
     /// <summary>
     /// The free space the project takes with no native app set up, the same the summary shows until the visitor picks one, so
@@ -37,7 +38,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpNameTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpNameLead)],
             Localizer[nameof(AppStrings.NewProjectHelpNameAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpNameLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpNameLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqRename)], Localizer[nameof(AppStrings.NewProjectFaqRenameAnswer)]),
@@ -48,7 +49,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpGoalTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalLead)],
             Localizer[nameof(AppStrings.NewProjectHelpGoalAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpGoalLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpGoalLater)]],
             [(Localizer[nameof(AppStrings.NewProjectDemoSamplePages)], "https://todo.bitfabric.co/todo")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryToReal)], Localizer[nameof(AppStrings.NewProjectFaqTryToRealAnswer)]),
@@ -60,7 +61,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpStartTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpStartLead)],
             Localizer[nameof(AppStrings.NewProjectHelpStartAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpStartLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpStartLater)]],
             [(Localizer[nameof(AppStrings.NewProjectDemoAdminPanel)], "https://adminpanel.bitfabric.co/dashboard"), (Localizer[nameof(AppStrings.NewProjectDemoStore)], "https://sales.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqAdminPanel)], Localizer[nameof(AppStrings.NewProjectFaqAdminPanelAnswer)]),
@@ -73,7 +74,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectCustomersMany)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersLead)],
             Localizer[nameof(AppStrings.NewProjectHelpCustomersAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpCustomersLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpCustomersLater)]],
             [(Localizer[nameof(AppStrings.NewProjectDemoTenants)], "https://adminpanel.bitfabric.co/dashboard")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqTryDemo)], Localizer[nameof(AppStrings.NewProjectFaqTryDemoAnswer)]),
@@ -85,7 +86,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpFeaturesTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpFeaturesLead)],
             Localizer[nameof(AppStrings.NewProjectHelpFeaturesAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpFeaturesLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpFeaturesLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqAssistantCost)], Localizer[nameof(AppStrings.NewProjectFaqAssistantCostAnswer)]),
@@ -97,7 +98,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpErrorsTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpErrorsLead)],
             Localizer[nameof(AppStrings.NewProjectHelpErrorsAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpErrorsLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpErrorsLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqErrorsCost)], Localizer[nameof(AppStrings.NewProjectFaqErrorsCostAnswer)]),
@@ -109,15 +110,16 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpLookTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpLookLead)],
             Localizer[nameof(AppStrings.NewProjectHelpLookAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpLookLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpLookLater)], Localizer[nameof(AppStrings.NewProjectHelpLookLaterSite)]],
             [],
-            []),
+            [],
+            Localizer[nameof(AppStrings.NewProjectHelpLookLaterAnySite)]),
 
         NewProjectHelpTopics.Devices => new(
             Localizer[nameof(AppStrings.NewProjectHelpDevicesTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpDevicesLead)],
             Localizer[nameof(AppStrings.NewProjectHelpDevicesAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpDevicesLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpDevicesLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqPhone)], Localizer[nameof(AppStrings.NewProjectFaqPhoneAnswer)]),
@@ -130,7 +132,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpDatabaseTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpDatabaseLead)],
             Localizer[nameof(AppStrings.NewProjectHelpDatabaseAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpDatabaseLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpDatabaseLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqInstallDatabase)], Localizer[nameof(AppStrings.NewProjectFaqInstallDatabaseAnswer)]),
@@ -142,7 +144,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpGitHubTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpGitHubLead)],
             Localizer[nameof(AppStrings.NewProjectHelpGitHubAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpGitHubLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpGitHubLater)]],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqWhoSeesCode)], Localizer[nameof(AppStrings.NewProjectFaqWhoSeesCodeAnswer)]),
@@ -153,7 +155,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpOfflineTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineLead)],
             Localizer[nameof(AppStrings.NewProjectHelpOfflineAdvice)],
-            Localizer[nameof(AppStrings.NewProjectHelpOfflineLater)],
+            [Localizer[nameof(AppStrings.NewProjectHelpOfflineLater)]],
             [(Localizer[nameof(AppStrings.NewProjectDemoOffline)], "https://todo-offline.bitfabric.co")],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqOfflineSync)], Localizer[nameof(AppStrings.NewProjectFaqOfflineSyncAnswer)]),
@@ -165,7 +167,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpLineTitle)],
             Localizer[nameof(AppStrings.NewProjectHelpLineLead)],
             null,
-            null,
+            [],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqLineSafe)], Localizer[nameof(AppStrings.NewProjectFaqLineSafeAnswer)]),
@@ -178,7 +180,7 @@ public partial class NewProjectHelp
             Localizer[nameof(AppStrings.NewProjectHelpGeneralTitle)],
             null,
             null,
-            null,
+            [],
             [],
             [
                 (Localizer[nameof(AppStrings.NewProjectFaqCode)], Localizer[nameof(AppStrings.NewProjectFaqCodeAnswer)]),

@@ -24,6 +24,14 @@ public partial class SignInPanel
         return Uri.IsAppRelativeUrl(returnUrl, requireLeadingSlash: false) ? returnUrl : PageUrls.Home;
     }
 
+    // The address typed here goes along, so the forgot password page opens on its tab with it filled in.
+    private string ForgotPasswordUrl => NavigationManager.GetUriWithQueryParameters(PageUrls.ForgotPassword, new Dictionary<string, object?>
+    {
+        ["return-url"] = GetSafeReturnUrl(),
+        ["email"] = currentTab is SignInPanelTab.Email && string.IsNullOrWhiteSpace(model.Email) is false ? model.Email : null,
+        ["phoneNumber"] = currentTab is SignInPanelTab.Phone && string.IsNullOrWhiteSpace(model.PhoneNumber) is false ? model.PhoneNumber : null
+    });
+
     [Parameter]
     public string? ReturnUrl { get; set; }
 

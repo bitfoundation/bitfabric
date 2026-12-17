@@ -2485,6 +2485,12 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>Skift appens udseende til Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Få min app til at ligne grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Nævn en hvilken som helst side, hvis udseende du kan lide.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Hvad koster hver af dem?</value>
   </data>

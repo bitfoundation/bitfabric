@@ -2461,6 +2461,12 @@
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>将应用的风格换成 Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>让我的应用看起来像 grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>说出任何一个您喜欢其风格的网站即可。</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>每种方式的费用是多少？</value>
   </data>

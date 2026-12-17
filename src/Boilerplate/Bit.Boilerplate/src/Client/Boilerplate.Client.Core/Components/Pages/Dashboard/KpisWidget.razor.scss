@@ -14,27 +14,8 @@
     flex-shrink: 0;
     font-size: 1.125rem;
     place-items: center;
-    border-radius: $bit-shape-radius-full;
-
-    &.primary {
-        color: $bit-color-primary;
-        background-color: $bit-color-primary-tint;
-    }
-
-    &.info {
-        color: $bit-color-info;
-        background-color: $bit-color-info-tint;
-    }
-
-    &.warning {
-        color: $bit-color-warning-text;
-        background-color: $bit-color-warning-tint;
-    }
-
-    &.success {
-        color: $bit-color-success-text;
-        background-color: $bit-color-success-tint;
-    }
+    border-radius: $bit-shape-radius-md;
+    background-color: $bit-color-info-tint;
 }
 
 ::deep .kpi-value {

@@ -10,7 +10,7 @@ using Boilerplate.Server.Api.Features.Tenants;
 namespace Boilerplate.Tests.Features.Products;
 
 /// <summary>
-/// The store's home page is the store's own catalog: the newest products in the spotlight, the categories that hold
+/// The store's home page is the store's own catalog: the newest products in the spotlight, those with a picture first, the categories that hold
 /// products, and the products a page at a time by name, narrowed by a category or a search, each card opening its
 /// product's page. The category and the search are in the address, so a link opens the store at them. The spotlight's
 /// arrows sit beside its dots, never over a product's picture, on a desktop and on a phone.
@@ -39,7 +39,10 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
             storeSize = await StoreProducts(dbContext).CountAsync(cancellationToken);
             twoPages = await StoreProducts(dbContext).OrderBy(p => p.Name).Take(2 * ProductsSection.PageSize).Select(p => p.Name!).ToArrayAsync(cancellationToken);
             firstPage = twoPages[..ProductsSection.PageSize];
-            newest = await StoreProducts(dbContext).OrderByDescending(p => p.ShortId).Take(6).Select(p => p.Name!).ToArrayAsync(cancellationToken);
+            // The oldest product gets a picture, so it leads the spotlight ahead of the newer ones without one.
+            var oldest = await StoreProducts(dbContext).OrderBy(p => p.ShortId).Select(p => p.Id).FirstAsync(cancellationToken);
+            await StoreProducts(dbContext).Where(p => p.Id == oldest).ExecuteUpdateAsync(s => s.SetProperty(p => p.HasPrimaryImage, true), cancellationToken);
+            newest = await StoreProducts(dbContext).OrderByDescending(p => p.HasPrimaryImage).ThenByDescending(p => p.ShortId).Take(6).Select(p => p.Name!).ToArrayAsync(cancellationToken);
             categoryNames = await StoreCategories(dbContext).Where(c => c.Products.Any()).OrderBy(c => c.Name).Select(c => c.Name!).ToArrayAsync(cancellationToken);
 
             // The last category, whose products are none of the first page's, so the grid visibly changes.
@@ -70,7 +73,7 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         var categories = Page.GetByRole(AriaRole.Group, new() { Name = AppStrings.StoreShopByCategory, Exact = true }).GetByRole(AriaRole.Button);
         await Expect(categories).ToHaveTextAsync([AppStrings.All, .. categoryNames]);
 
-        // ---- The newest products in the spotlight, its arrows clear of their pictures ----
+        // ---- The newest products in the spotlight, those with a picture first, its arrows clear of their pictures ----
         var spotlight = Page.Locator(".spotlight");
         await Expect(ProductNames(spotlight)).ToHaveTextAsync(newest);
         await AssertTheArrowsAreClearOfThePictures(spotlight);

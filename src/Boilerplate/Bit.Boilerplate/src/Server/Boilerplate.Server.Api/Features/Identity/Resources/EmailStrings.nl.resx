@@ -155,7 +155,7 @@
     <value>Bevestig je e-mailadres</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Voer de code in Boilerplate in of bevestig met één klik.</value>
+    <value>Je code is {0}. Voer de code in Boilerplate in of bevestig met één klik.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Voer deze code in Boilerplate in om {0} te bevestigen:</value>
@@ -176,7 +176,7 @@
     <value>Reset je wachtwoord</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Voer de code in op de resetpagina of reset je wachtwoord met één klik.</value>
+    <value>Je code is {0}. Voer de code in op de resetpagina of reset je wachtwoord met één klik.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>We hebben een verzoek ontvangen om je wachtwoord te resetten. Voer deze code in op de resetpagina:</value>
@@ -197,7 +197,7 @@
     <value>Je aanmeldcode</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Voer de code in op de aanmeldpagina of meld je aan met één klik.</value>
+    <value>Je code is {0}. Voer de code in op de aanmeldpagina of meld je aan met één klik.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Voer deze code in op de aanmeldpagina:</value>
@@ -215,7 +215,7 @@
     <value>Rond het aanmelden af</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Voer deze code in om het aanmelden af te ronden.</value>
+    <value>Je code is {0}. Voer deze code in om het aanmelden af te ronden.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Voer deze code in om het aanmelden af te ronden:</value>
@@ -230,7 +230,7 @@
     <value>Bevestig dat jij het bent</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Voer deze code in om door te gaan met een belangrijke wijziging in je account.</value>
+    <value>Je code is {0}. Voer deze code in om door te gaan met een belangrijke wijziging in je account.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>Om je account te beschermen, vraagt Boilerplate om deze code vóór een belangrijke wijziging. Voer hem in Boilerplate in:</value>

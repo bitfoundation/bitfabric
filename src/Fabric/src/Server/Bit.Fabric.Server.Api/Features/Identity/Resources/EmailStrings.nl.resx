@@ -158,7 +158,7 @@
     <value>Bevestig je e-mailadres</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Voer de code in bij bit Fabric, of bevestig met één klik.</value>
+    <value>Je code is {0}. Voer de code in bij bit Fabric, of bevestig met één klik.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Voer deze code in bij bit Fabric om {0} te bevestigen:</value>
@@ -179,7 +179,7 @@
     <value>Stel je wachtwoord opnieuw in</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Voer de code in op de resetpagina, of stel het opnieuw in met één klik.</value>
+    <value>Je code is {0}. Voer de code in op de resetpagina, of stel het opnieuw in met één klik.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>We hebben een verzoek gekregen om je wachtwoord opnieuw in te stellen. Voer deze code in op de resetpagina:</value>
@@ -200,7 +200,7 @@
     <value>Je aanmeldcode</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Voer de code in op de aanmeldpagina, of meld je aan met één klik.</value>
+    <value>Je code is {0}. Voer de code in op de aanmeldpagina, of meld je aan met één klik.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Voer deze code in op de aanmeldpagina:</value>
@@ -218,7 +218,7 @@
     <value>Voltooi het aanmelden</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Voer deze code in om het aanmelden te voltooien.</value>
+    <value>Je code is {0}. Voer deze code in om het aanmelden te voltooien.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Voer deze code in om het aanmelden te voltooien:</value>
@@ -233,7 +233,7 @@
     <value>Bevestig dat jij het bent</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Voer deze code in om door te gaan met een belangrijke wijziging aan je account.</value>
+    <value>Je code is {0}. Voer deze code in om door te gaan met een belangrijke wijziging aan je account.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>Om je account veilig te houden, vraagt bit Fabric om deze code vóór een belangrijke wijziging. Voer hem in bij bit Fabric:</value>

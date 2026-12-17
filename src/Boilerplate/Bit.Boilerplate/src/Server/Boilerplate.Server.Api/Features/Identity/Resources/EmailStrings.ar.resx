@@ -155,7 +155,7 @@
     <value>أكّد عنوان بريدك الإلكتروني</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>أدخل الرمز في Boilerplate، أو أكّد بنقرة واحدة.</value>
+    <value>رمزك هو {0}. أدخل الرمز في Boilerplate، أو أكّد بنقرة واحدة.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>أدخل هذا الرمز في Boilerplate لتأكيد {0}:</value>
@@ -176,7 +176,7 @@
     <value>أعد تعيين كلمة المرور</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>أدخل الرمز في صفحة إعادة التعيين، أو أعد تعيين كلمة المرور بنقرة واحدة.</value>
+    <value>رمزك هو {0}. أدخل الرمز في صفحة إعادة التعيين، أو أعد تعيين كلمة المرور بنقرة واحدة.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>تلقّينا طلبًا لإعادة تعيين كلمة المرور الخاصة بك. أدخل هذا الرمز في صفحة إعادة التعيين:</value>
@@ -197,7 +197,7 @@
     <value>رمز تسجيل الدخول الخاص بك</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>أدخل الرمز في صفحة تسجيل الدخول، أو سجّل الدخول بنقرة واحدة.</value>
+    <value>رمزك هو {0}. أدخل الرمز في صفحة تسجيل الدخول، أو سجّل الدخول بنقرة واحدة.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>أدخل هذا الرمز في صفحة تسجيل الدخول:</value>
@@ -215,7 +215,7 @@
     <value>أكمل تسجيل الدخول</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>أدخل هذا الرمز لإكمال تسجيل الدخول.</value>
+    <value>رمزك هو {0}. أدخل هذا الرمز لإكمال تسجيل الدخول.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>أدخل هذا الرمز لإكمال تسجيل الدخول:</value>
@@ -230,7 +230,7 @@
     <value>أكّد أنه أنت</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>أدخل هذا الرمز لمتابعة إجراء تغيير مهم على حسابك.</value>
+    <value>رمزك هو {0}. أدخل هذا الرمز لمتابعة إجراء تغيير مهم على حسابك.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>للحفاظ على أمان حسابك، يطلب Boilerplate هذا الرمز قبل أي تغيير مهم. أدخله في Boilerplate:</value>

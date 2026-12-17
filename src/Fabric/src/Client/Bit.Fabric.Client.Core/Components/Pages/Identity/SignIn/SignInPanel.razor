@@ -71,7 +71,7 @@
                                                     <BitStack Horizontal VerticalAlign="BitAlignment.Center">
                                                         <BitText Element="span" Typography="BitTypography.Inherit">@Localizer[nameof(AppStrings.Password)]</BitText>
                                                         <BitSpacer />
-                                                        <BitLink Href="@($"{PageUrls.ForgotPassword}?return-url={Uri.EscapeDataString(GetSafeReturnUrl())}")">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
+                                                        <BitLink Href="@ForgotPasswordUrl">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
                                                     </BitStack>
                                                 </LabelTemplate>
                                             </BitTextField>

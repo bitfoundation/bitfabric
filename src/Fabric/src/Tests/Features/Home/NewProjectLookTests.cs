@@ -94,4 +94,24 @@ public class NewProjectLookTests
         Assert.Contains(AppStrings.NewProjectOptionCaptcha, getIt.Markup, "Super technical is open.");
         Assert.DoesNotContain("Glass", getIt.Markup, "Super technical no longer lists the looks.");
     }
+
+    /// <summary>The look's Help me choose offers both ways to change it later: another look, or the look of a site the visitor likes.</summary>
+    [TestMethod, TestCategory("UITest")]
+    public async Task TheLooksHelp_Should_OfferAnotherLookAndASitesLook()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var ctx = server.CreateBunitContext();
+
+        var state = new NewProjectState();
+        state.OpenHelp(NewProjectHelpTopics.Look);
+
+        var help = ctx.Render<CascadingValue<NewProjectState>>(parameters => parameters
+            .Add(p => p.Value, state)
+            .AddChildContent<NewProjectHelp>());
+
+        Assert.AreSequenceEqual([AppStrings.NewProjectHelpLookLater, AppStrings.NewProjectHelpLookLaterSite],
+            help.FindAll("q.np-help-prompt").Select(prompt => prompt.TextContent).ToArray());
+        Assert.Contains(AppStrings.NewProjectHelpLookLaterAnySite, help.Markup);
+    }
 }

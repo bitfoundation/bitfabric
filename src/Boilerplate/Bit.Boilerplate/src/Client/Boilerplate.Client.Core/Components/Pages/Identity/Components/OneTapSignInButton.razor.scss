@@ -9,6 +9,8 @@
     min-height: $bit-size-control-lg;
     display: flex;
     justify-content: center;
+    // Google's button is a light page in a frame, and a frame inside a dark page gets a white backdrop.
+    color-scheme: light;
 }
 
 .one-tap ::deep {

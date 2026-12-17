@@ -2512,6 +2512,12 @@
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>ظاهر اپ را به Material عوض کن</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>اپ من را شبیه grok.com کن</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>هر سایتی را که ظاهرش را دوست دارید نام ببرید.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>هر کدام چقدر هزینه دارد؟</value>
   </data>

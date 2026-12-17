@@ -155,7 +155,7 @@
     <value>Bestätigen Sie Ihre E-Mail-Adresse</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Geben Sie den Code in Boilerplate ein oder bestätigen Sie mit einem Klick.</value>
+    <value>Ihr Code lautet {0}. Geben Sie den Code in Boilerplate ein oder bestätigen Sie mit einem Klick.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Geben Sie diesen Code in Boilerplate ein, um {0} zu bestätigen:</value>
@@ -176,7 +176,7 @@
     <value>Setzen Sie Ihr Passwort zurück</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Geben Sie den Code auf der Seite zum Zurücksetzen ein oder setzen Sie Ihr Passwort mit einem Klick zurück.</value>
+    <value>Ihr Code lautet {0}. Geben Sie den Code auf der Seite zum Zurücksetzen ein oder setzen Sie Ihr Passwort mit einem Klick zurück.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>Wir haben eine Anfrage zum Zurücksetzen Ihres Passworts erhalten. Geben Sie diesen Code auf der Seite zum Zurücksetzen ein:</value>
@@ -197,7 +197,7 @@
     <value>Ihr Anmeldecode</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Geben Sie den Code auf der Anmeldeseite ein oder melden Sie sich mit einem Klick an.</value>
+    <value>Ihr Code lautet {0}. Geben Sie den Code auf der Anmeldeseite ein oder melden Sie sich mit einem Klick an.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Geben Sie diesen Code auf der Anmeldeseite ein:</value>
@@ -215,7 +215,7 @@
     <value>Anmeldung abschließen</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Geben Sie diesen Code ein, um die Anmeldung abzuschließen.</value>
+    <value>Ihr Code lautet {0}. Geben Sie diesen Code ein, um die Anmeldung abzuschließen.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Geben Sie diesen Code ein, um die Anmeldung abzuschließen:</value>
@@ -230,7 +230,7 @@
     <value>Bestätigen Sie, dass Sie es sind</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Geben Sie diesen Code ein, um mit einer wichtigen Änderung an Ihrem Konto fortzufahren.</value>
+    <value>Ihr Code lautet {0}. Geben Sie diesen Code ein, um mit einer wichtigen Änderung an Ihrem Konto fortzufahren.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>Zum Schutz Ihres Kontos fragt Boilerplate vor einer wichtigen Änderung nach diesem Code. Geben Sie ihn in Boilerplate ein:</value>
