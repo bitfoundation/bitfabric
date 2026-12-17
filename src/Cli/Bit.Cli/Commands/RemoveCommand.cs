@@ -66,7 +66,7 @@ public static class RemoveCommand
             return cli.UsageError("no-folder", File.Exists(folder) ? $"{folder} is a file, not a folder." : $"{folder} doesn't exist.");
         }
 
-        var realFolder = RealPath(folder);
+        var realFolder = RealPath.Of(folder);
 
         if (KeptFolder(cli, folder, realFolder) is { } kept)
         {
@@ -338,7 +338,7 @@ public static class RemoveCommand
 
             try
             {
-                kept = RealPath(path);
+                kept = RealPath.Of(path);
             }
             catch (Exception exp) when (exp is ArgumentException or IOException or NotSupportedException or UnauthorizedAccessException)
             {
@@ -399,7 +399,7 @@ public static class RemoveCommand
         if (Directory.Exists(current) is false)
             return null;
 
-        var realCurrent = RealPath(current);
+        var realCurrent = RealPath.Of(current);
 
         if (SamePath(realCurrent, realFolder) || ProjectProcesses.IsUnder(realCurrent, realFolder))
             return null;
@@ -409,7 +409,7 @@ public static class RemoveCommand
         if (common.Succeeded is false || common.OutputLines.FirstOrDefault() is not { Length: > 0 } line)
             return null;
 
-        var repository = RealPath(Path.GetFullPath(line.Trim(), current));
+        var repository = RealPath.Of(Path.GetFullPath(line.Trim(), current));
 
         return SamePath(repository, realFolder) || ProjectProcesses.IsUnder(repository, realFolder) ? current : null;
     }
@@ -423,9 +423,9 @@ public static class RemoveCommand
 
         try
         {
-            var realTopLevel = RealPath(Path.GetFullPath(topLevel.Trim(), folder));
+            var realTopLevel = RealPath.Of(Path.GetFullPath(topLevel.Trim(), folder));
 
-            return new GitPlace(topLevel.Trim(), SamePath(realTopLevel, realFolder), RealPath(Path.GetFullPath(gitDirectory.Trim(), folder)), RealPath(Path.GetFullPath(commonDirectory.Trim(), folder)), realTopLevel);
+            return new GitPlace(topLevel.Trim(), SamePath(realTopLevel, realFolder), RealPath.Of(Path.GetFullPath(gitDirectory.Trim(), folder)), RealPath.Of(Path.GetFullPath(commonDirectory.Trim(), folder)), realTopLevel);
         }
         catch (Exception exp) when (exp is ArgumentException or IOException or NotSupportedException or UnauthorizedAccessException)
         {
@@ -605,7 +605,7 @@ public static class RemoveCommand
         {
             var gitFile = File.ReadAllText(Path.Combine(administrativeFolder, "gitdir")).Trim();
 
-            return gitFile.Length == 0 ? null : RealPath(Path.GetDirectoryName(Path.GetFullPath(gitFile, administrativeFolder))!);
+            return gitFile.Length == 0 ? null : RealPath.Of(Path.GetDirectoryName(Path.GetFullPath(gitFile, administrativeFolder))!);
         }
         catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
@@ -656,36 +656,6 @@ public static class RemoveCommand
     }
 
     private static bool SamePath(string path, string other) => string.Equals(Path.TrimEndingDirectorySeparator(path), Path.TrimEndingDirectorySeparator(other), StringComparison.OrdinalIgnoreCase);
-
-    /// <summary>
-    /// The path with every symbolic link and junction in it followed, the way git reports paths, so /tmp on macOS, a link to /private/tmp, is the same folder as git's /private/tmp.
-    /// A link's target is followed the same way, since links may be in its folders too, up to a depth that stops a cycle.
-    /// </summary>
-    private static string RealPath(string path, int depth = 0)
-    {
-        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
-        var root = Path.GetPathRoot(full) ?? "";
-        var real = root;
-
-        foreach (var part in full[root.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
-        {
-            real = Path.Combine(real, part);
-
-            try
-            {
-                if (new DirectoryInfo(real).ResolveLinkTarget(returnFinalTarget: true) is { } target)
-                {
-                    var targetPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(target.FullName));
-                    real = depth < 32 ? RealPath(targetPath, depth + 1) : targetPath;
-                }
-            }
-            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
-            {
-            }
-        }
-
-        return Path.TrimEndingDirectorySeparator(real.Length == 0 ? full : real);
-    }
 
     /// <param name="RawTopLevel">The worktree's folder the way git wrote it, for git's own commands.</param>
     /// <param name="IsRoot">The folder is the top level of its working tree, not a folder inside it.</param>

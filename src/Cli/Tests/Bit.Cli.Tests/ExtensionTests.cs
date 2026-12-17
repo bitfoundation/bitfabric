@@ -302,7 +302,7 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public async Task AWorkbench_Should_BeRememberedWithItsBoardsAndPages_ForWhenItDoesntRun()
+    public async Task AWorkbench_Should_BeRememberedWithItsTasksBoardsAndPages_ForWhenItDoesntRun()
     {
         using var host = new TestHost();
         var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
@@ -316,7 +316,7 @@ public class ExtensionTests
             ["/api/workbench"] = "{}",
             ["/api/boards"] = """[{"id":"payments","title":"Payment providers","kind":"comparison"}]""",
             ["/api/pages"] = """[{"key":"orders","title":"Orders","status":"draft"}]""",
-            ["/api/progress"] = "[]"
+            ["/api/progress"] = $$"""[{"id":"a1","page":"/progress/a1","title":"Bookings page","status":"working","needsYou":0,"steps":{"done":1,"total":8},"workingTree":{{JsonSerializer.Serialize(clone.Replace('\\', '/'))}}}]"""
         };
         using var http = new HttpClient(new Answers(answers));
         var project = new ExtensionProject(host.Services, clone);
@@ -327,6 +327,15 @@ public class ExtensionTests
         Assert.IsTrue(await finder.IsUpAsync("http://localhost:6031", TestContext.CancellationToken));
         var running = await finder.FindAsync(TestContext.CancellationToken);
         Assert.IsEmpty(finder.Stopped(running), "A Workbench that runs isn't listed as stopped too.");
+
+        var progress = answers["/api/progress"];
+        answers["/api/progress"] = "[]";
+        Assert.IsEmpty((await finder.FindAsync(TestContext.CancellationToken)).Single().Tasks, "Progress that came empty is empty.");
+        answers["/api/progress"] = progress;
+        await finder.FindAsync(TestContext.CancellationToken);
+        answers.Remove("/api/progress");
+        Assert.AreEqual("Bookings page", (await finder.FindAsync(TestContext.CancellationToken)).Single().Tasks.Single().Title,
+            "Progress that didn't come, such as past its timeout, is what bit last read, not an empty list.");
 
         File.Delete(registration);
         answers.Clear();
@@ -340,6 +349,8 @@ public class ExtensionTests
         Assert.IsTrue(known.IsThisFolder);
         Assert.AreEqual("Payment providers", known.Boards.Single().Title);
         Assert.AreEqual("Orders", known.Pages.Single().Title);
+        Assert.AreEqual("Bookings page", known.Tasks.Single().Title, "Its Progress stays in the list too, not only its boards and pages (bitfabric#826).");
+        Assert.AreEqual(new WorkbenchTaskSteps(1, 8), known.Tasks.Single().Steps);
 
         var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", "reminders")).FullName;
         var fromTheWorktree = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, worktree), http);
@@ -348,6 +359,91 @@ public class ExtensionTests
         Assert.IsEmpty(stopped.Stopped([]), "The Workbench of a folder that's gone, such as a worktree removed after its merge, is forgotten.");
         Assert.IsFalse(stopped.HasAny());
         Assert.IsEmpty(Directory.GetFiles(Path.Combine(folder, "known")));
+    }
+
+    [TestMethod]
+    public async Task EveryWindow_Should_ListEveryProgressTaskOfTheProject_RunningOrNot()
+    {
+        using var host = new TestHost();
+        var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        var gitDir = Directory.CreateDirectory(Path.Combine(clone, ".git")).FullName;
+        File.WriteAllText(Path.Combine(gitDir, "HEAD"), "ref: refs/heads/main\n");
+
+        string Worktree(string name)
+        {
+            var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", name)).FullName;
+            var worktreeGitDir = Directory.CreateDirectory(Path.Combine(gitDir, "worktrees", name)).FullName;
+            File.WriteAllText(Path.Combine(worktreeGitDir, "HEAD"), $"ref: refs/heads/feat/{name}\n");
+            File.WriteAllText(Path.Combine(worktreeGitDir, "commondir"), "../..\n");
+            File.WriteAllText(Path.Combine(worktree, ".git"), $"gitdir: {worktreeGitDir.Replace('\\', '/')}\n");
+            return worktree;
+        }
+
+        var bookings = Worktree("bookings");
+        var reminders = Worktree("reminders");
+        var invoices = Worktree("invoices");
+        static string Json(string path) => JsonSerializer.Serialize(path.Replace('\\', '/'));
+
+        // The main clone's Workbench runs, with the tasks of a chat in the clone and of one in the bookings worktree, and an
+        // older task of the same name as the bookings one's, which waits for an answer.
+        var folder = Directory.CreateDirectory(Path.Combine(host.Home, ".bitplatform", "workbenches")).FullName;
+        File.WriteAllText(Path.Combine(folder, "6031.json"), JsonSerializer.Serialize(new { port = 6031, url = "http://localhost:6031", processId = Environment.ProcessId, gitCommonDir = gitDir.Replace('\\', '/'), workingTree = clone.Replace('\\', '/') }));
+        var answers = new Dictionary<string, string>
+        {
+            ["/api/workbench"] = "{}",
+            ["/api/boards"] = "[]",
+            ["/api/pages"] = "[]",
+            ["/api/progress"] = $$"""
+                [{"id":"a1","page":"/progress/a1","title":"Port the old app","status":"working","needsYou":0,"updatedAt":"2026-12-17T10:00:00Z","workingTree":{{Json(bookings)}}},
+                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"updatedAt":"2026-12-10T10:00:00Z","workingTree":{{Json(clone)}}},
+                 {"id":"a3","page":"/progress/a3","title":"port the old app","status":"working","needsYou":1,"updatedAt":"2026-12-01T10:00:00Z","workingTree":{{Json(clone)}}}]
+                """
+        };
+        using var http = new HttpClient(new Answers(answers));
+
+        // The reminders worktree's own Workbench ran once and stopped, with a task of its own and two of the same names as
+        // the running one's: an older "Port the old app" and a newer "First deployment".
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "known")).FullName, "reminders.json"), $$"""
+            {"workingTree":{{Json(reminders)}},"gitCommonDir":{{Json(gitDir)}},"boards":[],"pages":[],
+             "tasks":[{"id":"b1","page":"/progress/b1","title":"Reminders by SMS","status":"working","needsYou":1,"updatedAt":"2026-12-16T10:00:00Z","workingTree":{{Json(reminders)}}},
+                      {"id":"b2","page":"/progress/b2","title":"Port the old app","status":"working","needsYou":0,"updatedAt":"2026-12-15T10:00:00Z","workingTree":{{Json(reminders)}}},
+                      {"id":"b3","page":"/progress/b3","title":"first deployment ","status":"working","needsYou":0,"updatedAt":"2026-12-12T10:00:00Z","workingTree":{{Json(reminders)}}}]}
+            """);
+
+        foreach (var window in new[] { clone, bookings, reminders, invoices })
+        {
+            var finder = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, window), http);
+            var running = await finder.FindAsync(TestContext.CancellationToken);
+            var tasks = WorkbenchFinder.AllTasks(running, finder.Stopped(running));
+
+            CollectionAssert.AreEquivalent(new[] { "a1", "a3", "b1", "b3" }, tasks.Select(t => t.Task.Id).ToArray(),
+                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in, and a name two of them have as the newer one's tasks, every one of them (bitfabric#826).");
+            Assert.IsNull(tasks.Single(t => t.Task.Id == "b1").Running, "The stopped Workbench's task is listed, faded.");
+            Assert.IsNull(tasks.Single(t => t.Task.Id == "b3").Running, "The newer of two tasks of the same name is listed, even when its Workbench has stopped.");
+            Assert.AreEqual("http://localhost:6031", tasks.Single(t => t.Task.Id == "a1").Running?.Url, "A running Workbench's task opens on it.");
+            Assert.AreEqual("feat/reminders", finder.Stopped(running).Single().Branch, "The stopped Workbench's branch, which the AI is asked to start its Workbench on.");
+        }
+    }
+
+    [TestMethod]
+    public void TheSameBoardOnTwoWorkbenches_Should_BeListedOnce_AsItsNewerVersion()
+    {
+        var running = new RunningWorkbench("http://localhost:6031", null, "main", true, [], [], []);
+        WorkbenchBoard Board(string id, int version, string at) => new(id, id, null, "comparison", null, new(version, DateTimeOffset.Parse(at, System.Globalization.CultureInfo.InvariantCulture), null), "Comparisons");
+
+        var boards = WorkbenchFinder.NewestBoards<RunningWorkbench?>(
+        [
+            (running, Board("payments", 1, "2026-12-10T10:00:00Z")),
+            (running, Board("orders", 3, "2026-12-11T10:00:00Z")),
+            (null, Board("payments", 2, "2026-12-15T10:00:00Z")),
+            (null, Board("orders", 2, "2026-12-09T10:00:00Z"))
+        ]);
+
+        CollectionAssert.AreEqual(new[] { "payments", "orders" }, boards.Select(b => b.Board.Id).ToArray(), "Each board once, in the order the Workbenches list them.");
+        Assert.AreEqual(2, boards[0].Board.Version!.Number, "The payments board of the other branch is newer (bitfabric#826).");
+        Assert.IsNull(boards[0].Source, "It opens on its own Workbench, faded while that one is stopped.");
+        Assert.AreEqual(3, boards[1].Board.Version!.Number);
+        Assert.AreSame(running, boards[1].Source);
     }
 
     [TestMethod]

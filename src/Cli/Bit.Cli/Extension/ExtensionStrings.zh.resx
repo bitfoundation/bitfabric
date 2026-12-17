@@ -592,6 +592,12 @@
   <data name="Open the page “{0}”" xml:space="preserve">
     <value>打开页面“{0}”</value>
   </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”" xml:space="preserve">
+    <value>启动分支“{0}”的 Workbench（如果没有文件夹检出它，先检出），然后打开它的看板“{1}”</value>
+  </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”" xml:space="preserve">
+    <value>启动分支“{0}”的 Workbench（如果没有文件夹检出它，先检出），然后打开它的页面“{1}”</value>
+  </data>
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>VS Code 如何使用你自己的模型（见其网站）</value>
   </data>

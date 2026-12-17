@@ -592,6 +592,12 @@
   <data name="Open the page “{0}”" xml:space="preserve">
     <value>Öppna sidan ”{0}”</value>
   </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”" xml:space="preserve">
+    <value>Starta Workbench för grenen ”{0}”, checka ut den om ingen mapp har den, och öppna dess tavla ”{1}”</value>
+  </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”" xml:space="preserve">
+    <value>Starta Workbench för grenen ”{0}”, checka ut den om ingen mapp har den, och öppna dess sida ”{1}”</value>
+  </data>
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>Så tar VS Code dina egna modeller, på dess webbplats</value>
   </data>

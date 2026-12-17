@@ -39,13 +39,23 @@ public sealed record WorkbenchTask(string Id, string Title, string Status, strin
 
 public sealed record WorkbenchTaskSteps(int Done, int Total);
 
-/// <summary>The boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
+/// <summary>A task as bit lists it: the Workbench it opens on, null when that one doesn't run, and the Workbench's address or folder.</summary>
+public sealed record ListedTask(WorkbenchTask Task, RunningWorkbench? Running, string Source);
+
+/// <summary>The tasks, boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
 public sealed record KnownWorkbench(string WorkingTree, string? GitCommonDir, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
 {
+    /// <summary>Its Progress tasks as bit last read them; none in a file bit wrote before it kept them.</summary>
+    public IReadOnlyList<WorkbenchTask> Tasks { get; init; } = [];
+
     public string Name => Path.GetFileName(Path.TrimEndingDirectorySeparator(WorkingTree));
 
     [JsonIgnore]
     public bool IsThisFolder { get; init; }
+
+    /// <summary>The branch its folder has checked out now, which the AI starts its Workbench on; null on a detached HEAD.</summary>
+    [JsonIgnore]
+    public string? Branch { get; init; }
 }
 
 /// <summary>
@@ -106,6 +116,42 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         => await GetAsync<JsonElement?>(url, "api/workbench", cancellationToken) is { ValueKind: JsonValueKind.Object };
 
     /// <summary>
+    /// Every Progress task of the project's Workbenches, the main clone's and each worktree's, running or stopped, whichever
+    /// folder the window is open on and whichever worktree each task works in: one VS Code window follows them all
+    /// (bitfabric#826). A task of the same name in two of them, as two branches may have, is listed once, as the one updated
+    /// last; on a tie, the running Workbench's. Tasks of the same name in one Workbench are all listed. A stopped one's are as
+    /// bit last read them.
+    /// </summary>
+    public static IReadOnlyList<ListedTask> AllTasks(IReadOnlyList<RunningWorkbench> running, IReadOnlyList<KnownWorkbench> stopped)
+    {
+        var listed = running.SelectMany(w => w.Tasks.Select(t => new ListedTask(t, w, w.Url)))
+            .Concat(stopped.SelectMany(k => k.Tasks.Select(t => new ListedTask(t, null, k.WorkingTree))))
+            .OrderByDescending(x => x.Task.UpdatedAt ?? DateTimeOffset.MinValue)
+            .DistinctBy(x => x.Task.Id)
+            .ToList();
+        var newest = listed
+            .GroupBy(x => x.Task.Title.Trim(), StringComparer.CurrentCultureIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Source, StringComparer.CurrentCultureIgnoreCase);
+
+        return [.. listed.Where(x => newest[x.Task.Title.Trim()] == x.Source)];
+    }
+
+    /// <summary>
+    /// Each board once, in the order the Workbenches and the branches list them: a board two of them have, as two branches
+    /// may, is the one with the newer version (bitfabric#826); on a tie, the one listed first.
+    /// </summary>
+    public static IReadOnlyList<(T Source, WorkbenchBoard Board)> NewestBoards<T>(IEnumerable<(T Source, WorkbenchBoard Board)> boards)
+    {
+        var listed = boards.ToList();
+        var newest = listed.GroupBy(x => x.Board.Id).ToDictionary(g => g.Key, g => g
+            .OrderByDescending(x => x.Board.Version?.At ?? DateTimeOffset.MinValue)
+            .ThenByDescending(x => x.Board.Version?.Number ?? 0)
+            .First());
+
+        return [.. listed.DistinctBy(x => x.Board.Id).Select(x => newest[x.Board.Id])];
+    }
+
+    /// <summary>
     /// The project's Workbenches that bit saw run on this computer and that don't run now, with what each had then, this
     /// folder's first. One whose folder is gone, such as a worktree removed after its merge, is forgotten.
     /// </summary>
@@ -120,15 +166,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
         foreach (var file in Directory.EnumerateFiles(folder, "*.json"))
         {
-            KnownWorkbench? known = null;
-
-            try
-            {
-                known = JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json);
-            }
-            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
-            {
-            }
+            var known = ReadKnown(file);
 
             if (known is null || SameFolder(known.GitCommonDir, project.GitCommonDirectory) is false)
                 continue;
@@ -139,9 +177,9 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
                 continue;
             }
 
-            if (known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
+            if (known.Tasks.Count + known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
             {
-                stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree) });
+                stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree), Branch = ExtensionProject.ReadBranch(known.WorkingTree) });
             }
         }
 
@@ -156,7 +194,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         try
         {
             var file = KnownFile(workingTree);
-            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, project.GitCommonDirectory, workbench.Boards, workbench.Pages), json);
+            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, project.GitCommonDirectory, workbench.Boards, workbench.Pages) { Tasks = workbench.Tasks }, json);
 
             if (File.Exists(file) && File.ReadAllText(file) == text)
                 return;
@@ -241,8 +279,24 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
 
         var isThisFolder = workingTree is not null && project.WorkingTree is not null && SameFolder(workingTree, project.WorkingTree);
 
+        // A list that didn't come, such as Progress past its timeout, is the one bit last read, so it is neither emptied
+        // on the page nor forgotten for when the Workbench stops; a list that came empty is empty.
+        var known = (boards.Result is null || pages.Result is null || tasks.Result is null) && workingTree is not null ? ReadKnown(KnownFile(workingTree)) : null;
+
         return new RunningWorkbench(registration.Url.TrimEnd('/'), workingTree, workingTree is null ? null : ExtensionProject.ReadBranch(workingTree), isThisFolder,
-            boards.Result ?? [], pages.Result ?? [], tasks.Result ?? []);
+            boards.Result ?? known?.Boards ?? [], pages.Result ?? known?.Pages ?? [], tasks.Result ?? known?.Tasks ?? []);
+    }
+
+    private static KnownWorkbench? ReadKnown(string file)
+    {
+        try
+        {
+            return File.Exists(file) ? JsonSerializer.Deserialize<KnownWorkbench>(File.ReadAllText(file), json) : null;
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or JsonException)
+        {
+            return null;
+        }
     }
 
     private static string? ProjectFolderOf(string workingTree) => Projects.ProjectKey.GitCommonDirectory(workingTree);
@@ -295,7 +349,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         if (a is null || b is null)
             return false;
 
-        static string Normalize(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path).Replace('\\', '/'));
+        static string Normalize(string path) => RealPath.Of(path).Replace('\\', '/');
 
         return string.Equals(Normalize(a), Normalize(b), OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
     }

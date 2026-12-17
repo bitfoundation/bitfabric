@@ -592,6 +592,12 @@
   <data name="Open the page “{0}”" xml:space="preserve">
     <value>Öffne die Seite „{0}“</value>
   </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”" xml:space="preserve">
+    <value>Starte die Workbench des Branches „{0}“, checke ihn aus, wenn ihn kein Ordner hat, und öffne sein Board „{1}“</value>
+  </data>
+  <data name="Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”" xml:space="preserve">
+    <value>Starte die Workbench des Branches „{0}“, checke ihn aus, wenn ihn kein Ordner hat, und öffne seine Seite „{1}“</value>
+  </data>
   <data name="How VS Code takes your own models, on its site" xml:space="preserve">
     <value>Wie VS Code Ihre eigenen Modelle nutzt, auf seiner Website</value>
   </data>

@@ -5,9 +5,10 @@ using Microsoft.AspNetCore.Components;
 namespace Bit.Cli.Extension.Components.Parts;
 
 /// <summary>
-/// Every task, board and page of the project's Workbenches in one list, grouped as the Workbench groups them, with one search
-/// over all of them. Those of a Workbench that doesn't run look faded, and picking one copies what to ask the AI, which
-/// starts it (vscode-extension.md, Your Workbench).
+/// Every task, board and page of the project's Workbenches, and every board and page of its branches, the ones only on
+/// origin included, in one list, grouped as the Workbench groups them, with one search over all of them. Those of a
+/// Workbench that doesn't run look faded, and picking one copies what to ask the AI, which starts it, checking out its
+/// branch first where no folder has it (vscode-extension.md, Your Workbench; bitfabric#826).
 /// </summary>
 public partial class WorkbenchPanel
 {
@@ -25,6 +26,8 @@ public partial class WorkbenchPanel
 
     [Inject] private WorkbenchFinder Finder { get; set; } = default!;
 
+    [Inject] private WorkbenchBranches Branches { get; set; } = default!;
+
     [Inject] private CliServices Cli { get; set; } = default!;
 
     /// <summary>Its number among the bit tab's steps; none where it leads the tab.</summary>
@@ -32,8 +35,11 @@ public partial class WorkbenchPanel
 
     private IReadOnlyList<RunningWorkbench>? workbenches;
 
-    /// <summary>The project's Workbenches that bit saw run and that don't run now, with the boards and pages they had.</summary>
+    /// <summary>The project's Workbenches that bit saw run and that don't run now, with the tasks, boards and pages they had.</summary>
     private IReadOnlyList<KnownWorkbench> stopped = [];
+
+    /// <summary>The project's branches with the boards and pages their Workbench lists, but those whose Workbench runs.</summary>
+    private IReadOnlyList<WorkbenchBranch> branches = [];
 
     private Section tasks = Section.Empty;
     private Section boards = Section.Empty;
@@ -61,7 +67,7 @@ public partial class WorkbenchPanel
     /// <summary>The Workbench the section headers open: this folder's when it runs, else another that runs.</summary>
     private RunningWorkbench? Primary => workbenches?.FirstOrDefault();
 
-    private bool HasFaded => boards.Entries.Concat(pages.Entries).Any(e => e.Running is null);
+    private bool HasFaded => tasks.Entries.Concat(boards.Entries).Concat(pages.Entries).Any(e => e.Running is null);
 
     private bool IsEmpty => tasks.Count + boards.Count + pages.Count == 0;
 
@@ -105,6 +111,7 @@ public partial class WorkbenchPanel
         {
             workbenches = await Finder.FindAsync(stopping.Token);
             stopped = Finder.Stopped(workbenches);
+            branches = WorkbenchBranches.Besides(await ReadBranchesAsync(), workbenches);
             Build();
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
@@ -116,43 +123,76 @@ public partial class WorkbenchPanel
         await InvokeAsync(StateHasChanged);
     }
 
+    /// <summary>The branches as git has them, after a fetch now and then; those it last read when git fails, so the Workbenches still show.</summary>
+    private async Task<IReadOnlyList<WorkbenchBranch>> ReadBranchesAsync()
+    {
+        try
+        {
+            return await Branches.ReadAsync(stopping.Token);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            Cli.Log.Write($"Couldn't read the project's branches: {exp}");
+            return branches;
+        }
+    }
+
     /// <summary>
-    /// One list from every Workbench, this folder's first and the running before the stopped, so a board or a page two of them
-    /// have is taken from the first. Groups keep the order the Workbench lists them in.
+    /// One list from every Workbench, this folder's first and the running before the stopped, then from every branch, so a
+    /// board two of them have is the newer one and a page two of them have is taken from the first. Groups keep the order
+    /// the Workbench lists them in.
     /// </summary>
     private void Build()
     {
-        List<(RunningWorkbench? Running, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)> sources =
+        List<Source> sources =
         [
-            .. workbenches!.Where(w => w.IsThisFolder).Select(w => ((RunningWorkbench?)w, w.Boards, w.Pages)),
-            .. stopped.Where(k => k.IsThisFolder).Select(k => ((RunningWorkbench?)null, k.Boards, k.Pages)),
-            .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => ((RunningWorkbench?)w, w.Boards, w.Pages)),
-            .. stopped.Where(k => k.IsThisFolder is false).Select(k => ((RunningWorkbench?)null, k.Boards, k.Pages))
+            .. workbenches!.Where(w => w.IsThisFolder).Select(w => new Source(w, null, w.Boards, w.Pages)),
+            .. stopped.Where(k => k.IsThisFolder).Select(k => new Source(null, null, k.Boards, k.Pages)),
+            .. workbenches!.Where(w => w.IsThisFolder is false).Select(w => new Source(w, null, w.Boards, w.Pages) { Elsewhere = w.Branch }),
+            .. stopped.Where(k => k.IsThisFolder is false).Select(k => new Source(null, null, k.Boards, k.Pages) { Elsewhere = k.Branch }),
+            .. branches.Select(b => new Source(null, b, b.Boards, b.Pages) { Elsewhere = ElsewhereThan(b) })
         ];
 
-        tasks = Section.Of("tasks", workbenches!
-            .SelectMany(w => TasksOf(w).Select(t => (Workbench: w, Task: t)))
-            .OrderByDescending(x => x.Task.NeedsYou > 0)
+        // A task of a stopped Workbench shows faded, as it was last read; only one that runs can take the user's answer.
+        tasks = Section.Of("tasks", WorkbenchFinder.AllTasks(workbenches!, stopped)
+            .OrderByDescending(x => x.Running is not null && x.Task.NeedsYou > 0)
             .ThenByDescending(x => x.Task.IsOpen)
             .ThenByDescending(x => x.Task.UpdatedAt)
-            .Select(x => new Entry($"task:{x.Workbench.Url}:{x.Task.Id}", x.Task.Title, null, TaskState(x.Task),
+            .Select(x => new Entry($"task:{x.Source}:{x.Task.Id}", x.Task.Title, null, TaskState(x.Task),
                                    x.Task.NeedsYou > 0 ? BitIconName.Ringer : x.Task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark,
-                                   x.Workbench, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Task.NeedsYou > 0)));
+                                   x.Running, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Running is not null && x.Task.NeedsYou > 0)));
 
-        boards = Section.Of("boards", sources
-            .SelectMany(s => s.Boards.Select(b => (s.Running, Board: b)))
-            .DistinctBy(x => x.Board.Id)
-            .Select(x => new Entry($"board:{x.Board.Id}", x.Board.Title, x.Board.Summary, x.Board.Version is { } version ? $"v{version.Number}" : null,
-                                   BitIconName.BulletedList, x.Running, BoardsPath + x.Board.Id, L["Open the board “{0}”", x.Board.Title], x.Board.Group,
-                                   x.Board.Kind is "guide" ? null : L["Delete the board “{0}”", x.Board.Title])));
+        boards = Section.Of("boards", WorkbenchFinder.NewestBoards(sources.SelectMany(s => s.Boards.Select(b => (s, b))))
+            .Select(x => new Entry($"board:{x.Board.Id}", x.Board.Title, x.Board.Summary, Meta(x.Board.Version is { } version ? $"v{version.Number}" : null, x.Source.Branch),
+                                   BitIconName.BulletedList, x.Source.Running, BoardsPath + x.Board.Id,
+                                   x.Source.Elsewhere is { } branch
+                                       ? L["Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its board “{1}”", branch, x.Board.Title]
+                                       : L["Open the board “{0}”", x.Board.Title],
+                                   x.Board.Group,
+                                   x.Board.Kind is "guide" || ElsewhereThan(x.Source.Branch) is not null ? null : L["Delete the board “{0}”", x.Board.Title].Value)));
 
         pages = Section.Of("pages", sources
-            .SelectMany(s => s.Pages.Select(p => (s.Running, Page: p)))
+            .SelectMany(s => s.Pages.Select(p => (Source: s, Page: p)))
             .DistinctBy(x => x.Page.Key)
-            .Select(x => new Entry($"page:{x.Page.Key}", x.Page.Title, null, x.Page.StatusText is { } status ? L[status].Value : null,
-                                   BitIconName.Page, x.Running, PagesPath + x.Page.Key, L["Open the page “{0}”", x.Page.Title], x.Page.Group,
-                                   L["Delete the page “{0}”", x.Page.Title])));
+            .Select(x => new Entry($"page:{x.Page.Key}", x.Page.Title, null, Meta(x.Page.StatusText is { } status ? L[status].Value : null, x.Source.Branch),
+                                   BitIconName.Page, x.Source.Running, PagesPath + x.Page.Key,
+                                   x.Source.Elsewhere is { } branch
+                                       ? L["Start the Workbench of the branch “{0}”, checking it out if no folder has it, and open its page “{1}”", branch, x.Page.Title]
+                                       : L["Open the page “{0}”", x.Page.Title],
+                                   x.Page.Group,
+                                   ElsewhereThan(x.Source.Branch) is not null ? null : L["Delete the page “{0}”", x.Page.Title].Value)));
     }
+
+    /// <summary>A row's version or status, and the branch it comes from when no Workbench lists it.</summary>
+    private static string? Meta(string? meta, WorkbenchBranch? branch)
+        => branch is null ? meta : string.Join(" · ", new[] { meta, branch.Name }.OfType<string>());
+
+    /// <summary>
+    /// The name of the branch a board or a page comes from when that isn't the one this window's folder has checked out: the AI
+    /// starts that branch's Workbench, from the folder that has it or after checking it out. Bit deletes nothing on another branch.
+    /// </summary>
+    private string? ElsewhereThan(WorkbenchBranch? branch)
+        => branch is not null && WorkbenchFinder.SameFolder(branch.WorkingTree, Project.WorkingTree) is false ? branch.Name : null;
 
     /// <summary>The section's groups as they show: on a search, only what matches, in full; otherwise each group's first few, or all of it once opened.</summary>
     private IEnumerable<(Group Group, IReadOnlyList<Entry> Shown)> Visible(Section section)
@@ -245,10 +285,6 @@ public partial class WorkbenchPanel
         }
     }
 
-    /// <summary>This folder's tasks: a task is one session's, and a session works in one worktree. One that names no folder shows everywhere.</summary>
-    private IEnumerable<WorkbenchTask> TasksOf(RunningWorkbench workbench) => workbench.Tasks
-        .Where(t => t.WorkingTree is null ? workbench.IsThisFolder || workbenches!.Count == 1 : WorkbenchFinder.SameFolder(t.WorkingTree, Project.WorkingTree));
-
     private string TaskState(WorkbenchTask task) => task switch
     {
         { NeedsYou: 1 } => L["A question waits for you"],
@@ -273,6 +309,15 @@ public partial class WorkbenchPanel
     private sealed record Entry(string Key, string Title, string? Detail, string? Meta, string IconName, RunningWorkbench? Running, string Path, string Ask, string? GroupTitle, string? DeleteAsk = null, bool Waits = false);
 
     private sealed record Group(string Key, string? Title, IReadOnlyList<Entry> Entries);
+
+    /// <summary>
+    /// Where boards and pages come from: a running Workbench, one bit saw run, or a branch as git has it. <see cref="Elsewhere"/>
+    /// is the branch whose Workbench the AI starts for one of its rows, when that isn't this folder's.
+    /// </summary>
+    private sealed record Source(RunningWorkbench? Running, WorkbenchBranch? Branch, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
+    {
+        public string? Elsewhere { get; init; }
+    }
 
     private sealed record Section(IReadOnlyList<Group> Groups)
     {

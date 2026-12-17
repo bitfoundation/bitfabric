@@ -31,6 +31,12 @@ public sealed record ProcessSpec
     /// <summary>Ends the process when bit ends, even when bit is stopped by its process id, such as a public link that mustn't outlive bit share.</summary>
     public bool EndsWithBit { get; init; }
 
+    /// <summary>
+    /// Leaves the command, what it writes and its exit out of bit's log, for one that runs every few seconds or writes whole
+    /// files, such as the extension reading the project's branches with git. A timeout is still logged; the caller logs a failure.
+    /// </summary>
+    public bool Quiet { get; init; }
+
     public string CommandLine => string.Join(' ', new[] { FileName }.Concat(Arguments).Select(Quote));
 
     public string Attempt
@@ -152,7 +158,10 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
         var stopwatch = Stopwatch.StartNew();
         var executable = FindExecutable(spec.FileName) ?? spec.FileName;
 
-        log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
+        if (spec.Quiet is false)
+        {
+            log.Write($"> {spec.CommandLine}{(spec.WorkingDirectory is null ? "" : $"   (in {spec.WorkingDirectory})")}");
+        }
 
         var startInfo = CreateStartInfo(executable, spec);
         startInfo.UseShellExecute = false;
@@ -183,7 +192,11 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
                 }
             }
 
-            log.Write(line);
+            if (spec.Quiet is false)
+            {
+                log.Write(line);
+            }
+
             (isError && spec.OnErrorLine is not null ? spec.OnErrorLine : spec.OnOutputLine)?.Invoke(line);
         }
 
@@ -244,7 +257,10 @@ public sealed class ProcessRunner(CliEnvironment environment, CliLog log) : IPro
             return new ProcessResult { ExitCode = -1, Output = output.ToString(), Duration = stopwatch.Elapsed, TimedOut = true };
         }
 
-        log.Write($"  exited with {process.ExitCode} in {stopwatch.Elapsed.TotalSeconds:0.0}s");
+        if (spec.Quiet is false)
+        {
+            log.Write($"  exited with {process.ExitCode} in {stopwatch.Elapsed.TotalSeconds:0.0}s");
+        }
 
         lock (outputLock)
         {

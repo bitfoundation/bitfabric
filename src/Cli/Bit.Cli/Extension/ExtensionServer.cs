@@ -79,6 +79,7 @@ public static class ExtensionServer
         builder.Services.AddSingleton(project);
         builder.Services.AddSingleton(new HttpClient());
         builder.Services.AddSingleton<WorkbenchFinder>();
+        builder.Services.AddSingleton<WorkbenchBranches>();
         builder.Services.AddSingleton<ExtensionLicense>();
         builder.Services.AddSingleton<ExtensionAnnouncement>();
         builder.Services.AddScoped<ExtensionActions>();
