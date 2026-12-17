@@ -33,7 +33,10 @@ Technical settings, such as connection strings, keys and the email and SMS servi
 <!--#endif-->
   - **Sign-up** (`FeatureSwitches:SignUp`, on): off, no way in creates an account (`sign-in.md`).
   - **Birthdate and gender** (`FeatureSwitches:BirthDateAndGender`, on): off, the profile doesn't ask for them, and what a user saved before stays (`profile-and-privacy.md`).
-  - Acceptance: with sign-up off, signing up, or asking a one-time code or a magic link for a new address, creates no account, while an account that exists still confirms and signs in<!--#if (signalR == true)-->; with voice calls off, a new call is refused and never reaches the AI provider; with the AI chat for signed-in users, a visitor's question never reaches the model<!--#endif-->.
+  - Acceptance: with sign-up off, signing up, or asking a one-time code or a magic link for a new address, creates no account, while an account that exists still confirms and signs in.
+<!--#if (signalR == true)-->
+  - Acceptance: with voice calls off, a new call is refused and never reaches the AI provider, and with the AI chat for signed-in users, a visitor's question never reaches the model.
+<!--#endif-->
 - **BevTools' Features tab** (`AppFeaturesPanel`) shows each switch and each feature of `AppFeatures`, and whether it is on for the signed-in user now, for whoever supports a user. The switches are the values the app read when it started.
 - **Read-only examples.** The Quota tab of the User groups and Users pages, and the App settings page, for settings and for feature switches, each have a collapsed Examples area: a few ideas of what the page can hold, such as projects a user can create, a maintenance banner or guest checkout, with a line saying they are examples and that a developer adds real ones in code. They can't be changed or saved. They are one list, `CapabilityExamples`' `examples`: a project deletes its rows to take them away.
 - **A saved value applies at once on the server that saved it**, and within 5 minutes on every other instance of the server and on Server.Web. The web app picks it up from the next page it loads, and the apps on devices from their next start: a running session keeps the settings it started with.
