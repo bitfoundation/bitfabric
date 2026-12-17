@@ -81,3 +81,8 @@
         gap: 0.75rem;
     }
 }
+
+// While a modal dialog is open, such as the sign-in popup a phone shows full screen, the button would cover what it shows.
+:root:has([role="dialog"][aria-modal="true"]) section ::deep .open-panel-button {
+    visibility: hidden;
+}

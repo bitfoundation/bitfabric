@@ -644,7 +644,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Välkommen</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Fortsätt med ditt</value>
+    <value>Logga in för att fortsätta</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Fortsätt</value>

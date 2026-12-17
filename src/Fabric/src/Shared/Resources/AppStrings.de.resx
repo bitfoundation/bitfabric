@@ -644,7 +644,7 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Willkommen</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Fortfahren mit Ihrem</value>
+    <value>Melden Sie sich an, um fortzufahren</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Fortfahren</value>

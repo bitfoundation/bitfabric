@@ -644,7 +644,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Bienvenue</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Continuer avec votre</value>
+    <value>Connectez-vous pour continuer</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Continuer</value>

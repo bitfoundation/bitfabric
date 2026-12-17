@@ -6,15 +6,15 @@
 }
 
 <section>
-    <BitStack HorizontalAlign="BitAlignment.Center" FillContent Gap="2rem">
-        <BitStack>
+    <BitStack HorizontalAlign="BitAlignment.Center" FillContent Size="BitSize.Large">
+        <BitStack Size="BitSize.Small">
             <BitText Typography="BitTypography.H4">@(string.Format(Localizer[nameof(AppStrings.OtpPanelTitle)], emailOrPhone))</BitText>
             <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground" Class="app-latin-digits">
                 @(string.Format(Localizer[nameof(AppStrings.OtpPanelSubtitle)], emailOrPhone, hasEmail ? Model.Email : Model.PhoneNumber))
             </BitText>
         </BitStack>
 
-        <BitStack FillContent Gap="2rem">
+        <BitStack FillContent Size="BitSize.Large">
             <BitStack HorizontalAlign="BitAlignment.Center">
                 <BitOtpInput @bind-Value="Model.Otp"
                              AutoFocus
@@ -40,7 +40,7 @@
 
             @if (hasEmail)
             {
-                <BitStack Horizontal Gap="2rem" HorizontalAlign="BitAlignment.Center">
+                <BitStack Horizontal Size="BitSize.Large" HorizontalAlign="BitAlignment.Center">
                     <BitLink Href="https://www.gmail.com" Target="_blank">
                         <BitStack Horizontal>
                             <BitImage Src="_content/Bit.Fabric.Client.Core/images/icons/gmail-icon.png" />
