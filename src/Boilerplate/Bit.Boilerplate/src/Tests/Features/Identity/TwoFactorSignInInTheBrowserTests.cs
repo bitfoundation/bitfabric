@@ -5,7 +5,8 @@ namespace Boilerplate.Tests.Features.Identity;
 /// <summary>
 /// Two-factor sign-in as a user meets it in a real browser: she sets up an authenticator app once the code mailed to her
 /// confirms it is her, is asked for its code at her next sign-in, can step back from that question, and once signed in
-/// with both factors can turn two-factor off and delete her account without being asked for another code.
+/// with both factors can turn two-factor off without being asked for another code; then the mailed code alone signs her
+/// in again, and deleting her account asks for none either.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class TwoFactorSignInInTheBrowserTests : AppPageTest
@@ -61,18 +62,23 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await Expect(freshPage).ToHaveURLAsync(server.WebAppAddress.ToString());
         await Expect(freshPage.Locator(".bit-prs.persona").First).ToContainTextAsync(user.Email);
 
-        // A two-factor sign-in counts as a recent proof, so turning two-factor off asks for no code...
+        // A two-factor sign-in counts as a recent proof, so turning two-factor off asks for no code.
         await freshPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}");
         await freshPage.GetByRole(AriaRole.Tab, new() { Name = AppStrings.TfaDisable2faHeader, Exact = true }).ClickAsync();
         await freshPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaDisable2faButtonText }).ClickAsync();
         await Expect(BitSnackBarUtils.GetSnackBar(freshPage, AppStrings.TwoFactorAuthenticationDisabled)).ToBeVisibleAsync();
 
-        // ...and neither does deleting the account, which signs her out.
-        await freshPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
-        await freshPage.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
-        await freshPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
-        await freshPage.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
-        await Expect(freshPage).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+        // That signs her out of every device again, this one included, so she goes on in a third browser: the mailed code
+        // alone signs her in now, and that sign-in is a recent proof too, so deleting the account asks for no code.
+        await using var thirdBrowser = await NewBrowserContext(server);
+        var thirdPage = await thirdBrowser.NewPageAsync();
+        await MagicLinkSignInUtils.SignInAgainViaMagicLinkOtp(thirdPage, server, user.Email, cancellationToken);
+
+        await thirdPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
+        await thirdPage.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
+        await thirdPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
+        await thirdPage.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
+        await Expect(thirdPage).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
         var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured;
         Assert.ContainsSingle(email => email.IsTo(user.Email) && email.Kind is CapturedEmailKind.ElevatedAccess, emails,
