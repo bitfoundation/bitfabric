@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>Construido en la app: las pantallas ahora son las propias páginas de la app.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Tu actividad</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>Tu actividad</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>Sistemas de diseño</value>
     </data>

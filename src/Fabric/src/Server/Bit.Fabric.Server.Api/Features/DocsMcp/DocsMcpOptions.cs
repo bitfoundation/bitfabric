@@ -17,7 +17,7 @@ public class DocsMcpOptions
 
 /// <summary>
 /// The source code index the FindBitPlatformSymbols, SearchBitPlatformCode and GetBitPlatformSymbolSource tools read: the
-/// codebase-memory command line over the sources of the newest tag of bitfoundation/bitplatform, a prerelease included.
+/// codebase-memory command line over the sources of the newest tag BitPlatformTags gives, a prerelease included.
 /// </summary>
 public class DocsMcpCodeIndexOptions
 {
