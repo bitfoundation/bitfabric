@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Det här är ett exempelsvar. I appen kommer svaret från din servers AI-modell, som också kan öppna sidor, byta tema eller språk och visa produkter.</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Bakgrundsjobb</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Administration &gt; Bakgrundsjobb: appens jobb räknade och i diagram per status, varje status lista med ett jobbs detaljer, Försök igen och Ta bort, de återkommande jobben med Kör nu och servrarna som kör dem.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>Vad som väntar, körs, lyckades och misslyckades</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Fel</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>Några</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>Inga</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>En dålig timme</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Servrar</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>Två körs</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>Ingen körs</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Jobbdetaljer</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>Ett misslyckat jobb</value>
+    </data>
 </root>

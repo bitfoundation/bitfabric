@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dette er et eksempel på et svar. I appen kommer svaret fra din servers AI-model, som også kan åbne sider, skifte tema eller sprog og vise produkter.</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Baggrundsjob</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Administration &gt; Baggrundsjob: appens job talt og vist i diagram efter tilstand, hver tilstands liste med et jobs detaljer, Prøv igen og Slet, de tilbagevendende job med Kør nu og de servere, der kører dem.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>Hvad der venter, kører, lykkedes og mislykkedes</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Fejl</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>Nogle få</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>En dårlig time</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Servere</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>To kører</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>Ingen kører</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Jobdetaljer</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>Et mislykket job</value>
+    </data>
 </root>

@@ -76,10 +76,10 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
     /// <summary>What putting a job of this state back in its queue is called; null where it is already there.</summary>
     public string? RequeueLabel(BackgroundJobState state) => state switch
     {
-        BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsRetry)],
-        BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsRunNow)],
+        BackgroundJobState.Failed => localizer[nameof(AppStrings.BackgroundJobsRetry)].Value,
+        BackgroundJobState.Scheduled => localizer[nameof(AppStrings.BackgroundJobsRunNow)].Value,
         BackgroundJobState.Enqueued => null,
-        _ => localizer[nameof(AppStrings.BackgroundJobsRunAgain)]
+        _ => localizer[nameof(AppStrings.BackgroundJobsRunAgain)].Value
     };
 
     public static bool CanDelete(BackgroundJobState state) => state is not BackgroundJobState.Deleted;

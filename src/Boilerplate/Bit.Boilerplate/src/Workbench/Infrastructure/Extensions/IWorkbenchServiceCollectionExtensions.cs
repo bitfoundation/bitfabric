@@ -5,7 +5,9 @@ using Microsoft.Extensions.Localization;
 using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Shared.Features.Audit;
+using Boilerplate.Shared.Features.BackgroundJobs;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 //#if (module == "Admin")
 using Boilerplate.Shared.Features.Dashboard;
 using Boilerplate.Shared.Features.Products;
@@ -37,8 +39,9 @@ public static class IWorkbenchServiceCollectionExtensions
             //#endif
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
-            // user and attachment controllers and the device's passkeys, the dashboard on a sample product catalog, and the
-            // activity log and the Products page on the activity log's sample rows.
+            // user and attachment controllers and the device's passkeys, the dashboard on a sample product catalog, the
+            // activity log and the Products page on the activity log's sample rows, and the Background jobs page on the sample
+            // jobs of BackgroundJobsSamples.
             services.AddScoped<SettingsSampleAccount>();
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
@@ -48,6 +51,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IAdsService, WorkbenchAdsService>();
             //#endif
             services.AddScoped<IAuditController, WorkbenchAuditController>();
+            services.AddScoped<IBackgroundJobsController, WorkbenchBackgroundJobsController>();
             //#if (module == "Admin")
             services.AddScoped<IDashboardController, WorkbenchDashboardController>();
             services.AddScoped<IProductController, WorkbenchProductController>();

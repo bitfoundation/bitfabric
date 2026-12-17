@@ -267,7 +267,7 @@
                                  AriaLabel="@Text.StateLabel(selected)">
                         <EmptyTemplate>
                             <BitEmptyState IconName="@BackgroundJobsText.StateIcon(selected)" Title="@Localizer[nameof(AppStrings.BackgroundJobsEmpty)]"
-                                           Description="@(selected is BackgroundJobState.Failed ? Localizer[nameof(AppStrings.BackgroundJobsNoneFailed)] : null)" />
+                                           Description="@(selected is BackgroundJobState.Failed ? Localizer[nameof(AppStrings.BackgroundJobsNoneFailed)].Value : null)" />
                         </EmptyTemplate>
                         <ChildContent>
                             <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.Name)" Title="@Localizer[nameof(AppStrings.BackgroundJobsJob)]" Width="280px" Sortable="false" RowHeader>

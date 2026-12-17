@@ -4,6 +4,8 @@ using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard;
 using Boilerplate.Workbench.Components.Pages.AppPages.Products;
 //#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
+using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
+using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Boilerplate.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
@@ -177,6 +179,36 @@ public static class WorkbenchPageCatalog
                 [
                     new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
                     new(ActivityLogHost.Open, nameof(WorkbenchStrings.AuditPanelOpen))
+                ])
+            ]
+        },
+        new(BackgroundJobsHost.PageKey,
+            nameof(WorkbenchStrings.BackgroundJobsTitle),
+            nameof(WorkbenchStrings.BackgroundJobsDescription),
+            BitIconName.TaskManager,
+            // The app's own page, on the sample jobs (See BackgroundJobsHost).
+            typeof(BackgroundJobsHost),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitChart", "BitPanel", "BitTimeline"],
+            nameof(WorkbenchStrings.BackgroundJobsCaption))
+        {
+            Switches =
+            [
+                new(BackgroundJobsSamples.FailuresSwitch, nameof(WorkbenchStrings.BackgroundJobsFailures),
+                [
+                    new(BackgroundJobsSamples.SomeFailures, nameof(WorkbenchStrings.BackgroundJobsFailuresSome)),
+                    new(BackgroundJobsSamples.NoFailures, nameof(WorkbenchStrings.BackgroundJobsFailuresNone)),
+                    new(BackgroundJobsSamples.ManyFailures, nameof(WorkbenchStrings.BackgroundJobsFailuresMany))
+                ]),
+                new(BackgroundJobsSamples.ServersSwitch, nameof(WorkbenchStrings.BackgroundJobsServers),
+                [
+                    new(BackgroundJobsSamples.ServersRunning, nameof(WorkbenchStrings.BackgroundJobsServersRunning)),
+                    new(BackgroundJobsSamples.ServersStopped, nameof(WorkbenchStrings.BackgroundJobsServersStopped))
+                ]),
+                new(BackgroundJobsHost.JobSwitch, nameof(WorkbenchStrings.BackgroundJobsJob),
+                [
+                    new("closed", nameof(WorkbenchStrings.AuditPanelClosed)),
+                    new(BackgroundJobsHost.Open, nameof(WorkbenchStrings.BackgroundJobsJobFailed))
                 ])
             ]
         },

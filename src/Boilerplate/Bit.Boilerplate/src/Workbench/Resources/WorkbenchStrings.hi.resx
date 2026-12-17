@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>यह एक नमूना उत्तर है। ऐप में उत्तर आपके सर्वर के AI मॉडल से आता है, जो पेज खोल सकता है, थीम या भाषा बदल सकता है और उत्पाद दिखा सकता है।</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>बैकग्राउंड जॉब</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>प्रबंधन &gt; बैकग्राउंड जॉब: ऐप के जॉब स्थिति के अनुसार गिने और चार्ट में, हर स्थिति की सूची और किसी जॉब का विवरण, फिर से चलाएँ और हटाएँ, बार-बार चलने वाले जॉब और अभी चलाएँ, और उन्हें चलाने वाले सर्वर।</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>क्या प्रतीक्षा में है, चल रहा है, सफल हुआ और विफल हुआ</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>विफलताएँ</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>कुछ</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>एक बुरा घंटा</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>सर्वर</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>दो चल रहे हैं</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>कोई नहीं चल रहा</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>जॉब का विवरण</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>एक विफल जॉब</value>
+    </data>
 </root>
