@@ -1,27 +1,99 @@
+@*+:cnd:noEmit*@
 @inherits AppComponentBase
 
-<BitInfiniteScrolling ItemsProvider="LoadProducts" PageSize="10" Class="products-inf-scr" ScrollerSelector="body" LastElementHeight="96px" Preload>
-    <ItemTemplate Context="product">
-        <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(product.PageUrl)" NoUnderline Class="product-item">
-            <BitCard FullSize>
-                <BitStack Class="product-stack">
-                    <ProductImage Src="@GetProductImageUrl(product)" Alt="@product.PrimaryImageAltText" Width="100%" />
-                    <BitText>@product.Name</BitText>
-                    <div>@((MarkupString)product.DescriptionHTML!)</div>
-                    <BitText Typography="BitTypography.H6">@product.FormattedPrice</BitText>
+<section @ref="sectionRef" class="products-section" aria-labelledby="products-section-title">
+    <div class="header">
+        <BitText Typography="BitTypography.H5" Element="h2" Id="products-section-title" Class="@(TitleIsCategoryName ? "app-latin-digits" : null)">@Title</BitText>
+        @if (CountText is not null)
+        {
+            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@CountText</BitText>
+        }
+        @if (string.IsNullOrEmpty(SearchText) is false)
+        {
+            <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Cancel" OnClick="WrapHandled(ClearSearch)">
+                @Localizer[nameof(AppStrings.StoreClearSearch)]
+            </BitButton>
+        }
+    </div>
+
+    @if (categories is { Count: > 0 })
+    {
+        <div class="categories" role="group" aria-label="@Localizer[nameof(AppStrings.StoreShopByCategory)]">
+            <BitTag Text="@Localizer[nameof(AppStrings.All)]"
+                    Selected="CategoryId is null"
+                    SelectedChanged="WrapHandled((bool _) => SelectCategory(null))" />
+            @foreach (var category in categories)
+            {
+                <BitTag @key="category.Id"
+                        Text="@category.Name"
+                        Class="app-latin-digits"
+                        Selected="CategoryId == category.Id"
+                        SelectedChanged="WrapHandled((bool selected) => SelectCategory(selected ? category : null))" />
+            }
+        </div>
+    }
+
+    @if (loadFailed && products is not { Count: > 0 })
+    {
+        <div class="state">
+            <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]</BitText>
+            <BitButton AutoLoading OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+        </div>
+    }
+    else if (isLoading is false && products is { Count: 0 })
+    {
+        <div class="state">
+            <BitIcon IconName="@BitIconName.Search" Size="BitSize.Large" Color="BitColor.SecondaryForeground" />
+            @if (string.IsNullOrEmpty(SearchText))
+            {
+                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.NoProductsToShow)]</BitText>
+            }
+            else
+            {
+                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.StoreNoSearchResults), SearchText]</BitText>
+                <BitStack Horizontal Wrap FitHeight HorizontalAlign="BitAlignment.Center" Gap="0.5rem">
+                    <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(ClearSearch)">@Localizer[nameof(AppStrings.StoreClearSearch)]</BitButton>
+                    @*#if (signalR == true)*@
+                    <FeatureView Access="FeatureSwitches.AiChat">
+                        <BitButton IconName="@BitIconName.Robot" OnClick="WrapHandled(AskAiAssistant)">@Localizer[nameof(AppStrings.StoreAskAiAssistant)]</BitButton>
+                    </FeatureView>
+                    @*#endif*@
                 </BitStack>
-            </BitCard>
-        </BitLink>
-    </ItemTemplate>
-    <LoadingTemplate>
-        <BitCard FullSize Class="product-item">
-            <BitStack Class="product-stack">
-                <BitShimmer Height="200px" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="1rem" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="1rem" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="1rem" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="2rem" Background="BitColor.PrimaryBackground" />
-            </BitStack>
-        </BitCard>
-    </LoadingTemplate>
-</BitInfiniteScrolling>
+            }
+        </div>
+    }
+    else
+    {
+        <ul class="grid">
+            @foreach (var product in products ?? [])
+            {
+                <li @key="product.Id">
+                    <ProductCard Product="product" />
+                </li>
+            }
+            @if (isLoading)
+            {
+                @foreach (var placeholder in Enumerable.Range(0, PageSize))
+                {
+                    <li @key="placeholder"><ProductCard /></li>
+                }
+            }
+        </ul>
+
+        @if (loadFailed)
+        {
+            <div class="state">
+                <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(AppStrings.ProductsCouldNotBeLoaded)]</BitText>
+                <BitButton AutoLoading OnClick="WrapHandled(LoadMore)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+            </div>
+        }
+        else if (hasMore && isLoading is false)
+        {
+            <div class="more">
+                <BitButton Variant="BitVariant.Outline" AutoLoading OnClick="WrapHandled(LoadMore)">
+                    @Localizer[nameof(AppStrings.StoreShowMore)]
+                </BitButton>
+            </div>
+        }
+    }
+</section>

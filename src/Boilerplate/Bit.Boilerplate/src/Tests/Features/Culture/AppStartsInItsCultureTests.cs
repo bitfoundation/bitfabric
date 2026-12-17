@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Collections.Concurrent;
 
 namespace Boilerplate.Tests.Features.Culture;
@@ -54,7 +55,11 @@ public class AppStartsInItsCultureTests : AppPageTest
             await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Language), defaultCulture));
             await Page.GetByText(CultureInfoManager.SupportedCultures.Single(supported => supported.Culture.Name == otherCulture.Name).DisplayName, new() { Exact = true }).ClickAsync();
 
+            //#if (module == "Sales")
+            await Expect(Page.GetByText(Localized(nameof(AppStrings.StoreHeroMessage), otherCulture))).ToBeVisibleAsync();
+            //#else
             await Expect(Page.GetByText(Localized(nameof(AppStrings.HomeMessage), otherCulture))).ToBeVisibleAsync();
+            //#endif
             if (otherCulture.TextInfo.IsRightToLeft)
             {
                 await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", new Regex("^rtl$", RegexOptions.IgnoreCase));

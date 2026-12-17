@@ -40,10 +40,11 @@ The product catalog: categories and the products in them. A project has one of t
   - Acceptance: with no products it says "No products yet" and asks for a category and its products (`/pages/dashboard?data=empty`); while loading it shows the chart's placeholder (`/pages/dashboard?data=loading`).
 <!--#endif-->
 <!--#if (module == "Sales")-->
-- **The store's home page** shows the first six products by name in a carousel, then every product, ten more as the shopper scrolls, each with its picture, name, description and price, opening its page.
-  - Acceptance: when the products fail to load, the carousel says so and offers Try again; an empty catalog says "No products to show right now." instead.
+- **The store's home page** puts the products first: a search box and Shop now beside a spotlight of the six newest products, then the store's promises (delivery, returns and support), the categories that hold products, and every product as a card, twelve at a time with Show more. A card shows the product's picture, name, category and price, and opens its page.
+  - Acceptance: the spotlight's arrows sit below its pictures, never on them, on a phone and a desktop. A category shows only its products and how many it holds. A search shows the products whose name or category holds the words, in every category, and Clear search brings back the rest. When the products fail to load, the page says so and offers Try again; an empty catalog says "No products to show right now." instead, and a search that finds nothing says so.
+  - The category and the search are in the address, `/?category=<category id>&q=<text>`, so a link opens the store at them, prerendered and scrolled to the products; a product's page links to its category this way. Picking a category or searching replaces the address rather than adding a step to Back, and the cache keeps a page for each address.
 <!--#if (signalR == true)-->
-  - Its search box opens the AI chat (`ai-chat.md`).
+  - Ask our AI assistant, beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty (`ai-chat.md`).
 <!--#endif-->
 - **A product's page** (`/product/<short number>`) shows its picture, name, category, description, price and Buy, then up to ten similar products and ten others of its category. An unknown number shows the not-found page.
 - **Buy** asks a shopper who isn't signed in to sign in, in a dialog, then confirms the purchase.
@@ -58,6 +59,7 @@ The product catalog: categories and the products in them. A project has one of t
 
 - **A price is never converted by language.** Formatting it with the viewer's own currency symbol would re-denominate the price, not translate it. The symbol is stored beside the ISO code, so no table of currency symbols lives in code.
 - **A category with products can't be deleted, by the api and by the database**, so a delete that races a new product still can't take products along.
+- **What the store typed keeps its digits.** A product's or category's name and a product's description show the digits they were typed in, in every language, so BMW X3 stays X3 on a Persian page, while prices, counts and dates take the language's own digits. They carry the `app-latin-digits` class wherever they are shown.
 <!--#if (module == "Admin")-->
 - **A new or removed picture moves the product's version**, even when nothing else on it changes, so a form opened before it can't save over it. The open form takes the new version itself and keeps what was typed.
 - **The dashboard's other figures are samples until the app has real ones.** Products per category shows how a widget loads its own.
@@ -68,6 +70,10 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
+- **The home page shows what the server has**: its products and the categories that hold one. The store's promises are the only fixed content, sample texts a project rewrites for its business.
+- **Shoppers get the categories from the products' api**, anonymous and cached like the products: the Categories api is for the people who run the store and asks for their permission.
+- **The spotlight never plays by itself**: the shopper steps through it.
+- **An address with a category or a search names the whole store as its canonical page**, so search engines index the home page once rather than once per category and search.
 <!--#endif-->
 
 ## Open questions

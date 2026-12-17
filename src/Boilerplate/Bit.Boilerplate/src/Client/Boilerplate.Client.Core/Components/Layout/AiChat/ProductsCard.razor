@@ -9,12 +9,14 @@
             <BitText Typography="BitTypography.Subtitle2" Weight="BitFontWeight.Semibold">@Shown?.Title</BitText>
         </BitStack>
 
-        @* Numbered, so the user can say "the second one", in a voice call too. The best match gets the big picture. *@
+        @* Numbered, so the user can say "the second one", in a voice call too. The best match gets the big picture. The number
+           is in the page's digits and the name in those it was typed with, so the title is a template of its own. *@
         @for (var i = 0; i < products.Count; i++)
         {
             var recommendation = products[i];
             var product = recommendation.Product;
-            var name = $"{i + 1}. {product.Name}";
+            var number = i + 1;
+            var name = $"{number}. {product.Name}";
             var image = product.GetPrimaryMediumImageUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc;
 
             if (i is 0)
@@ -24,9 +26,14 @@
                          CoverRatio="16 / 9"
                          Class="product"
                          Href="@product.PageUrl"
-                         Title="@name"
-                         Subtitle="@product.CategoryName"
-                         Classes="@(new() { Title = "product-name", Cover = "product-cover" })">
+                         AriaLabel="@name"
+                         Classes="@(new() { Cover = "product-cover" })">
+                    <HeaderTemplate>
+                        <div class="product-header">
+                            <BitText Element="div" Typography="BitTypography.Subtitle1" Weight="BitFontWeight.Semibold" Class="product-name">@(number). <span class="app-latin-digits">@product.Name</span></BitText>
+                            <BitText Element="div" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="app-latin-digits">@product.CategoryName</BitText>
+                        </div>
+                    </HeaderTemplate>
                     <FloatingActions>
                         <BitTag Size="BitSize.Small" Color="BitColor.Primary" Text="@Localizer[nameof(AppStrings.AiChatProductsBestMatch)]" />
                     </FloatingActions>
@@ -80,9 +87,14 @@
                      Size="BitSize.Small"
                      Class="product"
                      Href="@product.PageUrl"
-                     Title="@name"
-                     Subtitle="@($"{product.FormattedPrice} · {product.CategoryName}")"
-                     Classes="@(new() { Title = "product-name", Cover = "product-cover" })">
+                     AriaLabel="@name"
+                     Classes="@(new() { Cover = "product-cover" })">
+                <HeaderTemplate>
+                    <div class="product-header">
+                        <BitText Element="div" Typography="BitTypography.Subtitle2" Weight="BitFontWeight.Semibold" Class="product-name">@(number). <span class="app-latin-digits">@product.Name</span></BitText>
+                        <BitText Element="div" Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@product.FormattedPrice · <span class="app-latin-digits">@product.CategoryName</span></BitText>
+                    </div>
+                </HeaderTemplate>
                 <Cover>
                     <BitImage MaximizeFrame
                               ImageFit="BitImageFit.Contain"

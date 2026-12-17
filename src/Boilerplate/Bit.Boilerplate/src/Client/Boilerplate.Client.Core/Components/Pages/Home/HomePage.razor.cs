@@ -75,10 +75,90 @@ public partial class HomePage
         (BitIconName.Shield, Localizer[nameof(AppStrings.HomeFeatureSecure)], Localizer[nameof(AppStrings.HomeFeatureSecureText)])
     ];
     //#endif
-    //#if (module == "Sales" && signalR == true)
-    private async Task HandleOnSearchBoxClick()
+    //#if (module == "Sales")
+    /// <summary>
+    /// The address keeps the category the shopper picked and what they searched for, <c>/?category={id}&amp;q={text}</c>,
+    /// so a link, such as a product page's to its category, opens the store at them.
+    /// </summary>
+    public const string CategoryQueryKey = "category";
+
+    /// <inheritdoc cref="CategoryQueryKey"/>
+    public const string SearchQueryKey = "q";
+
+    /// <summary>Read as text, so an address with a broken id opens the whole store rather than failing.</summary>
+    [SupplyParameterFromQuery(Name = CategoryQueryKey)] private string? CategoryInUrl { get; set; }
+
+    [SupplyParameterFromQuery(Name = SearchQueryKey)] private string? SearchInUrl { get; set; }
+
+    private ProductsSection productsSection = default!;
+
+    /// <summary>What the search box holds, typed but not yet searched for.</summary>
+    private string? searchText;
+
+    private string? searchTextFromAddress;
+
+    private Guid? CategoryId => Guid.TryParse(CategoryInUrl, out var categoryId) ? categoryId : null;
+
+    /// <summary>What the products below are searched for.</summary>
+    private string? AppliedSearchText => string.IsNullOrWhiteSpace(SearchInUrl) ? null : SearchInUrl.Trim();
+
+    private (string IconName, string Title, string Text)[] Promises =>
+    [
+        (BitIconName.DeliveryTruck, Localizer[nameof(AppStrings.StorePromiseDelivery)], Localizer[nameof(AppStrings.StorePromiseDeliveryText)]),
+        (BitIconName.ReturnToSession, Localizer[nameof(AppStrings.StorePromiseReturns)], Localizer[nameof(AppStrings.StorePromiseReturnsText)]),
+        //#if (signalR == true)
+        (BitIconName.Robot, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)]),
+        //#else
+        (BitIconName.Headset, Localizer[nameof(AppStrings.StorePromiseSupport)], Localizer[nameof(AppStrings.StorePromiseSupportText)])
+        //#endif
+    ];
+
+    private (string Title, string Text, string? Href)[] BitFabricPoints =>
+    [
+        (Localizer[nameof(AppStrings.StartYourOwn)], Localizer[nameof(AppStrings.StartYourOwnMessage)], null),
+        (Localizer[nameof(AppStrings.WorksWithYourAIAgent)], Localizer[nameof(AppStrings.WorksWithYourAIAgentMessage)], "https://bitfabric.co/for"),
+        (Localizer[nameof(AppStrings.YoursFromTheStart)], Localizer[nameof(AppStrings.YoursFromTheStartMessage)], "https://bitfabric.co")
+    ];
+
+    protected override async Task OnParamsSetAsync()
     {
-        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS);
+        await base.OnParamsSetAsync();
+
+        // The box shows what an address searched for, and is left as it is while the shopper types.
+        if (AppliedSearchText != searchTextFromAddress)
+        {
+            searchText = searchTextFromAddress = AppliedSearchText;
+        }
+    }
+
+    private void Search(string? text)
+    {
+        var search = string.IsNullOrWhiteSpace(text) ? null : text.Trim();
+
+        // A search from the top of the page is for the whole store; the categories narrow its results down after.
+        ShowInAddress(search is null ? CategoryId : null, search);
+    }
+
+    private void ClearSearch() => Search(null);
+
+    /// <summary>In place of the current entry, so Back leaves the store rather than stepping through every category picked.</summary>
+    private void ShowInAddress(Guid? categoryId, string? search)
+    {
+        NavigationManager.NavigateTo(NavigationManager.GetUriWithQueryParameters(new Dictionary<string, object?>
+        {
+            [CategoryQueryKey] = categoryId,
+            [SearchQueryKey] = search
+        }), replace: true);
+    }
+
+    private Task ShopNow() => productsSection.ScrollIntoView();
+    //#endif
+    //#if (module == "Sales" && signalR == true)
+
+    /// <summary>The AI chat takes what the box holds, or a sample question of its own when it's empty.</summary>
+    private void AskAiAssistant()
+    {
+        PubSubService.Publish(ClientAppMessages.SEARCH_PRODUCTS, searchText);
     }
     //#endif
 }

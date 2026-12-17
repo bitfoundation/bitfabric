@@ -3483,6 +3483,74 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>客户邀请朋友，双方都能获得奖励。</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>找到你的下一辆车</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>每款车型价格清晰，送货上门，需要时随时为你提供帮助。</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>立即选购</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>新品上架</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>为什么选择我们</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>免费送货</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>3 到 5 个工作日送货上门。</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>轻松退货</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>改变主意了？30 天内可退回。</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>随时帮助</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>我们的 AI 助手全天候解答你的问题。</value>
+    <!--#else -->
+    <value>我们的团队会在一天内解答你的问题。</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>全部商品</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>按类别选购</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} 件商品</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 件商品</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>“{0}”的搜索结果</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>没有与“{0}”匹配的商品。</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>显示更多</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>询问我们的 AI 助手</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
     <data name="NavMenuMain" xml:space="preserve">

@@ -131,7 +131,11 @@ public class VisitorPreferencesTests : AppPageTest
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         await ExpectCulture(pickedCulture);
+        //#if (module == "Sales")
+        await Expect(Page.GetByText(Localized(nameof(AppStrings.StoreHeroMessage), pickedCulture))).ToBeVisibleAsync();
+        //#else
         await Expect(Page.GetByText(Localized(nameof(AppStrings.HomeMessage), pickedCulture))).ToBeVisibleAsync();
+        //#endif
 
         await Page.ReloadAsync();
         await Page.WaitForBlazorInteractive();

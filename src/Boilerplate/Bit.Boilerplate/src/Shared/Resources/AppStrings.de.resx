@@ -3483,6 +3483,74 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunden laden Freunde ein und beide erhalten eine Belohnung.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Finden Sie Ihr nächstes Auto</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Jedes Modell mit klarem Preis, bis vor die Haustür geliefert, und Hilfe, wann immer Sie sie brauchen.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Jetzt einkaufen</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Neuheiten</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Darum bei uns einkaufen</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Kostenlose Lieferung</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>Bis vor die Haustür in 3 bis 5 Werktagen.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Einfache Rückgabe</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Doch nicht das Richtige? Innerhalb von 30 Tagen zurücksenden.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>Hilfe rund um die Uhr</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Unser KI-Assistent beantwortet Ihre Fragen, Tag und Nacht.</value>
+    <!--#else -->
+    <value>Unser Team beantwortet Ihre Fragen innerhalb eines Tages.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alle Produkte</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Nach Kategorie einkaufen</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} Produkte</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 Produkt</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Ergebnisse für „{0}“</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Keine Produkte passen zu „{0}“.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Mehr anzeigen</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Unseren KI-Assistenten fragen</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
     <data name="NavMenuMain" xml:space="preserve">

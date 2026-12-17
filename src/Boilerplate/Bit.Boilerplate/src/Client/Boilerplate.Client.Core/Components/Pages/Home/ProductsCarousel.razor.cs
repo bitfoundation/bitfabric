@@ -9,7 +9,7 @@ public partial class ProductsCarousel
 
     private bool loadFailed;
     private bool isLoading = true;
-    private IEnumerable<ProductDto>? carouselProducts;
+    private List<ProductDto>? products;
 
 
     protected override async Task OnInitAsync()
@@ -19,7 +19,7 @@ public partial class ProductsCarousel
         await LoadAsync();
     }
 
-    // A failed request and an empty catalogue are different things, and the carousel must not show one as the other.
+    // A failed request and an empty catalogue are different things, and the spotlight must not show one as the other.
     private async Task LoadAsync()
     {
         loadFailed = false;
@@ -27,25 +27,23 @@ public partial class ProductsCarousel
 
         try
         {
-            carouselProducts = await productViewController
-                                        .WithQuery(new ODataQuery
-                                        {
-                                            Top = 6,
-                                            OrderBy = nameof(ProductDto.Name)
-                                        })
-                                        .Get(CurrentCancellationToken);
+            // The newest first, by the short number, which grows with each product added.
+            products = await productViewController
+                                .WithQuery(new ODataQuery
+                                {
+                                    Top = 6,
+                                    OrderBy = $"{nameof(ProductDto.ShortId)} desc"
+                                })
+                                .Get(CurrentCancellationToken);
         }
         catch (Exception exp)
         {
             loadFailed = true;
-            ExceptionHandler.Handle(exp);
+            ExceptionHandler.Handle(exp, displayKind: ExceptionDisplayKind.None);
         }
         finally
         {
             isLoading = false;
         }
     }
-
-
-    private string? GetProductImageUrl(ProductDto product) => product.GetPrimaryMediumImageUrl(AbsoluteServerAddress);
 }

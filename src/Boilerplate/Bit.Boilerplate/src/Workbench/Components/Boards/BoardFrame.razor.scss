@@ -29,7 +29,7 @@
 
 // The app's rule for app-latin-digits needs the page itself in Persian, so a Persian board in another language's Workbench repeats it.
 .board:lang(fa) ::deep .app-latin-digits {
-    --bit-tpg-font-family: var(--app-preset-font-family), "Vazirmatn";
+    --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
     font-family: var(--bit-tpg-font-family);
 }
 

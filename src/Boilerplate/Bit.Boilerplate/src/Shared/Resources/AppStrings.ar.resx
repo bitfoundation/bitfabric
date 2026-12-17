@@ -3483,6 +3483,74 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>اعثر على سيارتك القادمة</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>كل طراز بسعر واضح، يصلك حتى باب منزلك، ومساعدة متى احتجت إليها.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>تسوّق الآن</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>وصل حديثًا</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>لماذا تتسوق معنا</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>توصيل مجاني</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>حتى باب منزلك خلال 3 إلى 5 أيام عمل.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>إرجاع سهل</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>غيّرت رأيك؟ أعده خلال 30 يومًا.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>مساعدة في أي وقت</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>يجيب مساعدنا بالذكاء الاصطناعي عن أسئلتك ليلًا ونهارًا.</value>
+    <!--#else -->
+    <value>يجيب فريقنا عن أسئلتك خلال يوم واحد.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>كل المنتجات</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>تسوّق حسب الفئة</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>المنتجات: {0}</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>منتج واحد</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>نتائج البحث عن «{0}»</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>لا توجد منتجات تطابق «{0}».</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>مسح البحث</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>عرض المزيد</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>اسأل مساعدنا بالذكاء الاصطناعي</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
     <data name="NavMenuMain" xml:space="preserve">

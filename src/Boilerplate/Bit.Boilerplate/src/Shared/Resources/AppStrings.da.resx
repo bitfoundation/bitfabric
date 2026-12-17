@@ -3483,6 +3483,74 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunderne inviterer venner, og begge får en belønning.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Find din næste bil</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Alle modeller med en klar pris, leveret til døren, og hjælp, når du har brug for det.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Shop nu</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Nyheder</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Derfor handler du hos os</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Gratis levering</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>Til døren på 3 til 5 hverdage.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Nem returnering</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Fortrudt? Send den tilbage inden for 30 dage.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>Hjælp når som helst</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Vores AI-assistent besvarer dine spørgsmål døgnet rundt.</value>
+    <!--#else -->
+    <value>Vores team besvarer dine spørgsmål inden for en dag.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alle produkter</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Køb efter kategori</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} produkter</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 produkt</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Resultater for »{0}«</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Ingen produkter matcher »{0}«.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Ryd søgning</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Vis flere</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Spørg vores AI-assistent</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
     <data name="NavMenuMain" xml:space="preserve">
