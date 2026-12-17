@@ -1,5 +1,159 @@
 [
     {
+        "version": "11.2.0-pre-02",
+        "releasedOn": "2026-12-17",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Code",
+                        "title": { "en": "bit in every VS Code window", "fa": "bit در هر پنجرهٔ VS Code" },
+                        "text": {
+                            "en": "bit's own extension shows in every VS Code window and offers to open your project's folder when none is open. Creating or setting up a project adds Claude Code next to it, and bit's extension helps you pick another AI and add it to VS Code.",
+                            "fa": "extension خود bit در هر پنجرهٔ VS Code دیده می‌شود و وقتی پوشه‌ای باز نیست پیشنهاد می‌کند پوشهٔ پروژه‌تان را باز کند. ساختن یا آماده کردن یک پروژه Claude Code را هم کنارش اضافه می‌کند، و extension خود bit کمکتان می‌کند AI دیگری انتخاب و به VS Code اضافه کنید."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Your AI builds on what your app already has", "fa": "AI شما روی آنچه اپ‌تان دارد می‌سازد" },
+                        "text": {
+                            "en": "Every new project lists its over 400 features in one file. Before your AI builds what you ask for, it looks for it there and in your code, so it extends what your app already has instead of writing it again. A feature that comes with an option your project was made without says so, and your AI brings it in.",
+                            "fa": "هر پروژهٔ تازه بیش از ۴۰۰ امکانش را در یک فایل فهرست می‌کند. AI شما پیش از ساختن آنچه می‌خواهید، اول آنجا و در کدتان دنبالش می‌گردد، تا آنچه اپ‌تان از قبل دارد را گسترش دهد، نه اینکه از نو بنویسدش. امکانی که با گزینه‌ای می‌آید که پروژه‌تان بدون آن ساخته شده، این را می‌گوید، و AI شما آن را به پروژه می‌آورد."
+                        }
+                    },
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "Your Workbench shows more", "fa": "Workbench شما بیشتر نشان می‌دهد" },
+                        "text": {
+                            "en": "Your project's Workbench, on your own computer, shows your app's pages on sample data before they're built. Its AI chat panel now answers with a sample, so you can design around it, and its guides now also show how to change your database with no downtime and how to run the iOS app from Windows.",
+                            "fa": "Workbench پروژهٔ شما، روی کامپیوتر خودتان، صفحه‌های اپ‌تان را پیش از ساخته شدن با دادهٔ نمونه نشان می‌دهد. پنل گفتگوی AI آن حالا با یک پاسخ نمونه جواب می‌دهد تا بتوانید طراحی را بر اساس آن پیش ببرید، و راهنماهایش حالا این را هم نشان می‌دهند که چطور database را بی‌آنکه اپ از دسترس خارج شود تغییر دهید و چطور اپ iOS را از Windows اجرا کنید."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "Health",
+                        "title": { "en": "A status page that shows what fails now", "fa": "status pageی که نشان می‌دهد الان چه چیزی کار نمی‌کند" },
+                        "text": {
+                            "en": "When one part of your app stays down, your status page, which bit Fabric hosts for you, shows that part down and the rest as working again, instead of an outage everywhere until the incident closes.",
+                            "fa": "وقتی یک بخش از اپ شما از کار افتاده می‌ماند، status page شما، که bit Fabric برایتان میزبانی می‌کند، همان بخش را از کار افتاده و بقیه را دوباره در حال کار نشان می‌دهد، نه قطعی همه‌جا تا وقتی incident بسته شود."
+                        }
+                    },
+                    {
+                        "icon": "Sync",
+                        "title": { "en": "Updates your users don't notice", "fa": "به‌روزرسانی‌هایی که کاربرانتان متوجهشان نمی‌شوند" },
+                        "text": {
+                            "en": "A page a visitor already has open keeps working after you publish a new version, and its forms still send. When a page kept from before can't go on, its Reload button brings a fresh one.",
+                            "fa": "صفحه‌ای که بازدیدکننده از قبل باز کرده، بعد از اینکه نسخهٔ تازه‌ای منتشر می‌کنید هم کار می‌کند و فرم‌هایش همچنان ارسال می‌شوند. وقتی صفحه‌ای که از قبل مانده نتواند ادامه دهد، دکمهٔ Reload آن یک صفحهٔ تازه می‌آورد."
+                        }
+                    },
+                    {
+                        "icon": "Devices2",
+                        "title": { "en": "Test and Production apps side by side", "fa": "اپ‌های Test و Production کنار هم" },
+                        "text": {
+                            "en": "On one computer, the Windows and Linux apps of your Test and Production versions are programs of their own, so each keeps its own sign-in, settings and data. On a phone, a link to each one's website opens its own app.",
+                            "fa": "روی یک کامپیوتر، اپ‌های Windows و Linux نسخه‌های Test و Production شما هر کدام برنامهٔ جداگانه‌ای هستند، پس هر کدام ورود، تنظیمات و دادهٔ خودش را نگه می‌دارد. روی گوشی، لینک وب‌سایت هر کدام اپ خود همان را باز می‌کند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+                "highlights": [
+                    {
+                        "icon": "TouchPointer",
+                        "title": { "en": "Sign in with one tap", "fa": "ورود با یک لمس" },
+                        "text": {
+                            "en": "Under the sign-in and sign-up buttons, a one-tap button signs your users in with Google on your website and in your Android app, and with Apple in your iPhone and iPad apps, through the device's own prompt instead of a browser page. Two-factor sign-in still applies, and nobody signs up this way while sign-up is turned off.",
+                            "fa": "زیر دکمه‌های ورود و ثبت‌نام، یک دکمهٔ یک‌لمسی کاربرانتان را روی وب‌سایت و در اپ Android با Google، و در اپ‌های iPhone و iPad با Apple وارد می‌کند، با پنجرهٔ خود دستگاه به‌جای یک صفحهٔ مرورگر. ورود دومرحله‌ای همچنان برقرار است، و تا وقتی ثبت‌نام خاموش است کسی از این راه ثبت‌نام نمی‌کند."
+                        }
+                    },
+                    {
+                        "icon": "MailCheck",
+                        "title": { "en": "Codes that arrive, and fewer fake accounts", "fa": "کدهایی که می‌رسند، و حساب‌های جعلی کمتر" },
+                        "text": {
+                            "en": "When a texted code is slow to come, your users can have the same code sent by WhatsApp or Telegram, once you connect them. Sign-up refuses throwaway email addresses, and an address with a +tag or Gmail's dots signs in to the existing account instead of making a second one.",
+                            "fa": "وقتی کدی که با پیامک فرستاده شده دیر می‌رسد، کاربرانتان می‌توانند همان کد را از راه WhatsApp یا Telegram بگیرند، وقتی آنها را وصل کرده باشید. ثبت‌نام نشانی‌های ایمیل یک‌بارمصرف را نمی‌پذیرد، و نشانی‌ای با +tag یا نقطه‌های Gmail به همان حساب موجود وارد می‌شود، نه اینکه حساب دومی بسازد."
+                        }
+                    },
+                    {
+                        "icon": "History",
+                        "title": { "en": "See who changed what, and when", "fa": "ببینید چه کسی، چه چیزی را، کی تغییر داد" },
+                        "text": {
+                            "en": "Your app keeps an activity log of every change to its data, field by field, of sign-ins, failed ones included, and of what admins grant. Users see their own in Settings, admins see the whole log and each product's history, and a sign-in from a network the account hasn't used sends an email, a text and a push notification. A password or a key is logged as changed, never with its value.",
+                            "fa": "اپ شما از هر تغییر در داده‌هایش، فیلد به فیلد، از ورودها، ناموفق‌ها هم، و از آنچه adminها می‌دهند، یک activity log نگه می‌دارد. کاربران فعالیت خودشان را در Settings می‌بینند، adminها کل log و تاریخچهٔ هر محصول را، و ورود از شبکه‌ای که حساب پیش‌تر از آن استفاده نکرده یک ایمیل، یک پیامک و یک push notification می‌فرستد. رمز عبور یا کلید فقط به‌عنوان «تغییر کرد» ثبت می‌شود، هرگز با مقدارش."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Color",
+                        "title": { "en": "Your app looks at home on every device", "fa": "اپ شما روی هر دستگاهی بومی به نظر می‌رسد" },
+                        "text": {
+                            "en": "Pick the design system your app is drawn in on the new project page, where Help me choose suggests one: Fluent 2, Microsoft's, Material 3 Expressive, Google's, or Glass, Apple's Liquid Glass as iOS 27 and macOS 27 draw it. Every component your app starts with, from buttons and fields to menus, lists, dialogs and loaders, is drawn the way the original draws its own, in light and dark, with a matching set of icons. On phones, the bottom bar shows four pages and More, and slides away as the page scrolls.",
+                            "fa": "design system اپ‌تان را در صفحهٔ ساخت پروژهٔ تازه انتخاب کنید، جایی که «راهنمای انتخاب» یکی را پیشنهاد می‌دهد: Fluent 2 از Microsoft، Material 3 Expressive از Google، یا Glass، همان Liquid Glass اپل آن‌طور که iOS 27 و macOS 27 می‌کشندش. هر componentی که اپ شما با آن شروع می‌شود، از دکمه‌ها و فیلدها تا منوها، فهرست‌ها، پنجره‌ها و نشانگرهای بارگذاری، همان‌طور کشیده می‌شود که نسخهٔ اصلی خودش را می‌کشد، در حالت روشن و تیره، با مجموعه‌ای از آیکن‌های هماهنگ. روی گوشی، نوار پایین چهار صفحه و More را نشان می‌دهد و با پایین رفتن صفحه کنار می‌رود."
+                        }
+                    },
+                    {
+                        "icon": "ShoppingCart",
+                        "title": { "en": "A store from the first day", "fa": "یک فروشگاه از روز اول" },
+                        "text": {
+                            "en": "With the Sales module, your app's home page is a store's home: a search box, your newest products, the categories and every product as a card. Each product's page reads like a store's, with its picture, price, stock, a quantity and Buy, then reviews and similar products, and the menu becomes a top bar. What your app has no data for yet, such as reviews and delivery terms, is sample content you replace.",
+                            "fa": "با ماژول Sales، صفحهٔ اصلی اپ شما صفحهٔ اول یک فروشگاه است: یک جعبهٔ جستجو، تازه‌ترین محصولاتتان، دسته‌ها و هر محصول به شکل یک کارت. صفحهٔ هر محصول مثل صفحهٔ یک فروشگاه خوانده می‌شود، با تصویر، قیمت، موجودی، تعداد و دکمهٔ خرید، و بعد نظرها و محصولات مشابه، و منو به یک نوار بالای صفحه تبدیل می‌شود. آنچه اپ شما هنوز برایش داده‌ای ندارد، مثل نظرها و شرایط ارسال، محتوای نمونه‌ای است که جایگزینش می‌کنید."
+                        }
+                    },
+                    {
+                        "icon": "Settings",
+                        "title": { "en": "Change your app without a release", "fa": "اپ‌تان را بدون انتشار نسخهٔ تازه تغییر دهید" },
+                        "text": {
+                            "en": "Admins change password rules, how long codes last, how long data is kept and more on an App settings page, for the whole app or for one company when your app serves several. They switch the AI chat, voice calls or sign-up off, keep them to signed-in users, or open them to visitors.",
+                            "fa": "adminها قوانین رمز عبور، مدت اعتبار کدها، مدت نگهداری داده‌ها و چیزهای دیگر را در صفحهٔ App settings تغییر می‌دهند، برای کل اپ یا برای یک شرکت وقتی اپ شما به چند شرکت خدمت می‌دهد. گفتگوی AI، تماس صوتی یا ثبت‌نام را خاموش می‌کنند، فقط برای کاربران واردشده نگه می‌دارند، یا برای بازدیدکنندگان هم باز می‌کنند."
+                        }
+                    },
+                    {
+                        "icon": "TaskList",
+                        "title": { "en": "Background jobs in your admin panel", "fa": "کارهای پس‌زمینه در پنل admin شما" },
+                        "text": {
+                            "en": "A Background jobs page shows your app's jobs by state, with a chart of the succeeded and failed ones, and lets an admin retry or delete a failed job or run a recurring one now, each step kept in the activity log.",
+                            "fa": "صفحهٔ Background jobs کارهای پس‌زمینهٔ اپ شما را بر اساس وضعیتشان نشان می‌دهد، با نموداری از کارهای موفق و ناموفق، و به admin اجازه می‌دهد کار ناموفقی را دوباره اجرا یا حذف کند یا کاری تکرارشونده را همین حالا اجرا کند، و هر قدم در activity log ثبت می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "Download",
+                        "title": { "en": "A Windows app half the download", "fa": "اپ Windowsی با نصف حجم دانلود" },
+                        "text": {
+                            "en": "Your Windows app is compiled to native code before it ships. Zipped, bit Fabric's own Windows app is 55 MB instead of 113 MB, and it shows its first page in 1.2 to 2.8 seconds. A build for Windows 7 and 32-bit Windows is one setting away.",
+                            "fa": "اپ Windows شما پیش از انتشار به کد native کامپایل می‌شود. اپ Windows خود bit Fabric به‌صورت فشرده به‌جای ۱۱۳ مگابایت ۵۵ مگابایت است، و اولین صفحه‌اش را در ۱٫۲ تا ۲٫۸ ثانیه نشان می‌دهد. نسخه‌ای برای Windows 7 و Windows ۳۲ بیتی هم با یک تنظیم ساخته می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "CellPhone",
+                        "title": { "en": "Fast on slow phones too", "fa": "روی گوشی‌های کند هم سریع" },
+                        "text": {
+                            "en": "Your website runs each visitor's first visit on your server, and the later ones in the browser. When Chrome or Edge finds a device too slow to run it in the browser, that device stays on your server, so its pages keep answering quickly, and it moves over once a visit finds it fast enough.",
+                            "fa": "وب‌سایت شما اولین بازدید هر کس را روی server شما اجرا می‌کند و بازدیدهای بعدی را در مرورگر. وقتی Chrome یا Edge دستگاهی را برای اجرای آن در مرورگر زیادی کند ببیند، آن دستگاه روی server شما می‌ماند تا صفحه‌هایش همچنان سریع جواب دهند، و وقتی بازدیدی آن را به‌قدر کافی سریع ببیند به مرورگر می‌رود."
+                        }
+                    },
+                    {
+                        "icon": "Dialpad",
+                        "title": { "en": "Less typing on Android", "fa": "تایپ کمتر در Android" },
+                        "text": {
+                            "en": "In your Android app, a phone field offers the phone's own number to pick, with no permission to ask for, and the page stays put while the keyboard opens or closes.",
+                            "fa": "در اپ Android شما، فیلد شمارهٔ تلفن شمارهٔ خود گوشی را برای انتخاب پیشنهاد می‌دهد، بی‌آنکه اجازه‌ای لازم باشد، و صفحه هنگام باز و بسته شدن صفحه‌کلید سر جایش می‌ماند."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.2.0-pre-01",
         "releasedOn": "2026-12-12",
         "groups": [
