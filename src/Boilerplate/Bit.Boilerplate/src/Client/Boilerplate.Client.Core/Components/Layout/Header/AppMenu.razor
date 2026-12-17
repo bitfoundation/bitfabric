@@ -193,6 +193,13 @@
                                 @Localizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         </AuthorizeView>
+
+                        @*#if (module == "Sales")*@
+                        @* Without the nav panel, whose footer shows it in the other modules *@
+                        <BitActionButton Class="menu-version" OnClick="WrapHandled(UpdateApp)">
+                            <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+                        </BitActionButton>
+                        @*#endif*@
                     </BitStack>
                 }
                 else if (showCultures)

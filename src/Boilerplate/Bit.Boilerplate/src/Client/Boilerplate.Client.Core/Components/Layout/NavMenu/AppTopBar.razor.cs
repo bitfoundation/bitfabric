@@ -1,3 +1,8 @@
+//+:cnd:noEmit
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants.Dtos;
+//#endif
+
 namespace Boilerplate.Client.Core.Components.Layout.NavMenu;
 
 /// <summary>
@@ -24,8 +29,14 @@ public partial class AppTopBar
 
     [Parameter, EditorRequired] public AppNavMenu Menu { get; set; } = default!;
 
+    //#if (multitenant == true)
+    /// <summary>The tenant the user is signed into, shown next to the logo, or null when none is.</summary>
+    [CascadingParameter] public TenantDto? CurrentTenant { get; set; }
+    //#endif
+
 
     [AutoInject] private History history = default!;
+    [AutoInject] private IAppUpdateService appUpdateService = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
 
 
@@ -45,7 +56,13 @@ public partial class AppTopBar
     private string currentPath = "/";
 
 
-    protected override object? GetParametersRenderKey() => Menu;
+    /// <summary>The tenant is cascaded as a class instance, which would re-render the bar on each of MainLayout's renders.</summary>
+    protected override object? GetParametersRenderKey()
+        => (Menu
+            //#if (multitenant == true)
+            , CurrentTenant?.Title, CurrentTenant?.Name
+            //#endif
+            );
 
     protected override async Task OnInitAsync()
     {
@@ -56,6 +73,10 @@ public partial class AppTopBar
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
     }
 
+
+    //#if (multitenant == true)
+    private string? TenantName => string.IsNullOrWhiteSpace(CurrentTenant?.Title) ? CurrentTenant?.Name : CurrentTenant.Title;
+    //#endif
 
     /// <summary>
     /// Built when the bar renders, once for all the entries that showed up since its last render: a group of the menu is a
@@ -120,6 +141,11 @@ public partial class AppTopBar
     {
         pendingSignIn = true;
         await history.Go(-sheetEntries);
+    }
+
+    private async Task UpdateApp()
+    {
+        await appUpdateService.ForceUpdate();
     }
 
     /// <summary>The sheet's own back button does what the device's does.</summary>

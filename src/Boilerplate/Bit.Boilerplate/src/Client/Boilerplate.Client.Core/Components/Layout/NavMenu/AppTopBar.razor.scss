@@ -48,6 +48,30 @@
     align-items: center;
 }
 
+// The tenant's name gives way to the sections, cut short at its end
+::deep .tenant {
+    min-width: 0;
+    flex: 0 1 auto;
+    max-width: 14rem;
+    --bit-ActionButton-color: #{$bit-color-foreground-secondary};
+    --bit-ActionButton-icon-color: #{$bit-color-foreground-secondary};
+}
+
+.sheet-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+::deep .sheet-tenant {
+    min-width: 0;
+}
+
+::deep .sheet-version {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}
+
 .sections {
     gap: 0.125rem;
     display: flex;

@@ -1,7 +1,8 @@
+@*+:cnd:noEmit*@
 @inherits AppComponentBase
 
-@* The sections in the middle and the account menu at the end. On a phone the sections move into a sheet that rises from
-   the bottom, opened from the bar's start. *@
+@* The logo and the current tenant at the start, the sections in the middle and the account menu at the end. On a phone the
+   sections move into a sheet that rises from the bottom, opened from the bar's start. *@
 <header class="top-bar">
     <BitButton IconOnly
                Class="menu-button"
@@ -15,6 +16,19 @@
     <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)" Class="logo" AriaLabel="@Localizer[nameof(AppStrings.Home)]">
         <BitImage Src="_content/Boilerplate.Client.Core/images/bit-logo.svg" Alt="" Height="1.5rem" />
     </BitLink>
+
+    @*#if (multitenant == true)*@
+    @if (CurrentTenant is not null)
+    {
+        <BitActionButton Class="tenant"
+                         IconName="@BitIconName.Org"
+                         Href="@PageUrls.ManageMyTenants"
+                         Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
+                         NoWrap>
+            @TenantName
+        </BitActionButton>
+    }
+    @*#endif*@
 
     <div class="diagnostic-space">
         <DiagnosticSpacer />
@@ -89,5 +103,22 @@
                 <AppSignInItem OnClick="WrapHandled(SheetSignIn)" />
             </NotAuthorized>
         </AuthorizeView>
+        <div class="sheet-footer">
+            @*#if (multitenant == true)*@
+            @if (CurrentTenant is not null)
+            {
+                <BitActionButton Class="sheet-tenant"
+                                 IconName="@BitIconName.Org"
+                                 Href="@PageUrls.ManageMyTenants"
+                                 Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
+                                 NoWrap>
+                    <BitText Typography="BitTypography.Caption2">@TenantName</BitText>
+                </BitActionButton>
+            }
+            @*#endif*@
+            <BitActionButton Class="sheet-version" OnClick="WrapHandled(UpdateApp)">
+                <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+            </BitActionButton>
+        </div>
     </Footer>
 </BitPanel>

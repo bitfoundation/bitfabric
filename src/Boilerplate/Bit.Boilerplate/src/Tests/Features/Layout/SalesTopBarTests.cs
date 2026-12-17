@@ -1,9 +1,11 @@
+//+:cnd:noEmit
 namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
 /// With the Sales module the menu MainLayout.razor declares is a bar at the top: a section opens a menu of its pages as the
 /// pointer reaches it, a phone opens the sections in a sheet from the bottom, the store's pages still to come open a page
 /// that says so, and Management shows only to someone who may open one of its pages, in its declared place at the end.
+/// Signed out, the account menu and the sheet's foot are the way in, and the app's version sits at the bottom of both.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SalesTopBarTests : AppPageTest
@@ -41,10 +43,26 @@ public class SalesTopBarTests : AppPageTest
             await Expect(Section(AppStrings.NavMenuStore)).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
         }
 
+        // Signed out, the bar has no Sign in of its own, nor a tenant: the account menu's one Sign in opens the dialog, and
+        // the arrow at its end the sign-in page.
+        await Expect(Page.Locator(".top-bar").GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn, Exact = true })).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".top-bar .tenant")).ToHaveCountAsync(0);
+        await Page.Locator("header .app-menu .bit-drm-btn").ClickAsync();
+        var menu = Page.Locator(".app-menu-callout");
+        await Expect(menu.GetByRole(AriaRole.Link, new() { Name = AppStrings.OpenSignInPage, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.SignIn}\\?return-url="));
+        await Expect(menu.Locator(".menu-version")).ToHaveTextAsync(new Regex(@"\d"));
+        await menu.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).ClickAsync();
+        await Expect(SignInDialog()).ToBeVisibleAsync();
+
         // The seeded test account, the global admin, may open Management's pages: its section shows up after the others,
         // and still takes its place at the end.
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
         await Expect(Section(AppStrings.Management)).ToBeVisibleAsync();
+        //#if (multitenant == true)
+        // The tenant signed into shows next to the logo, a link to the tenants page.
+        await Expect(Page.Locator(".top-bar .tenant")).ToHaveAttributeAsync("href", new Regex($"{PageUrls.ManageMyTenants}$"));
+        await Expect(Page.Locator(".top-bar .tenant")).ToHaveTextAsync(new Regex(@"\S"));
+        //#endif
         var sections = await Page.Locator(".top-bar nav.sections .section").AllInnerTextsAsync();
         Assert.AreEqual(AppStrings.NavMenuStore, sections[0].Trim());
         Assert.AreEqual(AppStrings.Management, sections[^1].Trim());
@@ -93,6 +111,17 @@ public class SalesTopBarTests : AppPageTest
         await Page.GoBackAsync();
         await Expect(Page).ToHaveURLAsync(home);
         await Expect(Sheet()).ToHaveCountAsync(0);
+
+        // Signed out, the sheet's foot has Sign in, with the sign-in page's arrow at its end, above the app's version. Sign in
+        // closes the sheet and opens the dialog over the page it was opened on.
+        await OpenSheet();
+        var foot = Page.Locator(".sheet-panel");
+        await Expect(foot.GetByRole(AriaRole.Link, new() { Name = AppStrings.OpenSignInPage, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.SignIn}\\?return-url="));
+        await Expect(foot.Locator(".sheet-version")).ToHaveTextAsync(new Regex(@"\d"));
+        await foot.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).ClickAsync();
+        await Expect(SignInDialog()).ToBeVisibleAsync();
+        await Expect(Sheet()).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(home);
     }
 
     private async Task ExpectTheComingSoonPage(string name, string url)
@@ -144,6 +173,9 @@ public class SalesTopBarTests : AppPageTest
     private ILocator Tile(ILocator scope, string text) => scope.GetByRole(AriaRole.Link).Filter(new() { Has = Page.GetByText(text, new() { Exact = true }) });
 
     private ILocator Sheet() => Page.Locator(".sheet");
+
+    /// <summary>The quick sign-in dialog SignInModalService opens, by its header.</summary>
+    private ILocator SignInDialog() => Page.Locator("[role=dialog] .header-stack");
 
     private ILocator SheetCard(string text) => Sheet().GetByRole(AriaRole.Button).Or(Sheet().GetByRole(AriaRole.Link)).Filter(new() { Has = Page.GetByText(text, new() { Exact = true }) });
 
