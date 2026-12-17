@@ -114,13 +114,30 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
     /// <summary>
     /// Every Progress task of the project's Workbenches, the main clone's and each worktree's, running or stopped, whichever
     /// folder the window is open on and whichever worktree each task works in: one VS Code window follows them all
-    /// (bitfabric#826). The running Workbenches' come first, so a task two of them list is the running one's; a stopped
-    /// one's are as bit last read them.
+    /// (bitfabric#826). A task of the same name in two of them, as two branches may have, is listed once, as the one updated
+    /// last; on a tie, the running Workbench's. A stopped one's are as bit last read them.
     /// </summary>
     public static IReadOnlyList<ListedTask> AllTasks(IReadOnlyList<RunningWorkbench> running, IReadOnlyList<KnownWorkbench> stopped)
         => [.. running.SelectMany(w => w.Tasks.Select(t => new ListedTask(t, w, w.Url)))
                .Concat(stopped.SelectMany(k => k.Tasks.Select(t => new ListedTask(t, null, k.WorkingTree))))
-               .DistinctBy(x => x.Task.Id)];
+               .OrderByDescending(x => x.Task.UpdatedAt ?? DateTimeOffset.MinValue)
+               .DistinctBy(x => x.Task.Id)
+               .DistinctBy(x => x.Task.Title.Trim(), StringComparer.CurrentCultureIgnoreCase)];
+
+    /// <summary>
+    /// Each board once, in the order the Workbenches list them: a board two of them have, as two branches may, is the one
+    /// with the newer version (bitfabric#826); on a tie, the one listed first.
+    /// </summary>
+    public static IReadOnlyList<(RunningWorkbench? Running, WorkbenchBoard Board)> NewestBoards(IEnumerable<(RunningWorkbench? Running, WorkbenchBoard Board)> boards)
+    {
+        var listed = boards.ToList();
+        var newest = listed.GroupBy(x => x.Board.Id).ToDictionary(g => g.Key, g => g
+            .OrderByDescending(x => x.Board.Version?.At ?? DateTimeOffset.MinValue)
+            .ThenByDescending(x => x.Board.Version?.Number ?? 0)
+            .First());
+
+        return [.. listed.DistinctBy(x => x.Board.Id).Select(x => newest[x.Board.Id])];
+    }
 
     /// <summary>
     /// The project's Workbenches that bit saw run on this computer and that don't run now, with what each had then, this

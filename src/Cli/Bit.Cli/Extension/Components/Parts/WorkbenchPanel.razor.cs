@@ -139,9 +139,7 @@ public partial class WorkbenchPanel
                                    x.Task.NeedsYou > 0 ? BitIconName.Ringer : x.Task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark,
                                    x.Running, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Running is not null && x.Task.NeedsYou > 0)));
 
-        boards = Section.Of("boards", sources
-            .SelectMany(s => s.Boards.Select(b => (s.Running, Board: b)))
-            .DistinctBy(x => x.Board.Id)
+        boards = Section.Of("boards", WorkbenchFinder.NewestBoards(sources.SelectMany(s => s.Boards.Select(b => (s.Running, b))))
             .Select(x => new Entry($"board:{x.Board.Id}", x.Board.Title, x.Board.Summary, x.Board.Version is { } version ? $"v{version.Number}" : null,
                                    BitIconName.BulletedList, x.Running, BoardsPath + x.Board.Id, L["Open the board “{0}”", x.Board.Title], x.Board.Group,
                                    x.Board.Kind is "guide" ? null : L["Delete the board “{0}”", x.Board.Title])));

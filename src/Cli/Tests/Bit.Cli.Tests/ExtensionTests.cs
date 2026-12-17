@@ -384,16 +384,19 @@ public class ExtensionTests
             ["/api/boards"] = "[]",
             ["/api/pages"] = "[]",
             ["/api/progress"] = $$"""
-                [{"id":"a1","page":"/progress/a1","title":"Port the old app","status":"working","needsYou":0,"workingTree":{{Json(bookings)}}},
-                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"workingTree":{{Json(clone)}}}]
+                [{"id":"a1","page":"/progress/a1","title":"Port the old app","status":"working","needsYou":0,"updatedAt":"2026-12-17T10:00:00Z","workingTree":{{Json(bookings)}}},
+                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"updatedAt":"2026-12-10T10:00:00Z","workingTree":{{Json(clone)}}}]
                 """
         };
         using var http = new HttpClient(new Answers(answers));
 
-        // The reminders worktree's own Workbench ran once and stopped, with a task of its own.
+        // The reminders worktree's own Workbench ran once and stopped, with a task of its own and two of the same names as
+        // the running one's: an older "Port the old app" and a newer "First deployment".
         File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "known")).FullName, "reminders.json"), $$"""
             {"workingTree":{{Json(reminders)}},"gitCommonDir":{{Json(gitDir)}},"boards":[],"pages":[],
-             "tasks":[{"id":"b1","page":"/progress/b1","title":"Reminders by SMS","status":"working","needsYou":1,"workingTree":{{Json(reminders)}}}]}
+             "tasks":[{"id":"b1","page":"/progress/b1","title":"Reminders by SMS","status":"working","needsYou":1,"updatedAt":"2026-12-16T10:00:00Z","workingTree":{{Json(reminders)}}},
+                      {"id":"b2","page":"/progress/b2","title":"Port the old app","status":"working","needsYou":0,"updatedAt":"2026-12-15T10:00:00Z","workingTree":{{Json(reminders)}}},
+                      {"id":"b3","page":"/progress/b3","title":"first deployment ","status":"working","needsYou":0,"updatedAt":"2026-12-12T10:00:00Z","workingTree":{{Json(reminders)}}}]}
             """);
 
         foreach (var window in new[] { clone, bookings, reminders, invoices })
@@ -402,11 +405,33 @@ public class ExtensionTests
             var running = await finder.FindAsync(TestContext.CancellationToken);
             var tasks = WorkbenchFinder.AllTasks(running, finder.Stopped(running));
 
-            CollectionAssert.AreEquivalent(new[] { "a1", "a2", "b1" }, tasks.Select(t => t.Task.Id).ToArray(),
-                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in (bitfabric#826).");
+            CollectionAssert.AreEquivalent(new[] { "a1", "b1", "b3" }, tasks.Select(t => t.Task.Id).ToArray(),
+                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in, and a name two of them have once, as its newer task (bitfabric#826).");
             Assert.IsNull(tasks.Single(t => t.Task.Id == "b1").Running, "The stopped Workbench's task is listed, faded.");
+            Assert.IsNull(tasks.Single(t => t.Task.Id == "b3").Running, "The newer of two tasks of the same name is listed, even when its Workbench has stopped.");
             Assert.AreEqual("http://localhost:6031", tasks.Single(t => t.Task.Id == "a1").Running?.Url, "A running Workbench's task opens on it.");
         }
+    }
+
+    [TestMethod]
+    public void TheSameBoardOnTwoWorkbenches_Should_BeListedOnce_AsItsNewerVersion()
+    {
+        var running = new RunningWorkbench("http://localhost:6031", null, "main", true, [], [], []);
+        WorkbenchBoard Board(string id, int version, string at) => new(id, id, null, "comparison", null, new(version, DateTimeOffset.Parse(at, System.Globalization.CultureInfo.InvariantCulture), null), "Comparisons");
+
+        var boards = WorkbenchFinder.NewestBoards(
+        [
+            (running, Board("payments", 1, "2026-12-10T10:00:00Z")),
+            (running, Board("orders", 3, "2026-12-11T10:00:00Z")),
+            (null, Board("payments", 2, "2026-12-15T10:00:00Z")),
+            (null, Board("orders", 2, "2026-12-09T10:00:00Z"))
+        ]);
+
+        CollectionAssert.AreEqual(new[] { "payments", "orders" }, boards.Select(b => b.Board.Id).ToArray(), "Each board once, in the order the Workbenches list them.");
+        Assert.AreEqual(2, boards[0].Board.Version!.Number, "The payments board of the other branch is newer (bitfabric#826).");
+        Assert.IsNull(boards[0].Running, "It opens on its own Workbench, faded while that one is stopped.");
+        Assert.AreEqual(3, boards[1].Board.Version!.Number);
+        Assert.AreSame(running, boards[1].Running);
     }
 
     [TestMethod]
