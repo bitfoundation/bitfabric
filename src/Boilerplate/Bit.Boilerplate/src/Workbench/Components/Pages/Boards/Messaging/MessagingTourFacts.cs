@@ -65,7 +65,8 @@ public static class MessagingTourFacts
             new GuideList(
                 "Only a message nobody received is kept: one that reached a handler isn't stored.",
                 "It goes to one later subscriber, the first, and then it's gone.",
-                "`FORCE_UPDATE` and `PAGE_DATA_CHANGED` are published the same way, for the same reason."),
+                "`FORCE_UPDATE` is published the same way, for the same reason."),
+            new GuideText("`keepLatest: true` is for a state rather than an event: the message's latest payload stays, and every handler that subscribes later gets it, even after another one received it. `AppPageData` publishes `PAGE_DATA_CHANGED` this way, since the header, the top bar and a native app's window each start listening at their own time, and each shows the page's title."),
             new GuideText("The payload is an `object?` the subscriber casts back. What it holds depends on where the message came from:"),
             new GuideTable(["Published from", "The payload is"],
             [

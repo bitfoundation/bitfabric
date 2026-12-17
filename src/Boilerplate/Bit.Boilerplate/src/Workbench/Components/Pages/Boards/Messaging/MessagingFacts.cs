@@ -85,9 +85,9 @@ public static class MessagingFacts
         """, [3, 10, 12, 20]);
 
     public static readonly GuideExcerpt PersistentStore = new(PubSubServiceFile, """
-        public void Publish(string message, object? payload = null, bool persistent = false)
+        public void Publish(string message, object? payload = null, bool persistent = false, bool keepLatest = false)
         {
-            if (TryDeliver(message, payload) || persistent is false) return;
+            if (TryDeliver(message, payload, keepLatest) || keepLatest || persistent is false) return;
 
             lock (handlersLock)
             {
