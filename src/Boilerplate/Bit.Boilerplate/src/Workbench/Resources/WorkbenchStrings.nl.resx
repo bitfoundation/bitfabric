@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>Gebouwd in de app: de schermen zijn nu de eigen pagina's van de app.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Je activiteit</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>Uw activiteit</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>Ontwerpsystemen</value>
     </data>

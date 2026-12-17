@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>Bygget i appen: skærmene er nu appens egne sider.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Din aktivitet</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>Din aktivitet</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>Designsystemer</value>
     </data>
