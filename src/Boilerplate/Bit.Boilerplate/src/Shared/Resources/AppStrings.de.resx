@@ -770,8 +770,8 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="SignIn" xml:space="preserve">
     <value>Anmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Anmelden (Popup)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Anmeldeseite öffnen</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bestätigen</value>
@@ -3483,6 +3483,141 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunden laden Freunde ein und beide erhalten eine Belohnung.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Hauptmenü</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Bald</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Bestellungen, Kunden und Umsätze an einem Ort</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Bestellungen</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Jede Bestellung, von der Kasse bis zur Lieferung</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Kunden</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Wer bei Ihnen kauft und was</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Zahlungen</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Zahlungen, Erstattungen und Auszahlungen</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Rabatte</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Gutscheine und Aktionen, die Kunden zurückbringen</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Berichte</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Was sich verkauft, wann und an wen</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Unternehmen</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>Über die App und ihre Bedingungen</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>Die App, ihre Version und womit sie gebaut ist</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Datenschutzhinweis und Nutzungsbedingungen</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Personen, Einstellungen und Protokolle</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Wer in der App was darf</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Alle mit einem Konto</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Einstellungen und Schalter, ohne neues Release geändert</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Wer was wann geändert hat</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps, die sich mit den Konten Ihrer Nutzer anmelden</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>Was im Hintergrund läuft, und wann</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Was der KI-Chatbot weiß und wie er antwortet</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Alle Mandanten der App</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Die Seite {0} ist unterwegs.</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Schon in Ihrer App</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>Eine komplette Identitätslösung, von der Anmeldung über soziale Konten und Passkeys bis zur Zwei-Faktor-Authentifizierung</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Apps für Web, Android, iOS, Windows und macOS aus einer Codebasis</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Benutzergruppen, die festlegen, wer in Ihrem Team was darf</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Mandanten, jeder mit eigenen Personen und Daten</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Einstellungen und Schalter, die Sie ohne neues Release ändern</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>Ein KI-Chatbot, der Ihren Kunden antwortet und in der App für sie handelt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Push-Benachrichtigungen auf jedes Gerät</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Funktioniert offline und synchronisiert, sobald sie wieder online ist</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Viele Sprachen, auch solche, die von rechts nach links geschrieben werden</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>Ein Aktivitätsprotokoll: wer was wann geändert hat</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Alle Funktionen ansehen</value>
+  </data>
+    <!--#endif -->
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Hintergrundjobs</value>
   </data>

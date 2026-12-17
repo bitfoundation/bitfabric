@@ -121,16 +121,16 @@ public static class BlazorPagesTourFacts
         [
             new GuideText("A page with a route opens from its address, but nobody finds it until it is in a menu. The app has two, and each is a list of its own:"),
             new GuideVisual(BlazorPagesVisuals.Nav),
-            new GuideText("The nav panel, at the side, lists every page the user may open. `MainLayout.razor.items.cs` builds it in code, so an item is added only after `authorizationService.IsAuthorized` says the user has its policy, and grouped under a parent through `ChildItems`, as Management is:"),
+            new GuideText("The nav panel at the side, or with the Sales module the bar at the top, lists every page the user may open. `MainLayout.razor` declares its items in markup, each an `AppNavItem` in the order it shows, inside an `<AuthorizeView Policy=\"...\">` when only some users may open its page, and grouped in an `AppNavGroup`, as Management is:"),
             new GuideCode(BlazorPagesFacts.NavPanelItem),
             new GuideText("The bar at the foot of the screen, `NavBar.razor`, shows only below 960px wide, and has room for a few of the most used pages. An option the user may not open goes in an `<AuthorizeView Policy=\"...\">`:"),
             new GuideCode(BlazorPagesFacts.NavBarOption),
             new GuideList(
-                "The items link to the page under the current culture (`UrlOf`, and `AddCultureUrls` in the panel), the address a full load serves it under, so a search engine that follows one meets no redirect.",
+                "The items link to the page under the current culture (`UrlOf`, and `AppNavItem.Href` in the panel), the address a full load serves it under, so a search engine that follows one meets no redirect.",
                 "`AdditionalUrls` lists every other address of the page, so the item is marked as current whichever one opened it.",
                 "Other links, in a page's content or the account menu, use the plain constant."),
             new GuideCallout(false, "The Workbench draws the same menus", $"The Workbench shows the app's pages inside a copy of its chrome, `{BlazorPagesFacts.ChromeShellFile}` and its `.razor.cs`. Both menus carry a `[mirror]` comment that names it: add the item there too, the same text and icon."),
-            new GuideCallout(false, "A new page, in order", "Its constant in `PageUrls`; its three files in `Client.Core/Components/Pages/<Feature>/`, with both `[Route]`s, its `[Authorize]` policies and `@inherits AppPageBase`; its `AppPageData`; then its items in `MainLayout.razor.items.cs`, in `NavBar.razor` if it is among the most used, and in the Workbench's chrome.")
+            new GuideCallout(false, "A new page, in order", "Its constant in `PageUrls`; its three files in `Client.Core/Components/Pages/<Feature>/`, with both `[Route]`s, its `[Authorize]` policies and `@inherits AppPageBase`; its `AppPageData`; then its items in `MainLayout.razor`, in `NavBar.razor` if it is among the most used, and in the Workbench's chrome.")
         ],
         new("bar", "You added Reports to the nav panel. On a phone, it isn't in the bar at the foot of the screen. Why?",
         [
@@ -231,7 +231,7 @@ public static class BlazorPagesTourFacts
         new(BitIconName.Org, "Inherit AppComponentBase or AppPageBase; override OnInitAsync, OnParamsSetAsync, OnAfterFirstRenderAsync; wrap handlers in WrapHandled."),
         new(BitIconName.Link, "Every address is a PageUrls constant, routed with and without {culture?}; never type a path."),
         new(BitIconName.Header, "AppPageData sets the titles and the head; [NoIndex] or [NotInSitemap] on the constant keeps search engines off."),
-        new(BitIconName.GlobalNavButton, "Add a page to MainLayout.razor.items.cs, to NavBar.razor if it is among the most used, and to the Workbench's chrome."),
+        new(BitIconName.GlobalNavButton, "Add a page to MainLayout.razor, to NavBar.razor if it is among the most used, and to the Workbench's chrome."),
         new(BitIconName.Design, "Styles are scoped to the page; ::deep only on a class you passed in; app.scss is for what every page shares."),
         new(BitIconName.Color, "Theme tokens, never a fixed color, in SCSS, Razor and C#."),
         new(BitIconName.Puzzle, "bit BlazorUI components, styled by parameter, then Styles or Classes, then their CSS variables."),

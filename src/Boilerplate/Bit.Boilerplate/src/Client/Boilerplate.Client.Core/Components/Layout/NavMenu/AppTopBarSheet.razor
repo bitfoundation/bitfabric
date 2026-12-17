@@ -1,0 +1,40 @@
+@inherits AppComponentBase
+
+@* A phone's menu one level at a time: a card per section that says what it gives, then the pages of the one tapped *@
+<div class="sheet">
+    @if (OpenSection is null)
+    {
+        <div class="cards">
+            @foreach (var section in Sections)
+            {
+                @if (section.IsPage)
+                {
+                    var link = section.Links[0];
+                    <AppTopBarTile Card Item="link.Item" Href="@link.Href" Current="IsCurrent(link)" />
+                }
+                else
+                {
+                    <AppTopBarTile Card
+                                   Item="section.Entry"
+                                   Current="section.Links.Any(IsCurrent)"
+                                   OnClick="() => OnOpenSection.InvokeAsync(section)" />
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small"
+                   IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronRight : BitIconName.ChevronLeft)"
+                   OnClick="OnBack">
+            @Localizer[nameof(AppStrings.Back)]
+        </BitButton>
+        <BitText Typography="BitTypography.H6" Element="h2" Class="sheet-title">@OpenSection.Entry.Text</BitText>
+        <div class="cards">
+            @foreach (var link in OpenSection.Links)
+            {
+                <AppTopBarTile Card Item="link.Item" Href="@link.Href" Current="IsCurrent(link)" />
+            }
+        </div>
+    }
+</div>

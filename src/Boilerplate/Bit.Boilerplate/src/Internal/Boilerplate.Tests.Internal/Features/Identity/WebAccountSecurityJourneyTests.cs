@@ -107,7 +107,8 @@ public partial class WebAccountSecurityJourneyTests : AppTestBase
         await page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut })
                   .GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
-        await Expect(page.GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).First).ToBeVisibleAsync();
+        // Signed out, the account menu's button shows its signed-out icon in place of the user's picture.
+        await Expect(page.Locator("header .app-menu .menu-icon")).ToBeVisibleAsync();
     }
 
     private static string NewTestEmail() => $"e2e-{Guid.NewGuid():N}@bitfabric.co";

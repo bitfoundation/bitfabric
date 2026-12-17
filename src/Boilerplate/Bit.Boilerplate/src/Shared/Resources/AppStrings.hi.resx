@@ -770,8 +770,8 @@
   <data name="SignIn" xml:space="preserve">
     <value>साइन इन करें</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>साइन इन करें (पॉपअप)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>साइन इन पेज खोलें</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>पुष्टि करें</value>
@@ -3483,6 +3483,141 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>ग्राहक दोस्तों को बुलाते हैं और दोनों को इनाम मिलता है।</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>मुख्य मेन्यू</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>जल्द</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>स्टोर</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>ऑर्डर, ग्राहक और बिक्री एक ही जगह</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>ऑर्डर</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>हर ऑर्डर, चेकआउट से डिलीवरी तक</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>ग्राहक</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>कौन आपसे खरीदता है, और उसने क्या खरीदा</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>भुगतान</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>भुगतान, रिफ़ंड और पेआउट</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>छूट</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>कूपन और सेल जो ग्राहकों को वापस लाते हैं</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>रिपोर्ट</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>क्या बिकता है, कब और किसे</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>कंपनी</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>ऐप के बारे में, और उसकी शर्तें</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>ऐप, उसका संस्करण और वह किससे बना है</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>गोपनीयता सूचना और उपयोग की शर्तें</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>लोग, सेटिंग्स और रिकॉर्ड</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>ऐप में कौन क्या कर सकता है</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>हर वह व्यक्ति जिसका खाता है</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>सेटिंग्स और स्विच, नई रिलीज़ के बिना बदले जाते हैं</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>किसने क्या बदला, और कब</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>वे ऐप जो आपके उपयोगकर्ताओं के खातों से साइन इन करते हैं</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>बैकग्राउंड में क्या चलता है, और कब</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>AI चैटबॉट क्या जानता है और कैसे जवाब देता है</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>ऐप के सभी टेनेंट्स</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>{0} पेज आने वाला है।</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>आपके ऐप में पहले से</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>एक पूरा पहचान समाधान, सोशल साइन-इन और पासकी से लेकर टू-फ़ैक्टर ऑथेंटिकेशन तक</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>एक ही कोड से वेब, Android, iOS, Windows और macOS ऐप</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>उपयोगकर्ता समूह, जो तय करते हैं कि आपकी टीम में कौन क्या कर सकता है</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>टेनेंट्स, हर एक के अपने लोग और डेटा</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>सेटिंग्स और स्विच, जिन्हें आप नई रिलीज़ के बिना बदलते हैं</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>एक AI चैटबॉट जो आपके ग्राहकों को जवाब देता है और उनके लिए ऐप में काम करता है</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>हर डिवाइस पर पुश नोटिफ़िकेशन</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>ऑफ़लाइन भी काम करता है, और ऑनलाइन होते ही सिंक हो जाता है</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>कई भाषाएँ, दाएँ से बाएँ लिखी जाने वाली भाषाएँ भी</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>एक गतिविधि लॉग: किसने क्या बदला, और कब</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>सभी सुविधाएँ देखें</value>
+  </data>
+    <!--#endif -->
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>बैकग्राउंड जॉब</value>
   </data>

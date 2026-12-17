@@ -1,0 +1,53 @@
+@*+:cnd:noEmit*@
+@attribute [Route(PageUrls.Orders)]
+@attribute [Route("{culture?}" + PageUrls.Orders)]
+@attribute [Route(PageUrls.Customers)]
+@attribute [Route("{culture?}" + PageUrls.Customers)]
+@attribute [Route(PageUrls.Payments)]
+@attribute [Route("{culture?}" + PageUrls.Payments)]
+@attribute [Route(PageUrls.Discounts)]
+@attribute [Route("{culture?}" + PageUrls.Discounts)]
+@attribute [Route(PageUrls.Reports)]
+@attribute [Route("{culture?}" + PageUrls.Reports)]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]
+@inherits AppPageBase
+
+@* The pages of the store's menu that are still to come (MainLayout.razor, "Coming soon"). As one of them gets a page of its
+   own, take its two routes off this page. *@
+<AppPageData Title="@title" SubTitle="@Localizer[nameof(AppStrings.ComingSoonOnItsWay), title ?? string.Empty]" />
+
+<section>
+    <BitCard FullWidth MaxWidth="48rem">
+        <BitStack Gap="1.25rem">
+            <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.ComingSoonAlreadyInYourApp)]</BitText>
+
+            <BitStack Element="ul" Gap="1rem" Class="has-list">
+                @foreach (var feature in features)
+                {
+                    <BitStack Element="li" Horizontal Gap="0.75rem">
+                        <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" Class="check" />
+                        <BitStack Gap="0.125rem">
+                            <BitText Typography="BitTypography.Body1">@Localizer[feature.Text]</BitText>
+                            @if (feature.Url is not null)
+                            {
+                                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(feature.Url)"
+                                         IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)"
+                                         IconPlacement="BitPlacement.End">
+                                    @Localizer[feature.PageName!]
+                                </BitLink>
+                            }
+                        </BitStack>
+                    </BitStack>
+                }
+            </BitStack>
+
+            <BitButton Href="https://bitfabric.co/features"
+                       Target="_blank"
+                       Variant="BitVariant.Outline"
+                       IconName="@BitIconName.OpenInNewWindow"
+                       IconPlacement="BitPlacement.End">
+                @Localizer[nameof(AppStrings.ComingSoonAllFeatures)]
+            </BitButton>
+        </BitStack>
+    </BitCard>
+</section>

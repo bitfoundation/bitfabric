@@ -157,8 +157,12 @@ public static class ForceUpdateTourFacts
             new GuideCode(ForceUpdateFacts.WindowsSettings),
             new GuideText("The Android, iOS and macOS apps can't replace themselves: they open the app's page in its store, and the user installs the update there."),
             new GuideCode(ForceUpdateFacts.MauiUpdate),
-            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version in the app's shell, and from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
+            //#if (module == "Sales")
+            new GuideText("The same `ForceUpdate()` runs from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
+            //#else
+            new GuideText("The same `ForceUpdate()` runs when the user clicks the app's version at the foot of the nav panel, and from the in-app dev tools. Apps also update without being forced: the Windows and Linux apps check for a release each time they start, and the web app looks for one when the user comes back after more than two minutes away."),
             new GuideCode(ForceUpdateFacts.VersionButton)
+            //#endif
         ],
         new("windows", "Windows users click Update and nothing happens; each start logs that no update feed is configured. What do you do?",
         [

@@ -1,0 +1,28 @@
+@inherits AppComponentBase
+
+<div class="tile-wrap">
+    <BitButton Variant="BitVariant.Text" FullWidth
+               Href="@Href"
+               OnClick="OnClick"
+               SecondaryText="@Item.Line"
+               aria-current="@(Current ? "page" : null)"
+               Classes="@(new() { Root = $"tile{(Current ? " current" : null)}{(Card ? " card" : null)}", Container = "tile-text", Secondary = "tile-line" })">
+        <IconTemplate>
+            @if (Item.IconName is not null)
+            {
+                <span class="mark" aria-hidden="true">
+                    <BitIcon IconName="@Item.IconName" />
+                </span>
+            }
+        </IconTemplate>
+        <ChildContent>
+            <span class="tile-name">
+                <span>@Item.Text</span>
+                @if (Item is AppNavItem { ChildContent: { } suffix })
+                {
+                    @suffix
+                }
+            </span>
+        </ChildContent>
+    </BitButton>
+</div>

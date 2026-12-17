@@ -114,7 +114,7 @@ public abstract class AppTestBase : AppPageTest
     {
         // The drop menu's own button, not its chevron: AppMenu hides the chevron under 600px, which is every
         // phone-sized hybrid WebView.
-        var menuButton = page.Locator("header .bit-drm-btn").First;
+        var menuButton = page.Locator("header .app-menu .bit-drm-btn").First;
 
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(2);
 

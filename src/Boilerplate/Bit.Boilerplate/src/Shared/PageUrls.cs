@@ -55,6 +55,22 @@ public static partial class PageUrls
     //#endif
     //#if (module == "Sales")
     public const string Product = "/product";
+
+    // The store's pages still to come: each opens ComingSoonPage, which says so, and stays out of search engines until it does more.
+    [NoIndex]
+    public const string Orders = "/orders";
+
+    [NoIndex]
+    public const string Customers = "/customers";
+
+    [NoIndex]
+    public const string Payments = "/payments";
+
+    [NoIndex]
+    public const string Discounts = "/discounts";
+
+    [NoIndex]
+    public const string Reports = "/reports";
     //#endif
 
     //#if (signalR == true)

@@ -54,16 +54,7 @@
                                             Presence="@(IsOnline is null ? BitPersonaPresence.None : IsOnline is true ? BitPersonaPresence.Online : BitPersonaPresence.Offline)" />
                             </Authorized>
                             <NotAuthorized>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.Signin"
-                                                 Href="@($"{CultureInfoManager.GetCurrentCultureUrl(PageUrls.SignIn)}?return-url={Uri.EscapeDataString(NavigationManager.GetRelativePath())}")">
-                                    @Localizer[nameof(AppStrings.SignIn)]
-                                </BitActionButton>
-                                <BitActionButton FullWidth
-                                                 IconName="@BitIconName.UserWindow"
-                                                 OnClick="WrapHandled(ModalSignIn)">
-                                    @Localizer[nameof(AppStrings.SignInByModal)]
-                                </BitActionButton>
+                                <AppSignInItem OnClick="WrapHandled(ModalSignIn)" />
                                 @if (FeatureSwitches.SignUp)
                                 {
                                     <BitActionButton FullWidth
@@ -202,6 +193,13 @@
                                 @Localizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         </AuthorizeView>
+
+                        @*#if (module == "Sales")*@
+                        @* Without the nav panel, whose footer shows it in the other modules *@
+                        <BitActionButton Class="menu-version" OnClick="WrapHandled(UpdateApp)">
+                            <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+                        </BitActionButton>
+                        @*#endif*@
                     </BitStack>
                 }
                 else if (showCultures)

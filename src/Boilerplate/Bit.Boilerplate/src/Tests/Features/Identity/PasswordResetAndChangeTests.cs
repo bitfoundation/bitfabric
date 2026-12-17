@@ -109,6 +109,7 @@ public class PasswordResetAndChangeTests : AppPageTest
         // The confirmation's button has the menu item's name, so it is looked for in the confirmation.
         await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
 
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).First).ToBeVisibleAsync();
+        // Signed out, the account menu's button shows its signed-out icon in place of the user's picture.
+        await Expect(Page.Locator("header .app-menu .menu-icon")).ToBeVisibleAsync();
     }
 }

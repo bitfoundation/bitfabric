@@ -163,7 +163,7 @@ public class VisitorPreferencesTests : AppPageTest
     /// <summary>Opens the header's app menu, clicking its button until the app says it is open.</summary>
     private async Task OpenAppMenu()
     {
-        var menuButton = Page.Locator("header .bit-drm-btn").First;
+        var menuButton = Page.Locator("header .app-menu .bit-drm-btn").First;
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
 
         while (await menuButton.GetAttributeAsync("aria-expanded") != "true")

@@ -770,8 +770,8 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="SignIn" xml:space="preserve">
     <value>Log ind</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Log ind (pop op)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Åbn login-siden</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bekræft</value>
@@ -3483,6 +3483,141 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Kunderne inviterer venner, og begge får en belønning.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Hovedmenu</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Snart</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Butik</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Ordrer, kunder og salg samlet ét sted</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Ordrer</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Hver ordre, fra kassen til levering</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Kunder</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Hvem der køber hos dig, og hvad de købte</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Betalinger</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Betalinger, refusioner og udbetalinger</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Rabatter</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Rabatkoder og udsalg, der får kunderne tilbage</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Rapporter</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Hvad der sælger, hvornår og til hvem</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Virksomhed</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>Om appen og dens vilkår</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>Appen, dens version og hvad den er bygget med</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Privatlivserklæring og brugsvilkår</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Personer, indstillinger og registreringer</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Hvem der må gøre hvad i appen</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Alle med en konto</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Indstillinger og kontakter, ændret uden en ny udgivelse</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Hvem der ændrede hvad, og hvornår</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps, der logger ind med dine brugeres konti</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>Hvad der kører i baggrunden, og hvornår</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Hvad AI-chatbotten ved, og hvordan den svarer</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Alle tenants i appen</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Siden {0} er på vej.</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Allerede i din app</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>En komplet identitetsløsning, fra login med sociale konti og adgangsnøgler til totrinsgodkendelse</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Apps til web, Android, iOS, Windows og macOS fra én kodebase</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Brugergrupper, der afgør, hvem på dit team der må gøre hvad</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, hver med sine egne folk og data</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Indstillinger og kontakter, du ændrer uden en ny udgivelse</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>En AI-chatbot, der svarer dine kunder og handler i appen for dem</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Push-notifikationer til alle enheder</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Virker offline og synkroniserer, når den er online igen</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Mange sprog, også dem der skrives fra højre mod venstre</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>En aktivitetslog over hvem der ændrede hvad, og hvornår</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Se alle funktioner</value>
+  </data>
+    <!--#endif -->
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Baggrundsjob</value>
   </data>
