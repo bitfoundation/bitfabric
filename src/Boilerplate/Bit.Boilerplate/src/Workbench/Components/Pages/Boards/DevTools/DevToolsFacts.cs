@@ -228,6 +228,11 @@ public static class DevToolsFacts
             "TimeZone, ClientDateTime, Culture",
             "Environment, IsOnline"
         ]),
+        new("Runtime", "where the app runs",
+        [
+            "IsDynamicCodeCompiled, IsDynamicCodeSupported, Is Aot",
+            "Privileged process, and ServerGC and ConcurrentGC where the runtime reports them"
+        ]),
         //#if (signalR == true || notification == true)
         new("Tests", "the http path alone",
         [
@@ -260,11 +265,6 @@ public static class DevToolsFacts
         [
             "Environment, Base url, Web app url",
             "Server UTC"
-        ]),
-        new("Runtime", "where the app runs",
-        [
-            "IsDynamicCodeCompiled, IsDynamicCodeSupported, Is Aot",
-            "whether the process is privileged, ServerGC, ConcurrentGC"
         ])
     ];
 

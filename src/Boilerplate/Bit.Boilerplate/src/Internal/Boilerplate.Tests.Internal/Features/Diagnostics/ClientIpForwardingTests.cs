@@ -86,9 +86,13 @@ public partial class ClientIpForwardingTests : AppTestBase
         var report = page.Locator(".report");
         var patience = new LocatorAssertionsToContainTextOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };
 
+        // The server compiles code at run time, and WebAssembly interprets it or was compiled ahead of time.
+        await page.WaitForBlazorInteractive();
+        await Expect(page.Locator(".pairs .key:text-is('IsDynamicCodeCompiled') + .value"))
+            .ToHaveTextAsync(renderer is "Server" ? "True" : "False", new() { Timeout = patience.Timeout });
+
         // The page runs itself over http on load. Matched by name, so the second half can't pass on the first's answer.
         await Expect(report).ToContainTextAsync("Via: Http", patience);
-        await Expect(report).ToContainTextAsync($"Renderer: {renderer}");
         var httpIp = await AssertPublicIp(report, publicIps, serverIps);
 
         await page.GetByRole(AriaRole.Button, new() { Name = "Ask over SignalR" }).ClickAsync();
