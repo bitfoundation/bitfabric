@@ -30,7 +30,7 @@ public class SignInFromProductPageTests : AppPageTest
         // From the header's Sign in, the link in the sign-in e-mail brings her back to the product page, signed in.
         await Page.GotoAsync(productPage, new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.Locator("header .bit-drm-btn").First.ClickAsync();
+        await Page.Locator("header .app-menu .bit-drm-btn").First.ClickAsync();
         await Page.Locator(".app-menu-callout").GetByRole(AriaRole.Link, new() { Name = AppStrings.SignIn }).ClickAsync();
 
         var email = MagicLinkSignInUtils.NewTestEmail();
