@@ -149,27 +149,28 @@ public partial class HomePageSeoTests
 
     /// <summary>
     /// /llms-full.txt gives a part several pages share once, whatever Markdown marks it as (bitfoundation/bitfabric#522): the
-    /// latest release's highlights, which the home page shows as stories, aren't given again as their version's page's tiles.
-    /// And every source's address stands apart from its name and the day it was read, so an AI can open it.
+    /// stories, which the home page and /new both show, are read once. And every source's address stands apart from its name
+    /// and the day it was read, so an AI can open it.
     /// </summary>
     [TestMethod]
-    public async Task LlmsFull_Should_GiveTheLatestReleasesHighlightsOnce_AndEverySourcesAddressApart()
+    public async Task LlmsFull_Should_GiveTheStoriesOnce_AndEverySourcesAddressApart()
     {
         await using var server = await StartPrerenderingServer();
         using var client = new HttpClient { BaseAddress = server.WebAppAddress };
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
-        var start = full.IndexOf($"url: {origin}/en-US{PageUrls.Release(ReleaseNotesCatalog.Latest.Version)}\n", StringComparison.Ordinal);
-        Assert.IsGreaterThanOrEqualTo(0, start, "/llms-full.txt still has the version's page.");
-        var end = full.IndexOf("\n---\n\n---\n", start, StringComparison.Ordinal);
-        var page = end < 0 ? full[start..] : full[start..end];
-
-        foreach (var highlight in ReleaseNotesCatalog.Latest.Highlights)
+        var highlights = ReleaseNotesCatalog.All.SelectMany(notes => notes.Highlights).Select(highlight => highlight.Text.En).ToHashSet(StringComparer.Ordinal);
+        foreach (var story in ReleaseStoriesCatalog.Stories.Stories)
         {
-            Assert.Contains(highlight.Text.En, full[..start], $"The home page gives \"{highlight.Title.En}\" first.");
-            Assert.DoesNotContain(highlight.Text.En, page, $"Its version's page doesn't give \"{highlight.Title.En}\" again.");
+            Assert.Contains(story.Text.En, full, $"/llms-full.txt gives the story \"{story.Title.En}\".");
+        }
+
+        var ownWords = ReleaseStoriesCatalog.Stories.Stories.Where(story => highlights.Contains(story.Text.En) is false).ToArray();
+        Assert.IsNotEmpty(ownWords, "Some stories have words of their own, not a version's.");
+        foreach (var story in ownWords)
+        {
+            Assert.HasCount(1, Regex.Matches(full, Regex.Escape(story.Text.En)), $"\"{story.Title.En}\" is read once.");
         }
 
         Assert.DoesNotMatchRegex(@"\SRead on \d", full, "A source's address doesn't run into the day it was read.");

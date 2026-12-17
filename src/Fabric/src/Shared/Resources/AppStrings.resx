@@ -1918,9 +1918,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>New</value>
     </data>
-    <data name="NewProjectReleasePage" xml:space="preserve">
-      <value>See them all on one page</value>
-    </data>
     <data name="ReleasesEyebrow" xml:space="preserve">
       <value>Release notes</value>
     </data>

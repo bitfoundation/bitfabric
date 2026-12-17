@@ -12499,9 +12499,6 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>اطّلع عليها كلها في صفحة واحدة</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>ملاحظات الإصدار</value>
   </data>

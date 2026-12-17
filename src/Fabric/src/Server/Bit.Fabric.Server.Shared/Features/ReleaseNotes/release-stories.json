@@ -1,0 +1,74 @@
+{
+    "major": 11,
+    "title": { "en": "bit Fabric 11.2 has been released", "fa": "bit Fabric 11.2 منتشر شد" },
+    "lead": { "en": "The most important things bit Fabric 11 brings you, in short.", "fa": "مهم‌ترین چیزهایی که bit Fabric 11 برایتان دارد، به‌طور خلاصه." },
+    "cta": { "text": { "en": "Start my project", "fa": "پروژه‌ام را شروع کنم" }, "url": "/new" },
+    "stories": [
+        {
+            "group": { "en": "In your app", "fa": "در اپ شما" },
+            "icon": "SpeedHigh",
+            "title": { "en": "Your apps open instantly, on every platform", "fa": "اپ‌هایتان فوراً باز می‌شوند، روی همهٔ پلتفرم‌ها" },
+            "text": { "en": "Your apps now start instantly on every platform, from Android and Windows to the web, at half the size they were. And we keep making them faster.", "fa": "اپ‌های شما حالا روی همهٔ پلتفرم‌ها، از Android و Windows تا وب، فوراً شروع به کار می‌کنند و حجمشان نصف شده است. و همچنان روی سریع‌تر کردنشان کار می‌کنیم." }
+        },
+        {
+            "group": { "en": "Starting and building", "fa": "شروع و ساختن" },
+            "icon": "Devices3",
+            "title": { "en": "See every page before it's built", "fa": "هر صفحه را پیش از ساخته شدن ببینید" },
+            "text": { "en": "Your project's Workbench, on your own computer, shows every page of your app on phones, tablets and desktops, with sample data, in every theme and language. Comment on the screen and your AI picks it up.", "fa": "Workbench پروژهٔ شما، روی کامپیوتر خودتان، هر صفحهٔ اپ را روی گوشی، تبلت و دسکتاپ نشان می‌دهد، با دادهٔ نمونه، در هر theme و هر زبان. روی صفحه comment بگذارید تا AI شما آن را بردارد." }
+        },
+        {
+            "group": { "en": "Starting and building", "fa": "شروع و ساختن" },
+            "icon": "Robot",
+            "title": { "en": "Your AI builds on what your app already has", "fa": "AI شما روی آنچه اپ‌تان دارد می‌سازد" },
+            "text": { "en": "Every new project lists its over 400 features in one file. Before your AI builds what you ask for, it looks for it there and in your code, so it extends what your app already has instead of writing it again. A feature that comes with an option your project was made without says so, and your AI brings it in.", "fa": "هر پروژهٔ تازه بیش از ۴۰۰ امکانش را در یک فایل فهرست می‌کند. AI شما پیش از ساختن آنچه می‌خواهید، اول آنجا و در کدتان دنبالش می‌گردد، تا آنچه اپ‌تان از قبل دارد را گسترش دهد، نه اینکه از نو بنویسدش. امکانی که با گزینه‌ای می‌آید که پروژه‌تان بدون آن ساخته شده، این را می‌گوید، و AI شما آن را به پروژه می‌آورد." }
+        },
+        {
+            "group": { "en": "In your app", "fa": "در اپ شما" },
+            "icon": "Color",
+            "title": { "en": "Your app looks at home on every device", "fa": "اپ شما روی هر دستگاهی بومی به نظر می‌رسد" },
+            "text": { "en": "Pick the design system your app is drawn in when you create your project: Fluent 2, Microsoft's, Material 3 Expressive, Google's, or Glass, Apple's Liquid Glass. Every component your app starts with, from buttons and fields to menus, lists and dialogs, is drawn the way the original draws its own, in light and dark.", "fa": "design system اپ‌تان را هنگام ساختن پروژه انتخاب کنید: Fluent 2 از Microsoft، Material 3 Expressive از Google، یا Glass، همان Liquid Glass اپل. هر componentی که اپ شما با آن شروع می‌شود، از دکمه‌ها و فیلدها تا منوها، فهرست‌ها و پنجره‌ها، همان‌طور کشیده می‌شود که نسخهٔ اصلی خودش را می‌کشد، در حالت روشن و تیره." }
+        },
+        {
+            "group": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+            "icon": "Hide3",
+            "title": { "en": "Your app, your server", "fa": "اپ شما، server شما" },
+            "text": { "en": "Your app runs on your own server, and bit Fabric never sees your code, your data or your prompts, so it never has to promise it won't read them.", "fa": "اپ شما روی server خودتان اجرا می‌شود، و bit Fabric هرگز کد، داده یا promptهای شما را نمی‌بیند، پس هیچ‌وقت لازم نیست قول بدهد که آن‌ها را نمی‌خواند." }
+        },
+        {
+            "group": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+            "icon": "CloudUpload",
+            "title": { "en": "Go live at low cost", "fa": "با هزینهٔ کم live شوید" },
+            "text": { "en": "Give your AI access to a low-cost Linux server and it delivers your app there, secure, with zero downtime, or to Azure, AWS or another host.", "fa": "به AI خود دسترسی به یک Linux server ارزان بدهید تا اپ‌تان را امن و بدون downtime روی آن تحویل دهد، یا روی Azure، AWS یا هر host دیگری." }
+        },
+        {
+            "group": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+            "icon": "Health",
+            "title": { "en": "Always up, and you hear it first", "fa": "همیشه بالا، و شما اول باخبر می‌شوید" },
+            "text": { "en": "From outside, bit Fabric checks every part of your live app every minute, times its home page from the places your visitors are, and tells you first, by push, email, SMS, Slack, Teams or Discord. Your customers get a status page on your own domain, and your app tells them itself.", "fa": "bit Fabric هر دقیقه از بیرون همهٔ بخش‌های اپ live شما را بررسی می‌کند، سرعت home page آن را از جاهایی که بازدیدکننده‌هایتان هستند می‌سنجد، و اول به خود شما خبر می‌دهد، با push، ایمیل، SMS، Slack، Teams یا Discord. مشتری‌هایتان یک status page روی دامنهٔ خودتان دارند، و اپ‌تان خودش به آن‌ها خبر می‌دهد." }
+        },
+        {
+            "group": { "en": "Starting and building", "fa": "شروع و ساختن" },
+            "icon": "CheckList",
+            "title": { "en": "Find out what your app is missing, free", "fa": "ببینید اپ‌تان چه کم دارد، رایگان" },
+            "text": { "en": "Feature Audit is a skill your own AI agent, such as Claude Code, Codex or Cursor, runs on any project, in any language or stack, even one exported from Lovable or Bolt. It checks the code against a public list of the features today's apps are expected to have, from two-step sign-in to GDPR rights, and leaves one report on your computer with what to add first. Nothing about the review is sent to bit Fabric. The fit check it offers at the end sends bit Fabric a short description of your app, never your code, and only if you say yes.", "fa": "Feature Audit یک skill است که AI agent خودتان، مثل Claude Code، Codex یا Cursor، روی هر پروژه‌ای با هر زبان و stackی اجرا می‌کند، حتی پروژه‌ای که از Lovable یا Bolt بیرون آمده. کد را با فهرستی عمومی از امکاناتی که از اپ‌های امروز انتظار می‌رود، از ورود دومرحله‌ای تا حقوق GDPR، می‌سنجد و یک گزارش روی کامپیوتر خودتان می‌گذارد که می‌گوید اول چه چیزی اضافه کنید. چیزی از این بررسی به bit Fabric فرستاده نمی‌شود. بررسی تناسبی که در پایان پیشنهاد می‌کند، فقط اگر بله بگویید، توضیح کوتاهی از اپ‌تان را به bit Fabric می‌فرستد، هرگز کدتان را." }
+        },
+        {
+            "group": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+            "icon": "TouchPointer",
+            "title": { "en": "Sign in with one tap", "fa": "ورود با یک لمس" },
+            "text": { "en": "Under the sign-in and sign-up buttons, a one-tap button signs your users in with Google on your website and in your Android app, and with Apple in your iPhone and iPad apps, through the device's own prompt instead of a browser page. Two-factor sign-in still applies, and nobody signs up this way while sign-up is turned off.", "fa": "زیر دکمه‌های ورود و ثبت‌نام، یک دکمهٔ یک‌لمسی کاربرانتان را روی وب‌سایت و در اپ Android با Google، و در اپ‌های iPhone و iPad با Apple وارد می‌کند، با پنجرهٔ خود دستگاه به‌جای یک صفحهٔ مرورگر. ورود دومرحله‌ای همچنان برقرار است، و تا وقتی ثبت‌نام خاموش است کسی از این راه ثبت‌نام نمی‌کند." }
+        },
+        {
+            "group": { "en": "Starting and building", "fa": "شروع و ساختن" },
+            "icon": "Import",
+            "title": { "en": "Bring what you already have", "fa": "آنچه دارید را بیاورید" },
+            "text": { "en": "Your AI can port your existing app, and take its look from a live website or a Figma design.", "fa": "AI شما می‌تواند اپ فعلی‌تان را منتقل کند، و ظاهرش را از یک وب‌سایت زنده یا یک طرح Figma بگیرد." }
+        },
+        {
+            "group": { "en": "In your app", "fa": "در اپ شما" },
+            "icon": "Settings",
+            "title": { "en": "Change your app without a release", "fa": "اپ‌تان را بدون انتشار نسخهٔ تازه تغییر دهید" },
+            "text": { "en": "Admins change password rules, how long codes last, how long data is kept and more on an App settings page, for the whole app or for one company when your app serves several. They switch the AI chat, voice calls or sign-up off, keep them to signed-in users, or open them to visitors.", "fa": "adminها قوانین رمز عبور، مدت اعتبار کدها، مدت نگهداری داده‌ها و چیزهای دیگر را در صفحهٔ App settings تغییر می‌دهند، برای کل اپ یا برای یک شرکت وقتی اپ شما به چند شرکت خدمت می‌دهد. گفتگوی AI، تماس صوتی یا ثبت‌نام را خاموش می‌کنند، فقط برای کاربران واردشده نگه می‌دارند، یا برای بازدیدکنندگان هم باز می‌کنند." }
+        }
+    ]
+}

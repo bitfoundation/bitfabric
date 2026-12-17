@@ -12499,9 +12499,6 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>Se alla på en sida</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>Versionsinformation</value>
   </data>

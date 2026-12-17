@@ -397,7 +397,7 @@
         }
       }
     },
-    "/api/v1/ReleaseNotes/GetLatest": {
+    "/api/v1/ReleaseNotes/GetStories": {
       "get": {
         "tags": [
           "ReleaseNotes"
@@ -417,7 +417,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ReleaseNotesDto"
+                  "$ref": "#/components/schemas/ReleaseStoriesDto"
                 }
               }
             }
@@ -12689,17 +12689,6 @@
             "type": "string",
             "description": "The language the highlights are in: en or fa."
           },
-          "stories": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "description": "What the site's stories show around the highlights; a stable version has it.",
-                "$ref": "#/components/schemas/ReleaseStoriesDto"
-              }
-            ]
-          },
           "highlights": {
             "type": "string",
             "description": "The highlights as Markdown: a `###` heading per group, then a `- **Title**: text` line per highlight."
@@ -12729,9 +12718,22 @@
       "ReleaseStoriesDto": {
         "type": "object",
         "properties": {
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The major version they are about, such as 11, which their badge shows.",
+            "format": "int32"
+          },
+          "language": {
+            "type": "string",
+            "description": "The language they are in: en or fa."
+          },
           "title": {
             "type": "string",
-            "description": "Such as \"bit Fabric 11 has been released\"."
+            "description": "Such as \"bit Fabric 11.2 has been released\"."
           },
           "lead": {
             "type": "string"
@@ -12743,9 +12745,36 @@
           "ctaUrl": {
             "type": "string",
             "description": "The page it leads to, without a culture, such as /new."
+          },
+          "stories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseStoryDto"
+            },
+            "description": "A story each, in the order they show."
           }
         },
-        "description": "The stories' frame around the highlights: the pill's and the opening story's title and line, and the last story's call to\r\naction, so the stories look the same whichever version they show."
+        "description": "The stories the site's \"New\" pill opens: the most important things of a major version, from several of its releases, in\r\norder of importance, with the pill's and the opening story's title and line and the last story's call to action."
+      },
+      "ReleaseStoryDto": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "Such as \"In your app\"."
+          },
+          "icon": {
+            "type": "string",
+            "description": "A BitIconName that pictures it."
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "description": "One story: a highlight, with the label of the group it belongs to."
       },
       "ReleaseVersionDto": {
         "type": "object",

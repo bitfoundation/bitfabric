@@ -40,6 +40,7 @@ namespace Bit.Fabric.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(NugetStatsDto))]
 [JsonSerializable(typeof(ReleaseVersionDto[]))]
 [JsonSerializable(typeof(ReleaseNotesDto))]
+[JsonSerializable(typeof(ReleaseStoriesDto))]
 [JsonSerializable(typeof(PackageCapsDto))]
 [JsonSerializable(typeof(AppProblemDetails))]
 [JsonSerializable(typeof(HealthReportDto))]

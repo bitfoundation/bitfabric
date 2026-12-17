@@ -3,8 +3,8 @@ using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 namespace Bit.Fabric.Shared.Features.ReleaseNotes;
 
 /// <summary>
-/// bit Fabric's release notes, for anyone: the versions that have them, and a version's highlights in English or Persian
-/// (bitfabric-internal/specs/home-page.md, "The release notes").
+/// bit Fabric's release notes, for anyone: the versions that have them, a version's highlights in English or Persian, and
+/// the site's stories (bitfabric-internal/specs/home-page.md, "The release notes").
 /// </summary>
 [Route("api/v1/[controller]/[action]/")]
 public interface IReleaseNotesController : IAppController
@@ -20,9 +20,12 @@ public interface IReleaseNotesController : IAppController
     [HttpGet("{version}{?language}")]
     Task<ReleaseNotesDto> GetNotes(string version, string? language, CancellationToken cancellationToken);
 
-    /// <summary>The notes of the newest stable version, as GitHub calls its newest stable release Latest.</summary>
+    /// <summary>
+    /// The stories the site's "New" pill opens, the most important things of bit Fabric's major version in order, in
+    /// <paramref name="language"/>: Persian for fa, English for any other.
+    /// </summary>
     [HttpGet("{?language}")]
-    Task<ReleaseNotesDto> GetLatest(string? language, CancellationToken cancellationToken);
+    Task<ReleaseStoriesDto> GetStories(string? language, CancellationToken cancellationToken);
 
     /// <summary>
     /// The highest version of each NuGet package a bit Boilerplate version brings, per .NET version, which bit outdated moves a

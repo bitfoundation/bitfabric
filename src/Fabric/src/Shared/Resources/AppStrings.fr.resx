@@ -12499,9 +12499,6 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>Tout voir sur une seule page</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>Notes de version</value>
   </data>
