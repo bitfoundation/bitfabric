@@ -128,6 +128,75 @@ public class WorkbenchBranchesTests
         }
     }
 
+    [TestMethod]
+    public async Task AGitReadThatFails_Should_LeaveTheBranchesAsLastRead_AndBeTriedAgain()
+    {
+        using var host = new TestHost();
+        var shop = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        Directory.CreateDirectory(Path.Combine(shop, ".git"));
+
+        var commit = "c1";
+        string? failing = null;
+        var objects = new Dictionary<string, string>
+        {
+            ["src/Workbench"] = "{0}-tree tree",
+            ["src/Workbench/Infrastructure/Services/WorkbenchBoardCatalog.cs"] = "{0}-boards blob",
+            ["src/Workbench/Infrastructure/Services/WorkbenchPageCatalog.cs"] = "pages blob",
+            ["src/Workbench/Resources/WorkbenchStrings.resx"] = "strings blob"
+        };
+        var blobs = new Dictionary<string, string>
+        {
+            ["c1-boards"] = BoardCatalog(payments: false),
+            ["c2-boards"] = BoardCatalog(payments: true),
+            ["pages"] = PageCatalog,
+            ["strings"] = Resx(english)
+        };
+        string[] constants =
+        [
+            "src/Workbench/Components/Pages/Boards/DocsStart/DocsStartBoard.razor.cs:    public const string Id = \"docs-start\";",
+            "src/Workbench/Components/Pages/AppPages/Audit/ActivityLogHost.razor.cs:    public const string PageKey = \"activity-log\";",
+            "src/Workbench/Components/Pages/Boards/Payments/PaymentsBoard.razor.cs:    public const string Id = \"payments\";",
+            "src/Workbench/Components/Pages/Boards/Payments/PaymentsFacts.cs:    public const string Title = \"Payment providers\";",
+            "src/Workbench/Components/Pages/Boards/Payments/PaymentsFacts.cs:    public const string Summary = \"Stripe, PayPal and a bank transfer, weighed side by side.\";"
+        ];
+        ProcessResult Failed(string command, Func<ProcessResult> answer) => failing == command ? new ProcessResult { ExitCode = 128, Output = "fatal: unable to read" } : answer();
+
+        host.Runner.On("git", "for-each-ref", _ => new ProcessResult { ExitCode = 0, Output = $"{commit}\trefs/heads/main\t1765900000\t{shop}\n" });
+        host.Runner.On("git", "cat-file --batch-check", spec => Failed("cat-file --batch-check", () => new ProcessResult
+        {
+            ExitCode = 0,
+            Output = string.Concat(spec.StandardInput!.Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(name =>
+                objects.TryGetValue(name[(name.IndexOf(':', StringComparison.Ordinal) + 1)..], out var found) ? string.Format(CultureInfo.InvariantCulture, found, name[..name.IndexOf(':', StringComparison.Ordinal)]) + "\n" : $"{name} missing\n"))
+        }));
+        host.Runner.On("git", "cat-file blob", spec => Failed("cat-file blob", () =>
+        {
+            foreach (var line in blobs[spec.Arguments[2]].Split('\n'))
+            {
+                spec.OnOutputLine!(line);
+            }
+
+            return new ProcessResult { ExitCode = 0 };
+        }));
+        host.Runner.On("git", "grep", spec => Failed("grep", () => new ProcessResult { ExitCode = 0, Output = string.Concat(constants.Select(c => $"{spec.Arguments[5]}:{c}\n")) }));
+
+        var reader = new WorkbenchBranches(host.Services, new ExtensionProject(host.Services, shop));
+        CollectionAssert.AreEqual(new[] { "deploy", "docs-start" }, (await reader.ReadAsync(TestContext.CancellationToken)).Single().Boards.Select(b => b.Id).ToArray());
+
+        commit = "c2";
+
+        foreach (var command in new[] { "cat-file --batch-check", "cat-file blob", "grep" })
+        {
+            failing = command;
+            Assert.AreEqual("c1", (await reader.ReadAsync(TestContext.CancellationToken)).Single().Commit, $"When git {command} fails, the branches stay as git last gave them.");
+        }
+
+        failing = null;
+        var branch = (await reader.ReadAsync(TestContext.CancellationToken)).Single();
+
+        Assert.AreEqual("c2", branch.Commit, "The read that failed is tried again on the next look.");
+        CollectionAssert.AreEqual(new[] { "deploy", "payments", "docs-start" }, branch.Boards.Select(b => b.Id).ToArray(), "Not kept as a catalog with nothing in it.");
+    }
+
     private static readonly (string Name, string Value)[] english =
     [
         ("DeployBoardTitle", "Deploy"),
