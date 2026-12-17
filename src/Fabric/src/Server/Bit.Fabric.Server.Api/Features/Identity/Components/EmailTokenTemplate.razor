@@ -1,5 +1,5 @@
 <EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailSubject), Model.Token!]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailPreheader)]"
+             Preheader="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailPreheader), Model.Token]"
              Heading="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailHeading)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
              Why="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailWhy), Model.Email!]">

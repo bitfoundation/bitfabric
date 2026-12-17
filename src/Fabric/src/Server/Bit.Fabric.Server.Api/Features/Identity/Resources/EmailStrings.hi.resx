@@ -158,7 +158,7 @@
     <value>अपने ईमेल पते की पुष्टि करें</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>bit Fabric में कोड डालें, या एक क्लिक से पुष्टि करें।</value>
+    <value>आपका कोड {0} है। bit Fabric में कोड डालें, या एक क्लिक से पुष्टि करें।</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>{0} की पुष्टि करने के लिए bit Fabric में यह कोड डालें:</value>
@@ -179,7 +179,7 @@
     <value>अपना पासवर्ड रीसेट करें</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>रीसेट पेज पर कोड डालें, या एक क्लिक से इसे रीसेट करें।</value>
+    <value>आपका कोड {0} है। रीसेट पेज पर कोड डालें, या एक क्लिक से इसे रीसेट करें।</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>हमें आपका पासवर्ड रीसेट करने का अनुरोध मिला है। रीसेट पेज पर यह कोड डालें:</value>
@@ -200,7 +200,7 @@
     <value>आपका साइन-इन कोड</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>साइन-इन पेज पर कोड डालें, या एक क्लिक से साइन इन करें।</value>
+    <value>आपका कोड {0} है। साइन-इन पेज पर कोड डालें, या एक क्लिक से साइन इन करें।</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>साइन-इन पेज पर यह कोड डालें:</value>
@@ -218,7 +218,7 @@
     <value>साइन इन पूरा करें</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>साइन इन पूरा करने के लिए यह कोड डालें।</value>
+    <value>आपका कोड {0} है। साइन इन पूरा करने के लिए यह कोड डालें।</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>साइन इन पूरा करने के लिए यह कोड डालें:</value>
@@ -233,7 +233,7 @@
     <value>पुष्टि करें कि यह आप हैं</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>अपने खाते में एक महत्वपूर्ण बदलाव जारी रखने के लिए यह कोड डालें।</value>
+    <value>आपका कोड {0} है। अपने खाते में एक महत्वपूर्ण बदलाव जारी रखने के लिए यह कोड डालें।</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>आपके खाते को सुरक्षित रखने के लिए, bit Fabric किसी महत्वपूर्ण बदलाव से पहले यह कोड माँगता है। इसे bit Fabric में डालें:</value>

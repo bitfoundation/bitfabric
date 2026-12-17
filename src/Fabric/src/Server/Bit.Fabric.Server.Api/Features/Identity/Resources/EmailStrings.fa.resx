@@ -158,7 +158,7 @@
     <value>ایمیل خود را تایید کنید</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>کد را در bit Fabric وارد کنید یا با یک کلیک تایید کنید.</value>
+    <value>کد شما {0} است. کد را در bit Fabric وارد کنید یا با یک کلیک تایید کنید.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>برای تایید {0}، این کد را در bit Fabric وارد کنید:</value>
@@ -179,7 +179,7 @@
     <value>بازنشانی رمز عبور</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>کد را در صفحه بازنشانی وارد کنید یا با یک کلیک رمز عبور را بازنشانی کنید.</value>
+    <value>کد شما {0} است. کد را در صفحه بازنشانی وارد کنید یا با یک کلیک رمز عبور را بازنشانی کنید.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>درخواستی برای بازنشانی رمز عبور شما دریافت کردیم. این کد را در صفحه بازنشانی وارد کنید:</value>
@@ -200,7 +200,7 @@
     <value>کد ورود شما</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>کد را در صفحه ورود وارد کنید یا با یک کلیک وارد شوید.</value>
+    <value>کد شما {0} است. کد را در صفحه ورود وارد کنید یا با یک کلیک وارد شوید.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>این کد را در صفحه ورود وارد کنید:</value>
@@ -218,7 +218,7 @@
     <value>ورود را کامل کنید</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>برای کامل کردن ورود، این کد را وارد کنید.</value>
+    <value>کد شما {0} است. برای کامل کردن ورود، این کد را وارد کنید.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>برای کامل کردن ورود، این کد را وارد کنید:</value>
@@ -233,7 +233,7 @@
     <value>تایید هویت</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>برای ادامه یک تغییر مهم در حساب خود، این کد را وارد کنید.</value>
+    <value>کد شما {0} است. برای ادامه یک تغییر مهم در حساب خود، این کد را وارد کنید.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>برای امنیت حساب شما، bit Fabric پیش از یک تغییر مهم این کد را می‌خواهد. آن را در bit Fabric وارد کنید:</value>

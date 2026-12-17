@@ -1,5 +1,5 @@
 <EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.OtpCodeSubject), Model.Token]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.OtpPreheader)]"
+             Preheader="@EmailLocalizer[nameof(EmailStrings.OtpPreheader), Model.Token]"
              Heading="@EmailLocalizer[nameof(EmailStrings.OtpHeading)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
              Why="@EmailLocalizer[nameof(EmailStrings.OtpWhy)]">

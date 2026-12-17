@@ -158,7 +158,7 @@
     <value>Confirm your email address</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Enter the code in bit Fabric, or confirm with one click.</value>
+    <value>Your code is {0}. Enter the code in bit Fabric, or confirm with one click.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Enter this code in bit Fabric to confirm {0}:</value>
@@ -179,7 +179,7 @@
     <value>Reset your password</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Enter the code on the reset page, or reset it with one click.</value>
+    <value>Your code is {0}. Enter the code on the reset page, or reset it with one click.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>We got a request to reset your password. Enter this code on the reset page:</value>
@@ -200,7 +200,7 @@
     <value>Your sign-in code</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Enter the code on the sign-in page, or sign in with one click.</value>
+    <value>Your code is {0}. Enter the code on the sign-in page, or sign in with one click.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Enter this code on the sign-in page:</value>
@@ -218,7 +218,7 @@
     <value>Finish signing in</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Enter this code to finish signing in.</value>
+    <value>Your code is {0}. Enter this code to finish signing in.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Enter this code to finish signing in:</value>
@@ -233,7 +233,7 @@
     <value>Confirm it's you</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Enter this code to go on with an important change to your account.</value>
+    <value>Your code is {0}. Enter this code to go on with an important change to your account.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>To keep your account safe, bit Fabric asks for this code before an important change. Enter it in bit Fabric:</value>

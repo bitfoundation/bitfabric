@@ -155,7 +155,7 @@
     <value>Confirma tu dirección de correo electrónico</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Ingresa el código en Boilerplate o confirma con un clic.</value>
+    <value>Tu código es {0}. Ingresa el código en Boilerplate o confirma con un clic.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Ingresa este código en Boilerplate para confirmar {0}:</value>
@@ -176,7 +176,7 @@
     <value>Restablece tu contraseña</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Ingresa el código en la página de restablecimiento o restablécela con un clic.</value>
+    <value>Tu código es {0}. Ingresa el código en la página de restablecimiento o restablécela con un clic.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>Recibimos una solicitud para restablecer tu contraseña. Ingresa este código en la página de restablecimiento:</value>
@@ -197,7 +197,7 @@
     <value>Tu código de inicio de sesión</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Ingresa el código en la página de inicio de sesión o inicia sesión con un clic.</value>
+    <value>Tu código es {0}. Ingresa el código en la página de inicio de sesión o inicia sesión con un clic.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Ingresa este código en la página de inicio de sesión:</value>
@@ -215,7 +215,7 @@
     <value>Termina de iniciar sesión</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Ingresa este código para terminar de iniciar sesión.</value>
+    <value>Tu código es {0}. Ingresa este código para terminar de iniciar sesión.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Ingresa este código para terminar de iniciar sesión:</value>
@@ -230,7 +230,7 @@
     <value>Confirma que eres tú</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Ingresa este código para continuar con un cambio importante en tu cuenta.</value>
+    <value>Tu código es {0}. Ingresa este código para continuar con un cambio importante en tu cuenta.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>Para proteger tu cuenta, Boilerplate te pide este código antes de un cambio importante. Ingrésalo en Boilerplate:</value>

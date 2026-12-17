@@ -158,7 +158,7 @@
     <value>Confirmez votre adresse e-mail</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Saisissez le code dans bit Fabric, ou confirmez en un clic.</value>
+    <value>Votre code est {0}. Saisissez le code dans bit Fabric, ou confirmez en un clic.</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>Saisissez ce code dans bit Fabric pour confirmer {0} :</value>
@@ -179,7 +179,7 @@
     <value>Réinitialisez votre mot de passe</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>Saisissez le code sur la page de réinitialisation, ou réinitialisez-le en un clic.</value>
+    <value>Votre code est {0}. Saisissez le code sur la page de réinitialisation, ou réinitialisez-le en un clic.</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>Nous avons reçu une demande de réinitialisation de votre mot de passe. Saisissez ce code sur la page de réinitialisation :</value>
@@ -200,7 +200,7 @@
     <value>Votre code de connexion</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>Saisissez le code sur la page de connexion, ou connectez-vous en un clic.</value>
+    <value>Votre code est {0}. Saisissez le code sur la page de connexion, ou connectez-vous en un clic.</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>Saisissez ce code sur la page de connexion :</value>
@@ -218,7 +218,7 @@
     <value>Terminez votre connexion</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>Saisissez ce code pour terminer votre connexion.</value>
+    <value>Votre code est {0}. Saisissez ce code pour terminer votre connexion.</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>Saisissez ce code pour terminer votre connexion :</value>
@@ -233,7 +233,7 @@
     <value>Confirmez qu’il s’agit bien de vous</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>Saisissez ce code pour poursuivre une modification importante de votre compte.</value>
+    <value>Votre code est {0}. Saisissez ce code pour poursuivre une modification importante de votre compte.</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>Pour protéger votre compte, bit Fabric demande ce code avant toute modification importante. Saisissez-le dans bit Fabric :</value>

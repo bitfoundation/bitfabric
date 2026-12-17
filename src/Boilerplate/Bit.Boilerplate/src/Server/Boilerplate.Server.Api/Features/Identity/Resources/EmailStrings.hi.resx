@@ -155,7 +155,7 @@
     <value>अपने ईमेल पते की पुष्टि करें</value>
   </data>
   <data name="ConfirmEmailPreheader" xml:space="preserve">
-    <value>Boilerplate में कोड दर्ज करें, या एक क्लिक में पुष्टि करें।</value>
+    <value>आपका कोड {0} है। Boilerplate में कोड दर्ज करें, या एक क्लिक में पुष्टि करें।</value>
   </data>
   <data name="ConfirmEmailCodeIntro" xml:space="preserve">
     <value>{0} की पुष्टि करने के लिए Boilerplate में यह कोड दर्ज करें:</value>
@@ -176,7 +176,7 @@
     <value>अपना पासवर्ड रीसेट करें</value>
   </data>
   <data name="ResetPasswordPreheader" xml:space="preserve">
-    <value>रीसेट पेज पर कोड दर्ज करें, या एक क्लिक में पासवर्ड रीसेट करें।</value>
+    <value>आपका कोड {0} है। रीसेट पेज पर कोड दर्ज करें, या एक क्लिक में पासवर्ड रीसेट करें।</value>
   </data>
   <data name="ResetPasswordCodeIntro" xml:space="preserve">
     <value>हमें आपका पासवर्ड रीसेट करने का अनुरोध मिला है। रीसेट पेज पर यह कोड दर्ज करें:</value>
@@ -197,7 +197,7 @@
     <value>आपका साइन-इन कोड</value>
   </data>
   <data name="OtpPreheader" xml:space="preserve">
-    <value>साइन-इन पेज पर कोड दर्ज करें, या एक क्लिक में साइन इन करें।</value>
+    <value>आपका कोड {0} है। साइन-इन पेज पर कोड दर्ज करें, या एक क्लिक में साइन इन करें।</value>
   </data>
   <data name="OtpCodeIntro" xml:space="preserve">
     <value>साइन-इन पेज पर यह कोड दर्ज करें:</value>
@@ -215,7 +215,7 @@
     <value>साइन इन पूरा करें</value>
   </data>
   <data name="TwoFactorPreheader" xml:space="preserve">
-    <value>साइन इन पूरा करने के लिए यह कोड दर्ज करें।</value>
+    <value>आपका कोड {0} है। साइन इन पूरा करने के लिए यह कोड दर्ज करें।</value>
   </data>
   <data name="TwoFactorCodeIntro" xml:space="preserve">
     <value>साइन इन पूरा करने के लिए यह कोड दर्ज करें:</value>
@@ -230,7 +230,7 @@
     <value>पुष्टि करें कि यह आप ही हैं</value>
   </data>
   <data name="ElevatedAccessPreheader" xml:space="preserve">
-    <value>अपने खाते में एक महत्वपूर्ण बदलाव जारी रखने के लिए यह कोड दर्ज करें।</value>
+    <value>आपका कोड {0} है। अपने खाते में एक महत्वपूर्ण बदलाव जारी रखने के लिए यह कोड दर्ज करें।</value>
   </data>
   <data name="ElevatedAccessCodeIntro" xml:space="preserve">
     <value>आपके खाते को सुरक्षित रखने के लिए, Boilerplate किसी महत्वपूर्ण बदलाव से पहले यह कोड मांगता है। इसे Boilerplate में दर्ज करें:</value>
