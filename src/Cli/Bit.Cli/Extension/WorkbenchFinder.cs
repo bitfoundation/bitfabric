@@ -119,14 +119,22 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
     /// Every Progress task of the project's Workbenches, the main clone's and each worktree's, running or stopped, whichever
     /// folder the window is open on and whichever worktree each task works in: one VS Code window follows them all
     /// (bitfabric#826). A task of the same name in two of them, as two branches may have, is listed once, as the one updated
-    /// last; on a tie, the running Workbench's. A stopped one's are as bit last read them.
+    /// last; on a tie, the running Workbench's. Tasks of the same name in one Workbench are all listed. A stopped one's are as
+    /// bit last read them.
     /// </summary>
     public static IReadOnlyList<ListedTask> AllTasks(IReadOnlyList<RunningWorkbench> running, IReadOnlyList<KnownWorkbench> stopped)
-        => [.. running.SelectMany(w => w.Tasks.Select(t => new ListedTask(t, w, w.Url)))
-               .Concat(stopped.SelectMany(k => k.Tasks.Select(t => new ListedTask(t, null, k.WorkingTree))))
-               .OrderByDescending(x => x.Task.UpdatedAt ?? DateTimeOffset.MinValue)
-               .DistinctBy(x => x.Task.Id)
-               .DistinctBy(x => x.Task.Title.Trim(), StringComparer.CurrentCultureIgnoreCase)];
+    {
+        var listed = running.SelectMany(w => w.Tasks.Select(t => new ListedTask(t, w, w.Url)))
+            .Concat(stopped.SelectMany(k => k.Tasks.Select(t => new ListedTask(t, null, k.WorkingTree))))
+            .OrderByDescending(x => x.Task.UpdatedAt ?? DateTimeOffset.MinValue)
+            .DistinctBy(x => x.Task.Id)
+            .ToList();
+        var newest = listed
+            .GroupBy(x => x.Task.Title.Trim(), StringComparer.CurrentCultureIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Source, StringComparer.CurrentCultureIgnoreCase);
+
+        return [.. listed.Where(x => newest[x.Task.Title.Trim()] == x.Source)];
+    }
 
     /// <summary>
     /// Each board once, in the order the Workbenches and the branches list them: a board two of them have, as two branches

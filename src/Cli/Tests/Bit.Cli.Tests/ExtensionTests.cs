@@ -384,7 +384,8 @@ public class ExtensionTests
         var invoices = Worktree("invoices");
         static string Json(string path) => JsonSerializer.Serialize(path.Replace('\\', '/'));
 
-        // The main clone's Workbench runs, with the tasks of a chat in the clone and of one in the bookings worktree.
+        // The main clone's Workbench runs, with the tasks of a chat in the clone and of one in the bookings worktree, and an
+        // older task of the same name as the bookings one's, which waits for an answer.
         var folder = Directory.CreateDirectory(Path.Combine(host.Home, ".bitplatform", "workbenches")).FullName;
         File.WriteAllText(Path.Combine(folder, "6031.json"), JsonSerializer.Serialize(new { port = 6031, url = "http://localhost:6031", processId = Environment.ProcessId, gitCommonDir = gitDir.Replace('\\', '/'), workingTree = clone.Replace('\\', '/') }));
         var answers = new Dictionary<string, string>
@@ -394,7 +395,8 @@ public class ExtensionTests
             ["/api/pages"] = "[]",
             ["/api/progress"] = $$"""
                 [{"id":"a1","page":"/progress/a1","title":"Port the old app","status":"working","needsYou":0,"updatedAt":"2026-12-17T10:00:00Z","workingTree":{{Json(bookings)}}},
-                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"updatedAt":"2026-12-10T10:00:00Z","workingTree":{{Json(clone)}}}]
+                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"updatedAt":"2026-12-10T10:00:00Z","workingTree":{{Json(clone)}}},
+                 {"id":"a3","page":"/progress/a3","title":"port the old app","status":"working","needsYou":1,"updatedAt":"2026-12-01T10:00:00Z","workingTree":{{Json(clone)}}}]
                 """
         };
         using var http = new HttpClient(new Answers(answers));
@@ -414,8 +416,8 @@ public class ExtensionTests
             var running = await finder.FindAsync(TestContext.CancellationToken);
             var tasks = WorkbenchFinder.AllTasks(running, finder.Stopped(running));
 
-            CollectionAssert.AreEquivalent(new[] { "a1", "b1", "b3" }, tasks.Select(t => t.Task.Id).ToArray(),
-                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in, and a name two of them have once, as its newer task (bitfabric#826).");
+            CollectionAssert.AreEquivalent(new[] { "a1", "a3", "b1", "b3" }, tasks.Select(t => t.Task.Id).ToArray(),
+                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in, and a name two of them have as the newer one's tasks, every one of them (bitfabric#826).");
             Assert.IsNull(tasks.Single(t => t.Task.Id == "b1").Running, "The stopped Workbench's task is listed, faded.");
             Assert.IsNull(tasks.Single(t => t.Task.Id == "b3").Running, "The newer of two tasks of the same name is listed, even when its Workbench has stopped.");
             Assert.AreEqual("http://localhost:6031", tasks.Single(t => t.Task.Id == "a1").Running?.Url, "A running Workbench's task opens on it.");
