@@ -118,9 +118,10 @@ public partial class AppShellUITests : AppPageTest
         await ExpectTheAboutPagesHeading();
         await Expect(AppShellPage.Sheet(Page)).ToHaveCountAsync(0);
 
-        // Back from the page picked returns to the page the sheet opened on, with the sheet closed
+        // Back from the page picked returns to the page the sheet opened on, with the sheet closed, and the app shows it
         await Page.GoBackAsync();
         await Expect(Page).ToHaveURLAsync(home);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.AboutTitle })).ToHaveCountAsync(0);
         await Expect(AppShellPage.Sheet(Page)).ToHaveCountAsync(0);
         await Page.GoForwardAsync();
         await ExpectTheAboutPagesHeading();
