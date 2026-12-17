@@ -5744,6 +5744,287 @@
         ]
       }
     },
+    "/api/v1/BackgroundJobs/GetOverview": {
+      "get": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobsOverviewDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/GetHistory/{period}": {
+      "get": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BackgroundJobsPeriod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobsHistoryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/GetJobs/{state}/{skip}/{take}": {
+      "get": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BackgroundJobState"
+            }
+          },
+          {
+            "name": "skip",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "take",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ascending",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfBackgroundJobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/GetJob/{id}": {
+      "get": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/components/schemas/BackgroundJobDetailsDto"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/GetRecurringJobs": {
+      "get": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecurringJobDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/Retry": {
+      "post": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "summary": "Puts the jobs back in their queues; a running one is left to finish, so it never runs twice at once.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/Delete": {
+      "post": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/BackgroundJobs/RunRecurringJob/{id}": {
+      "post": {
+        "tags": [
+          "BackgroundJobs"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Audit/GetMine": {
       "get": {
         "tags": [
@@ -6536,7 +6817,8 @@
           "QuotaChanged",
           "MemberAdded",
           "MemberRemoved",
-          "PersonalDataExported"
+          "PersonalDataExported",
+          "Viewed"
         ],
         "description": "What a row of the activity log says was done. Stored by name, so a member can be added anywhere in the list."
       },
@@ -6657,6 +6939,7 @@
           "User",
           "UserGroup",
           "Setting",
+          "BackgroundJob",
           "Tenant",
           "Project",
           "Monitoring",
@@ -7039,6 +7322,332 @@
           "hybrid",
           "internal"
         ]
+      },
+      "BackgroundJobDetailsDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "state": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Null when its state is one the page doesn't list, such as awaiting another job.",
+                "$ref": "#/components/schemas/BackgroundJobState"
+              }
+            ]
+          },
+          "queue": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "createdAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "expireAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When Hangfire deletes it: a finished job is kept for a while, a failed one until it's retried or deleted.",
+            "format": "date-time"
+          },
+          "arguments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BackgroundJobStateChangeDto"
+            },
+            "description": "Newest first."
+          },
+          "loadError": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why its type or method couldn't be loaded, when it couldn't."
+          }
+        }
+      },
+      "BackgroundJobDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/BackgroundJobState"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The class and method it runs, such as `EmailServiceJobsRunner.SendEmailJob`; null when its type can't be loaded."
+          },
+          "queue": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "at": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When it reached its state; for a scheduled job, when it runs.",
+            "format": "date-time"
+          },
+          "duration": {
+            "pattern": "^-?(\\d+\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How long a succeeded job ran."
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "A failed job's exception type and message."
+          }
+        },
+        "description": "A row of the Background jobs page's list."
+      },
+      "BackgroundJobQueueDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "length": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The jobs waiting in it.",
+            "format": "int64"
+          },
+          "fetched": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The jobs a worker took from it and hasn't finished.",
+            "format": "int64"
+          }
+        }
+      },
+      "BackgroundJobServerDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "workers": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "queues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "heartbeat": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        },
+        "description": "A Hangfire server: one in each instance of the api that runs jobs."
+      },
+      "BackgroundJobsHistoryDto": {
+        "type": "object",
+        "properties": {
+          "starts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "succeeded": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          }
+        },
+        "description": "How many jobs succeeded and failed in each hour or day, oldest first."
+      },
+      "BackgroundJobsOverviewDto": {
+        "type": "object",
+        "properties": {
+          "enqueued": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "scheduled": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "processing": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "succeeded": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "failed": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "deleted": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "recurring": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "retries": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "The failed jobs Hangfire will try again by itself.",
+            "format": "int64"
+          },
+          "queues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BackgroundJobQueueDto"
+            }
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BackgroundJobServerDto"
+            }
+          }
+        },
+        "description": "The counts at the top of the Background jobs page, with the queues and the servers that run them."
+      },
+      "BackgroundJobsPeriod": {
+        "type": "integer",
+        "description": "What Task&lt;BackgroundJobsHistoryDto&gt; IBackgroundJobsController.GetHistory(BackgroundJobsPeriod period, CancellationToken cancellationToken) covers: the last 24 hours by hour, or the last 7 days by day."
+      },
+      "BackgroundJobState": {
+        "type": "integer",
+        "description": "The states the Background jobs page lists, in the order it shows them."
+      },
+      "BackgroundJobStateChangeDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Hangfire's name for the state, such as `Failed` or `Awaiting`."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "What Hangfire kept with it: a failure's exception details, a server's name, a duration."
+          }
+        }
       },
       "ChangeEmailRequestDto": {
         "required": [
@@ -9139,6 +9748,29 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AuditEntryDto"
+            }
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "PagedResponseOfBackgroundJobDto": {
+        "required": [
+          "items",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BackgroundJobDto"
             }
           },
           "totalCount": {
@@ -11917,6 +12549,69 @@
           }
         }
       },
+      "RecurringJobDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "cron": {
+            "type": "string"
+          },
+          "timeZone": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "queue": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastExecution": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastJobId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastJobState": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Hangfire's name for the state its last run is in."
+          },
+          "nextExecution": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What stops it from being scheduled, such as a method that no longer exists."
+          }
+        }
+      },
       "RefreshTokenRequestDto": {
         "required": [
           "refreshToken"
@@ -13558,6 +14253,9 @@
     },
     {
       "name": "Audit"
+    },
+    {
+      "name": "BackgroundJobs"
     },
     {
       "name": "Chatbot"
