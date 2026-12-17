@@ -322,9 +322,11 @@ there, and the setting or secret that carries it. Every environment gets its own
 - **SMS**: a Twilio account, or another provider SmsBridge supports, only if the app sends text messages.
 - **WhatsApp and Telegram**, optional: a page that texted a code offers to send it by WhatsApp or Telegram too, each only
   once its settings are filled in. WhatsApp needs a WhatsApp Business Platform number with an Authentication template
-  that has a copy-code button, approved in every language the app ships (`WhatsApp` in `appsettings.json`); a new
-  business starts at 250 users a day until Meta verifies it. Telegram needs a Gateway API token from
-  <https://gateway.telegram.org> (`Telegram:AccessToken`), and pays per code sent.
+  that has a copy-code button, approved in every language the app ships (`WhatsApp` in `appsettings.json`); Meta
+  creates that template only for a business it has verified, which takes about two business days, so start the
+  verification first. Telegram needs a Gateway API token from <https://gateway.telegram.org>
+  (`Telegram:AccessToken`), and pays per code from a balance topped up in TON on Fragment, at least $100; until then
+  it sends codes only to the account owner's own number.
 <!--#if (signalR == true || database == "PostgreSQL" || database == "SqlServer")-->
 - **AI**: an OpenAI-compatible endpoint for chat and embeddings, with its key. That can be OpenAI itself or any
   compatible provider; `appsettings.json` lists samples. Each model has a key setting of its own under `AI:OpenAI`, and
