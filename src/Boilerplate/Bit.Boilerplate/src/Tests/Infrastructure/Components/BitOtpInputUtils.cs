@@ -1,5 +1,4 @@
 using Bunit;
-using AngleSharp.Dom;
 
 namespace Boilerplate.Tests.Infrastructure.Components;
 
@@ -42,11 +41,14 @@ public static class BitOtpInputUtils
     /// the whole <paramref name="code"/> on the first box, which is the very same path the browser test drives.
     /// <c>BitOtpInput.HandleOnInput</c> sees a diff longer than one character, spreads it across the boxes (the path it
     /// shares with a paste) and then fires its <c>OnFill</c> - so the code lands and the panel submits in one step,
-    /// with no per-box focus-advance to race.
+    /// with no per-box focus-advance to race. The box is found and the event raised in one step on the renderer, since a
+    /// render between the two gives the box a new handler and the event goes to one that is gone.
     /// </summary>
-    /// <param name="firstOtpInput">The first <c>.bit-otp-inp</c> element, e.g. <c>cut.Find(".bit-otp-inp")</c>.</param>
-    public static void FillOtpInputs(IElement firstOtpInput, string code)
+    /// <param name="cut">The rendered component the boxes are in.</param>
+    /// <param name="code">The code to type.</param>
+    public static Task FillOtpInputs<TComponent>(IRenderedComponent<TComponent> cut, string code)
+        where TComponent : IComponent
     {
-        firstOtpInput.Input(code);
+        return cut.InvokeAsync(() => cut.Find(".bit-otp-inp").Input(code));
     }
 }

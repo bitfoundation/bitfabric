@@ -124,7 +124,7 @@ public class SignUpOwnershipTests
 
             var confirmation = await server.WaitForCapturedEmail(signsInOnThePage, e => e.Kind is CapturedEmailKind.EmailToken, cancellationToken);
             cut.WaitForAssertion(() => cut.Find(".bit-otp-inp"), timeout: TimeSpan.FromSeconds(30));
-            BitOtpInputUtils.FillOtpInputs(cut.Find(".bit-otp-inp"), confirmation.Token!);
+            await BitOtpInputUtils.FillOtpInputs(cut, confirmation.Token!);
 
             var authenticationStateProvider = ctx.Services.GetRequiredService<AuthenticationStateProvider>();
             await cut.WaitForAssertionAsync(async () => Assert.AreEqual(signsInOnThePage, (await authenticationStateProvider.GetAuthenticationStateAsync()).User.GetEmail(), ignoreCase: true),
