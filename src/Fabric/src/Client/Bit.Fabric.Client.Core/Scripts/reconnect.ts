@@ -158,8 +158,25 @@ document.addEventListener('components-reconnect-state-changed', event => {
     }
 }, true);
 
+/**
+ * The error card's Reload. A circuit that can't start may come from the page the service worker kept, whose ticket names
+ * a key the server no longer has, and a plain reload would get that same page back, so bit Bswup empties the caches first.
+ */
+function reloadFresh() {
+    if (window.BitBswup) {
+        window.BitBswup.forceRefresh();
+    } else {
+        location.reload();
+    }
+}
+
 document.addEventListener('click', event => {
     const action = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-reconnect-action]') : null;
+    if (action?.dataset.reconnectAction === 'reload-fresh') {
+        reloadFresh();
+        return;
+    }
+
     const indicator = indicatorOf(action);
     if (action === null || indicator === null) return;
 

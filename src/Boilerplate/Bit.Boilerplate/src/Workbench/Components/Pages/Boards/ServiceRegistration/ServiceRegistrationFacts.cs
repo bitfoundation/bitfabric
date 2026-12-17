@@ -337,9 +337,11 @@ public static class ServiceRegistrationFacts
         """, [1, 7]);
 
     public static readonly GuideExcerpt Optional = new(AppJsBridgeFile, """
-        // Optional: only the Android app registers one, and Scripts/AndroidAppWebOtp.ts provides WebOTP only when it is there and supported.
+        // Optional: only the Android app registers these, and Scripts/AndroidAppWebOtp.ts and Scripts/AndroidAppPhoneNumberHint.ts
+        // start only when they are there and supported.
         androidAppWebOtpService = ScopedServices.GetService<IAndroidAppWebOtpService>();
-        """, [2]);
+        androidAppPhoneNumberHintService = ScopedServices.GetService<IAndroidAppPhoneNumberHintService>();
+        """, [3, 4]);
 
     //#if (notification == true)
     public const string PlatformExampleName = "IPushNotificationService";

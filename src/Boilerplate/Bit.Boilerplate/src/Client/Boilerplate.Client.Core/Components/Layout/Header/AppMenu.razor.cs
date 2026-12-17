@@ -27,6 +27,9 @@ public partial class AppMenu
     [AutoInject] private IUserController userController = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private AccountSwitchService accountSwitchService = default!;
+    //#if (module == "Sales")
+    [AutoInject] private IAppUpdateService appUpdateService = default!;
+    //#endif
     //#if (notification == true)
     [AutoInject] private IPushNotificationService pushNotificationService = default!;
     [AutoInject] private IPushNotificationController pushNotificationController = default!;
@@ -360,4 +363,11 @@ public partial class AppMenu
             PubSubService.Publish(ClientAppMessages.SOFT_RESTART);
         }
     }
+
+    //#if (module == "Sales")
+    private async Task UpdateApp()
+    {
+        await appUpdateService.ForceUpdate();
+    }
+    //#endif
 }

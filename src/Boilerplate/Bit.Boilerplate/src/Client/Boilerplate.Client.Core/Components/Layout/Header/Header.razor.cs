@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.Client.Core.Components.Layout.Header;
 
 public partial class Header : AppComponentBase
@@ -27,10 +28,12 @@ public partial class Header : AppComponentBase
     }
 
 
+    //#if (module != "Sales")
     private void OpenNavPanel()
     {
         PubSubService.Publish(ClientAppMessages.OPEN_NAV_PANEL);
     }
+    //#endif
 
     private async Task GoBack()
     {

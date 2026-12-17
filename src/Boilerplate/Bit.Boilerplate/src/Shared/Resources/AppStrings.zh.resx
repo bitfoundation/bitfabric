@@ -770,8 +770,8 @@
   <data name="SignIn" xml:space="preserve">
     <value>登录</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>登录（弹出窗口）</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>打开登录页面</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>确认</value>
@@ -2656,11 +2656,11 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>打开后台作业仪表板，查看、重试或删除作业。</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>检查运行中的应用</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>使用开发者工具</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>允许 AI 智能体通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改。</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>允许 AI 智能体在以两因素认证登录的会话中，通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改；并在 Blazor Server 上打开应用内置的开发者工具 BevTools。</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>管理已连接的应用</value>
@@ -3551,4 +3551,397 @@
   </data>
   <!--#endif -->
   <!--#endif -->
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>主菜单</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>即将推出</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>商店</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>订单、客户和销售集中一处</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>订单</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>每一笔订单，从结账到送达</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>客户</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>谁在向您购买，买了什么</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>付款</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>付款、退款和结算</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>折扣</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>让客户回头的优惠券和促销</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>报表</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>什么畅销、何时、卖给谁</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>关于应用及其条款</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>应用、版本及其构建所用的技术</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>隐私声明和使用条款</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>人员、设置和记录</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>谁可以在应用中做什么</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>所有拥有账户的人</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>无需发布新版本即可更改的设置和开关</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>谁在何时更改了什么</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>使用您的用户账户登录的应用</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>后台运行的任务及其时间</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>AI 聊天机器人知道什么以及如何回答</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>应用的所有租户</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>{0}页面即将推出。</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>您的应用已具备</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>完整的身份解决方案，从社交账户登录、通行密钥到双重身份验证</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>一套代码构建 Web、Android、iOS、Windows 和 macOS 应用</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>用户组，决定您团队中谁可以做什么</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>租户，各自拥有自己的人员和数据</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>无需发布新版本即可更改的设置和开关</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>AI 聊天机器人，回答您的客户并在应用中为他们办事</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>推送通知到每台设备</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>离线也能使用，恢复联网后自动同步</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>多种语言，包括从右到左书写的语言</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>活动日志：谁在何时更改了什么</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>查看全部功能</value>
+  </data>
+    <!--#endif -->
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>应用在后台运行的电子邮件、短信、通知和定期任务。</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>加载中…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>{0}更新</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>自动刷新</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>无法读取后台作业</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>按状态分类的作业</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>定期</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>成功与失败</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 小时</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>服务器和队列</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} 个工作线程</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>没有服务器在运行作业：作业会等到有服务器启动。</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} 个工作线程 · {1}启动 · {2}活跃</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} 个等待中，{1} 个运行中</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>定期作业</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>应用为自己安排的工作。“立即运行”会马上启动一次，并保留其计划。</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>没有定期作业</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>作业</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>下次运行</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>上次运行</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>已选 {0} 个</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>此处暂无作业</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>最近运行的作业都已完成。</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>队列</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>耗时</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>删除作业</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>删除作业 #{0}？它将不会运行。</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>删除 {0} 个作业？它们将不会运行。</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>运行时间</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>开始时间</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>入队时间</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} 个成功，{1} 个失败</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>作业 #{0} 已回到其队列。</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} 个作业已回到各自的队列。</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>作业 #{0} 已删除。</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>已删除 {0} 个作业。</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} 已启动。</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>此作业已不存在</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>作业到期后，Hangfire 会将其删除。</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>保留至</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>服务器找不到此作业要运行的代码，修复之前它不会运行：{0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>堆栈跟踪</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>参数</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>运行时不带参数。</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>参数可能包含验证码和地址，因此活动日志会记录谁打开过它们。</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>等待时间</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>排队中</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>已计划</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>处理中</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>已成功</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>在各自队列中等待空闲的工作线程。</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>等待预定时间，例如失败作业的下一次重试。</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>正在服务器上运行。</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>已完成。Hangfire 会保留一段时间，然后删除。</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>已用完重试次数。它们会留在这里，直到你重试或删除。</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>由某人或 Hangfire 删除。会保留一段时间，然后消失。</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>再次运行</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>{0}后</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0}前</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} 毫秒</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>每分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>每 {0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>每小时第 {0} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>每 {0} 小时的第 {1} 分钟</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>每天 {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>每{0} {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>已查看</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>后台作业</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>状态</value>
+  </data>
 </root>

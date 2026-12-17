@@ -28,6 +28,8 @@ How people get an account and into it on every platform the app runs on: a passw
   - The code also reaches the user's other trusted devices (`sessions.md`) as a notification.
 <!--#endif-->
   - Acceptance: a used code is refused, counts as no failed attempt and opens no session. A phone number typed with spaces, dots or brackets gets its text.
+- **The device's own number in every phone field.** A phone field for the user's own number says `autocomplete="tel"`, as every `BitPhoneInput` does, so browsers offer the number they keep. In the Android app the first tap into such an empty field opens Android's own list of the SIM's numbers (Google Play services' Phone Number Hint, with no permission and no Google account), and the number picked fills the field, country and number, as a browser fills it (`AndroidAppPhoneNumberHint.ts`, `IAndroidAppPhoneNumberHintService`). Each field asks once, and once the list is closed without a pick it isn't offered again until the app starts again. A field for someone else's number says `autocomplete="off"` and offers none. Apple gives the iPhone and iPad apps no way to read the device's number.
+  - Acceptance: switching to a Phone tab opens nothing; the first tap fills the number picked, whose code it then gets; an emptied field doesn't ask again; after a closed list no field asks until the app starts again.
 - **Outside providers**: Google, Microsoft Entra ID (`AzureAD`), Apple, Facebook, GitHub, X (`Twitter`) and Keycloak, each offered once its settings under `Authentication` in the server's `appsettings.json` are filled in. The app finds the account linked to that login, else the one with the same email or phone, else creates one in `members`, and marks the email or phone the provider gives as confirmed. A Keycloak user joins no group here: their Keycloak groups and attributes become their groups and features, read again whenever a token is issued, so a user disabled in Keycloak loses the app at a later refresh.
 <!--#if (aspire == true)-->
   - In development, a Keycloak with demo accounts starts with the app.
@@ -53,7 +55,7 @@ How people get an account and into it on every platform the app runs on: a passw
   - The code also reaches the user's trusted devices.
 <!--#endif-->
   - Acceptance: a reset asked for from another site's origin is refused and mails nothing.
-- **The sign-in page and the sign-in dialog.** The page (`SignInPanelType.Full`) has the password, the code, the providers, Forgot password and Sign up. The dialog (`SignInModalService`) signs in without leaving the page: it leads with a one-time code, switches to a password, and creates the account for a new address. The header's menu (Sign in (Popup), Add account) and the not-authorized page open it.
+- **The sign-in page and the sign-in dialog.** The page (`SignInPanelType.Full`) has the password, the code, the providers, Forgot password and Sign up. The dialog (`SignInModalService`) signs in without leaving the page: it leads with a one-time code, switches to a password, and creates the account for a new address. Sign in, in the account menu and the app's menu, opens it, as do Add account and the not-authorized page; the arrow at its end opens the page.
 <!--#if (module == "Sales")-->
   - So does Buy on a product page. Acceptance: a shopper signs in from a product page by the mailed link or by the code in Buy's dialog, is back on it, and the purchase goes through.
 <!--#endif-->
@@ -87,6 +89,7 @@ How people get an account and into it on every platform the app runs on: a passw
 - **No biometric lock on the app** (2026-12-13, the founder's call). Face ID, a fingerprint or Windows Hello confirm elevated access through the account's own passkey. A lock on opening the app would ask the device instead, which unlocks for every account signed in on it, so with several accounts on one device it can't tell whose account is being opened.
 - **A button, never a box that opens by itself.** Google's One Tap box and Android's sheet can open as the page loads, but someone who signs in another way would have to close them, every time on Android, where nearly every phone has a Google account and the sheet covers the page. The pages people open to sign in carry the button instead, which is as quick.
 - **One one-tap button per platform**, for the way that platform signs in fastest: Google's on the web and in the Android app, Apple's in the iPhone and iPad apps, where Google has no sheet of its own.
+- **The SIM's number opens on a tap, not as the page loads**, like the one-tap button: someone with another number would otherwise close the list on every page with a phone field.
 - **The sign-in dialog creates accounts too**, so signing in by email or phone is as quick as an outside provider, which signs new and returning users in alike, without leaving the page.
 
 ## Open questions

@@ -40,6 +40,21 @@ public class ActivityLogTests
             await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => stranger.AuthManager.SignIn(new() { Email = user.Email, Password = $"wrong-{user.Password}" }, cancellationToken));
         }
 
+        // TestUser signs up over the raw client, which reaches a standalone api from another loopback address than the app's
+        // client does: the account's first sign-in is put where the app's client comes from, which the stranger's attempt shows.
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+            var appClientIp = await dbContext.AuditEntries.IgnoreQueryFilters()
+                .Where(e => e.AboutUserId == user.Id && e.Action == AuditAction.SignInFailed)
+                .Select(e => e.Ip).SingleAsync(cancellationToken);
+
+            await dbContext.AuditEntries.IgnoreQueryFilters()
+                .Where(e => e.UserId == user.Id && e.Action == AuditAction.SignedIn)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(e => e.Ip, appClientIp), cancellationToken);
+        }
+
         await using var owner = server.CreateAppClient();
         Assert.IsFalse(await owner.AuthManager.SignIn(new() { Email = user.Email, Password = user.Password }, cancellationToken), "The user is asked for a second factor.");
 

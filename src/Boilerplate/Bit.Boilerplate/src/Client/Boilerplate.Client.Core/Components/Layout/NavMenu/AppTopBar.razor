@@ -1,0 +1,124 @@
+@*+:cnd:noEmit*@
+@inherits AppComponentBase
+
+@* The logo and the current tenant at the start, the sections in the middle and the account menu at the end. On a phone the
+   sections move into a sheet that rises from the bottom, opened from the bar's start. *@
+<header class="top-bar">
+    <BitButton IconOnly
+               Class="menu-button"
+               Variant="BitVariant.Text"
+               Color="BitColor.SecondaryBackground"
+               IconName="@BitIconName.GlobalNavButton"
+               OnClick="WrapHandled(OpenSheet)"
+               Title="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]"
+               AriaLabel="@Localizer[nameof(AppStrings.OpenNavigationMenuTitle)]" />
+
+    <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)" Class="logo" AriaLabel="@Localizer[nameof(AppStrings.Home)]">
+        <BitImage Src="_content/Boilerplate.Client.Core/images/bit-logo.svg" Alt="" Height="1.5rem" />
+    </BitLink>
+
+    @*#if (multitenant == true)*@
+    @if (CurrentTenant is not null)
+    {
+        <BitActionButton Class="tenant"
+                         IconName="@BitIconName.Org"
+                         Href="@PageUrls.ManageMyTenants"
+                         Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
+                         NoWrap>
+            @TenantName
+        </BitActionButton>
+    }
+    @*#endif*@
+
+    <div class="diagnostic-space">
+        <DiagnosticSpacer />
+    </div>
+
+    <nav class="sections" aria-label="@Localizer[nameof(AppStrings.NavMenuMain)]">
+        <BitParams Parameters="sectionDefaults">
+            @foreach (var section in GetSections())
+            {
+                @if (section.IsPage)
+                {
+                    var link = section.Links[0];
+                    <BitButton Href="@link.Href"
+                               Class="@(IsCurrent(link) ? "section current" : "section")"
+                               aria-current="@(IsCurrent(link) ? "page" : null)">
+                        @link.Item.Text
+                    </BitButton>
+                }
+                else
+                {
+                    var key = section.Key;
+                    <BitDropMenu Text="@section.Entry.Text"
+                                 Alignment="BitPlacement.Center"
+                                 Width="@(section.IsWide ? "40rem" : "22rem")"
+                                 MaxWidth="calc(100vw - 2rem)"
+                                 IsOpen="openSection == key"
+                                 IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
+                                 Classes="@(new() { Root = IsCurrent(section) ? "section-menu current" : "section-menu", Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
+                        <div class="tiles @(section.IsWide ? "wide" : null)">
+                            @foreach (var link in section.Links)
+                            {
+                                <AppTopBarTile Item="link.Item" Href="@link.Href" Current="IsCurrent(link)" />
+                            }
+                        </div>
+                    </BitDropMenu>
+                }
+            }
+        </BitParams>
+    </nav>
+
+    <BitSpacer />
+
+    <AppMenu />
+</header>
+
+<BitPanel Class="sheet-panel"
+          IsOpen="isSheetOpen"
+          IsOpenChanged="WrapHandled<bool>(OnSheetToggled)"
+          ModeFull
+          ShowCloseButton
+          Placement="BitPlacement.Bottom"
+          AriaLabel="@Localizer[nameof(AppStrings.NavMenuMain)]"
+          CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]"
+          Style="--bit-Panel-padding:1rem">
+    <Header>
+        <BitImage Src="_content/Boilerplate.Client.Core/images/bit-logo.svg" Alt="" Height="1.5rem" />
+    </Header>
+    <Body>
+        @* Built as it first opens, so a page loads without it. *@
+        @if (isSheetOpen)
+        {
+            <AppTopBarSheet Sections="GetSections()"
+                            OpenSection="sheetSection"
+                            OnOpenSection="WrapHandled<AppTopBarSection>(OpenSheetSection)"
+                            OnBack="WrapHandled(SheetBack)"
+                            IsCurrent="IsCurrent" />
+        }
+    </Body>
+    <Footer>
+        <AuthorizeView>
+            <NotAuthorized>
+                <AppSignInItem OnClick="WrapHandled(SheetSignIn)" />
+            </NotAuthorized>
+        </AuthorizeView>
+        <div class="sheet-footer">
+            @*#if (multitenant == true)*@
+            @if (CurrentTenant is not null)
+            {
+                <BitActionButton Class="sheet-tenant"
+                                 IconName="@BitIconName.Org"
+                                 Href="@PageUrls.ManageMyTenants"
+                                 Title="@Localizer[nameof(AppStrings.CurrentTenant)]"
+                                 NoWrap>
+                    <BitText Typography="BitTypography.Caption2">@TenantName</BitText>
+                </BitActionButton>
+            }
+            @*#endif*@
+            <BitActionButton Class="sheet-version" OnClick="WrapHandled(UpdateApp)">
+                <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
+            </BitActionButton>
+        </div>
+    </Footer>
+</BitPanel>

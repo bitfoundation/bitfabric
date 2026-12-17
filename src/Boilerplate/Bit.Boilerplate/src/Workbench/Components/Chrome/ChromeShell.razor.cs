@@ -1,6 +1,6 @@
 //+:cnd:noEmit
-// [mirror] app chrome - nav panel items - keep in sync with:
-// - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor.items.cs
+// [mirror] app chrome - the menu's items - keep in sync with:
+// - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -59,7 +59,7 @@ public partial class ChromeShell
     public void SwitchTenant(string tenantKey) => chromeStore.SwitchTenant(tenantKey);
 
     /// <summary>
-    /// The header's menu button opens the nav panel expanded, the way the app's AppShell does on OPEN_NAV_PANEL, so a panel
+    /// The header's menu button opens the nav panel expanded, the way the app's AppNavPanel does on OPEN_NAV_PANEL, so a panel
     /// collapsed on a wide screen doesn't open collapsed on a phone.
     /// </summary>
     public void OpenNavPanel()
@@ -175,6 +175,7 @@ public partial class ChromeShell
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
+        var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);
         var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
 
         //#if (signalR == true)
@@ -193,7 +194,7 @@ public partial class ChromeShell
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 
-        if (manageRoles || manageUsers || manageOAuthClients || viewActivityLog
+        if (manageRoles || manageUsers || manageOAuthClients || manageJobs || viewActivityLog
             //#if (signalR == true)
             || manageAiPrompt
             //#endif
@@ -231,6 +232,11 @@ public partial class ChromeShell
                 managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.OAuthClients)], IconName = BitIconName.PlugConnected, Url = "#oauth-clients" });
             }
 
+            if (manageJobs)
+            {
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.BackgroundJobsTitle)], IconName = BitIconName.TaskManager, Url = PageUrl("background-jobs", "#background-jobs") });
+            }
+
             //#if (signalR == true)
             if (manageAiPrompt)
             {
@@ -251,7 +257,7 @@ public partial class ChromeShell
             items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Settings)], IconName = BitIconName.Equalizer, Url = PageUrl("settings", "#settings") });
         }
 
-        // Assigned once complete, as the app does it (See MainLayout.SetNavPanelItems).
+        // Assigned once complete: the panel tells a change of its items by their list.
         navPanelItems = items;
     }
 

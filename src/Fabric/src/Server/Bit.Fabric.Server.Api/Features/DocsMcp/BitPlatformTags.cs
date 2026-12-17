@@ -1,34 +1,44 @@
 using System.Text.RegularExpressions;
+using Bit.Fabric.Server.Api.Features.DocsMcp.CodeIndex;
 
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// The version tags of bitfoundation/bitplatform, prereleases included, read from its git refs on GitHub and kept for a
-/// quarter of an hour: the newest is the code the source code index serves (See DocsMcpCodeIndexer).
+/// The version tags of bit platform, prereleases included, read from the git refs of bitfoundation/bitplatform and
+/// bitfoundation/bitfabric on GitHub and kept for a quarter of an hour: the newest is the code the source code index serves
+/// (See DocsMcpCodeIndexer).
 /// </summary>
 public class BitPlatformTags(IHttpClientFactory httpClientFactory, TimeProvider timeProvider, ILogger<BitPlatformTags> logger)
 {
-    /// <summary>Every tag that starts with v-, in one page today.</summary>
-    private const string TagsUrl = "https://api.github.com/repos/bitfoundation/bitplatform/git/matching-refs/tags/v-";
+    private readonly GitHubCache<BitPlatformTag[]> bitPlatformTags = new(timeProvider, logger, "the bit platform tags", cancellationToken => Read(httpClientFactory, "bitplatform", cancellationToken));
 
-    private readonly GitHubCache<BitPlatformTag[]> tags = new(timeProvider, logger, "the bit platform tags", cancellationToken => Read(httpClientFactory, cancellationToken));
+    private readonly GitHubCache<BitPlatformTag[]> bitFabricTags = new(timeProvider, logger, "the bitfabric tags", cancellationToken => Read(httpClientFactory, "bitfabric", cancellationToken));
 
-    /// <summary>Newest first. Null when GitHub could not be read and nothing was read before.</summary>
-    public Task<BitPlatformTag[]?> GetTags(CancellationToken cancellationToken) => tags.Get(cancellationToken);
+    /// <summary>
+    /// The tags of bitplatform that every repository <see cref="BitPlatformSources.ArchivesOf"/> reads a tag from has too:
+    /// bitfabric tags a version after bitplatform does. Newest first. Null when GitHub could not be read and nothing was read
+    /// before.
+    /// </summary>
+    public async Task<BitPlatformTag[]?> GetTags(CancellationToken cancellationToken)
+    {
+        if (await bitPlatformTags.Get(cancellationToken) is not { } bitPlatform || await bitFabricTags.Get(cancellationToken) is not { } bitFabric) return null;
+
+        return [.. bitPlatform.Where(tag => BitPlatformSources.ArchivesOf(tag).All(archive => (archive.Repository is "bitfabric" ? bitFabric : bitPlatform).Contains(tag)))];
+    }
 
     /// <summary>Null when GitHub could not be read and nothing was read before.</summary>
     public async Task<BitPlatformTag?> GetNewest(CancellationToken cancellationToken) => (await GetTags(cancellationToken))?.FirstOrDefault();
 
-    private static async Task<BitPlatformTag[]> Read(IHttpClientFactory httpClientFactory, CancellationToken cancellationToken)
+    private static async Task<BitPlatformTag[]> Read(IHttpClientFactory httpClientFactory, string repository, CancellationToken cancellationToken)
     {
-        // Each ref is named refs/tags/<tag>.
-        BitPlatformTag[] read = [.. (await GitHubApi.ReadList(httpClientFactory, TagsUrl, cancellationToken))
+        // Every tag that starts with v-, in one page today, each ref named refs/tags/<tag>.
+        BitPlatformTag[] read = [.. (await GitHubApi.ReadList(httpClientFactory, $"https://api.github.com/repos/bitfoundation/{repository}/git/matching-refs/tags/v-", cancellationToken))
                                     .Select(gitRef => gitRef["ref"]!.GetValue<string>())
                                     .Select(name => BitPlatformTag.TryParse(name[(name.LastIndexOf('/') + 1)..]))
                                     .OfType<BitPlatformTag>()
                                     .OrderDescending()];
 
-        return read.Length > 0 ? read : throw new InvalidOperationException("GitHub listed no version tag of bitfoundation/bitplatform.");
+        return read.Length > 0 ? read : throw new InvalidOperationException($"GitHub listed no version tag of bitfoundation/{repository}.");
     }
 }
 

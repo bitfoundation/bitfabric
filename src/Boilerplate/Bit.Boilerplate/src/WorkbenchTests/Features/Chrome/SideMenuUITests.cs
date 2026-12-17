@@ -338,7 +338,7 @@ public class SideMenuUITests : AppViewPageTest
     {
         await OpenWorkbench("theme", "?auth=signedout");
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.SignInByModal, AppStrings.SignUp })
+        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
         {
             await OpenSideMenu();
             await Press(SideMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }));

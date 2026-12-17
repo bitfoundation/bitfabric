@@ -94,7 +94,6 @@ self.serverHandledUrls = [
     /\/api\//,
     /\/odata\//,
     /\/core\//,
-    /\/hangfire/,
     /\/healthchecks-ui/,
     /\/bitfabric\//,
     /\/health/,

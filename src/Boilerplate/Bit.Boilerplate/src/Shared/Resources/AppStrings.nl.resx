@@ -770,8 +770,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SignIn" xml:space="preserve">
     <value>Aanmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Aanmelden (Popup)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Aanmeldpagina openen</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bevestigen</value>
@@ -2656,11 +2656,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Het dashboard voor achtergrondtaken openen om taken te bekijken, opnieuw te proberen of te verwijderen.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>De draaiende app inspecteren</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>De ontwikkelaarstools gebruiken</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Een AI-agent de logs, traces, database en instellingen van de draaiende app laten lezen via /dev-mcp, zonder iets te wijzigen, vanuit een sessie die met twee-factor-authenticatie is aangemeld, en de ingebouwde ontwikkelaarstools van de app, BevTools, openen op Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Gekoppelde applicaties beheren</value>
@@ -3551,4 +3551,397 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <!--#endif -->
   <!--#endif -->
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Hoofdmenu</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Binnenkort</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Winkel</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Bestellingen, klanten en verkopen op één plek</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Bestellingen</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Elke bestelling, van afrekenen tot levering</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Klanten</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Wie bij u koopt, en wat</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Betalingen</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Betalingen, terugbetalingen en uitbetalingen</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Kortingen</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Kortingscodes en acties die klanten terugbrengen</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Rapporten</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Wat verkoopt, wanneer en aan wie</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Bedrijf</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>Over de app en de voorwaarden</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>De app, de versie en waarmee hij is gebouwd</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Privacyverklaring en gebruiksvoorwaarden</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Mensen, instellingen en logboeken</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Wie wat mag in de app</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Iedereen met een account</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Instellingen en schakelaars, gewijzigd zonder nieuwe release</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Wie wat heeft gewijzigd, en wanneer</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps die inloggen met de accounts van uw gebruikers</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>Wat er op de achtergrond draait, en wanneer</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Wat de AI-chatbot weet en hoe hij antwoordt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Alle tenants van de app</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>De pagina {0} komt eraan.</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Al in uw app</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>Een complete identiteitsoplossing, van inloggen met sociale accounts en passkeys tot tweestapsverificatie</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Apps voor web, Android, iOS, Windows en macOS vanuit één codebase</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Gebruikersgroepen die bepalen wie in uw team wat mag</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, elk met eigen mensen en gegevens</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Instellingen en schakelaars die u wijzigt zonder nieuwe release</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>Een AI-chatbot die uw klanten antwoordt en in de app voor hen handelt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Pushmeldingen op elk apparaat</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Werkt offline en synchroniseert zodra hij weer online is</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Veel talen, ook talen die van rechts naar links worden geschreven</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>Een activiteitenlogboek: wie wat heeft gewijzigd, en wanneer</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Alle functies bekijken</value>
+  </data>
+    <!--#endif -->
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>Achtergrondtaken</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>De e-mails, sms'jes, meldingen en terugkerende taken die de app op de achtergrond uitvoert.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Laden…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Bijgewerkt {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Automatisch vernieuwen</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>De achtergrondtaken konden niet worden gelezen</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Taken per status</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Terugkerend</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Geslaagd en mislukt</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 uur</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 dagen</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Servers en wachtrijen</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} workers</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Geen server voert taken uit: ze wachten tot er een start.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} workers · gestart {1} · gezien {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} wachtend, {1} in uitvoering</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Terugkerende taken</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Het werk dat de app voor zichzelf inplant. ‘Nu uitvoeren’ start er direct een en houdt het schema aan.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Geen terugkerende taken</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Taak</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Volgende run</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Laatste run</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Nu uitvoeren</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} geselecteerd</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Op dit moment geen taken hier</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Elke taak die onlangs liep, heeft zijn werk gedaan.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>Wachtrij</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Duur</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Taken verwijderen</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Taak #{0} verwijderen? Die wordt niet uitgevoerd.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} taken verwijderen? Ze worden niet uitgevoerd.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Uitvoering</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Gestart</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>In wachtrij gezet</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} geslaagd en {1} mislukt</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>Taak #{0} staat weer in de wachtrij.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} taken staan weer in hun wachtrij.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>Taak #{0} is verwijderd.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} taken zijn verwijderd.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} is gestart.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Deze taak bestaat niet meer</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire verwijdert een taak zodra de tijd erop zit.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Aangemaakt</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Bewaard tot</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>De server vindt de code niet die deze taak uitvoert, dus de taak loopt pas als dat is opgelost: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stacktrace</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Argumenten</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>De taak loopt zonder argumenten.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Argumenten kunnen codes en adressen bevatten, dus het activiteitenlog legt vast wie ze heeft geopend.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Wachttijd</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Resultaat</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>In wachtrij</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Gepland</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>Bezig</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Geslaagd</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Mislukt</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>Wachtend</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Wachten in hun wachtrij op een vrije worker.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Wachten op hun tijd, zoals de volgende poging van een mislukte taak.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>Draaien nu op een server.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Klaar. Hangfire bewaart ze een tijdje en verwijdert ze daarna.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Geen pogingen meer. Ze blijven hier tot je ze opnieuw probeert of verwijdert.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Verwijderd door iemand of door Hangfire. Een tijdje bewaard, daarna weg.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Opnieuw uitvoeren</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} u</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>over {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0} geleden</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} u {1} min</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Elke minuut</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Elke {0} minuten</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Elk uur, op minuut {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Elke {0} uur, op minuut {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Elke dag om {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Elke {0} om {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Bekeken</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Achtergrondtaak</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
+  </data>
 </root>

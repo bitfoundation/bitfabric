@@ -311,7 +311,7 @@ public static partial class Program
     /// A relative <c>ServerAddress</c> is taken against the address the request came in at. None when the calls go to the
     /// public address itself, or with a relative <c>ServerAddress</c> and no request to take it against.
     /// </summary>
-    private static (string Name, string Value)[] GetPublicServerAddressHeaders(IConfiguration configuration, string? serverSideHttpClientBaseAddress, Uri? requestBaseUrl)
+    internal static (string Name, string Value)[] GetPublicServerAddressHeaders(IConfiguration configuration, string? serverSideHttpClientBaseAddress, Uri? requestBaseUrl)
     {
         if (string.IsNullOrWhiteSpace(serverSideHttpClientBaseAddress)
             || Uri.TryCreate(requestBaseUrl, configuration.GetServerAddress(), out var publicServerAddress) is false)

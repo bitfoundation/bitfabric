@@ -30,7 +30,6 @@ public static class ScanFindings
     /// <summary>{0}: the headers and their values.</summary>
     public const string ServerVersionDisclosed = nameof(ServerVersionDisclosed);
     public const string HealthzOpen = nameof(HealthzOpen);
-    public const string HangfireOpen = nameof(HangfireOpen);
     public const string DevMcpOpen = nameof(DevMcpOpen);
     public const string ApiDocsOpen = nameof(ApiDocsOpen);
     public const string ODataMetadataOpen = nameof(ODataMetadataOpen);
@@ -152,7 +151,6 @@ public static class ScanFindings
         [CookieNoSameSite] = new(nameof(AppStrings.ScanFindingCookieNoSameSite), nameof(AppStrings.ScanFindingCookieNoSameSiteWhy), nameof(AppStrings.ScanFindingCookieNoSameSiteFix)),
         [ServerVersionDisclosed] = new(nameof(AppStrings.ScanFindingServerVersionDisclosed), nameof(AppStrings.ScanFindingServerVersionDisclosedWhy), nameof(AppStrings.ScanFindingServerVersionDisclosedFix)),
         [HealthzOpen] = new(nameof(AppStrings.ScanFindingHealthzOpen), nameof(AppStrings.ScanFindingHealthzOpenWhy), nameof(AppStrings.ScanFindingHealthzOpenFix)),
-        [HangfireOpen] = new(nameof(AppStrings.ScanFindingHangfireOpen), nameof(AppStrings.ScanFindingHangfireOpenWhy), nameof(AppStrings.ScanFindingHangfireOpenFix)),
         [DevMcpOpen] = new(nameof(AppStrings.ScanFindingDevMcpOpen), nameof(AppStrings.ScanFindingDevMcpOpenWhy), nameof(AppStrings.ScanFindingDevMcpOpenFix)),
         [ApiDocsOpen] = new(nameof(AppStrings.ScanFindingApiDocsOpen), nameof(AppStrings.ScanFindingApiDocsOpenWhy), nameof(AppStrings.ScanFindingApiDocsOpenFix)),
         [ODataMetadataOpen] = new(nameof(AppStrings.ScanFindingODataMetadataOpen), nameof(AppStrings.ScanFindingODataMetadataOpenWhy), nameof(AppStrings.ScanFindingODataMetadataOpenFix)),

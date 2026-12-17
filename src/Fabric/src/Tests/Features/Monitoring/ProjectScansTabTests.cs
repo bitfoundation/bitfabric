@@ -20,7 +20,7 @@ public class ProjectScansTabTests
         var monitoringId = Guid.NewGuid();
         var now = DateTimeOffset.UtcNow;
 
-        ProjectScanFindingDto hangfire = new() { Id = Guid.NewGuid(), Key = ScanFindings.HangfireOpen, Severity = ScanFindingSeverity.Urgent, Where = ["https://api.bluebird.app/hangfire"] };
+        ProjectScanFindingDto devMcp = new() { Id = Guid.NewGuid(), Key = ScanFindings.DevMcpOpen, Severity = ScanFindingSeverity.Urgent, Where = ["https://api.bluebird.app/dev-mcp"] };
         ProjectScanFindingDto csp = new() { Id = Guid.NewGuid(), Key = ScanFindings.CspMissing, Severity = ScanFindingSeverity.Important, Where = ["/en-US/"] };
         ProjectScanFindingDto images = new() { Id = Guid.NewGuid(), Key = ScanFindings.ImagesWithoutAlt, Severity = ScanFindingSeverity.Improvement, Parameters = ["3"], Where = ["/en-US/about"] };
         ProjectScanFindingDto lcp = new() { Id = Guid.NewGuid(), Key = ScanFindings.LcpSlow, Severity = ScanFindingSeverity.Important, Parameters = ["4.5"], Where = ["/en-US/"] };
@@ -40,7 +40,7 @@ public class ProjectScansTabTests
             Address = "https://bluebird.app",
             Latest =
             [
-                Scan(monitoringId, ProjectScanKind.Security, now, verdict: ProjectScanVerdict.Poor, score: 20, grade: "F", findings: [hangfire, csp], trigger: ProjectScanTrigger.Deployment, version: "1.0.2+cccc333aa"),
+                Scan(monitoringId, ProjectScanKind.Security, now, verdict: ProjectScanVerdict.Poor, score: 20, grade: "F", findings: [devMcp, csp], trigger: ProjectScanTrigger.Deployment, version: "1.0.2+cccc333aa"),
                 Scan(monitoringId, ProjectScanKind.Seo, now, verdict: ProjectScanVerdict.Good, score: 82, findings: [images]),
                 Scan(monitoringId, ProjectScanKind.DomainAndCertificate, now, verdict: ProjectScanVerdict.Good, expiresAt: now.AddDays(61.5)),
                 performance
@@ -69,15 +69,15 @@ public class ProjectScansTabTests
         Assert.Contains("after the deployment of cccc333", markup, "Why it ran, with the build as people say it.");
 
         // Ranked urgent first, across the kinds, each in plain words from its key.
-        var urgent = markup.IndexOf("The background jobs dashboard (/hangfire) is open to everyone", StringComparison.Ordinal);
+        var urgent = markup.IndexOf("dev-mcp answers without asking anyone to sign in", StringComparison.Ordinal);
         var important = markup.IndexOf("No Content-Security-Policy is set", StringComparison.Ordinal);
         var improvement = markup.IndexOf("3 images have no text alternative", StringComparison.Ordinal);
         Assert.IsGreaterThan(-1, urgent);
         Assert.IsGreaterThan(urgent, important);
         Assert.IsGreaterThan(important, improvement);
 
-        Assert.Contains("Keep HangfireDashboardAuthorizationFilter", markup, "The fix.");
-        Assert.Contains("https://api.bluebird.app/hangfire", markup, "Where it was seen.");
+        Assert.Contains("Map /dev-mcp with RequireAuthorization", markup, "The fix.");
+        Assert.Contains("https://api.bluebird.app/dev-mcp", markup, "Where it was seen.");
         Assert.Contains("Fix everything", markup);
         Assert.HasCount(5, cut.FindAll("button").Where(button => button.TextContent.Contains("Copy the prompt for your AI", StringComparison.Ordinal)), "One per finding, and one for them all.");
 
@@ -94,7 +94,7 @@ public class ProjectScansTabTests
 
         cut.FindAll("button").First(button => button.TextContent.Contains("This is wrong", StringComparison.Ordinal)).Click();
 
-        cut.WaitForAssertion(() => A.CallTo(() => controller.ReportWrong(A<ReportScanFindingRequestDto>.That.Matches(request => request.FindingId == hangfire.Id), A<CancellationToken>._))
+        cut.WaitForAssertion(() => A.CallTo(() => controller.ReportWrong(A<ReportScanFindingRequestDto>.That.Matches(request => request.FindingId == devMcp.Id), A<CancellationToken>._))
                                     .MustHaveHappenedOnceExactly());
         cut.WaitForAssertion(() => Assert.Contains("Reported as wrong.", cut.Markup));
     }

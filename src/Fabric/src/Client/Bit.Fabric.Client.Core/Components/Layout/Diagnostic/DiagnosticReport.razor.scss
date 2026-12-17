@@ -36,8 +36,4 @@
     overflow-x: auto;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-
-    &.client {
-        border-left-color: $bit-color-secondary;
-    }
 }

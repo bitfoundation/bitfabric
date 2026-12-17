@@ -24,7 +24,7 @@ public abstract class SmokeTestsBase : AppTestBase
 
         await WaitUntilInteractive(page);
 
-        var menuTrigger = page.Locator("header .bit-drm").First;
+        var menuTrigger = page.Locator("header .app-menu .bit-drm").First;
         var menuCallout = page.Locator(".app-menu-callout .app-menu-card").First;
 
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(2);

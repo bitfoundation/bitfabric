@@ -32,7 +32,7 @@ public class AppFeaturesPanelTests
     }
 
     /// <summary>A bUnit context with the services the web app's client registers, on the configuration the test gives.</summary>
-    private static BunitContext CreateContext(Action<IConfiguration> configure)
+    internal static BunitContext CreateContext(Action<IConfiguration> configure)
     {
         var ctx = new BunitContext();
 

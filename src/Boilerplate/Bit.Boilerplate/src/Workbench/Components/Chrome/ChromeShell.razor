@@ -1,9 +1,10 @@
 @*+:cnd:noEmit*@
 @* [mirror] app chrome - nav panel, header, account menu and bottom bar - keep in sync with: *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/AppShell.razor *@
+@* - src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppNavPanel.razor *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/Header/Header.razor *@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/NavBar.razor *@
-@* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor.items.cs *@
+@* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor (the menu's items) *@
 @inherits WorkbenchComponentBase
 
 @{
@@ -69,20 +70,27 @@
                         <BitStack Class="footer-stack">
                             @if (IsSignedIn is false)
                             {
-                                <BitActionButton IconOnly="chromeStore.IsNavPanelToggled"
-                                                 IconName="@BitIconName.Signin"
-                                                 Title="@AppLocalizer[nameof(AppStrings.SignIn)]"
-                                                 AriaLabel="@AppLocalizer[nameof(AppStrings.SignIn)]"
-                                                 OnClick="ShowSignInNote">
-                                    @AppLocalizer[nameof(AppStrings.SignIn)]
-                                </BitActionButton>
-                                <BitActionButton IconOnly="chromeStore.IsNavPanelToggled"
-                                                 IconName="@BitIconName.UserWindow"
-                                                 Title="@AppLocalizer[nameof(AppStrings.SignInByModal)]"
-                                                 AriaLabel="@AppLocalizer[nameof(AppStrings.SignInByModal)]"
-                                                 OnClick="ShowSignInNote">
-                                    @AppLocalizer[nameof(AppStrings.SignInByModal)]
-                                </BitActionButton>
+                                <div class="sign-in-item @(chromeStore.IsNavPanelToggled ? null : "full")">
+                                    <BitActionButton FullWidth="chromeStore.IsNavPanelToggled is false"
+                                                     IconOnly="chromeStore.IsNavPanelToggled"
+                                                     Class="sign-in"
+                                                     IconName="@BitIconName.Signin"
+                                                     Title="@AppLocalizer[nameof(AppStrings.SignIn)]"
+                                                     AriaLabel="@AppLocalizer[nameof(AppStrings.SignIn)]"
+                                                     OnClick="ShowSignInNote">
+                                        @AppLocalizer[nameof(AppStrings.SignIn)]
+                                    </BitActionButton>
+                                    @if (chromeStore.IsNavPanelToggled is false)
+                                    {
+                                        <BitButton IconOnly
+                                                   Size="BitSize.Small"
+                                                   Variant="BitVariant.Text"
+                                                   IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ArrowTallUpLeft : BitIconName.ArrowTallUpRight)"
+                                                   Title="@AppLocalizer[nameof(AppStrings.OpenSignInPage)]"
+                                                   AriaLabel="@AppLocalizer[nameof(AppStrings.OpenSignInPage)]"
+                                                   OnClick="ShowSignInNote" />
+                                    }
+                                </div>
                                 <BitActionButton IconOnly="chromeStore.IsNavPanelToggled"
                                                  IconName="@BitIconName.AddFriend"
                                                  Title="@AppLocalizer[nameof(AppStrings.SignUp)]"

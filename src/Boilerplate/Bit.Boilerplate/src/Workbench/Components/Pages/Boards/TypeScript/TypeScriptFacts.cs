@@ -187,7 +187,7 @@ public static class TypeScriptFacts
 
             dotnetObj = DotNetObjectReference.Create(this);
             // ...
-            await JSRuntime.InvokeVoidAsync("App.registerJsBridge", dotnetObj, androidAppWebOtpService?.IsSupported is true);
+            await JSRuntime.InvokeVoidAsync("App.registerJsBridge", dotnetObj, androidAppWebOtpService?.IsSupported is true, androidAppPhoneNumberHintService?.IsSupported is true);
         }
 
         [JSInvokable(nameof(PublishMessage))]
@@ -201,7 +201,7 @@ public static class TypeScriptFacts
         export class App {
             private static jsBridgeObj: DotNetObject;
 
-            public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean) {
+            public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean, hasAndroidAppPhoneNumberHint: boolean) {
                 App.jsBridgeObj = dotnetObj;
                 // ...
             }
@@ -268,6 +268,7 @@ public static class TypeScriptFacts
 
     public static readonly GuideExcerpt ConfettiAppTs = new(AppTsFile, """
         import { AndroidAppWebOtp } from './AndroidAppWebOtp';
+        import { AndroidAppPhoneNumberHint } from './AndroidAppPhoneNumberHint';
         import confetti from 'canvas-confetti';
 
         export class App {
@@ -277,7 +278,7 @@ public static class TypeScriptFacts
                 confetti({ particleCount: 120, spread: 70 });
             }
         }
-        """, [2, 7, 8]);
+        """, [3, 8, 9]);
 
     public static readonly GuideExcerpt ConfettiExtension = new(JsRuntimeExtensionsFile, """
         extension(IJSRuntime jsRuntime)

@@ -184,11 +184,11 @@ public static class BackgroundJobsTourFacts
         [
             new("log", "Logs it and ends: no retry", true, "IsTransientFailure is false, so the catch returns instead of rethrowing."),
             new("retry", "Retries three times, 30 seconds apart", false, "Only a canceled run, an unknown exception or a temporary failure is rethrown."),
-            new("failed", "Stays failed in the dashboard for a manual retry", false, "The catch returned, so Hangfire sees a job that succeeded.")
+            new("failed", "Stays failed on the Background jobs page for a manual retry", false, "The catch returned, so Hangfire sees a job that succeeded.")
         ]));
 
     public static readonly GuideStop Dashboard = new("hangfire", "Hangfire", BitIconName.ViewDashboard, "Hangfire: where jobs live and how to watch them",
-        "Jobs are stored, retried, shared by every server, shown on a dashboard and cleaned up.",
+        "Jobs are stored, retried, shared by every server, shown on the Background jobs page and cleaned up.",
         [
             new GuideText(BackgroundJobsFacts.Storage),
             new GuideText("`Hangfire:UseIsolatedStorage` set to `true` keeps them in a SQLite file of their own instead, `BoilerplateJobDb.db` in `App_Data`: useful for testing, or in production when several codebases share one database."),
@@ -198,10 +198,10 @@ public static class BackgroundJobsTourFacts
                 ["Persistence", "Jobs are stored, so a crash loses none: when the server restarts, pending jobs resume, and one cut off by a shutdown runs again."],
                 ["Reliability", "Transient failures, like network issues or a service briefly down, are retried automatically, with a retry policy per job (`[AutomaticRetry]`)."],
                 ["Scalability", "Every server that shares the storage processes jobs, so more servers process them faster, and jobs never block web requests. An isolated SQLite file is one server's alone."],
-                ["Monitoring", "The Hangfire dashboard, `/hangfire` on the server: pending, processing, succeeded and failed jobs, a manual retry of a failed one, and the execution history and statistics."],
+                ["Monitoring", "The app's Background jobs page, `/background-jobs`: the count of each state, succeeded and failed jobs over a day or a week, each state's jobs in either order of time, a job's arguments and history, retry and delete, and the recurring jobs with Run now. `BackgroundJobsController` reads them through Hangfire's monitoring api, so the page works on any storage."],
                 ["Cleanup", "A finished job is deleted automatically after `Hangfire:JobExpiration`, a day by default, which keeps the storage small."]
             ]),
-            new GuideText("The dashboard opens for a user with the `Jobs_Manage` feature (`AppFeatures.System.Jobs_Manage`), a permission their role grants: in the browser, the Hangfire dashboard button on the App tab of the app's dev tools signs it in and opens it."),
+            new GuideText("The page opens for a user with the `Jobs_Manage` feature (`AppFeatures.System.Jobs_Manage`), a global admin's: it's under Management in the menu, and the Background jobs button on the App tab of the app's dev tools opens it too. A job's arguments can hold a sign-in code, so the server logs who opened them."),
             new GuideCallout(true, "JobExpiration is in the privacy notice", "It's how long a finished job's arguments - phone numbers, email bodies - are kept, and the privacy notice quotes it: change both together. It must be more than zero, or the app won't start."),
             new GuideText("Some jobs run on a schedule. `ScheduleAppRecurringJobs` in `Program.Middlewares.cs` schedules them on every start with `AddOrUpdate`, keyed by each runner's `RecurringJobId`, its class name, so running it again only re-applies the schedule. A new recurring job is one more `AddOrUpdate` there, with its id added to `scheduled`. `CancellationToken.None` in the expression is a placeholder: Hangfire passes its own token when the job runs."),
             new GuideCode(BackgroundJobsFacts.Recurring),
@@ -228,6 +228,6 @@ public static class BackgroundJobsTourFacts
         new(BitIconName.Lock, "NavigationLock only for short work that must finish; refresh and closing need ConfirmExternalNavigation."),
         new(BitIconName.Send, "Long or must-finish work is enqueued; a job gets no HttpContext, only its arguments."),
         new(BitIconName.Refresh, "[AutomaticRetry] retries; the runner rethrows only what a retry can fix."),
-        new(BitIconName.ViewDashboard, "Hangfire stores jobs, shares them across servers, shows them at /hangfire and expires them after JobExpiration.")
+        new(BitIconName.ViewDashboard, "Hangfire stores jobs, shares them across servers, shows them on the Background jobs page and expires them after JobExpiration.")
     ];
 }

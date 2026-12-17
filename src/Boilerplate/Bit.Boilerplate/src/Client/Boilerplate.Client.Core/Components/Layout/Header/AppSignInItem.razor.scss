@@ -1,0 +1,13 @@
+.sign-in-item {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+
+    &.full {
+        width: 100%;
+    }
+}
+
+::deep .sign-in {
+    min-width: 0;
+}

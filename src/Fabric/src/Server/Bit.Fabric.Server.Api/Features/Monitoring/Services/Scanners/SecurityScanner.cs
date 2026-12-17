@@ -23,8 +23,6 @@ public partial class SecurityScanner(ScanHttp http, ILogger<SecurityScanner> log
     [
         // MapBitFabricEndpoints: /bitfabric/v1/health and /bitfabric/v1/settings need AppFeatures.System.Operations_View; MapAppHealthChecks' /health and /alive are public by design.
         ("/bitfabric/v1/health", ScanFindings.HealthzOpen, ScanFindingSeverity.Urgent, -25, response => response.IsOk && response.IsJson),
-        // UseHangfireDashboard's default path, behind HangfireDashboardAuthorizationFilter.
-        ("/hangfire", ScanFindings.HangfireOpen, ScanFindingSeverity.Urgent, -25, response => response.IsOk && response.Body?.Contains("hangfire", StringComparison.OrdinalIgnoreCase) is true),
         // OAuthResources.DevMcpPath. The MCP transport answers a GET it let through with 400 or 406 (no session, no event
         // stream asked for), or opens a stream; a closed one says 401 first.
         ("/dev-mcp", ScanFindings.DevMcpOpen, ScanFindingSeverity.Urgent, -25, response => response.Status is 400 or 406 || (response.IsOk && response.IsHtml is false)),

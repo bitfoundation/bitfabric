@@ -29,7 +29,9 @@ public static class ForceUpdateFacts
     public const string SnackBarFile = "src/Client/Boilerplate.Client.Core/Components/Layout/ForceUpdateSnackBar.razor";
     public const string SnackBarCodeFile = "src/Client/Boilerplate.Client.Core/Components/Layout/ForceUpdateSnackBar.razor.cs";
     public const string MainLayoutFile = "src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor";
-    public const string AppShellFile = "src/Client/Boilerplate.Client.Core/Components/Layout/AppShell.razor";
+    //#if (module != "Sales")
+    public const string NavPanelFile = "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppNavPanel.razor";
+    //#endif
     public const string UpdateServiceFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Services/Contracts/IAppUpdateService.cs";
     public const string WebUpdateServiceFile = "src/Client/Boilerplate.Client.Web/Infrastructure/Services/WebAppUpdateService.cs";
     public const string AppTsFile = "src/Client/Boilerplate.Client.Core/Scripts/App.ts";
@@ -366,11 +368,13 @@ public static class ForceUpdateFacts
         }
         """, [3]);
 
-    public static readonly GuideExcerpt VersionButton = new(AppShellFile, """
+    //#if (module != "Sales")
+    public static readonly GuideExcerpt VersionButton = new(NavPanelFile, """
         <BitActionButton Class="app-version" OnClick="WrapHandled(UpdateApp)">
             <BitText Class="app-latin-digits" Typography="BitTypography.Caption2">@TelemetryContext.AppVersion</BitText>
         </BitActionButton>
         """, [1]);
+    //#endif
 
     public static readonly GuideExcerpt CiCheck = new(CiFile, """
         - name: Check that the api still works for the app versions it supports
@@ -403,7 +407,9 @@ public static class ForceUpdateFacts
         new(SnackBarFile),
         new(SnackBarCodeFile),
         new(MainLayoutFile),
-        new(AppShellFile),
+        //#if (module != "Sales")
+        new(NavPanelFile),
+        //#endif
         new(UpdateServiceFile),
         new(WebUpdateServiceFile),
         new(AppTsFile),

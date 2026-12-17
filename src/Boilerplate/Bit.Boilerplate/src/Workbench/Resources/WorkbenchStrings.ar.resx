@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>بُني في التطبيق: الشاشات الآن هي صفحات التطبيق نفسه.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>نشاطك</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>نشاطك</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>أنظمة التصميم</value>
     </data>
@@ -5894,5 +5894,41 @@
     <!--#endif-->
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>هذه إجابة نموذجية. في التطبيق تأتي الإجابة من نموذج الذكاء الاصطناعي على خادمك، والذي يمكنه أيضًا فتح الصفحات وتبديل السمة أو اللغة وعرض المنتجات.</value>
+    </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>المهام الخلفية</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>الإدارة &gt; المهام الخلفية: مهام التطبيق معدودة ومرسومة حسب الحالة، وقائمة كل حالة مع تفاصيل المهمة وإعادة المحاولة والحذف، والمهام المتكررة مع التشغيل الآن، والخوادم التي تشغّلها.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>ما ينتظر وما يعمل وما نجح وما فشل</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>الإخفاقات</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>القليل</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>لا شيء</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>ساعة سيئة</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>الخوادم</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>اثنان يعملان</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>لا شيء يعمل</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>تفاصيل المهمة</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>مهمة فاشلة</value>
     </data>
 </root>

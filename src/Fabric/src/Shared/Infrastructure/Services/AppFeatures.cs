@@ -64,8 +64,8 @@ public class AppFeatures
         /// <summary>
         /// Not 2.0: that value used to mean Logs_View.
         /// </summary>
-        [Display(Name = nameof(AppStrings.FeatureDevMcpUse), Description = nameof(AppStrings.FeatureDevMcpUseDescription))]
-        public const string DevMcp_Use = "2.2";
+        [Display(Name = nameof(AppStrings.FeatureDevToolsUse), Description = nameof(AppStrings.FeatureDevToolsUseDescription))]
+        public const string DevTools_Use = "2.2";
 
         /// <summary>
         /// A System feature rather than a Management one - an OAuth client is registered against the deployment, not a tenant - which is what makes

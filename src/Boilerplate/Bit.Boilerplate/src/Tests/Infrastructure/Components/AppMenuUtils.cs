@@ -23,7 +23,7 @@ public static class AppMenuUtils
 
     public static async Task ClickItem(IPage page, Func<ILocator, ILocator> findItem)
     {
-        var menuButton = page.Locator("header .bit-drm-btn").First;
+        var menuButton = page.Locator("header .app-menu .bit-drm-btn").First;
         var item = findItem(page.Locator(".app-menu-callout"));
 
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
