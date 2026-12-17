@@ -1,14 +1,13 @@
 using System.Collections.Concurrent;
 using Bit.Fabric.Client.Core.Components;
-using Bit.Fabric.Client.Core.Components.Layout;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
 /// <summary>
 /// Under Blazor Auto, a device kept on Blazor Server has the WebAssembly app's blazor-resource-hash keys set aside with
 /// .bak before each start (See App.razor), so a page whose circuit can't start shows the error card. Its Reload puts the
-/// keys back and the page starts on WebAssembly, which needs no circuit (See reconnect.ts). The test refuses every
-/// connection of a circuit; only its negotiation reaches the server.
+/// keys back and removes the device's mark, and the page starts on WebAssembly, which needs no circuit (See reconnect.ts).
+/// The test refuses every connection of a circuit; only its negotiation reaches the server.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
@@ -60,7 +59,5 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         Assert.DoesNotContain(3, circuits, "The Reload started the page on WebAssembly.");
         await Expect(errorCard).ToBeHiddenAsync();
         Assert.IsFalse(await Page.EvaluateAsync<bool>(ResourceHashSetAside), "The Reload put the keys back.");
-        Assert.IsNull(await Page.EvaluateAsync<string?>($"() => sessionStorage.getItem('{AppReconnectIndicator.StartOnWebAssemblyKey}')"),
-            "Only the load the Reload asked for starts on WebAssembly that way.");
     }
 }

@@ -82,7 +82,7 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.SlowDevice),
             new GuideText("Auto runs a visit in the browser when the browser already holds the WebAssembly files, which it records under `blazor-resource-hash` keys in local storage. On a marked device, `App.razor` sets those keys aside before Blazor starts, under the same names with `.bak`, so Auto picks the server again:"),
             new GuideCode(BlazorModesFacts.StayOnServer),
-            new GuideText("When a circuit can't start, the error card's Reload puts them back, and the load it asks for runs in the browser, on a marked device too, since WebAssembly needs no circuit. A browser with no such keys has never downloaded the WebAssembly app, and the Reload only reloads."),
+            new GuideText("When a circuit can't start, the error card's Reload puts them back and removes the mark, so the load it asks for runs in the browser, since WebAssembly needs no circuit. That visit measures the device again and marks it once more if it is still too slow. A browser with no such keys has never downloaded the WebAssembly app, and the Reload only reloads."),
             new GuideCallout(false, "Only Chromium measures", "Long animation frames are Chromium's: in Chrome, Edge and the Android browsers built on it. Firefox and Safari report none, so a device there is never marked and moves to the browser on its second visit."),
             //#endif
             new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/dashboard) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),

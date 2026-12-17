@@ -159,18 +159,25 @@ document.addEventListener('components-reconnect-state-changed', event => {
     }
 }, true);
 
-/** Read by App.razor's start of Blazor Auto (AppReconnectIndicator.StartOnWebAssemblyKey). */
-const startOnWebAssemblyKey = 'start-on-webassembly';
+/** AppClientCoordinator.StayOnBlazorServerKey, the mark of a device too slow for WebAssembly, which App.razor reads before each start. */
+const stayOnBlazorServerKey = 'stay-on-blazor-server';
 
 /** What App.razor adds to the blazor-resource-hash keys it sets aside on a device kept on Blazor Server. */
 const setAsideSuffix = '.bak';
 
 /**
- * The error card's Reload. A circuit can't start when the server is out of reach, or when the page the service worker
- * kept carries a ticket the server can no longer read, and WebAssembly needs neither. Blazor Auto starts it when the
- * browser holds the WebAssembly app's hash under keys starting with blazor-resource-hash, which App.razor sets aside on a
- * device kept on Blazor Server: this puts them back, and marks the next load so App.razor leaves them. Without any, the
- * browser has never downloaded the WebAssembly app, and it only reloads.
+ * The error card's Reload, for a page whose circuit can't start: the server is out of reach, or the page the service
+ * worker kept carries a ticket the server can no longer read. WebAssembly needs neither.
+ *
+ * For example, a visitor opened the app last week, so their browser holds its WebAssembly files, and their slow phone is
+ * kept on Blazor Server. Today the app's server can't be reached: the service worker shows the page it kept, and its
+ * circuit can't start. After this Reload the page starts on WebAssembly from the worker's cache, so they can at least
+ * read it, and StatusPageNotice, which asks the app's status page on another server, can tell them about the outage.
+ *
+ * Blazor Auto starts WebAssembly when the browser holds the app's hash under keys starting with blazor-resource-hash,
+ * which App.razor sets aside on a device kept on Blazor Server: this puts them back and removes the device's mark, which
+ * AppClientCoordinator sets again on that load if the device is still too slow. Without any key, the browser has never
+ * downloaded the WebAssembly app, and it only reloads.
  */
 function reloadAfterError() {
     const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
@@ -185,7 +192,7 @@ function reloadAfterError() {
     }
 
     if (keys.length > 0) {
-        sessionStorage.setItem(startOnWebAssemblyKey, 'true');
+        localStorage.removeItem(stayOnBlazorServerKey);
     }
 
     location.reload();
