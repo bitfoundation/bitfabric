@@ -39,9 +39,12 @@ public sealed record WorkbenchTask(string Id, string Title, string Status, strin
 
 public sealed record WorkbenchTaskSteps(int Done, int Total);
 
-/// <summary>The boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
+/// <summary>The tasks, boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
 public sealed record KnownWorkbench(string WorkingTree, string? GitCommonDir, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
 {
+    /// <summary>Its Progress tasks as bit last read them; none in a file bit wrote before it kept them.</summary>
+    public IReadOnlyList<WorkbenchTask> Tasks { get; init; } = [];
+
     public string Name => Path.GetFileName(Path.TrimEndingDirectorySeparator(WorkingTree));
 
     [JsonIgnore]
@@ -106,6 +109,18 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         => await GetAsync<JsonElement?>(url, "api/workbench", cancellationToken) is { ValueKind: JsonValueKind.Object };
 
     /// <summary>
+    /// Whether this window lists a Progress task: a task is one session's, and a session works in one worktree, so the
+    /// window of a worktree lists that worktree's tasks. The window of the main clone lists every task of the project, since
+    /// a chat in it works in a worktree of its own once ai-dlc or port opens one (bitfabric#826). A task that names no
+    /// folder shows where its Workbench's folder is open, or wherever it is the only Workbench.
+    /// </summary>
+    public bool Shows(WorkbenchTask task, bool onThisFoldersWorkbench, bool onTheOnlyWorkbench)
+        => IsMainClone || (task.WorkingTree is null ? onThisFoldersWorkbench || onTheOnlyWorkbench : SameFolder(task.WorkingTree, project.WorkingTree));
+
+    /// <summary>Whether the window is open on the project's main clone, whose .git is the folder each worktree's points to.</summary>
+    private bool IsMainClone => project.WorkingTree is { } workingTree && SameFolder(Path.Combine(workingTree, ".git"), project.GitCommonDirectory);
+
+    /// <summary>
     /// The project's Workbenches that bit saw run on this computer and that don't run now, with what each had then, this
     /// folder's first. One whose folder is gone, such as a worktree removed after its merge, is forgotten.
     /// </summary>
@@ -139,7 +154,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
                 continue;
             }
 
-            if (known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
+            if (known.Tasks.Count + known.Boards.Count + known.Pages.Count > 0 && running.Any(w => SameFolder(w.WorkingTree, known.WorkingTree)) is false)
             {
                 stopped.Add(known with { IsThisFolder = SameFolder(known.WorkingTree, project.WorkingTree) });
             }
@@ -156,7 +171,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         try
         {
             var file = KnownFile(workingTree);
-            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, project.GitCommonDirectory, workbench.Boards, workbench.Pages), json);
+            var text = JsonSerializer.Serialize(new KnownWorkbench(workingTree, project.GitCommonDirectory, workbench.Boards, workbench.Pages) { Tasks = workbench.Tasks }, json);
 
             if (File.Exists(file) && File.ReadAllText(file) == text)
                 return;

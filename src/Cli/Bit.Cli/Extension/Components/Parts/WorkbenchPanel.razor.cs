@@ -32,7 +32,7 @@ public partial class WorkbenchPanel
 
     private IReadOnlyList<RunningWorkbench>? workbenches;
 
-    /// <summary>The project's Workbenches that bit saw run and that don't run now, with the boards and pages they had.</summary>
+    /// <summary>The project's Workbenches that bit saw run and that don't run now, with the tasks, boards and pages they had.</summary>
     private IReadOnlyList<KnownWorkbench> stopped = [];
 
     private Section tasks = Section.Empty;
@@ -61,7 +61,7 @@ public partial class WorkbenchPanel
     /// <summary>The Workbench the section headers open: this folder's when it runs, else another that runs.</summary>
     private RunningWorkbench? Primary => workbenches?.FirstOrDefault();
 
-    private bool HasFaded => boards.Entries.Concat(pages.Entries).Any(e => e.Running is null);
+    private bool HasFaded => tasks.Entries.Concat(boards.Entries).Concat(pages.Entries).Any(e => e.Running is null);
 
     private bool IsEmpty => tasks.Count + boards.Count + pages.Count == 0;
 
@@ -130,14 +130,16 @@ public partial class WorkbenchPanel
             .. stopped.Where(k => k.IsThisFolder is false).Select(k => ((RunningWorkbench?)null, k.Boards, k.Pages))
         ];
 
+        // A task of a stopped Workbench shows faded, as it was last read; only one that runs can take the user's answer.
         tasks = Section.Of("tasks", workbenches!
-            .SelectMany(w => TasksOf(w).Select(t => (Workbench: w, Task: t)))
-            .OrderByDescending(x => x.Task.NeedsYou > 0)
+            .SelectMany(w => w.Tasks.Where(t => Finder.Shows(t, w.IsThisFolder, workbenches!.Count == 1)).Select(t => (Running: (RunningWorkbench?)w, Source: w.Url, Task: t)))
+            .Concat(stopped.SelectMany(k => k.Tasks.Where(t => Finder.Shows(t, k.IsThisFolder, workbenches!.Count + stopped.Count == 1)).Select(t => (Running: (RunningWorkbench?)null, Source: k.WorkingTree, Task: t))))
+            .OrderByDescending(x => x.Running is not null && x.Task.NeedsYou > 0)
             .ThenByDescending(x => x.Task.IsOpen)
             .ThenByDescending(x => x.Task.UpdatedAt)
-            .Select(x => new Entry($"task:{x.Workbench.Url}:{x.Task.Id}", x.Task.Title, null, TaskState(x.Task),
+            .Select(x => new Entry($"task:{x.Source}:{x.Task.Id}", x.Task.Title, null, TaskState(x.Task),
                                    x.Task.NeedsYou > 0 ? BitIconName.Ringer : x.Task.IsOpen ? BitIconName.Sync : BitIconName.CheckMark,
-                                   x.Workbench, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Task.NeedsYou > 0)));
+                                   x.Running, x.Task.Page, L[AskIdeas.StartWorkbench], null, null, x.Running is not null && x.Task.NeedsYou > 0)));
 
         boards = Section.Of("boards", sources
             .SelectMany(s => s.Boards.Select(b => (s.Running, Board: b)))
@@ -244,10 +246,6 @@ public partial class WorkbenchPanel
         {
         }
     }
-
-    /// <summary>This folder's tasks: a task is one session's, and a session works in one worktree. One that names no folder shows everywhere.</summary>
-    private IEnumerable<WorkbenchTask> TasksOf(RunningWorkbench workbench) => workbench.Tasks
-        .Where(t => t.WorkingTree is null ? workbench.IsThisFolder || workbenches!.Count == 1 : WorkbenchFinder.SameFolder(t.WorkingTree, Project.WorkingTree));
 
     private string TaskState(WorkbenchTask task) => task switch
     {

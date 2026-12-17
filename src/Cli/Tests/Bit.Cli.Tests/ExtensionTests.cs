@@ -302,7 +302,7 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public async Task AWorkbench_Should_BeRememberedWithItsBoardsAndPages_ForWhenItDoesntRun()
+    public async Task AWorkbench_Should_BeRememberedWithItsTasksBoardsAndPages_ForWhenItDoesntRun()
     {
         using var host = new TestHost();
         var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
@@ -316,7 +316,7 @@ public class ExtensionTests
             ["/api/workbench"] = "{}",
             ["/api/boards"] = """[{"id":"payments","title":"Payment providers","kind":"comparison"}]""",
             ["/api/pages"] = """[{"key":"orders","title":"Orders","status":"draft"}]""",
-            ["/api/progress"] = "[]"
+            ["/api/progress"] = $$"""[{"id":"a1","page":"/progress/a1","title":"Bookings page","status":"working","needsYou":0,"steps":{"done":1,"total":8},"workingTree":{{JsonSerializer.Serialize(clone.Replace('\\', '/'))}}}]"""
         };
         using var http = new HttpClient(new Answers(answers));
         var project = new ExtensionProject(host.Services, clone);
@@ -340,6 +340,8 @@ public class ExtensionTests
         Assert.IsTrue(known.IsThisFolder);
         Assert.AreEqual("Payment providers", known.Boards.Single().Title);
         Assert.AreEqual("Orders", known.Pages.Single().Title);
+        Assert.AreEqual("Bookings page", known.Tasks.Single().Title, "Its Progress stays in the list too, not only its boards and pages (bitfabric#826).");
+        Assert.AreEqual(new WorkbenchTaskSteps(1, 8), known.Tasks.Single().Steps);
 
         var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", "reminders")).FullName;
         var fromTheWorktree = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, worktree), http);
@@ -348,6 +350,44 @@ public class ExtensionTests
         Assert.IsEmpty(stopped.Stopped([]), "The Workbench of a folder that's gone, such as a worktree removed after its merge, is forgotten.");
         Assert.IsFalse(stopped.HasAny());
         Assert.IsEmpty(Directory.GetFiles(Path.Combine(folder, "known")));
+    }
+
+    [TestMethod]
+    public void ProgressTasks_Should_ShowInTheMainClonesWindow_AndInTheirOwnWorktreesWindowOnly()
+    {
+        using var host = new TestHost();
+        var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
+        var gitDir = Directory.CreateDirectory(Path.Combine(clone, ".git")).FullName;
+        File.WriteAllText(Path.Combine(gitDir, "HEAD"), "ref: refs/heads/main\n");
+
+        string Worktree(string name)
+        {
+            var worktree = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop.Worktrees", name)).FullName;
+            var worktreeGitDir = Directory.CreateDirectory(Path.Combine(gitDir, "worktrees", name)).FullName;
+            File.WriteAllText(Path.Combine(worktreeGitDir, "HEAD"), $"ref: refs/heads/feat/{name}\n");
+            File.WriteAllText(Path.Combine(worktreeGitDir, "commondir"), "../..\n");
+            File.WriteAllText(Path.Combine(worktree, ".git"), $"gitdir: {worktreeGitDir.Replace('\\', '/')}\n");
+            return worktree;
+        }
+
+        var bookings = Worktree("bookings");
+        var reminders = Worktree("reminders");
+        using var http = new HttpClient(new Answers(new Dictionary<string, string>()));
+        WorkbenchFinder WindowOn(string folder) => new(host.Services, new ExtensionProject(host.Services, folder), http);
+        WorkbenchTask TaskOf(string? workingTree) => new("a1", "Bookings page", "working", "/progress/a1", 0, null, workingTree?.Replace('\\', '/'), null);
+
+        var main = WindowOn(clone);
+        Assert.IsTrue(main.Shows(TaskOf(bookings), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false), "A chat in the main clone's window works in a worktree once ai-dlc or port opens one, and its task shows where the chat is (bitfabric#826).");
+        Assert.IsTrue(main.Shows(TaskOf(clone), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false));
+        Assert.IsTrue(main.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
+
+        var onBookings = WindowOn(bookings);
+        Assert.IsTrue(onBookings.Shows(TaskOf(bookings), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
+        Assert.IsFalse(onBookings.Shows(TaskOf(clone), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false), "A worktree's window shows that worktree's tasks only.");
+        Assert.IsFalse(WindowOn(reminders).Shows(TaskOf(bookings), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
+        Assert.IsTrue(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false), "A task that names no folder shows on its Workbench's folder.");
+        Assert.IsTrue(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: true), "…or wherever its Workbench is the only one.");
+        Assert.IsFalse(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
     }
 
     [TestMethod]
