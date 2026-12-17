@@ -185,14 +185,20 @@
         }
         if (renderMode is InteractiveAutoRenderMode)
         {
-            @* Without blazor-resource-hash, Blazor Auto runs a visit on Blazor Server. It goes before every start of a device
-               AppClientCoordinator found too slow for WebAssembly, since the download Auto still runs on such a visit writes it back. *@
+            @* Without its blazor-resource-hash keys (blazor-resource-hash and blazor-resource-hash:<assembly>), Blazor Auto runs a
+               visit on Blazor Server. Before every start of a device AppClientCoordinator found too slow for WebAssembly they are
+               set aside under the same names with .bak, since the download Auto still runs on such a visit writes them back.
+               The error card's Reload puts them back and removes the device's mark, so the load it asks for starts on
+               WebAssembly, as the circuit couldn't start (See reconnect.ts). *@
             <Script>
                 (() => {
                     const start = Blazor.start;
                     Blazor.start = options => {
                         if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                            localStorage.removeItem('blazor-resource-hash');
+                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
+                                localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
+                                localStorage.removeItem(k);
+                            });
                         }
                         return start(options);
                     };

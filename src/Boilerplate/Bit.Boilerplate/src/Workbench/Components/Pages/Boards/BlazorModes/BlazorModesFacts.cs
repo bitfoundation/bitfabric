@@ -97,11 +97,14 @@ public static class BlazorModesFacts
         const start = Blazor.start;
         Blazor.start = options => {
             if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k));
+                Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
+                    localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
+                    localStorage.removeItem(k);
+                });
             }
             return start(options);
         };
-        """, [3, 4]);
+        """, [3, 4, 5, 6, 7]);
 
     //#endif
     /// <summary>A first load with pre-rendering off.</summary>
@@ -120,7 +123,10 @@ public static class BlazorModesFacts
         new("Blazor takes over the same page, ready to use", "the page", true)
     ];
 
-    /// <summary>The mode the service worker ships with: FullOffline, which the offline database needs, or NoPrerender.</summary>
+    /// <summary>
+    /// The mode the service worker ships with: FullOffline, which the offline database needs, AlwaysPrerender in a store made
+    /// with the Sales module, which ships pre-rendered, or NoPrerender.
+    /// </summary>
     //#if (offlineDb == true)
     //#if (IsInsideProjectTemplate == true)
     /*
@@ -129,8 +135,31 @@ public static class BlazorModesFacts
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif
+    //#elif (module == "Sales")
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const string DefaultWorkerMode = "AlwaysPrerender";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
     //#else
     public const string DefaultWorkerMode = "NoPrerender";
+    //#endif
+
+    /// <summary>Whether the project ships with pre-rendering on: a store made with the Sales module is found through its product pages.</summary>
+    //#if (module == "Sales")
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const bool PrerenderShipsOn = true;
+    public const string PrerenderDefault = "A store made with the Sales module ships with it on, as it is found through its product pages:";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
+    public const bool PrerenderShipsOn = false;
+    public const string PrerenderDefault = "It's off by default:";
     //#endif
 
     /// <summary>The four modes of the service worker, in the order its file lists them.</summary>
@@ -144,10 +173,10 @@ public static class BlazorModesFacts
             "Only pages visited before", "Installability and push; pre-rendering off", "adminpanel.bitfabric.co", ShipsWith("NoPrerender")),
         new("InitialPrerender", "Pre-rendered HTML on the first visit only",
             "Shows the server's pre-rendered page while the runtime loads", "Starts from the cache, with no pre-rendering on the server",
-            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "todo.bitfabric.co", false),
+            "Only pages visited before", "SEO and a fast first visit; pre-rendering on", "todo.bitfabric.co", ShipsWith("InitialPrerender")),
         new("AlwaysPrerender", "Pre-rendered HTML on every load",
             "Shows the server's pre-rendered page while the runtime loads", "Fetches the pre-rendered page again, on every load",
-            "Only pages visited before", "Content at once on slow phones too; pre-rendering on", "sales.bitfabric.co", false)
+            "Only pages visited before", "Content at once on slow phones too; pre-rendering on", "sales.bitfabric.co", ShipsWith("AlwaysPrerender"))
     ];
 
     public static readonly GuideExcerpt Mirror = new(AppRazorFile, """
@@ -221,7 +250,7 @@ public static class BlazorModesFacts
     public static readonly GuideExcerpt WebAppRender = new(AppSettingsFile, $$"""
         "WebAppRender": {
             "BlazorMode": "{{DeployedBlazorMode}}",
-            "PrerenderEnabled": false,
+            "PrerenderEnabled": {{(PrerenderShipsOn ? "true" : "false")}},
             "PrerenderEnabled_Comment": "for apps with Prerender enabled, follow the instructions in the Client.Web/wwwroot/service-worker.published.js file"
         }
         """, [2, 3]);
@@ -284,12 +313,12 @@ public static class BlazorModesFacts
 
         // self.mode = 'InitialPrerender'; // If pre-rendering is enabled in the `Server.Web` configuration, this mode fetches the site's document only on the first load of the app.
 
-        // self.mode = 'AlwaysPrerender'; // If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
+        {{CommentUnlessDefault("AlwaysPrerender")}}self.mode = 'AlwaysPrerender'; // If pre-rendering is enabled in the Server.Web configuration, this mode fetches the site's document on every load of the app.
 
         self.enableCacheControl = false; // false means origin's cache headers are respected, true means service worker would manage the cache headers.
 
         self.importScripts('_content/Bit.Bswup/bit-bswup.sw.js');
-        """, [ShipsWith("FullOffline") ? 1 : 3, 11]);
+        """, [ShipsWith("FullOffline") ? 1 : ShipsWith("AlwaysPrerender") ? 7 : 3, 11]);
 
     private static bool ShipsWith(string mode) => mode == DefaultWorkerMode;
 

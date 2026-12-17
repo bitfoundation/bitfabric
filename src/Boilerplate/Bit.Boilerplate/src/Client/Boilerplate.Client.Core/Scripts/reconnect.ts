@@ -161,22 +161,49 @@ document.addEventListener('components-reconnect-state-changed', event => {
     }
 }, true);
 
+/** AppClientCoordinator.StayOnBlazorServerKey, the mark of a device too slow for WebAssembly, which App.razor reads before each start. */
+const stayOnBlazorServerKey = 'stay-on-blazor-server';
+
+/** What App.razor adds to the blazor-resource-hash keys it sets aside on a device kept on Blazor Server. */
+const setAsideSuffix = '.bak';
+
 /**
- * The error card's Reload. A circuit that can't start may come from the page the service worker kept, whose ticket names
- * a key the server no longer has, and a plain reload would get that same page back, so bit Bswup empties the caches first.
+ * The error card's Reload, for a page whose circuit can't start: the server is out of reach, or the page the service
+ * worker kept carries a ticket the server can no longer read. WebAssembly needs neither.
+ *
+ * For example, a visitor opened the app last week, so their browser holds its WebAssembly files, and their slow phone is
+ * kept on Blazor Server. Today the app's server can't be reached: the service worker shows the page it kept, and its
+ * circuit can't start. After this Reload the page starts on WebAssembly from the worker's cache, so they can at least
+ * read it, and StatusPageNotice, which asks the app's status page on another server, can tell them about the outage.
+ *
+ * Blazor Auto starts WebAssembly when the browser holds the app's hash under keys starting with blazor-resource-hash,
+ * which App.razor sets aside on a device kept on Blazor Server: this puts them back and removes the device's mark, which
+ * AppClientCoordinator sets again on that load if the device is still too slow. Without any key, the browser has never
+ * downloaded the WebAssembly app, and it only reloads.
  */
-function reloadFresh() {
-    if (window.BitBswup) {
-        window.BitBswup.forceRefresh();
-    } else {
-        location.reload();
+function reloadAfterError() {
+    const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
+
+    for (const setAside of keys.filter(key => key.endsWith(setAsideSuffix))) {
+        const key = setAside.slice(0, -setAsideSuffix.length);
+        // A hash Auto's download wrote back on this visit is the newer one.
+        if (localStorage.getItem(key) === null) {
+            localStorage.setItem(key, localStorage.getItem(setAside)!);
+        }
+        localStorage.removeItem(setAside);
     }
+
+    if (keys.length > 0) {
+        localStorage.removeItem(stayOnBlazorServerKey);
+    }
+
+    location.reload();
 }
 
 document.addEventListener('click', event => {
     const action = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-reconnect-action]') : null;
-    if (action?.dataset.reconnectAction === 'reload-fresh') {
-        reloadFresh();
+    if (action?.dataset.reconnectAction === 'reload-after-error') {
+        reloadAfterError();
         return;
     }
 

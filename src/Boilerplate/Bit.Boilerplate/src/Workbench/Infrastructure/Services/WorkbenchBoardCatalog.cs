@@ -240,15 +240,26 @@ public static class WorkbenchBoardCatalog
                 new(4, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps."),
                 new(5, "2026-12-12T22:05:52+01:00", "Names the service worker mode the project ships with: FullOffline with the offline database, NoPrerender without it."),
                 //#if (offlineDb != true)
-                new(6, "2026-12-13T18:10:00+01:00", "Blazor Auto starts on the server and keeps a device there until it measures fast enough; the InitialPrerender demo is todo.bitfabric.co.")
+                new(6, "2026-12-13T18:10:00+01:00", "Blazor Auto starts on the server and keeps a device there until it measures fast enough; the InitialPrerender demo is todo.bitfabric.co."),
                 //#else
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                new(6, "2026-12-13T18:10:00+01:00", "The InitialPrerender demo is todo.bitfabric.co.")
+                new(6, "2026-12-13T18:10:00+01:00", "The InitialPrerender demo is todo.bitfabric.co."),
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif
+                //#endif
+                //#if (module == "Sales")
+                //#if (IsInsideProjectTemplate == true)
+                /*
+                //#endif
+                new(7, "2026-12-17T20:00:00+01:00", "The store ships pre-rendered, with the service worker in AlwaysPrerender, and the CD compiles the WebAssembly app ahead of time, profiled on every page the app's links reach.")
+                //#if (IsInsideProjectTemplate == true)
+                */
+                //#endif
+                //#else
+                new(7, "2026-12-17T20:00:00+01:00", "The CD compiles the WebAssembly app ahead of time, profiled on every page the app's links reach.")
                 //#endif
             ]
         },
@@ -267,7 +278,16 @@ public static class WorkbenchBoardCatalog
             [
                 new(1, "2026-12-05T21:00:00+01:00", "The whole topic as a guided tour, with a check at each stop."),
                 new(2, "2026-12-08T20:00:00+01:00", "Names the Linux app beside the other native apps."),
-                new(3, "2026-12-13T18:10:00+01:00", "Adds Case by case: which caches keep a pre-rendered page and a JSON api answer, by language, sign-in and more.")
+                new(3, "2026-12-13T18:10:00+01:00", "Adds Case by case: which caches keep a pre-rendered page and a JSON api answer, by language, sign-in and more."),
+                //#if (module == "Sales" && cloudflare == true)
+                //#if (IsInsideProjectTemplate == true)
+                /*
+                //#endif
+                new(4, "2026-12-17T20:00:00+01:00", "The store ships with Cloudflare's edge cache on outside Development.")
+                //#if (IsInsideProjectTemplate == true)
+                */
+                //#endif
+                //#endif
             ]
         },
         new("logging-telemetry-health", "Logging, OpenTelemetry and health checks", "How the app logs, traces and measures, where its telemetry goes and what is sampled, and how its health checks tell a load balancer and bit Fabric how it is, stop by stop.", BitIconName.Health, typeof(LoggingBoard), new(2026, 12, 5), "primary", WorkbenchBoardKind.Guide)

@@ -77,7 +77,7 @@ public static class ResponseCachingTourFacts
                 ["a crawler or Lighthouse, Google's page audit, asks for a page", "edge and output", "App.razor sends them a page without scripts, which no one else may get"],
                 ["the tag is longer than 1,024 characters", "edge", "Cloudflare can't purge a tag that long, and an edge entry that can't be purged is worse than none"]
             ]),
-            new GuideText("A new project ships with both flags `false` in the servers' appsettings.json, so until a deployment turns one on, only the client lifetime works, and not in Development. Turn them on where that deployment is configured, as `ResponseCaching__EnableOutputCaching=true` in its environment variables for one (the Configuration board, `/boards/configuration`); the deploy skill helps you pick the one it needs. Only a missing `ResponseCaching` section leaves both on."),
+            new GuideText($"{ResponseCachingFacts.ShippedFlags} Change them where a deployment is configured, as `ResponseCaching__EnableOutputCaching=true` in its environment variables for one (the Configuration board, `/boards/configuration`); the deploy skill helps you pick the one it needs. Only a missing `ResponseCaching` section leaves both on."),
             new GuideCode(ResponseCachingFacts.ResponseCachingSettings)
         ],
         new("signedin", "A signed-in user opens the home page, which isn't UserAgnostic. Which layers keep it?",

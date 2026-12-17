@@ -83,6 +83,10 @@ The product catalog: categories and the products in them. A project has one of t
 - **Shoppers get the categories from the products' api**, anonymous and cached like the products: the Categories api is for the people who run the store and asks for their permission.
 - **The spotlight never plays by itself**: the shopper steps through it.
 - **An address with a category or a search names the whole store as its canonical page**, so search engines index the home page once rather than once per category and search.
+- **The store is pre-rendered.** It is found through its product pages, so search engines, link previews and a shopper on a slow phone get each page's HTML at once: `PrerenderEnabled` ships `true`, in Development too.
+<!--#if (cloudflare == true)-->
+- **Cloudflare's edge keeps the store's pages and its products' api** wherever it is deployed (`EnableCdnEdgeCaching`), so a pre-render costs the server once per page and language rather than once per visit. `appsettings.Development.json` turns it off, as no CDN sits in front of a local run.
+<!--#endif-->
 <!--#endif-->
 
 ## Open questions

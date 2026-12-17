@@ -3,14 +3,14 @@ namespace Boilerplate.Tests.Internal.Features.ServiceWorker;
 /// <summary>
 /// A page the service worker kept carries the ticket its circuit starts with, which the server reads only while the key
 /// that protected it exists. Once that key is gone, as after a restart of a server that kept its keys only in memory, the
-/// circuit can't start and the error card shows. Its Reload has to get a fresh page from the server: a plain reload gets
-/// the kept page back, and the app stays on its loading indicator until a deployment replaces the worker's cache.
+/// circuit can't start and the error card shows. A plain reload gets the kept page back, so under Blazor Auto its Reload
+/// starts that page on WebAssembly, which needs no ticket, with the worker's cache left as it is.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Web), Retry(2)]
 public class AKeptPageWhoseTicketCantBeReadTests : AppPageTest
 {
     [TestMethod]
-    public async Task Reload_Should_OpenTheApp_WhenTheKeptPagesTicketCantBeRead()
+    public async Task Reload_Should_StartTheAppOnWebAssembly_WhenTheKeptPagesTicketCantBeRead()
     {
         await Page.GotoAsync(DeployedApps.AdminPanel);
         // The worker keeps the page as it answers a navigation, so the first one after it is installed.
@@ -34,20 +34,20 @@ public class AKeptPageWhoseTicketCantBeReadTests : AppPageTest
         var errorCard = Page.Locator("#blazor-error-ui");
         await Expect(errorCard).ToBeVisibleAsync(new() { Timeout = (float)TimeSpan.FromMinutes(1).TotalMilliseconds });
 
-        var circuitConnected = new TaskCompletionSource();
-        Page.Console += (_, message) =>
+        // Blazor Auto downloads the WebAssembly app meanwhile; the Reload starts the page on it once the browser has it.
+        await Page.WaitForFunctionAsync("() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash'))", null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+        await Page.RunAndWaitForNavigationAsync(() => errorCard.GetByRole(AriaRole.Button).ClickAsync(), new() { WaitUntil = WaitUntilState.Commit });
+
+        var circuitStarted = false;
+        Page.WebSocket += (_, webSocket) =>
         {
-            if (message.Text.Contains("WebSocket connected", StringComparison.Ordinal)) circuitConnected.TrySetResult();
+            if (webSocket.Url.Contains("/_blazor", StringComparison.Ordinal)) circuitStarted = true;
         };
 
-        await Page.EvaluateAsync(StartOnTheServer);
-        await errorCard.GetByRole(AriaRole.Button).ClickAsync();
-
-        await circuitConnected.Task.WaitAsync(TimeSpan.FromMinutes(2), TestContext.CancellationToken);
-        // The server refuses an unreadable ticket within moments of the connection.
-        await Task.Delay(TimeSpan.FromSeconds(10), TestContext.CancellationToken);
-
+        await Page.WaitForBlazorInteractive();
+        Assert.IsTrue(await Page.IsBlazorInteractive(), "The page didn't start after the Reload.");
         await Expect(errorCard).ToBeHiddenAsync();
+        Assert.IsFalse(circuitStarted, "The page started a circuit again rather than WebAssembly.");
     }
 
     /// <summary>bit Bswup keeps the app's page once its worker answers a navigation.</summary>

@@ -144,8 +144,7 @@ public static class DeploymentsFacts
         new("Template demos", "Made with bit new from bit Boilerplate on each cd-demos run, all on PostgreSQL.",
         [
             new("adminpanel-web", "AdminPanel", "adminpanel.bitfabric.co", BitIconName.Website,
-                ["web", "net11", "auto", "interpreter", "mono", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"],
-                "Not prerendered: the site's own settings turn prerendering off."),
+                ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"]),
             new("adminpanel-api", "AdminPanel api", "adminpanel-api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "multitenant", "admin", "iis"]),
             new("adminpanel-standalone", "AdminPanel standalone", "adminpanel-standalone.bitfabric.co", BitIconName.Globe,
@@ -220,7 +219,7 @@ public static class DeploymentsFacts
                 Link: "https://windows-test.bitfabric.co/co.bitfabric.app.test-win-Setup.exe"),
             new("fabric-prod-web", "Production web app", "bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
-                ClientNote: "On the interpreter, for a smaller first download."),
+                ClientNote: "From the next release, compiled ahead of time from a bit aot-profile run; today's release runs on the interpreter."),
             new("fabric-prod-api", "Production api", "api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"],
                 Link: "https://api.bitfabric.co/health"),
