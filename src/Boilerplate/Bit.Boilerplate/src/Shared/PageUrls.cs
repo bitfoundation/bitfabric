@@ -101,6 +101,9 @@ public static partial class PageUrls
     [Description("See who changed what, and when: every change, sign-in and security event. Requires sign-in.")]
     public const string ActivityLog = "/activity-log";
 
+    [Description("See and manage the app's background jobs: what waits, runs, succeeded and failed, and the recurring ones. Requires sign-in.")]
+    public const string BackgroundJobs = "/background-jobs";
+
     /// <summary>
     /// Where <c>/oauth/authorize</c> sends the browser; no [Description] because only that redirect reaches it. An app
     /// link on both platforms: whoever installed the app is usually signed in there, and even a cold hybrid start beats

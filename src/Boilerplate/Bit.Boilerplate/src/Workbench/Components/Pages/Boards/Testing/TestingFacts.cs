@@ -104,11 +104,11 @@ public static class TestingFacts
     //#endif
     public static readonly TestingHost[] Hosts =
     [
-        new("WebApp", "WebAppAddress, localhost", "Server.Web: pages, pre-rendering, the app's own services. Forwards /api and /hangfire to ApiApp."),
+        new("WebApp", "WebAppAddress, localhost", "Server.Web: pages, pre-rendering, the app's own services. Forwards /api to ApiApp."),
         new("ApiApp", "ApiAppAddress, 127.0.0.1", "Server.Api: controllers, AppDbContext, Hangfire, the captured e-mails.")
     ];
 
-    public const string HostsText = "The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address, as when the two are deployed. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` and `/hangfire` to `ApiApp` through YARP; everything else Server.Api serves, such as its health checks, is only on `ApiAppAddress`. The two addresses differ in their host name, not only their port, because cookies ignore the port: under one name the api's cookies would reach the web app too.";
+    public const string HostsText = "The api stands alone, so `ApiApp` is a host of its own next to `WebApp`, on its own address, as when the two are deployed. An `AppClient`'s HttpClient calls `WebAppAddress`, and `WebApp` forwards `/api` to `ApiApp` through YARP; everything else Server.Api serves, such as its health checks, is only on `ApiAppAddress`. The two addresses differ in their host name, not only their port, because cookies ignore the port: under one name the api's cookies would reach the web app too.";
     //#if (IsInsideProjectTemplate == true)
     */
     //#endif

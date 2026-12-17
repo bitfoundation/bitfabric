@@ -37,7 +37,7 @@ public static class OAuthScopes
         // all held - which an empty set vacuously is. Consent is then the only thing standing in front of it.
         [Chat] = [],
         //#endif
-        [DevMcp] = [AppFeatures.System.DevMcp_Use],
+        [DevMcp] = [AppFeatures.System.DevTools_Use],
         [BitFabric] = [AppFeatures.System.Operations_View]
     }.ToFrozenDictionary(StringComparer.Ordinal);
 

@@ -54,7 +54,7 @@ public class WellKnownFilesAreServedTests
                     var appId = detail.GetProperty("appID").GetString();
                     var paths = detail.GetProperty("paths").EnumerateArray().Select(path => path.GetString()).ToArray();
 
-                    foreach (var serverPath in new[] { "NOT /api/*", "NOT /hangfire", "NOT /.well-known/*" })
+                    foreach (var serverPath in new[] { "NOT /api/*", "NOT /.well-known/*" })
                     {
                         Assert.Contains(serverPath, paths, $"{appId} opens the server's own {serverPath[4..]}, which an app can't answer.");
                     }

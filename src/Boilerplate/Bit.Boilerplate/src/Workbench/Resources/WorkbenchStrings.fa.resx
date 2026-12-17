@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>در اپ ساخته شد: صفحه‌ها حالا صفحه‌های خودِ اپ‌اند.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>فعالیت‌های شما</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>فعالیت شما</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>سیستم‌های طراحی</value>
     </data>
@@ -5894,5 +5894,41 @@
     <!--#endif-->
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>این یک پاسخ نمونه است. در اپ، پاسخ از مدل AI سرور شما می‌آید، که می‌تواند صفحه‌ها را هم باز کند، تم یا زبان را عوض کند و محصولات را نشان دهد.</value>
+    </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>کارهای پس‌زمینه</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>مدیریت &gt; کارهای پس‌زمینه: کارهای اپ به تفکیک وضعیت، با شمارش و نمودار، فهرست هر وضعیت با جزئیات هر کار، تلاش دوباره و حذف، کارهای تکرارشونده با اجرای همین حالا، و سرورهایی که اجرایشان می‌کنند.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>آنچه منتظر است، در حال اجراست، موفق شد و شکست خورد</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>خطاها</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>چند مورد</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>هیچ</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>یک ساعت بد</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>سرورها</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>دو سرور در حال اجرا</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>هیچ سروری در حال اجرا نیست</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>جزئیات کار</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>یک کار ناموفق</value>
     </data>
 </root>

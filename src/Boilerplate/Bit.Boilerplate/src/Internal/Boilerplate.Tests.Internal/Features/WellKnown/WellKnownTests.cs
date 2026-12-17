@@ -59,7 +59,7 @@ public partial class WellKnownTests
 
         // The server's own paths stay in the browser: an app cannot answer an api call or a health probe.
         var paths = details.SelectMany(d => d.GetProperty("paths").EnumerateArray().Select(p => p.GetString())).ToArray();
-        foreach (var serverPath in (string[])["NOT /api/*", "NOT /hangfire", "NOT /.well-known/*"])
+        foreach (var serverPath in (string[])["NOT /api/*", "NOT /.well-known/*"])
         {
             Assert.Contains(serverPath, paths, $"{app}'s apple-app-site-association does not exclude {serverPath}.");
         }

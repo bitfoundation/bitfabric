@@ -2656,11 +2656,11 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Die laufende App untersuchen</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Die Entwicklertools verwenden</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern, aus einer mit Zwei-Faktor-Authentifizierung angemeldeten Sitzung, und die integrierten Entwicklertools der App, BevTools, unter Blazor Server öffnen.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Verbundene Anwendungen verwalten</value>
@@ -3557,6 +3557,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <data name="NavMenuOAuthClientsLine" xml:space="preserve">
     <value>Apps, die sich mit den Konten Ihrer Nutzer anmelden</value>
   </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>Was im Hintergrund läuft, und wann</value>
+    </data>
     <!--#if (signalR == true) -->
     <data name="NavMenuSystemPromptsLine" xml:space="preserve">
     <value>Was der KI-Chatbot weiß und wie er antwortet</value>
@@ -3615,4 +3618,262 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Alle Funktionen ansehen</value>
   </data>
     <!--#endif -->
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>Hintergrundjobs</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>Die E-Mails, SMS, Benachrichtigungen und wiederkehrenden Aufgaben, die die App im Hintergrund ausführt.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Aktualisiert {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Automatisch aktualisieren</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>Die Hintergrundjobs konnten nicht gelesen werden</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Jobs nach Status</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Wiederkehrend</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Erfolgreich und fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 Stunden</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 Tage</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Server und Warteschlangen</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} Worker</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Kein Server führt Jobs aus: Sie warten, bis einer startet.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} Worker · gestartet {1} · zuletzt gesehen {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} wartend, {1} in Ausführung</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Wiederkehrende Jobs</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Die Arbeit, die die App für sich selbst plant. „Jetzt ausführen“ startet einen Job sofort und behält seinen Zeitplan bei.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Keine wiederkehrenden Jobs</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Zeitplan</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Nächster Lauf</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Letzter Lauf</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Jetzt ausführen</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} ausgewählt</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Gerade keine Jobs hier</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Jeder Job, der zuletzt lief, hat seine Arbeit erledigt.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>Warteschlange</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Jobs löschen</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Job #{0} löschen? Er wird nicht ausgeführt.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} Jobs löschen? Sie werden nicht ausgeführt.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Ausführung</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>Eingereiht</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} erfolgreich und {1} fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>Job #{0} ist wieder in seiner Warteschlange.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} Jobs sind wieder in ihren Warteschlangen.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>Job #{0} wurde gelöscht.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} Jobs wurden gelöscht.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} wurde gestartet.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Dieser Job ist nicht mehr da</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire löscht einen Job, sobald seine Zeit abgelaufen ist.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Aufbewahrt bis</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>Der Server findet den Code nicht, den dieser Job ausführt, daher läuft er erst, wenn das behoben ist: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stacktrace</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Argumente</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>Er läuft ohne Argumente.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Argumente können Codes und Adressen enthalten, daher hält das Aktivitätsprotokoll fest, wer sie geöffnet hat.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Wartezeit</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>In Warteschlange</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Geplant</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>Wird ausgeführt</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Erfolgreich</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Warten in ihren Warteschlangen auf einen freien Worker.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Warten auf ihren Zeitpunkt, etwa den nächsten Versuch eines fehlgeschlagenen Jobs.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>Laufen gerade auf einem Server.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Fertig. Hangfire bewahrt sie eine Weile auf und löscht sie dann.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Keine Versuche mehr. Sie bleiben hier, bis Sie sie erneut versuchen oder löschen.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Von jemandem oder von Hangfire gelöscht. Eine Weile aufbewahrt, dann weg.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Erneut ausführen</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} Sek.</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} Std.</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} Tg.</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>vor {0}</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} Min. {1} Sek.</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Jede Minute</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Alle {0} Minuten</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Stündlich, zur Minute {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Alle {0} Stunden, zur Minute {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Täglich um {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Jeden {0} um {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Angesehen</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Hintergrundjob</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
+  </data>
 </root>

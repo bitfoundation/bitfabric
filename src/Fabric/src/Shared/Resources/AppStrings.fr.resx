@@ -8299,15 +8299,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
     <value>Gardez /bitfabric/v1/health derrière son autorisation, comme le template le mappe : MapBitFabricEndpoints avec AppFeatures.System.Operations_View. Laissez seulement /health et /alive anonymes.</value>
   </data>
-  <data name="ScanFindingHangfireOpen" xml:space="preserve">
-    <value>Le tableau de bord des tâches en arrière-plan (/hangfire) est accessible à tous</value>
-  </data>
-  <data name="ScanFindingHangfireOpenWhy" xml:space="preserve">
-    <value>N’importe qui peut voir, relancer et supprimer les tâches en arrière-plan de votre application, et lire leurs arguments.</value>
-  </data>
-  <data name="ScanFindingHangfireOpenFix" xml:space="preserve">
-    <value>Conservez HangfireDashboardAuthorizationFilter dans les options de UseHangfireDashboard dans Server.Api, et ne le remplacez pas par un filtre qui laisse entrer tout le monde.</value>
-  </data>
   <data name="ScanFindingDevMcpOpen" xml:space="preserve">
     <value>dev-mcp répond sans demander à personne de se connecter</value>
   </data>
@@ -13201,11 +13192,11 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Ouvrir le tableau de bord des tâches en arrière-plan pour voir, relancer ou supprimer des tâches.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Inspecter l'application en cours d'exécution</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Utiliser les outils de développement</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Permettre à un agent IA de lire les journaux, les traces, la base de données et les paramètres de l'application en cours d'exécution via /dev-mcp, sans rien modifier.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Permettre à un agent IA de lire les journaux, les traces, la base de données et les paramètres de l'application en cours d'exécution via /dev-mcp, sans rien modifier, depuis une session connectée avec l'authentification à deux facteurs, et ouvrir les outils de développement intégrés à l'application, BevTools, sous Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Gérer les applications connectées</value>
@@ -13929,5 +13920,263 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   </data>
   <data name="AuditFieldPlan" xml:space="preserve">
     <value>Forfait</value>
+  </data>
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>Tâches en arrière-plan</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>Les e-mails, SMS, notifications et travaux récurrents que l'application exécute en arrière-plan.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Mis à jour {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Actualisation automatique</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>Impossible de lire les tâches en arrière-plan</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Tâches par état</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Récurrentes</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Réussies et échouées</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 heures</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 jours</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Serveurs et files d'attente</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} workers</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Aucun serveur n'exécute de tâches : elles attendent qu'un serveur démarre.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} workers · démarré {1} · vu {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} en attente, {1} en cours</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Tâches récurrentes</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Le travail que l'application planifie pour elle-même. « Exécuter maintenant » en lance un tout de suite et conserve sa planification.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Aucune tâche récurrente</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Tâche</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Planification</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Prochaine exécution</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Dernière exécution</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Exécuter maintenant</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>Sélection : {0}</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Aucune tâche ici pour le moment</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Toutes les tâches exécutées récemment ont fait leur travail.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>File d'attente</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Supprimer des tâches</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Supprimer la tâche #{0} ? Elle ne sera pas exécutée.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>Supprimer {0} tâches ? Elles ne seront pas exécutées.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Exécution</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Démarré</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>Mis en file</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} réussies et {1} échouées</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>La tâche #{0} est de retour dans sa file d'attente.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} tâches sont de retour dans leurs files d'attente.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>La tâche #{0} a été supprimée.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} tâches ont été supprimées.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} a démarré.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Cette tâche n'existe plus</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire supprime une tâche une fois son délai écoulé.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Créée</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Conservée jusqu'au</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>Le serveur ne trouve pas le code que cette tâche exécute, elle ne s'exécutera donc pas avant que ce soit corrigé : {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Trace de la pile</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Arguments</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>Elle s'exécute sans argument.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Les arguments peuvent contenir des codes et des adresses : le journal d'activité enregistre donc qui les a ouverts.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Serveur</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Attente</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>En file d'attente</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Planifié</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Réussi</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Attendent un worker libre dans leurs files d'attente.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Attendent leur heure, comme la prochaine tentative d'une tâche en échec.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>S'exécutent en ce moment sur un serveur.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Terminées. Hangfire les garde un moment, puis les supprime.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Plus de tentatives. Elles restent ici jusqu'à ce que vous les relanciez ou les supprimiez.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Supprimées par quelqu'un ou par Hangfire. Conservées un moment, puis effacées.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Relancer</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} j</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>dans {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>il y a {0}</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Toutes les minutes</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Toutes les {0} minutes</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Toutes les heures, à la minute {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Toutes les {0} heures, à la minute {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Tous les jours à {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Chaque {0} à {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Consulté</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Tâche en arrière-plan</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>État</value>
   </data>
 </root>

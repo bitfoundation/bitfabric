@@ -57,6 +57,10 @@ public partial class ServerWebAppSettingsRefresher : BackgroundService
             var apiAddress = string.IsNullOrWhiteSpace(serverSideAddress) is false ? serverSideAddress : configuration.GetServerAddress();
 
             using var httpClient = httpClientFactory.CreateClient();
+            foreach (var (name, value) in Program.GetPublicServerAddressHeaders(configuration, serverSideAddress, requestBaseUrl: null))
+            {
+                httpClient.DefaultRequestHeaders.Add(name, value);
+            }
 
             var values = await httpClient.GetFromJsonAsync($"{apiAddress.TrimEnd('/')}/api/v1/AppSettings/GetClientValues",
                 jsonSerializerOptions.GetTypeInfo<Dictionary<string, string?>>(),

@@ -22,7 +22,7 @@ public static class LoggingFacts
     public const string ClientServicesFile = "src/Client/Boilerplate.Client.Core/Infrastructure/Extensions/IClientCoreServiceCollectionExtensions.cs";
     public const string CoordinatorFile = "src/Client/Boilerplate.Client.Core/Components/AppClientCoordinator.cs";
     public const string StatusNoticeFile = "src/Client/Boilerplate.Client.Core/Components/Layout/StatusPageNotice.razor.cs";
-    public const string HangfireFilterFile = "src/Server/Boilerplate.Server.Api/Infrastructure/RequestPipeline/HangfireDashboardAuthorizationFilter.cs";
+    public const string BackgroundJobsPageFile = "src/Client/Boilerplate.Client.Core/Components/Pages/Management/BackgroundJobs/BackgroundJobsPage.razor";
     public const string DiagnosticControllerFile = "src/Shared/Features/Diagnostic/IDiagnosticController.cs";
     //#if (signalR == true)
     public const string ChatbotMetricsFile = "src/Server/Boilerplate.Server.Api/Features/Chatbot/ChatbotMetrics.cs";
@@ -275,13 +275,6 @@ public static class LoggingFacts
         }
         """, [1, 4, 5, 7]);
 
-    public static readonly GuideExcerpt HangfireFilter = new(HangfireFilterFile, """
-        public bool Authorize([NotNull] DashboardContext context)
-        {
-            return context.GetHttpContext().User.HasClaim(AppClaimTypes.FEATURES, AppFeatures.System.Jobs_Manage);
-        }
-        """, [3]);
-
     /// <summary>The exporters a project has, by name.</summary>
     public static readonly string[] ExporterNames =
     [
@@ -448,7 +441,7 @@ public static class LoggingFacts
         new(CategoriesFile),
         new(OAuthResourcesFile),
         new(StatusNoticeFile),
-        new(HangfireFilterFile),
+        new(BackgroundJobsPageFile),
         new(DiagnosticControllerFile)
     ];
 }

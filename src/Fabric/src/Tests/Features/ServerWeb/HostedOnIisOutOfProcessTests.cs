@@ -1,3 +1,5 @@
+using Bit.Fabric.Server.Api.Features.AppSettings;
+using Bit.Fabric.Shared.Features.AppSettings;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -47,6 +49,67 @@ public class HostedOnIisOutOfProcessTests
         using var https = await client.SendAsync(request, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.OK, https.StatusCode, $"An https request is sent to {https.Headers.Location}.");
+    }
+
+    /// <summary>
+    /// Server.Web can call the api at a private address, such as a loopback binding of the api's IIS site, where the api
+    /// knows that site's https port. The values saved on the App settings page, which it fetches from there as it starts,
+    /// reach it only when the call carries the public address's scheme and host: otherwise the api sends it to https on
+    /// the private host, and Server.Web keeps appsettings.json's values.
+    /// </summary>
+    [TestMethod]
+    public async Task ASavedSetting_Should_ReachServerWeb_WhenItCallsTheApiAtAPrivateAddress()
+    {
+        const string key = "WebAppRender:ServiceWorkerMode";
+        const string saved = nameof(Server.Web.ServiceWorkerMode.InitialPrerender);
+
+        await using var server = new AppTestServer { EnvironmentName = Environments.Production };
+        await server.Build(configureTestConfiguration: configuration =>
+                           {
+                               configuration["ANCM_HTTPS_PORT"] = "443";
+                               configuration["ServerAddress"] = "https://api.example.com/";
+                               configuration["ServerSideHttpClientBaseAddress"] = server.ApiAppAddress.ToString();
+                           })
+            .Start(TestContext.CancellationToken);
+
+        Assert.AreNotEqual(saved, server.WebApp.Services.GetRequiredService<IConfiguration>()[key], "Server.Web has the value already, so this test proves nothing.");
+
+        using (var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.ApiAppAddress })
+        using (var http = await client.GetAsync($"api/v1/AppSettings/{nameof(IAppSettingsController.GetClientValues)}", TestContext.CancellationToken))
+        {
+            Assert.AreEqual(HttpStatusCode.TemporaryRedirect, http.StatusCode, "The api doesn't send an http call to https, so this test proves nothing.");
+        }
+
+        await SetWholeAppValue(server, key, saved);
+
+        try
+        {
+            // Server.Web fetches the values as it starts (See ServerWebAppSettingsRefresher).
+            await server.RestartWebApp(TestContext.CancellationToken);
+
+            Assert.AreEqual(saved, server.WebApp.Services.GetRequiredService<IConfiguration>()[key], "The value saved on the App settings page doesn't reach Server.Web.");
+        }
+        finally
+        {
+            await SetWholeAppValue(server, key, value: null);
+        }
+    }
+
+    /// <summary>Saves the whole app's <paramref name="value"/> of <paramref name="key"/>, or deletes it when null.</summary>
+    private async Task SetWholeAppValue(AppTestServer server, string key, string? value)
+    {
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+
+        var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await dbContext.AppSettings.Where(row => row.TenantId == null && row.Key == key).ExecuteDeleteAsync(TestContext.CancellationToken);
+
+        if (value is not null)
+        {
+            await dbContext.AppSettings.AddAsync(new() { Key = key, Value = value }, TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+
+        await scope.ServiceProvider.GetRequiredService<AppSettingsStore>().Reload(TestContext.CancellationToken);
     }
 
     private sealed class IisForwardedHeadersFilter : IStartupFilter

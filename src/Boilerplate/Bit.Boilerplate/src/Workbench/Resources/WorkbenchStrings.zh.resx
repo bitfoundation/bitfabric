@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>已在应用中构建：这些界面现在就是应用自己的页面。</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>您的活动</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>您的活动</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>设计系统</value>
     </data>
@@ -5894,5 +5894,41 @@
     <!--#endif-->
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>这是一个示例回答。在应用中，回答来自你服务器上的 AI 模型，它还可以打开页面、切换主题或语言，以及展示商品。</value>
+    </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>后台作业</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>管理 &gt; 后台作业：按状态统计并绘制应用的作业，每种状态的列表及作业详情、重试和删除，可立即运行的定期作业，以及运行它们的服务器。</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>等待、运行、成功与失败的作业</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>失败</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>少量</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>糟糕的一小时</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>服务器</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>两台运行中</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>无运行</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>作业详情</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>一个失败的作业</value>
     </data>
 </root>

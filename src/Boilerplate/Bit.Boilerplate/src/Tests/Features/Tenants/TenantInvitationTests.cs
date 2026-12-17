@@ -278,6 +278,9 @@ public partial class TenantInvitationTests : AppPageTest
         await page.WaitForBlazorInteractive();
         await page.GetByText(inviteHeaderPrefix).First.ClickAsync();
 
+        // The invitee's number isn't the user's own, which browsers and the Android app offer to a phone field asking for "tel".
+        await Expect(page.GetByPlaceholder(AppStrings.PhoneNumberPlaceholder)).ToHaveAttributeAsync("autocomplete", "off");
+
         // This section's form resets on expanding as well.
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Invite, Exact = true }).ClickAsync();

@@ -201,27 +201,13 @@ public static class IPlaywrightExtensions
 
         public async Task TapAndroidButton(string text)
         {
-            await EnsureAndroidDeviceOnline();
+            await TapAndroidText(Regex.Escape(text), $"'{text}' button");
+        }
 
-            var button = new Regex($"<node [^>]*text=\"{Regex.Escape(text)}\"[^>]*bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\"", RegexOptions.IgnoreCase);
-            var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
-
-            while (true)
-            {
-                var match = button.Match(await RunAdb("exec-out uiautomator dump /dev/tty", allowNonZeroExit: true));
-
-                if (match.Success)
-                {
-                    var bounds = match.Groups.Values.Skip(1).Select(group => int.Parse(group.Value, CultureInfo.InvariantCulture)).ToArray();
-                    await RunAdb($"shell input tap {(bounds[0] + bounds[2]) / 2} {(bounds[1] + bounds[3]) / 2}");
-                    return;
-                }
-
-                if (DateTimeOffset.UtcNow >= deadline)
-                    throw new TimeoutException($"No '{text}' button showed up on the Android screen within a minute.");
-
-                await Task.Delay(TimeSpan.FromMilliseconds(500));
-            }
+        /// <summary>Taps the first number Android's list of the SIM's numbers shows, and returns it as shown there, such as (555) 123-4567.</summary>
+        public async Task<string> TapAndroidPhoneNumber()
+        {
+            return await TapAndroidText(@"\+?[\d ()\-]{7,}", "phone number");
         }
 
         /// <summary>
@@ -453,6 +439,31 @@ public static class IPlaywrightExtensions
         catch (Exception exp) when (exp is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             return [];
+        }
+    }
+
+    private static async Task<string> TapAndroidText(string textPattern, string what)
+    {
+        await EnsureAndroidDeviceOnline();
+
+        var node = new Regex($"<node [^>]*text=\"({textPattern})\"[^>]*bounds=\"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]\"", RegexOptions.IgnoreCase);
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
+
+        while (true)
+        {
+            var match = node.Match(await RunAdb("exec-out uiautomator dump /dev/tty", allowNonZeroExit: true));
+
+            if (match.Success)
+            {
+                var bounds = match.Groups.Values.Skip(2).Select(group => int.Parse(group.Value, CultureInfo.InvariantCulture)).ToArray();
+                await RunAdb($"shell input tap {(bounds[0] + bounds[2]) / 2} {(bounds[1] + bounds[3]) / 2}");
+                return match.Groups[1].Value;
+            }
+
+            if (DateTimeOffset.UtcNow >= deadline)
+                throw new TimeoutException($"No {what} showed up on the Android screen within a minute.");
+
+            await Task.Delay(TimeSpan.FromMilliseconds(500));
         }
     }
 

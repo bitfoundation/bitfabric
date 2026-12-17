@@ -82,6 +82,9 @@
                                         <AuthorizeView Policy="@AppFeatures.System.OAuthClients_Manage">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.OAuthClients)]" IconName="@BitIconName.PlugConnected" Url="@PageUrls.OAuthClients" Line="@localizer[nameof(AppStrings.NavMenuOAuthClientsLine)]" />
                                         </AuthorizeView>
+                                        <AuthorizeView Policy="@AppFeatures.System.Jobs_Manage">
+                                            <AppNavItem Text="@localizer[nameof(AppStrings.BackgroundJobsTitle)]" IconName="@BitIconName.TaskManager" Url="@PageUrls.BackgroundJobs" Line="@localizer[nameof(AppStrings.NavMenuBackgroundJobsLine)]" />
+                                        </AuthorizeView>
                                         @*#if (signalR == true)*@
                                         <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">
                                             @*#if (multitenant == true)*@
@@ -156,6 +159,9 @@
                                         @*#endif*@
                                         <AuthorizeView Policy="@AppFeatures.System.OAuthClients_Manage">
                                             <AppNavItem Text="@localizer[nameof(AppStrings.OAuthClients)]" IconName="@BitIconName.PlugConnected" Url="@PageUrls.OAuthClients" />
+                                        </AuthorizeView>
+                                        <AuthorizeView Policy="@AppFeatures.System.Jobs_Manage">
+                                            <AppNavItem Text="@localizer[nameof(AppStrings.BackgroundJobsTitle)]" IconName="@BitIconName.TaskManager" Url="@PageUrls.BackgroundJobs" />
                                         </AuthorizeView>
                                         @*#if (signalR == true)*@
                                         <AuthorizeView Policy="@AppFeatures.Management.SystemPrompts_Write">

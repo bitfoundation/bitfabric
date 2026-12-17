@@ -32,6 +32,12 @@ body {
     --bit-snb-off-right: calc(var(--bit-snb-off-inline) + var(--bit-env-inset-right));
 }
 
+// The panels a dropdown or a picker opens on a phone read the app shell's insets before the browser's.
+.wb-preview-body {
+    --bit-AppShell-safe-area-top: var(--bit-env-inset-top);
+    --bit-AppShell-safe-area-bottom: var(--bit-env-inset-bottom);
+}
+
 // The app's styles stop the document scrolling at phone widths for its app shell; the Workbench's own pages keep it.
 html:has(> .wb-body),
 .wb-body {

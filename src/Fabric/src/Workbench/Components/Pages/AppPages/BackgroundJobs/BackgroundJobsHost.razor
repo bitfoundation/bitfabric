@@ -1,0 +1,18 @@
+@* The app's own Background jobs page (src/Client/Bit.Fabric.Client.Core/Components/Pages/Management/BackgroundJobs) on the *@
+@* sample jobs of BackgroundJobsSamples, authorized as the app's page is, so a user without Jobs_Manage gets the not-authorized page. *@
+@attribute [Authorize(Policy = AuthPolicies.PRIVILEGED_ACCESS)]
+@attribute [Authorize(Policy = AppFeatures.System.Jobs_Manage)]
+@using Bit.Fabric.Client.Core.Components.Pages.Management.BackgroundJobs
+@inherits WorkbenchComponentBase
+
+@if (isReady is false)
+{
+    <AppPagePlaceholder />
+}
+else
+{
+    <BackgroundJobsPage />
+
+    @* The panel a click on a row opens, on the newest failed job, for the Job switch. *@
+    <BackgroundJobPanel JobId="@OpenJobId" JobIdChanged="CloseJob" Text="Text" OnRequeue="Requeue" OnDelete="Delete" />
+}
