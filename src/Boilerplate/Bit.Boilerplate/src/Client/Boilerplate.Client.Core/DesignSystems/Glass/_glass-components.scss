@@ -368,8 +368,9 @@
     --bit-Nav-indicator-width: 0;
     --bit-NavPanel-background: var(--glass-sidebar);
 
-    // A segmented control: the selected segment rides on a capsule track (glass-segmented and glass-segment).
-    --bit-Pivot-item-height: 1.75rem;
+    // A segmented control: the selected segment rides on a capsule track (glass-segmented and glass-segment), as tall as
+    // its segments, so the item height is the whole control's.
+    --bit-Pivot-item-height: 2rem;
     --bit-Pivot-font-size: #{glass-pt(13)};
     --bit-Pivot-item-font-weight: 500;
     --bit-Pivot-item-selected-font-weight: 600;
@@ -1203,22 +1204,24 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         border-radius: 9999px;
     }
 
-    // A segmented control: a capsule track of the tertiary fill with the selected segment on a white capsule.
+    // A segmented control: a capsule track of the tertiary fill with the selected segment on a white capsule, inset 2pt
+    // by a clear border rather than by the track's padding.
     .glass-segmented {
         display: inline-flex;
-        padding: 0.125rem;
         border-radius: 9999px;
         background-color: #{glass(fill-3)};
     }
 
     .glass-segment {
+        border: 0.125rem solid transparent;
+        background-clip: padding-box;
         border-radius: 9999px;
         transition: background-color var(--glass-spring-snappy-duration) var(--glass-spring-snappy),
                     box-shadow var(--glass-spring-snappy-duration) var(--glass-spring-snappy);
 
         &[aria-selected="true"] {
             background-color: var(--glass-segment-selected);
-            box-shadow: 0 2px 20px rgb(0 0 0 / 0.06), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+            box-shadow: 0 2px 20px rgb(0 0 0 / 0.06), inset 0 0 0 0.5px rgb(0 0 0 / 0.04);
         }
     }
 

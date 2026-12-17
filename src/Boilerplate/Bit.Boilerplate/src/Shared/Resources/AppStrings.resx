@@ -684,7 +684,7 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Welcome</value>
   </data>
     <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Continue with your</value>
+    <value>Sign in to continue</value>
   </data>
     <data name="Continue" xml:space="preserve">
     <value>Continue</value>

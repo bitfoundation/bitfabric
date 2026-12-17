@@ -1,10 +1,12 @@
 @inherits AppComponentBase
 
 <section>
-    <BitStack HorizontalAlign="BitAlignment.Center" FillContent Gap="2rem">
-        <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.TfaPanelTitle)]</BitText>
+    <BitStack HorizontalAlign="BitAlignment.Center" FillContent Size="BitSize.Large">
+        <BitStack HorizontalAlign="BitAlignment.Center" Size="BitSize.Small">
+            <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.TfaPanelTitle)]</BitText>
 
-        <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TfaPanelSubtitle)]</BitText>
+            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.TfaPanelSubtitle)]</BitText>
+        </BitStack>
 
         <BitOtpInput AutoFocus
                      NoValidate

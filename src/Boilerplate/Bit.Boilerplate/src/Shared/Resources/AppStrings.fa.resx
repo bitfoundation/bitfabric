@@ -684,7 +684,7 @@
     <value>خوش آمدید</value>
   </data>
     <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>وارد حساب کاربری خود شوید با</value>
+    <value>برای ادامه وارد شوید</value>
   </data>
     <data name="Continue" xml:space="preserve">
     <value>ادامه</value>
