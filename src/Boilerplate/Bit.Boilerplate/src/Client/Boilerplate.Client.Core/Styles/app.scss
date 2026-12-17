@@ -88,6 +88,44 @@ html, body, #app-container {
     }
 }
 
+// A page's own bar along the bottom of a phone's screen, such as a product's Buy, marks it app-bottom-dock: edge to edge with
+// the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. What floats
+// in a corner sits --app-bottom-dock higher, above it.
+@include lt-sm {
+    :root:has(.app-bottom-dock) {
+        --app-bottom-dock: calc(#{$bit-size-control-md} + 1.25rem);
+    }
+
+    .app-bottom-dock {
+        bottom: 0;
+        margin: 0;
+        position: fixed;
+        inset-inline: 0;
+        z-index: $bit-zindex-base;
+        box-sizing: border-box;
+        // Down to the screen's edge, under the bottom bar, which draws over it.
+        padding-block: 0.5rem calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
+        padding-inline: calc(1rem + #{$bit-env-inset-inline-start}) calc(1rem + #{$bit-env-inset-inline-end});
+        border-top: 1px solid $bit-color-border-tertiary;
+        background-color: $bit-color-background-primary;
+    }
+
+    @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
+        .app-bottom-dock {
+            animation: app-bottom-bar-drop linear both;
+            animation-timeline: --app-scroll;
+            animation-range: var(--app-bottom-bar-range);
+        }
+    }
+
+    @supports not (animation-timeline: scroll()) {
+        .app-bottom-dock {
+            translate: 0 var(--app-bottom-bar-drop, 0rem);
+            transition: translate $bit-motion-duration-long $bit-motion-easing;
+        }
+    }
+}
+
 // A browser that can't follow the scroll in CSS drops it once the page leaves its top, as it does the bar.
 @supports not (animation-timeline: scroll()) {
     :root:has([data-bit-ash-scrolled]) {

@@ -11,8 +11,8 @@
 
     @include lt-sm {
         gap: 2rem;
-        // The buy bar floats over the end of the page.
-        padding-bottom: 5rem;
+        // Buy runs along the bottom of the screen, over the end of the page.
+        padding-bottom: var(--app-bottom-dock);
     }
 }
 
@@ -167,53 +167,19 @@
     }
 }
 
+// On a phone it runs along the bottom of the screen (app-bottom-dock in app.scss).
 .buy {
     gap: 0.75rem;
     display: flex;
-    margin-top: 0.5rem;
     align-items: center;
+
+    @include gt-xs {
+        margin-top: 0.5rem;
+    }
 
     ::deep .quantity {
         flex: none;
         width: 8.5rem;
-    }
-
-    // In reach of the thumb wherever the page is scrolled to: floating at the bottom, just above the bottom bar while it is
-    // there and down to the corner with it as it slides away, beside the AI chat's button rather than under it (See app.scss).
-    @include lt-sm {
-        margin: 0;
-        position: fixed;
-        padding: 0.5rem;
-        z-index: $bit-zindex-base;
-        box-sizing: border-box;
-        inset-inline-start: calc(1rem + #{$bit-env-inset-inline-start});
-        inset-inline-end: calc(1rem + #{$bit-env-inset-inline-end});
-        bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
-        border-radius: $bit-shape-radius-popup;
-        box-shadow: $bit-box-shadow-callout;
-        border: 1px solid $bit-color-border-tertiary;
-        background-color: $bit-color-background-primary;
-
-        :root:has(.open-panel-button) & {
-            inset-inline-end: calc(4.25rem + #{$bit-env-inset-inline-end});
-        }
-    }
-}
-
-@include lt-sm {
-    @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
-        .buy {
-            animation: app-bottom-bar-drop linear both;
-            animation-timeline: --app-scroll;
-            animation-range: var(--app-bottom-bar-range);
-        }
-    }
-
-    @supports not (animation-timeline: scroll()) {
-        .buy {
-            translate: 0 var(--app-bottom-bar-drop, 0rem);
-            transition: translate $bit-motion-duration-long $bit-motion-easing;
-        }
     }
 }
 

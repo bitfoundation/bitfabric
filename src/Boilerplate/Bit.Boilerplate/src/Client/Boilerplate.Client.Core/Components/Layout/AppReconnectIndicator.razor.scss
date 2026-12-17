@@ -5,7 +5,7 @@
 %corner {
     position: fixed;
     z-index: $bit-zindex-snackbar;
-    bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
+    bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem) + var(--app-bottom-dock, 0rem));
     inset-inline-start: calc(1rem + #{$bit-env-inset-inline-start});
 }
 
@@ -74,7 +74,8 @@
 }
 
 // On a phone the app's bottom bar (NavBar, and ChromeShell's in the Workbench) runs along the bottom: the card sits just
-// above it, never over it (--app-bottom-bar-lift), and goes down to its corner with the bar as the bar slides away (See app.scss).
+// above it, never over it (--app-bottom-bar-lift), and goes down to its corner with the bar as the bar slides away; it sits above
+// a page's own bar along the bottom too (--app-bottom-dock, See app.scss).
 @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
     .app-reconnect {
         animation: app-reconnect-in $bit-motion-duration-long $bit-motion-easing-decelerate, app-bottom-bar-drop linear both;

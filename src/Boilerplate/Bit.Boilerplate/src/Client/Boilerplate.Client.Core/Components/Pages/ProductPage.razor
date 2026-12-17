@@ -71,7 +71,7 @@
                     <BitText Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)product.DescriptionHTML!)</BitText>
 
                     @* On a phone it stays at the bottom of the screen, in reach of the thumb, wherever the page is scrolled to. *@
-                    <div class="buy">
+                    <div class="buy app-bottom-dock">
                         <BitNumberField @bind-Value="quantity"
                                         Min="1"
                                         Max="10"
