@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.IO.Compression;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Templates;
@@ -124,6 +125,30 @@ public class DiffTests
     }
 
     [TestMethod]
+    public async Task ALocalTemplate_Should_GoByTheVersionItsBitJsonRecords()
+    {
+        using var host = new Infrastructure.TestHost(HostOs.Linux);
+        ComparesWith(host, "10.6.0", EmbeddedTemplateJson());
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "11.2.0-pre-02")), host.Output);
+
+        Assert.AreEqual(Path.Combine(host.Environment.BitDirectory, "diff", "Shop-10.6.0-11.2.0-pre-02-local"), host.Runner.Calls.First(c => c.FileName is "git").WorkingDirectory);
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.Arguments.Contains("bit Boilerplate 11.2.0-pre-02 (local)")), "The second commit names the version.");
+        StringAssert.Contains(host.FlatOutput, "bit Boilerplate 10.6.0 → 11.2.0-pre-02 (local)");
+    }
+
+    [TestMethod]
+    public async Task AnOptionTheOlderVersionLacks_Should_BeNamedWhereTheSummarySaysWhatDiffers()
+    {
+        using var host = new Infrastructure.TestHost(HostOs.Linux);
+        ComparesWith(host, "10.6.0", """{ "symbols": { "database": { "type": "parameter", "datatype": "choice", "defaultValue": "Sqlite", "choices": [{ "choice": "Sqlite" }] } } }""");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "11.2.0-pre-02"), "--theme", "Glass"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "Both have the same name and options, apart from --theme Glass, which bit Boilerplate 10.6.0 doesn't have.");
+    }
+
+    [TestMethod]
     public void FolderRemover_Should_RemoveALinkedFolderButNotWhatItLinksTo()
     {
         using var host = new Infrastructure.TestHost();
@@ -139,6 +164,51 @@ public class DiffTests
         Assert.IsFalse(Path.Exists(link));
         Assert.IsTrue(File.Exists(Path.Combine(target, "Program.cs")));
         Assert.IsTrue(File.Exists(Path.Combine(target, "src", "App.cs")));
+    }
+
+    /// <summary>The template's folder in a bitfabric checkout, whose bit.json records <paramref name="version"/>.</summary>
+    private static string LocalTemplate(Infrastructure.TestHost host, string version)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(host.Root, "src", "Boilerplate", "Bit.Boilerplate")).FullName;
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, ".template.config")).FullName, "template.json"), EmbeddedTemplateJson());
+        File.WriteAllText(Path.Combine(folder, "bit.json"), $$"""{ "template": "bit-bp", "version": "{{version}}", "name": "Boilerplate" }""");
+
+        return folder;
+    }
+
+    /// <summary>bit Boilerplate <paramref name="version"/> installs with <paramref name="templateJson"/>, and git init makes the folder bit diff writes to.</summary>
+    private static void ComparesWith(Infrastructure.TestHost host, string version, string templateJson)
+    {
+        host.Runner.On("dotnet", $"new install Bit.Boilerplate@{version}", spec =>
+        {
+            var arguments = spec.Arguments.ToList();
+            var packages = Directory.CreateDirectory(Path.Combine(arguments[arguments.IndexOf("--debug:custom-hive") + 1], "packages")).FullName;
+            using var archive = ZipFile.Open(Path.Combine(packages, $"Bit.Boilerplate.{version}.nupkg"), ZipArchiveMode.Create);
+
+            using (var nuspec = new StreamWriter(archive.CreateEntry("Bit.Boilerplate.nuspec").Open()))
+            {
+                nuspec.Write($"<package><metadata><id>Bit.Boilerplate</id><version>{version}</version></metadata></package>");
+            }
+
+            using (var template = new StreamWriter(archive.CreateEntry("content/Bit.Boilerplate/.template.config/template.json").Open()))
+            {
+                template.Write(templateJson);
+            }
+
+            return new ProcessResult { ExitCode = 0 };
+        });
+
+        host.Runner.On("git", "init", spec =>
+        {
+            Directory.CreateDirectory(Path.Combine(spec.WorkingDirectory!, ".git", "info"));
+            return new ProcessResult { ExitCode = 0 };
+        });
+    }
+
+    private static string EmbeddedTemplateJson()
+    {
+        using var reader = new StreamReader(typeof(CliApp).Assembly.GetManifestResourceStream("Bit.Cli.template.json")!);
+        return reader.ReadToEnd();
     }
 
     private static void Link(string link, string target)
