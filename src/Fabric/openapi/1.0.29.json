@@ -41,7 +41,7 @@
         "tags": [
           "Tenant"
         ],
-        "summary": "Asks for no elevated access: it gives its maker an empty tenant and nothing of anyone else's, and its name can't\r\ntake a reserved host label (See ReservedTenantNames). Renaming, inviting and leaving do ask.",
+        "summary": "Asks for no elevated access: it gives its maker an empty tenant and nothing of anyone else's. Renaming, inviting\r\nand leaving do ask.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -3092,6 +3092,35 @@
         }
       }
     },
+    "/api/v1/Identity/SignInWithIdToken": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdTokenSignInRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/Identity/GetSupportedExternalAuthSchemes": {
       "get": {
         "tags": [
@@ -3110,6 +3139,60 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/Identity/GetPhoneCodeChannels": {
+      "get": {
+        "tags": [
+          "Identity"
+        ],
+        "parameters": [
+          {
+            "name": "phoneNumber",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PhoneCodeChannel"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/Identity/SendPhoneCode": {
+      "post": {
+        "tags": [
+          "Identity"
+        ],
+        "summary": "Sends the code a step just texted over WhatsApp or Telegram too, once per channel. The page offers it a while after\r\nthe SMS, but that wait is the page's alone: a call without it gets nothing more than the same code, once.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendPhoneCodeRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -5661,6 +5744,223 @@
         ]
       }
     },
+    "/api/v1/Audit/GetMine": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Returns only the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skips the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfAuditEntryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Audit/GetLog": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Returns only the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skips the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfAuditEntryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Audit/GetPeople": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditPersonDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Audit/GetItemHistory/{itemType}/{itemId}": {
+      "get": {
+        "tags": [
+          "Audit"
+        ],
+        "parameters": [
+          {
+            "name": "itemType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/AuditItemType"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filters the results, based on a Boolean condition. (ex. Age gt 25)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Returns only the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "Skips the first n items from a collection. (ex. 10)",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Orders the results of a query by one or more properties. (ex. Name desc)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResponseOfAuditEntryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Attachment/UploadUserProfileImage": {
       "post": {
         "tags": [
@@ -5726,6 +6026,56 @@
         ]
       }
     },
+    "/api/v1/Attachment/UploadTeamLogo": {
+      "post": {
+        "tags": [
+          "Attachment"
+        ],
+        "summary": "Takes the current team's logo (See Tenant.LogoId) and answers with the id it was stored under: a new one each time,\r\nso the edge and browsers, which keep a logo a week, show the new one at once.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/IFormFile"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/Attachment/DeleteTeamLogo": {
+      "delete": {
+        "tags": [
+          "Attachment"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/api/v1/Attachment/GetAttachment/{attachmentId}/{kind}": {
       "get": {
         "tags": [
@@ -5772,6 +6122,113 @@
             "Bearer": [ ]
           }
         ]
+      }
+    },
+    "/api/v1/AppSettings/GetSettings": {
+      "get": {
+        "tags": [
+          "AppSettings"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/AppSettings/Save": {
+      "post": {
+        "tags": [
+          "AppSettings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppSettingRowDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSettingRowDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/AppSettings/Reset": {
+      "post": {
+        "tags": [
+          "AppSettings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppSettingRowDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/api/v1/AppSettings/GetClientValues": {
+      "get": {
+        "tags": [
+          "AppSettings"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -5882,6 +6339,63 @@
       },
       "AppPlatformType": {
         "type": "integer"
+      },
+      "AppSettingGroup": {
+        "type": "integer"
+      },
+      "AppSettingKind": {
+        "type": "integer"
+      },
+      "AppSettingRowDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Written the way configuration writes it: invariant numbers, `d.hh:mm:ss` durations, an enum member's name."
+          },
+          "isTenantValue": {
+            "type": "boolean",
+            "description": "The current tenant's value rather than the whole app's."
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        },
+        "description": "A value an admin saved for a setting, which overrides its string? EditableSettingDto.DefaultValue."
+      },
+      "AppSettingScope": {
+        "type": "integer"
+      },
+      "AppSettingsDto": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditableSettingDto"
+            },
+            "description": "The settings the server's classes declare. The page adds those of the classes it runs with."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppSettingRowDto"
+            },
+            "description": "The rows the caller may see, the keys the server doesn't know included."
+          }
+        },
+        "description": "What the App settings page gets from the server."
       },
       "AssertionOptions": {
         "type": "object",
@@ -6005,6 +6519,173 @@
           "apple",
           "none"
         ]
+      },
+      "AuditAction": {
+        "enum": [
+          "Created",
+          "Updated",
+          "Deleted",
+          "SignedIn",
+          "SignInFailed",
+          "PasswordChanged",
+          "TwoFactorEnabled",
+          "TwoFactorDisabled",
+          "SessionRevoked",
+          "FeatureGranted",
+          "FeatureRevoked",
+          "QuotaChanged",
+          "MemberAdded",
+          "MemberRemoved",
+          "PersonalDataExported"
+        ],
+        "description": "What a row of the activity log says was done. Stored by name, so a member can be added anywhere in the list."
+      },
+      "AuditChangeDto": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "before": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "after": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "One field of an item: what it held before and after. Null when it held nothing, and for a secret's value."
+      },
+      "AuditEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null for the app's own work and for a failed sign-in, whoever tried.",
+            "format": "uuid"
+          },
+          "userName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Null when Guid? AuditEntryDto.UserId is a user who was deleted since."
+          },
+          "userEmail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "action": {
+            "$ref": "#/components/schemas/AuditAction"
+          },
+          "itemType": {
+            "$ref": "#/components/schemas/AuditItemType"
+          },
+          "itemId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "itemTitle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The item's name when the row was written."
+          },
+          "aboutUserId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The user whose account the row touches, who sees it in their own activity even when someone else did it.",
+            "format": "uuid"
+          },
+          "aboutUserName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditChangeDto"
+            }
+          },
+          "device": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "ip": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "alerted": {
+            "type": "boolean",
+            "description": "A sign-in from an IP the user hadn't signed in from in a year, which sent them a New sign-in message."
+          }
+        },
+        "description": "One row of the activity log: who did what to which item, when, from where, and each field it changed."
+      },
+      "AuditItemType": {
+        "enum": [
+          "Account",
+          "User",
+          "UserGroup",
+          "Setting",
+          "Tenant",
+          "Project",
+          "Monitoring",
+          "AlertRoute",
+          "MaintenanceWindow",
+          "Incident",
+          "StatusPage",
+          "StatusComponent",
+          "SlaSettings",
+          "ScanSettings",
+          "License"
+        ],
+        "description": "What kind of thing a row of the activity log is about. Stored by name."
+      },
+      "AuditPersonDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Someone who has rows in the activity log, for its filter by person."
       },
       "AuthenticationExtensionsClientInputs": {
         "type": "object",
@@ -6912,6 +7593,108 @@
         },
         "description": "An AI draft of a text in the languages the team hasn't written it in yet, for them to review."
       },
+      "EditableSettingDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Its configuration path, such as `Identity:Password:RequiredLength`, which its rows are stored under."
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "group": {
+            "$ref": "#/components/schemas/AppSettingGroup"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/AppSettingScope"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/AppSettingKind"
+          },
+          "choices": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of an enum's members, for AppSettingKind.Choice."
+          },
+          "choiceNames": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "The AppStrings keys of string[]? EditableSettingDto.Choices' names, from their DisplayAttribute, else the names themselves."
+          },
+          "minimum": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The bounds of its RangeAttribute, written the way configuration writes them."
+          },
+          "maximum": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "minimumLength": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maximumLength": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pattern": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isRequired": {
+            "type": "boolean"
+          },
+          "defaultValue": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What it is without any row: the value of appsettings.json and the deployment's variables."
+          },
+          "wholeAppValue": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The whole app's value, its row's or else string? EditableSettingDto.DefaultValue: what a tenant's value falls back to."
+          }
+        },
+        "description": "A setting of AppSettingsCatalog: what the App settings page needs to show, edit and validate it."
+      },
       "EditUserRequestDto": {
         "required": [
           "fullName"
@@ -7245,14 +8028,28 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The bit Boilerplate options it was made with, for a project whose bit CLI shared them; null otherwise."
+            "description": "The bit Boilerplate options it was made with, as its Trial, or with none its first License that has them, kept them,\r\nunless its bit CLI's telemetry was off; null otherwise."
+          },
+          "cliVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The bit CLI version its Trial, or with none its first License, came from; null when that didn't say."
+          },
+          "templateVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Its bit Boilerplate version, as its Trial, or with none its first License, named it."
           },
           "country": {
             "type": [
               "null",
               "string"
             ],
-            "description": "The two-letter code of the country its Trial was asked from, kept only with Dictionary&lt;string, string&gt;? GrowthProjectDto.Options."
+            "description": "The two-letter code of the country its Trial, or the License its options came from, was asked from, kept only with Dictionary&lt;string, string&gt;? GrowthProjectDto.Options."
           }
         },
         "description": "One project as the growth page counts it: a codebase, known by the id in its bit.json, with its Trial or, with none, its\r\nfirst License."
@@ -7364,6 +8161,55 @@
           }
         }
       },
+      "IdTokenSignInRequestDto": {
+        "required": [
+          "provider",
+          "idToken"
+        ],
+        "type": "object",
+        "properties": {
+          "provider": {
+            "examples": [
+              "Google"
+            ],
+            "maxLength": 16,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Google or Apple."
+          },
+          "idToken": {
+            "maxLength": 8192,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "fullName": {
+            "examples": [
+              null
+            ],
+            "maxLength": 256,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name Apple's sheet gives on the first sign-in only, which its token leaves out."
+          },
+          "returnUrl": {
+            "examples": [
+              "/"
+            ],
+            "maxLength": 2048,
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "The ID token a device's own sign-in hands the app: Google's button in the browser and Android's sheet, or Apple's sheet\r\non an iPhone or iPad."
+      },
       "IFormFile": {
         "type": "string",
         "format": "binary"
@@ -7467,6 +8313,30 @@
             "type": "string",
             "description": "The team that holds the license, one the signed-in account is a member of (See ILicenseController.GetTeams).",
             "format": "uuid"
+          },
+          "cliVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The version of the bit CLI that printed the link."
+          },
+          "options": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The bit Boilerplate options the project was made with, from its bit.json, which the link carries unless bit CLI's\r\ntelemetry is off; null otherwise. The license is the same with them or without them."
+          },
+          "templateVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The project's bit Boilerplate version, as its bit.json names it."
           }
         },
         "description": "What the license page sends for a project's free license, from the link bit CLI printed."
@@ -8258,6 +9128,29 @@
         },
         "description": "The NuGet packages a bit Boilerplate version brings into a project, direct and transitive, each at the highest version the\r\nprojects made with that version restore, per .NET version (net10.0, net11.0). bit outdated moves the packages a project\r\ngot from bit Boilerplate no higher than these: the versions bit Fabric and the demos ran, so a newer one comes with the\r\nnext bit Boilerplate, through template-diff (bitfabric-internal/specs/home-page.md, \"The release notes\")."
       },
+      "PagedResponseOfAuditEntryDto": {
+        "required": [
+          "items",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntryDto"
+            }
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
       "PagedResponseOfRoleDto": {
         "required": [
           "items",
@@ -8326,6 +9219,14 @@
             "format": "int64"
           }
         }
+      },
+      "PhoneCodeChannel": {
+        "type": "integer",
+        "description": "Where a code the app texted can go too, when the user asks for it (See SendPhoneCodeRequestDto)."
+      },
+      "PhoneCodePurpose": {
+        "type": "integer",
+        "description": "The step a texted code belongs to, so a page gets its own code over WhatsApp or Telegram and never another step's."
       },
       "ProbeAddressRequestDto": {
         "required": [
@@ -10818,6 +11719,35 @@
             "description": "The app's own icon, an attachment of its own (See MonitoringDto.IconId); null for none, and the page shows a monogram.",
             "format": "uuid"
           },
+          "teamLogoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's logo (`TeamLogo` attachment), shown in place of the app's icon; null for none.",
+            "format": "uuid"
+          },
+          "accentColor": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's brand color, such as `#0065ef`, the page's accent; null for the theme's own."
+          },
+          "teamWebsite": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's own website, which the logo leads to."
+          },
+          "ownHostName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's own host name for the page, such as `status.myapp.com`, once it serves it. A visit there shows the\r\nteam's brand alone: none of bit Fabric's marks."
+          },
           "state": {
             "description": "Operational, Degraded, Down, or NoData when bit Fabric can't read the app right now.",
             "$ref": "#/components/schemas/ProjectHealth"
@@ -11351,6 +12281,28 @@
           }
         }
       },
+      "SendPhoneCodeRequestDto": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/PhoneCodeChannel"
+          },
+          "purpose": {
+            "$ref": "#/components/schemas/PhoneCodePurpose"
+          },
+          "phoneNumber": {
+            "examples": [
+              "+31684207362"
+            ],
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The number the code was texted to. A signed-in user leaves it out for their own number."
+          }
+        },
+        "description": "Sends the code a step just texted over another channel too: the same code, once per channel."
+      },
       "SendPhoneTokenRequestDto": {
         "required": [
           "phoneNumber"
@@ -11836,6 +12788,20 @@
             ],
             "description": "What the customer's CNAME record points at. Read only; null while custom host names aren't set up."
           },
+          "customHostnameVerificationToken": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What the TXT record at string? StatusPageSettingsDto.CustomHostnameVerificationRecord must hold to prove the host name is the\r\nteam's. Read only; null once it is verified."
+          },
+          "customHostnameVerificationRecord": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Where that TXT record goes, under the host name. Read only."
+          },
           "followerCount": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
@@ -11995,9 +12961,25 @@
               "string"
             ]
           },
-          "domain": {
-            "maxLength": 253,
-            "pattern": "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,}$",
+          "logoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The team's logo, served as an attachment (`api/v1/Attachment/GetAttachment/{LogoId}/TeamLogo`). Read only: set through `UploadTeamLogo`.",
+            "format": "uuid"
+          },
+          "accentColor": {
+            "maxLength": 7,
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "websiteUrl": {
+            "maxLength": 200,
+            "pattern": "^https://[^\\s/?#]+\\.[^\\s]+$",
             "type": [
               "null",
               "string"
@@ -12108,7 +13090,21 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The bit Boilerplate options the project was made with, by name (`database`: `PostgreSQL`, `aspire`:\r\n`true`, ...), sent only by someone who shares what they pick with bit CLI; null otherwise. Kept to learn which\r\nparts of the template projects use: the trial is the same with them or without them."
+            "description": "The bit Boilerplate options the project was made with, by name (`database`: `PostgreSQL`, `aspire`:\r\n`true`, ...), sent unless bit CLI's telemetry is off; null otherwise. Kept to learn which parts of the template\r\nprojects use: the trial is the same with them or without them."
+          },
+          "cliVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The version of the bit CLI that asks, such as `11.0.0`."
+          },
+          "templateVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The project's bit Boilerplate version, as its bit.json names it."
           }
         },
         "description": "What `bit new` sends for a new project's trial, right after the project's first commit."
@@ -12201,15 +13197,6 @@
       "UpdateUserSessionRequestDto": {
         "type": "object",
         "properties": {
-          "deviceInfo": {
-            "examples": [
-              "Samsung Android 14"
-            ],
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "platformType": {
             "$ref": "#/components/schemas/AppPlatformType"
           },
@@ -12564,7 +13551,13 @@
   },
   "tags": [
     {
+      "name": "AppSettings"
+    },
+    {
       "name": "Attachment"
+    },
+    {
+      "name": "Audit"
     },
     {
       "name": "Chatbot"
