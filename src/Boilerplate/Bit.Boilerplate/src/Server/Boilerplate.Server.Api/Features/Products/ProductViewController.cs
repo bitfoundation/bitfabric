@@ -27,7 +27,8 @@ public partial class ProductViewController : AppControllerBase, IProductViewCont
 
 
     // This method needs to be implemented based on the logic required in each business.
-    [EnableQuery(PageSize = 100), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
+    // EnsureStableOrdering off: OData's stable order by key would replace the random one.
+    [EnableQuery(PageSize = 100, EnsureStableOrdering = false), HttpGet("{id}"), AppResponseCache(MaxAge = 60 * 5, UserAgnostic = true)]
     public IQueryable<ProductDto> GetSimilar(int id)
     {
         var similarProducts = Get()

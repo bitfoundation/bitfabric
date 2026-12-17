@@ -932,7 +932,8 @@
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
-                        "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs"
+                        "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
+                        "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
                 },
                 {

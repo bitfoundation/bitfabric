@@ -46,10 +46,16 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (signalR == true)-->
   - Ask our AI assistant, beside the search box and under a search that finds nothing, opens the AI chat with what the box holds, or a sample question when it's empty (`ai-chat.md`).
 <!--#endif-->
-- **A product's page** (`/product/<short number>`) shows its picture, name, category, description, price and Buy, then up to ten similar products and ten others of its category. An unknown number shows the not-found page.
+- **A product's page** (`/product/<short number>`) reads like a store's: a breadcrumb through its category, its picture, name, rating, price, stock, description, then a quantity and Buy, with what happens after buying and the delivery, returns and payment terms. Specifications, reviews with their rating breakdown, up to ten more from its category and up to ten similar products follow. An unknown number shows the not-found page.
+  - The breadcrumb, on wider screens only, leads home and to the home page showing only the product's category.
+  - The name shows once at a time: the header has no title while the name heads the page, and takes it once the name scrolls under the header.
+  - It moves as it scrolls: on a phone the picture shrinks and fades under a sheet holding the details; on a wider screen the picture stays beside the details, specifications and reviews, and steps back a little once Buy has scrolled past. The cards of the two lists rise in as they come into view. With reduced motion, or in a browser without scroll-driven animations, nothing moves.
+  - On a phone, the quantity and Buy run edge to edge along the bottom of the screen, above the tab bar and down with it as it slides away, wherever the page is scrolled; the AI chat's button sits above them.
+  - The name, picture, category, price, description and the two lists come from the server. What the server has no data for (the rating and reviews, stock and delivery times, the specifications beyond category and item number, the terms) is sample content written as a real store would, in every language, all in `ProductPage.SampleContent.cs`, the one file a project replaces with its own data.
+  - Acceptance: the page shows the server's name, price, category and picture; Buy is in view and pressable on a phone after scrolling to the reviews and the similar products; on a phone the header shows no product name until the name has scrolled away, then shows it; a similar product opens its own page; an unknown number shows the not-found page without Buy.
 - **Buy** asks a shopper who isn't signed in to sign in, in a dialog, then confirms the purchase.
   - Acceptance: a signed-out shopper presses Buy, signs in with the code in the dialog, and the purchase goes through. Signing in from the header by the email's link brings them back to the product page (`sign-in.md`).
-- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price and currency. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
+- **Search engines and shared links**: a product's page carries its name, description and picture, and a schema.org Product with its price and currency, without the sample rating and reviews. `products.xml`, listed in `sitemap_index.xml`, has every product's page in every language.
 <!--#if (multitenant == true)-->
 - **The store follows the address.** A shopper who isn't signed in sees the store of the address they opened, by its domain or sub domain, or else the default tenant's (`tenants.md`).
 <!--#endif-->
@@ -70,6 +76,9 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - **A product's address uses its short number**, a friendlier address than its id.
 - **A shared product always has a picture.** Several link previews draw a broken image rather than fall back, so a product without one shares the placeholder.
+- **The product page fills what the server lacks with sample content, never with blanks.** A store page without a rating, terms or specifications reads as unfinished, so the template ships believable ones and keeps them in one file. The schema.org Product leaves them out: a search engine would show the sample rating as the product's own.
+- **The page's motion is CSS scroll-driven animations, with no script.** They follow the scroll on the compositor and cost no package; the header's title takes the name the same way (`app-page-title` in `app.scss`), so any page that shows its title large in itself can do the same.
+- **Similar products are a random pick from the whole catalog.** OData's stable ordering is off on that list: it would sort it by id ahead of the random order, and show the same products as the category's.
 - **The home page shows what the server has**: its products and the categories that hold one. The store's promises are the only fixed content, sample texts a project rewrites for its business.
 - **Shoppers get the categories from the products' api**, anonymous and cached like the products: the Categories api is for the people who run the store and asks for their permission.
 - **The spotlight never plays by itself**: the shopper steps through it.
@@ -81,6 +90,8 @@ The product catalog: categories and the products in them. A project has one of t
 <!--#if (module == "Sales")-->
 - A Sales project has no page or api that adds or edits products: its catalog is the sample until the project adds one.
 - Similar products are a random pick of the others, until the business says what similar means.
+- The rating, reviews, stock, delivery and specifications on the product page are samples, the same for every product, until the project stores its own.
+- The quantity is chosen on the page, but Buy doesn't send it anywhere yet.
 - Buy only confirms: there is no cart, order or payment.
 - `products.xml` holds at most 50,000 addresses, one per product and language, and leaves the rest out; a larger catalog needs it split into several files.
 <!--#endif-->

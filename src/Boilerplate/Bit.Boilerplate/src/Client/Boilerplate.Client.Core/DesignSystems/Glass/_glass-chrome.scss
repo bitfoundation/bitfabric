@@ -91,6 +91,11 @@ $glass-chrome: ':root#{$glass-scope}';
         border-radius: 9999px;
     }
 
+    // A page with a large title of its own leaves the bar's title to it (See app-page-title in app.scss).
+    &:has(.app-page-title) .glass-large-title {
+        display: none;
+    }
+
     .glass-large-title {
         padding: 0 1rem 0.5rem;
         color: #{glass(label)};

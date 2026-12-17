@@ -77,7 +77,7 @@ html, body, #app-container {
 // corner with the bar rather than floating over the room it leaves; the timeline-scope lets it follow AppShell's scroller
 // from outside the shell.
 :root {
-    timeline-scope: --app-scroll;
+    timeline-scope: --app-scroll, --app-page-title;
     --app-bottom-bar-range: 0 10rem;
 }
 
@@ -85,6 +85,47 @@ html, body, #app-container {
     :root:has(.app-bottom-bar) {
         // The bar's 3.5rem and half a rem over it, less the corner's 1rem.
         --app-bottom-bar-lift: 3rem;
+    }
+}
+
+// A page's own bar along the bottom of a phone's screen, such as a product's Buy, marks it app-bottom-dock: edge to edge with
+// the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. Its buttons
+// and fields are large, for the thumb, and what floats in a corner sits --app-bottom-dock higher, above them.
+@include lt-sm {
+    :root:has(.app-bottom-dock) {
+        --app-bottom-dock: calc(#{$bit-size-control-lg} + 1.25rem);
+    }
+
+    .app-bottom-dock {
+        --bit-Button-min-height: #{$bit-size-control-lg};
+        --bit-NumberField-height: #{$bit-size-control-lg};
+
+        bottom: 0;
+        margin: 0;
+        position: fixed;
+        inset-inline: 0;
+        z-index: $bit-zindex-base;
+        box-sizing: border-box;
+        // Down to the screen's edge, under the bottom bar, which draws over it.
+        padding-block: 0.5rem calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
+        padding-inline: calc(1rem + #{$bit-env-inset-inline-start}) calc(1rem + #{$bit-env-inset-inline-end});
+        border-top: 1px solid $bit-color-border-tertiary;
+        background-color: $bit-color-background-primary;
+    }
+
+    @supports (animation-timeline: scroll()) and (timeline-scope: --app-scroll) {
+        .app-bottom-dock {
+            animation: app-bottom-bar-drop linear both;
+            animation-timeline: --app-scroll;
+            animation-range: var(--app-bottom-bar-range);
+        }
+    }
+
+    @supports not (animation-timeline: scroll()) {
+        .app-bottom-dock {
+            translate: 0 var(--app-bottom-bar-drop, 0rem);
+            transition: translate $bit-motion-duration-long $bit-motion-easing;
+        }
     }
 }
 
@@ -98,6 +139,32 @@ html, body, #app-container {
 @keyframes app-bottom-bar-drop {
     to {
         translate: 0 var(--app-bottom-bar-lift, 0rem);
+    }
+}
+
+// A page that shows its title large in its own content, such as a product's name over its price, marks it app-page-title: the
+// header's title then shows only once that has scrolled under the header, fading in as it goes, like iOS's large title. A
+// browser that can't follow the scroll in CSS shows both.
+.app-page-title {
+    view-timeline: --app-page-title block;
+    view-timeline-inset: 4rem 0;
+}
+
+@supports (animation-timeline: view()) {
+    :root:has(.app-page-title) h1 {
+        animation: app-page-title-in linear both;
+        animation-timeline: --app-page-title;
+        animation-range: exit 0% exit 100%;
+    }
+}
+
+@keyframes app-page-title-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }
 

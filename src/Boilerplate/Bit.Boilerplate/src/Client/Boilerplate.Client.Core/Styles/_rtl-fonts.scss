@@ -39,3 +39,9 @@
     --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
     font-family: var(--bit-tpg-font-family);
 }
+
+// The header's title keeps the digits of the page's own title, when that keeps them (See app-page-title in app.scss).
+:root:lang(fa):has(.app-page-title.app-latin-digits) h1 {
+    --bit-tpg-font-family: "Vazirmatn", var(--app-preset-font-family);
+    font-family: var(--bit-tpg-font-family);
+}

@@ -18,9 +18,9 @@
         --bit-Button-icon-size: 1.5rem;
 
         // Just above the phone's bottom bar while it is there (--app-bottom-bar-lift), and down to its corner with the bar as
-        // the bar slides away (See app.scss).
+        // the bar slides away; above a page's own bar along the bottom, where it has one (See app.scss).
         @include lt-md {
-            bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem));
+            bottom: calc(1rem + #{$bit-env-inset-bottom} + var(--app-bottom-bar-lift, 0rem) + var(--app-bottom-dock, 0rem));
             inset-inline-end: 1rem;
         }
 

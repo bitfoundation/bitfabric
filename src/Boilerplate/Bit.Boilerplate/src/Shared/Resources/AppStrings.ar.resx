@@ -1169,9 +1169,6 @@
   <data name="SimilarProducts" xml:space="preserve">
     <value>منتجات مشابهة</value>
   </data>
-  <data name="SiblingProducts" xml:space="preserve">
-    <value>منتجات في نفس الفئة</value>
-  </data>
   <data name="Buy" xml:space="preserve">
     <value>شراء</value>
   </data>
@@ -3483,6 +3480,143 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
   </data>
+  <!--#if (module == "Sales") -->
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>متوفر</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>التوصيل والإرجاع</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>المواصفات</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>التقييمات</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} تقييمًا)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>بناءً على {0} تقييمًا</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>تقييمات بدرجة {0}</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>التقييم {0} من {1}</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>مالك موثّق</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>رقم المنتج</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>المزيد من {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>التوصيل خلال 5 إلى 10 أيام عمل</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>بعد الشراء نرسل إليك طلبك بالبريد الإلكتروني ونتصل بك خلال يوم لترتيب التوصيل.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>جديدة</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>اللون الخارجي</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>أسود أوبسيديان</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>المقصورة</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>جلد أسود</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>ناقل الحركة</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>أوتوماتيكي</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>الضمان</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 سنوات</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>المساعدة على الطريق</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>على مدار الساعة لمدة 4 سنوات</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>توصيل مجاني إلى المنزل</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>إلى باب منزلك خلال 5 إلى 10 أيام عمل، مع شرح لكل ميزة.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>إرجاع خلال 7 أيام</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>غيّرت رأيك؟ أعِدها خلال 7 أيام واسترد كامل المبلغ.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>دفع آمن</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>ادفع بالبطاقة أو بالتحويل البنكي. أموالك محمية حتى التسليم.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>سارة م.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>قبل أسبوعين</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>أفضل من تجربة القيادة</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>وصلت في موعدها تمامًا، وشرح لي المختص كل ميزة. هادئة وسلسة وممتعة في الرحلات الطويلة.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>دانيال ك.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>قبل شهر</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>أسهل سيارة اشتريتها على الإطلاق</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>طلبتها يوم الاثنين وكانت أمام منزلي في الأسبوع التالي. أُنجزت كل الأوراق عبر الإنترنت.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>بريا ر.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>قبل 3 أشهر</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>سيارة رائعة، والتوصيل تأخر قليلًا</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>كل ما تمنيته. استغرق التوصيل تسعة أيام بدلًا من سبعة، لكنهم أبقوني على اطلاع طوال الوقت.</value>
+  </data>
+  <!--#endif -->
   <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>اعثر على سيارتك القادمة</value>
