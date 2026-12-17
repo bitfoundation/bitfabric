@@ -1,9 +1,9 @@
 namespace Bit.Fabric.Server.Api.Features.DocsMcp;
 
 /// <summary>
-/// The one version the source code index serves: the newest tag of bitfoundation/bitplatform, a prerelease included, as
-/// DocsMcpCodeIndexer finishes indexing it. Every source code tool call reads it. None until the first one is ready, and on
-/// a server with no index configured, when <see cref="Unavailable"/> says why.
+/// The one version the source code index serves: the newest tag <see cref="BitPlatformTags"/> gives, a prerelease included,
+/// as DocsMcpCodeIndexer finishes indexing it. Every source code tool call reads it. None until the first one is ready, and
+/// on a server with no index configured, when <see cref="Unavailable"/> says why.
 /// </summary>
 public sealed class DocsMcpVersions(IOptions<ServerApiSettings> settings)
 {
