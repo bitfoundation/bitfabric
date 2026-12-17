@@ -220,7 +220,7 @@ public static class DeploymentsFacts
                 Link: "https://windows-test.bitfabric.co/co.bitfabric.app.test-win-Setup.exe"),
             new("fabric-prod-web", "Production web app", "bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
-                ClientNote: "On the interpreter, for a smaller first download."),
+                ClientNote: "From the next release, compiled ahead of time from a bit aot-profile run; today's release runs on the interpreter."),
             new("fabric-prod-api", "Production api", "api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"],
                 Link: "https://api.bitfabric.co/health"),
