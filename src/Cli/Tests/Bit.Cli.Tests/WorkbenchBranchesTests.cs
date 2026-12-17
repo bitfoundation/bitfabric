@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
 using Bit.Cli.Extension;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Tests.Infrastructure;
@@ -221,6 +223,79 @@ public class WorkbenchBranchesTests
 
         File.SetLastWriteTimeUtc(fetchHead, DateTime.UtcNow - WorkbenchBranches.FetchEvery - TimeSpan.FromMinutes(1));
         Assert.IsTrue(await FetchesAsync(), "Once it is older than the wait, the window fetches.");
+    }
+
+    [TestMethod]
+    public async Task TheFetch_Should_NeverAsk_EvenWhereTheDesktopNamesAnAskpassProgram()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var shop = Path.Combine(host.WorkingDirectory, "shop");
+        var asked = Path.Combine(host.Root, "asked");
+        var askpass = Path.Combine(host.Root, "askpass.sh");
+        File.WriteAllText(askpass, $"#!/bin/sh\necho asked >> '{asked.Replace('\\', '/')}'\necho someone\n");
+
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+        {
+            File.SetUnixFileMode(askpass, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
+        // An origin that asks who the user is, as a private repository over HTTPS does.
+        var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
+        listener.Stop();
+
+        using var server = new HttpListener();
+        server.Prefixes.Add($"http://localhost:{port}/");
+        server.Start();
+        var requests = 0;
+        var serving = Task.Run(async () =>
+        {
+            while (true)
+            {
+                HttpListenerContext context;
+
+                try
+                {
+                    context = await server.GetContextAsync();
+                }
+                catch (Exception exp) when (exp is HttpListenerException or ObjectDisposedException or InvalidOperationException)
+                {
+                    return;
+                }
+
+                Interlocked.Increment(ref requests);
+                context.Response.StatusCode = 401;
+                context.Response.AddHeader("WWW-Authenticate", "Basic realm=\"origin\"");
+                context.Response.Close();
+            }
+        }, TestContext.CancellationToken);
+
+        await GitAsync(host, host.WorkingDirectory, "init", "-b", "main", shop);
+        await GitAsync(host, shop, "remote", "add", "origin", $"http://localhost:{port}/shop.git");
+
+        var desktops = Environment.GetEnvironmentVariable("SSH_ASKPASS");
+        Environment.SetEnvironmentVariable("SSH_ASKPASS", askpass.Replace('\\', '/'));
+
+        try
+        {
+            var reader = new WorkbenchBranches(host.Services, new ExtensionProject(host.Services, shop));
+            await reader.ReadAsync(TestContext.CancellationToken);
+            await reader.Fetching;
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("SSH_ASKPASS", desktops);
+            server.Stop();
+            await serving;
+        }
+
+        Assert.IsGreaterThan(0, requests, "The fetch reached origin, which asked who the user is.");
+        Assert.IsFalse(File.Exists(asked), "The fetch fails, and is tried again later, rather than open a window that asks.");
     }
 
     private static readonly (string Name, string Value)[] english =

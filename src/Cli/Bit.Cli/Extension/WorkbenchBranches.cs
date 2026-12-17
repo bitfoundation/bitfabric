@@ -318,7 +318,8 @@ public sealed class WorkbenchBranches(CliServices cli, ExtensionProject project)
 
     /// <summary>
     /// git as the list reads the branches with it: every few seconds, and whole files at a time, so out of bit's log, but for
-    /// the fetch. It never prompts.
+    /// the fetch. It never prompts, in a terminal or in a window: Git Credential Manager's, or the askpass program a desktop's
+    /// SSH_ASKPASS names, which git and ssh open even with terminal prompts off.
     /// </summary>
     private static ProcessSpec Git(string root, string[] arguments) => new()
     {
@@ -327,6 +328,14 @@ public sealed class WorkbenchBranches(CliServices cli, ExtensionProject project)
         WorkingDirectory = root,
         Timeout = gitTimeout,
         Quiet = true,
-        Environment = new Dictionary<string, string?> { ["GIT_TERMINAL_PROMPT"] = "0", ["GCM_INTERACTIVE"] = "never", ["GIT_PAGER"] = "cat", ["LC_ALL"] = "C" }
+        Environment = new Dictionary<string, string?>
+        {
+            ["GIT_TERMINAL_PROMPT"] = "0",
+            ["GCM_INTERACTIVE"] = "never",
+            ["GIT_ASKPASS"] = "",
+            ["SSH_ASKPASS_REQUIRE"] = "never",
+            ["GIT_PAGER"] = "cat",
+            ["LC_ALL"] = "C"
+        }
     };
 }
