@@ -113,7 +113,7 @@
                         "icon": "Settings",
                         "title": { "en": "Change your app without a release", "fa": "اپ‌تان را بدون انتشار نسخهٔ تازه تغییر دهید" },
                         "text": {
-                            "en": "Admins change password rules, how long codes last, how long data is kept and more on an App settings page, for the whole app or for one company when your app serves several. They switch the AI chat off, keep it to signed-in users or open it to visitors, and turn voice calls and sign-up on or off.",
+                            "en": "Admins change password rules, how long codes last, how long data is kept and more on an App settings page, for the whole app or for one company when your app serves several. They give the AI chat to visitors, to signed-in users or to no one, and turn voice calls and sign-up on or off.",
                             "fa": "adminها قوانین رمز عبور، مدت اعتبار کدها، مدت نگهداری داده‌ها و چیزهای دیگر را در صفحهٔ App settings تغییر می‌دهند، برای کل اپ یا برای یک شرکت وقتی اپ شما به چند شرکت خدمت می‌دهد. گفتگوی AI را خاموش می‌کنند، فقط برای کاربران واردشده نگه می‌دارند یا برای بازدیدکنندگان هم باز می‌کنند، و تماس صوتی و ثبت‌نام را روشن یا خاموش می‌کنند."
                         }
                     },
