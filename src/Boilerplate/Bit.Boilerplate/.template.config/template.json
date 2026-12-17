@@ -862,7 +862,20 @@
                         "src/Shared/Features/Products/IProductViewController.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsCarousel.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Home/ProductsSection.*",
-                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductPage.*"
+                        "src/Client/Boilerplate.Client.Core/Components/Common/ProductCard.*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ProductPage.*",
+                        // The Sales module's menu, a bar at the top, and the page its coming soon items open.
+                        "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppTopBar*",
+                        "src/Client/Boilerplate.Client.Core/Components/Pages/ComingSoonPage.*",
+                        "src/Tests/Features/Layout/SalesTopBarTests.cs"
+                    ]
+                },
+                {
+                    // The menu of every other module, the nav panel at the side.
+                    "condition": "(module == Sales)",
+                    "exclude": [
+                        "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppNavPanel.*",
+                        "src/Tests/Features/Layout/NavPanelTests.cs"
                     ]
                 },
                 {
@@ -919,6 +932,7 @@
                     "exclude": [
                         "src/Tests/Features/Identity/SignInFromProductPageTests.cs",
                         "src/Tests/Features/Products/ProductListAnswersODataQueriesTests.cs",
+                        "src/Tests/Features/Products/TheStoreHomeShowsTheCatalogTests.cs",
                         "src/Tests/Features/Products/ProductPageTests.cs"
                     ]
                 },

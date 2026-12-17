@@ -370,11 +370,12 @@ public static partial class WebApplicationExtensions
 
         /// <summary>
         /// The settings only Server.Web declares, for the App settings page when it runs in the browser, which has no
-        /// <see cref="ServerWebSettings"/> to find them in.
+        /// <see cref="ServerWebSettings"/> to find them in. Only that page reads it, so the api reference leaves it out.
         /// </summary>
         public WebApplication MapAppSettingsCatalog()
         {
-            app.MapGet(AppSettingsPage.ServerWebCatalogUrl, (IConfiguration configuration) => AppSettingsCatalog.ToDtos(typeof(ServerWebSettings), configuration));
+            app.MapGet(AppSettingsPage.ServerWebCatalogUrl, (IConfiguration configuration) => AppSettingsCatalog.ToDtos(typeof(ServerWebSettings), configuration))
+                .ExcludeFromDescription();
 
             return app;
         }

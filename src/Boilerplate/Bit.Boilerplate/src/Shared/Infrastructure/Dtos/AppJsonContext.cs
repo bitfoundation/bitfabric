@@ -21,6 +21,7 @@ using Boilerplate.Shared.Features.Diagnostic;
 using Boilerplate.Shared.Features.Identity.OAuth.Dtos;
 using Boilerplate.Shared.Features.AppSettings.Dtos;
 using Boilerplate.Shared.Features.Audit.Dtos;
+using Boilerplate.Shared.Features.BackgroundJobs.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
 //#endif
@@ -73,6 +74,11 @@ namespace Boilerplate.Shared.Infrastructure.Dtos;
 [JsonSerializable(typeof(AppSettingRowDto))]
 [JsonSerializable(typeof(PagedResponse<AuditEntryDto>))]
 [JsonSerializable(typeof(List<AuditPersonDto>))]
+[JsonSerializable(typeof(BackgroundJobsOverviewDto))]
+[JsonSerializable(typeof(BackgroundJobsHistoryDto))]
+[JsonSerializable(typeof(PagedResponse<BackgroundJobDto>))]
+[JsonSerializable(typeof(BackgroundJobDetailsDto))]
+[JsonSerializable(typeof(List<RecurringJobDto>))]
 //#if (notification == true)
 [JsonSerializable(typeof(PushNotificationSubscriptionDto))]
 //#endif

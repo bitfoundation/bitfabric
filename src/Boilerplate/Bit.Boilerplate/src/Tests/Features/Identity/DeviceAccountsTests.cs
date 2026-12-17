@@ -62,8 +62,8 @@ public class DeviceAccountsTests : AppPageTest
         await Page.GetByText(AppStrings.SignOutOfAllAccounts).ClickAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut }).Last.ClickAsync();
 
-        await Expect(Page.Locator("header .bit-drm-btn").First).Not.ToContainTextAsync(thirdEmail);
-        await Expect(otherTab.Locator("header .bit-drm-btn").First).Not.ToContainTextAsync(thirdEmail);
+        await Expect(Page.Locator("header .app-menu .bit-drm-btn").First).Not.ToContainTextAsync(thirdEmail);
+        await Expect(otherTab.Locator("header .app-menu .bit-drm-btn").First).Not.ToContainTextAsync(thirdEmail);
 
         foreach (var email in (string[])[firstEmail, secondEmail, thirdEmail])
         {
@@ -81,7 +81,7 @@ public class DeviceAccountsTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.NewPin }), pin);
         await BitOtpInputUtils.FillOtpInputs(lockDialog.Locator(".bit-otp", new() { HasText = AppStrings.RepeatPin }), pin);
 
-        await Expect(Page.Locator("header .bit-drm-btn").First).Not.ToContainTextAsync(lockedEmail);
+        await Expect(Page.Locator("header .app-menu .bit-drm-btn").First).Not.ToContainTextAsync(lockedEmail);
         Assert.AreEqual(1, await CountSessions(server, lockedEmail), "Locking isn't signing out.");
         Assert.DoesNotContain(e => e.IsTo(lockedEmail) && e.Kind is CapturedEmailKind.ElevatedAccess, server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured,
             "Locking asked for a step-up code right after a sign-in with a one-time code.");
@@ -100,7 +100,7 @@ public class DeviceAccountsTests : AppPageTest
 
         // Locking it again doesn't ask for a new PIN.
         await AppMenuUtils.ClickItem(Page, AppStrings.Lock);
-        await Expect(Page.Locator("header .bit-drm-btn").First).Not.ToContainTextAsync(lockedEmail);
+        await Expect(Page.Locator("header .app-menu .bit-drm-btn").First).Not.ToContainTextAsync(lockedEmail);
         await Expect(lockDialog).ToBeHiddenAsync();
     }
 

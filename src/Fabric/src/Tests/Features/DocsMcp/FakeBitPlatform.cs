@@ -50,7 +50,7 @@ public sealed class FakeBitPlatform : IAsyncDisposable
 
     /// <summary>
     /// The version tags of bitfoundation/bitplatform: its releases' and its prereleases', which have no release. A test
-    /// pushes one by adding it.
+    /// pushes one by adding it. bitfabric's are those it has an archive of in <see cref="Archives"/>.
     /// </summary>
     public ConcurrentQueue<string> Tags { get; } = new(["v-10.6.0", "v-10.7.0", "v-11.0.0-pre-01", "v-11.0.0-pre-23", "v-11.0.0-pre-24"]);
 
@@ -167,9 +167,11 @@ public sealed class FakeBitPlatform : IAsyncDisposable
         }
 
         // Every tag that starts with v-, in one page and in the order GitHub lists them: by name, so v-11.0.0 comes before v-11.0.0-pre-24.
-        if (uri.Host is "api.github.com" && uri.AbsolutePath is "/repos/bitfoundation/bitplatform/git/matching-refs/tags/v-")
+        if (uri.Host is "api.github.com" && uri.Segments is [_, "repos/", "bitfoundation/", var tagsOf, "git/", "matching-refs/", "tags/", "v-"])
         {
-            var refs = new JsonArray([.. Tags.Order(StringComparer.Ordinal).Select(tag => (JsonNode)new JsonObject
+            IEnumerable<string> tags = tagsOf is "bitplatform/" ? Tags : Archives.Keys.Where(key => key.StartsWith(tagsOf, StringComparison.Ordinal)).Select(key => key[tagsOf.Length..]);
+
+            var refs = new JsonArray([.. tags.Order(StringComparer.Ordinal).Select(tag => (JsonNode)new JsonObject
             {
                 ["ref"] = $"refs/tags/{tag}",
                 ["object"] = new JsonObject { ["type"] = "commit" }

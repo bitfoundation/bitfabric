@@ -5790,6 +5790,7 @@
     <data name="AuditLogBoardVersion4" xml:space="preserve">
         <value>Built in the app: the screens are now the app's own pages.</value>
     </data>
+    <!--#endif-->
     <data name="ActivityMineTitle" xml:space="preserve">
         <value>Your activity</value>
     </data>
@@ -5850,7 +5851,6 @@
     <data name="SettingsSectionActivity" xml:space="preserve">
         <value>Your activity</value>
     </data>
-    <!--#endif-->
     <data name="DesignSystems" xml:space="preserve">
         <value>Design systems</value>
     </data>
@@ -5894,5 +5894,41 @@
     <!--#endif-->
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>This is a sample answer. In the app, the answer comes from your server's AI model, which can also open pages, switch the theme or language, and show products.</value>
+    </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Background jobs</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Management &gt; Background jobs: the app's jobs counted and charted by state, each state's list with a job's details, Retry and Delete, the recurring jobs with Run now, and the servers that run them.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>What waits, runs, succeeded and failed</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Failures</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>A few</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>None</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>A bad hour</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Servers</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>Two running</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>None running</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Job details</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>A failed job</value>
     </data>
 </root>

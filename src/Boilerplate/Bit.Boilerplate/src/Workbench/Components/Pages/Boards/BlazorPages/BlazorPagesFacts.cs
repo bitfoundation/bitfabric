@@ -17,7 +17,7 @@ public static class BlazorPagesFacts
     public const string AppMenuCodeFile = ClientCore + "/Components/Layout/Header/AppMenu.razor.cs";
     public const string AppMenuStylesFile = ClientCore + "/Components/Layout/Header/AppMenu.razor.scss";
     public const string SignOutDialogFile = ClientCore + "/Components/Layout/Header/SignOutConfirmDialog.razor";
-    public const string NavItemsFile = ClientCore + "/Components/Layout/MainLayout.razor.items.cs";
+    public const string NavItemsFile = ClientCore + "/Components/Layout/MainLayout.razor";
     public const string NavBarFile = ClientCore + "/Components/Layout/NavBar.razor";
     public const string NavBarStylesFile = ClientCore + "/Components/Layout/NavBar.razor.scss";
     public const string AppBitParamsFile = ClientCore + "/Components/AppBitParams.razor.cs";
@@ -179,13 +179,14 @@ public static class BlazorPagesFacts
         """, [3, 5]);
 
     public static readonly GuideExcerpt NavPanelItem = new(NavItemsFile, """
-        items.Add(new()
-        {
-            Text = localizer[nameof(AppStrings.About)],
-            IconName = BitIconName.Info,
-            Url = PageUrls.About,
-        });
-        """, []);
+        <AppNavItem Text="@localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@PageUrls.About" />
+
+        <AppNavGroup Text="@localizer[nameof(AppStrings.Management)]" IconName="@BitIconName.SettingsSecure">
+            <AuthorizeView Policy="@AppFeatures.Management.Users_View">
+                <AppNavItem Text="@localizer[nameof(AppStrings.Users)]" IconName="@BitIconName.SecurityGroup" Url="@PageUrls.Users" />
+            </AuthorizeView>
+        </AppNavGroup>
+        """, [3, 4, 5]);
 
     public static readonly GuideExcerpt NavBarOption = new(NavBarFile, """
         <BitNavBar FullWidth TItem="BitNavBarOption">

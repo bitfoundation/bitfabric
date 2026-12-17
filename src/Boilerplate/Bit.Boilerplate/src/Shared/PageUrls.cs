@@ -55,6 +55,22 @@ public static partial class PageUrls
     //#endif
     //#if (module == "Sales")
     public const string Product = "/product";
+
+    // The store's pages still to come: each opens ComingSoonPage, which says so, and stays out of search engines until it does more.
+    [NoIndex]
+    public const string Orders = "/orders";
+
+    [NoIndex]
+    public const string Customers = "/customers";
+
+    [NoIndex]
+    public const string Payments = "/payments";
+
+    [NoIndex]
+    public const string Discounts = "/discounts";
+
+    [NoIndex]
+    public const string Reports = "/reports";
     //#endif
 
     //#if (signalR == true)
@@ -84,6 +100,9 @@ public static partial class PageUrls
 
     [Description("See who changed what, and when: every change, sign-in and security event. Requires sign-in.")]
     public const string ActivityLog = "/activity-log";
+
+    [Description("See and manage the app's background jobs: what waits, runs, succeeded and failed, and the recurring ones. Requires sign-in.")]
+    public const string BackgroundJobs = "/background-jobs";
 
     /// <summary>
     /// Where <c>/oauth/authorize</c> sends the browser; no [Description] because only that redirect reaches it. An app

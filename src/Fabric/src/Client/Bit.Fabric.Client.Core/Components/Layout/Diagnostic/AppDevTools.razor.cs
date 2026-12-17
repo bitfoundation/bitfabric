@@ -37,8 +37,8 @@ public partial class AppDevTools
 
     /// <summary>
     /// Opens BevTools, loading and attaching it first where it was not registered at startup (See
-    /// IClientCoreServiceCollectionExtensions). Where it cannot be opened - Blazor Server outside Development, or a
-    /// download that failed offline - the loader says why, and so does the snack bar.
+    /// IClientCoreServiceCollectionExtensions). Where it isn't opened - Blazor Server outside Development for a user
+    /// without DevTools_Use, or a download that failed offline - the loader says why, and so does the snack bar.
     /// </summary>
     private async Task Open(string? panel)
     {

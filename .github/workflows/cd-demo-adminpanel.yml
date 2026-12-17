@@ -17,6 +17,8 @@ env:
   SourceRevisionId: ${{ github.sha }}
   SERVER_WEB_ADDRESS: 'https://adminpanel.bitfabric.co'
   SERVER_API_ADDRESS: 'https://adminpanel-api.bitfabric.co'
+  # The Google web client the demo's server signs in with, which the one-tap button needs. Public: Google's button shows it in the page.
+  GOOGLE_CLIENT_ID: '280424928946-efrji64plb8i0roc3vjnudsmuginofpp.apps.googleusercontent.com'
   # The summary.json of the demo's status page on bit Fabric, which the apps read to tell their users when something is wrong.
   STATUS_PAGE_SUMMARY_URL: 'https://api.bitfabric.co/api/v1/PublicStatus/Summary/bit-adminpanel'
   # The demo's project id, which every job gives its project once the DEMO_ADMINPANEL_LICENSE secret holds the demo's License,
@@ -146,6 +148,7 @@ jobs:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         AdsPushVapid.PublicKey: ${{ secrets.ADMINPANEL_PUBLIC_VAPIDKEY }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
@@ -253,6 +256,7 @@ jobs:
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         AdsPushVapid.PublicKey: ${{ secrets.ADMINPANEL_PUBLIC_VAPIDKEY }}
 
       
@@ -325,6 +329,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         WindowsUpdate.FilesUrl: https://windows-adminpanel.bitfabric.co
         Kiosk.Enabled: true
         Kiosk.PreventSleep: true
@@ -451,6 +456,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         LinuxUpdate.FilesUrl: https://linux-adminpanel.bitfabric.co
 
     # vpk makes the AppImage with mksquashfs, which it brings only for Windows.
@@ -556,6 +562,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}  
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
   
     - name: Publish aab
@@ -652,6 +659,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
     - name: Import Code-Signing Certificates
       uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0

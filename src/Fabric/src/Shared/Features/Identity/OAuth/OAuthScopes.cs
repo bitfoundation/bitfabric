@@ -32,7 +32,7 @@ public static class OAuthScopes
         // No feature: the chatbot is open to every signed-in user, and NarrowScopes grants a scope whose features are
         // all held - which an empty set vacuously is. Consent is then the only thing standing in front of it.
         [Chat] = [],
-        [DevMcp] = [AppFeatures.System.DevMcp_Use],
+        [DevMcp] = [AppFeatures.System.DevTools_Use],
         [BitFabric] = [AppFeatures.System.Operations_View]
     }.ToFrozenDictionary(StringComparer.Ordinal);
 

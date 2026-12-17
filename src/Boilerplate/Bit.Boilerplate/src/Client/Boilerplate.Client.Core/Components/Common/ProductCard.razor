@@ -1,0 +1,45 @@
+@inherits AppComponentBase
+
+@* A plain root element, so the scoped ::deep styles apply. *@
+<div class="@($"product-card {(Featured ? "featured" : null)} {Class}")" aria-hidden="@(Product is null ? "true" : null)">
+    @if (Product is null)
+    {
+        <BitCard FullSize CoverRatio="@CoverRatio" Classes="@(new() { Cover = "cover", Main = "main" })">
+            <Cover>
+                <BitShimmer Width="100%" Height="100%" />
+            </Cover>
+            <ChildContent>
+                <BitStack Gap="0.5rem">
+                    <BitShimmer Height="1rem" Width="75%" />
+                    <BitShimmer Height="0.75rem" Width="40%" />
+                    <BitShimmer Height="1.25rem" Width="50%" />
+                </BitStack>
+            </ChildContent>
+        </BitCard>
+    }
+    else
+    {
+        <BitCard FullSize
+                 Href="@CultureInfoManager.GetCurrentCultureUrl(Product.PageUrl)"
+                 Title="@Product.Name"
+                 Subtitle="@Product.CategoryName"
+                 HeadingLevel="@HeadingLevel"
+                 CoverRatio="@CoverRatio"
+                 Classes="@(new() { Cover = "cover", Main = "main", Title = "name app-latin-digits", Subtitle = "app-latin-digits" })">
+            <Cover>
+                <BitImage MaximizeFrame
+                          StartVisible
+                          ImageFit="BitImageFit.Contain"
+                          Loading="@(Featured ? null : BitImageLoading.Lazy)"
+                          Src="@(Product.GetPrimaryMediumImageUrl(AbsoluteServerAddress) ?? ProductImage.PlaceholderSrc)"
+                          FallbackSrc="@ProductImage.PlaceholderSrc"
+                          Alt="@Product.PrimaryImageAltText" />
+            </Cover>
+            <ChildContent>
+                <BitText Numeric Element="p" Typography="@(Featured ? BitTypography.H5 : BitTypography.Subtitle1)" Class="price">
+                    @Product.FormattedPrice
+                </BitText>
+            </ChildContent>
+        </BitCard>
+    }
+</div>

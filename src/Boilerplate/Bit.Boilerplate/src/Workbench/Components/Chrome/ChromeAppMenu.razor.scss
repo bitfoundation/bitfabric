@@ -2,6 +2,21 @@
 @import '../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
 
 ::deep {
+    // Sign in, with the arrow to the sign-in page at its end, as the app's AppSignInItem
+    .sign-in-item {
+        gap: 0.25rem;
+        display: flex;
+        align-items: center;
+
+        &.full {
+            width: 100%;
+        }
+    }
+
+    .sign-in {
+        min-width: 0;
+    }
+
     // On phones the menu opens as a sheet along the screen's edge, inside the safe area.
     .app-menu-callout {
         @include lt-sm {

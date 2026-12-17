@@ -1,9 +1,10 @@
+//+:cnd:noEmit
 namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
 /// A circuit reads the sign-in state from the browser's storage, so the state isn't known yet when the circuit first
-/// renders. A page that asks for no sign-in renders without waiting for it, and the nav panel shows its signed-out items,
-/// so what the server prerendered stays on screen while the circuit starts.
+/// renders. A page that asks for no sign-in renders without waiting for it, and the menu shows its signed-out items, so
+/// what the server prerendered stays on screen while the circuit starts.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
@@ -18,11 +19,17 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        // From the moment the prerendered page is parsed: the least text the page's article holds, and the fewest links among the nav panel's items.
-        await Page.AddInitScriptAsync("""
+        // The menu's items: the nav panel's links, or with the Sales module the top bar's sections.
+        var menuItems = ".nav-panel a:not(.footer-stack a)";
+        //#if (module == "Sales")
+        menuItems = ".top-bar .section";
+        //#endif
+
+        // From the moment the prerendered page is parsed: the least text the page's article holds, and the fewest of the menu's items.
+        await Page.AddInitScriptAsync($$"""
             addEventListener('DOMContentLoaded', () => {
                 const text = () => document.querySelector('article')?.innerText.length ?? 0;
-                const items = () => document.querySelectorAll('.nav-panel a:not(.footer-stack a)').length;
+                const items = () => document.querySelectorAll('{{menuItems}}').length;
                 window.prerendered = { text: text(), items: items() };
                 window.least = { ...window.prerendered };
                 new MutationObserver(() => window.least = { text: Math.min(window.least.text, text()), items: Math.min(window.least.items, items()) })
@@ -38,9 +45,9 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
         var prerenderedText = await Page.EvaluateAsync<int>("window.prerendered.text");
         var prerenderedItems = await Page.EvaluateAsync<int>("window.prerendered.items");
         Assert.IsGreaterThan(500, prerenderedText, "The server prerendered the page.");
-        Assert.IsGreaterThan(0, prerenderedItems, "The server prerendered the nav panel's items.");
+        Assert.IsGreaterThan(0, prerenderedItems, "The server prerendered the menu's items.");
 
         Assert.IsGreaterThan(prerenderedText / 2, await Page.EvaluateAsync<int>("window.least.text"), "The page stayed on screen while its circuit started.");
-        Assert.AreEqual(prerenderedItems, await Page.EvaluateAsync<int>("window.least.items"), "The nav panel kept its items while the circuit started.");
+        Assert.AreEqual(prerenderedItems, await Page.EvaluateAsync<int>("window.least.items"), "The menu kept its items while the circuit started.");
     }
 }

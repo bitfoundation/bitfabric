@@ -1,0 +1,149 @@
+@inherits AppComponentBase
+
+@* A job of the Background jobs page: what it runs with, why it failed, and every state it went through. *@
+<BitPanel IsOpen="JobId is not null" IsOpenChanged="WrapHandled(async (bool isOpen) => { if (isOpen is false) await JobIdChanged.InvokeAsync(null); })"
+          Size="520" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
+    <Header>
+        @if (JobId is not null)
+        {
+            var (method, type) = BackgroundJobsText.SplitName(job?.Name);
+            <div class="panel-header">
+                @if (job?.State is { } state)
+                {
+                    <BitTag Text="@Text.StateLabel(state)" IconName="@BackgroundJobsText.StateIcon(state)" Color="BackgroundJobsText.StateColor(state)"
+                            Variant="BitVariant.Outline" Size="BitSize.Small" />
+                }
+                <BitText Typography="BitTypography.Inherit" Element="h2"><bdi dir="ltr">@(job is null ? $"#{JobId}" : method)</bdi></BitText>
+                @if (type is not null)
+                {
+                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary"><bdi dir="ltr">@type</bdi></BitText>
+                }
+            </div>
+        }
+    </Header>
+    <Body>
+        @if (JobId is null)
+        {
+        }
+        else if (isLoading)
+        {
+            <div class="details">
+                <BitShimmer Width="100%" Height="6rem" />
+                <BitShimmer Width="100%" Height="10rem" />
+            </div>
+        }
+        else if (job is null)
+        {
+            <BitEmptyState IconName="@BitIconName.Delete" Title="@Localizer[nameof(AppStrings.BackgroundJobsGone)]"
+                           Description="@Localizer[nameof(AppStrings.BackgroundJobsGoneDescription)]" />
+        }
+        else
+        {
+            <div class="details">
+                @if (job.State is { } current && (Text.RequeueLabel(current) is not null || BackgroundJobsText.CanDelete(current)))
+                {
+                    <div class="actions">
+                        @if (Text.RequeueLabel(current) is { } requeue)
+                        {
+                            <BitButton AutoLoading IconName="@BitIconName.PlayResume" OnClick="WrapHandled(async () => await OnRequeue.InvokeAsync(job.Id))">@requeue</BitButton>
+                        }
+                        @if (BackgroundJobsText.CanDelete(current))
+                        {
+                            <BitButton Variant="BitVariant.Outline" Color="BitColor.Error" IconName="@BitIconName.Delete"
+                                       OnClick="WrapHandled(async () => await OnDelete.InvokeAsync(job.Id))">@Localizer[nameof(AppStrings.Delete)]</BitButton>
+                        }
+                    </div>
+                }
+
+                <dl class="facts app-latin-digits">
+                    <dt>@Localizer[nameof(AppStrings.BackgroundJobsJob)]</dt>
+                    <dd>#@job.Id</dd>
+                    @if (string.IsNullOrEmpty(job.Queue) is false)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsQueue)]</dt>
+                        <dd><bdi dir="ltr">@job.Queue</bdi></dd>
+                    }
+                    @if (job.CreatedAt is { } createdAt)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsCreated)]</dt>
+                        <dd>@Text.Exact(createdAt)</dd>
+                    }
+                    @if (job.ExpireAt is { } expireAt)
+                    {
+                        <dt>@Localizer[nameof(AppStrings.BackgroundJobsKeptUntil)]</dt>
+                        <dd>@Text.Exact(expireAt)</dd>
+                    }
+                </dl>
+
+                @if (string.IsNullOrEmpty(job.LoadError) is false)
+                {
+                    <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline">
+                        @Localizer[nameof(AppStrings.BackgroundJobsLoadError), job.LoadError]
+                    </BitMessage>
+                }
+
+                @if (LastFailure is { } failure)
+                {
+                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Class="failure">
+                        <bdi dir="ltr" class="failure-type">@Data(failure, "ExceptionType")</bdi>
+                        <bdi dir="ltr" class="failure-message">@Data(failure, "ExceptionMessage")</bdi>
+                    </BitMessage>
+                    @if (Data(failure, "ExceptionDetails") is { Length: > 0 } details)
+                    {
+                        <BitAccordion Title="@Localizer[nameof(AppStrings.BackgroundJobsStackTrace)]" LazyContent Size="BitSize.Small" MaxHeight="20rem">
+                            <pre class="code" dir="ltr">@details</pre>
+                        </BitAccordion>
+                    }
+                }
+
+                <section class="block" aria-labelledby="job-arguments">
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-arguments">@Localizer[nameof(AppStrings.BackgroundJobsArguments)]</BitText>
+                    @if (job.Arguments.Length is 0)
+                    {
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.BackgroundJobsNoArguments)]</BitText>
+                    }
+                    else
+                    {
+                        <ol class="arguments">
+                            @foreach (var argument in job.Arguments)
+                            {
+                                <li><pre class="code" dir="ltr">@argument</pre></li>
+                            }
+                        </ol>
+                    }
+                    <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">
+                        @Localizer[nameof(AppStrings.BackgroundJobsArgumentsLogged)]
+                    </BitText>
+                </section>
+
+                <section class="block" aria-labelledby="job-history">
+                    <BitText Typography="BitTypography.Subtitle2" Element="h3" id="job-history">@Localizer[nameof(AppStrings.BackgroundJobsHistory)]</BitText>
+                    <BitTimeline TItem="BitTimelineOption" LinePlacement="BitPlacement.Start" DotAlignment="BitPlacement.Start" Size="BitSize.Small"
+                                 TruncateLine="BitTimelineTruncateLine.Both" Class="history">
+                        @foreach (var change in job.History)
+                        {
+                            <BitTimelineOption @key="change" Color="BackgroundJobsText.StateColor(change.State)" IconName="@BackgroundJobsText.StateIcon(change.State)">
+                                <PrimaryContent>
+                                    <div class="change">
+                                        <div class="change-head">
+                                            <span class="change-state">@Text.StateLabel(change.State)</span>
+                                            <small class="app-latin-digits" title="@Text.Exact(change.At)">@Text.Relative(change.At)</small>
+                                        </div>
+                                        @if (string.IsNullOrEmpty(change.Reason) is false)
+                                        {
+                                            <span class="change-reason"><bdi>@change.Reason</bdi></span>
+                                        }
+                                        @foreach (var (label, value) in Facts(change))
+                                        {
+                                            <small class="change-fact app-latin-digits">@label: <bdi dir="ltr">@value</bdi></small>
+                                        }
+                                    </div>
+                                </PrimaryContent>
+                            </BitTimelineOption>
+                        }
+                    </BitTimeline>
+                </section>
+            </div>
+        }
+    </Body>
+</BitPanel>

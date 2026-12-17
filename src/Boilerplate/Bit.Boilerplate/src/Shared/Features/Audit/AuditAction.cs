@@ -18,5 +18,7 @@ public enum AuditAction
     QuotaChanged,
     MemberAdded,
     MemberRemoved,
-    PersonalDataExported
+    PersonalDataExported,
+    /// <summary>Opened what only some may read, such as a background job's arguments.</summary>
+    Viewed
 }

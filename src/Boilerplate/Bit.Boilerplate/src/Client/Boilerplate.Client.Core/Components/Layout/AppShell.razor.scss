@@ -13,15 +13,23 @@ main {
 
     .main-container {
         display: flex;
+        //#if (module == "Sales")
+        flex-direction: column;
+        //#endif
     }
 
     .main-body {
         display: flex;
+        //#if (module == "Sales")
+        // The bar is above the page rather than beside it (AppTopBar)
+        width: 100%;
+        //#else
         width: calc(100% - 280px);
 
         @include lt-md {
             width: 100%;
         }
+        //#endif
     }
 
     &.identity {
@@ -71,7 +79,11 @@ main {
         .main-container {
             width: auto;
             height: auto;
+            //#if (module == "Sales")
+            flex-direction: column;
+            //#else
             flex-direction: row;
+            //#endif
         }
 
         .main-body {
@@ -109,6 +121,8 @@ main {
         color: $bit-color-error;
     }
 
+    //#if (module != "Sales")
+    // The nav panel AppNavPanel draws
     .nav-panel {
         --bit-NavPanel-width: 280px;
 
@@ -134,5 +148,6 @@ main {
         inset-block-end: 0;
         inset-inline-start: 0;
     }
+    //#endif
     //#endif
 }

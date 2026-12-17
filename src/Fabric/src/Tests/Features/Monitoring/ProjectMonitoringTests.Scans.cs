@@ -24,7 +24,7 @@ public partial class ProjectMonitoringTests
         customerApp.HomeHeaders["Server"] = "nginx/1.25.3";
         customerApp.HomeHeaders["X-Powered-By"] = "ASP.NET";
         customerApp.HomeCookies.Add("sessionid=abc; path=/");
-        customerApp.OpenPaths.UnionWith([BitFabricPaths.HealthV1, "/hangfire", "/dev-mcp", "/scalar", "/openapi/v1.json", "/odata/$metadata"]);
+        customerApp.OpenPaths.UnionWith([BitFabricPaths.HealthV1, "/dev-mcp", "/scalar", "/openapi/v1.json", "/odata/$metadata"]);
         // A policy in a meta tag that still lets inline scripts and eval run, and can't say frame-ancestors.
         customerApp.HomeHtml = """
             <html><head><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval'"><meta name="robots" content="noindex"></head>
@@ -55,7 +55,7 @@ public partial class ProjectMonitoringTests
         {
             ScanFindings.HttpsRedirectMissing, ScanFindings.HstsMissing, ScanFindings.CspUnsafeInline, ScanFindings.CspUnsafeEval, ScanFindings.FrameProtectionMissing,
             ScanFindings.NosniffMissing, ScanFindings.ReferrerPolicyMissing, ScanFindings.CookieNotSecure, ScanFindings.CookieNotHttpOnly, ScanFindings.CookieNoSameSite,
-            ScanFindings.ServerVersionDisclosed, ScanFindings.HealthzOpen, ScanFindings.HangfireOpen, ScanFindings.DevMcpOpen, ScanFindings.ApiDocsOpen, ScanFindings.ODataMetadataOpen
+            ScanFindings.ServerVersionDisclosed, ScanFindings.HealthzOpen, ScanFindings.DevMcpOpen, ScanFindings.ApiDocsOpen, ScanFindings.ODataMetadataOpen
         }, security.Findings.Select(finding => finding.Key).ToArray());
         Assert.DoesNotContain(ScanFindings.CspMissing, security.Findings.Select(finding => finding.Key).ToArray(), "A policy in a meta tag is a policy.");
         // The template's endpoints are read on the server's address, each where it really answered.

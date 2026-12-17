@@ -79,14 +79,6 @@ public class VisitorPreferencesTests : AppPageTest
             {
                 Assert.AreEqual(HttpStatusCode.OK, appShell.StatusCode, "The installed app's shell is redirected, which a service worker refuses, so it breaks offline.");
             }
-            //#if (api == "Integrated")
-
-            using (var hangfire = await Send(httpClient, "/hangfire"))
-            {
-                Assert.StartsWith($"{PageUrls.NotAuthorized}?return-url=%2Fhangfire", hangfire.Headers.Location?.OriginalString ?? "",
-                    $"The jobs dashboard is redirected to a language, where nothing serves it: {(int)hangfire.StatusCode} {hangfire.Headers.Location}");
-            }
-            //#endif
         }
 
         await Page.GotoAsync(server.WebAppAddress.ToString());
@@ -139,7 +131,11 @@ public class VisitorPreferencesTests : AppPageTest
         await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         await ExpectCulture(pickedCulture);
+        //#if (module == "Sales")
+        await Expect(Page.GetByText(Localized(nameof(AppStrings.StoreHeroMessage), pickedCulture))).ToBeVisibleAsync();
+        //#else
         await Expect(Page.GetByText(Localized(nameof(AppStrings.HomeMessage), pickedCulture))).ToBeVisibleAsync();
+        //#endif
 
         await Page.ReloadAsync();
         await Page.WaitForBlazorInteractive();
@@ -171,7 +167,7 @@ public class VisitorPreferencesTests : AppPageTest
     /// <summary>Opens the header's app menu, clicking its button until the app says it is open.</summary>
     private async Task OpenAppMenu()
     {
-        var menuButton = Page.Locator("header .bit-drm-btn").First;
+        var menuButton = Page.Locator("header .app-menu .bit-drm-btn").First;
         var deadline = DateTimeOffset.UtcNow + TimeSpan.FromMinutes(1);
 
         while (await menuButton.GetAttributeAsync("aria-expanded") != "true")

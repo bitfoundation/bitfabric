@@ -1,0 +1,14 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+::deep .has-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Level with the first line of the text beside it
+::deep .check {
+    flex: 0 0 auto;
+    margin-top: 0.1875rem;
+    --bit-Icon-size: 1.125rem;
+}

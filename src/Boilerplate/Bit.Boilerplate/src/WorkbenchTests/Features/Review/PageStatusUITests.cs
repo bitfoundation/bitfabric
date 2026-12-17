@@ -52,7 +52,7 @@ public class PageStatusUITests : ReviewPageTest
             await Press(ToolsButton(TextOf(status)));
 
             await Expect(ToolsButton(TextOf(status))).ToHaveAttributeAsync("aria-pressed", "true");
-            await Expect(Tools.Locator(".segments.four button[aria-pressed='true']")).ToHaveCountAsync(1);
+            await Expect(Tools.Locator(".review .segments.four button[aria-pressed='true']")).ToHaveCountAsync(1);
 
             if (IsPhone is false)
             {

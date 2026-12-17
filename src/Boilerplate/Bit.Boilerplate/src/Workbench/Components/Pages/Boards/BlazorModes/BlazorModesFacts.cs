@@ -343,7 +343,6 @@ public static class BlazorModesFacts
             /\/api\//,
             /\/odata\//,
             /\/core\//,
-            /\/hangfire/,
             /\/healthchecks-ui/,
             /\/bitfabric\//,
             /\/health/,
@@ -358,7 +357,7 @@ public static class BlazorModesFacts
             /\/llms.txt/,
             /\/web-interop-app.html/
         ];
-        """, [2, 3, 5, 13]);
+        """, [2, 3, 12]);
 
     public static readonly GuideExcerpt UpdateWhenAway = new(BswupScriptFile, """
         bswup.skipWaiting(); // If update is downloaded, activate it now while the app is not started yet.

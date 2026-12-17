@@ -770,8 +770,8 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="SignIn" xml:space="preserve">
     <value>Anmelden</value>
   </data>
-  <data name="SignInByModal" xml:space="preserve">
-    <value>Anmelden (Popup)</value>
+  <data name="OpenSignInPage" xml:space="preserve">
+    <value>Anmeldeseite öffnen</value>
   </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bestätigen</value>
@@ -2653,11 +2653,11 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Die laufende App untersuchen</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Die Entwicklertools verwenden</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern, aus einer mit Zwei-Faktor-Authentifizierung angemeldeten Sitzung, und die integrierten Entwicklertools der App, BevTools, unter Blazor Server öffnen.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Verbundene Anwendungen verwalten</value>
@@ -3617,4 +3617,465 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Alles, was ich mir erhofft hatte. Die Lieferung dauerte neun statt sieben Tage, aber ich war die ganze Zeit auf dem Laufenden.</value>
   </data>
   <!--#endif -->
+  <!--#if (module == "Sales") -->
+  <data name="StoreHeroTitle" xml:space="preserve">
+    <value>Finden Sie Ihr nächstes Auto</value>
+  </data>
+  <data name="StoreHeroMessage" xml:space="preserve">
+    <value>Jedes Modell mit klarem Preis, bis vor die Haustür geliefert, und Hilfe, wann immer Sie sie brauchen.</value>
+  </data>
+  <data name="StoreShopNow" xml:space="preserve">
+    <value>Jetzt einkaufen</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Neuheiten</value>
+  </data>
+  <data name="StorePromisesLabel" xml:space="preserve">
+    <value>Darum bei uns einkaufen</value>
+  </data>
+  <data name="StorePromiseDelivery" xml:space="preserve">
+    <value>Kostenlose Lieferung</value>
+  </data>
+  <data name="StorePromiseDeliveryText" xml:space="preserve">
+    <value>Bis vor die Haustür in 3 bis 5 Werktagen.</value>
+  </data>
+  <data name="StorePromiseReturns" xml:space="preserve">
+    <value>Einfache Rückgabe</value>
+  </data>
+  <data name="StorePromiseReturnsText" xml:space="preserve">
+    <value>Doch nicht das Richtige? Innerhalb von 30 Tagen zurücksenden.</value>
+  </data>
+  <data name="StorePromiseSupport" xml:space="preserve">
+    <value>Hilfe rund um die Uhr</value>
+  </data>
+  <data name="StorePromiseSupportText" xml:space="preserve">
+    <!--#if (signalR == true) -->
+    <value>Unser KI-Assistent beantwortet Ihre Fragen, Tag und Nacht.</value>
+    <!--#else -->
+    <value>Unser Team beantwortet Ihre Fragen innerhalb eines Tages.</value>
+    <!--#endif -->
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alle Produkte</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Nach Kategorie einkaufen</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} Produkte</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 Produkt</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Ergebnisse für „{0}“</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Keine Produkte passen zu „{0}“.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Mehr anzeigen</value>
+  </data>
+  <!--#if (signalR == true) -->
+  <data name="StoreAskAiAssistant" xml:space="preserve">
+    <value>Unseren KI-Assistenten fragen</value>
+  </data>
+  <!--#endif -->
+  <!--#endif -->
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Hauptmenü</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Bald</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Bestellungen, Kunden und Umsätze an einem Ort</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Bestellungen</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Jede Bestellung, von der Kasse bis zur Lieferung</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Kunden</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Wer bei Ihnen kauft und was</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Zahlungen</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Zahlungen, Erstattungen und Auszahlungen</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Rabatte</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Gutscheine und Aktionen, die Kunden zurückbringen</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Berichte</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Was sich verkauft, wann und an wen</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Unternehmen</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>Über die App und ihre Bedingungen</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>Die App, ihre Version und womit sie gebaut ist</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Datenschutzhinweis und Nutzungsbedingungen</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Personen, Einstellungen und Protokolle</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Wer in der App was darf</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Alle mit einem Konto</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Einstellungen und Schalter, ohne neues Release geändert</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Wer was wann geändert hat</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps, die sich mit den Konten Ihrer Nutzer anmelden</value>
+  </data>
+    <data name="NavMenuBackgroundJobsLine" xml:space="preserve">
+      <value>Was im Hintergrund läuft, und wann</value>
+    </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Was der KI-Chatbot weiß und wie er antwortet</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Alle Mandanten der App</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Die Seite {0} ist unterwegs.</value>
+  </data>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Schon in Ihrer App</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>Eine komplette Identitätslösung, von der Anmeldung über soziale Konten und Passkeys bis zur Zwei-Faktor-Authentifizierung</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Apps für Web, Android, iOS, Windows und macOS aus einer Codebasis</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Benutzergruppen, die festlegen, wer in Ihrem Team was darf</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Mandanten, jeder mit eigenen Personen und Daten</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Einstellungen und Schalter, die Sie ohne neues Release ändern</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>Ein KI-Chatbot, der Ihren Kunden antwortet und in der App für sie handelt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Push-Benachrichtigungen auf jedes Gerät</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Funktioniert offline und synchronisiert, sobald sie wieder online ist</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Viele Sprachen, auch solche, die von rechts nach links geschrieben werden</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>Ein Aktivitätsprotokoll: wer was wann geändert hat</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Alle Funktionen ansehen</value>
+  </data>
+    <!--#endif -->
+  <data name="BackgroundJobsTitle" xml:space="preserve">
+    <value>Hintergrundjobs</value>
+  </data>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>Die E-Mails, SMS, Benachrichtigungen und wiederkehrenden Aufgaben, die die App im Hintergrund ausführt.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Wird geladen…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Aktualisiert {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Automatisch aktualisieren</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>Die Hintergrundjobs konnten nicht gelesen werden</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Jobs nach Status</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Wiederkehrend</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Erfolgreich und fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 Stunden</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 Tage</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Server und Warteschlangen</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} Worker</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Kein Server führt Jobs aus: Sie warten, bis einer startet.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} Worker · gestartet {1} · zuletzt gesehen {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} wartend, {1} in Ausführung</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Wiederkehrende Jobs</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Die Arbeit, die die App für sich selbst plant. „Jetzt ausführen“ startet einen Job sofort und behält seinen Zeitplan bei.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Keine wiederkehrenden Jobs</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Zeitplan</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Nächster Lauf</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Letzter Lauf</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Jetzt ausführen</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} ausgewählt</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Gerade keine Jobs hier</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Jeder Job, der zuletzt lief, hat seine Arbeit erledigt.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>Warteschlange</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Jobs löschen</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Job #{0} löschen? Er wird nicht ausgeführt.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} Jobs löschen? Sie werden nicht ausgeführt.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Ausführung</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Gestartet</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>Eingereiht</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} erfolgreich und {1} fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>Job #{0} ist wieder in seiner Warteschlange.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} Jobs sind wieder in ihren Warteschlangen.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>Job #{0} wurde gelöscht.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} Jobs wurden gelöscht.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} wurde gestartet.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Dieser Job ist nicht mehr da</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire löscht einen Job, sobald seine Zeit abgelaufen ist.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Erstellt</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Aufbewahrt bis</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>Der Server findet den Code nicht, den dieser Job ausführt, daher läuft er erst, wenn das behoben ist: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stacktrace</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Argumente</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>Er läuft ohne Argumente.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Argumente können Codes und Adressen enthalten, daher hält das Aktivitätsprotokoll fest, wer sie geöffnet hat.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Wartezeit</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>In Warteschlange</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Geplant</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>Wird ausgeführt</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Erfolgreich</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Warten in ihren Warteschlangen auf einen freien Worker.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Warten auf ihren Zeitpunkt, etwa den nächsten Versuch eines fehlgeschlagenen Jobs.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>Laufen gerade auf einem Server.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Fertig. Hangfire bewahrt sie eine Weile auf und löscht sie dann.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Keine Versuche mehr. Sie bleiben hier, bis Sie sie erneut versuchen oder löschen.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Von jemandem oder von Hangfire gelöscht. Eine Weile aufbewahrt, dann weg.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Erneut ausführen</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} Sek.</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} Std.</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} Tg.</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>vor {0}</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} Min. {1} Sek.</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Jede Minute</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Alle {0} Minuten</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Stündlich, zur Minute {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Alle {0} Stunden, zur Minute {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Täglich um {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Jeden {0} um {1}</value>
+  </data>
+  <data name="AuditActionViewed" xml:space="preserve">
+    <value>Angesehen</value>
+  </data>
+  <data name="AuditItemBackgroundJob" xml:space="preserve">
+    <value>Hintergrundjob</value>
+  </data>
+  <data name="AuditFieldJobState" xml:space="preserve">
+    <value>Status</value>
+  </data>
 </root>

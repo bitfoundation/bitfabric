@@ -10,6 +10,8 @@ public enum AuditItemType
     User,
     UserGroup,
     Setting,
+    /// <summary>A Hangfire job: the row's item id is the job's.</summary>
+    BackgroundJob,
     //#if (multitenant == true)
     Tenant,
     //#endif

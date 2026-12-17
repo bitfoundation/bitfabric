@@ -16,6 +16,8 @@ env:
   # repository of its own inside this checkout, whose commit the SDK would take otherwise.
   SourceRevisionId: ${{ github.sha }}
   SERVER_ADDRESS: 'https://sales.bitfabric.co'
+  # The Google web client the demo's server signs in with, which the one-tap button needs. Public: Google's button shows it in the page.
+  GOOGLE_CLIENT_ID: '280424928946-efrji64plb8i0roc3vjnudsmuginofpp.apps.googleusercontent.com'
   # The summary.json of the demo's status page on bit Fabric, which the apps read to tell their users when something is wrong.
   STATUS_PAGE_SUMMARY_URL: 'https://api.bitfabric.co/api/v1/PublicStatus/Summary/bit-salesmodule'
   # The demo's project id, which every job gives its project once the DEMO_SALES_LICENSE secret holds the demo's License,
@@ -112,6 +114,7 @@ jobs:
         ServerAddress: '/'
         AdsPushVapid.PublicKey: ${{ secrets.SALES_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
     - name: Configure bswup
@@ -206,6 +209,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_ADDRESS }}
         ServerAddress: ${{ env.SERVER_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         WindowsUpdate.FilesUrl: https://windows-sales.bitfabric.co
 
     - name: Translate .resx files

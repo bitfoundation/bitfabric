@@ -3,6 +3,33 @@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
 @inherits AppComponentBase
 
+@*#if (module == "Sales")*@
+@* The bar above the page (AppTopBar) has the logo, the menu and the account menu; under it, the page's title. *@
+@if (showGoBackButton || string.IsNullOrWhiteSpace(pageTitle) is false)
+{
+    <div class="page-title">
+        <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
+            @if (showGoBackButton)
+            {
+                <BitButton Variant="BitVariant.Text"
+                           IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChromeBackMirrored : BitIconName.ChromeBack)"
+                           OnClick="GoBack"
+                           Title="@Localizer[nameof(AppStrings.Back)]"
+                           AriaLabel="@Localizer[nameof(AppStrings.Back)]" />
+            }
+            <BitText Typography="BitTypography.H5" Element="h1">
+                @pageTitle
+            </BitText>
+        </BitStack>
+        @if (string.IsNullOrWhiteSpace(pageSubtitle) is false)
+        {
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
+                @pageSubtitle
+            </BitText>
+        }
+    </div>
+}
+@*#else*@
 <header class="app-header">
     <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.25rem">
         <BitButton IconOnly FixedColor
@@ -55,4 +82,5 @@
         }
     </div>
 }
+@*#endif*@
 @*#endif*@

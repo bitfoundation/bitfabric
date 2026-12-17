@@ -124,7 +124,7 @@ public static class DevToolsFacts
         new(BitIconName.Code, "Development, every platform", "at startup", "everything, from the first render"),
         new(BitIconName.Devices3, "The Android, iOS, Windows, macOS and Linux apps, every environment", "at startup", "everything, from the first render"),
         new(BitIconName.Globe, "The browser outside Development", "the first time it's opened: Bit.BevTools.wasm is downloaded, then attached", "what happens after that, plus the logs from the app's start, and outside Production Belemetry's timeline"),
-        new(BitIconName.Blocked, "Blazor Server outside Development", "never: a snack bar says why", "nothing; the /diagnostic page still shows the App tab's report", Refused: true)
+        new(BitIconName.Lock, "Blazor Server outside Development", "the first time a user who holds DevTools_Use opens it; anyone else gets a snack bar", "what happens after that, plus the circuit's logs from its start, without the values of the app's objects")
     ];
 
     public static readonly GuideExcerpt Registration = new(ClientServicesFile, """
@@ -140,8 +140,18 @@ public static class DevToolsFacts
             options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
             // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
             options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
+            // One process serves every user on Blazor Server, and BevTools shows them the server side objects of their circuit.
+            if (AppPlatform.IsBlazorHybridOrBrowser is false && AppEnvironment.IsDevelopment() is false)
+            {
+                options.AllowInMultiUserHost = true;
+                options.Authorize = static async scopeServices =>
+                {
+                    var user = (await scopeServices.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
+                    return await scopeServices.GetRequiredService<IAuthorizationService>().IsAuthorized(user, AppFeatures.System.DevTools_Use);
+                };
+            }
         });
-        """, [1, 4, 8, 10, 12]);
+        """, [1, 4, 8, 10, 12, 16, 17, 20]);
 
     public static readonly GuideExcerpt LazyLoad = new(ClientWebProjectFile, """
         <ItemGroup Condition=" '$(RunAOTCompilation)' != 'true' AND '$(PublishAot)' != 'true' ">
@@ -218,6 +228,11 @@ public static class DevToolsFacts
             "TimeZone, ClientDateTime, Culture",
             "Environment, IsOnline"
         ]),
+        new("Runtime", "where the app runs",
+        [
+            "IsDynamicCodeCompiled, IsDynamicCodeSupported, Is Aot",
+            "Privileged process, and ServerGC and ConcurrentGC where the runtime reports them"
+        ]),
         //#if (signalR == true || notification == true)
         new("Tests", "the http path alone",
         [
@@ -250,11 +265,6 @@ public static class DevToolsFacts
         [
             "Environment, Base url, Web app url",
             "Server UTC"
-        ]),
-        new("Runtime", "where the app runs",
-        [
-            "IsDynamicCodeCompiled, IsDynamicCodeSupported, Is Aot",
-            "whether the process is privileged, ServerGC, ConcurrentGC"
         ])
     ];
 
@@ -399,21 +409,6 @@ public static class DevToolsFacts
             navigationManager.Refresh(forceReload: true);
         }
         """, [1, 3, 5, 11, 15]);
-
-    public static readonly GuideExcerpt Hangfire = new(AppDevToolsPanelFile, """
-        private async Task OpenHangfireDashboard()
-        {
-            await AuthManager.RefreshToken(requestedBy: nameof(OpenHangfireDashboard));
-
-            await userController.UpdateSession(new()
-            {
-                AppVersion = TelemetryContext.AppVersion,
-                // ...
-            }, CurrentCancellationToken);
-
-            await externalNavigationService.NavigateTo(NavigationManager.ToAbsoluteUri("hangfire").ToString());
-        }
-        """, [3, 5, 11]);
 
     public static readonly GuideExcerpt Configure = new(AppBevToolsFile, """
         public static class AppBevTools

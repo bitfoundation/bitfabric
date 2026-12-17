@@ -26,6 +26,8 @@ public partial class MainLayout
 
         var viewGrowth = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.Growth_View);
 
+        var manageJobs = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.Jobs_Manage);
+
         var manageAiPrompt = await authorizationService.IsAuthorized(authUser!, AppFeatures.System.SystemPrompts_Write);
 
         if (tenantIsSelected is false)
@@ -66,6 +68,11 @@ public partial class MainLayout
         if (viewGrowth)
         {
             management.Add(Link(localizer[nameof(AppStrings.GrowthTitle)], BitIconName.AreaChart, PageUrls.Growth));
+        }
+
+        if (manageJobs)
+        {
+            management.Add(Link(localizer[nameof(AppStrings.BackgroundJobsTitle)], BitIconName.TaskManager, PageUrls.BackgroundJobs));
         }
 
         if (manageAiPrompt)

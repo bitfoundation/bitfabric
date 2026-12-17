@@ -1,6 +1,7 @@
 //+:cnd:noEmit
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Audit.Dtos;
+using Boilerplate.Client.Core.Components.Pages.Management.BackgroundJobs;
 
 namespace Boilerplate.Client.Core.Components.Common;
 
@@ -30,6 +31,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberAdded => localizer[nameof(AppStrings.AuditActionMemberAdded)],
         AuditAction.MemberRemoved => localizer[nameof(AppStrings.AuditActionMemberRemoved)],
         AuditAction.PersonalDataExported => localizer[nameof(AppStrings.AuditActionPersonalDataExported)],
+        AuditAction.Viewed => localizer[nameof(AppStrings.AuditActionViewed)],
         _ => action.ToString()
     };
 
@@ -101,6 +103,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditItemType.User => localizer[nameof(AppStrings.AuditItemUser)],
         AuditItemType.UserGroup => localizer[nameof(AppStrings.AuditItemUserGroup)],
         AuditItemType.Setting => localizer[nameof(AppStrings.AuditItemSetting)],
+        AuditItemType.BackgroundJob => localizer[nameof(AppStrings.AuditItemBackgroundJob)],
         //#if (multitenant == true)
         AuditItemType.Tenant => localizer[nameof(AppStrings.Tenant)],
         //#endif
@@ -133,6 +136,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditAction.MemberAdded => BitIconName.AddFriend,
         AuditAction.MemberRemoved => BitIconName.UserRemove,
         AuditAction.PersonalDataExported => BitIconName.Download,
+        AuditAction.Viewed => BitIconName.View,
         _ => BitIconName.History
     };
 
@@ -141,6 +145,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         AuditItemType.UserGroup => BitIconName.People,
         AuditItemType.User => BitIconName.Contact,
         AuditItemType.Setting => BitIconName.Settings,
+        AuditItemType.BackgroundJob => BitIconName.TaskManager,
         //#if (multitenant == true)
         AuditItemType.Tenant => BitIconName.Org,
         //#endif
@@ -156,7 +161,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
     {
         AuditAction.Created or AuditAction.MemberAdded or AuditAction.FeatureGranted => BitColor.Success,
         AuditAction.Deleted or AuditAction.SessionRevoked or AuditAction.MemberRemoved or AuditAction.FeatureRevoked => BitColor.Error,
-        AuditAction.Updated or AuditAction.QuotaChanged or AuditAction.PersonalDataExported => BitColor.Info,
+        AuditAction.Updated or AuditAction.QuotaChanged or AuditAction.PersonalDataExported or AuditAction.Viewed => BitColor.Info,
         AuditAction.SignInFailed or AuditAction.TwoFactorDisabled => BitColor.Warning,
         _ => BitColor.Tertiary
     };
@@ -215,6 +220,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
             AuditItemType.User => PageUrls.Users,
             AuditItemType.UserGroup => PageUrls.Roles,
             AuditItemType.Setting => PageUrls.AppSettings,
+            AuditItemType.BackgroundJob => PageUrls.BackgroundJobs,
             //#if (module == "Admin")
             AuditItemType.Product => $"{PageUrls.AddOrEditProduct}/{entry.ItemId}",
             AuditItemType.Category => PageUrls.Categories,
@@ -252,6 +258,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         "DescriptionText" => localizer[nameof(AppStrings.Description)],
         "IsActive" => localizer[nameof(AppStrings.Active)],
         "Value" => localizer[nameof(AppStrings.AuditFieldValue)],
+        "JobState" => localizer[nameof(AppStrings.AuditFieldJobState)],
         "CurrencyIso" or "CurrencySymbol" => localizer[nameof(AppStrings.AuditFieldCurrency)],
         "HasPrimaryImage" => localizer[nameof(AppStrings.AuditFieldPicture)],
         "PrimaryImageAltText" => localizer[nameof(AppStrings.AuditFieldPictureAltText)],
@@ -275,6 +282,7 @@ public sealed class AuditText(IStringLocalizer<AppStrings> localizer, TimeZoneSe
         return field switch
         {
             "Feature" => FeatureName(value),
+            "JobState" => new BackgroundJobsText(localizer, timeZone, timeProvider).StateLabel(value),
             "Method" => value switch
             {
                 "Password" => localizer[nameof(AppStrings.Password)],

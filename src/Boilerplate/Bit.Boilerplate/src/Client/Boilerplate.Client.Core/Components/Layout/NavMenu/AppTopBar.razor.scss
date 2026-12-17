@@ -1,0 +1,111 @@
+@import '../../../Styles/abstracts/_media-queries.scss';
+@import '../../../Styles/abstracts/_bit-css-variables.scss';
+
+// The sections read as text on the page, and a soft shade marks the one pointed at, open or shown
+.top-bar {
+    top: 0;
+    gap: 0.25rem;
+    width: 100%;
+    display: flex;
+    position: sticky;
+    align-items: center;
+    z-index: $bit-zindex-base;
+    padding: 0.5rem;
+    background-color: $bit-color-background-primary;
+    transition: box-shadow $bit-motion-duration $bit-motion-easing;
+    --bit-Button-text-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-active-color: #{$bit-color-foreground-primary};
+    --bit-Button-text-hover-background: #{$bit-color-background-secondary};
+    --bit-Button-text-active-background: #{$bit-color-background-tertiary};
+    --bit-DropMenu-text-color: #{$bit-color-foreground-primary};
+    --bit-DropMenu-text-hover-color: #{$bit-color-foreground-primary};
+    --bit-DropMenu-text-active-color: #{$bit-color-foreground-primary};
+    --bit-DropMenu-text-hover-background: #{$bit-color-background-secondary};
+    --bit-DropMenu-text-active-background: #{$bit-color-background-tertiary};
+
+    @include gt-sm {
+        gap: 0.5rem;
+        padding: 0.5rem 1.5rem;
+    }
+}
+
+// It stays at the top as the page scrolls, and lifts once the page leaves its top (BitAppShell's TrackScrollState)
+[data-bit-ash-scrolled] .top-bar {
+    box-shadow: $bit-box-shadow-appbar-top;
+}
+
+// The empty space support has a user tap seven times to open the dev tools (DiagnosticSpacer), as tall as the bar
+.diagnostic-space {
+    flex: 1 1 0;
+    display: flex;
+    align-self: stretch;
+}
+
+::deep .logo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+// The tenant's name gives way to the sections, cut short at its end
+::deep .tenant {
+    min-width: 0;
+    flex: 0 1 auto;
+    max-width: 14rem;
+    --bit-ActionButton-color: #{$bit-color-foreground-secondary};
+    --bit-ActionButton-icon-color: #{$bit-color-foreground-secondary};
+}
+
+.sheet-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+::deep .sheet-tenant {
+    min-width: 0;
+}
+
+::deep .sheet-version {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}
+
+.sections {
+    gap: 0.125rem;
+    display: flex;
+    align-items: center;
+
+    @include lt-md {
+        display: none;
+    }
+}
+
+::deep .section {
+    white-space: nowrap;
+}
+
+// The section of the page shown: a page of its own, or a menu, whose root reads the variable
+::deep .section.current,
+::deep .section-menu.current {
+    --bit-Button-text-background: #{$bit-color-background-secondary};
+    --bit-DropMenu-text-background: #{$bit-color-background-secondary};
+}
+
+::deep .menu-button {
+    @include gt-sm {
+        display: none;
+    }
+}
+
+.tiles {
+    gap: 0.125rem 0.5rem;
+    display: grid;
+    padding: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    &.wide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

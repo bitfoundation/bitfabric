@@ -15,6 +15,7 @@ using Boilerplate.Server.Api.Features.Categories;
 //#endif
 //#if (module == "Sales")
 using Boilerplate.Shared.Features.Products;
+using Boilerplate.Client.Core.Components.Pages.Home;
 //#endif
 //#if (signalR == true && module == "Admin")
 using Microsoft.AspNetCore.SignalR.Client;
@@ -222,12 +223,12 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
         Assert.AreEqual(productName, string.Join(", ", seenByTheMember.Select(p => p.Name)), "The member of a store is served that store's catalogue.");
 
-        // ProductsCarousel's query and ProductsSection's first page, asked by an anonymous visitor first: answered with the
-        // main store's catalogue, and stored.
+        // ProductsCarousel's query and ProductsSection's first page and categories, asked by an anonymous visitor first:
+        // answered with the main store's catalogue, and stored.
         ODataQuery[] homeQueries =
         [
-            new() { Top = 6, OrderBy = nameof(ProductDto.Name) },
-            new() { Top = 10, Skip = 0, OrderBy = nameof(ProductDto.Name) }
+            new() { Top = 6, OrderBy = $"{nameof(ProductDto.ShortId)} desc" },
+            new() { Top = ProductsSection.PageSize, Skip = 0, OrderBy = nameof(ProductDto.Name) }
         ];
 
         await using (var anonymousClient = server.CreateAppClient())
@@ -236,6 +237,8 @@ public partial class ATenantSeesOnlyItsOwnDataTests
             {
                 await anonymousClient.GetController<IProductViewController>().WithQuery(query.ToString()).Get(cancellationToken);
             }
+
+            await anonymousClient.GetController<IProductViewController>().GetCategories(cancellationToken);
         }
 
         foreach (var query in homeQueries)
@@ -244,6 +247,10 @@ public partial class ATenantSeesOnlyItsOwnDataTests
 
             Assert.AreEqual(productName, string.Join(", ", seenOnHome.Select(p => p.Name)), $"'{query}' answered the member with the answer stored for the anonymous visitor.");
         }
+
+        var categoriesSeenOnHome = await memberClient.GetController<IProductViewController>().GetCategories(cancellationToken);
+
+        Assert.AreEqual(category.Name, string.Join(", ", categoriesSeenOnHome.Select(c => c.Name)), "The home page's categories answered the member with the answer stored for the anonymous visitor.");
 
         // The sitemap is anonymous, so it is the host's store's, and advertises nothing of hers.
         using var httpClient = new HttpClient { BaseAddress = server.WebAppAddress };

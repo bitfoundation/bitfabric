@@ -88,7 +88,7 @@ public class ShiftsUITests : ShowcaseUITest
 
     private static string Short(DateTime date) => date.ToString("MMM d, yyyy", CultureInfo.CurrentCulture);
 
-    /// <summary>Closes a dropdown's panel by pressing the page beside it, as its close button is under a device's status bar.</summary>
+    /// <summary>Closes a dropdown's panel by pressing the page beside it.</summary>
     private async Task PressBesideThePanel()
     {
         var overlay = View().Locator(".bit-drp-ovl").Locator("visible=true");
