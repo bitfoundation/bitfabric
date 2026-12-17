@@ -953,13 +953,19 @@ public static partial class ToolCatalog
         private static string PodmanInstallPath(CliEnvironment environment)
             => Path.Combine(environment.GetVariable("LOCALAPPDATA") ?? Path.Combine(environment.HomeDirectory, "AppData", "Local"), "Programs", "Podman", "podman.exe");
 
+        /// <summary>
+        /// Docker Desktop's launcher, at the root of the installation whose resources\bin has the docker on PATH, then where
+        /// Windows says it is installed, then in Program Files. The folders above docker.exe are tried from the root down:
+        /// resources has a command-line tool named Docker desktop.exe (Docker Desktop 4.103), which Windows' file names, blind
+        /// to case, would take for the launcher, and which starts nothing (bitfabric#825).
+        /// </summary>
         private static string? FindDockerDesktop(ToolContext context)
         {
             var folders = new List<string?>();
 
             for (var folder = Path.GetDirectoryName(context.Runner.FindExecutable("docker")); folder is not null && folders.Count < 3; folder = Path.GetDirectoryName(folder))
             {
-                folders.Add(folder);
+                folders.Insert(0, folder);
             }
 
             folders.Add(OperatingSystem.IsWindows() ? RegisteredDockerDesktop() : null);

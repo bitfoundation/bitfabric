@@ -253,6 +253,26 @@ public class ToolTests
     }
 
     [TestMethod]
+    public async Task DockerDesktopsLauncher_Should_BeStarted_NotTheToolOfTheSameNameInItsResources()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        AllInstalled(host.Runner);
+        host.Runner.On("docker", "version", 1, "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine");
+        var installation = Directory.CreateDirectory(Path.Combine(host.Root, "Apps", "Docker")).FullName;
+        var launcher = Path.Combine(installation, "Docker Desktop.exe");
+        File.WriteAllText(launcher, "");
+        var resources = Directory.CreateDirectory(Path.Combine(installation, "resources")).FullName;
+        // Docker Desktop 4.103 names it Docker desktop.exe, which Windows finds by the launcher's name.
+        File.WriteAllText(Path.Combine(resources, "Docker Desktop.exe"), "");
+        host.Runner.Executables["docker"] = Path.Combine(Directory.CreateDirectory(Path.Combine(resources, "bin")).FullName, "docker.exe");
+
+        var docker = (await CheckAsync(host, new ToolNeeds { Aspire = true, ContainersRequired = true })).Single(c => c.Tool.Id == "docker");
+
+        Assert.AreEqual("Start Docker Desktop", docker.Action?.Title);
+        Assert.AreEqual($"Start-Process -FilePath '{launcher}'", docker.Action!.Commands[0].Arguments[^1], "The tool in resources exits at once and starts nothing (bitfabric#825).");
+    }
+
+    [TestMethod]
     public async Task DockerDesktopThatDoesntAnswer_Should_SayWhatItMayBeWaitingFor()
     {
         using var host = new TestHost(HostOs.Windows);
