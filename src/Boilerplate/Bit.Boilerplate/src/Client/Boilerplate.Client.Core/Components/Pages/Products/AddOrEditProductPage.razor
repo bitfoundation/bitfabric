@@ -41,6 +41,7 @@
 
                 <BitStack FillContent>
                     <BitTextField @bind-Value="product.Name"
+                                  Class="app-latin-digits"
                                   AutoComplete="@BitAutoCompleteValue.Off"
                                   Label="@Localizer[(nameof(AppStrings.Name))]"
                                   Placeholder="@Localizer[nameof(AppStrings.EnterProductName)]" />
@@ -49,6 +50,7 @@
                     <BitDropdown @bind-Value="selectedCategoryId"
                                  Responsive
                                  Items="allCategoryList"
+                                 Classes="@(new() { TextContainer = "app-latin-digits", ItemText = "app-latin-digits" })"
                                  Label="@Localizer[(nameof(AppStrings.Category))]"
                                  Placeholder="@Localizer[(nameof(AppStrings.SelectCategory))]"
                                  OnSelectItem="((BitDropdownItem<string> item) => { product.CategoryId = Guid.Parse(item.Value!); product.CategoryName = item.Text; })" />
@@ -61,6 +63,7 @@
                     <ValidationMessage For="() => product.Price" />
 
                     <BitRichTextEditor Toolbar="BitRichTextEditorToolbar.AllExtended"
+                                       Class="app-latin-digits"
                                        @bind-Value="product.DescriptionHTML"
                                        @ref="bitRichTextEditor"
                                        MaxLength="4096"

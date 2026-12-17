@@ -18,6 +18,14 @@
         background-color: $bit-color-background-secondary;
     }
 
+    .product-header {
+        gap: 0.25rem;
+        min-width: 0;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+    }
+
     .product-name {
         overflow: hidden;
         display: -webkit-box;

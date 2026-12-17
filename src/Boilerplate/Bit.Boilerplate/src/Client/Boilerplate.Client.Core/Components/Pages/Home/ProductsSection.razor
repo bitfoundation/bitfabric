@@ -3,7 +3,7 @@
 
 <section @ref="sectionRef" class="products-section" aria-labelledby="products-section-title">
     <div class="header">
-        <BitText Typography="BitTypography.H5" Element="h2" Id="products-section-title">@Title</BitText>
+        <BitText Typography="BitTypography.H5" Element="h2" Id="products-section-title" Class="@(TitleIsCategoryName ? "app-latin-digits" : null)">@Title</BitText>
         @if (CountText is not null)
         {
             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@CountText</BitText>
@@ -26,6 +26,7 @@
             {
                 <BitTag @key="category.Id"
                         Text="@category.Name"
+                        Class="app-latin-digits"
                         Selected="selectedCategory?.Id == category.Id"
                         SelectedChanged="WrapHandled((bool selected) => SelectCategory(selected ? category : null))" />
             }

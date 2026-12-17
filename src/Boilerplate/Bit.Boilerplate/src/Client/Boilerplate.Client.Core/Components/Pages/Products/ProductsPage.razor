@@ -48,10 +48,12 @@
                              Loading="isLoading">
                     <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Name)]"
                                        Property="p => p.Name"
+                                       CellClass="app-latin-digits"
                                        RowHeader />
 
                     <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Category)]"
                                        Property="p => p.CategoryName"
+                                       CellClass="app-latin-digits"
                                        Width="200px" />
 
                     <BitDataGridColumn Title="@($"{Localizer[nameof(AppStrings.Price)]} ({CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol})")"

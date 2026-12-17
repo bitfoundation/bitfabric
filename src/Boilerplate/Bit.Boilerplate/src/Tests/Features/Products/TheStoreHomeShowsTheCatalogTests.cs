@@ -99,6 +99,56 @@ public class TheStoreHomeShowsTheCatalogTests : AppPageTest
         await AssertTheArrowsAreClearOfThePictures(spotlight);
     }
 
+    /// <summary>
+    /// In Persian the app draws 0-9 as Persian digits (See _rtl-fonts.scss), which suits a price but not a name the store
+    /// typed: "BMW X3 SAV" read "BMW X۳ SAV" on its card.
+    /// </summary>
+    [TestMethod]
+    public async Task ProductAndCategoryNames_Should_KeepTheDigitsTheyWereTypedWith_InPersian()
+    {
+        if (CultureInfoManager.InvariantGlobalization)
+        {
+            Assert.Inconclusive("The app runs in one language only.");
+        }
+
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(cancellationToken);
+
+        await Page.SetViewportSizeAsync(1366, 900);
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{Persian.Name}{PageUrls.Home}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var allProducts = Page.GetByRole(AriaRole.Region, new() { Name = InPersian(nameof(AppStrings.StoreAllProducts)), Exact = true });
+        var card = allProducts.GetByRole(AriaRole.Listitem).Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Name = "BMW X3 SAV", Level = 3, Exact = true }) });
+        var name = card.GetByRole(AriaRole.Heading);
+        var price = card.GetByRole(AriaRole.Paragraph);
+        var category = Page.GetByRole(AriaRole.Group, new() { Name = InPersian(nameof(AppStrings.StoreShopByCategory)), Exact = true })
+                           .GetByRole(AriaRole.Button, new() { Name = "BMW", Exact = true });
+
+        await AssertDrawnAsTyped(name);
+        await AssertDrawnAsTyped(category);
+        Assert.AreEqual(PersianDigitsFont, await FirstFont(price), "The price no longer shows the page's own digits, so the page proves nothing.");
+
+        async Task AssertDrawnAsTyped(ILocator text)
+        {
+            await Expect(text).ToBeVisibleAsync();
+            Assert.IsTrue(await text.EvaluateAsync<bool>("element => element.closest('.app-latin-digits') !== null"), $"\"{await text.TextContentAsync()}\" isn't in app-latin-digits.");
+            Assert.AreNotEqual(PersianDigitsFont, await FirstFont(text), $"\"{await text.TextContentAsync()}\" is drawn with Persian digits.");
+        }
+    }
+
+    private const string PersianDigitsFont = "Vazirmatn FD Digits";
+
+    private static readonly CultureInfo Persian = CultureInfo.GetCultureInfo("fa-IR");
+
+    private static string InPersian(string key) => AppStrings.ResourceManager.GetString(key, Persian)!;
+
+    /// <summary>The first font of the element's font-family, which draws 0-9 whenever it has them.</summary>
+    private static async Task<string> FirstFont(ILocator element) =>
+        (await element.EvaluateAsync<string>("element => getComputedStyle(element).fontFamily")).Split(',')[0].Trim().Trim('"', '\'');
+
     /// <summary>The names on the product cards in <paramref name="scope"/>, those of the spotlight's other slides with them.</summary>
     private static ILocator ProductNames(ILocator scope) => scope.GetByRole(AriaRole.Heading, new() { Level = 3, IncludeHidden = true });
 

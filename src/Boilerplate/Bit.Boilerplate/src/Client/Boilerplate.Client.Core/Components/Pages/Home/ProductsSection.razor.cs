@@ -34,6 +34,8 @@ public partial class ProductsSection
         ? Localizer[nameof(AppStrings.StoreSearchResults), SearchText]
         : selectedCategory?.Name ?? Localizer[nameof(AppStrings.StoreAllProducts)];
 
+    private bool TitleIsCategoryName => string.IsNullOrEmpty(SearchText) && selectedCategory is not null;
+
     /// <summary>How many products the shopper is looking at, which the categories tell while nothing is searched for.</summary>
     private string? CountText
     {
