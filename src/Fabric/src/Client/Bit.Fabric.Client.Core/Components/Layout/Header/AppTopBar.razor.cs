@@ -190,21 +190,28 @@ public partial class AppTopBar
             isSheetOpen = false;
             WatchNavigation();
 
-            if (pendingAddress is not null)
+            if (pendingAddress is not null || pendingSignIn)
             {
-                var address = pendingAddress;
+                var (address, state, signIn) = (pendingAddress, pendingState, pendingSignIn);
                 pendingAddress = null;
-                NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = pendingState });
-            }
-
-            if (pendingSignIn)
-            {
                 pendingSignIn = false;
-                // After every other listener of this change, the sign in popup's own among them
+
+                // Once Blazor is done with this back: it records where a back landed only after its listeners return, so an
+                // entry added from here would be numbered after the sheet's, and the next back would go nowhere. The sign in popup,
+                // which closes as the address changes, has had this change by then too.
                 _ = InvokeAsync(WrapHandled(async () =>
                 {
                     await Task.Yield();
-                    await OnSignIn.InvokeAsync();
+
+                    if (address is not null)
+                    {
+                        NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = state });
+                    }
+
+                    if (signIn)
+                    {
+                        await OnSignIn.InvokeAsync();
+                    }
                 }));
             }
         }

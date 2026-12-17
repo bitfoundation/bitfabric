@@ -36,38 +36,43 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await BitOtpInputUtils.FillOtpInputs(Page, AuthenticatorCode(sharedKey));
         await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.TwoFactorAuthenticationEnabled)).ToBeVisibleAsync();
 
-        await SignOut();
+        // That signs her out of all her devices, this one included, within a few minutes, as the app warns her, so she goes
+        // on in another browser, whatever time this one has left.
+        await using var freshBrowser = await NewBrowserContext(server);
+        var freshPage = await freshBrowser.NewPageAsync();
+        await freshPage.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await freshPage.WaitForBlazorInteractive();
 
         // Her password is no longer enough: the app asks for the authenticator's code.
-        await SubmitPassword(user);
-        var secondFactorStep = Page.GetByText(AppStrings.TfaPanelTitle, new() { Exact = true });
+        await SubmitPassword(freshPage, user);
+        var secondFactorStep = freshPage.GetByText(AppStrings.TfaPanelTitle, new() { Exact = true });
         await Expect(secondFactorStep).ToBeVisibleAsync();
 
         // The browser's back button closes that question and leaves her on the sign-in form, not on the page before.
-        await Page.GoBackAsync(new() { WaitUntil = WaitUntilState.Commit });
+        await freshPage.GoBackAsync(new() { WaitUntil = WaitUntilState.Commit });
         await Expect(secondFactorStep).ToBeHiddenAsync();
-        await Expect(Page.GetByPlaceholder(AppStrings.PasswordPlaceholder)).ToBeVisibleAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase));
+        await Expect(freshPage.GetByPlaceholder(AppStrings.PasswordPlaceholder)).ToBeVisibleAsync();
+        await Expect(freshPage).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.SignIn), RegexOptions.IgnoreCase));
 
         // With the code, she is in.
-        await SubmitPassword(user);
+        await SubmitPassword(freshPage, user);
         await Expect(secondFactorStep).ToBeVisibleAsync();
-        await BitOtpInputUtils.FillOtpInputs(Page, AuthenticatorCode(sharedKey));
-        await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
-        await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(user.Email);
+        await BitOtpInputUtils.FillOtpInputs(freshPage, AuthenticatorCode(sharedKey));
+        await Expect(freshPage).ToHaveURLAsync(server.WebAppAddress.ToString());
+        await Expect(freshPage.Locator(".bit-prs.persona").First).ToContainTextAsync(user.Email);
 
         // A two-factor sign-in counts as a recent proof, so turning two-factor off asks for no code...
-        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}");
-        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.TfaDisable2faHeader, Exact = true }).ClickAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaDisable2faButtonText }).ClickAsync();
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.TwoFactorAuthenticationDisabled)).ToBeVisibleAsync();
+        await freshPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}");
+        await freshPage.GetByRole(AriaRole.Tab, new() { Name = AppStrings.TfaDisable2faHeader, Exact = true }).ClickAsync();
+        await freshPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaDisable2faButtonText }).ClickAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(freshPage, AppStrings.TwoFactorAuthenticationDisabled)).ToBeVisibleAsync();
 
         // ...and neither does deleting the account, which signs her out.
-        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
-        await Page.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
-        await Expect(Page).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
+        await freshPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
+        await freshPage.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
+        await freshPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
+        await freshPage.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
+        await Expect(freshPage).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
         var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured;
         Assert.ContainsSingle(email => email.IsTo(user.Email) && email.Kind is CapturedEmailKind.ElevatedAccess, emails,
@@ -78,27 +83,16 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
     /// Types her e-mail and password on the sign-in page, opened inside the app so that the browser's back button stays
     /// inside it too.
     /// </summary>
-    private async Task SubmitPassword(TestUser user)
+    private static async Task SubmitPassword(IPage page, TestUser user)
     {
-        await Page.GoToInApp(PageUrls.SignIn);
+        await page.GoToInApp(PageUrls.SignIn);
 
         // The panel enables this button once it holds the address, so it says the app, not just the page, has it.
-        var emailAccepted = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
-        await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(user.Password);
+        var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
+        await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(user.Password);
 
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
-    }
-
-    private async Task SignOut()
-    {
-        await AppMenuUtils.ClickItem(Page, AppStrings.SignOut);
-
-        // The confirmation's button has the menu item's name, so it is looked for in the confirmation.
-        await Expect(Page.GetByText(AppStrings.SignOutPrompt)).ToBeVisibleAsync();
-        await Page.GetByRole(AriaRole.Alertdialog, new() { Name = AppStrings.SignOut }).GetByRole(AriaRole.Button, new() { Name = AppStrings.SignOut, Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator("header").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).First).ToBeVisibleAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
     }
 
     /// <summary>The code an authenticator app shows for the shared key: TOTP, as ASP.NET Core Identity's authenticator uses.</summary>

@@ -107,9 +107,10 @@ public class SalesTopBarTests : AppPageTest
         await ExpectTheComingSoonPage(AppStrings.NavMenuDiscounts, PageUrls.Discounts);
         await Expect(Sheet()).ToHaveCountAsync(0);
 
-        // Back from the page picked returns to the page the sheet opened on, with the sheet closed.
+        // Back from the page picked returns to the page the sheet opened on, with the sheet closed, and the app shows it.
         await Page.GoBackAsync();
         await Expect(Page).ToHaveURLAsync(home);
+        await Expect(Page.GetByText(AppStrings.StoreHeroMessage)).ToBeVisibleAsync();
         await Expect(Sheet()).ToHaveCountAsync(0);
 
         // Signed out, the sheet's foot has Sign in, with the sign-in page's arrow at its end, above the app's version. Sign in

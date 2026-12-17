@@ -244,21 +244,28 @@ public partial class AppTopBar
             isSheetOpen = false;
             WatchNavigation();
 
-            if (pendingAddress is not null)
+            if (pendingAddress is not null || pendingSignIn)
             {
-                var address = pendingAddress;
+                var (address, state, signIn) = (pendingAddress, pendingState, pendingSignIn);
                 pendingAddress = null;
-                NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = pendingState });
-            }
-
-            if (pendingSignIn)
-            {
                 pendingSignIn = false;
-                // After every other handler of this navigation, SignInModalService's among them, which closes its dialog on any.
+
+                // Once Blazor is done with this back: it records where a back landed only after its listeners return, so an
+                // entry added from here would be numbered after the sheet's, and the next back would go nowhere. SignInModalService,
+                // which closes its dialog on any navigation, has had this one by then too.
                 _ = InvokeAsync(WrapHandled(async () =>
                 {
                     await Task.Yield();
-                    await signInModalService.SignIn();
+
+                    if (address is not null)
+                    {
+                        NavigationManager.NavigateTo(address, new NavigationOptions { HistoryEntryState = state });
+                    }
+
+                    if (signIn)
+                    {
+                        await signInModalService.SignIn();
+                    }
                 }));
             }
         }
