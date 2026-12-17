@@ -249,6 +249,8 @@ public static partial class MauiProgram
 
             webView.HapticFeedbackEnabled = false;
 
+            AndroidX.Core.View.ViewCompat.SetOnApplyWindowInsetsListener(webView, new Platforms.Android.WebViewInsetsListener());
+
             Android.Webkit.WebSettings settings = webView.Settings;
 
             settings.AllowFileAccessFromFileURLs =
