@@ -1,8 +1,8 @@
 @inherits AppComponentBase
 
-@if (notes is not null)
+@if (frame is not null)
 {
-    var title = Frame.Title;
+    var title = frame.Title;
     var closeTitle = Localizer[nameof(AppStrings.Close)].Value;
 
     @* In an element of its own, so the styles of the class passed to the button reach it *@
@@ -30,7 +30,7 @@
                             }
                         </div>
                         <div class="st-head">
-                            <span class="st-badge">bit Fabric @Major</span>
+                            <span class="st-badge">bit Fabric @frame.Major</span>
                             <span class="st-group">@stories[storyPage - 1].Group</span>
                             <BitButton Variant="BitVariant.Text" Color="BitColor.SecondaryForeground" IconName="@BitIconName.Cancel"
                                        Class="rn-close" Title="@closeTitle" AriaLabel="@closeTitle" OnClick="WrapHandled(Close)" />
@@ -40,10 +40,10 @@
                     <BitCarousel @ref="carousel" @bind-SelectedPage="storyPage" HideDots HideNextPrev Class="st-carousel">
                         <BitCarouselItem>
                             <div class="st-slide st-intro">
-                                <span class="st-eleven" aria-hidden="true">@Major</span>
+                                <span class="st-eleven" aria-hidden="true">@frame.Major</span>
                                 <BitText Element="h2" Class="st-title">@title</BitText>
-                                <p class="st-text">@Frame.Lead</p>
-                                <BitLink Href="@PageUrl" Class="st-page">@Localizer[nameof(AppStrings.NewProjectReleasePage)]</BitLink>
+                                <p class="st-text">@frame.Lead</p>
+                                <BitLink Href="@ReleasesUrl" Class="st-page">@Localizer[nameof(AppStrings.ReleasesEveryVersion)]</BitLink>
                             </div>
                         </BitCarouselItem>
                         @foreach (var story in stories.Skip(1))
@@ -71,11 +71,11 @@
                         }
                         else if (CtaUrl is null)
                         {
-                            <BitButton Class="rn-start" OnClick="WrapHandled(Close)">@Frame.CtaText</BitButton>
+                            <BitButton Class="rn-start" OnClick="WrapHandled(Close)">@frame.CtaText</BitButton>
                         }
                         else
                         {
-                            <BitButton Class="rn-start" Href="@CtaUrl">@Frame.CtaText</BitButton>
+                            <BitButton Class="rn-start" Href="@CtaUrl">@frame.CtaText</BitButton>
                         }
                     </div>
                 </div>
@@ -88,22 +88,16 @@
         @* Pre-rendered for crawlers and the page's Markdown copy, as /new does its wizard's other steps: the pill is a button, which the copy leaves out. *@
         <section hidden aria-label="@title">
             <h2>@title</h2>
-            <p>@Frame.Lead <BitLink Href="@PageUrl">@Localizer[nameof(AppStrings.NewProjectReleasePage)]</BitLink></p>
-            @foreach (var group in notes.Groups)
-            {
-                <section>
-                    <h3>@group.Title</h3>
-                    <ul>
-                        @foreach (var highlight in group.Highlights)
-                        {
-                            <li>
-                                <b>@highlight.Title</b>
-                                <p>@highlight.Text</p>
-                            </li>
-                        }
-                    </ul>
-                </section>
-            }
+            <p>@frame.Lead <BitLink Href="@ReleasesUrl">@Localizer[nameof(AppStrings.ReleasesEveryVersion)]</BitLink></p>
+            <ul>
+                @foreach (var story in frame.Stories)
+                {
+                    <li>
+                        <b>@story.Title</b>
+                        <p>@story.Text</p>
+                    </li>
+                }
+            </ul>
         </section>
     }
 }

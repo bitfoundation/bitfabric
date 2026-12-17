@@ -12499,9 +12499,6 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>Alle auf einer Seite ansehen</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>Versionshinweise</value>
   </data>

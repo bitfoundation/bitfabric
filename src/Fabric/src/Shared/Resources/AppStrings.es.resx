@@ -12499,9 +12499,6 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>Míralas todas en una página</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>Notas de la versión</value>
   </data>

@@ -22,9 +22,6 @@ public partial class ReleaseNotesDto : ReleaseVersionDto
     /// <summary>The language the highlights are in: en or fa.</summary>
     public string Language { get; set; } = "en";
 
-    /// <summary>What the site's stories show around the highlights; a stable version has it.</summary>
-    public ReleaseStoriesDto? Stories { get; set; }
-
     /// <summary>The highlights as Markdown: a <c>###</c> heading per group, then a <c>- **Title**: text</c> line per highlight.</summary>
     public string Highlights { get; set; } = default!;
 
@@ -33,12 +30,18 @@ public partial class ReleaseNotesDto : ReleaseVersionDto
 }
 
 /// <summary>
-/// The stories' frame around the highlights: the pill's and the opening story's title and line, and the last story's call to
-/// action, so the stories look the same whichever version they show.
+/// The stories the site's "New" pill opens: the most important things of a major version, from several of its releases, in
+/// order of importance, with the pill's and the opening story's title and line and the last story's call to action.
 /// </summary>
 public partial class ReleaseStoriesDto
 {
-    /// <summary>Such as "bit Fabric 11 has been released".</summary>
+    /// <summary>The major version they are about, such as 11, which their badge shows.</summary>
+    public int Major { get; set; }
+
+    /// <summary>The language they are in: en or fa.</summary>
+    public string Language { get; set; } = "en";
+
+    /// <summary>Such as "bit Fabric 11.2 has been released".</summary>
     public string Title { get; set; } = default!;
 
     public string Lead { get; set; } = default!;
@@ -48,6 +51,16 @@ public partial class ReleaseStoriesDto
 
     /// <summary>The page it leads to, without a culture, such as /new.</summary>
     public string CtaUrl { get; set; } = default!;
+
+    /// <summary>A story each, in the order they show.</summary>
+    public List<ReleaseStoryDto> Stories { get; set; } = [];
+}
+
+/// <summary>One story: a highlight, with the label of the group it belongs to.</summary>
+public partial class ReleaseStoryDto : ReleaseHighlightDto
+{
+    /// <summary>Such as "In your app".</summary>
+    public string Group { get; set; } = default!;
 }
 
 /// <summary>Highlights that belong together, such as those for going live.</summary>

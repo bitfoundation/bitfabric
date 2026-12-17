@@ -116,11 +116,6 @@
     {
         "version": "11.1.0",
         "releasedOn": "2026-12-10",
-        "stories": {
-            "title": { "en": "bit Fabric 11.1 has been released", "fa": "bit Fabric 11.1 منتشر شد" },
-            "lead": { "en": "What's new for you in this release, in short.", "fa": "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." },
-            "cta": { "text": { "en": "Start my project", "fa": "پروژه‌ام را شروع کنم" }, "url": "/new" }
-        },
         "groups": [
             {
                 "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
@@ -402,11 +397,6 @@
     {
         "version": "11.0.0",
         "releasedOn": "2026-12-02",
-        "stories": {
-            "title": { "en": "bit Fabric 11 has been released", "fa": "bit Fabric 11 منتشر شد" },
-            "lead": { "en": "What's new for you in this release, in short.", "fa": "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." },
-            "cta": { "text": { "en": "Start my project", "fa": "پروژه‌ام را شروع کنم" }, "url": "/new" }
-        },
         "groups": [
             {
                 "title": { "en": "Starting and building", "fa": "شروع و ساختن" },

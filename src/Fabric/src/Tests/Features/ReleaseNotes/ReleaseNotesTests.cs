@@ -7,9 +7,9 @@ namespace Bit.Fabric.Tests.Features.ReleaseNotes;
 
 /// <summary>
 /// bit Fabric's release notes api, as anyone reads it without signing in (bitfabric-internal/specs/home-page.md, "The release
-/// notes"): the versions newest first, a version's highlights in English or Persian, as Markdown and by group, and the newest
-/// stable version's for the site's stories. Its source, release-notes.json, is checked too, since the release-notes skill
-/// edits it by hand for every release.
+/// notes"): the versions newest first, a version's highlights in English or Persian, as Markdown and by group, and the site's
+/// stories, which have a list of their own. Their sources, release-notes.json and release-stories.json, are checked too,
+/// since they are edited by hand.
 /// </summary>
 [TestClass]
 public class ReleaseNotesTests
@@ -44,10 +44,6 @@ public class ReleaseNotesTests
         Assert.AreEqual("Devices3", english.Groups[0].Highlights[0].Icon);
         Assert.StartsWith("### Starting and building\n\n- **See every page before it's built**: Your project's Workbench shows every page", english.Highlights, "The highlights as Markdown, the way a GitHub release's Key Highlights read.");
         Assert.HasCount(english.Groups.Sum(group => group.Highlights.Count), Regex.Matches(english.Highlights, @"(?m)^- \*\*"), "A line per highlight.");
-        Assert.IsNotNull(english.Stories, "A stable version has the stories' frame.");
-        Assert.AreEqual("bit Fabric 11 has been released", english.Stories.Title);
-        Assert.AreEqual("Start my project", english.Stories.CtaText);
-        Assert.AreEqual(PageUrls.NewProject, english.Stories.CtaUrl);
 
         var persian = await releaseNotes.GetNotes("11.0.0-pre-26", "fa-IR", TestContext.CancellationToken);
         Assert.AreEqual("fa", persian.Language);
@@ -55,17 +51,56 @@ public class ReleaseNotesTests
         Assert.AreEqual("شروع و ساختن", persian.Groups[0].Title);
         Assert.Contains("### شروع و ساختن", persian.Highlights);
         Assert.Contains("Claude Code", persian.Highlights, "Persian keeps the names in English.");
-        Assert.IsNull(persian.Stories, "The stories show a stable version only.");
-        Assert.AreEqual("پروژه‌ام را شروع کنم", (await releaseNotes.GetNotes("11.0.0", "fa-IR", TestContext.CancellationToken)).Stories!.CtaText);
 
         Assert.AreEqual("en", (await releaseNotes.GetNotes("11.0.0", "de-DE", TestContext.CancellationToken)).Language, "A language without notes of its own gets English.");
 
-        var latest = await releaseNotes.GetLatest("en-US", TestContext.CancellationToken);
-        Assert.AreEqual("11.1.0", latest.Version, "The newest stable version, as GitHub's Latest is.");
-        Assert.AreEqual((await releaseNotes.GetNotes("11.1.0", "en-US", TestContext.CancellationToken)).Highlights, latest.Highlights);
-
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetNotes("9.9.9", "en", TestContext.CancellationToken));
         await Assert.ThrowsExactlyAsync<ResourceNotFoundException>(() => releaseNotes.GetNotes("v-11.0.0", "en", TestContext.CancellationToken), "A version by bit.json's spelling alone: each has one address.");
+    }
+
+    /// <summary>
+    /// The site's stories (2026-12-17, bitfoundation/bitfabric#815): the founder's picks of bit Fabric 11's highlights, from
+    /// several versions, in order of importance, opened by a new one on speed, in English or Persian, with their frame.
+    /// </summary>
+    [TestMethod]
+    public async Task TheApi_Should_GiveTheStoriesInTheirOwnOrder_InEnglishOrPersian()
+    {
+        await using var server = new AppTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+        await using var anonymous = server.CreateAppClient();
+        var releaseNotes = anonymous.GetController<IReleaseNotesController>();
+
+        var english = await releaseNotes.GetStories("en-US", TestContext.CancellationToken);
+        Assert.AreEqual(11, english.Major);
+        Assert.AreEqual("en", english.Language);
+        Assert.AreEqual("bit Fabric 11.2 has been released", english.Title);
+        Assert.AreEqual("Start my project", english.CtaText);
+        Assert.AreEqual(PageUrls.NewProject, english.CtaUrl);
+        Assert.AreSequenceEqual(new[]
+        {
+            "Your apps open instantly, on every platform",
+            "See every page before it's built",
+            "Your AI builds on what your app already has",
+            "Your app looks at home on every device",
+            "Your app, your server",
+            "Go live at low cost",
+            "Always up, and you hear it first",
+            "Find out what your app is missing, free",
+            "Sign in with one tap",
+            "Bring what you already have",
+            "Change your app without a release"
+        }, english.Stories.Select(story => story.Title).ToArray(), "The founder's order, not the versions'.");
+        Assert.AreEqual("In your app", english.Stories[0].Group);
+        Assert.AreEqual("SpeedHigh", english.Stories[0].Icon);
+
+        var persian = await releaseNotes.GetStories("fa-IR", TestContext.CancellationToken);
+        Assert.AreEqual("fa", persian.Language);
+        Assert.AreEqual("bit Fabric 11.2 منتشر شد", persian.Title);
+        Assert.AreEqual("پروژه‌ام را شروع کنم", persian.CtaText);
+        Assert.HasCount(english.Stories.Count, persian.Stories);
+        Assert.AreEqual("در اپ شما", persian.Stories[0].Group);
+
+        Assert.AreEqual("en", (await releaseNotes.GetStories("de-DE", TestContext.CancellationToken)).Language, "A language without stories of its own gets English.");
     }
 
     /// <summary>
@@ -98,18 +133,37 @@ public class ReleaseNotesTests
             }
         }
 
-        foreach (var stable in ReleaseNotesCatalog.All.Where(notes => notes.IsPrerelease is false))
-        {
-            Assert.IsNotNull(stable.Stories, $"{stable.Version}, a stable version, has the stories' title, line and call to action.");
-            foreach (var text in new[] { stable.Stories.Title, stable.Stories.Lead, stable.Stories.Cta.Text })
-            {
-                Assert.IsFalse(string.IsNullOrWhiteSpace(text.En) || string.IsNullOrWhiteSpace(text.Fa), $"{stable.Version}'s stories say \"{text.En}\" in English and Persian.");
-            }
-            Assert.StartsWith("/", stable.Stories.Cta.Url, $"{stable.Version}'s call to action leads to a page of the site.");
-        }
-
         Assert.IsFalse(ReleaseNotesCatalog.Latest.IsPrerelease);
         Assert.AreEqual(ReleaseNotesCatalog.All[0], ReleaseNotesCatalog.Newest);
+    }
+
+    /// <summary>
+    /// release-stories.json, edited by hand when the founder picks the stories again: every text in English and Persian,
+    /// an icon the app has, a call to action to a page of the site, and the major version bit Fabric's newest release is on,
+    /// so a new major version's first notes ask for its own stories.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public void TheStoriesFile_Should_GiveEveryStoryInEnglishAndPersian_ForTheNewestMajorVersion()
+    {
+        var icons = typeof(BitIconName).GetFields(BindingFlags.Public | BindingFlags.Static).Select(field => field.Name).ToHashSet(StringComparer.Ordinal);
+        var stories = ReleaseStoriesCatalog.Stories;
+
+        Assert.AreEqual(ReleaseNotesCatalog.Newest.Version.Split('.')[0], stories.Major.ToString(CultureInfo.InvariantCulture), "The stories are about the major version of the newest release.");
+        Assert.IsNotEmpty(stories.Stories);
+        Assert.StartsWith("/", stories.Cta.Url, "The call to action leads to a page of the site.");
+
+        foreach (var text in new[] { stories.Title, stories.Lead, stories.Cta.Text }.Concat(stories.Stories.SelectMany(story => new[] { story.Group, story.Title, story.Text })))
+        {
+            Assert.IsFalse(string.IsNullOrWhiteSpace(text.En), "A story's text without its English.");
+            Assert.MatchesRegex(@"\p{IsArabic}", text.Fa, $"\"{text.En}\" is in Persian.");
+        }
+
+        foreach (var story in stories.Stories)
+        {
+            Assert.Contains(story.Icon, icons, $"\"{story.Title.En}\" has an icon the app has.");
+        }
+
+        Assert.HasCount(stories.Stories.Length, stories.Stories.Select(story => story.Title.En).Distinct(), "A story once.");
     }
 
     /// <summary>

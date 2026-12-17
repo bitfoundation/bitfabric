@@ -176,8 +176,8 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// no empty line between them, so a list cut at its empty lines lost an item's words and the next item's heading where they
     /// repeated, and an agent page's cost read the server's price under bit Fabric's name (bitfoundation/bitfabric#262).
     /// A block repeats when its words do, whatever Markdown marks them as and whichever of its page's sources it cites, like
-    /// the latest release's highlights on the home page and on their version's page; so does a block of nothing but links
-    /// given before, like each agent page's links to the others. The page's title and address, its first block, always stay,
+    /// the release stories on the home page and on /new; so does a block of nothing but links given before, like each agent
+    /// page's links to the others. The page's title and address, its first block, always stay,
     /// and so does a short block, unless it sits between two that go: a price between its heading and its list would read
     /// as the price of what comes before them.
     /// </summary>

@@ -1918,9 +1918,6 @@
     <data name="NewProjectReleaseNew" xml:space="preserve">
       <value>تازه</value>
     </data>
-    <data name="NewProjectReleasePage" xml:space="preserve">
-      <value>همه را در یک صفحه ببینید</value>
-    </data>
     <data name="ReleasesEyebrow" xml:space="preserve">
       <value>یادداشت‌های انتشار</value>
     </data>

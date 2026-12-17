@@ -12499,9 +12499,6 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>सब एक ही पेज पर देखें</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>रिलीज़ नोट्स</value>
   </data>

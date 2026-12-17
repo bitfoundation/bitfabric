@@ -5,7 +5,7 @@ using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 namespace Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 
 /// <summary>
-/// bit Fabric's release notes, the one source of the release notes api, the site's stories and pages, the sitemap and the
+/// bit Fabric's release notes, the one source of the release notes api, the site's release pages, the sitemap and the
 /// GetBitFabricReleases MCP tool (bitfabric-internal/specs/home-page.md, "The release notes"). A version is one of the
 /// version line bit Boilerplate, bit CLI and every bit library share, as bit.json records it. Its highlights, in English and Persian,
 /// are in release-notes.json next to this file, which the release-notes skill writes each release's Key Highlights into:
@@ -65,9 +65,6 @@ public static partial class ReleaseNotesCatalog
             ReleasedOn = notes.ReleasedOn,
             IsPrerelease = notes.IsPrerelease,
             Language = lang,
-            Stories = notes.Stories is { } stories
-                ? new() { Title = stories.Title.In(lang), Lead = stories.Lead.In(lang), CtaText = stories.Cta.Text.In(lang), CtaUrl = stories.Cta.Url }
-                : null,
             Highlights = Markdown(notes, lang),
             Groups = [.. notes.Groups.Select(group => new ReleaseHighlightGroupDto
             {
@@ -138,22 +135,13 @@ public static partial class ReleaseNotesCatalog
 
 /// <param name="Version">As bit.json records it: 11.0.0, or 11.0.0-pre-26 for a prerelease.</param>
 /// <param name="ReleasedOn">The day it was published on GitHub.</param>
-/// <param name="Stories">What the site's stories show around its highlights: a stable version has them, as the stories show the newest one.</param>
-/// <param name="Groups">Its highlights, in the order the page and the stories show them.</param>
-public sealed record VersionNotes(string Version, DateOnly ReleasedOn, ReleaseStories? Stories, ReleaseHighlightGroup[] Groups)
+/// <param name="Groups">Its highlights, in the order its page shows them.</param>
+public sealed record VersionNotes(string Version, DateOnly ReleasedOn, ReleaseHighlightGroup[] Groups)
 {
     [JsonIgnore] public bool IsPrerelease => Version.Contains("-pre-", StringComparison.Ordinal);
 
     [JsonIgnore] public IEnumerable<ReleaseHighlight> Highlights => Groups.SelectMany(group => group.Highlights);
 }
-
-/// <param name="Title">The pill's and the opening story's title, such as "bit Fabric 11 has been released".</param>
-/// <param name="Lead">The opening story's line under it.</param>
-/// <param name="Cta">The last story's call to action.</param>
-public sealed record ReleaseStories(ReleaseText Title, ReleaseText Lead, ReleaseCta Cta);
-
-/// <param name="Url">A page of the site, without its culture, such as /new.</param>
-public sealed record ReleaseCta(ReleaseText Text, string Url);
 
 public sealed record ReleaseHighlightGroup(ReleaseText Title, ReleaseHighlight[] Highlights);
 

@@ -12499,9 +12499,6 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
     </data>
-  <data name="NewProjectReleasePage" xml:space="preserve">
-    <value>Se dem alle på én side</value>
-  </data>
   <data name="ReleasesEyebrow" xml:space="preserve">
     <value>Udgivelsesnoter</value>
   </data>

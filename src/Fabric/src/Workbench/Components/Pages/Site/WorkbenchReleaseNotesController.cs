@@ -6,8 +6,8 @@ namespace Bit.Fabric.Workbench.Components.Pages.Site;
 
 /// <summary>
 /// Stands in for bit Fabric's release notes api, which the home page's and the new project page's stories read: a sample
-/// version with a few highlights in English and Persian, through the view's data state. The real notes are the server's
-/// (bitfabric-internal/specs/home-page.md, "The release notes").
+/// version and sample stories, with a few highlights in English and Persian, through the view's data state. The real notes
+/// and stories are the server's (bitfabric-internal/specs/home-page.md, "The release notes").
 /// </summary>
 public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scenarioState) : WorkbenchStandIn(scenarioState, "release-notes"), IReleaseNotesController
 {
@@ -17,10 +17,10 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
         => Load("versions", () => new[] { sampleVersion }, () => [], cancellationToken);
 
     public Task<ReleaseNotesDto> GetNotes(string version, string? language, CancellationToken cancellationToken)
-        => version == sampleVersion.Version ? GetLatest(language, cancellationToken) : throw new ResourceNotFoundException();
+        => version == sampleVersion.Version ? Load("notes", () => Sample(language), () => Sample(language), cancellationToken) : throw new ResourceNotFoundException();
 
-    public Task<ReleaseNotesDto> GetLatest(string? language, CancellationToken cancellationToken)
-        => Load("latest", () => Sample(language), () => Sample(language), cancellationToken);
+    public Task<ReleaseStoriesDto> GetStories(string? language, CancellationToken cancellationToken)
+        => Load("stories", () => SampleStories(language), () => SampleStories(language), cancellationToken);
 
     /// <summary>No page the Workbench shows reads the package caps, which only bit outdated asks for.</summary>
     public Task<PackageCapsDto> GetPackageCaps(string version, CancellationToken cancellationToken)
@@ -38,13 +38,6 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
             Version = sampleVersion.Version,
             ReleasedOn = sampleVersion.ReleasedOn,
             Language = fa ? "fa" : "en",
-            Stories = new()
-            {
-                Title = fa ? "bit Fabric 11 منتشر شد" : "bit Fabric 11 has been released",
-                Lead = fa ? "آنچه این نسخه برای شما تازه دارد، به‌طور خلاصه." : "What's new for you in this release, in short.",
-                CtaText = fa ? "پروژه‌ام را شروع کنم" : "Start my project",
-                CtaUrl = PageUrls.NewProject
-            },
             Highlights = "",
             Groups =
             [
@@ -69,6 +62,30 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
                     ]
                 }
             ]
+        };
+    }
+
+    /// <summary>The sample version's highlights, in order, as the stories show them.</summary>
+    private static ReleaseStoriesDto SampleStories(string? language)
+    {
+        var fa = language?.StartsWith("fa", StringComparison.OrdinalIgnoreCase) is true;
+        var notes = Sample(language);
+
+        return new()
+        {
+            Major = 11,
+            Language = notes.Language,
+            Title = fa ? "bit Fabric 11.2 منتشر شد" : "bit Fabric 11.2 has been released",
+            Lead = fa ? "مهم‌ترین چیزهایی که bit Fabric 11 برایتان دارد، به‌طور خلاصه." : "The most important things bit Fabric 11 brings you, in short.",
+            CtaText = fa ? "پروژه‌ام را شروع کنم" : "Start my project",
+            CtaUrl = PageUrls.NewProject,
+            Stories = [.. notes.Groups.SelectMany(group => group.Highlights.Select(highlight => new ReleaseStoryDto
+            {
+                Group = group.Title,
+                Icon = highlight.Icon,
+                Title = highlight.Title,
+                Text = highlight.Text
+            }))]
         };
     }
 }
