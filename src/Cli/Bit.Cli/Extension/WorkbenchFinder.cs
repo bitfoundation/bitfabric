@@ -337,7 +337,7 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         if (a is null || b is null)
             return false;
 
-        static string Normalize(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path).Replace('\\', '/'));
+        static string Normalize(string path) => RealPath.Of(path).Replace('\\', '/');
 
         return string.Equals(Normalize(a), Normalize(b), OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
     }
