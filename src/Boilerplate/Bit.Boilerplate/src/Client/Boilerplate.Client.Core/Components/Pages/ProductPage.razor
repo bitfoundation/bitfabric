@@ -23,14 +23,16 @@
             <div class="media">
                 <BitShimmer Width="100%" Height="100%" Background="BitColor.PrimaryBackground" />
             </div>
-            <BitStack Class="info" Gap="1rem">
-                <BitShimmer Height="1rem" Width="30%" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="2.5rem" Width="80%" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="1rem" Width="50%" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="2rem" Width="40%" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="6rem" Background="BitColor.PrimaryBackground" />
-                <BitShimmer Height="3rem" Background="BitColor.PrimaryBackground" />
-            </BitStack>
+            <div class="details">
+                <BitStack Class="info" Gap="1rem">
+                    <BitShimmer Height="1rem" Width="30%" Background="BitColor.PrimaryBackground" />
+                    <BitShimmer Height="2.5rem" Width="80%" Background="BitColor.PrimaryBackground" />
+                    <BitShimmer Height="1rem" Width="50%" Background="BitColor.PrimaryBackground" />
+                    <BitShimmer Height="2rem" Width="40%" Background="BitColor.PrimaryBackground" />
+                    <BitShimmer Height="6rem" Background="BitColor.PrimaryBackground" />
+                    <BitShimmer Height="3rem" Background="BitColor.PrimaryBackground" />
+                </BitStack>
+            </div>
         </div>
     }
     else if (product is null)
@@ -39,123 +41,126 @@
     }
     else
     {
-        <BitBreadcrumb Items="BreadcrumbItems" SelectedItemAsText Wrap />
+        <BitBreadcrumb Items="BreadcrumbItems" Wrap Class="breadcrumb" />
 
         <div class="hero">
             <div class="media">
                 <ProductImage Src="@GetProductImageUrl(product)" Alt="@product.PrimaryImageAltText" Width="100%" Class="media-image" />
             </div>
 
-            <div class="info">
-                <BitText Typography="BitTypography.H4" Element="h2" Class="name app-latin-digits">@product.Name</BitText>
+            @* On a phone a sheet over the picture; on a wider screen the column beside it, which scrolls while the picture stays. *@
+            <div class="details">
+                <div class="info">
+                    <BitText Typography="BitTypography.H4" Element="h2" Class="name app-page-title app-latin-digits">@product.Name</BitText>
 
-                <BitLink Href="#reviews" NoUnderline Class="rating-link">
-                    <BitRating ReadOnly Value="SampleRating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
-                    <BitText Typography="BitTypography.Body2" Element="span">
-                        @Localizer[nameof(AppStrings.ProductRatingAndReviews), FormatRating(SampleRating), SampleReviewCount.ToString("N0")]
-                    </BitText>
-                </BitLink>
+                    <BitLink Href="#reviews" NoUnderline Class="rating-link">
+                        <BitRating ReadOnly Value="SampleRating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
+                        <BitText Typography="BitTypography.Body2" Element="span">
+                            @Localizer[nameof(AppStrings.ProductRatingAndReviews), FormatRating(SampleRating), SampleReviewCount.ToString("N0")]
+                        </BitText>
+                    </BitLink>
 
-                <BitText Typography="BitTypography.H5" Element="p" Class="price">@product.FormattedPrice</BitText>
+                    <BitText Typography="BitTypography.H5" Element="p" Class="price">@product.FormattedPrice</BitText>
 
-                <div class="stock">
-                    <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" Size="BitSize.Small" />
-                    <BitText Typography="BitTypography.Subtitle2" Element="span">@Localizer[nameof(AppStrings.ProductInStock)]</BitText>
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@SampleStockNote</BitText>
-                </div>
+                    <div class="stock">
+                        <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" Size="BitSize.Small" />
+                        <BitText Typography="BitTypography.Subtitle2" Element="span">@Localizer[nameof(AppStrings.ProductInStock)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@SampleStockNote</BitText>
+                    </div>
 
-                <BitText Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)product.DescriptionHTML!)</BitText>
+                    <BitText Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)product.DescriptionHTML!)</BitText>
 
-                @* On a phone it stays at the bottom of the screen, in reach of the thumb, wherever the page is scrolled to. *@
-                <div class="buy">
-                    <BitNumberField @bind-Value="quantity"
-                                    Min="1"
-                                    Max="10"
-                                    InputMode="BitInputMode.Numeric"
-                                    Mode="BitSpinButtonMode.Spread"
-                                    IncrementIconName="@BitIconName.Add"
-                                    DecrementIconName="@BitIconName.Remove"
-                                    AriaLabel="@Localizer[nameof(AppStrings.ProductQuantity)]"
-                                    Title="@Localizer[nameof(AppStrings.ProductQuantity)]"
-                                    Class="quantity" />
-                    <BitButton AutoLoading FullWidth IconName="@BitIconName.ShoppingCart" OnClick="WrapHandled(Buy)">
-                        @Localizer[nameof(AppStrings.Buy)]
-                    </BitButton>
-                </div>
+                    @* On a phone it stays at the bottom of the screen, in reach of the thumb, wherever the page is scrolled to. *@
+                    <div class="buy">
+                        <BitNumberField @bind-Value="quantity"
+                                        Min="1"
+                                        Max="10"
+                                        InputMode="BitInputMode.Numeric"
+                                        Mode="BitSpinButtonMode.Spread"
+                                        IncrementIconName="@BitIconName.Add"
+                                        DecrementIconName="@BitIconName.Remove"
+                                        AriaLabel="@Localizer[nameof(AppStrings.ProductQuantity)]"
+                                        Title="@Localizer[nameof(AppStrings.ProductQuantity)]"
+                                        Class="quantity" />
+                        <BitButton AutoLoading FullWidth IconName="@BitIconName.ShoppingCart" OnClick="WrapHandled(Buy)">
+                            @Localizer[nameof(AppStrings.Buy)]
+                        </BitButton>
+                    </div>
 
-                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="after-buy">@SampleAfterBuyNote</BitText>
+                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Class="after-buy">@SampleAfterBuyNote</BitText>
 
-                <ul class="policies" aria-label="@Localizer[nameof(AppStrings.ProductDeliveryAndReturns)]">
-                    @foreach (var policy in SampleDeliveryAndReturns)
-                    {
-                        <li class="policy">
-                            <BitIcon IconName="@policy.IconName" Color="BitColor.Primary" />
-                            <span class="policy-text">
-                                <BitText Typography="BitTypography.Subtitle2" Element="span">@policy.Title</BitText>
-                                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@policy.Text</BitText>
-                            </span>
-                        </li>
-                    }
-                </ul>
-            </div>
-        </div>
-
-        <section class="block" aria-labelledby="specifications-title">
-            <BitText Typography="BitTypography.H5" Element="h2" Id="specifications-title">@Localizer[nameof(AppStrings.ProductSpecifications)]</BitText>
-            <BitCard FullWidth>
-                <dl class="specifications">
-                    @foreach (var specification in Specifications)
-                    {
-                        <div class="specification">
-                            <dt>@specification.Label</dt>
-                            <dd class="@(specification.AsTyped ? "app-latin-digits" : null)">@specification.Value</dd>
-                        </div>
-                    }
-                </dl>
-            </BitCard>
-        </section>
-
-        <section id="reviews" class="block" aria-labelledby="reviews-title">
-            <BitText Typography="BitTypography.H5" Element="h2" Id="reviews-title">@Localizer[nameof(AppStrings.ProductReviews)]</BitText>
-            <div class="reviews">
-                <BitCard FullWidth Class="reviews-summary">
-                    <BitText Typography="BitTypography.H3" Element="p">@FormatRating(SampleRating)</BitText>
-                    <BitRating ReadOnly Value="SampleRating" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
-                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
-                        @Localizer[nameof(AppStrings.ProductReviewsBasedOn), SampleReviewCount.ToString("N0")]
-                    </BitText>
-                    <ul class="shares">
-                        @for (var i = 0; i < SampleRatingShares.Length; i++)
+                    <ul class="policies" aria-label="@Localizer[nameof(AppStrings.ProductDeliveryAndReturns)]">
+                        @foreach (var policy in SampleDeliveryAndReturns)
                         {
-                            var stars = SampleRatingShares.Length - i;
-                            var share = SampleRatingShares[i];
-                            <li class="share">
-                                <BitText Typography="BitTypography.Body2" Element="span">@stars</BitText>
-                                <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
-                                <BitProgress Meter Percent="share" Color="BitColor.Warning" AriaLabel="@Localizer[nameof(AppStrings.ProductStarCount), stars]" Class="share-bar" />
-                                <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span" Class="share-percent">@share%</BitText>
+                            <li class="policy">
+                                <BitIcon IconName="@policy.IconName" Color="BitColor.Primary" />
+                                <span class="policy-text">
+                                    <BitText Typography="BitTypography.Subtitle2" Element="span">@policy.Title</BitText>
+                                    <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@policy.Text</BitText>
+                                </span>
                             </li>
                         }
                     </ul>
-                </BitCard>
-
-                <div class="reviews-list">
-                    @foreach (var review in SampleReviews)
-                    {
-                        <BitCard FullWidth>
-                            <BitStack Gap="0.5rem">
-                                <BitPersona PrimaryText="@review.Author"
-                                            SecondaryText="@Localizer[nameof(AppStrings.ProductReviewMeta), Localizer[nameof(AppStrings.ProductVerifiedOwner)], review.When]"
-                                            Size="BitPersonaSize.Size40" />
-                                <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
-                                <BitText Typography="BitTypography.Subtitle1" Element="h3">@review.Title</BitText>
-                                <BitText Typography="BitTypography.Body2">@review.Text</BitText>
-                            </BitStack>
-                        </BitCard>
-                    }
                 </div>
+
+                <section class="block" aria-labelledby="specifications-title">
+                    <BitText Typography="BitTypography.H5" Element="h2" Id="specifications-title">@Localizer[nameof(AppStrings.ProductSpecifications)]</BitText>
+                    <BitCard FullWidth>
+                        <dl class="specifications">
+                            @foreach (var specification in Specifications)
+                            {
+                                <div class="specification">
+                                    <dt>@specification.Label</dt>
+                                    <dd class="@(specification.AsTyped ? "app-latin-digits" : null)">@specification.Value</dd>
+                                </div>
+                            }
+                        </dl>
+                    </BitCard>
+                </section>
+
+                <section id="reviews" class="block" aria-labelledby="reviews-title">
+                    <BitText Typography="BitTypography.H5" Element="h2" Id="reviews-title">@Localizer[nameof(AppStrings.ProductReviews)]</BitText>
+                    <div class="reviews">
+                        <BitCard FullWidth Class="reviews-summary">
+                            <BitText Typography="BitTypography.H3" Element="p">@FormatRating(SampleRating)</BitText>
+                            <BitRating ReadOnly Value="SampleRating" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
+                            <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
+                                @Localizer[nameof(AppStrings.ProductReviewsBasedOn), SampleReviewCount.ToString("N0")]
+                            </BitText>
+                            <ul class="shares">
+                                @for (var i = 0; i < SampleRatingShares.Length; i++)
+                                {
+                                    var stars = SampleRatingShares.Length - i;
+                                    var share = SampleRatingShares[i];
+                                    <li class="share">
+                                        <BitText Typography="BitTypography.Body2" Element="span">@stars</BitText>
+                                        <BitIcon IconName="@BitIconName.FavoriteStarFill" Size="BitSize.Small" Color="BitColor.Warning" />
+                                        <BitProgress Meter Percent="share" Color="BitColor.Warning" AriaLabel="@Localizer[nameof(AppStrings.ProductStarCount), stars]" Class="share-bar" />
+                                        <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span" Class="share-percent">@share%</BitText>
+                                    </li>
+                                }
+                            </ul>
+                        </BitCard>
+
+                        <div class="reviews-list">
+                            @foreach (var review in SampleReviews)
+                            {
+                                <BitCard FullWidth>
+                                    <BitStack Gap="0.5rem">
+                                        <BitPersona PrimaryText="@review.Author"
+                                                    SecondaryText="@Localizer[nameof(AppStrings.ProductReviewMeta), Localizer[nameof(AppStrings.ProductVerifiedOwner)], review.When]"
+                                                    Size="BitPersonaSize.Size40" />
+                                        <BitRating ReadOnly Value="review.Rating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
+                                        <BitText Typography="BitTypography.Subtitle1" Element="h3">@review.Title</BitText>
+                                        <BitText Typography="BitTypography.Body2">@review.Text</BitText>
+                                    </BitStack>
+                                </BitCard>
+                            }
+                        </div>
+                    </div>
+                </section>
             </div>
-        </section>
+        </div>
     }
 
     @if (isLoadingSiblingProducts || isLoadingSimilarProducts)

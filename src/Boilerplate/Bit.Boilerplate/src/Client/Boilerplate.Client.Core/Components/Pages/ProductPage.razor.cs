@@ -101,11 +101,21 @@ public partial class ProductPage
 
     private string? GetProductImageUrl(ProductDto? product) => product?.GetPrimaryMediumImageUrl(AbsoluteServerAddress);
 
+    /// <summary>
+    /// Up to the product's category, which leads to the home page showing only that category; the name is the page's title.
+    /// </summary>
     private BitBreadcrumbItem[] BreadcrumbItems =>
     [
         new() { Text = Localizer[nameof(AppStrings.Home)], Href = CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home) },
-        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<BitBreadcrumbItem>() : [new() { Text = product.CategoryName, Class = "app-latin-digits" }],
-        new() { Text = product.Name, IsSelected = true, Class = "app-latin-digits" }
+        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<BitBreadcrumbItem>() :
+        [
+            new()
+            {
+                Text = product.CategoryName,
+                Class = "app-latin-digits",
+                Href = product.CategoryId is null ? null : CultureInfoManager.GetCurrentCultureUrl($"{PageUrls.Home}?category={product.CategoryId}")
+            }
+        ]
     ];
 
     private IEnumerable<ProductSpecification> Specifications =>

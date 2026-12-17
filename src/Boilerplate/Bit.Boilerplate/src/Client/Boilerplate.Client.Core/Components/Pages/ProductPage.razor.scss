@@ -16,8 +16,14 @@
     }
 }
 
+// On a phone the back button leads up; the trail is for a wider screen.
+::deep .breadcrumb {
+    @include lt-sm {
+        display: none;
+    }
+}
+
 .hero {
-    gap: 1.5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 
@@ -37,6 +43,85 @@
     justify-content: center;
     border-radius: $bit-shape-radius-surface;
     background-color: $bit-color-background-secondary;
+
+    // Edge to edge under the header.
+    @include lt-sm {
+        width: auto;
+        border-radius: 0;
+        margin: -1rem -1rem 0;
+    }
+
+    // Stays in view while the details, specifications and reviews scroll beside it.
+    @include gt-xs {
+        top: 5rem;
+        position: sticky;
+    }
+}
+
+.details {
+    gap: 2.5rem;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+
+    // A sheet over the end of the picture, which it covers as the page scrolls.
+    @include lt-sm {
+        gap: 2rem;
+        position: relative;
+        margin: -1.5rem -1rem 0;
+        padding: 1.5rem 1rem 0;
+        box-shadow: $bit-box-shadow-sheet;
+        background-color: $bit-color-background-primary;
+        border-start-start-radius: $bit-shape-radius-2xl;
+        border-start-end-radius: $bit-shape-radius-2xl;
+    }
+}
+
+// The picture goes as the page scrolls, more slowly than the page: on a phone it shrinks and fades under the sheet over the
+// scroll of its own height, and beside the details it steps back a little once the reader is past Buy. Its keyframes
+// follow AppShell's scroll (See app.scss) and Buy's own view of it, on the compositor; where a browser can't follow the
+// scroll in CSS, or motion is reduced, the picture stays as it is.
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        @include lt-sm {
+            ::deep .media {
+                animation: product-media-away linear both;
+                animation-timeline: --app-scroll;
+                animation-range: 0 100vw;
+            }
+        }
+
+        @include gt-xs {
+            .hero {
+                timeline-scope: --product-buy;
+            }
+
+            .buy {
+                view-timeline: --product-buy block;
+            }
+
+            ::deep .media {
+                transform-origin: top center;
+                animation: product-media-back linear both;
+                animation-timeline: --product-buy;
+                animation-range: exit 0% exit 100%;
+            }
+        }
+    }
+}
+
+@keyframes product-media-away {
+    to {
+        opacity: 0;
+        transform: translateY(50%) scale(0.85);
+    }
+}
+
+@keyframes product-media-back {
+    to {
+        opacity: 0.7;
+        transform: scale(0.94);
+    }
 }
 
 ::deep .info {
@@ -175,10 +260,6 @@
     column-gap: 2.5rem;
     overflow: hidden;
     grid-template-columns: minmax(0, 1fr);
-
-    @include gt-xs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 // Each row's line under it, the last ones' clipped so the card's own edge ends the list.
@@ -203,13 +284,8 @@
 
 .reviews {
     gap: 1rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-
-    @include gt-xs {
-        align-items: start;
-        grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
-    }
+    display: flex;
+    flex-direction: column;
 }
 
 ::deep .reviews-summary {
@@ -258,6 +334,7 @@
     display: grid;
     list-style: none;
     overflow-x: auto;
+    overflow-y: hidden;
     grid-auto-flow: column;
     padding: 0.25rem 0.125rem 0.75rem;
     scroll-snap-type: x mandatory;
@@ -271,6 +348,40 @@
 
 ::deep .shelf-item {
     scroll-snap-align: start;
+}
+
+// The cards rise into place as their shelf comes into view, one after another.
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        ::deep .block:has(> .shelf) {
+            view-timeline: --product-shelf block;
+        }
+
+        ::deep .shelf-item {
+            animation: product-shelf-item-in linear both;
+            animation-timeline: --product-shelf;
+            animation-range: entry 10% entry 70%;
+
+            &:nth-child(2) {
+                animation-range: entry 20% entry 80%;
+            }
+
+            &:nth-child(3) {
+                animation-range: entry 30% entry 90%;
+            }
+
+            &:nth-child(n + 4) {
+                animation-range: entry 40% entry 100%;
+            }
+        }
+    }
+}
+
+@keyframes product-shelf-item-in {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
 }
 
 ::deep .shelf-link {

@@ -77,7 +77,7 @@ html, body, #app-container {
 // corner with the bar rather than floating over the room it leaves; the timeline-scope lets it follow AppShell's scroller
 // from outside the shell.
 :root {
-    timeline-scope: --app-scroll;
+    timeline-scope: --app-scroll, --app-page-title;
     --app-bottom-bar-range: 0 10rem;
 }
 
@@ -98,6 +98,32 @@ html, body, #app-container {
 @keyframes app-bottom-bar-drop {
     to {
         translate: 0 var(--app-bottom-bar-lift, 0rem);
+    }
+}
+
+// A page that shows its title large in its own content, such as a product's name over its price, marks it app-page-title: the
+// header's title then shows only once that has scrolled under the header, fading in as it goes, like iOS's large title. A
+// browser that can't follow the scroll in CSS shows both.
+.app-page-title {
+    view-timeline: --app-page-title block;
+    view-timeline-inset: 4rem 0;
+}
+
+@supports (animation-timeline: view()) {
+    :root:has(.app-page-title) h1 {
+        animation: app-page-title-in linear both;
+        animation-timeline: --app-page-title;
+        animation-range: exit 0% exit 100%;
+    }
+}
+
+@keyframes app-page-title-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
     }
 }
 
