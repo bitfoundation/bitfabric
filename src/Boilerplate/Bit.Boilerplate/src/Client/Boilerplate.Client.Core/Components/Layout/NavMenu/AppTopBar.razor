@@ -32,6 +32,11 @@
 
     <div class="diagnostic-space">
         <DiagnosticSpacer />
+        @* The page's title once its own large title has scrolled away under the bar; the page's heading is the one read aloud. *@
+        @if (string.IsNullOrWhiteSpace(pageTitle) is false)
+        {
+            <BitText Typography="BitTypography.Subtitle1" Element="span" Class="app-bar-title" aria-hidden="true">@pageTitle</BitText>
+        }
     </div>
 
     <nav class="sections" aria-label="@Localizer[nameof(AppStrings.NavMenuMain)]">

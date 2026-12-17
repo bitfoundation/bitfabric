@@ -143,15 +143,15 @@ html, body, #app-container {
 }
 
 // A page that shows its title large in its own content, such as a product's name over its price, marks it app-page-title: the
-// header's title then shows only once that has scrolled under the header, fading in as it goes, like iOS's large title. A
-// browser that can't follow the scroll in CSS shows both.
+// header's title, and a bar's own copy of it marked app-bar-title, then show only once that has scrolled under the bar at the
+// top, fading in as it goes, like iOS's large title. A browser that can't follow the scroll in CSS shows both.
 .app-page-title {
     view-timeline: --app-page-title block;
     view-timeline-inset: 4rem 0;
 }
 
 @supports (animation-timeline: view()) {
-    :root:has(.app-page-title) h1 {
+    :root:has(.app-page-title) :is(h1, .app-bar-title) {
         animation: app-page-title-in linear both;
         animation-timeline: --app-page-title;
         animation-range: exit 0% exit 100%;

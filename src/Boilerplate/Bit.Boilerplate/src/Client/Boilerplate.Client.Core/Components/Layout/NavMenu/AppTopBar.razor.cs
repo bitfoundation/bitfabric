@@ -54,6 +54,8 @@ public partial class AppTopBar
     private bool pendingSignIn;
     private IDisposable? locationChangingRegistration;
     private string currentPath = "/";
+    private string? pageTitle;
+    private Action? unsubscribePageDataChanged;
 
 
     /// <summary>The tenant is cascaded as a class instance, which would re-render the bar on each of MainLayout's renders.</summary>
@@ -71,6 +73,11 @@ public partial class AppTopBar
         SetCurrentPath();
         Menu.Changed += Menu_Changed;
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
+        unsubscribePageDataChanged = PubSubService.Subscribe(ClientAppMessages.PAGE_DATA_CHANGED, async payload =>
+        {
+            (pageTitle, _, _) = ((string?, string?, bool))payload!;
+            StateHasChanged();
+        });
     }
 
 
@@ -267,6 +274,7 @@ public partial class AppTopBar
         Menu.Changed -= Menu_Changed;
         NavigationManager.LocationChanged -= NavigationManager_LocationChanged;
         locationChangingRegistration?.Dispose();
+        unsubscribePageDataChanged?.Invoke();
 
         await base.DisposeAsync(disposing);
     }

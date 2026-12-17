@@ -94,11 +94,14 @@ public class ProductPageTests : AppPageTest
     }
 
     /// <summary>
-    /// The name shows once at a time: the header carries no title while the name heads the page, and takes it once the name
-    /// has scrolled under the header, like a large title.
+    /// The name shows once at a time: the bar at the top carries no title while the name heads the page, and shows it once
+    /// the name has scrolled away under the bar, like a large title. The title under the bar scrolls away with the page, so
+    /// it can't be the one that shows it.
     /// </summary>
     [TestMethod]
-    public async Task TheProductsName_Should_MoveIntoTheHeader_OnceItScrollsAway_OnAPhone()
+    [DataRow(390, 844, DisplayName = "Phone")]
+    [DataRow(1366, 900, DisplayName = "Desktop")]
+    public async Task TheProductsName_Should_MoveIntoTheTopBar_OnceItScrollsAway(int width, int height)
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -107,21 +110,26 @@ public class ProductPageTests : AppPageTest
 
         var (product, _) = await AddProductWithAPicture(server);
 
-        await Page.SetViewportSizeAsync(390, 844);
+        await Page.SetViewportSizeAsync(width, height);
         await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/{product.ShortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         var name = Page.GetByRole(AriaRole.Heading, new() { Name = product.Name, Level = 2, Exact = true });
-        var headerTitle = Page.GetByRole(AriaRole.Heading, new() { Level = 1 });
+        var pageTitle = Page.GetByRole(AriaRole.Heading, new() { Level = 1 });
+        // A copy of the page's title for the eye; the page's own heading is the one read aloud.
+        var barTitle = Page.Locator(".top-bar .app-bar-title");
 
         await Expect(name).ToBeInViewportAsync(new() { Ratio = 1 });
-        await Expect(headerTitle).ToHaveCSSAsync("opacity", "0");
+        await Expect(pageTitle).ToHaveCSSAsync("opacity", "0");
+        await Expect(barTitle).ToHaveCSSAsync("opacity", "0");
 
-        await Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.ProductSpecifications, Exact = true }).ScrollIntoViewIfNeededAsync();
+        // On a desktop the specifications sit beside the picture, in view from the start.
+        await Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.SimilarProducts, Exact = true }).ScrollIntoViewIfNeededAsync();
 
         await Expect(name).Not.ToBeInViewportAsync();
-        await Expect(headerTitle).ToHaveTextAsync(product.Name!);
-        await Expect(headerTitle).ToHaveCSSAsync("opacity", "1");
+        await Expect(barTitle).ToHaveTextAsync(product.Name!);
+        await Expect(barTitle).ToBeInViewportAsync(new() { Ratio = 1 });
+        await Expect(barTitle).ToHaveCSSAsync("opacity", "1");
     }
 
     /// <summary>
@@ -162,7 +170,8 @@ public class ProductPageTests : AppPageTest
 
         Assert.IsTrue(await heading.EvaluateAsync<bool>("element => element.closest('.app-latin-digits') !== null"), "The product's name isn't in app-latin-digits.");
         Assert.AreNotEqual(PersianDigitsFont, await FirstFont(heading), "The product's name is drawn with Persian digits.");
-        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })), "The header's title, which shows the name once it scrolls away, draws it with Persian digits.");
+        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })), "The page's title draws the name with Persian digits.");
+        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.Locator(".top-bar .app-bar-title")), "The top bar's title, which shows the name once it scrolls away, draws it with Persian digits.");
         Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".info .price")), "The price no longer shows the page's own digits, so the page proves nothing.");
     }
 
