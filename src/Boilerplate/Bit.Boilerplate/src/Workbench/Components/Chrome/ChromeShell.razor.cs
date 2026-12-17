@@ -175,6 +175,7 @@ public partial class ChromeShell
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
         var manageUsers = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Users_View);
         var manageOAuthClients = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.OAuthClients_Manage);
+        var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);
         var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
 
         //#if (signalR == true)
@@ -193,7 +194,7 @@ public partial class ChromeShell
         var manageTenantsGlobally = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Tenant_Manage_Global);
         //#endif
 
-        if (manageRoles || manageUsers || manageOAuthClients || viewActivityLog
+        if (manageRoles || manageUsers || manageOAuthClients || manageJobs || viewActivityLog
             //#if (signalR == true)
             || manageAiPrompt
             //#endif
@@ -229,6 +230,11 @@ public partial class ChromeShell
             if (manageOAuthClients)
             {
                 managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.OAuthClients)], IconName = BitIconName.PlugConnected, Url = "#oauth-clients" });
+            }
+
+            if (manageJobs)
+            {
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.BackgroundJobsTitle)], IconName = BitIconName.TaskManager, Url = PageUrl("background-jobs", "#background-jobs") });
             }
 
             //#if (signalR == true)

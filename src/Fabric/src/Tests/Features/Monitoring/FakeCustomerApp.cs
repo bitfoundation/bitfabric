@@ -123,7 +123,7 @@ public sealed class FakeCustomerApp
     /// <summary>Its http:// address serves the app as it is, unencrypted.</summary>
     public bool ServesPlainHttp { get; set; }
 
-    /// <summary>The template's endpoints, such as <c>/hangfire</c>, its server answers someone who didn't sign in.</summary>
+    /// <summary>The template's endpoints, such as <c>/dev-mcp</c>, its server answers someone who didn't sign in.</summary>
     public HashSet<string> OpenPaths { get; } = [];
 
     /// <summary>The other pages of the app, by path.</summary>
@@ -440,7 +440,6 @@ public sealed class FakeCustomerApp
     private HttpResponseMessage OpenEndpoint(string path) => path switch
     {
         BitFabricPaths.HealthV1 => new(HttpStatusCode.OK) { Content = JsonContent.Create(Report, AppJsonContext.Default.HealthReportDto) },
-        "/hangfire" => Text("<html><head><title>Overview - Hangfire Dashboard</title></head><body>Hangfire Dashboard</body></html>", "text/html"),
         "/dev-mcp" => new(HttpStatusCode.NotAcceptable),
         "/scalar" => Text("<html><head><title>Scalar API Reference</title></head><body><script src=\"scalar.js\"></script></body></html>", "text/html"),
         "/openapi/v1.json" => Text("{\"openapi\":\"3.1.1\",\"info\":{\"title\":\"Api\"}}", "application/json"),

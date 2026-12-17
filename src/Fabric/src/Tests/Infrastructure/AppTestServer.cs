@@ -29,7 +29,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
     public WebApplication WebApp => webApp ?? throw new InvalidOperationException($"{nameof(WebApp)} is null. Call {nameof(Build)} method first.");
 
     /// <summary>
-    /// Server.Api, a host of its own next to <see cref="WebApp"/>, which forwards /api and /hangfire to it - the way the
+    /// Server.Api, a host of its own next to <see cref="WebApp"/>, which forwards /api to it - the way the
     /// two are deployed. The database, Hangfire and the captured identity e-mails live here, so resolve them from its services.
     /// </summary>
     public WebApplication ApiApp => apiApp ?? throw new InvalidOperationException($"{nameof(ApiApp)} is null. Call {nameof(Build)} method first.");
@@ -159,7 +159,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         });
 
         // As in a real deployment, ServerAddress is Server.Api's own address: Server.Web's HttpClient calls it, JwtBearer
-        // reads its discovery document there, and /api and /hangfire are forwarded to it.
+        // reads its discovery document there, and /api is forwarded to it.
         webAppBuilder.Configuration["ServerAddress"] = ApiAppAddress.ToString();
         webAppBuilder.Configuration["WebAppUrl"] = WebAppAddress.ToString();
         webAppBuilder.WebHost.UseUrls(WebAppAddress.ToString());

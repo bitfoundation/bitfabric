@@ -50,7 +50,7 @@ public static class AuditLogFacts
 
     public static readonly AuditName[] Names =
     [
-        new("DevMcp_Use", "DevMcp", "Action نداشت"),
+        new("DevTools_Use", "DevMcp", "Action نداشت"),
         new("PersonalData_Export", "Users_PersonalData_Export", "PersonalData جای Action خوانده می‌شد"),
         new("Tenant_Manage_Global", "Tenants_Manage_Global", "جمع بود، Tenant_Manage مفرد"),
         new("Users_Manage_Global", null, "تازه: صفحه‌ی Users که کاربرانِ همه‌ی tenantها را با هم نشان می‌دهد"),
@@ -162,7 +162,7 @@ public static class AuditLogFacts
 
             public class System
             {
-                public const string DevMcp_Use = "2.2";
+                public const string DevTools_Use = "2.2";
             }
 
             // Tenant admins get every feature but the _Global and the System ones.

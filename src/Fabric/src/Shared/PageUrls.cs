@@ -197,6 +197,9 @@ public static partial class PageUrls
     [Description("See who in your team changed what, and when: every change, sign-in and security event. Requires sign-in.")]
     public const string ActivityLog = "/activity-log";
 
+    [Description("See and manage the app's background jobs: what waits, runs, succeeded and failed, and the recurring ones. Requires sign-in.")]
+    public const string BackgroundJobs = "/background-jobs";
+
     [Description("Projects, Trials and Licenses over time, every team's together, as totals only. Requires sign-in.")]
     public const string Growth = "/growth";
 

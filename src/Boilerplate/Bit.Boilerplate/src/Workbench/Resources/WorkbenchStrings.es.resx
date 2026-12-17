@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Esta es una respuesta de ejemplo. En la app, la respuesta viene del modelo de IA de tu servidor, que también puede abrir páginas, cambiar el tema o el idioma y mostrar productos.</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Trabajos en segundo plano</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Administración &gt; Trabajos en segundo plano: los trabajos de la aplicación contados y graficados por estado, la lista de cada estado con los detalles de un trabajo, Reintentar y Eliminar, los trabajos recurrentes con Ejecutar ahora y los servidores que los ejecutan.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>Lo que espera, se ejecuta, terminó bien y falló</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Fallos</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>Algunos</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>Ninguno</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>Una mala hora</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Servidores</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>Dos en marcha</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>Ninguno en marcha</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Detalles del trabajo</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>Un trabajo fallido</value>
+    </data>
 </root>

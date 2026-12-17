@@ -377,7 +377,7 @@ public static class LoggingTourFacts
         ]));
 
     public static readonly GuideStop Beyond = new("beyond", "Beyond the checks", BitIconName.Ringer, "Telling users, and proving a delivery",
-        "A status page notice for users, the Hangfire dashboard, and test messages.",
+        "A status page notice for users, the Background jobs page, and test messages.",
         [
             new GuideText("The app tells its own users when its status page reports a problem, on the web and in the native apps alike. Put the address of the page's `summary.json` in `StatusPageSummaryUrl`, in Client.Core's `appsettings.json` or, for a deployment, in the environment's `STATUS_PAGE_SUMMARY_URL` variable, which the CD workflow writes into every app it builds. bit Fabric's status page serves one at `https://api.bitfabric.co/api/v1/PublicStatus/Summary/<page>`, and other status page services in the same Atlassian Statuspage shape."),
             new GuideList(
@@ -385,11 +385,7 @@ public static class LoggingTourFacts
                 "It shows an unresolved incident with its latest update and step, or a planned maintenance under way or starting within a day, with a link to the page, until the user closes it; a closed notice comes back only for a new incident or update.",
                 "A summary that doesn't come back is logged as an error and shows nothing. The Content-Security-Policy allows its origin. Empty, as it ships, asks nothing.",
                 "BevTools' Status tab (`AppStatusPagePanel`) reads the same summary the moment it opens: the page's overall status, its components, open incidents and planned maintenance, what the notice shows the user for them, or why the read failed, with Check again."),
-            new GuideText("The Hangfire dashboard is at `/hangfire`, for a user who holds `AppFeatures.System.Jobs_Manage`:"),
-            new GuideCode(LoggingFacts.HangfireFilter),
-            new GuideList(
-                "A plain browser navigation carries only a cookie: the `access_token` cookie, which `IUserController.UpdateSession` writes with the token's own expiry when a browser app served by the server starts or signs in.",
-                "So open it in the browser that runs the app; a hybrid app's web view shares no cookie jar with the system browser. BevTools' App tab has a Hangfire dashboard button for such a user, which writes the cookie again with a fresh token and opens it."),
+            new GuideText("A job that failed shows on the app's Background jobs page, `/background-jobs`, for a user who holds `AppFeatures.System.Jobs_Manage`: what waits, runs, succeeded and failed, each job's arguments, error and history, and a retry (the Cancellation and background jobs board, `/boards/background-jobs`)."),
             new GuideText("No check can prove a delivery, so `IDiagnosticController` sends test messages:"),
             new GuideList(
                 //#if (notification == true)

@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dit is een voorbeeldantwoord. In de app komt het antwoord van het AI-model op je server, dat ook pagina's kan openen, het thema of de taal kan wisselen en producten kan tonen.</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Achtergrondtaken</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Beheer &gt; Achtergrondtaken: de taken van de app per status geteld en in een grafiek, de lijst van elke status met de details van een taak, Opnieuw proberen en Verwijderen, de terugkerende taken met Nu uitvoeren, en de servers die ze uitvoeren.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>Wat wacht, loopt, gelukt en mislukt is</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Fouten</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>Een paar</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>Een slecht uur</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Servers</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>Twee actief</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>Geen actief</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Taakdetails</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>Een mislukte taak</value>
+    </data>
 </root>

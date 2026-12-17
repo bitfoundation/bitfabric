@@ -3,6 +3,7 @@
 using System.Security.Claims;
 using Bit.Fabric.Client.Core.Components.Layout.Header;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.Site;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -107,6 +108,7 @@ public partial class ChromeShell
         PageUrls.Settings => PageUrl("settings", "#settings"),
         PageUrls.Growth => PageUrl("growth", "#growth"),
         PageUrls.ActivityLog => PageUrl(ActivityLogHost.PageKey, "#activity-log"),
+        PageUrls.BackgroundJobs => PageUrl(BackgroundJobsHost.PageKey, "#background-jobs"),
         _ => $"#{pageUrl.Trim('/').Replace('/', '-')}"
     };
 
@@ -123,6 +125,7 @@ public partial class ChromeShell
         var manageAppSettings = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.AppSettings_Manage);
         var viewActivityLog = await AuthorizationService.IsAuthorized(authUser, AppFeatures.Management.Audit_View);
         var viewGrowth = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Growth_View);
+        var manageJobs = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.Jobs_Manage);
 
         var manageAiPrompt = await AuthorizationService.IsAuthorized(authUser, AppFeatures.System.SystemPrompts_Write);
 
@@ -163,6 +166,11 @@ public partial class ChromeShell
         if (viewGrowth)
         {
             management.Add(new(AppLocalizer[nameof(AppStrings.GrowthTitle)], LinkTo(PageUrls.Growth), IconName: BitIconName.AreaChart));
+        }
+
+        if (manageJobs)
+        {
+            management.Add(new(AppLocalizer[nameof(AppStrings.BackgroundJobsTitle)], LinkTo(PageUrls.BackgroundJobs), IconName: BitIconName.TaskManager));
         }
 
         if (manageAiPrompt)

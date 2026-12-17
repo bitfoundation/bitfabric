@@ -5895,4 +5895,40 @@
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Das ist eine Beispielantwort. In der App kommt die Antwort vom KI-Modell Ihres Servers, das auch Seiten öffnen, Design oder Sprache wechseln und Produkte zeigen kann.</value>
     </data>
+    <data name="BackgroundJobsTitle" xml:space="preserve">
+        <value>Hintergrundjobs</value>
+    </data>
+    <data name="BackgroundJobsDescription" xml:space="preserve">
+        <value>Verwaltung &gt; Hintergrundjobs: die Jobs der App nach Status gezählt und als Diagramm, die Liste jedes Status mit den Details eines Jobs, Wiederholen und Löschen, die wiederkehrenden Jobs mit Jetzt ausführen und die Server, die sie ausführen.</value>
+    </data>
+    <data name="BackgroundJobsCaption" xml:space="preserve">
+        <value>Was wartet, läuft, gelungen und fehlgeschlagen ist</value>
+    </data>
+    <data name="BackgroundJobsFailures" xml:space="preserve">
+        <value>Fehler</value>
+    </data>
+    <data name="BackgroundJobsFailuresSome" xml:space="preserve">
+        <value>Ein paar</value>
+    </data>
+    <data name="BackgroundJobsFailuresNone" xml:space="preserve">
+        <value>Keine</value>
+    </data>
+    <data name="BackgroundJobsFailuresMany" xml:space="preserve">
+        <value>Eine schlechte Stunde</value>
+    </data>
+    <data name="BackgroundJobsServers" xml:space="preserve">
+        <value>Server</value>
+    </data>
+    <data name="BackgroundJobsServersRunning" xml:space="preserve">
+        <value>Zwei laufen</value>
+    </data>
+    <data name="BackgroundJobsServersStopped" xml:space="preserve">
+        <value>Keiner läuft</value>
+    </data>
+    <data name="BackgroundJobsJob" xml:space="preserve">
+        <value>Jobdetails</value>
+    </data>
+    <data name="BackgroundJobsJobFailed" xml:space="preserve">
+        <value>Ein fehlgeschlagener Job</value>
+    </data>
 </root>

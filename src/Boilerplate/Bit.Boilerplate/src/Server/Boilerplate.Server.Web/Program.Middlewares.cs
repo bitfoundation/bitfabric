@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Components.Endpoints;
 //#if (api == "Integrated")
-using Hangfire;
 using Scalar.AspNetCore;
 using Boilerplate.Server.Api;
 using Boilerplate.Server.Api.Features.Diagnostic;
@@ -171,12 +170,6 @@ public static partial class Program
             app.UseAuthorization();
 
             //#if (api == "Integrated")
-            app.UseHangfireDashboard(options: new()
-            {
-                DarkModeEnabled = true,
-                Authorization = [new HangfireDashboardAuthorizationFilter()]
-            });
-
             app.ScheduleAppRecurringJobs();
             //#endif
 
@@ -260,8 +253,8 @@ public static partial class Program
             //#if (IsInsideProjectTemplate)
             /*
             //#endif
-            // Pre-rendering reads the access_token cookie, so the api calls that write it and the Hangfire dashboard that
-            // reads it can go through this host (See RequestHeadersDelegatingHandler).
+            // Pre-rendering reads the access_token cookie, so the api calls that write it go through this host (See
+            // RequestHeadersDelegatingHandler).
             var serverApiAddress = string.IsNullOrWhiteSpace(settings.ServerSideHttpClientBaseAddress) is false
                 ? settings.ServerSideHttpClientBaseAddress
                 : configuration.GetServerAddress();
@@ -271,7 +264,7 @@ public static partial class Program
 
             // /api is here mostly for the two endpoints that set and remove the pre-rendering http cookie, which the client sends to this host.
             // If you're changing this to forward more, first check whether the client is connecting straight to the server api's address: that is faster.
-            foreach (var pattern in new[] { "/api/{**catch-all}", "/hangfire/{**catch-all}" })
+            foreach (var pattern in new[] { "/api/{**catch-all}" })
             {
                 // The api trusts this host's X-Forwarded-* headers: drop whatever the caller sent and set the client's ip, and
                 // the api's public address when it is reached at a private one, as the pre-rendering HttpClient does, so the

@@ -10,7 +10,7 @@ namespace Bit.Fabric.Tests.Features.DevMcp;
 internal static class DevMcpTestUtils
 {
     /// <summary>
-    /// /dev-mcp needs the System.DevMcp_Use feature AND <see cref="AuthPolicies.TFA_ENABLED"/>, so the account has to hold
+    /// /dev-mcp needs the System.DevTools_Use feature AND <see cref="AuthPolicies.TFA_ENABLED"/>, so the account has to hold
     /// both. TFA_ENABLED is the amr=mfa claim, which only a real two-factor sign-in produces - so this enrols an
     /// authenticator and signs in through it rather than flipping a column.
     /// </summary>
