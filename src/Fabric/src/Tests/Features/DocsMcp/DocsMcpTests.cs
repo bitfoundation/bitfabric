@@ -180,7 +180,7 @@ public partial class DocsMcpTests
     /// <summary>
     /// The source code tools read the newest tag of bitplatform, a prerelease included, with the template from bitfabric's
     /// tag of the same name. A newer tag replaces it once it is indexed, deleting the sources of the one it replaced; one
-    /// that can't be prepared yet leaves the one served answering.
+    /// bitfabric hasn't tagged yet leaves the one served answering, with nothing downloaded, until it does.
     /// </summary>
     [TestMethod]
     public async Task TheSourceCodeTools_Should_ReadTheNewestTag()
@@ -206,7 +206,13 @@ public partial class DocsMcpTests
                 indexed[project] = true;
                 return (string?)project;
             });
-            A.CallTo(() => codebaseMemory.ListProjects(A<CancellationToken>._)).ReturnsLazily(() => (string[]?)[.. indexed.Keys]);
+            // Each pass that ends with a tag served lists them.
+            var passes = 0;
+            A.CallTo(() => codebaseMemory.ListProjects(A<CancellationToken>._)).ReturnsLazily(() =>
+            {
+                Interlocked.Increment(ref passes);
+                return (string[]?)[.. indexed.Keys];
+            });
             A.CallTo(() => codebaseMemory.DeleteProject(A<string>._, A<CancellationToken>._)).ReturnsLazily((string project, CancellationToken cancellationToken) => indexed.TryRemove(project, out _));
 
             await using var server = await StartServer(platform, configureServices: services =>
@@ -256,15 +262,23 @@ public partial class DocsMcpTests
                 Assert.AreEqual(1, served.RootElement.GetProperty("versions").GetArrayLength());
             }
 
-            // Tagged in bitplatform but not yet in bitfabric: tried, and left for a later attempt.
-            platform.Archives["bitplatform/v-11.0.1-pre-01"] = platform.Archives["bitplatform/v-11.0.0"];
+            // Tagged in bitplatform but not yet in bitfabric: left alone until bitfabric tags it too.
             var archivesRead = platform.Requested.Count(host => host is "codeload.github.com");
+            var tagsRead = platform.Requested.Count(host => host is "api.github.com");
             platform.Tags.Enqueue("v-11.0.1-pre-01");
             clock.Ahead = TimeSpan.FromMinutes(40);
 
-            await Until(() => platform.Requested.Count(host => host is "codeload.github.com") >= archivesRead + 2);
+            await Until(() => platform.Requested.Count(host => host is "api.github.com") >= tagsRead + 2);
+            var passesBefore = Volatile.Read(ref passes);
+            await Until(() => Volatile.Read(ref passes) > passesBefore);
             Assert.AreEqual("11.0.0", versions.Served!.Name);
-            Assert.IsTrue(File.Exists(Path.Combine(sourcesDirectory, "v-11.0.0.extracted")));
+            Assert.AreEqual(archivesRead, platform.Requested.Count(host => host is "codeload.github.com"), "Nothing of it is downloaded yet.");
+
+            AddArchives(platform, "v-11.0.1-pre-01");
+            clock.Ahead = TimeSpan.FromMinutes(60);
+
+            await Until(() => versions.Served?.Name is "11.0.1-pre-01");
+            Assert.AreEqual(archivesRead + 2, platform.Requested.Count(host => host is "codeload.github.com"), "Each of its archives is downloaded once.");
         }
         finally
         {
@@ -325,6 +339,30 @@ public partial class DocsMcpTests
         {
             directory.Delete(recursive: true);
         }
+    }
+
+    /// <summary>
+    /// A tag counts once every repository its sources come from has it: bitplatform alone before 11.0.0-pre-24, and bitfabric
+    /// too from it on, which tags a version after bitplatform does.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
+    public async Task ATag_Should_Count_OnceEveryRepositoryOfItsSourcesHasIt()
+    {
+        await using var platform = new FakeBitPlatform();
+        AddArchives(platform, "v-11.0.0-pre-24");
+        platform.Tags.Enqueue("v-11.0.0");
+
+        var clock = new MovableClock();
+        var tags = new BitPlatformTags(HttpClientFactoryOf(platform), clock, NullLogger<BitPlatformTags>.Instance);
+
+        Assert.AreEqual("v-11.0.0-pre-24", (await tags.GetNewest(TestContext.CancellationToken))!.Tag, "bitfabric hasn't tagged 11.0.0 yet.");
+        Assert.AreSequenceEqual(new[] { "v-11.0.0-pre-24", "v-11.0.0-pre-23", "v-11.0.0-pre-01", "v-10.7.0", "v-10.6.0" },
+                                (await tags.GetTags(TestContext.CancellationToken))!.Select(tag => tag.Tag).ToArray(), "The tags before 11.0.0-pre-24 need bitplatform's alone.");
+
+        AddArchives(platform, "v-11.0.0");
+        clock.Ahead = TimeSpan.FromMinutes(20);
+
+        Assert.AreEqual("v-11.0.0", (await tags.GetNewest(TestContext.CancellationToken))!.Tag);
     }
 
     /// <summary>

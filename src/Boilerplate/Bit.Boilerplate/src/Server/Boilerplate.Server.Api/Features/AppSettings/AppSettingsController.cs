@@ -143,7 +143,11 @@ public partial class AppSettingsController : AppControllerBase, IAppSettingsCont
     }
 
     [HttpGet, AllowAnonymous]
-    [AppResponseCache(MaxAge = 60, SharedMaxAge = 60 * 5, UserAgnostic = true, TenantAgnostic = true)]
+    [AppResponseCache(MaxAge = 60, SharedMaxAge = 60 * 5, UserAgnostic = true
+        //#if (multitenant == true)
+        , TenantAgnostic = true
+        //#endif
+        )]
     public Task<Dictionary<string, string?>> GetClientValues(CancellationToken cancellationToken)
     {
         return Task.FromResult(store.WholeAppValues.Where(value => AppSettingsCatalog.Find(typeof(ServerApiSettings), value.Key) is not { } setting || IsServerOnly(setting.DeclaringType) is false)
