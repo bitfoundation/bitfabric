@@ -27,12 +27,12 @@ public partial class ProductsCarousel
 
         try
         {
-            // The newest first, by the short number, which grows with each product added.
+            // Those with a picture first, then the newest, by the short number, which grows with each product added.
             products = await productViewController
                                 .WithQuery(new ODataQuery
                                 {
                                     Top = 6,
-                                    OrderBy = $"{nameof(ProductDto.ShortId)} desc"
+                                    OrderBy = $"{nameof(ProductDto.HasPrimaryImage)} desc,{nameof(ProductDto.ShortId)} desc"
                                 })
                                 .Get(CurrentCancellationToken);
         }
