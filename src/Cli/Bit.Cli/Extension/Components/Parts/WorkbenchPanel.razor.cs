@@ -131,9 +131,7 @@ public partial class WorkbenchPanel
         ];
 
         // A task of a stopped Workbench shows faded, as it was last read; only one that runs can take the user's answer.
-        tasks = Section.Of("tasks", workbenches!
-            .SelectMany(w => w.Tasks.Where(t => Finder.Shows(t, w.IsThisFolder, workbenches!.Count == 1)).Select(t => (Running: (RunningWorkbench?)w, Source: w.Url, Task: t)))
-            .Concat(stopped.SelectMany(k => k.Tasks.Where(t => Finder.Shows(t, k.IsThisFolder, workbenches!.Count + stopped.Count == 1)).Select(t => (Running: (RunningWorkbench?)null, Source: k.WorkingTree, Task: t))))
+        tasks = Section.Of("tasks", WorkbenchFinder.AllTasks(workbenches!, stopped)
             .OrderByDescending(x => x.Running is not null && x.Task.NeedsYou > 0)
             .ThenByDescending(x => x.Task.IsOpen)
             .ThenByDescending(x => x.Task.UpdatedAt)

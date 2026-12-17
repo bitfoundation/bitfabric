@@ -39,6 +39,9 @@ public sealed record WorkbenchTask(string Id, string Title, string Status, strin
 
 public sealed record WorkbenchTaskSteps(int Done, int Total);
 
+/// <summary>A task as bit lists it: the Workbench it opens on, null when that one doesn't run, and the Workbench's address or folder.</summary>
+public sealed record ListedTask(WorkbenchTask Task, RunningWorkbench? Running, string Source);
+
 /// <summary>The tasks, boards and pages a folder's Workbench had the last time bit saw it run, shown while it doesn't.</summary>
 public sealed record KnownWorkbench(string WorkingTree, string? GitCommonDir, IReadOnlyList<WorkbenchBoard> Boards, IReadOnlyList<WorkbenchPage> Pages)
 {
@@ -109,16 +112,15 @@ public sealed class WorkbenchFinder(CliServices cli, ExtensionProject project, H
         => await GetAsync<JsonElement?>(url, "api/workbench", cancellationToken) is { ValueKind: JsonValueKind.Object };
 
     /// <summary>
-    /// Whether this window lists a Progress task: a task is one session's, and a session works in one worktree, so the
-    /// window of a worktree lists that worktree's tasks. The window of the main clone lists every task of the project, since
-    /// a chat in it works in a worktree of its own once ai-dlc or port opens one (bitfabric#826). A task that names no
-    /// folder shows where its Workbench's folder is open, or wherever it is the only Workbench.
+    /// Every Progress task of the project's Workbenches, the main clone's and each worktree's, running or stopped, whichever
+    /// folder the window is open on and whichever worktree each task works in: one VS Code window follows them all
+    /// (bitfabric#826). The running Workbenches' come first, so a task two of them list is the running one's; a stopped
+    /// one's are as bit last read them.
     /// </summary>
-    public bool Shows(WorkbenchTask task, bool onThisFoldersWorkbench, bool onTheOnlyWorkbench)
-        => IsMainClone || (task.WorkingTree is null ? onThisFoldersWorkbench || onTheOnlyWorkbench : SameFolder(task.WorkingTree, project.WorkingTree));
-
-    /// <summary>Whether the window is open on the project's main clone, whose .git is the folder each worktree's points to.</summary>
-    private bool IsMainClone => project.WorkingTree is { } workingTree && SameFolder(Path.Combine(workingTree, ".git"), project.GitCommonDirectory);
+    public static IReadOnlyList<ListedTask> AllTasks(IReadOnlyList<RunningWorkbench> running, IReadOnlyList<KnownWorkbench> stopped)
+        => [.. running.SelectMany(w => w.Tasks.Select(t => new ListedTask(t, w, w.Url)))
+               .Concat(stopped.SelectMany(k => k.Tasks.Select(t => new ListedTask(t, null, k.WorkingTree))))
+               .DistinctBy(x => x.Task.Id)];
 
     /// <summary>
     /// The project's Workbenches that bit saw run on this computer and that don't run now, with what each had then, this

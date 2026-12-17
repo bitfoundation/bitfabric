@@ -353,7 +353,7 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public void ProgressTasks_Should_ShowInTheMainClonesWindow_AndInTheirOwnWorktreesWindowOnly()
+    public async Task EveryWindow_Should_ListEveryProgressTaskOfTheProject_RunningOrNot()
     {
         using var host = new TestHost();
         var clone = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "shop")).FullName;
@@ -372,22 +372,41 @@ public class ExtensionTests
 
         var bookings = Worktree("bookings");
         var reminders = Worktree("reminders");
-        using var http = new HttpClient(new Answers(new Dictionary<string, string>()));
-        WorkbenchFinder WindowOn(string folder) => new(host.Services, new ExtensionProject(host.Services, folder), http);
-        WorkbenchTask TaskOf(string? workingTree) => new("a1", "Bookings page", "working", "/progress/a1", 0, null, workingTree?.Replace('\\', '/'), null);
+        var invoices = Worktree("invoices");
+        static string Json(string path) => JsonSerializer.Serialize(path.Replace('\\', '/'));
 
-        var main = WindowOn(clone);
-        Assert.IsTrue(main.Shows(TaskOf(bookings), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false), "A chat in the main clone's window works in a worktree once ai-dlc or port opens one, and its task shows where the chat is (bitfabric#826).");
-        Assert.IsTrue(main.Shows(TaskOf(clone), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false));
-        Assert.IsTrue(main.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
+        // The main clone's Workbench runs, with the tasks of a chat in the clone and of one in the bookings worktree.
+        var folder = Directory.CreateDirectory(Path.Combine(host.Home, ".bitplatform", "workbenches")).FullName;
+        File.WriteAllText(Path.Combine(folder, "6031.json"), JsonSerializer.Serialize(new { port = 6031, url = "http://localhost:6031", processId = Environment.ProcessId, gitCommonDir = gitDir.Replace('\\', '/'), workingTree = clone.Replace('\\', '/') }));
+        var answers = new Dictionary<string, string>
+        {
+            ["/api/workbench"] = "{}",
+            ["/api/boards"] = "[]",
+            ["/api/pages"] = "[]",
+            ["/api/progress"] = $$"""
+                [{"id":"a1","page":"/progress/a1","title":"Port the old app","status":"working","needsYou":0,"workingTree":{{Json(bookings)}}},
+                 {"id":"a2","page":"/progress/a2","title":"First deployment","status":"done","needsYou":0,"workingTree":{{Json(clone)}}}]
+                """
+        };
+        using var http = new HttpClient(new Answers(answers));
 
-        var onBookings = WindowOn(bookings);
-        Assert.IsTrue(onBookings.Shows(TaskOf(bookings), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
-        Assert.IsFalse(onBookings.Shows(TaskOf(clone), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false), "A worktree's window shows that worktree's tasks only.");
-        Assert.IsFalse(WindowOn(reminders).Shows(TaskOf(bookings), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
-        Assert.IsTrue(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: true, onTheOnlyWorkbench: false), "A task that names no folder shows on its Workbench's folder.");
-        Assert.IsTrue(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: true), "…or wherever its Workbench is the only one.");
-        Assert.IsFalse(onBookings.Shows(TaskOf(null), onThisFoldersWorkbench: false, onTheOnlyWorkbench: false));
+        // The reminders worktree's own Workbench ran once and stopped, with a task of its own.
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "known")).FullName, "reminders.json"), $$"""
+            {"workingTree":{{Json(reminders)}},"gitCommonDir":{{Json(gitDir)}},"boards":[],"pages":[],
+             "tasks":[{"id":"b1","page":"/progress/b1","title":"Reminders by SMS","status":"working","needsYou":1,"workingTree":{{Json(reminders)}}}]}
+            """);
+
+        foreach (var window in new[] { clone, bookings, reminders, invoices })
+        {
+            var finder = new WorkbenchFinder(host.Services, new ExtensionProject(host.Services, window), http);
+            var running = await finder.FindAsync(TestContext.CancellationToken);
+            var tasks = WorkbenchFinder.AllTasks(running, finder.Stopped(running));
+
+            CollectionAssert.AreEquivalent(new[] { "a1", "a2", "b1" }, tasks.Select(t => t.Task.Id).ToArray(),
+                $"A window on {Path.GetFileName(window)} lists every task of the project, whichever worktree it works in (bitfabric#826).");
+            Assert.IsNull(tasks.Single(t => t.Task.Id == "b1").Running, "The stopped Workbench's task is listed, faded.");
+            Assert.AreEqual("http://localhost:6031", tasks.Single(t => t.Task.Id == "a1").Running?.Url, "A running Workbench's task opens on it.");
+        }
     }
 
     [TestMethod]
