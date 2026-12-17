@@ -5,6 +5,7 @@ public partial class AppJsBridge
     private DotNetObjectReference<AppJsBridge>? dotnetObj;
     private IAndroidAppWebOtpService? androidAppWebOtpService;
     private CancellationTokenSource? androidAppWebOtpCts;
+    private IAndroidAppPhoneNumberHintService? androidAppPhoneNumberHintService;
 
     /// <summary>
     /// at the rendering time of this component (the component is added to the `RootLayout`)
@@ -17,10 +18,12 @@ public partial class AppJsBridge
 
         dotnetObj = DotNetObjectReference.Create(this);
 
-        // Optional: only the Android app registers one, and Scripts/AndroidAppWebOtp.ts provides WebOTP only when it is there and supported.
+        // Optional: only the Android app registers these, and Scripts/AndroidAppWebOtp.ts and Scripts/AndroidAppPhoneNumberHint.ts
+        // start only when they are there and supported.
         androidAppWebOtpService = ScopedServices.GetService<IAndroidAppWebOtpService>();
+        androidAppPhoneNumberHintService = ScopedServices.GetService<IAndroidAppPhoneNumberHintService>();
 
-        await JSRuntime.InvokeVoidAsync("App.registerJsBridge", dotnetObj, androidAppWebOtpService?.IsSupported is true);
+        await JSRuntime.InvokeVoidAsync("App.registerJsBridge", dotnetObj, androidAppWebOtpService?.IsSupported is true, androidAppPhoneNumberHintService?.IsSupported is true);
     }
 
 
@@ -74,6 +77,24 @@ public partial class AppJsBridge
     public void CancelAndroidAppWebOtp()
     {
         androidAppWebOtpCts?.Cancel();
+    }
+
+    [JSInvokable(nameof(GetAndroidAppPhoneNumberHint))]
+    public async Task<string?> GetAndroidAppPhoneNumberHint()
+    {
+        try
+        {
+            return await androidAppPhoneNumberHintService!.GetPhoneNumber(CurrentCancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return null;
+        }
+        catch (Exception exp)
+        {
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
+            return null;
+        }
     }
 
     protected override async ValueTask DisposeAsync(bool disposing)

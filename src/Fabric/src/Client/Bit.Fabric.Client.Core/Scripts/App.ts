@@ -1,15 +1,20 @@
 
 import { AndroidAppWebOtp } from './AndroidAppWebOtp';
+import { AndroidAppPhoneNumberHint } from './AndroidAppPhoneNumberHint';
 
 export class App {
     // For additional details, see the JsBridge.cs file.
     private static jsBridgeObj: DotNetObject;
 
-    public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean) {
+    public static registerJsBridge(dotnetObj: DotNetObject, hasAndroidAppWebOtp: boolean, hasAndroidAppPhoneNumberHint: boolean) {
         App.jsBridgeObj = dotnetObj;
 
         if (hasAndroidAppWebOtp) {
             AndroidAppWebOtp.provide(dotnetObj);
+        }
+
+        if (hasAndroidAppPhoneNumberHint) {
+            AndroidAppPhoneNumberHint.provide(dotnetObj);
         }
     }
 

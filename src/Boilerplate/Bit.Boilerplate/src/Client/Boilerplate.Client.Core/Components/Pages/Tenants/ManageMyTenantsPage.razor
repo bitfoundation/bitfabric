@@ -87,7 +87,9 @@
                                               Label="@Localizer[nameof(AppStrings.Email)]"
                                               Placeholder="@Localizer[nameof(AppStrings.EmailPlaceholder)]" />
                                 <ValidationMessage For="() => inviteRequest.Email" />
+                                @* The invitee's number, so neither the browser nor the Android app offers the user's own *@
                                 <BitPhoneInput @bind-Value="inviteRequest.PhoneNumber"
+                                               AutoComplete="off"
                                                Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
                                                Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
                                 <ValidationMessage For="() => inviteRequest.PhoneNumber" />
