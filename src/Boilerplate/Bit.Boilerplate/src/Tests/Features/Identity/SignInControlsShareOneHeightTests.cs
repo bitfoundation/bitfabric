@@ -36,7 +36,7 @@ public class SignInControlsShareOneHeightTests : AppPageTest
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        await Page.Locator("header .bit-drm-btn").First.ClickAsync();
+        await Page.Locator("header .app-menu .bit-drm-btn").First.ClickAsync();
         await Page.Locator(".app-menu-callout").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).ClickAsync();
 
         await AssertOneHeight("the sign-in popup", Page.GetByRole(AriaRole.Dialog).Filter(new() { Has = EmailField(Page) }), AppStrings.SendMagicLinkButtonText);
