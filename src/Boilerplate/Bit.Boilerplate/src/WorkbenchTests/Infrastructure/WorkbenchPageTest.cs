@@ -144,6 +144,18 @@ public class WorkbenchPageTest : PageTest
         await Expect(Page.Locator(".pane-stage:not(.ready)")).ToHaveCountAsync(0);
     }
 
+    /// <summary>Waits until the view has reloaded with this in its address and come alive, as a read or a press before then reaches the document it leaves.</summary>
+    protected Task WaitForTheViewToReloadWith(string query) => WaitForTheViewToReload(url => url.Contains(query, StringComparison.Ordinal));
+
+    /// <summary>The same for what the reload takes out of the view's address.</summary>
+    protected Task WaitForTheViewToReloadWithout(string query) => WaitForTheViewToReload(url => url.Contains(query, StringComparison.Ordinal) is false);
+
+    private async Task WaitForTheViewToReload(Func<string, bool> isTheNewAddress)
+    {
+        await WorkbenchTestReviewer.WaitFor(() => Task.FromResult(Page.Frames.Any(frame => frame.Url.Contains("/preview/", StringComparison.Ordinal) && isTheNewAddress(frame.Url))), isThere => isThere);
+        await WaitForViews();
+    }
+
     /// <summary>Opens a page alone, the way each view loads it, and waits until it reports it has settled.</summary>
     protected async Task OpenPreview(string pageKey, string query = "")
     {
