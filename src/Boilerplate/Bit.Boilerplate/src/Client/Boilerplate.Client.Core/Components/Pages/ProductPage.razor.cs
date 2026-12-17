@@ -104,13 +104,13 @@ public partial class ProductPage
     private BitBreadcrumbItem[] BreadcrumbItems =>
     [
         new() { Text = Localizer[nameof(AppStrings.Home)], Href = CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home) },
-        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<BitBreadcrumbItem>() : [new() { Text = product.CategoryName }],
-        new() { Text = product.Name, IsSelected = true }
+        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<BitBreadcrumbItem>() : [new() { Text = product.CategoryName, Class = "app-latin-digits" }],
+        new() { Text = product.Name, IsSelected = true, Class = "app-latin-digits" }
     ];
 
     private IEnumerable<ProductSpecification> Specifications =>
     [
-        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<ProductSpecification>() : [new(Localizer[nameof(AppStrings.Category)], product.CategoryName)],
+        .. string.IsNullOrWhiteSpace(product!.CategoryName) ? Array.Empty<ProductSpecification>() : [new(Localizer[nameof(AppStrings.Category)], product.CategoryName, AsTyped: true)],
         new(Localizer[nameof(AppStrings.ProductItemNumber)], product.ShortId.ToString(CultureInfo.InvariantCulture)),
         .. SampleSpecifications
     ];

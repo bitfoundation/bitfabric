@@ -47,7 +47,7 @@
             </div>
 
             <div class="info">
-                <BitText Typography="BitTypography.H4" Element="h2" Class="name">@product.Name</BitText>
+                <BitText Typography="BitTypography.H4" Element="h2" Class="name app-latin-digits">@product.Name</BitText>
 
                 <BitLink Href="#reviews" NoUnderline Class="rating-link">
                     <BitRating ReadOnly Value="SampleRating" Size="BitSize.Small" Color="BitColor.Warning" GetAriaLabel="GetRatingAriaLabel" />
@@ -64,7 +64,7 @@
                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" Element="span">@SampleStockNote</BitText>
                 </div>
 
-                <BitText Element="div" Dir="BitDir.Auto" Class="description">@((MarkupString)product.DescriptionHTML!)</BitText>
+                <BitText Element="div" Dir="BitDir.Auto" Class="description app-latin-digits">@((MarkupString)product.DescriptionHTML!)</BitText>
 
                 @* On a phone it stays at the bottom of the screen, in reach of the thumb, wherever the page is scrolled to. *@
                 <div class="buy">
@@ -108,7 +108,7 @@
                     {
                         <div class="specification">
                             <dt>@specification.Label</dt>
-                            <dd>@specification.Value</dd>
+                            <dd class="@(specification.AsTyped ? "app-latin-digits" : null)">@specification.Value</dd>
                         </div>
                     }
                 </dl>
@@ -194,7 +194,7 @@
                                         <div class="shelf-image">
                                             <ProductImage Src="@GetProductImageUrl(prd)" Alt="@prd.PrimaryImageAltText" Width="100%" />
                                         </div>
-                                        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="shelf-name">@prd.Name</BitText>
+                                        <BitText Typography="BitTypography.Subtitle2" Element="span" Class="shelf-name app-latin-digits">@prd.Name</BitText>
                                         <BitText Typography="BitTypography.Body2" Element="span">@prd.FormattedPrice</BitText>
                                     </BitStack>
                                 </BitCard>

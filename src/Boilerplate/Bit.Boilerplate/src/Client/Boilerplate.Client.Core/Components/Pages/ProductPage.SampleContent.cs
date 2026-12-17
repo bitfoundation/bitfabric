@@ -46,7 +46,8 @@ public partial class ProductPage
             Localizer[nameof(AppStrings.ProductSampleReview3Title)], Localizer[nameof(AppStrings.ProductSampleReview3)])
     ];
 
-    private sealed record ProductSpecification(string Label, string Value);
+    /// <param name="AsTyped">A name the store typed, which keeps the digits it was typed with in Persian too.</param>
+    private sealed record ProductSpecification(string Label, string Value, bool AsTyped = false);
 
     private sealed record ProductPolicy(string IconName, string Title, string Text);
 

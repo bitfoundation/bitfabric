@@ -93,6 +93,47 @@ public class ProductPageTests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText })).ToBeVisibleAsync();
     }
 
+    /// <summary>
+    /// In Persian the app draws 0-9 as Persian digits (See _rtl-fonts.scss), which suits a price but not a name the store
+    /// typed: "BMW X3 SAV" read "BMW X۳ SAV" on its page.
+    /// </summary>
+    [TestMethod]
+    public async Task TheProductsName_Should_KeepTheDigitsItWasTypedWith_InPersian()
+    {
+        if (CultureInfoManager.InvariantGlobalization)
+        {
+            Assert.Inconclusive("The app runs in one language only.");
+        }
+
+        var cancellationToken = TestContext.CancellationToken;
+        const string name = "BMW X3 SAV";
+
+        await using var server = new AppTestServer(Context);
+        await server.Build().Start(cancellationToken);
+
+        int shortId;
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            shortId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Products.IgnoreQueryFilters()
+                //#if (multitenant == true)
+                .Where(p => p.TenantId == TenantConfiguration.FallbackTenantId)
+                //#endif
+                .Where(p => p.Name == name)
+                .Select(p => p.ShortId)
+                .FirstAsync(cancellationToken);
+        }
+
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"fa-IR{PageUrls.Product}/{shortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var heading = Page.GetByRole(AriaRole.Heading, new() { Name = name, Level = 2, Exact = true });
+        await Expect(heading).ToBeVisibleAsync();
+
+        Assert.IsTrue(await heading.EvaluateAsync<bool>("element => element.closest('.app-latin-digits') !== null"), "The product's name isn't in app-latin-digits.");
+        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(heading), "The product's name is drawn with Persian digits.");
+        Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".info .price")), "The price no longer shows the page's own digits, so the page proves nothing.");
+    }
+
     [TestMethod]
     public async Task AnUnknownProduct_Should_ShowTheNotFoundPage()
     {
@@ -151,4 +192,10 @@ public class ProductPageTests : AppPageTest
 
         return (product, category.Name!);
     }
+
+    private const string PersianDigitsFont = "Vazirmatn FD Digits";
+
+    /// <summary>The first font of the element's font-family, which draws 0-9 whenever it has them.</summary>
+    private static async Task<string> FirstFont(ILocator element) =>
+        (await element.EvaluateAsync<string>("element => getComputedStyle(element).fontFamily")).Split(',')[0].Trim().Trim('"', '\'');
 }
