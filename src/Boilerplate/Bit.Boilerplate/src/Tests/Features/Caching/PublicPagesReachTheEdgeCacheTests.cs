@@ -1,4 +1,11 @@
 //+:cnd:noEmit
+//#if (module == "Sales")
+using Boilerplate.Client.Core.Components.Pages.Home;
+//#if (multitenant == true)
+using Boilerplate.Server.Api.Features.Tenants;
+//#endif
+
+//#endif
 namespace Boilerplate.Tests.Features.Caching;
 
 /// <summary>
@@ -58,6 +65,10 @@ public class PublicPagesReachTheEdgeCacheTests
                 }
             }
 
+            //#if (module == "Sales")
+            await AssertTheStoresAddressesAreCachedApart(server, visitor);
+
+            //#endif
             using (var asset = await GetAsBrowser(visitor, "_framework/bit.blazor.web.es2019.js?v=1"))
             {
                 Assert.AreEqual(HttpStatusCode.OK, asset.StatusCode);
@@ -86,6 +97,45 @@ public class PublicPagesReachTheEdgeCacheTests
         }
     }
 
+    //#if (module == "Sales")
+    /// <summary>
+    /// The home page keeps the category and the search in its address, and the cache keeps a page for each address: the
+    /// whole store's page, stored first, never answers for a category or a search, nor theirs for it, and each is
+    /// rendered on the server with its own products.
+    /// </summary>
+    private async Task AssertTheStoresAddressesAreCachedApart(AppTestServer server, HttpClient visitor)
+    {
+        (Guid Id, string Name) category;
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var categories = scope.ServiceProvider.GetRequiredService<AppDbContext>().Categories.IgnoreQueryFilters();
+            //#if (multitenant == true)
+            categories = categories.Where(c => c.TenantId == TenantConfiguration.FallbackTenantId);
+            //#endif
+            var last = await categories.Where(c => c.Products.Any()).OrderByDescending(c => c.Name).Select(c => new { c.Id, c.Name }).FirstAsync(TestContext.CancellationToken);
+            category = (last.Id, last.Name!);
+        }
+
+        foreach (var (path, title) in new[]
+        {
+            (PageUrls.Home, Text(nameof(AppStrings.StoreAllProducts))),
+            ($"{PageUrls.Home}?{HomePage.CategoryQueryKey}={category.Id}", category.Name),
+            ($"{PageUrls.Home}?{HomePage.SearchQueryKey}={Uri.EscapeDataString(category.Name)}", string.Format(Text(nameof(AppStrings.StoreSearchResults)), category.Name)),
+            (PageUrls.Home, Text(nameof(AppStrings.StoreAllProducts)))
+        })
+        {
+            using var page = await GetAsBrowser(visitor, path);
+            var html = WebUtility.HtmlDecode(await page.Content.ReadAsStringAsync(TestContext.CancellationToken));
+            var shown = Regex.Match(html, """<h2[^>]*id="products-section-title"[^>]*>(?<title>[^<]*)<""").Groups["title"].Value.Trim();
+
+            Assert.AreEqual(title, shown, $"{path} is answered with another address's products.");
+        }
+
+        static string Text(string key) => AppStrings.ResourceManager.GetString(key, CultureInfo.InvariantCulture)!;
+    }
+
+    //#endif
     private async Task<HttpResponseMessage> GetAsBrowser(HttpClient httpClient, string path)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);

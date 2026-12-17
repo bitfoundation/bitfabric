@@ -128,6 +128,10 @@ public partial class CrawlersGetAWorkingDescribedPageTests
                     ($"/{defaultCulture}{PageUrls.Terms}/", $"{origin}/{defaultCulture}{PageUrls.Terms}", PageUrls.Terms),
                     ($"/{defaultCulture}{PageUrls.Terms}", $"{origin}/{defaultCulture}{PageUrls.Terms}", PageUrls.Terms),
                     ($"/{defaultCulture}", $"{origin}/{defaultCulture}/", PageUrls.Home),
+                    //#if (module == "Sales")
+                    // The store's home page at a search, or a category, names the whole store as the page to index.
+                    ($"/{defaultCulture}/?q=sedan", $"{origin}/{defaultCulture}/", PageUrls.Home),
+                    //#endif
                 })
                 {
                     using var response = await httpClient.GetAsync(path, TestContext.CancellationToken);

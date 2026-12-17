@@ -20,14 +20,14 @@
     {
         <div class="categories" role="group" aria-label="@Localizer[nameof(AppStrings.StoreShopByCategory)]">
             <BitTag Text="@Localizer[nameof(AppStrings.All)]"
-                    Selected="selectedCategory is null"
+                    Selected="CategoryId is null"
                     SelectedChanged="WrapHandled((bool _) => SelectCategory(null))" />
             @foreach (var category in categories)
             {
                 <BitTag @key="category.Id"
                         Text="@category.Name"
                         Class="app-latin-digits"
-                        Selected="selectedCategory?.Id == category.Id"
+                        Selected="CategoryId == category.Id"
                         SelectedChanged="WrapHandled((bool selected) => SelectCategory(selected ? category : null))" />
             }
         </div>

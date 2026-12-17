@@ -6,7 +6,7 @@ namespace Boilerplate.Client.Core.Components.Pages.Home;
 
 /// <summary>
 /// The store's products: a page at a time, by name, narrowed down by a category the shopper picks and by what they
-/// searched for.
+/// searched for. Both come from the page and go back to it, which keeps them in the address.
 /// </summary>
 public partial class ProductsSection
 {
@@ -20,21 +20,28 @@ public partial class ProductsSection
 
     [Parameter] public EventCallback<string?> SearchTextChanged { get; set; }
 
+    [Parameter] public Guid? CategoryId { get; set; }
+
+    [Parameter] public EventCallback<Guid?> CategoryIdChanged { get; set; }
+
     private ElementReference sectionRef;
     private List<CategoryDto>? categories;
-    private CategoryDto? selectedCategory;
     private List<ProductDto>? products;
     private bool isLoading;
     private bool loadFailed;
     private bool hasMore;
     private string? loadedSearchText;
+    private Guid? loadedCategoryId;
     private CancellationTokenSource? loadCts;
 
-    private string Title => string.IsNullOrEmpty(SearchText) is false
-        ? Localizer[nameof(AppStrings.StoreSearchResults), SearchText]
-        : selectedCategory?.Name ?? Localizer[nameof(AppStrings.StoreAllProducts)];
+    private CategoryDto? SelectedCategory => categories?.FirstOrDefault(c => c.Id == CategoryId);
 
-    private bool TitleIsCategoryName => string.IsNullOrEmpty(SearchText) && selectedCategory is not null;
+    /// <summary>A category's name waits for the categories, rather than reading "All products" over its products until they come.</summary>
+    private string? Title => string.IsNullOrEmpty(SearchText) is false
+        ? Localizer[nameof(AppStrings.StoreSearchResults), SearchText]
+        : SelectedCategory?.Name ?? (CategoryId is not null && categories is null ? null : Localizer[nameof(AppStrings.StoreAllProducts)]);
+
+    private bool TitleIsCategoryName => string.IsNullOrEmpty(SearchText) && SelectedCategory is not null;
 
     /// <summary>How many products the shopper is looking at, which the categories tell while nothing is searched for.</summary>
     private string? CountText
@@ -43,7 +50,7 @@ public partial class ProductsSection
         {
             if (categories is null || string.IsNullOrEmpty(SearchText) is false) return null;
 
-            var count = selectedCategory?.ProductsCount ?? categories.Sum(c => c.ProductsCount);
+            var count = SelectedCategory?.ProductsCount ?? categories.Sum(c => c.ProductsCount);
 
             return count is 1 ? Localizer[nameof(AppStrings.StoreOneProduct)] : Localizer[nameof(AppStrings.StoreProductsCount), count];
         }
@@ -54,33 +61,44 @@ public partial class ProductsSection
         await base.OnInitAsync();
 
         loadedSearchText = SearchText;
+        loadedCategoryId = CategoryId;
 
         await Task.WhenAll(LoadCategories(), LoadMore());
+    }
+
+    protected override async Task OnAfterFirstRenderAsync()
+    {
+        await base.OnAfterFirstRenderAsync();
+
+        // An address with a category or a search in it, such as a product page's link to its category, is for the products.
+        if (CategoryId is not null || string.IsNullOrEmpty(SearchText) is false)
+        {
+            await ScrollIntoView(smoothly: false);
+        }
     }
 
     protected override async Task OnParamsSetAsync()
     {
         await base.OnParamsSetAsync();
 
-        if (SearchText == loadedSearchText) return;
+        if (SearchText == loadedSearchText && CategoryId == loadedCategoryId) return;
+
+        // The results are further down than the search box; a search cleared or a category picked leaves the shopper where they are.
+        var isNewSearch = SearchText != loadedSearchText && string.IsNullOrEmpty(SearchText) is false;
 
         loadedSearchText = SearchText;
+        loadedCategoryId = CategoryId;
 
-        var isNewSearch = string.IsNullOrEmpty(SearchText) is false;
-
-        // A search from the top of the page is for the whole store; the categories narrow its results down after.
-        if (isNewSearch)
-        {
-            selectedCategory = null;
-        }
-
-        // The results are further down than the search box; a search cleared leaves the shopper where they are.
         await Reload(scrollIntoView: isNewSearch);
     }
 
-    public async Task ScrollIntoView()
+    public async Task ScrollIntoView(bool smoothly = true)
     {
-        await sectionRef.ScrollIntoView(new ScrollIntoViewOptions { Behavior = ScrollBehavior.Smooth, Block = ScrollLogicalPosition.Start });
+        await sectionRef.ScrollIntoView(new ScrollIntoViewOptions
+        {
+            Behavior = smoothly ? ScrollBehavior.Smooth : ScrollBehavior.Instant,
+            Block = ScrollLogicalPosition.Start
+        });
     }
 
     private async Task LoadCategories()
@@ -98,11 +116,9 @@ public partial class ProductsSection
 
     private async Task SelectCategory(CategoryDto? category)
     {
-        if (category?.Id == selectedCategory?.Id) return;
+        if (category?.Id == CategoryId) return;
 
-        selectedCategory = category;
-
-        await Reload(scrollIntoView: false);
+        await CategoryIdChanged.InvokeAsync(category?.Id);
     }
 
     private async Task ClearSearch()
@@ -149,9 +165,9 @@ public partial class ProductsSection
                 OrderBy = nameof(ProductDto.Name)
             };
 
-            if (selectedCategory is not null)
+            if (CategoryId is not null)
             {
-                query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {selectedCategory.Id}";
+                query.AndFilter = $"{nameof(ProductDto.CategoryId)} eq {CategoryId}";
             }
 
             if (string.IsNullOrWhiteSpace(SearchText) is false)
