@@ -1,6 +1,6 @@
 //+:cnd:noEmit
-// [mirror] app chrome - nav panel items - keep in sync with:
-// - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor.items.cs
+// [mirror] app chrome - the menu's items - keep in sync with:
+// - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -59,7 +59,7 @@ public partial class ChromeShell
     public void SwitchTenant(string tenantKey) => chromeStore.SwitchTenant(tenantKey);
 
     /// <summary>
-    /// The header's menu button opens the nav panel expanded, the way the app's AppShell does on OPEN_NAV_PANEL, so a panel
+    /// The header's menu button opens the nav panel expanded, the way the app's AppNavPanel does on OPEN_NAV_PANEL, so a panel
     /// collapsed on a wide screen doesn't open collapsed on a phone.
     /// </summary>
     public void OpenNavPanel()
@@ -251,7 +251,7 @@ public partial class ChromeShell
             items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Settings)], IconName = BitIconName.Equalizer, Url = PageUrl("settings", "#settings") });
         }
 
-        // Assigned once complete, as the app does it (See MainLayout.SetNavPanelItems).
+        // Assigned once complete: the panel tells a change of its items by their list.
         navPanelItems = items;
     }
 

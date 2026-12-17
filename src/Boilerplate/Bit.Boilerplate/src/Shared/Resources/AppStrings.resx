@@ -3483,4 +3483,125 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Customers invite friends and both get a reward.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Soon</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Store</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Orders, customers and sales in one place</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Every order, from checkout to delivery</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Who buys from you, and what they bought</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Payments</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Payments, refunds and payouts</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Discounts</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Coupons and sales that bring customers back</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>What sells, when, and to whom</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Company</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>About the app, and its terms</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>The app, its version and what it's built with</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Privacy notice and terms of use</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>People, settings and records</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Who may do what in the app</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Everyone with an account</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Settings and switches, changed without a release</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Who changed what, and when</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps that sign in with your users' accounts</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>What the AI chatbot knows and how it answers</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Every tenant of the app</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>Coming soon</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>eCommerce, marketplace and subscription features are coming to your app. Until then, here's what it already gives your store:</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>A complete identity solution, from social sign-in and passkeys to two-factor authentication</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Web, Android, iOS, Windows and macOS apps from one code base</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>An AI chatbot that answers your customers and acts in the app for them</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Push notifications to every device</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Works offline, and syncs once it's back online</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Many languages, right-to-left ones included</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>An activity log of who changed what, and when</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>See all features</value>
+  </data>
+    <!--#endif -->
 </root>

@@ -1,6 +1,19 @@
+//+:cnd:noEmit
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
+//#if (module == "Sales")
+.page-title {
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1rem 0;
+
+    @include gt-sm {
+        padding-inline: 1.5rem;
+    }
+}
+//#else
 header {
     top: 0;
     width: 100%;
@@ -18,3 +31,4 @@ header {
         }
     }
 }
+//#endif

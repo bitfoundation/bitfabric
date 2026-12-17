@@ -3483,4 +3483,125 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Klanten nodigen vrienden uit en beiden krijgen een beloning.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Hoofdmenu</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Binnenkort</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Winkel</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Bestellingen, klanten en verkopen op één plek</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Bestellingen</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Elke bestelling, van afrekenen tot levering</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Klanten</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Wie bij u koopt, en wat</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Betalingen</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Betalingen, terugbetalingen en uitbetalingen</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Kortingen</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Kortingscodes en acties die klanten terugbrengen</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Rapporten</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Wat verkoopt, wanneer en aan wie</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Bedrijf</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>Over de app en de voorwaarden</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>De app, de versie en waarmee hij is gebouwd</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Privacyverklaring en gebruiksvoorwaarden</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Mensen, instellingen en logboeken</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Wie wat mag in de app</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Iedereen met een account</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Instellingen en schakelaars, gewijzigd zonder nieuwe release</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Wie wat heeft gewijzigd, en wanneer</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Apps die inloggen met de accounts van uw gebruikers</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Wat de AI-chatbot weet en hoe hij antwoordt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Alle tenants van de app</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>Binnenkort</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>E-commerce-, marktplaats- en abonnementsfuncties komen naar uw app. Tot die tijd geeft hij uw winkel al dit:</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>Een complete identiteitsoplossing, van inloggen met sociale accounts en passkeys tot tweestapsverificatie</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Apps voor web, Android, iOS, Windows en macOS vanuit één codebase</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>Een AI-chatbot die uw klanten antwoordt en in de app voor hen handelt</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Pushmeldingen op elk apparaat</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Werkt offline en synchroniseert zodra hij weer online is</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>Veel talen, ook talen die van rechts naar links worden geschreven</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>Een activiteitenlogboek: wie wat heeft gewijzigd, en wanneer</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Alle functies bekijken</value>
+  </data>
+    <!--#endif -->
 </root>

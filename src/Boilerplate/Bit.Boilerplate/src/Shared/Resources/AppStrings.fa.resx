@@ -3483,4 +3483,125 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>مشتری‌ها دوستانشان را دعوت می‌کنند و هر دو پاداش می‌گیرند.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>منوی اصلی</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>به‌زودی</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>فروشگاه</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>سفارش‌ها، مشتری‌ها و فروش در یک جا</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>سفارش‌ها</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>هر سفارش، از پرداخت تا تحویل</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>مشتری‌ها</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>چه کسی از شما می‌خرد و چه خریده است</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>پرداخت‌ها</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>پرداخت‌ها، بازپرداخت‌ها و تسویه‌ها</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>تخفیف‌ها</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>کد تخفیف و حراج‌هایی که مشتری‌ها را برمی‌گرداند</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>گزارش‌ها</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>چه چیزی، کی و به چه کسی فروش می‌رود</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>شرکت</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>درباره‌ی اپ و شرایط آن</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>اپ، نسخه‌ی آن و آنچه با آن ساخته شده</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>اطلاعیه‌ی حریم خصوصی و شرایط استفاده</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>افراد، تنظیمات و سوابق</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>چه کسی در اپ چه کاری می‌تواند بکند</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>همه‌ی کسانی که حساب دارند</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>تنظیمات و کلیدهایی که بدون انتشار نسخه‌ی جدید تغییر می‌کنند</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>چه کسی چه چیزی را و کی تغییر داد</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>اپ‌هایی که با حساب کاربران شما وارد می‌شوند</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>آنچه چت‌بات AI می‌داند و نحوه‌ی پاسخ دادنش</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>همه‌ی مستأجرهای اپ</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>به‌زودی</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>امکانات eCommerce، Marketplace و اشتراک در راه اپ شماست. تا آن موقع، این‌ها را از همین حالا به فروشگاهتان می‌دهد:</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>یک راهکار کامل احراز هویت، از ورود با حساب‌های اجتماعی و Passkey تا احراز هویت دومرحله‌ای</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>اپ‌های وب، Android، iOS، Windows و macOS از یک کد</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>یک چت‌بات AI که به مشتری‌هایتان جواب می‌دهد و در اپ کارهایشان را انجام می‌دهد</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>ارسال Push Notification به همه‌ی دستگاه‌ها</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>بدون اینترنت هم کار می‌کند و پس از اتصال دوباره همگام می‌شود</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>زبان‌های بسیار، از جمله زبان‌های راست‌به‌چپ</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>گزارش فعالیت: چه کسی چه چیزی را و کی تغییر داد</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>دیدن همه‌ی امکانات</value>
+  </data>
+    <!--#endif -->
 </root>

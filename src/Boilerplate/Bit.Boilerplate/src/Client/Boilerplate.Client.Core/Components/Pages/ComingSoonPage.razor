@@ -1,0 +1,45 @@
+@*+:cnd:noEmit*@
+@attribute [Route(PageUrls.Orders)]
+@attribute [Route("{culture?}" + PageUrls.Orders)]
+@attribute [Route(PageUrls.Customers)]
+@attribute [Route("{culture?}" + PageUrls.Customers)]
+@attribute [Route(PageUrls.Payments)]
+@attribute [Route("{culture?}" + PageUrls.Payments)]
+@attribute [Route(PageUrls.Discounts)]
+@attribute [Route("{culture?}" + PageUrls.Discounts)]
+@attribute [Route(PageUrls.Reports)]
+@attribute [Route("{culture?}" + PageUrls.Reports)]
+@attribute [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]
+@inherits AppPageBase
+
+@* The pages of the store's menu that are still to come (MainLayout.razor, "Coming soon"). As one of them gets a page of its
+   own, take its two routes off this page. *@
+<AppPageData Title="@title" SubTitle="@Localizer[nameof(AppStrings.ComingSoonSubtitle)]" />
+
+<section>
+    <BitCard FullWidth MaxWidth="48rem">
+        <BitStack Gap="1.5rem">
+            <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.ComingSoonLead)]</BitText>
+
+            <BitStack Element="ul" Gap="1rem" Class="has-list">
+                @foreach (var (iconName, text) in has)
+                {
+                    <BitStack Element="li" Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
+                        <span class="mark" aria-hidden="true">
+                            <BitIcon IconName="@iconName" />
+                        </span>
+                        <BitText Typography="BitTypography.Body1">@Localizer[text]</BitText>
+                    </BitStack>
+                }
+            </BitStack>
+
+            <BitButton Href="https://bitfabric.co/features"
+                       Target="_blank"
+                       Variant="BitVariant.Outline"
+                       IconName="@BitIconName.OpenInNewWindow"
+                       IconPlacement="BitPlacement.End">
+                @Localizer[nameof(AppStrings.ComingSoonAllFeatures)]
+            </BitButton>
+        </BitStack>
+    </BitCard>
+</section>

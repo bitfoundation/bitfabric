@@ -15,6 +15,7 @@ public partial class MainLayout : IAsyncDisposable
 
 
     [AutoInject] private Dom dom = default!;
+    [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     //#if (signalR == true)
     [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
     private FeatureSwitches FeatureSwitches => clientCoreSettings.FeatureSwitches;
@@ -67,7 +68,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, navPanelItems
+        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage
             //#if (multitenant == true)
             , currentTenant
             //#endif
@@ -227,15 +228,7 @@ public partial class MainLayout : IAsyncDisposable
     private ClaimsPrincipal? lastAuthUser;
     private async Task SetCurrentUser(Task<AuthenticationState> task)
     {
-        // A circuit reads the sign-in state from the browser's storage after its first render, which shows the signed-out items meanwhile.
-        if (task.IsCompleted is false && navPanelItems.Count is 0)
-        {
-            await SetNavPanelItems(IAuthTokenProvider.Anonymous());
-        }
-
         var authUser = (await task).User;
-
-        await SetNavPanelItems(authUser);
 
         using var currentCts = getCurrentUserCts;
         getCurrentUserCts = new();

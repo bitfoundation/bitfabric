@@ -3483,4 +3483,125 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>قريبًا</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>المتجر</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>الطلبات والعملاء والمبيعات في مكان واحد</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>كل طلب، من الدفع حتى التسليم</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>من يشتري منك، وماذا اشترى</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>المدفوعات</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>المدفوعات والمبالغ المستردة والتحويلات</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>الخصومات</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>قسائم وعروض تعيد العملاء إليك</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>التقارير</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>ما الذي يُباع، ومتى، ولمن</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>عن التطبيق وشروطه</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>التطبيق وإصداره وما بُني به</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>إشعار الخصوصية وشروط الاستخدام</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>الأشخاص والإعدادات والسجلات</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>من يحق له فعل ماذا في التطبيق</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>كل من لديه حساب</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>إعدادات ومفاتيح تتغير دون إصدار جديد</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>من غيّر ماذا، ومتى</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>تطبيقات تسجّل الدخول بحسابات مستخدميك</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>ما يعرفه روبوت الدردشة بالذكاء الاصطناعي وكيف يجيب</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>كل المستأجرين في التطبيق</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>قريبًا</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>ميزات التجارة الإلكترونية والأسواق الإلكترونية والاشتراكات قادمة إلى تطبيقك. وحتى ذلك الحين، إليك ما يقدمه لمتجرك بالفعل:</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>حل هوية متكامل، من تسجيل الدخول بالحسابات الاجتماعية ومفاتيح المرور إلى المصادقة الثنائية</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>تطبيقات للويب وAndroid وiOS وWindows وmacOS من شيفرة واحدة</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>روبوت دردشة بالذكاء الاصطناعي يجيب عملاءك وينجز لهم ما يطلبونه في التطبيق</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>إشعارات فورية إلى كل جهاز</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>يعمل دون اتصال، ويُزامن بياناته عند عودة الاتصال</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>لغات كثيرة، بما فيها اللغات التي تُكتب من اليمين إلى اليسار</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>سجل نشاط يبيّن من غيّر ماذا، ومتى</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>عرض كل الميزات</value>
+  </data>
+    <!--#endif -->
 </root>

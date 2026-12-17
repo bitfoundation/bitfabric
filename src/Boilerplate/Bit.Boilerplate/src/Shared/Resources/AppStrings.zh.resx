@@ -3483,4 +3483,125 @@
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>客户邀请朋友，双方都能获得奖励。</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>主菜单</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>即将推出</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>商店</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>订单、客户和销售集中一处</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>订单</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>每一笔订单，从结账到送达</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>客户</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>谁在向您购买，买了什么</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>付款</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>付款、退款和结算</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>折扣</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>让客户回头的优惠券和促销</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>报表</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>什么畅销、何时、卖给谁</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>公司</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>关于应用及其条款</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>应用、版本及其构建所用的技术</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>隐私声明和使用条款</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>人员、设置和记录</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>谁可以在应用中做什么</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>所有拥有账户的人</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>无需发布新版本即可更改的设置和开关</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>谁在何时更改了什么</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>使用您的用户账户登录的应用</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>AI 聊天机器人知道什么以及如何回答</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>应用的所有租户</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>即将推出</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>电子商务、市场平台和订阅功能即将登陆您的应用。在此之前，它已经为您的商店提供：</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>完整的身份解决方案，从社交账户登录、通行密钥到双重身份验证</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>一套代码构建 Web、Android、iOS、Windows 和 macOS 应用</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>AI 聊天机器人，回答您的客户并在应用中为他们办事</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>推送通知到每台设备</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>离线也能使用，恢复联网后自动同步</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>多种语言，包括从右到左书写的语言</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>活动日志：谁在何时更改了什么</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>查看全部功能</value>
+  </data>
+    <!--#endif -->
 </root>

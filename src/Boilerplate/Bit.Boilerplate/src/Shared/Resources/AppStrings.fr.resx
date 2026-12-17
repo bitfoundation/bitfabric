@@ -3483,4 +3483,125 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="ExampleSwitchReferralProgramDescription" xml:space="preserve">
     <value>Les clients invitent des amis et tous deux reçoivent une récompense.</value>
   </data>
+    <!--#if (module == "Sales") -->
+    <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
+    <data name="NavMenuMain" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+    <data name="NavMenuSoon" xml:space="preserve">
+    <value>Bientôt</value>
+  </data>
+    <data name="NavMenuStore" xml:space="preserve">
+    <value>Boutique</value>
+  </data>
+    <data name="NavMenuStoreLine" xml:space="preserve">
+    <value>Commandes, clients et ventes au même endroit</value>
+  </data>
+    <data name="NavMenuOrders" xml:space="preserve">
+    <value>Commandes</value>
+  </data>
+    <data name="NavMenuOrdersLine" xml:space="preserve">
+    <value>Chaque commande, du paiement à la livraison</value>
+  </data>
+    <data name="NavMenuCustomers" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+    <data name="NavMenuCustomersLine" xml:space="preserve">
+    <value>Qui achète chez vous, et quoi</value>
+  </data>
+    <data name="NavMenuPayments" xml:space="preserve">
+    <value>Paiements</value>
+  </data>
+    <data name="NavMenuPaymentsLine" xml:space="preserve">
+    <value>Paiements, remboursements et versements</value>
+  </data>
+    <data name="NavMenuDiscounts" xml:space="preserve">
+    <value>Remises</value>
+  </data>
+    <data name="NavMenuDiscountsLine" xml:space="preserve">
+    <value>Codes promo et soldes qui font revenir les clients</value>
+  </data>
+    <data name="NavMenuReports" xml:space="preserve">
+    <value>Rapports</value>
+  </data>
+    <data name="NavMenuReportsLine" xml:space="preserve">
+    <value>Ce qui se vend, quand et à qui</value>
+  </data>
+    <data name="NavMenuCompany" xml:space="preserve">
+    <value>Entreprise</value>
+  </data>
+    <data name="NavMenuCompanyLine" xml:space="preserve">
+    <value>À propos de l'application et ses conditions</value>
+  </data>
+    <data name="NavMenuAboutLine" xml:space="preserve">
+    <value>L'application, sa version et ce avec quoi elle est construite</value>
+  </data>
+    <data name="NavMenuTermsLine" xml:space="preserve">
+    <value>Avis de confidentialité et conditions d'utilisation</value>
+  </data>
+    <data name="NavMenuManagementLine" xml:space="preserve">
+    <value>Personnes, paramètres et historiques</value>
+  </data>
+    <data name="NavMenuUserGroupsLine" xml:space="preserve">
+    <value>Qui peut faire quoi dans l'application</value>
+  </data>
+    <data name="NavMenuUsersLine" xml:space="preserve">
+    <value>Tous ceux qui ont un compte</value>
+  </data>
+    <data name="NavMenuAppSettingsLine" xml:space="preserve">
+    <value>Paramètres et interrupteurs, modifiés sans nouvelle version</value>
+  </data>
+    <data name="NavMenuActivityLogLine" xml:space="preserve">
+    <value>Qui a changé quoi, et quand</value>
+  </data>
+    <data name="NavMenuOAuthClientsLine" xml:space="preserve">
+    <value>Les applications qui se connectent avec les comptes de vos utilisateurs</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="NavMenuSystemPromptsLine" xml:space="preserve">
+    <value>Ce que sait le chatbot IA et comment il répond</value>
+  </data>
+    <!--#endif -->
+    <!--#if (multitenant == true) -->
+    <data name="NavMenuManageAllTenantsLine" xml:space="preserve">
+    <value>Tous les locataires de l'application</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonSubtitle" xml:space="preserve">
+    <value>Bientôt disponible</value>
+  </data>
+    <data name="ComingSoonLead" xml:space="preserve">
+    <value>Les fonctions d'e-commerce, de marketplace et d'abonnement arrivent dans votre application. En attendant, voici ce qu'elle offre déjà à votre boutique :</value>
+  </data>
+    <data name="ComingSoonHasIdentity" xml:space="preserve">
+    <value>Une solution d'identité complète, de la connexion par réseaux sociaux et clés d'accès à l'authentification à deux facteurs</value>
+  </data>
+    <data name="ComingSoonHasApps" xml:space="preserve">
+    <value>Des applications web, Android, iOS, Windows et macOS à partir d'un seul code</value>
+  </data>
+    <!--#if (signalR == true) -->
+    <data name="ComingSoonHasAiChat" xml:space="preserve">
+    <value>Un chatbot IA qui répond à vos clients et agit pour eux dans l'application</value>
+  </data>
+    <!--#endif -->
+    <!--#if (notification == true) -->
+    <data name="ComingSoonHasPush" xml:space="preserve">
+    <value>Des notifications push sur tous les appareils</value>
+  </data>
+    <!--#endif -->
+    <!--#if (offlineDb == true) -->
+    <data name="ComingSoonHasOffline" xml:space="preserve">
+    <value>Fonctionne hors ligne et se synchronise dès le retour en ligne</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasLanguages" xml:space="preserve">
+    <value>De nombreuses langues, y compris celles qui s'écrivent de droite à gauche</value>
+  </data>
+    <data name="ComingSoonHasActivityLog" xml:space="preserve">
+    <value>Un journal d'activité : qui a changé quoi, et quand</value>
+  </data>
+    <data name="ComingSoonAllFeatures" xml:space="preserve">
+    <value>Voir toutes les fonctionnalités</value>
+  </data>
+    <!--#endif -->
 </root>
