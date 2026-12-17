@@ -17,6 +17,8 @@ env:
   SourceRevisionId: ${{ github.sha }}
   SERVER_WEB_ADDRESS: 'https://todo.bitfabric.co'
   SERVER_API_ADDRESS: 'https://todo-api.bitfabric.co'
+  # The Google web client the demo's server signs in with, which the one-tap button needs. Public: Google's button shows it in the page.
+  GOOGLE_CLIENT_ID: '280424928946-efrji64plb8i0roc3vjnudsmuginofpp.apps.googleusercontent.com'
   # The summary.json of the demo's status page on bit Fabric, which the apps read to tell their users when something is wrong.
   STATUS_PAGE_SUMMARY_URL: 'https://api.bitfabric.co/api/v1/PublicStatus/Summary/bit-todosample'
   # The demo's project id, which every job gives its project once the DEMO_TODO_LICENSE secret holds the demo's License,
@@ -140,6 +142,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
     - name: Publish Server API
@@ -223,6 +226,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
         
     - name: Configure bswup # Always AlwaysPrerender is the last item, so overriding it has the desired effect
@@ -308,6 +312,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
       
     - name: Collect the AOT profile
@@ -373,6 +378,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
     - name: Optimize DbContext
@@ -432,6 +438,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         AdsPushVapid.PublicKey: ${{ secrets.TODO_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
     - name: Publish
       working-directory: TodoSample
@@ -505,6 +512,7 @@ jobs:
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         WindowsUpdate.FilesUrl: https://windows-todo.bitfabric.co
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
     - name: Install vpk
       shell: pwsh
@@ -642,6 +650,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
     - name: Delete App Icon
       run: rm TodoSample/src/Client/TodoSample.Client.Maui/Resources/AppIcon/appicon.svg
@@ -761,6 +770,7 @@ jobs:
         WebAppUrl: ${{ env.SERVER_WEB_ADDRESS }}
         ServerAddress: ${{ env.SERVER_API_ADDRESS }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
+        GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
 
     - name: Import Code-Signing Certificates
       uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
