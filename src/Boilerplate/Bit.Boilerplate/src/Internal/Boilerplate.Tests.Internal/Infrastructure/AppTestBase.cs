@@ -55,9 +55,9 @@ public abstract class AppTestBase : AppPageTest
     }
 
     /// <summary>
-    /// Blazor Auto runs a first visit on the server, where what runs only in the browser, such as BevTools outside
-    /// Development, does not. Once the browser has stored the WebAssembly app, this reloads the page, which then runs on
-    /// it. A page that isn't Blazor Auto is left as it is.
+    /// Blazor Auto runs a first visit on the server, where some of what the browser runs does not, such as BevTools
+    /// outside Development for a visitor without DevTools_Use. Once the browser has stored the WebAssembly app, this
+    /// reloads the page, which then runs on it. A page that isn't Blazor Auto is left as it is.
     /// </summary>
     protected async Task ReloadOnWebAssembly(IPage page)
     {

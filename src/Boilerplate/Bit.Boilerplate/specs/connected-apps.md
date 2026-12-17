@@ -10,7 +10,7 @@ Other apps and AI assistants act on a user's behalf over OAuth 2.1: an MCP clien
 <!--#if (signalR == true)-->
   - `/mcp`, scope `chat`: the AI chat's server-side tools (`ai-chat.md`), for any signed-in user. It can't act on the user's device.
 <!--#endif-->
-  - `/dev-mcp`, scope `dev-mcp`: read-only inspection of the running deployment, for a user with the `DevMcp_Use` feature on a two-factor session.
+  - `/dev-mcp`, scope `dev-mcp`: read-only inspection of the running deployment, for a user with the `DevTools_Use` feature on a two-factor session.
   - `/bitfabric`, scope `bitfabric`: what bit Fabric reads, which is the detailed health report without the failures' error details, and the settings that say what is on and off, never a secret. The endpoints need `Operations_View`, and granting a token for them a two-factor session, as the token reads them unattended.
   - Acceptance: a `dev-mcp` token opens `/dev-mcp` and is refused by the app's API, which the same user's own token opens. Granting `dev-mcp` takes a global admin signed in with two-factor.
 - **A scope gives no more than the user holds.** A scope is a named set of `AppFeatures` (`OAuthScopes`), and a token carries those of its features the user holds, read again at every refresh (`users-and-groups.md`). A scope the user can't grant is left out and the consent page says so; a request left with nothing is refused. A request that names no scope gets the resource's own.

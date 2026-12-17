@@ -2656,11 +2656,11 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Open the background jobs dashboard to see, retry or delete jobs.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Inspect the running app</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Use dev tools</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Let an AI agent read the running app's logs, traces, database and settings through /dev-mcp, without changing anything.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Let an AI agent read the running app's logs, traces, database and settings through /dev-mcp, without changing anything, from a session signed in with two-factor authentication, and open the in-app dev tools, BevTools, on Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Manage connected apps</value>

@@ -13221,11 +13221,11 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>باز کردن داشبورد کارهای پس‌زمینه برای دیدن، اجرای دوباره یا حذف کارها.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>بررسی برنامه در حال اجرا</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>استفاده از ابزارهای توسعه‌دهنده</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>اجازه به یک AI Agent برای خواندن لاگ‌ها، Trace‌ها، دیتابیس و تنظیمات برنامه در حال اجرا از طریق /dev-mcp، بدون تغییر چیزی، از نشستی که با احراز هویت دو عاملی وارد شده است، و باز کردن ابزارهای توسعه‌دهنده‌ی داخل برنامه، BevTools، در Blazor Server.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>مدیریت برنامه‌های متصل</value>

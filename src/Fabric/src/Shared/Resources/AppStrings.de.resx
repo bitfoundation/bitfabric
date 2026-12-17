@@ -13201,11 +13201,11 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>Das Dashboard der Hintergrundjobs öffnen, um Jobs anzusehen, erneut auszuführen oder zu löschen.</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>Die laufende App untersuchen</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>Die Entwicklertools verwenden</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern.</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>Einen KI-Agenten die Logs, Traces, Datenbank und Einstellungen der laufenden App über /dev-mcp lesen lassen, ohne etwas zu ändern, aus einer mit Zwei-Faktor-Authentifizierung angemeldeten Sitzung, und die integrierten Entwicklertools der App, BevTools, unter Blazor Server öffnen.</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>Verbundene Anwendungen verwalten</value>

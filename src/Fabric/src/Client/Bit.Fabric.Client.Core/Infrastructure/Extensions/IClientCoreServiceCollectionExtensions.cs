@@ -38,6 +38,16 @@ public static partial class IClientCoreServiceCollectionExtensions
                 options.AdditionalAssemblies.Add("Bit.BevTools.Belemetry");
                 // A lambda, so this method names no Bit.BevTools type: its body is compiled once Bit.BevTools is loaded.
                 options.ConfigureBevTools(static bevToolsOptions => AppBevTools.Configure((BevToolsOptions)bevToolsOptions));
+                // One process serves every user on Blazor Server, and BevTools shows them the server side objects of their circuit.
+                if (AppPlatform.IsBlazorHybridOrBrowser is false && AppEnvironment.IsDevelopment() is false)
+                {
+                    options.AllowInMultiUserHost = true;
+                    options.Authorize = static async scopeServices =>
+                    {
+                        var user = (await scopeServices.GetRequiredService<AuthenticationStateProvider>().GetAuthenticationStateAsync()).User;
+                        return await scopeServices.GetRequiredService<IAuthorizationService>().IsAuthorized(user, AppFeatures.System.DevTools_Use);
+                    };
+                }
             });
             services.AddBitBelemetryServices(options =>
             {

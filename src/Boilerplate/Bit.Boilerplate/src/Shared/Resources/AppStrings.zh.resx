@@ -2656,11 +2656,11 @@
   <data name="FeatureJobsManageDescription" xml:space="preserve">
     <value>打开后台作业仪表板，查看、重试或删除作业。</value>
   </data>
-  <data name="FeatureDevMcpUse" xml:space="preserve">
-    <value>检查运行中的应用</value>
+  <data name="FeatureDevToolsUse" xml:space="preserve">
+    <value>使用开发者工具</value>
   </data>
-  <data name="FeatureDevMcpUseDescription" xml:space="preserve">
-    <value>允许 AI 智能体通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改。</value>
+  <data name="FeatureDevToolsUseDescription" xml:space="preserve">
+    <value>允许 AI 智能体在以两因素认证登录的会话中，通过 /dev-mcp 读取运行中应用的日志、追踪、数据库和设置，不做任何更改；并在 Blazor Server 上打开应用内置的开发者工具 BevTools。</value>
   </data>
   <data name="FeatureOAuthClientsManage" xml:space="preserve">
     <value>管理已连接的应用</value>

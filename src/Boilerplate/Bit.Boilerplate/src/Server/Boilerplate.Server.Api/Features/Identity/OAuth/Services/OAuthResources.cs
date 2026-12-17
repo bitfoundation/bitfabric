@@ -44,7 +44,7 @@ public static class OAuthResources
         // The chatbot asks nothing of the caller but a signed-in user, which every policy set implies.
         new(McpPath, [OAuthScopes.Chat], [], []),
         //#endif
-        new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevMcp_Use, AuthPolicies.TFA_ENABLED], []),
+        new(DevMcpPath, [OAuthScopes.DevMcp], [AppFeatures.System.DevTools_Use, AuthPolicies.TFA_ENABLED], []),
         // The feature alone at the endpoints, where a signed-in user's own session reads them; minting a token that reads
         // them unattended takes two factor. A token never gets the failures' error texts (See BuildHealthReport).
         new(BitFabricPath, [OAuthScopes.BitFabric], [AppFeatures.System.Operations_View], [AuthPolicies.TFA_ENABLED])
