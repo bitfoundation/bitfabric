@@ -51,7 +51,7 @@
             @if (answers.IsRepositoryValid)
             {
                 @* The address keeps its own order inside a right-to-left sentence *@
-                <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline Class="sp-trust">
+                <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Multiline Class="sp-trust">
                     @Localizer[nameof(AppStrings.SetupProjectTrustWarning), $"⁨{answers.RepositoryAddress}⁩"]
                 </BitMessage>
             }

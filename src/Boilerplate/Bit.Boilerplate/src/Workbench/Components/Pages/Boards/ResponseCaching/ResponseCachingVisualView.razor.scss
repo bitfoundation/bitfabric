@@ -274,7 +274,7 @@ code {
     padding: 0.5rem 0.75rem;
     border-radius: $bit-shape-radius-xl;
     color: $bit-color-foreground-secondary;
-    background-color: color-mix(in srgb, #{$bit-color-warning} 10%, transparent);
+    background-color: color-mix(in srgb, #{$bit-color-foreground-secondary} 10%, transparent);
 }
 
 // ---- Tags: the urls a page is cached under, and the one tag they share.

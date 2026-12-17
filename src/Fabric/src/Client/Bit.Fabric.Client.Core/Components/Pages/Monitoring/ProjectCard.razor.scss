@@ -67,7 +67,7 @@
 ::deep .notice {
     padding: 0.5rem 0.75rem;
     border-radius: $bit-shape-radius-md;
-    background-color: color-mix(in srgb, var(--tone) 10%, transparent);
+    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 10%, transparent);
 }
 
 .reconnect {
@@ -186,7 +186,7 @@
     font-size: $bit-typography-fs-xs;
     color: $bit-color-foreground-primary;
     border: 1px solid color-mix(in srgb, var(--tone) 40%, #{$bit-color-border-secondary});
-    background-color: color-mix(in srgb, var(--tone) 8%, transparent);
+    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 8%, transparent);
 
     &:hover {
         border-color: var(--tone);

@@ -29,14 +29,21 @@
                 </div>
             }
 
-            @if (content.Later is not null)
+            @if (content.Later.Count > 0)
             {
                 <div class="np-help-card">
                     <BitIcon IconName="@BitIconName.History" Class="np-help-card-icon" />
                     <div>
                         <b>@Localizer[nameof(AppStrings.NewProjectHelpLater)]</b>
                         <span>@Localizer[nameof(AppStrings.NewProjectHelpLaterText)]</span>
-                        <q class="np-help-prompt">@content.Later</q>
+                        @foreach (var prompt in content.Later)
+                        {
+                            <q class="np-help-prompt">@prompt</q>
+                        }
+                        @if (content.LaterNote is not null)
+                        {
+                            <span>@content.LaterNote</span>
+                        }
                     </div>
                 </div>
             }
@@ -92,9 +99,9 @@
                 {
                     <p><b>@Localizer[nameof(AppStrings.NewProjectHelpAdvice)]</b> @help.Advice</p>
                 }
-                @if (help.Later is not null)
+                @if (help.Later.Count > 0)
                 {
-                    <p><b>@Localizer[nameof(AppStrings.NewProjectHelpLater)]</b> @Localizer[nameof(AppStrings.NewProjectHelpLaterText)] <q>@help.Later</q></p>
+                    <p><b>@Localizer[nameof(AppStrings.NewProjectHelpLater)]</b> @Localizer[nameof(AppStrings.NewProjectHelpLaterText)] @foreach (var prompt in help.Later) { <q>@prompt</q> } @help.LaterNote</p>
                 }
                 @foreach (var (question, answer) in help.Faq)
                 {

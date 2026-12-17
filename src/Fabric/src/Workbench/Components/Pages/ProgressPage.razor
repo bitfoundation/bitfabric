@@ -226,7 +226,7 @@
                                         @foreach (var note in task.Notes)
                                         {
                                             @* Its dismiss button takes it off the task, which tells the agent not to add it again. *@
-                                            <BitMessage @key="note.Id" Color="NoteColor(note.Kind)" IconName="@NoteIcon(note.Kind)" Variant="BitVariant.Outline" Tinted Multiline Class="note" data-note-id="@note.Id" Dir="@WorkbenchTextDirection.ToBitDir(textDir)"
+                                            <BitMessage @key="note.Id" Color="NoteColor(note.Kind)" IconName="@NoteIcon(note.Kind)" Variant="BitVariant.Outline" Tinted="@(note.Kind is not WorkbenchProgressNoteKind.Warning)" Multiline Class="note" data-note-id="@note.Id" Dir="@WorkbenchTextDirection.ToBitDir(textDir)"
                                                         OnDismiss="@(canRemove ? EventCallback.Factory.Create(this, () => RemoveNote(task, note)) : default)"
                                                         DismissAriaLabel="@Localizer[nameof(WorkbenchStrings.ProgressRemoveNote)]">
                                                 <strong class="note-kind">@Localizer[$"ProgressNote{note.Kind}"]</strong>

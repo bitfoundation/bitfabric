@@ -53,7 +53,7 @@
         padding: 0.625rem 0.75rem;
         border-radius: $bit-shape-radius-md;
         border: 1px solid color-mix(in srgb, var(--tone) 35%, #{$bit-color-border-secondary});
-        background-color: color-mix(in srgb, var(--tone) 6%, transparent);
+        background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 6%, transparent);
     }
 
     ::deep .region-reading {
@@ -82,7 +82,7 @@
     border-radius: $bit-shape-radius-full;
     font-size: $bit-typography-fs-xs;
     border: 1px solid color-mix(in srgb, var(--tone) 40%, #{$bit-color-border-secondary});
-    background-color: color-mix(in srgb, var(--tone) 8%, transparent);
+    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 8%, transparent);
 
     ::deep .part-icon {
         --bit-Icon-color: var(--tone);

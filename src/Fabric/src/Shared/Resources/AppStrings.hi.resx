@@ -2461,6 +2461,12 @@
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>ऐप का रूप Material में बदलें</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>मेरे ऐप को grok.com जैसा बनाएं</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>कोई भी साइट बताएं जिसका रूप आपको पसंद हो।</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>हर विकल्प की लागत क्या है?</value>
   </data>

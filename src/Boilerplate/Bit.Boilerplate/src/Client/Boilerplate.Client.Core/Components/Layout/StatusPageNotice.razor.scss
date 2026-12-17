@@ -19,9 +19,11 @@
     box-shadow: $bit-box-shadow-dialog;
     animation: status-notice-in $bit-motion-duration-long ease-out;
 
+    // A wash of the warning color turns brown on the dark theme, so its icon sits on neutral grays.
     &.partial {
         --status-notice-color: #{$bit-color-warning};
-        --status-notice-tint: #{$bit-color-warning-tint};
+        --status-notice-tint: #{$bit-color-background-tertiary};
+        --status-notice-halo: #{$bit-color-background-secondary};
     }
 
     &.maintenance {
@@ -85,7 +87,7 @@
     border-radius: $bit-shape-radius-full;
     color: var(--status-notice-color);
     background-color: var(--status-notice-tint);
-    box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--status-notice-color) 14%, transparent);
+    box-shadow: 0 0 0 0.3125rem var(--status-notice-halo, color-mix(in srgb, var(--status-notice-color) 14%, transparent));
 }
 
 .phases {

@@ -2461,6 +2461,12 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>Passer l’apparence de l’application à Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Faire ressembler mon application à grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Citez n’importe quel site dont l’apparence vous plaît.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Combien coûte chaque solution ?</value>
   </data>

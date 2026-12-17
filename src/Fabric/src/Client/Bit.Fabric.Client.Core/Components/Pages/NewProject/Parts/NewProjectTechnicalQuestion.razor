@@ -29,7 +29,7 @@
 
         @if (Answers.Database is NewProjectDatabase.MySql)
         {
-            <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(AppStrings.NewProjectMySqlLicense)]</BitMessage>
+            <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Multiline>@Localizer[nameof(AppStrings.NewProjectMySqlLicense)]</BitMessage>
         }
         else if (Answers.Database is NewProjectDatabase.SqlServer)
         {
@@ -48,7 +48,7 @@
                OnChange="(bool isOn) => Store.SwitchOffline(isOn)" />
     @if (Answers.IsOffline)
     {
-        <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(AppStrings.NewProjectOfflineWarning)]</BitMessage>
+        <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Multiline>@Localizer[nameof(AppStrings.NewProjectOfflineWarning)]</BitMessage>
     }
 </NewProjectQuestion>
 

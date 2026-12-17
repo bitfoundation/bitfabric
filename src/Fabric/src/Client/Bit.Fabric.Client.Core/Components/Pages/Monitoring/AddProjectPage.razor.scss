@@ -44,7 +44,7 @@
     padding: 1rem;
     border-radius: $bit-shape-radius-md;
     border-inline-start: 3px solid var(--tone);
-    background-color: color-mix(in srgb, var(--tone) 7%, transparent);
+    background-color: color-mix(in srgb, var(--tone-wash, var(--tone)) 7%, transparent);
 }
 
 span.mark {

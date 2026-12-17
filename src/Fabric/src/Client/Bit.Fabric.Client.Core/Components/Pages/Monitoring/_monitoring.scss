@@ -1,37 +1,43 @@
 // What the monitoring pages share (from the approved design):
-// the tone each state tints a surface with, the tone's own color for text (--tone-text, which reads on the page in light and
-// dark), and a project's mark.
+// the tone each state tints a surface with (--tone-wash: a neutral gray for the warning tones, whose wash turns brown on the
+// dark theme), the tone's own color for text (--tone-text, which reads on the page in light and dark), and a project's mark.
 @import '../../../Styles/abstracts/_media-queries.scss';
 @import '../../../Styles/abstracts/_bit-css-variables.scss';
 
 @mixin tones {
     .tone-ok {
         --tone: #{$bit-color-success};
+        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-success-foreground};
     }
 
     .tone-degraded {
         --tone: #{$bit-color-warning};
+        --tone-wash: #{$bit-color-foreground-secondary};
         --tone-text: #{$bit-color-warning-foreground};
     }
 
     .tone-partial {
         --tone: #{$bit-color-severe-warning};
+        --tone-wash: #{$bit-color-foreground-secondary};
         --tone-text: #{$bit-color-severe-warning-foreground};
     }
 
     .tone-down {
         --tone: #{$bit-color-error};
+        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-error-foreground};
     }
 
     .tone-maintenance {
         --tone: #{$bit-color-info};
+        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-info-foreground};
     }
 
     .tone-nodata {
         --tone: #{$bit-color-neutrals-gray60};
+        --tone-wash: var(--tone);
         --tone-text: #{$bit-color-foreground-secondary};
     }
 }

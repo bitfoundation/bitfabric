@@ -2461,6 +2461,12 @@
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>غيّر مظهر التطبيق إلى Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>اجعل تطبيقي يشبه grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>اذكر أي موقع يعجبك مظهره.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>ما تكلفة كل خيار؟</value>
   </data>

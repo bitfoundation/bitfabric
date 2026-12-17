@@ -2461,6 +2461,12 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="NewProjectHelpLookLater" xml:space="preserve">
     <value>Byt appens utseende till Material</value>
   </data>
+    <data name="NewProjectHelpLookLaterSite" xml:space="preserve">
+    <value>Få min app att likna grok.com</value>
+  </data>
+    <data name="NewProjectHelpLookLaterAnySite" xml:space="preserve">
+    <value>Nämn vilken webbplats som helst vars utseende du gillar.</value>
+  </data>
     <data name="NewProjectFaqErrorsCost" xml:space="preserve">
     <value>Vad kostar de olika alternativen?</value>
   </data>
