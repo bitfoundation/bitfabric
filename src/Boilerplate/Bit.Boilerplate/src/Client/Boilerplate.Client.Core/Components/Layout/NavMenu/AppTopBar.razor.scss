@@ -38,8 +38,36 @@
 // The empty space support has a user tap seven times to open the dev tools (DiagnosticSpacer), as tall as the bar
 .diagnostic-space {
     flex: 1 1 0;
+    min-width: 0;
     display: flex;
+    position: relative;
     align-self: stretch;
+}
+
+// The page's title, on a page that shows its own large (app-page-title in app.scss), fading in as that scrolls away under the
+// bar: beside the logo on a phone, and between the logo and the sections on a wider screen, cut short before it reaches them.
+// The taps go through it to the space under it.
+::deep .app-bar-title {
+    top: 50%;
+    display: none;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    translate: 0 -50%;
+    pointer-events: none;
+    inset-inline: 0.5rem;
+    text-overflow: ellipsis;
+
+    @include gt-sm {
+        text-align: center;
+        inset-inline: 1rem;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    :root:has(.app-page-title) .diagnostic-space ::deep .app-bar-title {
+        display: block;
+    }
 }
 
 ::deep .logo {
