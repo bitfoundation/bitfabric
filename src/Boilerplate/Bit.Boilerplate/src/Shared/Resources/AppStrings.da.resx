@@ -684,7 +684,7 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Velkommen</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Fortsæt med din</value>
+    <value>Log ind for at fortsætte</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Fortsæt</value>

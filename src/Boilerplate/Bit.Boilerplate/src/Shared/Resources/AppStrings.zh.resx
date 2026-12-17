@@ -684,7 +684,7 @@
     <value>欢迎</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>使用您的</value>
+    <value>登录以继续</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>继续</value>

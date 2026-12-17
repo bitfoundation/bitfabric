@@ -1,15 +1,30 @@
 @import '../../../../Styles/abstracts/_media-queries.scss';
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
 
 section {
     width: 100%;
-    margin-top: 1rem;
 }
 
 ::deep {
+    // An icon button of the design system's large size: a square of its control height around a logo of its icon size.
+    .external-sign-in-button,
+    .external-sign-in-placeholder {
+        width: $bit-size-control-lg;
+        height: $bit-size-control-lg;
+    }
+
+    .external-sign-in-placeholder {
+        border-radius: $bit-shape-radius-button;
+    }
+
     .external-sign-in-button {
-        padding: 12px;
-        // The logo is content, not an icon, so the minimum width of a labeled button would stretch it out of its square
+        --bit-Button-padding: 0;
         --bit-Button-min-width: auto;
+
+        svg {
+            width: $bit-size-icon-lg;
+            height: $bit-size-icon-lg;
+        }
     }
 
     .lg-sep {

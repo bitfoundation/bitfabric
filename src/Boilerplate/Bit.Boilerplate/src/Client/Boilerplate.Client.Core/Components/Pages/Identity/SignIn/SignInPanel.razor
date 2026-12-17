@@ -16,8 +16,8 @@
                 {
                     @if (isOtpSent is false)
                     {
-                        <BitStack HorizontalAlign="BitAlignment.Center" FillContent>
-                            <BitStack>
+                        <BitStack HorizontalAlign="BitAlignment.Center" FillContent Size="BitSize.Large">
+                            <BitStack Size="BitSize.Small">
                                 <BitText Typography="BitTypography.H4">@Localizer[nameof(AppStrings.SignInPanelTitle)]</BitText>
 
                                 <BitText Typography="BitTypography.Subtitle1" Color="BitColor.SecondaryForeground">
@@ -27,9 +27,9 @@
 
                             <ExternalIdentityProviders IsWaiting="isWaiting" OnClick="ExternalSignIn" IsInModal="SignInPanelType != SignInPanelType.Full" />
 
-                            <BitStack FillContent Gap="2rem">
+                            <BitStack FillContent Size="BitSize.Large">
                                 <BitStack FillContent>
-                                    <BitPivot Alignment="BitAlignment.Center" HeaderOnly OnChange="OnTabChange"
+                                    <BitPivot FullWidth HeaderOnly OnChange="OnTabChange"
                                               DefaultSelectedKey="@currentTab.ToString()">
                                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Email)]" Key="@SignInPanelTab.Email.ToString()" />
                                         <BitPivotItem HeaderText="@Localizer[nameof(AppStrings.Phone)]" Key="@SignInPanelTab.Phone.ToString()" />
@@ -56,9 +56,10 @@
                                                           Placeholder="@Localizer[nameof(AppStrings.PhoneNumberPlaceholder)]" />
                                             <ValidationMessage For="@(() => model.PhoneNumber)" />
                                         }
-                                        @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Password)
-                                        {
-                                            <br />
+                                    </BitStack>
+                                    @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Password)
+                                    {
+                                        <BitStack Gap="0" FillContent>
                                             <BitTextField @bind-Value="model.Password"
                                                           TabIndex="2"
                                                           CanRevealPassword
@@ -84,58 +85,59 @@
                                                     <BitLink Href="@ForgotPasswordUrl">@Localizer[nameof(AppStrings.ForgotPasswordLink)]</BitLink>
                                                 </BitStack>
                                             }
+                                        </BitStack>
+                                    }
+
+                                    <BitStack Horizontal Alignment="BitAlignment.Center">
+                                        <BitCheckbox @bind-Value="model.RememberMe" Label="@Localizer[nameof(AppStrings.RememberMe)]" />
+                                        <BitSpacer />
+                                        @if (showWebAuthn)
+                                        {
+                                            <BitButton IconOnly
+                                                       Size="BitSize.Large"
+                                                       Loading="isWaiting"
+                                                       Variant="BitVariant.Text"
+                                                       Color="BitColor.Tertiary"
+                                                       ButtonType="BitButtonType.Button"
+                                                       IconName="@BitIconName.Fingerprint"
+                                                       Title="@Localizer[nameof(AppStrings.SignInWithPasskeyButtonText)]"
+                                                       AriaLabel="@Localizer[nameof(AppStrings.SignInWithPasskeyButtonText)]"
+                                                       OnClick="WrapHandled(PasswordlessSignIn)" />
                                         }
                                     </BitStack>
                                 </BitStack>
 
-                                <BitStack Horizontal Alignment="BitAlignment.Center">
-                                    <BitCheckbox @bind-Value="model.RememberMe" Label="@Localizer[nameof(AppStrings.RememberMe)]" />
-                                    <BitSpacer />
-                                    @if (showWebAuthn)
+                                <BitStack FillContent Size="BitSize.Small">
+                                    @if (internalSignInPanelType is SignInPanelType.Password)
                                     {
-                                        <BitButton IconOnly
-                                                   Size="BitSize.Large"
-                                                   Loading="isWaiting"
-                                                   Variant="BitVariant.Text"
-                                                   Color="BitColor.Tertiary"
-                                                   ButtonType="BitButtonType.Button"
-                                                   IconName="@BitIconName.Fingerprint"
-                                                   Title="@Localizer[nameof(AppStrings.SignInWithPasskeyButtonText)]"
-                                                   AriaLabel="@Localizer[nameof(AppStrings.SignInWithPasskeyButtonText)]"
-                                                   OnClick="WrapHandled(PasswordlessSignIn)" />
+                                        <BitText Typography="BitTypography.Body2" Align="BitTextAlign.Center">
+                                            <b>@Localizer[nameof(AppStrings.SignInPasswordMessage1)]</b>
+                                            <br />
+                                            @Localizer[nameof(AppStrings.SignInPasswordMessage2)]
+                                        </BitText>
                                     }
-                                </BitStack>
 
-                                @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Password)
-                                {
-                                    <BitStack Alignment="BitAlignment.Center" FitHeight FillContent>
-                                        @if (internalSignInPanelType is SignInPanelType.Password)
-                                        {
-                                            <BitText Typography="BitTypography.Body2" Align="BitTextAlign.Center">
-                                                <b>@Localizer[nameof(AppStrings.SignInPasswordMessage1)]</b>
-                                                <br />
-                                                @Localizer[nameof(AppStrings.SignInPasswordMessage2)]
-                                            </BitText>
-                                        }
+                                    @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Password)
+                                    {
                                         <BitButton Loading="isWaiting"
                                                    ButtonType="BitButtonType.Submit">
                                             @Localizer[nameof(AppStrings.Continue)]
                                         </BitButton>
-                                    </BitStack>
-                                }
+                                    }
 
-                                @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Otp)
-                                {
-                                    <BitButton Loading="isWaiting"
-                                               ButtonType="BitButtonType.Button"
-                                               OnClick="WrapHandled(() => SendOtp(resend: true))"
-                                               Variant="@(internalSignInPanelType is SignInPanelType.Otp ? BitVariant.Fill : BitVariant.Outline)"
-                                               Disabled="@(model.Email is null && model.PhoneNumber is null)">
-                                        @(currentTab == SignInPanelTab.Email ? Localizer[nameof(AppStrings.SendMagicLinkButtonText)] : Localizer[nameof(AppStrings.SendOtpButtonText)])
-                                    </BitButton>
-                                }
+                                    @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Otp)
+                                    {
+                                        <BitButton Loading="isWaiting"
+                                                   ButtonType="BitButtonType.Button"
+                                                   OnClick="WrapHandled(() => SendOtp(resend: true))"
+                                                   Variant="@(internalSignInPanelType is SignInPanelType.Otp ? BitVariant.Fill : BitVariant.Outline)"
+                                                   Disabled="@(model.Email is null && model.PhoneNumber is null)">
+                                            @(currentTab == SignInPanelTab.Email ? Localizer[nameof(AppStrings.SendMagicLinkButtonText)] : Localizer[nameof(AppStrings.SendOtpButtonText)])
+                                        </BitButton>
+                                    }
 
-                                <OneTapSignInButton IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
+                                    <OneTapSignInButton IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
+                                </BitStack>
 
                                 @if (internalSignInPanelType is SignInPanelType.Otp)
                                 {

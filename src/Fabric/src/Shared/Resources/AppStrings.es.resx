@@ -644,7 +644,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Bienvenido</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Continúa con tu</value>
+    <value>Inicia sesión para continuar</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Continuar</value>
