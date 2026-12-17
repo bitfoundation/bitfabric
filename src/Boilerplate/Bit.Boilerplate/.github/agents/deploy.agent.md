@@ -220,13 +220,19 @@ deployment; the response cache isn't, so settle it here even when prerendering s
   the app has public pages whose value depends on being found - products, articles, a landing page - and make clear
   you mean this app's own pages: the user may already run another site, on WordPress for instance, that this choice
   doesn't touch.
-<!--#if (offlineDb == true)-->
-- **Not needed** (the template's default): prerendering stays off and the mode stays `FullOffline`, which downloads
-  every file first so the app works offline. If the user wants the interface itself served from a CDN, the standalone
-  client (`src/Client/Boilerplate.Client.Web`) can go to
+<!--#if (module == "Sales")-->
+  This project's store is found through its product pages, so it ships the **Needed** case below: confirm it rather
+  than ask.
 <!--#else-->
-- **Not needed** (the template's default): prerendering stays off and the mode stays `NoPrerender`. If the user
-  wants the interface itself served from a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
+  The template ships the **Not needed** case below.
+<!--#endif-->
+<!--#if (offlineDb == true)-->
+- **Not needed**: prerendering off and the mode at `FullOffline`, which downloads every file first so the app works
+  offline. If the user wants the interface itself served from a CDN, the standalone client
+  (`src/Client/Boilerplate.Client.Web`) can go to
+<!--#else-->
+- **Not needed**: prerendering off and the mode at `NoPrerender`. If the user wants the interface itself served from
+  a CDN, the standalone client (`src/Client/Boilerplate.Client.Web`) can go to
 <!--#endif-->
   Cloudflare Pages or Azure Static Web Apps, and it ships `_headers` and `staticwebapp.config.json` for them. But that
   is one more deployment: the API stays on the VM, `ServerAddress` becomes the API's absolute address with the static
@@ -259,6 +265,9 @@ deployment; the response cache isn't, so settle it here even when prerendering s
 <!--#else-->
 - Either way, the cache to turn on is Cloudflare's edge (`ResponseCaching:EnableCdnEdgeCaching`): the api's
   `[AppResponseCache]` answers are served from it too, prerendered pages or not.
+<!--#endif-->
+<!--#if (module == "Sales")-->
+  This project ships with it on, and off in `appsettings.Development.json`, so what is left is section 8's cache rule.
 <!--#endif-->
 <!--#endif-->
 - The app host already points `ServerSideHttpClientBaseAddress` at the api inside the Compose network, so prerendering

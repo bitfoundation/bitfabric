@@ -82,12 +82,13 @@ public static class BlazorModesTourFacts
             new GuideCode(BlazorModesFacts.SlowDevice),
             new GuideText("Auto runs a visit in the browser when the browser already holds the WebAssembly files, which it records under `blazor-resource-hash` keys in local storage. On a marked device, `App.razor` removes those keys before Blazor starts, so Auto picks the server again:"),
             new GuideCode(BlazorModesFacts.StayOnServer),
+            new GuideText("One load keeps them: when a circuit can't start, the error card's Reload waits until Auto has downloaded the WebAssembly app, and the load it asks for runs in the browser, on a marked device too, since WebAssembly needs no circuit."),
             new GuideCallout(false, "Only Chromium measures", "Long animation frames are Chromium's: in Chrome, Edge and the Android browsers built on it. Firefox and Safari report none, so a device there is never marked and moves to the browser on its second visit."),
             //#endif
             new GuideText("The demos run Blazor Auto at [todo.bitfabric.co](https://todo.bitfabric.co/), [adminpanel.bitfabric.co](https://adminpanel.bitfabric.co/dashboard) and [sales.bitfabric.co](https://sales.bitfabric.co/)."),
             new GuideCallout(false, "What to run in production", $"`{BlazorModesFacts.DeployedBlazorMode}`, as `appsettings.json` has it, or WebAssembly standalone on a static host; Blazor Hybrid for the native apps."),
             //#if (aspire == true)
-            new GuideText("The WebAssembly app runs on the interpreter. `cd-template.yml` carries a commented step that compiles it ahead of time: `bit aot-profile` runs Client.Web in a headless browser and lists the methods it ran, and the build compiles those (`WasmAotProfilePath`). What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download."),
+            new GuideText("`cd-template.yml` compiles the WebAssembly app ahead of time: `bit aot-profile` runs Client.Web in a headless browser, follows the app's links to every page they reach, and lists the methods that ran, and the build compiles those (`WasmAotProfilePath`) while the rest stay on the interpreter. What runs in the browser then runs compiled, faster than on the interpreter, for a bigger download. Deleting that step leaves the whole app on the interpreter."),
             //#endif
             new GuideText($"Development differs on purpose: `appsettings.Development.json` sets `BlazorServer`, so an edit shows with hot reload and no WebAssembly build, while every other environment runs `{BlazorModesFacts.DeployedBlazorMode}`."),
             new GuideCode(BlazorModesFacts.DevWebAppRender),
@@ -112,7 +113,7 @@ public static class BlazorModesTourFacts
     public static readonly GuideStop Prerender = new("prerender", "Pre-rendering", BitIconName.Rocket, "Pre-rendering: the page's HTML first",
         "With PrerenderEnabled, the server sends each page's HTML before Blazor starts: content at once, and pages search engines can read.",
         [
-            new GuideText("Pre-rendering means the server renders the page and sends its HTML, then Blazor takes the page over in the browser. The reader sees content while the runtime loads, and search engines and link previews read the whole page. It's off by default:"),
+            new GuideText($"Pre-rendering means the server renders the page and sends its HTML, then Blazor takes the page over in the browser. The reader sees content while the runtime loads, and search engines and link previews read the whole page. {BlazorModesFacts.PrerenderDefault}"),
             new GuideVisual(BlazorModesVisuals.FirstLoad),
             new GuideText("`App.razor` works it out for each request: the render mode, and whether anything of the page is produced on the server:"),
             new GuideCode(BlazorModesFacts.RenderModeChoice),
@@ -125,7 +126,7 @@ public static class BlazorModesTourFacts
             new GuideText("Crawlers and Lighthouse get the pre-rendered HTML without the scripts: it's all they read, and the scripts would only cost a benchmark its score. When nothing was pre-rendered they get the scripts, as those are the only way to fill the page; a crawler that doesn't run them reads the loading screen:"),
             new GuideCode(BlazorModesFacts.CrawlerScripts),
             new GuideText("Data the page reads while it's pre-rendered goes to the browser with the HTML, so Blazor doesn't read it again when it starts. The project's api clients, `IAppController` (the API controllers and OData board, `/boards/api-odata`), do that for you; anything else goes through `IPrerenderStateService.GetValue`. While pre-rendering, `InPrerenderSession` is true: skip what needs the browser."),
-            new GuideCallout(true, "Turning it on? Change the service worker too", $"`PrerenderEnabled_Comment` points at `service-worker.published.js`: its default mode, `{BlazorModesFacts.DefaultWorkerMode}`, serves an installed user the shell with no pre-rendered page. Switch it to `InitialPrerender` or `AlwaysPrerender` (stop 5). Response caching (the Response caching board, `/boards/response-caching`) cuts what pre-rendering costs the server.")
+            new GuideCallout(true, "Turning it on? Change the service worker too", "`PrerenderEnabled_Comment` points at `service-worker.published.js`: in `NoPrerender` and `FullOffline` it serves an installed user the shell with no pre-rendered page. Switch it to `InitialPrerender` or `AlwaysPrerender` (stop 5). Response caching (the Response caching board, `/boards/response-caching`) cuts what pre-rendering costs the server.")
         ],
         new("seo", "Pre-rendering is off. Google lists your product page as an empty page with a spinner. Why?",
         [
@@ -180,7 +181,7 @@ public static class BlazorModesTourFacts
         ],
         new("switch", "You turn PrerenderEnabled on for SEO. What else do you change?",
         [
-            new("mode", "self.mode in service-worker.published.js, to InitialPrerender or AlwaysPrerender", true, $"{BlazorModesFacts.DefaultWorkerMode} would keep serving installed users the shell with no pre-rendered page."),
+            new("mode", "self.mode in service-worker.published.js, to InitialPrerender or AlwaysPrerender", true, "NoPrerender and FullOffline would keep serving installed users the shell with no pre-rendered page."),
             new("nothing", "Nothing: the service worker reads appsettings.json", false, "It's a script in the browser; it never sees the server's settings."),
             new("dev", "self.mode in service-worker.js", false, "That's the development worker, which never ships.")
         ]));

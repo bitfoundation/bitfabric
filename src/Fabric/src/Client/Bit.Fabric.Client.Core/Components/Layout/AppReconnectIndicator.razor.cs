@@ -7,5 +7,11 @@ namespace Bit.Fabric.Client.Core.Components.Layout;
 /// </summary>
 public partial class AppReconnectIndicator
 {
+    /// <summary>
+    /// Set in session storage by the error card's Reload (See Scripts/reconnect.ts), so App.razor's start of Blazor Auto leaves the
+    /// WebAssembly app's hash in place for that one load, on a device kept on Blazor Server too, and Auto starts it on WebAssembly.
+    /// </summary>
+    public const string StartOnWebAssemblyKey = "start-on-webassembly";
+
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
 }

@@ -35,6 +35,8 @@ The app runs in the browser and as native apps on Android, iOS, macOS and Window
 - **The web app updates when the user is away.** A reload on a short switch away, to another tab or a notification, is the interruption this avoids; after two minutes away it costs them nothing they were looking at.
 <!--#if (offlineDb == true)-->
 - **`FullOffline`, not `NoPrerender`.** The app's data lives on the device, so the service worker downloads every file before the app first starts, and no page breaks offline for a file it never fetched. The first load takes longer for it.
+<!--#elif (module == "Sales")-->
+- **`AlwaysPrerender`, not `NoPrerender`.** The store's pages are pre-rendered (`products.md`), so every load takes the page from the server and shows it while the app starts; `NoPrerender` would serve an installed shopper the app's shell without it.
 <!--#else-->
 - **`NoPrerender`, not `FullOffline`.** The web app uses the PWA for installing, updating and push, not for working offline, so it starts at once and loads files as it needs them; `FullOffline`, which downloads everything first, suits an app whose data lives on the device.
 <!--#endif-->

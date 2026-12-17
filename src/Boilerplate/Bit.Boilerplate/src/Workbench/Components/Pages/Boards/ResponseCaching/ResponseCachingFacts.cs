@@ -401,10 +401,25 @@ public static class ResponseCachingFacts
         }
         """, [2]);
 
-    public static readonly GuideExcerpt ResponseCachingSettings = new(ApiAppSettingsFile, """
+    /// <summary>What the servers' appsettings.json ship with: a store made with the Sales module behind Cloudflare keeps its pages at the edge.</summary>
+    //#if (module == "Sales" && cloudflare == true)
+    //#if (IsInsideProjectTemplate == true)
+    /*
+    //#endif
+    public const bool EdgeShipsOn = true;
+    public const string ShippedFlags = "A store made with the Sales module ships with `EnableCdnEdgeCaching` `true` in the servers' appsettings.json, so Cloudflare keeps its pages and the products' api wherever it is deployed, and `false` in appsettings.Development.json, as no CDN sits in front of a local run; `EnableOutputCaching` ships `false`.";
+    //#if (IsInsideProjectTemplate == true)
+    */
+    //#endif
+    //#else
+    public const bool EdgeShipsOn = false;
+    public const string ShippedFlags = "A new project ships with both flags `false` in the servers' appsettings.json, so until a deployment turns one on, only the client lifetime works, and not in Development.";
+    //#endif
+
+    public static readonly GuideExcerpt ResponseCachingSettings = new(ApiAppSettingsFile, $$"""
         "ResponseCaching": {
             "EnableOutputCaching": false,
-            "EnableCdnEdgeCaching": false
+            "EnableCdnEdgeCaching": {{(EdgeShipsOn ? "true" : "false")}}
         }
         """, [2, 3]);
 

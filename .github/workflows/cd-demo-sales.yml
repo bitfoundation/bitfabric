@@ -110,16 +110,11 @@ jobs:
         files: 'SalesModule/**/appsettings*json'
       env:
         StatusPageSummaryUrl: ${{ env.STATUS_PAGE_SUMMARY_URL }}
-        WebAppRender.PrerenderEnabled: true
         ServerAddress: '/'
         AdsPushVapid.PublicKey: ${{ secrets.SALES_PUBLIC_VAPIDKEY }}
         GoogleRecaptchaSiteKey: ${{ secrets.GOOGLE_RECAPTCHA_SITE_KEY }}
         GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
-
-    - name: Configure bswup
-      run: |
-          sed -i "s/\/\/ self.mode = 'AlwaysPrerender'/self.mode = 'AlwaysPrerender'/g" SalesModule/src/Client/SalesModule.Client.Web/wwwroot/service-worker.published.js
 
     - name: Configure text embedding
       run: |

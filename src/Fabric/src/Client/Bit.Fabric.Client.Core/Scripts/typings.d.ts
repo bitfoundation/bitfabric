@@ -105,6 +105,8 @@ interface Window {
     BitBswup?: BitBswup.Api;
     /** Only defined when bit-bswup.progress.js is loaded (Blazor WebAssembly). */
     BitBswupProgress?: BitBswup.ProgressApi;
+    /** Set by App.razor as it starts Blazor Auto: the hashes of the WebAssembly app Blazor had noted by then, by key (See reconnect.ts). */
+    blazorAutoStart?: { resourceHashes: Record<string, string | null> };
 }
 
 interface DocumentEventMap {
