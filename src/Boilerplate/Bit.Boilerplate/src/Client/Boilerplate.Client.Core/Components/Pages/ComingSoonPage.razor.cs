@@ -2,8 +2,8 @@
 namespace Boilerplate.Client.Core.Components.Pages;
 
 /// <summary>
-/// What the store's pages that are still to come open (MainLayout.razor, "Coming soon"): the page's name, that eCommerce,
-/// marketplace and subscription features are coming, and what the app already gives a store meanwhile.
+/// What the store's pages that are still to come open (MainLayout.razor, "Coming soon"): a line that the page is on its way,
+/// then what the app already has, each with a link to its page where it has one.
 /// </summary>
 public partial class ComingSoonPage
 {
@@ -16,22 +16,29 @@ public partial class ComingSoonPage
         (PageUrls.Reports, nameof(AppStrings.NavMenuReports))
     ];
 
-    private static readonly (string IconName, string Text)[] has =
+    private static readonly (string Text, string? Url, string? PageName)[] features =
     [
-        (BitIconName.Fingerprint, nameof(AppStrings.ComingSoonHasIdentity)),
-        (BitIconName.Devices3, nameof(AppStrings.ComingSoonHasApps)),
+        (nameof(AppStrings.ComingSoonHasIdentity), $"{PageUrls.Settings}/{PageUrls.SettingsSections.Tfa}", nameof(AppStrings.Settings)),
+        (nameof(AppStrings.ComingSoonHasApps), null, null),
+        (nameof(AppStrings.ComingSoonHasUserGroups), PageUrls.Roles, nameof(AppStrings.UserGroups)),
+        //#if (multitenant == true)
+        (nameof(AppStrings.ComingSoonHasTenants), PageUrls.ManageMyTenants, nameof(AppStrings.ManageMyTenants)),
+        //#endif
+        (nameof(AppStrings.ComingSoonHasAppSettings), PageUrls.AppSettings, nameof(AppStrings.AppSettingsTitle)),
+        (nameof(AppStrings.ComingSoonHasActivityLog), PageUrls.ActivityLog, nameof(AppStrings.AuditLogTitle)),
         //#if (signalR == true)
-        (BitIconName.Robot, nameof(AppStrings.ComingSoonHasAiChat)),
+        (nameof(AppStrings.ComingSoonHasAiChat), null, null),
         //#endif
         //#if (notification == true)
-        (BitIconName.Ringer, nameof(AppStrings.ComingSoonHasPush)),
+        (nameof(AppStrings.ComingSoonHasPush), null, null),
         //#endif
         //#if (offlineDb == true)
-        (BitIconName.Airplane, nameof(AppStrings.ComingSoonHasOffline)),
+        (nameof(AppStrings.ComingSoonHasOffline), PageUrls.OfflineTodo, nameof(AppStrings.OfflineTodoTitle)),
         //#endif
-        (BitIconName.Globe, nameof(AppStrings.ComingSoonHasLanguages)),
-        (BitIconName.FullHistory, nameof(AppStrings.ComingSoonHasActivityLog))
+        (nameof(AppStrings.ComingSoonHasLanguages), null, null)
     ];
+
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
 
     private string? title;
 

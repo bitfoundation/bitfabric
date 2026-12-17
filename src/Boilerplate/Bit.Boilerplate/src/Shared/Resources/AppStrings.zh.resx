@@ -3567,17 +3567,28 @@
     <value>应用的所有租户</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>即将推出</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>{0}页面即将推出。</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>电子商务、市场平台和订阅功能即将登陆您的应用。在此之前，它已经为您的商店提供：</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>您的应用已具备</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>完整的身份解决方案，从社交账户登录、通行密钥到双重身份验证</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>一套代码构建 Web、Android、iOS、Windows 和 macOS 应用</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>用户组，决定您团队中谁可以做什么</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>租户，各自拥有自己的人员和数据</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>无需发布新版本即可更改的设置和开关</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

@@ -3567,17 +3567,28 @@
     <value>ऐप के सभी टेनेंट्स</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>जल्द आ रहा है</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>{0} पेज आने वाला है।</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>ई-कॉमर्स, मार्केटप्लेस और सब्सक्रिप्शन सुविधाएँ आपके ऐप में आ रही हैं। तब तक, यह आपके स्टोर को पहले से यह सब देता है:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>आपके ऐप में पहले से</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>एक पूरा पहचान समाधान, सोशल साइन-इन और पासकी से लेकर टू-फ़ैक्टर ऑथेंटिकेशन तक</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>एक ही कोड से वेब, Android, iOS, Windows और macOS ऐप</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>उपयोगकर्ता समूह, जो तय करते हैं कि आपकी टीम में कौन क्या कर सकता है</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>टेनेंट्स, हर एक के अपने लोग और डेटा</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>सेटिंग्स और स्विच, जिन्हें आप नई रिलीज़ के बिना बदलते हैं</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

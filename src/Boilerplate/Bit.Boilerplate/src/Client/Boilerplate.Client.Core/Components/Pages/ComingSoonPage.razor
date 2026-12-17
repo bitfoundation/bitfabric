@@ -14,21 +14,29 @@
 
 @* The pages of the store's menu that are still to come (MainLayout.razor, "Coming soon"). As one of them gets a page of its
    own, take its two routes off this page. *@
-<AppPageData Title="@title" SubTitle="@Localizer[nameof(AppStrings.ComingSoonSubtitle)]" />
+<AppPageData Title="@title" SubTitle="@Localizer[nameof(AppStrings.ComingSoonOnItsWay), title ?? string.Empty]" />
 
 <section>
     <BitCard FullWidth MaxWidth="48rem">
-        <BitStack Gap="1.5rem">
-            <BitText Typography="BitTypography.Body1">@Localizer[nameof(AppStrings.ComingSoonLead)]</BitText>
+        <BitStack Gap="1.25rem">
+            <BitText Typography="BitTypography.H6" Element="h2">@Localizer[nameof(AppStrings.ComingSoonAlreadyInYourApp)]</BitText>
 
             <BitStack Element="ul" Gap="1rem" Class="has-list">
-                @foreach (var (iconName, text) in has)
+                @foreach (var feature in features)
                 {
-                    <BitStack Element="li" Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
-                        <span class="mark" aria-hidden="true">
-                            <BitIcon IconName="@iconName" />
-                        </span>
-                        <BitText Typography="BitTypography.Body1">@Localizer[text]</BitText>
+                    <BitStack Element="li" Horizontal Gap="0.75rem">
+                        <BitIcon IconName="@BitIconName.CompletedSolid" Color="BitColor.Success" Class="check" />
+                        <BitStack Gap="0.125rem">
+                            <BitText Typography="BitTypography.Body1">@Localizer[feature.Text]</BitText>
+                            @if (feature.Url is not null)
+                            {
+                                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(feature.Url)"
+                                         IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ChevronLeft : BitIconName.ChevronRight)"
+                                         IconPlacement="BitPlacement.End">
+                                    @Localizer[feature.PageName!]
+                                </BitLink>
+                            }
+                        </BitStack>
                     </BitStack>
                 }
             </BitStack>

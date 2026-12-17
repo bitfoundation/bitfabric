@@ -3567,17 +3567,28 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Alle tenants van de app</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Binnenkort</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>De pagina {0} komt eraan.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>E-commerce-, marktplaats- en abonnementsfuncties komen naar uw app. Tot die tijd geeft hij uw winkel al dit:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Al in uw app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>Een complete identiteitsoplossing, van inloggen met sociale accounts en passkeys tot tweestapsverificatie</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Apps voor web, Android, iOS, Windows en macOS vanuit één codebase</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Gebruikersgroepen die bepalen wie in uw team wat mag</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, elk met eigen mensen en gegevens</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Instellingen en schakelaars die u wijzigt zonder nieuwe release</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

@@ -3567,17 +3567,28 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Alle Mandanten der App</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Demnächst</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Die Seite {0} ist unterwegs.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>E-Commerce-, Marktplatz- und Abo-Funktionen kommen in Ihre App. Bis dahin bietet sie Ihrem Shop bereits Folgendes:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Schon in Ihrer App</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>Eine komplette Identitätslösung, von der Anmeldung über soziale Konten und Passkeys bis zur Zwei-Faktor-Authentifizierung</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Apps für Web, Android, iOS, Windows und macOS aus einer Codebasis</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Benutzergruppen, die festlegen, wer in Ihrem Team was darf</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Mandanten, jeder mit eigenen Personen und Daten</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Einstellungen und Schalter, die Sie ohne neues Release ändern</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

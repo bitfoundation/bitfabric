@@ -3567,17 +3567,28 @@
     <value>همه‌ی مستأجرهای اپ</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>به‌زودی</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>صفحه‌ی {0} در راه است.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>امکانات eCommerce، Marketplace و اشتراک در راه اپ شماست. تا آن موقع، این‌ها را از همین حالا به فروشگاهتان می‌دهد:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>همین حالا در اپ شما</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>یک راهکار کامل احراز هویت، از ورود با حساب‌های اجتماعی و Passkey تا احراز هویت دومرحله‌ای</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>اپ‌های وب، Android، iOS، Windows و macOS از یک کد</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>گروه‌های کاربری که تعیین می‌کنند چه کسی در تیم شما چه کاری می‌تواند بکند</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>مستأجرها، هرکدام با افراد و داده‌های خودش</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>تنظیمات و کلیدهایی که بدون انتشار نسخه‌ی جدید تغییرشان می‌دهید</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

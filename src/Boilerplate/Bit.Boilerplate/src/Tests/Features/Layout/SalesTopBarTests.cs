@@ -98,7 +98,16 @@ public class SalesTopBarTests : AppPageTest
     private async Task ExpectTheComingSoonPage(string name, string url)
     {
         await Expect(Page).ToHaveURLAsync(new Regex($"{url}$"));
-        await Expect(Page.Locator(".page-title").GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(name);
+        var title = Page.Locator(".page-title");
+        await Expect(title.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(name);
+
+        // One line says the page is on its way, and what the app already has is a list apart, each with its page where it has one.
+        await Expect(title).ToContainTextAsync(string.Format(AppStrings.ComingSoonOnItsWay, name));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.ComingSoonAlreadyInYourApp, Level = 2 })).ToBeVisibleAsync();
+        var already = Page.Locator("ul.has-list");
+        await Expect(already.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppSettingsTitle, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.AppSettings}$"));
+        await Expect(already.GetByRole(AriaRole.Link, new() { Name = AppStrings.AuditLogTitle, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.ActivityLog}$"));
+
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ComingSoonAllFeatures })).ToHaveAttributeAsync("href", "https://bitfabric.co/features");
     }
 

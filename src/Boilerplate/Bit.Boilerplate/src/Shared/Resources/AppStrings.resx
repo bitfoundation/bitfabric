@@ -3567,17 +3567,28 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>Every tenant of the app</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Coming soon</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>The {0} page is on its way.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>eCommerce, marketplace and subscription features are coming to your app. Until then, here's what it already gives your store:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Already in your app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>A complete identity solution, from social sign-in and passkeys to two-factor authentication</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Web, Android, iOS, Windows and macOS apps from one code base</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>User groups that decide who on your team may do what</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, each with its own people and data</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Settings and switches you change without a release</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

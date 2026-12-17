@@ -6,15 +6,9 @@
     list-style: none;
 }
 
-.mark {
-    display: flex;
+// Level with the first line of the text beside it
+::deep .check {
     flex: 0 0 auto;
-    width: 2.5rem;
-    height: 2.5rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: $bit-shape-radius-control;
-    background-color: $bit-color-background-secondary;
-    --bit-Icon-size: 1.25rem;
-    --bit-Icon-color: #{$bit-color-primary};
+    margin-top: 0.1875rem;
+    --bit-Icon-size: 1.125rem;
 }

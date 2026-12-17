@@ -3567,17 +3567,28 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
     <value>Alle tenants i appen</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Kommer snart</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Siden {0} er på vej.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>Funktioner til e-handel, markedspladser og abonnementer er på vej til din app. Indtil da giver den allerede din butik dette:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Allerede i din app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>En komplet identitetsløsning, fra login med sociale konti og adgangsnøgler til totrinsgodkendelse</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Apps til web, Android, iOS, Windows og macOS fra én kodebase</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Brugergrupper, der afgør, hvem på dit team der må gøre hvad</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, hver med sine egne folk og data</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Indstillinger og kontakter, du ændrer uden en ny udgivelse</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

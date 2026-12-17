@@ -3567,17 +3567,28 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Alla tenants i appen</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Kommer snart</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>Sidan {0} är på väg.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>Funktioner för e-handel, marknadsplatser och prenumerationer är på väg till din app. Fram till dess ger den redan din butik det här:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Redan i din app</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>En komplett identitetslösning, från inloggning med sociala konton och passkeys till tvåfaktorsautentisering</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Appar för webben, Android, iOS, Windows och macOS från en kodbas</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Användargrupper som avgör vem i ditt team som får göra vad</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Tenants, var och en med egna personer och data</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Inställningar och reglage som du ändrar utan en ny version</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

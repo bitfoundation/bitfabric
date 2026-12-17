@@ -3567,17 +3567,28 @@
     <value>كل المستأجرين في التطبيق</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>قريبًا</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>صفحة {0} في الطريق.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>ميزات التجارة الإلكترونية والأسواق الإلكترونية والاشتراكات قادمة إلى تطبيقك. وحتى ذلك الحين، إليك ما يقدمه لمتجرك بالفعل:</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>موجود بالفعل في تطبيقك</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>حل هوية متكامل، من تسجيل الدخول بالحسابات الاجتماعية ومفاتيح المرور إلى المصادقة الثنائية</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>تطبيقات للويب وAndroid وiOS وWindows وmacOS من شيفرة واحدة</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>مجموعات مستخدمين تحدد من يفعل ماذا في فريقك</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>مستأجرون، لكلٍّ منهم أشخاصه وبياناته</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>إعدادات ومفاتيح تغيّرها دون إصدار جديد</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">

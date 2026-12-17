@@ -3567,17 +3567,28 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Tous les locataires de l'application</value>
   </data>
     <!--#endif -->
-    <data name="ComingSoonSubtitle" xml:space="preserve">
-    <value>Bientôt disponible</value>
+    <data name="ComingSoonOnItsWay" xml:space="preserve">
+    <value>La page {0} est en route.</value>
   </data>
-    <data name="ComingSoonLead" xml:space="preserve">
-    <value>Les fonctions d'e-commerce, de marketplace et d'abonnement arrivent dans votre application. En attendant, voici ce qu'elle offre déjà à votre boutique :</value>
+    <data name="ComingSoonAlreadyInYourApp" xml:space="preserve">
+    <value>Déjà dans votre application</value>
   </data>
     <data name="ComingSoonHasIdentity" xml:space="preserve">
     <value>Une solution d'identité complète, de la connexion par réseaux sociaux et clés d'accès à l'authentification à deux facteurs</value>
   </data>
     <data name="ComingSoonHasApps" xml:space="preserve">
     <value>Des applications web, Android, iOS, Windows et macOS à partir d'un seul code</value>
+  </data>
+    <data name="ComingSoonHasUserGroups" xml:space="preserve">
+    <value>Des groupes d'utilisateurs qui décident qui, dans votre équipe, peut faire quoi</value>
+  </data>
+    <!--#if (multitenant == true) -->
+    <data name="ComingSoonHasTenants" xml:space="preserve">
+    <value>Des locataires, chacun avec ses propres personnes et données</value>
+  </data>
+    <!--#endif -->
+    <data name="ComingSoonHasAppSettings" xml:space="preserve">
+    <value>Des réglages et des interrupteurs que vous changez sans nouvelle version</value>
   </data>
     <!--#if (signalR == true) -->
     <data name="ComingSoonHasAiChat" xml:space="preserve">
