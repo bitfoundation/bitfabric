@@ -1,5 +1,6 @@
 // [mirror] the reconnect card's script - keep in sync with:
 // - src/LandingPage/Boilerplate.LandingPage.Client/wwwroot/scripts/landing.js
+/// <reference path="typings.d.ts" />
 // What CSS can't do for AppReconnectIndicator.razor, the reconnect state of a Blazor Server circuit: Blazor sets the
 // state's class on it, and this answers the components-reconnect-state-changed events Blazor raises there with the
 // attempt number in the page's own digits, the buttons, and another try once the tab is in sight again.
