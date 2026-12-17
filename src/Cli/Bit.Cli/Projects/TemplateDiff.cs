@@ -40,7 +40,7 @@ public sealed class TemplateDiff(CliServices cli)
         var record = ReadProject(directory);
         var name = request.Name ?? (Directory.Exists(directory) ? ProjectContext.FindProjectName(directory) : null) ?? record.Name;
         var from = request.From ?? record.Version;
-        var to = request.To ?? (request.TemplatePackage is null ? BuildInfo.Version : TemplateSource.FolderVersion);
+        var to = request.To ?? (request.TemplatePackage is null ? BuildInfo.Version : LocalVersion(request.TemplatePackage));
 
         if (name is null)
             return cli.UsageError("not-a-project", $"{directory} isn't a bit Boilerplate project. Run bit diff in the project's folder, or pass --name.");
@@ -94,7 +94,7 @@ public sealed class TemplateDiff(CliServices cli)
             return CliApp.ExitOk;
         }
 
-        var output = Path.GetFullPath(request.Output ?? Path.Combine(cli.Environment.BitDirectory, "diff", $"{name}-{from}-{to}"), cli.Environment.CurrentDirectory);
+        var output = Path.GetFullPath(request.Output ?? Path.Combine(cli.Environment.BitDirectory, "diff", $"{name}-{from}-{to.Replace(" (", "-").TrimEnd(')')}"), cli.Environment.CurrentDirectory);
 
         if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any())
         {
@@ -117,6 +117,7 @@ public sealed class TemplateDiff(CliServices cli)
 
         var steps = new StepRunner(cli);
         var source = new TemplateSource(cli.Environment, cli.Runner, cli.Http);
+        List<string> leftOut = [];
 
         await steps.RunAsync("git", "Creating a git repository", async (_, ct) =>
         {
@@ -132,7 +133,7 @@ public sealed class TemplateDiff(CliServices cli)
 
         if (steps.AnyFailed is false)
         {
-            await SnapshotAsync(steps, "from", source, from, null, name, output, fromOptions, cancellationToken);
+            await SnapshotAsync(steps, "from", source, from, null, name, output, fromOptions, leftOut, cancellationToken);
         }
 
         if (steps.AnyFailed is false)
@@ -149,7 +150,7 @@ public sealed class TemplateDiff(CliServices cli)
 
         if (steps.AnyFailed is false)
         {
-            await SnapshotAsync(steps, "to", source, to, request.TemplatePackage, name, output, options, cancellationToken);
+            await SnapshotAsync(steps, "to", source, to, request.TemplatePackage, name, output, options, leftOut, cancellationToken);
         }
 
         if (steps.AnyFailed)
@@ -167,14 +168,15 @@ public sealed class TemplateDiff(CliServices cli)
         cli.Console.Out.MarkupLine($"  [bold]Patch[/]       {Markup.Escape(patch)}");
         cli.Console.Out.MarkupLine($"  [bold]Files[/]       git -C {Markup.Escape(ProcessSpec.Quote(output))} diff --stat HEAD~1");
         cli.Console.Out.WriteLine();
-        cli.Console.Out.MarkupLine($"  [grey]Both have the same name and options{(frameworkChanges ? ", apart from the .NET version" : "")}. What the template picks at random on every run, such as ports, GUIDs, dates and the seeded accounts' password, differs between them, and so does what bit new adds.[/]");
+        List<string> differences = frameworkChanges ? [.. leftOut, "the .NET version"] : leftOut;
+        cli.Console.Out.MarkupLine($"  [grey]Both have the same name and options{(differences.Count == 0 ? "" : $", apart from {Markup.Escape(string.Join(", and ", differences))}")}. What the template picks at random on every run, such as ports, GUIDs, dates and the seeded accounts' password, differs between them, and so does what bit new adds.[/]");
         cli.Console.Out.MarkupLine($"  [grey]Delete it when you're done: bit remove {Markup.Escape(ProcessSpec.Quote(output))} --yes[/]");
         cli.Console.Out.WriteLine();
 
         return CliApp.ExitOk;
     }
 
-    private async Task SnapshotAsync(StepRunner steps, string id, TemplateSource source, string version, string? packagePath, string name, string output, IReadOnlyDictionary<string, string> options, CancellationToken cancellationToken)
+    private async Task SnapshotAsync(StepRunner steps, string id, TemplateSource source, string version, string? packagePath, string name, string output, IReadOnlyDictionary<string, string> options, List<string> leftOut, CancellationToken cancellationToken)
     {
         await steps.RunAsync($"create-{id}", $"Creating {name} with bit Boilerplate {version}", async (progress, ct) =>
         {
@@ -185,6 +187,12 @@ public sealed class TemplateDiff(CliServices cli)
 
             var manifest = TemplateSource.ReadManifest(package.PackagePath) ?? TemplateManifest.Embedded;
             var (arguments, unknown) = TemplateArguments(manifest, options);
+
+            if (unknown.Count > 0)
+            {
+                leftOut.Add($"{string.Join(", ", unknown)}, which bit Boilerplate {version} doesn't have");
+            }
+
             var created = await source.CreateAsync(package, manifest, name, output, arguments, progress, ct);
 
             if (created.Succeeded is false)
@@ -204,6 +212,14 @@ public sealed class TemplateDiff(CliServices cli)
             return StepResult.FromProcess(commit, $"Created {name} with bit Boilerplate {version}", $"Couldn't commit bit Boilerplate {version}", null,
                 unknown.Count == 0 ? null : $"without {string.Join(", ", unknown)}, which it doesn't have");
         }, cancellationToken);
+    }
+
+    /// <summary>The version a local template package or folder records in its bit.json, such as <c>11.2.0-pre-02 (local)</c>.</summary>
+    private string LocalVersion(string packagePath)
+    {
+        var version = TemplateSource.ReadEntry(Path.GetFullPath(packagePath, cli.Environment.CurrentDirectory), "Bit.Boilerplate/bit.json") is { } json ? ReadBitJson(json)?.Version : null;
+
+        return version is not null && TemplateSource.IsVersion(version) ? $"{version} ({TemplateSource.FolderVersion})" : TemplateSource.FolderVersion;
     }
 
     public static (List<string> Arguments, List<string> Unknown) TemplateArguments(TemplateManifest manifest, IReadOnlyDictionary<string, string> options)

@@ -528,6 +528,10 @@ public class TemplateConfigurationTests
     /// can - which is what makes it enforceable. It does NOT catch a bare port-shaped number sitting in prose in a
     /// non-markdown file; if that ever bites, tighten it then.
     /// </para>
+    /// <para>
+    /// SeedPassword's random number is judged only inside a longer number: it is meant to replace the password in the
+    /// docs' prose too. It once rewrote the digits of an id alphabet in the Workbench's samples and of an email in a test.
+    /// </para>
     /// </summary>
     [TestMethod]
     public void NoNumericReplacesToken_Should_LandInsideALongerNumberOrInMarkdownProse()
@@ -536,24 +540,29 @@ public class TemplateConfigurationTests
 
         using (template)
         {
-            var tokens = template.RootElement.GetProperty("symbols")
-                .EnumerateObject()
-                // Only the port generators: SeedPassword's random number is meant to replace its digits in the docs'
-                // prose too, where they tell the developer the seeded accounts' password.
-                .Where(symbol => symbol.Value.TryGetProperty("generator", out var generator) && generator.GetString() is "port")
+            var symbols = template.RootElement.GetProperty("symbols").EnumerateObject().ToArray();
+
+            string[] NumericTokens(string generatorName) => [.. symbols
+                .Where(symbol => symbol.Value.TryGetProperty("generator", out var generator) && generator.GetString() == generatorName)
                 .Select(symbol => symbol.Value.TryGetProperty("replaces", out var replaces) ? replaces.GetString() : null)
                 .Where(replaces => replaces is not null && replaces.All(char.IsAsciiDigit))
-                .Select(replaces => replaces!)
-                .ToArray();
+                .Select(replaces => replaces!)];
 
-            // Non-vacuity: the six port generators. A drop to zero means the shape of template.json changed and every
-            // assertion below would pass for free.
-            Assert.IsGreaterThanOrEqualTo(4, tokens.Length,
+            var portTokens = NumericTokens("port");
+            var randomTokens = NumericTokens("random");
+
+            // Non-vacuity: the six port generators and SeedPassword. A drop to zero means the shape of template.json
+            // changed and every assertion below would pass for free.
+            Assert.IsGreaterThanOrEqualTo(4, portTokens.Length,
                 "Expected the port generators' numeric `replaces` tokens; found almost none, so this test checked nothing.");
+            Assert.IsNotEmpty(randomTokens, "Expected SeedPassword's numeric `replaces` token; found none, so this test checked nothing.");
+
+            var neverShipped = ReadExcludeRules(template).Where(rule => string.IsNullOrWhiteSpace(rule.Condition)).ToArray();
 
             List<string> offenders = [];
 
-            foreach (var file in EnumerateTemplateFiles(templateRoot).Where(IsProcessedByTheEngine))
+            foreach (var file in EnumerateTemplateFiles(templateRoot).Where(IsProcessedByTheEngine)
+                         .Where(file => neverShipped.Any(rule => rule.Covers(Path.GetRelativePath(templateRoot, file).Replace('\\', '/'))) is false))
             {
                 var isMarkdown = Path.GetExtension(file) is ".md";
                 var lineNumber = 0;
@@ -562,7 +571,7 @@ public class TemplateConfigurationTests
                 {
                     lineNumber++;
 
-                    foreach (var token in tokens)
+                    foreach (var (token, isPort) in portTokens.Select(token => (token, true)).Concat(randomTokens.Select(token => (token, false))))
                     {
                         for (var index = line.IndexOf(token, StringComparison.Ordinal); index >= 0;
                              index = line.IndexOf(token, index + 1, StringComparison.Ordinal))
@@ -581,7 +590,7 @@ public class TemplateConfigurationTests
                             // the argument of a port flag in a documented command line (`-p PORT`, `--port PORT`).
                             // Anything else is a sentence that happens to contain the digits - a calendar year, a
                             // quantity - and the rewrite corrupts it.
-                            else if (isMarkdown && before is not ':' && IsPortFlagArgument(line, index) is false)
+                            else if (isPort && isMarkdown && before is not ':' && IsPortFlagArgument(line, index) is false)
                             {
                                 offenders.Add($"[{token} in markdown prose] {where}");
                             }
@@ -592,12 +601,69 @@ public class TemplateConfigurationTests
 
             Assert.IsEmpty(offenders,
                 $"""
-                 These occurrences of a port generator's `replaces` token are not ports, and every generated project
-                 gets them rewritten to a random port. Reword the text, split the number, or narrow the rule:
+                 These occurrences of a numeric `replaces` token are not the port or the password it stands for, and
+                 every generated project gets them rewritten to a random number. Reword the text, split the number, or
+                 narrow the rule:
                  {string.Join(Environment.NewLine, offenders)}
                  """);
         }
     }
+
+    /// <summary>
+    /// The engine takes a comment conditional for the whole line it is on. One written in the middle of a line drops
+    /// the text around it from every generated project, and leaves a stray <c>--&gt;</c> line at the end of the file.
+    /// What a conditional keeps or drops goes on lines of its own, such as a bullet of its own.
+    /// </summary>
+    [TestMethod]
+    public void EveryCommentConditional_Should_StandOnALineOfItsOwn()
+    {
+        var (templateRoot, template) = LoadTemplateJson();
+        template.Dispose();
+
+        List<string> offenders = [];
+        var conditionalsSeen = 0;
+
+        foreach (var file in EnumerateTemplateFiles(templateRoot))
+        {
+            var processingOn = true;
+            var lineNumber = 0;
+
+            foreach (var line in File.ReadLines(file))
+            {
+                lineNumber++;
+
+                if (processingMarker.Match(line) is { Success: true } marker)
+                {
+                    processingOn = marker.Groups["onOff"].Value is "+";
+                    continue;
+                }
+
+                if (processingOn is false || commentDirective.IsMatch(line) is false)
+                    continue;
+
+                conditionalsSeen++;
+
+                if (commentDirectiveLine.IsMatch(line) is false)
+                {
+                    offenders.Add($"{Path.GetRelativePath(templateRoot, file)}:{lineNumber}: {line.Trim()}");
+                }
+            }
+        }
+
+        // Non-vacuity: the specs, the docs and the resx files carry hundreds of them.
+        Assert.IsGreaterThan(100, conditionalsSeen, $"Only {conditionalsSeen} comment conditionals were found - the scan is not reaching the source tree.");
+
+        Assert.IsEmpty(offenders,
+            $"""
+             These comment conditionals share their line with other text, which every generated project loses:
+             {string.Join(Environment.NewLine, offenders)}
+             """);
+    }
+
+    private static readonly Regex commentDirective = new(@"<!--#(?:if|elseif|elif|else|endif)\b", RegexOptions.Compiled);
+
+    /// <summary>A comment conditional alone on its line: nothing before it, and nothing after its own <c>--&gt;</c>.</summary>
+    private static readonly Regex commentDirectiveLine = new(@"^\s*<!--#(?:if|elseif|elif|else|endif)\b(?:(?!-->).)*-->\s*$", RegexOptions.Compiled);
 
     /// <summary>
     /// <c>aspire.config.json</c> is what the <c>aspire</c> CLI reads to find the app host, and it names the app host's

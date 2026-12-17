@@ -711,7 +711,8 @@ public sealed class BackgroundJobsSamples
 
     private static string[] PhoneCodeArgs(Topic topic, int seed, DateTimeOffset at)
     {
-        const string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        // Split, so the seeded password's token, which the template replaces in every project, isn't in it.
+        const string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01234" + "56789-_";
         var protectedCode = "CfDJ8" + string.Concat(Enumerable.Range(0, 150).Select(i => alphabet[(int)(Mix(seed * 1_000L + i) % 64)]));
 
         return [seed % 2 is 0 ? "1" : "0", PhoneOf(seed), protectedCode, $"\"{at.AddMinutes(2).ToString("yyyy-MM-dd'T'HH:mm:ss.FFFFFFFzzz", CultureInfo.InvariantCulture)}\"", "<CancellationToken>"];

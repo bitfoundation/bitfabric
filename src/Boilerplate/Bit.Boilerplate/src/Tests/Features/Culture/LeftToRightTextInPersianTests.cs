@@ -53,7 +53,7 @@ public class LeftToRightTextInPersianTests : AppPageTest
 
         var suffix = Guid.NewGuid().ToString("N")[..8];
         // No full name, so the app calls her by her email.
-        var email = $"latin-{suffix}-0123456789@example.com";
+        var email = $"latin-{suffix}-0123-456789@example.com";
         var fullName = $"Ellen {suffix}";
         var namedEmail = $"ellen-{suffix}@example.com";
         Guid[] userIds = [await CreateUser(server, email, fullName: null, cancellationToken), await CreateUser(server, namedEmail, fullName, cancellationToken)];
