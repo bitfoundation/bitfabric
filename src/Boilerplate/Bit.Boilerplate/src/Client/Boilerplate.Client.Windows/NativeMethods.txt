@@ -6,3 +6,6 @@ WebAuthNFreeAssertion
 WebAuthNGetErrorName
 WebAuthNGetCancellationId
 WebAuthNCancelCurrentOperation
+GetForegroundWindow
+FindWindowEx
+IsWindowVisible

@@ -1,4 +1,5 @@
 using System.Buffers.Text;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -37,36 +38,59 @@ public partial class WindowsWebAuthnService : WebAuthnServiceBase
     {
         var window = (HWND)Application.OpenForms[0]!.Handle;
 
-        return await Ceremony(options, cancellationId => MakeCredential(window, options, cancellationId));
+        return await Ceremony(window, options, cancellationId => MakeCredential(window, options, cancellationId));
     }
 
     public override async ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options)
     {
         var window = (HWND)Application.OpenForms[0]!.Handle;
 
-        return await Ceremony(options, cancellationId => GetAssertion(window, options, cancellationId));
+        return await Ceremony(window, options, cancellationId => GetAssertion(window, options, cancellationId));
     }
 
     /// <summary>
-    /// Windows doesn't always return at the request's timeout, nor once the user cancelled its prompt, so the ceremony
-    /// is cancelled at the timeout, and a call Windows still holds after that is left to it.
+    /// Windows sometimes opens its prompt behind the app's window, and doesn't always return at the request's timeout or
+    /// once the user cancelled the prompt. So while the app's window has the front, Windows' prompt is brought over it, and
+    /// at the timeout the ceremony is cancelled; a call Windows still holds after that is left to it.
     /// </summary>
-    private static async Task<JsonElement> Ceremony(JsonElement options, Func<Guid, JsonElement> ceremony)
+    private static async Task<JsonElement> Ceremony(HWND window, JsonElement options, Func<Guid, JsonElement> ceremony)
     {
         ThrowIfFailed(PInvoke.WebAuthNGetCancellationId(out var cancellationId));
 
         var call = Task.Run(() => ceremony(cancellationId));
+        var elapsed = Stopwatch.StartNew();
 
-        try
+        while (call.IsCompleted is false && elapsed.ElapsedMilliseconds < Timeout(options))
         {
-            return await call.WaitAsync(TimeSpan.FromMilliseconds(Timeout(options)));
+            if (PInvoke.GetForegroundWindow() == window && VisiblePrompt() is { IsNull: false } prompt)
+            {
+                WindowsForeground.BringToFront((nint)prompt);
+            }
+
+            await Task.WhenAny(call, Task.Delay(500));
         }
-        catch (TimeoutException)
+
+        if (call.IsCompleted is false)
         {
             PInvoke.WebAuthNCancelCurrentOperation(in cancellationId);
 
             return await call.WaitAsync(TimeSpan.FromSeconds(5));
         }
+
+        return await call;
+    }
+
+    private static HWND VisiblePrompt()
+    {
+        const string promptClass = "Credential Dialog Xaml Host";
+
+        for (var prompt = PInvoke.FindWindowEx(HWND.Null, HWND.Null, promptClass, null); prompt.IsNull is false; prompt = PInvoke.FindWindowEx(HWND.Null, prompt, promptClass, null))
+        {
+            if (PInvoke.IsWindowVisible(prompt))
+                return prompt;
+        }
+
+        return HWND.Null;
     }
 
     private static unsafe JsonElement MakeCredential(HWND window, JsonElement options, Guid cancellationId)
