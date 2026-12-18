@@ -323,7 +323,10 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
         for (var load = 1; ; load++)
         {
             await page.SendAsync("Page.navigate", new { url = "about:blank" }, cancellationToken);
-            await page.SendAsync("Page.navigate", new { url }, cancellationToken);
+            var navigated = await page.SendAsync("Page.navigate", new { url }, cancellationToken);
+            if (navigated.ValueKind is JsonValueKind.Object && navigated.TryGetProperty("errorText", out var error) && error.GetString() is { Length: > 0 } reason)
+                throw new InvalidOperationException($"{url} didn't load: {reason}.");
+
             var left = (int)Math.Max(1_000, (deadline - DateTime.UtcNow).TotalMilliseconds);
             var runtime = await page.EvaluateAsync(WaitForRuntime, left, cancellationToken);
 
