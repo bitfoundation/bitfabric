@@ -217,7 +217,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await CloseTools();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=[0-9a-f]{6}$"));
-        await WaitForViews();
+        await WaitForTheViewToReloadWith("accent=");
 
         await WorkbenchTestReviewer.WaitFor(() => View().Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()"), primary => primary != before);
 
@@ -242,7 +242,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await CloseTools();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=c81e6e$"));
-        await WaitForViews();
+        await WaitForTheViewToReloadWith("accent=c81e6e");
 
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary != before);
 
@@ -256,7 +256,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await CloseTools();
 
         await Expect(Page).Not.ToHaveURLAsync(new Regex("accent="));
-        await WaitForViews();
+        await WaitForTheViewToReloadWithout("accent=");
 
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary == before);
     }
