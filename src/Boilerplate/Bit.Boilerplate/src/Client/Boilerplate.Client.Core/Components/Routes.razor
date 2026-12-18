@@ -2,11 +2,15 @@
 <AppErrorBoundary @key="softRestartKey">
     <AppBitParams>
         <CascadingAuthenticationState>
-            <AppClientCoordinator />
-            <Bit.Belemetry.BelemetryInitializer />
+            @if (!PerfMarks.Off("coord")) { <AppClientCoordinator /> }
+            @if (!PerfMarks.Off("bel")) { <Bit.Belemetry.BelemetryInitializer /> }
+            @if (PerfMarks.Off("layout")) { <AppRoutes /> }
+            else
+            {
             <LayoutView Layout="@(Layout ?? typeof(MainLayout))">
                 <AppRoutes />
             </LayoutView>
+            }
         </CascadingAuthenticationState>
     </AppBitParams>
 </AppErrorBoundary>

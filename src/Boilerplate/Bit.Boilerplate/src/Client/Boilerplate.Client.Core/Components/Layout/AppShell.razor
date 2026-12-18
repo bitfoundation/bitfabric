@@ -9,7 +9,7 @@
     <main class="@GetMainCssClass()">
         <div class="main-container">
             @* The app's menu (MainLayout.razor): the nav panel beside the page, or with the Sales module the bar above it. *@
-            @if (IsIdentityPage is not true)
+            @if (IsIdentityPage is not true && !PerfMarks.Off("nav"))
             {
                 @NavMenu
             }
@@ -20,7 +20,7 @@
                     <IdentityHeader />
                 }
 
-                @if (IsIdentityPage is false)
+                @if (IsIdentityPage is false && !PerfMarks.Off("header"))
                 {
                     <Header />
                 }
@@ -38,7 +38,7 @@
             </div>
         </div>
 
-        @if (IsIdentityPage is false or null)
+        @if (IsIdentityPage is false or null && !PerfMarks.Off("navbar"))
         {
             <NavBar />
         }

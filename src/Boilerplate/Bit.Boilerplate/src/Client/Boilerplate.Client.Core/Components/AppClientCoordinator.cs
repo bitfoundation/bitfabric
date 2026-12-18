@@ -56,6 +56,7 @@ public partial class AppClientCoordinator : AppComponentBase
 
     protected override async Task OnInitAsync()
     {
+        PerfMarks.Mark("coord-init");
         await base.OnInitAsync();
 
         if (AppPlatform.IsBlazorHybrid)
@@ -121,6 +122,7 @@ public partial class AppClientCoordinator : AppComponentBase
             await PropagateAuthState(firstRun: true, AuthenticationStateTask);
 
             await SwitchToAccountInUrl(NavigationManager.Uri);
+            PerfMarks.Mark("coord-done");
         }
     }
 

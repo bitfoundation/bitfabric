@@ -84,6 +84,7 @@ public partial class MainLayout : IAsyncDisposable
 
     protected override async Task OnInitializedAsync()
     {
+        PerfMarks.Mark("layout-init");
         await base.OnInitializedAsync();
 
         SetCurrentDir();
@@ -177,6 +178,7 @@ public partial class MainLayout : IAsyncDisposable
     {
         await base.OnAfterRenderAsync(firstRender);
 
+        if (firstRender) PerfMarks.Mark("layout-rendered");
         if (firstRender)
         {
             await keyboard.Add(ButilKeyCodes.KeyD, OpenDevTools, ButilModifiers.Ctrl | ButilModifiers.Shift);
