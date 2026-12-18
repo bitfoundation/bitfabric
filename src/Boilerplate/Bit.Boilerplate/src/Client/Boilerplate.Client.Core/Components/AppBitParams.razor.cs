@@ -6,7 +6,6 @@ public partial class AppBitParams
     private IBitComponentParams[] providedParameters = [];
     private AppDesignSystem? appliedDesignSystem;
 
-    public AppBitParams() => PerfMarks.Mark("params-ctor");
 
     [AutoInject] private IStringLocalizer<BitBlazorUIStrings> bitBlazorUILocalizer = default!;
 
