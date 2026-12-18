@@ -267,6 +267,13 @@
                     try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
                 };
                 const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
+                const runtimeOptions = {
+                    nojit: ['--no-jiterpreter-traces-enabled', '--no-jiterpreter-interp-entry-enabled', '--no-jiterpreter-jit-call-enabled'],
+                    notraces: ['--no-jiterpreter-traces-enabled']
+                }[url.searchParams.get('rt')];
+                if (runtimeOptions) {
+                    options = { ...options, configureRuntime: builder => builder.withRuntimeOptions(runtimeOptions) };
+                }
                 return start(culture ? { ...options, applicationCulture: culture } : options);
             };
         })();
