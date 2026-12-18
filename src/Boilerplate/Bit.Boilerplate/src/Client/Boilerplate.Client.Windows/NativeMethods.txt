@@ -4,3 +4,5 @@ WebAuthNAuthenticatorGetAssertion
 WebAuthNFreeCredentialAttestation
 WebAuthNFreeAssertion
 WebAuthNGetErrorName
+WebAuthNGetCancellationId
+WebAuthNCancelCurrentOperation

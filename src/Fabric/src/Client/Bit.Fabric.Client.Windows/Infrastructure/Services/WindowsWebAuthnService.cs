@@ -37,17 +37,39 @@ public partial class WindowsWebAuthnService : WebAuthnServiceBase
     {
         var window = (HWND)Application.OpenForms[0]!.Handle;
 
-        return await Task.Run(() => MakeCredential(window, options));
+        return await Ceremony(options, cancellationId => MakeCredential(window, options, cancellationId));
     }
 
     public override async ValueTask<JsonElement> GetWebAuthnCredential(JsonElement options)
     {
         var window = (HWND)Application.OpenForms[0]!.Handle;
 
-        return await Task.Run(() => GetAssertion(window, options));
+        return await Ceremony(options, cancellationId => GetAssertion(window, options, cancellationId));
     }
 
-    private static unsafe JsonElement MakeCredential(HWND window, JsonElement options)
+    /// <summary>
+    /// Windows doesn't always return at the request's timeout, nor once the user cancelled its prompt, so the ceremony
+    /// is cancelled at the timeout, and a call Windows still holds after that is left to it.
+    /// </summary>
+    private static async Task<JsonElement> Ceremony(JsonElement options, Func<Guid, JsonElement> ceremony)
+    {
+        ThrowIfFailed(PInvoke.WebAuthNGetCancellationId(out var cancellationId));
+
+        var call = Task.Run(() => ceremony(cancellationId));
+
+        try
+        {
+            return await call.WaitAsync(TimeSpan.FromMilliseconds(Timeout(options)));
+        }
+        catch (TimeoutException)
+        {
+            PInvoke.WebAuthNCancelCurrentOperation(in cancellationId);
+
+            return await call.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+    }
+
+    private static unsafe JsonElement MakeCredential(HWND window, JsonElement options, Guid cancellationId)
     {
         using var native = new NativeMemory();
 
@@ -91,6 +113,7 @@ public partial class WindowsWebAuthnService : WebAuthnServiceBase
             dwVersion = 3,
             dwTimeoutMilliseconds = Timeout(options),
             CredentialList = native.Credentials(Property(options, "excludeCredentials")),
+            pCancellationId = &cancellationId,
             dwAuthenticatorAttachment = Text(selection, "authenticatorAttachment") switch { "platform" => 1u, "cross-platform" => 2u, _ => 0u },
             bRequireResidentKey = Text(selection, "residentKey") is "required" || Property(selection, "requireResidentKey").ValueKind is JsonValueKind.True,
             dwUserVerificationRequirement = UserVerification(Text(selection, "userVerification")),
@@ -116,7 +139,7 @@ public partial class WindowsWebAuthnService : WebAuthnServiceBase
         }
     }
 
-    private static unsafe JsonElement GetAssertion(HWND window, JsonElement options)
+    private static unsafe JsonElement GetAssertion(HWND window, JsonElement options, Guid cancellationId)
     {
         using var native = new NativeMemory();
 
@@ -130,6 +153,7 @@ public partial class WindowsWebAuthnService : WebAuthnServiceBase
             dwTimeoutMilliseconds = Timeout(options),
             CredentialList = native.Credentials(Property(options, "allowCredentials")),
             dwUserVerificationRequirement = UserVerification(Text(options, "userVerification")),
+            pCancellationId = &cancellationId,
         };
 
         ThrowIfFailed(PInvoke.WebAuthNAuthenticatorGetAssertion(window, rpId, in clientData, getAssertionOptions, out var assertion));
