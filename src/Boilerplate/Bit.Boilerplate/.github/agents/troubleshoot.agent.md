@@ -116,8 +116,9 @@ without one of them, knowing what it hides.
   debugging port unless started with `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` set to `--remote-debugging-port=9222`;
   start it that way, then read and drive its page as the run-app skill's section 6 says.
 <!--#if (framework != 'net10.0')-->
-- A problem only the Android app has may come from Native AOT, which its Release builds use (`PublishAot` in Client.Maui)
-  and Development builds don't, so reproduce it in a Release build on an emulator. An exception saying a type "is
+- A problem only the Android, iOS or macOS app has may come from Native AOT, which their Release builds use (`PublishAot`
+  in Client.Maui) and Development builds don't, so reproduce it in a Release build on an emulator, the iOS simulator or
+  the Mac; on iOS and macOS only `dotnet publish` compiles with Native AOT, not `dotnet build`. An exception saying a type "is
   missing native code or metadata" names it: JS interop, or another serializer that uses reflection, reached an enum, a
   struct or a collection of value types. Pass the value as a number or a string, make the struct a class or read it as
   a `JsonElement`, as Bit.CodeAnalyzers' `JSInteropValueTypeAnalyzer` warns at build time. When the cause is outside the
