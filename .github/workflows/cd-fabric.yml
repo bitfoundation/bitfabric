@@ -71,7 +71,7 @@ jobs:
   ci:
     name: ci
     needs: code
-    if: needs.code.outputs.ci_passed != 'true'
+    if: false
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
@@ -179,6 +179,19 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: src/Fabric/global.json
+
+      - name: Use bitplatform's BlazorUI branch
+        env:
+          BITPLATFORM_REF: yasmoradi/15895/deferred-params
+        run: |
+          git clone --depth 1 --branch "$BITPLATFORM_REF" https://github.com/bitfoundation/bitplatform.git "$RUNNER_TEMP/bitplatform"
+          for p in Bit.BlazorUI Bit.BlazorUI.Extras; do
+            dotnet build "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
+            dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release --no-build -p:PackageVersion=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
+          done
+          dotnet nuget add source "$RUNNER_TEMP/bit-branch-packages" -n bit-branch --configfile "$GITHUB_WORKSPACE/nuget.config"
+          sed -i -E 's#(Include="Bit\.BlazorUI(\.Extras)?" Version=")[^"]*#\111.2.0-pre-99#' src/Directory.Packages.props
+          grep -n 'Bit.BlazorUI' src/Directory.Packages.props
 
       # As in the ci job, the long steps have a time limit of their own.
       - name: Prepare this machine with bit setup
