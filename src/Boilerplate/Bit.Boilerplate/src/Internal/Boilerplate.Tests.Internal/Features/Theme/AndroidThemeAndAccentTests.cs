@@ -1,4 +1,3 @@
-using Bit.BlazorUI;
 using ImageMagick;
 using Boilerplate.Tests.Internal.Infrastructure.Services;
 
@@ -62,15 +61,24 @@ public partial class AndroidThemeAndAccentTests : ThemeAndAccentTestsBase
     }
 
     /// <summary>
-    /// The background of the preset the page is on - BitExtraThemeSurfaces is the table the app's own native code
-    /// reads, so a theme switch needs no change here.
+    /// The background of the preset the page is on, in the design system the page names on its root: the surfaces
+    /// <see cref="AppThemePresets.RegisterSurfaces"/> puts in the table the app's own native code reads. An app may be
+    /// made with another design system than this suite's own build, as the demos' Android apps are with Material.
     /// </summary>
     private async Task ExpectStatusBarToMatchTheme(IPage page)
     {
-        AppThemePresets.RegisterSurfaces();
+        var root = page.Locator("html");
+        var theme = await root.GetAttributeAsync("bit-theme");
+        var designSystemKey = await root.GetAttributeAsync(AppDesignSystem.AttributeName);
+        var designSystem = AppDesignSystems.Find(designSystemKey);
 
-        var theme = await page.Locator("html").GetAttributeAsync("bit-theme");
-        var expected = new MagickColor(BitExtraThemeSurfaces.BackgroundPrimary[theme!]);
+        Assert.IsNotNull(designSystem, $"The page's root names '{designSystemKey}' as its design system, which is none of AppDesignSystems.All.");
+
+        var background = designSystem.ThemePresets.FirstOrDefault(preset => preset.Name == theme)?.BackgroundPrimary;
+
+        Assert.IsNotNull(background, $"{designSystem.Name} paints no page background of its own for '{theme}'.");
+
+        var expected = new MagickColor(background);
 
         IMagickColor<ushort>? painted = null;
         var deadline = DateTimeOffset.UtcNow + statusBarDeadline;
