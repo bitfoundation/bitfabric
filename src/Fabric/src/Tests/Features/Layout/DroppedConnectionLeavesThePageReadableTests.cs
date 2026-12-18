@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Components.Server;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
@@ -20,10 +21,14 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
     public async Task DroppedConnectionLeavesThePageReadable()
     {
         await using var server = new AppTestServer(Context);
-        await server.Build(configureTestConfiguration: configuration =>
-        {
-            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer);
-        }).Start(TestContext.CancellationToken);
+        await server.Build(
+            // Only the state the page holds resumes its circuit on the next server: the copy a server keeps in a cache the
+            // servers share, such as Redis, would resume it too, and hide a page that never got its state.
+            configureTestWebAppServices: services => services.PostConfigure<CircuitOptions>(options => options.HybridPersistenceCache = null),
+            configureTestConfiguration: configuration =>
+            {
+                configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorServer);
+            }).Start(TestContext.CancellationToken);
 
         var connection = await CircuitConnection.Route(Page);
 
@@ -75,7 +80,17 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
 
         // A server that stops, for a deployment or an app pool recycle, asks its pages to pause their circuits
         // (See CircuitPauseOnShutdown), and the page resumes its circuit on the next server by itself, without reloading.
-        await Page.EvaluateAsync("() => window.sameDocument = true");
+        // The app starts over in the resumed circuit and hands the page a new bridge (See AppJsBridge). The page has only
+        // just loaded, and its circuit may hand it a bridge as late as the server stops, so the bridge before is the one the
+        // page holds when the circuit is back.
+        await Page.EvaluateAsync("""
+            () => {
+                window.sameDocument = true;
+                document.addEventListener('components-reconnect-state-changed', event => {
+                    if (event.detail.state === 'hide') window.bridgeBefore ??= App.jsBridgeObj;
+                }, true);
+            }
+            """);
         var restart = server.RestartWebApp(TestContext.CancellationToken);
         await Expect(indicator).ToBeVisibleAsync();
         await restart;
@@ -83,7 +98,8 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
         await Expect(indicator).ToBeHiddenAsync();
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The page resumed in the same document, without a reload.");
 
-        // The circuit on the next server runs the page: a navigation through it renders the next page.
+        // The circuit on the next server runs the page: a navigation through its bridge renders the next page.
+        await Page.WaitForFunctionAsync("() => window.bridgeBefore !== undefined && App.jsBridgeObj !== window.bridgeBefore");
         await Page.GoToInApp(PageUrls.About);
         await Expect(Page).ToHaveTitleAsync(AppStrings.AboutBitFabricPageTitle);
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The navigation ran in the same document.");
