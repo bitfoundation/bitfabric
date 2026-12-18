@@ -27,7 +27,7 @@ public class ProductPageTests : AppPageTest
         var picture = TestImageFactory.Solid(TestImageFactory.Teal, 48, 48);
         await Page.RouteAsync($"**/Attachment/GetAttachment/{product.Id}/**", route => route.FulfillAsync(new() { ContentType = "image/png", BodyBytes = picture }));
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/{product.ShortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = product.Name, Level = 2, Exact = true })).ToBeVisibleAsync();
@@ -74,7 +74,7 @@ public class ProductPageTests : AppPageTest
         var (product, _) = await AddProductWithAPicture(server);
 
         await Page.SetViewportSizeAsync(390, 844);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/{product.ShortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         var buy = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true });
@@ -111,7 +111,7 @@ public class ProductPageTests : AppPageTest
         var (product, _) = await AddProductWithAPicture(server);
 
         await Page.SetViewportSizeAsync(width, height);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/{product.ShortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         var name = Page.GetByRole(AriaRole.Heading, new() { Name = product.Name, Level = 2, Exact = true });
@@ -181,7 +181,7 @@ public class ProductPageTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.Product}/777777").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(777777)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Expect(Page.GetByText(AppStrings.NotFoundText)).ToBeVisibleAsync();
@@ -233,6 +233,8 @@ public class ProductPageTests : AppPageTest
 
         return (product, category.Name!);
     }
+
+    private static string ProductUrl(int shortId) => CultureInfoManager.InvariantGlobalization ? $"{PageUrls.Product}/{shortId}" : $"en-US{PageUrls.Product}/{shortId}";
 
     private const string PersianDigitsFont = "Vazirmatn FD Digits";
 
