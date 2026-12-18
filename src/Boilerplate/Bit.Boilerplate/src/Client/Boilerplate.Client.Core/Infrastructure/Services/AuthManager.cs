@@ -290,9 +290,12 @@ public partial class AuthManager : AuthenticationStateProvider, IAsyncDisposable
     {
         try
         {
+            PerfMarks.MarkOnce("auth-start");
             var accessToken = await tokenProvider.GetAccessToken();
+            PerfMarks.MarkOnce("auth-token");
 
             var user = IAuthTokenProvider.ParseAccessToken(accessToken, validateExpiry: false);
+            PerfMarks.MarkOnce("auth-parsed");
 
             if (isNotifiedUserKnown is false)
             {

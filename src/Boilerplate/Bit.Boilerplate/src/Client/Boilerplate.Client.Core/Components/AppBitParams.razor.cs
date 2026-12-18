@@ -6,6 +6,8 @@ public partial class AppBitParams
     private IBitComponentParams[] providedParameters = [];
     private AppDesignSystem? appliedDesignSystem;
 
+    public AppBitParams() => PerfMarks.Mark("params-ctor");
+
     [AutoInject] private IStringLocalizer<BitBlazorUIStrings> bitBlazorUILocalizer = default!;
 
 
@@ -17,39 +19,37 @@ public partial class AppBitParams
 
     protected override async Task OnInitAsync()
     {
-        parameters =
-        [
-            new BitOtpInputParams
+        PerfMarks.Mark("params-init");
+        var list = new List<IBitComponentParams>();
+        list.Add(new BitOtpInputParams
             {
                 Length = 6,
                 NormalizeDigits = true,
                 Size = BitSize.Large,
                 Type = BitInputType.Number,
                 InputMode = BitInputMode.Tel
-            },
-            new BitNumberFieldParams { NormalizeDigits = true },
-            // What is searched for, such as an email or a user name, keeps the digits it was typed with in Persian too; a search
-            // box with a Class of its own adds app-latin-digits to it
-            new BitSearchBoxParams { Class = "app-latin-digits" },
-            new BitPhoneInputParams
+            });
+        list.Add(new BitNumberFieldParams { NormalizeDigits = true });
+        list.Add(new BitSearchBoxParams { Class = "app-latin-digits" });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("countries"))) list.Add(new BitPhoneInputParams
             {
                 FullWidth = true,
                 DefaultCountry = BitCountries.Current
-            },
-            new BitMarkdownViewerParams
+            });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("md"))) list.Add(new BitMarkdownViewerParams
             {
                 StripBidiControlCharacters = true,
                 Pipeline = BitMarkdownPipelines.Advanced
-            },
-            new BitNavParams { Accent = BitColor.SecondaryBackground },
-            new BitNavPanelParams { Accent = BitColor.SecondaryBackground },
-            new BitDialogParams
+            });
+        list.Add(new BitNavParams { Accent = BitColor.SecondaryBackground });
+        list.Add(new BitNavPanelParams { Accent = BitColor.SecondaryBackground });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDialogParams
             {
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogOkText)],
                 CancelText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogCancelText)]
-            },
-            new BitDataGridParams
+            });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDataGridParams
             {
                 Pageable = true,
                 Filterable = true,
@@ -115,10 +115,8 @@ public partial class AppBitParams
                     AnnouncementSearched = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearched)],
                     AnnouncementSearchCleared = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearchCleared)]
                 }
-            },
-            // The pickers' own texts: their buttons, their tooltips and what a screen reader announces. The two date pickers
-            // share the calendar's texts, and the time buttons of BitDatePicker share BitTimePicker's.
-            new BitDatePickerParams
+            });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDatePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -150,8 +148,8 @@ public partial class AppBitParams
                 TimePickerHourTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 TimePickerMinuteTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 TimePickerSecondTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            },
-            new BitDateRangePickerParams
+            });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDateRangePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -187,8 +185,8 @@ public partial class AppBitParams
                 EndTimeHourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndHourLabel)],
                 EndTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndMinuteLabel)],
                 ValueFormat = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerValueFormat)]
-            },
-            new BitTimePickerParams
+            });
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitTimePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerCalloutAriaLabel)],
                 ClearButtonText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerClearButtonText)],
@@ -204,8 +202,9 @@ public partial class AppBitParams
                 HourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 MinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 SecondInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            }
-        ];
+            });
+        parameters = [.. list];
+        PerfMarks.Mark("params-built");
 
         await base.OnInitAsync();
     }
@@ -218,7 +217,10 @@ public partial class AppBitParams
         {
             appliedDesignSystem = designSystem;
             // A later params object of the same type replaces only the parameters it sets, so the app's own win over the design system's.
-            providedParameters = [.. designSystem.CreateParameters(), .. parameters];
+            PerfMarks.Mark("params-set-start");
+            IEnumerable<IBitComponentParams> designParameters = PerfMarks.Off("params") || PerfMarks.Off("design") ? [] : designSystem.CreateParameters();
+            providedParameters = [.. designParameters, .. parameters];
+            PerfMarks.Mark("params-set-done");
         }
 
         await base.OnParamsSetAsync();

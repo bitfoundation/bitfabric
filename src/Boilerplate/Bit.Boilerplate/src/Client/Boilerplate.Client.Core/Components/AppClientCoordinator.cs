@@ -15,6 +15,8 @@ namespace Boilerplate.Client.Core.Components;
 /// </summary>
 public partial class AppClientCoordinator : AppComponentBase
 {
+    public AppClientCoordinator() => PerfMarks.Mark("coord-ctor");
+
     //#if (signalR == true)
     [AutoInject] private Notification notification = default!;
     [AutoInject] private ThemeService themeService = default!;

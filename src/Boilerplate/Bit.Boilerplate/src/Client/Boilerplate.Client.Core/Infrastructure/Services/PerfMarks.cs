@@ -12,6 +12,11 @@ public static class PerfMarks
         if (Now is not null) Items.Add((name, Math.Round(Now())));
     }
 
+    public static void MarkOnce(string name)
+    {
+        if (Items.Any(i => i.Name == name) is false) Mark(name);
+    }
+
     public static async Task<string> Report(IJSRuntime js)
     {
         var browser = await js.InvokeAsync<string>("perfReport");

@@ -19,7 +19,9 @@
         ("full", ""), ("bare", "?bare=1"),
         ("no coord", "?no=coord"), ("no bel", "?no=bel"), ("no nav", "?no=nav"), ("no header", "?no=header"),
         ("no navbar", "?no=navbar"), ("no shell", "?no=shell"), ("no layout", "?no=layout"),
-        ("no coord+bel+layout", "?no=coord,bel,layout")
+        ("no coord+bel+layout", "?no=coord,bel,layout"),
+        ("no params", "?no=params"), ("no loc", "?no=loc"), ("no countries", "?no=countries"), ("no md", "?no=md"),
+        ("no design", "?no=design"), ("no extras", "?no=extras"), ("no params+coord+bel+layout", "?no=params,coord,bel,layout")
     ];
 
     private void Go(string query) => nav.NavigateTo("/terms" + query, forceLoad: true);
