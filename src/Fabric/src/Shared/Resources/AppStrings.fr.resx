@@ -6599,10 +6599,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>{0} fonctionne à nouveau. Cela a duré {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric a vu {0} échouer à deux vérifications d'affilée. Cela a commencé {1} après un déploiement.</value>
+    <value>{0} a échoué à deux vérifications d'affilée. Cela a commencé {1} après un déploiement.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric a vu {0} échouer à deux vérifications d'affilée.</value>
+    <value>{0} a échoué à deux vérifications d'affilée.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} ne répond pas</value>

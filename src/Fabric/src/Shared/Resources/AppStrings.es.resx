@@ -6599,10 +6599,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>{0} vuelve a funcionar. Duró {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric vio fallar {0} en dos comprobaciones seguidas. Empezó {1} después de un despliegue.</value>
+    <value>{0} falló en dos comprobaciones seguidas. Empezó {1} después de un despliegue.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric vio fallar {0} en dos comprobaciones seguidas.</value>
+    <value>{0} falló en dos comprobaciones seguidas.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} no responde</value>

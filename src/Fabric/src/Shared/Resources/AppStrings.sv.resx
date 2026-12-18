@@ -6599,10 +6599,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>{0} fungerar igen. Det varade i {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric såg {0} misslyckas i två kontroller i rad. Det började {1} efter en driftsättning.</value>
+    <value>{0} misslyckades i två kontroller i rad. Det började {1} efter en driftsättning.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric såg {0} misslyckas i två kontroller i rad.</value>
+    <value>{0} misslyckades i två kontroller i rad.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} svarar inte</value>

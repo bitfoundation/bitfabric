@@ -6761,10 +6761,10 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
     <value>{0} works again. It lasted {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric saw {0} fail in two checks in a row. It began {1} after a deployment.</value>
+    <value>{0} failed two checks in a row. It began {1} after a deployment.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric saw {0} fail in two checks in a row.</value>
+    <value>{0} failed two checks in a row.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} isn't answering</value>

@@ -6599,10 +6599,10 @@
     <value>{0} 已恢复正常，持续了 {1}。</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric 发现 {0} 连续两次检查失败。问题在一次部署后 {1} 开始。</value>
+    <value>{0} 连续两次检查失败。问题在一次部署后 {1} 开始。</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric 发现 {0} 连续两次检查失败。</value>
+    <value>{0} 连续两次检查失败。</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} 无响应</value>
