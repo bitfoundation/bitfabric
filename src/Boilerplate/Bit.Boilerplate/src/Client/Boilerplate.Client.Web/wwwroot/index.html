@@ -230,6 +230,7 @@
     <script>
         window.perfNow = () => performance.now();
         window.perfSearch = () => location.search;
+        window.perfIsNarrow = () => matchMedia('(max-width: 959px)').matches;
         window.perfReport = () => {
             const r = performance.getEntriesByType('resource');
             const w = r.filter(e => /\.wasm(\?|$)/.test(e.name));

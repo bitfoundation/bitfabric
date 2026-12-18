@@ -9,7 +9,7 @@
     <main class="@GetMainCssClass()">
         <div class="main-container">
             @* The app's menu (MainLayout.razor): the nav panel beside the page, or with the Sales module the bar above it. *@
-            @if (IsIdentityPage is not true && !PerfMarks.Off("nav"))
+            @if (IsIdentityPage is not true && !PerfMarks.Off("nav") && navMenuDeferred is false)
             {
                 @NavMenu
             }
