@@ -4,6 +4,7 @@
         {
             <BitButton Variant="@(PerfMarks.Search == query ? BitVariant.Fill : BitVariant.Outline)" OnClick="() => Go(query)">@label</BitButton>
         }
+        <BitButton Color="BitColor.Tertiary" OnClick="ReRender">re-render</BitButton>
         <BitButton Color="BitColor.Secondary" OnClick="Update">Update</BitButton>
     </div>
     <pre>@Report</pre>
@@ -13,6 +14,14 @@
     [Parameter] public string? Report { get; set; }
     [Inject] private IJSRuntime js { get; set; } = default!;
     [Inject] private NavigationManager nav { get; set; } = default!;
+    [Inject] private PubSubService pubSub { get; set; } = default!;
+
+    private void ReRender()
+    {
+        PerfMarks.Items.Clear();
+        PerfMarks.Mark("rerender-start");
+        pubSub.Publish(ClientAppMessages.SOFT_RESTART);
+    }
 
     private static readonly (string, string)[] variants =
     [
