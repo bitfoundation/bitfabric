@@ -55,7 +55,11 @@ public partial class WindowsLocalHttpServer : ILocalHttpServer
         {
             await Application.OpenForms[0]!.InvokeAsync(async (_) =>
             {
-                Application.OpenForms[0]!.Activate();
+                var form = Application.OpenForms[0]!;
+
+                // The browser has the front, and Windows only flashes a window in the background on the taskbar.
+                WindowsForeground.BringToFront(form.Handle);
+                form.Activate();
             });
         }
 
