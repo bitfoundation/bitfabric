@@ -42,6 +42,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".github", ".github", "{3E57
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "agents", "agents", "{4A5D6E7F-8B9C-1A2B-3C4D-5E6F7A8B9C2D}"
     ProjectSection(SolutionItems) = preProject
+        .github\agents\add-library.agent.md = .github\agents\add-library.agent.md
         .github\agents\ai-dlc.agent.md = .github\agents\ai-dlc.agent.md
         .github\agents\bitify-ui.agent.md = .github\agents\bitify-ui.agent.md
         .github\agents\deploy.agent.md = .github\agents\deploy.agent.md
