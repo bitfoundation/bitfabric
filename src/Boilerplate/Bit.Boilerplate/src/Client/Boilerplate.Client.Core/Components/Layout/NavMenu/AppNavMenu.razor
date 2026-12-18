@@ -2,12 +2,18 @@
 @inherits AppComponentBase
 
 @* The declaration renders nothing: its entries only tell this menu they are there. *@
-<CascadingValue Value="this" IsFixed>
-    @ChildContent
-</CascadingValue>
+@if (entriesDeferred is false)
+{
+    <CascadingValue Value="this" IsFixed>
+        @ChildContent
+    </CascadingValue>
+}
 
 @*#if (module == "Sales")*@
 <AppTopBar Menu="this" />
 @*#else*@
-<AppNavPanel Menu="this" />
+@if (entriesDeferred is false)
+{
+    <AppNavPanel Menu="this" />
+}
 @*#endif*@

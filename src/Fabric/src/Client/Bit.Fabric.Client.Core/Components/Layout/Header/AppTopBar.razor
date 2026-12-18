@@ -21,50 +21,53 @@
 
     <DiagnosticSpacer />
 
-    <nav class="sections" aria-label="@Localizer[nameof(AppStrings.AppMenuMainMenu)]">
-        <BitParams Parameters="sectionDefaults">
-            @foreach (var section in Sections)
-            {
-                @if (section.IsPage)
+    @if (sectionsDeferred is false)
+    {
+        <nav class="sections" aria-label="@Localizer[nameof(AppStrings.AppMenuMainMenu)]">
+            <BitParams Parameters="sectionDefaults">
+                @foreach (var section in Sections)
                 {
-                    var pageLink = section.Links[0];
-                    <BitButton Href="@pageLink.Url"
-                               Class="@(IsCurrent(pageLink) ? "section current" : "section")"
-                               aria-current="@(IsCurrent(pageLink) ? "page" : null)">
-                        @section.Text
-                    </BitButton>
-                }
-                else
-                {
-                    var key = section.Key;
-                    <BitDropMenu Text="@section.Text"
-                                 Alignment="BitPlacement.Center"
-                                 Width="@(section.IsWide ? "40rem" : "22rem")"
-                                 MaxWidth="calc(100vw - 2rem)"
-                                 IsOpen="openSection == key"
-                                 IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
-                                 Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
-                        @if (section.Note is not null)
-                        {
-                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="section-note">@section.Note</BitText>
-                        }
-                        <div class="tiles @(section.IsWide ? "wide" : null)">
-                            @foreach (var link in section.Links)
+                    @if (section.IsPage)
+                    {
+                        var pageLink = section.Links[0];
+                        <BitButton Href="@pageLink.Url"
+                                   Class="@(IsCurrent(pageLink) ? "section current" : "section")"
+                                   aria-current="@(IsCurrent(pageLink) ? "page" : null)">
+                            @section.Text
+                        </BitButton>
+                    }
+                    else
+                    {
+                        var key = section.Key;
+                        <BitDropMenu Text="@section.Text"
+                                     Alignment="BitPlacement.Center"
+                                     Width="@(section.IsWide ? "40rem" : "22rem")"
+                                     MaxWidth="calc(100vw - 2rem)"
+                                     IsOpen="openSection == key"
+                                     IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
+                                     Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
+                            @if (section.Note is not null)
                             {
-                                <AppTopBarTile Text="@link.Text"
-                                               Line="@link.Line"
-                                               IconName="@link.IconName"
-                                               Monogram="@link.Monogram"
-                                               Href="@link.Url"
-                                               NewTab="link.NewTab"
-                                               Current="IsCurrent(link)" />
+                                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="section-note">@section.Note</BitText>
                             }
-                        </div>
-                    </BitDropMenu>
+                            <div class="tiles @(section.IsWide ? "wide" : null)">
+                                @foreach (var link in section.Links)
+                                {
+                                    <AppTopBarTile Text="@link.Text"
+                                                   Line="@link.Line"
+                                                   IconName="@link.IconName"
+                                                   Monogram="@link.Monogram"
+                                                   Href="@link.Url"
+                                                   NewTab="link.NewTab"
+                                                   Current="IsCurrent(link)" />
+                                }
+                            </div>
+                        </BitDropMenu>
+                    }
                 }
-            }
-        </BitParams>
-    </nav>
+            </BitParams>
+        </nav>
+    }
 
     <BitSpacer />
 

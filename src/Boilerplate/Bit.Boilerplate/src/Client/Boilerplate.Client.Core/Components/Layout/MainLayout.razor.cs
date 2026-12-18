@@ -60,6 +60,13 @@ public partial class MainLayout : IAsyncDisposable
     private int currentUserVersion;
     private object? renderedState;
 
+    /// <summary>
+    /// The head coordinator, the snack bar, the JS bridge and the file save anchor show nothing at first, so an interactive
+    /// render brings them in right after the page is first painted. A prerendered page keeps them in its html. The modal
+    /// container isn't among them: AppClientCoordinator can open a dialog as the app starts (See SwitchToAccountInUrl).
+    /// </summary>
+    private bool partsDeferred;
+
 
     /// <summary>
     /// Compares everything this layout renders or cascades with what it last rendered. Each render of the layout offers AppShell
@@ -68,7 +75,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage
+        object state = (Body, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, partsDeferred
             //#if (multitenant == true)
             , currentTenant
             //#endif
@@ -84,6 +91,8 @@ public partial class MainLayout : IAsyncDisposable
 
     protected override async Task OnInitializedAsync()
     {
+        partsDeferred = RendererInfo.IsInteractive;
+
         await base.OnInitializedAsync();
 
         SetCurrentDir();
@@ -184,6 +193,14 @@ public partial class MainLayout : IAsyncDisposable
             // Stamps the booted culture onto <html> for the static hosts, whose index.html carries no lang/dir;
             // a no-op re-stamp on Server.Web, where App.razor already rendered the same values.
             await ApplyCultureToDocument();
+
+            if (partsDeferred)
+            {
+                // A render asked for here would run in the same browser task as the first one, before the browser paints it.
+                await Task.Delay(1);
+                partsDeferred = false;
+                StateHasChanged();
+            }
         }
     }
 

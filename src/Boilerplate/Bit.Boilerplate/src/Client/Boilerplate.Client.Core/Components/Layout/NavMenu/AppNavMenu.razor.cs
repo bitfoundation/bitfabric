@@ -21,8 +21,33 @@ public partial class AppNavMenu
     /// <summary>An entry showed up, changed or went: what the menu draws is <see cref="GetEntries"/> again.</summary>
     public event Action? Changed;
 
+    /// <summary>
+    /// Below 960px the menu stays closed until it is opened: the nav panel by the header's menu button, the top bar's sections
+    /// in the sheet its own button opens. So there its entries, and the nav panel, render right after the page is first painted.
+    /// </summary>
+    private bool entriesDeferred;
+
     /// <summary>MainLayout's declaration is the same delegate on each of its renders (See AppShell.GetParametersRenderKey).</summary>
     protected override object? GetParametersRenderKey() => ChildContent;
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        entriesDeferred = JSRuntime.IsNarrowWindow();
+    }
+
+    protected override async Task OnAfterFirstRenderAsync()
+    {
+        await base.OnAfterFirstRenderAsync();
+
+        if (entriesDeferred is false) return;
+
+        // A render asked for here would run in the same browser task as the first one, before the browser paints it.
+        await Task.Delay(1);
+        entriesDeferred = false;
+        StateHasChanged();
+    }
 
     /// <summary>
     /// The entries shown, in the order they are declared in: the top level, each group with its own. A group none of whose

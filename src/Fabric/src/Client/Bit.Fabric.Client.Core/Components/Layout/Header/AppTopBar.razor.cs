@@ -36,6 +36,12 @@ public partial class AppTopBar
     private string currentPath = "/";
     private string currentPathAndQuery = "/";
 
+    /// <summary>
+    /// Below 960px the sections are hidden until the menu button opens them in the sheet, so there they render right after
+    /// the page is first painted.
+    /// </summary>
+    private bool sectionsDeferred;
+
     [AutoInject] private History history = default!;
 
     [Parameter] public AppMenuSection[] Sections { get; set; } = [];
@@ -57,8 +63,21 @@ public partial class AppTopBar
     {
         await base.OnInitAsync();
 
+        sectionsDeferred = JSRuntime.IsNarrowWindow();
         SetCurrentAddress();
         NavigationManager.LocationChanged += NavigationManager_LocationChanged;
+    }
+
+    protected override async Task OnAfterFirstRenderAsync()
+    {
+        await base.OnAfterFirstRenderAsync();
+
+        if (sectionsDeferred is false) return;
+
+        // A render asked for here would run in the same browser task as the first one, before the browser paints it.
+        await Task.Delay(1);
+        sectionsDeferred = false;
+        StateHasChanged();
     }
 
     private bool IsCurrent(AppMenuLink link) => link.Urls.Any(url => string.Equals(url, currentPath, StringComparison.OrdinalIgnoreCase) || url == currentPathAndQuery);

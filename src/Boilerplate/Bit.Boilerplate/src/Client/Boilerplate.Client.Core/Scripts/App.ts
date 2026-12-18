@@ -33,6 +33,11 @@ export class App {
         return localStorage.getItem(key) ?? sessionStorage.getItem(key);
     }
 
+    /** Below 960px, the styles' md breakpoint, the menu stays closed until it is opened (See IJSRuntimeExtensions.IsNarrowWindow). */
+    public static isNarrowWindow() {
+        return matchMedia('(max-width: 959px)').matches;
+    }
+
     /* Checks for and applies updates if available.
        Called by `WebAppUpdateService.cs` when the user clicks the app version in `AppShell.razor`
        or when `ForceUpdateSnackbar.razor` appears after a forced update. */

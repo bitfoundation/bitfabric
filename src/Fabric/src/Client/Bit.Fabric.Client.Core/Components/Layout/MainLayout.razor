@@ -9,7 +9,10 @@
                 <CascadingValue Value="currentRouteData">
                     <CascadingValue Name="@Parameters.IsOnline" Value="IsOnline">
 
-                        <AppHeadCoordinator />
+                        @if (partsDeferred is false)
+                        {
+                            <AppHeadCoordinator />
+                        }
 
                         @* Only @Body goes inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
                         <AppShell MenuSections="menuSections" IsIdentityPage="isIdentityPage">
@@ -18,12 +21,18 @@
 
                         <ForceUpdateSnackBar />
                         <StatusPageNotice />
-                        <AppSnackBar />
+                        @if (partsDeferred is false)
+                        {
+                            <AppSnackBar />
+                        }
                         <AppDevTools />
                         <JobProgress />
                         <BitModalContainer ModalParameters="ModalParameters" />
-                        <AppJsBridge />
-                        <AppFileSaveAnchor />
+                        @if (partsDeferred is false)
+                        {
+                            <AppJsBridge />
+                            <AppFileSaveAnchor />
+                        }
                         <AppConsentBanner />
 
                         <FeatureView Access="FeatureSwitches.AiChat">
