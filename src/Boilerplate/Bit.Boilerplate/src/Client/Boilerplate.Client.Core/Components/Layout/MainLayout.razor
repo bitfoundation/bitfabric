@@ -18,6 +18,7 @@
                         }
 
                         @* Only @Body and the menu go inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
+                        @if (PerfMarks.Off("shell")) { @Body } else {
                         <AppShell IsIdentityPage="isIdentityPage">
                             <NavMenu>
                                 @* [mirror] app chrome - the menu's items - keep in sync with: *@
@@ -194,6 +195,7 @@
                                 @Body
                             </ChildContent>
                         </AppShell>
+                        }
 
                         @if (partsDeferred is false)
                         {

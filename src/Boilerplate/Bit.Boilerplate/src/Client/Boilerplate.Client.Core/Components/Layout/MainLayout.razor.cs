@@ -91,7 +91,8 @@ public partial class MainLayout : IAsyncDisposable
 
     protected override async Task OnInitializedAsync()
     {
-        partsDeferred = RendererInfo.IsInteractive;
+        PerfMarks.Mark("layout-init");
+        partsDeferred = RendererInfo.IsInteractive && PerfMarks.Off("defer") is false;
 
         await base.OnInitializedAsync();
 
@@ -186,6 +187,7 @@ public partial class MainLayout : IAsyncDisposable
     {
         await base.OnAfterRenderAsync(firstRender);
 
+        if (firstRender) PerfMarks.Mark("layout-rendered");
         if (firstRender)
         {
             await keyboard.Add(ButilKeyCodes.KeyD, OpenDevTools, ButilModifiers.Ctrl | ButilModifiers.Shift);

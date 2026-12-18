@@ -41,7 +41,8 @@ public static partial class Program
             AppPlatform.IsWasmStandalone = true;
 
             builder.RootComponents.Add<HeadOutlet>("head::after");
-            if (js.Invoke<string>("perfSearch").Contains("bare")) builder.RootComponents.Add<Boilerplate.Client.Web.Components.PerfRoot>("#app-container");
+            PerfMarks.Search = js.Invoke<string>("perfSearch");
+            if (PerfMarks.Search.Contains("bare")) builder.RootComponents.Add<Boilerplate.Client.Web.Components.PerfRoot>("#app-container");
             else builder.RootComponents.Add<Routes>("#app-container");
         }
 
