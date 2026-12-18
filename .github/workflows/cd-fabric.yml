@@ -270,11 +270,12 @@ jobs:
           ENV_NAME: ${{ inputs.ENV_NAME }}
         run: printf '%s\n' "-p:Environment=$ENV_NAME" "-p:GITHUB_SHA=$CODE_SHA" > Directory.Build.rsp
 
-      # The web app's WebAssembly part is compiled ahead of time, its methods that run at least: the app runs faster in the
-      # browser, for a bigger first download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
+      # On Test, the web app's WebAssembly part is compiled ahead of time, its methods that run at least; Production runs it
+      # on the interpreter, for a smaller download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
       # runner's Chrome at the site's own address, so the api accepts its requests, and writes the methods that ran. Its
       # publish reads Directory.Build.rsp too, and the profile it adds there only Client.Web compiles with.
       - name: Collect the AOT profile
+        if: inputs.ENV_NAME == 'Test'
         timeout-minutes: 20
         env:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
@@ -283,7 +284,7 @@ jobs:
           # The pages' own code is compiled whole too (Client.Core), but what they run of bit BlazorUI and of Blazor is
           # compiled only where the profile saw it run, so --max-pages has it follow the app's links to every page they
           # reach, about 50 today: profiled on the home page alone, the other pages ran most of their components on the
-          # interpreter, no faster than without AOT.
+          # interpreter, and Test was no faster than Production there.
           bit aot-profile src/Client/Bit.Fabric.Client.Web/Bit.Fabric.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" --origin "$SERVER_ADDRESS" \
             --max-pages 200 --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" \
             --include Bit.Fabric.Client.Core --include Bit.Fabric.Client.Web --include Bit.BlazorUI.AI
@@ -296,7 +297,7 @@ jobs:
 
       # The apps' images and the Lighthouse service's, which Aspire builds from src/Server/Bit.Fabric.Server.Lighthouse/Dockerfile:
       # every image the Compose project's .env lists, as the deployment names them (<repository>/<name>:<environment>-<commit>).
-      # The AOT compilation of the web app's WebAssembly part takes most of this step's time.
+      # On Test, the AOT compilation of the web app's WebAssembly part takes most of this step's time.
       - name: Build and push the images
         timeout-minutes: 45
         env:

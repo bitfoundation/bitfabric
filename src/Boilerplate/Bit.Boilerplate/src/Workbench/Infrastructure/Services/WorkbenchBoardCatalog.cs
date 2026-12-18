@@ -254,12 +254,10 @@ public static class WorkbenchBoardCatalog
                 //#if (IsInsideProjectTemplate == true)
                 /*
                 //#endif
-                new(7, "2026-12-17T20:00:00+01:00", "The store ships pre-rendered, with the service worker in AlwaysPrerender, and the CD compiles the WebAssembly app ahead of time, profiled on every page the app's links reach.")
+                new(7, "2026-12-17T20:00:00+01:00", "The store ships pre-rendered, with the service worker in AlwaysPrerender.")
                 //#if (IsInsideProjectTemplate == true)
                 */
                 //#endif
-                //#else
-                new(7, "2026-12-17T20:00:00+01:00", "The CD compiles the WebAssembly app ahead of time, profiled on every page the app's links reach.")
                 //#endif
             ]
         },

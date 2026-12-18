@@ -54,7 +54,7 @@ jobs:
     name: build server
     needs: check_environment
     runs-on: ubuntu-26.04
-    timeout-minutes: 75
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -167,35 +167,34 @@ jobs:
           ENV_NAME: ${{ inputs.ENV_NAME }}
         run: echo "-p:Environment=$ENV_NAME" > Directory.Build.rsp
 
-      # The web app's WebAssembly part is compiled ahead of time, its methods that run at least: the app runs faster in the
-      # browser, for a bigger first download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
+      # The web app's WebAssembly part runs on the interpreter. To compile it ahead of time, its methods that run at least,
+      # uncomment this step, and raise the job's timeout-minutes to 75 and the images' step's to 45: the app runs faster in
+      # the browser, for a bigger first download. bit aot-profile publishes Client.Web on the interpreter, uses it in the
       # runner's Chrome at the app's own address, so its api answers, and writes the methods that ran. Its publish reads
       # Directory.Build.rsp too, so both trim and minify alike, and the profile it adds there only Client.Web compiles with.
-      # Delete this step to run it on the interpreter, with the job's timeout-minutes at 30 and the images' step's at 20.
-      - name: Collect the AOT profile
-        timeout-minutes: 20
-        env:
-          SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
-        run: |
-          include=(--include Boilerplate.Client.Core --include Boilerplate.Client.Web)
+      # - name: Collect the AOT profile
+      #   timeout-minutes: 20
+      #   env:
+      #     SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}
+      #   run: |
+      #     include=(--include Boilerplate.Client.Core --include Boilerplate.Client.Web)
           #if (signalR == true)
-          # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
-          include+=(--include Bit.BlazorUI.AI)
+      #     # The AI chat's components first render after the profile is collected, so its assembly is compiled whole.
+      #     include+=(--include Bit.BlazorUI.AI)
           #endif
-          # What the pages run of bit BlazorUI and of Blazor is compiled only where the profile saw it run, so --max-pages
-          # has it follow the app's links to every page they reach rather than the home page alone.
-          bit aot-profile src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" ${SERVER_ADDRESS:+--origin "$SERVER_ADDRESS"} \
-            --max-pages 200 --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" "${include[@]}"
-          echo "-p:WasmAotProfilePath=$RUNNER_TEMP/app.aotprofile" >> Directory.Build.rsp
+      #     # What the pages run of bit BlazorUI and of Blazor is compiled only where the profile saw it run, so --max-pages
+      #     # has it follow the app's links to every page they reach rather than the home page alone.
+      #     bit aot-profile src/Client/Boilerplate.Client.Web/Boilerplate.Client.Web.csproj -o "$RUNNER_TEMP/app.aotprofile" ${SERVER_ADDRESS:+--origin "$SERVER_ADDRESS"} \
+      #       --max-pages 200 --step "click:.menu-chevron" --step "click:button[role=switch][aria-label*=theme i]" "${include[@]}"
+      #     echo "-p:WasmAotProfilePath=$RUNNER_TEMP/app.aotprofile" >> Directory.Build.rsp
 
       - name: Log in to GitHub Container Registry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
-      # The AOT compilation of the web app's WebAssembly part takes most of this step's time.
       - name: Build and push the images
-        timeout-minutes: 45
+        timeout-minutes: 20
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
         run: |
