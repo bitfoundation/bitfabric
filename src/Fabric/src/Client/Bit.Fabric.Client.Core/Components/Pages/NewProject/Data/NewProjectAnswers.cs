@@ -50,7 +50,7 @@ public sealed record NewProjectAnswers
     public IReadOnlyDictionary<string, string> TemplateOptions { get; init; } = new Dictionary<string, string>();
 
     /// <summary>A super technical option's value: the visitor's, or the one the page picks for it.</summary>
-    public string Option(string name) => TemplateOptions.TryGetValue(name, out var value) ? value : NewProjectTemplateOption.Find(name)?.Default ?? string.Empty;
+    public string Option(string name) => TemplateOptions.TryGetValue(name, out var value) ? value : NewProjectTemplateOption.Find(name)?.DefaultFor(Goal) ?? string.Empty;
 
     public bool IsTry => Goal is NewProjectGoal.Try;
 
