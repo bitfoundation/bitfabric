@@ -14,6 +14,8 @@ public static partial class Program
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
         var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
+        PerfMarks.Now = () => js.Invoke<double>("perfNow");
+        PerfMarks.Mark("dotnet-main");
 
         // Let automated tests pass configuration (e.g. the ServerAddress) into the Blazor WebAssembly app through a
         // `startupParams` JS function they inject before the app boots, overriding the app's own configuration, so that
@@ -39,12 +41,14 @@ public static partial class Program
             AppPlatform.IsWasmStandalone = true;
 
             builder.RootComponents.Add<HeadOutlet>("head::after");
-            builder.RootComponents.Add<Routes>("#app-container");
+            if (js.Invoke<string>("perfSearch").Contains("bare")) builder.RootComponents.Add<Boilerplate.Client.Web.Components.PerfRoot>("#app-container");
+            else builder.RootComponents.Add<Routes>("#app-container");
         }
 
         builder.ConfigureServices();
 
         var host = builder.Build();
+        PerfMarks.Mark("host-built");
 
         //#if (framework == 'net11.0')
         foreach (var startupValidator in host.Services.GetServices<IAsyncStartupValidator>())
@@ -82,6 +86,7 @@ public static partial class Program
         await using var body = await host.Services.GetRequiredService<Dom>().Body();
         await (await body.AsElementReference())!.Value.AddClass("bit-blazor-wasm");
 
+        PerfMarks.Mark("run");
         await host.RunAsync();
     }
 

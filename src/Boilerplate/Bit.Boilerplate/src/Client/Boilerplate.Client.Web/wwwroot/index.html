@@ -227,6 +227,28 @@
         </div>
     </div>
 
+    <script>
+        window.perfNow = () => performance.now();
+        window.perfSearch = () => location.search;
+        window.perfReport = () => {
+            const r = performance.getEntriesByType('resource');
+            const w = r.filter(e => /\.wasm(\?|$)/.test(e.name));
+            const n = performance.getEntriesByType('navigation')[0];
+            const fcp = performance.getEntriesByName('first-contentful-paint')[0];
+            const at = re => { const e = r.find(x => re.test(x.name)); return e ? Math.round(e.responseEnd) : '-'; };
+            return [
+                'html: ' + Math.round(n.responseEnd),
+                'first-paint: ' + (fcp ? Math.round(fcp.startTime) : '-'),
+                'blazor.webassembly.js: ' + at(/blazor\.webassembly/),
+                'Blazor.start called: ' + (window.__blazorStartAt ?? '-'),
+                'dotnet.native.wasm: ' + at(/dotnet\.native.*\.wasm/),
+                'last .wasm: ' + Math.round(Math.max(0, ...w.map(e => e.responseEnd))),
+                '.wasm files: ' + w.length + ' (' + w.filter(e => e.transferSize === 0).length + ' from cache)',
+                'all resources: ' + r.length + ', ' + Math.round(r.reduce((s, e) => s + (e.transferSize || 0), 0) / 1024) + ' KB over the network',
+                'shown at: ' + Math.round(performance.now())
+            ].join('\n');
+        };
+    </script>
     <script src="_framework/blazor.webassembly.js" autostart="false"></script>
     <!-- [mirror] the culture the app starts in - keep in sync with: src/Server/Boilerplate.Server.Web/Components/App.razor
          Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
@@ -238,6 +260,7 @@
             const cultures = ['en-US', 'en-GB', 'nl-NL', 'fa-IR', 'sv-SE', 'hi-IN', 'zh-CN', 'es-ES', 'fr-FR', 'ar-SA', 'de-DE', 'da-DK'];
             const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
             Blazor.start = options => {
+                window.__blazorStartAt = Math.round(performance.now());
                 const url = new URL(location.href);
                 const fromCookie = () => {
                     const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
