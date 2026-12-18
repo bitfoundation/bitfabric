@@ -5,8 +5,8 @@ public partial class WebBlazorUIAssetTrimmingTests
 {
     private static readonly (string Path, string[] Used, string[] Unused)[] bundles =
     [
-        ("_content/Bit.BlazorUI/scripts/bit.blazorui.js", ["Callouts"], ["Splitter", "Ratings", "CircularTimePicker"]),
-        ("_content/Bit.BlazorUI/styles/bit.blazorui.css", [".bit-btn"], [".bit-spl", ".bit-rtg", ".bit-ctp"]),
+        ("_content/Bit.BlazorUI/scripts/bit.blazorui.js", ["Callouts"], ["Splitter", "TagsInput", "CircularTimePicker"]),
+        ("_content/Bit.BlazorUI/styles/bit.blazorui.css", [".bit-btn"], [".bit-spl", ".bit-tgi", ".bit-ctp"]),
         ("_content/Bit.BlazorUI.Extras/scripts/bit.blazorui.extras.js", ["AppShell"], ["FullCalendar"]),
         ("_content/Bit.BlazorUI.Extras/styles/bit.blazorui.extras.css", [".bit-ash"], [".bit-bfc"])
     ];
