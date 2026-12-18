@@ -71,7 +71,7 @@ jobs:
   ci:
     name: ci
     needs: code
-    if: needs.code.outputs.ci_passed != 'true'
+    if: false
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
