@@ -20,19 +20,19 @@ public static class Fluent2DesignSystem
 
         return
         [
-            new BitButtonParams { Classes = new() { Root = "fluent2-button", Primary = "fluent2-control-text" } },
-            new BitActionButtonParams { Classes = new() { Root = "fluent2-subtle-button" } },
-            new BitToggleButtonParams { Classes = new() { Root = "fluent2-button", Text = "fluent2-control-text" } },
-            new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } },
-            new BitSearchBoxParams { Classes = new() { InputContainer = "fluent2-field" } },
-            new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } },
-            new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } },
-            DropdownParameters<BitDropdownItem<string>, string>(),
-            DropdownParameters<BitDropdownOption<string>, string>(),
-            new BitMenuButtonParams { Classes = new() { Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },
-            new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } },
-            new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } },
-            new BitMessageParams
+            new BitLazyParams<BitButtonParams>(() => new BitButtonParams { Classes = new() { Root = "fluent2-button", Primary = "fluent2-control-text" } }),
+            new BitLazyParams<BitActionButtonParams>(() => new BitActionButtonParams { Classes = new() { Root = "fluent2-subtle-button" } }),
+            new BitLazyParams<BitToggleButtonParams>(() => new BitToggleButtonParams { Classes = new() { Root = "fluent2-button", Text = "fluent2-control-text" } }),
+            new BitLazyParams<BitTextFieldParams>(() => new BitTextFieldParams { Classes = new() { FieldGroup = "fluent2-field" } }),
+            new BitLazyParams<BitSearchBoxParams>(() => new BitSearchBoxParams { Classes = new() { InputContainer = "fluent2-field" } }),
+            new BitLazyParams<BitNumberFieldParams>(() => new BitNumberFieldParams { Classes = new() { InputContainer = "fluent2-field" } }),
+            new BitLazyParams<BitDatePickerParams>(() => new BitDatePickerParams { Classes = new() { InputContainer = "fluent2-field fluent2-date-field", Icon = "fluent2-date-icon", ClearButton = "fluent2-date-clear" } }),
+            new BitLazyParams<BitDropdownParams<BitDropdownItem<string>, string>>(() => DropdownParameters<BitDropdownItem<string>, string>()),
+            new BitLazyParams<BitDropdownParams<BitDropdownOption<string>, string>>(() => DropdownParameters<BitDropdownOption<string>, string>()),
+            new BitLazyParams<BitMenuButtonParams>(() => new BitMenuButtonParams { Classes = new() { Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } }),
+            new BitLazyParams<BitCheckboxParams>(() => new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } }),
+            new BitLazyParams<BitToggleParams>(() => new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } }),
+            new BitLazyParams<BitMessageParams>(() => new BitMessageParams
             {
                 Variant = BitVariant.Outline,
                 Tinted = true,
@@ -43,15 +43,15 @@ public static class Fluent2DesignSystem
                     ExpanderButton = "fluent2-status-dismiss",
                     DismissButton = "fluent2-status-dismiss"
                 }
-            },
-            new BitSnackBarParams
+            }),
+            new BitLazyParams<BitSnackBarParams>(() => new BitSnackBarParams
             {
                 Variant = BitVariant.Text,
                 ShowIcon = true,
                 Classes = new() { Title = "fluent2-status-text", Body = "fluent2-status-text", DismissButton = "fluent2-status-dismiss" }
-            },
-            new BitShimmerParams { Classes = new() { ShimmerWrapper = "fluent2-stencil" } },
-            new BitDialogParams
+            }),
+            new BitLazyParams<BitShimmerParams>(() => new BitShimmerParams { Classes = new() { ShimmerWrapper = "fluent2-stencil" } }),
+            new BitLazyParams<BitDialogParams>(() => new BitDialogParams
             {
                 Classes = new()
                 {
@@ -62,12 +62,12 @@ public static class Fluent2DesignSystem
                     OkButton = "fluent2-button",
                     CancelButton = "fluent2-button fluent2-dialog-cancel"
                 }
-            },
-            new BitNavParams { Classes = navClasses },
-            new BitNavPanelParams { NavClasses = navClasses },
-            new BitPivotParams { Classes = new() { HeaderItem = "fluent2-tab" } },
-            new BitOtpInputParams { Classes = new() { Input = "fluent2-input" } },
-            new BitColorPickerParams
+            }),
+            new BitLazyParams<BitNavParams>(() => new BitNavParams { Classes = navClasses }),
+            new BitLazyParams<BitNavPanelParams>(() => new BitNavPanelParams { NavClasses = navClasses }),
+            new BitLazyParams<BitPivotParams>(() => new BitPivotParams { Classes = new() { HeaderItem = "fluent2-tab" } }),
+            new BitLazyParams<BitOtpInputParams>(() => new BitOtpInputParams { Classes = new() { Input = "fluent2-input" } }),
+            new BitLazyParams<BitColorPickerParams>(() => new BitColorPickerParams
             {
                 Classes = new()
                 {
@@ -80,18 +80,18 @@ public static class Fluent2DesignSystem
                     Preset = "fluent2-swatch",
                     SelectedPreset = "fluent2-swatch-selected"
                 }
-            },
-            new BitCarouselParams { Classes = new() { Buttons = "fluent2-carousel-button", ButtonIcons = "fluent2-carousel-button-icon" } },
-            new BitPhoneInputParams { Classes = new() { FieldGroup = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
-            new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } },
-            new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } },
-            new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } },
-            new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } },
-            new BitNavBarParams
+            }),
+            new BitLazyParams<BitCarouselParams>(() => new BitCarouselParams { Classes = new() { Buttons = "fluent2-carousel-button", ButtonIcons = "fluent2-carousel-button-icon" } }),
+            new BitLazyParams<BitPhoneInputParams>(() => new BitPhoneInputParams { Classes = new() { FieldGroup = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } }),
+            new BitLazyParams<BitTimeZonePickerParams>(() => new BitTimeZonePickerParams { Classes = new() { Field = "fluent2-field", List = "fluent2-list", Item = "fluent2-list-item" } }),
+            new BitLazyParams<BitMarkdownEditorParams>(() => new BitMarkdownEditorParams { Classes = new() { Root = "fluent2-field" } }),
+            new BitLazyParams<BitRichTextEditorParams>(() => new BitRichTextEditorParams { Classes = new() { Root = "fluent2-field" } }),
+            new BitLazyParams<BitAccentColorSwitcherParams>(() => new BitAccentColorSwitcherParams { Classes = new() { Swatch = "fluent2-swatch", ActiveSwatch = "fluent2-swatch-selected" } }),
+            new BitLazyParams<BitNavBarParams>(() => new BitNavBarParams
             {
                 Indicator = BitNavBarIndicator.Line,
                 Classes = new() { Item = "fluent2-navbar-item", SelectedItem = "fluent2-navbar-selected bit-icon-filled" }
-            }
+            })
         ];
     }
 

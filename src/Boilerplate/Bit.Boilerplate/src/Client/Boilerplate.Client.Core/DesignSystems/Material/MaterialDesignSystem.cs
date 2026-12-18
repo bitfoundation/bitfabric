@@ -30,13 +30,13 @@ public static class MaterialDesignSystem
 
         return
         [
-            new BitButtonParams { Classes = new() { Root = "m3-button" } },
-            new BitActionButtonParams { Classes = new() { Root = "m3-button m3-action-button" } },
-            new BitToggleButtonParams { Classes = new() { Root = "m3-button m3-toggle-button" } },
-            new BitTextFieldParams { Classes = new() { Root = $"m3-field {FieldVariant}", InputWrapper = "m3-field-wrapper", Label = "m3-field-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, Footer = Support } },
-            new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "m3-search" } },
-            new BitNumberFieldParams { Classes = new() { Root = "m3-float", LabelContainer = "m3-float-contents", Label = "m3-float-label", InputContainer = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support } },
-            new BitDatePickerParams
+            new BitLazyParams<BitButtonParams>(() => new BitButtonParams { Classes = new() { Root = "m3-button" } }),
+            new BitLazyParams<BitActionButtonParams>(() => new BitActionButtonParams { Classes = new() { Root = "m3-button m3-action-button" } }),
+            new BitLazyParams<BitToggleButtonParams>(() => new BitToggleButtonParams { Classes = new() { Root = "m3-button m3-toggle-button" } }),
+            new BitLazyParams<BitTextFieldParams>(() => new BitTextFieldParams { Classes = new() { Root = $"m3-field {FieldVariant}", InputWrapper = "m3-field-wrapper", Label = "m3-field-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, Footer = Support } }),
+            new BitLazyParams<BitSearchBoxParams>(() => new BitSearchBoxParams { FixedIcon = true, Classes = new() { InputContainer = "m3-search" } }),
+            new BitLazyParams<BitNumberFieldParams>(() => new BitNumberFieldParams { Classes = new() { Root = "m3-float", LabelContainer = "m3-float-contents", Label = "m3-float-label", InputContainer = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support } }),
+            new BitLazyParams<BitDatePickerParams>(() => new BitDatePickerParams
             {
                 Classes = new()
                 {
@@ -48,34 +48,34 @@ public static class MaterialDesignSystem
                     TodayDayButton = "m3-today",
                     SelectedDayButton = "m3-day-selected"
                 }
-            },
-            DropdownParameters<BitDropdownItem<string>, string>(),
-            DropdownParameters<BitDropdownOption<string>, string>(),
-            new BitOtpInputParams { Classes = new() { Input = "m3-otp-cell" } },
-            new BitPhoneInputParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } },
-            new BitTimeZonePickerParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Field = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } },
-            new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } },
-            new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } },
-            new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } },
-            new BitDataGridParams { Classes = new() { FilterRow = "m3-grid-filters" } },
-            new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } },
-            new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked", Thumb = "m3-switch-thumb" } },
-            new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } },
-            new BitSnackBarParams { Classes = new() { Container = "m3-snackbar" } },
-            new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected bit-icon-filled" } },
-            new BitNavParams { Classes = navClasses },
-            new BitNavPanelParams { NavClasses = navClasses },
-            new BitPivotParams { Classes = new() { HeaderItem = "m3-tab" } },
-            new BitSliderParams { Classes = new() { Thumb = "m3-slider-thumb" } },
-            new BitProgressParams { Classes = new() { Root = "m3-progress", BarContainer = "m3-progress-bars", Bar = "m3-progress-bar" } },
-            new BitCardParams { Classes = new() { Root = "m3-surface-low" } },
-            new BitPanelParams { Classes = new() { Root = "m3-surface-low" } },
-            new BitDialogParams { Classes = new() { Root = "m3-surface-high" } },
-            new BitModalParams { Classes = new() { Root = "m3-surface-high" } },
+            }),
+            new BitLazyParams<BitDropdownParams<BitDropdownItem<string>, string>>(() => DropdownParameters<BitDropdownItem<string>, string>()),
+            new BitLazyParams<BitDropdownParams<BitDropdownOption<string>, string>>(() => DropdownParameters<BitDropdownOption<string>, string>()),
+            new BitLazyParams<BitOtpInputParams>(() => new BitOtpInputParams { Classes = new() { Input = "m3-otp-cell" } }),
+            new BitLazyParams<BitPhoneInputParams>(() => new BitPhoneInputParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", FieldGroup = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } }),
+            new BitLazyParams<BitTimeZonePickerParams>(() => new BitTimeZonePickerParams { Classes = new() { Root = "m3-float m3-float-up", Label = "m3-float-label", Field = "m3-field-box", ErrorMessageContainer = Support, DescriptionContainer = Support, List = "m3-menu", Item = "m3-menu-item" } }),
+            new BitLazyParams<BitCheckboxParams>(() => new BitCheckboxParams { Classes = new() { Root = "m3-checkbox", Container = "m3-checkbox-layer", Indeterminate = "m3-checkbox-indeterminate", Box = "m3-checkbox-box", Icon = "m3-checkbox-icon" } }),
+            new BitLazyParams<BitChoiceGroupParams>(() => new BitChoiceGroupParams { Classes = new() { ItemContainer = "m3-radio-item", ItemChecked = "m3-radio-checked", ItemDisabled = "m3-radio-disabled", ItemRadioButton = "m3-radio" } }),
+            new BitLazyParams<BitCarouselParams>(() => new BitCarouselParams { Classes = new() { Buttons = "m3-carousel-button", ButtonIcons = "m3-carousel-button-icon" } }),
+            new BitLazyParams<BitDataGridParams>(() => new BitDataGridParams { Classes = new() { FilterRow = "m3-grid-filters" } }),
+            new BitLazyParams<BitMenuButtonParams>(() => new BitMenuButtonParams { Classes = new() { ItemButton = "m3-menu-item" } }),
+            new BitLazyParams<BitToggleParams>(() => new BitToggleParams { Classes = new() { Root = "m3-switch", Checked = "m3-switch-checked", Thumb = "m3-switch-thumb" } }),
+            new BitLazyParams<BitMessageParams>(() => new BitMessageParams { Variant = BitVariant.Text, Tinted = true, Classes = new() { Root = "m3-message" } }),
+            new BitLazyParams<BitSnackBarParams>(() => new BitSnackBarParams { Classes = new() { Container = "m3-snackbar" } }),
+            new BitLazyParams<BitNavBarParams>(() => new BitNavBarParams { Indicator = BitNavBarIndicator.Pill, Classes = new() { ItemIconContainer = "m3-navbar-icon", ItemText = "m3-navbar-text", SelectedItem = "m3-navbar-selected bit-icon-filled" } }),
+            new BitLazyParams<BitNavParams>(() => new BitNavParams { Classes = navClasses }),
+            new BitLazyParams<BitNavPanelParams>(() => new BitNavPanelParams { NavClasses = navClasses }),
+            new BitLazyParams<BitPivotParams>(() => new BitPivotParams { Classes = new() { HeaderItem = "m3-tab" } }),
+            new BitLazyParams<BitSliderParams>(() => new BitSliderParams { Classes = new() { Thumb = "m3-slider-thumb" } }),
+            new BitLazyParams<BitProgressParams>(() => new BitProgressParams { Classes = new() { Root = "m3-progress", BarContainer = "m3-progress-bars", Bar = "m3-progress-bar" } }),
+            new BitLazyParams<BitCardParams>(() => new BitCardParams { Classes = new() { Root = "m3-surface-low" } }),
+            new BitLazyParams<BitPanelParams>(() => new BitPanelParams { Classes = new() { Root = "m3-surface-low" } }),
+            new BitLazyParams<BitDialogParams>(() => new BitDialogParams { Classes = new() { Root = "m3-surface-high" } }),
+            new BitLazyParams<BitModalParams>(() => new BitModalParams { Classes = new() { Root = "m3-surface-high" } }),
             // Material puts a dialog's confirming action last.
-            new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } },
-            new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } },
-            new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } }
+            new BitLazyParams<BitMessageBoxParams>(() => new BitMessageBoxParams { Reversed = true, Classes = new() { Root = "m3-message-box", Footer = "m3-message-box-actions", ActionButton = new() { Root = "m3-button" }, CloseButton = new() { Root = "m3-button" } } }),
+            new BitLazyParams<BitMarkdownEditorParams>(() => new BitMarkdownEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", TextArea = "m3-editor-input" } }),
+            new BitLazyParams<BitRichTextEditorParams>(() => new BitRichTextEditorParams { Classes = new() { Root = "m3-editor", Label = "m3-editor-label", Editor = "m3-editor-input" } })
         ];
     }
 
