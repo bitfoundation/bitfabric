@@ -364,13 +364,21 @@ public static partial class WorkbenchProgressDocument
         return true;
     }
 
-    /// <summary>Records that the agent of a task is still there, as a wait for the user does.</summary>
+    /// <summary>
+    /// Records that the agent of a task is still there, as a wait for the user does, at most every
+    /// <see cref="WorkbenchReviewAgentInfo.RecordedEvery"/> for the same agent.
+    /// </summary>
     public static bool Touch(BcrdtMap progress, string id, string agent)
     {
         if (progress.GetMap(id) is not { } task)
             return false;
 
-        task.Set("agent", Trim(agent, WorkbenchReviewDocument.MaxNameLength));
+        agent = Trim(agent, WorkbenchReviewDocument.MaxNameLength);
+
+        if (ReadString(task, "agent") == agent && ReadTime(task, "seenAt") is { } seen && DateTimeOffset.UtcNow - seen < WorkbenchReviewAgentInfo.RecordedEvery)
+            return true;
+
+        task.Set("agent", agent);
         task.Set("seenAt", Now());
 
         return true;

@@ -480,4 +480,26 @@ public class WorkbenchProgressDocumentTests
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Links).All(link => WorkbenchProgressDocument.IsSafeUrl(link.Url)));
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Asks).Where(a => a.Kind is WorkbenchProgressAskKind.Choice or WorkbenchProgressAskKind.Choices).All(a => a.Options.Length >= 2));
     }
+
+    [TestMethod]
+    public void AWaitThatComesAgainSoon_Should_LeaveTheDocumentAsItIs()
+    {
+        Create(Update("Deploy"));
+
+        var updates = 0;
+        document.Updated += _ => updates++;
+
+        Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Touch(Progress, "t", "Claude Code")));
+        Assert.AreEqual(0, updates, "The same agent was seen when it made the task, a moment ago.");
+
+        Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Touch(Progress, "t", "Codex")));
+        Assert.AreEqual(1, updates, "Another agent is recorded at once.");
+
+        document.Transact(_ => Progress.GetMap("t")!.Set("seenAt", (DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.RecordedEvery).ToString("O")));
+        updates = 0;
+
+        Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Touch(Progress, "t", "Codex")));
+        Assert.AreEqual(1, updates, "An agent seen again after the interval is recorded again.");
+        Assert.IsTrue(Task().IsAgentActive);
+    }
 }
