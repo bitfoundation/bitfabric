@@ -214,7 +214,7 @@ public sealed class TemplateDiff(CliServices cli)
         }, cancellationToken);
     }
 
-    /// <summary>The version a local template package or folder records in its bit.json, such as <c>11.2.0-pre-02 (local)</c>.</summary>
+    /// <summary>The version a local template package or folder records in its bit.json, such as <c>10.9.0-pre-01 (local)</c>.</summary>
     private string LocalVersion(string packagePath)
     {
         var version = TemplateSource.ReadEntry(Path.GetFullPath(packagePath, cli.Environment.CurrentDirectory), "Bit.Boilerplate/bit.json") is { } json ? ReadBitJson(json)?.Version : null;
