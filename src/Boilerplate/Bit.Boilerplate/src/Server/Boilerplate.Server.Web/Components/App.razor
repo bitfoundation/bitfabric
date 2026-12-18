@@ -151,55 +151,6 @@
             <AppReconnectIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
-        @*#if (framework == 'net11.0')*@
-        if (renderMode is InteractiveServerRenderMode or InteractiveAutoRenderMode)
-        {
-            @* Blazor closes the connection of a circuit it pauses once the server has started pausing it, which is often before
-               the state the circuit pauses with reaches the page, and without that state the next server can't resume the
-               circuit, so the page reloads (See CircuitPauseOnShutdown). The connection stays open until the state has
-               arrived and the page has answered it, the connection closes, or 30 seconds pass. *@
-            <Script>
-                (() => {
-                    const start = Blazor.start;
-                    Blazor.start = options => start({
-                        ...options,
-                        circuit: {
-                            ...options?.circuit,
-                            configureSignalR: builder => {
-                                options?.circuit?.configureSignalR?.(builder);
-                                const build = builder.build;
-                                builder.build = () => {
-                                    const connection = build.call(builder);
-                                    const { on, invoke, stop } = connection;
-                                    let stateArrived = () => { }, stateToArrive = Promise.resolve();
-                                    connection.on = (method, handler) => on.call(connection, method, method === 'JS.SavePersistedState'
-                                        ? (...args) => { try { return handler(...args); } finally { setTimeout(stateArrived); } }
-                                        : handler);
-                                    connection.invoke = (method, ...args) => {
-                                        const result = invoke.call(connection, method, ...args);
-                                        if (method === 'PauseCircuit') {
-                                            stateToArrive = new Promise(resolve => {
-                                                stateArrived = resolve;
-                                                result.then(paused => paused || resolve(), resolve);
-                                                setTimeout(resolve, 30000);
-                                            });
-                                        }
-                                        return result;
-                                    };
-                                    connection.onclose(() => stateArrived());
-                                    connection.stop = async () => {
-                                        await stateToArrive;
-                                        return await stop.call(connection);
-                                    };
-                                    return connection;
-                                };
-                            }
-                        }
-                    });
-                })();
-            </Script>
-        }
-        @*#endif*@
         if (CultureInfoManager.InvariantGlobalization is false)
         {
             @* [mirror] the culture the app starts in - keep in sync with: src/Client/Boilerplate.Client.Web/wwwroot/index.html
