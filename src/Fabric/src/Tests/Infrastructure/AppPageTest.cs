@@ -61,7 +61,12 @@ public class AppPageTest : PageTest
 
     /// <inheritdoc cref="CloseStatusNotices(IBrowserContext)"/>
     public static Task CloseStatusNotices(IPage page) =>
-        page.AddLocatorHandlerAsync(page.Locator(".status-notice"), notice => notice.Locator(".close").ClickAsync());
+        page.AddLocatorHandlerAsync(page.Locator(".status-notice"), async notice =>
+        {
+            // On a phone the notice is a bottom sheet, which the on-screen keyboard covers while a field has focus.
+            await page.EvaluateAsync("() => document.activeElement?.blur()");
+            await notice.Locator(".close").ClickAsync();
+        });
 
     /// <summary>
     /// Whether the banner is answered ahead of the app for this test. Off only where the banner itself is wanted.
