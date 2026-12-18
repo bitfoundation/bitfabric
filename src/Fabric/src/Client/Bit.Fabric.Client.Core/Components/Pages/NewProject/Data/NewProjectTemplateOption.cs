@@ -32,7 +32,8 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
         new("filesStorage", NewProjectOptionKind.Choice, "S3", "Local", ["Local", "S3", "AzureBlobStorage", "Other"]) { IsTechnical = true },
         new("captcha", NewProjectOptionKind.Choice, "None", "None", ["reCaptcha", "None"]),
         new("aspire", NewProjectOptionKind.Toggle, "true", "true", []),
-        new("redis", NewProjectOptionKind.Toggle, "false", "false", []),
+        // Redis by default, so a page resumes its circuit on the next server after a deployment (dotnet/aspnetcore#71240).
+        new("redis", NewProjectOptionKind.Toggle, "true", "false", []),
         // Among the technical choices, as file storage is.
         new("cloudflare", NewProjectOptionKind.Toggle, "true", "true", []) { IsTechnical = true },
         new("brouter", NewProjectOptionKind.Toggle, "true", "true", []),
