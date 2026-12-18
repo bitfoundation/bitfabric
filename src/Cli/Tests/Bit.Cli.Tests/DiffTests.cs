@@ -130,11 +130,11 @@ public class DiffTests
         using var host = new Infrastructure.TestHost(HostOs.Linux);
         ComparesWith(host, "10.6.0", EmbeddedTemplateJson());
 
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "11.2.0-pre-02")), host.Output);
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "10.9.0-pre-01")), host.Output);
 
-        Assert.AreEqual(Path.Combine(host.Environment.BitDirectory, "diff", "Shop-10.6.0-11.2.0-pre-02-local"), host.Runner.Calls.First(c => c.FileName is "git").WorkingDirectory);
-        Assert.IsTrue(host.Runner.Calls.Any(c => c.Arguments.Contains("bit Boilerplate 11.2.0-pre-02 (local)")), "The second commit names the version.");
-        StringAssert.Contains(host.FlatOutput, "bit Boilerplate 10.6.0 → 11.2.0-pre-02 (local)");
+        Assert.AreEqual(Path.Combine(host.Environment.BitDirectory, "diff", "Shop-10.6.0-10.9.0-pre-01-local"), host.Runner.Calls.First(c => c.FileName is "git").WorkingDirectory);
+        Assert.IsTrue(host.Runner.Calls.Any(c => c.Arguments.Contains("bit Boilerplate 10.9.0-pre-01 (local)")), "The second commit names the version.");
+        StringAssert.Contains(host.FlatOutput, "bit Boilerplate 10.6.0 → 10.9.0-pre-01 (local)");
     }
 
     [TestMethod]
@@ -154,7 +154,7 @@ public class DiffTests
         using var host = new Infrastructure.TestHost(HostOs.Linux);
         ComparesWith(host, "10.6.0", """{ "symbols": { "database": { "type": "parameter", "datatype": "choice", "defaultValue": "Sqlite", "choices": [{ "choice": "Sqlite" }] } } }""");
 
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "11.2.0-pre-02"), "--theme", "Glass"), host.Output);
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("diff", "10.6.0", "--name", "Shop", "--template-package", LocalTemplate(host, "10.9.0-pre-01"), "--theme", "Glass"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, "Both have the same name and options, apart from --theme Glass, which bit Boilerplate 10.6.0 doesn't have.");
     }
