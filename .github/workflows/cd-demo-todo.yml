@@ -425,8 +425,8 @@ jobs:
       run: |
         git clone --depth 1 --branch "$BITPLATFORM_REF" https://github.com/bitfoundation/bitplatform.git "$RUNNER_TEMP/bitplatform"
         for p in Bit.BlazorUI Bit.BlazorUI.Extras; do
-          dotnet build "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:Version=11.2.0-pre-99 -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
-          dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:Version=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
+          dotnet build "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
+          dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release --no-build -p:PackageVersion=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
         done
         cd src/Boilerplate/Bit.Boilerplate
         dotnet nuget add source "$RUNNER_TEMP/bit-branch-packages" -n bit-branch --configfile nuget.config
