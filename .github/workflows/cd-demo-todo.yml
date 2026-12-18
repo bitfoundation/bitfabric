@@ -463,7 +463,7 @@ jobs:
       env:
         PROFILER_ARGS: ${{ inputs.wasm_profiler && '-p:WasmProfilers=browser:interval=1 -p:WasmNativeStrip=false -p:WasmNativeDebugSymbols=true -p:WasmDebugLevel=0 -p:WasmBuildNative=true' || '' }}
       run: |
-        if [ -n "$PROFILER_ARGS" ]; then dotnet workload install wasm-tools wasm-tools-net10; fi
+        if [ -n "$PROFILER_ARGS" ]; then dotnet workload install wasm-tools; fi
         dotnet publish src/Client/TodoSample.Client.Web/TodoSample.Client.Web.csproj -c Release -o ../client -p:Version="${{ vars.APP_VERSION}}" -p:WasmEnableSIMD=true -p:InvariantGlobalization=true -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map" $PROFILER_ARGS
 
     # what the stack traces this client logs are read back through: see the note in the server web job
