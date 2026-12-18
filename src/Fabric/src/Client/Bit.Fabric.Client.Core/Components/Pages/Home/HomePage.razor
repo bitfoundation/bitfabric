@@ -99,7 +99,7 @@
                     @* Search engines read the films too: their text is in the prerendered page, hidden, and only there *@
                     @if (InPrerenderSession && feature.Explained)
                     {
-                        <p hidden>@TextOf(feature)</p>
+                        <p hidden data-md="@(feature.Note is null ? "skip" : null)">@TextOf(feature)</p>
                     }
                 </AppHomeFeatureCard>
             }

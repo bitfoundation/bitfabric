@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.Caching.Memory;
@@ -122,8 +123,16 @@ public partial class PageMarkdown(IServer server, IHttpClientFactory httpClientF
     /// </summary>
     public static readonly string[] ApartPages = [PageUrls.FeatureAudit];
 
-    /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/> and <see cref="ApartPages"/>.</summary>
-    public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages];
+    /// <summary>
+    /// The notes of each prerelease older than the newest stable release, which that release's notes cover. Their own copies
+    /// keep them, and llms.txt lists them.
+    /// </summary>
+    public static readonly string[] CoveredReleasePages = [.. ReleaseNotesCatalog.All
+        .Where(notes => notes.IsPrerelease && ReleaseNotesCatalog.VersionComparer.Instance.Compare(notes.Version, ReleaseNotesCatalog.Latest.Version) < 0)
+        .Select(notes => PageUrls.Release(notes.Version))];
+
+    /// <summary>The pages <c>/llms-full.txt</c> leaves out: <see cref="RepeatedPages"/>, <see cref="ApartPages"/> and <see cref="CoveredReleasePages"/>.</summary>
+    public static readonly string[] LeftOutPages = [.. RepeatedPages, .. ApartPages, .. CoveredReleasePages];
 
     /// <summary>
     /// Every public page's copy, one after another, for <c>/llms-full.txt</c> and the assistant: <see cref="FirstPages"/>
