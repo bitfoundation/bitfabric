@@ -57,6 +57,10 @@ on:
         description: Bit packages of bitfoundation/bitplatform's latest CD Prerelease nuget packages run instead of nuget.org
         type: boolean
         default: false
+      bitplatform_ref:
+        description: Temporary, small WASM only. A bitfoundation/bitplatform branch whose Bit.BlazorUI and Bit.BlazorUI.Extras replace the nuget.org ones
+        type: string
+        default: ''
   workflow_call:
     inputs:
       server:
@@ -413,6 +417,20 @@ jobs:
       uses: ./.github/actions/use-prerelease-packages
       with:
         project-folder: src/Boilerplate/Bit.Boilerplate
+
+    - name: Use bitplatform's BlazorUI branch
+      if: inputs.bitplatform_ref != ''
+      env:
+        BITPLATFORM_REF: ${{ inputs.bitplatform_ref }}
+      run: |
+        git clone --depth 1 --branch "$BITPLATFORM_REF" https://github.com/bitfoundation/bitplatform.git "$RUNNER_TEMP/bitplatform"
+        for p in Bit.BlazorUI Bit.BlazorUI.Extras; do
+          dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:Version=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
+        done
+        cd src/Boilerplate/Bit.Boilerplate
+        dotnet nuget add source "$RUNNER_TEMP/bit-branch-packages" -n bit-branch --configfile nuget.config
+        sed -i -E 's#(Include="Bit\.BlazorUI(\.Extras)?" Version=")[^"]*#\111.2.0-pre-99#' src/Directory.Packages.props
+        grep -n 'Bit.BlazorUI' src/Directory.Packages.props
 
     - name: Setup bit CLI
       uses: ./.github/actions/setup-bit-cli
