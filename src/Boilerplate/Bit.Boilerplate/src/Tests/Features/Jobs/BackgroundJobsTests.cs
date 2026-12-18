@@ -146,7 +146,9 @@ public class BackgroundJobsTests
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => jobs.RunRecurringJob(UserSessionsRetentionJobRunner.RecurringJobId, cancellationToken));
 
         Assert.Contains(AppFeatures.System.Jobs_Manage, AppFeatures.GetGlobalAdminFeatures().Select(feature => feature.Value).ToArray());
+        //#if (multitenant == true)
         Assert.DoesNotContain(AppFeatures.System.Jobs_Manage, AppFeatures.GetTenantAdminFeatures().Select(feature => feature.Value).ToArray());
+        //#endif
 
         // Hangfire's own dashboard is gone: the page is the one way in.
         using var http = server.CreateRawHttpClient();
