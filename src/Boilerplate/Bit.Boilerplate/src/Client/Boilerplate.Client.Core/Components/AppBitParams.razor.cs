@@ -20,35 +20,35 @@ public partial class AppBitParams
     {
         PerfMarks.Mark("params-init");
         var list = new List<IBitComponentParams>();
-        list.Add(new BitOtpInputParams
+        list.Add(new BitLazyParams<BitOtpInputParams>(() => new BitOtpInputParams
             {
                 Length = 6,
                 NormalizeDigits = true,
                 Size = BitSize.Large,
                 Type = BitInputType.Number,
                 InputMode = BitInputMode.Tel
-            });
-        list.Add(new BitNumberFieldParams { NormalizeDigits = true });
-        list.Add(new BitSearchBoxParams { Class = "app-latin-digits" });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("countries"))) list.Add(new BitPhoneInputParams
+            }));
+        list.Add(new BitLazyParams<BitNumberFieldParams>(() => new BitNumberFieldParams { NormalizeDigits = true }));
+        list.Add(new BitLazyParams<BitSearchBoxParams>(() => new BitSearchBoxParams { Class = "app-latin-digits" }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("countries"))) list.Add(new BitLazyParams<BitPhoneInputParams>(() => new BitPhoneInputParams
             {
                 FullWidth = true,
                 DefaultCountry = BitCountries.Current
-            });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("md"))) list.Add(new BitMarkdownViewerParams
+            }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("md"))) list.Add(new BitLazyParams<BitMarkdownViewerParams>(() => new BitMarkdownViewerParams
             {
                 StripBidiControlCharacters = true,
                 Pipeline = BitMarkdownPipelines.Advanced
-            });
-        list.Add(new BitNavParams { Accent = BitColor.SecondaryBackground });
-        list.Add(new BitNavPanelParams { Accent = BitColor.SecondaryBackground });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDialogParams
+            }));
+        list.Add(new BitLazyParams<BitNavParams>(() => new BitNavParams { Accent = BitColor.SecondaryBackground }));
+        list.Add(new BitLazyParams<BitNavPanelParams>(() => new BitNavPanelParams { Accent = BitColor.SecondaryBackground }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitLazyParams<BitDialogParams>(() => new BitDialogParams
             {
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogOkText)],
                 CancelText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogCancelText)]
-            });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDataGridParams
+            }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitLazyParams<BitDataGridParams>(() => new BitDataGridParams
             {
                 Pageable = true,
                 Filterable = true,
@@ -114,8 +114,8 @@ public partial class AppBitParams
                     AnnouncementSearched = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearched)],
                     AnnouncementSearchCleared = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearchCleared)]
                 }
-            });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDatePickerParams
+            }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitLazyParams<BitDatePickerParams>(() => new BitDatePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -147,8 +147,8 @@ public partial class AppBitParams
                 TimePickerHourTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 TimePickerMinuteTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 TimePickerSecondTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitDateRangePickerParams
+            }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitLazyParams<BitDateRangePickerParams>(() => new BitDateRangePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -184,8 +184,8 @@ public partial class AppBitParams
                 EndTimeHourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndHourLabel)],
                 EndTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndMinuteLabel)],
                 ValueFormat = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerValueFormat)]
-            });
-        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitTimePickerParams
+            }));
+        if (!(PerfMarks.Off("params") || PerfMarks.Off("loc"))) list.Add(new BitLazyParams<BitTimePickerParams>(() => new BitTimePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerCalloutAriaLabel)],
                 ClearButtonText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerClearButtonText)],
@@ -201,7 +201,7 @@ public partial class AppBitParams
                 HourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 MinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 SecondInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            });
+            }));
         parameters = [.. list];
         PerfMarks.Mark("params-built");
 
