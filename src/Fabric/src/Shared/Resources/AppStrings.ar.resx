@@ -6599,10 +6599,10 @@
     <value>عاد {0} للعمل. استمر ذلك {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>رصد bit Fabric فشل {0} في فحصين متتاليين. بدأ ذلك بعد {1} من عملية نشر.</value>
+    <value>فشل {0} في فحصين متتاليين. بدأ ذلك بعد {1} من عملية نشر.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>رصد bit Fabric فشل {0} في فحصين متتاليين.</value>
+    <value>فشل {0} في فحصين متتاليين.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} لا يستجيب</value>

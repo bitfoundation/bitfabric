@@ -78,6 +78,57 @@ public partial class ProjectMonitoringTests
         Assert.Contains("smtp", opened.Updates.Single().Text!);
     }
 
+    /// <summary>
+    /// bit Fabric's own updates show on a status page on the team's own host name, which names nothing of bit Fabric's. No
+    /// title of the report names the app itself, which left it out: " failed too." on status.bitplatform.dev (2026-12-18).
+    /// </summary>
+    [TestMethod]
+    public async Task AnIncidentsOwnUpdates_Should_NameTheAppItself_AndNotBitFabric_InEveryLanguage()
+    {
+        var customerApp = new FakeCustomerApp();
+        await using var server = await StartServer(customerApp);
+        await using var client = await SignInWithATeamOfTheirOwn(server);
+        var project = await Connect(client.GetController<IMonitoringsController>(), customerApp, "customer.example");
+
+        // The app stops answering for two rounds and answers again.
+        customerApp.Answers = false;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+        customerApp.Answers = true;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+
+        // A part fails, then the app stops answering while it lasts.
+        customerApp.Fail("smtp", "The mail server didn't answer within 5 s.");
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+        customerApp.Answers = false;
+        await Probe(server, project.Id);
+        await Probe(server, project.Id);
+
+        await using var scope = server.ApiApp.Services.CreateAsyncScope();
+        var incidents = await scope.ServiceProvider.GetRequiredService<AppDbContext>().ProjectIncidents.IgnoreQueryFilters().AsNoTracking()
+            .Where(incident => incident.MonitoringId == project.Id)
+            .OrderBy(incident => incident.StartedAt)
+            .ToListAsync(TestContext.CancellationToken);
+
+        Assert.HasCount(2, incidents);
+        Assert.HasCount(2, incidents[0].Updates, "Opened and resolved.");
+        Assert.HasCount(2, incidents[1].Updates, "Opened, and the app joined it.");
+
+        foreach (var text in incidents.SelectMany(incident => incident.Updates).SelectMany(update => update.Text))
+        {
+            Assert.DoesNotContain("bit Fabric", text.Text!, $"{text.Culture}: {text.Text}");
+            Assert.AreEqual(text.Text!.Trim(), text.Text, $"{text.Culture}: a name is missing at the start of \"{text.Text}\".");
+            Assert.DoesNotContain("  ", text.Text, $"{text.Culture}: a name is missing in \"{text.Text}\".");
+        }
+
+        foreach (var text in incidents[0].Updates.Append(incidents[1].Updates[1]).SelectMany(update => update.Text))
+        {
+            Assert.Contains(project.Name!, text.Text!, $"{text.Culture}: the app itself goes by the project's name.");
+        }
+    }
+
     [TestMethod]
     public async Task AnIncidentNobodyAnswers_Should_Escalate_UntilSomeoneIsOnIt()
     {

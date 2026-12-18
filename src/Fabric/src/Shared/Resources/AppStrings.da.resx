@@ -6719,10 +6719,10 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <value>{0} virker igen. Det varede {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric så {0} fejle i to tjek i træk. Det begyndte {1} efter en udrulning.</value>
+    <value>{0} fejlede i to tjek i træk. Det begyndte {1} efter en udrulning.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric så {0} fejle i to tjek i træk.</value>
+    <value>{0} fejlede i to tjek i træk.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} svarer ikke</value>

@@ -6599,10 +6599,10 @@
     <value>{0} फिर से काम कर रहा है। यह {1} चला।</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric ने {0} को लगातार दो जाँचों में विफल होते देखा। यह एक डिप्लॉय के {1} बाद शुरू हुआ।</value>
+    <value>{0} लगातार दो जाँचों में विफल रहा। यह एक डिप्लॉय के {1} बाद शुरू हुआ।</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric ने {0} को लगातार दो जाँचों में विफल होते देखा।</value>
+    <value>{0} लगातार दो जाँचों में विफल रहा।</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} जवाब नहीं दे रहा</value>

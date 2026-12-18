@@ -58,12 +58,12 @@ public partial class ProjectIncidentTracker
         if (joining.Length > 0)
         {
             open.CheckKeys = [.. open.CheckKeys, .. joining];
-            var titles = TitlesOf(probe, previous, joining);
+            var names = NamesOf(project, probe, previous, joining);
             open.Updates.Add(new()
             {
                 At = probe.At,
                 Phase = ProjectIncidentPhase.Investigating,
-                Text = texts.InEveryLanguage(localizer => localizer[nameof(AppStrings.MonitoringIncidentPartsJoined), ProjectTexts.Parts(localizer, titles)])
+                Text = texts.InEveryLanguage(localizer => localizer[nameof(AppStrings.MonitoringIncidentPartsJoined), ProjectTexts.Parts(localizer, names)])
             });
         }
 
@@ -86,7 +86,7 @@ public partial class ProjectIncidentTracker
 
         open.EndedAt = previous!.At;
         var lasted = open.EndedAt.Value - open.StartedAt;
-        var parts = TitlesOf(probe, previous, open.CheckKeys);
+        var parts = NamesOf(project, probe, previous, open.CheckKeys);
 
         open.Updates.Add(new()
         {
@@ -104,6 +104,7 @@ public partial class ProjectIncidentTracker
         var startedAt = previous.At;
         var impact = ImpactOf(failing.Where(part => confirmed.Contains(part.Key)).Select(part => part.Value));
         var titles = TitlesOf(probe, previous, confirmed);
+        var names = NamesOf(project, probe, previous, confirmed);
 
         var deployedAt = await dbContext.ProjectStarts.IgnoreQueryFilters()
             .Where(start => start.MonitoringId == project.Id && start.IsDeploy && start.At <= startedAt && start.At >= startedAt - DeployWindow)
@@ -134,8 +135,8 @@ public partial class ProjectIncidentTracker
             At = probe.At,
             Phase = ProjectIncidentPhase.Investigating,
             Text = texts.InEveryLanguage(localizer => deployedAt is { } deployed
-                ? localizer[nameof(AppStrings.MonitoringIncidentOpenedAfterDeploy), ProjectTexts.Parts(localizer, titles), ProjectTexts.Duration(localizer, startedAt - deployed)]
-                : localizer[nameof(AppStrings.MonitoringIncidentOpened), ProjectTexts.Parts(localizer, titles)])
+                ? localizer[nameof(AppStrings.MonitoringIncidentOpenedAfterDeploy), ProjectTexts.Parts(localizer, names), ProjectTexts.Duration(localizer, startedAt - deployed)]
+                : localizer[nameof(AppStrings.MonitoringIncidentOpened), ProjectTexts.Parts(localizer, names)])
         });
 
         await dbContext.ProjectIncidents.AddAsync(incident, cancellationToken);
@@ -190,12 +191,19 @@ public partial class ProjectIncidentTracker
     public static ProjectHealth ImpactOf(IEnumerable<HealthCheckStatus> statuses)
         => statuses.Any(status => status is HealthCheckStatus.Unhealthy) ? ProjectHealth.Down : ProjectHealth.Degraded;
 
-    /// <summary>What the app calls the parts, from the newest round that names them; "the app" for the report itself.</summary>
+    /// <summary>What the app calls the parts, from the newest round that names them; the report itself names no part.</summary>
     private static string[] TitlesOf(ProjectProbe probe, ProjectProbe? previous, IEnumerable<string> keys)
-        => [.. keys.Where(key => key != ProjectRollup.ReportKey)
-                   .Select(key => probe.Checks.FirstOrDefault(check => check.Key == key)?.Title
-                                  ?? previous?.Checks.FirstOrDefault(check => check.Key == key)?.Title
-                                  ?? key)];
+        => [.. keys.Where(key => key != ProjectRollup.ReportKey).Select(key => PartTitleOf(probe, previous, key))];
+
+    /// <summary>The parts an update names, the app itself first and by the project's name, so none goes unnamed.</summary>
+    private static string[] NamesOf(ProjectMonitoring project, ProjectProbe probe, ProjectProbe? previous, IEnumerable<string> keys)
+        => [.. keys.OrderBy(key => key != ProjectRollup.ReportKey)
+                   .Select(key => key == ProjectRollup.ReportKey ? project.Name! : PartTitleOf(probe, previous, key))];
+
+    private static string PartTitleOf(ProjectProbe probe, ProjectProbe? previous, string key)
+        => probe.Checks.FirstOrDefault(check => check.Key == key)?.Title
+           ?? previous?.Checks.FirstOrDefault(check => check.Key == key)?.Title
+           ?? key;
 
     private List<ProjectText> TitleOf(ProjectMonitoring project, ProjectHealth impact, string[] titles)
         => texts.InEveryLanguage(localizer => titles.Length is 0

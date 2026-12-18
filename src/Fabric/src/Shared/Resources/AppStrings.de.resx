@@ -6599,10 +6599,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>{0} funktioniert wieder. Es dauerte {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric hat gesehen, dass {0} bei zwei Prüfungen hintereinander fehlgeschlagen ist. Es begann {1} nach einem Deployment.</value>
+    <value>{0} ist bei zwei Prüfungen hintereinander fehlgeschlagen. Es begann {1} nach einem Deployment.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric hat gesehen, dass {0} bei zwei Prüfungen hintereinander fehlgeschlagen ist.</value>
+    <value>{0} ist bei zwei Prüfungen hintereinander fehlgeschlagen.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} antwortet nicht</value>

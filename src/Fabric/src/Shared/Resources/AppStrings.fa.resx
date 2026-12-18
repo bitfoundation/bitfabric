@@ -6761,10 +6761,10 @@
     <value>{0} دوباره کار می‌کند. {1} طول کشید.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric دید که {0} در دو بررسی پشت سر هم ناموفق بود. این مشکل {1} بعد از یک Deploy شروع شد.</value>
+    <value>{0} در دو بررسی پشت سر هم ناموفق بود. این مشکل {1} بعد از یک Deploy شروع شد.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric دید که {0} در دو بررسی پشت سر هم ناموفق بود.</value>
+    <value>{0} در دو بررسی پشت سر هم ناموفق بود.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} پاسخ نمی‌دهد</value>

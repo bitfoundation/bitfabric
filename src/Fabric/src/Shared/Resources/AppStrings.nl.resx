@@ -6599,10 +6599,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>{0} werkt weer. Het duurde {1}.</value>
   </data>
   <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
-    <value>bit Fabric zag {0} falen in twee controles achter elkaar. Het begon {1} na een deployment.</value>
+    <value>{0} faalde in twee controles achter elkaar. Het begon {1} na een deployment.</value>
   </data>
   <data name="MonitoringIncidentOpened" xml:space="preserve">
-    <value>bit Fabric zag {0} falen in twee controles achter elkaar.</value>
+    <value>{0} faalde in twee controles achter elkaar.</value>
   </data>
   <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
     <value>{0} antwoordt niet</value>
