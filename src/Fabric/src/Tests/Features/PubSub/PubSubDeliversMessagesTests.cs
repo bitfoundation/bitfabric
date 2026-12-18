@@ -13,7 +13,8 @@ public class PubSubDeliversMessagesTests
     /// only while they are subscribed and only for their own message; a message published before its page loaded reaches
     /// that page once, in the order it was sent, without losing another page's. A page gone without unsubscribing is
     /// neither called nor kept in memory, which a Blazor Server circuit depends on, and a page subscribing while another
-    /// closes never loses its subscription.
+    /// closes never loses its subscription. The page's title reaches every part of the app that shows it, whenever each starts
+    /// listening.
     /// </summary>
     [TestMethod, TestCategory("FastTest")]
     public async Task PubSubDeliversMessages()
@@ -59,6 +60,19 @@ public class PubSubDeliversMessagesTests
         Assert.AreSequenceEqual(new object?[] { "first", "second" }, lateFirst.ToArray(), "A page that loaded after a message misses it, gets one never kept, or gets them out of order.");
         Assert.IsEmpty(lateSecond, "A kept message shows again on every later page.");
         Assert.AreSequenceEqual(new object?[] { "other" }, lateOther.ToArray(), "Taking one kept message loses another's.");
+
+        // A state, such as the page's title: a handler that subscribes after another one received it still gets the latest,
+        // as the header does when the top bar listened first.
+        var state = new PubSubService(A.Fake<IServiceProvider>());
+        List<object?> listening = [];
+        List<object?> joining = [];
+        state.Subscribe(Message, payload => { listening.Add(payload); return Task.CompletedTask; });
+        state.Publish(Message, "old", keepLatest: true);
+        state.Publish(Message, "latest", keepLatest: true);
+        state.Subscribe(Message, payload => { joining.Add(payload); return Task.CompletedTask; });
+
+        Assert.AreSequenceEqual(new object?[] { "old", "latest" }, listening.ToArray(), "A handler already listening misses the state.");
+        Assert.AreSequenceEqual(new object?[] { "latest" }, joining.ToArray(), "A handler that subscribes after another one received the state never gets it.");
 
         // A page gone without unsubscribing: only a weak reference is left, which the collector clears.
         var collectedCounter = new StrongBox<int>(0);

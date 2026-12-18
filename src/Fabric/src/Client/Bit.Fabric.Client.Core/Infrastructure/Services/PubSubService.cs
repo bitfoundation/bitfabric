@@ -15,6 +15,11 @@ public partial class PubSubService
     /// </summary>
     private readonly List<(string message, object? payload)> persistentMessages = [];
 
+    /// <summary>
+    /// The latest payload of each message published with keepLatest, which every handler that subscribes to it later gets.
+    /// </summary>
+    private readonly Dictionary<string, object?> latestPayloads = [];
+
     [AutoInject] private readonly IServiceProvider serviceProvider = default!;
 
     /// <summary>
@@ -27,9 +32,15 @@ public partial class PubSubService
     /// </summary>
     private readonly Lock handlersLock = new();
 
-    public void Publish(string message, object? payload = null, bool persistent = false)
+    /// <param name="persistent">Kept, when no handler receives it, for the first handler that subscribes to it later.</param>
+    /// <param name="keepLatest">
+    /// Kept as the message's latest payload for every handler that subscribes to it later, whether or not one received it: for
+    /// a state rather than an event, such as the page's title, which each part of the app that shows it starts listening to at
+    /// its own time.
+    /// </param>
+    public void Publish(string message, object? payload = null, bool persistent = false, bool keepLatest = false)
     {
-        if (TryDeliver(message, payload) || persistent is false) return;
+        if (TryDeliver(message, payload, keepLatest) || keepLatest || persistent is false) return;
 
         lock (handlersLock)
         {
@@ -41,16 +52,23 @@ public partial class PubSubService
         }
     }
 
-    private bool TryDeliver(string message, object? payload)
+    private bool TryDeliver(string message, object? payload, bool keepLatest = false)
     {
         var delivered = false;
 
-        if (handlers.TryGetValue(message, out var weakHandlers) is false) return delivered;
-
         WeakHandler[] snapshot;
 
+        // Kept in the same step that lists the handlers, so a handler subscribing meanwhile gets the payload once, either here
+        // or from Subscribe.
         lock (handlersLock)
         {
+            if (keepLatest)
+            {
+                latestPayloads[message] = payload;
+            }
+
+            if (handlers.TryGetValue(message, out var weakHandlers) is false) return delivered;
+
             snapshot = [.. weakHandlers];
         }
 
@@ -84,6 +102,11 @@ public partial class PubSubService
             foreach (var pending in pendingMessages)
             {
                 weakHandler.Invoke(pending.payload)?.ContinueWith(HandleException, TaskContinuationOptions.OnlyOnFaulted);
+            }
+
+            if (latestPayloads.TryGetValue(message, out var latestPayload))
+            {
+                weakHandler.Invoke(latestPayload)?.ContinueWith(HandleException, TaskContinuationOptions.OnlyOnFaulted);
             }
         }
 
