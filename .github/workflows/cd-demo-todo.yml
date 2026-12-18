@@ -130,6 +130,7 @@ jobs:
        
     - name: Translate .resx files
       run: |
+            $PSNativeCommandUseErrorActionPreference = $true
             cd TodoSample
             bit translate
 
@@ -147,7 +148,9 @@ jobs:
 
     - name: Publish Server API
       working-directory: TodoSample
-      run: dotnet publish src/Server/TodoSample.Server.Api/TodoSample.Server.Api.csproj -c Release -o ../server-api -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet publish src/Server/TodoSample.Server.Api/TodoSample.Server.Api.csproj -c Release -o ../server-api -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
 
     # Server-owned; C:\inetpub keeps its own copies. Also keeps them out of the artifact.
     - name: Strip server-owned files from bundle
@@ -213,6 +216,7 @@ jobs:
        
     - name: Translate .resx files
       run: |
+            $PSNativeCommandUseErrorActionPreference = $true
             cd TodoSample
             bit translate
 
@@ -232,7 +236,9 @@ jobs:
     # The site runs Blazor Auto, its WebAssembly part on the interpreter.
     - name: Publish Server Web
       working-directory: TodoSample
-      run: dotnet publish src/Server/TodoSample.Server.Web/TodoSample.Server.Web.csproj -c Release -o ../server-web -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet publish src/Server/TodoSample.Server.Web/TodoSample.Server.Web.csproj -c Release -o ../server-web -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
 
     # Every publish renames afresh, so this map reads the stack traces of this release and of no other. It lives in
     # obj, which this checkout throws away - kept here, and never next to the client, which would serve it.
@@ -493,6 +499,7 @@ jobs:
   
     - name: Translate .resx files
       run: |
+            $PSNativeCommandUseErrorActionPreference = $true
             cd TodoSample
             bit translate
 
@@ -512,6 +519,7 @@ jobs:
     - name: Install vpk
       shell: pwsh
       run: |
+        $PSNativeCommandUseErrorActionPreference = $true
         dotnet tool install vpk --version 1.3.39-g8d2844f --tool-path "$env:RUNNER_TEMP/vpk"
         Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP/vpk"
 
@@ -519,6 +527,7 @@ jobs:
     - name: Download previous releases from R2
       continue-on-error: true
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd TodoSample\src\Client\TodoSample.Client.Windows\
           vpk download s3 --endpoint ${{ vars.R2_ENDPOINT }} --bucket ${{ env.R2_BUCKET }} --keyId ${{ secrets.R2_ACCESS_KEY_ID }} --secret ${{ secrets.R2_SECRET_ACCESS_KEY }} -o .\Releases
 
@@ -537,6 +546,7 @@ jobs:
 
     - name: Publish
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd TodoSample\src\Client\TodoSample.Client.Windows\
           # The build for Windows 7 and later, on CoreCLR, in 32-bit; AdminPanel and Sales show the default, Native AOT.
           dotnet publish TodoSample.Client.Windows.csproj -c Release -o .\publish-result -r win-x86 --self-contained -p:PublishAot=false -p:Version="${{ vars.APP_VERSION}}"
@@ -554,6 +564,7 @@ jobs:
     # The update feed behind WindowsUpdate.FilesUrl.
     - name: Upload releases to R2
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd TodoSample\src\Client\TodoSample.Client.Windows\
           vpk upload s3 --endpoint ${{ vars.R2_ENDPOINT }} --bucket ${{ env.R2_BUCKET }} --keyId ${{ secrets.R2_ACCESS_KEY_ID }} --secret ${{ secrets.R2_SECRET_ACCESS_KEY }} -o .\Releases --keepMaxReleases 10
 
@@ -567,11 +578,12 @@ jobs:
         AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
         AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           $key = "${{ vars.APP_VERSION }}/TodoSample.Client.Windows-win-Setup.exe"
-          aws s3api head-object --bucket ${{ env.R2_BUCKET }} --key $key --endpoint-url ${{ vars.R2_ENDPOINT }} *> $null
+          # head-object exits non-zero while this version has no installer kept.
+          & { $PSNativeCommandUseErrorActionPreference = $false; aws s3api head-object --bucket ${{ env.R2_BUCKET }} --key $key --endpoint-url ${{ vars.R2_ENDPOINT }} *> $null }
           if ($LASTEXITCODE -ne 0) {
               aws s3 cp TodoSample\src\Client\TodoSample.Client.Windows\Releases\TodoSample.Client.Windows-win-Setup.exe "s3://${{ env.R2_BUCKET }}/$key" --endpoint-url ${{ vars.R2_ENDPOINT }}
-              if ($LASTEXITCODE -ne 0) { throw "Uploading $key failed." }
           }
           "::notice title=Installer::https://windows-todo.bitfabric.co/$key"
 

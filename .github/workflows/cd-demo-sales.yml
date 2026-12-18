@@ -118,12 +118,15 @@ jobs:
 
     - name: Configure text embedding
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           sed -i 's/IsEmbeddingEnabled = false/IsEmbeddingEnabled = true/' SalesModule/src/Server/SalesModule.Server.Api/Infrastructure/Data/AppDbContext.cs
 
     # The site runs Blazor Auto, its WebAssembly part on the interpreter.
     - name: Publish
       working-directory: SalesModule
-      run: dotnet publish src/Server/SalesModule.Server.Web/SalesModule.Server.Web.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet publish src/Server/SalesModule.Server.Web/SalesModule.Server.Web.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
 
     # Every publish renames afresh, so this map reads the stack traces of this release and of no other. It lives in
     # obj, which this checkout throws away - kept here, and never next to the client, which would serve it.
@@ -209,12 +212,14 @@ jobs:
 
     - name: Translate .resx files
       run: |
+            $PSNativeCommandUseErrorActionPreference = $true
             cd SalesModule
             bit translate
 
     - name: Install vpk
       shell: pwsh
       run: |
+        $PSNativeCommandUseErrorActionPreference = $true
         dotnet tool install vpk --version 1.3.39-g8d2844f --tool-path "$env:RUNNER_TEMP/vpk"
         Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP/vpk"
 
@@ -222,6 +227,7 @@ jobs:
     - name: Download previous releases from R2
       continue-on-error: true
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd SalesModule\src\Client\SalesModule.Client.Windows\
           vpk download s3 --endpoint ${{ vars.R2_ENDPOINT }} --bucket ${{ env.R2_BUCKET }} --keyId ${{ secrets.R2_ACCESS_KEY_ID }} --secret ${{ secrets.R2_SECRET_ACCESS_KEY }} -o .\Releases
 
@@ -240,6 +246,7 @@ jobs:
 
     - name: Publish
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd SalesModule\src\Client\SalesModule.Client.Windows\
           dotnet publish SalesModule.Client.Windows.csproj -c Release -o .\publish-result -p:Version="${{ vars.APP_VERSION}}" --self-contained
           vpk pack -u SalesModule.Client.Windows -v "${{ vars.APP_VERSION }}" -p .\publish-result -e SalesModule.Client.Windows.exe -r win-x64 --framework webview2 --icon .\wwwroot\favicon.ico --packTitle 'SalesModule'
@@ -256,6 +263,7 @@ jobs:
     # The update feed behind WindowsUpdate.FilesUrl.
     - name: Upload releases to R2
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           cd SalesModule\src\Client\SalesModule.Client.Windows\
           vpk upload s3 --endpoint ${{ vars.R2_ENDPOINT }} --bucket ${{ env.R2_BUCKET }} --keyId ${{ secrets.R2_ACCESS_KEY_ID }} --secret ${{ secrets.R2_SECRET_ACCESS_KEY }} -o .\Releases --keepMaxReleases 10
 
@@ -269,10 +277,11 @@ jobs:
         AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
         AWS_RESPONSE_CHECKSUM_VALIDATION: WHEN_REQUIRED
       run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           $key = "${{ vars.APP_VERSION }}/SalesModule.Client.Windows-win-Setup.exe"
-          aws s3api head-object --bucket ${{ env.R2_BUCKET }} --key $key --endpoint-url ${{ vars.R2_ENDPOINT }} *> $null
+          # head-object exits non-zero while this version has no installer kept.
+          & { $PSNativeCommandUseErrorActionPreference = $false; aws s3api head-object --bucket ${{ env.R2_BUCKET }} --key $key --endpoint-url ${{ vars.R2_ENDPOINT }} *> $null }
           if ($LASTEXITCODE -ne 0) {
               aws s3 cp SalesModule\src\Client\SalesModule.Client.Windows\Releases\SalesModule.Client.Windows-win-Setup.exe "s3://${{ env.R2_BUCKET }}/$key" --endpoint-url ${{ vars.R2_ENDPOINT }}
-              if ($LASTEXITCODE -ne 0) { throw "Uploading $key failed." }
           }
           "::notice title=Installer::https://windows-sales.bitfabric.co/$key"

@@ -71,7 +71,9 @@ jobs:
 
     - name: Publish
       working-directory: src/Boilerplate/Bit.Boilerplate
-      run: dotnet publish src/Workbench/Boilerplate.Workbench.csproj -c Release -o ${{ github.workspace }}/server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet publish src/Workbench/Boilerplate.Workbench.csproj -c Release -o ${{ github.workspace }}/server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess
 
     - name: Point screenshots at the shared browser folder
       shell: pwsh
