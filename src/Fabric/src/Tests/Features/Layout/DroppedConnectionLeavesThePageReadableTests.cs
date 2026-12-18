@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using ZiggyCreatures.Caching.Fusion;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
@@ -74,16 +75,26 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
         await Expect(Page.GetByRole(AriaRole.Article)).ToBeVisibleAsync();
 
         // A server that stops, for a deployment or an app pool recycle, asks its pages to pause their circuits
-        // (See CircuitPauseOnShutdown), and the page resumes its circuit on the next server by itself, without reloading.
-        await Page.EvaluateAsync("() => window.sameDocument = true");
+        // (See CircuitPauseOnShutdown), and the page resumes its circuit on the next server by itself. The app starts over
+        // in the resumed circuit and hands the page a new bridge (See AppJsBridge).
+        await Page.WaitForFunctionAsync("() => App.jsBridgeObj !== undefined");
+        await Page.EvaluateAsync("() => { window.sameDocument = true; window.bridgeBefore = App.jsBridgeObj; }");
         var restart = server.RestartWebApp(TestContext.CancellationToken);
         await Expect(indicator).ToBeVisibleAsync();
         await restart;
 
         await Expect(indicator).ToBeHiddenAsync();
-        Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The page resumed in the same document, without a reload.");
+        await Page.WaitForFunctionAsync("() => window.App?.jsBridgeObj !== undefined && App.jsBridgeObj !== window.bridgeBefore");
+        // Blazor closes the connection of a busy circuit before the circuit's state reaches the page (dotnet/aspnetcore#71240).
+        // A cache the servers share, such as Redis, still has that state for the next server; without one, the page reloads
+        // by itself instead.
+        if (server.WebApp.Services.GetRequiredService<IFusionCache>().HasDistributedCache)
+        {
+            Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The page resumed in the same document, without a reload.");
+        }
 
-        // The circuit on the next server runs the page: a navigation through it renders the next page.
+        // The circuit on the next server runs the page: a navigation through its bridge renders the next page.
+        await Page.EvaluateAsync("() => window.sameDocument = true");
         await Page.GoToInApp(PageUrls.About);
         await Expect(Page).ToHaveTitleAsync(AppStrings.AboutBitFabricPageTitle);
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The navigation ran in the same document.");
