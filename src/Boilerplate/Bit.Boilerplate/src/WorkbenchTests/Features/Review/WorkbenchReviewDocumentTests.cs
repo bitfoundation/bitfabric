@@ -200,4 +200,27 @@ public class WorkbenchReviewDocumentTests
         Assert.AreEqual("body", threads[0].Anchor.Selector);
         Assert.IsEmpty(threads[0].Messages);
     }
+
+    [TestMethod]
+    public void TheSameAgentSeenAgainSoon_Should_LeaveTheDocumentAsItIs()
+    {
+        var agent = document.GetMap("agent");
+        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", null));
+
+        var updates = 0;
+        document.Updated += _ => updates++;
+
+        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", null));
+        Assert.AreEqual(0, updates, "A wait that comes again a moment later changes nothing.");
+
+        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", "a"));
+        Assert.AreEqual(1, updates, "The comment it works on now is recorded at once.");
+
+        Edit(() => agent.Set("at", (DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.RecordedEvery).ToString("O")));
+        updates = 0;
+
+        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", "a"));
+        Assert.AreEqual(1, updates, "An agent seen again after the interval is recorded again.");
+        Assert.IsTrue(WorkbenchReviewDocument.ReadAgent(agent)!.IsActive);
+    }
 }

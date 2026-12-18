@@ -188,7 +188,12 @@ public static class WorkbenchReviewDocument
     /// <summary>Records the agent's name, the thread it works on and the time, which the review shows as the agent being online.</summary>
     public static void SetAgent(BcrdtMap agent, string name, string? threadId)
     {
-        agent.Set("name", Trim(name, MaxNameLength));
+        name = Trim(name, MaxNameLength);
+
+        if (ReadAgent(agent) is { } seen && seen.Name == name && seen.ThreadId == threadId && DateTimeOffset.UtcNow - seen.At < WorkbenchReviewAgentInfo.RecordedEvery)
+            return;
+
+        agent.Set("name", name);
         agent.Set("thread", threadId);
         agent.Set("at", DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture));
     }
