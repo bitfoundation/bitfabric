@@ -47,7 +47,12 @@ public class ACaughtErrorOnWebAssemblyShowsNoCircuitCardTests : AppPageTest
         await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
         //#endif
 
-        visit = 2;
+        // Firefox closes the first visit's circuit as the reload starts, and Blazor connects it again from the page on its way out.
+        Page.FrameNavigated += (_, frame) =>
+        {
+            if (frame == Page.MainFrame)
+                visit = 2;
+        };
         await Page.ReloadAsync();
         await Page.WaitForBlazorInteractive();
         Assert.Contains(1, circuits, "The first visit runs on a circuit.");

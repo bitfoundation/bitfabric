@@ -43,7 +43,14 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         await Page.WaitForFunctionAsync(ResourceHashWritten, null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
         Assert.Contains(1, circuits, "The first visit tried to start a circuit.");
 
-        await Page.EvaluateAsync($"() => localStorage.setItem('{AppClientCoordinator.StayOnBlazorServerKey}', 'true')");
+        // .NET 10 starts WebAssembly on this visit once its circuit has failed, and AppClientCoordinator there can remove the mark
+        // before the reload, as it does in Firefox, which reports no long animation frames. It goes in as the reload's page starts.
+        await Page.AddInitScriptAsync($$"""
+            if (sessionStorage.getItem('kept-on-blazor-server') === null) {
+                sessionStorage.setItem('kept-on-blazor-server', 'true');
+                localStorage.setItem('{{AppClientCoordinator.StayOnBlazorServerKey}}', 'true');
+            }
+            """);
 
         visit = 2;
         await Page.ReloadAsync();
