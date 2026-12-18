@@ -266,7 +266,7 @@ jobs:
 
   deploy_blazor_wasm_standalone_aot:
     name: build blazor wasm standalone (AOT)
-    if: inputs.wasm
+    if: false
     runs-on: ubuntu-24.04
     environment: Demos
 
@@ -332,7 +332,7 @@ jobs:
 
   deploy_blazor_wasm_standalone_offlineDb:
     name: build blazor wasm standalone (Offline database)
-    if: inputs.wasm
+    if: false
     runs-on: ubuntu-24.04
     environment: Demos
 
