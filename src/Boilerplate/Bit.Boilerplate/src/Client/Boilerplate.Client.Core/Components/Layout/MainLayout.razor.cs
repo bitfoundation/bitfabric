@@ -193,6 +193,8 @@ public partial class MainLayout : IAsyncDisposable
         {
             if (extrasDeferred)
             {
+                // A render asked for here would run in the same browser task as the first one, before the browser paints it.
+                await Task.Delay(1);
                 extrasDeferred = false;
                 StateHasChanged();
             }

@@ -24,6 +24,8 @@ public partial class AppShell
     {
         if (navMenuDeferred)
         {
+            // A render asked for here would run in the same browser task as the first one, before the browser paints it.
+            await Task.Delay(1);
             navMenuDeferred = false;
             StateHasChanged();
         }
