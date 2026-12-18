@@ -2,7 +2,6 @@ namespace Boilerplate.Client.Core.Components.Pages;
 
 public partial class TermsPage
 {
-    public TermsPage() => PerfMarks.Mark("page-ctor");
 
     private string? report;
 

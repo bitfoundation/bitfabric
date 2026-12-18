@@ -9,7 +9,6 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 public partial class MainLayout : IAsyncDisposable
 {
-    public MainLayout() => PerfMarks.Mark("layout-ctor");
 
     private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal" } };
 
