@@ -195,26 +195,18 @@
                             </ChildContent>
                         </AppShell>
 
-                        <ForceUpdateSnackBar />
-                        <StatusPageNotice />
                         @if (partsDeferred is false)
                         {
                             <AppSnackBar />
                         }
-                        <AppDevTools />
-                        <JobProgress />
                         <BitModalContainer ModalParameters="ModalParameters" />
                         @if (partsDeferred is false)
                         {
                             <AppJsBridge />
                             <AppFileSaveAnchor />
                         }
-                        <AppConsentBanner />
 
                         @*#if (signalR == true)*@
-                        <FeatureView Access="FeatureSwitches.AiChat">
-                            <AppAiChatPanel />
-                        </FeatureView>
                         @*#endif*@
 
                     </CascadingValue>
