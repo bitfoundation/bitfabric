@@ -61,6 +61,10 @@ on:
         description: Temporary, small WASM only. A bitfoundation/bitplatform branch whose Bit.BlazorUI and Bit.BlazorUI.Extras replace the nuget.org ones
         type: string
         default: ''
+      wasm_profiler:
+        description: Temporary, small WASM only. Builds it with the browser profiler, which reports every method that runs 1 ms or more as a performance measure
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       server:
@@ -456,7 +460,11 @@ jobs:
 
     - name: Publish
       working-directory: TodoSample
-      run: dotnet publish src/Client/TodoSample.Client.Web/TodoSample.Client.Web.csproj -c Release -o ../client -p:Version="${{ vars.APP_VERSION}}" -p:WasmEnableSIMD=true -p:InvariantGlobalization=true -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
+      env:
+        PROFILER_ARGS: ${{ inputs.wasm_profiler && '-p:WasmProfilers=browser:interval=1 -p:WasmNativeStrip=false -p:WasmNativeDebugSymbols=true -p:WasmDebugLevel=0 -p:WasmBuildNative=true' || '' }}
+      run: |
+        if [ -n "$PROFILER_ARGS" ]; then dotnet workload install wasm-tools wasm-tools-net10; fi
+        dotnet publish src/Client/TodoSample.Client.Web/TodoSample.Client.Web.csproj -c Release -o ../client -p:Version="${{ vars.APP_VERSION}}" -p:WasmEnableSIMD=true -p:InvariantGlobalization=true -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map" $PROFILER_ARGS
 
     # what the stack traces this client logs are read back through: see the note in the server web job
     - name: Upload minifier map artifact
