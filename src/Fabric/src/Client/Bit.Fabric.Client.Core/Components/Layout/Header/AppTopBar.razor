@@ -36,31 +36,10 @@
                 }
                 else
                 {
-                    var key = section.Key;
-                    <BitDropMenu Text="@section.Text"
-                                 Alignment="BitPlacement.Center"
-                                 Width="@(section.IsWide ? "40rem" : "22rem")"
-                                 MaxWidth="calc(100vw - 2rem)"
-                                 IsOpen="openSection == key"
-                                 IsOpenChanged="WrapHandled((bool open) => OnSectionToggled(key, open))"
-                                 Classes="@(new() { Button = IsCurrent(section) ? "section current" : "section", Callout = "section-callout" })">
-                        @if (section.Note is not null)
-                        {
-                            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="section-note">@section.Note</BitText>
-                        }
-                        <div class="tiles @(section.IsWide ? "wide" : null)">
-                            @foreach (var link in section.Links)
-                            {
-                                <AppTopBarTile Text="@link.Text"
-                                               Line="@link.Line"
-                                               IconName="@link.IconName"
-                                               Monogram="@link.Monogram"
-                                               Href="@link.Url"
-                                               NewTab="link.NewTab"
-                                               Current="IsCurrent(link)" />
-                            }
-                        </div>
-                    </BitDropMenu>
+                    <BitButton Href="@section.Links[0].Url"
+                               Class="@(IsCurrent(section) ? "section current" : "section")">
+                        @section.Text
+                    </BitButton>
                 }
             }
         </BitParams>
@@ -90,6 +69,8 @@
     </div>
 </header>
 
+@if (isSheetOpen)
+{
 <BitPanel Class="sheet-panel"
           IsOpen="isSheetOpen"
           IsOpenChanged="WrapHandled<bool>(OnSheetToggled)"
@@ -128,3 +109,4 @@
         </BitStack>
     </Footer>
 </BitPanel>
+}

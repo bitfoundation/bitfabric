@@ -275,7 +275,7 @@ jobs:
       # runner's Chrome at the site's own address, so the api accepts its requests, and writes the methods that ran. Its
       # publish reads Directory.Build.rsp too, and the profile it adds there only Client.Web compiles with.
       - name: Collect the AOT profile
-        if: inputs.ENV_NAME == 'Test'
+        if: false
         timeout-minutes: 20
         env:
           SERVER_ADDRESS: ${{ vars.SERVER_ADDRESS }}

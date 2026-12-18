@@ -26,7 +26,7 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<TimeZoneService>();
             services.AddScoped<LazyAssemblyLoader>();
             // Test too, so every panel holds what happened since the app started; Production downloads it only when it's opened.
-            var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppEnvironment.IsTest() || AppPlatform.IsBlazorHybrid;
+            var bevToolsAtStartup = AppEnvironment.IsDevelopment() || AppPlatform.IsBlazorHybrid;
             services.AddBitBevToolsLoaderServices(options =>
             {
                 options.RegisterAtStartup = bevToolsAtStartup;
@@ -54,7 +54,7 @@ public static partial class IClientCoreServiceCollectionExtensions
                 options.Consent.Default = ConsentService.TelemetryWithoutAnalytics;
                 // Wherever BevTools can be opened outside Production, so its Support panel holds what happened before a support
                 // session opened it.
-                options.Diagnostics.Enabled = bevToolsAtStartup || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
+                options.Diagnostics.Enabled = bevToolsAtStartup;
                 if (AppPlatform.IsBlazorHybridOrBrowser)
                 {
                     options.ConfigureDeviceTelemetry();
