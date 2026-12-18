@@ -185,12 +185,16 @@ jobs:
           BITPLATFORM_REF: yasmoradi/15895/deferred-params
         run: |
           git clone --depth 1 --branch "$BITPLATFORM_REF" https://github.com/bitfoundation/bitplatform.git "$RUNNER_TEMP/bitplatform"
-          for p in Bit.BlazorUI Bit.BlazorUI.Extras; do
-            dotnet build "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
-            dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p/$p.csproj" -c Release --no-build -p:PackageVersion=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
+          # Built from source, the assemblies are signed with another key than the released ones, so every package that
+          # references Bit.BlazorUI is built here too.
+          for p in Bit.BlazorUI/Bit.BlazorUI Bit.BlazorUI.Extras/Bit.BlazorUI.Extras Bit.BlazorUI.AI/Bit.BlazorUI.AI.Core/Bit.BlazorUI.AI.Core \
+                   Bit.BlazorUI.AI/Bit.BlazorUI.AI/Bit.BlazorUI.AI Bit.BlazorUI.AI/Bit.BlazorUI.AI.Server/Bit.BlazorUI.AI.Server \
+                   Bit.BlazorUI.AI/Bit.BlazorUI.AI.SignalR/Bit.BlazorUI.AI.SignalR Bit.BlazorUI.AI/Bit.BlazorUI.AI.ChatClient/Bit.BlazorUI.AI.ChatClient; do
+            dotnet build "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p.csproj" -c Release -p:GeneratePackageOnBuild=false -p:WarningLevel=0 -p:RunCodeAnalysis=false
+            dotnet pack "$RUNNER_TEMP/bitplatform/src/BlazorUI/$p.csproj" -c Release --no-build -p:PackageVersion=11.2.0-pre-99 -o "$RUNNER_TEMP/bit-branch-packages"
           done
           dotnet nuget add source "$RUNNER_TEMP/bit-branch-packages" -n bit-branch --configfile "$GITHUB_WORKSPACE/nuget.config"
-          sed -i -E 's#(Include="Bit\.BlazorUI(\.Extras)?" Version=")[^"]*#\111.2.0-pre-99#' src/Directory.Packages.props
+          sed -i -E 's#(Include="Bit\.BlazorUI(\.Extras|\.AI|\.AI\.Core|\.AI\.Server|\.AI\.SignalR|\.AI\.ChatClient)?" Version=")[^"]*#\111.2.0-pre-99#' src/Directory.Packages.props
           grep -n 'Bit.BlazorUI' src/Directory.Packages.props
 
       # As in the ci job, the long steps have a time limit of their own.
@@ -332,7 +336,7 @@ jobs:
     # On for Test and Production (2026-11-10): each uploads its installer and updates to its own R2 bucket, whose address
     # on bitfabric.co is WINDOWS_UPDATE_FILES_URL, and the home page links to that environment's installer.
     needs: [code, ci]
-    if: ${{ !cancelled() && needs.code.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.ci.result) }}
+    if: false
     runs-on: windows-2025
     timeout-minutes: 60
     permissions:
