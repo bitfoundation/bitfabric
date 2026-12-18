@@ -87,8 +87,6 @@ domain and the services of section 5. Then go through the steps with them.
   your job, not a reason to pass the work to someone who can't do it.
 - Explain every step before you take it, in the person's terms, and do it yourself wherever you have the access: the
   repository, `gh`, the VM. Where only the user can act, give them the exact clicks and wait.
-- **Usage can run out at any point.** Run few agents at a time, and move in steps that each leave a result in files at
-  once, not after the whole is understood, so a resumed session knows what is done and what is left.
 - **Secrets.** `bit pipeline` creates the ones it can - the app certificate, the VAPID keys, the database and Redis
   passwords - and stores them straight into the environment's secrets (section 6). Ask the user only for what nobody
   else can give, each with a secret question on the task's Progress page (`workbench` skill, section 9): a key from
