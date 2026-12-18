@@ -1,7 +1,15 @@
+using System.Runtime.Loader;
+
 namespace Bit.Fabric.Client.Core.Components;
 
 public partial class AppRoutes
 {
+    /// <summary>
+    /// The assemblies the router reads its pages from: Client.Core's and the running app's own, such as its AboutPage.
+    /// Belemetry names the page views after the same routes (See ConfigureDeviceTelemetry).
+    /// </summary>
+    public static IEnumerable<Assembly> PageAssemblies => AssemblyLoadContext.Default.Assemblies.Where(asm => asm.GetName().Name?.Contains("Bit.Fabric.Client") is true);
+
     private static readonly ConcurrentDictionary<Type, bool> needsAuthorization = new();
 
     /// <summary>

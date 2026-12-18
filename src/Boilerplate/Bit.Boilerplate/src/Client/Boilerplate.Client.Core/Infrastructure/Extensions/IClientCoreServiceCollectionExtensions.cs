@@ -56,11 +56,9 @@ public static partial class IClientCoreServiceCollectionExtensions
                 // Wherever BevTools can be opened outside Production, so its Support panel holds what happened before a support
                 // session opened it.
                 options.Diagnostics.Enabled = bevToolsAtStartup || (AppPlatform.IsBrowser && AppEnvironment.IsProduction() is false);
-                // Where the app runs on the user's device. Prerendering and Blazor Server run on the server, whose own
-                // registration samples (See ConfigureTelemetry).
                 if (AppPlatform.IsBlazorHybridOrBrowser)
                 {
-                    options.AddProcessor(new AppBelemetryProcessor(exportEverything: AppEnvironment.IsDevelopment(), sampleLogs: true));
+                    options.ConfigureDeviceTelemetry();
                 }
             });
             services.AddScoped<SignInModalService>();
