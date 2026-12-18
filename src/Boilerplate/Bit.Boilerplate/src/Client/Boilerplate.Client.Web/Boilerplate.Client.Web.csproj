@@ -61,6 +61,11 @@
         <BlazorWebAssemblyLazyLoad Include="Bit.Bmage.Blazor.wasm" />
         <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.wasm" />
         <BlazorWebAssemblyLazyLoad Condition=" '$(Environment)' != 'Development' " Include="Bit.BevTools.Belemetry.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="System.Reflection.Metadata.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="System.IO.MemoryMappedFiles.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="System.Threading.Tasks.Parallel.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="System.Drawing.Primitives.wasm" />
+        <BlazorWebAssemblyLazyLoad Include="System.Drawing.wasm" />
         <!--#if (signalR == true)-->
         <!-- The AI chat, downloaded the first time its panel is reached for (See AppAiChatPanel.lazyAssemblies). -->
         <BlazorWebAssemblyLazyLoad Include="Bit.BlazorUI.AI.wasm" />
