@@ -6,5 +6,4 @@
 @attribute [AppResponseCache(SharedMaxAge = 3600 * 24 * 7, MaxAge = 60 * 5)]
 @inherits AppPageBase
 
-<BitButton OnClick="WrapHandled(Update)">Update</BitButton>
-<pre>@report</pre>
+<PerfPanel Report="@report" />
