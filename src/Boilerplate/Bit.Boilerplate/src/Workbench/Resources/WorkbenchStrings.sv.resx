@@ -5705,6 +5705,9 @@
     <data name="ShareViewAndComment" xml:space="preserve">
         <value>Visa och kommentera</value>
     </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>En länk till Förlopp visar dem agenternas uppgifter och låter dem svara och skriva till agenterna.</value>
+    </data>
     <data name="ShareStop" xml:space="preserve">
         <value>Sluta dela</value>
     </data>

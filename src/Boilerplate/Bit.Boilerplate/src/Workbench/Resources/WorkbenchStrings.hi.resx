@@ -5705,6 +5705,9 @@
     <data name="ShareViewAndComment" xml:space="preserve">
         <value>देखना और टिप्पणी करना</value>
     </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>प्रगति का लिंक उन्हें एजेंटों के काम दिखाता है और उन्हें एजेंटों को जवाब देने और लिखने देता है।</value>
+    </data>
     <data name="ShareStop" xml:space="preserve">
         <value>शेयर करना बंद करें</value>
     </data>

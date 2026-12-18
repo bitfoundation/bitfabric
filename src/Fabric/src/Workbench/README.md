@@ -144,7 +144,8 @@ to the email addresses you write in its dialog: Cloudflare emails each visitor a
 makes it with `bit share` on the address your browser has the Workbench at, and the dialog shows it with its QR code,
 to the page you are on, until Stop sharing ends it. The link works while your machine, the Workbench and `bit share`
 keep running. The dialog also picks the link they get: View only, or View and comment, which adds the invite key so
-their comments reach the agent; through a View only link, what they comment stays in their own tab. A browser that
+their comments reach the agent; through a View only link, what they comment stays in their own tab. A link to a
+Progress page always adds the key, as only an invited browser sees the agents' tasks there. A browser that
 once opened a View and comment link keeps its invite for 30 days, through a View only link too, unless you delete
 `reviewer-key.txt` in the Workbench's `bit-workbench` folder (above), which revokes every invite.
 

@@ -5310,6 +5310,9 @@
     <data name="ShareViewAndComment" xml:space="preserve">
         <value>دیدن و نظر دادن</value>
     </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>لینک «پیشرفت کارها» کارهای عامل‌ها را به آن‌ها نشان می‌دهد و می‌گذارد به عامل‌ها جواب بدهند و پیام بفرستند.</value>
+    </data>
     <data name="ShareStop" xml:space="preserve">
         <value>توقف اشتراک‌گذاری</value>
     </data>

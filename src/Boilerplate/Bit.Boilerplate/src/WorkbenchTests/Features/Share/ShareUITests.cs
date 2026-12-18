@@ -98,6 +98,37 @@ public class ShareUITests : WorkbenchPageTest
         await Expect(Page.Locator(".share-button.live")).ToHaveCountAsync(0);
     }
 
+    /// <summary>Only an invited browser sees the agents' tasks, so a link without the invite would open on none.</summary>
+    [TestMethod, WithAnAgent]
+    public async Task ALinkToProgress_Should_AlwaysCarryTheInvite(WorkbenchSurface surface)
+    {
+        await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
+        await OpenWorkbench("shifts");
+        await Press(ShareButton);
+        await Who.FillAsync("alice@example.com");
+        await Press(Access(WorkbenchStrings.ShareViewOnly));
+        await Press(DialogButton(WorkbenchStrings.ShareMake));
+
+        var link = await Requested();
+
+        Assert.IsTrue(await Server.Agent.ClaimShare(AgentName, link.Id, CancellationToken.None));
+        Assert.IsTrue(await Server.Agent.CompleteShare(AgentName, link.Id, "https://calm-river.trycloudflare.com", null, CancellationToken.None));
+        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/shifts");
+
+        await Page.GotoAsync(new Uri(Server.Address, "progress").ToString());
+        await WaitUntilInteractive();
+        await Press(ShareButton);
+
+        await Expect(LinkField).ToHaveValueAsync(new Regex($@"^https://calm-river\.trycloudflare\.com/progress\?{WorkbenchReviewers.QueryName}=\S+$"));
+        await Expect(Access(WorkbenchStrings.ShareViewOnly)).ToHaveCountAsync(0);
+
+        Assert.IsTrue(await Server.Agent.RemoveShare(link.Id, CancellationToken.None));
+
+        // Nor does the dialog offer it before the link is made.
+        await Expect(Who).ToBeVisibleAsync();
+        await Expect(Access(WorkbenchStrings.ShareViewOnly)).ToHaveCountAsync(0);
+    }
+
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
     public async Task AWindowOpenedWhileTheLinkWaits_Should_StillSayWhenItWaitsTooLong(WorkbenchSurface surface)
     {

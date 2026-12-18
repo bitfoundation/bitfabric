@@ -5705,6 +5705,9 @@
     <data name="ShareViewAndComment" xml:space="preserve">
         <value>查看和评论</value>
     </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>进度页面的链接会向他们显示智能体的任务，并让他们可以回答智能体的问题、给智能体留言。</value>
+    </data>
     <data name="ShareStop" xml:space="preserve">
         <value>停止分享</value>
     </data>

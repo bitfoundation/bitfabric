@@ -58,14 +58,20 @@ public partial class ShareDialog
         _ => false
     };
 
-    /// <summary>The agent's link to the page the user is on, with the invite key when the people on it can comment.</summary>
+    /// <summary>
+    /// Whether the link is to the Progress page. Only an invited browser sees the agents' tasks, so that link always carries
+    /// the invite, and the dialog says what it lets people do instead of offering View only, which would show them no task.
+    /// </summary>
+    private bool IsOnProgress => $"{new Uri(NavigationManager.Uri).AbsolutePath}/".StartsWith($"{WorkbenchUrls.Progress}/", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The agent's link to the page the user is on, with the invite key when the people on it can comment or see the tasks.</summary>
     private string ShownLink
     {
         get
         {
             var link = $"{Link!.Url!.TrimEnd('/')}/{NavigationManager.ToBaseRelativePath(NavigationManager.Uri)}";
 
-            return access is ViewAndComment ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, inviteKey ??= WorkbenchReviewers.Key) : link;
+            return IsOnProgress || access is ViewAndComment ? QueryHelpers.AddQueryString(link, WorkbenchReviewers.QueryName, inviteKey ??= WorkbenchReviewers.Key) : link;
         }
     }
 
