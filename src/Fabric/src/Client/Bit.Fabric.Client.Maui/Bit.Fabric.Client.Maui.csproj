@@ -64,15 +64,19 @@
         <AndroidUseAapt2>True</AndroidUseAapt2>
         <!-- Google Play compresses downloads itself and builds update patches from each file's uncompressed bytes, so compressed assemblies only make every update bigger. -->
         <AndroidEnableAssemblyCompression>false</AndroidEnableAssemblyCompression>
-        <!-- Native AOT shows the app's first screen in about half the time CoreCLR takes. JS interop serializes with reflection,
-             which Native AOT turns off unless asked. Building it needs the Android NDK. Set PublishAot to false to run the app
-             on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
+        <!-- Keeps the native library compressed in the app bundle: Google Play then shows less than half the size, for the same download and startup, while the app takes more space on the device. -->
+        <AndroidBundleConfigurationFile>Platforms/Android/BundleConfig.json</AndroidBundleConfigurationFile>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="($(TargetFramework.Contains('-android')) or $(TargetFramework.Contains('-ios')) or $(TargetFramework.Contains('-maccatalyst'))) and '$(Environment)' != 'Development'">
+        <!-- Native AOT shows the Android app's first screen in about half the time CoreCLR takes, and the iOS and macOS apps start
+             sooner and come out smaller. JS interop serializes with reflection, which Native AOT turns off unless asked. Building the
+             Android app needs the Android NDK, and on iOS and macOS only dotnet publish compiles with Native AOT. Set PublishAot to
+             false to run the app on CoreCLR again, such as when a page fails with "missing native code or metadata" (the troubleshoot skill). -->
         <PublishAot>true</PublishAot>
         <!-- Trims every assembly but the app's own, which the router reads its pages from: the native library comes out a fifth smaller. -->
         <TrimMode>full</TrimMode>
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
-        <!-- Keeps the native library compressed in the app bundle: Google Play then shows less than half the size, for the same download and startup, while the app takes more space on the device. -->
-        <AndroidBundleConfigurationFile>Platforms/Android/BundleConfig.json</AndroidBundleConfigurationFile>
     </PropertyGroup>
 
     <ItemGroup Condition=" '$(TrimMode)' == 'full' ">
@@ -85,7 +89,7 @@
     </ItemGroup>
 
     <!-- The Android SDK gives Native AOT only this project's own satellite assemblies, so it adds the referenced projects' ones,
-         which hold AppStrings in every language but English. -->
+         which hold AppStrings in every language but English. The iOS and Mac Catalyst SDKs give them already. -->
     <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_AndroidComputeIlcCompileInputs">
         <ItemGroup>
             <IlcSatelliteAssembly Include="%(ReferencePath.RootDir)%(ReferencePath.Directory)*\%(ReferencePath.Filename).resources.dll" Condition=" '%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference' " />
