@@ -12,7 +12,7 @@
                 <CascadingValue Value="currentRouteData">
                     <CascadingValue Name="@Parameters.IsOnline" Value="IsOnline">
 
-                        @if (!PerfMarks.Off("extras")) { <AppHeadCoordinator /> }
+                        @if (!extrasDeferred && !PerfMarks.Off("extras")) { <AppHeadCoordinator /> }
 
                         @* Only @Body and the menu go inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
                         @if (PerfMarks.Off("shell")) { @Body } else {
@@ -194,7 +194,7 @@
                         </AppShell>
                         }
 
-                        @if (!PerfMarks.Off("extras"))
+                        @if (!extrasDeferred && !PerfMarks.Off("extras"))
                         {
                         <AppSnackBar />
                         <BitModalContainer ModalParameters="ModalParameters" />

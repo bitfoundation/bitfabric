@@ -9,6 +9,12 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 public partial class MainLayout : IAsyncDisposable
 {
+    /// <summary>
+    /// The head coordinator, the snack bar, the modal container, the JS bridge and the file save anchor have nothing to show
+    /// before the user does something, so they render right after the page's first render instead of delaying it.
+    /// </summary>
+    private bool extrasDeferred = PerfMarks.Off("defer") is false;
+
 
     private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal" } };
 
@@ -185,6 +191,12 @@ public partial class MainLayout : IAsyncDisposable
         if (firstRender) PerfMarks.Mark("layout-rendered");
         if (firstRender)
         {
+            if (extrasDeferred)
+            {
+                extrasDeferred = false;
+                StateHasChanged();
+            }
+
             await keyboard.Add(ButilKeyCodes.KeyD, OpenDevTools, ButilModifiers.Ctrl | ButilModifiers.Shift);
 
             // Stamps the booted culture onto <html> for the static hosts, whose index.html carries no lang/dir;
