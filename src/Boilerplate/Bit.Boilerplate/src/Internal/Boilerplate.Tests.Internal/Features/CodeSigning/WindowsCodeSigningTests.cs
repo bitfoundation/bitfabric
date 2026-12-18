@@ -25,10 +25,14 @@ public partial class WindowsCodeSigningTests : AppTestBase
         Assert.IsNotNull(Authenticode.VerifiedSignerOf(installed.Executable), $"{installed.Executable} has no valid Authenticode signature.");
     }
 
+    /// <summary>
+    /// On Todo, whose Windows app publishes on CoreCLR for win-x86 and so ships the bit packages' assemblies and lists
+    /// them in its deps.json: a Native AOT app, like the other demos', compiles them into its executable.
+    /// </summary>
     [TestMethod]
     public async Task TheBitPackagesTheAppShips_Should_CarryAssembliesSignedLikeTheApp()
     {
-        var installed = Installed(App.AdminPanel);
+        var installed = Installed(App.Todo);
 
         var signer = Authenticode.VerifiedSignerOf(installed.Executable);
 
@@ -118,14 +122,15 @@ public partial class WindowsCodeSigningTests : AppTestBase
 
         using (var zip = ZipFile.OpenRead(package))
         {
-            foreach (var file in new[] { $"{installed.AppId}.exe", "Bit.BlazorUI.dll" })
+            foreach (var path in Directory.EnumerateFiles(installed.Folder, "*", SearchOption.AllDirectories))
             {
+                var file = Path.GetRelativePath(installed.Folder, path).Replace('\\', '/');
                 var entry = zip.GetEntry($"lib/app/{file}");
 
-                Assert.IsNotNull(entry, $"{Path.GetFileName(package)} has no lib/app/{file}.");
+                Assert.IsNotNull(entry, $"{Path.GetFileName(package)} has no lib/app/{file}, which {installed.AppId} has installed.");
 
                 await using var packaged = entry.Open();
-                await using var local = File.OpenRead(Path.Combine(installed.Folder, file));
+                await using var local = File.OpenRead(path);
 
                 Assert.AreSequenceEqual(await SHA256.HashDataAsync(packaged), await SHA256.HashDataAsync(local),
                     $"The installed {file} of {installed.AppId} is not the one in its attested release.");
