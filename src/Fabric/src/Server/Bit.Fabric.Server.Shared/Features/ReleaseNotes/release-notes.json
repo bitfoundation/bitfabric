@@ -129,8 +129,8 @@
                         "icon": "Download",
                         "title": { "en": "A Windows app half the download", "fa": "اپ Windowsی با نصف حجم دانلود" },
                         "text": {
-                            "en": "Your Windows app is compiled to native code before it ships. Zipped, bit Fabric's own Windows app is 55 MB instead of 113 MB, and it shows its first page in 1.2 to 2.8 seconds. A build for Windows 7 and 32-bit Windows is one setting away.",
-                            "fa": "اپ Windows شما پیش از انتشار به کد native کامپایل می‌شود. اپ Windows خود bit Fabric به‌صورت فشرده به‌جای ۱۱۳ مگابایت ۵۵ مگابایت است، و اولین صفحه‌اش را در ۱٫۲ تا ۲٫۸ ثانیه نشان می‌دهد. نسخه‌ای برای Windows 7 و Windows ۳۲ بیتی هم با یک تنظیم ساخته می‌شود."
+                            "en": "Your Windows app is compiled to native code before it ships, so it opens faster. Zipped, bit Fabric's own Windows app is 55 MB instead of 113 MB. A build for Windows 7 and 32-bit Windows is one setting away.",
+                            "fa": "اپ Windows شما پیش از انتشار به کد native کامپایل می‌شود و سریع‌تر باز می‌شود. اپ Windows خود bit Fabric به‌صورت فشرده به‌جای ۱۱۳ مگابایت ۵۵ مگابایت است. نسخه‌ای برای Windows 7 و Windows ۳۲ بیتی هم با یک تنظیم ساخته می‌شود."
                         }
                     },
                     {
@@ -225,10 +225,10 @@
                     },
                     {
                         "icon": "SpeedHigh",
-                        "title": { "en": "An Android app that opens in less than half the time", "fa": "اپ Androidی که در کمتر از نصف زمان باز می‌شود" },
+                        "title": { "en": "An Android app that opens faster", "fa": "اپ Androidی که سریع‌تر باز می‌شود" },
                         "text": {
-                            "en": "The Android app is compiled to native code before it ships. On our Todo demo, started cold on an emulator, the first screen came up in 1.1 seconds instead of 2.7. This comes when you pick the newest version for your project, rather than the one with long-term support.",
-                            "fa": "اپ Android پیش از انتشار به کد native کامپایل می‌شود. در دموی Todo ما، که روی یک emulator از صفر اجرا شد، اولین صفحه به‌جای ۲٫۷ ثانیه در ۱٫۱ ثانیه آمد. این امکان وقتی می‌آید که برای پروژه‌تان جدیدترین نسخه را انتخاب کنید، نه نسخهٔ با پشتیبانی طولانی‌مدت را."
+                            "en": "The Android app is compiled to native code before it ships, so its first screen comes up sooner. This comes when you pick the newest version for your project, rather than the one with long-term support.",
+                            "fa": "اپ Android پیش از انتشار به کد native کامپایل می‌شود، پس اولین صفحه‌اش زودتر می‌آید. این امکان وقتی می‌آید که برای پروژه‌تان جدیدترین نسخه را انتخاب کنید، نه نسخهٔ با پشتیبانی طولانی‌مدت را."
                         }
                     },
                     {
