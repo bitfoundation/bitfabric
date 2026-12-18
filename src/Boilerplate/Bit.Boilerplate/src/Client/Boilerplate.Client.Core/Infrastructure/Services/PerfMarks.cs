@@ -19,10 +19,12 @@ public static class PerfMarks
 
     public static async Task<string> Report(IJSRuntime js)
     {
+        var paint = js.InvokeAsync<double>("perfPaint");
         var browser = await js.InvokeAsync<string>("perfReport");
+        var painted = await paint;
         var start = Items.FirstOrDefault(i => i.Name == "rerender-start");
         var end = Items.LastOrDefault(i => i.Name == "page-rendered");
-        if (start.Name is not null && end.Name is not null) return $"RE-RENDER TOOK: {end.At - start.At}\n" + string.Join("\n", Items.Select(i => $"{i.Name}: {i.At - start.At}"));
-        return string.Join("\n", Items.Select(i => $"{i.Name}: {i.At}")) + "\n" + browser;
+        if (start.Name is not null && end.Name is not null) return $"RE-RENDER TOOK: {end.At - start.At}, PAINTED {painted - start.At}\n" + string.Join("\n", Items.Select(i => $"{i.Name}: {i.At - start.At}"));
+        return $"PAINTED AT: {painted}\n" + string.Join("\n", Items.Select(i => $"{i.Name}: {i.At}")) + "\n" + browser;
     }
 }
