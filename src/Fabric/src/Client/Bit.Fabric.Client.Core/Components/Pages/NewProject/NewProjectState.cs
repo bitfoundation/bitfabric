@@ -129,7 +129,7 @@ public class NewProjectState
 
         var options = new Dictionary<string, string>(TemplateOptions);
 
-        if (normalized == option.Default)
+        if (normalized == option.DefaultFor(Goal ?? NewProjectGoal.Real))
         {
             options.Remove(option.Name);
         }
@@ -205,7 +205,7 @@ public class NewProjectState
 
         TemplateOptions = NewProjectTemplateOption.All
             .Select(option => (option, Value: option.Normalize(query(option.Name))))
-            .Where(pair => pair.Value is not null && pair.Value != pair.option.Default)
+            .Where(pair => pair.Value is not null && pair.Value != pair.option.DefaultFor(Goal ?? NewProjectGoal.Real))
             .ToDictionary(pair => pair.option.Name, pair => pair.Value!);
 
         Step = int.TryParse(query("step"), out var step) ? Math.Max(0, step) : 0;

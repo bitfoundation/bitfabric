@@ -32,7 +32,9 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
         new("filesStorage", NewProjectOptionKind.Choice, "S3", "Local", ["Local", "S3", "AzureBlobStorage", "Other"]) { IsTechnical = true },
         new("captcha", NewProjectOptionKind.Choice, "None", "None", ["reCaptcha", "None"]),
         new("aspire", NewProjectOptionKind.Toggle, "true", "true", []),
-        new("redis", NewProjectOptionKind.Toggle, "false", "false", []),
+        // Redis for a real product, so a page resumes its circuit on the next server after a deployment (dotnet/aspnetcore#71240),
+        // and not for a quick try, which then needs no container engine.
+        new("redis", NewProjectOptionKind.Toggle, "true", "false", []) { TryDefault = "false" },
         // Among the technical choices, as file storage is.
         new("cloudflare", NewProjectOptionKind.Toggle, "true", "true", []) { IsTechnical = true },
         new("brouter", NewProjectOptionKind.Toggle, "true", "true", []),
@@ -41,6 +43,12 @@ public sealed record NewProjectTemplateOption(string Name, NewProjectOptionKind 
 
     /// <summary>Whether the technical choices show it, rather than "Super technical".</summary>
     public bool IsTechnical { get; init; }
+
+    /// <summary>The value the page picks for a quick try, when it isn't <see cref="Default"/>.</summary>
+    public string? TryDefault { get; init; }
+
+    /// <summary>The value the page picks for a project with this goal.</summary>
+    public string DefaultFor(NewProjectGoal goal) => goal is NewProjectGoal.Try ? TryDefault ?? Default : Default;
 
     /// <summary>The options "Super technical" shows: all but the technical choices' own.</summary>
     public static IEnumerable<NewProjectTemplateOption> SuperTechnical => All.Where(option => option.IsTechnical is false);
