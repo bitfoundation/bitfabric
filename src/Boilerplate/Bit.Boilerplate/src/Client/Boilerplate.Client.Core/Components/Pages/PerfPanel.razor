@@ -1,0 +1,28 @@
+<div style="padding:1rem">
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+        @foreach (var (label, query) in variants)
+        {
+            <BitButton Variant="@(PerfMarks.Search == query ? BitVariant.Fill : BitVariant.Outline)" OnClick="() => Go(query)">@label</BitButton>
+        }
+        <BitButton Color="BitColor.Secondary" OnClick="Update">Update</BitButton>
+    </div>
+    <pre>@Report</pre>
+</div>
+
+@code {
+    [Parameter] public string? Report { get; set; }
+    [Inject] private IJSRuntime js { get; set; } = default!;
+    [Inject] private NavigationManager nav { get; set; } = default!;
+
+    private static readonly (string, string)[] variants =
+    [
+        ("full", ""), ("bare", "?bare=1"),
+        ("no coord", "?no=coord"), ("no bel", "?no=bel"), ("no nav", "?no=nav"), ("no header", "?no=header"),
+        ("no navbar", "?no=navbar"), ("no shell", "?no=shell"), ("no layout", "?no=layout"),
+        ("no coord+bel+layout", "?no=coord,bel,layout")
+    ];
+
+    private void Go(string query) => nav.NavigateTo("/terms" + query, forceLoad: true);
+
+    private async Task Update() => await js.InvokeVoidAsync("BitBswup.forceRefresh");
+}

@@ -1,13 +1,8 @@
-<div style="padding:2rem">
-    <BitButton OnClick="Update">Update</BitButton>
-    <pre>@report</pre>
-</div>
+<Boilerplate.Client.Core.Components.Pages.PerfPanel Report="@report" />
 
 @code {
     [Inject] private IJSRuntime js { get; set; } = default!;
     private string? report;
-
-    private async Task Update() => await js.InvokeVoidAsync("BitBswup.forceRefresh");
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

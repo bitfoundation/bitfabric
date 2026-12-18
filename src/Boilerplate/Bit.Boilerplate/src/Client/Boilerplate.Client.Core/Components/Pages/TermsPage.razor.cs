@@ -4,8 +4,6 @@ public partial class TermsPage
 {
     private string? report;
 
-    private async Task Update() => await JSRuntime.InvokeVoidAsync("BitBswup.forceRefresh");
-
     protected override async Task OnAfterFirstRenderAsync()
     {
         PerfMarks.Mark("page-rendered");
