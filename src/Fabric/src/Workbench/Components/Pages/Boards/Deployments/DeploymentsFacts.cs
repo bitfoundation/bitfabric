@@ -206,7 +206,7 @@ public static class DeploymentsFacts
         new("bit Fabric", "bit Fabric's own app in its Test and Production environments, on PostgreSQL and Redis.",
         [
             new("fabric-test-web", "Test web app", "test.bitfabric.co", BitIconName.Website,
-                ["web", "net11", "auto", "prerender", "aot", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
+                ["web", "net11", "wasm", "prerender", "aot", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
                 ClientNote: "Compiled ahead of time from a bit aot-profile run."),
             new("fabric-test-api", "Test api", "api-test.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"]),
@@ -219,7 +219,7 @@ public static class DeploymentsFacts
                 Link: "https://windows-test.bitfabric.co/co.bitfabric.app.test-win-Setup.exe"),
             new("fabric-prod-web", "Production web app", "bitfabric.co", BitIconName.Website,
                 ["web", "net11", "auto", "prerender", "interpreter", "mono", "coreclr", "appInsights", "signalR", "redis", "multitenant", "noModule", "compose"],
-                ClientNote: "From the next release, compiled ahead of time from a bit aot-profile run; today's release runs on the interpreter."),
+                ClientNote: "On the interpreter, for a smaller first download."),
             new("fabric-prod-api", "Production api", "api.bitfabric.co", BitIconName.Server,
                 ["api", "net11", "coreclr", "appInsights", "signalR", "redis", "multitenant", "mcp", "noModule", "compose"],
                 Link: "https://api.bitfabric.co/health"),
