@@ -8,6 +8,14 @@ public partial class AppErrorBoundary
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
+    public AppErrorBoundary() => PerfMarks.Mark("boundary-ctor");
+
+    protected override async Task OnInitAsync()
+    {
+        PerfMarks.Mark("boundary-init");
+        await base.OnInitAsync();
+    }
+
 
     [AutoInject] private PubSubService pubSubService = default!;
     [AutoInject] private ClientExceptionHandlerBase exceptionHandler = default!;

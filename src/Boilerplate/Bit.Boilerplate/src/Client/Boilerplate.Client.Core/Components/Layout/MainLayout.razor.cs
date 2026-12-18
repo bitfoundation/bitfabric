@@ -9,6 +9,8 @@ namespace Boilerplate.Client.Core.Components.Layout;
 
 public partial class MainLayout : IAsyncDisposable
 {
+    public MainLayout() => PerfMarks.Mark("layout-ctor");
+
     private static readonly BitModalParameters ModalParameters = new() { Classes = new() { Root = "modal" } };
 
     [CascadingParameter] public Task<AuthenticationState> AuthenticationStateTask { get; set; } = default!;
@@ -97,6 +99,7 @@ public partial class MainLayout : IAsyncDisposable
         await base.OnInitializedAsync();
 
         SetCurrentDir();
+        PerfMarks.Mark("layout-dir");
 
         try
         {
@@ -175,7 +178,9 @@ public partial class MainLayout : IAsyncDisposable
                 await InvokeAsync(StateHasChanged);
             }));
 
+            PerfMarks.Mark("layout-subs");
             await Task.WhenAll(SetCurrentUser(AuthenticationStateTask), SetCurrentThemeAndRootCssClasses());
+            PerfMarks.Mark("layout-init-done");
         }
         catch (Exception exp)
         {

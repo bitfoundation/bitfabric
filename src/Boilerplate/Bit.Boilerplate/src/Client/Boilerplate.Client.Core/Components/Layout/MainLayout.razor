@@ -12,7 +12,7 @@
                 <CascadingValue Value="currentRouteData">
                     <CascadingValue Name="@Parameters.IsOnline" Value="IsOnline">
 
-                        @if (partsDeferred is false)
+                        @if (partsDeferred is false && !PerfMarks.Off("extras"))
                         {
                             <AppHeadCoordinator />
                         }
@@ -197,6 +197,8 @@
                         </AppShell>
                         }
 
+                        @if (!PerfMarks.Off("extras"))
+                        {
                         @if (partsDeferred is false)
                         {
                             <AppSnackBar />
@@ -206,6 +208,7 @@
                         {
                             <AppJsBridge />
                             <AppFileSaveAnchor />
+                        }
                         }
 
                         @*#if (signalR == true)*@
