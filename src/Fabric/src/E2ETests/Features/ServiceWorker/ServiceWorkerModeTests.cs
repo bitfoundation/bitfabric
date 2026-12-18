@@ -1,6 +1,6 @@
 namespace Bit.Fabric.E2ETests.Features.ServiceWorker;
 
-/// <summary>bit Fabric's pages are prerendered for every visit, so its service worker runs bit Bswup's AlwaysPrerender.</summary>
+/// <summary>bit Fabric's pages are prerendered for every visit, so the page registers its service worker in bit Bswup's AlwaysPrerender.</summary>
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
 public partial class ServiceWorkerModeTests
 {
@@ -11,14 +11,14 @@ public partial class ServiceWorkerModeTests
     {
         using var httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
 
-        var worker = await httpClient.GetStringAsync(TestSite.Page("service-worker.js"), TestContext.CancellationToken);
+        var page = await httpClient.GetStringAsync(TestSite.WebApp, TestContext.CancellationToken);
 
-        // bit Bswup reads self.mode once the file has run, so the last assignment is the one it gets.
-        var assigned = ModeAssignment().Matches(worker).Select(match => match.Groups["mode"].Value).LastOrDefault();
+        var match = RegisteredMode().Match(page);
+        var mode = match.Success ? match.Groups["mode"].Value : null;
 
-        Assert.AreEqual("AlwaysPrerender", assigned, $"{TestSite.Page("service-worker.js")} runs {assigned ?? "no mode"}.");
+        Assert.AreEqual("AlwaysPrerender", mode, $"{TestSite.WebApp} registers its service worker with {mode ?? "no mode"}.");
     }
 
-    [GeneratedRegex(@"^\s*self\.mode\s*=\s*'(?<mode>\w+)'", RegexOptions.Multiline)]
-    private static partial Regex ModeAssignment();
+    [GeneratedRegex(@"service-worker\.js\?[^""']*\bmode=(?<mode>\w+)")]
+    private static partial Regex RegisteredMode();
 }
