@@ -1,0 +1,9 @@
+description = "Bring a library, an SDK or code in another language into the project, and pick where it runs."
+
+prompt = """
+Follow these instructions exactly:
+
+@{.github/agents/add-library.agent.md}
+
+What the project needs: {{args}}
+"""

@@ -58,7 +58,8 @@ public static class AgentSkillsTourFacts
                 ["`scaffold-entity`", "a new CRUD entity whose fields, rules and screens are settled. Example: `/scaffold-entity Product with Name, Price and CategoryId`"],
                 ["`write-tests`", "a change needs a test, or a test fails and the reason isn't obvious. Example: `/write-tests cover the order cancellation rules`"],
                 ["`run-app`", "you want to see a change in the running app, on the web, Windows, Android or Linux. Example: `/run-app and show me the orders page on a phone`"],
-                ["`review`", "before a pull request: the branch's changes against the project's conventions. Example: `/review`"]
+                ["`review`", "before a pull request: the branch's changes against the project's conventions. Example: `/review`"],
+                ["`add-library`", "a feature needs a library, an SDK or code in another language, and where it runs - the server, the web app or the native apps - matters. Example: `/add-library make invoices as PDF`"]
             ]),
             new GuideList(
                 "`scaffold-entity` builds every layer at once: the entity, its EF Core configuration and migration, the DTO, the Mapperly mapper, the controller and its shared interface, the pages, the navigation, the permission and the tests. It is a recipe, not a lifecycle: under ai-dlc its steps become tasks of the plan.",
@@ -176,7 +177,7 @@ public static class AgentSkillsTourFacts
     [
         new(BitIconName.Library, "A skill is the project's playbook for a kind of task; run it with /<skill-name>, or just describe the task."),
         new(BitIconName.Flow, "ai-dlc wraps every change beyond a small edit: a test first for a known bug, a plan you approve before any code for anything bigger."),
-        new(BitIconName.Build, "scaffold-entity, write-tests, run-app and review are the steps a feature goes through."),
+        new(BitIconName.Build, "scaffold-entity, write-tests, run-app and review are the steps a feature goes through; add-library brings in a library it needs."),
         new(BitIconName.Design, "workbench designs pages, boards shows things, bitify-ui and rebrand restyle, localize-strings moves texts into resx, landing-page changes the landing site."),
         new(BitIconName.SyncFolder, "port rebuilds another app here; template-diff moves the template and its packages; dependency-update moves the rest."),
         new(BitIconName.Rocket, "deploy puts it on your server; troubleshoot finds a problem from the code and state of Test or Production."),
