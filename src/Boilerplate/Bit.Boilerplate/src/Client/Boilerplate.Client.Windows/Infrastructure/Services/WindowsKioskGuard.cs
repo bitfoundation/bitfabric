@@ -109,7 +109,7 @@ public static partial class WindowsKioskGuard
         var tookTheFrontBack = true;
         if (IsKioskInFront() is false)
         {
-            BringToFront(form.Handle);
+            WindowsForeground.BringToFront(form.Handle);
             tookTheFrontBack = IsKioskInFront();
             slipped.Add("in front");
         }
@@ -218,31 +218,6 @@ public static partial class WindowsKioskGuard
         return ownerProcessId == processId;
     }
 
-    /// <summary>
-    /// Windows lets a window take the front only from the process the user last gave input to, and a key pressed while
-    /// the app started may have gone to another one. Sharing that window's input state for the moment of the call is
-    /// what lets the kiosk take the front back.
-    /// </summary>
-    private static void BringToFront(nint window)
-    {
-        var foregroundThreadId = GetWindowThreadProcessId(GetForegroundWindow(), out _);
-        var currentThreadId = GetCurrentThreadId();
-        var attached = foregroundThreadId is not 0 && foregroundThreadId != currentThreadId
-            && AttachThreadInput(currentThreadId, foregroundThreadId, true);
-
-        try
-        {
-            SetForegroundWindow(window);
-        }
-        finally
-        {
-            if (attached)
-            {
-                AttachThreadInput(currentThreadId, foregroundThreadId, false);
-            }
-        }
-    }
-
     [StructLayout(LayoutKind.Sequential)]
     private struct MSG
     {
@@ -299,14 +274,6 @@ public static partial class WindowsKioskGuard
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool IsZoomed(nint hWnd);
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, [MarshalAs(UnmanagedType.Bool)] bool fAttach);
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetForegroundWindow(nint hWnd);
 
     [DllImport("user32.dll")]
     private static extern short GetAsyncKeyState(int vKey);
