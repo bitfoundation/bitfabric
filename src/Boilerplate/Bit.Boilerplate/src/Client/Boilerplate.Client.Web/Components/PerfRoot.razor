@@ -1,0 +1,19 @@
+<div style="padding:2rem">
+    <BitButton OnClick="Update">Update</BitButton>
+    <pre>@report</pre>
+</div>
+
+@code {
+    [Inject] private IJSRuntime js { get; set; } = default!;
+    private string? report;
+
+    private async Task Update() => await js.InvokeVoidAsync("BitBswup.forceRefresh");
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender is false) return;
+        PerfMarks.Mark("bare-rendered");
+        report = await PerfMarks.Report(js);
+        StateHasChanged();
+    }
+}

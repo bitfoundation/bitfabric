@@ -20,6 +20,7 @@ public partial class Routes : ComponentBase, IDisposable
 
     protected override void OnInitialized()
     {
+        PerfMarks.Mark("routes-init");
         unsubscribeSoftRestart = pubSubService.Subscribe(ClientAppMessages.SOFT_RESTART, _ => InvokeAsync(() =>
         {
             //#if (brouter == true)
