@@ -58,11 +58,12 @@ $packages = foreach ($nupkg in Get-ChildItem $PackagesFolder -Filter *.nupkg) {
 }
 
 $versions = @($packages | Where-Object Id -like 'Bit.*' | ForEach-Object Version | Sort-Object -Unique)
-$checkoutVersion = ([xml](Get-Content (Join-Path $PSScriptRoot '..' '..' '..' 'src' 'Bit.Build.props') -Raw)).Project.PropertyGroup.ReleaseVersion | Where-Object { $_ } | Select-Object -First 1
+$pinnedVersion = ([xml](Get-Content (Join-Path $PSScriptRoot '..' '..' '..' 'src' 'Boilerplate' 'Bit.Boilerplate' 'src' 'Directory.Packages.props') -Raw)).Project.ItemGroup.PackageVersion |
+    Where-Object Include -eq 'Bit.BlazorUI' | ForEach-Object Version | Select-Object -First 1
 
 # Checked before anything changes: the restore would fail anyway, with far less to go on.
-if ($versions -notcontains $checkoutVersion) {
-    throw "$($run.url) ($($run.headBranch)) built Bit.* $($versions -join ', '), but this checkout is on $checkoutVersion (src/Bit.Build.props). Run CD Prerelease nuget packages on a branch at $checkoutVersion."
+if ($versions -notcontains $pinnedVersion) {
+    throw "$($run.url) ($($run.headBranch)) built Bit.* $($versions -join ', '), but the template pins $pinnedVersion (src/Boilerplate/Bit.Boilerplate/src/Directory.Packages.props). Run CD Prerelease nuget packages on a branch at $pinnedVersion."
 }
 
 # A nuget.org copy of the same version in the global packages folder would be used as is.
