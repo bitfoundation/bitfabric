@@ -166,7 +166,7 @@ public sealed record NewProjectAnswers
                 if (value != option.CliDefault) args.AddRange([$"--{option.Name}", option.Kind is NewProjectOptionKind.Toggle ? (value is "true" ? "yes" : "no") : value]);
             }
             if (Look is not NewProjectLook.Fluent2) args.AddRange(["--theme", Look.ToString()]);
-            if (HasGitHubRepo) args.Add("--github-repo");
+            if (HasGitHubRepo) args.AddRange(["--github-repo", "yes"]);
             if (Devices.Count > 0) args.AddRange(["--platforms", string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))]);
             args.Add("--yes");
 
