@@ -21,7 +21,7 @@ public class LeftToRightTextInPersianTests : AppPageTest
 
         // A new user has no full name, so the app calls her by her email, longer than the room the account menu has for it.
         var user = await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
-        await OpenInPersian(server, PageUrls.Home);
+        await OpenInPersian(server, PageUrls.About);
 
         var menuButtonName = Page.GetByText(user.Email, new() { Exact = true }).Filter(new() { Visible = true });
         await ExpectLatinDigits(menuButtonName);
@@ -34,7 +34,7 @@ public class LeftToRightTextInPersianTests : AppPageTest
         await Expect(email).ToHaveValueAsync(user.Email);
         await ExpectLatinDigits(email);
 
-        await Page.GoToInApp(PageUrls.Home, persian.Name);
+        await Page.GoToInApp(PageUrls.About, persian.Name);
         await menuButtonName.ClickAsync();
         var inTheMenu = Page.Locator(".app-menu-callout").GetByText(user.Email, new() { Exact = true });
         await Expect(inTheMenu).ToHaveCountAsync(2);

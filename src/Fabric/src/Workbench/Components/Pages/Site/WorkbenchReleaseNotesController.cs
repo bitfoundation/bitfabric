@@ -1,5 +1,4 @@
-using Bit.Fabric.Shared.Features.ReleaseNotes;
-using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Api;
 using Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 
 namespace Bit.Fabric.Workbench.Components.Pages.Site;
@@ -9,22 +8,18 @@ namespace Bit.Fabric.Workbench.Components.Pages.Site;
 /// version and sample stories, with a few highlights in English and Persian, through the view's data state. The real notes
 /// and stories are the server's (bitfabric-internal/specs/home-page.md, "The release notes").
 /// </summary>
-public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scenarioState) : WorkbenchStandIn(scenarioState, "release-notes"), IReleaseNotesController
+public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scenarioState) : WorkbenchStandIn(scenarioState, "release-notes"), IReleaseNotesClient
 {
     private static readonly ReleaseVersionDto sampleVersion = new() { Version = "11.0.0", ReleasedOn = new(2026, 12, 1) };
 
     public Task<ReleaseVersionDto[]> GetVersions(CancellationToken cancellationToken)
         => Load("versions", () => new[] { sampleVersion }, () => [], cancellationToken);
 
-    public Task<ReleaseNotesDto> GetNotes(string version, string? language, CancellationToken cancellationToken)
-        => version == sampleVersion.Version ? Load("notes", () => Sample(language), () => Sample(language), cancellationToken) : throw new ResourceNotFoundException();
+    public Task<ReleaseNotesDto?> GetNotes(string version, string? language, CancellationToken cancellationToken)
+        => version == sampleVersion.Version ? Load<ReleaseNotesDto?>("notes", () => Sample(language), () => Sample(language), cancellationToken) : Task.FromResult<ReleaseNotesDto?>(null);
 
-    public Task<ReleaseStoriesDto> GetStories(string? language, CancellationToken cancellationToken)
-        => Load("stories", () => SampleStories(language), () => SampleStories(language), cancellationToken);
-
-    /// <summary>No page the Workbench shows reads the package caps, which only bit outdated asks for.</summary>
-    public Task<PackageCapsDto> GetPackageCaps(string version, CancellationToken cancellationToken)
-        => throw new ResourceNotFoundException();
+    public Task<ReleaseStoriesDto?> GetStories(string? language, CancellationToken cancellationToken)
+        => Load<ReleaseStoriesDto?>("stories", () => SampleStories(language), () => SampleStories(language), cancellationToken);
 
     private static ReleaseNotesDto Sample(string? language)
     {

@@ -1,4 +1,3 @@
-using Bit.Bmotion;
 using Bit.Fabric.Client.Core;
 using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
@@ -33,8 +32,6 @@ public static partial class Program
         }
 
         services.AddClientWebProjectServices(configuration);
-        // bit Bmotion needs this everywhere but in WebAssembly, where the home page's pictures create its services once it's loaded
-        services.AddBitBmotionServices();
 
         builder.AddServerSharedServices();
 
@@ -150,15 +147,7 @@ public static partial class Program
         var services = builder.Services;
         var configuration = builder.Configuration;
 
-        // The pages as Markdown read them from this host itself, with no proxy, cookie or retry of the app's own clients.
         services.AddMemoryCache();
-        services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd(PageMarkdown.UserAgent));
-        services.AddSingleton<PageMarkdown>();
-        services.AddScoped<ISiteText, ServerSiteText>();
-        // The version the line that installs bit CLI from nuget.org names, from nuget.org's own index, asked every 10 minutes
-        services.AddHttpClient(ServerBitCliInstallVersion.HttpClientName);
-        services.AddSingleton<ServerBitCliInstallVersion>();
-        services.AddScoped<IBitCliInstallVersion>(sp => sp.GetRequiredService<ServerBitCliInstallVersion>());
         services.AddScoped<IPrerenderStateService, WebServerPrerenderStateService>();
         services.AddScoped<CircuitHandler, WebServerPrerenderStateService.InCircuitHandler>();
         services.AddSingleton<CircuitPauseOnShutdown>();

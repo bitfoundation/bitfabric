@@ -1,3 +1,5 @@
+// [mirror] trusted origins - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/LandingServerSettings.cs
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;

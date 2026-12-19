@@ -1,3 +1,4 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
@@ -12,19 +13,19 @@ public partial class SetupProjectPageUITests : AppPageTest
     [TestMethod]
     public async Task ATeammate_Should_GetTheLineThatClonesTheRepository_AndNoneForAnAddressAShellWouldRead()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SetupProject).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.SetupProject).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.SetupProjectTitle, Exact = true }).Last).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = LandingStrings.SetupProjectTitle, Exact = true }).Last).ToBeVisibleAsync();
 
         // No address, no line
-        await Expect(Page.GetByText(AppStrings.SetupProjectWaitingForAddress)).ToBeVisibleAsync();
+        await Expect(Page.GetByText(LandingStrings.SetupProjectWaitingForAddress)).ToBeVisibleAsync();
         await Expect(LineToCopy).ToBeHiddenAsync();
 
-        var address = Page.GetByLabel(AppStrings.SetupProjectRepositoryLabel);
+        var address = Page.GetByLabel(LandingStrings.SetupProjectRepositoryLabel);
 
         // The way GitHub's Code button copies it, with a slash after it as a copy from the address bar has
         await address.FillAsync("https://github.com/acme/Bluebird/");
@@ -33,16 +34,16 @@ public partial class SetupProjectPageUITests : AppPageTest
         await Expect(Page.Locator(".sp-trust")).ToContainTextAsync("https://github.com/acme/Bluebird");
 
         // Why the line is safe is folded behind the green shield until the visitor opens it
-        var safe = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectSafeTitle });
+        var safe = Page.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectSafeTitle });
         await Expect(safe).ToHaveAttributeAsync("aria-expanded", "false");
-        await Expect(Page.GetByText(AppStrings.NewProjectSafeSigned)).ToBeHiddenAsync();
+        await Expect(Page.GetByText(LandingStrings.NewProjectSafeSigned)).ToBeHiddenAsync();
         await safe.ClickAsync();
-        await Expect(Page.GetByText(AppStrings.NewProjectSafeSigned)).ToBeVisibleAsync();
+        await Expect(Page.GetByText(LandingStrings.NewProjectSafeSigned)).ToBeVisibleAsync();
         await Expect(Page.Locator(".np-safe-command")).ToHaveTextAsync("gh attestation verify <bit.dll> --repo bitfoundation/bitfabric");
         await Expect(Page).ToHaveURLAsync(new Regex(@"[?&]repo=https%3A%2F%2Fgithub\.com%2Facme%2FBluebird"));
 
         // An app to set up as well goes into the same line
-        await Page.GetByRole(AriaRole.Switch, new() { Name = AppStrings.NewProjectAndroid }).ClickAsync();
+        await Page.GetByRole(AriaRole.Switch, new() { Name = LandingStrings.NewProjectAndroid }).ClickAsync();
         await Expect(LineToCopy).ToContainTextAsync("setup https://github.com/acme/Bluebird --platforms android --yes");
 
         // The address alone brings it back
@@ -53,12 +54,12 @@ public partial class SetupProjectPageUITests : AppPageTest
         // A shell would run what follows the semicolon, so the page says why and gives no line
         await address.FillAsync("https://github.com/acme/Bluebird; rm -rf ~");
         // The field's own message; a live region announces the same text to screen readers
-        await Expect(Page.GetByText(AppStrings.SetupProjectRepositoryNotValid).First).ToBeVisibleAsync();
+        await Expect(Page.GetByText(LandingStrings.SetupProjectRepositoryNotValid).First).ToBeVisibleAsync();
         await Expect(LineToCopy).ToBeHiddenAsync();
 
         // A project already on this computer is set up where the line is pasted, with no address
-        await PickChoice(AppStrings.SetupProjectOnThisComputer);
-        await Expect(Page.GetByText(AppStrings.SetupProjectOnThisComputerHint)).ToBeVisibleAsync();
+        await PickChoice(LandingStrings.SetupProjectOnThisComputer);
+        await Expect(Page.GetByText(LandingStrings.SetupProjectOnThisComputerHint)).ToBeVisibleAsync();
         await Expect(LineToCopy).ToContainTextAsync("setup --platforms android --yes");
         await Expect(LineToCopy).Not.ToContainTextAsync("github.com");
     }
@@ -70,25 +71,25 @@ public partial class SetupProjectPageUITests : AppPageTest
     [TestMethod]
     public async Task AnAppLeftForLater_Should_LeadToTheSetupPage_WithThatAppPicked()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"{PageUrls.NewProject}?devices=android&step=3").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, $"{LandingRoutes.NewProject}?devices=android&step=3").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         // It opens in a new tab, which its name says too, so the wizard keeps its answers. Like every link on a public page
         // it carries the page's culture, so a crawler that follows it meets no redirect (bitfabric-internal/specs/home-page.md,
         // 2026-11-19)
-        var later = Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.NewProjectSetUpExistingLink });
-        await Expect(later).ToHaveAttributeAsync("href", $"/en-US{PageUrls.SetupProject}?devices=android");
+        var later = Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.NewProjectSetUpExistingLink });
+        await Expect(later).ToHaveAttributeAsync("href", $"/en-US{LandingRoutes.SetupProject}?devices=android");
         await Expect(Page.GetByText("bit setup --platforms")).ToHaveCountAsync(0);
 
         // Where the link leads, as the new tab opens it
-        await Page.GotoAsync(new Uri(server.WebAppAddress, (await later.GetAttributeAsync("href"))!).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, (await later.GetAttributeAsync("href"))!).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Expect(Page.GetByRole(AriaRole.Switch, new() { Name = AppStrings.NewProjectAndroid })).ToBeCheckedAsync();
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.NewProjectSetUpExistingLink })).ToHaveCountAsync(0);
+        await Expect(Page.GetByRole(AriaRole.Switch, new() { Name = LandingStrings.NewProjectAndroid })).ToBeCheckedAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.NewProjectSetUpExistingLink })).ToHaveCountAsync(0);
     }
 
     /// <summary>

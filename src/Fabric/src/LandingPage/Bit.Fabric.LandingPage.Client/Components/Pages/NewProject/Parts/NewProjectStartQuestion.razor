@@ -1,0 +1,24 @@
+@inherits NewProjectPartBase
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectStartTitle)]"
+                    Lead="@Localizer[nameof(LandingStrings.NewProjectStartLead)]"
+                    Topic="@NewProjectHelpTopics.Start" HeadingElement="@HeadingElement">
+    <BitChoiceGroup TItem="BitChoiceGroupOption<NewProjectStart>" TValue="NewProjectStart"
+                    AriaLabel="@Localizer[nameof(LandingStrings.NewProjectStartTitle)]"
+                    Variant="BitVariant.Outline" FullWidth
+                    Value="@Answers.Start"
+                    OnChange="(NewProjectStart start) => Store.StartWith(start)">
+        <ItemLabelTemplate Context="option">
+            <NewProjectChoiceLabel IconName="@Icon(option.Value)" Text="@option.Text" Description="@Description(option.Value)" />
+        </ItemLabelTemplate>
+        <Options>
+            <BitChoiceGroupOption Value="NewProjectStart.Blank" Text="@Localizer[nameof(LandingStrings.NewProjectStartBlank)]" />
+            <BitChoiceGroupOption Value="NewProjectStart.Admin" Text="@Localizer[nameof(LandingStrings.NewProjectStartAdmin)]" />
+            <BitChoiceGroupOption Value="NewProjectStart.Store" Text="@Localizer[nameof(LandingStrings.NewProjectStartStore)]" />
+        </Options>
+    </BitChoiceGroup>
+    <p class="np-demo-links">
+        <BitLink Href="https://adminpanel.bitfabric.co/dashboard" Target="_blank">@Localizer[nameof(LandingStrings.NewProjectDemoAdminPanel)]</BitLink>
+        <BitLink Href="https://sales.bitfabric.co" Target="_blank">@Localizer[nameof(LandingStrings.NewProjectDemoStore)]</BitLink>
+    </p>
+</NewProjectQuestion>

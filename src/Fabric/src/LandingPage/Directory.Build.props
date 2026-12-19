@@ -1,0 +1,19 @@
+<Project>
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <PropertyGroup Condition=" '$(InvariantGlobalization)' == 'true' ">
+        <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Remove="Bit.Fabric.Shared" />
+        <Using Remove="Bit.Fabric.Shared.Resources" />
+        <Using Remove="Bit.Fabric.Shared.Infrastructure.Dtos" />
+        <Using Remove="Bit.Fabric.Shared.Infrastructure.Services" />
+        <Using Remove="Bit.Fabric.Shared.Infrastructure.Exceptions" />
+        <Using Remove="Bit.Fabric.Shared.Infrastructure.Attributes" />
+        <Using Remove="Bit.Fabric.Shared.Infrastructure.Services.Contracts" />
+        <Using Remove="Microsoft.Extensions.Caching.Memory" />
+        <Compile Include="$(MSBuildThisFileDirectory)AutoInjectAttribute.cs" Link="Infrastructure\AutoInjectAttribute.cs" />
+    </ItemGroup>
+</Project>

@@ -1,3 +1,5 @@
+// [mirror] telemetry setup - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Extensions/WebApplicationBuilderExtensions.cs
 using System.IO.Compression;
 using System.Net;
 using Bit.Belemetry;

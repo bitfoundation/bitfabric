@@ -1,4 +1,5 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -14,7 +15,7 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
 
-        var html = await GetPage(server, Googlebot, $"/en-US{PageUrls.FeatureAudit}");
+        var html = await GetPage(server, Googlebot, $"/en-US{LandingRoutes.FeatureAudit}");
 
         // It installs exactly the skill's files, from where they are, and says how to run it
         var skill = FeatureAuditSkill();
@@ -33,7 +34,7 @@ public partial class HomePageSeoTests
         Assert.AreEqual(HttpStatusCode.OK, qr.StatusCode);
 
         // A link to it shows its own card where it is shared, not bit Fabric's
-        var shared = await GetPage(server, TelegramBot, $"/en-US{PageUrls.FeatureAudit}");
+        var shared = await GetPage(server, TelegramBot, $"/en-US{LandingRoutes.FeatureAudit}");
         var card = Meta(Head(shared), "property", "og:image");
         Assert.IsNotNull(card, "The page names the picture its link shows.");
         Assert.EndsWith($"/{AppFeatureAuditGuide.ShareCard}", card, "The page shares its own card, not bit Fabric's.");

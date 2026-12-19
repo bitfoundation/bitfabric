@@ -1,0 +1,14 @@
+@inherits LandingComponentBase
+
+@if (LandingCultures.InvariantGlobalization is false)
+{
+    <BitMenuButton Class="@($"lp-lang {Class}")"
+                   Items="items"
+                   Text="@currentName"
+                   Classes="@(new() { Text = TextClass })"
+                   IconName="@BitIconName.Globe"
+                   Variant="BitVariant.Text"
+                   Color="BitColor.PrimaryForeground"
+                   Title="@Localizer[nameof(LandingStrings.Language)]"
+                   AriaDescription="@Localizer[nameof(LandingStrings.Language)]" />
+}

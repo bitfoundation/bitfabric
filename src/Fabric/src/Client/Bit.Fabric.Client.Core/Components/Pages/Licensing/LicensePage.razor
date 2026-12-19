@@ -72,7 +72,7 @@
             </BitButton>
             @if (freeLicensesUsed)
             {
-                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Tag" Href="@PageUrls.Pricing">@Localizer[nameof(AppStrings.LicenseSeeThePlans)]</BitButton>
+                <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.Tag" Href="@clientCoreSettings.SiteUrl(PageUrls.Pricing)">@Localizer[nameof(AppStrings.LicenseSeeThePlans)]</BitButton>
             }
         </BitStack>
 

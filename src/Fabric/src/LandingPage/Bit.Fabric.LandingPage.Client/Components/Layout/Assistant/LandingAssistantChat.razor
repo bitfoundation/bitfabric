@@ -1,0 +1,21 @@
+@* [mirror] the AI chat - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AiChat/AppAiChat.razor *@
+@inherits LandingComponentBase
+
+@* A plain root element, so the scoped ::deep styles apply. *@
+<div class="landing-assistant-chat">
+    @if (session is not null)
+    {
+        <BitParams Parameters="parameters">
+            <BitAiChat Session="session"
+                       UiOptions="uiOptions"
+                       Dir="@(CurrentCulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null)"
+                       EmptyTitle="@Localizer[nameof(LandingStrings.AiChatPanelInitialResponse), string.Empty]"
+                       EmptyDescription=""
+                       Suggestions="suggestions"
+                       Placeholder="@Localizer[nameof(LandingStrings.AiChatPanelPlaceholder)]"
+                       AllowAttachments="false"
+                       Class="chat" />
+        </BitParams>
+    }
+</div>

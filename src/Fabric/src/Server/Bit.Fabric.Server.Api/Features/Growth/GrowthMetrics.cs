@@ -13,7 +13,7 @@ namespace Bit.Fabric.Server.Api.Features.Growth;
 /// Business metrics): accounts made and signed in, projects' Trials and Licenses, apps connected and lost, scans, incidents,
 /// status pages followed and the AI evaluations of bit Fabric. Each is a count with a few tags of a fixed set of values, never an id, a name, an
 /// address or anything else that leads to a person or a project, so the figures need no analytics script and no consent.
-/// The browser's side is Client.Core's SiteMetrics.
+/// The browser's side is Client.Core's SiteMetrics and the landing page's LandingMetrics.
 /// </summary>
 public static partial class GrowthMetrics
 {

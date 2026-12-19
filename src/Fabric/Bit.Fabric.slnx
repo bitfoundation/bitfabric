@@ -26,7 +26,6 @@
   </Folder>
   <Folder Name="/Client/">
     <Project Path="src/Client/Bit.Fabric.Client.Core/Bit.Fabric.Client.Core.csproj" />
-    <Project Path="src/Client/Bit.Fabric.Client.Films/Bit.Fabric.Client.Films.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Diagrams/Bit.Fabric.Client.Diagrams.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Samples/Bit.Fabric.Client.Samples.csproj" />
     <Project Path="src/Client/Bit.Fabric.Client.Maui/Bit.Fabric.Client.Maui.csproj">
@@ -49,6 +48,17 @@
       <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>
     <Project Path="src/Tests/Bit.Fabric.Tests.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/LandingPage/">
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Shared/Bit.Fabric.LandingPage.Shared.csproj" />
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Films/Bit.Fabric.LandingPage.Films.csproj" />
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Diagrams/Bit.Fabric.LandingPage.Diagrams.csproj" />
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Client/Bit.Fabric.LandingPage.Client.csproj">
+      <Build Solution="DebugBlazorServer|*" Project="false" />
+    </Project>
+    <Project Path="src/LandingPage/Bit.Fabric.LandingPage.Server/Bit.Fabric.LandingPage.Server.csproj">
       <Build Solution="DebugBlazorServer|*" Project="false" />
     </Project>
   </Folder>

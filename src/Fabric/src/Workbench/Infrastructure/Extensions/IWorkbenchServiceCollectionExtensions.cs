@@ -45,8 +45,13 @@ public static class IWorkbenchServiceCollectionExtensions
             // The app's growth page, on the sample worlds of Components/Pages/Growth/Data.
             services.AddScoped<Bit.Fabric.Shared.Features.Growth.IGrowthController, Components.Pages.Growth.Data.WorkbenchGrowthController>();
 
-            // bitfabric.co's release notes, which the home page's and the new project page's stories read: a sample version.
-            services.AddScoped<Bit.Fabric.Shared.Features.ReleaseNotes.IReleaseNotesController, Components.Pages.Site.WorkbenchReleaseNotesController>();
+            // The landing page's services its pages read: bitfabric.co's release notes, which the home page's and the new project
+            // page's stories read, as a sample version, and what the landing page's own client registers.
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Api.IReleaseNotesClient, Components.Pages.Site.WorkbenchReleaseNotesController>();
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.IBitCliInstallVersion, Bit.Fabric.LandingPage.Client.Infrastructure.Services.ClientBitCliInstallVersion>();
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.ISiteText, Bit.Fabric.LandingPage.Client.Infrastructure.Services.NoSiteText>();
+            services.AddScoped<Bit.Fabric.LandingPage.Client.Infrastructure.Services.LandingAssistant>();
+            services.AddSingleton(sp => new Bit.Fabric.LandingPage.Client.Infrastructure.LandingAddresses(sp.GetRequiredService<IConfiguration>()));
 
             services.AddScoped<WorkbenchPushNotificationService>();
             services.AddScoped<IPushNotificationService>(sp => sp.GetRequiredService<WorkbenchPushNotificationService>());

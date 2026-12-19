@@ -31,6 +31,7 @@
         <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Web\Bit.Fabric.Client.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
         <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Windows\Bit.Fabric.Client.Windows.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
         <ProjectReference Include="..\Bit.Fabric.Server.Web\Bit.Fabric.Server.Web.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+        <ProjectReference Include="..\..\LandingPage\Bit.Fabric.LandingPage.Server\Bit.Fabric.LandingPage.Server.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
         <ProjectReference Include="..\Bit.Fabric.Server.Shared\Bit.Fabric.Server.Shared.csproj" />
         <ProjectReference Include="..\Bit.Fabric.Server.Api\Bit.Fabric.Server.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
     </ItemGroup>

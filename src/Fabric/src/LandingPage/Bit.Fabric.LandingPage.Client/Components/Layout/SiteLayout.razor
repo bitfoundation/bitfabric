@@ -1,0 +1,19 @@
+@* [mirror] the page around every page - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppShell.razor *@
+@inherits LayoutComponentBase
+
+@* TrackScrollState lifts the top bar and, where the browser can't follow the scroll in CSS, takes the bottom bar away
+   once the page leaves its top; the named scroll timeline lets the bottom bar follow the scroll (See LandingNavBar.razor.scss). *@
+<BitAppShell PersistScroll TrackScrollState ScrollPadding="5rem 0 4rem" Styles="@(new() { Main = "scroll-timeline:--app-scroll block" })">
+    <main id="main">
+        <LandingHeader />
+
+        <div class="body">
+            @Body
+        </div>
+
+        <LandingNavBar />
+    </main>
+</BitAppShell>
+
+<LandingAssistantPanel />

@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Workbench.Components.Pages.HomeDirections;
 
@@ -61,25 +61,25 @@ public partial class TrustDirection
 
     private DirectionTile[] Where =>
     [
-        new(BitIconName.Code, Localizer["Your repository"], AppLocalizer[nameof(AppStrings.AppHomeOwnCodeText)]),
+        new(BitIconName.Code, Localizer["Your repository"], LandingLocalizer[nameof(LandingStrings.AppHomeOwnCodeText)]),
         new(BitIconName.Server, Localizer["Your server"], Localizer["Any Linux server at a host you choose, Hetzner or Contabo in Europe for example, or one on your own premises."]),
-        new(BitIconName.Database, Localizer["Your users and their data"], AppLocalizer[nameof(AppStrings.AppHomeOwnUsersText)]),
-        new(BitIconName.Permissions, Localizer["Your keys"], AppLocalizer[nameof(AppStrings.AppHomeOwnKeysText)]),
+        new(BitIconName.Database, Localizer["Your users and their data"], LandingLocalizer[nameof(LandingStrings.AppHomeOwnUsersText)]),
+        new(BitIconName.Permissions, Localizer["Your keys"], LandingLocalizer[nameof(LandingStrings.AppHomeOwnKeysText)]),
         new(BitIconName.Robot, Localizer["Your AI"], Localizer["The agent and plan you already use, or a model on your own computer that keeps everything there."])
     ];
 
     private DirectionList[] IfWeStop =>
     [
-        new(AppLocalizer[nameof(AppStrings.AppHomeKeepsRunning)], DirectionMark.Good,
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunning)], DirectionMark.Good,
         [
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningApp)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningCode)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningPipeline)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningAI)]
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningApp)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningCode)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningPipeline)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningAI)]
         ]),
-        new(AppLocalizer[nameof(AppStrings.AppHomeStops)], DirectionMark.Bad,
-            [AppLocalizer[nameof(AppStrings.AppHomeStopsWhat)]],
-            AppLocalizer[nameof(AppStrings.AppHomeStopsHealth)])
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeStops)], DirectionMark.Bad,
+            [LandingLocalizer[nameof(LandingStrings.AppHomeStopsWhat)]],
+            LandingLocalizer[nameof(LandingStrings.AppHomeStopsHealth)])
     ];
 
     private DirectionTile[] Check =>
@@ -123,6 +123,6 @@ public partial class TrustDirection
         new(Localizer["What if bit Fabric is acquired, or stops?"],
             Localizer["Your app keeps running unchanged: the code is in your repository and the database on your server. Only monitoring, alerts and status pages stop, and any other monitor can read the same health report. Versions already published under MIT stay MIT."]),
         new(Localizer["Which AI sees my code?"],
-            AppLocalizer[nameof(AppStrings.AppHomeAnswerAISeesCode)])
+            LandingLocalizer[nameof(LandingStrings.AppHomeAnswerAISeesCode)])
     ];
 }

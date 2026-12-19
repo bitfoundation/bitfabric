@@ -1,6 +1,6 @@
 @inherits DirectionComponentBase
-@using Bit.Fabric.Client.Core.Components.Pages.Home
-@using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
 @* Day one, to the euro: Concept 2 of bitfabric-internal/specs/changes/2026-11-18-home-page-concepts.md. Production-ready on
    day one, and a bill that is a real site's, itemized, rather than a credit meter. *@
 
@@ -53,8 +53,8 @@
                             @if (tile.FilmId is { } filmId)
                             {
                                 <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.Play" IconOnly
-                                           Title="@AppLocalizer[nameof(AppStrings.AppHomeSeeHowWorks), tile.Title]"
-                                           AriaLabel="@AppLocalizer[nameof(AppStrings.AppHomeSeeHowWorks), tile.Title]"
+                                           Title="@LandingLocalizer[nameof(LandingStrings.AppHomeSeeHowWorks), tile.Title]"
+                                           AriaLabel="@LandingLocalizer[nameof(LandingStrings.AppHomeSeeHowWorks), tile.Title]"
                                            OnClick="() => Play(filmId, tile.Icon, tile.Title, tile.Text)" />
                             }
                         </li>
@@ -64,7 +64,7 @@
         }
     </div>
     <div class="eu-actions">
-        <BitButton Variant="BitVariant.Outline" Href="@PageUrls.Features">@AppLocalizer[nameof(AppStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
+        <BitButton Variant="BitVariant.Outline" Href="@PageUrls.Features">@LandingLocalizer[nameof(LandingStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
     </div>
 </DirectionBand>
 
@@ -74,7 +74,7 @@
 </DirectionBand>
 
 <DirectionBand Anchor="cost" Title="@Localizer["What it costs to run: this site's own bill"]"
-               Intro="@AppLocalizer[nameof(AppStrings.AppHomeCostIntro)]"
+               Intro="@LandingLocalizer[nameof(LandingStrings.AppHomeCostIntro)]"
                Note="@Localizer["That's bitfabric.co with every optional item on. Your minimum is the €4 server and a domain. Your AI plan comes on top, from $10 a month: Copilot Pro is $10, Claude Pro $20. The app stores cost money only if you publish there: Apple charges $99 a year, Google Play $25 once."]"
                NoteIcon="@BitIconName.Savings">
     <AppHomeCostCalculator HeadingElement="h3" />
@@ -89,8 +89,8 @@
     <DirectionTiles Items="Platforms" MinWidth="12rem" OnExplain="OnExplain" />
     <div class="eu-actions">
         <BitButton Variant="BitVariant.Outline" Href="@AppHomeNumbers.AdminPanelDemoUrl" Target="_blank" IconName="@BitIconName.OpenInNewWindow"
-                   Title="@AppLocalizer[nameof(AppStrings.AppHomeSeeDayOneTitle)]">
-            @AppLocalizer[nameof(AppStrings.AppHomeSeeDayOne)]
+                   Title="@LandingLocalizer[nameof(LandingStrings.AppHomeSeeDayOneTitle)]">
+            @LandingLocalizer[nameof(LandingStrings.AppHomeSeeDayOne)]
         </BitButton>
     </div>
 </DirectionBand>

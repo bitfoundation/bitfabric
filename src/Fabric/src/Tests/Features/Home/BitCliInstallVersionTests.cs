@@ -1,9 +1,9 @@
 using System.Net;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
-using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
-using Bit.Fabric.Server.Web;
-using Bit.Fabric.Server.Web.Infrastructure.Services;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
+using Bit.Fabric.LandingPage.Server;
+using Bit.Fabric.LandingPage.Server.Features.Install;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -75,12 +75,12 @@ public class BitCliInstallVersionTests
     private static TestServerBitCliInstallVersion Server(NuGetIndex nuGet, string[] listed, string? pinned = null)
     {
         var clock = new SettableClock();
-        var settings = new ServerWebSettings { Install = new() { BitCliVersion = pinned } };
+        var settings = new LandingServerSettings { Install = new() { BitCliVersion = pinned } };
 
         return new TestServerBitCliInstallVersion(new NuGetClients(nuGet), settings, clock) { Listed = listed };
     }
 
-    private sealed class TestServerBitCliInstallVersion(IHttpClientFactory httpClientFactory, ServerWebSettings settings, SettableClock clock)
+    private sealed class TestServerBitCliInstallVersion(IHttpClientFactory httpClientFactory, LandingServerSettings settings, SettableClock clock)
         : ServerBitCliInstallVersion(httpClientFactory, Microsoft.Extensions.Options.Options.Create(settings), clock, NullLogger<ServerBitCliInstallVersion>.Instance)
     {
         public SettableClock Clock { get; } = clock;
@@ -121,7 +121,7 @@ public class BitCliInstallVersionTests
         public HttpClient CreateClient(string name) => new(index, disposeHandler: false);
     }
 
-    private sealed class NullStringLocalizer : IStringLocalizer<AppStrings>
+    private sealed class NullStringLocalizer : IStringLocalizer<LandingStrings>
     {
         public LocalizedString this[string name] => new(name, name);
 

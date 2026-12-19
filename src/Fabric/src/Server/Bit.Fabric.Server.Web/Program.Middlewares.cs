@@ -128,8 +128,6 @@ public static partial class Program
 
             app.UseNoIndexHeader();
 
-            app.UseUnknownReleaseRedirection();
-
             app.UseStatusPageHostNames();
 
             app.UseOutputCache();
@@ -143,9 +141,6 @@ public static partial class Program
 
             // Server.Web's own settings, which the standalone api's answer cannot speak for.
             app.MapDeploymentConfiguration();
-
-            // The one-line installers the project wizard gives (See InstallerEndpoints)
-            app.MapInstallers();
 
             // Pre-rendering reads the access_token cookie, so the api calls that write it go through this host (See
             // RequestHeadersDelegatingHandler).
@@ -179,8 +174,6 @@ public static partial class Program
                     });
                 });
             }
-
-            app.UseSiteMap();
 
             app.MapAppSettingsCatalog();
 

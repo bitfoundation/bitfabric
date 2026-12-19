@@ -235,7 +235,6 @@ custom.aprof
 /src/Client/Bit.Fabric.Client.Core/wwwroot/scripts/app*.js
 /src/Workbench/wwwroot/scripts/workbench*.js
 /src/Workbench/wwwroot/scripts/axe.min.js
-/src/Workbench/wwwroot/images/icons/bit-icon-512.png
 /src/Client/Bit.Fabric.Client.Maui/Platforms/Android/google-services.json
 
 .env
@@ -257,3 +256,10 @@ efbundle.exe
 /deploy/*.env
 !/deploy/backup/
 
+# The app's fonts, icons and share image, which the landing page's build copies from the app
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/fonts/vazirmatn/
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/fonts/inter/
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/favicon.ico
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/images/icons/bit-icon-512.png
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/images/bit-logo.svg
+/src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/images/og/bit-fabric.png

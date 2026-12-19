@@ -1,6 +1,7 @@
 using System.Net;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
-using Bit.Fabric.Client.Films.Components;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.LandingPage.Films.Components;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -10,7 +11,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 /// read the films, and the interactive page doesn't build them"): the prerendered page carries each film's text in its
 /// card, hidden, and the interactive page builds a film only when its info button is pressed. Since 2026-11-18 the
 /// catalogue, with most films, is on /features, and the home page has eight of them, and a ninth card with a note. The app runs with prerendering on
-/// here, as production has it (Server.Web's appsettings.Production.json): only a prerendered page has anything for a
+/// here, as production has it: only a prerendered page has anything for a
 /// crawler.
 /// </summary>
 [TestClass]
@@ -39,7 +40,7 @@ public partial class HomePageSeoTests
     /// </summary>
     private static readonly (string Card, string[] Lines)[] MoreInfos =
     [
-        ("libraries", [AppStrings.AppHomeAnyLibraryLead, AppStrings.AppHomeAnyLibraryCSharp, AppStrings.AppHomeAnyLibraryJavaScript, AppStrings.AppHomeAnyLibraryJavaAndKotlin, AppStrings.AppHomeAnyLibraryObjectiveC, AppStrings.AppHomeAddingALibraryTakesALittleSetup])
+        ("libraries", [LandingStrings.AppHomeAnyLibraryLead, LandingStrings.AppHomeAnyLibraryCSharp, LandingStrings.AppHomeAnyLibraryJavaScript, LandingStrings.AppHomeAnyLibraryJavaAndKotlin, LandingStrings.AppHomeAnyLibraryObjectiveC, LandingStrings.AppHomeAddingALibraryTakesALittleSetup])
     ];
 
     public TestContext TestContext { get; set; } = default!;
@@ -63,20 +64,20 @@ public partial class HomePageSeoTests
         AssertHasStatusNoticeNote(features);
 
         // The pictures come once the page is interactive and their band nears the screen, so a crawler reads what they say as a plain list
-        Assert.IsTrue(Contains(features, AppStrings.AppHomeGoingLiveServedText), "The going live picture's words are in the page.");
-        Assert.IsTrue(Contains(features, AppStrings.AppHomeProtectionFrontText), "The protection picture's words are in the page.");
+        Assert.IsTrue(Contains(features, LandingStrings.AppHomeGoingLiveServedText), "The going live picture's words are in the page.");
+        Assert.IsTrue(Contains(features, LandingStrings.AppHomeProtectionFrontText), "The protection picture's words are in the page.");
 
         // Closed, the showcase's accordion hands its panel to the browser as hidden="until-found", so its cards are in the page
         Assert.Contains("hidden=\"until-found\"", features, "The showcase's panel is in the page, closed.");
-        foreach (var title in new[] { AppStrings.AppHomeDataGrid, AppStrings.AppHomeFullCalendar, AppStrings.AppHomeMap, AppStrings.AppHomePdfViewer, AppStrings.AppHomeCharts, AppStrings.AppHomeFileUpload, AppStrings.AppHomeResourceTimeline })
+        foreach (var title in new[] { LandingStrings.AppHomeDataGrid, LandingStrings.AppHomeFullCalendar, LandingStrings.AppHomeMap, LandingStrings.AppHomePdfViewer, LandingStrings.AppHomeCharts, LandingStrings.AppHomeFileUpload, LandingStrings.AppHomeResourceTimeline })
         {
             Assert.IsTrue(Contains(features, title), $"The {title} card is in the page.");
         }
 
         // A card's More info: a toggle that says it is closed and which part it opens, and that part, closed but in the page
         var page = new AngleSharp.Html.Parser.HtmlParser().ParseDocument(features);
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
-        var markdown = await client.GetStringAsync($"{PageUrls.Features}.txt", TestContext.CancellationToken);
+        using var client = new HttpClient { BaseAddress = server.Address };
+        var markdown = await client.GetStringAsync($"{LandingRoutes.Features}.txt", TestContext.CancellationToken);
         foreach (var (card, lines) in MoreInfos)
         {
             var id = $"ah-more-{card}";
@@ -103,8 +104,8 @@ public partial class HomePageSeoTests
         AssertHasFilmsText(server, home, HomeFilms);
         AssertHasStatusNoticeNote(home);
         // The numbers in the answers are AppHomeNumbers', the ones under the hero, not a copy in each language
-        var builtOn = string.Format(AppStrings.AppHomeAnswerBuiltOn, AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads);
-        foreach (var answer in new[] { AppStrings.AppHomeAnswerAISeesCode, AppStrings.AppHomeAnswerDeveloper, AppStrings.AppHomeAnswerSetup, AppStrings.AppHomeAnswerRunning, builtOn, AppStrings.AppHomeAnswerMac })
+        var builtOn = string.Format(LandingStrings.AppHomeAnswerBuiltOn, AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads);
+        foreach (var answer in new[] { LandingStrings.AppHomeAnswerAISeesCode, LandingStrings.AppHomeAnswerDeveloper, LandingStrings.AppHomeAnswerSetup, LandingStrings.AppHomeAnswerRunning, builtOn, LandingStrings.AppHomeAnswerMac })
         {
             Assert.IsTrue(Contains(home, answer), $"The answer \"{answer}\" is in the page, though its question is closed.");
         }
@@ -125,8 +126,8 @@ public partial class HomePageSeoTests
 
         foreach (var path in new[]
         {
-            "/en-US/", $"/en-US{PageUrls.Contents}", $"/en-US{PageUrls.Features}", $"/en-US{PageUrls.Pricing}", $"/en-US{PageUrls.Trust}", $"/en-US{PageUrls.Cli}",
-            $"/en-US{PageUrls.About}", $"/en-US{PageUrls.Compare}", $"/en-US{PageUrls.CompareLovable}", $"/en-US{PageUrls.NewProject}", $"/en-US{PageUrls.SetupProject}", $"/en-US{PageUrls.Terms}"
+            "/en-US/", $"/en-US{LandingRoutes.Contents}", $"/en-US{LandingRoutes.Features}", $"/en-US{LandingRoutes.Pricing}", $"/en-US{LandingRoutes.Trust}", $"/en-US{LandingRoutes.Cli}",
+            $"/en-US{LandingRoutes.About}", $"/en-US{LandingRoutes.Compare}", $"/en-US{LandingRoutes.CompareLovable}", $"/en-US{LandingRoutes.NewProject}", $"/en-US{LandingRoutes.SetupProject}", $"/en-US{LandingRoutes.Terms}"
         })
         {
             var head = Head(await GetPage(server, TelegramBot, path));
@@ -149,21 +150,21 @@ public partial class HomePageSeoTests
         }
     }
 
-    private async Task<AppTestServer> StartPrerenderingServer()
+    private async Task<LandingTestServer> StartPrerenderingServer()
     {
-        var server = new AppTestServer();
+        var server = new LandingTestServer();
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:PrerenderEnabled"] = "true")
             .Start(TestContext.CancellationToken);
         return server;
     }
 
-    private Task<string> GetHomePage(AppTestServer server, string userAgent) => GetPage(server, userAgent, "/en-US/");
+    private Task<string> GetHomePage(LandingTestServer server, string userAgent) => GetPage(server, userAgent, "/en-US/");
 
-    private Task<string> GetFeaturesPage(AppTestServer server, string userAgent) => GetPage(server, userAgent, $"/en-US{PageUrls.Features}");
+    private Task<string> GetFeaturesPage(LandingTestServer server, string userAgent) => GetPage(server, userAgent, $"/en-US{LandingRoutes.Features}");
 
-    private async Task<string> GetPage(AppTestServer server, string userAgent, string path)
+    private async Task<string> GetPage(LandingTestServer server, string userAgent, string path)
     {
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient { BaseAddress = server.Address };
         client.DefaultRequestHeaders.UserAgent.ParseAdd(userAgent);
 
         using var response = await client.GetAsync(path, TestContext.CancellationToken);
@@ -176,7 +177,7 @@ public partial class HomePageSeoTests
     /// Every scene's caption of a few films, in English. The page runs one caption into the next (See HomePage.TextOf), so
     /// each is looked for without the dots it ends or starts with.
     /// </summary>
-    private static void AssertHasFilmsText(AppTestServer server, string html, string[] films)
+    private static void AssertHasFilmsText(LandingTestServer server, string html, string[] films)
     {
         foreach (var film in films)
         {
@@ -187,11 +188,11 @@ public partial class HomePageSeoTests
         }
     }
 
-    private static AppHomeFilmScene[] ScenesOf(AppTestServer server, string film)
+    private static AppHomeFilmScene[] ScenesOf(LandingTestServer server, string film)
     {
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
 
-        return new AppHomeFilms(server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>()).Of(film);
+        return new AppHomeFilms(server.App.Services.GetRequiredService<IStringLocalizer<LandingStrings>>()).Of(film);
     }
 
     private static string? Match(string html, string pattern) =>
@@ -203,7 +204,7 @@ public partial class HomePageSeoTests
     /// <summary>The status notice's card has a note rather than a film, and a crawler reads it the same way.</summary>
     private static void AssertHasStatusNoticeNote(string html)
     {
-        foreach (var line in new[] { AppStrings.AppHomeDayOneStatusNotice, AppStrings.AppHomeStatusNoticeLead, AppStrings.AppHomeStatusNoticeWhen, AppStrings.AppHomeStatusNoticeAfter })
+        foreach (var line in new[] { LandingStrings.AppHomeDayOneStatusNotice, LandingStrings.AppHomeStatusNoticeLead, LandingStrings.AppHomeStatusNoticeWhen, LandingStrings.AppHomeStatusNoticeAfter })
         {
             Assert.IsTrue(Contains(html, line), $"The status notice's \"{line}\" is in the page.");
         }

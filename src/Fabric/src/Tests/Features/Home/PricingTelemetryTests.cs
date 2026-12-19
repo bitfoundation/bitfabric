@@ -1,5 +1,5 @@
 using Bit.Belemetry;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;

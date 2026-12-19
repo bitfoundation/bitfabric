@@ -5,7 +5,9 @@
     <ChildContent>
         <Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFoundPage)" OnNavigateAsync="OnNavigateAsync">
             <Found Context="routeData">
-                <RouteView RouteData="routeData" DefaultLayout="typeof(SiteLayout)" />
+                <CascadingValue Value="routeData">
+                    <RouteView RouteData="routeData" DefaultLayout="typeof(SiteLayout)" />
+                </CascadingValue>
                 <FocusOnNavigate RouteData="routeData" Selector="h1" />
             </Found>
         </Router>

@@ -213,10 +213,22 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           # The pages and the apps post their telemetry to the web app's own address, whose /v1/ paths go to the dashboard.
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
+          # The landing page, where the app's links to its public pages go.
+          LandingPageUrl: ${{ vars.LANDING_PAGE_ADDRESS }}
           # Every app, the server and the clients alike: the clients read no setting at run time. Only the Production
           # environment has this secret, so Test's apps send to its dashboard alone.
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           AdsPushVapid.PublicKey: ${{ secrets.PUBLIC_VAPIDKEY }}
+
+      # The landing page links its sign-in to the web app and posts its telemetry to its own address, whose /v1/ paths go
+      # to the dashboard as well.
+      - name: Update the landing page's appsettings.json
+        uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
+        with:
+          files: 'src/Fabric/src/LandingPage/**/appsettings*json'
+        env:
+          WebAppUrl: ${{ vars.SERVER_ADDRESS }}
+          Belemetry.OtlpEndpoint: ${{ vars.LANDING_PAGE_ADDRESS }}
 
       # The app link files name the apps that may open the site's links and use its passkeys. Each environment's site names
       # only its own app, APP_ID, with the fingerprint read from the key its Android app is signed with.
@@ -371,6 +383,7 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
+          LandingPageUrl: ${{ vars.LANDING_PAGE_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
           WindowsUpdate.FilesUrl: ${{ vars.WINDOWS_UPDATE_FILES_URL }}
 
@@ -517,6 +530,7 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
+          LandingPageUrl: ${{ vars.LANDING_PAGE_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
       # Native AOT compiles the app once for each Android ABI.
@@ -608,6 +622,7 @@ jobs:
           ServerAddress: ${{ vars.SERVER_API_ADDRESS || vars.SERVER_ADDRESS }}
           WebAppUrl: ${{ vars.SERVER_ADDRESS }}
           Belemetry.OtlpEndpoint: ${{ vars.SERVER_ADDRESS }}
+          LandingPageUrl: ${{ vars.LANDING_PAGE_ADDRESS }}
           ApplicationInsights.ConnectionString: ${{ secrets.APPLICATION_INSIGHTS_CONNECTION_STRING }}
 
       - name: Import Code-Signing Certificates

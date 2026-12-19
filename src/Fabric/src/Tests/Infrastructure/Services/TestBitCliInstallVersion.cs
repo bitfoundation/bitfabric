@@ -1,8 +1,8 @@
-using Bit.Fabric.Client.Core.Infrastructure.Services.Contracts;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Infrastructure.Services;
 
-/// <summary>The version the test server's lines install bit CLI at, so no test asks nuget.org (See ServerBitCliInstallVersion).</summary>
+/// <summary>The version the test server's lines install bit CLI at, so no test asks nuget.org (See the landing page's ServerBitCliInstallVersion).</summary>
 public class TestBitCliInstallVersion : IBitCliInstallVersion
 {
     public const string Version = "11.0.0-pre-26";

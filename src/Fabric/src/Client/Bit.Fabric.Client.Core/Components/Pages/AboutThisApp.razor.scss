@@ -1,0 +1,7 @@
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+.about-this-app {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: $bit-spacing-card-md;
+}

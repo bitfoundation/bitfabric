@@ -1,5 +1,7 @@
 namespace Bit.Fabric.Shared;
 
+// [mirror] bit Fabric's public MCP server - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Api/PublicMcp.cs
 /// <summary>
 /// bit Fabric's public MCP server, on the api's own address, and the two tools a customer's own AI evaluates bit Fabric with
 /// there, with no sign-in (bitfabric-internal/specs/home-page.md, "The AI evaluation"). Server.Api serves them (DocsMcpServer,

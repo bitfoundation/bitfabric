@@ -2,7 +2,8 @@
 
 <header>
     <BitStack Horizontal Gap="0.5rem" VerticalAlign="BitAlignment.Center">
-        <BitLink NoUnderline Href="@PageUrls.Home" PreventDefault OnClick="HandleGoHomeLink">
+        @* The site's home page, on the landing page: the app's own address leads to this sign-in *@
+        <BitLink NoUnderline Href="@clientCoreSettings.SiteUrl(PageUrls.Home)">
             <BitStack Horizontal Gap="0.5rem" VerticalAlign="BitAlignment.Center">
                 <BitIcon IconName="@(BitIconName.Home)" Size="BitSize.Small" />
                 <BitText Typography="BitTypography.Body2">@Localizer[nameof(AppStrings.BackToHome)]</BitText>

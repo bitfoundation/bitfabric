@@ -9,6 +9,7 @@ public partial class IdentityHeader : AppComponentBase
 
     [AutoInject] private ThemeService themeService = default!;
     [AutoInject] private CultureService cultureService = default!;
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
 
 
     private BitDropdownItem<string>[] cultures = default!;
@@ -34,11 +35,6 @@ public partial class IdentityHeader : AppComponentBase
         }
     }
 
-
-    private async Task HandleGoHomeLink()
-    {
-        NavigationManager.NavigateTo(PageUrls.Home, replace: true);
-    }
 
     private async Task ToggleTheme()
     {

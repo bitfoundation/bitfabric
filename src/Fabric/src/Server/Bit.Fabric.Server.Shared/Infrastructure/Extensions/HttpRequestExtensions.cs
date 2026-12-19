@@ -1,3 +1,5 @@
+// [mirror] crawler and benchmark detection - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Extensions/HttpContextExtensions.cs
 using Microsoft.Net.Http.Headers;
 
 namespace Microsoft.AspNetCore.Http;

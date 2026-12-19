@@ -47,31 +47,31 @@ public class VisitorPreferencesTests : AppPageTest
             using var httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { BaseAddress = server.WebAppAddress };
             var defaultCulture = CultureInfoManager.DefaultCulture.Name;
 
-            await AssertRedirectsTo(httpClient, PageUrls.Terms, $"/{defaultCulture}{PageUrls.Terms}");
+            await AssertRedirectsTo(httpClient, PageUrls.About, $"/{defaultCulture}{PageUrls.About}");
             await AssertRedirectsTo(httpClient, "/", $"/{defaultCulture}/");
 
             if (pickedCulture is not null)
             {
-                await AssertRedirectsTo(httpClient, PageUrls.Terms, $"/{pickedCulture.Name}{PageUrls.Terms}", cookieCulture: pickedCulture.Name, acceptLanguage: "sv-SE");
+                await AssertRedirectsTo(httpClient, PageUrls.About, $"/{pickedCulture.Name}{PageUrls.About}", cookieCulture: pickedCulture.Name, acceptLanguage: "sv-SE");
 
                 // A browser that names only the language, not its region, still gets its language.
-                await AssertRedirectsTo(httpClient, PageUrls.Terms, $"/{pickedCulture.Name}{PageUrls.Terms}", acceptLanguage: pickedCulture.TwoLetterISOLanguageName);
+                await AssertRedirectsTo(httpClient, PageUrls.About, $"/{pickedCulture.Name}{PageUrls.About}", acceptLanguage: pickedCulture.TwoLetterISOLanguageName);
 
                 // A shared link that names its language opens in it for everyone, whatever they prefer.
-                using var inPlace = await Send(httpClient, $"/{pickedCulture.Name}{PageUrls.Terms}", cookieCulture: defaultCulture, acceptLanguage: "de-DE");
+                using var inPlace = await Send(httpClient, $"/{pickedCulture.Name}{PageUrls.About}", cookieCulture: defaultCulture, acceptLanguage: "de-DE");
                 Assert.AreEqual(HttpStatusCode.OK, inPlace.StatusCode, "A link that names its language is redirected again.");
             }
 
-            using (var redirect = await Send(httpClient, PageUrls.Terms))
+            using (var redirect = await Send(httpClient, PageUrls.About))
             {
                 var isNoStore = redirect.Headers.CacheControl?.NoStore is true;
                 Assert.IsTrue(isNoStore, "The redirect to a visitor's language can be cached, and then sends everyone to the first visitor's language.");
             }
 
             // An api call, a file, the service worker's app shell and the jobs dashboard aren't pages: redirected, they break.
-            using (var sitemap = await Send(httpClient, "/sitemap.xml", cookieCulture: pickedCulture?.Name ?? defaultCulture))
+            using (var robots = await Send(httpClient, "/robots.txt", cookieCulture: pickedCulture?.Name ?? defaultCulture))
             {
-                Assert.AreEqual(HttpStatusCode.OK, sitemap.StatusCode, "A file is redirected to a language.");
+                Assert.AreEqual(HttpStatusCode.OK, robots.StatusCode, "A file is redirected to a language.");
             }
 
             using (var appShell = await Send(httpClient, "/?no-prerender=true"))
@@ -80,7 +80,7 @@ public class VisitorPreferencesTests : AppPageTest
             }
         }
 
-        await Page.GotoAsync(server.WebAppAddress.ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
 
         var language = browserCulture ?? CultureInfoManager.DefaultCulture;
@@ -127,7 +127,7 @@ public class VisitorPreferencesTests : AppPageTest
         await ExpectCulture(pickedCulture);
 
         // A link that names no language: the picked one outranks the browser's.
-        await Page.GotoAsync(server.WebAppAddress.ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
         await ExpectCulture(pickedCulture);
     }

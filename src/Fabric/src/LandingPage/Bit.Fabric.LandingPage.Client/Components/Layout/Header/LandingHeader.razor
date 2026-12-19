@@ -1,0 +1,12 @@
+@* [mirror] the top of every page - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/Header.razor *@
+@inherits LandingComponentBase
+
+<LandingTopBar Sections="sections"
+               HomeUrl="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.Home)"
+               GetStartedUrl="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.NewProject)"
+               SignInUrl="@addresses.InApp(LandingCultures.GetCurrentCultureUrl(LandingRoutes.SignIn))" />
+
+@* The page's title, which LandingPageData puts here; a page that gives none has a heading of its own, such as the home
+   page's hero *@
+<SectionOutlet SectionName="@LandingPageData.TitleSectionName" />

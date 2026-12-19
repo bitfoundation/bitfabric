@@ -20,11 +20,14 @@ public partial class ClientCoreSettings : SharedSettings
     public Uri? WebAppUrl { get; set; }
 
     /// <summary>
-    /// The installer of this environment's Windows app, which the CD uploads with its updates (See cd-template.yml), for the
-    /// home page's download link: Production's in appsettings.Production.json, and Test's in appsettings.Test.json and in
-    /// Development.
+    /// The landing page, bitfabric.co, which has the public pages - Features, Pricing, Terms and the rest - that the app links
+    /// to under the current culture.
     /// </summary>
-    public string? WindowsDownloadUrl { get; set; }
+    [Required]
+    public Uri LandingPageUrl { get; set; } = default!;
+
+    /// <summary>A public page of the landing page, such as <see cref="PageUrls.Pricing"/>, under the current culture.</summary>
+    public string SiteUrl(string url) => new Uri(LandingPageUrl, CultureInfoManager.GetCurrentCultureUrl(url).TrimStart('/')).ToString();
 
     /// <summary>
     /// The <c>summary.json</c> of the app's status page, such as bit Fabric's

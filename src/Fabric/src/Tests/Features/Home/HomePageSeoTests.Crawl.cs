@@ -1,8 +1,9 @@
 using System.Net;
 using System.Text.Json;
 using System.Xml.Linq;
-using Bit.Fabric.Client.Core.Components;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -15,7 +16,7 @@ public partial class HomePageSeoTests
 {
     /// <summary>The site's public pages, which the sitemap lists under every culture.</summary>
     private static readonly string[] PublicPages =
-        [PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cost, PageUrls.Cli, PageUrls.FeatureAudit, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms, PageUrls.PrivacyPolicy, PageUrls.About, .. ComparePages, .. ForPages, .. ReleasePages];
+        [LandingRoutes.Home, LandingRoutes.Features, LandingRoutes.Pricing, LandingRoutes.Trust, LandingRoutes.Cost, LandingRoutes.Cli, LandingRoutes.FeatureAudit, LandingRoutes.Contents, LandingRoutes.NewProject, LandingRoutes.SetupProject, LandingRoutes.Terms, LandingRoutes.PrivacyPolicy, LandingRoutes.About, .. ComparePages, .. ForPages, .. ReleasePages];
 
     /// <summary>
     /// Every public page of the site, those bit Fabric adds for each comparison, agent and version included, is in the sitemap,
@@ -40,7 +41,7 @@ public partial class HomePageSeoTests
     public async Task TheFeaturesPagesJsonLd_Should_NameItsBands_ByTheirAddressesOnThePage()
     {
         await using var server = await StartPrerenderingServer();
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        var origin = server.Address.ToString().TrimEnd('/');
 
         var html = await GetFeaturesPage(server, Googlebot);
         using var document = JsonDocument.Parse(JsonLdOf(html));
@@ -52,12 +53,12 @@ public partial class HomePageSeoTests
         foreach (var band in bands)
         {
             var url = band.GetProperty("url").GetString()!;
-            Assert.StartsWith($"{origin}/en-US{PageUrls.Features}#", url);
+            Assert.StartsWith($"{origin}/en-US{LandingRoutes.Features}#", url);
             Assert.Contains($"id=\"{url.Split('#')[1]}\"", html, $"{url} leads to a band of the page.");
         }
 
         var crumbs = graph[2].GetProperty("itemListElement").EnumerateArray().Select(crumb => crumb.GetProperty("item").GetString()).ToArray();
-        Assert.AreSequenceEqual(new[] { $"{origin}/en-US/", $"{origin}/en-US{PageUrls.Features}" }, crumbs);
+        Assert.AreSequenceEqual(new[] { $"{origin}/en-US/", $"{origin}/en-US{LandingRoutes.Features}" }, crumbs);
     }
 
     /// <summary>
@@ -71,7 +72,7 @@ public partial class HomePageSeoTests
 
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
-            foreach (var path in new[] { $"/{culture}{PageUrls.Terms}", $"/{culture}{PageUrls.Trust}", $"/{culture}{PageUrls.About}" })
+            foreach (var path in new[] { $"/{culture}{LandingRoutes.Terms}", $"/{culture}{LandingRoutes.Trust}", $"/{culture}{LandingRoutes.About}" })
             {
                 var page = WithoutScripts(await GetPage(server, Googlebot, path));
                 foreach (var text in new[] { FabricSite.LegalName, FabricSite.Address, FabricSite.KvkNumber, FabricSite.VatNumber })
@@ -99,18 +100,18 @@ public partial class HomePageSeoTests
 
         Assert.AreEqual($"mailto:{FabricSite.Email}", fields["Contact"]);
         Assert.AreEqual("en, fa", fields["Preferred-Languages"]);
-        Assert.AreEqual(new Uri(server.WebAppAddress, ".well-known/security.txt").ToString(), fields["Canonical"]);
+        Assert.AreEqual(new Uri(server.Address, ".well-known/security.txt").ToString(), fields["Canonical"]);
 
-        // RFC 9116 asks for less than a year ahead. When this fails, Server.Web/Seo/security.txt needs a new Expires.
+        // RFC 9116 asks for less than a year ahead. When this fails, LandingPage.Server/Features/Seo/security.txt needs a new Expires.
         var expires = DateTimeOffset.Parse(fields["Expires"], CultureInfo.InvariantCulture);
-        Assert.IsGreaterThan(DateTimeOffset.UtcNow, expires, "security.txt has expired: give Server.Web/Seo/security.txt a new Expires, less than a year ahead.");
+        Assert.IsGreaterThan(DateTimeOffset.UtcNow, expires, "security.txt has expired: give LandingPage.Server/Features/Seo/security.txt a new Expires, less than a year ahead.");
         Assert.IsLessThanOrEqualTo(DateTimeOffset.UtcNow.AddYears(1), expires, "Expires is less than a year ahead.");
     }
 
     /// <summary>
     /// A link on a public page carries the page's culture (bitfabric-internal/specs/home-page.md, 2026-11-19): a culture-less
     /// one redirected a crawler by its own language, to the default culture, so the Persian page's links led it to English
-    /// pages, through a redirect.
+    /// pages, through a redirect. Only the language menu leads to another language, to the same page.
     /// </summary>
     [TestMethod]
     public async Task TheLinksOfAPublicPage_Should_CarryItsCulture_AndAnswerWithoutARedirect()
@@ -122,7 +123,7 @@ public partial class HomePageSeoTests
 
         foreach (var culture in new[] { "en-US", "fa-IR" })
         {
-            foreach (var page in new[] { PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Trust, PageUrls.Cli, PageUrls.About, PageUrls.Contents, PageUrls.NewProject, PageUrls.SetupProject, PageUrls.Terms }.Concat(ComparePages).Concat(ReleasePages))
+            foreach (var page in new[] { LandingRoutes.Home, LandingRoutes.Features, LandingRoutes.Pricing, LandingRoutes.Trust, LandingRoutes.Cli, LandingRoutes.About, LandingRoutes.Contents, LandingRoutes.NewProject, LandingRoutes.SetupProject, LandingRoutes.Terms }.Concat(ComparePages).Concat(ReleasePages))
             {
                 var path = page is "/" ? $"/{culture}/" : $"/{culture}{page}";
                 var html = await GetPage(server, Googlebot, path);
@@ -135,10 +136,16 @@ public partial class HomePageSeoTests
 
                 foreach (var link in links)
                 {
-                    Assert.IsTrue(link == $"/{culture}/" || link.StartsWith($"/{culture}/", StringComparison.Ordinal) || link.StartsWith($"/{culture}#", StringComparison.Ordinal),
-                        $"{path} links to {link}, which a crawler would be redirected from.");
-
                     var target = link.Split('?', '#')[0];
+                    var linkCulture = LandingCultures.GetCultureInfo(target.Split('/', 3) is [_, var name, ..] ? name : null);
+
+                    Assert.IsNotNull(linkCulture, $"{path} links to {link}, which a crawler would be redirected from.");
+
+                    if (linkCulture.Name != culture)
+                    {
+                        Assert.AreEqual(page, LandingCultures.Split(target).Path, $"{path} links to {link}, another language's page.");
+                        continue;
+                    }
                     if (PublicPages.Contains(BarePath(target)) && checkedPages.Add(target))
                     {
                         using var response = await client.GetAsync(target, TestContext.CancellationToken);
@@ -158,12 +165,12 @@ public partial class HomePageSeoTests
     public async Task APage_Should_HaveOneAddress_AndALanguageOnlyAlternatePerLanguage()
     {
         await using var server = await StartPrerenderingServer();
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        var origin = server.Address.ToString().TrimEnd('/');
 
         foreach (var (path, canonical, bare) in new[]
         {
-            ($"/en-US{PageUrls.Features}/", $"{origin}/en-US{PageUrls.Features}", PageUrls.Features),
-            ($"/en-US{PageUrls.Features}", $"{origin}/en-US{PageUrls.Features}", PageUrls.Features),
+            ($"/en-US{LandingRoutes.Features}/", $"{origin}/en-US{LandingRoutes.Features}", LandingRoutes.Features),
+            ($"/en-US{LandingRoutes.Features}", $"{origin}/en-US{LandingRoutes.Features}", LandingRoutes.Features),
             ("/en-US", $"{origin}/en-US/", "/"),
             ("/en-US/", $"{origin}/en-US/", "/")
         })
@@ -186,15 +193,14 @@ public partial class HomePageSeoTests
     }
 
     /// <summary>
-    /// An address under /compare, /for or /releases that names no comparison, agent or version ends at the not-found page with
-    /// a 404, like any unknown address (bitfabric-internal/specs/home-page.md, 2026-11-20): those pages take any name from their
-    /// address, so Server.Web sends it there before it renders, and no page is rendered for it.
+    /// An address under /compare, /for or /releases that names no comparison, agent or version shows the not-found page with
+    /// a 404, like any unknown address (bitfabric-internal/specs/home-page.md, 2026-11-20).
     /// </summary>
     [TestMethod]
     public async Task AnAddressThatNamesNoComparisonAgentOrVersion_Should_EndAtTheNotFoundPage()
     {
         await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient(new HttpClientHandler { UseCookies = false }) { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient(new HttpClientHandler { UseCookies = false }) { BaseAddress = server.Address };
         client.DefaultRequestHeaders.UserAgent.ParseAdd(Googlebot);
 
         foreach (var path in new[]
@@ -206,38 +212,19 @@ public partial class HomePageSeoTests
         {
             using var response = await client.GetAsync(path, TestContext.CancellationToken);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
-            Assert.Contains(PageUrls.NotFound, response.RequestMessage!.RequestUri!.AbsolutePath, $"{path} ends at the not-found page.");
+            var notFoundTitle = LandingStrings.ResourceManager.GetString(nameof(LandingStrings.NotFoundTitle), LandingCultures.Split(response.RequestMessage!.RequestUri!.AbsolutePath).Culture);
+            Assert.Contains(notFoundTitle!, WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(TestContext.CancellationToken)), $"{path} shows the not-found page.");
         }
     }
 
-    /// <summary>
-    /// An address under /status that names no published status page answers 404 with the not-found page, which no search
-    /// engine indexes (bitfabric-internal/specs/monitoring.md, Status page): the page takes any name from its address, and
-    /// Google indexed <c>/status/{Slug}</c>, which answered 200, in every language.
-    /// </summary>
-    [TestMethod]
-    public async Task AnAddressThatNamesNoStatusPage_Should_AnswerNotFound()
-    {
-        await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient(new HttpClientHandler { UseCookies = false }) { BaseAddress = server.WebAppAddress };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(Googlebot);
-
-        foreach (var path in new[] { "/en-US/status/no-such-page", "/fa-IR/status/no-such-page", "/status/%7BSlug%7D" })
-        {
-            using var response = await client.GetAsync(path, TestContext.CancellationToken);
-            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode, $"{path} ends at {response.RequestMessage!.RequestUri} with {(int)response.StatusCode}.");
-            Assert.Contains("<title>404</title>", await response.Content.ReadAsStringAsync(TestContext.CancellationToken), $"{path} shows the not-found page.");
-        }
-    }
-
-    private static HttpClient NoRedirectClient(AppTestServer server) =>
-        new(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.WebAppAddress };
+    private static HttpClient NoRedirectClient(LandingTestServer server) =>
+        new(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = server.Address };
 
     /// <summary>The path without its culture segment: /en-US/features is /features, and /en-US/ is /.</summary>
     private static string BarePath(string path)
     {
         var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        var rest = segments.Length > 0 && CultureInfoManager.GetCultureInfo(segments[0]) is not null ? segments[1..] : segments;
+        var rest = segments.Length > 0 && LandingCultures.GetCultureInfo(segments[0]) is not null ? segments[1..] : segments;
         return $"/{string.Join('/', rest)}";
     }
 

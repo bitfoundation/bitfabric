@@ -36,7 +36,7 @@ public partial class PageCultureReachesTheCircuitTests : AppPageTest
             }).Start(TestContext.CancellationToken);
 
         await Page.SetExtraHTTPHeadersAsync(new Dictionary<string, string> { ["Accept-Language"] = CultureInfoManager.DefaultCulture.Name });
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"/{pageCulture.Name}{PageUrls.Terms}").ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"/{pageCulture.Name}{PageUrls.About}").ToString());
 
         Assert.AreEqual(pageCulture.Name, await circuitCulture.Task.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken),
             "The circuit runs in the culture of the page that started it.");

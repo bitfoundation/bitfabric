@@ -1,8 +1,9 @@
 using System.Net;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
-using Bit.Fabric.Client.Core.Components.Pages.Home.For.Data;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home.For.Data;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.LandingPage.Server.Features.Seo;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
-using Bit.Fabric.Server.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -26,8 +27,8 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
 
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        using var client = new HttpClient { BaseAddress = server.Address };
+        var origin = server.Address.ToString().TrimEnd('/');
 
         var pages = SitemapPages.All();
         Assert.IsNotEmpty(pages, "The sitemap's pages are the ones with a copy.");
@@ -56,9 +57,9 @@ public partial class HomePageSeoTests
             Assert.DoesNotMatchRegex(@"\]\(/", markdown, $"{url}'s links are absolute, so an agent can follow them.");
         }
 
-        var features = await client.GetStringAsync(PageMarkdown.MarkdownUrl(PageUrls.Features), TestContext.CancellationToken);
+        var features = await client.GetStringAsync(PageMarkdown.MarkdownUrl(LandingRoutes.Features), TestContext.CancellationToken);
         Assert.StartsWith("---\ntitle: ", features, "A copy starts with its page's title, description and address.");
-        Assert.Contains($"url: {origin}/en-US{PageUrls.Features}", features);
+        Assert.Contains($"url: {origin}/en-US{LandingRoutes.Features}", features);
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
@@ -77,13 +78,13 @@ public partial class HomePageSeoTests
         Assert.IsLessThan(LlmsFullMaxBytes, bytes, $"/llms-full.txt is {bytes} bytes.");
 
         // Its head names bit Fabric's public MCP server, which an evaluating AI asks first (2026-12-01)
-        var publicMcpLine = EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.ApiAppAddress));
+        var publicMcpLine = EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.AppServer.ApiAppAddress));
         Assert.Contains(publicMcpLine, full);
         Assert.IsLessThan(full.IndexOf("\n---\n", StringComparison.Ordinal), full.IndexOf(publicMcpLine, StringComparison.Ordinal), "It is in the head, before the first page.");
 
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
-        Assert.Contains(PublicMcp.Address(server.ApiAppAddress), llms, "llms.txt sends an evaluating AI to bit Fabric's public MCP server.");
+        Assert.Contains(PublicMcp.Address(server.AppServer.ApiAppAddress), llms, "llms.txt sends an evaluating AI to bit Fabric's public MCP server.");
     }
 
     /// <summary>
@@ -119,13 +120,13 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
-        var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
+        using var client = new HttpClient { BaseAddress = server.Address };
+        var origin = server.Address.ToString().TrimEnd('/');
+        var localizer = server.App.Services.GetRequiredService<IStringLocalizer<LandingStrings>>();
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
-        var sharedTiles = $"- ### bit Fabric\n\n  {AppStrings.ForCostFabricText}\n- ### {AppStrings.ForCostServerTitle}\n\n  {string.Format(AppStrings.ForCostServerValue, AppPricing.Server)}\n\n  {AppStrings.ForCostServerText}\n";
+        var sharedTiles = $"- ### bit Fabric\n\n  {LandingStrings.ForCostFabricText}\n- ### {LandingStrings.ForCostServerTitle}\n\n  {string.Format(LandingStrings.ForCostServerValue, AppPricing.Server)}\n\n  {LandingStrings.ForCostServerText}\n";
 
         foreach (var subject in ForHub.Pages(localizer))
         {
@@ -135,11 +136,11 @@ public partial class HomePageSeoTests
             var end = full.IndexOf("\n---\n\n---\n", start, StringComparison.Ordinal);
             var part = end < 0 ? full[start..] : full[start..end];
 
-            Assert.Contains($"## {AppStrings.ForCostTitle}\n", part, $"{page} keeps What it costs in /llms-full.txt.");
+            Assert.Contains($"## {LandingStrings.ForCostTitle}\n", part, $"{page} keeps What it costs in /llms-full.txt.");
             Assert.Contains(subject.Cost.Text, part, $"{page} keeps its own tile.");
             Assert.Contains(sharedTiles, part, $"{page} keeps bit Fabric's tile and the server's, each tile's words under its own heading.");
 
-            Assert.Contains($"## {AppStrings.ForSetupTitle}\n", part, $"{page} keeps How to start in /llms-full.txt.");
+            Assert.Contains($"## {LandingStrings.ForSetupTitle}\n", part, $"{page} keeps How to start in /llms-full.txt.");
             foreach (var step in ForShared.FirstSteps(localizer).Concat(subject.Steps))
             {
                 Assert.Contains($"### {step.Title}\n\n   {step.Text}", part, $"{page} keeps the step \"{step.Title}\".");
@@ -156,7 +157,7 @@ public partial class HomePageSeoTests
     public async Task LlmsFull_Should_GiveTheStoriesOnce_AndEverySourcesAddressApart()
     {
         await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient { BaseAddress = server.Address };
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
 
@@ -186,14 +187,14 @@ public partial class HomePageSeoTests
     public async Task LlmsFull_Should_BeAPageToo_OutOfSearch()
     {
         await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient { BaseAddress = server.Address };
 
         var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
         var parts = LlmsFullPage.Parts(full);
         Assert.HasCount(Regex.Matches(full, @"(?m)^url: ").Count, parts, "Each page of the file is a part of the page.");
         Assert.IsTrue(parts.All(part => part.Title.Length > 0 && part.Markdown.Length > 0 && part.Markdown.StartsWith("---", StringComparison.Ordinal) is false), "Each part has its title and its own text, without the rule before the next.");
 
-        using var response = await client.GetAsync($"/en-US{PageUrls.LlmsFull}", TestContext.CancellationToken);
+        using var response = await client.GetAsync($"/en-US{LandingRoutes.LlmsFull}", TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         Assert.Contains("noindex", string.Join(",", response.Headers.GetValues("X-Robots-Tag")), "Search engines index each page at its own address, not here.");
         var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);

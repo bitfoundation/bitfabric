@@ -26,19 +26,11 @@
         <ProjectReference Include="..\Bit.Fabric.Server.Shared\Bit.Fabric.Server.Shared.csproj" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
         <PackageReference Include="Yarp.ReverseProxy" />
-        <PackageReference Include="ReverseMarkdown" />
         <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" />
         <PackageReference Include="AspNetCore.HealthChecks.Uris" />
         <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Web\Bit.Fabric.Client.Web.csproj" />
         <ProjectReference Include="..\..\Client\Bit.Fabric.Client.Core\Bit.Fabric.Client.Core.csproj" />
         <!-- By referencing Client.Core in Server.Web project, you can build the Client.Web project just once and then unload it during development with Blazor Server, which significantly speeds up build times. -->
-    </ItemGroup>
-
-    <ItemGroup>
-        <!-- The one-line installers, served as text at /install.ps1 and /install.sh (InstallerEndpoints) -->
-        <EmbeddedResource Include="Installers\install.ps1;Installers\install.sh" LogicalName="Installers/%(Filename)%(Extension)" />
-        <!-- What /llms.txt and /.well-known/security.txt serve (WebApplicationExtensions.UseSiteMap) -->
-        <EmbeddedResource Include="Seo\llms.txt;Seo\security.txt" LogicalName="Seo/%(Filename)%(Extension)" />
     </ItemGroup>
 
     <ItemGroup Condition="'$(Environment)' != 'Development'">

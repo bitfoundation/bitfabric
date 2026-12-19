@@ -67,10 +67,10 @@ public partial class PromiseDirection
 
     private DirectionTile[] YourUsers =>
     [
-        new(BitIconName.Fingerprint, AppLocalizer[nameof(AppStrings.AppHomeDayOneIdentity)],
+        new(BitIconName.Fingerprint, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneIdentity)],
             Localizer["Accounts live in your own database, with no identity provider holding your users or charging per user."], FilmId: "two-step"),
         new(BitIconName.Insights, Localizer["Logs on your own server"], Localizer["Error logs and metrics are stored on your server, not ours."], FilmId: "telemetry"),
-        new(BitIconName.ShieldSolid, Localizer["GDPR tools built in"], AppLocalizer[nameof(AppStrings.AppHomeUsersChooseWhatTheyAllowDownload)], FilmId: "gdpr"),
+        new(BitIconName.ShieldSolid, Localizer["GDPR tools built in"], LandingLocalizer[nameof(LandingStrings.AppHomeUsersChooseWhatTheyAllowDownload)], FilmId: "gdpr"),
         new(BitIconName.Chat, Localizer["Your assistant, your key"], Localizer["Your app's AI assistant uses the provider and key you configure, and searches only what you let it."], FilmId: "focused"),
         new(BitIconName.Database, Localizer["The database you need"], Localizer["PostgreSQL by default, and SQL Server, MySQL or SQLite if a client needs another."])
     ];

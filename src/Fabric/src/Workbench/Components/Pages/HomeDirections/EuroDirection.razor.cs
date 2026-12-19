@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Workbench.Components.Pages.HomeDirections;
 
@@ -26,21 +26,21 @@ public partial class EuroDirection
     [
         new(Localizer["Your users"],
         [
-            new(BitIconName.Fingerprint, AppLocalizer[nameof(AppStrings.AppHomeDayOneIdentity)], AppLocalizer[nameof(AppStrings.AppHomeDayOneIdentityText)], FilmId: "two-step"),
+            new(BitIconName.Fingerprint, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneIdentity)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneIdentityText)], FilmId: "two-step"),
             new(BitIconName.Devices3, Localizer["A session per device"], Localizer["Each device has its own session, with a device limit if you want one."]),
             new(BitIconName.Permissions, Localizer["An extra check before sensitive actions"], Localizer["Users prove it's them again before what matters."], FilmId: "elevated")
         ]),
         new(Localizer["Your business"],
         [
-            new(BitIconName.Org, AppLocalizer[nameof(AppStrings.AppHomeManyCompaniesOneApp)], AppLocalizer[nameof(AppStrings.AppHomeDayOneTenantsText)], FilmId: "tenants"),
-            new(BitIconName.BarChartVerticalFill, AppLocalizer[nameof(AppStrings.NewProjectSummaryLiveDashboard)], AppLocalizer[nameof(AppStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)], FilmId: "admin-panel"),
-            new(BitIconName.ShieldSolid, Localizer["GDPR tools"], AppLocalizer[nameof(AppStrings.AppHomeUsersChooseWhatTheyAllowDownload)], FilmId: "gdpr")
+            new(BitIconName.Org, LandingLocalizer[nameof(LandingStrings.AppHomeManyCompaniesOneApp)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneTenantsText)], FilmId: "tenants"),
+            new(BitIconName.BarChartVerticalFill, LandingLocalizer[nameof(LandingStrings.NewProjectSummaryLiveDashboard)], LandingLocalizer[nameof(LandingStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)], FilmId: "admin-panel"),
+            new(BitIconName.ShieldSolid, Localizer["GDPR tools"], LandingLocalizer[nameof(LandingStrings.AppHomeUsersChooseWhatTheyAllowDownload)], FilmId: "gdpr")
         ]),
         new(Localizer["Your reach"],
         [
             new(BitIconName.Devices3, Localizer["Five platforms"], Localizer["Web, Android, iOS, Windows and macOS."]),
-            new(BitIconName.CloudDownload, Localizer["Offline sync"], AppLocalizer[nameof(AppStrings.AppHomeItKeepsWorkingWithoutAConnectionAnd)], FilmId: "offline"),
-            new(BitIconName.LocaleLanguage, AppLocalizer[nameof(AppStrings.AppHomeDayOneLanguages)], AppLocalizer[nameof(AppStrings.AppHomeDayOneLanguagesText)], FilmId: "rtl"),
+            new(BitIconName.CloudDownload, Localizer["Offline sync"], LandingLocalizer[nameof(LandingStrings.AppHomeItKeepsWorkingWithoutAConnectionAnd)], FilmId: "offline"),
+            new(BitIconName.LocaleLanguage, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneLanguages)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneLanguagesText)], FilmId: "rtl"),
             new(BitIconName.Ringer, Localizer["Email, SMS and push notifications"], Localizer["Your app reaches your users where they are."], FilmId: "push")
         ]),
         new(Localizer["Your releases"],
@@ -104,9 +104,9 @@ public partial class EuroDirection
     [
         new(Localizer["What will my monthly bill be?"],
             Localizer["Your AI plan, a server from about €4, a domain, and store accounts only if you publish to the stores."]),
-        new(AppLocalizer[nameof(AppStrings.AppHomeQuestionMac)], AppLocalizer[nameof(AppStrings.AppHomeAnswerMac)]),
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeQuestionMac)], LandingLocalizer[nameof(LandingStrings.AppHomeAnswerMac)]),
         new(Localizer["What does bit Fabric cost?"], Localizer["Starting with bit Fabric is free during the beta."]),
-        new(AppLocalizer[nameof(AppStrings.AppHomeQuestionBuiltOn)],
-            AppLocalizer[nameof(AppStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads])
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeQuestionBuiltOn)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeAnswerBuiltOn), AppHomeNumbers.GitHubStars, AppHomeNumbers.Contributors, AppHomeNumbers.Downloads])
     ];
 }

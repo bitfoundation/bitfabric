@@ -1,3 +1,5 @@
+// [mirror] the top of every page - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Header/LandingHeader.razor.cs
 namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 
 /// <summary>
@@ -12,6 +14,7 @@ public partial class Header : AppComponentBase
 
 
     [AutoInject] private History history = default!;
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
     [AutoInject] private SignInModalService signInModalService = default!;
 
 

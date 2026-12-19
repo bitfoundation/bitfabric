@@ -1,3 +1,5 @@
+// [mirror] the AI chat - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAssistantChat.razor.cs
 using System.Net;
 using System.Runtime.CompilerServices;
 using Bit.Fabric.Shared.Features.Attachments;

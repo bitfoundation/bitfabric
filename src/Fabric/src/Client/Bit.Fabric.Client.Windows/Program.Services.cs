@@ -1,7 +1,6 @@
 // [mirror] blazor hybrid DI registrations and logging setup - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Maui/MauiProgram.Services.cs
 
-using Bit.Bmotion;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Client.Windows.Infrastructure.Services;
 using Microsoft.Extensions.Logging;
@@ -17,8 +16,6 @@ public static partial class Program
         {
             // Services being registered here can get injected in windows project only.
             services.AddClientCoreProjectServices(configuration);
-            // bit Bmotion needs this everywhere but in WebAssembly, where the home page's pictures create its services once it's loaded
-            services.AddBitBmotionServices();
 
             services.AddScoped<IWebAuthnService, WindowsWebAuthnService>();
             services.AddScoped<IExternalNavigationService, WindowsExternalNavigationService>();

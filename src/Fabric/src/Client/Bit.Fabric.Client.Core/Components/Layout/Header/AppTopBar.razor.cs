@@ -1,3 +1,5 @@
+// [mirror] the top bar - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Header/LandingTopBar.razor.cs
 namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 
 /// <summary>

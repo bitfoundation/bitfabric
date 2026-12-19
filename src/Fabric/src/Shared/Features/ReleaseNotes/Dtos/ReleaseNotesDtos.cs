@@ -1,3 +1,5 @@
+// [mirror] the api's release notes DTOs - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Api/ReleaseNotesDtos.cs
 namespace Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 
 // bit Fabric's release notes (bitfabric-internal/specs/home-page.md, "The release notes"): each version's highlights in plain

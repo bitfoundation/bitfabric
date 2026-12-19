@@ -1,0 +1,57 @@
+@inherits ComponentBase
+@* Who makes bit Fabric, as two cards: the company as FabricSite holds it, and the team behind bit platform with the home page's
+   numbers. /trust and /about show it the same way, each under its own title. *@
+
+<div class="ahco">
+    <div class="ahco-card">
+        <BitText Typography="BitTypography.H6" Element="@HeadingElement" Id="ahco-company-title">@Localizer[nameof(LandingStrings.TrustCompany)]</BitText>
+        <dl class="ahco-facts" aria-labelledby="ahco-company-title">
+            @foreach (var (term, detail, url) in Company)
+            {
+                <div @key="term" class="ahco-fact">
+                    <dt>@term</dt>
+                    <dd>
+                        @if (url is null)
+                        {
+                            <bdi>@detail</bdi>
+                        }
+                        else
+                        {
+                            <BitLink Href="@url"><bdi>@detail</bdi></BitLink>
+                        }
+                    </dd>
+                </div>
+            }
+        </dl>
+    </div>
+    <div class="ahco-card">
+        <BitText Typography="BitTypography.H6" Element="@HeadingElement">@Localizer[nameof(LandingStrings.TrustTeam)]</BitText>
+        <ul class="ahco-numbers" aria-label="@Localizer[nameof(LandingStrings.AppHomeNumbersLabel)]">
+            @foreach (var (number, label, url) in AppHomeNumbers.Of(Localizer))
+            {
+                @* Isolated left to right, or a right-to-left page shows 120+ as +120. The stars link to the repository they count, the improvements a month to its monthly Pulse. *@
+                <li @key="label">@if (url is null)
+                    {
+                        <text><strong><bdi dir="ltr">@number</bdi></strong> @label</text>
+                    }
+                    else
+                    {
+                        <BitLink Href="@url" Target="_blank"><strong><bdi dir="ltr">@number</bdi></strong> @label</BitLink>
+                    }</li>
+            }
+        </ul>
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AppHomeBitFabricIsBuiltOnBitPlatformOpenOn)]</BitText>
+        @* The co-founders by their public profiles only, without names or photos *@
+        <BitText Typography="BitTypography.Subtitle2" Element="p" Id="ahco-founders-title" Class="ahco-founders-title">@Localizer[nameof(LandingStrings.TrustCoFounders)]</BitText>
+        <ol class="ahco-founders" aria-labelledby="ahco-founders-title">
+            @foreach (var (founder, index) in FabricSite.CoFounders.Select((founder, index) => (founder, index + 1)))
+            {
+                <li @key="founder.GitHub">
+                    <BitLink Href="@founder.GitHub" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "GitHub"]">GitHub</BitLink>
+                    <span aria-hidden="true">·</span>
+                    <BitLink Href="@founder.LinkedIn" AriaLabel="@Localizer[nameof(LandingStrings.TrustCoFounderOn), index, "LinkedIn"]">LinkedIn</BitLink>
+                </li>
+            }
+        </ol>
+    </div>
+</div>

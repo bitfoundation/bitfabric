@@ -26,7 +26,8 @@ public static class DockerComposePublishingExtensions
         /// </summary>
         public void ConfigureDockerComposePublishing(
             IResourceBuilder<DockerComposeEnvironmentResource> compose,
-            IResourceBuilder<ProjectResource> serverWebProject
+            IResourceBuilder<ProjectResource> serverWebProject,
+            IResourceBuilder<ProjectResource> landingPageProject
             , IResourceBuilder<ProjectResource> serverApiProject
             , IResourceBuilder<ContainerResource> lighthouse
             , IResourceBuilder<ProjectResource>? workbench = null
@@ -49,7 +50,7 @@ public static class DockerComposePublishingExtensions
             var apiProject = serverWebProject;
             apiProject = serverApiProject;
 
-            List<IResourceBuilder<ProjectResource>> projects = [serverWebProject];
+            List<IResourceBuilder<ProjectResource>> projects = [serverWebProject, landingPageProject];
             projects.Add(serverApiProject);
             // The Workbench, on Test only: served like the apps, with no settings of its own and no part in their swap.
             if (workbench is not null)

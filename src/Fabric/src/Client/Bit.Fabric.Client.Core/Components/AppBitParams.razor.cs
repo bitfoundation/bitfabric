@@ -1,3 +1,5 @@
+// [mirror] the component defaults every page gets - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Routes.razor.cs (only those of the components the landing page uses)
 namespace Bit.Fabric.Client.Core.Components;
 
 public partial class AppBitParams

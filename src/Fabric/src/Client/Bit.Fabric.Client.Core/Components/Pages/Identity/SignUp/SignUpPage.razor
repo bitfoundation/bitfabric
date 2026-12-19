@@ -95,7 +95,7 @@
             @if (FeatureSwitches.SignUp)
             {
                 <BitText Typography="BitTypography.Body2">
-                    @Localizer[nameof(AppStrings.AgreeToTermsMessage)] <BitLink Underlined Href="@PageUrls.Terms">@Localizer[nameof(AppStrings.Terms)]</BitLink>
+                    @Localizer[nameof(AppStrings.AgreeToTermsMessage)] <BitLink Underlined Href="@clientCoreSettings.SiteUrl(PageUrls.Terms)">@Localizer[nameof(AppStrings.Terms)]</BitLink>
                 </BitText>
             }
         </BitStack>

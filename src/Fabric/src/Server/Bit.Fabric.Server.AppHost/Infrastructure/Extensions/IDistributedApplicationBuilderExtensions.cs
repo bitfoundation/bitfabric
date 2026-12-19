@@ -144,7 +144,8 @@ public static class IDistributedApplicationBuilderExtensions
         /// gives it one when they ask.
         /// </summary>
         public void AddCloudflareTunnels(
-            IResourceBuilder<ProjectResource> serverWebProject
+            IResourceBuilder<ProjectResource> serverWebProject,
+            IResourceBuilder<ProjectResource> landingPageProject
             , IResourceBuilder<ProjectResource> serverApiProject
             )
         {
@@ -158,6 +159,7 @@ public static class IDistributedApplicationBuilderExtensions
             var tunnel = builder.AddCloudflareTunnelConnector("cloudflare-tunnel")
                 .PublishAsDockerComposeService((_, service) => service.Restart = "unless-stopped");
             serverWebProject.WithCloudflareTunnel(tunnel, hostname: "use-your-web-app-url-here.com", endpointName: "http", routeName: "serverweb-route");
+            landingPageProject.WithCloudflareTunnel(tunnel, hostname: "bitfabric.co", endpointName: "http", routeName: "landingpage-route");
             serverApiProject.WithCloudflareTunnel(tunnel, hostname: "use-your-api-server-url-here.com", endpointName: "http", routeName: "serverapi-route");
         }
 

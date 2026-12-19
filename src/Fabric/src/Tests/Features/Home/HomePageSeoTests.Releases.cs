@@ -1,6 +1,9 @@
 using System.Net;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
+using Bit.Fabric.LandingPage.Server.Features.Install;
+using Bit.Fabric.LandingPage.Server.Features.Seo;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
-using Bit.Fabric.Server.Web.Infrastructure.Services;
 using Microsoft.AspNetCore.Builder;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -13,7 +16,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 public partial class HomePageSeoTests
 {
     /// <summary>The list of versions, then a page per version, as the sitemap lists them.</summary>
-    private static string[] ReleasePages => [PageUrls.Releases, .. ReleaseNotesCatalog.All.Select(notes => PageUrls.Release(notes.Version))];
+    private static string[] ReleasePages => [LandingRoutes.Releases, .. ReleaseNotesCatalog.All.Select(notes => LandingRoutes.Release(notes.Version))];
 
     /// <summary>A version's page carries its highlights and the day the version came out, for a crawler that runs no script.</summary>
     [TestMethod]
@@ -24,7 +27,7 @@ public partial class HomePageSeoTests
 
         foreach (var notes in ReleaseNotesCatalog.All)
         {
-            var path = $"/en-US{PageUrls.Release(notes.Version)}";
+            var path = $"/en-US{LandingRoutes.Release(notes.Version)}";
             var html = await GetPage(server, Googlebot, path);
 
             var text = PlainText(html);
@@ -45,7 +48,7 @@ public partial class HomePageSeoTests
     public async Task TheInstallers_Should_InstallTheNewestBitCliTheReleaseNotesList()
     {
         await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient { BaseAddress = server.Address };
         var listed = string.Join(' ', ReleaseNotesCatalog.All.Take(InstallerEndpoints.MaxVersionsTried).Select(notes => notes.Version));
 
         var shell = await client.GetStringAsync("/install.sh", TestContext.CancellationToken);
@@ -67,7 +70,7 @@ public partial class HomePageSeoTests
     public async Task TheVersionTheManualLineInstalls_Should_BeServedForThePagesInTheBrowser()
     {
         await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient { BaseAddress = server.WebAppAddress };
+        using var client = new HttpClient { BaseAddress = server.Address };
 
         Assert.AreEqual(TestBitCliInstallVersion.Version, await client.GetStringAsync($"/{ClientBitCliInstallVersion.Path}", TestContext.CancellationToken));
     }

@@ -64,8 +64,6 @@ public static partial class IClientCoreServiceCollectionExtensions
             services.AddScoped<AccountSwitchService>();
             services.AddScoped<ImageEditorService>();
             services.AddScoped<IAuthTokenProvider, ClientSideAuthTokenProvider>();
-            services.AddScoped<ISiteText, NoSiteText>();
-            services.AddScoped<IBitCliInstallVersion, ClientBitCliInstallVersion>();
             services.AddScoped<IExternalNavigationService, DefaultExternalNavigationService>();
             services.AddScoped<FileSaveService>();
             services.AddScoped<ClearAppFilesService>();
