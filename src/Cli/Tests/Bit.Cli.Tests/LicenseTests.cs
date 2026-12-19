@@ -57,7 +57,7 @@ public class LicenseTests
         await license.RefreshAsync();
         Assert.AreEqual(Extension.LicenseNoticeKind.TrialEnding, license.Notice?.Kind);
         Assert.AreEqual(issued.AddDays(30), license.Notice!.Ends);
-        StringAssert.StartsWith(license.Notice.Link, $"https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+        StringAssert.StartsWith(license.Notice.Link, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
 
         cli.License.Clock = new Clock(issued.AddDays(31));
         await license.RefreshAsync();
@@ -73,7 +73,7 @@ public class LicenseTests
         using var project = await LicensedProject.CreateAsync();
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+        StringAssert.Contains(project.Host.Output, $"This project has no license yet. Get one, free: https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
     }
 
     /// <summary>
@@ -112,7 +112,7 @@ public class LicenseTests
         project.SaveLicense($"{parts[0]}.{System.Buffers.Text.Base64Url.EncodeToString(System.Text.Encoding.UTF8.GetBytes(payload))}.{parts[2]}");
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "The license in bit.json doesn't check out: it was changed, or bit Fabric didn't issue it. Get this project a new one, free: https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "The license in bit.json doesn't check out: it was changed, or bit Fabric didn't issue it. Get this project a new one, free: https://app.bitfabric.co/license?");
     }
 
     [TestMethod]
@@ -139,7 +139,7 @@ public class LicenseTests
         project.SaveLicense(project.Host.BitFabric.Sign(Guid.NewGuid(), project.FirstCommit, "free", issued, issued.AddDays(365)));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "The license in bit.json belongs to another project. Get this project its own, free: https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "The license in bit.json belongs to another project. Get this project its own, free: https://app.bitfabric.co/license?");
     }
 
     /// <summary>bit.json copied into another repository, with the project's id and license: its first commit isn't there.</summary>
@@ -157,7 +157,7 @@ public class LicenseTests
         copy.SaveLicense(license);
 
         Assert.AreEqual(CliApp.ExitFailed, await copy.Host.RunAsync(aCommand), copy.Host.Output);
-        StringAssert.Contains(copy.Host.Output, $"belongs to another project. Get this project its own, free: https://bitfabric.co/license?project=Contoso&id={original.Id:D}&commit={copy.FirstCommit}&code=");
+        StringAssert.Contains(copy.Host.Output, $"belongs to another project. Get this project its own, free: https://app.bitfabric.co/license?project=Contoso&id={original.Id:D}&commit={copy.FirstCommit}&code=");
     }
 
     /// <summary>The original's history fetched into the copy and grafted under its first commit, by a replace ref or the old grafts file.</summary>
@@ -214,9 +214,9 @@ public class LicenseTests
     [TestMethod]
     [DataRow(1, CommandRan, null)]
     [DataRow(13, CommandRan, null)]
-    [DataRow(20, CommandRan, "The project's trial ends in 11 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
-    [DataRow(29, CommandRan, "The project's trial ends in 2 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
-    [DataRow(31, CliApp.ExitFailed, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(20, CommandRan, "The project's trial ends in 11 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
+    [DataRow(29, CommandRan, "The project's trial ends in 2 days, on 1 December 2026. Get its license (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
+    [DataRow(31, CliApp.ExitFailed, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
     public async Task ATrial_Should_BeSilentForTwoWeeks_ThenSayWhenItEnds_ThenStop(int day, int exitCode, string? said)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -239,9 +239,9 @@ public class LicenseTests
 
     [TestMethod]
     [DataRow(300, CommandRan, null)]
-    [DataRow(340, CommandRan, "The project's license ends in 26 days, on 1 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
-    [DataRow(370, CommandRan, "The project's license ended on 1 November 2027, and bit keeps working until 15 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
-    [DataRow(380, CliApp.ExitFailed, "The project's license ended on 1 November 2027. Renew it (free for your first project with bit Fabric): https://bitfabric.co/license?")]
+    [DataRow(340, CommandRan, "The project's license ends in 26 days, on 1 November 2027. Renew it (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
+    [DataRow(370, CommandRan, "The project's license ended on 1 November 2027, and bit keeps working until 15 November 2027. Renew it (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
+    [DataRow(380, CliApp.ExitFailed, "The project's license ended on 1 November 2027. Renew it (free for your first project with bit Fabric): https://app.bitfabric.co/license?")]
     public async Task AFreeLicense_Should_SayWhenItEnds_AndKeepWorkingTwoWeeksAfter(int day, int exitCode, string? said)
     {
         if (await GitIdentity.GitAvailableAsync() is false)
@@ -273,7 +273,7 @@ public class LicenseTests
         project.SaveLicense(project.Sign("free", issued, issued.AddDays(365)));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "The license in bit.json is dated in the future. Check this computer's date, or get a new license, free: https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "The license in bit.json is dated in the future. Check this computer's date, or get a new license, free: https://app.bitfabric.co/license?");
     }
 
     [TestMethod]
@@ -317,7 +317,7 @@ public class LicenseTests
 
         Assert.AreEqual(0, await project.Host.RunAsync("license"), project.Host.Output);
         StringAssert.Contains(project.Host.FlatOutput, "A trial, until 1 December 2026.");
-        StringAssert.Contains(project.Host.Output, $"https://bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
+        StringAssert.Contains(project.Host.Output, $"https://app.bitfabric.co/license?project=Contoso&id={project.Id:D}&commit={project.FirstCommit}&code=");
     }
 
     /// <summary>At a terminal, bit waits for the license the link's page issues, saves it, and the command goes on.</summary>
@@ -351,7 +351,7 @@ public class LicenseTests
         project.Host.BitFabric.NextClaim = project.Sign("free", issued, issued.AddDays(365));
 
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "Get one, free: https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "Get one, free: https://app.bitfabric.co/license?");
         Assert.IsEmpty(project.Host.BitFabric.Requests);
         Assert.IsNull(project.ReadBitJson()["license"]);
     }
@@ -404,7 +404,7 @@ public class LicenseTests
         await project.Host.RunAsync("license");
 
         var id = Guid.Parse(project.ReadBitJson()["projectId"]!.GetValue<string>());
-        StringAssert.Contains(project.Host.Output, $"Get one, free: https://bitfabric.co/license?project=Contoso&id={id:D}&commit=");
+        StringAssert.Contains(project.Host.Output, $"Get one, free: https://app.bitfabric.co/license?project=Contoso&id={id:D}&commit=");
     }
 
     /// <summary>A project made before licenses never had an id.</summary>
@@ -649,7 +649,7 @@ public class LicenseTests
 
         Assert.AreEqual(variable is not null, project.Host.Environment.IsCI);
         Assert.AreEqual(CliApp.ExitFailed, await project.Host.RunAsync(aCommand), project.Host.Output);
-        StringAssert.Contains(project.Host.Output, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://bitfabric.co/license?");
+        StringAssert.Contains(project.Host.Output, "The project's trial has ended. Get its license (free for your first project with bit Fabric): https://app.bitfabric.co/license?");
     }
 
     /// <summary>
@@ -687,13 +687,13 @@ public class LicenseTests
         host.Services.License.ChecksCommands = true;
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync([.. aCommand, "--project", directory]), host.Output);
-        StringAssert.Contains(host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={theirs:D}&commit=");
+        StringAssert.Contains(host.Output, $"This project has no license yet. Get one, free: https://app.bitfabric.co/license?project=Contoso&id={theirs:D}&commit=");
 
         bitJson["license"] = theirTrial;
         File.WriteAllText(bitJsonPath, bitJson.ToJsonString());
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync([.. aCommand, "--project", directory]), host.Output);
-        StringAssert.Contains(host.Output, "The license in bit.json belongs to another project. Get this project its own, free: https://bitfabric.co/license?");
+        StringAssert.Contains(host.Output, "The license in bit.json belongs to another project. Get this project its own, free: https://app.bitfabric.co/license?");
     }
 
     /// <summary>
@@ -718,7 +718,7 @@ public class LicenseTests
         Assert.AreEqual(CommandRan, await demo.Host.RunAsync(aCommand), demo.Host.Output);
 
         Assert.AreEqual(CliApp.ExitFailed, await reproduced.Host.RunAsync(aCommand), reproduced.Host.Output);
-        StringAssert.Contains(reproduced.Host.Output, $"This project has no license yet. Get one, free: https://bitfabric.co/license?project=Contoso&id={demoId:D}&commit={reproduced.FirstCommit}&code=");
+        StringAssert.Contains(reproduced.Host.Output, $"This project has no license yet. Get one, free: https://app.bitfabric.co/license?project=Contoso&id={demoId:D}&commit={reproduced.FirstCommit}&code=");
     }
 
     [TestMethod]

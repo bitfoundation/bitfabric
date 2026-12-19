@@ -33,7 +33,7 @@ public partial class LicenseBanner
                 Actions.Notify(new(L["That license doesn't check out"], L["Get a new one on the same page."], BitColor.Warning));
                 break;
             case LicenseWait.NoneCame:
-                Actions.Notify(new(L["No license came in 10 minutes"], L["Press the button again once bitfabric.co has made it."], BitColor.Warning));
+                Actions.Notify(new(L["No license came in 10 minutes"], L["Press the button again once app.bitfabric.co has made it."], BitColor.Warning));
                 break;
         }
 
@@ -56,11 +56,11 @@ public partial class LicenseBanner
 
     private string BodyOf(LicenseNotice notice) => notice.Kind switch
     {
-        LicenseNoticeKind.TrialEnding => L["After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co.", Project.Name],
-        LicenseNoticeKind.LicenseEnding => L["Renew it before then on bitfabric.co."],
-        LicenseNoticeKind.LicenseInGrace => L["bit keeps working until {0}. Renew it on bitfabric.co.", Day(notice.WorksUntil)],
-        LicenseNoticeKind.LicenseEnded => L["bit's commands stop until it's renewed. Renew it on bitfabric.co."],
-        _ => L["{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co.", Project.Name]
+        LicenseNoticeKind.TrialEnding => L["After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co.", Project.Name],
+        LicenseNoticeKind.LicenseEnding => L["Renew it before then on app.bitfabric.co."],
+        LicenseNoticeKind.LicenseInGrace => L["bit keeps working until {0}. Renew it on app.bitfabric.co.", Day(notice.WorksUntil)],
+        LicenseNoticeKind.LicenseEnded => L["bit's commands stop until it's renewed. Renew it on app.bitfabric.co."],
+        _ => L["{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co.", Project.Name]
     };
 
     private string ButtonOf(LicenseNotice notice) => notice.Kind is LicenseNoticeKind.LicenseEnding or LicenseNoticeKind.LicenseInGrace or LicenseNoticeKind.LicenseEnded

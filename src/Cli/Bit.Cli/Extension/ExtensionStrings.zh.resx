@@ -145,8 +145,8 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>会完全按批准的样子发布。现在开始写自动化测试。</value>
   </data>
-  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
-    <value>正在等待来自 bitfabric.co 的许可证。许可证一生成，bit 就会把它保存到项目中。</value>
+  <data name="Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>正在等待来自 app.bitfabric.co 的许可证。许可证一生成，bit 就会把它保存到项目中。</value>
   </data>
   <data name="Open the page again" xml:space="preserve">
     <value>再次打开页面</value>
@@ -166,8 +166,8 @@
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>10 分钟内没有收到许可证</value>
   </data>
-  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
-    <value>等 bitfabric.co 生成许可证后，再按一次按钮。</value>
+  <data name="Press the button again once app.bitfabric.co has made it." xml:space="preserve">
+    <value>等 app.bitfabric.co 生成许可证后，再按一次按钮。</value>
   </data>
   <data name="Your project's free trial ends on {0}." xml:space="preserve">
     <value>你的项目的免费试用将于 {0} 结束。</value>
@@ -187,14 +187,14 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>这个项目还没有许可证。</value>
   </data>
-  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
-    <value>请在此之前到 bitfabric.co 续期。</value>
+  <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
+    <value>请在此之前到 app.bitfabric.co 续期。</value>
   </data>
-  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
-    <value>bit 会继续运行到 {0}。请到 bitfabric.co 续期。</value>
+  <data name="bit keeps working until {0}. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>bit 会继续运行到 {0}。请到 app.bitfabric.co 续期。</value>
   </data>
-  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
-    <value>续期之前，bit 的命令会停止运行。请到 bitfabric.co 续期。</value>
+  <data name="bit's commands stop until it's renewed. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>续期之前，bit 的命令会停止运行。请到 app.bitfabric.co 续期。</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
@@ -541,11 +541,11 @@
   <data name="Renew its license" xml:space="preserve">
     <value>续期许可证</value>
   </data>
-  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
-    <value>之后 {0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。请在此之前登录 bitfabric.co 获取。</value>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>之后 {0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。请在此之前登录 app.bitfabric.co 获取。</value>
   </data>
-  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
-    <value>{0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。登录 bitfabric.co 即可获取。</value>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>{0} 仍会继续运行，但添加功能、修复错误或发布新版本都需要它的许可证。登录 app.bitfabric.co 即可获取。</value>
   </data>
   <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
     <value>如果 {0} 是你用 bit Fabric 做的第一个项目，许可证就是免费的。</value>
