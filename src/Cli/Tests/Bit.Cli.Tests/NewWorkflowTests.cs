@@ -30,19 +30,48 @@ public class NewWorkflowTests
     [TestMethod]
     public async Task AnOptionBitDoesntOffer_Should_ReachDotnetNewAfterABareYesNoOption()
     {
-        CollectionAssert.AreEqual(new[] { "--module", "Admin", "--multitenant", "true", "--appInsights", "true", "--cloudflare", "true", "--ads", "true", "--previewOption" },
-            await TemplateArgumentsAsync("Contoso", "--module", "Admin", "--multitenant", "--appInsights", "--ads", "--cloudflare", "--previewOption"));
+        CollectionAssert.AreEqual(new[] { "--module", "Admin", "--multitenant", "true", "--appInsights", "true", "--cloudflare", "true", "--ads", "true", "--helpUrl", "https://help.contoso.com" },
+            await TemplateArgumentsAsync("Contoso", "--module", "Admin", "--multitenant", "--appInsights", "--ads", "--cloudflare", "--helpUrl", "https://help.contoso.com"));
 
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--ads", "true", "--previewOption", "true", "-x" },
-            await TemplateArgumentsAsync("Contoso", "--cloudflare", "--previewOption", "true", "--ads", "-x"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--ads", "true", "--helpUrl=https://help.contoso.com" },
+            await TemplateArgumentsAsync("Contoso", "--cloudflare", "--helpUrl=https://help.contoso.com", "--ads"));
 
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--previewOption" }, await TemplateArgumentsAsync("--cloudflare", "--previewOption", "Contoso"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true", "--helpUrl" }, await TemplateArgumentsAsync("--cloudflare", "--helpUrl", "Contoso"));
         CollectionAssert.AreEqual(new[] { "--cloudflare", "true" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "-p:EnforceCodeStyleInBuild=true"));
-        CollectionAssert.AreEqual(new[] { "--cloudflare", "false", "--ads", "true", "--previewOption" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "false", "--previewOption", "--ads", "true"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "false", "--ads", "true", "--helpUrl" }, await TemplateArgumentsAsync("Contoso", "--cloudflare", "false", "--helpUrl", "--ads", "true"));
 
         using var host = new TestHost(HostOs.Linux);
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--cloudflare", "maybe", "--yes", "--no-setup"), host.Output);
         StringAssert.Contains(host.FlatOutput, "'maybe' isn't a valid --cloudflare");
+    }
+
+    [TestMethod]
+    [DataRow("--github-repo --no", "bit new has no --no option. To turn --github-repo off, write --github-repo no.")]
+    [DataRow("--redis --no", "bit new has no --no option. To turn --redis off, write --redis no.")]
+    [DataRow("--database PostgreSQL --no", "bit new has no --no option.")]
+    [DataRow("--previewOption true", "bit new has no --previewOption option.")]
+    public async Task AnOptionNeitherBitNorTheTemplateHas_Should_StopBitNewBeforeItChangesAnything(string arguments, string message)
+    {
+        using var host = new TestHost(HostOs.Linux);
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(["new", "Contoso", .. arguments.Split(' '), "--template-package", FakeTemplatePackage(host), "--yes"]), host.Output);
+        StringAssert.Contains(host.FlatOutput, message);
+        Assert.AreEqual(message.Contains("To turn"), host.FlatOutput.Contains("To turn"), host.Output);
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
+    }
+
+    [TestMethod]
+    public async Task YesNoOneAndZero_Should_SetBitNewsOwnYesNoOptions_AsTheTemplatesOptionsTakeThem()
+    {
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "false" }, await TemplateArgumentsAsync("Contoso", "--github-repo", "no", "--cloudflare", "no"));
+        CollectionAssert.AreEqual(new[] { "--cloudflare", "true" }, await TemplateArgumentsAsync("Contoso", "--github-repo", "0", "--cloudflare", "yes"));
+
+        foreach (var on in new[] { "yes", "1", "YES" })
+        {
+            using var host = new TestHost(HostOs.Linux);
+            Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--github-repo", on, "--no-git", "--template-package", FakeTemplatePackage(host), "--yes"), host.Output);
+            StringAssert.Contains(host.FlatOutput, "--github-repo pushes the project's git repository");
+        }
     }
 
     /// <summary>What bit new hands dotnet new after the project's name and folder, for these arguments.</summary>

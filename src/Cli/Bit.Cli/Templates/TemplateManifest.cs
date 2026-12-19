@@ -35,15 +35,22 @@ public sealed record TemplateParameter
         return Type switch
         {
             TemplateParameterType.Choice => Choices.FirstOrDefault(c => string.Equals(c.Value, value, StringComparison.OrdinalIgnoreCase))?.Value,
-            TemplateParameterType.Bool => value.Trim().ToLowerInvariant() switch
+            TemplateParameterType.Bool => value.Trim().Length is 0 ? "true" : ParseYesNo(value) switch
             {
-                "" or "true" or "yes" or "1" => "true",
-                "false" or "no" or "0" => "false",
-                _ => null
+                true => "true",
+                false => "false",
+                null => null
             },
             _ => value
         };
     }
+
+    public static bool? ParseYesNo(string value) => value.Trim().ToLowerInvariant() switch
+    {
+        "true" or "yes" or "1" => true,
+        "false" or "no" or "0" => false,
+        _ => null
+    };
 }
 
 public sealed partial class TemplateManifest
@@ -66,6 +73,9 @@ public sealed partial class TemplateManifest
     {
         return Parameters.FirstOrDefault(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
     }
+
+    /// <summary>Whether the template has this option, the ones bit hides included.</summary>
+    public bool Takes(string name) => Find(name) is not null || hiddenParameters.Contains(name, StringComparer.OrdinalIgnoreCase);
 
     public string ApplySwitches(string text, TemplateSelection selection)
     {

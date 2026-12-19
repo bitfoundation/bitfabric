@@ -134,40 +134,54 @@ public sealed record NewProjectAnswers
         _ => true
     };
 
-    /// <summary>The bit new arguments, with only the options that differ from bit CLI's defaults, so the line stays readable.</summary>
+    /// <summary>
+    /// The bit new arguments, with only the options that differ from bit CLI's defaults, so the line stays readable. Each
+    /// switch is written yes or no, which a visitor reads more easily than true or false, and the switches come first, so the
+    /// --yes at the end follows an option's value rather than another yes.
+    /// </summary>
     public string BitNewArguments
     {
         get
         {
-            var args = new List<string> { "new", CodeName };
+            var switches = new List<string>();
+            var values = new List<string>();
 
-            if (Database is not NewProjectDatabase.Sqlite) args.AddRange(["--database", Database switch
+            if (Database is not NewProjectDatabase.Sqlite) values.AddRange(["--database", Database switch
             {
                 NewProjectDatabase.PostgreSql => "PostgreSQL",
                 NewProjectDatabase.SqlServer => "SqlServer",
                 _ => "MySql"
             }]);
-            if (Start is not NewProjectStart.Blank) args.AddRange(["--module", Start is NewProjectStart.Admin ? "Admin" : "Sales"]);
-            if (IsMultiTenant is false) args.AddRange(["--multitenant", "false"]);
-            if (HasAssistant is false) args.AddRange(["--signalR", "false"]);
-            if (HasPush is false) args.AddRange(["--notification", "false"]);
-            if (Errors is NewProjectErrors.Sentry) args.AddRange(["--sentry", "true"]);
-            if (Errors is NewProjectErrors.AppInsights) args.AddRange(["--appInsights", "true"]);
-            if (IsOffline) args.AddRange(["--offlineDb", "true"]);
-            if (IsTry) args.AddRange(["--sample", "true"]);
+            if (Start is not NewProjectStart.Blank) values.AddRange(["--module", Start is NewProjectStart.Admin ? "Admin" : "Sales"]);
+            if (IsMultiTenant is false) switches.AddRange(["--multitenant", "no"]);
+            if (HasAssistant is false) switches.AddRange(["--signalR", "no"]);
+            if (HasPush is false) switches.AddRange(["--notification", "no"]);
+            if (Errors is NewProjectErrors.Sentry) switches.AddRange(["--sentry", "yes"]);
+            if (Errors is NewProjectErrors.AppInsights) switches.AddRange(["--appInsights", "yes"]);
+            if (IsOffline) switches.AddRange(["--offlineDb", "yes"]);
+            if (IsTry) switches.AddRange(["--sample", "yes"]);
             // The template options, each only when it differs from bit CLI's; S3, the page's default, always does.
             foreach (var option in NewProjectTemplateOption.All)
             {
                 var value = Option(option.Name);
 
-                if (value != option.CliDefault) args.AddRange([$"--{option.Name}", value]);
-            }
-            if (Look is not NewProjectLook.Fluent2) args.AddRange(["--theme", Look.ToString()]);
-            if (HasGitHubRepo) args.Add("--github-repo");
-            if (Devices.Count > 0) args.AddRange(["--platforms", string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))]);
-            args.Add("--yes");
+                if (value == option.CliDefault)
+                    continue;
 
-            return string.Join(' ', args);
+                if (option.Kind is NewProjectOptionKind.Toggle)
+                {
+                    switches.AddRange([$"--{option.Name}", value is "true" ? "yes" : "no"]);
+                }
+                else
+                {
+                    values.AddRange([$"--{option.Name}", value]);
+                }
+            }
+            if (Look is not NewProjectLook.Fluent2) values.AddRange(["--theme", Look.ToString()]);
+            if (HasGitHubRepo) switches.AddRange(["--github-repo", "yes"]);
+            if (Devices.Count > 0) values.AddRange(["--platforms", string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))]);
+
+            return string.Join(' ', ["new", CodeName, .. switches, .. values, "--yes"]);
         }
     }
 

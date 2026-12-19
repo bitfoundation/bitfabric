@@ -64,7 +64,7 @@ public class TemplateTests
         Assert.IsFalse(selection.Aspire);
 
         StringAssert.Contains(selection.Set("database", "Oracle"), "Sqlite");
-        StringAssert.Contains(selection.Set("redis", "maybe"), "true or false");
+        StringAssert.Contains(selection.Set("redis", "maybe"), "Use yes or no.");
         StringAssert.Contains(selection.Set("nope", "1"), "no 'nope' option");
     }
 
