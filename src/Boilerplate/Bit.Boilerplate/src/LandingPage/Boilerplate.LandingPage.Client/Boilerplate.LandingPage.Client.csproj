@@ -17,6 +17,8 @@
     </ItemGroup>
 
     <PropertyGroup Condition="'$(Environment)' != 'Development'">
+        <!-- The -O3 flags apply only to a relinked .NET WebAssembly runtime, which WasmBuildNative has every Release publish make. -->
+        <WasmBuildNative Condition="'$(Configuration)' == 'Release'">true</WasmBuildNative>
         <EmccLinkOptimizationFlag>-O3</EmccLinkOptimizationFlag>
         <EmccCompileOptimizationFlag>-O3</EmccCompileOptimizationFlag>
         <WasmBitcodeCompileOptimizationFlag>-O3</WasmBitcodeCompileOptimizationFlag>

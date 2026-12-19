@@ -32,6 +32,11 @@ export class App {
         return localStorage.getItem(key) ?? sessionStorage.getItem(key);
     }
 
+    /** Below 960px, the styles' md breakpoint, the menu stays closed until it is opened (See IJSRuntimeExtensions.IsNarrowWindow). */
+    public static isNarrowWindow() {
+        return matchMedia('(max-width: 959px)').matches;
+    }
+
     /** The channel a sign-in or approval window hands its answer over when its opener was cut (See WebInteropApp.handOver). */
     public static readonly externalCallbackChannel = 'bit-external-callback';
 
