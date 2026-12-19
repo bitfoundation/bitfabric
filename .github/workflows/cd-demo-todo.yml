@@ -83,7 +83,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: cd-demo-todo
+  group: cd-demo-todo-perf
   cancel-in-progress: false
 
 jobs:
