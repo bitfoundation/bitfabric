@@ -349,7 +349,7 @@ public static class TypeScriptFacts
         new(true, "jsRuntime.InvokeVoidAsync(\"App.tryUpdatePwa\", true)", "App.tryUpdatePwa(autoReload)",
             "C# calls a static method of App, by its name on window"),
         new(true, "JSRuntime.InvokeVoidAsync(\"App.registerJsBridge\", dotnetObj, ...)", "App.jsBridgeObj = dotnetObj",
-            "once, when MainLayout renders AppJsBridge: JavaScript keeps a handle on it"),
+            "once, when Routes renders AppJsBridge: JavaScript keeps a handle on it"),
         new(false, "[JSInvokable] PublishMessage(message, payload)", "App.jsBridgeObj.invokeMethodAsync('PublishMessage', ...)",
             "JavaScript calls a [JSInvokable] method through that handle"),
         new(false, "PubSubService.Subscribe(LOCAL_STORAGE_CHANGED, ...)", "App.publishMessage('LOCAL_STORAGE_CHANGED', key)",

@@ -61,7 +61,7 @@ public partial class MainLayout : IAsyncDisposable
     private object? renderedState;
 
     /// <summary>
-    /// The head coordinator, the snack bar, the JS bridge and the file save anchor show nothing at first, so an interactive
+    /// The head coordinator, the snack bar and the file save anchor show nothing at first, so an interactive
     /// render brings them in right after the page is first painted. A prerendered page keeps them in its html. The modal
     /// container isn't among them: AppClientCoordinator can open a dialog as the app starts (See SwitchToAccountInUrl).
     /// </summary>

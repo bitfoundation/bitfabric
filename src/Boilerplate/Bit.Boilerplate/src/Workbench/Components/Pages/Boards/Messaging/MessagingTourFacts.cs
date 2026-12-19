@@ -163,7 +163,7 @@ public static class MessagingTourFacts
     public static readonly GuideStop JavaScript = new("javascript", "JavaScript", BitIconName.Code, "From JavaScript, windows and the service worker",
         "JavaScript publishes into the same PubSubService, through AppJsBridge.",
         [
-            new GuideText("`AppJsBridge`, in the main layout, hands JavaScript a reference to itself when it first renders. `App.publishMessage` calls its `PublishMessage`, which publishes into `PubSubService`; use it for a third-party script, or a browser event C# should handle:"),
+            new GuideText("`AppJsBridge`, which `Routes` renders, hands JavaScript a reference to itself when it first renders. `App.publishMessage` calls its `PublishMessage`, which publishes into `PubSubService`; use it for a third-party script, or a browser event C# should handle:"),
             new GuideCode(MessagingFacts.JsBridge),
             new GuideCode(MessagingFacts.JsCalls),
             new GuideList(
