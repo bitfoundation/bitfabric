@@ -14,7 +14,7 @@ public static partial class Program
         var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
         var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
-        PerfMarks.Now = () => js.Invoke<double>("perfNow");
+        PerfMarks.Now = name => js.Invoke<double>("perfNow", name);
         PerfMarks.Mark("dotnet-main");
 
         // Let automated tests pass configuration (e.g. the ServerAddress) into the Blazor WebAssembly app through a

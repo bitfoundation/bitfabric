@@ -2,14 +2,14 @@ namespace Boilerplate.Client.Core.Infrastructure.Services;
 
 public static class PerfMarks
 {
-    public static Func<double>? Now;
+    public static Func<string, double>? Now;
     public static string Search = "";
     public static bool Off(string name) => Search.Contains("no=") && Search[(Search.IndexOf("no=") + 3)..].Split('&')[0].Split(',').Contains(name);
     public static readonly List<(string Name, double At)> Items = [];
 
     public static void Mark(string name)
     {
-        if (Now is not null) Items.Add((name, Math.Round(Now())));
+        if (Now is not null) Items.Add((name, Math.Round(Now(name))));
     }
 
     public static void MarkOnce(string name)

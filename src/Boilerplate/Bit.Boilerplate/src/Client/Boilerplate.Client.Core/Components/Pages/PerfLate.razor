@@ -1,0 +1,17 @@
+@if (shown) { @ChildContent }
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Inject] private IJSRuntime js { get; set; } = default!;
+    private bool shown;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender is false) return;
+        await js.InvokeAsync<double>("perfPaint");
+        await Task.Delay(1);
+        PerfMarks.Mark("late-shown");
+        shown = true;
+        StateHasChanged();
+    }
+}

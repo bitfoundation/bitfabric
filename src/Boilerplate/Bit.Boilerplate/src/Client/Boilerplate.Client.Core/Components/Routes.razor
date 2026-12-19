@@ -3,7 +3,7 @@
     <AppBitParams>
         <CascadingAuthenticationState>
             @if (!PerfMarks.Off("coord")) { <AppClientCoordinator /> }
-            @if (!PerfMarks.Off("bel")) { <Bit.Belemetry.BelemetryInitializer /> }
+            @if (!PerfMarks.Off("bel")) { if (PerfMarks.Search.Contains("bel=late")) { <Boilerplate.Client.Core.Components.Pages.PerfLate><Bit.Belemetry.BelemetryInitializer /></Boilerplate.Client.Core.Components.Pages.PerfLate> } else { <Bit.Belemetry.BelemetryInitializer /> } }
             @if (PerfMarks.Off("layout")) { <AppRoutes /> }
             else
             {

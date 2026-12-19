@@ -89,11 +89,20 @@ public partial class AppClientCoordinator : AppComponentBase
             }));
             //#endif
 
+            if (PerfMarks.Search.Contains("coord=late"))
+            {
+                await JSRuntime.InvokeAsync<double>("perfPaint");
+                await Task.Delay(1);
+                PerfMarks.Mark("coord-late");
+            }
+
             if (AppPlatform.IsBlazorHybrid is false)
             {
                 var userAgentData = await userAgent.Extract();
+                PerfMarks.Mark("coord-ua");
                 TelemetryContext.Platform = string.Join(' ', [userAgentData.Manufacturer, userAgentData.OsName, userAgentData.Name, "browser"]);
                 await cultureService.PersistCurrentCulture();
+                PerfMarks.Mark("coord-culture");
                 //#if (offlineDb != true)
                 _ = KeepSlowDevicesOnBlazorServer();
                 //#endif
@@ -103,9 +112,11 @@ public partial class AppClientCoordinator : AppComponentBase
                 _ = savedAppSettingsService.Refresh(CurrentCancellationToken);
             }
             await TimeZoneService.ApplyPreferredTimeZone();
+            PerfMarks.Mark("coord-tz");
             TelemetryContext.PageUrl = new Uri(NavigationManager.Uri).GetUrlWithMaskedQueryValues();
 
             await ApplyTelemetryConsent();
+            PerfMarks.Mark("coord-consent");
 
             unsubscribes.Add(PubSubService.Subscribe(ClientAppMessages.CONSENT_CHANGED, async _ =>
             {
@@ -114,6 +125,7 @@ public partial class AppClientCoordinator : AppComponentBase
             }));
 
             await accentColorService.InitializeAsync();
+            PerfMarks.Mark("coord-accent");
 
             NavigationManager.LocationChanged += NavigationManager_LocationChanged;
             AuthManager.AuthenticationStateChanged += AuthenticationStateChanged;
@@ -121,6 +133,7 @@ public partial class AppClientCoordinator : AppComponentBase
             SubscribeToSignalRSharedAppMessages();
             //#endif
             await PropagateAuthState(firstRun: true, AuthenticationStateTask);
+            PerfMarks.Mark("coord-auth");
 
             await SwitchToAccountInUrl(NavigationManager.Uri);
             PerfMarks.Mark("coord-done");

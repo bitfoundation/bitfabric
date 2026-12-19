@@ -228,7 +228,7 @@
     </div>
 
     <script>
-        window.perfNow = () => performance.now();
+        window.perfNow = name => { const t = performance.now(); if (name) performance.mark(name, { startTime: t }); return t; };
         window.perfSearch = () => location.search;
         window.perfPaint = () => new Promise(resolve => requestAnimationFrame(() => resolve(Math.round(performance.now()))));
         window.perfReport = () => {
