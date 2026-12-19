@@ -230,24 +230,21 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
     }
 
     public Task<StepResult> WorkloadsAsync(Action<string> progress, CancellationToken cancellationToken)
-        => WorkloadsAsync(Templates.Platforms.BuildSupport([Platform.Web]), [Templates.Platforms.WebAssemblyWorkload], progress, cancellationToken);
+        => WorkloadsAsync(Templates.Platforms.BuildSupport([Platform.Web]), [Templates.Platforms.WebAssemblyWorkload],
+            [.. project.WebProjects.Select(web => Workloads.Arguments(web, "Configuration=Release"))], progress, cancellationToken);
 
     public Task<StepResult> NativeWorkloadsAsync(Action<string> progress, CancellationToken cancellationToken)
-        => WorkloadsAsync(Templates.Platforms.NativeBuildSupport(project.Platforms), Templates.Platforms.NativeWorkloads(project.Platforms, cli.Environment.Os), progress, cancellationToken);
+        => WorkloadsAsync(Templates.Platforms.NativeBuildSupport(project.Platforms), Templates.Platforms.NativeWorkloads(project.Platforms, cli.Environment.Os),
+            [Workloads.Arguments(project.MauiProject)], progress, cancellationToken);
 
-    private async Task<StepResult> WorkloadsAsync(string support, IReadOnlyList<string> needed, Action<string> progress, CancellationToken cancellationToken)
+    private async Task<StepResult> WorkloadsAsync(string support, IReadOnlyList<string> needed, IReadOnlyList<string[]> checks, Action<string> progress, CancellationToken cancellationToken)
     {
-        var list = await Dotnet(["workload", "list"], cancellationToken, progress, TimeSpan.FromMinutes(2));
-        var installed = ParseInstalledWorkloads(list.Output);
-        var missing = needed.Where(w => installed.Contains(w) is false).ToArray();
-
-        if (list.Succeeded && missing.Length == 0)
+        if (await MissingWorkloadsAsync(checks, cancellationToken) is { Count: 0 })
             return StepResult.Succeeded($"{support} is installed", string.Join(", ", needed));
 
-        var toInstall = list.Succeeded ? missing : [.. needed];
-        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet workload install {string.Join(' ', toInstall)}";
+        var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet workload install {string.Join(' ', needed)}";
         var administrator = cli.Environment.IsWindows && AdministratorNeeds.DotnetNeedsIt(cli) ? cli.Administrator : null;
-        var result = await Dotnet(["workload", "install", .. toInstall], cancellationToken, progress, TimeSpan.FromMinutes(60), administrator);
+        var result = await Dotnet(["workload", "install", .. needed], cancellationToken, progress, TimeSpan.FromMinutes(60), administrator);
 
         if (result.Succeeded is false && cli.Environment.IsWindows is false && NeedsElevation(result.Output) && cli.Environment.IsElevated is false && cli.Runner.FindExecutable("sudo") is not null)
         {
@@ -258,33 +255,38 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 result = await Runner.RunAsync(new ProcessSpec
                 {
                     FileName = "dotnet",
-                    Arguments = ["workload", "install", .. toInstall],
+                    Arguments = ["workload", "install", .. needed],
                     WorkingDirectory = project.Directory,
                     OnOutputLine = progress
                 }.WithSudo(Runner), cancellationToken);
             }
             else
             {
-                return StepResult.Warning($"{support} needs sudo", string.Join(", ", toInstall), followUp.Replace("dotnet workload", "sudo dotnet workload", StringComparison.Ordinal));
+                return StepResult.Warning($"{support} needs sudo", string.Join(", ", needed), followUp.Replace("dotnet workload", "sudo dotnet workload", StringComparison.Ordinal));
             }
         }
 
-        return StepResult.FromProcess(result, $"Installed {support}", $"Couldn't install {support}", followUp, string.Join(", ", toInstall));
+        return StepResult.FromProcess(result, $"Installed {support}", $"Couldn't install {support}", followUp, string.Join(", ", needed));
     }
 
-    public static IReadOnlySet<string> ParseInstalledWorkloads(string output)
+    private async Task<IReadOnlyList<string>?> MissingWorkloadsAsync(IReadOnlyList<string[]> checks, CancellationToken cancellationToken)
     {
-        var lines = output.Split('\n').Select(l => l.Trim()).ToArray();
-        var start = Array.FindIndex(lines, l => l.StartsWith("---", StringComparison.Ordinal));
+        if (checks.Count == 0)
+            return null;
 
-        if (start < 0)
-            return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        List<string> missing = [];
 
-        return lines.Skip(start + 1)
-            .TakeWhile(l => l.Length > 0 && l.StartsWith("Use `", StringComparison.Ordinal) is false)
-            .Select(l => l.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault())
-            .OfType<string>()
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var arguments in checks)
+        {
+            var result = await Dotnet(arguments, cancellationToken, null, TimeSpan.FromMinutes(5));
+
+            if (result.Succeeded is false || Workloads.ParseMissing(result.Output) is not { } found)
+                return null;
+
+            missing.AddRange(found);
+        }
+
+        return missing;
     }
 
     public Task<StepResult> RestoreAsync(Action<string> progress, CancellationToken cancellationToken)

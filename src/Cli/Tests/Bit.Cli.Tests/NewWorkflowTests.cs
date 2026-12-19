@@ -110,7 +110,7 @@ public class NewWorkflowTests
         using var host = new TestHost(HostOs.Linux);
         host.AllToolsInstalled();
         GeneratesProjects(host);
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
         var project = Path.Combine(host.WorkingDirectory, "Contoso");
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust"), host.Output);
@@ -135,14 +135,14 @@ public class NewWorkflowTests
         host.AllToolsInstalled();
         var package = FakeTemplatePackage(host);
         GeneratesProjects(host);
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
         host.Runner.On("dotnet", "restore", 1, "Contoso.Web.slnf : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json.");
 
         var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust");
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
 
-        var order = new[] { "new install", "new bit-bp", "workload list", "restore", "build Contoso.Web.slnf", "dnx dotnet-ef", "format Contoso" };
+        var order = new[] { "new install", "new bit-bp", FakeWorkloads.Check, "restore", "build Contoso.Web.slnf", "dnx dotnet-ef", "format Contoso" };
         var dotnetCalls = host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments)).ToList();
         var positions = order.Select(step => dotnetCalls.FindIndex(call => call.Contains(step, StringComparison.Ordinal))).ToArray();
 
@@ -864,6 +864,7 @@ public class NewWorkflowTests
         File.WriteAllText(Path.Combine(directory, $"{name}.slnx"), $"<Solution>{string.Concat(solution.Select(p => $"<Project Path=\"{p}\" />"))}</Solution>");
         File.WriteAllText(Path.Combine(directory, $"{name}.Web.slnf"), System.Text.Json.JsonSerializer.Serialize(new { solution = new { path = $"{name}.slnx", projects = web.Select(p => p.Replace('/', '\\')) } }));
         File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(directory, "src", "Client", $"{name}.Client.Core")).FullName, $"{name}.Client.Core.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.Razor\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>");
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(directory, "src", "Client", $"{name}.Client.Web")).FullName, $"{name}.Client.Web.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.BlazorWebAssembly\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>");
         Directory.CreateDirectory(Path.Combine(directory, "src", "Server", $"{name}.Server.Api"));
         File.WriteAllText(Path.Combine(directory, "src", "Directory.Packages.props"), """
             <Project>

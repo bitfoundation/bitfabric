@@ -79,20 +79,26 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public void InstalledWorkloads_Should_BeReadFromTheTable()
+    public void MissingWorkloads_Should_BeReadFromTheSdksAnswer()
     {
-        var output = """
+        CollectionAssert.AreEqual(new[] { "wasm-tools" }, Workloads.ParseMissing(FakeWorkloads.Missing("wasm-tools", "wasm-tools"))!.ToArray());
+        Assert.IsEmpty(Workloads.ParseMissing(FakeWorkloads.Missing())!);
+        Assert.IsNull(Workloads.ParseMissing("""{ "TargetResults": { "_GetRequiredWorkloads": { "Result": "Failure", "Items": [] } } }"""), "a failed target is no answer");
+        Assert.IsNull(Workloads.ParseMissing("MSBUILD : error MSB1009: Project file does not exist."));
+    }
 
-            Installed Workload Id      Manifest Version       Installation Source
-            --------------------------------------------------------------------
-            wasm-tools                 10.0.12/10.0.100       SDK 10.0.400
-            maui-android               10.0.1/10.0.100        SDK 10.0.400
+    [TestMethod]
+    public async Task AWorkloadTheListShowsButTheSdkLacks_Should_BeInstalled()
+    {
+        using var host = new TestHost(HostOs.Windows);
+        var project = CreateFakeProject(host, "Contoso");
+        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.116/10.0.100   VS 18.13.12503.80\n");
+        host.Runner.LacksWorkloads("wasm-tools");
 
-            Use `dotnet workload search` to find additional workloads to install.
-            """;
+        var result = await new ProjectSteps(host.Services, project).WorkloadsAsync(_ => { }, CancellationToken.None);
 
-        CollectionAssert.AreEquivalent(new[] { "wasm-tools", "maui-android" }, ProjectSteps.ParseInstalledWorkloads(output).ToArray());
-        Assert.IsEmpty(ProjectSteps.ParseInstalledWorkloads("No workloads are installed."));
+        Assert.AreEqual("Installed WebAssembly build support", result.Title, result.Detail);
+        CollectionAssert.AreEqual(new[] { WebWorkloadCheck(project), "workload install wasm-tools" }, DotnetCommands(host).ToArray(), "The check asks the SDK the project builds with for the Release build's packs.");
     }
 
     [TestMethod]
@@ -682,13 +688,13 @@ public class ProjectStepTests
         var project = CreateFakeProject(host, "Contoso");
         WriteWorkbench(project, "http://localhost:6030");
         WriteLandingPage(project, "http://localhost:7030");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
         var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (_, _) => Task.FromResult(true) };
         var steps = new StepRunner(host.Services);
 
         await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, CancellationToken.None);
 
-        CollectionAssert.AreEqual(new[] { "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, DotnetCommands(host).ToArray(), "Web.slnf lists them, so the web app's build builds them.");
+        CollectionAssert.AreEqual(new[] { WebWorkloadCheck(project), "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, DotnetCommands(host).ToArray(), "Web.slnf lists them, so the web app's build builds them.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the app starts.");
         Assert.IsEmpty(host.Runner.Detached, "Only the app opens in the browser.");
     }
@@ -880,7 +886,7 @@ public class ProjectStepTests
         var project = CreateFakeProject(host, "Contoso");
         host.Runner.Executables["dotnet"] = "/opt/dotnet/dotnet";
         host.Runner.Executables["sudo"] = "/usr/bin/sudo";
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\n");
+        host.Runner.LacksWorkloads("wasm-tools");
         host.Runner.On("dotnet", "workload install", 1, "Inadequate permissions. Run the command with elevated privileges.");
 
         var result = await new ProjectSteps(host.Services, project).WorkloadsAsync(_ => { }, CancellationToken.None);
@@ -897,21 +903,22 @@ public class ProjectStepTests
         var web = CreateFakeProject(host, "Contoso");
         var project = new ProjectContext { Name = web.Name, Directory = web.Directory, Platforms = new HashSet<Platform> { Platform.Web, Platform.Windows } };
         WriteSolution(project);
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
+        host.Runner.On("dotnet", string.Join(' ', Workloads.Arguments(project.MauiProject)), 0, FakeWorkloads.Missing("maui"));
         var steps = new StepRunner(host.Services);
         var projectSteps = new ProjectSteps(host.Services, project);
 
         await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, false, CancellationToken.None);
 
         var webCommands = DotnetCommands(host);
-        CollectionAssert.AreEqual(new[] { "workload list", "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, webCommands.ToArray(), "Only the web app's build support, packages and build come before the native apps.");
+        CollectionAssert.AreEqual(new[] { WebWorkloadCheck(project), "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, webCommands.ToArray(), "Only the web app's build support, packages and build come before the native apps.");
 
         await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
 
         var commands = DotnetCommands(host).Skip(webCommands.Count).ToList();
         CollectionAssert.AreEqual(new[]
         {
-            "workload list",
+            string.Join(' ', Workloads.Arguments(project.MauiProject)),
             "workload install maui",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -t:InstallAndroidDependencies -f net10.0-android -p:AcceptAndroidSDKLicenses=True",
             "restore Contoso.slnx",
@@ -1012,7 +1019,7 @@ public class ProjectStepTests
         using var host = new TestHost();
         var project = CreateFakeProject(host, "Contoso");
         host.Runner.On("dotnet", "restore", 1, "x.csproj : error NU1301: Unable to load the service index for source https://nuget.contoso.local/v3/index.json. [x.csproj]");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
         var steps = new StepRunner(host.Services);
 
         await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
@@ -1032,7 +1039,7 @@ public class ProjectStepTests
         var project = CreateFakeProject(host, "Contoso");
         var error = $"error : The SupportedOSPlatformVersion value '15.0' in the project file is lower than the minimum value '17.0'. {string.Join(' ', Enumerable.Repeat("detail", 60))} end-of-error";
         host.Runner.On("dotnet", "restore", 1, $"/x/Xamarin.Shared.Sdk.targets(1,1): {error} [/x/Contoso.Client.Maui.csproj]");
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.400\n");
+        host.Runner.LacksWorkloads();
         var steps = new StepRunner(host.Services);
 
         await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, new ProjectSteps(host.Services, project), false, false, false, false, CancellationToken.None);
@@ -1661,6 +1668,8 @@ public class ProjectStepTests
 
     private static List<string> DotnetCommands(TestHost host) => [.. host.Runner.Calls.Where(c => c.FileName is "dotnet").Select(c => string.Join(' ', c.Arguments))];
 
+    private static string WebWorkloadCheck(ProjectContext project) => string.Join(' ', Workloads.Arguments(project.WebProjects.Single(), "Configuration=Release"));
+
     private static void WriteRecommendations(ProjectContext project, params string[] extensions)
     {
         var folder = Directory.CreateDirectory(Path.Combine(project.Directory, ".vscode")).FullName;
@@ -1676,6 +1685,9 @@ public class ProjectStepTests
 
         var core = Directory.CreateDirectory(Path.Combine(directory, "src", "Client", $"{name}.Client.Core")).FullName;
         File.WriteAllText(Path.Combine(core, $"{name}.Client.Core.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>");
+
+        var web = Directory.CreateDirectory(Path.Combine(directory, "src", "Client", $"{name}.Client.Web")).FullName;
+        File.WriteAllText(Path.Combine(web, $"{name}.Client.Web.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk.BlazorWebAssembly\"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup></Project>");
 
         var api = Directory.CreateDirectory(Path.Combine(directory, "src", "Server", $"{name}.Server.Api")).FullName;
         File.WriteAllText(Path.Combine(api, $"{name}.Server.Api.csproj"), "<Project><ItemGroup><PackageReference Include=\"Microsoft.EntityFrameworkCore.Sqlite\" /><PackageReference Include=\"Npgsql.EntityFrameworkCore.PostgreSQL\" /></ItemGroup></Project>");

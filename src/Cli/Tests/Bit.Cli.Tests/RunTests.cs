@@ -228,7 +228,7 @@ public class RunTests
     {
         using var host = new TestHost(os);
         var directory = CreateProject(host);
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nwasm-tools   10.0.12/10.0.100   SDK 10.0.100\n");
+        host.Runner.LacksWorkloads(Platforms.MauiWorkload(os));
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", platform), host.Output);
 
@@ -246,7 +246,7 @@ public class RunTests
         {
             using var host = new TestHost(HostOs.Windows, new Dictionary<string, string> { ["ANDROID_HOME"] = empty });
             CreateProject(host);
-            host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nmaui   10.0.1/10.0.100   SDK 10.0.100\n");
+            host.Runner.LacksWorkloads();
             host.Runner.On("dotnet", $"build {Maui} -t:GetAndroidDependencies", 0, """{ "Properties": { "AndroidSdkDirectory": "", "JavaSdkDirectory": "", "TargetPlatformVersion": "36.0" } }""");
 
             Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "android"), host.Output);
@@ -304,7 +304,7 @@ public class RunTests
     {
         using var host = new TestHost(HostOs.MacOS);
         CreateProject(host);
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nmaui   10.0.1/10.0.100   SDK 10.0.100\n");
+        host.Runner.LacksWorkloads();
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", platform, "-p:Environment=Staging"), host.Output);
 
@@ -424,7 +424,7 @@ public class RunTests
     {
         using var host = new TestHost(HostOs.MacOS);
         MoveClientProjects(host, CreateProject(host));
-        host.Runner.On("dotnet", "workload list", 0, "Installed Workload Id\n---\nmaui   10.0.1/10.0.100   SDK 10.0.100\n");
+        host.Runner.LacksWorkloads();
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "ios"), host.Output);
 
@@ -515,7 +515,7 @@ public class RunTests
 
     private static void AndroidBuildSupport(TestHost host, HostOs os, string sdk, string? jdk, string targetPlatformVersion)
     {
-        host.Runner.On("dotnet", "workload list", 0, $"Installed Workload Id\n---\n{Platforms.MauiWorkload(os)}   10.0.1/10.0.100   SDK 10.0.100\n");
+        host.Runner.LacksWorkloads();
         host.Runner.On("dotnet", $"build {Maui} -t:GetAndroidDependencies", 0, JsonSerializer.Serialize(new { Properties = new { AndroidSdkDirectory = sdk + Path.DirectorySeparatorChar, JavaSdkDirectory = jdk ?? "", TargetPlatformVersion = targetPlatformVersion } }, new JsonSerializerOptions { WriteIndented = true }));
     }
 
