@@ -1,8 +1,8 @@
 namespace Bit.Fabric.Server.Api.Features.Evaluation;
 
 /// <summary>
-/// What the assistant reads of bit Fabric: every public page as Markdown, from the web app's own
-/// <c>/llms-full.txt</c> and <c>/{page}.txt</c> (See Server.Web's PageMarkdown), and the license, from bitfoundation/bitfabric's
+/// What the assistant reads of bit Fabric: every public page as Markdown, from the landing page's own
+/// <c>/llms-full.txt</c> and <c>/{page}.txt</c> (See its PageMarkdown), and the license, from bitfoundation/bitfabric's
 /// LICENSE.md. Each is kept an hour; one that can't be read is asked for again a minute later, and the assistant answers
 /// without it meanwhile.
 /// </summary>
@@ -29,10 +29,10 @@ public partial class SiteContent(IHttpClientFactory httpClientFactory, IFusionCa
     }
 
     /// <summary>
-    /// The configured web app when there is one, whatever address the caller came from, so the caches hold one copy of the
-    /// site rather than one per origin a caller can name; the caller's own trusted web app otherwise.
+    /// The configured landing page when there is one, whatever address the caller came from, so the caches hold one copy of
+    /// the site rather than one per origin a caller can name; the caller's own trusted origin otherwise.
     /// </summary>
-    private Uri Site(Uri webAppUrl) => Uri.TryCreate(settings.Value.WebAppUrl, UriKind.Absolute, out var configured) ? configured : webAppUrl;
+    private Uri Site(Uri webAppUrl) => Uri.TryCreate(settings.Value.LandingPageUrl, UriKind.Absolute, out var configured) ? configured : webAppUrl;
 
     /// <summary>The license every project made with bit Fabric is under, as the public repository has it.</summary>
     public Task<string?> License(CancellationToken cancellationToken) => Read(new Uri(LicenseUrl), cancellationToken);

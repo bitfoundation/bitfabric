@@ -22,6 +22,12 @@ public partial class ServerApiSettings : ServerSharedSettings
     /// </summary>
     public string? WebAppUrl { get; set; }
 
+    /// <summary>
+    /// The public site, bitfabric.co, which the landing page serves apart from the web app: the pages the AI evaluation
+    /// reads. Null when the web app serves them, as it does in a test.
+    /// </summary>
+    public string? LandingPageUrl { get; set; }
+
     /// <summary>Usable as is: most clients identify themselves with a metadata document, which needs no configuration.</summary>
     public OAuthOptions OAuth { get; set; } = new();
 
