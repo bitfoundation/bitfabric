@@ -24,7 +24,6 @@ public class NewWorkflowTests
         StringAssert.Contains(host.Output, "bit setup");
         StringAssert.Contains(host.Output, "bit setup adds it");
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "Contoso.slnx")));
-        Assert.IsFalse(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "Contoso.sln")));
     }
 
     [TestMethod]
@@ -862,7 +861,6 @@ public class NewWorkflowTests
             var directory = Directory.CreateDirectory(arguments[arguments.IndexOf("--output") + 1]).FullName;
 
             WriteProject(directory, name);
-            File.WriteAllText(Path.Combine(directory, $"{name}.sln"), "Microsoft Visual Studio Solution File, Format Version 12.00");
 
             return new ProcessResult { ExitCode = 0, Output = "The template \"bit Boilerplate\" was created successfully." };
         });
