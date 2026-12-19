@@ -204,13 +204,20 @@ public partial class ConsentPage
     {
         if (isSubmitting || consent is null) return;
 
+        var clicked = consent;
         isSubmitting = true;
 
         try
         {
+            var session = (await AuthManager.GetAuthenticationStateAsync()).User;
+
+            // Reviewed again while the session was read: the consent shown next is answered on its own click.
+            if (consent != clicked)
+                return;
+
             // The event saying the session changed can still be on its way, from another tab for example: the request is
             // reviewed again for the session as it is, rather than answered for the one the page shows.
-            if ((await AuthManager.GetAuthenticationStateAsync()).User.IsTheSame(reviewedSession) is false)
+            if (session.IsTheSame(reviewedSession) is false)
             {
                 await Review();
                 return;
