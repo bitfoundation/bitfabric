@@ -61,7 +61,9 @@ jobs:
       uses: ./.github/actions/setup-bit-cli
 
     - name: Create project with bit new
-      run: bit new Bit.Boilerplate --framework net11.0 --webAppUrl https://adminpanel.bitfabric.co --landingPageUrl https://landingpage.bitfabric.co --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        bit new Bit.Boilerplate --framework net11.0 --webAppUrl https://adminpanel.bitfabric.co --landingPageUrl https://landingpage.bitfabric.co --template-package "${{ env.BIT_TEMPLATE_PACKAGE }}" --yes --no-build --no-format --no-migration --no-trust
 
     - name: Update the client's appsettings.json
       uses: devops-actions/variable-substitution@2344e258b5e8b1bd83b53f14271a410f7a4f5a44 # v3.1.0
@@ -72,7 +74,9 @@ jobs:
 
     - name: Publish
       working-directory: Bit.Boilerplate
-      run: dotnet publish src/LandingPage/Bit.Boilerplate.LandingPage.Server/Bit.Boilerplate.LandingPage.Server.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet publish src/LandingPage/Bit.Boilerplate.LandingPage.Server/Bit.Boilerplate.LandingPage.Server.csproj -c Release -o ../server -p:Version="${{ vars.APP_VERSION}}" -p:AspNetCoreHostingModel=OutOfProcess -p:BitMinifyAggressive=true -p:BitMinifyMapOutputPath="${{ github.workspace }}/bit-minifier.map"
 
     # Every publish renames afresh, so this map reads the stack traces of this release and of no other. It lives in
     # obj, which this checkout throws away - kept here, and never next to the client, which would serve it.
