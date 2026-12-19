@@ -397,7 +397,7 @@ jobs:
 
   deploy_blazor_wasm_standalone_small:
     name: build blazor wasm standalone (small)
-    if: inputs.wasm
+    if: false
     runs-on: ubuntu-24.04
     environment: Demos
 
