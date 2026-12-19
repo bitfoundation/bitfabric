@@ -34,7 +34,7 @@ public partial class AppNavMenu
     {
         await base.OnInitAsync();
 
-        entriesDeferred = JSRuntime.IsNarrowWindow();
+        entriesDeferred = PerfMarks.Off("defer") is false && JSRuntime.IsNarrowWindow();
     }
 
     protected override async Task OnAfterFirstRenderAsync()
