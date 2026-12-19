@@ -1,7 +1,6 @@
 // [mirror] blazor hybrid DI registrations and logging setup - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Windows/Program.Services.cs
 
-using Bit.Bmotion;
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
 using Bit.Fabric.Client.Maui.Infrastructure.Services;
 using Microsoft.Extensions.Options;
@@ -18,8 +17,6 @@ public static partial class MauiProgram
             var services = builder.Services;
             var configuration = builder.Configuration;
             services.AddClientCoreProjectServices(builder.Configuration);
-            // bit Bmotion needs this everywhere but in WebAssembly, where the home page's pictures create its services once it's loaded
-            services.AddBitBmotionServices();
 
             services.AddTransient<MainPage>();
 

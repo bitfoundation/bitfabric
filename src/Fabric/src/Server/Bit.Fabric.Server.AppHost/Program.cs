@@ -40,6 +40,24 @@ if (builder.Environment.IsDevelopment())
     serverWebProject.WithHttpHealthCheck("/alive");
 }
 
+// bitfabric.co: the public pages, the new project page and what AI agents and search engines read (See
+// bitfabric-internal/specs/home-page.md). The app, serverweb, is app.bitfabric.co.
+#pragma warning disable CS0618
+var landingPageProject = builder.AddProject("landingpage", "../../LandingPage/Bit.Fabric.LandingPage.Server/Bit.Fabric.LandingPage.Server.csproj")
+    .WithExternalHttpEndpoints()
+    .WithSingleProcessRebuild();
+#pragma warning restore CS0618
+
+if (builder.ExecutionContext.IsRunMode)
+{
+    landingPageProject.WithOtlpExporter(OtlpProtocol.HttpProtobuf);
+}
+
+if (builder.Environment.IsDevelopment())
+{
+    landingPageProject.WithHttpHealthCheck("/alive");
+}
+
 #pragma warning disable CS0618
 var serverApiProject = builder.AddProject("serverapi", "../Bit.Fabric.Server.Api/Bit.Fabric.Server.Api.csproj")
     .WithExternalHttpEndpoints();
@@ -57,6 +75,9 @@ if (builder.ExecutionContext.IsRunMode)
     // An OAuth client arrives at /oauth/authorize without an origin, so without WebAppUrl the api sends it to a consent
     // page on its own host, which has none (404). A deployment sets it in cd-template.yml.
     serverApiProject.WithEnvironment("WebAppUrl", serverWebProject.GetEndpoint("http"));
+    // The pages the AI evaluation reads are the landing page's. A deployment sets it in cd-fabric.yml.
+    serverApiProject.WithEnvironment("LandingPageUrl", landingPageProject.GetEndpoint("http"));
+    landingPageProject.WithEnvironment("ServerAddress", serverApiProject.GetEndpoint("http"));
 }
 
 serverWebProject.WithReference(serverApiProject);
@@ -74,7 +95,7 @@ serverApiProject.WithReference(redisPersistent).WaitFor(redisPersistent);
 
 // Published, cloudflared connects straight to the projects (no reverse proxy). Running, there is no tunnel: bit share gives
 // the app a public link when the user asks for one.
-builder.AddCloudflareTunnels(serverWebProject
+builder.AddCloudflareTunnels(serverWebProject, landingPageProject
     , serverApiProject
     );
 
@@ -91,7 +112,7 @@ var deployedWorkbench = builder.ExecutionContext.IsPublishMode && builder.Enviro
 
 // Publish mode only: the registry the images go to, the migrations service, health checks, restart policies, the
 // dashboards on the server's loopback and the settings the deployed server reads from the deploy job.
-builder.ConfigureDockerComposePublishing(compose, serverWebProject
+builder.ConfigureDockerComposePublishing(compose, serverWebProject, landingPageProject
     , serverApiProject
     , lighthouse
     , deployedWorkbench

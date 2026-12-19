@@ -1,0 +1,82 @@
+@attribute [Route(LandingRoutes.About)]
+@attribute [Route("{culture?}" + LandingRoutes.About)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits LandingPageBase
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
+
+@* bitfabric.co/about: who and what is behind bit Fabric, a sibling of the home page. Its title is its one h1, as on the
+   home page: the header shows no title for a page that gives it none. *@
+@{
+    const string sectionHeading = "h2";
+    const string cardHeading = "h3";
+}
+
+<LandingPageData PageTitle="@Localizer[nameof(LandingStrings.AboutBitFabricPageTitle)]"
+             Description="@Localizer[nameof(LandingStrings.AboutBitFabricPageDescription)]">
+    <Head>
+        <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
+    </Head>
+</LandingPageData>
+
+<div class="ah-page">
+    <section class="ah-hero">
+        <span class="ah-eyebrow">@Localizer[nameof(LandingStrings.AboutEyebrow)]</span>
+        <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">@Localizer[nameof(LandingStrings.AboutTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(LandingStrings.AboutLead)]</BitText>
+    </section>
+
+    @* 1. The brand story: bit gives the warp, the base that is ready on day one, and you weave the weft *@
+    <section class="ah-band" id="ah-story" aria-labelledby="ah-story-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="story" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.AboutStoryTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AboutStoryIntro)]</BitText>
+        </header>
+        @* The warp across the whole width, a few rows of weft woven through it, and the blue one, yours, still being woven *@
+        <div class="ab-weave">
+            <svg viewBox="0 0 @WeaveWidth @WeaveHeight" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                @foreach (var x in WarpXs)
+                {
+                    <rect class="ab-warp" x="@x" y="0" width="@ThreadWidth" height="@WeaveHeight" rx="@(ThreadWidth / 2)" />
+                }
+                @foreach (var (y, length, isYours) in WeftRows)
+                {
+                    <rect class="@(isYours ? "ab-weft is-yours" : "ab-weft")" x="0" y="@y" width="@length" height="@ThreadWidth" rx="@(ThreadWidth / 2)" />
+                }
+                @foreach (var (x, y) in WarpOverWeft)
+                {
+                    <rect class="ab-warp" x="@x" y="@y" width="@ThreadWidth" height="@ThreadWidth" />
+                }
+            </svg>
+        </div>
+        <AppHomeTiles Tiles="Story" HeadingElement="@cardHeading" MinWidth="16rem" />
+    </section>
+
+    @* 2. The design principles bit Fabric is built on, each in a sentence or two a visitor who doesn't build software follows *@
+    <section class="ah-band" id="ah-principles" aria-labelledby="ah-principles-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="principles" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.AboutPrinciplesTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AboutPrinciplesIntro)]</BitText>
+        </header>
+        <AppHomeTiles Tiles="Principles" HeadingElement="@cardHeading" MinWidth="18rem" />
+    </section>
+
+    @* 3. Who makes it: the company as FabricSite holds it and the team behind bit platform, as /trust shows them *@
+    <section class="ah-band" id="ah-who" aria-labelledby="ah-who-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="who" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.AboutWhoTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AboutWhoIntro), FabricSite.LegalName]</BitText>
+        </header>
+        <AppHomeCompany HeadingElement="@cardHeading" />
+        <div class="ah-band-links">
+            <BitButton Variant="BitVariant.Outline" Href="@TrustUrl" IconName="@BitIconName.Shield">@Localizer[nameof(LandingStrings.AboutSeeTrust)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@PricingUrl" IconName="@BitIconName.Savings">@Localizer[nameof(LandingStrings.AppHomeSeePricing)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@TermsUrl" IconName="@BitIconName.EntityExtraction">@Localizer[nameof(LandingStrings.TrustLegalLink)]</BitButton>
+        </div>
+    </section>
+
+    <section class="ah-final">
+        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer[nameof(LandingStrings.AppHomeFinalTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AppHomeFinalText)]</BitText>
+        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(LandingStrings.AppHomeGetStarted)]</BitButton>
+    </section>
+</div>

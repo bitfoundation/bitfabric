@@ -1,19 +1,19 @@
 @* [mirror] app chrome - the top bar, the page's title, the account menu and the bottom bar - keep in sync with: *@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
+@* - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/LandingNavBar.razor *@
 @inherits AppComponentBase;
 
 @* app-bottom-bar: the reconnect card (AppReconnectIndicator) sits above it rather than over it. *@
 <section class="app-bottom-bar">
     <BitNavBar FullWidth TItem="BitNavBarOption">
 
-        @* Each links to the page under the current culture, and knows the page's other addresses (See MainLayout.AddressesOf).
-           On a phone, at the top of a page: what it costs, what a project comes with, and what bit Fabric promises.
-           The rest is in the top bar's menu. *@
-        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Pricing)" AdditionalUrls="@AddressesOf(PageUrls.Pricing)" />
+        @* Each links to the landing page's page under the current culture. On a phone, at the top of a page: what it costs,
+           what a project comes with, and what bit Fabric promises. The rest is in the top bar's menu. *@
+        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@clientCoreSettings.SiteUrl(PageUrls.Pricing)" />
 
-        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Features)]" IconName="@BitIconName.Puzzle" Url="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Features)" AdditionalUrls="@AddressesOf(PageUrls.Features)" />
+        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Features)]" IconName="@BitIconName.Puzzle" Url="@clientCoreSettings.SiteUrl(PageUrls.Features)" />
 
-        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Trust)]" IconName="@BitIconName.Shield" Url="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Trust)" AdditionalUrls="@AddressesOf(PageUrls.Trust)" />
+        <BitNavBarOption Text="@Localizer[nameof(AppStrings.Trust)]" IconName="@BitIconName.Shield" Url="@clientCoreSettings.SiteUrl(PageUrls.Trust)" />
 
     </BitNavBar>
 </section>

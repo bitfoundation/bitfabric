@@ -28,6 +28,7 @@
         <ProjectReference Include="..\Server\Bit.Fabric.Server.Web\Bit.Fabric.Server.Web.csproj" />
         <ProjectReference Include="..\Server\Bit.Fabric.Server.Api\Bit.Fabric.Server.Api.csproj" />
         <ProjectReference Include="..\Server\Bit.Fabric.Server.AppHost\Bit.Fabric.Server.AppHost.csproj" />
+        <ProjectReference Include="..\LandingPage\Bit.Fabric.LandingPage.Server\Bit.Fabric.LandingPage.Server.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -40,6 +41,7 @@
         <Using Include="System.Net.Http.Json" />
         <Using Include="System.Text.RegularExpressions" />
         <Using Include="Bit.Fabric.Shared" />
+        <Using Include="Bit.Fabric.LandingPage.Shared.Resources" />
         <Using Include="Bit.Fabric.Shared.Features.Identity" />
         <Using Include="Bit.Fabric.Server.Web" />
         <Using Include="Bit.Fabric.Server.Api.Infrastructure.Data" />

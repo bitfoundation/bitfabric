@@ -1,0 +1,80 @@
+@* [mirror] the AI chat's button and panel - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppAiChatPanel.razor *@
+@using Bit.Fabric.LandingPage.Client.Components.Layout.Assistant
+@inherits LandingComponentBase
+
+<BitMediaQuery ScreenQuery="BitScreenQuery.LtSm" OnChange="isMatched => isSmallScreen = isMatched" />
+
+@* A plain root element, so the scoped ::deep styles apply. The chat starts downloading the moment the pointer, a finger or the
+   focus is on its button (See Prepare), so it's mostly there by the click. *@
+<section @onpointerenter="Prepare" @onfocusin="Prepare" @ontouchstart="Prepare">
+    <BitButton Float
+               Rounded
+               Draggable
+               FloatOffset="2rem"
+               OnClick="WrapHandled(Open)"
+               FloatPosition="BitPosition.BottomEnd"
+               Color="BitColor.Primary"
+               IconName="@BitIconName.ChatBot"
+               Class="open-panel-button"
+               Title="@Localizer[nameof(LandingStrings.AiChatPanelTitle)]"
+               AriaLabel="@Localizer[nameof(LandingStrings.AiChatPanelTitle)]" />
+
+    @* Built the first time it opens rather than with every page (See Open), then kept mounted, so what is typed survives
+       closing the panel, and an answer goes on behind it. *@
+    @if (isPanelRendered)
+    {
+        <BitPanel @bind-IsOpen="isOpen"
+                  KeepMounted
+                  TitleAriaId="ai-chat-panel-title"
+                  ShowCloseButton
+                  ModeFull="isSmallScreen is true"
+                  Modeless="isSmallScreen is false"
+                  Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
+            <Header>
+                <BitStack Horizontal Alignment="BitAlignment.Center">
+                    <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(LandingStrings.AiChatPanelTitle)]</BitText>
+                    @if (isLoading)
+                    {
+                        <BitRollingSquareLoading Size="BitSize.Small" />
+                    }
+                    <BitSpacer />
+                    <BitButton IconOnly
+                               FixedColor
+                               Variant="BitVariant.Text"
+                               IconName="@BitIconName.Delete"
+                               OnClick="WrapHandled(ClearChat)"
+                               Color="BitColor.SecondaryBackground"
+                               Disabled="chat is null"
+                               Title="@Localizer[nameof(LandingStrings.Clear)]"
+                               AriaLabel="@Localizer[nameof(LandingStrings.Clear)]" />
+
+                    <BitButton IconOnly
+                               FixedColor
+                               Variant="BitVariant.Text"
+                               Color="BitColor.SecondaryBackground"
+                               OnClick="() => isMaximized = !isMaximized"
+                               IconName="@(isMaximized ? BitIconName.BackToWindow : BitIconName.FullScreen)"
+                               Title="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])"
+                               AriaLabel="@(isMaximized ? Localizer[nameof(LandingStrings.AiChatPanelRestore)] : Localizer[nameof(LandingStrings.AiChatPanelMaximize)])" />
+                </BitStack>
+            </Header>
+            <Body>
+                <div class="body" onpointerdown="event.stopPropagation()">
+                    @* Built on Bit.BlazorUI.AI and SignalR, so it renders only once EnsureLoaded has loaded them. *@
+                    @if (isLoaded)
+                    {
+                        <LandingAssistantChat @ref="chat" InitialPrompt="@initialPrompt" InitialEvaluation="initialEvaluation" />
+                    }
+                    else if (hasFailed)
+                    {
+                        <BitStack Alignment="BitAlignment.Center" Class="load-failed">
+                            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
+                            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(EnsureLoaded)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
+                        </BitStack>
+                    }
+                </div>
+            </Body>
+        </BitPanel>
+    }
+</section>

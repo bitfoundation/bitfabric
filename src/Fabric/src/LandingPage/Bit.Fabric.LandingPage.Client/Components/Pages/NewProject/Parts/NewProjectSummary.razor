@@ -1,0 +1,97 @@
+@inherits NewProjectPartBase
+
+@{
+    var answers = Answers;
+    var (from, to) = answers.Minutes;
+}
+
+<div class="np-summary">
+    @if (ShowsList)
+    {
+        <ul class="np-summary-list">
+            <li>
+                <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
+                <span>@(answers.IsTry ? Localizer[nameof(LandingStrings.NewProjectSummaryTry), answers.DisplayName] : Localizer[nameof(LandingStrings.NewProjectSummaryReal), answers.DisplayName])</span>
+            </li>
+            <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryIdentity)]</span></li>
+            @if (answers.IsMultiTenant)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryTenants)]</span></li>
+            }
+            @if (answers.Start is NewProjectStart.Admin)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@(answers.HasLiveDashboard ? Localizer[nameof(LandingStrings.NewProjectSummaryLiveDashboard)] : Localizer[nameof(LandingStrings.NewProjectStartAdmin)])</span></li>
+            }
+            else if (answers.Start is NewProjectStart.Store)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectStartStore)]</span></li>
+            }
+            @if (answers.HasAssistant)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryAssistant)]</span></li>
+            }
+            @if (answers.HasPush)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectPush)]</span></li>
+            }
+            @if (answers.IsOffline)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryOffline)]</span></li>
+            }
+            <li>
+                <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
+                <span>
+                    @switch (answers.Errors)
+                    {
+                        case NewProjectErrors.Sentry:
+                            @Localizer[nameof(LandingStrings.NewProjectSummarySentry)]
+                            break;
+                        case NewProjectErrors.AppInsights:
+                            @Localizer[nameof(LandingStrings.NewProjectSummaryAppInsights)]
+                            break;
+                        default:
+                            @Localizer[nameof(LandingStrings.NewProjectSummaryOwnServer)]
+                            break;
+                    }
+                </span>
+            </li>
+            <li>
+                <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
+                <span>
+                    @foreach (var (part, index) in LookParts.Select((part, index) => (part, index)))
+                    {
+                        if (index > 0)
+                        {
+                            <bdi dir="ltr" class="app-latin-digits">@LookName(answers.Look)</bdi>
+                        }
+                        @part
+                    }
+                </span>
+            </li>
+            <li>
+                <BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" />
+                <span>
+                    @if (answers.Devices.Count == 0)
+                    {
+                        @Localizer[nameof(LandingStrings.NewProjectSummaryWebOnly)]
+                    }
+                    else
+                    {
+                        @Localizer[nameof(LandingStrings.NewProjectSummaryWebAndDevices), ListOf(answers.Devices.Select(DeviceName))]
+                    }
+                </span>
+            </li>
+            <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryLanding)]</span></li>
+            @if (answers.HasGitHubRepo)
+            {
+                <li><BitIcon IconName="@BitIconName.CheckMark" Class="np-summary-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectSummaryGitHub)]</span></li>
+            }
+        </ul>
+    }
+
+    <ul class="np-estimate" aria-label="@Localizer[nameof(LandingStrings.NewProjectEstimate)]">
+        <li><BitIcon IconName="@BitIconName.Download" Class="np-estimate-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectEstimateDownload), Gb(answers.DownloadGb)]</span></li>
+        <li><BitIcon IconName="@BitIconName.Clock" Class="np-estimate-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectEstimateMinutes), from, to]</span></li>
+        <li><BitIcon IconName="@BitIconName.HardDrive" Class="np-estimate-icon" /><span>@Localizer[nameof(LandingStrings.NewProjectEstimateDisk), answers.DiskGb]</span></li>
+    </ul>
+</div>

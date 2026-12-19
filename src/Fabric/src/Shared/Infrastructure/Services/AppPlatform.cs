@@ -1,3 +1,5 @@
+// [mirror] AppPlatform.IsAot - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/LandingPlatform.cs
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.Versioning;
 

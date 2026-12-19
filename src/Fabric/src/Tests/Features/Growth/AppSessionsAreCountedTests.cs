@@ -19,7 +19,7 @@ public class AppSessionsAreCountedTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
         Assert.IsTrue(await Page.IsBlazorInteractive(), "The page's circuit started.");
 

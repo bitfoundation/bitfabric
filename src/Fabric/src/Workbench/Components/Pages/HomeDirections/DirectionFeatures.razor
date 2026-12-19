@@ -1,5 +1,5 @@
 @inherits DirectionComponentBase
-@using Bit.Fabric.Client.Core.Components.Pages.Home
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home
 @* What every project starts with: the app's home page's eight cards, each with its film, then the way to the rest on /features *@
 
 <div class="dfe">
@@ -9,5 +9,5 @@
             <AppHomeFeatureCard Feature="feature" HeadingElement="h3" OnExplain="OnExplain" />
         }
     </div>
-    <BitButton Variant="BitVariant.Outline" Href="@PageUrls.Features" Class="dfe-link">@AppLocalizer[nameof(AppStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
+    <BitButton Variant="BitVariant.Outline" Href="@PageUrls.Features" Class="dfe-link">@LandingLocalizer[nameof(LandingStrings.AppHomeSeeEverythingAProjectStartsWith)]</BitButton>
 </div>

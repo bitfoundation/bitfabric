@@ -1,0 +1,18 @@
+@inherits NewProjectPartBase
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectFeaturesTitle)]"
+                    Lead="@Localizer[nameof(LandingStrings.NewProjectFeaturesLead)]"
+                    Topic="@NewProjectHelpTopics.Features" HeadingElement="@HeadingElement">
+    <div class="np-switches">
+        <BitToggle Inline FullWidth
+                   Label="@Localizer[nameof(LandingStrings.NewProjectAssistant)]"
+                   Description="@Localizer[nameof(LandingStrings.NewProjectAssistantText)]"
+                   Value="@Answers.HasAssistant"
+                   OnChange="(bool isOn) => Store.SwitchAssistant(isOn)" />
+        <BitToggle Inline FullWidth
+                   Label="@Localizer[nameof(LandingStrings.NewProjectPush)]"
+                   Description="@Localizer[nameof(LandingStrings.NewProjectPushText)]"
+                   Value="@Answers.HasPush"
+                   OnChange="(bool isOn) => Store.SwitchPush(isOn)" />
+    </div>
+</NewProjectQuestion>

@@ -1,0 +1,48 @@
+@* [mirror] the phone's menu - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/AppTopBarSheet.razor *@
+@inherits LandingComponentBase
+
+@* A phone's menu one level at a time: a card per section that says what it gives, then the pages of the one tapped *@
+<div class="sheet">
+    @if (OpenSection is null)
+    {
+        <div class="cards">
+            @foreach (var section in Sections)
+            {
+                <LandingTopBarTile Card
+                               Text="@section.Text"
+                               Line="@section.Gives"
+                               IconName="@section.IconName"
+                               Current="IsCurrentSection(section)"
+                               Href="@(section.IsPage ? section.Links[0].Url : null)"
+                               OnClick="@(() => section.IsPage ? Task.CompletedTask : OnOpenSection.InvokeAsync(section))" />
+            }
+        </div>
+    }
+    else
+    {
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small"
+                   IconName="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? BitIconName.ChevronRight : BitIconName.ChevronLeft)"
+                   OnClick="OnBack">
+            @Localizer[nameof(LandingStrings.Back)]
+        </BitButton>
+        <BitText Typography="BitTypography.H6" Element="h2" Class="sheet-title">@OpenSection.Text</BitText>
+        @if (OpenSection.Note is not null)
+        {
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="sheet-note">@OpenSection.Note</BitText>
+        }
+        <div class="cards">
+            @foreach (var link in OpenSection.Links)
+            {
+                <LandingTopBarTile Card
+                               Text="@link.Text"
+                               Line="@link.Line"
+                               IconName="@link.IconName"
+                               Monogram="@link.Monogram"
+                               Href="@link.Url"
+                               NewTab="link.NewTab"
+                               Current="IsCurrent(link)" />
+            }
+        </div>
+    }
+</div>

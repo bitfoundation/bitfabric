@@ -1,0 +1,16 @@
+@inherits AppComponentBase
+
+@* Each app's About page (Client.Web, Client.Maui and Client.Windows): what the app tells of itself, its version above all,
+   which only its own platform can tell and which each passes in, then the licenses of the open-source software in it and
+   who makes bit Fabric, both on the landing page. *@
+<AppPageData PageTitle="@Localizer[nameof(AppStrings.About)]" />
+
+<section class="about-this-app">
+    <BitStack Gap="1rem">
+        <BitText Typography="BitTypography.H5" Element="h1">@Localizer[nameof(AppStrings.AboutThisAppTitle)]</BitText>
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.AboutThisAppIntro)]</BitText>
+        @ChildContent
+        <BitLink Href="@clientCoreSettings.SiteUrl(PageUrls.OpenSourceLicenses)">@Localizer[nameof(AppStrings.AboutLicensesLink)]</BitLink>
+        <BitLink Href="@clientCoreSettings.SiteUrl(PageUrls.About)">@Localizer[nameof(AppStrings.AboutBitFabricPageTitle)]</BitLink>
+    </BitStack>
+</section>

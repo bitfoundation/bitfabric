@@ -1,3 +1,5 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+
 namespace Bit.Fabric.Tests.Features.Caching;
 
 /// <summary>
@@ -34,8 +36,8 @@ public class PublicPagesReachTheEdgeCacheTests
 
             using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
 
-            // bitfabric.co's public pages, each the same for every visitor (See [AppResponseCache] on each).
-            foreach (var path in new[] { PageUrls.Home, PageUrls.Features, PageUrls.Pricing, PageUrls.Cli, PageUrls.NewProject, PageUrls.SetupProject })
+            // The app's public page, the same for every visitor (See [AppResponseCache] on it).
+            foreach (var path in new[] { PageUrls.About })
             {
                 // Read as it arrives: a client that waits for a streamed response to finish can't tell it was streamed.
                 using var page = await GetAsBrowser(visitor, path);
@@ -77,10 +79,38 @@ public class PublicPagesReachTheEdgeCacheTests
                 }).Start(TestContext.CancellationToken);
 
             using var visitor = new HttpClient { BaseAddress = server.WebAppAddress };
-            using var page = await GetAsBrowser(visitor, PageUrls.Home);
+            using var page = await GetAsBrowser(visitor, PageUrls.About);
 
             Assert.IsTrue(page.Headers.TryGetValues("Set-Cookie", out var cookies), "A page no shared cache keeps no longer remembers the visitor's language.");
             Assert.Contains(cookie => cookie.StartsWith(CultureService.CultureCookieName, StringComparison.Ordinal), cookies, "A page no shared cache keeps no longer remembers the visitor's language.");
+        }
+    }
+
+    /// <summary>
+    /// bitfabric.co's pages, each the same for every visitor (See [LandingResponseCache] on each), are pages a CDN can keep
+    /// too: offered to shared caches, complete, and without a <c>Set-Cookie</c>.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSitesPagesReachTheEdgeCache()
+    {
+        await using var server = new LandingTestServer(environmentName: Environments.Production);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        using var visitor = new HttpClient { BaseAddress = server.Address };
+
+        foreach (var path in new[] { LandingRoutes.Home, LandingRoutes.Features, LandingRoutes.Pricing, LandingRoutes.Cli, LandingRoutes.NewProject, LandingRoutes.SetupProject })
+        {
+            using var page = await GetAsBrowser(visitor, path);
+
+            var html = await page.Content.ReadAsStringAsync(TestContext.CancellationToken);
+
+            Assert.Contains("<main", html, $"{path} wasn't pre-rendered.");
+            Assert.DoesNotContain("<blazor-ssr", html, StringComparison.OrdinalIgnoreCase, $"{path} is streamed, so the stored copy every later visitor gets is half of it.");
+
+            Assert.IsNotNull(page.Headers.CacheControl, $"{path} isn't offered to the CDN.");
+            Assert.IsTrue(page.Headers.CacheControl.Public && page.Headers.CacheControl.SharedMaxAge > TimeSpan.Zero, $"{path} isn't offered to the CDN: {page.Headers.CacheControl}");
+            Assert.IsFalse(page.Headers.Contains("Set-Cookie"),
+                $"{path}, offered to the CDN, carries a cookie, so the CDN keeps none of the site's pages: {string.Join(", ", page.Headers.TryGetValues("Set-Cookie", out var cookies) ? cookies : [])}");
         }
     }
 

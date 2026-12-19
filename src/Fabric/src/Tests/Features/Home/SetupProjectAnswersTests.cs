@@ -1,5 +1,5 @@
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
-using Bit.Fabric.Client.Core.Components.Pages.SetupProject;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
+using Bit.Fabric.LandingPage.Client.Components.Pages.SetupProject;
 
 namespace Bit.Fabric.Tests.Features.Home;
 

@@ -1,4 +1,6 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -12,15 +14,15 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task AVisitor_Should_FindWhatItCostsAndWhoMakesIt_FromTheHomePage()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeePricing }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Pricing}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.PricingTitle })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeSeePricing }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Pricing}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.PricingTitle })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
 
         // The home page's calculator, as it is
@@ -30,20 +32,20 @@ public partial class HomePageUITests
         await Expect(total).ToHaveTextAsync("€9");
 
         // A question opens on its answer, and so does why the telemetry is smart, under the plans
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.PricingQuestionFree }).ClickAsync();
-        await Expect(Page.GetByText(AppStrings.PricingAnswerFree)).ToBeVisibleAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.PricingTelemetrySmartQuestion }).ClickAsync();
-        await Expect(Page.Locator(".pr-smart").GetByText(AppStrings.PricingTelemetrySmartAnswer[..40])).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = LandingStrings.PricingQuestionFree }).ClickAsync();
+        await Expect(Page.GetByText(LandingStrings.PricingAnswerFree)).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = LandingStrings.PricingTelemetrySmartQuestion }).ClickAsync();
+        await Expect(Page.Locator(".pr-smart").GetByText(LandingStrings.PricingTelemetrySmartAnswer[..40])).ToBeVisibleAsync();
 
         await Page.GoBackAsync();
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeTrust }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Trust}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.TrustPageTitle })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = AppStrings.TrustNeverCode })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".ahco-facts").GetByText(Bit.Fabric.Client.Core.Components.FabricSite.KvkNumber)).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeSeeTrust }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Trust}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.TrustPageTitle })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = LandingStrings.TrustNeverCode })).ToBeVisibleAsync();
+        await Expect(Page.Locator(".ahco-facts").GetByText(FabricSite.KvkNumber)).ToBeVisibleAsync();
 
         // Both are in the top bar, with the culture in their address
-        foreach (var (name, url) in new[] { (AppStrings.Pricing, PageUrls.Pricing), (AppStrings.Trust, PageUrls.Trust) })
+        foreach (var (name, url) in new[] { (LandingStrings.Pricing, LandingRoutes.Pricing), (LandingStrings.Trust, LandingRoutes.Trust) })
         {
             await Expect(Page.Locator($"a[href='/en-US{url}']").Filter(new() { HasText = name }).First).ToBeAttachedAsync();
         }
@@ -58,28 +60,28 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task AVisitor_Should_ReachTheComparisons_AndFollowAFactToItsSource()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeCompare }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Compare}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.CompareHubTitle })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeSeeCompare }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Compare}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.CompareHubTitle })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
 
-        await Page.GetByRole(AriaRole.Listitem).Filter(new() { HasText = "Lovable" }).GetByRole(AriaRole.Link, new() { Name = AppStrings.CompareSeeComparison }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.CompareLovable}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.CompareLovableTitle })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = AppStrings.CompareTopicDoesWell })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Listitem).Filter(new() { HasText = "Lovable" }).GetByRole(AriaRole.Link, new() { Name = LandingStrings.CompareSeeComparison }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.CompareLovable}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.CompareLovableTitle })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = LandingStrings.CompareTopicDoesWell })).ToBeVisibleAsync();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = string.Format(AppStrings.CompareSourceNumber, 1), Exact = true }).First.ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.CompareLovable}#src-lov-1$"));
+        await Page.GetByRole(AriaRole.Link, new() { Name = string.Format(LandingStrings.CompareSourceNumber, 1), Exact = true }).First.ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.CompareLovable}#src-lov-1$"));
         await Expect(Page.Locator("#src-lov-1")).ToBeInViewportAsync();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.CompareAllComparisons }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Compare}$"));
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.CompareAllComparisons }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Compare}$"));
     }
 
     /// <summary>
@@ -89,26 +91,26 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task AVisitor_Should_FindWhatBitCliDoes_AndCopyTheLineThatInstallsIt()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeCli }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Cli}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.CliTitle })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeSeeCli }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Cli}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.CliTitle })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Rowheader, new() { Name = "bit pipeline" })).ToBeVisibleAsync();
         await Page.WaitForBlazorInteractive();
 
         // The hero's Install bit CLI leads to the lines, on this page
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.CliInstall }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Cli}#install$"));
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.CliInstall }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Cli}#install$"));
 
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
-        var windows = Page.Locator(".cli-install").Filter(new() { HasText = AppStrings.NewProjectWindows });
-        await windows.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopy }).ClickAsync();
-        await Expect(windows.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopied })).ToBeVisibleAsync();
+        var windows = Page.Locator(".cli-install").Filter(new() { HasText = LandingStrings.NewProjectWindows });
+        await windows.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopy }).ClickAsync();
+        await Expect(windows.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopied })).ToBeVisibleAsync();
         Assert.AreEqual(AppCliGuide.WindowsInstallLine, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
 
@@ -120,10 +122,10 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task AVisitor_Should_ShowTheQrCodeLarge_AndCopyTheLineThatInstallsFeatureAudit()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"en-US{PageUrls.FeatureAudit}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, $"en-US{LandingRoutes.FeatureAudit}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = "Apps have a new standard." })).ToBeVisibleAsync();
         await Expect(Page.GetByRole(AriaRole.Img, new() { Name = $"QR code that opens {AppFeatureAuditGuide.QrAddress}" })).ToHaveCountAsync(0);
         await Page.WaitForBlazorInteractive();
@@ -136,7 +138,7 @@ public partial class HomePageUITests
         await Expect(large).ToBeHiddenAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Install it" }).First.ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.FeatureAudit}#install$"));
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.FeatureAudit}#install$"));
 
         await Page.GetByRole(AriaRole.Tab, new() { Name = "Other agents" }).ClickAsync();
         var line = AppFeatureAuditGuide.ShellLine(AppFeatureAuditGuide.AgentsFolder);
@@ -144,8 +146,8 @@ public partial class HomePageUITests
         await Expect(paste).ToBeVisibleAsync();
 
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
-        await paste.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopy }).ClickAsync();
-        await Expect(paste.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectCopied })).ToBeVisibleAsync();
+        await paste.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopy }).ClickAsync();
+        await Expect(paste.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectCopied })).ToBeVisibleAsync();
         Assert.AreEqual(line, await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
 }

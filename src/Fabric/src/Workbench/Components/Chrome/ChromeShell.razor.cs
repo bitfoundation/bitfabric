@@ -183,7 +183,7 @@ public partial class ChromeShell
             management.Add(new(AppLocalizer[nameof(AppStrings.ManageAllTenants)], "#tenants", IconName: BitIconName.Org));
         }
 
-        var sections = AppMenuSections.Create(AppLocalizer, LinkTo, urls => [LinkTo(urls[0])], [.. management]);
+        var sections = AppMenuSections.Create(AppLocalizer, LinkTo, urls => [LinkTo(urls[0])], LinkTo, [.. management]);
 
         // The showcases, which the app doesn't have, get a section of their own at the end, without the ones a signed-out
         // visitor can't open.

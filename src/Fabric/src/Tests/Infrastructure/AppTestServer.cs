@@ -522,20 +522,20 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
     /// <summary>
     /// The source directory of a server project, which its host uses as the content root - as <c>dotnet run</c> does - so
-    /// it reads that project's own appsettings.json and wwwroot: Server.Web and Server.Api both ship an appsettings.json,
-    /// and only one of the two can land in this project's output. Found by walking up from <see cref="AppContext.BaseDirectory"/>
-    /// (See Server.Web's FileWatcherService.FindSrcDirectory).
+    /// it reads that project's own appsettings.json and wwwroot: Server.Web, Server.Api and the landing page's server each
+    /// ship an appsettings.json, and only one of them can land in this project's output. Found by walking up from
+    /// <see cref="AppContext.BaseDirectory"/> (See Server.Web's FileWatcherService.FindSrcDirectory).
     /// </summary>
-    internal static string ProjectDirectoryOf(string projectName)
+    internal static string ProjectDirectoryOf(string projectName, string folder = "Server")
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {
-            var projectDirectory = Path.Combine(directory.FullName, "Server", projectName);
+            var projectDirectory = Path.Combine(directory.FullName, folder, projectName);
             if (File.Exists(Path.Combine(projectDirectory, $"{projectName}.csproj")))
                 return projectDirectory;
         }
 
-        throw new DirectoryNotFoundException($"No Server/{projectName} directory was found above {AppContext.BaseDirectory}.");
+        throw new DirectoryNotFoundException($"No {folder}/{projectName} directory was found above {AppContext.BaseDirectory}.");
     }
 
     /// <summary>Every port this test run has handed out, so no two test servers ever get the same one.</summary>

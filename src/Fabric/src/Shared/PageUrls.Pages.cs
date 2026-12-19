@@ -16,9 +16,8 @@ public static partial class PageUrls
     /// A page is included only when its <see cref="PageUrls"/> constant (or <see cref="SettingsSections"/> field)
     /// is decorated with a <see cref="DescriptionAttribute"/>, so this list automatically adapts to the
     /// enabled template features (Admin/Sales/multitenant/ads/...).
-    /// Consumed, when signalR is enabled, by the chatbot's GetAppPages tool. bitfabric.co's /llms.txt no longer lists
-    /// these: it is written by hand (Server.Web/Seo/llms.txt). The list is NOT filtered by the caller's roles or
-    /// features - every description is readable by anonymous clients.
+    /// Consumed, when signalR is enabled, by the chatbot's GetAppPages tool. The list is NOT filtered by the caller's roles
+    /// or features - every description is readable by anonymous clients.
     /// </summary>
     public static IReadOnlyList<PageInfo> GetPages()
     {

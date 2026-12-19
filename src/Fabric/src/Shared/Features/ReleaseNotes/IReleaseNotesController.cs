@@ -1,3 +1,5 @@
+// [mirror] the api's release notes contract - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Api/ReleaseNotesClient.cs
 using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;
 
 namespace Bit.Fabric.Shared.Features.ReleaseNotes;

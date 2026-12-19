@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Workbench.Components.Pages.HomeDirections;
 
@@ -121,16 +121,16 @@ public partial class AnswersDirection
 
     private DirectionList[] IfWeStop =>
     [
-        new(AppLocalizer[nameof(AppStrings.AppHomeKeepsRunning)], DirectionMark.Good,
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunning)], DirectionMark.Good,
         [
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningApp)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningCode)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningPipeline)],
-            AppLocalizer[nameof(AppStrings.AppHomeKeepsRunningAI)]
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningApp)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningCode)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningPipeline)],
+            LandingLocalizer[nameof(LandingStrings.AppHomeKeepsRunningAI)]
         ]),
-        new(AppLocalizer[nameof(AppStrings.AppHomeStops)], DirectionMark.Bad,
-            [AppLocalizer[nameof(AppStrings.AppHomeStopsWhat)]],
-            AppLocalizer[nameof(AppStrings.AppHomeStopsHealth)])
+        new(LandingLocalizer[nameof(LandingStrings.AppHomeStops)], DirectionMark.Bad,
+            [LandingLocalizer[nameof(LandingStrings.AppHomeStopsWhat)]],
+            LandingLocalizer[nameof(LandingStrings.AppHomeStopsHealth)])
     ];
 
     /// <summary>The agents a project works with, in order (2026-11-19: Gemini stays, Antigravity joins it).</summary>
@@ -147,10 +147,10 @@ public partial class AnswersDirection
 
     private DirectionTile[] Steps =>
     [
-        new(string.Empty, AppLocalizer[nameof(AppStrings.AppHomeHowAnswer)], AppLocalizer[nameof(AppStrings.AppHomeHowAnswerText)]),
-        new(string.Empty, AppLocalizer[nameof(AppStrings.AppHomeHowPaste)], AppLocalizer[nameof(AppStrings.AppHomeHowPasteText)]),
-        new(string.Empty, AppLocalizer[nameof(AppStrings.AppHomeHowBuild)], AppLocalizer[nameof(AppStrings.AppHomeHowBuildText)]),
-        new(string.Empty, AppLocalizer[nameof(AppStrings.AppHomeHowDeploy)], AppLocalizer[nameof(AppStrings.AppHomeHowDeployText)])
+        new(string.Empty, LandingLocalizer[nameof(LandingStrings.AppHomeHowAnswer)], LandingLocalizer[nameof(LandingStrings.AppHomeHowAnswerText)]),
+        new(string.Empty, LandingLocalizer[nameof(LandingStrings.AppHomeHowPaste)], LandingLocalizer[nameof(LandingStrings.AppHomeHowPasteText)]),
+        new(string.Empty, LandingLocalizer[nameof(LandingStrings.AppHomeHowBuild)], LandingLocalizer[nameof(LandingStrings.AppHomeHowBuildText)]),
+        new(string.Empty, LandingLocalizer[nameof(LandingStrings.AppHomeHowDeploy)], LandingLocalizer[nameof(LandingStrings.AppHomeHowDeployText)])
     ];
 
     /// <summary>The glossary of bitfabric-internal/.agents/product-marketing.md, in the words a visitor needs.</summary>

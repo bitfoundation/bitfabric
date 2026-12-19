@@ -24,7 +24,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        var url = new Uri(server.WebAppAddress, PageUrls.Terms).ToString();
+        var url = new Uri(server.WebAppAddress, PageUrls.About).ToString();
         var downloadTimeout = new PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };
 
         var visit = 1;

@@ -1,4 +1,4 @@
-using Bit.Fabric.Server.Web.Infrastructure.Services;
+using Bit.Fabric.LandingPage.Server.Features.Seo;
 
 namespace Bit.Fabric.Tests.Features.Home;
 

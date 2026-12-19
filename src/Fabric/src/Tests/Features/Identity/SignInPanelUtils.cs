@@ -54,7 +54,7 @@ public static class SignInPanelUtils
 
     /// <summary>
     /// Signs in the way a user does: opens the sign in page, types the credentials and continues, then waits until the
-    /// app is back on the home page with the user's account in the header.
+    /// app's home has taken them on to their projects, with their account in the header.
     /// </summary>
     public static async Task SignIn(IPage page, AppTestServer server, string email, string password, string displayName)
     {
@@ -63,7 +63,7 @@ public static class SignInPanelUtils
         await FillCredentials(page, email, password);
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
 
-        await Assertions.Expect(page).ToHaveURLAsync(server.WebAppAddress.ToString());
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex($"^{Regex.Escape(server.WebAppAddress.ToString())}.*{PageUrls.Projects}$"));
         await Assertions.Expect(AppShellPage.AccountMenuButton(page, displayName)).ToBeVisibleAsync();
     }
 }

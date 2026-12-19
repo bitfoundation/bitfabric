@@ -1,3 +1,4 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
@@ -12,13 +13,13 @@ public partial class HomePageSeoTests
     /// class reads it, and the order in which the parts' fields are set isn't defined.
     /// </summary>
     private static string[] ComparePages =>
-        [PageUrls.Compare, PageUrls.CompareLovable, PageUrls.CompareBolt, PageUrls.CompareBase44, PageUrls.CompareReplit, PageUrls.CompareV0, PageUrls.CompareEmptyProject, PageUrls.CompareStarterKits];
+        [LandingRoutes.Compare, LandingRoutes.CompareLovable, LandingRoutes.CompareBolt, LandingRoutes.CompareBase44, LandingRoutes.CompareReplit, LandingRoutes.CompareV0, LandingRoutes.CompareEmptyProject, LandingRoutes.CompareStarterKits];
 
     /// <summary>The hub and a page per agent and model, each a literal route of ForPage, and a property for the same reason.</summary>
     private static string[] ForPages =>
     [
-        PageUrls.For, PageUrls.ForGitHubCopilot, PageUrls.ForCodex, PageUrls.ForClaudeCode, PageUrls.ForGeminiCli, PageUrls.ForAntigravity,
-        PageUrls.ForCursor, PageUrls.ForJunie, PageUrls.ForWindsurf, PageUrls.ForLocalModels, PageUrls.ForChineseModels
+        LandingRoutes.For, LandingRoutes.ForGitHubCopilot, LandingRoutes.ForCodex, LandingRoutes.ForClaudeCode, LandingRoutes.ForGeminiCli, LandingRoutes.ForAntigravity,
+        LandingRoutes.ForCursor, LandingRoutes.ForJunie, LandingRoutes.ForWindsurf, LandingRoutes.ForLocalModels, LandingRoutes.ForChineseModels
     ];
 
     /// <summary>
@@ -30,9 +31,9 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
-        var readOn = AppStrings.CompareReadOn.Split("{0}")[0];
+        var readOn = LandingStrings.CompareReadOn.Split("{0}")[0];
 
-        foreach (var page in ComparePages.Concat(ForPages).Append(PageUrls.Cost))
+        foreach (var page in ComparePages.Concat(ForPages).Append(LandingRoutes.Cost))
         {
             var html = await GetPage(server, Googlebot, $"/en-US{page}");
 

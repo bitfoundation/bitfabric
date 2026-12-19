@@ -87,7 +87,7 @@ public partial class MainLayout
 
         // Assigned once complete: a render can happen at any of the awaits above, and AppShell compares the sections by
         // reference (See AppShell.GetParametersRenderKey), so an array filled in after it was assigned would stay half shown.
-        menuSections = AppMenuSections.Create(localizer, CultureInfoManager.GetCurrentCultureUrl, AddressesOf, [.. management]);
+        menuSections = AppMenuSections.Create(localizer, CultureInfoManager.GetCurrentCultureUrl, AddressesOf, clientCoreSettings.SiteUrl, [.. management]);
     }
 
     private static AppMenuLink Link(string text, string iconName, string url)

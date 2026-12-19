@@ -1,11 +1,12 @@
 @* [mirror] app chrome - the top bar, the page's title, the account menu and the bottom bar - keep in sync with: *@
 @* - src/Workbench/Components/Chrome/ChromeShell.razor *@
+@* - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Header/LandingHeader.razor *@
 @inherits AppComponentBase
 
 <AppTopBar Sections="Sections"
            SignedIn="isSignedIn"
            HomeUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Home)"
-           GetStartedUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.NewProject)"
+           GetStartedUrl="@clientCoreSettings.SiteUrl(PageUrls.NewProject)"
            ProjectsUrl="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.Projects)"
            OnSignIn="WrapHandled(SignIn)">
     <AccountMenu>

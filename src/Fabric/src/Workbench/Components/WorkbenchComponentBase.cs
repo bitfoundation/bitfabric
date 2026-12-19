@@ -11,6 +11,7 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
 {
     [AutoInject] protected IStringLocalizer<WorkbenchStrings> Localizer = default!;
     [AutoInject] protected IStringLocalizer<AppStrings> AppLocalizer = default!;
+    [AutoInject] protected IStringLocalizer<LandingStrings> LandingLocalizer = default!;
     [AutoInject] protected NavigationManager NavigationManager = default!;
     [AutoInject] protected WorkbenchScenarioState ScenarioState = default!;
     [AutoInject] protected BlexStatePersistor Persistor = default!;

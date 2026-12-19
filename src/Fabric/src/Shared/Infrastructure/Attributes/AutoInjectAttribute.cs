@@ -1,3 +1,5 @@
+// [mirror] AutoInject attribute - keep in sync with:
+// - src/LandingPage/AutoInjectAttribute.cs
 namespace Microsoft.Extensions.DependencyInjection;
 
 /// <summary>

@@ -3,8 +3,12 @@
     "path": "Bit.Fabric.slnx",
     "projects": [
       "src\\Client\\Bit.Fabric.Client.Core\\Bit.Fabric.Client.Core.csproj",
-      "src\\Client\\Bit.Fabric.Client.Films\\Bit.Fabric.Client.Films.csproj",
       "src\\Client\\Bit.Fabric.Client.Web\\Bit.Fabric.Client.Web.csproj",
+      "src\\LandingPage\\Bit.Fabric.LandingPage.Shared\\Bit.Fabric.LandingPage.Shared.csproj",
+      "src\\LandingPage\\Bit.Fabric.LandingPage.Films\\Bit.Fabric.LandingPage.Films.csproj",
+      "src\\LandingPage\\Bit.Fabric.LandingPage.Diagrams\\Bit.Fabric.LandingPage.Diagrams.csproj",
+      "src\\LandingPage\\Bit.Fabric.LandingPage.Client\\Bit.Fabric.LandingPage.Client.csproj",
+      "src\\LandingPage\\Bit.Fabric.LandingPage.Server\\Bit.Fabric.LandingPage.Server.csproj",
       "src\\Server\\Bit.Fabric.Server.AppHost\\Bit.Fabric.Server.AppHost.csproj",
       "src\\Server\\Bit.Fabric.Server.Api\\Bit.Fabric.Server.Api.csproj",
       "src\\Server\\Bit.Fabric.Server.Shared\\Bit.Fabric.Server.Shared.csproj",

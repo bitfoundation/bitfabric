@@ -1,3 +1,5 @@
+// [mirror] the apps' sampling - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Services/LandingTelemetrySampler.cs
 using System.Collections.Frozen;
 using System.Text.RegularExpressions;
 using Bit.Belemetry;

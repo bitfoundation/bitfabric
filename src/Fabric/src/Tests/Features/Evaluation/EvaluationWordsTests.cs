@@ -1,3 +1,5 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+
 namespace Bit.Fabric.Tests.Features.Evaluation;
 
 /// <summary>
@@ -15,9 +17,9 @@ public class EvaluationWordsTests
     [TestMethod]
     public void TheHomePagesPrompt_Should_CallTheMcpServerFirst_AndReadTheSiteOnlyWhenItCant()
     {
-        foreach (var (_, culture) in CultureInfoManager.SupportedCultures)
+        foreach (var (_, culture) in LandingCultures.Supported)
         {
-            var translated = AppStrings.ResourceManager.GetString(nameof(AppStrings.AppHomeFactCheckPrompt), culture)!;
+            var translated = LandingStrings.ResourceManager.GetString(nameof(LandingStrings.AppHomeFactCheckPrompt), culture)!;
             foreach (var words in new[] { "{1}", PublicMcp.EvaluateToolName, PublicMcp.AskToolName, "{0}/llms-full.txt" })
                 Assert.Contains(words, translated, $"The {culture.Name} prompt says \"{words}\".");
             Assert.IsLessThan(translated.IndexOf("{0}/llms-full.txt", StringComparison.Ordinal), translated.IndexOf(PublicMcp.EvaluateToolName, StringComparison.Ordinal), $"The MCP server comes first in {culture.Name}.");

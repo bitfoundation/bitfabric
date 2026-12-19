@@ -1,0 +1,5 @@
+@attribute [Route(LandingRoutes.NotFound)]
+@attribute [Route("{culture:nonfile?}" + LandingRoutes.NotFound)]
+@inherits LandingPageBase
+
+<NotFoundPanel />

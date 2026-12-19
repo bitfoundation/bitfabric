@@ -1,0 +1,34 @@
+// [mirror] the page around every page - keep in sync with:
+// - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppShell.razor.scss
+@import '../../Styles/abstracts/_media-queries.scss';
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
+main {
+    width: 100%;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    // As tall as the page, which the top bar sticks within, rather than squeezed into the shell's height
+    align-self: flex-start;
+
+    @include lt-md {
+        height: unset;
+        min-height: $bit-env-height-available;
+    }
+}
+
+.body {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    background-color: $bit-color-background-primary;
+
+    @include gt-sm {
+        padding-inline: 1.5rem;
+    }
+
+    @include lt-md {
+        height: unset;
+        padding-bottom: 4.5rem;
+    }
+}

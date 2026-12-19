@@ -1,0 +1,27 @@
+@inherits NewProjectPartBase
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectCustomersTitle)]" Topic="@NewProjectHelpTopics.Customers" HeadingElement="@HeadingElement">
+    <BitChoiceGroup TItem="BitChoiceGroupOption<bool>" TValue="bool"
+                    AriaLabel="@Localizer[nameof(LandingStrings.NewProjectCustomersTitle)]"
+                    Variant="BitVariant.Outline" FullWidth
+                    Value="@Answers.IsMultiTenant"
+                    OnChange="(bool isMultiTenant) => Store.Serve(isMultiTenant is false)">
+        <ItemLabelTemplate Context="option">
+            @if (option.Value)
+            {
+                <NewProjectChoiceLabel IconName="@BitIconName.CompanyDirectory" Text="@option.Text"
+                                       Badge="@Localizer[nameof(LandingStrings.NewProjectRecommendedForSaas)]"
+                                       Description="@Localizer[nameof(LandingStrings.NewProjectCustomersManyText)]" />
+            }
+            else
+            {
+                <NewProjectChoiceLabel IconName="@BitIconName.People" Text="@option.Text"
+                                       Description="@Localizer[nameof(LandingStrings.NewProjectCustomersOneText)]" />
+            }
+        </ItemLabelTemplate>
+        <Options>
+            <BitChoiceGroupOption Value="true" Text="@Localizer[nameof(LandingStrings.NewProjectCustomersMany)]" />
+            <BitChoiceGroupOption Value="false" Text="@Localizer[nameof(LandingStrings.NewProjectCustomersOne)]" />
+        </Options>
+    </BitChoiceGroup>
+</NewProjectQuestion>

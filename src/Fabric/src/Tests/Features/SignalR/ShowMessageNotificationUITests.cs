@@ -40,13 +40,13 @@ public partial class ShowMessageNotificationUITests : AppPageTest
         var connectionId = await WaitForSignalRConnection(server, email, TestContext.CancellationToken);
 
         var shown = await server.ApiApp.Services.GetRequiredService<IHubContext<AppHub>>().Clients.Client(connectionId)
-            .InvokeAsync<bool>(SharedAppMessages.SHOW_MESSAGE, "Read the terms", new Dictionary<string, string?> { { "pageUrl", PageUrls.Terms } }, TestContext.CancellationToken);
+            .InvokeAsync<bool>(SharedAppMessages.SHOW_MESSAGE, "Read about the app", new Dictionary<string, string?> { { "pageUrl", PageUrls.About } }, TestContext.CancellationToken);
 
         Assert.IsTrue(shown, "The app didn't show the message as a notification.");
 
         await Page.EvaluateAsync("window.shownNotifications.at(-1).onclick?.()");
 
-        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
+        await Expect(Page).ToHaveURLAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
     }
 
     /// <summary>

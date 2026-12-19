@@ -1,6 +1,6 @@
 using System.Text.Json;
-using Bit.Fabric.Client.Core.Components;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -24,12 +24,12 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
         CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
-        var localizer = server.WebApp.Services.GetRequiredService<IStringLocalizer<AppStrings>>();
+        var origin = server.Address.ToString().TrimEnd('/');
+        var localizer = server.App.Services.GetRequiredService<IStringLocalizer<LandingStrings>>();
         var plans = AppPricing.Plans(localizer);
         Assert.IsNotEmpty(plans);
 
-        var html = await GetPage(server, Googlebot, $"/en-US{PageUrls.Pricing}");
+        var html = await GetPage(server, Googlebot, $"/en-US{LandingRoutes.Pricing}");
 
         using var client = NoRedirectClient(server);
         using var response = await client.GetAsync(AppPricing.MarkdownUrl, TestContext.CancellationToken);
@@ -45,19 +45,7 @@ public partial class HomePageSeoTests
         }
 
         using var document = JsonDocument.Parse(JsonLdOf(html));
-        AssertJsonLdOfAPage(document, origin, PageUrls.Pricing, "WebPage", "BreadcrumbList");
-    }
-
-    /// <summary>/about ends with the version of the app, as the installed apps show it, which a user reporting a problem is asked for.</summary>
-    [TestMethod]
-    public async Task TheAboutPage_Should_ShowTheAppsVersion()
-    {
-        await using var server = await StartPrerenderingServer();
-        CultureInfo.CurrentUICulture = CultureInfo.CurrentCulture = new("en-US");
-
-        var text = WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{PageUrls.About}")));
-
-        Assert.Contains($"Version {typeof(AboutBitFabric).Assembly.GetName().Version!.ToString(3)}", text, "The page shows the app's version.");
+        AssertJsonLdOfAPage(document, origin, LandingRoutes.Pricing, "WebPage", "BreadcrumbList");
     }
 
     /// <summary>The page's JSON-LD: its nodes' types in order, nothing made up, and the breadcrumb from the home page to it.</summary>

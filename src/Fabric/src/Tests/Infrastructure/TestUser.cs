@@ -62,8 +62,8 @@ public sealed record TestUser(Guid Id, string Email, string Password)
     }
 
     /// <summary>
-    /// Signs in on the sign in page's form with <see cref="Email"/> and <see cref="Password"/>, and waits until the app has
-    /// taken her to its home page.
+    /// Signs in on the sign in page's form with <see cref="Email"/> and <see cref="Password"/>, and waits until the app's
+    /// home has taken her on to her projects.
     /// </summary>
     public async Task SignIn(IPage page, AppTestServer server)
     {
@@ -80,7 +80,7 @@ public sealed record TestUser(Guid Id, string Email, string Password)
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
 
-        await Assertions.Expect(page).ToHaveURLAsync(server.WebAppAddress.ToString());
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex($"^{Regex.Escape(server.WebAppAddress.ToString())}.*{PageUrls.Projects}$"));
     }
 
     /// <summary><see cref="Create"/>, then <see cref="SignIn"/>.</summary>

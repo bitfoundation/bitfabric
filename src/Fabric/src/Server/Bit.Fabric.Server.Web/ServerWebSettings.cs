@@ -29,21 +29,6 @@ public partial class ServerWebSettings : ClientWebSettings
     /// <c>TrustedOrigins</c> lists its own public address.
     /// </summary>
     public string? ServerSideHttpClientBaseAddress { get; set; }
-
-    /// <summary>What the one-line installers at /install.ps1 and /install.sh put on the visitor's computer.</summary>
-    [ValidateObjectMembers]
-    public InstallOptions Install { get; set; } = new();
-}
-
-public partial class InstallOptions
-{
-    /// <summary>The .NET SDK channel they install when the computer lacks it, the one the template targets.</summary>
-    [Required, RegularExpression(@"^\d+\.\d+$")]
-    public string SdkChannel { get; set; } = "10.0";
-
-    /// <summary>The bit CLI version they install; empty for the newest one bit Fabric's release notes list that nuget.org has, a preview as well as a release. It goes into the scripts as it is, so only a version's characters are allowed.</summary>
-    [RegularExpression(@"^[0-9A-Za-z.\-]*$")]
-    public string? BitCliVersion { get; set; }
 }
 
 [OptionsValidator]

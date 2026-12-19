@@ -51,7 +51,7 @@ public partial class ResponseCacheAttributesAreValidTests
 
             // Without a .CacheOutput(...) the attribute does nothing at all - no headers, no entry, no complaint.
             // MapControllers and MapRazorComponents apply the policy to every action and page at once, so it is a new
-            // MINIMAL API that has to remember the call itself (see the sitemap endpoints, which each repeat it).
+            // MINIMAL API that has to remember the call itself.
             // Only presence is asserted: .CacheOutput("name") records an internal NamedPolicy no public api exposes
             // the name of. Enough here, since the only other policy ("HealthChecks") is on endpoints without this attribute.
             if (endpoint.Metadata.OfType<IOutputCachePolicy>().Any() is false)
@@ -95,7 +95,7 @@ public partial class ResponseCacheAttributesAreValidTests
         }
 
         Assert.IsGreaterThan(0, annotatedEndpoints,
-            "No endpoint carried [AppResponseCache], so this test asserted nothing. The sitemap endpoints alone should have matched.");
+            "No endpoint carried [AppResponseCache], so this test asserted nothing. The About page alone should have matched.");
 
         Assert.IsEmpty(problems, $"Invalid [AppResponseCache] usage:{Environment.NewLine}- {string.Join($"{Environment.NewLine}- ", problems)}");
     }

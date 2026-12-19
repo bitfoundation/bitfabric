@@ -1,0 +1,204 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
+
+namespace Bit.Fabric.Tests.Features.Layout;
+
+/// <summary>
+/// bitfabric.co's shell as a visitor goes through it - the top bar and its menus, the phone's menu sheet and bottom bar and
+/// the page's title - which mirrors the app's (See <see cref="AppShellUITests"/>), with Sign in leading into the app.
+/// </summary>
+[TestClass, TestCategory("UITest"), Retry(2)]
+public partial class LandingShellUITests : AppPageTest
+{
+    [TestMethod]
+    public async Task AVisitor_Should_SeeTheSitesSections_AndTheWayIntoTheApp()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+
+        await Expect(Page).ToHaveTitleAsync(LandingStrings.HomePageTitle);
+        await ExpectTheHomePagesHeading();
+        await LandingShellPage.ExpectTheSitesShell(Page, server.AppServer.WebAppAddress);
+    }
+
+    [TestMethod]
+    public async Task NavigatingThroughTheSite_Should_KeepTheHeaderInStep_WithThePageShown()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await (await LandingShellPage.MenuPage(Page, LandingStrings.AppMenuCompany, LandingStrings.About)).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
+        await Expect(Page).ToHaveTitleAsync(LandingStrings.AboutBitFabricPageTitle);
+        await ExpectTheAboutPagesHeading();
+        // The page picked closes its menu, and its section is marked as the one shown
+        await Expect(LandingShellPage.SectionMenu(Page)).ToBeHiddenAsync();
+        await Expect(LandingShellPage.Section(Page, LandingStrings.AppMenuCompany)).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
+        await Expect(await LandingShellPage.MenuPage(Page, LandingStrings.AppMenuCompany, LandingStrings.About)).ToHaveAttributeAsync("aria-current", "page");
+
+        await AppShellPage.Tile(LandingShellPage.SectionMenu(Page), LandingStrings.Terms).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Terms}$"));
+        await Expect(Page).ToHaveTitleAsync(LandingStrings.TermsPageTitle);
+        await Expect(LandingShellPage.PageHeading(Page)).ToHaveTextAsync(LandingStrings.Terms);
+        await Expect(await LandingShellPage.MenuPage(Page, LandingStrings.AppMenuCompany, LandingStrings.Terms)).ToHaveAttributeAsync("aria-current", "page");
+        await Expect(AppShellPage.Tile(LandingShellPage.SectionMenu(Page), LandingStrings.About)).Not.ToHaveAttributeAsync("aria-current", "page");
+
+        // Pricing is a page of its own, right on the bar
+        await LandingShellPage.SectionLink(Page, LandingStrings.Pricing).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Pricing}$"));
+        await Expect(LandingShellPage.SectionLink(Page, LandingStrings.Pricing)).ToHaveAttributeAsync("aria-current", "page");
+        await Expect(LandingShellPage.Section(Page, LandingStrings.AppMenuCompany)).Not.ToHaveClassAsync(new Regex(@"\bcurrent\b"));
+
+        await Page.GoBackAsync();
+
+        // Back again once the terms are on screen, as a visitor would: until then Blazor is still asking the router about
+        // the first Back, and a Back pressed meanwhile takes that same step again
+        await Expect(LandingShellPage.PageHeading(Page)).ToHaveTextAsync(LandingStrings.Terms);
+        await Expect(LandingShellPage.SectionLink(Page, LandingStrings.Pricing)).Not.ToHaveAttributeAsync("aria-current", "page");
+
+        await Page.GoBackAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
+        // The header lets go of the terms' title
+        await ExpectTheAboutPagesHeading();
+        await LandingShellPage.ExpectTheSitesShell(Page, server.AppServer.WebAppAddress);
+    }
+
+    /// <summary>
+    /// On a phone the bar's sections move into a sheet that rises from the bottom, one level at a time: a card per section
+    /// that says what it gives, then the pages of the one tapped (bitfabric-internal/specs/app-shell.md, Horizon), and the
+    /// device's back button leaves it one level at a time. The sheet draws nothing before it first opens.
+    /// </summary>
+    [TestMethod]
+    public async Task OnAPhone_TheMenu_Should_RiseFromTheBottom_AndTakeTheVisitorToThePagePicked()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(412, 915);
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Expect(LandingShellPage.MainMenu(Page)).ToBeHiddenAsync();
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        var home = Page.Url;
+
+        // The device's back button walks out the way the sheet came: from a section to the cards, then out of the sheet
+        await LandingShellPage.OpenSheet(Page);
+        await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
+        await Expect(AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About)).ToBeVisibleAsync();
+        await Page.GoBackAsync();
+        await Expect(LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompanyGives)).ToBeVisibleAsync();
+        await Page.GoBackAsync();
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(home);
+
+        // Sign in, at the sheet's foot, leads into the app
+        await LandingShellPage.OpenSheet(Page);
+        await Expect(LandingShellPage.SheetFootLink(Page, LandingStrings.SignIn)).ToHaveAttributeAsync("href", new Regex($"^{Regex.Escape(server.AppServer.WebAppAddress.ToString())}.*{LandingRoutes.SignIn}$"));
+
+        await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
+        await AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About).ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
+        await ExpectTheAboutPagesHeading();
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+
+        // Back from the page picked returns to the page the sheet opened on, with the sheet closed
+        await Page.GoBackAsync();
+        await Expect(Page).ToHaveURLAsync(home);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.AboutTitle })).ToHaveCountAsync(0);
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        await Page.GoForwardAsync();
+        await ExpectTheAboutPagesHeading();
+
+        // The page shown, picked again, only closes the sheet, which leaves nothing behind in the history
+        await LandingShellPage.OpenSheet(Page);
+        await LandingShellPage.SheetCard(Page, LandingStrings.AppMenuCompany).ClickAsync();
+        await AppShellPage.Tile(LandingShellPage.Sheet(Page), LandingStrings.About).ClickAsync();
+        await Expect(LandingShellPage.Sheet(Page)).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.About}$"));
+        await Page.GoBackAsync();
+        await Expect(Page).ToHaveURLAsync(home);
+    }
+
+    /// <summary>
+    /// On a phone the bottom bar - Pricing, Features and Trust - is there at the top of a page, and slides away as the
+    /// page scrolls down, following the scroll rather than all at once; it comes back as the page returns to its top
+    /// (bitfabric-internal/specs/app-shell.md, Horizon).
+    /// </summary>
+    [TestMethod]
+    public async Task OnAPhone_TheBottomBar_Should_LeaveAsThePageScrollsDown_AndComeBackAtTheTop()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.SetViewportSizeAsync(412, 915);
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.Features).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        var bottomBar = LandingShellPage.BottomBar(Page);
+        foreach (var text in new[] { LandingStrings.Pricing, LandingStrings.Features, LandingStrings.Trust })
+        {
+            await Expect(bottomBar.GetByRole(AriaRole.Link, new() { Name = text })).ToBeVisibleAsync();
+        }
+        await Expect(bottomBar).ToBeInViewportAsync(new() { Ratio = 1 });
+
+        await Page.Mouse.MoveAsync(206, 450);
+
+        // A little scroll moves it only part of the way
+        await Page.Mouse.WheelAsync(0, 40);
+        await Expect(bottomBar).ToBeInViewportAsync();
+        await Expect(bottomBar).Not.ToBeInViewportAsync(new() { Ratio = 1 });
+
+        await Page.Mouse.WheelAsync(0, 1200);
+        await Expect(bottomBar).Not.ToBeInViewportAsync();
+        // The top bar stays
+        await Expect(LandingShellPage.TopBar(Page)).ToBeInViewportAsync(new() { Ratio = 1 });
+
+        await Page.Mouse.WheelAsync(0, -5000);
+        await Expect(bottomBar).ToBeInViewportAsync(new() { Ratio = 1 });
+    }
+
+    /// <summary>
+    /// The license notice is a page of the site, which the app's About page links (bitfabric-internal/specs/home-page.md,
+    /// 2026-11-19), with its title under the bar.
+    /// </summary>
+    [TestMethod]
+    public async Task TheLicensesPage_Should_ShowItsTitleUnderTheBar_AndLinkEachLibrary()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.OpenSourceLicenses).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
+
+        await Expect(LandingShellPage.PageHeading(Page)).ToHaveTextAsync(LandingStrings.OpenSourceLicensesTitle);
+        // Its name goes on with the new tab hint every link that opens a tab has (See Routes.razor.cs)
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Hangfire" }).First).ToBeVisibleAsync();
+    }
+
+    /// <summary>
+    /// The home page's one h1 is its hero's title, so the header, which names every other page in its h1, has no heading
+    /// there (bitfabric-internal/specs/home-page.md, 2026-11-18).
+    /// </summary>
+    private async Task ExpectTheHomePagesHeading()
+    {
+        await Expect(LandingShellPage.PageHeading(Page)).ToHaveCountAsync(0);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.AppHomeBuildWithAIOwnEverything })).ToBeVisibleAsync();
+    }
+
+    /// <summary>The About page is one of the home page's siblings, with its own title as its one h1 (bitfabric-internal/specs/home-page.md, 2026-11-19).</summary>
+    private async Task ExpectTheAboutPagesHeading()
+    {
+        await Expect(LandingShellPage.PageHeading(Page)).ToHaveCountAsync(0);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.AboutTitle })).ToBeVisibleAsync();
+    }
+}

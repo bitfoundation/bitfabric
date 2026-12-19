@@ -1,3 +1,5 @@
+// [mirror] the order of bit platform's versions - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/LandingReleases.cs
 using System.Text;
 using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.ReleaseNotes.Dtos;

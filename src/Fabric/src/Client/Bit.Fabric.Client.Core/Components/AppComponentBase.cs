@@ -1,3 +1,5 @@
+// [mirror] the lifecycle and the handled event handlers of the app's components - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/LandingComponentBase.cs
 namespace Bit.Fabric.Client.Core.Components;
 
 public partial class AppComponentBase : OwningComponentBase, IAsyncDisposable

@@ -1,11 +1,12 @@
 using System.Collections.Concurrent;
 using System.Diagnostics.Metrics;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
 
 namespace Bit.Fabric.Tests.Features.Growth;
 
 /// <summary>
-/// The measurements of the app's own meter, recorded while a test runs. The meter is one for the whole process, which every
-/// test's server runs in, so a test that records is [DoNotParallelize]: MSTest runs those after the others, one at a time,
+/// The measurements of the app's own meter and the landing page's, recorded while a test runs. Each meter is one for the whole
+/// process, which every test's server runs in, so a test that records is [DoNotParallelize]: MSTest runs those after the others, one at a time,
 /// and what the recorder holds is that test's own.
 /// </summary>
 public sealed class MetricRecorder : IDisposable
@@ -17,7 +18,7 @@ public sealed class MetricRecorder : IDisposable
     {
         listener.InstrumentPublished = (instrument, meterListener) =>
         {
-            if (instrument.Meter.Name == Meter.Current.Name && instruments.Contains(instrument.Name))
+            if ((instrument.Meter.Name == Meter.Current.Name || instrument.Meter.Name == LandingMetrics.MeterName) && instruments.Contains(instrument.Name))
             {
                 meterListener.EnableMeasurementEvents(instrument);
             }

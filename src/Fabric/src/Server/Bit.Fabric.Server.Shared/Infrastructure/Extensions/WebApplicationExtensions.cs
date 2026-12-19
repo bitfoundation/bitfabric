@@ -1,3 +1,5 @@
+// [mirror] forwarded headers setup - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Extensions/WebApplicationExtensions.cs
 using System.Diagnostics;
 using System.Globalization;
 using System.Net;

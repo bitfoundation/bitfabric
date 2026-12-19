@@ -1,5 +1,3 @@
-using Bit.Fabric.Server.Web.Infrastructure.Services;
-
 namespace Microsoft.AspNetCore.Http;
 
 public static partial class HttpRequestExtensions
@@ -10,10 +8,6 @@ public static partial class HttpRequestExtensions
         {
             if (request.HttpContext.IsSharedResponseCacheEnabled())
                 return true; // The response from streaming pre-rendering is not suitable for caching in ASP.NET Core's output caching mechanism or on CDN edge servers.
-
-            // A page's Markdown copy is made from the html alone, so it needs the page whole (See PageMarkdown.UserAgent).
-            if (request.Headers.UserAgent.ToString().StartsWith(PageMarkdown.UserAgent, StringComparison.Ordinal))
-                return true;
 
             // A team's own host name: the head names the team only once the status page's data is in, and a streamed
             // first part would name bit Fabric.

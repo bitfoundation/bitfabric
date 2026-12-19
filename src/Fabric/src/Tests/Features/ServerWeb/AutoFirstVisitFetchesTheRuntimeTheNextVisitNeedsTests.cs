@@ -26,7 +26,7 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        var url = new Uri(server.WebAppAddress, PageUrls.Terms);
+        var url = new Uri(server.WebAppAddress, PageUrls.About);
 
         var visit = 1;
         ConcurrentBag<(int Visit, string Path)> runtimeFiles = [];

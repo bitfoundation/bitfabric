@@ -51,7 +51,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
             await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
 
             // Support walks a user into the dev tools with seven taps on the header's empty space; six open nothing.
-            await page.GoToInApp(PageUrls.Home);
+            await page.GoToInApp(PageUrls.About);
             var devTools = page.Locator("button[title='Throw test error']");
             var headersEmptySpace = page.Locator("header .bit-spc").First;
 

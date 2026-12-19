@@ -1,0 +1,11 @@
+@inherits LandingComponentBase
+@* Where one of /features' pictures goes. It brings the picture in once its band comes near the screen, and only this
+   slot renders for it, not the page (See AppHomePictureSlot.razor.cs). *@
+
+<div @ref="host">
+    @if (pictureType is not null)
+    {
+        <DynamicComponent Type="pictureType" Parameters="pictureParameters" />
+    }
+    @ChildContent?.Invoke(pictureType is not null)
+</div>

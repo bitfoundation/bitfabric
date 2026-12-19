@@ -1,3 +1,5 @@
+// [mirror] the app's languages, named and ordered as its language picker has them - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/LandingCultures.cs
 using System.Runtime.CompilerServices;
 
 namespace Bit.Fabric.Shared.Infrastructure.Services;

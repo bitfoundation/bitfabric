@@ -36,6 +36,7 @@ public partial class SignUpPage
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
     [AutoInject] private IIdentityController identityController = default!;
     [AutoInject] private IExternalNavigationService externalNavigationService = default!;
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
 
     private async Task DoSignUp()
     {

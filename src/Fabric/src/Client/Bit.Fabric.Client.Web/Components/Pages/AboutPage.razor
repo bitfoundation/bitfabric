@@ -5,14 +5,11 @@
 @attribute [Route("{culture?}" + PageUrls.About)]
 @attribute [AppResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
 @inherits AppPageBase
-@using Bit.Fabric.Client.Core.Components.Pages.Home
 
-@* bit Fabric's About page is Client.Core's (bitfabric-internal/specs/home-page.md, 2026-11-19); its last section is what
-   this app tells of itself. Server.Web prerenders this one for bitfabric.co. *@
-<AboutBitFabric>
-    <AppInfoCard AppName="@AboutBitFabric.AppName"
+<AboutThisApp>
+    <AppInfoCard AppName="@AboutThisApp.AppName"
                  AppVersion="@appVersion"
                  Platform="@platform"
                  Environment="@AppEnvironment.Current"
                  Oem="@oem" />
-</AboutBitFabric>
+</AboutThisApp>

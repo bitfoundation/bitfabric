@@ -12,7 +12,8 @@ namespace Bit.Fabric.Tests.Features.Layout;
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
 {
-    private const int viewportWidth = 1280, viewportHeight = 720;
+    // Short enough for the About page to scroll
+    private const int viewportWidth = 1280, viewportHeight = 360;
 
     /// <summary>"Reconnecting, attempt N...", with any attempt number.</summary>
     private static readonly Regex reconnectingAttempt = new(Regex.Escape(AppStrings.ReconnectReconnectingAttempt).Replace(@"\{0}", @"\d+"));
@@ -28,12 +29,12 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
 
         var connection = await CircuitConnection.Route(Page);
 
-        // A page of text, read rather than used, like the reader this is for.
+        // A page read rather than used, like the reader this is for.
         await Page.SetViewportSizeAsync(viewportWidth, viewportHeight);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
         // The page is there before the connection drops: nothing renders while it is down.
-        await Expect(Page.GetByRole(AriaRole.Article)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.AboutThisAppTitle })).ToBeVisibleAsync();
 
         var indicator = Page.Locator("#components-reconnect-modal");
 
@@ -72,7 +73,7 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
             """);
         await Page.WaitForFunctionAsync("() => window.sameDocument !== true");
         await Page.WaitForBlazorInteractive();
-        await Expect(Page.GetByRole(AriaRole.Article)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.AboutThisAppTitle })).ToBeVisibleAsync();
 
         // A server that stops, for a deployment or an app pool recycle, asks its pages to pause their circuits
         // (See CircuitPauseOnShutdown), and the page resumes its circuit on the next server by itself. The app starts over
@@ -95,8 +96,8 @@ public class DroppedConnectionLeavesThePageReadableTests : AppPageTest
 
         // The circuit on the next server runs the page: a navigation through its bridge renders the next page.
         await Page.EvaluateAsync("() => window.sameDocument = true");
-        await Page.GoToInApp(PageUrls.About);
-        await Expect(Page).ToHaveTitleAsync(AppStrings.AboutBitFabricPageTitle);
+        await Page.GoToInApp(PageUrls.SignIn);
+        await Expect(Page).ToHaveTitleAsync(AppStrings.SignInPageTitle);
         Assert.IsTrue(await Page.EvaluateAsync<bool>("() => window.sameDocument === true"), "The navigation ran in the same document.");
     }
 
