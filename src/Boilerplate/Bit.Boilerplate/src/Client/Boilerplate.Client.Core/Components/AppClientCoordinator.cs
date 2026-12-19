@@ -87,6 +87,9 @@ public partial class AppClientCoordinator : AppComponentBase
             }));
             //#endif
 
+            // The rest waits for the page's first paint: these JavaScript calls resolve at once, so awaited here they'd run in the first render's browser task.
+            await Task.Delay(1);
+
             if (AppPlatform.IsBlazorHybrid is false)
             {
                 var userAgentData = await userAgent.Extract();
