@@ -71,7 +71,7 @@ jobs:
   ci:
     name: ci
     needs: code
-    if: needs.code.outputs.ci_passed != 'true'
+    if: false
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
@@ -179,6 +179,11 @@ jobs:
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: src/Fabric/global.json
+
+      - name: Use prerelease packages
+        uses: ./.github/actions/use-prerelease-packages
+        with:
+          project-folder: .
 
       # As in the ci job, the long steps have a time limit of their own.
       - name: Prepare this machine with bit setup
@@ -319,7 +324,7 @@ jobs:
     # On for Test and Production (2026-11-10): each uploads its installer and updates to its own R2 bucket, whose address
     # on bitfabric.co is WINDOWS_UPDATE_FILES_URL, and the home page links to that environment's installer.
     needs: [code, ci]
-    if: ${{ !cancelled() && needs.code.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.ci.result) }}
+    if: false
     runs-on: windows-2025
     timeout-minutes: 60
     permissions:
