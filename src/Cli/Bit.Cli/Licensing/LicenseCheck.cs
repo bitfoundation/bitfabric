@@ -163,7 +163,7 @@ public sealed class LicenseCheck(CliServices cli)
     }
 
     /// <summary>
-    /// The page that gets the project its license, free: <c>https://bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=&amp;options=</c>,
+    /// The page that gets the project its license, free: <c>https://app.bitfabric.co/license?project=&amp;id=&amp;commit=&amp;code=&amp;cli=&amp;template=&amp;options=</c>,
     /// with the one-time code this bit waits for the license with, this bit's version, the project's bit Boilerplate version
     /// and, unless telemetry is off for the project, the options bit.json says it was made with, as <c>name:value,...</c>.
     /// </summary>
@@ -192,7 +192,7 @@ public sealed class LicenseCheck(CliServices cli)
             query.Add($"options={string.Join(',', options.Select(option => $"{Uri.EscapeDataString(option.Key)}:{Uri.EscapeDataString(option.Value)}"))}");
         }
 
-        return $"{LicenseOptions.SiteAddress}license?{string.Join('&', query)}";
+        return $"{LicenseOptions.AppAddress}license?{string.Join('&', query)}";
     }
 
     /// <summary>

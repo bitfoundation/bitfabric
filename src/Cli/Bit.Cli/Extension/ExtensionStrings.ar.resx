@@ -145,8 +145,8 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>سيُنفَّذ كما وافقت عليه. أكتب اختباراته الآلية الآن.</value>
   </data>
-  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
-    <value>في انتظار الترخيص من bitfabric.co. يحفظه bit في المشروع فور إصداره.</value>
+  <data name="Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>في انتظار الترخيص من app.bitfabric.co. يحفظه bit في المشروع فور إصداره.</value>
   </data>
   <data name="Open the page again" xml:space="preserve">
     <value>افتح الصفحة مرة أخرى</value>
@@ -166,8 +166,8 @@
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>لم يصل أي ترخيص خلال 10 دقائق</value>
   </data>
-  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
-    <value>اضغط الزر مرة أخرى بعد أن يُصدره bitfabric.co.</value>
+  <data name="Press the button again once app.bitfabric.co has made it." xml:space="preserve">
+    <value>اضغط الزر مرة أخرى بعد أن يُصدره app.bitfabric.co.</value>
   </data>
   <data name="Your project's free trial ends on {0}." xml:space="preserve">
     <value>تنتهي الفترة التجريبية المجانية لمشروعك في {0}.</value>
@@ -187,14 +187,14 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>لا يملك هذا المشروع ترخيصًا بعد.</value>
   </data>
-  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
-    <value>جدّده قبل ذلك في bitfabric.co.</value>
+  <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
+    <value>جدّده قبل ذلك في app.bitfabric.co.</value>
   </data>
-  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
-    <value>يستمر bit في العمل حتى {0}. جدّده في bitfabric.co.</value>
+  <data name="bit keeps working until {0}. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>يستمر bit في العمل حتى {0}. جدّده في app.bitfabric.co.</value>
   </data>
-  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
-    <value>تتوقف أوامر bit حتى يتم تجديده. جدّده في bitfabric.co.</value>
+  <data name="bit's commands stop until it's renewed. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>تتوقف أوامر bit حتى يتم تجديده. جدّده في app.bitfabric.co.</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>الإعدادات</value>
@@ -541,11 +541,11 @@
   <data name="Renew its license" xml:space="preserve">
     <value>جدّد ترخيصه</value>
   </data>
-  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
-    <value>بعد ذلك، يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه قبل ذلك بتسجيل الدخول في bitfabric.co.</value>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>بعد ذلك، يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه قبل ذلك بتسجيل الدخول في app.bitfabric.co.</value>
   </data>
-  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
-    <value>يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه بتسجيل الدخول في bitfabric.co.</value>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>يظل {0} يعمل، لكن إضافة ميزة أو إصلاح خطأ أو إصدار نسخة جديدة يحتاج إلى ترخيصه. احصل عليه بتسجيل الدخول في app.bitfabric.co.</value>
   </data>
   <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
     <value>الترخيص مجاني إذا كان {0} أول مشروع لك مع bit Fabric.</value>

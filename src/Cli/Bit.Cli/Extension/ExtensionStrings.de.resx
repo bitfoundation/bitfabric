@@ -145,8 +145,8 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>Wird genau so umgesetzt, wie freigegeben. Ich schreibe jetzt die automatisierten Tests.</value>
   </data>
-  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
-    <value>Warten auf die Lizenz von bitfabric.co. bit speichert sie im Projekt, sobald sie erstellt ist.</value>
+  <data name="Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Warten auf die Lizenz von app.bitfabric.co. bit speichert sie im Projekt, sobald sie erstellt ist.</value>
   </data>
   <data name="Open the page again" xml:space="preserve">
     <value>Seite erneut öffnen</value>
@@ -166,8 +166,8 @@
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>In 10 Minuten kam keine Lizenz</value>
   </data>
-  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
-    <value>Drücken Sie die Schaltfläche erneut, sobald bitfabric.co sie erstellt hat.</value>
+  <data name="Press the button again once app.bitfabric.co has made it." xml:space="preserve">
+    <value>Drücken Sie die Schaltfläche erneut, sobald app.bitfabric.co sie erstellt hat.</value>
   </data>
   <data name="Your project's free trial ends on {0}." xml:space="preserve">
     <value>Die kostenlose Testphase Ihres Projekts endet am {0}.</value>
@@ -187,14 +187,14 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>Dieses Projekt hat noch keine Lizenz.</value>
   </data>
-  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
-    <value>Verlängern Sie sie vorher auf bitfabric.co.</value>
+  <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
+    <value>Verlängern Sie sie vorher auf app.bitfabric.co.</value>
   </data>
-  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
-    <value>bit funktioniert noch bis zum {0}. Verlängern Sie sie auf bitfabric.co.</value>
+  <data name="bit keeps working until {0}. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>bit funktioniert noch bis zum {0}. Verlängern Sie sie auf app.bitfabric.co.</value>
   </data>
-  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
-    <value>Die Befehle von bit stoppen, bis sie verlängert ist. Verlängern Sie sie auf bitfabric.co.</value>
+  <data name="bit's commands stop until it's renewed. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>Die Befehle von bit stoppen, bis sie verlängert ist. Verlängern Sie sie auf app.bitfabric.co.</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Einstellungen</value>
@@ -541,11 +541,11 @@
   <data name="Renew its license" xml:space="preserve">
     <value>Lizenz verlängern</value>
   </data>
-  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
-    <value>Danach läuft {0} weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie vorher, indem Sie sich bei bitfabric.co anmelden.</value>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>Danach läuft {0} weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie vorher, indem Sie sich bei app.bitfabric.co anmelden.</value>
   </data>
-  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
-    <value>{0} läuft weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie, indem Sie sich bei bitfabric.co anmelden.</value>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>{0} läuft weiter, aber um eine Funktion hinzuzufügen, einen Fehler zu beheben oder eine neue Version zu veröffentlichen, braucht es seine Lizenz. Holen Sie sie, indem Sie sich bei app.bitfabric.co anmelden.</value>
   </data>
   <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
     <value>Sie ist kostenlos, wenn {0} Ihr erstes Projekt mit bit Fabric ist.</value>

@@ -8,7 +8,7 @@ public static class LicenseCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var licenseArgument = new Argument<string?>("license") { Description = "A license from bitfabric.co/license to save in bit.json, after bit checks that it is this project's. Without it, bit shows the project's license and the link that gets it one, free.", Arity = ArgumentArity.ZeroOrOne };
+        var licenseArgument = new Argument<string?>("license") { Description = "A license from app.bitfabric.co/license to save in bit.json, after bit checks that it is this project's. Without it, bit shows the project's license and the link that gets it one, free.", Arity = ArgumentArity.ZeroOrOne };
         var projects = new ProjectOptions();
 
         var command = new Command("license", "Show the project's license, or save one in its bit.json.")

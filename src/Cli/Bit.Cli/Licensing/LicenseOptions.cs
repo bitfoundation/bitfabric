@@ -8,7 +8,8 @@ public sealed class LicenseOptions
 {
     public const string ApiAddress = "https://api.bitfabric.co/";
 
-    public const string SiteAddress = "https://bitfabric.co/";
+    /// <summary>bit Fabric's app, where the license page and everything else that needs a sign-in is.</summary>
+    public const string AppAddress = "https://app.bitfabric.co/";
 
     internal IReadOnlyList<string> PublicKeys { get; set; } = LicenseKeys.Accepted;
 

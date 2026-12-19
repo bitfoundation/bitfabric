@@ -252,10 +252,10 @@ public sealed class VsCodeTrust : TrustWriter
     private const string TrustedDomainsTextKey = "http.linkProtectionTrustedDomainsContent";
 
     /// <summary>
-    /// One of VS Code's trusted domains, so the license page the bit tab opens shows at once instead of after VS Code asks
-    /// whether to open it (the founder, 2026-12-09).
+    /// VS Code's trusted domains, so the license page the bit tab opens on the app, and the site's pages, show at once
+    /// instead of after VS Code asks whether to open them (the founder, 2026-12-09 and 2026-12-19).
     /// </summary>
-    public const string TrustedSite = "https://bitfabric.co";
+    public static readonly string[] TrustedSites = ["https://bitfabric.co", "https://app.bitfabric.co"];
 
     public override string Name => "VS Code";
 
@@ -360,10 +360,15 @@ public sealed class VsCodeTrust : TrustWriter
         if (domains is null || domains.Any(d => d?.GetValueKind() is not JsonValueKind.String))
             return false;
 
-        if (domains.Any(d => string.Equals(d!.GetValue<string>(), TrustedSite, StringComparison.OrdinalIgnoreCase)))
+        var missing = TrustedSites.Where(site => domains.Any(d => string.Equals(d!.GetValue<string>(), site, StringComparison.OrdinalIgnoreCase)) is false).ToArray();
+
+        if (missing.Length == 0)
             return true;
 
-        domains.Add(TrustedSite);
+        foreach (var site in missing)
+        {
+            domains.Add(site);
+        }
 
         using var write = connection.CreateCommand();
         write.CommandText = "INSERT OR REPLACE INTO ItemTable (key, value) VALUES ($key, $value); DELETE FROM ItemTable WHERE key = $text";
