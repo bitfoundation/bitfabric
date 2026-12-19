@@ -182,7 +182,7 @@ public static class DeploymentsFacts
                 ["static", "clientSide", "net11", "wasm", "interpreter", "mono", "appInsights", "offlineDb", "browserDb", "signalR", "noModule", "sample", "swa"],
                 "Works fully offline: the data lives in the browser's own database."),
             new("todo-small", "Todo small", "todo-small.bitfabric.co", BitIconName.Globe,
-                ["static", "clientSide", "net10", "wasm", "interpreter", "mono", "noModule", "sample", "swa"],
+                ["static", "clientSide", "net11", "wasm", "interpreter", "mono", "noModule", "sample", "swa"],
                 "The smallest download: no SignalR, no Brouter."),
             new("todo-windows", "Todo for Windows", "Windows installer", BitIconName.WindowsLogo,
                 ["windows", "net10", "hybrid", "coreclr", "x86", "appInsights", "signalR", "noModule", "sample", "r2"],

@@ -101,6 +101,27 @@ public static class AdministratorNeeds
         }
     }
 
+    /// <summary>Projects that build like the template's web app and native apps, for a machine that has no project yet.</summary>
+    private static IEnumerable<string> WorkloadProbes(string folder, string targetFramework, IReadOnlySet<Platform> platforms, HostOs os)
+    {
+        var web = Path.Combine(folder, "web.csproj");
+        File.WriteAllText(web, $"""<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly"><PropertyGroup><TargetFramework>{targetFramework}</TargetFramework><WasmBuildNative>true</WasmBuildNative></PropertyGroup></Project>""");
+        yield return web;
+
+        if (Platforms.BuildsSolution(platforms) is false)
+            yield break;
+
+        string[] targets = os switch
+        {
+            HostOs.Windows => ["android", "ios", "maccatalyst", "windows10.0.19041.0"],
+            HostOs.MacOS => ["android", "ios", "maccatalyst"],
+            _ => ["android"]
+        };
+        var maui = Path.Combine(folder, "maui.csproj");
+        File.WriteAllText(maui, $"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFrameworks>{string.Join(';', targets.Select(target => $"{targetFramework}-{target}"))}</TargetFrameworks><UseMaui>true</UseMaui></PropertyGroup></Project>""");
+        yield return maui;
+    }
+
     private static async Task<bool> BuildSupportNeedsItAsync(CliServices cli, IReadOnlyList<ToolCheck> tools, ToolNeeds needs, CancellationToken cancellationToken)
     {
         if (tools.Any(t => t.Tool.Id is "dotnet-sdk" && t.Action?.Elevation is Elevation.Admin))
@@ -114,10 +135,16 @@ public static class AdministratorNeeds
         try
         {
             File.WriteAllText(Path.Combine(folder, "global.json"), needs.Sdk.GlobalJson);
-            var list = await cli.Runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = ["workload", "list"], WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
-            var installed = ProjectSteps.ParseInstalledWorkloads(list.Output);
 
-            return list.Succeeded is false || Platforms.Workloads(needs.Platforms, cli.Environment.Os).Any(w => installed.Contains(w) is false);
+            foreach (var probe in WorkloadProbes(folder, $"net{needs.Sdk.Channel}", needs.Platforms, cli.Environment.Os))
+            {
+                var check = await cli.Runner.RunAsync(new ProcessSpec { FileName = "dotnet", Arguments = Workloads.Arguments(probe), WorkingDirectory = folder, Timeout = TimeSpan.FromMinutes(5) }, cancellationToken);
+
+                if (check.Succeeded is false || Workloads.ParseMissing(check.Output) is not { Count: 0 })
+                    return true;
+            }
+
+            return false;
         }
         finally
         {
