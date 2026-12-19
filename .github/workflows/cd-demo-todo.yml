@@ -214,6 +214,14 @@ jobs:
         license: ${{ secrets.DEMO_TODO_LICENSE }}
         arguments: TodoSample --framework net10.0 --database PostgreSQL --sample --appInsights --apiServerUrl ${{ env.SERVER_API_ADDRESS }} --webAppUrl ${{ env.SERVER_WEB_ADDRESS }} --filesStorage S3 --notification --captcha reCaptcha --signalR --ads --api Standalone --multitenant false --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-build --no-format --no-migration --no-trust
        
+    - name: Temporary - the workloads of the project's SDK
+      working-directory: TodoSample
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        dotnet --version
+        dotnet workload list
+        dotnet workload install wasm-tools
+
     - name: Translate .resx files
       run: |
             $PSNativeCommandUseErrorActionPreference = $true
