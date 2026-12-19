@@ -14,36 +14,36 @@ public partial class AppBitParams
     {
         parameters =
         [
-            new BitOtpInputParams
+            new BitDeferredParams(BitOtpInputParams.ParamName, () => new BitOtpInputParams
             {
                 Length = 6,
                 NormalizeDigits = true,
                 Size = BitSize.Large,
                 Type = BitInputType.Number,
                 InputMode = BitInputMode.Tel
-            },
-            new BitNumberFieldParams { NormalizeDigits = true },
+            }),
+            new BitDeferredParams(BitNumberFieldParams.ParamName, () => new BitNumberFieldParams { NormalizeDigits = true }),
             // What is searched for, such as an email or a user name, keeps the digits it was typed with in Persian too
-            new BitSearchBoxParams { Classes = new() { Input = "app-latin-digits" } },
-            new BitPhoneInputParams
+            new BitDeferredParams(BitSearchBoxParams.ParamName, () => new BitSearchBoxParams { Classes = new() { Input = "app-latin-digits" } }),
+            new BitDeferredParams(BitPhoneInputParams.ParamName, () => new BitPhoneInputParams
             {
                 FullWidth = true,
                 DefaultCountry = BitCountries.Current
-            },
-            new BitMarkdownViewerParams
+            }),
+            new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams
             {
                 StripBidiControlCharacters = true,
                 Pipeline = BitMarkdownPipelines.Advanced
-            },
+            }),
             // What a screen reader says after a link that opens a new tab, in the user's language
-            new BitLinkParams { NewTabHint = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.LinkNewTabHint)] },
-            new BitDialogParams
+            new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.LinkNewTabHint)] }),
+            new BitDeferredParams(BitDialogParams.ParamName, () => new BitDialogParams
             {
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogOkText)],
                 CancelText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DialogCancelText)]
-            },
-            new BitDataGridParams
+            }),
+            new BitDeferredParams(BitDataGridParams.ParamName, () => new BitDataGridParams
             {
                 Pageable = true,
                 Filterable = true,
@@ -109,10 +109,10 @@ public partial class AppBitParams
                     AnnouncementSearched = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearched)],
                     AnnouncementSearchCleared = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DataGridAnnouncementSearchCleared)]
                 }
-            },
+            }),
             // The pickers' own texts: their buttons, their tooltips and what a screen reader announces. The two date pickers
             // share the calendar's texts, and the time buttons of BitDatePicker share BitTimePicker's.
-            new BitDatePickerParams
+            new BitDeferredParams(BitDatePickerParams.ParamName, () => new BitDatePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -144,8 +144,8 @@ public partial class AppBitParams
                 TimePickerHourTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 TimePickerMinuteTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 TimePickerSecondTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            },
-            new BitDateRangePickerParams
+            }),
+            new BitDeferredParams(BitDateRangePickerParams.ParamName, () => new BitDateRangePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarAriaLabel)],
                 GoToNextMonthTitle = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.CalendarGoToNextMonthTitle)],
@@ -181,8 +181,8 @@ public partial class AppBitParams
                 EndTimeHourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndHourLabel)],
                 EndTimeMinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerEndMinuteLabel)],
                 ValueFormat = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.DateRangePickerValueFormat)]
-            },
-            new BitTimePickerParams
+            }),
+            new BitDeferredParams(BitTimePickerParams.ParamName, () => new BitTimePickerParams
             {
                 CalloutAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerCalloutAriaLabel)],
                 ClearButtonText = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimePickerClearButtonText)],
@@ -198,7 +198,7 @@ public partial class AppBitParams
                 HourInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeHourLabel)],
                 MinuteInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeMinuteLabel)],
                 SecondInputAriaLabel = bitBlazorUILocalizer[nameof(BitBlazorUIStrings.TimeSecondLabel)]
-            }
+            })
         ];
 
         await base.OnInitAsync();
