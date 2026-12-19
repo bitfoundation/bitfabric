@@ -110,9 +110,9 @@ public sealed class NativeRun(CliServices cli, ProjectContext project)
         var title = Platforms.Title(platform);
         var missing = $"This machine can't build the {title} app yet";
         var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && bit setup --platforms {Platforms.Name(platform)}";
-        var list = await Dotnet(["workload", "list"], progress, TimeSpan.FromMinutes(2), cancellationToken);
+        var check = await Dotnet(Workloads.Arguments(project.MauiProject, $"TargetFramework={TargetFramework(platform)}"), _ => { }, TimeSpan.FromMinutes(5), cancellationToken);
 
-        if (list.Succeeded && ProjectSteps.ParseInstalledWorkloads(list.Output).Contains(Platforms.MauiWorkload(cli.Environment.Os)) is false)
+        if (check.Succeeded && Workloads.ParseMissing(check.Output) is { Count: > 0 })
             return StepResult.Failed(missing, $"its {title} build support isn't installed", followUp, resultCode: "build-support.missing");
 
         if (platform is not Platform.Android)
