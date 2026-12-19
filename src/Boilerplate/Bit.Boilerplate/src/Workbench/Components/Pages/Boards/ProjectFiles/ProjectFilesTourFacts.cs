@@ -50,7 +50,7 @@ public static class ProjectFilesTourFacts
     public static readonly GuideStop Solutions = new("solutions", "Solutions", BitIconName.Stack, "Solutions: the whole project or only the web",
         "Boilerplate.slnx loads every project; Boilerplate.Web.slnf only what the web needs, so it opens and builds faster.",
         [
-            new GuideText("`Boilerplate.slnx` is the solution, in the XML format of current Visual Studio and the dotnet CLI: short, readable, and easy to merge. Besides the projects, its solution folders hold the root files this board shows, the guides, the skills, the workflows and `specs/`. A project `dotnet new` makes also has `Boilerplate.sln`, the same solution in the older format; `bit new` deletes it, keeping only the `.slnx`."),
+            new GuideText("`Boilerplate.slnx` is the solution, in the XML format of current Visual Studio and the dotnet CLI: short, readable, and easy to merge. Besides the projects, its solution folders hold the root files this board shows, the guides, the skills, the workflows and `specs/`."),
             new GuideText("`Boilerplate.Web.slnf` is a solution filter over the `.slnx`: it leaves out the native apps, `Client.Maui` (the .NET MAUI app for Android, iOS, macOS and Windows), `Client.Windows` (the Windows app) and `Client.Linux` (the Linux app), which are heavy to load and build. VS Code opens it by default (stop 8); open it in Visual Studio too unless you work on a native app."),
             new GuideVisual(ProjectFilesVisuals.Solutions),
             new GuideText("The `.slnx` also has a third configuration, `DebugBlazorServer`, beside Debug and Release: it builds only what the server needs and runs the app as Blazor Server, for the fastest build while you work on the UI (the Blazor modes board, `/boards/blazor-modes-pwa`).")
@@ -59,7 +59,7 @@ public static class ProjectFilesTourFacts
         [
             new("slnf", "Open Boilerplate.Web.slnf instead", true, "It loads every project but the native apps, which make the load and the build slow."),
             new("unload", "Delete the native apps from the .slnx", false, "The .slnx is the team's; the filter gives you the same without changing it."),
-            new("sln", "Open Boilerplate.sln instead", false, "It's the same solution in the older format, with the same projects.")
+            new("cli", "Build it with dotnet build Boilerplate.slnx instead", false, "Visual Studio still loads the native apps, and dotnet build builds them too; the filter is what leaves them out.")
         ]));
 
     public static readonly GuideStop Build = new("build", "Build settings", BitIconName.Build, "Directory.Build.props: settings for every project",

@@ -22,7 +22,6 @@ public static class ProjectFilesFacts
     public const string GlobalJsonFile = "global.json";
     public const string DotnetConfigFile = "dotnet.config";
     public const string SlnxFile = "Boilerplate.slnx";
-    public const string SlnFile = "Boilerplate.sln";
     public const string SlnfFile = "Boilerplate.Web.slnf";
     public const string BuildPropsFile = "src/Directory.Build.props";
     public const string PackagesPropsFile = "src/Directory.Packages.props";

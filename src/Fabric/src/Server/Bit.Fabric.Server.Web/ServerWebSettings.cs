@@ -68,8 +68,7 @@ public partial class WebAppRenderOptions
         {
             var mode = BlazorMode;
 
-            // When opening an .slnx/.slnf solutions in Visual Studio instead of .sln,
-            // you can switch between to `DebugBlazorServer` configuration to have optimized build times during development.
+            // In Visual Studio, you can switch to the `DebugBlazorServer` configuration to have optimized build times during development.
             // If `DebugBlazorServer` is selected, `BlazorMode` will be set to `BlazorServer`
             // regardless of its value in appsettings.json
 #if DebugBlazorServer

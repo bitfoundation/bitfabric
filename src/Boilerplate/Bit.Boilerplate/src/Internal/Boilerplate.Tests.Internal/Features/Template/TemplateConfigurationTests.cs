@@ -47,7 +47,7 @@ public class TemplateConfigurationTests
 
     /// <summary>
     /// Template conditionals are always written with a parenthesized condition - <c>#if (aspire == true)</c> - in
-    /// every host syntax (<c>//#if</c>, <c>@*#if</c>, <c>&lt;!--#if</c>, and bare in <c>.sln</c> / <c>.yml</c>).
+    /// every host syntax (<c>//#if</c>, <c>@*#if</c>, <c>&lt;!--#if</c>, and bare in <c>.yml</c>).
     /// C#'s own preprocessor directives never are (<c>#if Android</c>, <c>#if DEBUG</c>), which is what keeps the two
     /// apart without maintaining a list of platform symbols.
     /// <para>

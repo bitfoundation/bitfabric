@@ -506,14 +506,8 @@ public sealed partial class NewWorkflow(CliServices cli)
             if (result.Succeeded && context.Exists is false)
                 return StepResult.Failed($"Couldn't create {context.Name}", "dotnet new finished without creating the solution", hint: DiagnosticCodes.FirstErrorLine(result.Output)) with { Attempt = result.Spec?.Attempt };
 
-            var legacySolution = Path.ChangeExtension(context.Solution, ".sln");
             var readme = Path.Combine(context.Directory, "README.md");
             context.SeedPassword = File.Exists(readme) ? ReadSeedPassword(File.ReadAllText(readme)) : null;
-
-            if (result.Succeeded && File.Exists(context.Solution) && File.Exists(legacySolution))
-            {
-                File.Delete(legacySolution);
-            }
 
             if (result.Succeeded && context.Exists)
             {
