@@ -50,8 +50,8 @@ public static class AotProfileCommand
                 parseResult.GetValue(outputOption),
                 properties,
                 parseResult.GetValue(originOption),
-                parseResult.GetValue(pathOption) ?? "/",
-                parseResult.GetValue(stepOption) ?? [],
+                ProfileCollector.AppPath(parseResult.GetValue(pathOption) ?? "/"),
+                [.. (parseResult.GetValue(stepOption) ?? []).Select(ProfileCollector.AppPath)],
                 parseResult.GetValue(maxPagesOption),
                 SharedOptions.SplitList(parseResult.GetValue(includeOption)),
                 parseResult.GetValue(browserOption));

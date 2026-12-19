@@ -431,6 +431,13 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
         return [.. earlier, await ReadAsync(cancellationToken)];
     }
 
+    /// <summary>
+    /// A path of the app written with more than one leading slash, such as //settings outside Git Bash, as the path it names:
+    /// resolved against the app's address as it is, //settings would name another host.
+    /// </summary>
+    public static string AppPath(string value)
+        => value.StartsWith("//", StringComparison.Ordinal) ? "/" + value.TrimStart('/') : value;
+
     public static bool IsValidStep(string step)
     {
         return step.StartsWith('/')

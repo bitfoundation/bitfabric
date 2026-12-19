@@ -714,6 +714,25 @@ public class AotProfileTests
     }
 
     [TestMethod]
+    public async Task AStartPageWithMoreThanOneLeadingSlash_Should_BeAPageOfTheApp()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost();
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "App.Client.csproj"), "<Project />");
+        PublishesAStaticApp(host);
+        await using var browser = new FakeBrowser(host.Root)
+        {
+            FailsToLoad = url => url.Contains("://terms", StringComparison.Ordinal) ? "net::ERR_NAME_NOT_RESOLVED" : url.EndsWith("/terms", StringComparison.Ordinal) ? "net::ERR_FILE_NOT_FOUND" : null
+        };
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("aot-profile", "--browser", browser.Executable, "--path", "//terms"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "/terms didn't load: net::ERR_FILE_NOT_FOUND");
+    }
+
+    [TestMethod]
     public async Task AFileStepWithoutItsFile_Should_BeRefusedBeforePublishing()
     {
         using var host = new TestHost();
