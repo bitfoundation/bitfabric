@@ -8,9 +8,8 @@ public partial class AppJsBridge
     private IAndroidAppPhoneNumberHintService? androidAppPhoneNumberHintService;
 
     /// <summary>
-    /// at the rendering time of this component (the component is added to the `RootLayout`)
-    /// it registers an instance of the `DotNetObjectReference` into the js code (look at the `App.ts` file), 
-    /// so we can later use it to call .net methods.
+    /// Once the page is first painted, registers a <see cref="DotNetObjectReference"/> to this component with the js code (See App.ts),
+    /// so it can call .net methods. Routes renders it outside the key a soft restart changes, so the registration lasts as long as the app.
     /// </summary>
     protected override async Task OnAfterFirstRenderAsync()
     {
@@ -22,6 +21,9 @@ public partial class AppJsBridge
         // start only when they are there and supported.
         androidAppWebOtpService = ScopedServices.GetService<IAndroidAppWebOtpService>();
         androidAppPhoneNumberHintService = ScopedServices.GetService<IAndroidAppPhoneNumberHintService>();
+
+        // This JavaScript call resolves at once, so awaited without a delay it would run in the first render's browser task.
+        await Task.Delay(1);
 
         await JSRuntime.InvokeVoidAsync("App.registerJsBridge", dotnetObj, androidAppWebOtpService?.IsSupported is true, androidAppPhoneNumberHintService?.IsSupported is true);
     }

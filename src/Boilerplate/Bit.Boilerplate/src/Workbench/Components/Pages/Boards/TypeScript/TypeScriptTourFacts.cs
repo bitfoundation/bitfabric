@@ -131,7 +131,7 @@ public static class TypeScriptTourFacts
         "AppJsBridge hands JavaScript a reference to itself once; JavaScript then calls its [JSInvokable] methods.",
         [
             new GuideVisual(TypeScriptVisuals.Bridge),
-            new GuideText("`AppJsBridge` is a component `MainLayout` renders once. After its first render it creates a `DotNetObjectReference` to itself and passes it to `App.registerJsBridge`; each of its `[JSInvokable]` methods is then callable from JavaScript."),
+            new GuideText("`AppJsBridge` is a component `Routes` renders once, outside the key a soft restart changes. After its first render it creates a `DotNetObjectReference` to itself and passes it to `App.registerJsBridge`; each of its `[JSInvokable]` methods is then callable from JavaScript."),
             new GuideCode(TypeScriptFacts.BridgeDotNet),
             new GuideCode(TypeScriptFacts.BridgeTs),
             new GuideText("`PublishMessage` turns a call into a `PubSubService` message, so the browser can tell any C# code something without a bridge method of its own. `events.ts` does it when another tab changes `localStorage`, and `AuthManager` follows a sign-in or sign-out made there:"),
