@@ -5310,6 +5310,9 @@
     <data name="ShareViewAndComment" xml:space="preserve">
         <value>العرض والتعليق</value>
     </data>
+    <data name="ShareProgressNote" xml:space="preserve">
+        <value>الرابط إلى «التقدّم» يُظهر لهم مهام الوكلاء، ويتيح لهم الإجابة عن أسئلة الوكلاء والكتابة إليهم.</value>
+    </data>
     <data name="ShareStop" xml:space="preserve">
         <value>إيقاف المشاركة</value>
     </data>
