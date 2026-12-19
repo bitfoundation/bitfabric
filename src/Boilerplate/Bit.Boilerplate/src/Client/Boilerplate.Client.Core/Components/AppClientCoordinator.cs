@@ -91,7 +91,6 @@ public partial class AppClientCoordinator : AppComponentBase
 
             if (PerfMarks.Search.Contains("coord=late"))
             {
-                await JSRuntime.InvokeAsync<double>("perfPaint");
                 await Task.Delay(1);
                 PerfMarks.Mark("coord-late");
             }
