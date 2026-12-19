@@ -57,18 +57,18 @@ Every option of the bit Boilerplate template works the same way:
 | `--module` | `None`, `Admin`, `Sales` | `None` |
 | `--captcha` | `None`, `reCaptcha` | `None` |
 | `--theme` | `Fluent2`, `Material`, `Glass`, `Basic` | `Fluent2` |
-| `--aspire` | `true`, `false` | `true` |
-| `--multitenant` | `true`, `false` | `true` |
-| `--notification` | `true`, `false` | `true` |
-| `--cloudflare` | `true`, `false` | `true` |
-| `--redis` | `true`, `false` | `false` |
-| `--signalR` | `true`, `false` | `true` |
-| `--offlineDb` | `true`, `false` | `false` |
-| `--sentry` | `true`, `false` | `false` |
-| `--appInsights` | `true`, `false` | `false` |
-| `--ads` | `true`, `false` | `false` |
-| `--brouter` | `true`, `false` | `true` |
-| `--sample` | `true`, `false` | `false` |
+| `--aspire` | `yes`, `no` | `yes` |
+| `--multitenant` | `yes`, `no` | `yes` |
+| `--notification` | `yes`, `no` | `yes` |
+| `--cloudflare` | `yes`, `no` | `yes` |
+| `--redis` | `yes`, `no` | `no` |
+| `--signalR` | `yes`, `no` | `yes` |
+| `--offlineDb` | `yes`, `no` | `no` |
+| `--sentry` | `yes`, `no` | `no` |
+| `--appInsights` | `yes`, `no` | `no` |
+| `--ads` | `yes`, `no` | `no` |
+| `--brouter` | `yes`, `no` | `yes` |
+| `--sample` | `yes`, `no` | `no` |
 | `--apiServerUrl` | a URL | |
 | `--webAppUrl` | a URL | |
 | `--landingPageUrl` | a URL | |
@@ -84,7 +84,7 @@ And these of its own:
 | `--template-version <version>` | The bit Boilerplate version. Default: the CLI's own version. |
 | `--template-package <nupkg or folder>` | Create from a local Bit.Boilerplate package, or from the template's folder in a bitfabric checkout, the way this repository's CI does. |
 | `--project-id <guid>` | Give the project this id instead of a new one, for a project made again on every run that keeps one identity, such as a demo deployed from the template. Only the id changes: the project's license still has to be one issued for this id and its first commit, see [bit license](#bit-license). |
-| `--github-repo` | Create a private GitHub repository for the project and push to it. |
+| `--github-repo [yes\|no]` | Create a private GitHub repository for the project and push to it. Default: no; bare, yes. |
 | `--no-update` | Create it with this bit even when a newer one is out. |
 | `-y, --yes` | Install the tools the project needs and create it without asking. Windows' permission prompt, `sudo`'s password and the GitHub sign-in still show when there's a terminal. |
 | `--non-interactive` | Never ask; fail when a required value is missing. |

@@ -58,6 +58,8 @@ public sealed record NewRequest
 
     public bool GitHubRepo { get; init; }
 
+    public string? GitHubRepoError { get; init; }
+
     public bool NoUpdate { get; init; }
 
     public bool NoBrowsers { get; init; }
@@ -98,7 +100,8 @@ public static class NewCommand
         var noTrust = new Option<bool>("--no-trust") { Description = "Don't mark the folder as trusted for VS Code and the AI coding tools." };
         var noOpen = new Option<bool>("--no-open") { Description = "Don't open an IDE." };
         var noUpdate = new Option<bool>("--no-update") { Description = "Create it with this bit even when a newer one is out." };
-        var gitHubRepo = new Option<bool>("--github-repo") { Description = "Create a private GitHub repository and push main to it. Needs the GitHub pipeline; installs the GitHub CLI and signs in when needed." };
+        var gitHubRepo = new Option<string?>("--github-repo") { Arity = ArgumentArity.ZeroOrOne, HelpName = "yes|no", Description = "Create a private GitHub repository and push main to it. Needs the GitHub pipeline; installs the GitHub CLI and signs in when needed. Default: no; bare, yes." };
+        var gitHubRepoParameter = new TemplateParameter { Name = "github-repo", Type = TemplateParameterType.Bool, DefaultValue = "false" };
 
         var command = new Command("new", "Create a bit Boilerplate project and get it ready to run: tools, workloads, packages, build, git, migration, trust and IDE.")
         {
@@ -129,10 +132,15 @@ public static class NewCommand
             var option = new Option<string?>($"--{parameter.Name}")
             {
                 Arity = ArgumentArity.ZeroOrOne,
-                Description = TemplateLabels.For(parameter) + (parameter.Type is TemplateParameterType.String ? "" : $". Default: {parameter.DefaultValue}."),
+                Description = TemplateLabels.For(parameter) + parameter.Type switch
+                {
+                    TemplateParameterType.Bool => $". Default: {(parameter.DefaultValue is "true" ? "yes" : "no")}.",
+                    TemplateParameterType.Choice => $". Default: {parameter.DefaultValue}.",
+                    _ => ""
+                },
                 HelpName = parameter.Type switch
                 {
-                    TemplateParameterType.Bool => "true|false",
+                    TemplateParameterType.Bool => "yes|no",
                     TemplateParameterType.Choice => string.Join('|', parameter.Choices.Select(c => c.Value)),
                     _ => "value"
                 }
@@ -147,7 +155,8 @@ public static class NewCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var (values, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
+            var (values, unmatched) = TemplateOptions.Read(parseResult, [.. templateOptions, (gitHubRepoParameter, gitHubRepo)]);
+            var gitHubRepoGiven = values.Remove(gitHubRepoParameter.Name, out var given) ? given : "false";
 
             var skipSetup = parseResult.GetValue(noSetup);
             var (properties, propertyError) = SharedOptions.ParseProperties(parseResult.GetValue(shared.Properties));
@@ -179,7 +188,8 @@ public static class NewCommand
                 NoMigration = parseResult.GetValue(noMigration),
                 NoTrust = parseResult.GetValue(noTrust),
                 NoOpen = parseResult.GetValue(noOpen),
-                GitHubRepo = parseResult.GetValue(gitHubRepo),
+                GitHubRepo = gitHubRepoParameter.Normalize(gitHubRepoGiven) is "true",
+                GitHubRepoError = gitHubRepoParameter.Normalize(gitHubRepoGiven) is null ? $"'{gitHubRepoGiven}' isn't a valid --github-repo. Use yes or no." : null,
                 NoUpdate = parseResult.GetValue(noUpdate),
                 NoBrowsers = skipSetup || parseResult.GetValue(shared.NoBrowsers),
                 NoRun = skipSetup || parseResult.GetValue(shared.NoRun),

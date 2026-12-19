@@ -169,6 +169,31 @@ public class CommandTests
     }
 
     [TestMethod]
+    [DataRow("yes", true)]
+    [DataRow("no", false)]
+    [DataRow("", true)]
+    public async Task TheGitHubRepo_Should_TakeYesOrNo(string value, bool created)
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+
+        string[] gitHubRepo = value is "" ? ["--github-repo"] : ["--github-repo", value];
+        Assert.AreEqual(0, await host.RunAsync(["new", "Contoso", .. gitHubRepo, "--dry-run", "--yes"]), host.Output);
+
+        Assert.AreEqual(created, host.FlatOutput.Contains("private GitHub", StringComparison.Ordinal), host.Output);
+    }
+
+    [TestMethod]
+    public async Task AGitHubRepoThatIsntYesOrNo_Should_BeAUsageError()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        host.AllToolsInstalled();
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--github-repo", "maybe", "--dry-run", "--yes"), host.Output);
+        StringAssert.Contains(host.Output, "Use yes or no");
+    }
+
+    [TestMethod]
     public async Task ADryRun_Should_ListMissingToolsNeededByTheProject()
     {
         using var host = new TestHost(HostOs.Linux);

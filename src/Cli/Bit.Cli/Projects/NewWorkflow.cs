@@ -57,6 +57,9 @@ public sealed partial class NewWorkflow(CliServices cli)
             projectId = parsedId;
         }
 
+        if (request.GitHubRepoError is not null)
+            return cli.UsageError("github-repo-invalid", request.GitHubRepoError);
+
         if (request.GitHubRepo && request.NoGit)
             return cli.UsageError("github-repo-no-git", "--github-repo pushes the project's git repository, so it can't go with --no-git.");
 

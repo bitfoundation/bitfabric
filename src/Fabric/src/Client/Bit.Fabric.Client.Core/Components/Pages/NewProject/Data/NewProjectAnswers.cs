@@ -134,7 +134,7 @@ public sealed record NewProjectAnswers
         _ => true
     };
 
-    /// <summary>The bit new arguments, with only the options that differ from bit CLI's defaults, so the line stays readable.</summary>
+    /// <summary>The bit new arguments, with only the options that differ from bit CLI's defaults, so the line stays readable, and each yes/no option with its yes or no.</summary>
     public string BitNewArguments
     {
         get
@@ -148,22 +148,22 @@ public sealed record NewProjectAnswers
                 _ => "MySql"
             }]);
             if (Start is not NewProjectStart.Blank) args.AddRange(["--module", Start is NewProjectStart.Admin ? "Admin" : "Sales"]);
-            if (IsMultiTenant is false) args.AddRange(["--multitenant", "false"]);
-            if (HasAssistant is false) args.AddRange(["--signalR", "false"]);
-            if (HasPush is false) args.AddRange(["--notification", "false"]);
-            if (Errors is NewProjectErrors.Sentry) args.AddRange(["--sentry", "true"]);
-            if (Errors is NewProjectErrors.AppInsights) args.AddRange(["--appInsights", "true"]);
-            if (IsOffline) args.AddRange(["--offlineDb", "true"]);
-            if (IsTry) args.AddRange(["--sample", "true"]);
+            if (IsMultiTenant is false) args.AddRange(["--multitenant", "no"]);
+            if (HasAssistant is false) args.AddRange(["--signalR", "no"]);
+            if (HasPush is false) args.AddRange(["--notification", "no"]);
+            if (Errors is NewProjectErrors.Sentry) args.AddRange(["--sentry", "yes"]);
+            if (Errors is NewProjectErrors.AppInsights) args.AddRange(["--appInsights", "yes"]);
+            if (IsOffline) args.AddRange(["--offlineDb", "yes"]);
+            if (IsTry) args.AddRange(["--sample", "yes"]);
             // The template options, each only when it differs from bit CLI's; S3, the page's default, always does.
             foreach (var option in NewProjectTemplateOption.All)
             {
                 var value = Option(option.Name);
 
-                if (value != option.CliDefault) args.AddRange([$"--{option.Name}", value]);
+                if (value != option.CliDefault) args.AddRange([$"--{option.Name}", option.Kind is NewProjectOptionKind.Toggle ? (value is "true" ? "yes" : "no") : value]);
             }
             if (Look is not NewProjectLook.Fluent2) args.AddRange(["--theme", Look.ToString()]);
-            if (HasGitHubRepo) args.Add("--github-repo");
+            if (HasGitHubRepo) args.AddRange(["--github-repo", "yes"]);
             if (Devices.Count > 0) args.AddRange(["--platforms", string.Join(',', Devices.Select(d => d.ToString().ToLowerInvariant()))]);
             args.Add("--yes");
 
