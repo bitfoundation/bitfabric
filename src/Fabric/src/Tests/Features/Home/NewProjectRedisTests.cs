@@ -5,7 +5,7 @@ namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
 /// Redis on the new project page (bitfabric-internal/specs/getting-started.md, "Super technical"): on for a real product
-/// unless the visitor turns it off, so the line carries --redis true, which bit CLI leaves off, and off for a quick try, which
+/// unless the visitor turns it off, so the line carries --redis yes, which bit CLI leaves off, and off for a quick try, which
 /// then needs no container engine. Only the visitor's own change goes into the link.
 /// </summary>
 [TestClass]
@@ -17,7 +17,7 @@ public class NewProjectRedisTests
         var state = new NewProjectState();
         state.Restore(key => key is "name" ? "Bluebird" : null);
 
-        Assert.Contains(" --redis true ", state.Answers.BitNewArguments);
+        Assert.Contains(" --redis yes ", state.Answers.BitNewArguments);
         Assert.DoesNotContain("redis=", state.Answers.ShareLink);
 
         state.SetTemplateOption("redis", "false");
@@ -40,7 +40,7 @@ public class NewProjectRedisTests
 
         state.SetTemplateOption("redis", "true");
 
-        Assert.Contains(" --redis true ", state.Answers.BitNewArguments);
+        Assert.Contains(" --redis yes ", state.Answers.BitNewArguments);
         Assert.Contains("redis=true", state.Answers.ShareLink);
         Assert.IsTrue(state.Answers.NeedsContainers);
     }

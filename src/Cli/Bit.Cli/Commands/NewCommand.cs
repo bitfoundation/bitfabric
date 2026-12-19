@@ -73,6 +73,9 @@ public sealed record NewRequest
     public IReadOnlyDictionary<string, string> TemplateValues { get; init; } = new Dictionary<string, string>();
 
     public IReadOnlyList<string> ExtraTemplateArguments { get; init; } = [];
+
+    /// <summary>bit new's own yes/no options, by every name they go by.</summary>
+    public IReadOnlyList<string> YesNoOptions { get; init; } = [];
 }
 
 public static class NewCommand
@@ -122,6 +125,7 @@ public static class NewCommand
 
         shared.AddTo(command);
 
+        Option<bool>[] yesNoOptions = [.. command.Options.OfType<Option<bool>>()];
         var templateOptions = new List<(TemplateParameter Parameter, Option<string?> Option)>();
 
         foreach (var parameter in manifest.Parameters)
@@ -132,7 +136,7 @@ public static class NewCommand
                 Description = TemplateLabels.For(parameter) + (parameter.Type is TemplateParameterType.String ? "" : $". Default: {parameter.DefaultValue}."),
                 HelpName = parameter.Type switch
                 {
-                    TemplateParameterType.Bool => "true|false",
+                    TemplateParameterType.Bool => "yes|no",
                     TemplateParameterType.Choice => string.Join('|', parameter.Choices.Select(c => c.Value)),
                     _ => "value"
                 }
@@ -147,9 +151,11 @@ public static class NewCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var (values, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
+            var (values, yesNo, unmatched) = TemplateOptions.Read(parseResult, templateOptions, yesNoOptions);
 
-            var skipSetup = parseResult.GetValue(noSetup);
+            bool Flag(Option<bool> option) => yesNo.TryGetValue(option, out var value) ? value : parseResult.GetValue(option);
+
+            var skipSetup = Flag(noSetup);
             var (properties, propertyError) = SharedOptions.ParseProperties(parseResult.GetValue(shared.Properties));
 
             var request = new NewRequest
@@ -165,29 +171,30 @@ public static class NewCommand
                 TemplateVersion = parseResult.GetValue(templateVersionOption) ?? (cli.Environment.GetVariable(SelfUpdate.VersionVariable)?.Trim() is { Length: > 0 } asked ? asked : null),
                 TemplatePackage = parseResult.GetValue(templatePackageOption),
                 ProjectId = parseResult.GetValue(projectIdOption),
-                Yes = parseResult.GetValue(shared.Yes),
-                NonInteractive = parseResult.GetValue(shared.NonInteractive),
-                DryRun = parseResult.GetValue(dryRunOption),
+                Yes = Flag(shared.Yes),
+                NonInteractive = Flag(shared.NonInteractive),
+                DryRun = Flag(dryRunOption),
                 NoSetup = skipSetup,
-                NoTools = skipSetup || parseResult.GetValue(shared.NoTools),
-                NoCertificate = parseResult.GetValue(noCertificate),
-                NoGit = parseResult.GetValue(noGit),
-                NoWorkloads = skipSetup || parseResult.GetValue(shared.NoWorkloads),
-                NoRestore = skipSetup || parseResult.GetValue(shared.NoRestore),
-                NoBuild = skipSetup || parseResult.GetValue(shared.NoBuild),
-                NoFormat = parseResult.GetValue(noFormat),
-                NoMigration = parseResult.GetValue(noMigration),
-                NoTrust = parseResult.GetValue(noTrust),
-                NoOpen = parseResult.GetValue(noOpen),
-                GitHubRepo = parseResult.GetValue(gitHubRepo),
-                NoUpdate = parseResult.GetValue(noUpdate),
-                NoBrowsers = skipSetup || parseResult.GetValue(shared.NoBrowsers),
-                NoRun = skipSetup || parseResult.GetValue(shared.NoRun),
+                NoTools = skipSetup || Flag(shared.NoTools),
+                NoCertificate = Flag(noCertificate),
+                NoGit = Flag(noGit),
+                NoWorkloads = skipSetup || Flag(shared.NoWorkloads),
+                NoRestore = skipSetup || Flag(shared.NoRestore),
+                NoBuild = skipSetup || Flag(shared.NoBuild),
+                NoFormat = Flag(noFormat),
+                NoMigration = Flag(noMigration),
+                NoTrust = Flag(noTrust),
+                NoOpen = Flag(noOpen),
+                GitHubRepo = Flag(gitHubRepo),
+                NoUpdate = Flag(noUpdate),
+                NoBrowsers = skipSetup || Flag(shared.NoBrowsers),
+                NoRun = skipSetup || Flag(shared.NoRun),
                 Properties = properties,
                 PropertyError = propertyError,
                 Arguments = [.. parseResult.Tokens.Select(t => t.Value)],
                 TemplateValues = values,
-                ExtraTemplateArguments = unmatched
+                ExtraTemplateArguments = unmatched,
+                YesNoOptions = [.. yesNoOptions.SelectMany(o => o.Aliases.Prepend(o.Name))]
             };
 
             return await new NewWorkflow(cli).RunAsync(request, cancellationToken);

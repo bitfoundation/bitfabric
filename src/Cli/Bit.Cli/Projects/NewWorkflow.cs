@@ -36,6 +36,9 @@ public sealed partial class NewWorkflow(CliServices cli)
                 return cli.UsageError("template-option-invalid", error);
         }
 
+        if (UnknownOption(request, manifest) is { } unknownOption)
+            return cli.UsageError("option-unknown", unknownOption);
+
         var name = request.Name;
 
         if (name is null)
@@ -219,6 +222,27 @@ public sealed partial class NewWorkflow(CliServices cli)
         WriteSummary(cli, steps, context, selection, stopwatch.Elapsed, request.NoSetup);
 
         return steps.AnyFailed ? CliApp.ExitFailed : CliApp.ExitOk;
+    }
+
+    /// <summary>
+    /// The first option bit new would hand dotnet new that the template doesn't have either, which dotnet new would refuse
+    /// only once the tools are installed. Written after a yes/no option, it is mostly an attempt to turn that one off.
+    /// </summary>
+    private static string? UnknownOption(NewRequest request, TemplateManifest manifest)
+    {
+        foreach (var token in request.ExtraTemplateArguments.Where(t => t.StartsWith('-')))
+        {
+            if (manifest.Takes(token.TrimStart('-').Split('=', ':')[0]))
+                continue;
+
+            var index = request.Arguments.ToList().IndexOf(token);
+            var before = index > 0 ? request.Arguments[index - 1] : "";
+            var afterYesNo = before.StartsWith('-') && (request.YesNoOptions.Contains(before) || manifest.Find(before.TrimStart('-'))?.Type is TemplateParameterType.Bool);
+
+            return afterYesNo ? $"bit new has no {token} option. To turn {before} off, write {before} no." : $"bit new has no {token} option.";
+        }
+
+        return null;
     }
 
     public static void ShowAgentIdeas(CliServices cli)

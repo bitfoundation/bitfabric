@@ -61,7 +61,7 @@ public sealed class TemplateSelection(TemplateManifest manifest)
         {
             return parameter.Type is TemplateParameterType.Choice
                 ? $"'{value}' isn't a valid --{parameter.Name}. Use one of: {string.Join(", ", parameter.Choices.Select(c => c.Value))}."
-                : $"'{value}' isn't a valid --{parameter.Name}. Use true or false.";
+                : $"'{value}' isn't a valid --{parameter.Name}. Use yes or no.";
         }
 
         values[parameter.Name] = normalized;

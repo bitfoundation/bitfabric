@@ -43,7 +43,7 @@ public static class DiffCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var (values, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
+            var (values, _, unmatched) = TemplateOptions.Read(parseResult, templateOptions);
 
             if (unmatched is [var unknown, ..])
                 return cli.UsageError("option-unknown", $"bit diff has no {unknown} option.");
