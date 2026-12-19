@@ -457,7 +457,7 @@ jobs:
     - name: Upload to asw
       run: |
           npm install -g @azure/static-web-apps-cli
-          swa deploy --deployment-token ${{ secrets.TODO_SMALL_ASW_TOKEN }} --env production --app-location client/wwwroot
+          swa deploy --deployment-token ${{ secrets.TODO_SMALL_ASW_TOKEN }} --env perf --app-location client/wwwroot
 
   build_blazor_hybrid_windows:
     name: build blazor hybrid (windows)
