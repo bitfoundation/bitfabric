@@ -54,9 +54,14 @@ public sealed class AotProfileRun(CliServices cli)
             return cli.UsageError("origin-invalid", $"--origin {request.Origin} isn't an http or https URL.");
         }
 
+        if (request.StartPath.StartsWith('/') is false)
+        {
+            return cli.UsageError("path-invalid", $"--path {request.StartPath} isn't a page of the app. Give its path from the app's root, like /settings.{GitBashHint(request.StartPath)}");
+        }
+
         if (request.Steps.FirstOrDefault(s => ProfileCollector.IsValidStep(s) is false) is { } invalid)
         {
-            return cli.UsageError("step-invalid", $"--step {invalid} isn't a step. Use a path like /settings, click:<css selector>, key:<key>, wait:<milliseconds> or file:<path>|<css selector>.");
+            return cli.UsageError("step-invalid", $"--step {invalid} isn't a step. Use a path like /settings, click:<css selector>, key:<key>, wait:<milliseconds> or file:<path>|<css selector>.{GitBashHint(invalid)}");
         }
 
         if (request.Steps.FirstOrDefault(s => ProfileCollector.FileStep(s) is { } file && File.Exists(Path.GetFullPath(file.File, current)) is false) is { } missing)
@@ -232,6 +237,15 @@ public sealed class AotProfileRun(CliServices cli)
 
         return Directory.Exists(path) && Directory.GetFiles(path, "*.csproj") is [var only] ? only : null;
     }
+
+    /// <summary>
+    /// What to do instead when the value is a Windows path, which is what Git Bash makes of an argument that starts with /,
+    /// such as C:/Program Files/Git/settings for /settings.
+    /// </summary>
+    private static string GitBashHint(string value)
+        => OperatingSystem.IsWindows() && Path.IsPathFullyQualified(value)
+            ? " Git Bash turns an argument that starts with / into a Windows path: write //settings, or set MSYS_NO_PATHCONV=1."
+            : "";
 
     /// <summary>Adds the methods to the profile and returns how many distinct ones there are, added now or there before.</summary>
     private static int AddAll(AotProfile profile, IEnumerable<AotProfileMethod> methods)

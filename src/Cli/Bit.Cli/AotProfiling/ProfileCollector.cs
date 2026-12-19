@@ -323,7 +323,10 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
         for (var load = 1; ; load++)
         {
             await page.SendAsync("Page.navigate", new { url = "about:blank" }, cancellationToken);
-            await page.SendAsync("Page.navigate", new { url }, cancellationToken);
+            var navigated = await page.SendAsync("Page.navigate", new { url }, cancellationToken);
+            if (navigated.ValueKind is JsonValueKind.Object && navigated.TryGetProperty("errorText", out var error) && error.GetString() is { Length: > 0 } reason)
+                throw new InvalidOperationException($"{url} didn't load: {reason}.");
+
             var left = (int)Math.Max(1_000, (deadline - DateTime.UtcNow).TotalMilliseconds);
             var runtime = await page.EvaluateAsync(WaitForRuntime, left, cancellationToken);
 
@@ -427,6 +430,13 @@ public sealed partial class ProfileCollector(DevToolsPage page, PublishedApp app
 
         return [.. earlier, await ReadAsync(cancellationToken)];
     }
+
+    /// <summary>
+    /// A path of the app written with more than one leading slash, such as //settings outside Git Bash, as the path it names:
+    /// resolved against the app's address as it is, //settings would name another host.
+    /// </summary>
+    public static string AppPath(string value)
+        => value.StartsWith("//", StringComparison.Ordinal) ? "/" + value.TrimStart('/') : value;
 
     public static bool IsValidStep(string step)
     {

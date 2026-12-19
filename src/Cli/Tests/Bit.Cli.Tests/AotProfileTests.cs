@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Diagnostics;
+using System.Net;
 using System.Net.Sockets;
 using System.Net.WebSockets;
 using System.Runtime.InteropServices;
@@ -667,6 +668,71 @@ public class AotProfileTests
     }
 
     [TestMethod]
+    [DataRow("C:/Program Files/Git/terms")]
+    [DataRow("terms")]
+    public async Task AStartPageThatIsNotAPathOfTheApp_Should_BeRefusedBeforePublishing(string path)
+    {
+        using var host = new TestHost();
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "App.Client.csproj"), "<Project />");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("aot-profile", "--path", path));
+
+        StringAssert.Contains(host.FlatOutput, $"--path {path} isn't a page of the app");
+        Assert.IsEmpty(host.Runner.Calls);
+    }
+
+    [TestMethod]
+    public async Task AStartPageThatGitBashMadeAWindowsPath_Should_SayHowToPassIt()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost();
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "App.Client.csproj"), "<Project />");
+
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("aot-profile", "--path", "C:/Program Files/Git/terms"));
+
+        StringAssert.Contains(host.FlatOutput, "MSYS_NO_PATHCONV=1");
+    }
+
+    [TestMethod]
+    public async Task AStartPageThatDoesNotLoad_Should_EndTheRunWithItsError()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost();
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "App.Client.csproj"), "<Project />");
+        PublishesAStaticApp(host);
+        await using var browser = new FakeBrowser(host.Root) { FailsToLoad = url => url.EndsWith("/terms", StringComparison.Ordinal) ? "net::ERR_FILE_NOT_FOUND" : null };
+        var started = Stopwatch.StartNew();
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("aot-profile", "--browser", browser.Executable, "--path", "/terms"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "/terms didn't load: net::ERR_FILE_NOT_FOUND");
+        Assert.IsLessThan(TimeSpan.FromMinutes(1), started.Elapsed);
+    }
+
+    [TestMethod]
+    public async Task AStartPageWithMoreThanOneLeadingSlash_Should_BeAPageOfTheApp()
+    {
+        if (OperatingSystem.IsWindows() is false)
+            return;
+
+        using var host = new TestHost();
+        File.WriteAllText(Path.Combine(host.WorkingDirectory, "App.Client.csproj"), "<Project />");
+        PublishesAStaticApp(host);
+        await using var browser = new FakeBrowser(host.Root)
+        {
+            FailsToLoad = url => url.Contains("://terms", StringComparison.Ordinal) ? "net::ERR_NAME_NOT_RESOLVED" : url.EndsWith("/terms", StringComparison.Ordinal) ? "net::ERR_FILE_NOT_FOUND" : null
+        };
+
+        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("aot-profile", "--browser", browser.Executable, "--path", "//terms"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "/terms didn't load: net::ERR_FILE_NOT_FOUND");
+    }
+
+    [TestMethod]
     public async Task AFileStepWithoutItsFile_Should_BeRefusedBeforePublishing()
     {
         using var host = new TestHost();
@@ -1105,6 +1171,9 @@ public class AotProfileTests
         /// <summary>The pages whose work that runs on after they settle has the profiler write the profile.</summary>
         public Func<string, bool>? WritesProfileAfterSettling { get; init; }
 
+        /// <summary>The error a navigation to the URL fails with, as Page.navigate returns it, or null when it loads.</summary>
+        public Func<string, string?>? FailsToLoad { get; init; }
+
         /// <summary>The selector of the page's one file input.</summary>
         public string? FileInput { get; init; }
 
@@ -1185,7 +1254,10 @@ public class AotProfileTests
                     File.WriteAllText(stop, "");
                     return [];
                 case "Page.navigate":
-                    Navigate(parameters!["url"]!.GetValue<string>());
+                    var url = parameters!["url"]!.GetValue<string>();
+                    if (FailsToLoad?.Invoke(url) is { } error)
+                        return new JsonObject { ["frameId"] = "page", ["errorText"] = error };
+                    Navigate(url);
                     return [];
                 case "DOM.setFileInputFiles":
                     FilesGiven.AddRange(parameters!["files"]!.AsArray().Select(f => f!.GetValue<string>()));
