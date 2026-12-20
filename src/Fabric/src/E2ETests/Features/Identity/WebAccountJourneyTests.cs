@@ -28,7 +28,7 @@ public partial class WebAccountJourneyTests : AppTestBase
 
         var mcp = (await TestSiteAccounts.GlobalAdmin()).Mcp;
         var mailedBefore = await mcp.HangfireJobIds(account.Email, TestContext.CancellationToken);
-        await page.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText }).ClickAsync();
 
         var signedOut = AppShellPage.AccountMenuButton(page, AppStrings.AccountMenuTitle);
         await AnswerElevatedAccessIfAsked(page, account.Email, mailedBefore, signedOut);

@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GrowthPeriodLabel" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="GrowthWeek" xml:space="preserve">
+    <value>सप्ताह</value>
+  </data>
+  <data name="GrowthMonth" xml:space="preserve">
+    <value>महीना</value>
+  </data>
+  <data name="GrowthQuarter" xml:space="preserve">
+    <value>तिमाही</value>
+  </data>
+  <data name="GrowthYear" xml:space="preserve">
+    <value>वर्ष</value>
+  </data>
+  <data name="GrowthAll" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="GrowthWindowWeek" xml:space="preserve">
+    <value>पिछले 7 दिन, उससे पहले के 7 दिनों की तुलना में</value>
+  </data>
+  <data name="GrowthWindowMonth" xml:space="preserve">
+    <value>पिछले 30 दिन, उससे पहले के 30 दिनों की तुलना में</value>
+  </data>
+  <data name="GrowthWindowQuarter" xml:space="preserve">
+    <value>पिछले 13 सप्ताह, उससे पहले के 13 सप्ताह की तुलना में</value>
+  </data>
+  <data name="GrowthWindowYear" xml:space="preserve">
+    <value>पिछले 12 महीने, उससे पहले के 12 महीनों की तुलना में</value>
+  </data>
+  <data name="GrowthWindowAll" xml:space="preserve">
+    <value>पहले प्रोजेक्ट से, {0}</value>
+  </data>
+  <data name="GrowthProjects" xml:space="preserve">
+    <value>प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthPerDay" xml:space="preserve">
+    <value>रोज़ लगभग {0}</value>
+  </data>
+  <data name="GrowthFlowEnded" xml:space="preserve">
+    <value>समाप्त हुए ट्रायल</value>
+  </data>
+  <data name="GrowthFlowGiven" xml:space="preserve">
+    <value>अब तक के ट्रायल</value>
+  </data>
+  <data name="GrowthFlowLicensed" xml:space="preserve">
+    <value>लाइसेंस मिला</value>
+  </data>
+  <data name="GrowthRealOnly" xml:space="preserve">
+    <value>स्वचालित टेस्ट रन शामिल नहीं हैं।</value>
+  </data>
+  <data name="GrowthNew" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="GrowthUp" xml:space="preserve">
+    <value>बढ़ा</value>
+  </data>
+  <data name="GrowthDown" xml:space="preserve">
+    <value>घटा</value>
+  </data>
+  <data name="GrowthTimes" xml:space="preserve">
+    <value>×{0}</value>
+  </data>
+  <data name="GrowthPoint" xml:space="preserve">
+    <value>1 अंक</value>
+  </data>
+  <data name="GrowthPoints" xml:space="preserve">
+    <value>{0} अंक</value>
+  </data>
+  <data name="GrowthLicensedProjects" xml:space="preserve">
+    <value>लाइसेंस वाले प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthConversion" xml:space="preserve">
+    <value>ट्रायल → लाइसेंस</value>
+  </data>
+  <data name="GrowthConversionOf" xml:space="preserve">
+    <value>समाप्त हुए {0} ट्रायल में से</value>
+  </data>
+  <data name="GrowthConversionSoFar" xml:space="preserve">
+    <value>अब तक, {0} ट्रायल में से</value>
+  </data>
+  <data name="GrowthOverTime" xml:space="preserve">
+    <value>समय के साथ प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthOverTimeDescription" xml:space="preserve">
+    <value>अब तक के प्रोजेक्ट: {0}। लाइसेंस वाले: {1}।</value>
+  </data>
+  <data name="GrowthSeriesProjects" xml:space="preserve">
+    <value>प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthSeriesLicensed" xml:space="preserve">
+    <value>लाइसेंस वाले</value>
+  </data>
+  <data name="GrowthEachDay" xml:space="preserve">
+    <value>हर दिन</value>
+  </data>
+  <data name="GrowthEachWeek" xml:space="preserve">
+    <value>हर सप्ताह</value>
+  </data>
+  <data name="GrowthEachMonth" xml:space="preserve">
+    <value>हर महीने</value>
+  </data>
+  <data name="GrowthEachDescription" xml:space="preserve">
+    <value>अवधि में बने प्रोजेक्ट: {0}। लाइसेंस वाले: {1}।</value>
+  </data>
+  <data name="GrowthSeriesMade" xml:space="preserve">
+    <value>बने प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthSeriesNewlyLicensed" xml:space="preserve">
+    <value>लाइसेंस पाने वाले प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthSoFar" xml:space="preserve">
+    <value>{0}, अब तक</value>
+  </data>
+  <data name="GrowthTrialSection" xml:space="preserve">
+    <value>ट्रायल से लाइसेंस तक</value>
+  </data>
+  <data name="GrowthTrialsNow" xml:space="preserve">
+    <value>हर ट्रायल अभी कहाँ है</value>
+  </data>
+  <data name="GrowthTrialsGiven" xml:space="preserve">
+    <value>अब तक दिए गए ट्रायल</value>
+  </data>
+  <data name="GrowthStateLicensed" xml:space="preserve">
+    <value>लाइसेंस वाले</value>
+  </data>
+  <data name="GrowthStateRunning" xml:space="preserve">
+    <value>ट्रायल में</value>
+  </data>
+  <data name="GrowthStateEnding" xml:space="preserve">
+    <value>इस सप्ताह समाप्त</value>
+  </data>
+  <data name="GrowthStateEnded" xml:space="preserve">
+    <value>समाप्त, कोई लाइसेंस नहीं</value>
+  </data>
+  <data name="GrowthDaysToLicense" xml:space="preserve">
+    <value>लाइसेंस तक के दिन</value>
+  </data>
+  <data name="GrowthDays" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
+  <data name="GrowthOneDay" xml:space="preserve">
+    <value>1 दिन</value>
+  </data>
+  <data name="GrowthHalfWithin" xml:space="preserve">
+    <value>आधे इतने समय में अपना लाइसेंस ले लेते हैं</value>
+  </data>
+  <data name="GrowthNoLicensesInPeriod" xml:space="preserve">
+    <value>इस अवधि में अभी तक कोई लाइसेंस नहीं</value>
+  </data>
+  <data name="GrowthSameDay" xml:space="preserve">
+    <value>उसी दिन</value>
+  </data>
+  <data name="GrowthDays1To7" xml:space="preserve">
+    <value>1–7</value>
+  </data>
+  <data name="GrowthDays8To14" xml:space="preserve">
+    <value>8–14</value>
+  </data>
+  <data name="GrowthDays15To30" xml:space="preserve">
+    <value>15–30</value>
+  </data>
+  <data name="GrowthAfterTrial" xml:space="preserve">
+    <value>बाद में</value>
+  </data>
+  <data name="GrowthReminders" xml:space="preserve">
+    <value>bit CLI ट्रायल के 14वें दिन से याद दिलाता है।</value>
+  </data>
+  <data name="GrowthMoreThanOne" xml:space="preserve">
+    <value>एक से ज़्यादा लाइसेंस लिए</value>
+  </data>
+  <data name="GrowthAccountsCreated" xml:space="preserve">
+    <value>बनाए गए खाते</value>
+  </data>
+  <data name="GrowthAccountsCreatedNote" xml:space="preserve">
+    <value>bitfabric.co पर हर खाता</value>
+  </data>
+  <data name="GrowthEmptyTitle" xml:space="preserve">
+    <value>अभी तक कोई प्रोजेक्ट नहीं</value>
+  </data>
+  <data name="GrowthEmptyText" xml:space="preserve">
+    <value>bit new से बना हर प्रोजेक्ट यहाँ दिखता है।</value>
+  </data>
+  <data name="GrowthError" xml:space="preserve">
+    <value>आँकड़े लोड नहीं हो सके।</value>
+  </data>
+  <data name="GrowthRetry" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="GrowthTeamsWithLicense" xml:space="preserve">
+    <value>लाइसेंस वाली टीमें</value>
+  </data>
+  <data name="GrowthInProduction" xml:space="preserve">
+    <value>प्रोडक्शन में</value>
+  </data>
+  <data name="GrowthInProductionNote" xml:space="preserve">
+    <value>लाइसेंस वाले प्रोजेक्ट में से {0}</value>
+  </data>
+  <data name="GrowthTeamsSection" xml:space="preserve">
+    <value>टीमें</value>
+  </data>
+  <data name="GrowthTeamsByProjects" xml:space="preserve">
+    <value>लाइसेंस वाले प्रोजेक्ट के अनुसार टीमें</value>
+  </data>
+  <data name="GrowthProjectsPerTeam" xml:space="preserve">
+    <value>प्रति टीम प्रोजेक्ट</value>
+  </data>
+  <data name="GrowthProjects3To5" xml:space="preserve">
+    <value>3–5</value>
+  </data>
+  <data name="GrowthProjects6Plus" xml:space="preserve">
+    <value>6+</value>
+  </data>
+  <data name="GrowthSeriesTeams" xml:space="preserve">
+    <value>टीमें</value>
+  </data>
+  <data name="GrowthPeopleInTeams" xml:space="preserve">
+    <value>लाइसेंस वाली टीमों में लोग</value>
+  </data>
+  <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
+    <value>लाइसेंस रखने वाली टीमों के सदस्य</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>अवलोकन</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>प्रोजेक्ट लोड हो रहे हैं…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} और प्रोजेक्ट, अब तक {1}।</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>इस अवधि में कोई प्रोजेक्ट नहीं बना।</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>इस अवधि के सभी प्रोजेक्ट यही हैं।</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>प्रोजेक्ट लोड नहीं हो सके।</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>{0}, {1} को बना</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>ट्रायल समाप्त होगा</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>ट्रायल समाप्त हुआ</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>लाइसेंस मिला</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>टीम</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>देश</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>जिन विकल्पों से यह बना</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>इसके विकल्प साझा नहीं किए गए।</value>
+  </data>
+</root>

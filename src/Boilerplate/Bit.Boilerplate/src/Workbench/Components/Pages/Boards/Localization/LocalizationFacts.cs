@@ -67,17 +67,10 @@ public static class LocalizationFacts
 
     public static readonly GuideExcerpt StronglyTyped = new(SharedProjectFile, """
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>AppStrings</StringsClassName>
         <!-- ... -->
-        <EmbeddedResource Update="Resources\AppStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <StronglyTypedNamespace>Boilerplate.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>AppStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\AppStrings.*.resx">
-            <DependentUpon>Resources\AppStrings.resx</DependentUpon>
-        </EmbeddedResource>
-        """, [1, 3, 6]);
+        <Import Project="..\Strings.targets" />
+        """, [2, 4]);
 
     public static readonly LocalizationKeyRow[] KeyRows =
     [
@@ -179,9 +172,9 @@ public static class LocalizationFacts
     public static readonly GuideExcerpt IdentityErrors = new(IdentityErrorDescriberFile, """
         public partial class AppIdentityErrorDescriber : IdentityErrorDescriber
         {
-            [AutoInject] IStringLocalizer<IdentityStrings> localizer = default!;
+            [AutoInject] IStringLocalizer<AppStrings> localizer = default!;
             // ...
-            public override IdentityError PasswordMismatch() => CreateIdentityError(nameof(IdentityStrings.PasswordMismatch));
+            public override IdentityError PasswordMismatch() => CreateIdentityError(nameof(AppStrings.PasswordMismatch));
         }
         """, [3, 5]);
 

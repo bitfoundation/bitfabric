@@ -93,7 +93,7 @@ public class SignUpOwnershipTests
         // a good one it leads to the code step, the mailed code signs her in, and the password she typed is kept, as sign-up
         // keeps it.
         var signsInOnThePage = MagicLinkSignInUtils.NewTestEmail();
-        var tooShort = string.Format(IdentityStrings.PasswordTooShort, server.ApiApp.Services.GetRequiredService<IOptions<IdentityOptions>>().Value.Password.RequiredLength);
+        var tooShort = string.Format(AppStrings.PasswordTooShort, server.ApiApp.Services.GetRequiredService<IOptions<IdentityOptions>>().Value.Password.RequiredLength);
 
         await using (var ctx = server.CreateBunitContext())
         {

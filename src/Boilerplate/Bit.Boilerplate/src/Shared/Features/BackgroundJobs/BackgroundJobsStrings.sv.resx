@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>E-post, sms, aviseringar och återkommande arbete som appen kör i bakgrunden.</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>Laddar…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>Uppdaterad {0}</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>Uppdatera automatiskt</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>Bakgrundsjobben kunde inte läsas</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>Jobb per status</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>Återkommande</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>Lyckade och misslyckade</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 timmar</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 dagar</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>Servrar och köer</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} workers</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>Ingen server kör jobb: de väntar tills en startar.</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} workers · startad {1} · sedd {2}</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} väntar, {1} körs</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>Återkommande jobb</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>Arbetet som appen schemalägger åt sig själv. ”Kör nu” startar ett direkt och behåller dess schema.</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>Inga återkommande jobb</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>Jobb</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>Nästa körning</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>Senaste körning</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>Kör nu</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>Valda: {0}</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>Inga jobb här just nu</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>Alla jobb som körts nyligen gjorde sitt arbete.</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>Kö</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>Körtid</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>Ta bort jobb</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>Ta bort jobb #{0}? Det körs inte.</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>Ta bort {0} jobb? De körs inte.</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>Planerad körning</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>Startad</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>Köad</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} lyckades och {1} misslyckades</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>Jobb #{0} är tillbaka i sin kö.</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} jobb är tillbaka i sina köer.</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>Jobb #{0} togs bort.</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} jobb togs bort.</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} har startats.</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>Det här jobbet finns inte längre</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>Hangfire tar bort ett jobb när dess tid har gått ut.</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>Skapad</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>Sparas till</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>Servern hittar inte koden som det här jobbet kör, så det körs inte förrän det är åtgärdat: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>Stackspårning</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>Argument</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>Det körs utan argument.</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>Argument kan innehålla koder och adresser, så aktivitetsloggen registrerar vem som öppnade dem.</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>Historik</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>Väntetid</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>Resultat</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>I kö</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>Schemalagd</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>Körs</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>Lyckades</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>Misslyckades</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>Väntar</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>Väntar i sina köer på en ledig worker.</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>Väntar på sin tid, till exempel ett misslyckat jobbs nästa försök.</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>Körs på en server just nu.</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>Klara. Hangfire behåller dem en stund och tar sedan bort dem.</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>Inga försök kvar. De stannar här tills du försöker igen eller tar bort dem.</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>Borttagna av någon eller av Hangfire. Sparas en stund och försvinner sedan.</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>Kör igen</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>om {0}</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>för {0} sedan</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>Varje minut</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>Var {0}:e minut</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>Varje timme, vid minut {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>Var {0}:e timme, vid minut {1}</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>Varje dag kl. {0}</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>Varje {0} kl. {1}</value>
+  </data>
+</root>

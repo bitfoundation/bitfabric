@@ -191,18 +191,6 @@
   <data name="All" xml:space="preserve">
     <value>Alle</value>
   </data>
-  <data name="Alphabetical" xml:space="preserve">
-    <value>A-Z</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>Voltooid</value>
-  </data>
-  <data name="Date" xml:space="preserve">
-    <value>Datum</value>
-  </data>
-  <data name="SettingsPageTitle" xml:space="preserve">
-    <value>Instellingen</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Instellingen</value>
   </data>
@@ -221,39 +209,8 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Profiel</value>
   </data>
-  <data name="ProfileSubtitle" xml:space="preserve">
-    <value>Bewerk uw profielgegevens</value>
-  </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>Token voor e-mailwijziging is naar u verzonden</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>Token voor telefoonnummerwijziging is naar u verzonden</value>
-  </data>
-  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>De token is naar u verzonden</value>
-  </data>
-  <data name="SessionsTitle" xml:space="preserve">
-    <value>Sessies</value>
-  </data>
-  <data name="SessionsSubtitle" xml:space="preserve">
-    <value>Uw actieve sessies op meerdere apparaten</value>
-  </data>
-  <data name="CurrentSession" xml:space="preserve">
-    <value>Huidige sessie</value>
-  </data>
-  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Van {0} apparaten toegestaan voor volledige functies, hebt u {1} gebruikt.
-Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</value>
-  </data>
-  <data name="OtherSessions" xml:space="preserve">
-    <value>Andere sessies</value>
-  </data>
   <data name="TryRemovingOtherSessions" xml:space="preserve">
     <value>Probeer andere sessies te verwijderen</value>
-  </data>
-  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
-    <value>Sessie succesvol verwijderd</value>
   </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
@@ -271,33 +228,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="Close" xml:space="preserve">
     <value>Sluiten</value>
   </data>
-    <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>Inloggen met een passkey</value>
-  </data>
-    <data name="OpenGmail" xml:space="preserve">
-    <value>Gmail openen</value>
-  </data>
-    <data name="OpenOutlook" xml:space="preserve">
-    <value>Outlook openen</value>
-  </data>
-    <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>Door u te registreren, gaat u akkoord met onze</value>
-  </data>
   <!--#if (signalR == true) -->
   <data name="SystemPromptsTitle" xml:space="preserve">
     <value>Systeem prompts</value>
-  </data>
-  <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>Bekijk hier de systeem prompts voor de chatbot.</value>
-  </data>
-  <data name="PromptKindSupport" xml:space="preserve">
-    <value>Ondersteuning</value>
-  </data>
-  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
-    <value>Productafbeelding analyseren</value>
-  </data>
-  <data name="PushNotificationJob" xml:space="preserve">
-    <value>Push-melding taak</value>
   </data>
   <!--#endif-->
   <!--#if (offlineDb == true) -->
@@ -323,47 +256,17 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="Terms" xml:space="preserve">
     <value>Voorwaarden</value>
   </data>
-  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
-    <value>Profiel succesvol bijgewerkt.</value>
-  </data>
-  <data name="ConfirmPassword" xml:space="preserve">
-    <value>Bevestig wachtwoord</value>
-  </data>
-  <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>Bevestig nieuw wachtwoord</value>
-  </data>
   <data name="Email" xml:space="preserve">
     <value>E-mail</value>
   </data>
-  <data name="NewEmail" xml:space="preserve">
-    <value>Nieuwe e-mail</value>
-  </data>
-  <data name="NewEmailPlaceholder" xml:space="preserve">
-    <value>Voer nieuwe e-mail in</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>Telefoon</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>Telefoonnummer</value>
-  </data>
-  <data name="NewPhoneNumber" xml:space="preserve">
-    <value>Nieuw telefoonnummer</value>
-  </data>
-  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
-    <value>Voer nieuw telefoonnummer in</value>
   </data>
   <data name="GoBack" xml:space="preserve">
     <value>Terug</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Wachtwoord</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>Voer wachtwoord in</value>
-  </data>
-  <data name="ImageCouldNotBeFound" xml:space="preserve">
-    <value>Afbeelding kon niet worden gevonden</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>Fout</value>
@@ -373,9 +276,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="BirthDate" xml:space="preserve">
     <value>Geboortedatum</value>
-  </data>
-  <data name="BirthDateInFuture" xml:space="preserve">
-    <value>De geboortedatum kan niet in de toekomst liggen.</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>Gebruikersnaam</value>
@@ -392,14 +292,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>Geef een e-mail of telefoonnummer op.</value>
   </data>
-  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Geef een gebruikersnaam, e-mail of telefoonnummer op.</value>
-  </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
     <value>U moet zijn aangemeld om door te gaan.</value>
-  </data>
-  <data name="InvalidUserCredentials" xml:space="preserve">
-    <value>Ongeldige gebruikersreferenties</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Titel</value>
@@ -422,92 +316,17 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="BackToHome" xml:space="preserve">
     <value>Terug naar home</value>
   </data>
-  <data name="UserLockedOut" xml:space="preserve">
-    <value>Gebruiker is vergrendeld. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>Gebruiker is niet bevestigd.</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>Gebruiker bestaat niet.</value>
-  </data>
-  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
-    <value>Dit e-mailadres of telefoonnummer is al in gebruik.</value>
-  </data>
-  <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>Adressen van wegwerp-e-maildiensten kunnen niet worden gebruikt. Gebruik een e-mailadres dat je houdt.</value>
-  </data>
   <data name="Add" xml:space="preserve">
     <value>Toevoegen</value>
   </data>
   <data name="Token" xml:space="preserve">
     <value>Token</value>
   </data>
-  <data name="InvalidToken" xml:space="preserve">
-    <value>Ongeldige token.</value>
-  </data>
-  <data name="ExpiredToken" xml:space="preserve">
-    <value>Vervallen token.</value>
-  </data>
-  <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>Hebt u al een account?</value>
-  </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>Hebt u al een token?</value>
-  </data>
-  <data name="ConfirmEmailHeaderText" xml:space="preserve">
-    <value>E-mailadres</value>
-  </data>
-  <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>We hebben een bevestigingstoken naar uw e-mailadres verzonden.</value>
-  </data>
-  <data name="ConfirmPageTitle" xml:space="preserve">
-    <value>Bevestigen</value>
-  </data>
-  <data name="ConfirmTitle" xml:space="preserve">
-    <value>Bevestig uw account</value>
-  </data>
-  <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Bevestig uw e-mail door de token hier in te typen.</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Voer e-mailadres in</value>
   </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Code</value>
-  </data>
-  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
-    <value>Bevestig e-mailadres</value>
-  </data>
-  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>Uw e-mailadres ({0}) is bevestigd.</value>
-  </data>
-  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw account.</value>
-  </data>
-  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
-    <value>Telefoonnummer</value>
-  </data>
-  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>We hebben een bevestigingstoken naar uw telefoon verzonden.</value>
-  </data>
-  <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Bevestig uw telefoonnummer door de token hier in te typen.</value>
-  </data>
   <data name="PhoneNumberPlaceholder" xml:space="preserve">
     <value>Voer telefoonnummer in</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Code</value>
-  </data>
-  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
-    <value>Bevestig telefoonnummer</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>Hebt u de token op uw telefoon niet ontvangen?</value>
-  </data>
-  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>Code opnieuw verzenden</value>
   </data>
   <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
     <value>Versturen via WhatsApp</value>
@@ -542,50 +361,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Dit nummer heeft geen Telegram.</value>
   </data>
-  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>Uw telefoonnummer ({0}) is bevestigd.</value>
-  </data>
-  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw account.</value>
-  </data>
-  <data name="AccountTitle" xml:space="preserve">
-    <value>Account</value>
-  </data>
-  <data name="AccountSubtitle" xml:space="preserve">
-    <value>Wijzig het e-mailadres, telefoonnummer of wachtwoordloze instellingen van uw account</value>
-  </data>
-  <data name="DeleteAccount" xml:space="preserve">
-    <value>Account verwijderen</value>
-  </data>
-  <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>Weet u zeker dat u uw account wilt verwijderen?</value>
-  </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Hebt u geen account?</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>Bewerken</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
     <value>Er is een fout opgetreden tijdens het uploaden van het bestand</value>
-  </data>
-  <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>Wachtwoord vergeten</value>
-  </data>
-  <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>Wachtwoord vergeten</value>
-  </data>
-  <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>Voer uw e-mailadres of telefoonnummer in zodat we een reset-wachtwoordtoken naar u kunnen verzenden.</value>
-  </data>
-  <data name="GenderMale" xml:space="preserve">
-    <value>Man</value>
-  </data>
-  <data name="GenderOther" xml:space="preserve">
-    <value>Anders</value>
-  </data>
-  <data name="GoToToday" xml:space="preserve">
-    <value>Ga naar vandaag</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>Alles wat u ziet werkt al, op web, Android, iOS, Windows, macOS en Linux. Maak het van uzelf en publiceer het.</value>
@@ -629,92 +409,14 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate, op web, Android, iOS, Windows, macOS en Linux, waarin alles al werkt.</value>
   </data>
-  <data name="NewPassword" xml:space="preserve">
-    <value>Nieuw wachtwoord</value>
-  </data>
-  <data name="OldPassword" xml:space="preserve">
-    <value>Oud wachtwoord</value>
-  </data>
-  <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>Hebt u de e-mail niet ontvangen?</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>of</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Verwijderen</value>
   </data>
-  <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>Code opnieuw verzenden</value>
-  </data>
-  <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>Wachtwoord resetten</value>
-  </data>
-  <data name="ResetPassword" xml:space="preserve">
-    <value>Wachtwoord resetten</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>Wachtwoord resetten</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>We hebben een token naar uw telefoon of e-mail verzonden.</value>
-  </data>
-  <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Dien de token samen met uw nieuwe wachtwoord hier in.</value>
-  </data>
-  <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>Wachtwoord instellen</value>
-  </data>
-  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>Uw wachtwoord is gereset.</value>
-  </data>
-  <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>U kunt nu aanmelden met uw wachtwoord.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>Hebt u al een reset-wachtwoordtoken?</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Opslaan</value>
-  </data>
-  <data name="SignInPageTitle" xml:space="preserve">
-    <value>Aanmelden</value>
-  </data>
-  <data name="SignInPanelTitle" xml:space="preserve">
-    <value>Welkom</value>
-  </data>
-  <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Meld u aan om verder te gaan</value>
-  </data>
-  <data name="Continue" xml:space="preserve">
-    <value>Doorgaan</value>
-  </data>
-  <data name="GoogleSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Google</value>
-  </data>
-  <data name="FacebookSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Facebook</value>
-  </data>
-  <data name="GitHubSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met GitHub</value>
-  </data>
-  <data name="TwitterSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Twitter (X)</value>
-  </data>
-  <data name="AppleSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Apple</value>
-  </data>
-  <data name="GoogleSignUpButtonText" xml:space="preserve">
-    <value>Registreren met Google</value>
-  </data>
-  <data name="AppleSignUpButtonText" xml:space="preserve">
-    <value>Registreren met Apple</value>
-  </data>
-  <data name="KeycloakSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Enterprise SSO</value>
-  </data>
-  <data name="AzureEntraSignInButtonText" xml:space="preserve">
-    <value>Aanmelden met Azure Entra</value>
   </data>
   <data name="SignOut" xml:space="preserve">
     <value>Afmelden</value>
@@ -725,23 +427,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="SignUp" xml:space="preserve">
     <value>Registreren</value>
   </data>
-  <data name="SignUpPageTitle" xml:space="preserve">
-    <value>Registreren</value>
-  </data>
-  <data name="SignUpPanelTitle" xml:space="preserve">
-    <value>Begin vandaag</value>
-  </data>
-  <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Maak nieuw account met</value>
-  </data>
-  <data name="Submit" xml:space="preserve">
-    <value>Verzenden</value>
-  </data>
   <data name="UploadNewImage" xml:space="preserve">
     <value>Sleep of selecteer een afbeelding</value>
-  </data>
-  <data name="SelectBirthDate" xml:space="preserve">
-    <value>Selecteer uw geboortedatum</value>
   </data>
   <data name="Action" xml:space="preserve">
     <value>Actie</value>
@@ -752,14 +439,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="Cancel" xml:space="preserve">
     <value>Annuleren</value>
   </data>
-  <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>Controleer uw Spam/Ongewenst, als u het niet in de Inbox kunt vinden.</value>
-  </data>
   <data name="Color" xml:space="preserve">
     <value>Kleur</value>
-  </data>
-  <data name="CustomColor" xml:space="preserve">
-    <value>Aangepaste kleur</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Verwijderen</value>
@@ -782,227 +463,17 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="YouAreSignedInAs" xml:space="preserve">
     <value>U bent aangemeld als</value>
   </data>
-  <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>Wachtwoord vergeten?</value>
-  </data>
-  <data name="GenderFemale" xml:space="preserve">
-    <value>Vrouw</value>
-  </data>
-  <data name="RememberMe" xml:space="preserve">
-    <value>Onthoud mij?</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>Kopiëren</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Gekopieerd</value>
   </data>
-  <data name="TfaTitle" xml:space="preserve">
-    <value>Twee-factor-authenticatie</value>
-  </data>
-  <data name="TfaSubtitle" xml:space="preserve">
-    <value>Beheer de multi-factor-authenticatie van uw account</value>
-  </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA-code</value>
-  </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
     <value>Herstelcode</value>
   </data>
-  <data name="TfaPanelTitle" xml:space="preserve">
-    <value>Twee-factor-authenticatie</value>
-  </data>
-  <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Haal een nieuwe code op uit uw authenticator-app of gebruik uw herstelcode.</value>
-  </data>
-  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
-    <value>Probeer een andere manier</value>
-  </data>
-  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>U kunt een nieuwe code krijgen via uw e-mail of telefoon.</value>
-  </data>
-  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
-    <value>Code ophalen</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Het resetten van de 2fa-gedeelde sleutel schakelt 2fa uit totdat een 2fa-token gebaseerd op de nieuwe gedeelde sleutel is gevalideerd.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>Er is geen 2fa-token geleverd door het verzoek. Een geldige 2fa-token is vereist om 2fa in te schakelen.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>De 2fa-token geleverd door het verzoek was ongeldig. Een geldige 2fa-token is vereist om 2fa in te schakelen.</value>
-  </data>
-  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>Authenticator-app configureren</value>
-  </data>
-  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>Om een authenticator-app te gebruiken, doorloopt u de volgende stappen:</value>
-  </data>
-  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>Download een twee-factor-authenticator-app zoals Google Authenticator voor {0} en {1}.</value>
-  </data>
-  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>Scan/klik op de QR-code of voer de volgende sleutel in in uw twee-factor-authenticator-app (spaties en hoofdletters doen er niet toe):</value>
-  </data>
-  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>Zodra u de QR-code hebt gescand of de sleutel hierboven hebt ingevoerd, zal uw twee-factor-authenticatie-app u een unieke code geven. Voer de code in het bevestigingsvak hieronder in.</value>
-  </data>
-  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>Om veiligheidsredenen wordt u binnen enkele minuten op al uw apparaten, inclusief dit apparaat, afgemeld. Meld u opnieuw aan.</value>
-  </data>
-  <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>Wachtwoord wijzigen</value>
-  </data>
-  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>Uw wachtwoord is succesvol gewijzigd.</value>
-  </data>
-  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>Twee-factor-authenticatie is ingeschakeld.</value>
-  </data>
-  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>Twee-factor-authenticatie is uitgeschakeld.</value>
-  </data>
-  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
-    <value>Verificatiecode:</value>
-  </data>
-  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
-    <value>Verifiëren</value>
-  </data>
-  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
-    <value>QR-code en sleutel tonen</value>
-  </data>
-  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
-    <value>Herstel</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>U hebt geen herstelcodes meer.</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>U moet een nieuwe set herstelcodes genereren voordat u kunt aanmelden met een herstelcode.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>U hebt nog 1 herstelcode.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>U kunt een nieuwe set herstelcodes genereren.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>U hebt nog {0} herstelcodes.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>U moet een nieuwe set herstelcodes genereren.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Het genereren van nieuwe herstelcodes verandert niet de sleutels die worden gebruikt in authenticator-apps. Als u de sleutel in een authenticator-app wilt wijzigen, moet u uw authenticator-sleutels resetten in het volgende tabblad.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>Genereer herstelcodes</value>
-  </data>
-  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
-    <value>Bewaar deze codes op een veilige plaats.</value>
-  </data>
-  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>Als u uw authenticator-apparaat verliest en geen herstelcodes hebt, verliest u de toegang tot uw account.</value>
-  </data>
-  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>Herstelcodes:</value>
-  </data>
-  <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>Authenticator</value>
-  </data>
-  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Als u uw authenticator-sleutel reset, werkt uw authenticator-app niet meer totdat u deze opnieuw configureert.</value>
-  </data>
-  <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>Dit proces schakelt 2FA uit totdat u uw authenticator-app verifieert. Als u de configuratie van uw authenticator-app niet voltooit, kunt u de toegang tot uw account verliezen.</value>
-  </data>
-  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
-    <value>Authenticator-sleutel resetten</value>
-  </data>
-  <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>Uitschakelen</value>
-  </data>
-  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>Deze actie schakelt alleen 2FA uit.</value>
-  </data>
-  <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>Het uitschakelen van 2FA verandert niet de sleutels die worden gebruikt in authenticator-apps. Als u de sleutel in een authenticator-app wilt wijzigen, moet u uw authenticator-sleutels resetten in het vorige tabblad.</value>
-  </data>
-  <data name="TfaDisable2faButtonText" xml:space="preserve">
-    <value>Schakel 2FA uit</value>
-  </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>De 2FA-token is gegenereerd en naar u verzonden.</value>
-  </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} is uw code in Boilerplate.</value>
-  </data>
-  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een bevestigings-e-mail aangevraagd. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een bevestigings-sms aangevraagd. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een reset-wachtwoordtoken aangevraagd. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een OTP aangevraagd. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>U hebt al een verhoogde toegangs-token aangevraagd. Probeer het opnieuw over {0}</value>
-  </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
-  </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Controleer je {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Bevestig je {0} door de code in te voeren die is verzonden naar {1}</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>Code</value>
-  </data>
-  <data name="OtpResendMessage" xml:space="preserve">
-    <value>Geen code ontvangen?</value>
-  </data>
-  <data name="Resend" xml:space="preserve">
-    <value>Opnieuw verzenden</value>
-  </data>
-  <data name="SendOtpButtonText" xml:space="preserve">
-    <value>OTP verzenden</value>
-  </data>
-  <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Magic link en OTP verzenden</value>
-  </data>
-  <data name="SignInByPassword" xml:space="preserve">
-    <value>Wachtwoord gebruiken</value>
-  </data>
-  <data name="SignInByOtp" xml:space="preserve">
-    <value>OTP gebruiken</value>
-  </data>
-  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Geef een wachtwoord of OTP op</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Je hebt al een e-mail voor het 2FA-token aangevraagd. Probeer het opnieuw over {0}.</value>
-  </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="OtpShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} is je code in Boilerplate.</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>Online</value>
@@ -1026,46 +497,13 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Over</value>
   </data>
   <!--#if (sample == true || offlineDb == true) -->
-  <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>Taak toevoegen</value>
-  </data>
-  <data name="NoTodos" xml:space="preserve">
-    <value>Nog geen taken</value>
-  </data>
-  <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>Zoek taak...</value>
-  </data>
-  <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>Taakitem niet gevonden</value>
-  </data>
-  <data name="TodoPageTitle" xml:space="preserve">
-    <value>Taak</value>
-  </data>
   <data name="Todo" xml:space="preserve">
     <value>Taak</value>
   </data>
-  <data name="DeleteTodoItem" xml:space="preserve">
-    <value>Taakitem verwijderen</value>
-  </data>
-  <data name="SortAscending" xml:space="preserve">
-    <value>Oplopend sorteren</value>
-  </data>
-  <data name="SortDescending" xml:space="preserve">
-    <value>Aflopend sorteren</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
-  <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Categorie-entiteit niet gevonden</value>
-  </data>
-  <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Product-entiteit niet gevonden</value>
-  </data>
   <data name="Category" xml:space="preserve">
     <value>Categorie</value>
-  </data>
-  <data name="AltText" xml:space="preserve">
-    <value>Alt-tekst</value>
   </data>
   <!--#endif -->
     <data name="Of" xml:space="preserve">
@@ -1078,167 +516,33 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AdminPanel" xml:space="preserve">
     <value>Admin-paneel</value>
   </data>
-  <data name="AddProduct" xml:space="preserve">
-    <value>Product toevoegen</value>
-  </data>
-  <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Zoek op productnaam, categorie en beschrijving hier...</value>
-  </data>
-  <data name="SelectCategory" xml:space="preserve">
-    <value>Categorie selecteren</value>
-  </data>
-  <data name="EditCategory" xml:space="preserve">
-    <value>Categorie bewerken</value>
-  </data>
-  <data name="AddCategory" xml:space="preserve">
-    <value>Nieuwe categorie</value>
-  </data>
-  <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>Categorieën</value>
-  </data>
-  <data name="EnterCategoryName" xml:space="preserve">
-    <value>Voer categorienaam in</value>
-  </data>
-  <data name="EnterProductName" xml:space="preserve">
-    <value>Voer productnaam in</value>
-  </data>
-  <data name="ProductsPageTitle" xml:space="preserve">
-    <value>Producten</value>
-  </data>
   <data name="Categories" xml:space="preserve">
     <value>Categorieën</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>Producten</value>
   </data>
-  <data name="CategoryNotEmpty" xml:space="preserve">
-    <value>Deze categorie bevat producten, dus je kunt deze niet verwijderen</value>
-  </data>
-  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>Weet je zeker dat je product {0} wilt verwijderen?</value>
-  </data>
-  <data name="DeleteProduct" xml:space="preserve">
-    <value>Product verwijderen</value>
-  </data>
-  <data name="EditProduct" xml:space="preserve">
-    <value>Product {0} bewerken</value>
-  </data>
-  <data name="DuplicateProductName" xml:space="preserve">
-    <value>Dubbele productnaam</value>
-  </data>
-  <data name="DuplicateCategoryName" xml:space="preserve">
-    <value>Dubbele categorie {0}</value>
-  </data>
-  <data name="DashboardPageTitle" xml:space="preserve">
-    <value>Dashboard</value>
-  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
-  <data name="DashboardSubtitle" xml:space="preserve">
-    <value>Hier is je analysegegevens</value>
-  </data>
-  <data name="Resize" xml:space="preserve">
-    <value>Formaat wijzigen</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Verbergen</value>
-  </data>
-    <data name="DeleteCategory" xml:space="preserve">
-    <value>Categorie verwijderen</value>
-  </data>
-    <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>Weet je zeker dat je categorie {0} wilt verwijderen?</value>
-  </data>
-    <data name="PresetColors" xml:space="preserve">
-    <value>Vooraf ingestelde kleuren</value>
-  </data>
-    <data name="ProductCouldNotBeLoaded" xml:space="preserve">
-    <value>Dit product kon niet worden geladen.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (captcha == "reCaptcha") -->
-  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
-    <value>Ongeldige Google reCAPTCHA-respons.</value>
-  </data>
-  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
-    <value>Je moet de Google reCAPTCHA-uitdaging voltooien.</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Sales") -->
-  <data name="SimilarProducts" xml:space="preserve">
-    <value>Vergelijkbare producten</value>
-  </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Koop</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>Aankoop succesvol!</value>
-  </data>
-    <data name="NoProductsToShow" xml:space="preserve">
-    <value>Er zijn momenteel geen producten om te tonen.</value>
-  </data>
     <data name="SearchProducts" xml:space="preserve">
     <value>Producten zoeken</value>
   </data>
-    <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
-    <value>Producten konden niet worden geladen.</value>
-  </data>
   <!--#endif -->
-  <data name="Passwordless" xml:space="preserve">
-    <value>Wachtwoordloos</value>
-  </data>
-  <data name="PasswordlessTitle" xml:space="preserve">
-    <value>Wachtwoordloze aanmelding</value>
-  </data>
-  <data name="EnablePasswordless" xml:space="preserve">
-    <value>Wachtwoordloze aanmelding inschakelen</value>
-  </data>
-  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Wachtwoordloze aanmelding succesvol ingeschakeld</value>
-  </data>
-  <data name="DisablePasswordless" xml:space="preserve">
-    <value>Wachtwoordloze aanmelding uitschakelen</value>
-  </data>
-  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Wachtwoordloze aanmelding succesvol uitgeschakeld</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Wissen</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Verzenden</value>
   </data>
-  <data name="Canceled" xml:space="preserve">
-    <value>Geannuleerd</value>
-  </data>
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Geen enkele app op dit apparaat kan {0}-links openen.</value>
   </data>
   <!--#if (signalR == true) -->
-  <data name="AiChatPanelVoiceCall" xml:space="preserve">
-    <value>Spraakgesprek</value>
-  </data>
-  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
-    <value>Spraakgesprek starten</value>
-  </data>
-  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
-    <value>Spraakgesprek beëindigen</value>
-  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Terug naar het spraakgesprek</value>
-  </data>
-  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
-    <value>Resterende tijd van het spraakgesprek</value>
-  </data>
-  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
-    <value>Het spraakgesprek is beëindigd.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
-    <value>Het bericht kon niet naar het gesprek worden verzonden.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>De assistent is bezet. Probeer het over {0} seconden opnieuw.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantFailed" xml:space="preserve">
     <value>De assistent kon niet antwoorden. Probeer het opnieuw.</value>
@@ -1246,120 +550,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AiChatTooManyRequests" xml:space="preserve">
     <value>Je chat te snel. Wacht een minuut en probeer het opnieuw.</value>
   </data>
-  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Laat uw contactgegevens achter, dan neemt een medewerker contact met u op.</value>
-  </data>
-  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
-    <value>Samenvatting van het gesprek</value>
-  </data>
-  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
-    <value>Aangemeld als</value>
-  </data>
-  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Uw verzoek is verzonden. Een medewerker neemt binnenkort contact met u op.</value>
-  </data>
-  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
-    <value>Wat er gebeurt</value>
-  </data>
-  <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>Wachten op uw antwoord</value>
-  </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Opnieuw beginnen lost de meeste problemen door beschadigde lokale gegevens op.</value>
   </data>
-  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>U wordt afgemeld</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
-    <value>Dit gesprek wordt verwijderd</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
-    <value>De app wordt opnieuw gestart</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
-    <value>Het spraakgesprek wordt beëindigd</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
-    <value>Bestanden wissen</value>
-  </data>
-  <data name="AiChatApprovalApprove" xml:space="preserve">
-    <value>Goedkeuren</value>
-  </data>
-  <data name="AiChatApprovalDecline" xml:space="preserve">
-    <value>Weigeren</value>
-  </data>
-  <!--#if (module == "Sales") -->
-  <!--#if (database == "PostgreSQL" || database == "SqlServer") -->
-  <data name="AiChatProductsBestMatch" xml:space="preserve">
-    <value>Beste match</value>
-  </data>
-  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
-    <value>Ook geschikt</value>
-  </data>
-  <data name="AiChatProductsAsk" xml:space="preserve">
-    <value>Vragen</value>
-  </data>
-  <data name="AiChatProductsTellMeMore" xml:space="preserve">
-    <value>Vertel me meer over {0}</value>
-  </data>
-  <!--#endif -->
-  <!--#endif -->
   <data name="AiChatPanelTitle" xml:space="preserve">
     <value>AI-chatpaneel</value>
-  </data>
-  <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>Uw bericht dicteren</value>
-  </data>
-  <data name="AiChatPanelStopDictation" xml:space="preserve">
-    <value>Dicteren stoppen</value>
-  </data>
-  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in je instellingen om te kunnen dicteren.</value>
-  </data>
-  <data name="AiChatPanelDictationStopped" xml:space="preserve">
-    <value>Dicteren gestopt: {0}</value>
-  </data>
-  <data name="AiChatPanelReadAloud" xml:space="preserve">
-    <value>Voorlezen</value>
-  </data>
-  <data name="AiChatPanelStopReading" xml:space="preserve">
-    <value>Voorlezen stoppen</value>
-  </data>
-  <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>Bezig met uitschrijven wat u zei</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
-    <value>Spraak vereist een account</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Dicteren en voorlezen draaien allebei op de server. Meld u één keer aan en u kunt tegen de chat praten en de antwoorden laten voorlezen.</value>
-  </data>
-  <data name="AiChatPanelAttachImage" xml:space="preserve">
-    <value>Een afbeelding bijvoegen</value>
-  </data>
-  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
-    <value>De afbeelding is groter dan 10 MB.</value>
-  </data>
-  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
-    <value>Alleen afbeeldingen kunnen worden bijgevoegd.</value>
-  </data>
-  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
-    <value>De afbeelding kon niet worden bijgevoegd.</value>
-  </data>
-  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
-    <value>Afbeeldingen vereisen een account</value>
-  </data>
-  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>Meld u aan om een afbeelding met uw bericht mee te sturen.</value>
-  </data>
-  <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hallo{0}! Ik ben hier om je app-ervaring geweldig te maken! Heb je een vraag of heb je hulp nodig?</value>
-  </data>
-  <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>Open de reset-wachtwoordpagina en vertel me hoe het werkt</value>
-  </data>
-  <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Hoe kan ik de PWA-versie van de app installeren?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
   <!--#if (module == "Admin") -->
@@ -1370,146 +565,17 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <value>Ik heb wat feedback die ik wil delen!</value>
   <!--#endif -->
   </data>
-  <data name="AiChatPanelPlaceholder" xml:space="preserve">
-    <value>Schrijf een bericht...</value>
-  </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maximaliseren</value>
   </data>
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Herstellen</value>
   </data>
-  <data name="AiChatStop" xml:space="preserve">
-    <value>Stoppen</value>
-  </data>
-  <data name="AiChatRegenerate" xml:space="preserve">
-    <value>Opnieuw antwoorden</value>
-  </data>
   <data name="AiChatRetry" xml:space="preserve">
     <value>Opnieuw proberen</value>
   </data>
-  <data name="AiChatGoodAnswer" xml:space="preserve">
-    <value>Goed antwoord</value>
-  </data>
-  <data name="AiChatBadAnswer" xml:space="preserve">
-    <value>Slecht antwoord</value>
-  </data>
-  <data name="AiChatScrollToLatest" xml:space="preserve">
-    <value>Naar het nieuwste bericht</value>
-  </data>
-  <data name="AiChatThinking" xml:space="preserve">
-    <value>Denkt na…</value>
-  </data>
-  <data name="AiChatFollowUps" xml:space="preserve">
-    <value>Voorgestelde vervolgvragen</value>
-  </data>
-  <data name="AiChatListening" xml:space="preserve">
-    <value>Luistert</value>
-  </data>
-  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
-    <value>Nog {0}</value>
-  </data>
-  <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} sec</value>
-  </data>
-  <data name="AiChatRecordingStarted" xml:space="preserve">
-    <value>Opname loopt, nog {0}</value>
-  </data>
-  <data name="AiChatCommands" xml:space="preserve">
-    <value>Opdrachten</value>
-  </data>
-  <data name="AiChatRetryIn" xml:space="preserve">
-    <value>Probeer het over {0} opnieuw.</value>
-  </data>
-  <data name="AiChatReasoning" xml:space="preserve">
-    <value>Redenering</value>
-  </data>
-  <data name="AiChatReasonedFor" xml:space="preserve">
-    <value>{0} nagedacht</value>
-  </data>
-  <data name="AiChatSteps" xml:space="preserve">
-    <value>Stappen</value>
-  </data>
-  <data name="AiChatInProgress" xml:space="preserve">
-    <value>Bezig</value>
-  </data>
-  <data name="AiChatDone" xml:space="preserve">
-    <value>Klaar</value>
-  </data>
-  <data name="AiChatFailed" xml:space="preserve">
-    <value>Mislukt</value>
-  </data>
-  <data name="AiChatSkipped" xml:space="preserve">
-    <value>Overgeslagen</value>
-  </data>
-  <data name="AiChatNotStarted" xml:space="preserve">
-    <value>Niet gestart</value>
-  </data>
-  <data name="AiChatElapsed" xml:space="preserve">
-    <value>Verstreken</value>
-  </data>
-  <data name="AiChatToolCalls" xml:space="preserve">
-    <value>Gebruikte hulpmiddelen</value>
-  </data>
-  <data name="AiChatDropImage" xml:space="preserve">
-    <value>Zet de afbeelding hier neer om haar toe te voegen</value>
-  </data>
-  <data name="AiChatTooManyImages" xml:space="preserve">
-    <value>Maximaal {0} afbeeldingen per bericht</value>
-  </data>
-  <data name="AiChatToolProductSearch" xml:space="preserve">
-    <value>Producten zoeken</value>
-  </data>
-  <data name="AiChatToolNavigation" xml:space="preserve">
-    <value>Paginanavigatie</value>
-  </data>
-  <data name="AiChatToolThemeChange" xml:space="preserve">
-    <value>Themawissel</value>
-  </data>
-  <data name="AiChatToolLanguageChange" xml:space="preserve">
-    <value>Taalwissel</value>
-  </data>
-  <data name="AiChatToolSignIn" xml:space="preserve">
-    <value>Aanmelden</value>
-  </data>
-  <data name="AiChatToolErrorCheck" xml:space="preserve">
-    <value>Foutrapport controleren</value>
-  </data>
-  <data name="AiChatToolFailed" xml:space="preserve">
-    <value>{0} mislukt</value>
-  </data>
-  <data name="AiChatToolDeclined" xml:space="preserve">
-    <value>{0} geweigerd</value>
-  </data>
-  <data name="AiChatToolCancelled" xml:space="preserve">
-    <value>{0} geannuleerd</value>
-  </data>
   <!--#endif -->
   <!--#if (ads == true) -->
-  <data name="Upgrade" xml:space="preserve">
-    <value>Upgraden</value>
-  </data>
-  <data name="UpgradeTitle" xml:space="preserve">
-    <value>Account upgraden</value>
-  </data>
-  <data name="UpgradeSubtitle" xml:space="preserve">
-    <value>Er is hier geen account-upgrade. Dit is slechts een demo voor beloningsadvertenties.</value>
-  </data>
-  <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>Account-upgrade succesvol voltooid.</value>
-  </data>
-  <data name="UpgradeFailMessage" xml:space="preserve">
-    <value>Account-upgrade mislukt.</value>
-  </data>
-  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
-    <value>Er zijn op dit moment geen advertenties beschikbaar. Probeer het later opnieuw.</value>
-  </data>
-  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
-    <value>Problemen met het bekijken van advertentie?</value>
-  </data>
   <data name="UpgradeAdHaveTroublePrompt" xml:space="preserve">
     <value>Ik heb problemen met het bekijken van in-app-advertenties.</value>
   </data>
@@ -1520,18 +586,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="UserGroups" xml:space="preserve">
     <value>Gebruikersgroepen</value>
   </data>
-  <data name="RolesPageTitle" xml:space="preserve">
-    <value>Gebruikersgroepen beheren</value>
-  </data>
-  <data name="NoRoleMessage" xml:space="preserve">
-    <value>Geen gebruikersgroepen</value>
-  </data>
-  <data name="AddRole" xml:space="preserve">
-    <value>Gebruikersgroep toevoegen</value>
-  </data>
-  <data name="EditRole" xml:space="preserve">
-    <value>Gebruikersgroep bewerken</value>
-  </data>
   <data name="NewRoleName" xml:space="preserve">
     <value>Naam nieuwe gebruikersgroep</value>
   </data>
@@ -1541,25 +595,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="Features" xml:space="preserve">
     <value>Functies</value>
   </data>
-  <data name="Quota" xml:space="preserve">
-    <value>Quota</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max. privilegiëerde sessies</value>
   </data>
-  <data name="General" xml:space="preserve">
-    <value>Algemeen</value>
-  </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>Gebruikersgroepnaam</value>
-  </data>
   <!--#if (notification == true || signalR == true) -->
-  <data name="RoleNotificationLabel" xml:space="preserve">
-    <value>Meldingbericht</value>
-  </data>
-  <data name="SendRoleNotification" xml:space="preserve">
-    <value>Melding verzenden</value>
-  </data>
   <data name="SessionNotificationsAllowedTitle" xml:space="preserve">
     <value>Meldingen zijn ingeschakeld voor deze sessie.</value>
   </data>
@@ -1581,22 +620,7 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="TestPushNotificationMessage" xml:space="preserve">
     <value>We hebben deze gestuurd zodat je kunt zien dat meldingen dit apparaat bereiken. Tik erop om ons privacybeleid te lezen.</value>
   </data>
-  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
-    <value>Je live verbinding met de server is actief. Dit bericht kwam er binnen, en volgende wijzigingen verschijnen op dezelfde manier, op het moment dat ze gebeuren.</value>
-  </data>
   <!--#endif -->
-  <data name="UsersPageTitle" xml:space="preserve">
-    <value>Gebruikers beheren</value>
-  </data>
-  <data name="DeleteRole" xml:space="preserve">
-    <value>Gebruikersgroep verwijderen</value>
-  </data>
-  <data name="DeleteUser" xml:space="preserve">
-    <value>Gebruiker verwijderen</value>
-  </data>
-  <data name="AppVersion" xml:space="preserve">
-    <value>App-versie</value>
-  </data>
   <data name="IP" xml:space="preserve">
     <value>IP</value>
   </data>
@@ -1615,68 +639,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="OnlineUsers" xml:space="preserve">
     <value>Online gebruikers: {0}</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Sessie verwijderen</value>
-  </data>
-  <data name="NoUserMessage" xml:space="preserve">
-    <value>Geen gebruikers</value>
-  </data>
-  <data name="NoUserSessionMessage" xml:space="preserve">
-    <value>Geen gebruikerssessie</value>
-  </data>
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Selecteer eerst een gebruiker</value>
-  </data>
-  <data name="RevokeAllSessions" xml:space="preserve">
-    <value>Alle sessies intrekken</value>
-  </data>
-  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
-    <value>Weet je zeker dat je alle sessies van {0} wilt intrekken? Geautoriseerde applicaties blijven behouden.</value>
-  </data>
-  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Je kunt deze gebruiker niet verwijderen uit de gebruikersgroep van globale beheerders.</value>
-  </data>
-  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
-    <value>Superadmin-rechten mogen niet worden gewijzigd.</value>
-  </data>
-  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>Gebruikersgroep {0} kan niet worden gewijzigd.</value>
-  </data>
-  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>Je kunt je eigen gebruiker niet verwijderen</value>
-  </data>
-  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>Je kunt deze globale beheerder niet verwijderen</value>
-  </data>
-  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>U kunt de sessies van deze globale beheerder niet intrekken</value>
-  </data>
-  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>Je kunt je huidige sessie niet verwijderen</value>
-  </data>
-  <data name="SearchRolesPlaceholder" xml:space="preserve">
-    <value>Gebruikersgroepen zoeken</value>
-  </data>
-  <data name="SearchUsersPlaceholder" xml:space="preserve">
-    <value>Gebruikers zoeken</value>
-  </data>
-  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
-    <value>Gebruikers zoeken</value>
-  </data>
-  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
-    <value>Gebruikerssessies zoeken</value>
-  </data>
-  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
-    <value>Alle gebruikers verwijderen uit gebruikersgroep</value>
-  </data>
-  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>Weet je zeker dat je alle gebruikers wilt verwijderen uit {0}?</value>
-  </data>
-  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Paginage-URL</value>
-  </data>
-  <data name="InvalidPageUrl" xml:space="preserve">
-    <value>De pagina-URL moet een relatieve URL binnen de app zijn, zoals /products.</value>
   </data>
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Je bent niet geautoriseerd</value>
@@ -1684,65 +648,14 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
     <value>Je hebt geen toestemming om deze pagina te openen.</value>
   </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Eerste keer hier?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>We maken automatisch een account voor je aan.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Afbeelding is te klein. Minimale vereiste afmetingen zijn {0}x{1}, maar de huidige afmetingen zijn {2}x{3}.</value>
-  </data>
-  <data name="UnsupportedImageFormat" xml:space="preserve">
-    <value>Het geüploade bestand is geen ondersteunde afbeelding.</value>
-  </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>De opgegeven afbeelding bevat geen auto.</value>
-  </data>
-      <data name="AddUserToGroupTitle" xml:space="preserve">
-    <value>{0} aan deze gebruikersgroep toevoegen</value>
-  </data>
-  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
-    <value>{0} uit deze gebruikersgroep verwijderen</value>
-  </data>
-  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
-    <value>Geselecteerde gebruikersgroep vernieuwen</value>
-  </data>
-  <data name="RefreshSelectedUserTitle" xml:space="preserve">
-    <value>Geselecteerde gebruiker vernieuwen</value>
-  </data>
-  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>Geen sessie komt overeen met uw zoekopdracht.</value>
-  </data>
-  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>Voer de 6-cijferige code uit uw authenticator-app in.</value>
-  </data>
-  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>Dit account openen in uw authenticator-app</value>
-  </data>
-  <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>QR-code voor het instellen van uw authenticator-app</value>
-  </data>
-  <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>Deze sessie is niet langer geldig. Meld u opnieuw aan.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Deze sessie intrekken</value>
   </data>
   <data name="ImageMaxSizeErrorMessage" xml:space="preserve">
     <value>De afbeelding mag maximaal {0} groot zijn.</value>
   </data>
   <data name="OnlyImageFilesAllowedErrorMessage" xml:space="preserve">
     <value>Alleen afbeeldingsbestanden kunnen worden gebruikt</value>
-  </data>
-  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>Dat is al uw telefoonnummer. Voer een ander nummer in.</value>
-  </data>
-  <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>Dat is al uw e-mailadres. Voer een ander adres in.</value>
-  </data>
-  <data name="MoreTabsTitle" xml:space="preserve">
-    <value>Meer tabbladen</value>
   </data>
   <data name="MoreTab" xml:space="preserve">
     <value>Meer</value>
@@ -1771,134 +684,23 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="ManageAllTenants" xml:space="preserve">
     <value>Alle tenants beheren</value>
   </data>
-    <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Alle tenants beheren</value>
-  </data>
     <data name="ManageMyTenants" xml:space="preserve">
     <value>Mijn tenants beheren</value>
-  </data>
-    <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Mijn tenants beheren</value>
-  </data>
-    <data name="CreateNewTenant" xml:space="preserve">
-    <value>Nieuwe tenant aanmaken</value>
-  </data>
-    <data name="AddTenant" xml:space="preserve">
-    <value>Tenant toevoegen</value>
-  </data>
-    <data name="EditTenant" xml:space="preserve">
-    <value>Tenant bewerken</value>
-  </data>
-    <data name="LeaveTenant" xml:space="preserve">
-    <value>Tenant verlaten</value>
-  </data>
-    <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Weet je zeker dat je de tenant {0} wilt verlaten?</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
     <value>Van tenant wisselen</value>
   </data>
-    <data name="InviteUserToTenant" xml:space="preserve">
-    <value>Gebruiker uitnodigen voor {0}</value>
-  </data>
-    <data name="Invite" xml:space="preserve">
-    <value>Uitnodigen</value>
-  </data>
-    <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
-    <value>De gebruiker is succesvol uitgenodigd.</value>
-  </data>
-    <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Deze gebruiker is al lid van de tenant.</value>
-  </data>
-    <data name="DuplicateTenantName" xml:space="preserve">
-    <value>De tenantnaam '{0}' is al in gebruik.</value>
-  </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>De tenantnaam '{0}' is gereserveerd en kan niet worden gebruikt.</value>
-  </data>
-    <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenant kon niet worden gevonden.</value>
-  </data>
-    <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} moet een geldige subdomeinnaam zijn die bestaat uit kleine letters, cijfers en koppeltekens (bijv. my-tenant).</value>
-  </data>
-    <data name="EnterTenantName" xml:space="preserve">
-    <value>Voer de tenantnaam in</value>
-  </data>
-    <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Voer de tenanttitel in</value>
-  </data>
     <data name="Domain" xml:space="preserve">
     <value>Domein</value>
-  </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Voer het aangepaste domein van de tenant in (bijv. myapp.com)</value>
-  </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} moet een geldige domeinnaam zijn zonder schema of pad (bijv. myapp.com).</value>
-  </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>Het domein '{0}' is al in gebruik.</value>
-  </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>Het domein '{0}' is gereserveerd en kan niet worden gebruikt.</value>
-  </data>
-    <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Nog geen TXT-record op {0} bevat de waarde van deze tenant. DNS-wijzigingen kunnen een paar minuten nodig hebben om door te komen, dus probeer het zo opnieuw.</value>
-  </data>
-    <data name="TenantDomainVerified" xml:space="preserve">
-    <value>Geverifieerd</value>
-  </data>
-    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Om te bewijzen dat {0} van jou is, voeg je dit TXT-record toe aan de DNS ervan en verifieer je het daarna. Tot die tijd opent het domein deze tenant niet.</value>
-  </data>
-    <data name="TenantDomainRecordName" xml:space="preserve">
-    <value>Naam van het TXT-record</value>
-  </data>
-    <data name="TenantDomainRecordValue" xml:space="preserve">
-    <value>Waarde</value>
-  </data>
-    <data name="TenantDomainVerify" xml:space="preserve">
-    <value>Verifiëren</value>
-  </data>
-    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} opent nu deze tenant.</value>
-  </data>
-    <data name="TenantDomainNotVerified" xml:space="preserve">
-    <value>{0} (niet geverifieerd)</value>
-  </data>
-    <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>De rest van de instellingen staat op deze pagina:</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Je hebt nog geen tenant geselecteerd. Wissel naar een van je tenants of maak een nieuwe aan om te beginnen.</value>
   </data>
-    <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} heeft je uitgenodigd om deel te nemen aan {1}. Open {2} en meld je aan om in die tenant te zijn.</value>
-  </data>
-    <data name="Switch" xml:space="preserve">
-    <value>Wisselen</value>
-  </data>
-    <data name="AcceptInvitation" xml:space="preserve">
-    <value>Accepteren</value>
-  </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Openstaande uitnodiging</value>
   </data>
-    <data name="PendingInvitations" xml:space="preserve">
-    <value>Openstaande uitnodigingen</value>
-  </data>
     <data name="CurrentTenant" xml:space="preserve">
     <value>Huidige tenant</value>
-  </data>
-    <data name="Inactive" xml:space="preserve">
-    <value>Inactief</value>
-  </data>
-      <data name="DeclineInvitation" xml:space="preserve">
-    <value>Uitnodiging afwijzen</value>
-  </data>
-  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>De uitnodiging voor {0} afwijzen? Dit kan niet ongedaan worden gemaakt - u hebt een nieuwe uitnodiging nodig om deel te nemen.</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1918,30 +720,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Pushmeldingen zijn geblokkeerd voor deze app. Sta meldingen toe in de instellingen van je browser of besturingssysteem en probeer het opnieuw.</value>
   </data>
   <!--#endif-->
-    <data name="PrivacyTitle" xml:space="preserve">
-    <value>Privacy</value>
-  </data>
-    <data name="PrivacySubtitle" xml:space="preserve">
-    <value>Download een kopie van uw gegevens</value>
-  </data>
-    <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>Uw privacykeuzes</value>
-  </data>
-    <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>Uw aanmelding, het onthouden van uw taal en het melden van fouten staan niet op deze lijst: zonder de eerste twee kan de app niet werken, en foutrapporten bevatten geen enkele identificatie van uw apparaat.</value>
-  </data>
-    <data name="ConsentAnalytics" xml:space="preserve">
-    <value>Gebruiksanalyse</value>
-  </data>
-    <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>Hiermee kunnen we uw apparaat tussen bezoeken herkennen om te zien welke pagina's worden gebruikt en hoe lang ze duren. Dit uitschakelen stopt geen foutrapporten.</value>
-  </data>
-    <data name="ConsentAdvertising" xml:space="preserve">
-    <value>Advertenties</value>
-  </data>
-    <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>Laadt het advertentiescript, dat eigen identificatoren instelt. Er wordt niets geladen totdat u dit inschakelt.</value>
-  </data>
     <data name="ConsentBannerTitle" xml:space="preserve">
     <value>Uw privacy</value>
   </data>
@@ -1957,186 +735,16 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="PrivacySettings" xml:space="preserve">
     <value>Privacyinstellingen</value>
   </data>
-    <data name="AccountSettingsLink" xml:space="preserve">
-    <value>Accountinstellingen</value>
-  </data>
-    <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>Download uw gegevens</value>
-  </data>
-    <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>Ontvang een kopie van alles wat deze app over u bewaart: uw account, de apparaten waarop u bent aangemeld, uw profielfoto en de inhoud die u hebt gemaakt. U krijgt een zip-bestand met data.json en uw bestanden.</value>
-  </data>
-    <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>Elk deel van het bestand vermeldt ook waarom het wordt bewaard, hoe lang, wie het verder ontvangt en of het verwijderen van uw account het wist.</value>
-  </data>
-    <data name="ExportPersonalDataButton" xml:space="preserve">
-    <value>Mijn gegevens downloaden</value>
-  </data>
-    <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>Wilt u uw gegevens juist laten verwijderen, verwijder dan uw account via</value>
-  </data>
-    <data name="ExportUserData" xml:space="preserve">
-    <value>Gegevens exporteren</value>
-  </data>
-    <data name="ExportUserDataTitle" xml:space="preserve">
-    <value>Beantwoordt een gegevensverzoek dat niet via de app is binnengekomen.</value>
-  </data>
-    <data name="AdsConsentMessage" xml:space="preserve">
-    <value>Een advertentie bekijken laadt het advertentiescript van Google, dat eigen identificatoren op uw apparaat instelt. Er wordt niets geladen totdat u akkoord gaat.</value>
-  </data>
-    <data name="AdsConsentAgree" xml:space="preserve">
-    <value>Akkoord en doorgaan</value>
-  </data>
-    <data name="OAuthConsentPageTitle" xml:space="preserve">
-    <value>Applicatie autoriseren</value>
-  </data>
-    <data name="OAuthConsentChecking" xml:space="preserve">
-    <value>Dit verzoek wordt gecontroleerd...</value>
-  </data>
-    <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
-    <value>Dit verzoek kan niet worden geautoriseerd</value>
-  </data>
-    <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>Er is niets gedeeld. U kunt deze pagina sluiten en het opnieuw proberen vanuit de applicatie.</value>
-  </data>
-    <data name="GoToHomePage" xml:space="preserve">
-    <value>Naar de startpagina</value>
-  </data>
-    <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>U kunt terug naar de applicatie</value>
-  </data>
-    <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
-    <value>Het resultaat is doorgegeven aan {0}. Als die niet vanzelf naar voren komt, schakel er dan naartoe.</value>
-  </data>
-    <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
-    <value>{0} autoriseren?</value>
-  </data>
-    <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>Ze vraagt om namens u te handelen. Ga alleen verder als u dit zelf hebt gestart vanuit een applicatie die u vertrouwt.</value>
-  </data>
-    <data name="OAuthConsentApplication" xml:space="preserve">
-    <value>Applicatie</value>
-  </data>
-    <data name="OAuthConsentCanAccess" xml:space="preserve">
-    <value>Heeft toegang tot</value>
-  </data>
-    <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>Stuurt u terug naar</value>
-  </data>
-    <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
-    <value>Ze kan straks:</value>
-  </data>
-    <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>Uw account kan niet alles verlenen wat deze applicatie heeft gevraagd; het volgende blijft daarom buiten beschouwing: {0}</value>
-  </data>
-    <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
-    <value>Deze applicatie heeft zichzelf beschreven; niemand bij {0} staat ervoor in.</value>
-  </data>
-    <data name="Authorize" xml:space="preserve">
-    <value>Autoriseren</value>
-  </data>
-    <data name="OAuthErrorInvalidClient" xml:space="preserve">
-    <value>De applicatie die dit verzoek doet, kon niet worden geïdentificeerd.</value>
-  </data>
-    <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
-    <value>Het adres waarnaar deze applicatie teruggestuurd wil worden, is niet een van de adressen die ze heeft geregistreerd.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequest" xml:space="preserve">
-    <value>Dit autorisatieverzoek is niet geldig.</value>
-  </data>
-    <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
-    <value>Diagnostische informatie over deze deployment lezen - configuratie, databaseschema, achtergrondtaken. Ze kan niets wijzigen.</value>
-  </data>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Diagnostische informatie over deze deployment lezen.</value>
-  </data>
-    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
-    <value>bit Fabric</value>
-  </data>
-    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
-    <value>Toegang die de functies van bit Fabric voor uw project aanzet.</value>
   </data>
     <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
     <value>De functies van bit Fabric voor deze app aanzetten.</value>
   </data>
-    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
-    <value>Het gedetailleerde statusrapport van deze deployment lezen, zonder de foutdetails van wat faalt.</value>
-  </data>
-    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
-    <value>Lezen welke functies en instellingen van deze deployment aan en uit staan, nooit een geheim.</value>
-  </data>
-    <data name="OAuthSessionsTitle" xml:space="preserve">
-    <value>Geautoriseerde applicaties</value>
-  </data>
-    <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>Dit zijn geen apparaten, dus ze tellen niet mee voor de apparaten die volledige functies mogen gebruiken. Elke applicatie wordt apart ingetrokken.</value>
-  </data>
-    <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>Toegang van {0} intrekken? De applicatie werkt pas weer als ze opnieuw is geautoriseerd.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applicaties</value>
   </data>
-    <data name="OAuthClientsPageTitle" xml:space="preserve">
-    <value>Geautoriseerde applicaties</value>
-  </data>
-    <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>Externe applicaties die uw gebruikers via OAuth hebben geautoriseerd.</value>
-  </data>
-    <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Er is nog geen applicatie geautoriseerd.</value>
-  </data>
-    <data name="OAuthClientsEmptyMessage" xml:space="preserve">
-    <value>Applicaties verschijnen hier zodra iemand er een autoriseert; niets hoeft vooraf te worden geregistreerd.</value>
-  </data>
-    <data name="OAuthClientActiveGrants" xml:space="preserve">
-    <value>actieve toekenningen</value>
-  </data>
-    <data name="OAuthClientRedirectUris" xml:space="preserve">
-    <value>Stuurt gebruikers terug naar:</value>
-  </data>
-    <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>Toegang intrekken</value>
-  </data>
-    <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>{0} heeft momenteel {1} toekenning(en). Intrekken meldt de applicatie af voor iedereen die haar heeft geautoriseerd; ze kunnen haar opnieuw autoriseren.</value>
-  </data>
-    <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>{0} toekenning(en) ingetrokken.</value>
-  </data>
-    <data name="OAuthClientKindConfigured" xml:space="preserve">
-    <value>Vooraf geconfigureerd</value>
-  </data>
-    <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
-    <value>Zelfbeschreven</value>
-  </data>
-    <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
-    <value>Deze applicatie kon niet worden geïdentificeerd, dus er is niets om naar terug te keren.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
-    <value>Dit autorisatieverzoek is niet geldig ({0}).</value>
-  </data>
-    <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>Uw account heeft niet de rechten waar deze applicatie om vraagt.</value>
-  </data>
-    <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>Deze applicatie vereist tweefactorauthenticatie. Zet die aan in uw accountinstellingen, meld u opnieuw aan en begin daarna opnieuw vanuit de applicatie.</value>
-  </data>
-    <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>U bent van account gewisseld nadat dit verzoek werd getoond. Bekijk het opnieuw voordat u het autoriseert.</value>
-  </data>
-  <!--#if (multitenant == true) -->
-    <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Werkruimte</value>
-  </data>
-    <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>U bent geen lid van de werkruimte waar deze applicatie om vraagt.</value>
-  </data>
-  <!--#endif -->
   <!--#if (signalR == true) -->
-    <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>De assistent van deze app namens u gebruiken - hem vragen stellen en laten zoeken in wat hij kan doorzoeken. Hij kan niets doen op uw apparaat.</value>
-  </data>
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
     <value>De assistent van deze app namens u gebruiken.</value>
   </data>
@@ -2230,12 +838,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>Ongewijzigd uploaden</value>
-  </data>
-    <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>Tweestapsverificatie staat aan voor dit account. Voer een code uit uw authenticator-app of een van uw herstelcodes in.</value>
-  </data>
-    <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Je hebt al een Boilerplate-account met dit telefoonnummer. Probeerde je je net te registreren? Log dan in.</value>
   </data>
     <data name="AddAnotherAccount" xml:space="preserve">
     <value>Nog een account toevoegen</value>
@@ -2341,24 +943,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="StatusNoticeMaintenanceFromTo" xml:space="preserve">
     <value>{0} tot {1}</value>
   </data>
-  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
-    <value>Tweefactorauthenticatie is nodig</value>
-  </data>
-  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>Alleen een account dat zich aanmeldt met tweefactorauthenticatie kan deze applicatie autoriseren. Zet die aan en meld u er opnieuw mee aan, dan komt u hier terug om af te ronden.</value>
-  </data>
-  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
-    <value>Tweefactorauthenticatie aanzetten</value>
-  </data>
-  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>Tweefactorauthenticatie staat aan. Bewaar uw herstelcodes en meld u er daarna opnieuw mee aan om terug te gaan naar waar u was.</value>
-  </data>
-  <data name="TfaReturnSignInAgain" xml:space="preserve">
-    <value>Opnieuw aanmelden</value>
-  </data>
-  <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>Tweefactorauthenticatie staat aan en u bent ermee aangemeld. U kunt teruggaan naar waar u was.</value>
-  </data>
   <data name="ReconnectConnectionLost" xml:space="preserve">
     <value>Verbinding verbroken</value>
   </data>
@@ -2386,77 +970,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="ReconnectResume" xml:space="preserve">
     <value>Hervatten</value>
   </data>
-    <data name="AddMembers" xml:space="preserve">
-    <value>Leden toevoegen</value>
-  </data>
-    <data name="MemberAdded" xml:space="preserve">
-    <value>Toegevoegd</value>
-  </data>
-    <data name="BuiltInUserGroup" xml:space="preserve">
-    <value>Ingebouwd</value>
-  </data>
-    <data name="BuiltInUserGroupHint" xml:space="preserve">
-    <value>Ingebouwd: kan niet worden hernoemd of verwijderd.</value>
-  </data>
-    <data name="MembersUserGroupHint" xml:space="preserve">
-    <value>Elk nieuw lid komt in deze groep, dus wat de groep geeft, krijgt elk lid.</value>
-  </data>
-    <data name="Create" xml:space="preserve">
-    <value>Aanmaken</value>
-  </data>
-    <data name="Done" xml:space="preserve">
-    <value>Klaar</value>
-  </data>
-    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Iedereen zit al in deze gebruikersgroep.</value>
-  </data>
     <data name="Members" xml:space="preserve">
     <value>Leden</value>
-  </data>
-    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Er zit nog niemand in deze gebruikersgroep.</value>
-  </data>
-    <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Niets komt overeen met "{0}".</value>
-  </data>
-    <data name="Notify" xml:space="preserve">
-    <value>Melding sturen</value>
-  </data>
-    <data name="PickAUserGroup" xml:space="preserve">
-    <value>Kies een gebruikersgroep om de leden, functies en quota te zien.</value>
-  </data>
-    <data name="PickAUser" xml:space="preserve">
-    <value>Kies een gebruiker om het profiel, de sessies, de functies en de quota te zien.</value>
-  </data>
-    <data name="Rename" xml:space="preserve">
-    <value>Naam wijzigen</value>
-  </data>
-    <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Stuurt een melding naar elk lid van deze gebruikersgroep.</value>
-  </data>
-    <data name="MembersCount" xml:space="preserve">
-    <value>{0} leden</value>
-  </data>
-    <data name="OnlineCount" xml:space="preserve">
-    <value>{0} online</value>
-  </data>
-    <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} gebruikersgroepen</value>
-  </data>
-    <data name="UsersCount" xml:space="preserve">
-    <value>{0} gebruikers</value>
-  </data>
-    <data name="OneUser" xml:space="preserve">
-    <value>1 gebruiker</value>
-  </data>
-    <data name="OneMember" xml:space="preserve">
-    <value>1 lid</value>
-  </data>
-    <data name="OneUserGroup" xml:space="preserve">
-    <value>1 gebruikersgroep</value>
-  </data>
-    <data name="Loading" xml:space="preserve">
-    <value>Laden</value>
   </data>
     <data name="NoActiveSession" xml:space="preserve">
     <value>Geen actieve sessie</value>
@@ -2464,97 +979,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <data name="LastSeenAt" xml:space="preserve">
     <value>Laatst gezien op {0}</value>
   </data>
-    <!--#if (module == "Admin") -->
-    <data name="DashboardKeyFigures" xml:space="preserve">
-    <value>Kerncijfers</value>
-  </data>
-    <data name="DashboardRevenue" xml:space="preserve">
-    <value>Omzet</value>
-  </data>
-    <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Verkochte auto's</value>
-  </data>
-    <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Proefritten</value>
-  </data>
-    <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Van proefrit naar verkoop</value>
-  </data>
-    <data name="DashboardPoints" xml:space="preserve">
-    <value>{0} %-punt</value>
-  </data>
-    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
-    <value>t.o.v. de 30 dagen ervoor</value>
-  </data>
-    <data name="DashboardRevenueByMonth" xml:space="preserve">
-    <value>Omzet per maand</value>
-  </data>
-    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
-    <value>De afgelopen 12 maanden, naast het jaar ervoor</value>
-  </data>
-    <data name="DashboardLast12Months" xml:space="preserve">
-    <value>Afgelopen 12 maanden</value>
-  </data>
-    <data name="DashboardTheYearBefore" xml:space="preserve">
-    <value>Het jaar ervoor</value>
-  </data>
-    <data name="DashboardRevenueSummary" xml:space="preserve">
-    <value>{0} in de afgelopen 12 maanden, {1} meer dan het jaar ervoor.</value>
-  </data>
-    <data name="DashboardProductsPerCategory" xml:space="preserve">
-    <value>Producten per categorie</value>
-  </data>
-    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
-    <value>Hoeveel producten elke categorie heeft</value>
-  </data>
-    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
-    <value>{0} producten in {1} categorieën, de meeste in {2}.</value>
-  </data>
-    <data name="DashboardNoProductsYet" xml:space="preserve">
-    <value>Nog geen producten</value>
-  </data>
-    <data name="DashboardNoProductsYetHint" xml:space="preserve">
-    <value>Voeg een categorie en de producten ervan toe om ze hier te zien.</value>
-  </data>
-    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Producten per categorie komt uit uw database.</value>
-  </data>
-    <!--#if (signalR == true) -->
-    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Het wordt live bijgewerkt zodra u een product of categorie toevoegt of wijzigt.</value>
-  </data>
-    <!--#endif -->
-    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
-    <value>De overige cijfers zijn voorbeeldgegevens.</value>
-  </data>
-    <data name="DashboardTopModels" xml:space="preserve">
-    <value>Topmodellen</value>
-  </data>
-    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Op verkochte auto's in de afgelopen 30 dagen</value>
-  </data>
-    <data name="DashboardSold" xml:space="preserve">
-    <value>{0} verkocht</value>
-  </data>
-    <data name="DashboardRecentOrders" xml:space="preserve">
-    <value>Recente bestellingen</value>
-  </data>
-    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
-    <value>De nieuwste bestellingen en hoe ver elke bestelling is</value>
-  </data>
-    <data name="DashboardOrderPending" xml:space="preserve">
-    <value>In behandeling</value>
-  </data>
-    <data name="DashboardOrderPaid" xml:space="preserve">
-    <value>Betaald</value>
-  </data>
-    <data name="DashboardOrderDelivered" xml:space="preserve">
-    <value>Geleverd</value>
-  </data>
-    <data name="DashboardOrderCancelled" xml:space="preserve">
-    <value>Geannuleerd</value>
-  </data>
-    <!--#endif -->
     <!--#if (module != "Sales") -->
     <data name="HomeFeatureIdentity" xml:space="preserve">
     <value>Een complete identiteitsoplossing</value>
@@ -2704,41 +1128,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Hoeveel apparaten van een gebruiker tegelijk de pagina's kunnen openen die een geprivilegieerde sessie vereisen, zoals deze beheerpagina's.</value>
   </data>
-  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>Functies zoeken</value>
-  </data>
-  <data name="FeaturesGrantedCount" xml:space="preserve">
-    <value>{0} van {1} toegekend</value>
-  </data>
-  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>Kent alle hieronder getoonde functies van deze groep toe of trekt ze in.</value>
-  </data>
-  <data name="FromUserGroup" xml:space="preserve">
-    <value>Via {0}</value>
-  </data>
   <data name="QuotaDefaultPlaceholder" xml:space="preserve">
     <value>Standaard: {0}</value>
   </data>
   <data name="QuotaNoLimit" xml:space="preserve">
     <value>Geen limiet</value>
-  </data>
-  <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Via de gebruikersgroepen: {0} ({1}).</value>
-  </data>
-  <data name="UserGroupFeaturesHint" xml:space="preserve">
-    <value>Wat de leden van deze groep mogen doen. Een wijziging bereikt hen binnen 5 minuten, zonder afmelden.</value>
-  </data>
-  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Deze beheergroep heeft alle functies die mogelijk zijn, en die kunnen niet worden gewijzigd.</value>
-  </data>
-  <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>Hoeveel de leden van deze groep krijgen. Laat een quota leeg voor de standaardwaarde van de app. Een lid krijgt het hoogste getal uit zijn groepen.</value>
-  </data>
-  <data name="UserFeaturesHint" xml:space="preserve">
-    <value>Wat deze gebruiker mag doen, bovenop wat de gebruikersgroepen al geven. Een wijziging bereikt de gebruiker binnen 5 minuten.</value>
-  </data>
-  <data name="UserQuotaHint" xml:space="preserve">
-    <value>Hoeveel deze gebruiker krijgt. Laat een quota leeg om de gebruikersgroepen of de standaardwaarde van de app te volgen. Het hoogste getal geldt.</value>
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
@@ -2771,9 +1165,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MaxTenantsDescription" xml:space="preserve">
     <value>Van hoeveel tenants een gebruiker beheerder kan zijn. Zodra dat aantal is bereikt, wordt het aanmaken van nog een geweigerd. Alleen globale beheerders stellen dit in.</value>
   </data>
-  <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Je bent al beheerder van {0} tenants, het maximum dat je kunt hebben.</value>
-  </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
   <data name="FeatureNotificationsSend" xml:space="preserve">
@@ -2794,36 +1185,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AppSettingsTitle" xml:space="preserve">
     <value>App-instellingen</value>
   </data>
-  <data name="AppSettingsSubTitle" xml:space="preserve">
-    <value>Verander hoe de app werkt, zonder nieuwe deployment</value>
-  </data>
-  <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>Een gebruikersgroep of een gebruiker kan ook eigen limieten krijgen, op het eigen tabblad Quota:</value>
-  </data>
-  <data name="AppSettingsTechnicalHint" xml:space="preserve">
-    <value>Technische instellingen, zoals connection strings, sleutels en de e-mail- en sms-diensten, staan hier niet. Een AI-agent of een ontwikkelaar wijzigt ze in de secrets en variabelen van de GitHub-repository en zet de app daarna zonder downtime opnieuw live.</value>
-  </data>
-  <data name="AppSettingsSaved" xml:space="preserve">
-    <value>Opgeslagen. De server past het binnen 5 minuten toe, en de apps op apparaten vanaf hun volgende start.</value>
-  </data>
-  <data name="AppSettingsChanged" xml:space="preserve">
-    <value>Gewijzigd</value>
-  </data>
-  <data name="AppSettingsResetToDefault" xml:space="preserve">
-    <value>Standaard herstellen</value>
-  </data>
-  <data name="AppSettingsSeconds" xml:space="preserve">
-    <value>seconden</value>
-  </data>
-  <data name="AppSettingsMinutes" xml:space="preserve">
-    <value>minuten</value>
-  </data>
-  <data name="AppSettingsHours" xml:space="preserve">
-    <value>uur</value>
-  </data>
-  <data name="AppSettingsDays" xml:space="preserve">
-    <value>dagen</value>
-  </data>
   <data name="AppSettingsOn" xml:space="preserve">
     <value>Aan</value>
   </data>
@@ -2832,12 +1193,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="AppSettingInvalidValue" xml:space="preserve">
     <value>Dit is geen geldige waarde voor {0}.</value>
-  </data>
-  <data name="AppSettingGroupSecurity" xml:space="preserve">
-    <value>Beveiliging</value>
-  </data>
-  <data name="AppSettingGroupAdvanced" xml:space="preserve">
-    <value>Geavanceerd</value>
   </data>
   <data name="FeatureAppSettingsManage" xml:space="preserve">
     <value>App-instellingen wijzigen</value>
@@ -2851,95 +1206,23 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="FeatureAuditViewDescription" xml:space="preserve">
     <value>Zie wie wat wanneer heeft gewijzigd, in het activiteitenlog en in de geschiedenis van een item.</value>
   </data>
-  <data name="AuditActivityTitle" xml:space="preserve">
-    <value>Uw activiteit</value>
-  </data>
-  <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>Uw wijzigingen, aanmeldingen en beveiligingsgebeurtenissen</value>
-  </data>
-  <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Wat u hebt gedaan en wat er met uw account is gedaan. Een jaar bewaard.</value>
-  </data>
-  <data name="AuditShow" xml:space="preserve">
-    <value>Tonen</value>
-  </data>
-  <data name="AuditFilterEverything" xml:space="preserve">
-    <value>Alles</value>
-  </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Aanmeldingen en beveiliging</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Uw activiteit kon niet worden geladen.</value>
   </data>
   <data name="AuditCheckConnection" xml:space="preserve">
     <value>Controleer uw verbinding en probeer het opnieuw.</value>
   </data>
-  <data name="AuditMineEmpty" xml:space="preserve">
-    <value>Nog niets hier</value>
-  </data>
-  <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>Wat u toevoegt, wijzigt of verwijdert, verschijnt hier, net als uw aanmeldingen en beveiligingswijzigingen.</value>
-  </data>
-  <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Nieuw IP: we hebben u een e-mail en een sms gestuurd</value>
-  </data>
-  <data name="AuditShowOlder" xml:space="preserve">
-    <value>Oudere tonen</value>
-  </data>
-  <data name="AuditMineEnd" xml:space="preserve">
-    <value>Dat is alles van het afgelopen jaar.</value>
-  </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Activiteitenlog</value>
   </data>
-  <data name="AuditLogSubtitle" xml:space="preserve">
-    <value>Wie deed wat, en wanneer.</value>
-  </data>
-  <data name="AuditSearchPlaceholder" xml:space="preserve">
-    <value>Zoek items en personen</value>
-  </data>
-  <data name="AuditPerson" xml:space="preserve">
-    <value>Persoon</value>
-  </data>
-  <data name="AuditItem" xml:space="preserve">
-    <value>Item</value>
-  </data>
   <data name="AuditPeriod" xml:space="preserve">
     <value>Periode</value>
-  </data>
-  <data name="AuditAnyone" xml:space="preserve">
-    <value>Iedereen</value>
-  </data>
-  <data name="AuditAnyItem" xml:space="preserve">
-    <value>Alle items</value>
-  </data>
-  <data name="AuditAnyAction" xml:space="preserve">
-    <value>Alle acties</value>
   </data>
   <data name="AuditToday" xml:space="preserve">
     <value>Vandaag</value>
   </data>
   <data name="AuditYesterday" xml:space="preserve">
     <value>Gisteren</value>
-  </data>
-  <data name="AuditLast7Days" xml:space="preserve">
-    <value>Afgelopen 7 dagen</value>
-  </data>
-  <data name="AuditLast30Days" xml:space="preserve">
-    <value>Afgelopen 30 dagen</value>
-  </data>
-  <data name="AuditLastYear" xml:space="preserve">
-    <value>Afgelopen jaar</value>
-  </data>
-  <data name="AuditOnlyItem" xml:space="preserve">
-    <value>Alleen {0}</value>
-  </data>
-  <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} rijen</value>
-  </data>
-  <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>{0} rij</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>Wijzigingen tonen</value>
@@ -2953,26 +1236,11 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AuditAfter" xml:space="preserve">
     <value>Na</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Het activiteitenlog kon niet worden geladen.</value>
-  </data>
-  <data name="AuditLogEmpty" xml:space="preserve">
-    <value>Er is nog niets gebeurd</value>
-  </data>
-  <data name="AuditLogEmptyDescription" xml:space="preserve">
-    <value>Wanneer iemand iets toevoegt, wijzigt of verwijdert, of zich aanmeldt, verschijnt het hier.</value>
-  </data>
   <data name="AuditWhen" xml:space="preserve">
     <value>Wanneer</value>
   </data>
-  <data name="AuditWho" xml:space="preserve">
-    <value>Wie</value>
-  </data>
   <data name="AuditChanges" xml:space="preserve">
     <value>Wijzigingen</value>
-  </data>
-  <data name="AuditFrom" xml:space="preserve">
-    <value>Vanaf</value>
   </data>
   <data name="AuditDevice" xml:space="preserve">
     <value>Apparaat</value>
@@ -2994,9 +1262,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="AuditBecame" xml:space="preserve">
     <value>werd</value>
-  </data>
-  <data name="AuditHistory" xml:space="preserve">
-    <value>Geschiedenis</value>
   </data>
   <data name="AuditHistoryOf" xml:space="preserve">
     <value>Geschiedenis van {0}</value>
@@ -3317,21 +1582,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Eerst alles downloaden, dan ook offline werken</value>
   </data>
     <!--#if (multitenant == true) -->
-  <data name="AppSettingsWholeApp" xml:space="preserve">
-    <value>Hele app</value>
-  </data>
-  <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>Deze tenant</value>
-  </data>
-  <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Deze gelden voor elke tenant. Heeft een tenant een eigen waarde voor een instelling, dan gaat die voor.</value>
-  </data>
-  <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>Deze gelden alleen voor deze tenant, in plaats van de waarden van de hele app.</value>
-  </data>
-  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
-    <value>Waarde van de hele app gebruiken</value>
-  </data>
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
     <value>Tenants die een gebruiker kan maken</value>
   </data>
@@ -3340,9 +1590,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
-  <data name="AppSettingGroupAI" xml:space="preserve">
-    <value>AI</value>
-  </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>Langste spraakgesprek (minuten)</value>
   </data>
@@ -3362,9 +1609,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Afbeeldingen bij berichten in de AI-chat worden hierna verwijderd.</value>
   </data>
     <!--#endif -->
-  <data name="AppSettingGroupFeatures" xml:space="preserve">
-    <value>Functies</value>
-  </data>
     <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI-chat</value>
@@ -3403,14 +1647,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="FeatureTurnedOff" xml:space="preserve">
     <value>Deze functie staat uit.</value>
   </data>
-  <data name="SignUpClosed" xml:space="preserve">
-    <value>Deze app neemt nu geen nieuwe accounts aan.</value>
-  </data>
-    <!--#if (multitenant == true) -->
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Ben je uitgenodigd? Log dan in met het e-mailadres of telefoonnummer waar de uitnodiging naartoe is gestuurd.</value>
-  </data>
-    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Voorbeelden</value>
   </data>
@@ -3481,143 +1717,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Klanten nodigen vrienden uit en beiden krijgen een beloning.</value>
   </data>
   <!--#if (module == "Sales") -->
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Aantal</value>
-  </data>
-  <data name="ProductInStock" xml:space="preserve">
-    <value>Op voorraad</value>
-  </data>
-  <data name="ProductDeliveryAndReturns" xml:space="preserve">
-    <value>Levering en retour</value>
-  </data>
-  <data name="ProductSpecifications" xml:space="preserve">
-    <value>Specificaties</value>
-  </data>
-  <data name="ProductReviews" xml:space="preserve">
-    <value>Beoordelingen</value>
-  </data>
-  <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0} ({1} beoordelingen)</value>
-  </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Op basis van {0} beoordelingen</value>
-  </data>
-  <data name="ProductStarCount" xml:space="preserve">
-    <value>{0}-sterrenbeoordelingen</value>
-  </data>
-  <data name="ProductRatingAriaLabel" xml:space="preserve">
-    <value>Beoordeeld met {0} van {1}</value>
-  </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Geverifieerde eigenaar</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ProductItemNumber" xml:space="preserve">
-    <value>Artikelnummer</value>
-  </data>
-  <data name="MoreFromCategory" xml:space="preserve">
-    <value>Meer van {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Geleverd binnen 5 tot 10 werkdagen</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>Na je aankoop mailen we je bestelling en bellen we je binnen een dag om de levering af te spreken.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Staat</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Nieuw</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Kleur carrosserie</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Obsidiaanzwart</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Interieur</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Zwart leder</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Transmissie</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automaat</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garantie</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 jaar</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Pechhulp</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Dag en nacht, 4 jaar lang</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Gratis thuisbezorgd</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>Binnen 5 tot 10 werkdagen aan je deur, met uitleg over elke functie.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 dagen retour</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>Toch niet wat je zocht? Stuur het binnen 7 dagen terug en krijg alles terug.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Veilig betalen</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Betaal met je kaart of via een overboeking. Je geld is beschermd tot de levering.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sarah M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>2 weken geleden</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Beter dan de proefrit</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Precies op tijd geleverd en de specialist liep elke functie met me door. Stil, soepel en heerlijk op lange ritten.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>1 maand geleden</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>De makkelijkste auto die ik ooit kocht</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>Op een maandag besteld en de week erna stond hij op mijn oprit. Al het papierwerk ging online.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>3 maanden geleden</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Geweldige auto, levering liep iets uit</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Alles wat ik hoopte. De levering duurde negen dagen in plaats van zeven, maar ik werd de hele tijd op de hoogte gehouden.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>Vind uw volgende auto</value>
   </data>
@@ -3626,9 +1725,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Nu shoppen</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Nieuw binnen</value>
   </data>
   <data name="StorePromisesLabel" xml:space="preserve">
     <value>Waarom bij ons kopen</value>
@@ -3654,30 +1750,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <!--#else -->
     <value>Ons team beantwoordt uw vragen binnen een dag.</value>
     <!--#endif -->
-  </data>
-  <data name="StoreAllProducts" xml:space="preserve">
-    <value>Alle producten</value>
-  </data>
-  <data name="StoreShopByCategory" xml:space="preserve">
-    <value>Shop per categorie</value>
-  </data>
-  <data name="StoreProductsCount" xml:space="preserve">
-    <value>{0} producten</value>
-  </data>
-  <data name="StoreOneProduct" xml:space="preserve">
-    <value>1 product</value>
-  </data>
-  <data name="StoreSearchResults" xml:space="preserve">
-    <value>Resultaten voor ‘{0}’</value>
-  </data>
-  <data name="StoreNoSearchResults" xml:space="preserve">
-    <value>Geen producten gevonden voor ‘{0}’.</value>
-  </data>
-  <data name="StoreClearSearch" xml:space="preserve">
-    <value>Zoekopdracht wissen</value>
-  </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Meer tonen</value>
   </data>
   <!--#if (signalR == true) -->
   <data name="StoreAskAiAssistant" xml:space="preserve">
@@ -3823,252 +1895,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Achtergrondtaken</value>
   </data>
-  <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>De e-mails, sms'jes, meldingen en terugkerende taken die de app op de achtergrond uitvoert.</value>
-  </data>
-  <data name="BackgroundJobsLoading" xml:space="preserve">
-    <value>Laden…</value>
-  </data>
-  <data name="BackgroundJobsUpdated" xml:space="preserve">
-    <value>Bijgewerkt {0}</value>
-  </data>
-  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
-    <value>Automatisch vernieuwen</value>
-  </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>De achtergrondtaken konden niet worden gelezen</value>
-  </data>
-  <data name="BackgroundJobsByState" xml:space="preserve">
-    <value>Taken per status</value>
-  </data>
-  <data name="BackgroundJobsRecurring" xml:space="preserve">
-    <value>Terugkerend</value>
-  </data>
-  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
-    <value>Geslaagd en mislukt</value>
-  </data>
-  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
-    <value>24 uur</value>
-  </data>
-  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
-    <value>7 dagen</value>
-  </data>
-  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
-    <value>Servers en wachtrijen</value>
-  </data>
-  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
-    <value>{0} workers</value>
-  </data>
-  <data name="BackgroundJobsNoServer" xml:space="preserve">
-    <value>Geen server voert taken uit: ze wachten tot er een start.</value>
-  </data>
-  <data name="BackgroundJobsServerFacts" xml:space="preserve">
-    <value>{0} workers · gestart {1} · gezien {2}</value>
-  </data>
-  <data name="BackgroundJobsQueueLength" xml:space="preserve">
-    <value>{0} wachtend, {1} in uitvoering</value>
-  </data>
-  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
-    <value>Terugkerende taken</value>
-  </data>
-  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
-    <value>Het werk dat de app voor zichzelf inplant. ‘Nu uitvoeren’ start er direct een en houdt het schema aan.</value>
-  </data>
-  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
-    <value>Geen terugkerende taken</value>
-  </data>
-  <data name="BackgroundJobsJob" xml:space="preserve">
-    <value>Taak</value>
-  </data>
-  <data name="BackgroundJobsSchedule" xml:space="preserve">
-    <value>Schema</value>
-  </data>
-  <data name="BackgroundJobsNextRun" xml:space="preserve">
-    <value>Volgende run</value>
-  </data>
-  <data name="BackgroundJobsLastRun" xml:space="preserve">
-    <value>Laatste run</value>
-  </data>
-  <data name="BackgroundJobsRunNow" xml:space="preserve">
-    <value>Nu uitvoeren</value>
-  </data>
-  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
-    <value>{0} geselecteerd</value>
-  </data>
-  <data name="BackgroundJobsEmpty" xml:space="preserve">
-    <value>Op dit moment geen taken hier</value>
-  </data>
-  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
-    <value>Elke taak die onlangs liep, heeft zijn werk gedaan.</value>
-  </data>
-  <data name="BackgroundJobsQueue" xml:space="preserve">
-    <value>Wachtrij</value>
-  </data>
-  <data name="BackgroundJobsTook" xml:space="preserve">
-    <value>Duur</value>
-  </data>
-  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
-    <value>Taken verwijderen</value>
-  </data>
-  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
-    <value>Taak #{0} verwijderen? Die wordt niet uitgevoerd.</value>
-  </data>
-  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>{0} taken verwijderen? Ze worden niet uitgevoerd.</value>
-  </data>
-  <data name="BackgroundJobsRuns" xml:space="preserve">
-    <value>Uitvoering</value>
-  </data>
-  <data name="BackgroundJobsStarted" xml:space="preserve">
-    <value>Gestart</value>
-  </data>
-  <data name="BackgroundJobsQueued" xml:space="preserve">
-    <value>In wachtrij gezet</value>
-  </data>
-  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
-    <value>{0} geslaagd en {1} mislukt</value>
-  </data>
-  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
-    <value>Taak #{0} staat weer in de wachtrij.</value>
-  </data>
-  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>{0} taken staan weer in hun wachtrij.</value>
-  </data>
-  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
-    <value>Taak #{0} is verwijderd.</value>
-  </data>
-  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>{0} taken zijn verwijderd.</value>
-  </data>
-  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
-    <value>{0} is gestart.</value>
-  </data>
-  <data name="BackgroundJobsGone" xml:space="preserve">
-    <value>Deze taak bestaat niet meer</value>
-  </data>
-  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
-    <value>Hangfire verwijdert een taak zodra de tijd erop zit.</value>
-  </data>
-  <data name="BackgroundJobsCreated" xml:space="preserve">
-    <value>Aangemaakt</value>
-  </data>
-  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
-    <value>Bewaard tot</value>
-  </data>
-  <data name="BackgroundJobsLoadError" xml:space="preserve">
-    <value>De server vindt de code niet die deze taak uitvoert, dus de taak loopt pas als dat is opgelost: {0}</value>
-  </data>
-  <data name="BackgroundJobsStackTrace" xml:space="preserve">
-    <value>Stacktrace</value>
-  </data>
-  <data name="BackgroundJobsArguments" xml:space="preserve">
-    <value>Argumenten</value>
-  </data>
-  <data name="BackgroundJobsNoArguments" xml:space="preserve">
-    <value>De taak loopt zonder argumenten.</value>
-  </data>
-  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argumenten kunnen codes en adressen bevatten, dus het activiteitenlog legt vast wie ze heeft geopend.</value>
-  </data>
-  <data name="BackgroundJobsHistory" xml:space="preserve">
-    <value>Geschiedenis</value>
-  </data>
-  <data name="BackgroundJobsServer" xml:space="preserve">
-    <value>Server</value>
-  </data>
-  <data name="BackgroundJobsWaited" xml:space="preserve">
-    <value>Wachttijd</value>
-  </data>
-  <data name="BackgroundJobsResult" xml:space="preserve">
-    <value>Resultaat</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
-    <value>In wachtrij</value>
-  </data>
-  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
-    <value>Gepland</value>
-  </data>
-  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
-    <value>Bezig</value>
-  </data>
-  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
-    <value>Geslaagd</value>
-  </data>
-  <data name="BackgroundJobsStateFailed" xml:space="preserve">
-    <value>Mislukt</value>
-  </data>
-  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
-    <value>Wachtend</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
-    <value>Wachten in hun wachtrij op een vrije worker.</value>
-  </data>
-  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
-    <value>Wachten op hun tijd, zoals de volgende poging van een mislukte taak.</value>
-  </data>
-  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
-    <value>Draaien nu op een server.</value>
-  </data>
-  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
-    <value>Klaar. Hangfire bewaart ze een tijdje en verwijdert ze daarna.</value>
-  </data>
-  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>Geen pogingen meer. Ze blijven hier tot je ze opnieuw probeert of verwijdert.</value>
-  </data>
-  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
-    <value>Verwijderd door iemand of door Hangfire. Een tijdje bewaard, daarna weg.</value>
-  </data>
-  <data name="BackgroundJobsRetry" xml:space="preserve">
-    <value>Opnieuw proberen</value>
-  </data>
-  <data name="BackgroundJobsRunAgain" xml:space="preserve">
-    <value>Opnieuw uitvoeren</value>
-  </data>
-  <data name="BackgroundJobsSeconds" xml:space="preserve">
-    <value>{0} s</value>
-  </data>
-  <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} u</value>
-  </data>
-  <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} d</value>
-  </data>
-  <data name="BackgroundJobsInFuture" xml:space="preserve">
-    <value>over {0}</value>
-  </data>
-  <data name="BackgroundJobsAgo" xml:space="preserve">
-    <value>{0} geleden</value>
-  </data>
-  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
-    <value>{0} ms</value>
-  </data>
-  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} min {1} s</value>
-  </data>
-  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} u {1} min</value>
-  </data>
-  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
-    <value>Elke minuut</value>
-  </data>
-  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>Elke {0} minuten</value>
-  </data>
-  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
-    <value>Elk uur, op minuut {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>Elke {0} uur, op minuut {1}</value>
-  </data>
-  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
-    <value>Elke dag om {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
-    <value>Elke {0} om {1}</value>
-  </data>
   <data name="AuditActionViewed" xml:space="preserve">
     <value>Bekeken</value>
   </data>
@@ -4077,5 +1903,8 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
   </data>
 </root>

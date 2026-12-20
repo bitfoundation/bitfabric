@@ -3,6 +3,7 @@
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>AppStrings</StringsClassName>
     </PropertyGroup>
 
     <ItemGroup>
@@ -29,45 +30,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Update="Resources\AppStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Resources\AppStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\AppStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Bit.Fabric.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>AppStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\AppStrings.*.resx">
-            <DependentUpon>Resources\AppStrings.resx</DependentUpon>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\IdentityStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Resources\IdentityStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\IdentityStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Bit.Fabric.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>IdentityStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\IdentityStrings.*.resx">
-            <DependentUpon>Resources\IdentityStrings.resx</DependentUpon>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\BitBlazorUIStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Resources\BitBlazorUIStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\BitBlazorUIStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Bit.Fabric.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>BitBlazorUIStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\BitBlazorUIStrings.*.resx">
-            <DependentUpon>Resources\BitBlazorUIStrings.resx</DependentUpon>
-        </EmbeddedResource>
-    </ItemGroup>
-
-    <ItemGroup>
         <Content Remove="appsettings*.json" />
         <EmbeddedResource Include="appsettings*.json" Exclude="$(DevelopmentAppSettings)" />
         <Content Include="..\..\Bit.ResxTranslator.json" Link="Resources\Bit.ResxTranslator.json" />
@@ -78,5 +40,7 @@
             <DependentUpon>PageUrls.cs</DependentUpon>
         </Compile>
     </ItemGroup>
+
+    <Import Project="..\Strings.targets" />
 
 </Project>

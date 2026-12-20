@@ -445,4 +445,175 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>अभी</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>खोजा जा रहा है</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>खोजें</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>सुझाव</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>संक्षिप्त करें</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>खारिज करें</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>विस्तृत करें</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>रीफ़्रेश पूरा हुआ</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>रीफ़्रेश हो रहा है</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>रीफ़्रेश करने के लिए छोड़ें</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>छवि संपादित करें</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>छवि संपादित करें</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>लोड हो रहा है...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>और लोड करें</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>{0} फ़ील्ड मान्य नहीं है।</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>सभी रद्द करें</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>फ़ाइल अपलोड रद्द किया गया</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>फ़ाइल पहले से चुनी हुई है</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>फ़ाइल हटाई नहीं जा सकी</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>फ़ाइल अपलोड विफल रहा</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>चुनी गई फ़ाइलें</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>ब्राउज़ करें</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>फ़ाइलों की अधिकतम संख्या पार हो गई है</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>फ़ाइल का आकार अधिकतम आकार से बड़ा है</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>फ़ाइलों का कुल आकार अधिकतम कुल आकार से बड़ा है</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>फ़ाइल का आकार न्यूनतम आकार से छोटा है</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>यह फ़ाइल प्रकार अनुमत नहीं है</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>पहले से अपलोड किया गया</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>अपलोड की प्रतीक्षा में</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>फ़ाइल सफलतापूर्वक अपलोड हुई</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>सभी अपलोड करें</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>संतृप्ति और चमक</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>2D स्लाइडर</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}, संतृप्ति {1}%, चमक {2}%, {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>रंगत</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>रंगत {0} डिग्री, {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>अल्फ़ा</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>अल्फ़ा {0}%</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>लाल</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>हरा</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>नीला</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>संतृप्ति</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>हल्कापन</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>चमक</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>रंग चयनकर्ता, {0}, लाल {1} हरा {2} नीला {3} चुना गया।</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>रंग चयनकर्ता, {0}, लाल {1} हरा {2} नीला {3} और अल्फ़ा {4}% चुना गया।</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>स्क्रीन से रंग चुनें</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>रंग इनपुट: {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>रंग इनपुट: {0}. अगले सेट पर जाएँ।</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>पूर्वनिर्धारित रंग</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>कंट्रास्ट अनुपात {0} से 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>सामान्य टेक्स्ट के लिए WCAG AA: {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA बड़ा</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>बड़े टेक्स्ट के लिए WCAG AA: {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>पास</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>फ़ेल</value>
+  </data>
 </root>

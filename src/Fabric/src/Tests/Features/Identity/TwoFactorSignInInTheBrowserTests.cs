@@ -77,7 +77,7 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await thirdPage.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
         await thirdPage.GetByText(AppStrings.Delete, new() { Exact = true }).ClickAsync();
         await thirdPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DeleteAccount }).ClickAsync();
-        await thirdPage.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText }).ClickAsync();
+        await thirdPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText }).ClickAsync();
         await Expect(thirdPage).ToHaveTitleAsync(AppStrings.NotAuthorizedPageTitle);
 
         var emails = server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured;

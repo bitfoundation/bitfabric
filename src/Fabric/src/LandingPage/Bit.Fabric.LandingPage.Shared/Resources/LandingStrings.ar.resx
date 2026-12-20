@@ -7985,4 +7985,16 @@
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>العودة إلى المكالمة الصوتية</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>شريحة</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>اختر الشريحة لعرضها</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>إيقاف العرض التلقائي للشرائح</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>بدء العرض التلقائي للشرائح</value>
+  </data>
 </root>

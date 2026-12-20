@@ -7985,4 +7985,16 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>वॉइस कॉल पर वापस जाएँ</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>स्लाइड</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>दिखाने के लिए स्लाइड चुनें</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>स्वचालित स्लाइड शो रोकें</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>स्वचालित स्लाइड शो शुरू करें</value>
+  </data>
 </root>

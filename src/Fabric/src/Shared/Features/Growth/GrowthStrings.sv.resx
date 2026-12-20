@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GrowthPeriodLabel" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="GrowthWeek" xml:space="preserve">
+    <value>Vecka</value>
+  </data>
+  <data name="GrowthMonth" xml:space="preserve">
+    <value>Månad</value>
+  </data>
+  <data name="GrowthQuarter" xml:space="preserve">
+    <value>Kvartal</value>
+  </data>
+  <data name="GrowthYear" xml:space="preserve">
+    <value>År</value>
+  </data>
+  <data name="GrowthAll" xml:space="preserve">
+    <value>Allt</value>
+  </data>
+  <data name="GrowthWindowWeek" xml:space="preserve">
+    <value>De senaste 7 dagarna, jämfört med de 7 dagarna innan</value>
+  </data>
+  <data name="GrowthWindowMonth" xml:space="preserve">
+    <value>De senaste 30 dagarna, jämfört med de 30 dagarna innan</value>
+  </data>
+  <data name="GrowthWindowQuarter" xml:space="preserve">
+    <value>De senaste 13 veckorna, jämfört med de 13 veckorna innan</value>
+  </data>
+  <data name="GrowthWindowYear" xml:space="preserve">
+    <value>De senaste 12 månaderna, jämfört med de 12 månaderna innan</value>
+  </data>
+  <data name="GrowthWindowAll" xml:space="preserve">
+    <value>Sedan det första projektet, {0}</value>
+  </data>
+  <data name="GrowthProjects" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="GrowthPerDay" xml:space="preserve">
+    <value>Cirka {0} om dagen</value>
+  </data>
+  <data name="GrowthFlowEnded" xml:space="preserve">
+    <value>Avslutade provperioder</value>
+  </data>
+  <data name="GrowthFlowGiven" xml:space="preserve">
+    <value>Provperioder hittills</value>
+  </data>
+  <data name="GrowthFlowLicensed" xml:space="preserve">
+    <value>Fick en licens</value>
+  </data>
+  <data name="GrowthRealOnly" xml:space="preserve">
+    <value>Automatiserade testkörningar räknas inte med.</value>
+  </data>
+  <data name="GrowthNew" xml:space="preserve">
+    <value>Ny</value>
+  </data>
+  <data name="GrowthUp" xml:space="preserve">
+    <value>Upp</value>
+  </data>
+  <data name="GrowthDown" xml:space="preserve">
+    <value>Ned</value>
+  </data>
+  <data name="GrowthTimes" xml:space="preserve">
+    <value>×{0}</value>
+  </data>
+  <data name="GrowthPoint" xml:space="preserve">
+    <value>1 p.e.</value>
+  </data>
+  <data name="GrowthPoints" xml:space="preserve">
+    <value>{0} p.e.</value>
+  </data>
+  <data name="GrowthLicensedProjects" xml:space="preserve">
+    <value>Licensierade projekt</value>
+  </data>
+  <data name="GrowthConversion" xml:space="preserve">
+    <value>Provperiod → Licens</value>
+  </data>
+  <data name="GrowthConversionOf" xml:space="preserve">
+    <value>Av {0} avslutade provperioder</value>
+  </data>
+  <data name="GrowthConversionSoFar" xml:space="preserve">
+    <value>Hittills, av {0} provperioder</value>
+  </data>
+  <data name="GrowthOverTime" xml:space="preserve">
+    <value>Projekt över tid</value>
+  </data>
+  <data name="GrowthOverTimeDescription" xml:space="preserve">
+    <value>Projekt hittills: {0}. Licensierade: {1}.</value>
+  </data>
+  <data name="GrowthSeriesProjects" xml:space="preserve">
+    <value>Projekt</value>
+  </data>
+  <data name="GrowthSeriesLicensed" xml:space="preserve">
+    <value>Licensierade</value>
+  </data>
+  <data name="GrowthEachDay" xml:space="preserve">
+    <value>Varje dag</value>
+  </data>
+  <data name="GrowthEachWeek" xml:space="preserve">
+    <value>Varje vecka</value>
+  </data>
+  <data name="GrowthEachMonth" xml:space="preserve">
+    <value>Varje månad</value>
+  </data>
+  <data name="GrowthEachDescription" xml:space="preserve">
+    <value>Projekt skapade under perioden: {0}. Licensierade: {1}.</value>
+  </data>
+  <data name="GrowthSeriesMade" xml:space="preserve">
+    <value>Skapade projekt</value>
+  </data>
+  <data name="GrowthSeriesNewlyLicensed" xml:space="preserve">
+    <value>Licensierade projekt</value>
+  </data>
+  <data name="GrowthSoFar" xml:space="preserve">
+    <value>{0}, hittills</value>
+  </data>
+  <data name="GrowthTrialSection" xml:space="preserve">
+    <value>Från provperiod till licens</value>
+  </data>
+  <data name="GrowthTrialsNow" xml:space="preserve">
+    <value>Var varje provperiod står nu</value>
+  </data>
+  <data name="GrowthTrialsGiven" xml:space="preserve">
+    <value>Provperioder givna hittills</value>
+  </data>
+  <data name="GrowthStateLicensed" xml:space="preserve">
+    <value>Licensierad</value>
+  </data>
+  <data name="GrowthStateRunning" xml:space="preserve">
+    <value>I provperiod</value>
+  </data>
+  <data name="GrowthStateEnding" xml:space="preserve">
+    <value>Upphör den här veckan</value>
+  </data>
+  <data name="GrowthStateEnded" xml:space="preserve">
+    <value>Upphört, ingen licens</value>
+  </data>
+  <data name="GrowthDaysToLicense" xml:space="preserve">
+    <value>Dagar till en licens</value>
+  </data>
+  <data name="GrowthDays" xml:space="preserve">
+    <value>{0} dagar</value>
+  </data>
+  <data name="GrowthOneDay" xml:space="preserve">
+    <value>1 dag</value>
+  </data>
+  <data name="GrowthHalfWithin" xml:space="preserve">
+    <value>Hälften får sin licens inom den här tiden</value>
+  </data>
+  <data name="GrowthNoLicensesInPeriod" xml:space="preserve">
+    <value>Inga licenser under den här perioden än</value>
+  </data>
+  <data name="GrowthSameDay" xml:space="preserve">
+    <value>Samma dag</value>
+  </data>
+  <data name="GrowthDays1To7" xml:space="preserve">
+    <value>1–7</value>
+  </data>
+  <data name="GrowthDays8To14" xml:space="preserve">
+    <value>8–14</value>
+  </data>
+  <data name="GrowthDays15To30" xml:space="preserve">
+    <value>15–30</value>
+  </data>
+  <data name="GrowthAfterTrial" xml:space="preserve">
+    <value>Senare</value>
+  </data>
+  <data name="GrowthReminders" xml:space="preserve">
+    <value>bit CLI påminner från dag 14 i en provperiod.</value>
+  </data>
+  <data name="GrowthMoreThanOne" xml:space="preserve">
+    <value>Licensierade fler än ett</value>
+  </data>
+  <data name="GrowthAccountsCreated" xml:space="preserve">
+    <value>Skapade konton</value>
+  </data>
+  <data name="GrowthAccountsCreatedNote" xml:space="preserve">
+    <value>Alla konton på bitfabric.co</value>
+  </data>
+  <data name="GrowthEmptyTitle" xml:space="preserve">
+    <value>Inga projekt än</value>
+  </data>
+  <data name="GrowthEmptyText" xml:space="preserve">
+    <value>Varje projekt som bit new skapar visas här.</value>
+  </data>
+  <data name="GrowthError" xml:space="preserve">
+    <value>Siffrorna kunde inte läsas in.</value>
+  </data>
+  <data name="GrowthRetry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="GrowthTeamsWithLicense" xml:space="preserve">
+    <value>Team med en licens</value>
+  </data>
+  <data name="GrowthInProduction" xml:space="preserve">
+    <value>I produktion</value>
+  </data>
+  <data name="GrowthInProductionNote" xml:space="preserve">
+    <value>{0} av licensierade projekt</value>
+  </data>
+  <data name="GrowthTeamsSection" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthTeamsByProjects" xml:space="preserve">
+    <value>Team efter licensierade projekt</value>
+  </data>
+  <data name="GrowthProjectsPerTeam" xml:space="preserve">
+    <value>Projekt per team</value>
+  </data>
+  <data name="GrowthProjects3To5" xml:space="preserve">
+    <value>3–5</value>
+  </data>
+  <data name="GrowthProjects6Plus" xml:space="preserve">
+    <value>6+</value>
+  </data>
+  <data name="GrowthSeriesTeams" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthPeopleInTeams" xml:space="preserve">
+    <value>Personer i licensierade team</value>
+  </data>
+  <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
+    <value>Medlemmar i team som innehar en licens</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>Översikt</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>Läser in projekt…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>{0} projekt till, {1} hittills.</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>Inga projekt skapades under den här perioden.</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>Det var alla projekt under den här perioden.</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>Projekten kunde inte läsas in.</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>Skapat {0}, {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>Provperioden upphör</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>Provperioden upphörde</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>Licensierat</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>Land</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>Alternativ det skapades med</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>Dess alternativ delades inte.</value>
+  </data>
+</root>

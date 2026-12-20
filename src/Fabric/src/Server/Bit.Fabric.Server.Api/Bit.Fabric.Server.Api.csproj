@@ -5,6 +5,8 @@
         <Features>$(Features);runtime-async=on</Features>
         <UserSecretsId>BF12BB12-683A-4D41-8F17-82E0B7A256D0</UserSecretsId>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>EmailStrings</StringsClassName>
+        <StringsFolder>Features\Identity\Resources</StringsFolder>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -134,16 +136,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Update="Features\Identity\Resources\EmailStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Features\Identity\Resources\EmailStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\EmailStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Bit.Fabric.Server.Api.Features.Identity.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>EmailStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-
         <!-- The Android apps the web app's domain lets use its passkeys, read by WebAuthnOrigins. -->
         <EmbeddedResource Include="..\..\Client\Bit.Fabric.Client.Web\wwwroot\.well-known\assetlinks.json" LogicalName="assetlinks.json" />
 
@@ -167,5 +159,7 @@
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
         <EnableSdkContainerDebugging Condition="'$(Environment)' == 'Development'">True</EnableSdkContainerDebugging>
     </PropertyGroup>
+
+    <Import Project="..\..\Strings.targets" />
 
 </Project>

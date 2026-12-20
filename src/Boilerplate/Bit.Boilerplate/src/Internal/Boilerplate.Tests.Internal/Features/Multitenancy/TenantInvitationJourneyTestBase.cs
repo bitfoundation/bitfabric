@@ -165,11 +165,11 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
         await page.GoToInApp(PageUrls.ManageMyTenants, "fa-IR");
 
         var leave = Localized(nameof(AppStrings.LeaveTenant), faCulture);
-        var yes = BitBlazorUIStrings.ResourceManager.GetString(nameof(BitBlazorUIStrings.DialogOkText), faCulture)!;
+        var yes = AppStrings.ResourceManager.GetString(nameof(AppStrings.DialogOkText), faCulture)!;
         await page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(leave, AppStrings.LeaveTenant) }).ClickAsync();
 
         var mailedBefore = await mcp.HangfireJobIds(email, TestContext.CancellationToken);
-        await page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(yes, BitBlazorUIStrings.DialogOkText) }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(yes, AppStrings.DialogOkText) }).ClickAsync();
         await FillElevatedAccessIfPrompted(page, email, mailedBefore, mcp);
 
         var accept = Localized(nameof(AppStrings.AcceptInvitation), faCulture);

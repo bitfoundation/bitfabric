@@ -400,7 +400,7 @@ public class AccountSectionUITests : SettingsPageTest
 
         await Expect(DeleteDialog.GetByText(AppStrings.DeleteAccountPrompt)).ToBeVisibleAsync();
 
-        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogCancelText, Exact = true }));
+        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogCancelText, Exact = true }));
 
         await Expect(DeleteDialog).ToHaveCountAsync(0);
         await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
@@ -429,7 +429,7 @@ public class AccountSectionUITests : SettingsPageTest
         await OpenTab(AppStrings.Delete);
 
         await Press(ButtonIn(Panel(AppStrings.Delete), AppStrings.DeleteAccount));
-        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DialogOkText, Exact = true }));
+        await Press(DeleteDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.DialogOkText, Exact = true }));
 
         await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToBeVisibleAsync();
         await Expect(AccountButton(AppStrings.AccountMenuTitle)).ToBeVisibleAsync();

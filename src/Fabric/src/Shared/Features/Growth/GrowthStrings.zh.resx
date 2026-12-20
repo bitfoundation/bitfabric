@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="GrowthPeriodLabel" xml:space="preserve">
+    <value>时段</value>
+  </data>
+  <data name="GrowthWeek" xml:space="preserve">
+    <value>周</value>
+  </data>
+  <data name="GrowthMonth" xml:space="preserve">
+    <value>月</value>
+  </data>
+  <data name="GrowthQuarter" xml:space="preserve">
+    <value>季度</value>
+  </data>
+  <data name="GrowthYear" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="GrowthAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="GrowthWindowWeek" xml:space="preserve">
+    <value>最近 7 天，对比之前 7 天</value>
+  </data>
+  <data name="GrowthWindowMonth" xml:space="preserve">
+    <value>最近 30 天，对比之前 30 天</value>
+  </data>
+  <data name="GrowthWindowQuarter" xml:space="preserve">
+    <value>最近 13 周，对比之前 13 周</value>
+  </data>
+  <data name="GrowthWindowYear" xml:space="preserve">
+    <value>最近 12 个月，对比之前 12 个月</value>
+  </data>
+  <data name="GrowthWindowAll" xml:space="preserve">
+    <value>自第一个项目（{0}）以来</value>
+  </data>
+  <data name="GrowthProjects" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="GrowthPerDay" xml:space="preserve">
+    <value>约每天 {0} 个</value>
+  </data>
+  <data name="GrowthFlowEnded" xml:space="preserve">
+    <value>已结束的试用</value>
+  </data>
+  <data name="GrowthFlowGiven" xml:space="preserve">
+    <value>累计试用</value>
+  </data>
+  <data name="GrowthFlowLicensed" xml:space="preserve">
+    <value>已获得许可证</value>
+  </data>
+  <data name="GrowthRealOnly" xml:space="preserve">
+    <value>不包括自动化测试运行。</value>
+  </data>
+  <data name="GrowthNew" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="GrowthUp" xml:space="preserve">
+    <value>上升</value>
+  </data>
+  <data name="GrowthDown" xml:space="preserve">
+    <value>下降</value>
+  </data>
+  <data name="GrowthTimes" xml:space="preserve">
+    <value>×{0}</value>
+  </data>
+  <data name="GrowthPoint" xml:space="preserve">
+    <value>1 个百分点</value>
+  </data>
+  <data name="GrowthPoints" xml:space="preserve">
+    <value>{0} 个百分点</value>
+  </data>
+  <data name="GrowthLicensedProjects" xml:space="preserve">
+    <value>已获许可证的项目</value>
+  </data>
+  <data name="GrowthConversion" xml:space="preserve">
+    <value>试用 → 许可证</value>
+  </data>
+  <data name="GrowthConversionOf" xml:space="preserve">
+    <value>在 {0} 个已结束的试用中</value>
+  </data>
+  <data name="GrowthConversionSoFar" xml:space="preserve">
+    <value>截至目前，在 {0} 个试用中</value>
+  </data>
+  <data name="GrowthOverTime" xml:space="preserve">
+    <value>项目随时间变化</value>
+  </data>
+  <data name="GrowthOverTimeDescription" xml:space="preserve">
+    <value>累计项目：{0}。已获许可证：{1}。</value>
+  </data>
+  <data name="GrowthSeriesProjects" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="GrowthSeriesLicensed" xml:space="preserve">
+    <value>已获许可证</value>
+  </data>
+  <data name="GrowthEachDay" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="GrowthEachWeek" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="GrowthEachMonth" xml:space="preserve">
+    <value>每月</value>
+  </data>
+  <data name="GrowthEachDescription" xml:space="preserve">
+    <value>该时段内创建的项目：{0}。已获许可证：{1}。</value>
+  </data>
+  <data name="GrowthSeriesMade" xml:space="preserve">
+    <value>创建的项目</value>
+  </data>
+  <data name="GrowthSeriesNewlyLicensed" xml:space="preserve">
+    <value>获得许可证的项目</value>
+  </data>
+  <data name="GrowthSoFar" xml:space="preserve">
+    <value>{0}，截至目前</value>
+  </data>
+  <data name="GrowthTrialSection" xml:space="preserve">
+    <value>从试用到许可证</value>
+  </data>
+  <data name="GrowthTrialsNow" xml:space="preserve">
+    <value>每个试用的当前状态</value>
+  </data>
+  <data name="GrowthTrialsGiven" xml:space="preserve">
+    <value>累计发放的试用</value>
+  </data>
+  <data name="GrowthStateLicensed" xml:space="preserve">
+    <value>已获许可证</value>
+  </data>
+  <data name="GrowthStateRunning" xml:space="preserve">
+    <value>试用中</value>
+  </data>
+  <data name="GrowthStateEnding" xml:space="preserve">
+    <value>本周结束</value>
+  </data>
+  <data name="GrowthStateEnded" xml:space="preserve">
+    <value>已结束，未获许可证</value>
+  </data>
+  <data name="GrowthDaysToLicense" xml:space="preserve">
+    <value>获得许可证所需天数</value>
+  </data>
+  <data name="GrowthDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="GrowthOneDay" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="GrowthHalfWithin" xml:space="preserve">
+    <value>一半在此时间内获得许可证</value>
+  </data>
+  <data name="GrowthNoLicensesInPeriod" xml:space="preserve">
+    <value>此时段内尚无许可证</value>
+  </data>
+  <data name="GrowthSameDay" xml:space="preserve">
+    <value>当天</value>
+  </data>
+  <data name="GrowthDays1To7" xml:space="preserve">
+    <value>1–7</value>
+  </data>
+  <data name="GrowthDays8To14" xml:space="preserve">
+    <value>8–14</value>
+  </data>
+  <data name="GrowthDays15To30" xml:space="preserve">
+    <value>15–30</value>
+  </data>
+  <data name="GrowthAfterTrial" xml:space="preserve">
+    <value>更晚</value>
+  </data>
+  <data name="GrowthReminders" xml:space="preserve">
+    <value>bit CLI 从试用第 14 天起开始提醒。</value>
+  </data>
+  <data name="GrowthMoreThanOne" xml:space="preserve">
+    <value>获得多个许可证</value>
+  </data>
+  <data name="GrowthAccountsCreated" xml:space="preserve">
+    <value>已创建账户</value>
+  </data>
+  <data name="GrowthAccountsCreatedNote" xml:space="preserve">
+    <value>bitfabric.co 上的所有账户</value>
+  </data>
+  <data name="GrowthEmptyTitle" xml:space="preserve">
+    <value>还没有项目</value>
+  </data>
+  <data name="GrowthEmptyText" xml:space="preserve">
+    <value>bit new 创建的每个项目都会显示在这里。</value>
+  </data>
+  <data name="GrowthError" xml:space="preserve">
+    <value>无法加载数据。</value>
+  </data>
+  <data name="GrowthRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="GrowthTeamsWithLicense" xml:space="preserve">
+    <value>拥有许可证的团队</value>
+  </data>
+  <data name="GrowthInProduction" xml:space="preserve">
+    <value>在生产环境中</value>
+  </data>
+  <data name="GrowthInProductionNote" xml:space="preserve">
+    <value>占已获许可证项目的 {0}</value>
+  </data>
+  <data name="GrowthTeamsSection" xml:space="preserve">
+    <value>团队</value>
+  </data>
+  <data name="GrowthTeamsByProjects" xml:space="preserve">
+    <value>按已获许可证项目数统计的团队</value>
+  </data>
+  <data name="GrowthProjectsPerTeam" xml:space="preserve">
+    <value>每个团队的项目数</value>
+  </data>
+  <data name="GrowthProjects3To5" xml:space="preserve">
+    <value>3–5</value>
+  </data>
+  <data name="GrowthProjects6Plus" xml:space="preserve">
+    <value>6+</value>
+  </data>
+  <data name="GrowthSeriesTeams" xml:space="preserve">
+    <value>团队</value>
+  </data>
+  <data name="GrowthPeopleInTeams" xml:space="preserve">
+    <value>已获许可证团队中的人数</value>
+  </data>
+  <data name="GrowthPeopleInTeamsNote" xml:space="preserve">
+    <value>持有许可证的团队的成员</value>
+  </data>
+  <data name="GrowthOverviewTab" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="GrowthProjectsLoading" xml:space="preserve">
+    <value>正在加载项目…</value>
+  </data>
+  <data name="GrowthProjectsLoaded" xml:space="preserve">
+    <value>又加载了 {0} 个项目，目前共 {1} 个。</value>
+  </data>
+  <data name="GrowthProjectsNone" xml:space="preserve">
+    <value>此时段内没有创建项目。</value>
+  </data>
+  <data name="GrowthProjectsEnd" xml:space="preserve">
+    <value>此时段的项目已全部列出。</value>
+  </data>
+  <data name="GrowthProjectsError" xml:space="preserve">
+    <value>无法加载项目。</value>
+  </data>
+  <data name="GrowthProjectMadeOn" xml:space="preserve">
+    <value>创建于 {0} {1}</value>
+  </data>
+  <data name="GrowthProjectTrialEnds" xml:space="preserve">
+    <value>试用到期</value>
+  </data>
+  <data name="GrowthProjectTrialEnded" xml:space="preserve">
+    <value>试用已结束</value>
+  </data>
+  <data name="GrowthProjectLicensedOn" xml:space="preserve">
+    <value>获得许可证日期</value>
+  </data>
+  <data name="GrowthProjectTeam" xml:space="preserve">
+    <value>团队</value>
+  </data>
+  <data name="GrowthProjectCountry" xml:space="preserve">
+    <value>国家/地区</value>
+  </data>
+  <data name="GrowthProjectOptions" xml:space="preserve">
+    <value>创建时使用的选项</value>
+  </data>
+  <data name="GrowthProjectNoOptions" xml:space="preserve">
+    <value>其选项未共享。</value>
+  </data>
+</root>

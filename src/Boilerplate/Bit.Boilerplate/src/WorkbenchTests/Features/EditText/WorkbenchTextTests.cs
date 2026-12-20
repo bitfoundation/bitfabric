@@ -40,6 +40,50 @@ public class WorkbenchTextTests
         Assert.IsFalse(await TextEdits().Save(nameof(WorkbenchStrings), nameof(WorkbenchStrings.BuildingsSaved), CultureInfoManager.DefaultCulture.Name, "Saved"));
     }
 
+    [TestMethod, DoNotParallelize]
+    public async Task AnAppText_Should_BeSavedIntoTheFileItIsIn()
+    {
+        var src = Directory.CreateTempSubdirectory("bit-workbench-texts-").FullName;
+
+        try
+        {
+            WriteTexts("Shared/Resources/AppStrings", "SharedText");
+            WriteTexts("Shared/Features/Todo/TodoStrings", "TodoText");
+            WriteTexts("Shared/obj/Debug/Strings/AppStrings", "TodoText");
+            WorkbenchFolders.Project = Path.Combine(src, "Workbench");
+
+            Assert.IsTrue(await TextEdits().Save(nameof(AppStrings), "TodoText", "fa-IR", "کارها"));
+            Assert.IsTrue(await TextEdits().Save(nameof(AppStrings), "NewText", CultureInfoManager.DefaultCulture.Name, "New"));
+
+            Assert.Contains("کارها", File.ReadAllText(Path.Combine(src, "Shared/Features/Todo/TodoStrings.fa.resx")));
+            Assert.DoesNotContain("TodoText", File.ReadAllText(Path.Combine(src, "Shared/Resources/AppStrings.fa.resx")));
+            Assert.DoesNotContain("کارها", File.ReadAllText(Path.Combine(src, "Shared/obj/Debug/Strings/AppStrings.fa.resx")));
+            Assert.Contains("NewText", File.ReadAllText(Path.Combine(src, "Shared/Resources/AppStrings.resx")));
+        }
+        finally
+        {
+            WorkbenchFolders.Project = null;
+            Directory.Delete(src, recursive: true);
+        }
+
+        void WriteTexts(string file, string key)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(src, file))!);
+
+            foreach (var language in new[] { "", ".fa" })
+            {
+                File.WriteAllText(Path.Combine(src, $"{file}{language}.resx"), $"""
+                    <?xml version="1.0" encoding="utf-8"?>
+                    <root>
+                      <data name="{key}" xml:space="preserve">
+                        <value>{key}</value>
+                      </data>
+                    </root>
+                    """);
+            }
+        }
+    }
+
     [TestMethod]
     [TestCategory("Localization")]
     public void Translations_Should_ListTheTextInEveryLanguage()

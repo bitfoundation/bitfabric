@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SystemPromptsSubTitle" xml:space="preserve">
+    <value>Hier können Sie die Systemprompts für den Chatbot ansehen.</value>
+  </data>
+  <data name="PromptKindSupport" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
+    <value>Produktbild analysieren</value>
+  </data>
+  <data name="Canceled" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Sprachanruf</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Sprachanruf starten</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Sprachanruf beenden</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Verbleibende Zeit des Sprachanrufs</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>Der Sprachanruf wurde beendet.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Die Nachricht konnte nicht an den Anruf gesendet werden.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>Der Assistent ist gerade ausgelastet. Versuchen Sie es in {0} Sekunden erneut.</value>
+  </data>
+  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
+    <value>Hinterlassen Sie Ihre Kontaktdaten, und ein Mitarbeiter meldet sich bei Ihnen.</value>
+  </data>
+  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
+    <value>Zusammenfassung des Gesprächs</value>
+  </data>
+  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
+    <value>Angemeldet als</value>
+  </data>
+  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
+    <value>Ihre Anfrage wurde erfolgreich gesendet. Ein Mitarbeiter meldet sich in Kürze bei Ihnen.</value>
+  </data>
+  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
+    <value>Was passiert</value>
+  </data>
+  <data name="AiChatApprovalWaiting" xml:space="preserve">
+    <value>Warten auf Ihre Antwort</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
+    <value>Sie werden abgemeldet</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
+    <value>Dieses Gespräch wird gelöscht</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
+    <value>Die App wird neu gestartet</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
+    <value>Der Sprachanruf wird beendet</value>
+  </data>
+  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
+    <value>Dateien löschen</value>
+  </data>
+  <data name="AiChatApprovalApprove" xml:space="preserve">
+    <value>Genehmigen</value>
+  </data>
+  <data name="AiChatApprovalDecline" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="AiChatProductsBestMatch" xml:space="preserve">
+    <value>Beste Übereinstimmung</value>
+  </data>
+  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
+    <value>Ebenfalls passend</value>
+  </data>
+  <data name="AiChatProductsAsk" xml:space="preserve">
+    <value>Fragen</value>
+  </data>
+  <data name="AiChatProductsTellMeMore" xml:space="preserve">
+    <value>Erzähl mir mehr über {0}</value>
+  </data>
+  <data name="AiChatPanelDictate" xml:space="preserve">
+    <value>Nachricht diktieren</value>
+  </data>
+  <data name="AiChatPanelStopDictation" xml:space="preserve">
+    <value>Diktat beenden</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in Ihren Einstellungen, um zu diktieren.</value>
+  </data>
+  <data name="AiChatPanelDictationStopped" xml:space="preserve">
+    <value>Diktat beendet: {0}</value>
+  </data>
+  <data name="AiChatPanelReadAloud" xml:space="preserve">
+    <value>Vorlesen</value>
+  </data>
+  <data name="AiChatPanelStopReading" xml:space="preserve">
+    <value>Vorlesen beenden</value>
+  </data>
+  <data name="AiChatPanelTranscribing" xml:space="preserve">
+    <value>Das Gesagte wird in Text umgewandelt</value>
+  </data>
+  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
+    <value>Sprachfunktionen erfordern ein Konto</value>
+  </data>
+  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
+    <value>Diktieren und Vorlesen laufen beide auf dem Server. Melden Sie sich einmal an, dann können Sie mit dem Chat sprechen und sich von ihm antworten lassen.</value>
+  </data>
+  <data name="AiChatPanelAttachImage" xml:space="preserve">
+    <value>Bild anhängen</value>
+  </data>
+  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
+    <value>Das Bild ist größer als 10 MB.</value>
+  </data>
+  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
+    <value>Es können nur Bilder angehängt werden.</value>
+  </data>
+  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
+    <value>Das Bild konnte nicht angehängt werden.</value>
+  </data>
+  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
+    <value>Bilder erfordern ein Konto</value>
+  </data>
+  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
+    <value>Melden Sie sich an, um ein Bild mit Ihrer Nachricht zu senden.</value>
+  </data>
+  <data name="AiChatPanelInitialResponse" xml:space="preserve">
+    <value>Hallo{0}! Ich bin hier, um Ihr App-Erlebnis fantastisch zu machen! Haben Sie eine Frage oder brauchen Sie Hilfe?</value>
+  </data>
+  <data name="AiChatPanelPrompt1" xml:space="preserve">
+    <value>Öffnen Sie die Passwort-Reset-Seite und erklären Sie mir, wie sie funktioniert</value>
+  </data>
+  <data name="AiChatPanelPrompt2" xml:space="preserve">
+    <value>Wie kann ich die PWA-Version der App installieren?</value>
+  </data>
+  <data name="AiChatPanelPlaceholder" xml:space="preserve">
+    <value>Nachricht schreiben...</value>
+  </data>
+  <data name="AiChatStop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="AiChatRegenerate" xml:space="preserve">
+    <value>Erneut antworten</value>
+  </data>
+  <data name="AiChatGoodAnswer" xml:space="preserve">
+    <value>Gute Antwort</value>
+  </data>
+  <data name="AiChatBadAnswer" xml:space="preserve">
+    <value>Schlechte Antwort</value>
+  </data>
+  <data name="AiChatScrollToLatest" xml:space="preserve">
+    <value>Zur neuesten Nachricht</value>
+  </data>
+  <data name="AiChatThinking" xml:space="preserve">
+    <value>Denkt nach…</value>
+  </data>
+  <data name="AiChatFollowUps" xml:space="preserve">
+    <value>Vorgeschlagene nächste Fragen</value>
+  </data>
+  <data name="AiChatListening" xml:space="preserve">
+    <value>Hört zu</value>
+  </data>
+  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
+    <value>Noch {0}</value>
+  </data>
+  <data name="AiChatDurationMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="AiChatDurationSeconds" xml:space="preserve">
+    <value>{0} Sek.</value>
+  </data>
+  <data name="AiChatRecordingStarted" xml:space="preserve">
+    <value>Aufnahme läuft, noch {0}</value>
+  </data>
+  <data name="AiChatCommands" xml:space="preserve">
+    <value>Befehle</value>
+  </data>
+  <data name="AiChatRetryIn" xml:space="preserve">
+    <value>Versuchen Sie es in {0} erneut.</value>
+  </data>
+  <data name="AiChatReasoning" xml:space="preserve">
+    <value>Überlegungen</value>
+  </data>
+  <data name="AiChatReasonedFor" xml:space="preserve">
+    <value>{0} nachgedacht</value>
+  </data>
+  <data name="AiChatSteps" xml:space="preserve">
+    <value>Schritte</value>
+  </data>
+  <data name="AiChatInProgress" xml:space="preserve">
+    <value>In Bearbeitung</value>
+  </data>
+  <data name="AiChatDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="AiChatFailed" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="AiChatSkipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="AiChatNotStarted" xml:space="preserve">
+    <value>Nicht gestartet</value>
+  </data>
+  <data name="AiChatElapsed" xml:space="preserve">
+    <value>Verstrichen</value>
+  </data>
+  <data name="AiChatToolCalls" xml:space="preserve">
+    <value>Verwendete Werkzeuge</value>
+  </data>
+  <data name="AiChatDropImage" xml:space="preserve">
+    <value>Bild zum Anhängen hier ablegen</value>
+  </data>
+  <data name="AiChatTooManyImages" xml:space="preserve">
+    <value>Bis zu {0} Bilder pro Nachricht</value>
+  </data>
+  <data name="AiChatToolProductSearch" xml:space="preserve">
+    <value>Produktsuche</value>
+  </data>
+  <data name="AiChatToolNavigation" xml:space="preserve">
+    <value>Seitennavigation</value>
+  </data>
+  <data name="AiChatToolThemeChange" xml:space="preserve">
+    <value>Designwechsel</value>
+  </data>
+  <data name="AiChatToolLanguageChange" xml:space="preserve">
+    <value>Sprachwechsel</value>
+  </data>
+  <data name="AiChatToolSignIn" xml:space="preserve">
+    <value>Anmeldung</value>
+  </data>
+  <data name="AiChatToolErrorCheck" xml:space="preserve">
+    <value>Fehlerbericht prüfen</value>
+  </data>
+  <data name="AiChatToolFailed" xml:space="preserve">
+    <value>{0} fehlgeschlagen</value>
+  </data>
+  <data name="AiChatToolDeclined" xml:space="preserve">
+    <value>{0} abgelehnt</value>
+  </data>
+  <data name="AiChatToolCancelled" xml:space="preserve">
+    <value>{0} abgebrochen</value>
+  </data>
+</root>

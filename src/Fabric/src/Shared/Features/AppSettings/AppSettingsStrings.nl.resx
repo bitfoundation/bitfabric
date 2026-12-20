@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="General" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="AppSettingsSubTitle" xml:space="preserve">
+    <value>Verander hoe de app werkt, zonder nieuwe deployment</value>
+  </data>
+  <data name="AppSettingsQuotasHint" xml:space="preserve">
+    <value>Een gebruikersgroep of een gebruiker kan ook eigen limieten krijgen, op het eigen tabblad Quota:</value>
+  </data>
+  <data name="AppSettingsTechnicalHint" xml:space="preserve">
+    <value>Technische instellingen, zoals connection strings, sleutels en de e-mail- en sms-diensten, staan hier niet. Een AI-agent of een ontwikkelaar wijzigt ze in de secrets en variabelen van de GitHub-repository en zet de app daarna zonder downtime opnieuw live.</value>
+  </data>
+  <data name="AppSettingsSaved" xml:space="preserve">
+    <value>Opgeslagen. De server past het binnen 5 minuten toe, en de apps op apparaten vanaf hun volgende start.</value>
+  </data>
+  <data name="AppSettingsChanged" xml:space="preserve">
+    <value>Gewijzigd</value>
+  </data>
+  <data name="AppSettingsResetToDefault" xml:space="preserve">
+    <value>Standaard herstellen</value>
+  </data>
+  <data name="AppSettingsSeconds" xml:space="preserve">
+    <value>seconden</value>
+  </data>
+  <data name="AppSettingsMinutes" xml:space="preserve">
+    <value>minuten</value>
+  </data>
+  <data name="AppSettingsHours" xml:space="preserve">
+    <value>uur</value>
+  </data>
+  <data name="AppSettingsDays" xml:space="preserve">
+    <value>dagen</value>
+  </data>
+  <data name="AppSettingGroupSecurity" xml:space="preserve">
+    <value>Beveiliging</value>
+  </data>
+  <data name="AppSettingGroupAdvanced" xml:space="preserve">
+    <value>Geavanceerd</value>
+  </data>
+  <data name="AppSettingsWholeApp" xml:space="preserve">
+    <value>Hele app</value>
+  </data>
+  <data name="AppSettingsCurrentTenant" xml:space="preserve">
+    <value>Dit team</value>
+  </data>
+  <data name="AppSettingsWholeAppHint" xml:space="preserve">
+    <value>Deze gelden voor elk team. Heeft een team een eigen waarde voor een instelling, dan gaat die voor.</value>
+  </data>
+  <data name="AppSettingsTenantHint" xml:space="preserve">
+    <value>Deze gelden alleen voor dit team, in plaats van de waarden van de hele app.</value>
+  </data>
+  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
+    <value>Waarde van de hele app gebruiken</value>
+  </data>
+  <data name="AppSettingGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="AppSettingsOn" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="AppSettingsOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="AppSettingGroupFeatures" xml:space="preserve">
+    <value>Functies</value>
+  </data>
+</root>

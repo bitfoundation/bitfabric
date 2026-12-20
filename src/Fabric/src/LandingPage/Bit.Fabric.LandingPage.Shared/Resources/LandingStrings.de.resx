@@ -7985,4 +7985,16 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Zurück zum Sprachanruf</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Folie</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Anzuzeigende Folie auswählen</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Automatische Diashow anhalten</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Automatische Diashow starten</value>
+  </data>
 </root>

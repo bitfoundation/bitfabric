@@ -53,7 +53,7 @@ public class BuildingsUITests : ShowcaseUITest
 
     private ILocator ColumnHeader(string title) => Grid.GetByRole(AriaRole.Button, new() { Name = title, Exact = true });
 
-    private ILocator FilterOf(string column, AriaRole role) => Grid.GetByRole(role, new() { Name = string.Format(CultureInfo.InvariantCulture, BitBlazorUIStrings.DataGridFilterByFormat, column), Exact = true });
+    private ILocator FilterOf(string column, AriaRole role) => Grid.GetByRole(role, new() { Name = string.Format(CultureInfo.InvariantCulture, AppStrings.DataGridFilterByFormat, column), Exact = true });
 
     private ILocator Subtitle(int buildings, int provinces) => View().GetByText(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.BuildingsSubtitle, buildings, provinces));
 
@@ -414,7 +414,7 @@ public class BuildingsUITests : ShowcaseUITest
 
         await Expect(Grid.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsDelete }).First).ToBeVisibleAsync();
 
-        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DataGridColumnsText, Exact = true }));
+        await Press(ListPane.GetByRole(AriaRole.Button, new() { Name = AppStrings.DataGridColumnsText, Exact = true }));
         await Press(ListPane.GetByRole(AriaRole.Checkbox, new() { Name = AppStrings.Action, Exact = true }));
 
         await Expect(Grid.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsDelete })).ToHaveCountAsync(0);
@@ -428,7 +428,7 @@ public class BuildingsUITests : ShowcaseUITest
         await Search.FillAsync("Rotterdam");
         await Expect(Names).ToHaveCountAsync(4);
 
-        var download = await Page.RunAndWaitForDownloadAsync(() => Press(ListPane.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DataGridExportCsvText, Exact = true })));
+        var download = await Page.RunAndWaitForDownloadAsync(() => Press(ListPane.GetByRole(AriaRole.Button, new() { Name = AppStrings.DataGridExportCsvText, Exact = true })));
 
         var path = await download.PathAsync();
         var text = await File.ReadAllTextAsync(path);
@@ -442,7 +442,7 @@ public class BuildingsUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey);
 
-        var download = await Page.RunAndWaitForDownloadAsync(() => Press(ListPane.GetByRole(AriaRole.Button, new() { Name = BitBlazorUIStrings.DataGridExportExcelText, Exact = true })));
+        var download = await Page.RunAndWaitForDownloadAsync(() => Press(ListPane.GetByRole(AriaRole.Button, new() { Name = AppStrings.DataGridExportExcelText, Exact = true })));
 
         Assert.EndsWith(".xlsx", download.SuggestedFilename);
     }

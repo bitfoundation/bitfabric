@@ -1,0 +1,3016 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="All" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>रंग</value>
+  </data>
+  <data name="AssistantToday" xml:space="preserve">
+    <value>आज</value>
+  </data>
+  <data name="AppHomeNow" xml:space="preserve">
+    <value>अब</value>
+  </data>
+  <data name="AppHomePerformance" xml:space="preserve">
+    <value>प्रदर्शन</value>
+  </data>
+  <data name="AppHomeStatus" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} मि.से.</value>
+  </data>
+  <data name="AppHomeS" xml:space="preserve">
+    <value>{0} सेकंड</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>मैं देख रहा हूँ</value>
+  </data>
+  <data name="MonitoringYourProjects" xml:space="preserve">
+    <value>आपके प्रोजेक्ट</value>
+  </data>
+  <data name="MonitoringAddAProject" xml:space="preserve">
+    <value>प्रोजेक्ट जोड़ें</value>
+  </data>
+  <data name="MonitoringLoadingYourProjects" xml:space="preserve">
+    <value>आपके प्रोजेक्ट लोड हो रहे हैं</value>
+  </data>
+  <data name="MonitoringFirstATeam" xml:space="preserve">
+    <value>पहले, अपने प्रोजेक्ट के लिए एक टीम</value>
+  </data>
+  <data name="MonitoringFirstATeamHelp" xml:space="preserve">
+    <value>आपके प्रोजेक्ट आपकी टीम के होते हैं, ताकि जिन लोगों को आप बाद में आमंत्रित करें वे भी उन्हें देख सकें। आप इसका नाम कभी भी बदल सकते हैं।</value>
+  </data>
+  <data name="MonitoringTeamName" xml:space="preserve">
+    <value>टीम का नाम</value>
+  </data>
+  <data name="MonitoringCreateTheTeam" xml:space="preserve">
+    <value>टीम बनाएँ</value>
+  </data>
+  <data name="MonitoringUsersTeam" xml:space="preserve">
+    <value>{0} की टीम</value>
+  </data>
+  <data name="MonitoringAddYourFirstApp" xml:space="preserve">
+    <value>अपना पहला ऐप जोड़ें</value>
+  </data>
+  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
+    <value>उसका पता लिखें और अपने ऐप के अपने साइन-इन पेज में bit Fabric को मंज़ूरी दें। डिज़ाइन के अनुसार, आपके ऐप का डेटा और उसके उपयोगकर्ता कभी bit Fabric तक नहीं पहुँचते।</value>
+  </data>
+  <data name="MonitoringAllProjectsFine" xml:space="preserve">
+    <value>सभी {0} प्रोजेक्ट ठीक हैं।</value>
+  </data>
+  <data name="MonitoringProjectsNeedYou" xml:space="preserve">
+    <value>{1} में से {0} प्रोजेक्ट को आपकी ज़रूरत है।</value>
+  </data>
+  <data name="MonitoringNotWorkingRightNow" xml:space="preserve">
+    <value>अभी काम नहीं कर रहा: {0}</value>
+  </data>
+  <data name="MonitoringFirstChecksAreRunning" xml:space="preserve">
+    <value>पहली जाँचें चल रही हैं।</value>
+  </data>
+  <data name="MonitoringResponseTime" xml:space="preserve">
+    <value>रिस्पॉन्स टाइम</value>
+  </data>
+  <data name="MonitoringSlowest5Percent" xml:space="preserve">
+    <value>सबसे धीमे 5%</value>
+  </data>
+  <data name="MonitoringResponseTimeLast24Hours" xml:space="preserve">
+    <value>पिछले 24 घंटों का रिस्पॉन्स टाइम</value>
+  </data>
+  <data name="MonitoringCheckedAt" xml:space="preserve">
+    <value>{0} को जाँचा गया</value>
+  </data>
+  <data name="MonitoringNotCheckedYet" xml:space="preserve">
+    <value>अभी तक जाँचा नहीं गया</value>
+  </data>
+  <data name="MonitoringCacheIgnoresQueryString" xml:space="preserve">
+    <value>एक कैश क्वेरी स्ट्रिंग को अनदेखा करता है</value>
+  </data>
+  <data name="MonitoringNeedsReconnecting" xml:space="preserve">
+    <value>फिर से जोड़ना होगा</value>
+  </data>
+  <data name="MonitoringFirstChecksRunning" xml:space="preserve">
+    <value>पहली जाँचें जारी हैं</value>
+  </data>
+  <data name="MonitoringDown" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="MonitoringSomeFeaturesDoNotWork" xml:space="preserve">
+    <value>कुछ सुविधाएँ काम नहीं करतीं</value>
+  </data>
+  <data name="MonitoringEverythingWorks" xml:space="preserve">
+    <value>सब कुछ काम कर रहा है</value>
+  </data>
+  <data name="MonitoringNoData" xml:space="preserve">
+    <value>कोई डेटा नहीं</value>
+  </data>
+  <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
+    <value>स्वीकृत। bit Fabric पहली बार आपके ऐप की हेल्थ पढ़ रहा है…</value>
+  </data>
+  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
+    <value>प्रोजेक्ट नहीं जोड़ा गया</value>
+  </data>
+  <data name="MonitoringAddItAgain" xml:space="preserve">
+    <value>फिर से जोड़ें</value>
+  </data>
+  <data name="MonitoringYourAppAddress" xml:space="preserve">
+    <value>आपके ऐप का पता</value>
+  </data>
+  <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
+    <value>वह पता जिसे आपके ग्राहक खोलते हैं। bit Fabric पता लगाता है कि उसकी हेल्थ रिपोर्ट कहाँ है, फिर आपसे आपके ऐप के अपने साइन-इन पेज पर इसे स्वीकृत करने को कहता है।</value>
+  </data>
+  <data name="MonitoringFindMyApp" xml:space="preserve">
+    <value>मेरा ऐप खोजें</value>
+  </data>
+  <data name="MonitoringFoundApp" xml:space="preserve">
+    <value>{0} मिला</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricVersion" xml:space="preserve">
+    <value>bit Fabric से बना है, वर्ज़न {0}।</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricUnknownVersion" xml:space="preserve">
+    <value>bit Fabric से बना है, पर वर्ज़न पता नहीं चल सका।</value>
+  </data>
+  <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
+    <value>इसकी हेल्थ रिपोर्ट इसके सर्वर पर है,</value>
+  </data>
+  <data name="MonitoringAlreadyWatched" xml:space="preserve">
+    <value>आपकी टीम पहले से इस पर नज़र रखती है; फिर से स्वीकृत करने पर यह दोबारा जुड़ जाता है।</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>अगर यह पहले से आपकी टीम का कोई प्रोजेक्ट है, तो आपके मंज़ूर करते ही यह उसी प्रोजेक्ट में जुड़ जाता है।</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} में पहले से उसी नाम का एक environment था जिस नाम से यह आया, इसलिए इसका नाम इसके पते पर रखा गया है। आप इसकी सेटिंग्स में इसका नाम बदल सकते हैं।</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>इस ऐप की bit.json में उस प्रोजेक्ट से अलग प्रोजेक्ट लिखा है जिसमें आपने इसे जोड़ा था, इसलिए यह {0} में है।</value>
+  </data>
+  <data name="MonitoringProjectName" xml:space="preserve">
+    <value>प्रोजेक्ट का नाम</value>
+  </data>
+  <data name="MonitoringContinueToApproval" xml:space="preserve">
+    <value>अपने ऐप में स्वीकृति के लिए आगे बढ़ें</value>
+  </data>
+  <data name="MonitoringApprovalHelp" xml:space="preserve">
+    <value>आपका ऐप आपसे दो-चरणीय सत्यापन के साथ साइन इन करने और उसकी हेल्थ पढ़ने की मंज़ूरी देने के लिए कहता है। डिज़ाइन के अनुसार, उसका डेटा और उसके उपयोगकर्ता कभी bit Fabric तक नहीं पहुँचते।</value>
+  </data>
+  <data name="MonitoringNoAppAnswered" xml:space="preserve">
+    <value>वहाँ किसी bit Fabric ऐप ने जवाब नहीं दिया</value>
+  </data>
+  <data name="MonitoringOlderAppUpdate" xml:space="preserve">
+    <value>अगर यह bit Fabric से बना है पर पुराना है, तो एक अपडेट से यह अपनी हेल्थ साझा कर सकेगा:</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
+    <value>{0} ने जवाब नहीं दिया</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
+    <value>पते में टाइपो जाँचें, और यह भी कि ऐप प्रकाशित है और आपके ब्राउज़र में खुलता है। फिर दोबारा कोशिश करें।</value>
+  </data>
+  <data name="MonitoringLoadingTheProject" xml:space="preserve">
+    <value>प्रोजेक्ट लोड हो रहा है</value>
+  </data>
+  <data name="MonitoringProjectNotHereAnymore" xml:space="preserve">
+    <value>यह प्रोजेक्ट अब यहाँ नहीं है</value>
+  </data>
+  <data name="MonitoringProjectMayHaveBeenRemoved" xml:space="preserve">
+    <value>हो सकता है आपकी टीम में किसी ने इसे हटा दिया हो।</value>
+  </data>
+  <data name="MonitoringBackToProjects" xml:space="preserve">
+    <value>प्रोजेक्ट पर वापस जाएँ</value>
+  </data>
+  <data name="MonitoringServerLabel" xml:space="preserve">
+    <value>सर्वर</value>
+  </data>
+  <data name="MonitoringFromRegions" xml:space="preserve">
+    <value>{0} से</value>
+  </data>
+  <data name="MonitoringCheckedAtTime" xml:space="preserve">
+    <value>{0} पर जाँचा गया</value>
+  </data>
+  <data name="MonitoringDeployedAt" xml:space="preserve">
+    <value>{0} को डिप्लॉय किया गया</value>
+  </data>
+  <data name="MonitoringOpenTheApp" xml:space="preserve">
+    <value>ऐप खोलें</value>
+  </data>
+  <data name="MonitoringCannotReadHealth" xml:space="preserve">
+    <value>bit Fabric इस ऐप की हेल्थ नहीं पढ़ पा रहा</value>
+  </data>
+  <data name="MonitoringReconnect" xml:space="preserve">
+    <value>फिर से जोड़ें</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
+    <value>आपके होम पेज की जगह एक कैश जवाब देता है</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePageHelp" xml:space="preserve">
+    <value>bit Fabric ने होम पेज को ऐसी क्वेरी स्ट्रिंग के साथ माँगा जिसे कोई और इस्तेमाल नहीं करता, फिर भी जवाब कैश से आया। आपका कैश क्वेरी स्ट्रिंग को अनदेखा करता है, इसलिए पेज गलत विज़िटर्स को दिखाए जा सकते हैं।</value>
+  </data>
+  <data name="MonitoringOverview" xml:space="preserve">
+    <value>अवलोकन</value>
+  </data>
+  <data name="MonitoringNoHealthReportYet" xml:space="preserve">
+    <value>अभी तक कोई हेल्थ रिपोर्ट नहीं पढ़ी गई है।</value>
+  </data>
+  <data name="MonitoringFailing" xml:space="preserve">
+    <value>विफल</value>
+  </data>
+  <data name="MonitoringDegraded" xml:space="preserve">
+    <value>प्रभावित</value>
+  </data>
+  <data name="MonitoringWorks" xml:space="preserve">
+    <value>काम कर रहा है</value>
+  </data>
+  <data name="MonitoringEveryPartEveryMinute" xml:space="preserve">
+    <value>हर हिस्सा, हर मिनट</value>
+  </data>
+  <data name="MonitoringTimelineHelp" xml:space="preserve">
+    <value>बार की ऊँचाई बताती है कि उस हिस्से को कितना समय लगा, और उसका रंग बताता है कि उसने कैसा किया। हर मिनट की जाँच देखने के लिए ज़ूम इन करें, हफ़्तों के लिए ज़ूम आउट। ज़ूम करने के लिए Ctrl + स्क्रॉल या पिंच करें; आगे-पीछे जाने के लिए बग़ल में खींचें।</value>
+  </data>
+  <data name="MonitoringHowMuchToShow" xml:space="preserve">
+    <value>कितना दिखाना है</value>
+  </data>
+  <data name="MonitoringZoomOut" xml:space="preserve">
+    <value>ज़ूम आउट</value>
+  </data>
+  <data name="MonitoringZoomIn" xml:space="preserve">
+    <value>ज़ूम इन</value>
+  </data>
+  <data name="MonitoringTimelineAriaLabel" xml:space="preserve">
+    <value>समय के साथ ऐप के हर हिस्से को कितना समय लगा</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorking" xml:space="preserve">
+    <value>धीमा या आंशिक रूप से काम कर रहा</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnswering" xml:space="preserve">
+    <value>विफल या जवाब नहीं दे रहा</value>
+  </data>
+  <data name="MonitoringDeploy" xml:space="preserve">
+    <value>डिप्लॉय</value>
+  </data>
+  <data name="MonitoringRestart" xml:space="preserve">
+    <value>रीस्टार्ट</value>
+  </data>
+  <data name="MonitoringHomePageRegion" xml:space="preserve">
+    <value>होम पेज · {0}</value>
+  </data>
+  <data name="MonitoringHomePagePastCache" xml:space="preserve">
+    <value>होम पेज किसी भी कैश को पार करके माँगा जाता है, इसलिए उसके समय आपके सर्वर के अपने हैं।</value>
+  </data>
+  <data name="MonitoringHealthReport" xml:space="preserve">
+    <value>हेल्थ रिपोर्ट</value>
+  </data>
+  <data name="MonitoringDeploysAndRestarts" xml:space="preserve">
+    <value>डिप्लॉय और रीस्टार्ट</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnsweringLower" xml:space="preserve">
+    <value>विफल या जवाब नहीं दे रहा</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorkingLower" xml:space="preserve">
+    <value>धीमा या आंशिक रूप से काम कर रहा</value>
+  </data>
+  <data name="MonitoringWorksLower" xml:space="preserve">
+    <value>काम कर रहा है</value>
+  </data>
+  <data name="MonitoringBarMsState" xml:space="preserve">
+    <value>{0} मि.से., {1}</value>
+  </data>
+  <data name="MonitoringBarNoAnswerState" xml:space="preserve">
+    <value>कोई जवाब नहीं, {0}</value>
+  </data>
+  <data name="MonitoringBarAverageAndSlowest" xml:space="preserve">
+    <value>औसतन {0} मि.से., सबसे धीमा {1} मि.से.</value>
+  </data>
+  <data name="MonitoringBarNoAnswer" xml:space="preserve">
+    <value>कोई जवाब नहीं</value>
+  </data>
+  <data name="MonitoringBarChecksFailedSlow" xml:space="preserve">
+    <value>{0} जाँचें: {1} विफल, {2} धीमी</value>
+  </data>
+  <data name="MonitoringBarChecksAllFine" xml:space="preserve">
+    <value>{0} जाँचें, सभी ठीक</value>
+  </data>
+  <data name="Monitoring6Hours" xml:space="preserve">
+    <value>6 घंटे</value>
+  </data>
+  <data name="Monitoring1Day" xml:space="preserve">
+    <value>1 दिन</value>
+  </data>
+  <data name="Monitoring3Days" xml:space="preserve">
+    <value>3 दिन</value>
+  </data>
+  <data name="Monitoring2Weeks" xml:space="preserve">
+    <value>2 हफ़्ते</value>
+  </data>
+  <data name="MonitoringBarIsOneMinute" xml:space="preserve">
+    <value>हर बार एक जाँच है, हर मिनट।</value>
+  </data>
+  <data name="MonitoringBarIs15Minutes" xml:space="preserve">
+    <value>हर बार 15 मिनट की जाँचें है।</value>
+  </data>
+  <data name="MonitoringBarIsAnHour" xml:space="preserve">
+    <value>हर बार एक घंटे की जाँचें है।</value>
+  </data>
+  <data name="MonitoringBarIsHours" xml:space="preserve">
+    <value>हर बार {0} घंटे की जाँचें है।</value>
+  </data>
+  <data name="MonitoringHealthReportNotFoundAtAddress" xml:space="preserve">
+    <value>bit Fabric उस पते पर आपके ऐप की हेल्थ रिपोर्ट नहीं ढूँढ पा रहा।</value>
+  </data>
+  <data name="MonitoringProjectsLimit" xml:space="preserve">
+    <value>एक टीम अधिकतम {0} प्रोजेक्ट पर नज़र रख सकती है।</value>
+  </data>
+  <data name="MonitoringAppDoesNotAcceptApprovals" xml:space="preserve">
+    <value>आपके ऐप का साइन-इन अभी दूसरे ऐप्स से स्वीकृतियाँ स्वीकार नहीं करता।</value>
+  </data>
+  <data name="MonitoringApprovalExpired" xml:space="preserve">
+    <value>यह स्वीकृति समाप्त हो गई है। प्रोजेक्ट फिर से जोड़ें।</value>
+  </data>
+  <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
+    <value>यह स्वीकृति किसी और ने शुरू की थी। प्रोजेक्ट फिर से जोड़ें।</value>
+  </data>
+  <data name="MonitoringApprovalDeclined" xml:space="preserve">
+    <value>आपके ऐप में स्वीकृति अस्वीकार कर दी गई।</value>
+  </data>
+  <data name="MonitoringAppDidNotApprove" xml:space="preserve">
+    <value>आपके ऐप ने bit Fabric को स्वीकृत नहीं किया ({0})।</value>
+  </data>
+  <data name="MonitoringApprovalFromDifferentApp" xml:space="preserve">
+    <value>स्वीकृति उस ऐप के बजाय किसी दूसरे ऐप से आई जिससे माँगी गई थी।</value>
+  </data>
+  <data name="MonitoringAppDidNotAcceptApproval" xml:space="preserve">
+    <value>आपके ऐप ने स्वीकृति स्वीकार नहीं की ({0})।</value>
+  </data>
+  <data name="MonitoringGroupPlatform" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म</value>
+  </data>
+  <data name="MonitoringGroupMessaging" xml:space="preserve">
+    <value>मैसेजिंग</value>
+  </data>
+  <data name="MonitoringGroupIdentity" xml:space="preserve">
+    <value>आइडेंटिटी</value>
+  </data>
+  <data name="MonitoringGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="MonitoringGroupIntegrations" xml:space="preserve">
+    <value>इंटीग्रेशन</value>
+  </data>
+  <data name="MonitoringGroupOther" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="MonitoringPartsByStatus" xml:space="preserve">
+    <value>स्थिति के अनुसार ऐप के हिस्से</value>
+  </data>
+  <data name="MonitoringPartsWork" xml:space="preserve">
+    <value>{1} में से {0} हिस्से काम कर रहे हैं</value>
+  </data>
+  <data name="MonitoringReportCheckedAt" xml:space="preserve">
+    <value>{0} पर जाँचा गया</value>
+  </data>
+  <data name="MonitoringReportReadIn" xml:space="preserve">
+    <value>रिपोर्ट {0} में पढ़ी गई</value>
+  </data>
+  <data name="MonitoringReportReadInHelp" xml:space="preserve">
+    <value>पूरी रिपोर्ट में उतना ही समय लगता है जितना उसके सबसे धीमे हिस्से में</value>
+  </data>
+  <data name="MonitoringStatShowThem" xml:space="preserve">
+    <value>{0} {1}, इन्हें दिखाएँ</value>
+  </data>
+  <data name="MonitoringOnePartNeedsAttention" xml:space="preserve">
+    <value>1 हिस्से पर ध्यान देने की ज़रूरत है:</value>
+  </data>
+  <data name="MonitoringPartsNeedAttention" xml:space="preserve">
+    <value>{0} हिस्सों पर ध्यान देने की ज़रूरत है:</value>
+  </data>
+  <data name="MonitoringShowThem" xml:space="preserve">
+    <value>इन्हें दिखाएँ</value>
+  </data>
+  <data name="MonitoringSearchParts" xml:space="preserve">
+    <value>नाम, कुंजियाँ और विवरण खोजें</value>
+  </data>
+  <data name="MonitoringNoPartMatches" xml:space="preserve">
+    <value>कोई हिस्सा मेल नहीं खाता</value>
+  </data>
+  <data name="MonitoringClearTheFilters" xml:space="preserve">
+    <value>फ़िल्टर हटाएँ</value>
+  </data>
+  <data name="MonitoringOfATimeout" xml:space="preserve">
+    <value>{0} के टाइमआउट में से</value>
+  </data>
+  <data name="MonitoringVerifiedHelp" xml:space="preserve">
+    <value>आपका ऐप इस हिस्से के स्वस्थ नतीजे को कुछ मिनटों तक दोबारा इस्तेमाल करता है, ताकि इसकी जाँच एक सशुल्क कॉल न बन जाए। यह बताता है कि इसका पिछला असली रन कितनी देर चला।</value>
+  </data>
+  <data name="MonitoringVerifiedAgo" xml:space="preserve">
+    <value>{0} सत्यापित किया गया</value>
+  </data>
+  <data name="MonitoringTimeoutShare" xml:space="preserve">
+    <value>हिस्से ने टाइमआउट का कितना भाग इस्तेमाल किया</value>
+  </data>
+  <data name="MonitoringSince" xml:space="preserve">
+    <value>{0} से</value>
+  </data>
+  <data name="MonitoringLastChecksOf" xml:space="preserve">
+    <value>{1} की पिछली {0} जाँचें</value>
+  </data>
+  <data name="MonitoringApproveInTheWindow" xml:space="preserve">
+    <value>जो विंडो खुली है उसमें bit Fabric को स्वीकृत करें। आपके ऐसा करते ही यह पेज अपने आप आगे बढ़ जाएगा।</value>
+  </data>
+  <data name="MonitoringOpenItAgain" xml:space="preserve">
+    <value>इसे फिर से खोलें</value>
+  </data>
+  <data name="MonitoringNotABitApp" xml:space="preserve">
+    <value>{0} यह नहीं बताता कि यह bit platform के टेम्पलेट से बना ऐप है: ऐसा ऐप /.well-known/bit-app/v1.json पर बताता है कि उसका सर्वर कहाँ है।</value>
+  </data>
+  <data name="MonitoringPartsCount" xml:space="preserve">
+    <value>{0} हिस्से</value>
+  </data>
+  <data name="MonitoringNotConfigured" xml:space="preserve">
+    <value>कॉन्फ़िगर नहीं</value>
+  </data>
+  <data name="MonitoringNeedsAttention" xml:space="preserve">
+    <value>ध्यान देने की ज़रूरत</value>
+  </data>
+  <data name="MonitoringAllSystemsOperational" xml:space="preserve">
+    <value>सभी सिस्टम चालू हैं</value>
+  </data>
+  <data name="MonitoringRunningWithDegradedParts" xml:space="preserve">
+    <value>प्रभावित हिस्सों के साथ चल रहा है</value>
+  </data>
+  <data name="MonitoringSomePartsAreFailing" xml:space="preserve">
+    <value>कुछ हिस्से विफल हो रहे हैं</value>
+  </data>
+  <data name="MonitoringEveryPartPassed" xml:space="preserve">
+    <value>आपके ऐप के हर हिस्से ने अपनी जाँच पास कर ली।</value>
+  </data>
+  <data name="MonitoringEveryConfiguredPartPassed" xml:space="preserve">
+    <value>हर कॉन्फ़िगर किया गया हिस्सा पास हुआ। जिन हिस्सों पर "कॉन्फ़िगर नहीं" लिखा है, उन्हें अपने ऐप में कॉन्फ़िगर करें, या उनका इस्तेमाल करने वाला कोड हटा दें।</value>
+  </data>
+  <data name="MonitoringDegradedExplanation" xml:space="preserve">
+    <value>आपका ऐप जवाब दे रहा है, लेकिन नीचे दिए गए हिस्सों पर निर्भर सुविधाएँ धीमी हो सकती हैं या विफल हो सकती हैं। त्रुटियों का विवरण आपके ऐप में ही रहता है।</value>
+  </data>
+  <data name="MonitoringFailingExplanation" xml:space="preserve">
+    <value>विफल हिस्सों पर निर्भर सुविधाएँ काम नहीं करतीं। त्रुटियों का विवरण आपके ऐप में ही रहता है।</value>
+  </data>
+  <data name="MonitoringJustNow" xml:space="preserve">
+    <value>अभी-अभी</value>
+  </data>
+  <data name="MonitoringSecondsAgo" xml:space="preserve">
+    <value>{0} सेकंड पहले</value>
+  </data>
+  <data name="MonitoringMinutesAgo" xml:space="preserve">
+    <value>{0} मिनट पहले</value>
+  </data>
+  <data name="MonitoringHoursAgo" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="MonitoringLessThanOneMs" xml:space="preserve">
+    <value>&lt;1 मि.से.</value>
+  </data>
+  <data name="MonitoringGroupPlatformAbout" xml:space="preserve">
+    <value>जिस पर हर अनुरोध निर्भर करता है: स्टोरेज, डेटाबेस, जॉब्स और एज।</value>
+  </data>
+  <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
+    <value>ऐप लोगों तक कैसे पहुँचता है: ईमेल, SMS, पुश और रियलटाइम।</value>
+  </data>
+  <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
+    <value>बाहरी साइन-इन प्रदाता और बॉट से सुरक्षा।</value>
+  </data>
+  <data name="MonitoringGroupAIAbout" xml:space="preserve">
+    <value>चैटबॉट, सर्च और वॉइस कॉल के पीछे के मॉडल।</value>
+  </data>
+  <data name="MonitoringGroupIntegrationsAbout" xml:space="preserve">
+    <value>वे दूसरी सेवाएँ जिन्हें ऐप कॉल करता है, जैसे पेमेंट गेटवे या मैप।</value>
+  </data>
+  <data name="MonitoringOngoingSince" xml:space="preserve">
+    <value>{0} से जारी है।</value>
+  </data>
+  <data name="MonitoringOpenTheIncident" xml:space="preserve">
+    <value>इंसिडेंट खोलें</value>
+  </data>
+  <data name="MonitoringHistory" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="MonitoringIncidents" xml:space="preserve">
+    <value>इंसिडेंट</value>
+  </data>
+  <data name="MonitoringAlerts" xml:space="preserve">
+    <value>अलर्ट</value>
+  </data>
+  <data name="MonitoringLoadingTheHistory" xml:space="preserve">
+    <value>इतिहास लोड हो रहा है</value>
+  </data>
+  <data name="MonitoringLast90Days" xml:space="preserve">
+    <value>पिछले 90 दिन</value>
+  </data>
+  <data name="MonitoringBarADayHelp" xml:space="preserve">
+    <value>हर दिन के लिए एक बार, आपके समय क्षेत्र में। क्या हुआ, यह देखने के लिए कोई दिन चुनें।</value>
+  </data>
+  <data name="MonitoringMaintenance" xml:space="preserve">
+    <value>रखरखाव</value>
+  </data>
+  <data name="MonitoringNotWatchedYet" xml:space="preserve">
+    <value>अभी निगरानी नहीं</value>
+  </data>
+  <data name="MonitoringUptimeValue" xml:space="preserve">
+    <value>अपटाइम {0}</value>
+  </data>
+  <data name="MonitoringNothingHappenedThatDay" xml:space="preserve">
+    <value>उस दिन कुछ नहीं हुआ: हर हिस्से ने काम किया।</value>
+  </data>
+  <data name="MonitoringNow" xml:space="preserve">
+    <value>अभी</value>
+  </data>
+  <data name="MonitoringDeployed" xml:space="preserve">
+    <value>डिप्लॉय किया गया</value>
+  </data>
+  <data name="MonitoringRestarted" xml:space="preserve">
+    <value>रीस्टार्ट हुआ</value>
+  </data>
+  <data name="MonitoringPartsThatDidNotWork" xml:space="preserve">
+    <value>जो हिस्से काम नहीं कर रहे थे</value>
+  </data>
+  <data name="MonitoringDayNotWatchedYet" xml:space="preserve">
+    <value>{0}, {1}: अभी निगरानी नहीं</value>
+  </data>
+  <data name="MonitoringDayNotInTheReport" xml:space="preserve">
+    <value>{0}, {1}: उस दिन ऐप की रिपोर्ट में नहीं</value>
+  </data>
+  <data name="MonitoringDayDown" xml:space="preserve">
+    <value>{0}, {1}: {2} बंद</value>
+  </data>
+  <data name="MonitoringDayDegraded" xml:space="preserve">
+    <value>{0}, {1}: {2} प्रभावित</value>
+  </data>
+  <data name="MonitoringDayMaintenance" xml:space="preserve">
+    <value>{0}, {1}: रखरखाव</value>
+  </data>
+  <data name="MonitoringDayWorkedAllDay" xml:space="preserve">
+    <value>{0}, {1}: पूरे दिन काम किया</value>
+  </data>
+  <data name="MonitoringLessThanAMinute" xml:space="preserve">
+    <value>एक मिनट से कम</value>
+  </data>
+  <data name="MonitoringDurationMinutes" xml:space="preserve">
+    <value>{0} मिनट</value>
+  </data>
+  <data name="MonitoringDurationHours" xml:space="preserve">
+    <value>{0} घंटे</value>
+  </data>
+  <data name="MonitoringDurationHoursMinutes" xml:space="preserve">
+    <value>{0} घंटे {1} मिनट</value>
+  </data>
+  <data name="MonitoringDurationDaysHours" xml:space="preserve">
+    <value>{0} दिन {1} घंटे</value>
+  </data>
+  <data name="MonitoringLoadingTheIncidents" xml:space="preserve">
+    <value>इंसिडेंट लोड हो रहे हैं</value>
+  </data>
+  <data name="MonitoringNothingToReport" xml:space="preserve">
+    <value>बताने को कुछ नहीं</value>
+  </data>
+  <data name="MonitoringNoIncidentsHelp" xml:space="preserve">
+    <value>जब आपके ऐप का कोई हिस्सा लगातार दो जाँचों में विफल होता है, तो bit Fabric अपने आप यहाँ एक इंसिडेंट खोलता है, आपकी टीम को अलर्ट करता है, और उसके फिर से काम करने पर उसे बंद कर देता है।</value>
+  </data>
+  <data name="MonitoringDuringMaintenance" xml:space="preserve">
+    <value>रखरखाव के दौरान</value>
+  </data>
+  <data name="MonitoringIsOnIt" xml:space="preserve">
+    <value>{0} इसे देख रहे हैं</value>
+  </data>
+  <data name="MonitoringOngoing" xml:space="preserve">
+    <value>जारी</value>
+  </data>
+  <data name="MonitoringResolved" xml:space="preserve">
+    <value>हल हो गया</value>
+  </data>
+  <data name="MonitoringBeganAfterDeploymentAt" xml:space="preserve">
+    <value>यह {1} पर हुए एक डिप्लॉय के {0} बाद शुरू हुआ।</value>
+  </data>
+  <data name="MonitoringIMOnItHelp" xml:space="preserve">
+    <value>अगले अलर्ट रोक देता है, और टीम को बताता है कि आप इसे देख रहे हैं।</value>
+  </data>
+  <data name="MonitoringByBitFabricInEveryLanguage" xml:space="preserve">
+    <value>bit Fabric द्वारा, हर भाषा में</value>
+  </data>
+  <data name="MonitoringBy" xml:space="preserve">
+    <value>{0} द्वारा</value>
+  </data>
+  <data name="MonitoringAddAnUpdate" xml:space="preserve">
+    <value>अपडेट जोड़ें</value>
+  </data>
+  <data name="MonitoringAddAnUpdatePlaceholder" xml:space="preserve">
+    <value>आपको क्या मिला, या आप इसके लिए क्या कर रहे हैं</value>
+  </data>
+  <data name="MonitoringWhereYouAre" xml:space="preserve">
+    <value>आप कहाँ तक पहुँचे हैं</value>
+  </data>
+  <data name="MonitoringPost" xml:space="preserve">
+    <value>पोस्ट करें</value>
+  </data>
+  <data name="MonitoringWhoWasTold" xml:space="preserve">
+    <value>किसे बताया गया</value>
+  </data>
+  <data name="MonitoringInvestigating" xml:space="preserve">
+    <value>जाँच जारी है</value>
+  </data>
+  <data name="MonitoringIdentified" xml:space="preserve">
+    <value>कारण पता चला</value>
+  </data>
+  <data name="MonitoringMonitoringAFix" xml:space="preserve">
+    <value>सुधार की निगरानी</value>
+  </data>
+  <data name="MonitoringPush" xml:space="preserve">
+    <value>पुश</value>
+  </data>
+  <data name="MonitoringSms" xml:space="preserve">
+    <value>SMS</value>
+  </data>
+  <data name="MonitoringWebhook" xml:space="preserve">
+    <value>वेबहुक</value>
+  </data>
+  <data name="MonitoringLoadingTheAlerts" xml:space="preserve">
+    <value>अलर्ट लोड हो रहे हैं</value>
+  </data>
+  <data name="MonitoringWhoHearsAboutAnIncident" xml:space="preserve">
+    <value>किसी इंसिडेंट के बारे में किसे पता चलता है</value>
+  </data>
+  <data name="MonitoringAlertStepsHelp" xml:space="preserve">
+    <value>हर चरण पर एक अलर्ट, अलर्ट की बाढ़ नहीं। "मैं देख रहा हूँ" दबाने से उसके बाद के चरण रुक जाते हैं, और जिन तक भी कोई चरण पहुँचा, उन्हें खत्म होने पर बताया जाता है।</value>
+  </data>
+  <data name="MonitoringNobodyHears" xml:space="preserve">
+    <value>इस प्रोजेक्ट के इंसिडेंट के बारे में किसी को पता नहीं चलता। नीचे किसी को जोड़ें।</value>
+  </data>
+  <data name="MonitoringAtOnce" xml:space="preserve">
+    <value>तुरंत</value>
+  </data>
+  <data name="MonitoringIfNobodyIsOnItYet" xml:space="preserve">
+    <value>अगर अभी तक कोई इसे नहीं देख रहा</value>
+  </data>
+  <data name="MonitoringAddSomeone" xml:space="preserve">
+    <value>किसी को जोड़ें</value>
+  </data>
+  <data name="MonitoringTo" xml:space="preserve">
+    <value>कहाँ</value>
+  </data>
+  <data name="MonitoringWebhookAddress" xml:space="preserve">
+    <value>वेबहुक पता</value>
+  </data>
+  <data name="MonitoringWho" xml:space="preserve">
+    <value>कौन</value>
+  </data>
+  <data name="MonitoringWhen" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="MonitoringANewLaterStep" xml:space="preserve">
+    <value>एक नया बाद वाला चरण</value>
+  </data>
+  <data name="MonitoringWithStep" xml:space="preserve">
+    <value>चरण {0} के साथ</value>
+  </data>
+  <data name="MonitoringWebhookHelp" xml:space="preserve">
+    <value>अपने Slack, Discord या Microsoft Teams चैनल में एक इनकमिंग वेबहुक बनाएँ, और उसका पता यहाँ पेस्ट करें।</value>
+  </data>
+  <data name="MonitoringTeamsWebhookHelp" xml:space="preserve">
+    <value>अपने Teams चैनल में, Workflows खोलें, "Send webhook alerts to a channel" चुनें और जो पता वह देता है उसे यहाँ पेस्ट करें।</value>
+  </data>
+  <data name="MonitoringSendATestAlert" xml:space="preserve">
+    <value>टेस्ट अलर्ट भेजें</value>
+  </data>
+  <data name="MonitoringSent" xml:space="preserve">
+    <value>भेजा गया</value>
+  </data>
+  <data name="MonitoringNoConfirmedEmail" xml:space="preserve">
+    <value>उनका कोई पुष्ट ईमेल पता नहीं है।</value>
+  </data>
+  <data name="MonitoringNoConfirmedPhoneNumber" xml:space="preserve">
+    <value>उनका कोई पुष्ट फ़ोन नंबर नहीं है।</value>
+  </data>
+  <data name="MonitoringAPush" xml:space="preserve">
+    <value>एक पुश नोटिफ़िकेशन</value>
+  </data>
+  <data name="MonitoringAnEmail" xml:space="preserve">
+    <value>एक ईमेल</value>
+  </data>
+  <data name="MonitoringAnSms" xml:space="preserve">
+    <value>एक SMS</value>
+  </data>
+  <data name="MonitoringAWebhook" xml:space="preserve">
+    <value>एक वेबहुक</value>
+  </data>
+  <data name="MonitoringLoadingTheSettings" xml:space="preserve">
+    <value>सेटिंग्स लोड हो रही हैं</value>
+  </data>
+  <data name="MonitoringTheConnection" xml:space="preserve">
+    <value>कनेक्शन</value>
+  </data>
+  <data name="MonitoringApprovedBy" xml:space="preserve">
+    <value>किसने स्वीकृत किया</value>
+  </data>
+  <data name="MonitoringApprovedOn" xml:space="preserve">
+    <value>तारीख</value>
+  </data>
+  <data name="MonitoringReads" xml:space="preserve">
+    <value>पढ़ता है</value>
+  </data>
+  <data name="MonitoringAndNothingElse" xml:space="preserve">
+    <value>और कुछ नहीं</value>
+  </data>
+  <data name="MonitoringMadeWith" xml:space="preserve">
+    <value>किससे बना</value>
+  </data>
+  <data name="MonitoringRunning" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="MonitoringApprovalStopsWorkingHelp" xml:space="preserve">
+    <value>अगर उस व्यक्ति का पासवर्ड बदल जाता है या उसके पास आपके ऐप की हेल्थ रिपोर्ट देखने की अनुमति नहीं रहती, तो यह स्वीकृति काम करना बंद कर देती है। आपको एक अलर्ट मिलेगा, और आपकी टीम में उस अनुमति वाला कोई भी व्यक्ति इसे फिर से जोड़ सकता है।</value>
+  </data>
+  <data name="MonitoringTheProject" xml:space="preserve">
+    <value>प्रोजेक्ट</value>
+  </data>
+  <data name="MonitoringItsTimeZone" xml:space="preserve">
+    <value>इसका समय क्षेत्र</value>
+  </data>
+  <data name="MonitoringTimeZoneHelp" xml:space="preserve">
+    <value>SLA का महीना यहाँ आधी रात से शुरू होता है। इन पेजों पर बाकी हर समय आपके अपने समय क्षेत्र में है।</value>
+  </data>
+  <data name="MonitoringMaintenanceWindows" xml:space="preserve">
+    <value>रखरखाव विंडो</value>
+  </data>
+  <data name="MonitoringMaintenanceWindowsHelp" xml:space="preserve">
+    <value>विंडो के दौरान bit Fabric जाँच करता रहता है, लेकिन किसी को अलर्ट नहीं किया जाता और कुछ भी आपके SLA में नहीं गिना जाता। डिप्लॉय के लिए किसी विंडो की ज़रूरत नहीं: आपका ऐप बंद हुए बिना नए वर्ज़न पर चला जाता है।</value>
+  </data>
+  <data name="MonitoringWhatTheWorkIs" xml:space="preserve">
+    <value>काम क्या है</value>
+  </data>
+  <data name="MonitoringAddAWindow" xml:space="preserve">
+    <value>विंडो जोड़ें</value>
+  </data>
+  <data name="MonitoringYesRemove" xml:space="preserve">
+    <value>हाँ, {0} हटाएँ</value>
+  </data>
+  <data name="MonitoringRemove" xml:space="preserve">
+    <value>{0} हटाएँ</value>
+  </data>
+  <data name="MonitoringSaved" xml:space="preserve">
+    <value>सहेजा गया।</value>
+  </data>
+  <data name="MonitoringEveryWeekday" xml:space="preserve">
+    <value>हर {0}, {1}–{2}</value>
+  </data>
+  <data name="MonitoringIsOnItUpdate" xml:space="preserve">
+    <value>{0} इसे देख रहे हैं।</value>
+  </data>
+  <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
+    <value>bit Fabric द्वारा खोला गया इंसिडेंट अपने आप बंद हो जाता है, जैसे ही उसके हिस्से लगातार दो जाँचें पास कर लेते हैं।</value>
+  </data>
+  <data name="MonitoringWindowEndsAfterItStarts" xml:space="preserve">
+    <value>विंडो शुरू होने के बाद ही खत्म होती है, और साप्ताहिक विंडो उसी हफ़्ते के भीतर।</value>
+  </data>
+  <data name="MonitoringEachAlertNeedsATarget" xml:space="preserve">
+    <value>हर अलर्ट के लिए टीम का एक सदस्य, या एक https वेबहुक पता और उसका प्रकार चाहिए।</value>
+  </data>
+  <data name="MonitoringUnknownTimeZone" xml:space="preserve">
+    <value>यह समय क्षेत्र ज्ञात नहीं है।</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostTitle" xml:space="preserve">
+    <value>bit Fabric अब {0} की हेल्थ नहीं पढ़ पा रहा</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
+    <value>उसकी हेल्थ रिपोर्ट देखने की अनुमति वाले किसी व्यक्ति को इसे फिर से जोड़ना होगा।</value>
+  </data>
+  <data name="MonitoringTestAlertTitle" xml:space="preserve">
+    <value>{0} के लिए एक टेस्ट अलर्ट</value>
+  </data>
+  <data name="MonitoringTestAlertBody" xml:space="preserve">
+    <value>{0} के बारे में bit Fabric के अलर्ट आप तक यहीं पहुँचते हैं।</value>
+  </data>
+  <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
+    <value>खत्म: {0}</value>
+  </data>
+  <data name="MonitoringAskYourAIAgent" xml:space="preserve">
+    <value>अपने AI एजेंट से पूछें: {0}</value>
+  </data>
+  <data name="MonitoringAlertEscalatedBody" xml:space="preserve">
+    <value>{0} बाद भी विफल हो रहा है, और किसी ने नहीं कहा कि वे इसे देख रहे हैं।</value>
+  </data>
+  <data name="MonitoringIncidentPartsJoined" xml:space="preserve">
+    <value>{0} भी विफल हुआ।</value>
+  </data>
+  <data name="MonitoringIncidentResolvedUpdate" xml:space="preserve">
+    <value>{0} फिर से काम कर रहा है। यह {1} चला।</value>
+  </data>
+  <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
+    <value>{0} लगातार दो जाँचों में विफल रहा। यह एक डिप्लॉय के {1} बाद शुरू हुआ।</value>
+  </data>
+  <data name="MonitoringIncidentOpened" xml:space="preserve">
+    <value>{0} लगातार दो जाँचों में विफल रहा।</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
+    <value>{0} जवाब नहीं दे रहा</value>
+  </data>
+  <data name="MonitoringIncidentTitleStoppedWorking" xml:space="preserve">
+    <value>{0} ने काम करना बंद कर दिया</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotWorkingProperly" xml:space="preserve">
+    <value>{0} ठीक से काम नहीं कर रहा</value>
+  </data>
+  <data name="MonitoringPartsAnd" xml:space="preserve">
+    <value>{0} और {1}</value>
+  </data>
+  <data name="MonitoringDurationOneDayHours" xml:space="preserve">
+    <value>1 दिन {0} घंटे</value>
+  </data>
+  <data name="MonitoringDot" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="MonitoringPartsSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="MonitoringAlertProblemFailed" xml:space="preserve">
+    <value>भेजना विफल रहा।</value>
+  </data>
+  <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
+    <value>उनका कोई भी डिवाइस bit Fabric की सूचनाओं की अनुमति नहीं देता।</value>
+  </data>
+  <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
+    <value>webhook का पता मान्य नहीं है।</value>
+  </data>
+  <data name="MonitoringAlertProblemWebhookRefused" xml:space="preserve">
+    <value>webhook ने HTTP {0} लौटाया।</value>
+  </data>
+  <data name="MonitoringWhereYourAppIsCheckedFrom" xml:space="preserve">
+    <value>आपका ऐप कहाँ से जाँचा जाता है</value>
+  </data>
+  <data name="MonitoringNetworkAbout" xml:space="preserve">
+    <value>जर्मनी में bit Fabric का सर्वर हर मिनट आपके ऐप की हेल्थ रिपोर्ट पढ़ता है। bitplatform Network आपके चुने हुए हर स्थान से हर मिनट आपके होम पेज का समय मापता है, ठीक वैसे ही जैसे वहाँ कोई विज़िटर उसका इंतज़ार करता है। यह केवल वही खोलता है जो कोई भी विज़िटर खोल सकता है, इसलिए आपके ऐप की स्वीकृति कभी bit Fabric से बाहर नहीं जाती।</value>
+  </data>
+  <data name="MonitoringLocationGermany" xml:space="preserve">
+    <value>जर्मनी</value>
+  </data>
+  <data name="MonitoringGermanyAbout" xml:space="preserve">
+    <value>bit Fabric का अपना सर्वर, जो हेल्थ रिपोर्ट पढ़ता है। हमेशा चालू।</value>
+  </data>
+  <data name="MonitoringOnTheNetwork" xml:space="preserve">
+    <value>bitplatform Network पर</value>
+  </data>
+  <data name="MonitoringLocationWesternNorthAmerica" xml:space="preserve">
+    <value>पश्चिमी उत्तरी अमेरिका</value>
+  </data>
+  <data name="MonitoringLocationEasternNorthAmerica" xml:space="preserve">
+    <value>पूर्वी उत्तरी अमेरिका</value>
+  </data>
+  <data name="MonitoringLocationWesternEurope" xml:space="preserve">
+    <value>पश्चिमी यूरोप</value>
+  </data>
+  <data name="MonitoringLocationEasternEurope" xml:space="preserve">
+    <value>पूर्वी यूरोप</value>
+  </data>
+  <data name="MonitoringLocationAsiaPacific" xml:space="preserve">
+    <value>एशिया-प्रशांत</value>
+  </data>
+  <data name="MonitoringLocationNortheastAsiaPacific" xml:space="preserve">
+    <value>उत्तर-पूर्वी एशिया-प्रशांत</value>
+  </data>
+  <data name="MonitoringLocationSoutheastAsiaPacific" xml:space="preserve">
+    <value>दक्षिण-पूर्वी एशिया-प्रशांत</value>
+  </data>
+  <data name="MonitoringLocationOceania" xml:space="preserve">
+    <value>ओशिनिया</value>
+  </data>
+  <data name="MonitoringSaveLocations" xml:space="preserve">
+    <value>स्थान सहेजें</value>
+  </data>
+  <data name="MonitoringLocationHelp" xml:space="preserve">
+    <value>स्थान वह जगह है जहाँ से जाँच चलाने के लिए कहा जाता है। हर रीडिंग उस डेटा सेंटर का नाम बताती है जहाँ वह असल में चली, जो लगभग हमेशा उसी क्षेत्र में होता है।</value>
+  </data>
+  <data name="MonitoringLocationsSaved" xml:space="preserve">
+    <value>स्थान सहेज लिए गए। उनकी पहली रीडिंग एक-दो मिनट में आ जाएगी।</value>
+  </data>
+  <data name="MonitoringNoReadingInTheLastHour" xml:space="preserve">
+    <value>पिछले एक घंटे में अभी तक कोई रीडिंग नहीं।</value>
+  </data>
+  <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
+    <value>डेटा सेंटर {1} से {0}, {2}</value>
+  </data>
+  <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
+    <value>डेटा सेंटर {0} से कोई जवाब नहीं, {1}</value>
+  </data>
+  <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
+    <value>bitplatform Network में ऐसा कोई स्थान नहीं है।</value>
+  </data>
+  <data name="MonitoringLoadingTheStatusPage" xml:space="preserve">
+    <value>स्टेटस पेज लोड हो रहा है</value>
+  </data>
+  <data name="MonitoringPostOnThePage" xml:space="preserve">
+    <value>पेज पर पोस्ट करें</value>
+  </data>
+  <data name="MonitoringWhat" xml:space="preserve">
+    <value>क्या</value>
+  </data>
+  <data name="MonitoringANewIncident" xml:space="preserve">
+    <value>नया इंसिडेंट</value>
+  </data>
+  <data name="MonitoringAnAnnouncement" xml:space="preserve">
+    <value>एक घोषणा</value>
+  </data>
+  <data name="MonitoringAnUpdateTo" xml:space="preserve">
+    <value>इस पर अपडेट: {0}</value>
+  </data>
+  <data name="MonitoringImpact" xml:space="preserve">
+    <value>असर</value>
+  </data>
+  <data name="MonitoringOutage" xml:space="preserve">
+    <value>आउटेज</value>
+  </data>
+  <data name="MonitoringWhichParts" xml:space="preserve">
+    <value>कौन-से हिस्से</value>
+  </data>
+  <data name="MonitoringNoneInParticular" xml:space="preserve">
+    <value>कोई खास नहीं</value>
+  </data>
+  <data name="MonitoringMainLanguageName" xml:space="preserve">
+    <value>{0} (मुख्य)</value>
+  </data>
+  <data name="MonitoringWhatYouTellTheAppsUsers" xml:space="preserve">
+    <value>आप ऐप के यूज़र्स को क्या बताते हैं</value>
+  </data>
+  <data name="MonitoringDraftOtherLanguagesWithAI" xml:space="preserve">
+    <value>बाकी भाषाओं का ड्राफ़्ट AI से बनाएँ</value>
+  </data>
+  <data name="MonitoringTellThePagesFollowers" xml:space="preserve">
+    <value>पेज के {0} फ़ॉलोअर्स को बताएँ</value>
+  </data>
+  <data name="MonitoringReviewADraftHelp" xml:space="preserve">
+    <value>पोस्ट करने से पहले ड्राफ़्ट जाँच लें। जिस भाषा में आपने नहीं लिखा, उसके पाठक को मुख्य भाषा वाला टेक्स्ट एक नोट के साथ दिखता है।</value>
+  </data>
+  <data name="MonitoringThePage" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="MonitoringVisitorsSeeIt" xml:space="preserve">
+    <value>विज़िटर इसे देखते हैं</value>
+  </data>
+  <data name="MonitoringOnlyYourTeamSeesIt" xml:space="preserve">
+    <value>इसे सिर्फ़ आपकी टीम देखती है</value>
+  </data>
+  <data name="MonitoringMainLanguage" xml:space="preserve">
+    <value>मुख्य भाषा</value>
+  </data>
+  <data name="MonitoringAlsoWrittenIn" xml:space="preserve">
+    <value>इन भाषाओं में भी</value>
+  </data>
+  <data name="MonitoringNoOtherLanguage" xml:space="preserve">
+    <value>कोई और भाषा नहीं</value>
+  </data>
+  <data name="MonitoringStatusPageWordsHelp" xml:space="preserve">
+    <value>इसके अपने शब्द, जैसे "सभी सिस्टम चालू हैं", bit Fabric की सभी भाषाओं में आते हैं; विज़िटर अपनी भाषा चुनते हैं। आप जो पोस्ट करते हैं, वह उन्हीं भाषाओं में दिखता है जिनमें आप उसे लिखते हैं।</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThem" xml:space="preserve">
+    <value>ऐप के हिस्से, जैसे आपके यूज़र्स उन्हें जानते हैं</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
+    <value>हर हिस्सा हेल्थ रिपोर्ट की जाँचों से बना है: उनमें से किसी एक से जुड़ा इंसिडेंट उसी हिस्से पर दिखता है।</value>
+  </data>
+  <data name="MonitoringNameIn" xml:space="preserve">
+    <value>नाम ({0})</value>
+  </data>
+  <data name="MonitoringNoCheck" xml:space="preserve">
+    <value>कोई जाँच नहीं</value>
+  </data>
+  <data name="MonitoringAddAPart" xml:space="preserve">
+    <value>हिस्सा जोड़ें</value>
+  </data>
+  <data name="MonitoringOnYourOwnAddress" xml:space="preserve">
+    <value>आपके अपने पते पर</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUp" xml:space="preserve">
+    <value>आपके अपने पते पर स्टेटस पेज इस सर्वर पर अभी सेट अप नहीं हैं। तब तक पेज bit Fabric के पते पर है।</value>
+  </data>
+  <data name="MonitoringConnect" xml:space="preserve">
+    <value>कनेक्ट करें</value>
+  </data>
+  <data name="MonitoringAddACnameRecord" xml:space="preserve">
+    <value>{0} के लिए एक CNAME रिकॉर्ड जोड़ें जो {1} की ओर इशारा करे। Cloudflare उसे जाँचता है और उसका सर्टिफ़िकेट जारी करता है, जिसमें कुछ मिनट लगते हैं।</value>
+  </data>
+  <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>यह साबित करने के लिए कि {0} आपका है, यह TXT रिकॉर्ड वहाँ जोड़ें जहाँ आपके डोमेन का DNS प्रबंधित होता है, फिर दोबारा जाँचें। मिल जाने के बाद आप एक CNAME रिकॉर्ड जोड़ेंगे।</value>
+  </data>
+  <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>रिकॉर्ड का नाम</value>
+  </data>
+  <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>रिकॉर्ड का मान</value>
+  </data>
+  <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>अभी सत्यापित नहीं</value>
+  </data>
+  <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>{0} पर अभी तक कोई TXT रिकॉर्ड यह मान नहीं रखता। DNS बदलाव को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर कोशिश करें।</value>
+  </data>
+  <data name="MonitoringWaitingState" xml:space="preserve">
+    <value>इंतज़ार: {0}</value>
+  </data>
+  <data name="MonitoringCheckAgain" xml:space="preserve">
+    <value>फिर से जाँचें</value>
+  </data>
+  <data name="MonitoringDisconnect" xml:space="preserve">
+    <value>डिस्कनेक्ट करें</value>
+  </data>
+  <data name="MonitoringFollowersBelongToAddress" xml:space="preserve">
+    <value>फ़ॉलोअर्स उसी पते से जुड़े रहते हैं जिससे उन्होंने फ़ॉलो किया: लोगों के पेज फ़ॉलो करने से पहले पता तय कर लें।</value>
+  </data>
+  <data name="MonitoringInYourAppAndElsewhere" xml:space="preserve">
+    <value>आपके ऐप में और कहीं और</value>
+  </data>
+  <data name="MonitoringEmbedLabel" xml:space="preserve">
+    <value>आपके ऐप में एक बार, सिर्फ़ तब जब कुछ गड़बड़ हो</value>
+  </data>
+  <data name="MonitoringBadgeLabel" xml:space="preserve">
+    <value>आपकी README के लिए एक बैज</value>
+  </data>
+  <data name="MonitoringPosted" xml:space="preserve">
+    <value>पोस्ट हो गया।</value>
+  </data>
+  <data name="MonitoringAppStatus" xml:space="preserve">
+    <value>{0} का स्टेटस</value>
+  </data>
+  <data name="MonitoringStatusPageDescription" xml:space="preserve">
+    <value>{0} अभी काम कर रहा है या नहीं, इसके इंसिडेंट और पिछले 90 दिन।</value>
+  </data>
+  <data name="MonitoringFollowing" xml:space="preserve">
+    <value>फ़ॉलो कर रहे हैं</value>
+  </data>
+  <data name="MonitoringBrowserDidNotAllowNotifications" xml:space="preserve">
+    <value>आपके ब्राउज़र ने नोटिफ़िकेशन की अनुमति नहीं दी।</value>
+  </data>
+  <data name="MonitoringAddToHomeScreenFirst" xml:space="preserve">
+    <value>iPhone या iPad पर, पहले इस पेज को अपनी होम स्क्रीन पर जोड़ें, फिर उसे वहीं से खोलें।</value>
+  </data>
+  <data name="MonitoringGetNotified" xml:space="preserve">
+    <value>सूचना पाएँ</value>
+  </data>
+  <data name="MonitoringGoTo" xml:space="preserve">
+    <value>{0} पर जाएँ</value>
+  </data>
+  <data name="MonitoringCheckedEveryMinuteLastAt" xml:space="preserve">
+    <value>हर मिनट जाँचा जाता है · आख़िरी बार {0}</value>
+  </data>
+  <data name="MonitoringEveryPartOf" xml:space="preserve">
+    <value>{0} के सभी हिस्से</value>
+  </data>
+  <data name="MonitoringUptimeOverTheLast90Days" xml:space="preserve">
+    <value>पिछले 90 दिनों का अपटाइम</value>
+  </data>
+  <data name="MonitoringPart90Days" xml:space="preserve">
+    <value>{0}, 90 दिन</value>
+  </data>
+  <data name="Monitoring90DaysAgo" xml:space="preserve">
+    <value>90 दिन पहले</value>
+  </data>
+  <data name="MonitoringUptimePercent" xml:space="preserve">
+    <value>{0} अपटाइम</value>
+  </data>
+  <data name="MonitoringOperational" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="MonitoringUptime90Days" xml:space="preserve">
+    <value>अपटाइम, 90 दिन</value>
+  </data>
+  <data name="MonitoringTypicalResponseTime" xml:space="preserve">
+    <value>आम रिस्पॉन्स टाइम</value>
+  </data>
+  <data name="MonitoringForVisitors" xml:space="preserve">
+    <value>विज़िटरों के लिए</value>
+  </data>
+  <data name="MonitoringForVisitorsHelp" xml:space="preserve">
+    <value>होम पेज, जैसा विज़िटरों को मिलता है, आपके ऐप के आगे लगे कैश के ज़रिए।</value>
+  </data>
+  <data name="MonitoringServerTime" xml:space="preserve">
+    <value>सर्वर</value>
+  </data>
+  <data name="MonitoringHomePageForVisitors" xml:space="preserve">
+    <value>विज़िटरों के लिए होम पेज</value>
+  </data>
+  <data name="MonitoringTypicalForVisitors" xml:space="preserve">
+    <value>विज़िटरों के लिए सामान्य</value>
+  </data>
+  <data name="MonitoringTypicalServerTime" xml:space="preserve">
+    <value>सामान्य सर्वर समय</value>
+  </data>
+  <data name="MonitoringConnectedVisitorsAndServer" xml:space="preserve">
+    <value>विज़िटरों के लिए {0} ({1} सर्वर)</value>
+  </data>
+  <data name="MonitoringPastIncidents" xml:space="preserve">
+    <value>पिछले इंसिडेंट</value>
+  </data>
+  <data name="MonitoringNoIncidents" xml:space="preserve">
+    <value>कोई इंसिडेंट नहीं।</value>
+  </data>
+  <data name="MonitoringOtherWaysToFollow" xml:space="preserve">
+    <value>फ़ॉलो करने के दूसरे तरीके</value>
+  </data>
+  <data name="MonitoringMaintenanceCalendar" xml:space="preserve">
+    <value>मेंटेनेंस कैलेंडर</value>
+  </data>
+  <data name="MonitoringContactSupport" xml:space="preserve">
+    <value>सपोर्ट से संपर्क करें</value>
+  </data>
+  <data name="MonitoringTimesAreIn" xml:space="preserve">
+    <value>समय {0} के अनुसार हैं।</value>
+  </data>
+  <data name="MonitoringWatchedBy" xml:space="preserve">
+    <value>निगरानी:</value>
+  </data>
+  <data name="MonitoringSomePartsAreDown" xml:space="preserve">
+    <value>कुछ हिस्से बंद हैं</value>
+  </data>
+  <data name="MonitoringSomePartsAreNotWorkingProperly" xml:space="preserve">
+    <value>कुछ हिस्से ठीक से काम नहीं कर रहे</value>
+  </data>
+  <data name="MonitoringWeCannotCheckRightNow" xml:space="preserve">
+    <value>हम अभी जाँच नहीं कर पा रहे</value>
+  </data>
+  <data name="MonitoringUnderMaintenance" xml:space="preserve">
+    <value>मेंटेनेंस जारी है</value>
+  </data>
+  <data name="MonitoringDayNoData" xml:space="preserve">
+    <value>{0}, {1}: कोई डेटा नहीं</value>
+  </data>
+  <data name="MonitoringDayOutageMinutes" xml:space="preserve">
+    <value>{0}, {1}: {2} मिनट आउटेज</value>
+  </data>
+  <data name="MonitoringDayDegradedMinutes" xml:space="preserve">
+    <value>{0}, {1}: {2} मिनट प्रभावित</value>
+  </data>
+  <data name="MonitoringDayNoIncidents" xml:space="preserve">
+    <value>{0}, {1}: कोई इंसिडेंट नहीं</value>
+  </data>
+  <data name="MonitoringComponentWebsiteAndApp" xml:space="preserve">
+    <value>वेबसाइट और ऐप</value>
+  </data>
+  <data name="MonitoringComponentSignIn" xml:space="preserve">
+    <value>साइन-इन</value>
+  </data>
+  <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
+    <value>ईमेल, SMS और नोटिफ़िकेशन</value>
+  </data>
+  <data name="MonitoringComponentAIAssistant" xml:space="preserve">
+    <value>AI असिस्टेंट</value>
+  </data>
+  <data name="MonitoringComponentConnectedServices" xml:space="preserve">
+    <value>जुड़ी हुई सेवाएँ</value>
+  </data>
+  <data name="MonitoringInvalidStatusPageAddress" xml:space="preserve">
+    <value>पते में सिर्फ़ छोटे अक्षर, अंक और हाइफ़न होते हैं।</value>
+  </data>
+  <data name="MonitoringStatusPageAddressTaken" xml:space="preserve">
+    <value>किसी दूसरे स्टेटस पेज का यही पता है।</value>
+  </data>
+  <data name="MonitoringStatusPageNeedsALanguage" xml:space="preserve">
+    <value>पेज के लिए कम से कम एक भाषा ज़रूरी है।</value>
+  </data>
+  <data name="MonitoringComponentNeedsAName" xml:space="preserve">
+    <value>हर हिस्से का पेज की मुख्य भाषा में नाम होना ज़रूरी है।</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUpOnServer" xml:space="preserve">
+    <value>आपके अपने पते पर स्टेटस पेज इस सर्वर पर अभी सेट अप नहीं हैं।</value>
+  </data>
+  <data name="MonitoringUseYourOwnHostName" xml:space="preserve">
+    <value>अपना खुद का होस्ट नेम इस्तेमाल करें, जैसे status.yourapp.com।</value>
+  </data>
+  <data name="MonitoringHostNameTaken" xml:space="preserve">
+    <value>कोई दूसरा स्टेटस पेज यही होस्ट नेम इस्तेमाल करता है।</value>
+  </data>
+  <data name="MonitoringWriteInTheMainLanguage" xml:space="preserve">
+    <value>इसे कम से कम पेज की मुख्य भाषा में लिखें।</value>
+  </data>
+  <data name="MonitoringDraftingNeedsAI" xml:space="preserve">
+    <value>दूसरी भाषाओं में ड्राफ़्ट के लिए इस सर्वर पर AI सेट अप होना ज़रूरी है।</value>
+  </data>
+  <data name="MonitoringCloudflareRefusedHostName" xml:space="preserve">
+    <value>Cloudflare ने होस्ट नेम स्वीकार नहीं किया: {0}</value>
+  </data>
+  <data name="MonitoringFeedDescription" xml:space="preserve">
+    <value>{0} के इंसिडेंट और घोषणाएँ</value>
+  </data>
+  <data name="MonitoringSummaryAllSystemsOperational" xml:space="preserve">
+    <value>सभी सिस्टम चालू हैं</value>
+  </data>
+  <data name="MonitoringMaintenanceOf" xml:space="preserve">
+    <value>{0} का मेंटेनेंस</value>
+  </data>
+  <data name="MonitoringComponentName" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="MonitoringHostnameActive" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="MonitoringSla" xml:space="preserve">
+    <value>SLA</value>
+  </data>
+  <data name="MonitoringSlaLoading" xml:space="preserve">
+    <value>SLA लोड हो रहा है</value>
+  </data>
+  <data name="MonitoringSlaPdfOf" xml:space="preserve">
+    <value>{0} का PDF</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityInSoFar" xml:space="preserve">
+    <value>{0} में उपलब्धता, अब तक</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityIn" xml:space="preserve">
+    <value>{0} में उपलब्धता</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYetHelp" xml:space="preserve">
+    <value>अभी कुछ नहीं गिना गया: bit Fabric ने इस महीने आपके ऐप की निगरानी नहीं की।</value>
+  </data>
+  <data name="MonitoringSlaMeetsYourPromise" xml:space="preserve">
+    <value>आपका {0} का वादा पूरा</value>
+  </data>
+  <data name="MonitoringSlaBelowYourPromise" xml:space="preserve">
+    <value>आपके {0} के वादे से कम</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAffordThisMonth" xml:space="preserve">
+    <value>इस महीने बचा हुआ डाउनटाइम</value>
+  </data>
+  <data name="MonitoringSlaDowntimeLeftOverThatMonth" xml:space="preserve">
+    <value>उस महीने बचा हुआ डाउनटाइम</value>
+  </data>
+  <data name="MonitoringSlaErrorBudgetLeft" xml:space="preserve">
+    <value>बचा हुआ एरर बजट</value>
+  </data>
+  <data name="MonitoringSlaUsedOf" xml:space="preserve">
+    <value>{1} में से {0} इस्तेमाल हुआ</value>
+  </data>
+  <data name="MonitoringSlaServiceCredit" xml:space="preserve">
+    <value>सर्विस क्रेडिट</value>
+  </data>
+  <data name="MonitoringSlaCreditBack" xml:space="preserve">
+    <value>{0}% वापस</value>
+  </data>
+  <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
+    <value>आपके अनुबंध में {0} से कम</value>
+  </data>
+  <data name="MonitoringSlaNoCredit" xml:space="preserve">
+    <value>कोई नहीं</value>
+  </data>
+  <data name="MonitoringSlaCreditsNotSet" xml:space="preserve">
+    <value>आपके अनुबंध के क्रेडिट सेट नहीं हैं</value>
+  </data>
+  <data name="MonitoringSlaAboveEveryTier" xml:space="preserve">
+    <value>आपके अनुबंध के हर स्तर से ऊपर</value>
+  </data>
+  <data name="MonitoringSlaLast12Months" xml:space="preserve">
+    <value>पिछले 12 महीने</value>
+  </data>
+  <data name="MonitoringSlaMonthsAriaLabel" xml:space="preserve">
+    <value>आपके वादे की तुलना में हर महीने की उपलब्धता</value>
+  </data>
+  <data name="MonitoringSlaMonthNotWatched" xml:space="preserve">
+    <value>{0}: निगरानी नहीं हुई</value>
+  </data>
+  <data name="MonitoringSlaMonthAvailability" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MonitoringSlaMonthsHelp" xml:space="preserve">
+    <value>डैश वाली रेखा आपका वादा है। किसी महीने की रिपोर्ट देखने के लिए उसे चुनें।</value>
+  </data>
+  <data name="MonitoringSlaHowItsCounted" xml:space="preserve">
+    <value>इसकी गिनती कैसे होती है</value>
+  </data>
+  <data name="MonitoringSlaHowItsCountedHelp" xml:space="preserve">
+    <value>महीने का हर मिनट गिना जाता है, सिवाय आपके घोषित रखरखाव के, bit Fabric के आपके ऐप की निगरानी शुरू करने से पहले के समय के, और उस समय के जब वह आपके ऐप की हेल्थ नहीं पढ़ सका। महीने प्रोजेक्ट के समय क्षेत्र, {0}, में आधी रात से शुरू होते हैं।</value>
+  </data>
+  <data name="MonitoringSlaAppDownCountsInFull" xml:space="preserve">
+    <value>ऐप डाउन: पूरा गिना जाता है</value>
+  </data>
+  <data name="MonitoringSlaPartFailingCountsAs" xml:space="preserve">
+    <value>बाकी के चलते हुए किसी हिस्से का विफल होना इतना गिना जाता है:</value>
+  </data>
+  <data name="MonitoringSlaSlowCountsAs" xml:space="preserve">
+    <value>धीमा पर काम करता हुआ इतना गिना जाता है:</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceDoesntCount" xml:space="preserve">
+    <value>घोषित रखरखाव: नहीं गिना जाता</value>
+  </data>
+  <data name="MonitoringSlaFormula" xml:space="preserve">
+    <value>उपलब्धता = (गिना गया − डाउन − {0} × आंशिक − {1} × धीमा) ÷ गिना गया</value>
+  </data>
+  <data name="MonitoringSlaMonthMinutes" xml:space="preserve">
+    <value>{0}: {1} गिने गए, {2} डाउन, {3} आंशिक डाउन, {4} धीमे।</value>
+  </data>
+  <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
+    <value>Atlassian Statuspage और GitHub आंशिक आउटेज को 30% गिनते हैं। आपके ऐप की हेल्थ रिपोर्ट अभी धीमे और ठीक चलते में फ़र्क नहीं कर पाती, इसलिए फ़िलहाल कुछ भी धीमा नहीं गिना जाता। आप जो भी चुनें, वह हर रिपोर्ट पर छपता है।</value>
+  </data>
+  <data name="MonitoringSlaEachPartIn" xml:space="preserve">
+    <value>{0} में आपके ऐप का हर हिस्सा</value>
+  </data>
+  <data name="MonitoringSlaPartAsYourAppCallsIt" xml:space="preserve">
+    <value>हिस्सा, जैसा आपका ऐप उसे कहता है</value>
+  </data>
+  <data name="MonitoringSlaAvailability" xml:space="preserve">
+    <value>उपलब्धता</value>
+  </data>
+  <data name="MonitoringSlaDown" xml:space="preserve">
+    <value>डाउन</value>
+  </data>
+  <data name="MonitoringSlaPartly" xml:space="preserve">
+    <value>आंशिक</value>
+  </data>
+  <data name="MonitoringSlaAsAWhole" xml:space="preserve">
+    <value>{0}, कुल मिलाकर</value>
+  </data>
+  <data name="MonitoringSlaPartsHelp" xml:space="preserve">
+    <value>कोई हिस्सा तब डाउन होता है जब वह विफल हो रहा हो या आपका पूरा ऐप डाउन हो, और तब आंशिक डाउन जब वह कोई समस्या बताए पर काम करता रहे।</value>
+  </data>
+  <data name="MonitoringSlaServiceCreditsHelp" xml:space="preserve">
+    <value>जब कोई महीना कम पड़ता है, तो आप अपने अनुबंध के अनुसार क्या लौटाते हैं। रिपोर्ट यह आपके ग्राहक को दिखाती है।</value>
+  </data>
+  <data name="MonitoringSlaBelowInPercent" xml:space="preserve">
+    <value>इससे कम, % में</value>
+  </data>
+  <data name="MonitoringSlaBackInPercent" xml:space="preserve">
+    <value>वापसी, % में</value>
+  </data>
+  <data name="MonitoringSlaAddATier" xml:space="preserve">
+    <value>स्तर जोड़ें</value>
+  </data>
+  <data name="MonitoringSlaNoCreditsYet" xml:space="preserve">
+    <value>अभी कोई नहीं। अपने अनुबंध के क्रेडिट जोड़ें, और हर रिपोर्ट बताएगी कि कोई महीना किस स्तर में आता है।</value>
+  </data>
+  <data name="MonitoringSlaBelow" xml:space="preserve">
+    <value>{0} से कम</value>
+  </data>
+  <data name="MonitoringSlaChangeTheCredits" xml:space="preserve">
+    <value>क्रेडिट बदलें</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOf" xml:space="preserve">
+    <value>{0} की गिनती से बाहर</value>
+  </data>
+  <data name="MonitoringSlaNoMaintenanceThisMonth" xml:space="preserve">
+    <value>इस महीने कोई रखरखाव नहीं।</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} से {1} तक · {2} नहीं गिना गया</value>
+  </data>
+  <data name="MonitoringSlaNoReading" xml:space="preserve">
+    <value>{0} आपके ऐप की हेल्थ की कोई रीडिंग नहीं, जैसे जब उसे फिर से कनेक्ट करना ज़रूरी था।</value>
+  </data>
+  <data name="MonitoringSlaBeforeWatched" xml:space="preserve">
+    <value>{0} bit Fabric के आपके ऐप की निगरानी शुरू करने से पहले।</value>
+  </data>
+  <data name="MonitoringDurationDays" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
+  <data name="MonitoringSlaPdfTitle" xml:space="preserve">
+    <value>{0}: {1} की SLA रिपोर्ट</value>
+  </data>
+  <data name="MonitoringSlaPdfFooter" xml:space="preserve">
+    <value>bit Fabric द्वारा {0}, {1} को बनाया गया · bitfabric.co</value>
+  </data>
+  <data name="MonitoringSlaPdfPage" xml:space="preserve">
+    <value>पेज {0}</value>
+  </data>
+  <data name="MonitoringSlaReport" xml:space="preserve">
+    <value>SLA रिपोर्ट</value>
+  </data>
+  <data name="MonitoringSlaSoFar" xml:space="preserve">
+    <value>{0}, अब तक</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthRuns" xml:space="preserve">
+    <value>{0}. महीना {1} की आधी रात से {2} की आधी रात तक चलता है, {3}।</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYet" xml:space="preserve">
+    <value>अभी कुछ नहीं गिना गया</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAfford" xml:space="preserve">
+    <value>बचा हुआ डाउनटाइम</value>
+  </data>
+  <data name="MonitoringSlaPdfFormula" xml:space="preserve">
+    <value>उपलब्धता = (गिना गया − डाउन − {0} × आंशिक डाउन − {1} × धीमा) ÷ गिना गया</value>
+  </data>
+  <data name="MonitoringSlaPdfHowItsCounted" xml:space="preserve">
+    <value>महीने का हर मिनट गिना जाता है, सिवाय आपके घोषित रखरखाव के, bit Fabric के आपके ऐप की निगरानी शुरू करने से पहले के समय के, और उस समय के जब वह आपके ऐप की हेल्थ नहीं पढ़ सका। ऐप डाउन होना पूरा गिना जाता है; बाकी के चलते हुए किसी हिस्से का विफल होना {0}% डाउन गिना जाता है; धीमा पर काम करता हुआ {1}% गिना जाता है।</value>
+  </data>
+  <data name="MonitoringSlaPdfThisMonth" xml:space="preserve">
+    <value>इस महीने: {0} गिने गए, {1} डाउन, {2} आंशिक डाउन, {3} धीमे।</value>
+  </data>
+  <data name="MonitoringSlaEachPart" xml:space="preserve">
+    <value>आपके ऐप का हर हिस्सा</value>
+  </data>
+  <data name="MonitoringSlaPartlyDown" xml:space="preserve">
+    <value>आंशिक डाउन</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthsHelp" xml:space="preserve">
+    <value>डैश वाली रेखा आपका {0} का वादा है; खाली महीना वह है जिसकी bit Fabric ने निगरानी नहीं की।</value>
+  </data>
+  <data name="MonitoringSlaPdfNoCredits" xml:space="preserve">
+    <value>कोई सेट नहीं है। मालिक इन्हें प्रोजेक्ट के SLA टैब में जोड़ सकता है।</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOfTheCount" xml:space="preserve">
+    <value>गिनती से बाहर</value>
+  </data>
+  <data name="MonitoringSlaPdfMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} से {1} तक, {2} · {3} नहीं गिना गया</value>
+  </data>
+  <data name="MonitoringSlaInvalidTarget" xml:space="preserve">
+    <value>वादा 0 से ज़्यादा और 100 से कम का प्रतिशत होता है।</value>
+  </data>
+  <data name="MonitoringSlaInvalidWeight" xml:space="preserve">
+    <value>भार एक मिनट के कुछ भी नहीं से लेकर पूरे मिनट तक गिना जाता है।</value>
+  </data>
+  <data name="MonitoringSlaInvalidCredits" xml:space="preserve">
+    <value>हर क्रेडिट अपनी उपलब्धता से नीचे 0% से ज़्यादा और अधिकतम 100% लौटाता है, ज़्यादा से ज़्यादा {0} क्रेडिट तक।</value>
+  </data>
+  <data name="MonitoringSlaMonthOutOfRange" xml:space="preserve">
+    <value>SLA रिपोर्ट पिछले {0} महीनों में से किसी एक की होती है।</value>
+  </data>
+  <data name="MonitoringAnotherSiteOfYoursSuchAsAWordPress" xml:space="preserve">
+    <value>आपकी कोई और साइट, जैसे WordPress ब्लॉग? उसे अपने bit ऐप की HealthChecks:Websites सेटिंग में जोड़ें, और bit Fabric आपके ऐप के साथ उसकी भी निगरानी करता है।</value>
+  </data>
+  <data name="MonitoringScans" xml:space="preserve">
+    <value>स्कैन</value>
+  </data>
+  <data name="MonitoringScanSecurity" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="MonitoringScanSeo" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificate" xml:space="preserve">
+    <value>डोमेन और सर्टिफ़िकेट</value>
+  </data>
+  <data name="MonitoringScanPerformance" xml:space="preserve">
+    <value>परफ़ॉर्मेंस</value>
+  </data>
+  <data name="MonitoringScanAccessibility" xml:space="preserve">
+    <value>एक्सेसिबिलिटी</value>
+  </data>
+  <data name="MonitoringScanSecurityAbout" xml:space="preserve">
+    <value>हेडर, कुकी, HTTPS और आपके ऐप के वे हिस्से जिन्हें साइन इन माँगना चाहिए।</value>
+  </data>
+  <data name="MonitoringScanSeoAbout" xml:space="preserve">
+    <value>आपका होम पेज और आपके sitemap के 10 तक पेज, जैसे कोई सर्च इंजन उन्हें पढ़ता है।</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificateAbout" xml:space="preserve">
+    <value>आपके TLS सर्टिफ़िकेट और आपके डोमेन का रजिस्ट्रेशन कब समाप्त होते हैं।</value>
+  </data>
+  <data name="MonitoringScansRunNow" xml:space="preserve">
+    <value>अभी स्कैन चलाएँ</value>
+  </data>
+  <data name="MonitoringScansRunAgainIn" xml:space="preserve">
+    <value>आप इन्हें {0} मिनट में फिर से चला सकते हैं।</value>
+  </data>
+  <data name="MonitoringScansRunNowLimit" xml:space="preserve">
+    <value>हाथ से स्कैन हर {0} मिनट में अधिकतम एक बार चलते हैं। {1} मिनट में फिर से कोशिश करें।</value>
+  </data>
+  <data name="MonitoringScansStarted" xml:space="preserve">
+    <value>स्कैन शुरू हो गए हैं। उनके नतीजे कुछ ही मिनटों में यहाँ दिखेंगे।</value>
+  </data>
+  <data name="MonitoringScansLoading" xml:space="preserve">
+    <value>स्कैन लोड हो रहे हैं</value>
+  </data>
+  <data name="MonitoringScanNotRun" xml:space="preserve">
+    <value>नहीं चला</value>
+  </data>
+  <data name="MonitoringScanNotRunYet" xml:space="preserve">
+    <value>अभी तक नहीं चला</value>
+  </data>
+  <data name="MonitoringScanQueued" xml:space="preserve">
+    <value>चलने की प्रतीक्षा में</value>
+  </data>
+  <data name="MonitoringScanRunning" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="MonitoringScanCouldNotReach" xml:space="preserve">
+    <value>bit Fabric आपके ऐप तक नहीं पहुँच सका</value>
+  </data>
+  <data name="MonitoringScanCouldNotReachHelp" xml:space="preserve">
+    <value>उसने जर्मनी में bit Fabric के सर्वर को जवाब नहीं दिया। अगला स्कैन फिर से कोशिश करेगा।</value>
+  </data>
+  <data name="MonitoringScanDidNotFinish" xml:space="preserve">
+    <value>यह स्कैन पूरा नहीं हुआ। यह अगले स्कैन के साथ फिर से चलेगा।</value>
+  </data>
+  <data name="MonitoringScanTriggerDeployment" xml:space="preserve">
+    <value>{0} के डिप्लॉयमेंट के बाद</value>
+  </data>
+  <data name="MonitoringScanTriggerDeploymentNoVersion" xml:space="preserve">
+    <value>एक डिप्लॉयमेंट के बाद</value>
+  </data>
+  <data name="MonitoringScanTriggerWeekly" xml:space="preserve">
+    <value>साप्ताहिक स्कैन</value>
+  </data>
+  <data name="MonitoringScanTriggerManual" xml:space="preserve">
+    <value>हाथ से चलाया गया</value>
+  </data>
+  <data name="MonitoringScanTriggerConnected" xml:space="preserve">
+    <value>कनेक्ट करने के बाद पहला स्कैन</value>
+  </data>
+  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="MonitoringScanExpired" xml:space="preserve">
+    <value>समाप्त</value>
+  </data>
+  <data name="MonitoringScanDaysLeftHelp" xml:space="preserve">
+    <value>आपके सर्टिफ़िकेट और डोमेन रजिस्ट्रेशन में से पहले के समाप्त होने तक के दिन।</value>
+  </data>
+  <data name="MonitoringScanGradeHelp" xml:space="preserve">
+    <value>A+ से F तक ग्रेड, जैसे Mozilla Observatory किसी साइट को ग्रेड देता है।</value>
+  </data>
+  <data name="MonitoringScanScoreHelp" xml:space="preserve">
+    <value>100 में से।</value>
+  </data>
+  <data name="MonitoringScanUrgent" xml:space="preserve">
+    <value>अत्यावश्यक</value>
+  </data>
+  <data name="MonitoringScanImportant" xml:space="preserve">
+    <value>महत्वपूर्ण</value>
+  </data>
+  <data name="MonitoringScanImprovement" xml:space="preserve">
+    <value>सुधार</value>
+  </data>
+  <data name="MonitoringScanFindings" xml:space="preserve">
+    <value>क्या ठीक करना है, सबसे ज़रूरी पहले</value>
+  </data>
+  <data name="MonitoringScanNoFindings" xml:space="preserve">
+    <value>ठीक करने को कुछ नहीं। बहुत बढ़िया।</value>
+  </data>
+  <data name="MonitoringScanNoFindingsYet" xml:space="preserve">
+    <value>स्कैन चलने के बाद, क्या ठीक करना है वह यहाँ दिखेगा।</value>
+  </data>
+  <data name="MonitoringScanWhyItMatters" xml:space="preserve">
+    <value>यह क्यों मायने रखता है</value>
+  </data>
+  <data name="MonitoringScanTheFix" xml:space="preserve">
+    <value>समाधान</value>
+  </data>
+  <data name="MonitoringScanSeenAt" xml:space="preserve">
+    <value>bit Fabric ने इसे कहाँ देखा</value>
+  </data>
+  <data name="MonitoringScanPromptCopied" xml:space="preserve">
+    <value>कॉपी हो गया। इसे अपने प्रोजेक्ट के AI एजेंट में पेस्ट करें।</value>
+  </data>
+  <data name="MonitoringScanThisIsWrong" xml:space="preserve">
+    <value>यह गलत है</value>
+  </data>
+  <data name="MonitoringScanReportedWrong" xml:space="preserve">
+    <value>गलत के रूप में रिपोर्ट किया गया। धन्यवाद, bit Fabric की टीम इसे देखेगी।</value>
+  </data>
+  <data name="MonitoringScanFixEverything" xml:space="preserve">
+    <value>सब कुछ ठीक करें</value>
+  </data>
+  <data name="MonitoringScanFixEverythingHelp" xml:space="preserve">
+    <value>आपके AI एजेंट के लिए एक प्रॉम्प्ट जो हर खोज को क्रम से ठीक करता है, सबसे ज़रूरी पहले, फिर build और टेस्ट चलाता है और बताता है कि उसने क्या बदला।</value>
+  </data>
+  <data name="MonitoringScanPastRuns" xml:space="preserve">
+    <value>पिछले रन</value>
+  </data>
+  <data name="MonitoringScanNoPastRuns" xml:space="preserve">
+    <value>अभी तक कोई स्कैन नहीं चला है।</value>
+  </data>
+  <data name="MonitoringScanFindingsCount" xml:space="preserve">
+    <value>ठीक करने को {0}</value>
+  </data>
+  <data name="MonitoringScanShowFindings" xml:space="preserve">
+    <value>जो मिला वह दिखाएँ</value>
+  </data>
+  <data name="MonitoringScanHideFindings" xml:space="preserve">
+    <value>जो मिला वह छिपाएँ</value>
+  </data>
+  <data name="MonitoringScanColumnScan" xml:space="preserve">
+    <value>स्कैन</value>
+  </data>
+  <data name="MonitoringScanColumnWhen" xml:space="preserve">
+    <value>कब</value>
+  </data>
+  <data name="MonitoringScanColumnWhy" xml:space="preserve">
+    <value>क्यों चला</value>
+  </data>
+  <data name="MonitoringScanColumnResult" xml:space="preserve">
+    <value>नतीजा</value>
+  </data>
+  <data name="MonitoringScanSettings" xml:space="preserve">
+    <value>bit Fabric कब स्कैन करता है</value>
+  </data>
+  <data name="MonitoringScanAfterDeploymentsHelp" xml:space="preserve">
+    <value>bit Fabric आपका हर नया डिप्लॉयमेंट उस हेल्थ चेक में देखता है जिसे वह हर समय पढ़ता है। अनुमति दें, और वह हर एक के शुरू होने के कुछ मिनट बाद ये स्कैन चलाता है।</value>
+  </data>
+  <data name="MonitoringScanWeeklyHelp" xml:space="preserve">
+    <value>सुरक्षा और SEO बिना डिप्लॉयमेंट के भी बिगड़ते हैं: कोई सर्टिफ़िकेट समाप्त हो जाता है, कोई पेज अपना विवरण खो देता है।</value>
+  </data>
+  <data name="MonitoringScanReadsOnly" xml:space="preserve">
+    <value>स्कैन केवल वही पढ़ते हैं जो आपके ऐप का कोई भी विज़िटर देखता है: उसके हेडर, उसके सार्वजनिक पेज और उसके सर्टिफ़िकेट। वे कभी साइन इन नहीं करते या कोई पासवर्ड नहीं आज़माते।</value>
+  </data>
+  <data name="MonitoringScanPerformanceAbout" xml:space="preserve">
+    <value>आपका होम पेज और आपके sitemap के कुछ पेज, जिन्हें Lighthouse एक फ़ोन और एक कंप्यूटर पर लोड करता है।</value>
+  </data>
+  <data name="MonitoringScanAccessibilityAbout" xml:space="preserve">
+    <value>वही पेज, axe-core से जाँचे गए, वह इंजन जिसे Lighthouse इस्तेमाल करता है, उन लोगों के लिए जो स्क्रीन रीडर, कीबोर्ड या ज़ूम इस्तेमाल करते हैं।</value>
+  </data>
+  <data name="MonitoringScanLowestScoreHelp" xml:space="preserve">
+    <value>100 में से: मापे गए पेजों और डिवाइसों में सबसे कम।</value>
+  </data>
+  <data name="MonitoringScanWebVitals" xml:space="preserve">
+    <value>Core Web Vitals</value>
+  </data>
+  <data name="MonitoringScanVitalsHelp" xml:space="preserve">
+    <value>Lighthouse के लैब नंबर, जैसे धीमे 4G नेटवर्क पर एक मिड-रेंज फ़ोन और तेज़ कनेक्शन पर एक कंप्यूटर हर पेज लोड करता है। TBT, INP की जगह लेता है, जिसके लिए एक असली विज़िटर चाहिए।</value>
+  </data>
+  <data name="MonitoringScanPhone" xml:space="preserve">
+    <value>फ़ोन</value>
+  </data>
+  <data name="MonitoringScanComputer" xml:space="preserve">
+    <value>कंप्यूटर</value>
+  </data>
+  <data name="MonitoringScanColumnPage" xml:space="preserve">
+    <value>पेज</value>
+  </data>
+  <data name="MonitoringScanColumnScore" xml:space="preserve">
+    <value>स्कोर</value>
+  </data>
+  <data name="MonitoringScanLcpName" xml:space="preserve">
+    <value>मुख्य कंटेंट दिखा</value>
+  </data>
+  <data name="MonitoringScanClsName" xml:space="preserve">
+    <value>लेआउट शिफ़्ट</value>
+  </data>
+  <data name="MonitoringScanTbtName" xml:space="preserve">
+    <value>ब्लॉकिंग समय</value>
+  </data>
+  <data name="MonitoringScanFcpName" xml:space="preserve">
+    <value>पहला कंटेंट दिखा</value>
+  </data>
+  <data name="MonitoringScanVitalGood" xml:space="preserve">
+    <value>अच्छा</value>
+  </data>
+  <data name="MonitoringScanVitalNeedsImprovement" xml:space="preserve">
+    <value>सुधार की ज़रूरत</value>
+  </data>
+  <data name="MonitoringScanVitalPoor" xml:space="preserve">
+    <value>खराब</value>
+  </data>
+  <data name="MonitoringDurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="MonitoringScanMore" xml:space="preserve">
+    <value>+{0} और</value>
+  </data>
+  <data name="MonitoringScanMoreToFix" xml:space="preserve">
+    <value>+{0} और, ठीक करने को {1}</value>
+  </data>
+  <data name="MonitoringScanRunScans" xml:space="preserve">
+    <value>स्कैन चलाएँ</value>
+  </data>
+  <data name="MonitoringScanAll" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissing" xml:space="preserve">
+    <value>आपके ऐप का http:// पता विज़िटरों को https:// पर नहीं भेजता</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingWhy" xml:space="preserve">
+    <value>जो कोई आपका पता https:// के बिना टाइप करता है, उसे ऐसा पेज मिलता है जिसे उसके नेटवर्क पर कोई भी पढ़ और बदल सकता है।</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingFix" xml:space="preserve">
+    <value>हर http:// अनुरोध को 301 या 308 के साथ https:// पर redirect करें: Server.Web और api में app.UseHttpsRedirection() रखें, या Cloudflare में Always Use HTTPS चालू करें।</value>
+  </data>
+  <data name="ScanFindingHstsMissing" xml:space="preserve">
+    <value>ब्राउज़रों को आपके ऐप के लिए हमेशा HTTPS इस्तेमाल करने को नहीं कहा गया है (HSTS नहीं)</value>
+  </data>
+  <data name="ScanFindingHstsMissingWhy" xml:space="preserve">
+    <value>Strict-Transport-Security के बिना, किसी विज़िटर का पहला अनुरोध अब भी सादे http पर जा सकता है, जहाँ उसे बीच में पकड़ा जा सकता है।</value>
+  </data>
+  <data name="ScanFindingHstsMissingFix" xml:space="preserve">
+    <value>हर https जवाब पर Strict-Transport-Security: max-age=31536000; includeSubDomains भेजें: Development के बाहर app.UseHsts(), या आपके CDN की HSTS सेटिंग।</value>
+  </data>
+  <data name="ScanFindingHstsShort" xml:space="preserve">
+    <value>HTTPS केवल {0} दिनों के लिए लागू है (HSTS max-age)</value>
+  </data>
+  <data name="ScanFindingHstsShortWhy" xml:space="preserve">
+    <value>छोटा max-age ब्राउज़र को कुछ ही दिनों में इसे भूलने देता है, इसलिए बाद की विज़िट फिर से सादे http पर शुरू हो सकती है। छह महीने कम से कम मायने रखते हैं।</value>
+  </data>
+  <data name="ScanFindingHstsShortFix" xml:space="preserve">
+    <value>अपने HSTS विकल्पों या अपने CDN में max-age को कम से कम 15768000 (छह महीने), बेहतर हो तो 31536000 (एक साल) करें।</value>
+  </data>
+  <data name="ScanFindingCspMissing" xml:space="preserve">
+    <value>कोई Content-Security-Policy सेट नहीं है</value>
+  </data>
+  <data name="ScanFindingCspMissingWhy" xml:space="preserve">
+    <value>इसके बिना, कोई स्क्रिप्ट जिसे कोई किसी पेज में डाल दे, आपके उपयोगकर्ताओं के साइन-इन और डेटा के साथ चलती है।</value>
+  </data>
+  <data name="ScanFindingCspMissingFix" xml:space="preserve">
+    <value>Server.Web से एक Content-Security-Policy हेडर भेजें, default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'self' से शुरू करके, फिर केवल उन अन्य origins को अनुमति दें जिन्हें आपका ऐप सच में इस्तेमाल करता है।</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInline" xml:space="preserve">
+    <value>आपकी Content-Security-Policy अब भी inline स्क्रिप्ट चलने देती है ('unsafe-inline')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineWhy" xml:space="preserve">
+    <value>script-src में 'unsafe-inline' डाली गई स्क्रिप्ट को फिर भी चलने देता है, जो इस पॉलिसी का मुख्य उद्देश्य ही है।</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineFix" xml:space="preserve">
+    <value>script-src और default-src से 'unsafe-inline' हटाएँ। inline स्क्रिप्ट को फ़ाइलों में ले जाएँ, या हर एक को nonce या hash से अनुमति दें।</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEval" xml:space="preserve">
+    <value>आपकी Content-Security-Policy स्क्रिप्ट को टेक्स्ट को कोड की तरह चलाने देती है ('unsafe-eval')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalWhy" xml:space="preserve">
+    <value>eval() डेटा को कोड में बदल देता है, जो डाली गई किसी वैल्यू के हमला बनने का आम तरीका है। Blazor WebAssembly को केवल 'wasm-unsafe-eval' चाहिए।</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalFix" xml:space="preserve">
+    <value>script-src में 'unsafe-eval' को 'wasm-unsafe-eval' से बदलें, या जब आपकी कोई लाइब्रेरी eval() को कॉल न करे तो उसे हटा दें।</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissing" xml:space="preserve">
+    <value>दूसरी साइटें आपके ऐप को एक frame के अंदर दिखा सकती हैं</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingWhy" xml:space="preserve">
+    <value>जो पेज आपके पेज को frame में रखता है, वह आपके उपयोगकर्ताओं को ऐसे बटन क्लिक करवा सकता है जो उन्हें दिखते नहीं (clickjacking)।</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingFix" xml:space="preserve">
+    <value>अपनी Content-Security-Policy में frame-ancestors 'self' जोड़ें, या X-Frame-Options: SAMEORIGIN भेजें।</value>
+  </data>
+  <data name="ScanFindingNosniffMissing" xml:space="preserve">
+    <value>ब्राउज़र आपकी फ़ाइलों का प्रकार अनुमान से तय कर सकते हैं (X-Content-Type-Options नहीं)</value>
+  </data>
+  <data name="ScanFindingNosniffMissingWhy" xml:space="preserve">
+    <value>अनुमान लगाने वाला ब्राउज़र किसी अपलोड की गई फ़ाइल को स्क्रिप्ट की तरह चला सकता है।</value>
+  </data>
+  <data name="ScanFindingNosniffMissingFix" xml:space="preserve">
+    <value>Server.Web और api से हर जवाब पर X-Content-Type-Options: nosniff भेजें।</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissing" xml:space="preserve">
+    <value>कोई Referrer-Policy सेट नहीं है</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingWhy" xml:space="preserve">
+    <value>इसके बिना, पुराने ब्राउज़र किसी पेज का पूरा पता, उसकी query string सहित, हर उस साइट को भेजते हैं जिसका वह लिंक देता है।</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingFix" xml:space="preserve">
+    <value>Server.Web से Referrer-Policy: strict-origin-when-cross-origin भेजें।</value>
+  </data>
+  <data name="ScanFindingCookieNotSecure" xml:space="preserve">
+    <value>कुकी सादे http पर भी जाती हैं: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureWhy" xml:space="preserve">
+    <value>Secure के बिना कुकी, जब भी ब्राउज़र http अनुरोध करता है, बिना एन्क्रिप्शन के जाती है, जहाँ नेटवर्क पर कोई भी उसे पढ़ सकता है।</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureFix" xml:space="preserve">
+    <value>इन कुकी पर Secure सेट करें: कुकी के विकल्पों में CookieSecurePolicy.Always, या जहाँ ऐप उसे जोड़ता है वहाँ Secure = true।</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnly" xml:space="preserve">
+    <value>स्क्रिप्ट साइन-इन कुकी पढ़ सकती हैं: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyWhy" xml:space="preserve">
+    <value>जिस सेशन कुकी को JavaScript पढ़ सकती है, वह किसी के द्वारा डाली गई पहली स्क्रिप्ट से ही चोरी हो जाती है।</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyFix" xml:space="preserve">
+    <value>इन कुकी पर HttpOnly सेट करें (उनके विकल्पों में HttpOnly = true), जब तक कि ऐप की अपनी स्क्रिप्ट को सच में उन्हें पढ़ने की ज़रूरत न हो।</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSite" xml:space="preserve">
+    <value>कुकी यह नहीं बतातीं कि कौन-सी साइटें उन्हें भेज सकती हैं: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteWhy" xml:space="preserve">
+    <value>SameSite के बिना, पुराने ब्राउज़र उन्हें उन अनुरोधों के साथ जोड़ देते हैं जो दूसरी साइटें शुरू करती हैं, जिस पर cross-site request forgery निर्भर करता है।</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteFix" xml:space="preserve">
+    <value>इन कुकी के विकल्पों में SameSite=Lax, या Strict, सेट करें।</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosed" xml:space="preserve">
+    <value>आपका सर्वर बताता है कि वह कौन-सा सॉफ़्टवेयर और वर्शन चलाता है: {0}</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedWhy" xml:space="preserve">
+    <value>वर्शन नंबर हमलावर को बताता है कि कौन-सी ज्ञात खामियाँ पहले आज़मानी हैं।</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedFix" xml:space="preserve">
+    <value>ये हेडर हटाएँ: Kestrel के विकल्पों में AddServerHeader = false, और अपने reverse proxy या होस्टिंग सेटिंग्स में X-Powered-By और X-AspNet-Version।</value>
+  </data>
+  <data name="ScanFindingHealthzOpen" xml:space="preserve">
+    <value>आपके ऐप की विस्तृत हेल्थ रिपोर्ट सभी के लिए खुली है</value>
+  </data>
+  <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
+    <value>/bitfabric/v1/health उन सभी सेवाओं को उनकी त्रुटियों के साथ सूचीबद्ध करता है जिन पर आपका ऐप निर्भर है, जिनमें होस्ट नाम और डेटाबेस क्वेरी हो सकती हैं।</value>
+  </data>
+  <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
+    <value>/bitfabric/v1/health को उसके authorization के पीछे रखें, जैसे template उसे map करता है: AppFeatures.System.Operations_View के साथ MapBitFabricEndpoints। केवल /health और /alive को anonymous छोड़ें।</value>
+  </data>
+  <data name="ScanFindingDevMcpOpen" xml:space="preserve">
+    <value>dev-mcp किसी से साइन इन करने को कहे बिना जवाब देता है</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenWhy" xml:space="preserve">
+    <value>/dev-mcp किसी AI को आपके लाइव ऐप का डेटा, लॉग और बैकग्राउंड जॉब्स पढ़ने देता है। खुला होने पर, यह उन्हें किसी को भी सौंप देता है।</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenFix" xml:space="preserve">
+    <value>Server.Api में /dev-mcp को RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.DevMcpPath)) के साथ map करें, जैसे template करता है।</value>
+  </data>
+  <data name="ScanFindingApiDocsOpen" xml:space="preserve">
+    <value>आपके API के docs सभी के लिए खुले हैं</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenWhy" xml:space="preserve">
+    <value>docs आपके api के हर endpoint को उसके parameters के साथ दिखाते हैं, जिससे हमले का अगला कदम आसान हो जाता है।</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenFix" xml:space="preserve">
+    <value>OpenAPI और Scalar को केवल Production के बाहर map करें, जैसे template Server.Api में करता है (if (app.Environment.IsProduction() is false)), या उन्हें साइन-इन के पीछे रखें।</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpen" xml:space="preserve">
+    <value>आपका OData डेटा मॉडल ($metadata) सभी के लिए खुला है</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenWhy" xml:space="preserve">
+    <value>$metadata आपके api द्वारा दी जाने वाली हर entity और उनके आपसी संबंध बताता है: आपके डेटा का एक नक्शा।</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenFix" xml:space="preserve">
+    <value>/odata देने वाले route पर साइन-इन ज़रूरी करें, या वे route components न जोड़ें जो $metadata प्रकाशित करते हैं।</value>
+  </data>
+  <data name="ScanFindingCertificateExpired" xml:space="preserve">
+    <value>{0} का TLS सर्टिफ़िकेट समाप्त हो गया है</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredWhy" xml:space="preserve">
+    <value>ब्राउज़र ऐप खोलने से मना कर देते हैं और इसके बजाय एक सुरक्षा चेतावनी दिखाते हैं।</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredFix" xml:space="preserve">
+    <value>सर्टिफ़िकेट अभी रिन्यू करें, फिर पता करें कि वह अपने-आप रिन्यू क्यों नहीं हुआ: आपके होस्ट या Cloudflare का स्वचालित रिन्यूअल, या certbot timer।</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoon" xml:space="preserve">
+    <value>{0} का TLS सर्टिफ़िकेट {1} दिनों में समाप्त हो रहा है</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonWhy" xml:space="preserve">
+    <value>समाप्त होने के बाद, ब्राउज़र ऐप खोलने से मना कर देते हैं। फ़रवरी 2027 से सर्टिफ़िकेट अधिकतम 64 दिन चलते हैं, इसलिए उनका रिन्यूअल स्वचालित होना चाहिए।</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonFix" xml:space="preserve">
+    <value>जाँचें कि स्वचालित रिन्यूअल काम करता है (आपका होस्ट, Cloudflare या certbot), और अगर सर्टिफ़िकेट रिन्यू नहीं हुआ है तो उसे अभी रिन्यू करें।</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatch" xml:space="preserve">
+    <value>{0} का TLS सर्टिफ़िकेट किसी दूसरे नाम के लिए है</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchWhy" xml:space="preserve">
+    <value>ब्राउज़र आपके ऐप के बजाय एक सुरक्षा चेतावनी दिखाते हैं।</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchFix" xml:space="preserve">
+    <value>ऐसा सर्टिफ़िकेट जारी करें जिसमें {0} का नाम हो, या उसे कवर करने वाला wildcard, और उसे उस सर्वर या CDN पर इंस्टॉल करें जो वहाँ जवाब देता है।</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalid" xml:space="preserve">
+    <value>ब्राउज़र {0} के TLS सर्टिफ़िकेट पर भरोसा नहीं कर सकते</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidWhy" xml:space="preserve">
+    <value>यह self-signed है, किसी अज्ञात authority से है, या इसका intermediate सर्टिफ़िकेट गायब है, इसलिए कुछ ब्राउज़र और ऐप कनेक्ट करने से मना कर देते हैं।</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidFix" xml:space="preserve">
+    <value>Let's Encrypt जैसी किसी सार्वजनिक authority का सर्टिफ़िकेट उसकी पूरी chain के साथ इंस्टॉल करें (cert.pem के बजाय fullchain.pem)।</value>
+  </data>
+  <data name="ScanFindingDomainExpired" xml:space="preserve">
+    <value>{0} का रजिस्ट्रेशन समाप्त हो गया है</value>
+  </data>
+  <data name="ScanFindingDomainExpiredWhy" xml:space="preserve">
+    <value>रजिस्ट्रार की ग्रेस अवधि खत्म होते ही, डोमेन काम करना बंद कर देता है और कोई भी उसे रजिस्टर कर सकता है।</value>
+  </data>
+  <data name="ScanFindingDomainExpiredFix" xml:space="preserve">
+    <value>आज ही अपने रजिस्ट्रार पर इसे रिन्यू करें, और स्वचालित रिन्यूअल चालू करें।</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoon" xml:space="preserve">
+    <value>{0} का रजिस्ट्रेशन {1} दिनों में समाप्त हो रहा है</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonWhy" xml:space="preserve">
+    <value>इसके समाप्त होने पर, आपका ऐप, उसके ईमेल और उसके साइन-इन लिंक काम करना बंद कर देते हैं।</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonFix" xml:space="preserve">
+    <value>अपने रजिस्ट्रार पर इसे रिन्यू करें, और ऐसे भुगतान तरीके के साथ स्वचालित रिन्यूअल चालू करें जो समाप्त न हो।</value>
+  </data>
+  <data name="ScanFindingNoIndex" xml:space="preserve">
+    <value>सर्च इंजनों को इन पेजों को सूची में न दिखाने के लिए कहा गया है (noindex)</value>
+  </data>
+  <data name="ScanFindingNoIndexWhy" xml:space="preserve">
+    <value>noindex वाला पेज Google में कभी नहीं दिखता, चाहे वह कितना भी अच्छा हो।</value>
+  </data>
+  <data name="ScanFindingNoIndexFix" xml:space="preserve">
+    <value>सार्वजनिक पेजों के robots meta tag और X-Robots-Tag हेडर से noindex हटाएँ; इसे केवल उन पेजों पर रखें जिनके लिए साइन इन ज़रूरी है।</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAll" xml:space="preserve">
+    <value>robots.txt हर सर्च इंजन को दूर रहने के लिए कहता है</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllWhy" xml:space="preserve">
+    <value>हर user agent के लिए Disallow: / आपके पूरे ऐप को सर्च नतीजों से बाहर रखता है।</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllFix" xml:space="preserve">
+    <value>robots.txt में, Disallow: / को उन paths से बदलें जिन्हें सच में बाहर रहना चाहिए, जैसे /api/ और वे पेज जिनके लिए साइन इन ज़रूरी है।</value>
+  </data>
+  <data name="ScanFindingNotPrerendered" xml:space="preserve">
+    <value>ये पेज सर्च इंजनों तक खाली पहुँचते हैं, अपने टेक्स्ट के बिना</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedWhy" xml:space="preserve">
+    <value>आपका सर्वर जो HTML भेजता है उसमें लगभग कोई टेक्स्ट नहीं होता, इसलिए स्क्रिप्ट चलने तक सर्च इंजन और लिंक प्रीव्यू एक खाली ऐप ढाँचा देखते हैं।</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedFix" xml:space="preserve">
+    <value>सार्वजनिक पेजों के लिए prerendering चालू करें (Server.Web की appsettings.json में PrerenderEnabled), और जो पेज सिर्फ़ ब्राउज़र में काम करते हैं उन्हें sitemap से बाहर रखें।</value>
+  </data>
+  <data name="ScanFindingTitleMissing" xml:space="preserve">
+    <value>इन पेजों का कोई शीर्षक नहीं है</value>
+  </data>
+  <data name="ScanFindingTitleMissingWhy" xml:space="preserve">
+    <value>शीर्षक वह पंक्ति है जिसे सर्च नतीजे लिंक के रूप में दिखाते हैं; इसके बिना, सर्च इंजन खुद एक बना लेते हैं।</value>
+  </data>
+  <data name="ScanFindingTitleMissingFix" xml:space="preserve">
+    <value>इनमें से हर पेज को 30 से 60 अक्षरों का एक शीर्षक दें जो बताए कि वह किस बारे में है: bit ऐप में AppPageData का PageTitle।</value>
+  </data>
+  <data name="ScanFindingTitleLength" xml:space="preserve">
+    <value>इन पेजों के शीर्षक बहुत छोटे या बहुत लंबे हैं</value>
+  </data>
+  <data name="ScanFindingTitleLengthWhy" xml:space="preserve">
+    <value>सर्च नतीजे लगभग 60 अक्षरों पर शीर्षक काट देते हैं, और बहुत छोटा शीर्षक क्लिक करवाने के लिए बहुत कम कहता है।</value>
+  </data>
+  <data name="ScanFindingTitleLengthFix" xml:space="preserve">
+    <value>हर शीर्षक को 30 से 60 अक्षरों में फिर से लिखें, मुख्य शब्द पहले।</value>
+  </data>
+  <data name="ScanFindingDescriptionMissing" xml:space="preserve">
+    <value>इन पेजों का कोई विवरण नहीं है</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingWhy" xml:space="preserve">
+    <value>सर्च नतीजे शीर्षक के नीचे विवरण दिखाते हैं; इसके बिना, वे पेज से अपनी पसंद का कोई भी टेक्स्ट दिखाते हैं।</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingFix" xml:space="preserve">
+    <value>इनमें से हर पेज को 70 से 160 अक्षरों का एक meta description दें: bit ऐप में AppPageData का Description।</value>
+  </data>
+  <data name="ScanFindingDescriptionLength" xml:space="preserve">
+    <value>इन पेजों के विवरण बहुत छोटे या बहुत लंबे हैं</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthWhy" xml:space="preserve">
+    <value>सर्च नतीजे लगभग 160 अक्षरों पर विवरण काट देते हैं, और बहुत छोटा विवरण बची जगह उस टेक्स्ट के लिए छोड़ देता है जिसे वे खुद चुनते हैं।</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthFix" xml:space="preserve">
+    <value>हर विवरण को 70 से 160 अक्षरों में फिर से लिखें, ऐसे कि कोई पेज खोलना चाहे।</value>
+  </data>
+  <data name="ScanFindingDuplicateTitles" xml:space="preserve">
+    <value>इन पेजों का शीर्षक एक ही है: {0}</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesWhy" xml:space="preserve">
+    <value>सर्च इंजन एक जैसे शीर्षक वाले पेजों में फ़र्क नहीं कर पाते, और उनमें से सिर्फ़ एक दिखा सकते हैं।</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesFix" xml:space="preserve">
+    <value>इनमें से हर पेज को उसका अपना शीर्षक दें जो बताए कि उसे क्या अलग बनाता है।</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptions" xml:space="preserve">
+    <value>इन पेजों का विवरण एक ही है</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsWhy" xml:space="preserve">
+    <value>कई पेजों पर दोहराया गया विवरण सर्च इंजनों को उनमें से किसी के बारे में कुछ नहीं बताता।</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsFix" xml:space="preserve">
+    <value>इनमें से हर पेज के लिए उसका अपना विवरण लिखें।</value>
+  </data>
+  <data name="ScanFindingCanonicalMissing" xml:space="preserve">
+    <value>ये पेज अपना canonical पता नहीं बताते</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingWhy" xml:space="preserve">
+    <value>जो पेज कई पतों से खुलता है, culture या query string के साथ और उसके बिना, उसकी रैंकिंग उन पतों में बँट जाती है।</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingFix" xml:space="preserve">
+    <value>हर पेज के head में पेज के पसंदीदा पते के साथ &lt;link rel="canonical" href="..."&gt; जोड़ें।</value>
+  </data>
+  <data name="ScanFindingLangMissing" xml:space="preserve">
+    <value>ये पेज नहीं बताते कि वे किस भाषा में हैं</value>
+  </data>
+  <data name="ScanFindingLangMissingWhy" xml:space="preserve">
+    <value>&lt;html lang&gt; के बिना, सर्च इंजन और स्क्रीन रीडर पेज को गलत भाषा में पढ़ सकते हैं।</value>
+  </data>
+  <data name="ScanFindingLangMissingFix" xml:space="preserve">
+    <value>html element पर lang को पेज के culture पर सेट करें, जैसे &lt;html lang="en-US"&gt;।</value>
+  </data>
+  <data name="ScanFindingHreflangMissing" xml:space="preserve">
+    <value>ये पेज अपनी दूसरी भाषाओं की ओर इशारा नहीं करते (hreflang)</value>
+  </data>
+  <data name="ScanFindingHreflangMissingWhy" xml:space="preserve">
+    <value>hreflang के बिना, सर्च इंजन किसी दूसरी भाषा में खोज रहे लोगों को पेज गलत भाषा में दिखा सकते हैं।</value>
+  </data>
+  <data name="ScanFindingHreflangMissingFix" xml:space="preserve">
+    <value>हर उस culture के लिए &lt;link rel="alternate" hreflang="..." href="..."&gt; जोड़ें जिसमें पेज मौजूद है, और एक hreflang="x-default" के साथ।</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissing" xml:space="preserve">
+    <value>शेयर करने पर इन पेजों के लिंक कोई प्रीव्यू नहीं दिखाते ({0} गायब)</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingWhy" xml:space="preserve">
+    <value>og:title और og:image के बिना, WhatsApp, LinkedIn या X पर शेयर किया गया लिंक सिर्फ़ एक सादे पते के रूप में दिखता है।</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingFix" xml:space="preserve">
+    <value>हर सार्वजनिक पेज में 1200×630 की इमेज के साथ &lt;meta property="og:title"&gt; और &lt;meta property="og:image"&gt; जोड़ें।</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAlt" xml:space="preserve">
+    <value>{0} इमेज का कोई टेक्स्ट विकल्प नहीं है</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltWhy" xml:space="preserve">
+    <value>स्क्रीन रीडर और सर्च इंजन यह नहीं बता सकते कि alt के बिना इमेज क्या दिखाती है।</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltFix" xml:space="preserve">
+    <value>हर इमेज को एक alt टेक्स्ट दें जो बताए कि वह क्या दिखाती है, या सिर्फ़ सजावटी इमेज के लिए alt=""; BitImage पर, उसका Alt parameter।</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissing" xml:space="preserve">
+    <value>आपके ऐप में robots.txt नहीं है</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingWhy" xml:space="preserve">
+    <value>robots.txt सर्च इंजनों को बताता है कि क्या छोड़ना है, जैसे /api/, और आपका sitemap कहाँ है।</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingFix" xml:space="preserve">
+    <value>User-agent: *, छोड़ने वाले paths और आपके sitemap के पूरे पते वाली Sitemap: पंक्ति के साथ /robots.txt दें, जैसे Server.Web में UseSiteMap करता है।</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemap" xml:space="preserve">
+    <value>robots.txt नहीं बताता कि आपका sitemap कहाँ है</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapWhy" xml:space="preserve">
+    <value>जिस sitemap के बारे में सर्च इंजनों को बताया गया हो, उससे वे नए पेज जल्दी ढूँढ लेते हैं।</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapFix" xml:space="preserve">
+    <value>robots.txt में अपने sitemap के पूरे पते के साथ एक Sitemap: पंक्ति जोड़ें; template इसे Production में जोड़ता है।</value>
+  </data>
+  <data name="ScanFindingSitemapMissing" xml:space="preserve">
+    <value>आपके ऐप में sitemap नहीं है</value>
+  </data>
+  <data name="ScanFindingSitemapMissingWhy" xml:space="preserve">
+    <value>sitemap आपके सार्वजनिक पेजों की सूची देता है, ताकि सर्च इंजन उन सभी को ढूँढ सकें, सिर्फ़ होम पेज से लिंक किए गए पेजों को नहीं।</value>
+  </data>
+  <data name="ScanFindingSitemapMissingFix" xml:space="preserve">
+    <value>हर culture में हर सार्वजनिक पेज के साथ /sitemap.xml दें, जैसे Server.Web में UseSiteMap करता है।</value>
+  </data>
+  <data name="MonitoringCard30Days" xml:space="preserve">
+    <value>30 दिन</value>
+  </data>
+  <data name="MonitoringLast30DaysOpenHistory" xml:space="preserve">
+    <value>पिछले 30 दिन, हर दिन का एक बार। इतिहास खोलता है।</value>
+  </data>
+  <data name="MonitoringDisconnected" xml:space="preserve">
+    <value>डिस्कनेक्ट है</value>
+  </data>
+  <data name="MonitoringDisconnectedNotice" xml:space="preserve">
+    <value>डिस्कनेक्ट: bit Fabric अपनी मंज़ूरी भूल गया है और कुछ नहीं पढ़ता। इसका इतिहास तब तक रखा जाता है जब तक आप इसे फिर से कनेक्ट नहीं करते।</value>
+  </data>
+  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
+    <value>किसी और के रूप में फिर से कनेक्ट करें</value>
+  </data>
+  <data name="MonitoringYesDisconnect" xml:space="preserve">
+    <value>हाँ, {0} डिस्कनेक्ट करें</value>
+  </data>
+  <data name="MonitoringDisconnectHelp" xml:space="preserve">
+    <value>bit Fabric अपनी मंज़ूरी भूल जाता है और जाँच, अलर्ट और स्कैन करना बंद कर देता है, और इतिहास रखता है। आपके ऐप में इसका साइन-इन उसकी अवधि समाप्त होने पर खत्म होता है; इसे अभी खत्म करने के लिए, अपने ऐप की Settings में, Sessions के अंतर्गत इसे हटाएँ।</value>
+  </data>
+  <data name="MonitoringCheckingTitle" xml:space="preserve">
+    <value>जाँच</value>
+  </data>
+  <data name="MonitoringHowOften" xml:space="preserve">
+    <value>कितनी बार</value>
+  </data>
+  <data name="MonitoringEveryMinute" xml:space="preserve">
+    <value>हर मिनट</value>
+  </data>
+  <data name="MonitoringFromWhere" xml:space="preserve">
+    <value>कहाँ से</value>
+  </data>
+  <data name="MonitoringIncidentRuleHelp" xml:space="preserve">
+    <value>जब कोई हिस्सा लगातार दो जाँचों में विफल होता है तो एक incident खुलता है, और दो जाँचें पास होने के बाद बंद होता है। जर्मनी में bit Fabric का सर्वर हेल्थ रिपोर्ट पढ़ता है; बाकी जगहें आपके होम पेज का समय मापती हैं।</value>
+  </data>
+  <data name="MonitoringChangeTheLocations" xml:space="preserve">
+    <value>जगहें बदलें</value>
+  </data>
+  <data name="MonitoringYourHistory" xml:space="preserve">
+    <value>आपका इतिहास</value>
+  </data>
+  <data name="MonitoringYourHistoryHelp" xml:space="preserve">
+    <value>हर हिस्से का हर बदलाव, हर incident उसकी अपडेट के साथ, हर डिप्लॉयमेंट और रीस्टार्ट, और हर maintenance window, जब तक bit Fabric उन्हें रखता है: 13 महीने। समय प्रोजेक्ट के टाइम ज़ोन में हैं, साथ में UTC के साथ। यह आपका है: इसे कभी भी अपने साथ ले जाएँ।</value>
+  </data>
+  <data name="MonitoringProjectIsConnected" xml:space="preserve">
+    <value>{0} कनेक्ट हो गया है</value>
+  </data>
+  <data name="MonitoringFirstChecksFromEveryLocation" xml:space="preserve">
+    <value>पहली जाँचें उन सभी जगहों से चल रही हैं जहाँ से इस पर नज़र रखी जाती है।</value>
+  </data>
+  <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
+    <value>हर जगह ने जवाब दे दिया है। अब से bit Fabric हर मिनट आपके ऐप की जाँच करता है।</value>
+  </data>
+  <data name="MonitoringFirstChecks" xml:space="preserve">
+    <value>पहली जाँचें</value>
+  </data>
+  <data name="MonitoringCheckingFrom" xml:space="preserve">
+    <value>{0} से जाँच हो रही है</value>
+  </data>
+  <data name="MonitoringChecking" xml:space="preserve">
+    <value>जाँच हो रही है…</value>
+  </data>
+  <data name="MonitoringReportRead" xml:space="preserve">
+    <value>हेल्थ रिपोर्ट पढ़ी गई</value>
+  </data>
+  <data name="MonitoringConnectedReading" xml:space="preserve">
+    <value>{0} ms, डेटा सेंटर {1}</value>
+  </data>
+  <data name="MonitoringConnectedNoAnswer" xml:space="preserve">
+    <value>कोई जवाब नहीं, डेटा सेंटर {0}</value>
+  </data>
+  <data name="MonitoringPartsFound" xml:space="preserve">
+    <value>आपके ऐप के {0} हिस्से मिले</value>
+  </data>
+  <data name="MonitoringNext" xml:space="preserve">
+    <value>आगे</value>
+  </data>
+  <data name="MonitoringNextAlertsTitle" xml:space="preserve">
+    <value>इस डिवाइस पर अलर्ट</value>
+  </data>
+  <data name="MonitoringNextAlertsText" xml:space="preserve">
+    <value>जब आपके ऐप का कोई हिस्सा टूटता है तो एक मिनट के अंदर पुश। और किसे और कैसे पता चलता है, यह Alerts टैब पर है।</value>
+  </data>
+  <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
+    <value>यह डिवाइस bit Fabric की सूचनाओं की अनुमति नहीं देता। उसकी सेटिंग्स में इन्हें अनुमति दें, या Alerts टैब पर ईमेल से अलर्ट पाएँ।</value>
+  </data>
+  <data name="MonitoringAlertsAreOn" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="MonitoringTurnOn" xml:space="preserve">
+    <value>चालू करें</value>
+  </data>
+  <data name="MonitoringNextStatusTitle" xml:space="preserve">
+    <value>आपका स्टेटस पेज</value>
+  </data>
+  <data name="MonitoringNextStatusText" xml:space="preserve">
+    <value>आपके ऐप की हेल्थ का एक सार्वजनिक पेज जिसे उसके उपयोगकर्ता फ़ॉलो कर सकते हैं, आप चाहें तो आपके अपने डोमेन पर।</value>
+  </data>
+  <data name="MonitoringSetItUp" xml:space="preserve">
+    <value>इसे सेट अप करें</value>
+  </data>
+  <data name="MonitoringNextTeamTitle" xml:space="preserve">
+    <value>आपकी टीम</value>
+  </data>
+  <data name="MonitoringNextTeamText" xml:space="preserve">
+    <value>जिसे भी अलर्ट मिलने चाहिए और अपडेट पोस्ट करने चाहिए, उसे आमंत्रित करें।</value>
+  </data>
+  <data name="MonitoringOpenTheProject" xml:space="preserve">
+    <value>प्रोजेक्ट खोलें</value>
+  </data>
+  <data name="MonitoringScanWeeklyEmailHelp" xml:space="preserve">
+    <value>हफ़्ते में एक बार, आपकी टीम के हर सदस्य को एक छोटा ईमेल मिलता है जिसमें आपके प्रोजेक्ट के नवीनतम स्कैन और ठीक करने लायक ज़रूरी चीज़ें होती हैं, यहाँ के लिंक के साथ।</value>
+  </data>
+  <data name="MonitoringScanVerdictGood" xml:space="preserve">
+    <value>अच्छा</value>
+  </data>
+  <data name="MonitoringScanVerdictNeedsWork" xml:space="preserve">
+    <value>काम की ज़रूरत</value>
+  </data>
+  <data name="MonitoringScanVerdictPoor" xml:space="preserve">
+    <value>खराब</value>
+  </data>
+  <data name="MonitoringScansEmailSubject" xml:space="preserve">
+    <value>{0}: इस हफ़्ते के स्कैन</value>
+  </data>
+  <data name="MonitoringScansEmailIntro" xml:space="preserve">
+    <value>यह रहा {0} के ऐप्स का उनके नवीनतम स्कैन में प्रदर्शन।</value>
+  </data>
+  <data name="MonitoringScansEmailResult" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="MonitoringScansEmailUrgent" xml:space="preserve">
+    <value>अत्यावश्यक, इन्हें पहले ठीक करें</value>
+  </data>
+  <data name="MonitoringScansEmailNothingUrgent" xml:space="preserve">
+    <value>ठीक करने को कुछ भी अत्यावश्यक नहीं।</value>
+  </data>
+  <data name="MonitoringScansEmailOpenTheScans" xml:space="preserve">
+    <value>स्कैन खोलें</value>
+  </data>
+  <data name="MonitoringScansEmailWhy" xml:space="preserve">
+    <value>आपको यह ईमेल हफ़्ते में एक बार मिलता है क्योंकि आप bit Fabric पर {0} टीम में हैं। किसी प्रोजेक्ट को बाहर रखने के लिए, उसके Scans टैब पर "हर हफ़्ते टीम को ईमेल करें" बंद करें।</value>
+  </data>
+  <data name="ScanFindingLcpSlow" xml:space="preserve">
+    <value>फ़ोन पर मुख्य कंटेंट दिखने में {0} s लगते हैं</value>
+  </data>
+  <data name="ScanFindingLcpSlowWhy" xml:space="preserve">
+    <value>Largest Contentful Paint (LCP) वह समय है जब पेज का सबसे बड़ा टेक्स्ट या इमेज दिखता है। Google 2.5 s से ज़्यादा को सुधार की ज़रूरत वाला और 4 s से ज़्यादा को खराब मानता है, और विज़िटर खाली रहने वाले पेज को छोड़ देते हैं।</value>
+  </data>
+  <data name="ScanFindingLcpSlowFix" xml:space="preserve">
+    <value>सार्वजनिक पेजों के लिए prerendering चालू रखें और उन्हें [AppResponseCache] से कैश करें ताकि CDN उनका जवाब दे, मुख्य इमेज छोटी और जल्दी दें (loading="lazy" नहीं), और स्क्रिप्ट और स्टाइल को पहला paint रोकने न दें।</value>
+  </data>
+  <data name="ScanFindingClsHigh" xml:space="preserve">
+    <value>लोड होते समय पेज हिलता है, फ़ोन पर {0} का लेआउट शिफ़्ट</value>
+  </data>
+  <data name="ScanFindingClsHighWhy" xml:space="preserve">
+    <value>Cumulative Layout Shift (CLS) मापता है कि पेज लोड होते समय कंटेंट कितना उछलता है, जिससे लोग गलत चीज़ पर टैप कर देते हैं। Google 0.1 से ज़्यादा को सुधार की ज़रूरत वाला और 0.25 से ज़्यादा को खराब मानता है।</value>
+  </data>
+  <data name="ScanFindingClsHighFix" xml:space="preserve">
+    <value>इमेज, वीडियो और embeds को width और height या aspect-ratio दें, बाद में लोड होने वाली चीज़ों, जैसे विज्ञापनों और बैनरों, के लिए जगह आरक्षित रखें, और पहले से दिख रहे कंटेंट के ऊपर कंटेंट न डालें।</value>
+  </data>
+  <data name="ScanFindingTbtHigh" xml:space="preserve">
+    <value>फ़ोन पर लोड होते समय पेज {0} ms तक जवाब नहीं देता</value>
+  </data>
+  <data name="ScanFindingTbtHighWhy" xml:space="preserve">
+    <value>Total Blocking Time (TBT) उस समय को जोड़ता है जब लोड होते समय स्क्रिप्ट पेज को किसी टैप या key का जवाब देने से रोकती हैं; यह INP की जगह लेता है, जिसके लिए एक असली विज़िटर चाहिए। 200 ms से ज़्यादा को सुधार की ज़रूरत है और 600 ms से ज़्यादा खराब है।</value>
+  </data>
+  <data name="ScanFindingTbtHighFix" xml:space="preserve">
+    <value>पेज लोड होते समय स्क्रिप्ट में कम काम करें: सार्वजनिक पेजों को prerender करें ताकि वे WebAssembly शुरू होने से पहले दिखें, भारी काम को पहले render से बाहर ले जाएँ (OnAfterFirstRenderAsync), सिर्फ़ कुछ पेजों में इस्तेमाल होने वाले assemblies को lazy-load करें (BlazorWebAssemblyLazyLoad), और third-party स्क्रिप्ट बाद में लोड करें।</value>
+  </data>
+  <data name="ScanFindingFcpSlow" xml:space="preserve">
+    <value>फ़ोन पर {0} s तक कुछ नहीं दिखता</value>
+  </data>
+  <data name="ScanFindingFcpSlowWhy" xml:space="preserve">
+    <value>First Contentful Paint (FCP) वह समय है जब पहला टेक्स्ट या इमेज दिखता है। Google 1.8 s से ज़्यादा को सुधार की ज़रूरत वाला और 3 s से ज़्यादा को खराब मानता है; तब तक विज़िटर एक खाली स्क्रीन देखता है।</value>
+  </data>
+  <data name="ScanFindingFcpSlowFix" xml:space="preserve">
+    <value>prerendering चालू रखें और सार्वजनिक पेजों को [AppResponseCache] से कैश करें, पहले व्यू को जिन CSS और fonts का इंतज़ार होता है उन्हें कम करें, और redirect के ज़रिए नहीं बल्कि सीधे पेज से लिंक करें, जैसे http से https या / से culture के path तक।</value>
+  </data>
+  <data name="ScanFindingImagesTooBig" xml:space="preserve">
+    <value>इमेज {0} KiB छोटी हो सकती हैं</value>
+  </data>
+  <data name="ScanFindingImagesTooBigWhy" xml:space="preserve">
+    <value>जो इमेज दिखाए गए आकार से बड़ी हैं, या पुराने फ़ॉर्मेट में हैं, वे फ़ोन के कनेक्शन पर डाउनलोड होने में सबसे ज़्यादा समय लेती हैं और पेज के मुख्य कंटेंट में देरी करती हैं।</value>
+  </data>
+  <data name="ScanFindingImagesTooBigFix" xml:space="preserve">
+    <value>इमेज को WebP या AVIF में, उसी आकार में जिसमें वे दिखाई जाती हैं, छोटी स्क्रीन के लिए srcset और sizes के साथ दें, और उन्हें compress करें; सूची में दी गई फ़ाइलों से शुरू करें।</value>
+  </data>
+  <data name="ScanFindingFilesNotCached" xml:space="preserve">
+    <value>हर विज़िट पर फिर से डाउनलोड होने वाली फ़ाइलें: {0}</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedWhy" xml:space="preserve">
+    <value>लंबी cache अवधि के बिना, लौटकर आने वाले विज़िटर का ब्राउज़र वही स्क्रिप्ट, स्टाइल और इमेज फिर से डाउनलोड करता है, इसलिए हर विज़िट पहली जितनी धीमी होती है।</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedFix" xml:space="preserve">
+    <value>जिन फ़ाइलों के नाम या query में वर्शन होता है उनके लिए Cache-Control: public, max-age=31536000, immutable भेजें, जैसे template की fingerprinted _framework और _content फ़ाइलें करती हैं, बाकी फ़ाइलों को भी वर्शन दें, और सार्वजनिक पेजों को CDN पर [AppResponseCache(SharedMaxAge = ...)] से कैश करें।</value>
+  </data>
+  <data name="ScanFindingRenderBlocking" xml:space="preserve">
+    <value>स्क्रिप्ट और स्टाइल पहले व्यू को {0} ms तक रोकते हैं</value>
+  </data>
+  <data name="ScanFindingRenderBlockingWhy" xml:space="preserve">
+    <value>ब्राउज़र तब तक कुछ नहीं बनाता जब तक वह head में मौजूद CSS और स्क्रिप्ट डाउनलोड करके चला न ले, इसलिए उस रास्ते की हर फ़ाइल विज़िटर को दिखने वाली चीज़ में देरी करती है।</value>
+  </data>
+  <data name="ScanFindingRenderBlockingFix" xml:space="preserve">
+    <value>स्क्रिप्ट को defer के साथ या body के अंत में लोड करें, जैसे template ऐप में blazor.web.js पहले से है, पहले व्यू के लिए ज़रूरी थोड़ी-सी CSS को inline या preload करें, और बाकी को बिना रोके लोड करें।</value>
+  </data>
+  <data name="ScanFindingUnusedCode" xml:space="preserve">
+    <value>स्क्रिप्ट और स्टाइल {0} KiB छोटे हो सकते हैं</value>
+  </data>
+  <data name="ScanFindingUnusedCodeWhy" xml:space="preserve">
+    <value>जो कोड पेज डाउनलोड करता है पर इस्तेमाल नहीं करता, दोहराया गया या minify न किया गया, वह फिर भी नेटवर्क से आता है और parse होता है, जो फ़ोन पर पहले व्यू को सबसे ज़्यादा धीमा करता है।</value>
+  </data>
+  <data name="ScanFindingUnusedCodeFix" xml:space="preserve">
+    <value>Release में प्रकाशित करें ताकि फ़ाइलें trim और minify हों, पेजों में इस्तेमाल न होने वाली लाइब्रेरी हटाएँ, सिर्फ़ कुछ पेजों को चाहिए assemblies को lazy-load करें (LazyAssemblyLoader के साथ BlazorWebAssemblyLazyLoad), और हर पेज के स्टाइल उसकी scoped .razor.scss फ़ाइल में रखें।</value>
+  </data>
+  <data name="ScanFindingMainThreadBusy" xml:space="preserve">
+    <value>ब्राउज़र पेज का कोड चलाने में {0} s लगाता है</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyWhy" xml:space="preserve">
+    <value>जब स्क्रिप्ट चलती हैं और पेज को स्टाइल और लेआउट किया जाता है, तब ब्राउज़र विज़िटर को जवाब नहीं दे पाता, और फ़ोन यह काम कंप्यूटर से कई गुना धीरे करता है।</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyFix" xml:space="preserve">
+    <value>सार्वजनिक पेजों को prerender करें ताकि वे स्क्रिप्ट शुरू होने से पहले दिखें, भारी काम को पहले render से बाहर ले जाएँ (OnAfterFirstRenderAsync), लेआउट बदलने के तुरंत बाद उसे पढ़ने से बचें, और पहले व्यू को जिसकी ज़रूरत नहीं उसे lazy-load करें; सूची में दी गई फ़ाइलें सबसे ज़्यादा समय लेती हैं।</value>
+  </data>
+  <data name="ScanFindingThirdPartyCode" xml:space="preserve">
+    <value>पेज को धीमा करने वाले third parties: {0}</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeWhy" xml:space="preserve">
+    <value>दूसरी साइटों के chat widgets, analytics, विज्ञापन और embeds हर पेज पर डाउनलोड होते और चलते हैं, और पेज उनका इंतज़ार करता है।</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeFix" xml:space="preserve">
+    <value>जिन third parties की आपको ज़रूरत नहीं उन्हें हटाएँ, और बाकी को पेज दिखने के बाद, interaction पर, या async या defer के साथ लोड करें।</value>
+  </data>
+  <data name="ScanFindingPageSlowToArrive" xml:space="preserve">
+    <value>पेज को आना शुरू होने में {0} ms लगते हैं</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveWhy" xml:space="preserve">
+    <value>बाकी सब कुछ पेज के HTML का इंतज़ार करता है: सर्वर का धीमा जवाब, रास्ते में redirect या बिना compress भेजा गया पेज पूरे लोड में देरी करता है।</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveFix" xml:space="preserve">
+    <value>सार्वजनिक पेजों को [AppResponseCache] से कैश करें ताकि CDN उनका जवाब दे (Server.Web की appsettings.json में ResponseCaching:EnableCdnEdgeCaching), सर्वर को अपने उपयोगकर्ताओं के पास रखें, जवाबों को compress करें, और redirect के ज़रिए नहीं बल्कि अंतिम पते से लिंक करें।</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLate" xml:space="preserve">
+    <value>पेज की मुख्य इमेज देर से मिलती है</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateWhy" xml:space="preserve">
+    <value>जब सबसे बड़ी इमेज lazy-load होती है, किसी स्क्रिप्ट से सेट होती है या सिर्फ़ CSS में होती है, तो ब्राउज़र उसे बाकी सब के बाद ढूँढता है और मुख्य कंटेंट देर से दिखता है।</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateFix" xml:space="preserve">
+    <value>मुख्य इमेज को HTML में fetchpriority="high" वाले और loading="lazy" के बिना img के रूप में रखें, या &lt;link rel="preload" as="image"&gt; से उसे preload करें।</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCauses" xml:space="preserve">
+    <value>लोड होते समय पेज को हिलाने वाले elements: {0}</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesWhy" xml:space="preserve">
+    <value>बिना आकार की इमेज, बदलने वाले fonts और देर से डाला गया कंटेंट उस चीज़ को हटा देते हैं जिसे विज़िटर पढ़ रहा है या टैप करने वाला है।</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesFix" xml:space="preserve">
+    <value>इमेज और embeds को width और height या aspect-ratio दें, देर से आने वाले कंटेंट के लिए जगह आरक्षित रखें, और आकार व स्थिति के बजाय transform और opacity से animate करें।</value>
+  </data>
+  <data name="ScanFindingFontsHideText" xml:space="preserve">
+    <value>web fonts लोड होने तक टेक्स्ट अदृश्य रहता है</value>
+  </data>
+  <data name="ScanFindingFontsHideTextWhy" xml:space="preserve">
+    <value>font-display के बिना web font टेक्स्ट को तब तक छिपाता है जब तक वह आ न जाए, जिसमें फ़ोन के कनेक्शन पर कई सेकंड लग सकते हैं।</value>
+  </data>
+  <data name="ScanFindingFontsHideTextFix" xml:space="preserve">
+    <value>हर @font-face में font-display: swap (या optional) जोड़ें, और पहले व्यू में इस्तेमाल होने वाले एक font को preload करें।</value>
+  </data>
+  <data name="ScanFindingDomTooLarge" xml:space="preserve">
+    <value>पेज में {0} elements हैं</value>
+  </data>
+  <data name="ScanFindingDomTooLargeWhy" xml:space="preserve">
+    <value>बहुत बड़े पेज को स्टाइल, लेआउट और अपडेट करने में लंबा समय लगता है, और उसमें हर बदलाव ज़्यादा महँगा पड़ता है, खासकर फ़ोन पर।</value>
+  </data>
+  <data name="ScanFindingDomTooLargeFix" xml:space="preserve">
+    <value>लंबी सूचियों और grids को virtualized render करें (Virtualize के साथ BitBasicList या BitDataGrid), बाकी को pages में बाँटें, और बंद menus और tabs जैसे छिपे हिस्सों को खुलने तक पेज से बाहर रखें।</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocol" xml:space="preserve">
+    <value>अभी भी HTTP/1.1 पर किए जा रहे अनुरोध: {0}</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolWhy" xml:space="preserve">
+    <value>HTTP/1.1 को हर कुछ फ़ाइलों के लिए एक कनेक्शन चाहिए, जबकि HTTP/2 और HTTP/3 सभी को एक ही पर ले जाते हैं, जो फ़ोन के धीमे नेटवर्क पर सबसे ज़्यादा मायने रखता है।</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolFix" xml:space="preserve">
+    <value>जहाँ से ऐप दिया जाता है वहाँ HTTP/2 या HTTP/3 चालू करें: CDN या reverse proxy पर (Cloudflare में ये डिफ़ॉल्ट रूप से चालू हैं), या Kestrel में, जो TLS पर HTTP/2 बोलता है।</value>
+  </data>
+  <data name="ScanFindingPageTooHeavy" xml:space="preserve">
+    <value>पेज {0} KiB डाउनलोड करता है</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyWhy" xml:space="preserve">
+    <value>फ़ोन के कनेक्शन पर हर KiB में समय लगता है, और metered प्लान पर पैसे।</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyFix" xml:space="preserve">
+    <value>इमेज को compress और resize करें, इस्तेमाल न होने वाली लाइब्रेरी हटाएँ, Release में प्रकाशित करें, और पहले व्यू को जिसकी ज़रूरत नहीं उसे lazy-load करें।</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlocked" xml:space="preserve">
+    <value>वापस जाने पर पेज तुरंत दिखने के बजाय फिर से लोड होता है</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedWhy" xml:space="preserve">
+    <value>ब्राउज़र पेज को अपने back-forward cache में रखते हैं ताकि विज़िटर के वापस जाने पर उसे तुरंत दिखा सकें, जब तक पेज पर कोई चीज़ उन्हें रोक न दे।</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedFix" xml:space="preserve">
+    <value>पेजों पर unload handlers और Cache-Control: no-store से बचें, और पेज छिपने पर (pagehide) WebSockets जैसे खुले कनेक्शन बंद करें, फिर pageshow पर उन्हें फिर से खोलें।</value>
+  </data>
+  <data name="ScanFindingViewportNotSet" xml:space="preserve">
+    <value>पेज फ़ोन स्क्रीन के लिए सेट अप नहीं है</value>
+  </data>
+  <data name="ScanFindingViewportNotSetWhy" xml:space="preserve">
+    <value>viewport meta tag के बिना, फ़ोन पेज को कंप्यूटर की चौड़ाई पर बनाता है, उसे छोटा करता है, और हर टैप से पहले इंतज़ार करता है।</value>
+  </data>
+  <data name="ScanFindingViewportNotSetFix" xml:space="preserve">
+    <value>head में &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt; जोड़ें, जैसे template ऐप में App.razor करता है।</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailed" xml:space="preserve">
+    <value>Lighthouse की {0} जाँच विफल होती है</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse को कुछ ऐसा मिला जो इन पेजों को धीमा करता है, जिसके लिए bit Fabric के पास अभी अपने शब्द नहीं हैं।</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedFix" xml:space="preserve">
+    <value>इन पेजों को Chrome में खोलें, DevTools से Lighthouse चलाएँ, और उसकी {0} जाँच जो बताती है वह करें।</value>
+  </data>
+  <data name="ScanFindingContrastTooLow" xml:space="preserve">
+    <value>ऐसा टेक्स्ट जिसे उसकी पृष्ठभूमि पर पढ़ना कठिन है: {0}</value>
+  </data>
+  <data name="ScanFindingContrastTooLowWhy" xml:space="preserve">
+    <value>जिस टेक्स्ट का रंग उसकी पृष्ठभूमि के रंग के बहुत करीब है, जैसे हल्के धूसर दाम, उसे कम दृष्टि वाले लोगों और तेज़ धूप में किसी के लिए भी पढ़ना कठिन है। WCAG 4.5:1 का कंट्रास्ट माँगता है, या बड़े टेक्स्ट के लिए 3:1।</value>
+  </data>
+  <data name="ScanFindingContrastTooLowFix" xml:space="preserve">
+    <value>हल्के धूसर रंगों के बजाय थीम के foreground रंग (BitColor और BitCss.Class.Color.Foreground) इस्तेमाल करें, या टेक्स्ट को तब तक गहरा करें जब तक वह 4.5:1 तक न पहुँचे, light और dark mode दोनों में; टेक्स्ट के अंदर लिंक को भी सिर्फ़ रंग नहीं, बल्कि underline चाहिए।</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutName" xml:space="preserve">
+    <value>स्क्रीन रीडर के लिए बिना नाम वाले बटन: {0}</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameWhy" xml:space="preserve">
+    <value>स्क्रीन रीडर ऐसे बटन को सिर्फ़ "button" कहता है, इसलिए जो इसे देख नहीं सकता उसे पता नहीं चलता कि यह क्या करता है।</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameFix" xml:space="preserve">
+    <value>हर सिर्फ़-icon वाले बटन को एक AriaLabel दें (BitButton का AriaLabel parameter), या दिखने वाला टेक्स्ट जो बताए कि यह क्या करता है।</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescription" xml:space="preserve">
+    <value>स्क्रीन रीडर के लिए बिना टेक्स्ट विकल्प वाली इमेज: {0}</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionWhy" xml:space="preserve">
+    <value>स्क्रीन रीडर इस्तेमाल करने वाला व्यक्ति alt के बिना इमेज के लिए कुछ नहीं, या फ़ाइल का नाम, सुनता है, और इमेज में दिखाई गई चीज़ से चूक जाता है।</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionFix" xml:space="preserve">
+    <value>हर अर्थपूर्ण इमेज को एक alt टेक्स्ट दें जो बताए कि वह क्या दिखाती है, और सिर्फ़ सजावटी इमेज को alt=""; BitImage पर, उसका Alt parameter।</value>
+  </data>
+  <data name="ScanFindingLinksWithoutName" xml:space="preserve">
+    <value>स्क्रीन रीडर के लिए बिना नाम वाले लिंक: {0}</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameWhy" xml:space="preserve">
+    <value>जो लिंक सिर्फ़ एक icon है, या alt के बिना इमेज है, उसे सिर्फ़ "link" कहा जाता है, इसलिए जो इसे देख नहीं सकता उसे पता नहीं चलता कि यह कहाँ ले जाता है।</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameFix" xml:space="preserve">
+    <value>हर लिंक को ऐसा टेक्स्ट दें जो बताए कि वह कहाँ ले जाता है, या सिर्फ़ icon होने पर एक AriaLabel।</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabel" xml:space="preserve">
+    <value>बिना label वाले फ़ॉर्म फ़ील्ड: {0}</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelWhy" xml:space="preserve">
+    <value>label के बिना, स्क्रीन रीडर नहीं बता सकता कि फ़ील्ड किसलिए है, और placeholder किसी के टाइप करते ही गायब हो जाता है।</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelFix" xml:space="preserve">
+    <value>हर फ़ील्ड को एक label दें: BitTextField का Label, या जहाँ कोई label नहीं दिखता वहाँ एक AriaLabel।</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrong" xml:space="preserve">
+    <value>पेज अपनी भाषा सही नहीं बताता</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongWhy" xml:space="preserve">
+    <value>स्क्रीन रीडर पेज को उस भाषा में पढ़ता है जो उसका html element बताता है, इसलिए गायब या गलत lang से फ़ारसी या अंग्रेज़ी बिगड़ी हुई सुनाई देती है।</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongFix" xml:space="preserve">
+    <value>html element पर lang को पेज के culture पर सेट करें, जैसे &lt;html lang="en-US"&gt; या &lt;html lang="fa-IR"&gt;, और किसी दूसरी भाषा वाले किसी भी हिस्से पर lang सेट करें।</value>
+  </data>
+  <data name="ScanFindingZoomBlocked" xml:space="preserve">
+    <value>पेज लोगों को ज़ूम इन नहीं करने देता</value>
+  </data>
+  <data name="ScanFindingZoomBlockedWhy" xml:space="preserve">
+    <value>user-scalable=no, या 5 से कम maximum-scale, कम दृष्टि वाले लोगों को अपने फ़ोन पर टेक्स्ट बड़ा करने से रोकता है।</value>
+  </data>
+  <data name="ScanFindingZoomBlockedFix" xml:space="preserve">
+    <value>viewport meta tag से user-scalable=no और maximum-scale हटाएँ: width=device-width, initial-scale=1 काफ़ी है।</value>
+  </data>
+  <data name="ScanFindingAriaMisused" xml:space="preserve">
+    <value>ऐसे elements जिनकी ARIA roles या attributes उनके लिए सही नहीं हैं: {0}</value>
+  </data>
+  <data name="ScanFindingAriaMisusedWhy" xml:space="preserve">
+    <value>गलत ARIA स्क्रीन रीडर को किसी element के बारे में कुछ ऐसा बताता है जो वह नहीं है, जैसे बिना items वाला menu, या छिपा हुआ हिस्सा जो फिर भी focus पा सकता है, जो बिल्कुल ARIA न होने से भी बुरा है।</value>
+  </data>
+  <data name="ScanFindingAriaMisusedFix" xml:space="preserve">
+    <value>native element को प्राथमिकता दें, या वह Bit.BlazorUI component जिसमें पहले से सही roles हैं, और सिर्फ़ वही ARIA roles और attributes इस्तेमाल करें जो वहाँ मान्य हैं, उन children और parents के साथ जो उन्हें चाहिए।</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmall" xml:space="preserve">
+    <value>टैप करने के लिए बहुत छोटे या बहुत पास-पास बटन और लिंक: {0}</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallWhy" xml:space="preserve">
+    <value>24 गुणा 24 pixels से छोटे, या एक साथ ठुँसे हुए targets को उंगली से छूना कठिन है, खासकर उन लोगों के लिए जिनके हाथ काँपते हैं।</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallFix" xml:space="preserve">
+    <value>बटन और लिंक को कम से कम 24 गुणा 24 CSS pixels का बनाएँ और उनके बीच जगह रखें, उदाहरण के लिए थीम के control sizes ($bit-size-control-md) से।</value>
+  </data>
+  <data name="ScanFindingStructureUnclear" xml:space="preserve">
+    <value>ऐसे headings, सूचियाँ या tables जो नहीं बताते कि पेज कैसे बना है: {0}</value>
+  </data>
+  <data name="ScanFindingStructureUnclearWhy" xml:space="preserve">
+    <value>स्क्रीन रीडर उपयोगकर्ता पेज में उसके headings, सूचियों, tables और landmarks के ज़रिए आगे बढ़ते हैं; छोड़े गए heading levels, नकली सूचियाँ और बिना headers वाली tables उन्हें भटका देती हैं।</value>
+  </data>
+  <data name="ScanFindingStructureUnclearFix" xml:space="preserve">
+    <value>headings क्रम से इस्तेमाल करें (एक h1, फिर h2, h3...), सूचियों के लिए असली ul, ol और li, table headers के लिए th, और हर पेज पर एक main landmark; BitText पर, उसका Element parameter heading level सेट करता है।</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigation" xml:space="preserve">
+    <value>पेज के वे हिस्से जिन्हें कीबोर्ड से इस्तेमाल करना कठिन है: {0}</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationWhy" xml:space="preserve">
+    <value>जो लोग माउस इस्तेमाल नहीं कर सकते वे Tab से आगे बढ़ते हैं: 0 से ऊपर का tabindex उस क्रम को बिगाड़ देता है, और menu छोड़ने का तरीका न होने पर उन्हें हर पेज पर उसमें से tab करके गुज़रना पड़ता है।</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationFix" xml:space="preserve">
+    <value>0 से ऊपर का tabindex इस्तेमाल न करें, मुख्य कंटेंट के लिए एक skip link जोड़ें, frames को title दें, और access keys को अद्वितीय रखें।</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailed" xml:space="preserve">
+    <value>Lighthouse की {0} एक्सेसिबिलिटी जाँच विफल होती है</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse को इन पेजों पर कुछ ऐसा मिला जो कुछ लोगों को इन्हें इस्तेमाल करने से रोकता है, जिसके लिए bit Fabric के पास अभी अपने शब्द नहीं हैं।</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedFix" xml:space="preserve">
+    <value>इन पेजों को Chrome में खोलें, DevTools से Lighthouse चलाएँ, और उसकी {0} जाँच जो बताती है वह करें।</value>
+  </data>
+  <data name="MonitoringStepTypeTheAddress" xml:space="preserve">
+    <value>अपने ऐप का पता लिखें</value>
+  </data>
+  <data name="MonitoringStepApproveInYourApp" xml:space="preserve">
+    <value>अपने ऐप में bit Fabric को मंज़ूरी दें</value>
+  </data>
+  <data name="MonitoringStepSeeEveryPart" xml:space="preserve">
+    <value>इसके हर हिस्से को लाइव देखें</value>
+  </data>
+  <data name="MonitoringShowProjects" xml:space="preserve">
+    <value>प्रोजेक्ट दिखाएँ</value>
+  </data>
+  <data name="MonitoringSearchProjects" xml:space="preserve">
+    <value>नाम या पते से खोजें</value>
+  </data>
+  <data name="MonitoringNoProjectMatches" xml:space="preserve">
+    <value>कोई प्रोजेक्ट मेल नहीं खाता</value>
+  </data>
+  <data name="MonitoringShowAllProjects" xml:space="preserve">
+    <value>सभी प्रोजेक्ट दिखाएँ</value>
+  </data>
+  <data name="MonitoringWhatBitFabricReads" xml:space="preserve">
+    <value>bit Fabric क्या पढ़ता है</value>
+  </data>
+  <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
+    <value>आपके ऐप का हर हिस्सा काम करता है या नहीं: डेटाबेस, ईमेल, SMS, पुश, बैकग्राउंड जॉब्स, AI और बाकी</value>
+  </data>
+  <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
+    <value>हर हिस्से को जवाब देने में कितना समय लगता है</value>
+  </data>
+  <data name="MonitoringReadsNeverYourData" xml:space="preserve">
+    <value>आपका डेटा, आपके उपयोगकर्ता या आपका कोड कभी नहीं</value>
+  </data>
+  <data name="MonitoringReadsNeverErrorDetails" xml:space="preserve">
+    <value>त्रुटि के विवरण कभी नहीं: वे आपके ऐप में ही रहते हैं</value>
+  </data>
+  <data name="MonitoringReadsDisconnectAnyTime" xml:space="preserve">
+    <value>आप इसे कभी भी डिस्कनेक्ट कर सकते हैं, यहाँ प्रोजेक्ट की Settings से या अपने ऐप की Settings में, Sessions के अंतर्गत।</value>
+  </data>
+  <data name="MonitoringStopFollowing" xml:space="preserve">
+    <value>फ़ॉलो करना बंद करें</value>
+  </data>
+  <data name="MonitoringUnfollowed" xml:space="preserve">
+    <value>अब आपको इस पेज की सूचनाएँ नहीं मिलेंगी।</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoad" xml:space="preserve">
+    <value>प्रोजेक्ट लोड नहीं हुआ</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoadHelp" xml:space="preserve">
+    <value>bit Fabric के सर्वर ने जवाब नहीं दिया। अपना कनेक्शन जाँचें, फिर से कोशिश करें।</value>
+  </data>
+  <data name="MonitoringLastReportSaid" xml:space="preserve">
+    <value>नीचे वह है जो इसकी पिछली रिपोर्ट ने {0} पर कहा था।</value>
+  </data>
+  <data name="MonitoringConnectionNoApproval" xml:space="preserve">
+    <value>bit Fabric को इस ऐप के लिए कोई मंज़ूरी नहीं है।</value>
+  </data>
+  <data name="MonitoringConnectionApprovalExpired" xml:space="preserve">
+    <value>मंज़ूरी की अवधि समाप्त हो गई है।</value>
+  </data>
+  <data name="MonitoringConnectionRefused" xml:space="preserve">
+    <value>आपके ऐप ने bit Fabric की मंज़ूरी अस्वीकार कर दी।</value>
+  </data>
+  <data name="MonitoringConnectionApproverLostAccess" xml:space="preserve">
+    <value>जिस व्यक्ति ने bit Fabric को मंज़ूरी दी थी, उसके पास अब आपके ऐप की हेल्थ रिपोर्ट देखने की अनुमति नहीं है।</value>
+  </data>
+  <data name="MonitoringConnectionRenewRefused" xml:space="preserve">
+    <value>आपके ऐप ने bit Fabric की मंज़ूरी रिन्यू करने से मना कर दिया ({0})।</value>
+  </data>
+  <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
+    <value>आपका ऐप अब bit Fabric की मंज़ूरी स्वीकार नहीं करता: {0}</value>
+  </data>
+  <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
+    <value>आपका ऐप अब bit Fabric की मंज़ूरी नहीं पहचानता: इसे वापस ले लिया गया, या आपके ऐप का डेटा रीसेट कर दिया गया।</value>
+  </data>
+  <data name="MonitoringConnectionReportGone" xml:space="preserve">
+    <value>आपका ऐप अब वह हेल्थ रिपोर्ट नहीं देता जिसे bit Fabric पढ़ता है। इसका कोड बदल गया हो सकता है।</value>
+  </data>
+  <data name="MonitoringConnectionServerError" xml:space="preserve">
+    <value>एक घंटे से, जब bit Fabric अपनी मंज़ूरी रिन्यू करता है तो आपके ऐप का सर्वर विफल हो रहा है ({0})।</value>
+  </data>
+  <data name="MonitoringConnectionReportFailing" xml:space="preserve">
+    <value>एक घंटे से, आपका ऐप bit Fabric को अपनी हेल्थ रिपोर्ट देने में विफल रहा है ({0}), हालाँकि वह कहता है कि वह चालू है।</value>
+  </data>
+  <data name="MonitoringStillCheckingUp" xml:space="preserve">
+    <value>यह अब भी हर मिनट जाँचता है कि ऐप चालू है।</value>
+  </data>
+  <data name="MonitoringTroubleshoot" xml:space="preserve">
+    <value>समस्या हल करें</value>
+  </data>
+  <data name="MonitoringTroubleshootTitle" xml:space="preserve">
+    <value>अपने AI के साथ समस्या हल करें</value>
+  </data>
+  <data name="MonitoringTroubleshootHelp" xml:space="preserve">
+    <value>यह प्रॉम्प्ट उस AI में कॉपी करें जो आपके ऐप के कोड पर काम करता है, जैसे Claude Code, Codex या Copilot। यह अंग्रेज़ी में है, जिसे हर AI पढ़ता है।</value>
+  </data>
+  <data name="MonitoringGroupWebsites" xml:space="preserve">
+    <value>वेबसाइटें</value>
+  </data>
+  <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
+    <value>प्रोजेक्ट की दूसरी साइटें, जैसे उसका लैंडिंग पेज, कोई ब्लॉग या docs।</value>
+  </data>
+  <data name="MonitoringScansRunningNow" xml:space="preserve">
+    <value>स्कैन चल रहे हैं। उनके पूरा होने के बाद आप उन्हें फिर से चला सकते हैं।</value>
+  </data>
+  <data name="MonitoringAppMap" xml:space="preserve">
+    <value>जाँचों का मैप</value>
+  </data>
+  <data name="MonitoringAppMapAria" xml:space="preserve">
+    <value>{0} किससे बात करता है, और हर हिस्से का हाल कैसा है</value>
+  </data>
+  <data name="MonitoringAppMapPick" xml:space="preserve">
+    <value>मैप पर कोई हिस्सा चुनें और देखें कि उसका हाल कैसा रहा।</value>
+  </data>
+  <data name="MonitoringAppMapLastRun" xml:space="preserve">
+    <value>पिछला रन</value>
+  </data>
+  <data name="MonitoringAppMapTypical" xml:space="preserve">
+    <value>सामान्य</value>
+  </data>
+  <data name="MonitoringAppMapSlowest" xml:space="preserve">
+    <value>सबसे धीमा</value>
+  </data>
+  <data name="MonitoringAppMapLast24Hours" xml:space="preserve">
+    <value>पिछले 24 घंटे</value>
+  </data>
+  <data name="MonitoringAppMapTrouble" xml:space="preserve">
+    <value>{1} में से {0} जाँचों में समस्या आई</value>
+  </data>
+  <data name="MonitoringAppMapNoTrouble" xml:space="preserve">
+    <value>{0} जाँचों में कोई समस्या नहीं</value>
+  </data>
+  <data name="MonitoringAppMapRan" xml:space="preserve">
+    <value>पिछली बार {0} चला</value>
+  </data>
+  <data name="MonitoringAppMapIncident" xml:space="preserve">
+    <value>Incident</value>
+  </data>
+  <data name="MonitoringAppMapHomePage" xml:space="preserve">
+    <value>होम पेज {0}</value>
+  </data>
+  <data name="MonitoringAppMapTalksTo" xml:space="preserve">
+    <value>किससे बात करता है</value>
+  </data>
+  <data name="MonitoringAppMapModel" xml:space="preserve">
+    <value>मॉडल</value>
+  </data>
+  <data name="MonitoringAppMapHost" xml:space="preserve">
+    <value>होस्ट</value>
+  </data>
+  <data name="MonitoringShowEveryPart" xml:space="preserve">
+    <value>हर हिस्सा दिखाएँ</value>
+  </data>
+  <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
+    <value>{0} में एक सर्वर जोड़ें</value>
+  </data>
+  <data name="MonitoringEachProjectsLicense" xml:space="preserve">
+    <value>हर प्रोजेक्ट का लाइसेंस। bit समाप्त होने से एक महीने पहले वह लिंक प्रिंट करता है जो उसे मुफ़्त में रिन्यू करता है।</value>
+  </data>
+  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
+    <value>आपकी टीमों का हर लाइसेंस</value>
+  </data>
+  <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
+    <value>अभी तक कोई environment नहीं</value>
+  </data>
+  <data name="MonitoringEnvironments" xml:space="preserve">
+    <value>Environments</value>
+  </data>
+  <data name="MonitoringAddAnEnvironment" xml:space="preserve">
+    <value>अपना सर्वर जोड़ें</value>
+  </data>
+  <data name="MonitoringWatchItsApp" xml:space="preserve">
+    <value>इसके ऐप पर नज़र रखें</value>
+  </data>
+  <data name="MonitoringWatchItsAppHelp" xml:space="preserve">
+    <value>इसके Production या Test डिप्लॉयमेंट का पता जोड़ें, और ऐप में bit Fabric को मंज़ूरी दें।</value>
+  </data>
+  <data name="MonitoringThisEnvironment" xml:space="preserve">
+    <value>यह environment</value>
+  </data>
+  <data name="MonitoringEnvironmentExamples" xml:space="preserve">
+    <value>Production, Test या Staging</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironment" xml:space="preserve">
+    <value>यह environment हटाएँ</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironmentHelp" xml:space="preserve">
+    <value>bit Fabric इस पर नज़र रखना बंद कर देता है और इसका इतिहास हटा देता है। आखिरी environment के साथ प्रोजेक्ट भी चला जाता है, जब तक उसके पास लाइसेंस न हो।</value>
+  </data>
+  <data name="MonitoringSwitchProject" xml:space="preserve">
+    <value>प्रोजेक्ट बदलें</value>
+  </data>
+  <data name="MonitoringFindAProject" xml:space="preserve">
+    <value>प्रोजेक्ट ढूँढें</value>
+  </data>
+  <data name="MonitoringNoProjectMatchesShort" xml:space="preserve">
+    <value>कोई प्रोजेक्ट मेल नहीं खाता।</value>
+  </data>
+  <data name="MonitoringAllProjects" xml:space="preserve">
+    <value>सभी प्रोजेक्ट</value>
+  </data>
+  <data name="MonitoringAppNotWatchedYet" xml:space="preserve">
+    <value>bit Fabric अभी इसके ऐप पर नज़र नहीं रखता।</value>
+  </data>
+  <data name="MonitoringEnvironmentTaken" xml:space="preserve">
+    <value>इस प्रोजेक्ट में पहले से {0} नाम का एक environment है।</value>
+  </data>
+  <data name="MonitoringDeployments" xml:space="preserve">
+    <value>डिप्लॉयमेंट</value>
+  </data>
+  <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+    <value>डिप्लॉयमेंट लोड हो रहे हैं</value>
+  </data>
+  <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+    <value>bit Fabric ने जो भी डिप्लॉयमेंट देखा, सबसे नया पहले, और उसने आपके ऐप की सेटिंग्स में क्या बदला।</value>
+  </data>
+  <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+    <value>अभी तक कोई डिप्लॉयमेंट नहीं</value>
+  </data>
+  <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+    <value>जब आपके ऐप का नया वर्शन जारी होता है, तो वह यहाँ दिखता है: वह कब जारी हुआ, उसका वर्शन, और उसने आपके ऐप की सेटिंग्स में क्या बदला।</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+    <value>bit Fabric अभी आपके डिप्लॉयमेंट नहीं देख सकता</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+    <value>यह आपके ऐप की दी गई मंज़ूरी से हर डिप्लॉयमेंट, और उसके बाद आपके ऐप की सेटिंग्स पढ़ता है। Settings टैब पर इसे फिर से कनेक्ट करें, और आपका अगला डिप्लॉयमेंट यहाँ दिखेगा।</value>
+  </data>
+  <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+    <value>bit Fabric अभी आपका ऐप नहीं पढ़ सकता, इसलिए Settings टैब पर फिर से कनेक्ट होने तक कोई नया डिप्लॉयमेंट यहाँ नहीं दिखेगा।</value>
+  </data>
+  <data name="MonitoringGoToSettings" xml:space="preserve">
+    <value>Settings पर जाएँ</value>
+  </data>
+  <data name="MonitoringRunningNow" xml:space="preserve">
+    <value>अभी चल रहा है</value>
+  </data>
+  <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+    <value>Template अपग्रेड हुआ</value>
+  </data>
+  <data name="MonitoringOneSettingChanged" xml:space="preserve">
+    <value>1 सेटिंग बदली</value>
+  </data>
+  <data name="MonitoringSettingsChanged" xml:space="preserve">
+    <value>{0} सेटिंग्स बदलीं</value>
+  </data>
+  <data name="MonitoringNoSettingChanged" xml:space="preserve">
+    <value>कोई सेटिंग नहीं बदली</value>
+  </data>
+  <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+    <value>आपके ऐप की सेटिंग्स इससे पहले जैसी ही हैं।</value>
+  </data>
+  <data name="MonitoringSettingsNotRead" xml:space="preserve">
+    <value>सेटिंग्स नहीं पढ़ी गईं</value>
+  </data>
+  <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+    <value>bit Fabric के पास इस डिप्लॉयमेंट के ठीक बाद की आपके ऐप की कोई सेटिंग्स नहीं हैं: उसने इसे ऐप की सेटिंग्स पढ़ने से पहले देखा, या तब उन्हें पढ़ नहीं सका।</value>
+  </data>
+  <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+    <value>पहली बार पढ़ी गई सेटिंग्स</value>
+  </data>
+  <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+    <value>ये वे पहली सेटिंग्स हैं जो bit Fabric ने आपके ऐप से पढ़ीं, इसलिए इनसे पहले तुलना करने के लिए कुछ नहीं था।</value>
+  </data>
+  <data name="MonitoringWhatChanged" xml:space="preserve">
+    <value>क्या बदला</value>
+  </data>
+  <data name="MonitoringShowItsSettings" xml:space="preserve">
+    <value>इसकी सारी सेटिंग्स दिखाएँ</value>
+  </data>
+  <data name="MonitoringHideItsSettings" xml:space="preserve">
+    <value>इसकी सेटिंग्स छिपाएँ</value>
+  </data>
+  <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+    <value>पुराने डिप्लॉयमेंट दिखाएँ</value>
+  </data>
+  <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+    <value>{0} चालू किया गया</value>
+  </data>
+  <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+    <value>{0} बंद किया गया</value>
+  </data>
+  <data name="MonitoringSettingOn" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="MonitoringSettingOff" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="MonitoringSettingNotSet" xml:space="preserve">
+    <value>सेट नहीं</value>
+  </data>
+  <data name="MonitoringSettingNone" xml:space="preserve">
+    <value>कोई नहीं</value>
+  </data>
+  <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+    <value>इस डिप्लॉयमेंट में बदला</value>
+  </data>
+  <data name="MonitoringADayAgo" xml:space="preserve">
+    <value>एक दिन पहले</value>
+  </data>
+  <data name="MonitoringDaysAgo" xml:space="preserve">
+    <value>{0} दिन पहले</value>
+  </data>
+  <data name="MonitoringAppVersion" xml:space="preserve">
+    <value>ऐप वर्शन</value>
+  </data>
+  <data name="MonitoringCommit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="MonitoringTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="MonitoringSettingOption" xml:space="preserve">
+    <value>{0} विकल्प</value>
+  </data>
+  <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+    <value>डिप्लॉयमेंट</value>
+  </data>
+  <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+    <value>Rendering</value>
+  </data>
+  <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+    <value>Caching</value>
+  </data>
+  <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+    <value>भाषाएँ</value>
+  </data>
+  <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+    <value>ऐप और स्टोर</value>
+  </data>
+  <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+    <value>टेलीमेट्री</value>
+  </data>
+  <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+    <value>अन्य</value>
+  </data>
+  <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+    <value>Template वर्शन</value>
+  </data>
+  <data name="MonitoringSettingStartedAt" xml:space="preserve">
+    <value>शुरू हुआ</value>
+  </data>
+  <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+    <value>.NET वर्शन</value>
+  </data>
+  <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+    <value>Blazor मोड</value>
+  </data>
+  <data name="MonitoringSettingPrerender" xml:space="preserve">
+    <value>Pre-rendering</value>
+  </data>
+  <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+    <value>Service worker की फ़ाइल सूची</value>
+  </data>
+  <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+    <value>Output caching</value>
+  </data>
+  <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+    <value>CDN edge caching</value>
+  </data>
+  <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+    <value>Cloudflare का cache purge करना</value>
+  </data>
+  <data name="MonitoringSettingHsts" xml:space="preserve">
+    <value>Strict-Transport-Security (HSTS)</value>
+  </data>
+  <data name="MonitoringSettingCsp" xml:space="preserve">
+    <value>Content-Security-Policy</value>
+  </data>
+  <data name="MonitoringSettingRateLimits" xml:space="preserve">
+    <value>Rate limit नीतियाँ</value>
+  </data>
+  <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+    <value>सभी के लिए दो-चरणीय साइन-इन</value>
+  </data>
+  <data name="MonitoringSettingPasskeys" xml:space="preserve">
+    <value>Passkeys</value>
+  </data>
+  <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+    <value>कोई भी साइन अप कर सकता है</value>
+  </data>
+  <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+    <value>उपलब्ध भाषाएँ</value>
+  </data>
+  <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+    <value>डिफ़ॉल्ट भाषा</value>
+  </data>
+  <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+    <value>App Store id</value>
+  </data>
+  <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+    <value>Google Play id</value>
+  </data>
+  <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+    <value>Microsoft Store id</value>
+  </data>
+  <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+    <value>न्यूनतम Android वर्शन</value>
+  </data>
+  <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+    <value>न्यूनतम iOS वर्शन</value>
+  </data>
+  <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+    <value>न्यूनतम macOS वर्शन</value>
+  </data>
+  <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+    <value>न्यूनतम Windows वर्शन</value>
+  </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>न्यूनतम Linux वर्शन</value>
+  </data>
+  <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+    <value>न्यूनतम वेब वर्शन</value>
+  </data>
+  <data name="MonitoringSettingSampling" xml:space="preserve">
+    <value>Sampling</value>
+  </data>
+  <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+    <value>डैशबोर्ड जो लॉग रखता है</value>
+  </data>
+  <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+    <value>डैशबोर्ड जो traces रखता है</value>
+  </data>
+  <data name="MonitoringSettingOtlp" xml:space="preserve">
+    <value>OTLP exporter</value>
+  </data>
+  <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+    <value>Azure Monitor</value>
+  </data>
+  <data name="MonitoringSettingSentry" xml:space="preserve">
+    <value>Sentry</value>
+  </data>
+</root>

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LicensePageTitle" xml:space="preserve">
+    <value>Die Lizenz deines Projekts</value>
+  </data>
+  <data name="LicenseCheckingSignIn" xml:space="preserve">
+    <value>Deine Anmeldung wird geprüft</value>
+  </data>
+  <data name="LicenseFreeFor" xml:space="preserve">
+    <value>Eine kostenlose Lizenz für {0}</value>
+  </data>
+  <data name="LicenseWhatAProjectIs" xml:space="preserve">
+    <value>Ein Projekt ist ein System mit eigenen Daten: Eine Kasse und ihr Backoffice auf einem Server sind ein Projekt.</value>
+  </data>
+  <data name="LicenseTeamThatHoldsIt" xml:space="preserve">
+    <value>Das Team, das sie hält</value>
+  </data>
+  <data name="LicenseTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="LicenseTeamName" xml:space="preserve">
+    <value>Teamname</value>
+  </data>
+  <data name="LicenseNameYourTeam" xml:space="preserve">
+    <value>Eine Lizenz gehört einem Team. Gib deinem einen Namen; die anderen kannst du später einladen.</value>
+  </data>
+  <data name="LicenseTeamNameExample" xml:space="preserve">
+    <value>Zum Beispiel Contoso</value>
+  </data>
+  <data name="LicenseTeamShortName" xml:space="preserve">
+    <value>Kurzname</value>
+  </data>
+  <data name="LicenseTeamShortNameHelp" xml:space="preserve">
+    <value>Kleinbuchstaben, Ziffern und Bindestriche.</value>
+  </data>
+  <data name="LicenseCreateTeamAndGetLicense" xml:space="preserve">
+    <value>Team erstellen und Lizenz holen</value>
+  </data>
+  <data name="LicenseGetTheFreeLicense" xml:space="preserve">
+    <value>Kostenlose Lizenz holen</value>
+  </data>
+  <data name="LicenseHasItsLicense" xml:space="preserve">
+    <value>{0} hat seine Lizenz</value>
+  </data>
+  <data name="LicenseFreeForUntil" xml:space="preserve">
+    <value>Kostenlos, für {0}, bis {1}.</value>
+  </data>
+  <data name="LicenseBitPicksItUp" xml:space="preserve">
+    <value>Wenn bit in deinem Terminal wartet, übernimmt es die Lizenz von selbst und macht weiter.</value>
+  </data>
+  <data name="LicensePasteIntoYourAi" xml:space="preserve">
+    <value>Füge das bei deiner KI ein</value>
+  </data>
+  <data name="LicenseSavedInBitJson" xml:space="preserve">
+    <value>Sie speichert die Lizenz in der bit.json des Projekts, die bit prüft, ohne jemanden zu fragen.</value>
+  </data>
+  <data name="LicenseOrRunThis" xml:space="preserve">
+    <value>Oder führe das im Ordner des Projekts aus</value>
+  </data>
+  <data name="LicenseSeeYourTeamsLicenses" xml:space="preserve">
+    <value>Lizenzen deiner Teams ansehen</value>
+  </data>
+  <data name="LicenseOpensFromTheLink" xml:space="preserve">
+    <value>Diese Seite öffnet sich über den Link, den bit im Ordner eines Projekts ausgibt. Führe dort einen beliebigen bit-Befehl aus, etwa bit license, um den Link zu bekommen.</value>
+  </data>
+  <data name="LicenseLinkHasNoFirstCommit" xml:space="preserve">
+    <value>Eine Lizenz nennt den ersten git-Commit des Projekts, und dieser Link hat keinen. Committe das Projekt in git und führe dann bit license in seinem Ordner aus, um einen neuen Link zu bekommen.</value>
+  </data>
+  <data name="LicensesYourTeams" xml:space="preserve">
+    <value>Die Lizenzen deiner Teams</value>
+  </data>
+  <data name="LicensesEveryLicenseHelp" xml:space="preserve">
+    <value>Alle Lizenzen deiner Teams, die neuesten zuerst. bit bewahrt jede in der bit.json ihres Projekts auf.</value>
+  </data>
+  <data name="LicensesLoading" xml:space="preserve">
+    <value>Deine Lizenzen werden geladen</value>
+  </data>
+  <data name="LicensesNoneYet" xml:space="preserve">
+    <value>Noch keine Lizenz</value>
+  </data>
+  <data name="LicensesHowToGetOne" xml:space="preserve">
+    <value>Führe bit license im Ordner eines Projekts aus, um den Link zu bekommen, über den es kostenlos eine erhält.</value>
+  </data>
+  <data name="LicensesIssued" xml:space="preserve">
+    <value>Ausgestellt</value>
+  </data>
+  <data name="LicensesGotBy" xml:space="preserve">
+    <value>Geholt von</value>
+  </data>
+  <data name="LicensePrivacyLine" xml:space="preserve">
+    <value>Der Name deines Projekts und ob es eine Lizenz hat, ist alles, was wir darüber wissen. Sein Quellcode, seine Prompts und seine Daten sind für uns nie zugänglich.</value>
+  </data>
+  <data name="LicenseEnds" xml:space="preserve">
+    <value>Lizenz endet {0}</value>
+  </data>
+  <data name="LicenseRenewFromTheLink" xml:space="preserve">
+    <value>Verlängere sie kostenlos über den Link, den bit im Ordner des Projekts ausgibt.</value>
+  </data>
+  <data name="LicenseEnded" xml:space="preserve">
+    <value>Lizenz endete {0}</value>
+  </data>
+  <data name="LicenseInGraceHelp" xml:space="preserve">
+    <value>bit funktioniert danach noch zwei Wochen weiter. Verlängere sie kostenlos über den Link, den bit ausgibt.</value>
+  </data>
+  <data name="LicensedUntil" xml:space="preserve">
+    <value>Lizenziert bis {0}</value>
+  </data>
+  <data name="LicenseTrialUntil" xml:space="preserve">
+    <value>Testphase bis {0}</value>
+  </data>
+  <data name="LicenseTrialEnded" xml:space="preserve">
+    <value>Testphase endete {0}</value>
+  </data>
+  <data name="LicenseGetFromTheLink" xml:space="preserve">
+    <value>Hole seine kostenlose Lizenz über den Link, den bit im Ordner des Projekts ausgibt.</value>
+  </data>
+  <data name="LicenseNone" xml:space="preserve">
+    <value>Keine Lizenz</value>
+  </data>
+  <data name="LicenseRunBitLicense" xml:space="preserve">
+    <value>Führe bit license im Ordner des Projekts aus, um den Link zu bekommen, über den es kostenlos eine erhält.</value>
+  </data>
+  <data name="LicenseNotKnownYet" xml:space="preserve">
+    <value>Lizenz noch nicht bekannt</value>
+  </data>
+  <data name="LicenseNotKnownYetHelp" xml:space="preserve">
+    <value>bit Fabric erfährt sie, sobald die App auf dem neuesten bit Boilerplate läuft oder sobald dein Team ihre Lizenz holt.</value>
+  </data>
+  <data name="LicenseProjectAlreadyLicensed" xml:space="preserve">
+    <value>Dieses Projekt hat bereits seine Lizenz.</value>
+  </data>
+  <data name="LicenseFreeLicenseUsed" xml:space="preserve">
+    <value>Die kostenlose Lizenz Ihres Kontos wird bereits von einem anderen Projekt genutzt. Eine Lizenz für dieses Projekt gibt es mit dem Pro-Tarif.</value>
+  </data>
+  <data name="LicenseFreeLicensesUsed" xml:space="preserve">
+    <value>Die {0} kostenlosen Lizenzen Ihres Kontos werden bereits von anderen Projekten genutzt. Eine Lizenz für dieses Projekt gibt es mit dem Pro-Tarif.</value>
+  </data>
+  <data name="LicenseSeeThePlans" xml:space="preserve">
+    <value>Tarife ansehen</value>
+  </data>
+  <data name="LicenseCodeNotFromBit" xml:space="preserve">
+    <value>Der Code dieses Links stammt nicht von bit CLI. Führe den bit-Befehl erneut aus, um einen neuen Link zu bekommen.</value>
+  </data>
+  <data name="LicensePickATeam" xml:space="preserve">
+    <value>Wähle eines deiner Teams aus, das die Lizenz halten soll.</value>
+  </data>
+  <data name="LicenseProjectIdMissing" xml:space="preserve">
+    <value>Die ID des Projekts fehlt. Führe den bit-Befehl erneut im Ordner des Projekts aus, um einen neuen Link zu bekommen.</value>
+  </data>
+  <data name="LicenseProjectNameInvalid" xml:space="preserve">
+    <value>Der Projektname in diesem Link ist keiner, den bit einem Projekt gibt: nur Buchstaben, Ziffern, Unterstriche und Punkte. Führe bit license im Ordner des Projekts aus, um einen neuen Link zu bekommen.</value>
+  </data>
+  <data name="LicenseFirstCommitMissing" xml:space="preserve">
+    <value>Der erste Commit des Projekts fehlt. Committe das Projekt in git und führe dann den bit-Befehl erneut in seinem Ordner aus.</value>
+  </data>
+</root>
