@@ -44,19 +44,25 @@ public partial class AppHubConnection : IAsyncDisposable
     public bool IsHubException(Exception exception) => connection?.IsHubException(exception) is true;
 
     // Never connects sooner than 5 seconds after the app started, so SignalR stays out of the app's startup.
-    // False when the connection was already up or being opened by another call, so it may carry an older access token.
+    // False when the connection was already up, or being opened by another call or by a reconnect, which it waits for, so it may carry an older access token.
     public async Task<bool> StartAsync(CancellationToken cancellationToken = default)
     {
         await startupDelay.WaitAsync(cancellationToken);
 
-        if (starting is { IsCompleted: false } || IsConnected)
+        if (starting is { IsCompleted: false } || connection?.IsDisconnected is false)
         {
             await Connect().WaitAsync(cancellationToken);
+            await connection!.WaitWhileOpening(cancellationToken);
             return false;
         }
 
         await Connect().WaitAsync(cancellationToken);
         return true;
+    }
+
+    public async Task InvokeAsync(string methodName, CancellationToken cancellationToken = default)
+    {
+        await (await GetStartedConnection(cancellationToken)).InvokeAsync<object?>(methodName, [], cancellationToken);
     }
 
     public async Task InvokeAsync(string methodName, object? arg1, CancellationToken cancellationToken = default)
@@ -67,6 +73,27 @@ public partial class AppHubConnection : IAsyncDisposable
     public async Task<TResult> InvokeAsync<TResult>(string methodName, CancellationToken cancellationToken = default)
     {
         return await (await GetStartedConnection(cancellationToken)).InvokeAsync<TResult>(methodName, [], cancellationToken);
+    }
+
+    public async Task<TResult> InvokeAsync<TResult>(string methodName, object? arg1, CancellationToken cancellationToken = default)
+    {
+        return await (await GetStartedConnection(cancellationToken)).InvokeAsync<TResult>(methodName, [arg1], cancellationToken);
+    }
+
+    public async IAsyncEnumerable<TResult> StreamAsync<TResult>(string methodName, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        await foreach (var item in (await GetStartedConnection(cancellationToken)).StreamAsync<TResult>(methodName, [], cancellationToken))
+        {
+            yield return item;
+        }
+    }
+
+    public async IAsyncEnumerable<TResult> StreamAsync<TResult>(string methodName, object? arg1, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        await foreach (var item in (await GetStartedConnection(cancellationToken)).StreamAsync<TResult>(methodName, [arg1], cancellationToken))
+        {
+            yield return item;
+        }
     }
 
     public async IAsyncEnumerable<TResult> StreamAsync<TResult>(string methodName, object? arg1, object? arg2, [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -133,7 +160,8 @@ public partial class AppHubConnection : IAsyncDisposable
             connection = Connection.Create(this);
         }
 
-        if (connection.IsConnected is false)
+        // HubConnection starts only a disconnected connection: a start or a reconnect under way is left to finish.
+        if (connection.IsDisconnected)
         {
             await connection.StartAsync(CancellationToken.None);
         }
@@ -250,6 +278,8 @@ public partial class AppHubConnection : IAsyncDisposable
 
         public bool IsConnected => hubConnection.State is HubConnectionState.Connected;
 
+        public bool IsDisconnected => hubConnection.State is HubConnectionState.Disconnected;
+
         public string? ConnectionId => IsConnected ? hubConnection.ConnectionId : null;
 
         // HubException is in a lazy assembly. Mono never retries a reference it failed to resolve, and inlining this before the load would resolve it.
@@ -257,6 +287,15 @@ public partial class AppHubConnection : IAsyncDisposable
         public bool IsHubException(Exception exception) => exception is HubException;
 
         public Task StartAsync(CancellationToken cancellationToken) => hubConnection.StartAsync(cancellationToken);
+
+        // A start the AI chat's transport runs raises no event when it succeeds, so the state is polled.
+        public async Task WaitWhileOpening(CancellationToken cancellationToken)
+        {
+            while (hubConnection.State is HubConnectionState.Connecting or HubConnectionState.Reconnecting)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(100), cancellationToken);
+            }
+        }
 
         public Task<TResult> InvokeAsync<TResult>(string methodName, object?[] args, CancellationToken cancellationToken) => hubConnection.InvokeCoreAsync<TResult>(methodName, args, cancellationToken);
 
