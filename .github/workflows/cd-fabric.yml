@@ -275,12 +275,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
 
+      # The Lighthouse image's Dockerfile runs its steps on the server's processor, so an ARM64 server's build needs QEMU here.
+      - name: Set up QEMU
+        if: vars.SERVER_ARCHITECTURE == 'arm64'
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
       # The apps' images and the Lighthouse service's, which Aspire builds from src/Server/Bit.Fabric.Server.Lighthouse/Dockerfile:
       # every image the Compose project's .env lists, as the deployment names them (<repository>/<name>:<environment>-<commit>).
       - name: Build and push the images
         timeout-minutes: 45
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
+          # The processor of the environment's server, x64 or arm64, which the images are built for: x64 when it isn't set.
+          SERVER_ARCHITECTURE: ${{ vars.SERVER_ARCHITECTURE }}
         run: |
           export REGISTRY_ENDPOINT=ghcr.io REGISTRY_REPOSITORY="${GITHUB_REPOSITORY,,}" IMAGE_TAG="${ENV_NAME,,}-$CODE_SHA"
           # shellcheck disable=SC1010 # `do` is the aspire subcommand here, not the shell keyword.

@@ -2,6 +2,7 @@ using Aspire.Hosting.Docker;
 using Aspire.Hosting.Docker.Resources.ComposeNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes;
 using Aspire.Hosting.Docker.Resources.ServiceNodes.Swarm;
+using Aspire.Hosting.Publishing;
 
 namespace Aspire.Hosting;
 
@@ -14,11 +15,11 @@ public static class DockerComposePublishingExtensions
     extension(IDistributedApplicationBuilder builder)
     {
         /// <summary>
-        /// Publish mode only. Sends the images to the registry the CD names, fixes the apps on port 8080 with no host
-        /// port, runs them in the environment they are published for, gives every long-running service a restart policy
-        /// and a health check, adds the one-shot <c>migrations</c> service, keeps the Aspire dashboard and DbGate on the
-        /// server's loopback, puts Caddy on ports 80 and 443 when there is no Cloudflare Tunnel, and wires in the settings
-        /// the deploy job supplies: the connection strings and parameters of
+        /// Publish mode only. Builds the images for the server's processor and sends them to the registry the CD names,
+        /// fixes the apps on port 8080 with no host port, runs them in the environment they are published for, gives every
+        /// long-running service a restart policy and a health check, adds the one-shot <c>migrations</c> service, keeps the
+        /// Aspire dashboard and DbGate on the server's loopback, puts Caddy on ports 80 and 443 when there is no Cloudflare
+        /// Tunnel, and wires in the settings the deploy job supplies: the connection strings and parameters of
         /// the generated <c>.env</c>, the <c>serverweb.env</c> (and <c>serverapi.env</c>) files, and the environment's own
         /// <c>AppCertificate</c>. The Lighthouse service's image goes to the registry with the apps', and the service runs
         /// locked down on a network of its own that only the api joins. The api keeps the source code index of its /public-mcp
@@ -45,6 +46,16 @@ public static class DockerComposePublishingExtensions
 
             var imageTag = builder.Configuration["IMAGE_TAG"] is { Length: > 0 } tag ? tag : "latest";
 
+#pragma warning disable ASPIREPIPELINES003 // ContainerTargetPlatform and WithRemoteImageTag are experimental.
+            // The processor of the server the images run on: the environment's SERVER_ARCHITECTURE variable, which the
+            // deploy skill reads from the server.
+            var targetPlatform = builder.Configuration["SERVER_ARCHITECTURE"] switch
+            {
+                null or "" or "x64" => ContainerTargetPlatform.LinuxAmd64,
+                "arm64" => ContainerTargetPlatform.LinuxArm64,
+                var architecture => throw new InvalidOperationException($"SERVER_ARCHITECTURE is '{architecture}': the server's images are built for x64 or arm64.")
+            };
+
             // The project that hosts the api: Server.Web itself, unless the api is standalone.
             var apiProject = serverWebProject;
             apiProject = serverApiProject;
@@ -57,7 +68,6 @@ public static class DockerComposePublishingExtensions
                 projects.Add(workbench);
             }
 
-#pragma warning disable ASPIREPIPELINES003 // WithRemoteImageTag is experimental.
             foreach (var project in projects)
             {
                 var hasSettings = project != workbench;
@@ -68,6 +78,7 @@ public static class DockerComposePublishingExtensions
                     // Production everywhere, and AppEnvironment takes its value from it on the server.
                     .WithEnvironment("ASPNETCORE_ENVIRONMENT", builder.Environment.EnvironmentName)
                     .WithRemoteImageTag(imageTag)
+                    .WithContainerBuildOptions(options => options.TargetPlatform = targetPlatform)
                     .PublishAsDockerComposeService((_, service) =>
                     {
                         // No host port: the server keeps every inbound port closed, and cloudflared dials out instead.
@@ -97,6 +108,7 @@ public static class DockerComposePublishingExtensions
             // to gain one, a read-only file system but for /tmp, a memory limit, and no host port.
             lighthouse
                 .WithRemoteImageTag(imageTag)
+                .WithContainerBuildOptions(options => options.TargetPlatform = targetPlatform)
                 .PublishAsDockerComposeService((_, service) =>
                 {
                     service.Ports.Clear();

@@ -131,6 +131,13 @@ domain and the services of section 5. Then go through the steps with them.
 
 - Check what it is (distribution, CPU, memory, disk) and tell the user whether it is enough for the containers this
   project runs.
+- Read its processor once, with `uname -m`, and keep it as the environment's `SERVER_ARCHITECTURE` variable (`gh
+  variable set SERVER_ARCHITECTURE --env <name> --body <value>`): `x64` for `x86_64`, `arm64` for `aarch64`. The CD
+  builds the app's images for it, and for x64 when it isn't set. Any other processor can't run them: the user needs an
+  x64 or an ARM64 VM.
+<!--#if (database == "SqlServer")-->
+  SQL Server has no ARM64 image, so this project needs an x64 VM: on `aarch64`, stop and tell the user so.
+<!--#endif-->
 - Install Docker Engine with its Compose plugin from Docker's own repository, have it start on boot, and create a user
   for the runner that can use Docker. Nothing else: the VM gets no SDK and no source code, only images.
 - Install curl, openssl and jq too: the deploy job checks the public address with curl, reads the app certificate with

@@ -28,6 +28,11 @@
              environment leaves it out of the apps it ships. -->
         <DevelopmentAppSettings Condition="'$(Environment)' != 'Development'">appsettings.Development.json</DevelopmentAppSettings>
 
+        <!-- The runtime a self-contained publish of the server projects targets: the processor of the server the CD deploys
+             to, from the environment's SERVER_ARCHITECTURE variable (x64 or arm64). -->
+        <ServerRuntimeIdentifier>linux-x64</ServerRuntimeIdentifier>
+        <ServerRuntimeIdentifier Condition="'$(SERVER_ARCHITECTURE)' == 'arm64'">linux-arm64</ServerRuntimeIdentifier>
+
         <DefineConstants Condition="  $(TargetFramework.Contains('-android')) ">$(DefineConstants);Android</DefineConstants>
         <DefineConstants Condition="  $(TargetFramework.Contains('-ios')) ">$(DefineConstants);iOS</DefineConstants>
         <DefineConstants Condition="  $(TargetFramework.Contains('-windows')) ">$(DefineConstants);Windows</DefineConstants>
