@@ -24,7 +24,9 @@ public class BackgroundJobsTests
     {
         await using var server = new AppTestServer();
         await server.Build().Start(TestContext.CancellationToken);
-        await using var admin = await SignInAsGlobalAdmin(server);
+        await using var admin = server.CreateAppClient();
+        var (_, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(admin, adminId, TestContext.CancellationToken);
         var jobs = admin.GetController<IBackgroundJobsController>();
 
         var client = server.ApiApp.Services.GetRequiredService<IBackgroundJobClient>();
@@ -54,7 +56,7 @@ public class BackgroundJobsTests
         Assert.Contains("Your code is 482910", details.Arguments);
         Assert.AreEqual("Scheduled", details.History[0].State);
 
-        var read = await AuditRow(server, AuditAction.Viewed, soon);
+        var read = await AuditRow(server, adminId, AuditAction.Viewed, soon);
         Assert.AreEqual("EmailServiceJobsRunner.SendEmailJob", read.ItemTitle);
         Assert.IsNull(read.TenantId, "Jobs belong to no team: the row is in the whole app's log.");
 
@@ -62,7 +64,7 @@ public class BackgroundJobsTests
         var deleted = await jobs.GetJobs(BackgroundJobState.Deleted, 0, 20, null, TestContext.CancellationToken);
         Assert.Contains(later, deleted.Items!.Select(job => job.Id).ToArray());
         Assert.AreEqual(1, (await jobs.GetOverview(TestContext.CancellationToken)).Scheduled);
-        await AuditRow(server, AuditAction.Deleted, later);
+        await AuditRow(server, adminId, AuditAction.Deleted, later);
 
         var recurring = await jobs.GetRecurringJobs(TestContext.CancellationToken);
         var sessions = recurring.Single(job => job.Id == UserSessionsRetentionJobRunner.RecurringJobId);
@@ -72,7 +74,7 @@ public class BackgroundJobsTests
         await jobs.RunRecurringJob(UserSessionsRetentionJobRunner.RecurringJobId, TestContext.CancellationToken);
         var run = await server.WaitForBackgroundJob<UserSessionsRetentionJobRunner>(null, TestContext.CancellationToken);
         await server.WaitForBackgroundJobToSucceed(run.Id, TestContext.CancellationToken);
-        Assert.AreEqual("UserSessionsRetentionJobRunner.EnforceRetention", (await AuditRow(server, AuditAction.Created, run.Id)).ItemTitle);
+        Assert.AreEqual("UserSessionsRetentionJobRunner.EnforceRetention", (await AuditRow(server, adminId, AuditAction.Created, run.Id)).ItemTitle);
 
         Assert.IsNull(await jobs.GetJob("no-such-job", TestContext.CancellationToken));
         Assert.HasCount(24, (await jobs.GetHistory(BackgroundJobsPeriod.Day, TestContext.CancellationToken)).Starts);
@@ -85,7 +87,9 @@ public class BackgroundJobsTests
     {
         await using var server = new AppTestServer();
         await server.Build().Start(TestContext.CancellationToken);
-        await using var admin = await SignInAsGlobalAdmin(server);
+        await using var admin = server.CreateAppClient();
+        var (_, adminId) = await TestAccountUtils.CreateAndSignIn(admin, TestContext.CancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(admin, adminId, TestContext.CancellationToken);
         var jobs = admin.GetController<IBackgroundJobsController>();
 
         var key = Guid.NewGuid().ToString();
@@ -96,7 +100,7 @@ public class BackgroundJobsTests
         await jobs.Retry([failed], TestContext.CancellationToken);
         await WaitForState(server, failed, SucceededState.StateName);
 
-        var retried = await AuditRow(server, AuditAction.Updated, failed);
+        var retried = await AuditRow(server, adminId, AuditAction.Updated, failed);
         Assert.AreEqual("FailsOnce.Run", retried.ItemTitle);
         var change = retried.Changes.Single();
         Assert.AreEqual(("JobState", FailedState.StateName, EnqueuedState.StateName), (change.Field, change.Before, change.After));
@@ -140,13 +144,16 @@ public class BackgroundJobsTests
         Assert.AreEqual(HttpStatusCode.NotFound, dashboard.StatusCode);
     }
 
-    /// <summary>The one row of the activity log about the job that the action wrote.</summary>
-    private async Task<AuditEntry> AuditRow(AppTestServer server, AuditAction action, string jobId)
+    /// <summary>
+    /// The one row the test's admin wrote in the activity log about the job: every test server's Hangfire numbers its jobs
+    /// from 1 again, while the database keeps the rows of earlier runs.
+    /// </summary>
+    private async Task<AuditEntry> AuditRow(AppTestServer server, Guid adminId, AuditAction action, string jobId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
 
         return await scope.ServiceProvider.GetRequiredService<AppDbContext>().AuditEntries.IgnoreQueryFilters()
-            .SingleAsync(entry => entry.ItemType == AuditItemType.BackgroundJob && entry.Action == action && entry.ItemId == jobId, TestContext.CancellationToken);
+            .SingleAsync(entry => entry.ItemType == AuditItemType.BackgroundJob && entry.Action == action && entry.ItemId == jobId && entry.UserId == adminId, TestContext.CancellationToken);
     }
 
     private async Task WaitForState(AppTestServer server, string jobId, string state)
@@ -184,26 +191,5 @@ public class BackgroundJobsTests
             if (runs.AddOrUpdate(key, 1, (_, count) => count + 1) is 1)
                 throw new InvalidOperationException("The first run fails.");
         }
-    }
-
-    /// <summary>An account of its own in the seeded g-admin role, signed in after it joined, so its token carries the role.</summary>
-    private async Task<AppClient> SignInAsGlobalAdmin(AppTestServer server)
-    {
-        var email = await TestUsers.SignUp(server, TestContext.CancellationToken);
-
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            var userId = await dbContext.Users.Where(user => user.Email == email).Select(user => user.Id).SingleAsync(TestContext.CancellationToken);
-            var roleId = await dbContext.Roles.Where(role => role.Name == AppRoles.GlobalAdmin).Select(role => role.Id).SingleAsync(TestContext.CancellationToken);
-
-            await dbContext.UserRoles.AddAsync(new UserRole { UserId = userId, RoleId = roleId }, TestContext.CancellationToken);
-            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
-        }
-
-        var client = server.CreateAppClient();
-        await client.AuthManager.SignIn(new() { Email = email, Password = TestUsers.Password }, TestContext.CancellationToken);
-
-        return client;
     }
 }
