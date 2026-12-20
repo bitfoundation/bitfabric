@@ -72,8 +72,8 @@ public static class PublicIpProvider
 
     private static async Task<string?> ReadFromBrowser(IPage page, string url)
     {
-        // Null for a family the browser cannot reach, as Read does for this process.
-        var text = await page.EvaluateAsync<string?>("url => fetch(url).then(response => response.ok ? response.text() : null).catch(() => null)", url);
+        // Null for a family the browser cannot reach, or doesn't reach in Read's 30 seconds, as Read does for this process.
+        var text = await page.EvaluateAsync<string?>("url => fetch(url, { signal: AbortSignal.timeout(30000) }).then(response => response.ok ? response.text() : null).catch(() => null)", url);
 
         return string.IsNullOrWhiteSpace(text) || IPAddress.TryParse(text.Trim(), out _) is false ? null : Normalize(text);
     }
