@@ -1,5 +1,167 @@
 [
     {
+        "version": "11.2.0",
+        "releasedOn": "2026-12-18",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Code",
+                        "title": { "en": "bit in VS Code", "fa": "bit در VS Code" },
+                        "text": {
+                            "en": "Creating or setting up a project adds bit's own extension and Claude Code to VS Code. bit's extension helps you pick another AI and add it to VS Code, shows examples of what to ask for, and lists your project's Workbench boards, pages and progress tasks, from every branch, in one place you can search. It shows in every VS Code window, offers to open your project's folder when none is open, and reads in all 11 languages a new project ships with.",
+                            "fa": "ساختن یا آماده کردن یک پروژه extension خود bit و Claude Code را به VS Code اضافه می‌کند. extension خود bit کمکتان می‌کند AI دیگری انتخاب و به VS Code اضافه کنید، نمونه‌هایی از آنچه می‌شود خواست نشان می‌دهد، و boardها، صفحه‌ها و taskهای Progress در Workbench پروژه‌تان را، از همهٔ branchها، در یک جا فهرست می‌کند که می‌شود در آن جستجو کرد. در هر پنجرهٔ VS Code دیده می‌شود، وقتی پوشه‌ای باز نیست پیشنهاد می‌کند پوشهٔ پروژه‌تان را باز کند، و به هر ۱۱ زبانی که یک پروژهٔ تازه دارد خوانده می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Your AI builds on what your app already has", "fa": "AI شما روی آنچه اپ‌تان دارد می‌سازد" },
+                        "text": {
+                            "en": "Every new project lists its over 400 features in one file. Before your AI builds what you ask for, it looks for it there and in your code, so it extends what your app already has instead of writing it again. A feature that comes with an option your project was made without says so, and your AI brings it in.",
+                            "fa": "هر پروژهٔ تازه بیش از ۴۰۰ امکانش را در یک فایل فهرست می‌کند. AI شما پیش از ساختن آنچه می‌خواهید، اول آنجا و در کدتان دنبالش می‌گردد، تا آنچه اپ‌تان از قبل دارد را گسترش دهد، نه اینکه از نو بنویسدش. امکانی که با گزینه‌ای می‌آید که پروژه‌تان بدون آن ساخته شده، این را می‌گوید، و AI شما آن را به پروژه می‌آورد."
+                        }
+                    },
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "Your Workbench checks more and shows more", "fa": "Workbench شما بیشتر بررسی می‌کند و بیشتر نشان می‌دهد" },
+                        "text": {
+                            "en": "Your project's Workbench, on your own computer, shows your app's pages on sample data before they're built. It now reports buttons and links too small to tap, its Theme page shows the newest components, such as a tile layout, a kanban board and a code editor, in your app's own look, and its AI chat panel answers with a sample, so you can design around it. Its guides now also show how to change your database with no downtime and how to run the iOS app from Windows.",
+                            "fa": "Workbench پروژهٔ شما، روی کامپیوتر خودتان، صفحه‌های اپ‌تان را پیش از ساخته شدن با دادهٔ نمونه نشان می‌دهد. حالا دکمه‌ها و لینک‌هایی را که برای لمس کردن زیادی کوچک‌اند گزارش می‌کند، صفحهٔ Theme آن تازه‌ترین componentها، مثل tile layout، تختهٔ kanban و code editor، را با ظاهر خود اپ‌تان نشان می‌دهد، و پنل گفتگوی AI آن با یک پاسخ نمونه جواب می‌دهد تا بتوانید طراحی را بر اساس آن پیش ببرید. راهنماهایش حالا این را هم نشان می‌دهند که چطور database را بی‌آنکه اپ از دسترس خارج شود تغییر دهید و چطور اپ iOS را از Windows اجرا کنید."
+                        }
+                    },
+                    {
+                        "icon": "Library",
+                        "title": { "en": "Practically any library in the world", "fa": "تقریباً هر libraryای در دنیا" },
+                        "text": {
+                            "en": "A new skill lets your project use practically any library there is, including Python, JavaScript and Rust ones.",
+                            "fa": "یک skill تازه به پروژهٔ شما امکان می‌دهد تقریباً از هر libraryای که وجود دارد استفاده کند، از جمله libraryهای Python، JavaScript و Rust."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "Badge",
+                        "title": { "en": "Your app's status page, in your brand", "fa": "status page اپ شما، با برند خودتان" },
+                        "text": {
+                            "en": "The status page bit Fabric keeps for your app shows, on your own domain, your logo, your color and a link to your website, and nothing of bit Fabric's. It loads from servers close to each visitor, and changes as soon as an incident opens or closes, you post an update or you plan maintenance.",
+                            "fa": "status pageی که bit Fabric برای اپ شما نگه می‌دارد، روی دامنهٔ خودتان لوگو، رنگ و لینکی به وب‌سایت شما را نشان می‌دهد، و هیچ نشانی از bit Fabric در آن نیست. از serverهایی نزدیک به هر بازدیدکننده بارگذاری می‌شود، و به محض اینکه incidentی باز یا بسته شود، به‌روزرسانی‌ای بنویسید یا maintenance برنامه‌ریزی کنید، تغییر می‌کند."
+                        }
+                    },
+                    {
+                        "icon": "Devices2",
+                        "title": { "en": "Test and Production apps side by side", "fa": "اپ‌های Test و Production کنار هم" },
+                        "text": {
+                            "en": "On one computer, the Windows and Linux apps of your Test and Production versions are programs of their own, so each keeps its own sign-in, settings and data. On a phone, a link to each one's website opens its own app.",
+                            "fa": "روی یک کامپیوتر، اپ‌های Windows و Linux نسخه‌های Test و Production شما هر کدام برنامهٔ جداگانه‌ای هستند، پس هر کدام ورود، تنظیمات و دادهٔ خودش را نگه می‌دارد. روی گوشی، لینک وب‌سایت هر کدام اپ خود همان را باز می‌کند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Privacy and safety", "fa": "حریم خصوصی و امنیت" },
+                "highlights": [
+                    {
+                        "icon": "TouchPointer",
+                        "title": { "en": "Sign in with one tap", "fa": "ورود با یک لمس" },
+                        "text": {
+                            "en": "A user who comes to your app for the first time finds their own Google account on a button, with their name and picture, on your website in Chrome and Edge. In your Android, iPhone and iPad apps, one tap opens the device's own sheet with their Google or Apple account, and the Android app offers the phone's own number to sign in with, so they don't type it. Two-factor sign-in still applies, and nobody signs up this way while sign-up is turned off.",
+                            "fa": "کاربری که برای اولین بار به اپ شما می‌آید، روی وب‌سایت شما در Chrome و Edge، حساب Google خودش را با نام و تصویرش روی یک دکمه می‌بیند. در اپ‌های Android، iPhone و iPad شما، یک لمس پنجرهٔ خود دستگاه را با حساب Google یا Apple او باز می‌کند، و اپ Android شمارهٔ خود گوشی را برای ورود پیشنهاد می‌دهد تا لازم نباشد تایپش کند. ورود دومرحله‌ای همچنان برقرار است، و تا وقتی ثبت‌نام خاموش است کسی از این راه ثبت‌نام نمی‌کند."
+                        }
+                    },
+                    {
+                        "icon": "Fingerprint",
+                        "title": { "en": "Passkeys without leaving the app", "fa": "passkey بدون بیرون رفتن از اپ" },
+                        "text": {
+                            "en": "Your users sign in with Face ID, a fingerprint or Windows Hello right in your app, instead of on a browser page. A passkey now belongs to your app's web address, so one made on your website works in your apps too. That is also why passkeys made inside the apps before this release stop working, once: those users sign in with their password or a one-time code and turn passwordless sign-in on again. If you pick the version with long-term support, three years of updates, for your project, only the Windows app and the website offer passkeys.",
+                            "fa": "کاربرانتان با Face ID، اثر انگشت یا Windows Hello همان‌جا در اپ وارد می‌شوند، نه در یک صفحهٔ مرورگر. passkey حالا به نشانی وب اپ شما تعلق دارد، پس passkeyی که روی وب‌سایت‌تان ساخته شده در اپ‌ها هم کار می‌کند. به همین دلیل passkeyهایی که پیش از این نسخه داخل اپ‌ها ساخته شده‌اند، یک بار، دیگر کار نمی‌کنند: آن کاربران با رمز عبور یا کد یک‌بارمصرف وارد می‌شوند و ورود بدون رمز را دوباره روشن می‌کنند. اگر برای پروژه‌تان نسخهٔ با پشتیبانی طولانی‌مدت، یعنی سه سال به‌روزرسانی، را انتخاب کنید، فقط اپ Windows و وب‌سایت passkey دارند."
+                        }
+                    },
+                    {
+                        "icon": "MailCheck",
+                        "title": { "en": "Codes that arrive, and fewer fake accounts", "fa": "کدهایی که می‌رسند، و حساب‌های جعلی کمتر" },
+                        "text": {
+                            "en": "When a texted code is slow to come, your users can have the same code sent by WhatsApp or Telegram, once you connect them. Sign-up refuses throwaway email addresses, and an address with a +tag or Gmail's dots signs in to the existing account instead of making a second one.",
+                            "fa": "وقتی کدی که با پیامک فرستاده شده دیر می‌رسد، کاربرانتان می‌توانند همان کد را از راه WhatsApp یا Telegram بگیرند، وقتی آنها را وصل کرده باشید. ثبت‌نام نشانی‌های ایمیل یک‌بارمصرف را نمی‌پذیرد، و نشانی‌ای با +tag یا نقطه‌های Gmail به همان حساب موجود وارد می‌شود، نه اینکه حساب دومی بسازد."
+                        }
+                    },
+                    {
+                        "icon": "History",
+                        "title": { "en": "See who changed what, and when", "fa": "ببینید چه کسی، چه چیزی را، کی تغییر داد" },
+                        "text": {
+                            "en": "Your app keeps an activity log of every change to its data, field by field, of sign-ins, failed ones included, and of what admins grant. Users see their own in Settings, admins see the whole log and each product's history, and a sign-in from a network the account hasn't used sends an email, a text and a push notification. A password or a key is logged as changed, never with its value. Admins also follow your app's background jobs on a page of their own, in your app's look.",
+                            "fa": "اپ شما از هر تغییر در داده‌هایش، فیلد به فیلد، از ورودها، ناموفق‌ها هم، و از آنچه adminها می‌دهند، یک activity log نگه می‌دارد. کاربران فعالیت خودشان را در Settings می‌بینند، adminها کل log و تاریخچهٔ هر محصول را، و ورود از شبکه‌ای که حساب پیش‌تر از آن استفاده نکرده یک ایمیل، یک پیامک و یک push notification می‌فرستد. رمز عبور یا کلید فقط به‌عنوان «تغییر کرد» ثبت می‌شود، هرگز با مقدارش. adminها کارهای پس‌زمینهٔ اپ‌تان را هم در صفحه‌ای جداگانه، با ظاهر خود اپ شما، دنبال می‌کنند."
+                        }
+                    },
+                    {
+                        "icon": "Shield",
+                        "title": { "en": "Packages that had a week to prove themselves", "fa": "packageهایی که یک هفته فرصت داشته‌اند خودشان را ثابت کنند" },
+                        "text": {
+                            "en": "Most hijacked packages, like those of the npm attacks in 2025, are found within days. So to keep your app safer, your AI takes a new version of a package once it is a week old, and packages no longer run their own scripts as they install. A fix for a known vulnerability comes in at once.",
+                            "fa": "بیشتر packageهای ربوده‌شده، مثل packageهای حمله‌های npm در سال ۲۰۲۵، ظرف چند روز پیدا می‌شوند. پس برای اینکه اپ شما امن‌تر بماند، AI شما نسخهٔ تازهٔ یک package را وقتی برمی‌دارد که یک هفته از انتشارش گذشته باشد، و packageها دیگر هنگام نصب scriptهای خودشان را اجرا نمی‌کنند. اصلاحیهٔ یک آسیب‌پذیری شناخته‌شده همان موقع می‌آید."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "Color",
+                        "title": { "en": "Your app looks at home on every device", "fa": "اپ شما روی هر دستگاهی بومی به نظر می‌رسد" },
+                        "text": {
+                            "en": "Pick the design system your app is drawn in on the new project page, where Help me choose suggests one: Fluent 2, Microsoft's, Material 3 Expressive, Google's, or Glass, Apple's Liquid Glass as iOS 27 and macOS 27 draw it. Every component your app starts with, from buttons and fields to menus, lists, dialogs and loaders, is drawn the way the original draws its own, in light and dark, with a matching set of icons. On phones, the bottom bar shows four pages and More, and slides away as the page scrolls. Basic keeps bit BlazorUI's own look, as a start for a brand of your own.",
+                            "fa": "design system اپ‌تان را در صفحهٔ ساخت پروژهٔ تازه انتخاب کنید، جایی که «راهنمای انتخاب» یکی را پیشنهاد می‌دهد: Fluent 2 از Microsoft، Material 3 Expressive از Google، یا Glass، همان Liquid Glass اپل آن‌طور که iOS 27 و macOS 27 می‌کشندش. هر componentی که اپ شما با آن شروع می‌شود، از دکمه‌ها و فیلدها تا منوها، فهرست‌ها، پنجره‌ها و نشانگرهای بارگذاری، همان‌طور کشیده می‌شود که نسخهٔ اصلی خودش را می‌کشد، در حالت روشن و تیره، با مجموعه‌ای از آیکن‌های هماهنگ. روی گوشی، نوار پایین چهار صفحه و More را نشان می‌دهد و با پایین رفتن صفحه کنار می‌رود. Basic ظاهر خود bit BlazorUI را نگه می‌دارد، به‌عنوان شروعی برای برند خودتان."
+                        }
+                    },
+                    {
+                        "icon": "Settings",
+                        "title": { "en": "White-labeled for each company, with settings at every level", "fa": "white-label برای هر شرکت، با تنظیمات در هر سطح" },
+                        "text": {
+                            "en": "When your app serves several companies, each one can have it on a domain of its own. Admins change password rules, how long codes last, how long data is kept and more on an App settings page, for the whole app or for one company. They switch the AI chat, voice calls or sign-up off, keep them to signed-in users, or open them to visitors, and turn a feature on, or raise a limit, for a user group or for one person: nobody can give a feature they don't have, or a limit above their own.",
+                            "fa": "وقتی اپ شما به چند شرکت خدمت می‌دهد، هر کدام می‌تواند آن را روی دامنهٔ خودش داشته باشد. adminها قوانین رمز عبور، مدت اعتبار کدها، مدت نگهداری داده‌ها و چیزهای دیگر را در صفحهٔ App settings تغییر می‌دهند، برای کل اپ یا برای یک شرکت. گفتگوی AI، تماس صوتی یا ثبت‌نام را خاموش می‌کنند، فقط برای کاربران واردشده نگه می‌دارند، یا برای بازدیدکنندگان هم باز می‌کنند، و یک امکان را برای یک گروه کاربری یا یک نفر روشن می‌کنند یا سقفی را برایش بالا می‌برند: هیچ‌کس نمی‌تواند امکانی را که خودش ندارد، یا سقفی بالاتر از سقف خودش، به دیگری بدهد."
+                        }
+                    },
+                    {
+                        "icon": "ShoppingCart",
+                        "title": { "en": "The first step toward a full online store", "fa": "اولین قدم به سوی یک فروشگاه اینترنتی کامل" },
+                        "text": {
+                            "en": "With the Sales module, your app's home page is a store's home, each product's page reads like a store's, and the menu becomes a top bar. Its pages arrive ready from your server, so search engines read them, and with Cloudflare they come from servers close to each visitor. A complete online store module, ready from day one, is on its way.",
+                            "fa": "با ماژول Sales، صفحهٔ اصلی اپ شما صفحهٔ اول یک فروشگاه است، صفحهٔ هر محصول مثل صفحهٔ محصول یک فروشگاه خوانده می‌شود، و منو به یک نوار بالای صفحه تبدیل می‌شود. صفحه‌هایش آماده از server شما می‌آیند تا موتورهای جستجو آنها را بخوانند، و با Cloudflare از serverهایی نزدیک به هر بازدیدکننده می‌آیند. یک ماژول کامل فروشگاه اینترنتی، آماده از روز اول، در راه است."
+                        }
+                    },
+                    {
+                        "icon": "TVMonitor",
+                        "title": { "en": "Your app on Linux desktops too", "fa": "اپ شما روی دسکتاپ Linux هم" },
+                        "text": {
+                            "en": "Every new project comes with a Linux desktop app next to its web, Android, iOS, Windows and macOS ones, from the same code, shipped as one file that updates itself. Its Linux support is in preview.",
+                            "fa": "هر پروژهٔ تازه کنار اپ‌های وب، Android، iOS، Windows و macOS، از همان کد یک اپ دسکتاپ Linux هم دارد که به شکل یک فایل منتشر می‌شود و خودش را به‌روز می‌کند. پشتیبانی Linux آن در مرحلهٔ preview است."
+                        }
+                    },
+                    {
+                        "icon": "SpeedHigh",
+                        "title": { "en": "Fast on every device, slow phones included", "fa": "سریع روی هر دستگاه، گوشی‌های کند هم" },
+                        "text": {
+                            "en": "Your Windows app, and your Android, iOS and macOS apps when you pick the newest version for your project rather than the one with long-term support, are compiled to native code before they ship, so they open sooner. Your website runs a first visit on your server and later ones in the browser, except on a device Chrome or Edge finds too slow to: that one stays on your server, so its pages keep answering quickly. A build for Windows 7 and 32-bit Windows is one setting away.",
+                            "fa": "اپ Windows شما، و اپ‌های Android، iOS و macOS شما وقتی برای پروژه‌تان جدیدترین نسخه را انتخاب کنید نه نسخهٔ با پشتیبانی طولانی‌مدت را، پیش از انتشار به کد native کامپایل می‌شوند، پس زودتر باز می‌شوند. وب‌سایت شما اولین بازدید را روی server شما اجرا می‌کند و بازدیدهای بعدی را در مرورگر، مگر روی دستگاهی که Chrome یا Edge آن را برای این کار زیادی کند ببیند: آن دستگاه روی server شما می‌ماند تا صفحه‌هایش همچنان سریع جواب دهند. نسخه‌ای برای Windows 7 و Windows ۳۲ بیتی هم با یک تنظیم ساخته می‌شود."
+                        }
+                    },
+                    {
+                        "icon": "LocaleLanguage",
+                        "title": { "en": "Right-to-left apps read better", "fa": "اپ‌های راست‌به‌چپ بهتر خوانده می‌شوند" },
+                        "text": {
+                            "en": "Names line up with the page in every list, long names are cut at their end, and emails and user names keep Latin digits in Persian.",
+                            "fa": "نام‌ها در هر فهرست با لبهٔ صفحه هم‌تراز می‌شوند، نام‌های بلند از انتهایشان کوتاه می‌شوند، و ایمیل‌ها و نام‌های کاربری در فارسی رقم‌های لاتین خود را نگه می‌دارند."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.2.0-pre-02",
         "releasedOn": "2026-12-17",
         "groups": [
