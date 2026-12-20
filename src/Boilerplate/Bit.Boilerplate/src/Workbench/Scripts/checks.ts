@@ -140,8 +140,9 @@ class Sweep {
         // id can be new each time it is shown.
         const exclude = [['.wb-layer']];
         // Every rule axe-core has for WCAG 2.0 to 2.2 at levels A and AA and for its best practices, those it leaves off
-        // unless asked included, like target-size; its AAA, experimental and deprecated rules stay off.
-        const options = { resultTypes: ['violations'], ancestry: true, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } };
+        // unless asked included, like target-size, and of its experimental ones p-as-heading; its AAA, other experimental
+        // and deprecated rules stay off.
+        const options = { resultTypes: ['violations'], ancestry: true, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, rules: { 'p-as-heading': { enabled: true } } };
         const violations: AxeResult[] = (await (window as any).axe.run(roots ? { include: roots, exclude } : { exclude }, options)).violations;
 
         const forced = Array.from(document.querySelectorAll('[data-wb-state][inert]')).filter(element => !roots || roots.some(root => root.contains(element) || element.contains(root)));
