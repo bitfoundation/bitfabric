@@ -197,6 +197,8 @@ jobs:
         timeout-minutes: 20
         env:
           ENV_NAME: ${{ inputs.ENV_NAME }}
+          # The processor of the environment's server, x64 or arm64, which the images are built for: x64 when it isn't set.
+          SERVER_ARCHITECTURE: ${{ vars.SERVER_ARCHITECTURE }}
         run: |
           export REGISTRY_ENDPOINT=ghcr.io REGISTRY_REPOSITORY="${GITHUB_REPOSITORY,,}" IMAGE_TAG="${ENV_NAME,,}-$GITHUB_SHA"
           # shellcheck disable=SC1010 # `do` is the aspire subcommand here, not the shell keyword.
@@ -523,6 +525,15 @@ jobs:
             fi
             sleep 15
           done
+          # An image built for another processor pulls fine and only fails once it starts.
+          server="$(docker version --format '{{.Server.Arch}}')"
+          while read -r image; do
+            architecture="$(docker image inspect --format '{{.Architecture}}' "$image")"
+            if [[ "$architecture" != "$server" ]]; then
+              echo "::error::$image is built for $architecture, and this server's processor is $server. The environment's SERVER_ARCHITECTURE variable names the processor the app's images are built for."
+              exit 1
+            fi
+          done < <(docker compose config --images)
 
       # A failure leaves the running version alone. It keeps serving while the migrations run, so a migration has to leave
       # the database working for that version too. The run prints where the database stood, for the two undo steps below.
