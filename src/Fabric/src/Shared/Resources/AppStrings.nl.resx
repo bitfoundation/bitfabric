@@ -5488,15 +5488,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Dit is een voorbeeld van wat je krijgt</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Meld je aan om je eigen app op dezelfde manier te monitoren, met de scanners voor beveiliging, prestaties en SEO, en nog veel meer.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>Tot die tijd een voorbeeld van wat je te zien krijgt</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Als het al een van de projecten van je team is, komt het bij dat project zodra je goedkeurt.</value>
   </data>

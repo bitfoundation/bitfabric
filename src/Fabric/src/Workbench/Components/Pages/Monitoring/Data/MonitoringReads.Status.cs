@@ -1,6 +1,6 @@
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 public static partial class MonitoringReads
 {

@@ -1,5 +1,6 @@
 @attribute [Route(PageUrls.Projects)]
 @attribute [Route("{culture?}" + PageUrls.Projects)]
+@attribute [Authorize]
 @inherits AppPageBase
 
 <AppPageData Title="@Localizer[nameof(AppStrings.MonitoringProjects)]" PageTitle="@Localizer[nameof(AppStrings.MonitoringYourProjects)]" />
@@ -27,22 +28,6 @@
             </div>
         </section>
     }
-    else if (isVisitor)
-    {
-        @* The menu item shows to everyone; signed out, the page shows the sample project, under an invitation in place of the
-           tabs' headers and without Add a project. *@
-        <div class="sample">
-            <section class="invitation" aria-labelledby="invitation-title">
-                <span class="pitch-mark" aria-hidden="true"><BitIcon IconName="@BitIconName.Health" /></span>
-                <div class="invitation-text">
-                    <BitText Typography="BitTypography.Subtitle1" Element="h2" Id="invitation-title">@Localizer[nameof(AppStrings.MonitoringSampleTitle)]</BitText>
-                    <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSampleText)]</BitText>
-                </div>
-                <BitButton Href="@SignInUrl" IconName="@BitIconName.Signin">@Localizer[nameof(AppStrings.SignIn)]</BitButton>
-            </section>
-            <ProjectCards Projects="sample" />
-        </div>
-    }
     else if (projects.Count is 0)
     {
         <section class="empty" aria-labelledby="empty-title">
@@ -56,13 +41,6 @@
                 <li><span class="step-number" aria-hidden="true">3</span>@Localizer[nameof(AppStrings.MonitoringStepSeeEveryPart)]</li>
             </ol>
         </section>
-        @if (sample.Count > 0)
-        {
-            <section class="sample" aria-labelledby="sample-title">
-                <BitText Typography="BitTypography.Subtitle2" Element="h2" Id="sample-title" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.MonitoringSampleUntilThen)]</BitText>
-                <ProjectCards Projects="sample" />
-            </section>
-        }
     }
     else
     {

@@ -1,4 +1,4 @@
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The entries a bit app's health report has, in the app's own words, as the template describes them

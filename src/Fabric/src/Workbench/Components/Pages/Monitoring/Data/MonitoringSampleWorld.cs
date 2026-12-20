@@ -2,14 +2,14 @@ using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
-/// The sample world of one view (a circuit, or a visitor's app): a copy of the sample projects that the monitoring pages
+/// The sample world of one view: a copy of the sample projects that the monitoring pages
 /// change as a team would, so "I'm on it", an update, saved settings, a maintenance window, picked locations or a
 /// disconnection show at once. A reload starts again from the samples.
 /// </summary>
-/// <param name="create">Builds the projects from the current minute: every sample, or only the visitor's.</param>
+/// <param name="create">Builds the projects from the current minute.</param>
 public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProject>> create)
 {
     /// <summary>The <c>state</c> of the approval the add page's "back from the approval" cases come back with.</summary>
@@ -20,12 +20,6 @@ public sealed class MonitoringSampleWorld(Func<DateTimeOffset, List<SampleProjec
 
     /// <summary>The projects, in the order the server lists them; created on first use.</summary>
     public List<SampleProject> Projects => projects ??= create(MonitoringSamples.Now());
-
-    /// <summary>
-    /// The visitor's sample alone, as the app shows it: without the apps' icons, which the app's server, where the page asks
-    /// for them, doesn't have.
-    /// </summary>
-    public static MonitoringSampleWorld ForVisitors() => new(now => [.. MonitoringSamples.CreateForVisitors(now).Select(project => { project.IconId = null; return project; })]);
 
     /// <summary>A team created on the projects page: it has no project yet.</summary>
     public bool IsNewTeam { get; set; }

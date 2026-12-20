@@ -1,6 +1,6 @@
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// One project of the sample world as bit Fabric's server holds it: what its health report said, its incidents, history,

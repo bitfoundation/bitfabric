@@ -5488,15 +5488,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Esto es una muestra de lo que obtienes</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Inicia sesión para supervisar tu propia aplicación del mismo modo, con los escáneres de seguridad, rendimiento y SEO, y mucho más.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>Hasta entonces, aquí tienes una muestra de lo que verás</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Si ya es uno de los proyectos de tu equipo, se une a ese proyecto en cuanto lo apruebes.</value>
   </data>

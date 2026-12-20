@@ -5488,15 +5488,6 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>这是您将获得的内容示例</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>登录后即可用同样的方式监控您自己的应用，还有安全、性能和 SEO 扫描器等更多功能。</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>在此之前，先看看您将看到的示例</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>如果它已经是您团队的项目之一，在您批准后它会加入该项目。</value>
   </data>

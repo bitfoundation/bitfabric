@@ -83,7 +83,6 @@
         <TrimmerRootAssembly Include="Bit.Fabric.Client.Maui" />
         <TrimmerRootAssembly Include="Bit.Fabric.Client.Core" />
         <TrimmerRootAssembly Include="Bit.Fabric.Client.Diagrams" />
-        <TrimmerRootAssembly Include="Bit.Fabric.Client.Samples" />
         <TrimmerRootAssembly Include="Bit.Fabric.Shared" />
     </ItemGroup>
 

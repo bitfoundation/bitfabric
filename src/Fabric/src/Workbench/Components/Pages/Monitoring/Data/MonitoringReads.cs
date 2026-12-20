@@ -2,7 +2,7 @@ using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// A sample project as the app's DTOs, counted the way bit Fabric's server counts them: the card's days from the same code

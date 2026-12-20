@@ -5488,15 +5488,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Voici un exemple de ce que vous obtenez</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Connectez-vous pour surveiller votre propre application de la même façon, avec les scanners de sécurité, de performance et SEO, et bien plus encore.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>En attendant, voici un exemple de ce que vous verrez</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Si elle fait déjà partie des projets de votre équipe, elle rejoint ce projet dès que vous l’approuvez.</value>
   </data>

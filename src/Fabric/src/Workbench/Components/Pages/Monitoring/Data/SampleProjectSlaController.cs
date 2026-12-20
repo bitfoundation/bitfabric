@@ -3,7 +3,7 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The stand-in for bit Fabric's <see cref="IProjectSlaController"/>: a sample project's promise, weights and credits, and

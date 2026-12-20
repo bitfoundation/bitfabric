@@ -1,7 +1,7 @@
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>An address of the add flow's samples and what bit Fabric finds there.</summary>
 public sealed record AddressSample(string Host, AddressProbeOutcome Outcome, string? AppTitle = null, string? ServerHost = null, bool HasStaticFrontEnd = false, string? TemplateVersion = "11.0.0");

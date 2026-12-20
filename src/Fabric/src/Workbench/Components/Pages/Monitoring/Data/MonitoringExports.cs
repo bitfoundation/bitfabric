@@ -4,7 +4,7 @@ using System.Text.Json;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The files the app's monitoring pages download: a project's whole history as CSV or JSON (its Settings tab) and a

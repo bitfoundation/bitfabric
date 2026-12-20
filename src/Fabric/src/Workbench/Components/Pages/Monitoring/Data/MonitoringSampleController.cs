@@ -1,6 +1,7 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 // Each call reads who is signed in as it is then, and keeps nothing, so there's no state to go stale (BL0013).
 #pragma warning disable BL0013
@@ -34,9 +35,6 @@ public abstract class MonitoringSampleController(IMonitoringSampleScenario scena
         await scenario.Save(cancellationToken);
         change();
     }
-
-    /// <summary>Whether someone is signed in: a visitor sees only the visitor's sample (See MonitoringSamples.VisitorKeys).</summary>
-    protected async Task<bool> IsSignedIn() => (await authenticationStateProvider.GetAuthenticationStateAsync()).User.IsAuthenticated();
 
     /// <summary>Who is signed in, the way the server names the author of an update; a visitor is "You".</summary>
     protected async Task<string> CurrentUserName()

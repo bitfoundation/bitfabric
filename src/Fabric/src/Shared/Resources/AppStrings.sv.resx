@@ -5488,15 +5488,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Det här är ett exempel på vad du får</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Logga in för att övervaka din egen app på samma sätt, med skannrarna för säkerhet, prestanda och SEO, och mycket mer.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>Till dess får du här ett exempel på vad du kommer att se</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Om den redan hör till ett av ditt teams projekt läggs den till i det projektet när du godkänner.</value>
   </data>

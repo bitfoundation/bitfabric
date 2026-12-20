@@ -2,7 +2,7 @@ using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The sample world of the monitoring pages: a team's apps, each with the report entries a bit app really has, 90 days
@@ -17,22 +17,6 @@ public static partial class MonitoringSamples
 {
     /// <summary>The projects of the "some" view, in the order the server lists them: failing ones first.</summary>
     public static readonly string[] SomeKeys = ["brightcart", "fieldnote", "ledgerline", "crewboard", "parcelpoint", "yourapp", "inkpad", "stockroom"];
-
-    /// <summary>What a visitor sees: their own project, healthy, with its Test (bitfabric-internal/specs/monitoring.md, The projects page).</summary>
-    public static readonly string[] VisitorKeys = ["yourapp", "yourapp-test"];
-
-    /// <summary>
-    /// The id of the visitor's sample project, "Your project". A constant, so the app tells the sample's page by its address
-    /// without loading the samples; no real project has it, as theirs are random.
-    /// </summary>
-    public const string VisitorProjectId = "741d1d2c-f33e-45b8-b93f-5145033d19d3";
-
-    /// <summary>
-    /// The slugs of the visitor's sample status pages, Production's and Test's, which the app serves from the sample at
-    /// <c>/status/&lt;slug&gt;</c>. A real page's slug can't have an underscore, so these never hide a team's page.
-    /// </summary>
-    public const string VisitorStatusSlug = "your_app";
-    public const string VisitorTestStatusSlug = "your_app_test";
 
     /// <summary>The team, who alerts reach: one without a confirmed phone number and one without a confirmed email.</summary>
     public static readonly SampleMember[] Team =
@@ -70,9 +54,6 @@ public static partial class MonitoringSamples
         .. Agency(now)
     ];
 
-    /// <summary>The visitor's projects alone, without building the others.</summary>
-    public static List<SampleProject> CreateForVisitors(DateTimeOffset now) => [YourProject(now), YourProjectTest(now)];
-
     // ---------------------------------------------------------------- Building blocks
 
     private static readonly string[] usualParts =
@@ -82,7 +63,7 @@ public static partial class MonitoringSamples
     ];
 
     private static SampleProject NewProject(DateTimeOffset now, string key, string name, string host, string timeZoneId, int watchedDays,
-        string? serverHost = null, bool hasIcon = false, string templateVersion = "11.0.0", int baseMs = 180, Guid? id = null)
+        string? serverHost = null, bool hasIcon = false, string templateVersion = "11.0.0", int baseMs = 180)
     {
         var address = $"https://{host}";
         var deployedCommit = Commit(key, 0);
@@ -90,7 +71,7 @@ public static partial class MonitoringSamples
         var project = new SampleProject
         {
             Key = key,
-            Id = id ?? MonitoringNoise.IdOf($"project:{key}"),
+            Id = MonitoringNoise.IdOf($"project:{key}"),
             Name = name,
             Address = address,
             ServerAddress = serverHost is null ? null : $"https://{serverHost}",

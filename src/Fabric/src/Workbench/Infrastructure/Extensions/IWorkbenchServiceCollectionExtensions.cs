@@ -28,7 +28,7 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddSingleton<WorkbenchSnapshots>();
             services.AddScoped<AssistantService>();
 
-            // The app's monitoring pages run on every sample of Bit.Fabric.Client.Samples, through its stand-ins of bit Fabric's
+            // The app's monitoring pages run on every sample of the sample world, through its stand-ins of bit Fabric's
             // controllers that win over Client.Core's, the view's scenario between them, and on stand-ins of what those pages
             // ask the app's client for: this device's notifications, a team to create, the approval page in the customer's own app.
             services.AddScoped(_ => new MonitoringSampleWorld(MonitoringSamples.Create));

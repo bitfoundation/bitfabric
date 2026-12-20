@@ -55,7 +55,6 @@
     <ItemGroup>
         <ProjectReference Include="..\..\Shared\Bit.Fabric.Shared.csproj" />
         <ProjectReference Include="..\Bit.Fabric.Client.Diagrams\Bit.Fabric.Client.Diagrams.csproj" />
-        <ProjectReference Include="..\Bit.Fabric.Client.Samples\Bit.Fabric.Client.Samples.csproj" />
     </ItemGroup>
 
     <ItemGroup>

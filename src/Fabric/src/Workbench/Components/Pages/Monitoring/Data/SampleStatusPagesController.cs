@@ -4,7 +4,7 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The stand-ins for bit Fabric's <see cref="IStatusPagesController"/> and <see cref="IPublicStatusController"/>: a sample
@@ -38,12 +38,11 @@ public sealed partial class SampleStatusPagesController(IMonitoringSampleScenari
 
     public Task<StatusPageSettingsDto> SaveStatusPage(StatusPageSettingsDto settings, CancellationToken cancellationToken) => Save(() =>
     {
+        if (settings.Slug is null || SlugRegex().IsMatch(settings.Slug) is false)
+            throw new BadRequestException();
+
         var project = World.Get(settings.MonitoringId);
         var page = project.StatusPage;
-
-        // The visitor's sample pages keep a slug no real page can have.
-        if (settings.Slug is null || (settings.Slug != page.Slug && SlugRegex().IsMatch(settings.Slug) is false))
-            throw new BadRequestException();
 
         page.Slug = settings.Slug;
         page.IsPublished = settings.IsPublished;

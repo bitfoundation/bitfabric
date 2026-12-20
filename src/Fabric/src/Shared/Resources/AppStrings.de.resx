@@ -5488,15 +5488,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Ein Beispiel dafür, was du bekommst</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Melde dich an, um deine eigene App genauso zu überwachen, mit den Scannern für Sicherheit, Performance und SEO und vielem mehr.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>Bis dahin ein Beispiel dafür, was du sehen wirst</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Gehört sie bereits zu einem der Projekte deines Teams, kommt sie zu diesem Projekt hinzu, sobald du sie freigibst.</value>
   </data>

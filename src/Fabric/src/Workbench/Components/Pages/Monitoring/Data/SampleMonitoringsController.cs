@@ -4,25 +4,23 @@ using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
 /// The stand-in for bit Fabric's <see cref="IMonitoringsController"/>: the team's sample projects, the add flow's address
 /// cases and approvals, and a project's locations, disconnection and removal. Empty is a team with no project yet; the
-/// scenario adds an agency's six to the eight in every state, and a visitor sees only their own sample app.
+/// scenario adds an agency's six to the eight in every state.
 /// </summary>
 public sealed class SampleMonitoringsController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider)
     : MonitoringSampleController(scenario, world, authenticationStateProvider), IMonitoringsController
 {
-    public async Task<List<MonitoringDto>> GetMonitorings(string? timeZone, CancellationToken cancellationToken)
+    public Task<List<MonitoringDto>> GetMonitorings(string? timeZone, CancellationToken cancellationToken)
     {
         var zone = MonitoringReads.ZoneOf(timeZone);
-        var isSignedIn = await IsSignedIn();
 
-        return await Load<List<MonitoringDto>>("projects", () => World.IsNewTeam
+        return Load<List<MonitoringDto>>("projects", () => World.IsNewTeam
             ? []
-            : World.Projects.Where(project => isSignedIn ? Scenario.HasAgency || MonitoringSamples.AgencyKeys.Contains(project.Key) is false
-                                                         : MonitoringSamples.VisitorKeys.Contains(project.Key))
+            : World.Projects.Where(project => Scenario.HasAgency || MonitoringSamples.AgencyKeys.Contains(project.Key) is false)
                             .Select(project => MonitoringReads.Project(project, zone, World.Now))
                             .OrderBy(Rank)
                             .ToList(), () => [], cancellationToken);

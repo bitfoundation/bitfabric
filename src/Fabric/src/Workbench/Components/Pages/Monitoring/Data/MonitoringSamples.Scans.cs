@@ -1,7 +1,7 @@
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>What a project's latest scans gave: Security's grade and points, the three scores and the days its certificate has left; no SEO score is one that runs right now.</summary>
 public sealed record ScanProfile(string Grade, int SecurityScore, int Performance, int? Seo, int Accessibility, int DomainDays);

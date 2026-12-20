@@ -5488,15 +5488,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
     <data name="MonitoringSettingSentry" xml:space="preserve">
         <value>Sentry</value>
     </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>Dette er et eksempel på, hvad du får</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>Log ind for at overvåge din egen app på samme måde, med sikkerheds-, ydeevne- og SEO-scannerne og meget mere.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>Indtil da er her et eksempel på, hvad du vil se</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>Hvis appen allerede er et af dit teams projekter, kommer den med i det projekt, når du godkender.</value>
   </data>

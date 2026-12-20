@@ -5488,15 +5488,6 @@
   <data name="MonitoringSettingSentry" xml:space="preserve">
     <value>Sentry</value>
   </data>
-  <data name="MonitoringSampleTitle" xml:space="preserve">
-    <value>هذا نموذج لما ستحصل عليه</value>
-  </data>
-  <data name="MonitoringSampleText" xml:space="preserve">
-    <value>سجّل الدخول لمراقبة تطبيقك بالطريقة نفسها، مع أدوات فحص الأمان والأداء وSEO، وغير ذلك الكثير.</value>
-  </data>
-  <data name="MonitoringSampleUntilThen" xml:space="preserve">
-    <value>وحتى ذلك الحين، إليك نموذجًا لما ستراه</value>
-  </data>
   <data name="MonitoringJoinsItsProject" xml:space="preserve">
     <value>إذا كان بالفعل أحد مشاريع فريقك، فسينضم إلى ذلك المشروع بمجرد موافقتك.</value>
   </data>

@@ -2,7 +2,7 @@ using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Monitoring.Dtos;
 
-namespace Bit.Fabric.Client.Samples.Monitoring;
+namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 public static partial class MonitoringSamples
 {
@@ -264,11 +264,11 @@ public static partial class MonitoringSamples
 
     /// <summary>
     /// Your own project, healthy, the one that shows everything a project page has: over its last 90 days one short outage, one
-    /// announced maintenance, and a few parts failing for a while or slow, the visitor's first look at what they get.
+    /// announced maintenance, and a few parts failing for a while or slow.
     /// </summary>
     private static SampleProject YourProject(DateTimeOffset now)
     {
-        var project = NewProject(now, "yourapp", "Your project", "yourapp.example.com", "Europe/Berlin", 400, hasIcon: true, baseMs: 160, id: Guid.Parse(VisitorProjectId));
+        var project = NewProject(now, "yourapp", "Your project", "yourapp.example.com", "Europe/Berlin", 400, hasIcon: true, baseMs: 160);
         project.VisitorBaseMs = 38;
         project.Locations = ["enam", "weur", "oc"];
         AddParts(project, now, [.. usualParts, "reCaptcha", "websites", "aiRealtime"]);
@@ -340,7 +340,7 @@ public static partial class MonitoringSamples
         AddReadings(project, now);
 
         SetStatusPage(project, published: true, followers: 412, support: "support@yourapp.example.com", hostname: "status.yourapp.example.com", hostnameState: "active",
-            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorStatusSlug);
+            yourAppComponents, languages: ["en-US", "fa-IR"]);
 
         project.Sla = new() { MonitoringId = project.Id, Credits = [new() { BelowPercent = 99.9, CreditPercent = 10 }, new() { BelowPercent = 99, CreditPercent = 25 }, new() { BelowPercent = 95, CreditPercent = 50 }] };
         project.OlderMonthsTrouble = 0.2;
@@ -352,13 +352,13 @@ public static partial class MonitoringSamples
     }
 
     /// <summary>
-    /// Your project's Test, which gets each version a few hours before Production, with its database failing as the visitor
-    /// looks while the app still answers: the card shows what a problem looks like, on Test, beside a healthy Production.
+    /// Your project's Test, which gets each version a few hours before Production, with its database failing now while the
+    /// app still answers: the card shows what a problem looks like, on Test, beside a healthy Production.
     /// </summary>
     private static SampleProject YourProjectTest(DateTimeOffset now)
     {
         var test = NewProject(now, "yourapp-test", "Your project", "test.yourapp.example.com", "Europe/Berlin", 120, baseMs: 190);
-        test.ProjectId = Guid.Parse(VisitorProjectId);
+        test.ProjectId = MonitoringNoise.IdOf("project:yourapp");
         test.Environment = "Test";
         AddParts(test, now, usualParts);
         Route(test, 0, 0, ProjectAlertChannel.Email, Member("Daniel"));
@@ -386,7 +386,7 @@ public static partial class MonitoringSamples
 
         // Published for the team's testers, so it shows Test's incident as the app's users would see it.
         SetStatusPage(test, published: true, followers: 18, support: "support@yourapp.example.com", hostname: null, hostnameState: null,
-            yourAppComponents, languages: ["en-US", "fa-IR"], slug: VisitorTestStatusSlug);
+            yourAppComponents, languages: ["en-US", "fa-IR"]);
 
         return Finish(test, now);
     }
