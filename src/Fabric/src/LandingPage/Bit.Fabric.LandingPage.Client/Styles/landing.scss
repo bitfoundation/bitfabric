@@ -36,6 +36,11 @@ h1, h2, h3, h4, h5 {
     margin: 0;
 }
 
+// Routes's FocusOnNavigate moves the focus to it for screen readers, which the app doesn't, so it draws no ring
+h1:focus {
+    outline: none;
+}
+
 p {
     margin: 0;
 }
