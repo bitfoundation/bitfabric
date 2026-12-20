@@ -51,7 +51,13 @@ public class PushReachesWhoeverUsesTheDeviceTests
             //#if (cloudflare == true)
             Assert.AreEqual("NL, Amsterdam", afterFirstVisit.Address, "Where the device is comes from the CDN's headers.");
             //#else
+            //#if (IsInsideProjectTemplate)
+            /*
+            //#endif
             Assert.IsNull(afterFirstVisit.Address, "Without Cloudflare in front, these headers are the caller's, so they aren't the device's location.");
+            //#if (IsInsideProjectTemplate)
+            */
+            //#endif
             //#endif
 
             // The same device later, from elsewhere, after an update: renewed in place, not a row per visit.
