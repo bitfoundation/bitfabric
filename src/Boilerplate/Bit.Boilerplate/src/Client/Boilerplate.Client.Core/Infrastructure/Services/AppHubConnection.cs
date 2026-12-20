@@ -61,6 +61,11 @@ public partial class AppHubConnection : IAsyncDisposable
         return true;
     }
 
+    public async Task InvokeAsync(string methodName, CancellationToken cancellationToken = default)
+    {
+        await (await GetStartedConnection(cancellationToken)).InvokeAsync<object?>(methodName, [], cancellationToken);
+    }
+
     public async Task InvokeAsync(string methodName, object? arg1, CancellationToken cancellationToken = default)
     {
         await (await GetStartedConnection(cancellationToken)).InvokeAsync<object?>(methodName, [arg1], cancellationToken);
@@ -74,6 +79,14 @@ public partial class AppHubConnection : IAsyncDisposable
     public async Task<TResult> InvokeAsync<TResult>(string methodName, object? arg1, CancellationToken cancellationToken = default)
     {
         return await (await GetStartedConnection(cancellationToken)).InvokeAsync<TResult>(methodName, [arg1], cancellationToken);
+    }
+
+    public async IAsyncEnumerable<TResult> StreamAsync<TResult>(string methodName, [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        await foreach (var item in (await GetStartedConnection(cancellationToken)).StreamAsync<TResult>(methodName, [], cancellationToken))
+        {
+            yield return item;
+        }
     }
 
     public async IAsyncEnumerable<TResult> StreamAsync<TResult>(string methodName, object? arg1, [EnumeratorCancellation] CancellationToken cancellationToken = default)
