@@ -1,3 +1,5 @@
+using Bit.Bcrdt;
+
 namespace Boilerplate.WorkbenchTests.Infrastructure;
 
 /// <summary>
@@ -7,13 +9,16 @@ namespace Boilerplate.WorkbenchTests.Infrastructure;
 /// </summary>
 public sealed class WorkbenchTestReviewer : IAsyncDisposable
 {
+    private readonly WorkbenchTestServer server;
+
     private readonly AsyncServiceScope scope;
 
     // The review document isn't thread-safe, so it runs on a dispatcher, as on a circuit.
     private readonly Dispatcher dispatcher;
 
-    private WorkbenchTestReviewer(AsyncServiceScope scope, Dispatcher dispatcher, WorkbenchReviewSession session, string name)
+    private WorkbenchTestReviewer(WorkbenchTestServer server, AsyncServiceScope scope, Dispatcher dispatcher, WorkbenchReviewSession session, string name)
     {
+        this.server = server;
         this.scope = scope;
         this.dispatcher = dispatcher;
         Session = session;
@@ -39,7 +44,7 @@ public sealed class WorkbenchTestReviewer : IAsyncDisposable
 
         await dispatcher.InvokeAsync(() => session.Open(name));
 
-        return new(scope, dispatcher, session, name);
+        return new(server, scope, dispatcher, session, name);
     }
 
     /// <summary>The request a circuit starts from: on this machine, or through a tunnel that names the visitor, with or without an invite's cookie.</summary>
@@ -103,8 +108,25 @@ public sealed class WorkbenchTestReviewer : IAsyncDisposable
         }
     }
 
+    /// <summary>Waits until the server's copy of the review holds everything this reviewer's copy does, what it deleted included.</summary>
+    private async Task WaitUntilTheServerHoldsThisCopy()
+    {
+        if (scope.ServiceProvider.GetRequiredService<IBcrdtCollaborationService>().OpenDocuments.FirstOrDefault(document => document.Id == WorkbenchReviewDocument.Id) is not { } copy)
+            return;
+
+        var (written, deleted) = await dispatcher.InvokeAsync(() => (copy.Crdt.GetStateVector().Clone(), copy.Crdt.GetDeleteSet().Clone()));
+
+        await WaitFor(() => server.ReviewHost.ReadAsync(WorkbenchReviewDocument.Id, document => document.GetStateVector().IsSupersetOf(written) && Holds(document.GetDeleteSet(), deleted), CancellationToken.None).AsTask(), holds => holds);
+    }
+
+    private static bool Holds(BcrdtDeleteSet held, BcrdtDeleteSet deletions) =>
+        deletions.Clients.All(client => client.Value.All(range => Enumerable.Range(0, (int)range.Length).All(offset => held.IsDeleted(new(client.Key, range.Clock + offset)))));
+
     public async ValueTask DisposeAsync()
     {
+        // A circuit ends long after its last change, but a test closes its reviewer right after it, before the relay may have delivered it.
+        await WaitUntilTheServerHoldsThisCopy();
+
         await dispatcher.InvokeAsync(() => scope.DisposeAsync().AsTask());
     }
 }
