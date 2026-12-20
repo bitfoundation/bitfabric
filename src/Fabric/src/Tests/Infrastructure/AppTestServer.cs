@@ -180,6 +180,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         configureTestConfiguration?.Invoke(webAppBuilder.Configuration);
 
         webAppBuilder.AddTestWebProjectServices();
+        webAppBuilder.Services.Replace(ServiceDescriptor.Singleton<TimeProvider, TestTimeProvider>());
 
         if (EnvironmentName != Environments.Development)
         {
@@ -210,6 +211,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         app.MapForwarder("/app-hub/{**catch-all}", ApiAppAddress.ToString());
 
         configureTestEndpoints?.Invoke(app);
+
+        TrackRateLimiters(app);
 
         return app;
     }
@@ -261,6 +264,7 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         apiAppBuilder.Services.AddSharedProjectServices(apiAppBuilder.Configuration);
         Server.Api.Program.AddServerApiProjectServices(apiAppBuilder);
         apiAppBuilder.AddTestApiProjectServices();
+        apiAppBuilder.Services.Replace(ServiceDescriptor.Singleton<TimeProvider, TestTimeProvider>());
 
         configureTestServices?.Invoke(apiAppBuilder.Services);
         configureTestApiAppServices?.Invoke(apiAppBuilder.Services);
@@ -270,6 +274,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
         Server.Api.Program.ConfigureMiddlewares(app);
 
         RemoveMonitoringRecurringJobs(app);
+
+        TrackRateLimiters(app);
 
         return app;
     }
@@ -501,6 +507,8 @@ public partial class AppTestServer(IBrowserContext? ClientBrowserContext = null)
 
         await StopAndDispose(webApp);
         await StopAndDispose(apiApp);
+
+        await ReleaseLeftovers();
     }
 
     private static async Task StopAndDispose(WebApplication? app)

@@ -73,3 +73,29 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Workaround:** the project trims only in the Native AOT build, whose compiler doesn't have the defect: the Windows 7 build (`-p:PublishAot=false`) isn't trimmed, so it is bigger, and .NET's own assemblies keep their precompiled code and Microsoft's signatures.
 - **Upstream:** https://github.com/dotnet/runtime/issues/136766, with the fix in https://github.com/dotnet/runtime/pull/136767.
 - **Remove when:** an ILLink release has the fix; the Windows 7 build may then trim again (`PublishTrimmed` with `TrimMode` `partial`). To check, publish it with `-p:PublishTrimmed=true -p:TrimMode=partial`: the trimmer must finish in a few minutes.
+
+## A stopped test server's rate limiters keep it in memory
+
+- **Symptom:** the servers the tests start stay in memory after they stop, so the test process grows with every test and slows down, or runs out of memory on a CI runner.
+- **Cause:** ASP.NET Core's `RateLimitingMiddleware` never disposes the `PartitionedRateLimiter`s it holds, and their timers keep the middleware alive, and with it the rest of the server's pipeline.
+- **Workaround:** `TrackRateLimiters` in `src/Tests/Infrastructure/AppTestServer.Memory.cs` collects those limiters while the test server builds its pipeline, and `ReleaseLeftovers` disposes them when the server stops.
+- **Upstream:** https://github.com/dotnet/aspnetcore/issues/66434, with the fix in https://github.com/dotnet/aspnetcore/pull/69914.
+- **Remove when:** the ASP.NET Core version the project runs on has that fix. To check, remove `TrackRateLimiters` and its calls, take a dump of the test process (`dotnet-dump collect`) halfway through a run of the `Identity` tests, and `gcroot` on a stopped server's `WebApplication` must find no path through `RateLimitingMiddleware`.
+
+## A stopped test server's service discovery keeps it in memory
+
+- **Symptom:** the servers the tests start stay in memory after they stop, so the test process grows with every test and slows down, or runs out of memory on a CI runner.
+- **Cause:** `AddServiceDiscovery` on an `HttpClient` (Microsoft.Extensions.ServiceDiscovery 11.1.0) makes an `HttpServiceEndpointResolver` for each handler it builds and never disposes it, and the resolver's cleanup timer keeps it alive, and with it the server's services. The app keeps its handlers for its whole life (`SetHandlerLifetime(Timeout.InfiniteTimeSpan)`), so only a process that starts many servers, as the tests do, gathers them.
+- **Workaround:** the test server's `TimeProvider` is `TestTimeProvider` (`src/Tests/Infrastructure/Services/TestTimeProvider.cs`), which the resolver makes its timer with, and which stops its timers when the server's services are disposed. `src/Tests/Infrastructure/AppTestServer.cs` registers it.
+- **Upstream:** https://github.com/dotnet/extensions/issues/7670 and https://github.com/microsoft/aspire/issues/15673, with fixes proposed in https://github.com/dotnet/extensions/pull/7671 and https://github.com/dotnet/extensions/pull/7944.
+- **Remove when:** a Microsoft.Extensions.ServiceDiscovery release disposes its resolvers. To check, remove `TestTimeProvider` and its registrations, and `gcroot` on a stopped server's `WebApplication`, in a dump taken halfway through a run of the `Identity` tests, must find no path through `HttpServiceEndpointResolver`.
+<!--#if (signalR == true)-->
+
+## A stopped test server's MCP tools keep it in memory
+
+- **Symptom:** the servers the tests start stay in memory after they stop, so the test process grows with every test and slows down, or runs out of memory on a CI runner.
+- **Cause:** the MCP C# SDK (ModelContextProtocol 2.4.1) hands Microsoft.Extensions.AI's `AIFunctionFactory` a new parameter binding callback for each tool it creates, and that callback holds the server's services. The factory caches up to 512 tool descriptors for the whole process, keyed in part by that callback, so the chatbot tools of each server (`WithToolsFromAssembly`) add descriptors no later server reuses, each keeping its server alive.
+- **Workaround:** `ReleaseLeftovers` in `src/Tests/Infrastructure/AppTestServer.Memory.cs` clears that cache when a test server stops.
+- **Upstream:** https://github.com/modelcontextprotocol/csharp-sdk/issues/1898, with the fix proposed in https://github.com/modelcontextprotocol/csharp-sdk/pull/2062.
+- **Remove when:** a ModelContextProtocol release stops holding the services in that callback. To check, remove the cache's clearing, and `gcroot` on a stopped server's `WebApplication`, in a dump taken halfway through a run of the `Identity` tests, must find no path through `ReflectionAIFunctionDescriptor`.
+<!--#endif-->
