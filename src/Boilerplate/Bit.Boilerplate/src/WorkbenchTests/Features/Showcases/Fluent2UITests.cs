@@ -160,13 +160,13 @@ public class Fluent2UITests : ShowcaseUITest
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task ADataGridHeader_Should_BeRegularOnNoFill(WorkbenchSurface surface)
+    public async Task ADataGridHeader_Should_BeRegularOnTheGridsSurface(WorkbenchSurface surface)
     {
         await OpenTheThemePage("extras", "light");
 
         var header = StateOf("BitDataGrid", WorkbenchStrings.ThemeExtrasSortedByTotalOneOrder).GetByRole(AriaRole.Columnheader).Last;
 
-        Assert.AreEqual("400 | rgba(0, 0, 0, 0)",
+        Assert.AreEqual("400 | rgb(255, 255, 255)",
                         await header.EvaluateAsync<string>("header => { const style = getComputedStyle(header); return `${style.fontWeight} | ${style.backgroundColor}`; }"));
     }
 
