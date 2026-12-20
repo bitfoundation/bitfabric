@@ -59,7 +59,7 @@ public class GlassUITests : ShowcaseUITest
         // #6750A4's prominent fill under a white label, and its lighter dark tint on a borderless button.
         await WorkbenchTestReviewer.WaitFor(() => fill.EvaluateAsync<string>(Colors),
                                             colors => colors is "rgb(112, 90, 174) | rgba(0, 0, 0, 0) | rgb(255, 255, 255)");
-        Assert.AreEqual("rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(150, 129, 215)", await text.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(193, 181, 231)", await text.EvaluateAsync<string>(Colors));
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
@@ -119,7 +119,7 @@ public class GlassUITests : ShowcaseUITest
         await OpenTheThemePage("progress", "light");
 
         // Eight spokes in the secondary label that step round, over whatever bit's loader draws.
-        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.6)", await Page.Locator(".glass-loader .glass-activity").First.EvaluateAsync<string>(Spokes));
+        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.8)", await Page.Locator(".glass-loader .glass-activity").First.EvaluateAsync<string>(Spokes));
         Assert.AreEqual("hidden", await Page.Locator(".glass-activity-child").First.EvaluateAsync<string>("child => getComputedStyle(child).visibility"));
 
         await OpenTheThemePage("buttons", "light");
@@ -130,7 +130,7 @@ public class GlassUITests : ShowcaseUITest
         await OpenTheThemePage("extras", "light");
 
         var grid = StateOf("BitDataGrid", WorkbenchStrings.ThemeStateLoading).Locator(".glass-spinner-host > span").First;
-        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.6)", await grid.EvaluateAsync<string>(Spokes));
+        Assert.AreEqual("spokes | steps(8) | rgba(60, 60, 67, 0.8)", await grid.EvaluateAsync<string>(Spokes));
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
@@ -152,7 +152,7 @@ public class GlassUITests : ShowcaseUITest
         var grid = StateOf("BitDataGrid", WorkbenchStrings.ThemeExtrasSortedByTotalOneOrder).Locator(".orders-grid > *").First;
         Assert.AreEqual("rgb(255, 255, 255) | 26px | none",
                         await grid.EvaluateAsync<string>("grid => { const style = getComputedStyle(grid); const lined = [...grid.querySelectorAll('[role=gridcell], [role=cell]')].some(cell => { const line = getComputedStyle(cell); return line.borderInlineEndWidth !== '0px' && line.borderInlineEndColor !== 'rgba(0, 0, 0, 0)'; }); return `${style.backgroundColor} | ${style.borderTopLeftRadius} | ${lined ? 'lined' : 'none'}`; }"));
-        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(18, 118, 198)", await grid.Locator(".glass-grid-toolbar button").First.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(14, 91, 152)", await grid.Locator(".glass-grid-toolbar button").First.EvaluateAsync<string>(Colors));
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
@@ -176,7 +176,7 @@ public class GlassUITests : ShowcaseUITest
 
         var suggestion = StateOf("BitAiChat", WorkbenchStrings.ThemeStateEmpty).Locator(".glass-suggestion").First;
 
-        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(18, 118, 198)", await suggestion.EvaluateAsync<string>(Colors));
+        Assert.AreEqual("rgba(118, 118, 128, 0.12) | rgba(0, 0, 0, 0) | rgb(14, 91, 152)", await suggestion.EvaluateAsync<string>(Colors));
         Assert.AreEqual("9999px", await suggestion.EvaluateAsync<string>("chip => getComputedStyle(chip).borderTopLeftRadius"));
     }
 }

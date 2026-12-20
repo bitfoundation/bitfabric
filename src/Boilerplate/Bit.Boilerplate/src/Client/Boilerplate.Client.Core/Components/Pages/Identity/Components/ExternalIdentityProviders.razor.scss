@@ -1,30 +1,21 @@
 @import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
+@import 'external-sign-in-button';
 
 section {
     width: 100%;
 }
 
 ::deep {
-    // An icon button of the design system's large size: a square of its control height around a logo of its icon size.
-    .external-sign-in-button,
+    .external-sign-in-button {
+        @include external-sign-in-button;
+    }
+
+    // The button's square, while the providers load.
     .external-sign-in-placeholder {
         width: $bit-size-control-lg;
         height: $bit-size-control-lg;
-    }
-
-    .external-sign-in-placeholder {
         border-radius: $bit-shape-radius-button;
-    }
-
-    .external-sign-in-button {
-        --bit-Button-padding: 0;
-        --bit-Button-min-width: auto;
-
-        svg {
-            width: $bit-size-icon-lg;
-            height: $bit-size-icon-lg;
-        }
     }
 
     .lg-sep {

@@ -363,6 +363,8 @@
     // with its icon, as a filled navbar reads the same selected color for the text on its fill.
     --bit-NavBar-item-color: var(--bit-clr-fg-sec);
     --bit-NavBar-item-hover-color: var(--bit-clr-fg-sec-hover);
+    // A filled bar's hovered item stays unfilled, as Fluent's tabs do, since it takes the neutral hover text above.
+    --bit-NavBar-item-hover-background: transparent;
     --bit-NavBar-icon-size: 1.25rem;
     --bit-NavBar-indicator-color: var(--bit-clr-pri);
     --bit-NavBar-indicator-thickness: 3px;
@@ -696,6 +698,12 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     .fluent2-carousel-button:active .fluent2-carousel-button-icon {
         border-color: var(--bit-clr-brd-sec-active);
         background-color: var(--bit-clr-bg-pri-active);
+    }
+
+    // A selected tag hovers and presses a step deeper in the brand, as bit draws it, not in an unselected tag's neutral.
+    .fluent2-tag-selected {
+        --bit-Tag-fill-hover-background: initial;
+        --bit-Tag-fill-active-background: initial;
     }
 
     // Like .fluent2-tab: a neutral line under an unselected item while it is hovered or pressed.

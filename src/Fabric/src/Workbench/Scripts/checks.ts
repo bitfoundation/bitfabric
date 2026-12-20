@@ -1,4 +1,5 @@
 import { customProperties } from './frames';
+import { holdStates } from './states';
 
 /** The part of an axe-core violation the checks report. */
 type AxeResult = {
@@ -101,6 +102,8 @@ class Sweep {
     /** The elements already reported, by rule and place, so an element found again in a later state isn't counted twice. */
     private readonly seenNodes = new Set<string>();
     private readonly seenColors = new Set<string>();
+    /** The controls whose icons were measured, which aren't measured again when a later state shows them as they were. */
+    private readonly measured = new WeakSet<Element>();
     private readonly accessibility = new Map<string, AccessibilityFinding>();
     private readonly theme = new Map<string, ThemeFinding>();
     private readonly started = performance.now();
@@ -136,8 +139,10 @@ class Sweep {
         // The Workbench's own overlay is left out of the check. Targets name an element by its place in the page, as its
         // id can be new each time it is shown.
         const exclude = [['.wb-layer']];
-        // axe-core leaves WCAG 2.2's target-size rule off unless asked.
-        const options = { resultTypes: ['violations'], ancestry: true, rules: { 'target-size': { enabled: true } } };
+        // Every rule axe-core has for WCAG 2.0 to 2.2 at levels A and AA and for its best practices, those it leaves off
+        // unless asked included, like target-size, and of its experimental ones p-as-heading; its AAA, other experimental
+        // and deprecated rules stay off.
+        const options = { resultTypes: ['violations'], ancestry: true, runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }, rules: { 'p-as-heading': { enabled: true } } };
         const violations: AxeResult[] = (await (window as any).axe.run(roots ? { include: roots, exclude } : { exclude }, options)).violations;
 
         const forced = Array.from(document.querySelectorAll('[data-wb-state][inert]')).filter(element => !roots || roots.some(root => root.contains(element) || element.contains(root)));
@@ -152,6 +157,8 @@ class Sweep {
                 forced.forEach(element => element.setAttribute('inert', ''));
             }
         }
+
+        violations.push(...iconsWithoutContrast(roots, this.measured));
 
         for (const violation of violations) {
             for (const node of violation.nodes) {
@@ -623,6 +630,182 @@ function colorsOutsideTheme(roots: Element[] | null) {
     probe.remove();
 
     return found;
+}
+
+/** The controls whose icons are measured, and the states they are held in besides at rest. */
+const controls = 'button, a[href], summary, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], [role="treeitem"]';
+const heldStates = [{ name: 'Hovered', states: ['hover'] }, { name: 'Pressed', states: ['active'] }];
+
+/** WCAG 2.2's success criterion 1.4.11: the parts of a control and of a graphic needed to understand it stand out at 3:1. */
+const minimumIconContrast = 3;
+
+/**
+ * The controls whose icon doesn't stand out at 3:1 from what the control shows behind it, at rest, hovered or pressed,
+ * which axe-core doesn't measure: its color-contrast rule reads text, as the page shows it. An icon is an SVG, an icon
+ * font's glyph or a mask, and a logo of several colors is judged by the color that covers most of it. Each state is
+ * drawn the way the theme page draws its samples, on every control at once, so the page is styled again once a state
+ * rather than once a control, with transitions off so it shows at once. A sample the theme page draws in a state is
+ * measured as it is drawn, and a disabled control, which WCAG leaves out, isn't measured.
+ */
+function iconsWithoutContrast(roots: Element[] | null, measured: WeakSet<Element>): AxeResult[] {
+    const scopes = roots ?? [document.body];
+    const found = new Set<Element>(scopes.flatMap(scope => [scope.closest(controls), ...Array.from(scope.querySelectorAll(controls))]).filter((control): control is Element => control !== null));
+    const measuring: { control: Element, icons: Element[], isDrawnInAState: boolean, failures: string[] }[] = [];
+    const calm = document.createElement('style');
+
+    calm.textContent = '*, *::before, *::after { transition: none !important; }';
+    document.head.appendChild(calm);
+
+    try {
+        for (const control of found) {
+            if (measured.has(control)) continue;
+            measured.add(control);
+
+            if (control.closest('.wb-layer, [aria-disabled="true"]') || control.matches(':disabled') || isShown(control) === false) continue;
+
+            const icons = iconsOf(control);
+            if (icons.length === 0) continue;
+
+            const isDrawnInAState = control.closest('[data-wb-state]') !== null;
+            const failure = failureOf(icons, isDrawnInAState ? 'As drawn' : 'At rest');
+
+            measuring.push({ control, icons, isDrawnInAState, failures: failure ? [failure] : [] });
+        }
+
+        const live = measuring.filter(entry => entry.isDrawnInAState === false);
+
+        for (const { name, states } of live.length > 0 ? heldStates : []) {
+            const release = holdStates(live.map(entry => entry.control), states);
+
+            try {
+                for (const entry of live) {
+                    const failure = failureOf(entry.icons, name);
+                    if (failure) entry.failures.push(failure);
+                }
+            } finally {
+                release();
+            }
+        }
+    } finally {
+        // The states are put back while transitions are still off, so putting them back doesn't start one.
+        void document.documentElement.offsetHeight;
+        calm.remove();
+    }
+
+    return measuring.filter(entry => entry.failures.length > 0).map(({ control, failures }) => {
+        const place = placeOf(control);
+
+        return {
+            id: 'icon-contrast',
+            impact: 'serious',
+            help: `Icons in controls must have a contrast ratio of at least ${minimumIconContrast}:1 with the control, at rest, hovered and pressed`,
+            helpUrl: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html',
+            nodes: [{ target: [place], ancestry: [place], html: control.outerHTML.slice(0, 300), failureSummary: `${failures.join('; ')}.` }]
+        };
+    });
+}
+
+/** How the first icon below 3:1 fails in a state, or null when every icon stands out. */
+function failureOf(icons: Element[], state: string) {
+    for (const icon of icons) {
+        const color = colorOf(icon);
+        const behind = color ? backdropOf(icon) : null;
+        if (!color || !behind) continue;
+
+        const contrast = contrastOf(over(color, behind), behind);
+
+        if (contrast < minimumIconContrast) return `${state}, its icon (${cssOf(color)}) on ${cssOf(behind)} is ${contrast.toFixed(2)}:1`;
+    }
+
+    return null;
+}
+
+/** Whether an element takes room on the page and can be seen. */
+function isShown(element: Element) {
+    const rect = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+
+    return rect.width > 0 && rect.height > 0 && style.visibility !== 'hidden' && parseFloat(style.opacity) > 0;
+}
+
+/** A control's icons: its SVGs and the icons CSS draws in it, leaving out those of a control inside it. */
+function iconsOf(control: Element) {
+    return Array.from(control.querySelectorAll('svg, i, span'))
+        .filter(element => element.closest(controls) === control && (element.tagName.toLowerCase() === 'svg' ? element.parentElement?.closest('svg') === null : paintOf(element) !== null) && isShown(element));
+}
+
+/** The paint of an icon CSS draws on an empty element: an icon font's glyph in its ::before, or a mask its background color fills. */
+function paintOf(element: Element) {
+    if (element.childElementCount > 0 || element.textContent?.trim()) return null;
+
+    for (const pseudo of ['::before', null]) {
+        const style = getComputedStyle(element, pseudo);
+
+        if (style.maskImage.startsWith('url(')) return style.backgroundColor;
+        if (pseudo && style.content !== 'none' && style.content !== 'normal' && style.content.replace(/^"|"$/g, '').length > 0) return style.color;
+    }
+
+    return null;
+}
+
+/** The color of an icon: the paint of one CSS draws, or the fill or stroke that covers most of an SVG. */
+function colorOf(icon: Element): Rgba | null {
+    if (icon.tagName.toLowerCase() !== 'svg') return parseColor(paintOf(icon) ?? '');
+
+    const areas = new Map<string, number>();
+
+    for (const shape of Array.from(icon.querySelectorAll('path, circle, ellipse, rect, polygon, polyline, line, text'))) {
+        const rect = shape.getBoundingClientRect();
+        const style = getComputedStyle(shape);
+        const paints = [style.fill, parseFloat(style.strokeWidth) > 0 ? style.stroke : 'none'];
+
+        for (const paint of paints) {
+            if (parseColor(paint)) areas.set(paint, (areas.get(paint) ?? 0) + rect.width * rect.height);
+        }
+    }
+
+    const widest = Array.from(areas).sort((a, b) => b[1] - a[1])[0];
+
+    return widest ? parseColor(widest[0]) : null;
+}
+
+/** What shows behind an element: the backgrounds of it and its ancestors, laid over one another; null behind an image or a gradient, which can't be measured. */
+function backdropOf(element: Element): Rgba | null {
+    let color: Rgba = [0, 0, 0, 0];
+
+    for (let current: Element | null = element; current !== null && color[3] < 1; current = current.parentElement) {
+        const style = getComputedStyle(current);
+        if (style.backgroundImage !== 'none') return null;
+
+        const background = parseColor(style.backgroundColor);
+        if (background) color = over(color, background);
+    }
+
+    return over(color, [1, 1, 1, 1]);
+}
+
+/** A color laid over another. */
+function over(top: Rgba, bottom: Rgba): Rgba {
+    const alpha = top[3] + bottom[3] * (1 - top[3]);
+    const channel = (index: number) => alpha === 0 ? 0 : (top[index] * top[3] + bottom[index] * bottom[3] * (1 - top[3])) / alpha;
+
+    return [channel(0), channel(1), channel(2), alpha];
+}
+
+/** The contrast ratio of two opaque colors, from 1 to 21. */
+function contrastOf(first: Rgba, second: Rgba) {
+    const luminance = (color: Rgba) => {
+        const [r, g, b] = color.slice(0, 3).map(value => value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a);
+
+    return (lighter + 0.05) / (darker + 0.05);
+}
+
+/** A color as CSS writes it. */
+function cssOf(color: Rgba) {
+    return `rgb(${color.slice(0, 3).map(value => Math.round(value * 255)).join(', ')})`;
 }
 
 /** A color as red, green, blue and alpha, each from 0 to 1. */

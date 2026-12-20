@@ -61,7 +61,7 @@
             }
             <BitButton Variant="BitVariant.Outline" Classes="TileClasses"
                        Class="@($"tile {(showRecurring ? "selected" : null)}")"
-                       Style="@($"--tile-accent:var({BitCss.Var.Color.Secondary.Main})")"
+                       Style="@($"--tile-accent:var({BackgroundJobsText.RecurringColorVar})")"
                        AriaLabel="@($"{Localizer[nameof(AppStrings.BackgroundJobsRecurring)]}: {overview?.Recurring}")"
                        OnClick="WrapHandled(SelectRecurring)">
                 <span class="tile-top">
@@ -152,7 +152,7 @@
             {
                 <div class="list-head">
                     <div class="list-title">
-                        <BitIcon IconName="@BitIconName.RecurringTask" Class="list-icon" Style="@($"--list-accent:var({BitCss.Var.Color.Secondary.Main})")" />
+                        <BitIcon IconName="@BitIconName.RecurringTask" Class="list-icon" Style="@($"--list-accent:var({BackgroundJobsText.RecurringColorVar})")" />
                         <div>
                             <BitText Typography="BitTypography.Subtitle1" Element="h2" id="jobs-list">@Localizer[nameof(AppStrings.BackgroundJobsRecurringJobs)]</BitText>
                             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(AppStrings.BackgroundJobsRecurringDescription)]</BitText>

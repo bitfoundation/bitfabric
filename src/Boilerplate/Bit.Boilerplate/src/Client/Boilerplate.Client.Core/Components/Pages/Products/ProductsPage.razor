@@ -33,7 +33,6 @@
                           ShowSearchButton
                           OnSearch="HandleOnSearch"
                           OnClear="WrapHandled(() => HandleOnSearch(string.Empty))"
-                          Color="BitColor.Secondary"
                           Style="@($"width:{(isSmallScreen ? 100 : 50)}%")"
                           Placeholder="@Localizer[nameof(AppStrings.SearchProductsPlaceholder)]" />
         </BitStack>

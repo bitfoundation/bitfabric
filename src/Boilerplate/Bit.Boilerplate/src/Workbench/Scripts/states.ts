@@ -174,6 +174,56 @@ function addStates(element: Element, states: Iterable<string>) {
     element.setAttribute(marker, Array.from(new Set([...current, ...states])).join(' '));
 }
 
+/** The states a target takes for the states forced on it, and those its ancestors take with it, as from a real pointer or focus. */
+function statesOf(states: string[]) {
+    const own = new Set<string>();
+    const around = new Set<string>();
+
+    if (states.includes('hover') || states.includes('active')) {
+        own.add('hover');
+        around.add('hover');
+    }
+
+    if (states.includes('active')) {
+        own.add('active');
+        around.add('active');
+    }
+
+    if (states.includes('focus')) {
+        ['focus', 'focus-visible', 'focus-within'].forEach(state => own.add(state));
+        around.add('focus-within');
+    }
+
+    return { own, around };
+}
+
+/**
+ * Draws elements hovered or pressed, with their ancestors, until the function it returns puts back the states each had.
+ * No event is sent, so no component reacts to it.
+ */
+export function holdStates(targets: Element[], states: string[]) {
+    rewriteSheets();
+
+    const { own, around } = statesOf(states);
+    const before = new Map<Element, string | null>();
+    const raised = new Set<Element>();
+    const hold = (element: Element, held: Set<string>) => {
+        if (before.has(element) === false) before.set(element, element.getAttribute(marker));
+        addStates(element, held);
+    };
+
+    for (const target of targets) {
+        hold(target, own);
+
+        for (let element = target.parentElement; element !== null && raised.has(element) === false; element = element.parentElement) {
+            raised.add(element);
+            hold(element, around);
+        }
+    }
+
+    return () => before.forEach((previous, element) => previous === null ? element.removeAttribute(marker) : element.setAttribute(marker, previous));
+}
+
 /** Shows hover, pressed and focus on the elements [data-wb-state] holders point at, without a pointer or keyboard, so they show on touch and in screenshots. */
 export function forceStates() {
     rewriteSheets();
@@ -185,23 +235,7 @@ export function forceStates() {
 
         if (target === undefined || target.hasAttribute(marker)) return;
 
-        const own = new Set<string>();
-        const around = new Set<string>();
-
-        if (states.includes('hover') || states.includes('active')) {
-            own.add('hover');
-            around.add('hover');
-        }
-
-        if (states.includes('active')) {
-            own.add('active');
-            around.add('active');
-        }
-
-        if (states.includes('focus')) {
-            ['focus', 'focus-visible', 'focus-within'].forEach(state => own.add(state));
-            around.add('focus-within');
-        }
+        const { own, around } = statesOf(states);
 
         addStates(target, own);
 

@@ -73,6 +73,9 @@ public sealed class BackgroundJobsText(IStringLocalizer<AppStrings> localizer, T
         _ => BitCss.Var.Color.Foreground.Secondary.Main
     };
 
+    /// <summary>The recurring jobs' accent: a severe warning's orange, since the secondary color is a fill that some design systems draw too faint for an icon on the page.</summary>
+    public static string RecurringColorVar => BitCss.Var.Color.SevereWarning.Main;
+
     /// <summary>What putting a job of this state back in its queue is called; null where it is already there, or still running.</summary>
     public string? RequeueLabel(BackgroundJobState state) => state switch
     {
