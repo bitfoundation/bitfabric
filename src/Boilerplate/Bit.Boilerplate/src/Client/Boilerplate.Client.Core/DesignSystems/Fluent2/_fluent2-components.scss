@@ -368,8 +368,8 @@
     --bit-NavBar-indicator-thickness: 3px;
     --bit-NavBar-indicator-inset: 0.625rem;
 
-    // Fluent's table: no header surface, regular header text, 44px rows and subtle hover.
-    --bit-DataGrid-header-background: transparent;
+    // Fluent's table: the header on the table's own surface, regular header text, 44px rows and subtle hover.
+    --bit-DataGrid-header-background: var(--bit-DataGrid-background, var(--bit-clr-bg-pri));
     --bit-DataGrid-header-font-weight: 400;
     --bit-DataGrid-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-DataGrid-cell-padding: 0.75rem 0.5rem;

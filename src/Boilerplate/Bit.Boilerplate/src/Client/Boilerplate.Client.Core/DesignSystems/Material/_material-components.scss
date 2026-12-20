@@ -743,19 +743,14 @@
     --bit-BasicList-disabled-color: #{md-on-surface(38%)};
 
     // No Material 3 counterpart: a data table in an outlined 12dp container, with 52dp rows and dense outlined filters.
-    --bit-DataGrid-background: transparent;
     --bit-DataGrid-color: #{md(on-surface)};
     --bit-DataGrid-border-color: #{md(outline-variant)};
     --bit-DataGrid-border-radius: #{$bit-shape-radius-md};
     --bit-DataGrid-font-size: 0.875rem;
     --bit-DataGrid-line-height: 1.25rem;
     --bit-DataGrid-cell-padding: 0.625rem 1rem;
-    --bit-DataGrid-header-background: transparent;
     --bit-DataGrid-header-color: #{md(on-surface)};
     --bit-DataGrid-header-font-weight: 500;
-    --bit-DataGrid-footer-background: transparent;
-    --bit-DataGrid-stripe-background: transparent;
-    --bit-DataGrid-hover-background: color-mix(in srgb, #{md(on-surface)} 8%, transparent);
     --bit-DataGrid-selected-background: #{md(secondary-container)};
     --bit-DataGrid-selected-color: #{md(on-secondary-container)};
     --bit-DataGrid-group-background: #{md(surface-container-low)};
@@ -1292,6 +1287,15 @@ $material-button-corner: 1.75rem;
 
     .m3-action-button:has(i) {
         padding-inline: 0.75rem 1rem;
+    }
+
+    // A data table is drawn on the surface it sits on, so its pinned columns cover the ones scrolled under them.
+    .m3-grid {
+        --bit-DataGrid-background: var(--m3-surface, var(--bit-clr-bg-pri));
+        --bit-DataGrid-header-background: var(--bit-DataGrid-background);
+        --bit-DataGrid-footer-background: var(--bit-DataGrid-background);
+        --bit-DataGrid-stripe-background: var(--bit-DataGrid-background);
+        --bit-DataGrid-hover-background: #{md-layer(md(on-surface), var(--bit-DataGrid-background), 8%)};
     }
 
     .m3-grid-filters :is(input, select) {

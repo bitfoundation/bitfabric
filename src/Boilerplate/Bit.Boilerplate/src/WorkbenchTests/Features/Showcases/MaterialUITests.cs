@@ -200,6 +200,18 @@ public class MaterialUITests : ShowcaseUITest
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
+    public async Task ADataGrid_Should_BeDrawnOnTheSurfaceItSitsOn(WorkbenchSurface surface)
+    {
+        await OpenTheThemePage("extras", "light");
+
+        var grid = StateOf("BitDataGrid", WorkbenchStrings.ThemeExtrasSortedByTotalOneOrder).Locator(".orders-grid > *").First;
+
+        // The page's surface on the grid, its titles and its cells.
+        Assert.AreEqual("rgb(248, 249, 255) | rgb(248, 249, 255) | rgb(248, 249, 255)",
+                        await grid.EvaluateAsync<string>("grid => [grid, grid.querySelector('[role=columnheader]'), grid.querySelector('[role=rowheader]')].map(part => getComputedStyle(part).backgroundColor).join(' | ')"));
+    }
+
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task AFocusedEditor_Should_DrawATwoPixelPrimaryOutline(WorkbenchSurface surface)
     {
         await OpenTheThemePage("extras", "light");
