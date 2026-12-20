@@ -6081,6 +6081,24 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>چه کسانی با AI چت کنند. ارائه‌دهنده‌ی AI برای هر پاسخ هزینه می‌گیرد، پس محدود کردن چت به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>تصویر در چت AI</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>چه کسانی به سؤالشان تصویر پیوست کنند. ارائه‌دهنده‌ی AI برای خواندن هر تصویر هزینه می‌گیرد، پس محدود کردن تصویرها به کاربران واردشده، یا خاموش کردنشان، این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، این‌ها هم خاموش‌اند.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>گفتن به‌جای نوشتن در چت AI</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>چه کسانی سؤالشان را به‌جای نوشتن بگویند. ارائه‌دهنده‌ی گفتار برای هر صدای ضبط‌شده هزینه می‌گیرد، پس محدود کردنش به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، این هم خاموش است.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>خواندن با صدای بلند در چت AI</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>چه کسانی پاسخ‌های AI را با صدای بلند بشنوند. ارائه‌دهنده‌ی گفتار برای هر پاسخی که می‌خواند هزینه می‌گیرد، پس محدود کردنش به کاربران واردشده، یا خاموش کردنش، این هزینه را همان لحظه کم می‌کند. هر وقت چت AI خاموش باشد، این هم خاموش است.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>تماس صوتی با AI</value>
   </data>

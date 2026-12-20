@@ -1,3 +1,5 @@
+// [mirror] the AI chat's feature switches (FeatureSwitches) - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingChatFeatures.cs
 using Microsoft.Extensions.Options;
 
 namespace Bit.Fabric.Shared;
@@ -31,7 +33,15 @@ public partial class FeatureSwitches
     [EditableSetting(nameof(AppStrings.AppSettingAiChat), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatDescription))]
     public FeatureAccess AiChat { get; set; }
 
-    [AllowedValues(FeatureAccess.Off, FeatureAccess.SignedIn)]
+    [EditableSetting(nameof(AppStrings.AppSettingAiChatImages), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatImagesDescription))]
+    public FeatureAccess AiChatImages { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingAiChatDictation), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatDictationDescription))]
+    public FeatureAccess AiChatDictation { get; set; }
+
+    [EditableSetting(nameof(AppStrings.AppSettingAiChatReadAloud), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingAiChatReadAloudDescription))]
+    public FeatureAccess AiChatReadAloud { get; set; }
+
     [EditableSetting(nameof(AppStrings.AppSettingVoiceCalls), AppSettingGroup.Features, Description = nameof(AppStrings.AppSettingVoiceCallsDescription))]
     public FeatureAccess VoiceCalls { get; set; }
 

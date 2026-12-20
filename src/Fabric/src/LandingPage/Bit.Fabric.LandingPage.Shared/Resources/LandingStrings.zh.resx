@@ -7958,4 +7958,31 @@
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>还原</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>语音通话</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>麦克风访问已被阻止。请在设置中允许访问后再使用语音输入。</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>语音通话已结束。</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>无法将消息发送到通话中。</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>助手正忙。请在 {0} 秒后重试。</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>开始语音通话</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>结束语音通话</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>语音通话剩余时间</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>返回语音通话</value>
+  </data>
 </root>

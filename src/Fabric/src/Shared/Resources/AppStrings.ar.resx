@@ -6061,6 +6061,24 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>من يمكنه الدردشة مع الذكاء الاصطناعي. يحاسب مزوّد الذكاء الاصطناعي على كل إجابة، لذا فإن قصر الدردشة على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>الصور في دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>من يمكنه إرفاق صور بسؤاله. يحاسب مزوّد الذكاء الاصطناعي على قراءة كل صورة، لذا فإن قصر الصور على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا. تتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>الإملاء الصوتي في دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>من يمكنه نطق سؤاله بدلًا من كتابته. يحاسب مزوّد الكلام على كل تسجيل، لذا فإن قصر الإملاء على المستخدمين المسجّلين أو إيقافه يخفّض هذه التكلفة فورًا. يتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>القراءة بصوت عالٍ في دردشة الذكاء الاصطناعي</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>من يمكنه سماع إجابات الذكاء الاصطناعي بصوت عالٍ. يحاسب مزوّد الكلام على كل إجابة يقرؤها، لذا فإن قصر القراءة بصوت عالٍ على المستخدمين المسجّلين أو إيقافها يخفّض هذه التكلفة فورًا. تتوقف كلما توقفت دردشة الذكاء الاصطناعي.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>المكالمات الصوتية مع الذكاء الاصطناعي</value>
   </data>

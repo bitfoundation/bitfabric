@@ -1,6 +1,8 @@
 // [mirror] the AI chat - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/AiChat/AppAiChat.razor.cs
+using System.Net;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 
@@ -8,8 +10,9 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 
 /// <summary>
 /// bit Fabric's assistant on the site, on Bit.BlazorUI.AI's BitAiChat. Each answer streams from the api's <c>AppHub</c>, the
-/// app's own assistant, over a SignalR connection of its own, through Bit.BlazorUI.AI.SignalR's transport. A visitor of the
-/// site isn't signed in, so it offers none of what needs an account in the app: images, dictation, reading aloud, a voice call.
+/// app's own assistant, over a SignalR connection of its own, through Bit.BlazorUI.AI.SignalR's transport. A visitor gets
+/// images, dictation, reading aloud and a voice call as the app's users do, each while its feature switch lets everyone
+/// use it (See <see cref="LandingChatFeatures"/>).
 /// <para>
 /// LandingAssistantPanel renders it only once the lazily loaded assemblies are, so none of their types appears in a public
 /// member here.
@@ -17,11 +20,29 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 /// </summary>
 public partial class LandingAssistantChat
 {
+    /// <summary>The largest image the composer takes; the server refuses anything larger.</summary>
+    private const long MaxImageSize = 10 * 1024 * 1024;
+
+    /// <summary>The model is shown three pictures of the conversation at most.</summary>
+    private const int MaxImagesPerMessage = 3;
+
+    /// <summary>The largest recording the speech endpoint accepts.</summary>
+    private const long MaxRecordingSize = 2 * 1024 * 1024;
+
+    /// <summary>The voice reads slowly at 1; browsers keep its pitch.</summary>
+    private const double ReadAloudPlaybackRate = 1.25;
+
+    /// <summary>The image types the api takes (the app's ImageUploadContentTypes.Accept).</summary>
+    private const string ImageAccept = "image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp";
+
     /// <summary>A question of the site's own the chat sends as it opens (See LandingAssistantPanel).</summary>
     [Parameter] public string? InitialPrompt { get; set; }
 
     /// <summary>Whether <see cref="InitialPrompt"/> starts an evaluation (See <see cref="Evaluate"/>).</summary>
     [Parameter] public bool InitialEvaluation { get; set; }
+
+    /// <summary>Whether a voice call is going on, for the floating button to show while the panel is closed.</summary>
+    [Parameter] public EventCallback<bool> OnVoiceCallChanged { get; set; }
 
     /// <summary>
     /// Whether this conversation evaluates bit Fabric for the visitor's business, opened from the home page's fact-check band:
@@ -30,12 +51,18 @@ public partial class LandingAssistantChat
     private bool isEvaluation;
 
     [AutoInject] private LandingAddresses addresses = default!;
+    [Inject(Key = LandingApi.HttpClientKey)] private HttpClient Api { get; set; } = default!;
+    [AutoInject] private ILogger<LandingAssistantChat> logger = default!;
 
+    private BitAiChat? chat;
+    private BitAiReadAloud? tunedReadAloud;
+    private BitSnackBar? snackBar;
     private HubConnection? hubConnection;
     private BitAiChatSession? session;
     private BitAiUiOptions uiOptions = default!;
     private IBitComponentParams[] parameters = [];
     private string[] suggestions = [];
+    private LandingChatFeatures features = LandingChatFeatures.Defaults;
 
     protected override async Task OnInitAsync()
     {
@@ -44,8 +71,14 @@ public partial class LandingAssistantChat
         // What the server does for an answer - reading the site's pages, keeping an evaluation's concerns - is its own business
         uiOptions = BitAiUiOptions.Default with { Strings = strings, ToolCallDisplay = _ => BitAiToolCallDisplay.Hidden };
 
-        // The app keeps its users' feedback; a visitor's has nowhere to go
-        parameters = [new BitAiMessageActionsParams { ShowFeedback = false }];
+        parameters =
+        [
+            // The app keeps its users' feedback; a visitor's has nowhere to go
+            new BitAiMessageActionsParams { ShowFeedback = false },
+            // Accept only narrows the file dialog; the composer checks a drop and a paste against it too
+            new BitAiPromptInputParams { Accept = ImageAccept, MaxAttachments = MaxImagesPerMessage },
+            new BitAiVoiceInputParams { MaxRecordingSize = MaxRecordingSize }
+        ];
 
         suggestions =
         [
@@ -57,7 +90,7 @@ public partial class LandingAssistantChat
         // The app's address as the origin: the pages the assistant opens are the app's, and the api reads the site's own
         // from the landing page it is configured with
         hubConnection = new HubConnectionBuilder()
-            .WithUrl(new Uri(addresses.Api, $"app-hub?origin={Uri.EscapeDataString(addresses.App.GetLeftPart(UriPartial.Authority))}"), options =>
+            .WithUrl(new Uri(addresses.Api, $"app-hub?origin={Uri.EscapeDataString(AppOrigin)}"), options =>
             {
                 // No negotiate request, so no sticky sessions behind the Redis backplane
                 options.SkipNegotiation = true;
@@ -66,7 +99,14 @@ public partial class LandingAssistantChat
             .WithAutomaticReconnect()
             .Build();
 
+        // What a voice call's tools show arrives over this connection (See LandingAssistantChat.razor.Voice.cs)
+        hubConnection.On<string[], string?>(ShowAiChatEvents, ShowVoiceCallEvents);
+
+        var reading = ReadFeatures();
+
         await hubConnection.StartAsync(CurrentCancellationToken);
+
+        features = await reading;
 
         session = new BitAiChatSession(new LandingAiHistoryWindow(new BitAiSignalRTransport(hubConnection)), null, new()
         {
@@ -79,6 +119,8 @@ public partial class LandingAssistantChat
             InterruptOnSubmit = true
         });
 
+        await InitializeVoiceCall();
+
         if (string.IsNullOrWhiteSpace(InitialPrompt) is false)
         {
             isEvaluation = InitialEvaluation;
@@ -90,10 +132,28 @@ public partial class LandingAssistantChat
         await base.OnInitAsync();
     }
 
-    /// <summary>Sends <paramref name="prompt"/> as the visitor's next message.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The chat makes a new reader whenever reading aloud comes back - after a voice call - so each one is set up as it appears
+        if (chat?.ReadAloud is { } readAloud && readAloud != tunedReadAloud)
+        {
+            readAloud.PlaybackRate = ReadAloudPlaybackRate;
+            tunedReadAloud = readAloud;
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
+    /// <summary>Sends <paramref name="prompt"/> as the visitor's next message. Into the call, during one.</summary>
     public async Task SendPrompt(string prompt)
     {
         if (session is null) return;
+
+        if (isInVoiceCall)
+        {
+            await SendVoiceCallMessage(prompt);
+            return;
+        }
 
         session.Options = session.Options with { RequestOptions = new() { Extra = RequestContext() } };
 
@@ -108,28 +168,228 @@ public partial class LandingAssistantChat
         await SendPrompt(prompt);
     }
 
-    /// <summary>Starts over: stops the answer and forgets the conversation.</summary>
-    public void Clear()
+    /// <summary>Starts over: stops the answer, the reading and the call, and forgets the conversation.</summary>
+    public async Task Clear()
     {
         if (session is null) return;
 
         isEvaluation = false;
 
         session.Stop();
+
+        await EndVoiceCall();
+
+        if (chat?.ReadAloud is { } readAloud)
+        {
+            await readAloud.StopAsync();
+        }
+
         session.Conversation.Clear();
+    }
+
+    /// <summary>The panel closed: what's read aloud stops, while a voice call and an answer go on.</summary>
+    public async Task OnPanelClosed()
+    {
+        if (chat?.ReadAloud is { } readAloud)
+        {
+            await readAloud.StopAsync();
+        }
+    }
+
+    private async Task Submit(BitAiPromptSubmission submission)
+    {
+        try
+        {
+            if (isInVoiceCall)
+            {
+                if (await SendVoiceCallMessage(submission.Text) is false)
+                {
+                    submission.Reject();
+                }
+
+                return;
+            }
+
+            session!.Options = session.Options with { RequestOptions = new() { Extra = RequestContext() } };
+
+            // The images went up as they were picked (See UploadImage), so the message carries only their ids
+            if (await session.SubmitAsync(submission.Text, submission.Attachments) is null)
+            {
+                submission.Reject();
+            }
+        }
+        catch
+        {
+            // What was typed and picked goes back in the box, so sending again is a retry
+            submission.Reject();
+            throw;
+        }
     }
 
     /// <summary>What the server needs besides the conversation (See AiChatProtocol in the app's Shared project), sent with every question.</summary>
     private Dictionary<string, object?> RequestContext() => new()
     {
-        ["cultureId"] = CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
+        [CultureIdKey] = CurrentCulture.LCID.ToString(CultureInfo.InvariantCulture),
         ["timeZoneId"] = TimeZoneInfo.Local.Id,
         ["deviceInfo"] = RuntimeInformation.OSDescription,
         ["evaluation"] = isEvaluation ? "true" : null
     };
 
+    /// <summary>
+    /// Uploads an image the moment it's picked, dropped or pasted, so sending the message waits for nothing: the message
+    /// carries the id it was stored under, and the conversation holds its address rather than its bytes.
+    /// </summary>
+    private async Task<BitAiAttachment> UploadImage(BitAiAttachment image, IProgress<double> progress, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await using var stream = await image.OpenReadAsync(cancellationToken);
+
+            var content = new StreamContent(stream);
+            content.Headers.ContentType = new(string.IsNullOrWhiteSpace(image.ContentType) ? "application/octet-stream" : image.ContentType);
+
+            using MultipartFormDataContent form = new() { { content, "file", image.Name } };
+
+            using var response = await SendToApi(new(HttpMethod.Post, "api/v1/Attachment/UploadAiChatImage") { Content = form }, cancellationToken);
+
+            var attachmentId = Guid.Parse((await response.Content.ReadAsStringAsync(cancellationToken)).Trim('"'));
+            var url = new Uri(addresses.Api, $"api/v1/Attachment/GetAttachment/{attachmentId}/AiChatImage").ToString();
+
+            progress.Report(1);
+
+            return image with
+            {
+                Url = url,
+                ThumbnailUrl = url,
+                Data = null,
+                ContentFactory = null,
+                Status = BitAiAttachmentStatus.Ready,
+                Metadata = new Dictionary<string, object?> { [AttachmentIdKey] = attachmentId.ToString() }
+            };
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            logger.LogWarning(exp, "An image of the assistant could not be uploaded.");
+
+            return image with { Status = BitAiAttachmentStatus.Failed, Error = exp is LandingApiException { Title: { } title } ? title : Localizer[nameof(LandingStrings.AiChatPanelAttachmentFailed)] };
+        }
+    }
+
+    /// <summary>What a recording of the composer's microphone said.</summary>
+    private async Task<string?> Transcribe(Stream recording, string contentType, CancellationToken cancellationToken)
+    {
+        var audio = new StreamContent(recording);
+        // MediaRecorder reports codecs beside the media type ("audio/webm; codecs=opus"), which not every server parses
+        audio.Headers.ContentType = new(string.IsNullOrWhiteSpace(contentType) ? "application/octet-stream" : contentType.Split(';')[0]);
+
+        using MultipartFormDataContent form = new() { { audio, "file", "recording" } };
+
+        using var response = await SendToApi(new(HttpMethod.Post, "api/v1/Chatbot/TranscribeSpeech") { Content = form }, cancellationToken);
+
+        return (await response.Content.ReadFromJsonAsync(LandingApiJsonContext.Default.TranscribeSpeechResponseDto, cancellationToken))?.Text;
+    }
+
+    /// <summary>
+    /// The audio of an answer, synthesized on the server - which only speaks words its assistant wrote, so it's handed the
+    /// answer's signature. An unsigned message - the greeting, a voice call's transcript - has nothing to read.
+    /// </summary>
+    private async Task<BitAiSpeechAudio?> Synthesize(BitAiMessage reply, CancellationToken cancellationToken)
+    {
+        if (ExtraValue(reply, AnswerKey) is not { Length: > 0 } answer || ExtraValue(reply, SignatureKey) is not { } signature)
+            return null;
+
+        using var response = await SendToApi(new(HttpMethod.Post, "api/v1/Chatbot/SynthesizeSpeech")
+        {
+            Content = JsonContent.Create(new SynthesizeSpeechRequestDto { Text = answer, Signature = signature }, LandingApiJsonContext.Default.SynthesizeSpeechRequestDto)
+        }, cancellationToken);
+
+        // Nothing but a code block or a picture leaves no words once the server has stripped the markdown
+        if (response.StatusCode is HttpStatusCode.NoContent) return null;
+
+        return BitAiSpeechAudio.FromBytes(await response.Content.ReadAsByteArrayAsync(cancellationToken),
+                                          response.Content.Headers.ContentType?.MediaType ?? "audio/mpeg");
+    }
+
+    /// <summary>
+    /// Which of the chat's features the switches give a visitor, from the values saved on the app's App settings page.
+    /// Unread, the defaults stand: the server refuses what a switch turns off either way.
+    /// </summary>
+    private async Task<LandingChatFeatures> ReadFeatures()
+    {
+        try
+        {
+            var saved = await Api.GetFromJsonAsync("api/v1/AppSettings/GetClientValues", LandingApiJsonContext.Default.DictionaryStringString, CurrentCancellationToken);
+
+            return LandingChatFeatures.From(saved ?? []);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            logger.LogWarning(exp, "The assistant's feature switches could not be read.");
+
+            return LandingChatFeatures.Defaults;
+        }
+    }
+
+    /// <summary>
+    /// A request of the chat to the api, as from the app's address, so what it writes - a call's links - is the app's. A
+    /// refusal is thrown with the api's own words for it, such as a feature turned off or a burst throttled.
+    /// </summary>
+    private async Task<HttpResponseMessage> SendToApi(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        using (request)
+        {
+            request.Headers.Add("X-Origin", AppOrigin);
+
+            var response = await Api.SendAsync(request, cancellationToken);
+
+            if (response.IsSuccessStatusCode) return response;
+
+            using (response)
+            {
+                throw new LandingApiException(await ProblemTitle(response, cancellationToken), response.StatusCode);
+            }
+        }
+    }
+
+    /// <summary>The title of the api's problem details, which it writes in the visitor's language.</summary>
+    private static async Task<string?> ProblemTitle(HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync(cancellationToken));
+
+            return problem.RootElement.ValueKind is JsonValueKind.Object && problem.RootElement.TryGetProperty("title", out var title) && title.ValueKind is JsonValueKind.String
+                ? title.GetString()
+                : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private string AppOrigin => addresses.App.GetLeftPart(UriPartial.Authority);
+
+    /// <summary>A value the server wrote on an answer (See AiChatProtocol in the app's Shared project).</summary>
+    private static string? ExtraValue(BitAiMessage message, string key) => message.Metadata?.Extra?.GetValueOrDefault(key) switch
+    {
+        string text => text,
+        JsonElement { ValueKind: JsonValueKind.String } json => json.GetString(),
+        _ => null
+    };
+
+    // The app's AiChatProtocol keys
+    private const string CultureIdKey = "cultureId";
+    private const string AnswerKey = "answer";
+    private const string SignatureKey = "signature";
+    private const string ReplayKey = "replay";
+    private const string ReplaySignatureKey = "replaySignature";
+    private const string AttachmentIdKey = "attachmentId";
+
     protected override async ValueTask DisposeAsync(bool disposing)
     {
+        await EndVoiceCall();
+
         if (session is not null)
         {
             await session.DisposeAsync();
@@ -142,4 +402,14 @@ public partial class LandingAssistantChat
 
         await base.DisposeAsync(disposing);
     }
+}
+
+/// <summary>A request the api refused, with its own words for why when it gave them.</summary>
+internal sealed class LandingApiException(string? title, HttpStatusCode statusCode)
+    : Exception(title ?? $"The api answered {(int)statusCode}.")
+{
+    /// <summary>The api's words for the refusal, in the visitor's language; null when it gave none.</summary>
+    public string? Title { get; } = title;
+
+    public HttpStatusCode StatusCode { get; } = statusCode;
 }

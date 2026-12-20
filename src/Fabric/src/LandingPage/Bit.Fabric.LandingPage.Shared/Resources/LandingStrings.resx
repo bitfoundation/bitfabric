@@ -7958,4 +7958,31 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Restore</value>
   </data>
+    <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Voice call</value>
+  </data>
+    <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Microphone access is blocked. Allow it in your settings to dictate.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>The voice call ended.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>The message could not be sent to the call.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>The assistant is busy. Try again in {0} seconds.</value>
+  </data>
+    <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Start voice call</value>
+  </data>
+    <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>End voice call</value>
+  </data>
+    <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Voice call time left</value>
+  </data>
+    <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Back to the voice call</value>
+  </data>
 </root>

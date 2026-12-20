@@ -27,12 +27,12 @@ public static class TestVoiceCall
     }
 
     /// <summary>What the panel sends to start a call, through the app's own HttpClient: an error answer is the exception the app gets.</summary>
-    public static async Task<StartVoiceCallResponseDto> Start(AppClient client, CancellationToken cancellationToken, List<AiChatMessage>? history = null)
+    public static async Task<StartVoiceCallResponseDto> Start(AppClient client, CancellationToken cancellationToken, List<AiChatMessage>? history = null, string? signalRConnectionId = null)
     {
         var jsonOptions = client.Services.GetRequiredService<JsonSerializerOptions>();
 
         using var response = await client.HttpClient.PostAsJsonAsync("api/v1/Chatbot/StartVoiceCall",
-                                                                     new StartVoiceCallRequestDto { Sdp = OfferSdp, TimeZoneId = "UTC", ChatMessagesHistory = history ?? [] },
+                                                                     new StartVoiceCallRequestDto { Sdp = OfferSdp, TimeZoneId = "UTC", ChatMessagesHistory = history ?? [], SignalRConnectionId = signalRConnectionId },
                                                                      jsonOptions.GetTypeInfo<StartVoiceCallRequestDto>(),
                                                                      cancellationToken);
 
@@ -58,6 +58,20 @@ public static class TestVoiceCall
 
         // Dispatched only once OnConnectedAsync has stored this connection id on the session.
         await tab.InvokeAsync(SharedAppMessages.ChangeAuthenticationState, accessToken, cancellationToken);
+
+        return tab;
+    }
+
+    /// <summary>A visitor's tab, which has no session to name its connection, answering a theme change as the site's does.</summary>
+    public static async Task<HubConnection> ConnectVisitorTab(AppClient client, CancellationToken cancellationToken)
+    {
+        var tab = new HubConnectionBuilder()
+            .WithUrl(new Uri(client.Server.ApiAppAddress, "app-hub"), options => options.Transports = HttpTransportType.WebSockets)
+            .Build();
+
+        tab.On<string, bool>(SharedAppMessages.CHANGE_THEME, _ => true);
+
+        await tab.StartAsync(cancellationToken);
 
         return tab;
     }

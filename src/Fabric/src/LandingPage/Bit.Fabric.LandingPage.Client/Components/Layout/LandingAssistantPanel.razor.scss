@@ -27,6 +27,27 @@
         i {
             pointer-events: none;
         }
+
+        // A call goes on behind the closed panel.
+        &.in-call {
+            animation: open-panel-in-call calc(1.6s * #{$bit-motion-loop-factor}) $bit-motion-easing-decelerate infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.in-call {
+                animation: none;
+            }
+        }
+    }
+
+    @keyframes open-panel-in-call {
+        from {
+            box-shadow: 0 0 0 0 $bit-color-error;
+        }
+
+        to {
+            box-shadow: 0 0 0 0.75rem transparent;
+        }
     }
 
     .panel-cnt {

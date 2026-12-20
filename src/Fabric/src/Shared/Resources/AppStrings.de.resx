@@ -6061,6 +6061,24 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Wer mit der KI chatten kann. Der KI-Anbieter berechnet jede Antwort, daher senkt es diese Kosten sofort, den Chat auf angemeldete Benutzer zu beschränken oder ihn auszuschalten.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Bilder im KI-Chat</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Wer Bilder an eine Frage anhängen kann. Der KI-Anbieter berechnet das Lesen jedes Bildes, daher senkt es diese Kosten sofort, Bilder auf angemeldete Benutzer zu beschränken oder sie auszuschalten. Sie sind aus, sobald der KI-Chat aus ist.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Diktieren im KI-Chat</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Wer eine Frage sprechen kann, statt sie zu tippen. Der Sprachanbieter berechnet jede Aufnahme, daher senkt es diese Kosten sofort, das Diktieren auf angemeldete Benutzer zu beschränken oder es auszuschalten. Es ist aus, sobald der KI-Chat aus ist.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Vorlesen im KI-Chat</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Wer sich die Antworten der KI vorlesen lassen kann. Der Sprachanbieter berechnet jede vorgelesene Antwort, daher senkt es diese Kosten sofort, das Vorlesen auf angemeldete Benutzer zu beschränken oder es auszuschalten. Es ist aus, sobald der KI-Chat aus ist.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Sprachanrufe mit der KI</value>
   </data>

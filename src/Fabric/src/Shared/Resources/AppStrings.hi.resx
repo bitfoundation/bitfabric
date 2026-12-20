@@ -6061,6 +6061,24 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>कौन AI से चैट कर सकता है। AI प्रदाता हर जवाब का शुल्क लेता है, इसलिए चैट को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है।</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>AI चैट में तस्वीरें</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>कौन किसी सवाल के साथ तस्वीरें जोड़ सकता है। AI प्रदाता हर तस्वीर पढ़ने का शुल्क लेता है, इसलिए तस्वीरों को साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है। AI चैट बंद होने पर ये भी बंद रहती हैं।</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>AI चैट में बोलकर लिखना</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>कौन सवाल टाइप करने के बजाय बोल सकता है। वॉइस प्रदाता हर रिकॉर्डिंग का शुल्क लेता है, इसलिए इसे साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है। AI चैट बंद होने पर यह भी बंद रहता है।</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>AI चैट में ज़ोर से पढ़ना</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>कौन AI के जवाब ज़ोर से सुन सकता है। वॉइस प्रदाता पढ़े गए हर जवाब का शुल्क लेता है, इसलिए इसे साइन इन किए हुए उपयोगकर्ताओं तक सीमित करने या बंद करने से यह खर्च तुरंत घटता है। AI चैट बंद होने पर यह भी बंद रहता है।</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>AI के साथ वॉइस कॉल</value>
   </data>

@@ -1,3 +1,5 @@
+// [mirror] the AI chat's voice call - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAssistantChat.razor.Voice.cs
 using System.Text.RegularExpressions;
 using Bit.Fabric.Shared.Features.Chatbot;
 
@@ -62,7 +64,7 @@ public partial class AppAiChat
             return;
         }
 
-        if (await EnsureSignedInForSpeech() is false) return;
+        if (await IsAllowedForSpeech(FeatureSwitches.VoiceCalls) is false) return;
 
         if (await permissionService.RequestMicrophonePermission() is false)
         {
@@ -140,7 +142,8 @@ public partial class AppAiChat
                 CultureId = CultureInfo.CurrentCulture.LCID,
                 TimeZoneId = (await TimeZoneService.GetCurrentTimeZone()).Id,
                 DeviceInfo = TelemetryContext.Platform,
-                ChatMessagesHistory = VoiceCallHistory()
+                ChatMessagesHistory = VoiceCallHistory(),
+                SignalRConnectionId = hubConnection.ConnectionId
             }, callCts.Token);
 
             // Hung up while the server was answering.

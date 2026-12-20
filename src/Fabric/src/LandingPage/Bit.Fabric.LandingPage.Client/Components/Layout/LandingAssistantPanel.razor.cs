@@ -35,6 +35,7 @@ public partial class LandingAssistantPanel
     [AutoInject] private ILogger<LandingAssistantPanel> logger = default!;
 
     private bool isOpen;
+    private bool isInVoiceCall;
 
     /// <summary>
     /// The panel is first built when it first opens, not with the page: until then only its button can be seen, and the
@@ -157,7 +158,27 @@ public partial class LandingAssistantPanel
         }
     }
 
-    private void ClearChat() => chat?.Clear();
+    private async Task ClearChat()
+    {
+        if (chat is not null)
+        {
+            await chat.Clear();
+        }
+    }
+
+    private void HandleOnVoiceCallChanged(bool isInVoiceCall)
+    {
+        this.isInVoiceCall = isInVoiceCall;
+    }
+
+    /// <summary>Stops only what's read aloud: a voice call and a streaming answer go on with the panel closed.</summary>
+    private async Task HandleOnDismissPanel()
+    {
+        if (chat is not null)
+        {
+            await chat.OnPanelClosed();
+        }
+    }
 
     /// <summary>A page opened from the chat would be hidden behind a panel that covers the screen, so that panel closes.</summary>
     private void NavigationManager_LocationChanged(object? sender, LocationChangedEventArgs e)

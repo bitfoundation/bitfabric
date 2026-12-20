@@ -1,3 +1,5 @@
+// [mirror] the api's AI chat DTOs - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Api/AiChatDtos.cs
 namespace Bit.Fabric.Shared.Features.Chatbot;
 
 /// <summary>

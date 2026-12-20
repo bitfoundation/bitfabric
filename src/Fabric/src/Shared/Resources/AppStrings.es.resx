@@ -6061,6 +6061,24 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Quién puede chatear con la IA. El proveedor de IA cobra cada respuesta, así que limitar el chat a los usuarios con sesión iniciada, o desactivarlo, reduce ese costo al instante.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Imágenes en el chat con IA</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Quién puede adjuntar imágenes a una pregunta. El proveedor de IA cobra por leer cada imagen, así que limitar las imágenes a los usuarios con sesión iniciada, o desactivarlas, reduce ese costo al instante. Se desactivan siempre que el chat con IA lo está.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Dictado en el chat con IA</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Quién puede decir una pregunta en lugar de escribirla. El proveedor de voz cobra cada grabación, así que limitar el dictado a los usuarios con sesión iniciada, o desactivarlo, reduce ese costo al instante. Se desactiva siempre que el chat con IA lo está.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Lectura en voz alta en el chat con IA</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Quién puede oír en voz alta las respuestas de la IA. El proveedor de voz cobra cada respuesta que lee, así que limitar la lectura en voz alta a los usuarios con sesión iniciada, o desactivarla, reduce ese costo al instante. Se desactiva siempre que el chat con IA lo está.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Llamadas de voz con la IA</value>
   </data>

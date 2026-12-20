@@ -6061,6 +6061,24 @@
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>谁可以与 AI 聊天。AI 提供商按每条回答收费，因此将聊天限于已登录用户或将其关闭，可立即降低这项费用。</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>AI 聊天中的图片</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>谁可以在提问时附加图片。AI 提供商按读取的每张图片收费，因此将图片限于已登录用户或将其关闭，可立即降低这项费用。AI 聊天关闭时，它也会关闭。</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>AI 聊天中的语音输入</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>谁可以说出问题而不必输入。语音提供商按每段录音收费，因此将语音输入限于已登录用户或将其关闭，可立即降低这项费用。AI 聊天关闭时，它也会关闭。</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>AI 聊天中的朗读</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>谁可以让 AI 的回答被朗读出来。语音提供商按朗读的每条回答收费，因此将朗读限于已登录用户或将其关闭，可立即降低这项费用。AI 聊天关闭时，它也会关闭。</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>与 AI 语音通话</value>
   </data>

@@ -7958,4 +7958,31 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Restaurer</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Appel vocal</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>L'accès au microphone est bloqué. Autorisez-le dans vos paramètres afin de pouvoir dicter.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>L'appel vocal est terminé.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Le message n'a pas pu être envoyé à l'appel.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>L'assistant est occupé. Réessayez dans {0} secondes.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Démarrer un appel vocal</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Terminer l'appel vocal</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Temps restant de l'appel vocal</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Revenir à l'appel vocal</value>
+  </data>
 </root>

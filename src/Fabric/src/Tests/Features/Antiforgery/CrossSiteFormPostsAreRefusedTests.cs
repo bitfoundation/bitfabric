@@ -5,7 +5,8 @@ namespace Bit.Fabric.Tests.Features.Antiforgery;
 /// <summary>
 /// A page on another site can make the browser post a form to the app with the user's cookies. Such a post - the cookie
 /// alone, or with an antiforgery token issued to someone else - changes nothing; the app's own clients, which send the
-/// token in a header, and a form the app rendered for the user, go through. Shown on her profile picture's upload.
+/// token in a header, and a form the app rendered for the user, go through. A post with no cookie at all carries nothing
+/// to forge, so it reaches the sign-in check as a visitor's. Shown on her profile picture's upload.
 /// </summary>
 [TestClass]
 public class CrossSiteFormPostsAreRefusedTests
@@ -45,6 +46,12 @@ public class CrossSiteFormPostsAreRefusedTests
             Assert.IsFalse(await HasProfilePicture(server, userId), "A form post with another visitor's token changed her picture.");
         }
 
+        // With no cookie at all the post is a visitor's, which the sign-in check turns away.
+        using (var response = await PostPicture(httpClient))
+        {
+            Assert.AreEqual(HttpStatusCode.Unauthorized, response.StatusCode, await response.Content.ReadAsStringAsync(TestContext.CancellationToken));
+            Assert.IsFalse(await HasProfilePicture(server, userId));
+        }
 
         // The app's own clients send the token in a header, which no other site can make a browser do, and go through.
         using (var response = await PostPicture(httpClient, bearer: accessToken))

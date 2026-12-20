@@ -6061,6 +6061,24 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Wie met de AI kan chatten. De AI-aanbieder rekent elk antwoord af, dus de chat beperken tot ingelogde gebruikers, of hem uitzetten, verlaagt die kosten meteen.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Afbeeldingen in de AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Wie afbeeldingen aan een vraag kan toevoegen. De AI-aanbieder rekent het lezen van elke afbeelding af, dus afbeeldingen beperken tot ingelogde gebruikers, of ze uitzetten, verlaagt die kosten meteen. Ze staan uit zodra de AI-chat uit staat.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Dicteren in de AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Wie een vraag kan inspreken in plaats van typen. De spraakaanbieder rekent elke opname af, dus dicteren beperken tot ingelogde gebruikers, of het uitzetten, verlaagt die kosten meteen. Het staat uit zodra de AI-chat uit staat.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Voorlezen in de AI-chat</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Wie de antwoorden van de AI kan laten voorlezen. De spraakaanbieder rekent elk voorgelezen antwoord af, dus voorlezen beperken tot ingelogde gebruikers, of het uitzetten, verlaagt die kosten meteen. Het staat uit zodra de AI-chat uit staat.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Spraakgesprekken met de AI</value>
   </data>

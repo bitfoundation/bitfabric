@@ -7958,4 +7958,31 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Gendan</value>
   </data>
+    <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Taleopkald</value>
+  </data>
+    <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Adgang til mikrofonen er blokeret. Tillad den i dine indstillinger for at diktere.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>Taleopkaldet er afsluttet.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Beskeden kunne ikke sendes til opkaldet.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>Assistenten er optaget. Prøv igen om {0} sekunder.</value>
+  </data>
+    <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Start taleopkald</value>
+  </data>
+    <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Afslut taleopkald</value>
+  </data>
+    <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Resterende tid i taleopkaldet</value>
+  </data>
+    <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Tilbage til taleopkaldet</value>
+  </data>
 </root>

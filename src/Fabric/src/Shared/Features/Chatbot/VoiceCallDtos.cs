@@ -1,3 +1,5 @@
+// [mirror] the api's AI chat DTOs - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Api/AiChatDtos.cs
 namespace Bit.Fabric.Shared.Features.Chatbot;
 
 /// <summary>See <c>ChatbotController.StartVoiceCall</c>.</summary>
@@ -17,6 +19,10 @@ public class StartVoiceCallRequestDto
 
     /// <summary>The conversation so far, trusted and trimmed as the text chat's is (See <c>AppChatbot.BelievableHistory</c>).</summary>
     public List<AiChatMessage> ChatMessagesHistory { get; set; } = [];
+
+    /// <summary>The caller's connection to AppHub, where the call shows what its tools show. Read for a visitor, who has no session that names it.</summary>
+    [StringLength(maximumLength: 64)]
+    public string? SignalRConnectionId { get; set; }
 }
 
 public class StartVoiceCallResponseDto

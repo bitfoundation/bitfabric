@@ -6081,6 +6081,24 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Who can chat with the AI. The AI provider bills every answer, so keeping the chat to signed-in users, or turning it off, cuts that cost at once.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Pictures in the AI chat</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Who can attach pictures to a question. The AI provider bills reading each picture, so keeping pictures to signed-in users, or turning them off, cuts that cost at once. They are off whenever the AI chat is.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Dictation in the AI chat</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Who can speak a question instead of typing it. The speech provider bills every recording, so keeping dictation to signed-in users, or turning it off, cuts that cost at once. It is off whenever the AI chat is.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Read aloud in the AI chat</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Who can have the AI's answers read aloud. The speech provider bills every answer it reads, so keeping read aloud to signed-in users, or turning it off, cuts that cost at once. It is off whenever the AI chat is.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Voice calls with the AI</value>
   </data>

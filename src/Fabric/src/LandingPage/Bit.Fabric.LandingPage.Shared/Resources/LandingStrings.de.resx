@@ -7958,4 +7958,31 @@ In unter 250 Wörtern: was bei jeder der drei zutrifft und was nicht, und deine 
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Wiederherstellen</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Sprachanruf</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Der Zugriff auf das Mikrofon ist blockiert. Erlauben Sie ihn in Ihren Einstellungen, um zu diktieren.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>Der Sprachanruf wurde beendet.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Die Nachricht konnte nicht an den Anruf gesendet werden.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>Der Assistent ist gerade ausgelastet. Versuchen Sie es in {0} Sekunden erneut.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Sprachanruf starten</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Sprachanruf beenden</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Verbleibende Zeit des Sprachanrufs</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Zurück zum Sprachanruf</value>
+  </data>
 </root>

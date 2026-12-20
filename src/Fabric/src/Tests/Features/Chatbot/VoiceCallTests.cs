@@ -11,8 +11,7 @@ public class VoiceCallTests
     public TestContext TestContext { get; set; } = default!;
 
     /// <summary>
-    /// A voice call is opened by the server, with the server's instructions and tools, and only for a signed-in user. The
-    /// server runs the tools the model calls and hands their results back into the call - only tools it has, none of a
+    /// A voice call is opened by the server, with the server's instructions and tools. The server runs the tools the model calls and hands their results back into the call - only tools it has, none of a
     /// response the user talked over, nothing destructive without a tap on the screen, and to the tab even after it
     /// reconnected. A call that ends, or is still open when the app stops, is hung up, so the provider stops billing it.
     /// </summary>
@@ -26,10 +25,6 @@ public class VoiceCallTests
         await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
-
-        // ---- An anonymous caller opens no paid call ----
-        await Assert.ThrowsExactlyAsync<UnauthorizedException>(() => Start(client, cancellationToken));
-        Assert.IsEmpty(realtime.Calls, "Nothing may reach the provider for an anonymous caller.");
 
         var (_, userId) = await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
 
@@ -114,6 +109,42 @@ public class VoiceCallTests
 
         await server.ApiApp.StopAsync(cancellationToken);
         await openCall.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+    }
+
+    /// <summary>
+    /// A visitor calls too, while the switch lets everyone in (bitfabric-internal/specs/ai-chat.md): for the app's default
+    /// length, with the model told they aren't signed in, the tools showing what they show on the connection the visitor
+    /// named, and one call at a time from one address, a new one hanging up the old.
+    /// </summary>
+    [TestMethod]
+    public async Task AVisitorCalls()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var realtime = new TestRealtimeCallClient();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        await using var tab = await ConnectVisitorTab(client, cancellationToken);
+
+        var answer = await Start(client, cancellationToken, signalRConnectionId: tab.ConnectionId);
+        var call = realtime.Calls.Single();
+
+        Assert.AreEqual(VoiceCallRunner.GetDefaultMaxCallDuration(server.ApiApp.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ServerApiSettings>>().Value), answer.MaxDuration);
+        Assert.Contains("{{IsAuthenticated}}: \"False\"", (string?)call.Session["instructions"] ?? "", "The model is told a visitor is signed in.");
+
+        // ---- An app-side tool reaches the connection the visitor named ----
+        await call.Sideband.Receive(ResponseDone(FunctionCall("call-1", "SetApplicationTheme", """{"theme":"dark"}""")));
+
+        var result = await call.Sideband.NextToolResult(cancellationToken);
+        Assert.Contains("changed", (string?)result["item"]!["output"] ?? "", StringComparison.OrdinalIgnoreCase, $"The tool missed the visitor's connection: {result}");
+
+        // ---- A second call from the same address hangs up the first ----
+        await Start(client, cancellationToken, signalRConnectionId: tab.ConnectionId);
+        await call.HungUp.Task.WaitAsync(TimeSpan.FromSeconds(10), cancellationToken);
+
+        Assert.HasCount(2, realtime.Calls);
     }
 
     /// <summary>

@@ -7958,4 +7958,31 @@
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>بازگرداندن</value>
   </data>
+    <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>تماس صوتی</value>
+  </data>
+    <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>دسترسی به میکروفن مسدود است. در تنظیمات اجازه دهید تا بتوانید گفتار خود را وارد کنید.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>تماس صوتی پایان یافت.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>پیام به تماس ارسال نشد.</value>
+  </data>
+    <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>دستیار مشغول است. {0} ثانیه دیگر دوباره تلاش کنید.</value>
+  </data>
+    <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>شروع تماس صوتی</value>
+  </data>
+    <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>پایان تماس صوتی</value>
+  </data>
+    <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>زمان باقی‌مانده از تماس صوتی</value>
+  </data>
+    <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>بازگشت به تماس صوتی</value>
+  </data>
 </root>

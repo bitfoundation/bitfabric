@@ -16,6 +16,12 @@ public static class LandingApi
 [JsonSerializable(typeof(ReleaseVersionDto[]))]
 [JsonSerializable(typeof(ReleaseNotesDto))]
 [JsonSerializable(typeof(ReleaseStoriesDto))]
+[JsonSerializable(typeof(StartVoiceCallRequestDto))]
+[JsonSerializable(typeof(StartVoiceCallResponseDto))]
+[JsonSerializable(typeof(TranscribeSpeechResponseDto))]
+[JsonSerializable(typeof(SynthesizeSpeechRequestDto))]
+[JsonSerializable(typeof(Dictionary<string, string?>))]
+[JsonSerializable(typeof(string))]
 public partial class LandingApiJsonContext : JsonSerializerContext
 {
 }

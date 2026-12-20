@@ -7958,4 +7958,31 @@ På under 250 ord: vad som håller och vad som inte gör det för vart och ett a
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Återställ</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Röstsamtal</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Åtkomsten till mikrofonen är blockerad. Tillåt den i dina inställningar för att kunna diktera.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>Röstsamtalet har avslutats.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Meddelandet kunde inte skickas till samtalet.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>Assistenten är upptagen. Försök igen om {0} sekunder.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Starta röstsamtal</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Avsluta röstsamtal</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Återstående tid för röstsamtalet</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Tillbaka till röstsamtalet</value>
+  </data>
 </root>

@@ -7958,4 +7958,31 @@
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>استعادة</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>مكالمة صوتية</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>تم حظر الوصول إلى الميكروفون. اسمح به من الإعدادات لكي تتمكن من الإملاء.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>انتهت المكالمة الصوتية.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>تعذّر إرسال الرسالة إلى المكالمة.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>المساعد مشغول. حاول مرة أخرى بعد {0} ثانية.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>بدء مكالمة صوتية</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>إنهاء المكالمة الصوتية</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>الوقت المتبقي للمكالمة الصوتية</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>العودة إلى المكالمة الصوتية</value>
+  </data>
 </root>

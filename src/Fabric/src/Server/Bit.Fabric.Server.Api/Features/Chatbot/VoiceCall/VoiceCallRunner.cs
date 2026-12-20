@@ -20,8 +20,8 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     IHostApplicationLifetime applicationLifetime,
     ILogger<VoiceCallRunner> logger)
 {
-    /// <summary>One call per user: each open call is billed by the minute.</summary>
-    private readonly ConcurrentDictionary<Guid, CancellationTokenSource> callsByUser = new();
+    /// <summary>One call per user, or per visitor's address: each open call is billed by the minute.</summary>
+    private readonly ConcurrentDictionary<Guid, CancellationTokenSource> callsByCaller = new();
 
     private readonly ServerApiSettings appSettings = appSettingsOptions.Value;
 
@@ -74,7 +74,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
             var lifetime = CancellationTokenSource.CreateLinkedTokenSource(applicationLifetime.ApplicationStopping);
             lifetime.CancelAfter(start.MaxDuration);
 
-            callsByUser.AddOrUpdate(start.UserId, lifetime, (_, previous) =>
+            callsByCaller.AddOrUpdate(start.CallerId, lifetime, (_, previous) =>
             {
                 try
                 {
@@ -135,7 +135,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
                             logger.LogError("A response in voice call {CallId} failed with {RealtimeErrorCode}: {RealtimeError}", callId, (string?)failure?["code"], (string?)failure?["message"]);
                         }
 
-                        await AnswerToolCalls(serverEvent, scope, start.User, sideband, functions, lifetime.Token);
+                        await AnswerToolCalls(serverEvent, scope, start, sideband, functions, lifetime.Token);
                         break;
 
                     case "conversation.item.input_audio_transcription.completed":
@@ -160,7 +160,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
         {
             ChatbotMetrics.ActiveVoiceCalls.Add(-1);
 
-            callsByUser.TryRemove(new KeyValuePair<Guid, CancellationTokenSource>(start.UserId, lifetime));
+            callsByCaller.TryRemove(new KeyValuePair<Guid, CancellationTokenSource>(start.CallerId, lifetime));
 
             await HangUp(callId);
             await sideband.DisposeAsync();
@@ -170,7 +170,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     }
 
     /// <summary>Runs every function call of a finished response, then asks for one new response.</summary>
-    private async Task AnswerToolCalls(JsonObject responseDone, AsyncServiceScope scope, ClaimsPrincipal user, IRealtimeSideband sideband, List<AIFunction> functions, CancellationToken cancellationToken)
+    private async Task AnswerToolCalls(JsonObject responseDone, AsyncServiceScope scope, VoiceCallStart start, IRealtimeSideband sideband, List<AIFunction> functions, CancellationToken cancellationToken)
     {
         // Cut short by the user, speaking or typing over it: its calls may be half written.
         if ((string?)responseDone["response"]?["status"] is "cancelled") return;
@@ -181,7 +181,7 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
 
         if (calls.Length is 0) return;
 
-        await UseCurrentSignalRConnection(scope, user, cancellationToken);
+        await UseCurrentSignalRConnection(scope, start, cancellationToken);
 
         foreach (var call in calls)
         {
@@ -206,15 +206,23 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
         await sideband.Send(new JsonObject { ["type"] = "response.create" }, cancellationToken);
     }
 
-    /// <summary>Read again for each round of calls: the session's tab or app may have reconnected since, even to another instance.</summary>
-    private static async Task UseCurrentSignalRConnection(AsyncServiceScope scope, ClaimsPrincipal user, CancellationToken cancellationToken)
+    /// <summary>
+    /// Read again for each round of calls: the session's tab or app may have reconnected since, even to another instance.
+    /// A visitor has no session, so the connection the call started from is theirs.
+    /// </summary>
+    private static async Task UseCurrentSignalRConnection(AsyncServiceScope scope, VoiceCallStart start, CancellationToken cancellationToken)
     {
-        var sessionId = user.GetSessionId();
+        var signalRConnectionId = start.SignalRConnectionId;
 
-        var signalRConnectionId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions
-            .Where(us => us.Id == sessionId)
-            .Select(us => us.SignalRConnectionId)
-            .FirstOrDefaultAsync(cancellationToken);
+        if (start.User.IsAuthenticated())
+        {
+            var sessionId = start.User.GetSessionId();
+
+            signalRConnectionId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().UserSessions
+                .Where(us => us.Id == sessionId)
+                .Select(us => us.SignalRConnectionId)
+                .FirstOrDefaultAsync(cancellationToken);
+        }
 
         scope.ServiceProvider.GetRequiredService<AppChatbot>().UseSignalRConnection(signalRConnectionId);
     }
@@ -365,12 +373,14 @@ public class VoiceCallRunner(IServiceScopeFactory scopeFactory,
     }
 }
 
+/// <param name="CallerId">The user's id, or a visitor's, made from their address: one call each at a time.</param>
 /// <param name="WebAppUrl">What GetWebAppUrl answered for the request.</param>
 /// <param name="SafetyIdentifier">An opaque, stable user id for the provider's abuse checks.</param>
 /// <param name="Language">The ISO-639-1 code of the user's culture, which the transcription expects.</param>
 /// <param name="History">The conversation as the client sent it; filtered before it reaches the call.</param>
 /// <param name="MaxDuration">The user's <see cref="AppQuotas.MaxVoiceCallMinutes"/>, after which the call is hung up.</param>
-public record VoiceCallStart(Guid UserId,
+/// <param name="SignalRConnectionId">The connection the caller named, which a visitor's tools show what they show on.</param>
+public record VoiceCallStart(Guid CallerId,
     ClaimsPrincipal User,
     string OfferSdp,
     string Instructions,
@@ -379,4 +389,5 @@ public record VoiceCallStart(Guid UserId,
     string SafetyIdentifier,
     string? Language,
     IReadOnlyList<AiChatMessage> History,
-    TimeSpan MaxDuration);
+    TimeSpan MaxDuration,
+    string? SignalRConnectionId);

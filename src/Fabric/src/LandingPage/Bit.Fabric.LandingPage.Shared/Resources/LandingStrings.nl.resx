@@ -7958,4 +7958,31 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Herstellen</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Spraakgesprek</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>Toegang tot de microfoon is geblokkeerd. Sta deze toe in je instellingen om te kunnen dicteren.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>Het spraakgesprek is beëindigd.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>Het bericht kon niet naar het gesprek worden verzonden.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>De assistent is bezet. Probeer het over {0} seconden opnieuw.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Spraakgesprek starten</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Spraakgesprek beëindigen</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Resterende tijd van het spraakgesprek</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Terug naar het spraakgesprek</value>
+  </data>
 </root>

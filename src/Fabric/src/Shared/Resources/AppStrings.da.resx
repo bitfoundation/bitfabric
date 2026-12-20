@@ -6061,6 +6061,24 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Hvem der kan chatte med AI'en. AI-udbyderen tager betaling for hvert svar, så hvis chatten kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Billeder i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Hvem der kan vedhæfte billeder til et spørgsmål. AI-udbyderen tager betaling for at læse hvert billede, så hvis billeder kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme. De er slået fra, når AI-chatten er.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Diktering i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Hvem der kan sige et spørgsmål i stedet for at skrive det. Taleudbyderen tager betaling for hver optagelse, så hvis diktering kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme. Den er slået fra, når AI-chatten er.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Oplæsning i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Hvem der kan få AI'ens svar læst højt. Taleudbyderen tager betaling for hvert svar, den læser, så hvis oplæsning kun er for brugere, der er logget ind, eller slås fra, falder den udgift med det samme. Den er slået fra, når AI-chatten er.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Taleopkald med AI'en</value>
   </data>

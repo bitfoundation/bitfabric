@@ -1,3 +1,5 @@
+using Bit.Fabric.Server.Api.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Chatbot;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Tests.Features.Chatbot;
 using Microsoft.AspNetCore.Identity;
@@ -11,27 +13,34 @@ public class FeatureSwitchesTests
 {
     public TestContext TestContext { get; set; } = default!;
 
-    /// <summary>Each switch offers only the states that make sense for it, and a state it doesn't offer is never applied, whoever saves it.</summary>
+    /// <summary>
+    /// The chat and each of its pictures, dictation, read aloud and calls can be kept from everyone, kept to signed-in users
+    /// or given to visitors too (bitfabric-internal/specs/app-settings.md), all in the Features group.
+    /// </summary>
     [TestMethod]
-    public void ASwitchOffersOnlyItsOwnStates()
+    [DataRow("FeatureSwitches:AiChat")]
+    [DataRow("FeatureSwitches:AiChatImages")]
+    [DataRow("FeatureSwitches:AiChatDictation")]
+    [DataRow("FeatureSwitches:AiChatReadAloud")]
+    [DataRow("FeatureSwitches:VoiceCalls")]
+    public void AChatSwitchOffersEveryState(string switchKey)
     {
-        var settings = AppSettingsCatalog.ToDtos(typeof(SharedSettings), new ConfigurationBuilder().Build());
+        var setting = AppSettingsCatalog.ToDtos(typeof(SharedSettings), new ConfigurationBuilder().Build()).Single(s => s.Key == switchKey);
 
-        Assert.IsTrue(settings.Where(s => s.Key.StartsWith($"{nameof(SharedSettings.FeatureSwitches)}:", StringComparison.Ordinal)).All(s => s.Group is AppSettingGroup.Features));
-
-        Assert.AreSequenceEqual(["Off", "SignedIn", "Everyone"], settings.Single(s => s.Key == "FeatureSwitches:AiChat").Choices);
-        Assert.AreSequenceEqual(["Off", "SignedIn"], settings.Single(s => s.Key == "FeatureSwitches:VoiceCalls").Choices, "A visitor who isn't signed in can't be offered a paid call.");
-        Assert.IsEmpty(AppSettingsCatalog.Filter(typeof(SharedSettings), [new("FeatureSwitches:VoiceCalls", "Everyone")]));
+        Assert.AreEqual(AppSettingGroup.Features, setting.Group);
+        Assert.AreSequenceEqual(["Off", "SignedIn", "Everyone"], setting.Choices);
     }
 
-    /// <summary>A chat that is off takes no image either, whatever an older app still sends.</summary>
+    /// <summary>With the chat or its pictures off, no image is taken, whatever an older app still sends.</summary>
     [TestMethod]
-    public async Task ATurnedOffChatTakesNoImage()
+    [DataRow("FeatureSwitches:AiChat")]
+    [DataRow("FeatureSwitches:AiChatImages")]
+    public async Task ATurnedOffSwitchTakesNoImage(string switchKey)
     {
         var cancellationToken = TestContext.CancellationToken;
 
         await using var server = new AppTestServer();
-        await server.Build(configureTestConfiguration: configuration => configuration["FeatureSwitches:AiChat"] = nameof(FeatureAccess.Off)).Start(cancellationToken);
+        await server.Build(configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.Off)).Start(cancellationToken);
 
         await using var client = server.CreateAppClient();
         await TestAccountUtils.CreateAndSignIn(client, cancellationToken);
@@ -42,6 +51,47 @@ public class FeatureSwitchesTests
         form.Add(picture, "file", "picture.png");
 
         await Assert.ThrowsExactlyAsync<ForbiddenException>(() => client.HttpClient.PostAsync("api/v1/Attachment/UploadAiChatImage", form, cancellationToken));
+    }
+
+    /// <summary>
+    /// A switch kept to signed-in users turns a visitor away from what it covers, before anything reaches a provider or the
+    /// storage. At its default, Everyone, the same visitor is served (See ReadAloudAndDictationTests and VoiceCallTests).
+    /// </summary>
+    [TestMethod]
+    [DataRow("FeatureSwitches:AiChatImages")]
+    [DataRow("FeatureSwitches:AiChatDictation")]
+    [DataRow("FeatureSwitches:AiChatReadAloud")]
+    [DataRow("FeatureSwitches:VoiceCalls")]
+    public async Task ASwitchForSignedInUsersTurnsAVisitorAway(string switchKey)
+    {
+        var cancellationToken = TestContext.CancellationToken;
+        var realtime = new TestRealtimeCallClient();
+
+        await using var server = new AppTestServer();
+        await server.Build(configureTestApiAppServices: services => ReplaceTheProvider(services, realtime),
+                           configureTestConfiguration: configuration => configuration[switchKey] = nameof(FeatureAccess.SignedIn)).Start(cancellationToken);
+
+        await using var client = server.CreateAppClient();
+        var jsonOptions = client.Services.GetRequiredService<JsonSerializerOptions>();
+
+        Task Use() => switchKey switch
+        {
+            "FeatureSwitches:AiChatImages" => client.HttpClient.PostAsync("api/v1/Attachment/UploadAiChatImage", Form(new ByteArrayContent(TestImageFactory.Solid(TestImageFactory.Red, 64, 64)), "image/png"), cancellationToken),
+            "FeatureSwitches:AiChatDictation" => client.HttpClient.PostAsync("api/v1/Chatbot/TranscribeSpeech", Form(new ByteArrayContent([1, 2, 3]), "audio/webm"), cancellationToken),
+            "FeatureSwitches:AiChatReadAloud" => client.HttpClient.PostAsJsonAsync("api/v1/Chatbot/SynthesizeSpeech",
+                                                                                  new SynthesizeSpeechRequestDto { Text = "Hi", Signature = server.ApiApp.Services.GetRequiredService<ChatbotAnswerSigner>().Sign("Hi") },
+                                                                                  jsonOptions.GetTypeInfo<SynthesizeSpeechRequestDto>(), cancellationToken),
+            _ => Start(client, cancellationToken)
+        };
+
+        await Assert.ThrowsExactlyAsync<UnauthorizedException>(Use);
+        Assert.IsEmpty(realtime.Calls, "A visitor's call reached the provider.");
+    }
+
+    private static MultipartFormDataContent Form(ByteArrayContent file, string contentType)
+    {
+        file.Headers.ContentType = new(contentType);
+        return new() { { file, "file", "file" } };
     }
 
     /// <summary>

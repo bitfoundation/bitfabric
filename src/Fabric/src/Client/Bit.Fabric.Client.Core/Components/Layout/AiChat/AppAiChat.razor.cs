@@ -322,7 +322,7 @@ public partial class AppAiChat : IAppAiChat
     /// </summary>
     private async Task<BitAiAttachment> UploadImage(BitAiAttachment image, IProgress<double> progress, CancellationToken cancellationToken)
     {
-        if (await EnsureSignedIn(Localizer[nameof(AppStrings.AiChatPanelImageSignInTitle)], Localizer[nameof(AppStrings.AiChatPanelImageSignInMessage)]) is false)
+        if (await IsAllowed(FeatureSwitches.AiChatImages, Localizer[nameof(AppStrings.AiChatPanelImageSignInTitle)], Localizer[nameof(AppStrings.AiChatPanelImageSignInMessage)]) is false)
             return image with { Status = BitAiAttachmentStatus.Failed, Error = Localizer[nameof(AppStrings.AiChatPanelImageSignInMessage)] };
 
         try
@@ -363,11 +363,11 @@ public partial class AppAiChat : IAppAiChat
 
     /// <summary>
     /// What a recording of the composer's microphone said. Recording is free, so the microphone opens for anyone; this
-    /// request is the part that needs an account.
+    /// request is the part its switch may keep to signed-in users.
     /// </summary>
     private async Task<string?> Transcribe(Stream recording, string contentType, CancellationToken cancellationToken)
     {
-        if (await EnsureSignedInForSpeech() is false) return null;
+        if (await IsAllowedForSpeech(FeatureSwitches.AiChatDictation) is false) return null;
 
         var audio = new StreamContent(recording);
         // MediaRecorder reports codecs beside the media type ("audio/webm; codecs=opus"), which not every server parses
@@ -392,7 +392,7 @@ public partial class AppAiChat : IAppAiChat
         if (ExtraValue(reply, AiChatProtocol.Answer) is not { Length: > 0 } answer || ExtraValue(reply, AiChatProtocol.Signature) is not { } signature)
             return null;
 
-        if (await EnsureSignedInForSpeech() is false) return null;
+        if (await IsAllowedForSpeech(FeatureSwitches.AiChatReadAloud) is false) return null;
 
         using var response = await httpClient.PostAsJsonAsync("api/v1/Chatbot/SynthesizeSpeech",
                                                               new SynthesizeSpeechRequestDto { Text = answer, Signature = signature },
@@ -406,12 +406,20 @@ public partial class AppAiChat : IAppAiChat
                                           response.Content.Headers.ContentType?.MediaType ?? "audio/mpeg");
     }
 
+    /// <summary>Whether the switch lets the user in, asking a visitor to sign in where it is for signed-in users.</summary>
+    private async Task<bool> IsAllowed(FeatureAccess access, string title, string message)
+    {
+        if (access.Allows((await AuthenticationStateTask).User)) return true;
+
+        return access is FeatureAccess.SignedIn && await EnsureSignedIn(title, message);
+    }
+
     /// <summary>
-    /// What both halves of speech say when they need an account. To the user they are one thing - talking to the chat and
-    /// being talked back to - so they ask for it in one set of words rather than two.
+    /// What dictation, read aloud and a call say when they need an account. To the user they are one thing - talking to the
+    /// chat and being talked back to - so they ask for it in one set of words rather than three.
     /// </summary>
-    private Task<bool> EnsureSignedInForSpeech()
-        => EnsureSignedIn(Localizer[nameof(AppStrings.AiChatPanelSpeechSignInTitle)], Localizer[nameof(AppStrings.AiChatPanelSpeechSignInMessage)]);
+    private Task<bool> IsAllowedForSpeech(FeatureAccess access)
+        => IsAllowed(access, Localizer[nameof(AppStrings.AiChatPanelSpeechSignInTitle)], Localizer[nameof(AppStrings.AiChatPanelSpeechSignInMessage)]);
 
     /// <summary>Starter code: replace the log with your own store of the answers users rate, next to the chatbot's metrics.</summary>
     private void RecordFeedback(BitAiMessageFeedback feedback)

@@ -14,20 +14,21 @@
                FloatOffset="2rem"
                OnClick="WrapHandled(Open)"
                FloatPosition="BitPosition.BottomEnd"
-               Color="BitColor.Primary"
-               IconName="@BitIconName.ChatBot"
-               Class="open-panel-button"
-               Title="@Localizer[nameof(LandingStrings.AiChatPanelTitle)]"
-               AriaLabel="@Localizer[nameof(LandingStrings.AiChatPanelTitle)]" />
+               Color="@(isInVoiceCall ? BitColor.Error : BitColor.Primary)"
+               IconName="@(isInVoiceCall ? BitIconName.Phone : BitIconName.ChatBot)"
+               Class="@($"open-panel-button{(isInVoiceCall ? " in-call" : null)}")"
+               Title="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelTitle)])"
+               AriaLabel="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelTitle)])" />
 
     @* Built the first time it opens rather than with every page (See Open), then kept mounted, so what is typed survives
-       closing the panel, and an answer goes on behind it. *@
+       closing the panel, and a voice call and an answer go on behind it. *@
     @if (isPanelRendered)
     {
         <BitPanel @bind-IsOpen="isOpen"
                   KeepMounted
                   TitleAriaId="ai-chat-panel-title"
                   ShowCloseButton
+                  OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   ModeFull="isSmallScreen is true"
                   Modeless="isSmallScreen is false"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
@@ -64,7 +65,7 @@
                     @* Built on Bit.BlazorUI.AI and SignalR, so it renders only once EnsureLoaded has loaded them. *@
                     @if (isLoaded)
                     {
-                        <LandingAssistantChat @ref="chat" InitialPrompt="@initialPrompt" InitialEvaluation="initialEvaluation" />
+                        <LandingAssistantChat @ref="chat" InitialPrompt="@initialPrompt" InitialEvaluation="initialEvaluation" OnVoiceCallChanged="HandleOnVoiceCallChanged" />
                     }
                     else if (hasFailed)
                     {

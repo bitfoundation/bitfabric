@@ -6061,6 +6061,24 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Vem som kan chatta med AI:n. AI-leverantören tar betalt för varje svar, så att begränsa chatten till inloggade användare, eller stänga av den, sänker den kostnaden direkt.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Bilder i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Vem som kan bifoga bilder till en fråga. AI-leverantören tar betalt för att läsa varje bild, så att begränsa bilder till inloggade användare, eller stänga av dem, sänker den kostnaden direkt. De är avstängda när AI-chatten är det.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Diktering i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Vem som kan säga en fråga i stället för att skriva den. Talleverantören tar betalt för varje inspelning, så att begränsa diktering till inloggade användare, eller stänga av den, sänker den kostnaden direkt. Den är avstängd när AI-chatten är det.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Uppläsning i AI-chatten</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Vem som kan få AI:ns svar upplästa. Talleverantören tar betalt för varje svar den läser, så att begränsa uppläsning till inloggade användare, eller stänga av den, sänker den kostnaden direkt. Den är avstängd när AI-chatten är det.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Röstsamtal med AI:n</value>
   </data>

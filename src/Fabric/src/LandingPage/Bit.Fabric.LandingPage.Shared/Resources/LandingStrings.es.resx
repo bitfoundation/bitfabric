@@ -7958,4 +7958,31 @@ En menos de 250 palabras: qué se sostiene y qué no en cada una de las tres, y 
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Restaurar</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>Llamada de voz</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>El acceso al micrófono está bloqueado. Permítelo en tu configuración para poder dictar.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>La llamada de voz ha finalizado.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>No se pudo enviar el mensaje a la llamada.</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>El asistente está ocupado. Inténtalo de nuevo en {0} segundos.</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>Iniciar llamada de voz</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>Finalizar llamada de voz</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>Tiempo restante de la llamada de voz</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>Volver a la llamada de voz</value>
+  </data>
 </root>

@@ -19,4 +19,50 @@
         min-height: 0;
         --bit-AiChat-background: transparent;
     }
+
+    // Floats in the composer beside the call button, with the time left written on it.
+    .speech-timer {
+        width: 4rem;
+        position: relative;
+        align-self: center;
+
+        // The stack aligns to flex-start, and a bar of absolutely positioned parts has no width of its own.
+        .speech-timer-progress {
+            width: 100%;
+        }
+
+        // Faded so the time on top stays readable in every phase color.
+        .speech-timer-bar {
+            opacity: 0.45;
+        }
+
+        .speech-timer-text {
+            inset: 0;
+            display: grid;
+            position: absolute;
+            place-items: center;
+            color: $bit-color-foreground-primary;
+        }
+
+        &.ending {
+            animation: speech-timer-ending calc(1.2s * #{$bit-motion-loop-factor}) $bit-motion-easing infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.ending {
+                animation: none;
+            }
+        }
+    }
+
+    @keyframes speech-timer-ending {
+        50% {
+            opacity: 0.55;
+        }
+    }
+}
+
+// The call's audio has no visible surface of its own; a hidden media element still plays.
+.voice-call-audio {
+    display: none;
 }

@@ -6061,6 +6061,24 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="AppSettingAiChatDescription" xml:space="preserve">
     <value>Qui peut discuter avec l’IA. Le fournisseur d’IA facture chaque réponse : réserver le chat aux utilisateurs connectés, ou le désactiver, réduit ce coût aussitôt.</value>
   </data>
+  <data name="AppSettingAiChatImages" xml:space="preserve">
+    <value>Images dans le chat IA</value>
+  </data>
+  <data name="AppSettingAiChatImagesDescription" xml:space="preserve">
+    <value>Qui peut joindre des images à une question. Le fournisseur d’IA facture la lecture de chaque image : réserver les images aux utilisateurs connectés, ou les désactiver, réduit ce coût aussitôt. Elles sont désactivées dès que le chat IA l’est.</value>
+  </data>
+  <data name="AppSettingAiChatDictation" xml:space="preserve">
+    <value>Dictée dans le chat IA</value>
+  </data>
+  <data name="AppSettingAiChatDictationDescription" xml:space="preserve">
+    <value>Qui peut dire une question au lieu de la taper. Le fournisseur vocal facture chaque enregistrement : réserver la dictée aux utilisateurs connectés, ou la désactiver, réduit ce coût aussitôt. Elle est désactivée dès que le chat IA l’est.</value>
+  </data>
+  <data name="AppSettingAiChatReadAloud" xml:space="preserve">
+    <value>Lecture à voix haute dans le chat IA</value>
+  </data>
+  <data name="AppSettingAiChatReadAloudDescription" xml:space="preserve">
+    <value>Qui peut se faire lire à voix haute les réponses de l’IA. Le fournisseur vocal facture chaque réponse lue : réserver la lecture à voix haute aux utilisateurs connectés, ou la désactiver, réduit ce coût aussitôt. Elle est désactivée dès que le chat IA l’est.</value>
+  </data>
   <data name="AppSettingVoiceCalls" xml:space="preserve">
     <value>Appels vocaux avec l’IA</value>
   </data>

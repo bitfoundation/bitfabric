@@ -7958,4 +7958,31 @@ bit Fabric की बात पर भरोसा मत करो: इसक�
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>पुनर्स्थापित करें</value>
   </data>
+  <data name="AiChatPanelVoiceCall" xml:space="preserve">
+    <value>वॉइस कॉल</value>
+  </data>
+  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
+    <value>माइक्रोफ़ोन का उपयोग अवरुद्ध है। बोलकर लिखने के लिए सेटिंग में अनुमति दें।</value>
+  </data>
+  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
+    <value>वॉइस कॉल समाप्त हो गई।</value>
+  </data>
+  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
+    <value>संदेश कॉल में नहीं भेजा जा सका।</value>
+  </data>
+  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
+    <value>सहायक व्यस्त है। {0} सेकंड में फिर से प्रयास करें।</value>
+  </data>
+  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
+    <value>वॉइस कॉल शुरू करें</value>
+  </data>
+  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
+    <value>वॉइस कॉल समाप्त करें</value>
+  </data>
+  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
+    <value>वॉइस कॉल का शेष समय</value>
+  </data>
+  <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
+    <value>वॉइस कॉल पर वापस जाएँ</value>
+  </data>
 </root>
