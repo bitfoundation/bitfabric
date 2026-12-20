@@ -62,6 +62,7 @@ public partial class NotificationsSwitchTests : AppPageTest
         }
 
         // ---- The app menu's switch records the choice, and says the browser refuses the push ----
+        await TestUser.CreateAndSignIn(Page, server, cancellationToken);
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         var permission = await Page.EvaluateAsync<string>("() => Notification.permission");

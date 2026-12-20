@@ -51,7 +51,7 @@ public class AnalyticsWaitsForConsentTests : AppPageTest
             await Expect(await OpenPrivacySettings()).Not.ToBeCheckedAsync();
         }
 
-        await WalkAboutAndTerms();
+        await WalkAboutAndProjects();
         await AssertNoIdentifyingStorage("With Analytics refused");
         Assert.IsEmpty(pageViews.SelectMany(PageViewTagsOf), "With Analytics refused, page views leave the device.");
 
@@ -63,7 +63,7 @@ public class AnalyticsWaitsForConsentTests : AppPageTest
         await Expect(analytics).ToBeCheckedAsync();
         pageViews.Clear();
 
-        await WalkAboutAndTerms();
+        await WalkAboutAndProjects();
         Assert.Contains("bit-belemetry-pseudo-id", await Page.EvaluateAsync<string[]>(IdentifyingStorageScript), "With Analytics granted, telemetry still can't tell one visit from the next.");
         Assert.Contains(tags => tags.TryGetProperty("ai.user.authUserId", out var authUserId) && string.Equals(authUserId.GetString(), user.Id.ToString(), StringComparison.OrdinalIgnoreCase),
             pageViews.SelectMany(PageViewTagsOf), "With Analytics granted, no page view names the signed-in user.");
@@ -91,11 +91,11 @@ public class AnalyticsWaitsForConsentTests : AppPageTest
         return analytics;
     }
 
-    /// <summary>About, then Terms, then the browser script's own flush - it batches for a few seconds otherwise.</summary>
-    private async Task WalkAboutAndTerms()
+    /// <summary>About, then Projects, then the browser script's own flush - it batches for a few seconds otherwise.</summary>
+    private async Task WalkAboutAndProjects()
     {
         await Page.GoToInApp(PageUrls.About);
-        await Page.GoToInApp(PageUrls.Terms);
+        await Page.GoToInApp(PageUrls.Projects);
 
         await Page.EvaluateAsync("() => window.BitBelemetry?.flush?.()");
         await Page.WaitForTimeoutAsync(3_000);

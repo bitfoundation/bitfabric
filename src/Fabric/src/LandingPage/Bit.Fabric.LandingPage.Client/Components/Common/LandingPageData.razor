@@ -1,0 +1,54 @@
+@* [mirror] a page's title and head tags - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Common/AppPageData.razor *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Common/AppSharePreview.razor *@
+@* The page's one HeadContent: only the last one rendered into the document's HeadOutlet survives, so a page gives what
+   else it needs in the head, such as a schema, as Head. *@
+@inherits LandingComponentBase
+
+<PageTitle>@(PageTitle ?? Title)</PageTitle>
+
+@* The page's heading, under the top bar (See LandingHeader) *@
+@if (string.IsNullOrWhiteSpace(Title) is false)
+{
+    <SectionContent SectionName="@TitleSectionName">
+        <div class="page-title">
+            <BitText Typography="BitTypography.H5" Element="h1">@Title</BitText>
+        </div>
+    </SectionContent>
+}
+
+<HeadContent>
+    <meta name="description" content="@MetaDescription" />
+    <link rel="canonical" href="@Url" />
+    @if (NoIndex)
+    {
+        <meta name="robots" content="noindex" />
+    }
+
+    @* What a link to this page shows where it is shared, on social networks and in messengers: Open Graph, which most of
+       them read, and X's own card: bit Fabric's card, or the page's own. *@
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bit Fabric" />
+    <meta property="og:title" content="@ShareTitle" />
+    <meta property="og:description" content="@MetaDescription" />
+    <meta property="og:url" content="@Url" />
+    <meta property="og:locale" content="@OpenGraphLocale(CultureInfo.CurrentUICulture)" />
+    @if (LandingCultures.InvariantGlobalization is false)
+    {
+        @foreach (var (_, culture) in LandingCultures.Supported.Where(s => s.Culture.Name != CultureInfo.CurrentUICulture.Name))
+        {
+            <meta property="og:locale:alternate" content="@OpenGraphLocale(culture)" />
+        }
+    }
+    <meta property="og:image" content="@Image" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@ImageAlt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@ShareTitle" />
+    <meta name="twitter:description" content="@MetaDescription" />
+    <meta name="twitter:image" content="@Image" />
+    <meta name="twitter:image:alt" content="@ImageAlt" />
+    @Head
+</HeadContent>

@@ -37,7 +37,7 @@ public class AppStartsInItsCultureTests : AppPageTest
 
         var defaultCulture = CultureInfoManager.DefaultCulture;
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"/{defaultCulture.Name}/").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, $"/{defaultCulture.Name}{PageUrls.About}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         Assert.IsNotEmpty(icuDataFiles, "The app started without any ICU data.");
@@ -54,7 +54,7 @@ public class AppStartsInItsCultureTests : AppPageTest
             await AppMenuUtils.ClickItem(Page, Localized(nameof(AppStrings.Language), defaultCulture));
             await Page.GetByText(CultureInfoManager.SupportedCultures.Single(supported => supported.Culture.Name == otherCulture.Name).DisplayName, new() { Exact = true }).ClickAsync();
 
-            await Expect(Page.GetByText(Localized(nameof(AppStrings.AppHomeHeroLead), otherCulture))).ToBeVisibleAsync();
+            await Expect(Page.GetByText(Localized(nameof(AppStrings.AboutThisAppTitle), otherCulture))).ToBeVisibleAsync();
             if (otherCulture.TextInfo.IsRightToLeft)
             {
                 await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", new Regex("^rtl$", RegexOptions.IgnoreCase));

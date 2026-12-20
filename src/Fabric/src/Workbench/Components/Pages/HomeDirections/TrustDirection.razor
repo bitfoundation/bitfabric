@@ -1,5 +1,5 @@
 @inherits DirectionComponentBase
-@using Bit.Fabric.Client.Core.Components.Pages.Home.Parts
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
 @* Trust first: for a European buyer who asks who is behind it, and what they can see, before anything else *@
 
 <DirectionHero Eyebrow="@Localizer["bit Fabric · made in the Netherlands"]"
@@ -23,7 +23,7 @@
 
 <DirectionBand Anchor="what-we-see" Title="@Localizer["What bit Fabric sees, and what it never sees"]"
                Intro="@Localizer["Every line of yours, and whether we ever see it. What we see, we see only when you allow it."]"
-               Line="@AppLocalizer[nameof(AppStrings.AppHomeComparePromise)]">
+               Line="@LandingLocalizer[nameof(LandingStrings.AppHomeComparePromise)]">
     <DirectionTable LabelledBy="ah-what-we-see-title" TopicHeader="@Localizer["Of yours"]" Columns="SeesColumns" Rows="Sees" TopicWidth="22rem" />
 </DirectionBand>
 
@@ -34,8 +34,8 @@
     <DirectionTiles Items="Where" MinWidth="12rem" />
 </DirectionBand>
 
-<DirectionBand Anchor="if-we-stop" Title="@AppLocalizer[nameof(AppStrings.AppHomeIfWeStopTitle)]"
-               Intro="@AppLocalizer[nameof(AppStrings.AppHomeIfWeStopIntro)]"
+<DirectionBand Anchor="if-we-stop" Title="@LandingLocalizer[nameof(LandingStrings.AppHomeIfWeStopTitle)]"
+               Intro="@LandingLocalizer[nameof(LandingStrings.AppHomeIfWeStopIntro)]"
                Note="@Localizer["Versions already published under MIT stay MIT."]"
                NoteIcon="@BitIconName.Certificate">
     <DirectionLists Lists="IfWeStop" />
@@ -47,7 +47,7 @@
 </DirectionBand>
 
 <DirectionBand Anchor="cost" Title="@Localizer["What it costs, written out"]"
-               Intro="@AppLocalizer[nameof(AppStrings.AppHomeCostIntro)]"
+               Intro="@LandingLocalizer[nameof(LandingStrings.AppHomeCostIntro)]"
                Note="@Localizer["That's bitfabric.co with every optional item on. Your own minimum is a €4 server and a domain, your AI plan comes on top, and there are no credits from us. Starting with bit Fabric is free."]"
                NoteIcon="@BitIconName.Savings">
     <AppHomeCostCalculator HeadingElement="h3" />

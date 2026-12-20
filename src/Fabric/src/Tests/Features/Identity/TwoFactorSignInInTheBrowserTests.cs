@@ -59,7 +59,7 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
         await SubmitPassword(freshPage, user);
         await Expect(secondFactorStep).ToBeVisibleAsync();
         await BitOtpInputUtils.FillOtpInputs(freshPage, AuthenticatorCode(sharedKey));
-        await Expect(freshPage).ToHaveURLAsync(server.WebAppAddress.ToString());
+        await Expect(freshPage).ToHaveURLAsync(new Regex($"{PageUrls.Projects}$"));
         await Expect(freshPage.Locator(".bit-prs.persona").First).ToContainTextAsync(user.Email);
 
         // A two-factor sign-in counts as a recent proof, so turning two-factor off asks for no code.

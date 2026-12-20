@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Workbench.Components.Pages.HomeDirections;
 

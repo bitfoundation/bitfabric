@@ -27,9 +27,10 @@ public class NoComponentOpensItsOwnHeadContentTests
     /// The components allowed to open a HeadContent, by file name. <c>AppHeadCoordinator</c> is the app-wide one;
     /// <c>SsrLayout</c> is its counterpart for <c>BlazorMode: BlazorSsr</c> and <c>[ExcludeFromInteractiveRouting]</c>
     /// pages, where MainLayout - and with it AppHeadCoordinator - never renders. The two are mutually exclusive, so the
-    /// document still only ever has one.
+    /// document still only ever has one. The landing page is a document of its own with no app-wide HeadContent: each of
+    /// its pages renders exactly one of <c>LandingPageData</c> and <c>NotFoundPanel</c>.
     /// </summary>
-    private static readonly string[] AllowedFileNames = ["AppHeadCoordinator.razor", "SsrLayout.razor"];
+    private static readonly string[] AllowedFileNames = ["AppHeadCoordinator.razor", "SsrLayout.razor", "LandingPageData.razor", "NotFoundPanel.razor"];
 
     [TestMethod, TestCategory("FastTest")]
     public void NoComponentOpensItsOwnHeadContent()

@@ -40,7 +40,7 @@ public class PasskeysTests : AppPageTest
         await SignOut();
         await Page.GoToInApp(PageUrls.SignIn);
         await PasskeyButton.ClickAsync();
-        await Expect(Page).ToHaveURLAsync(server.WebAppAddress.ToString());
+        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Projects}$"));
         await Expect(Page.Locator(".bit-prs.persona").First).ToContainTextAsync(email);
 
         await StartMovingToANewEmail();

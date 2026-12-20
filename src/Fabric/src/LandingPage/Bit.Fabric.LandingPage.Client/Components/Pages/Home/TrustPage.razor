@@ -1,0 +1,148 @@
+@attribute [Route(LandingRoutes.Trust)]
+@attribute [Route("{culture:nonfile?}" + LandingRoutes.Trust)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits LandingPageBase
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
+
+@* Who makes bit Fabric and what it can see, from the Workbench's "Trust first" design, each band
+   short. Its title is its one h1, as on the home page: the header shows no title for a page that gives it none. *@
+@{
+    const string sectionHeading = "h2";
+    const string cardHeading = "h3";
+
+    RenderFragment installers = @<span class="tr-links">
+        @foreach (var (name, url) in Installers)
+        {
+            <BitLink @key="name" Href="@url" Target="_blank" IconName="@BitIconName.OpenInNewWindow"><bdi dir="ltr">@name</bdi></BitLink>
+        }
+    </span>;
+
+    RenderFragment verify = @<code class="tr-command" dir="ltr">@AttestationLine</code>;
+}
+
+<LandingPageData PageTitle="@Localizer[nameof(LandingStrings.TrustPageTitle)]"
+             Description="@Localizer[nameof(LandingStrings.TrustPageDescription)]">
+    <Head>
+        <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
+    </Head>
+</LandingPageData>
+
+<div class="ah-page">
+    <section class="ah-hero">
+        <span class="ah-eyebrow">@Localizer[nameof(LandingStrings.TrustEyebrow)]</span>
+        <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title">@Localizer[nameof(LandingStrings.TrustPageTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">@Localizer[nameof(LandingStrings.TrustLead)]</BitText>
+    </section>
+
+    @* 1. A new product from the bit platform team, said plainly, then the company, as
+       FabricSite holds it, and the team with the home page's numbers *@
+    <section class="ah-band" id="ah-who" aria-labelledby="ah-who-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="who" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustWhoTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustWhoIntro), FabricSite.LegalName]</BitText>
+        </header>
+        <AppHomeCompany HeadingElement="@cardHeading" />
+    </section>
+
+    @* 2. What never reaches bit Fabric, the Trust and privacy of bitfabric-internal/specs/product.md row by row, as a table a crawler and a screen reader read with its column *@
+    <section class="ah-band" id="ah-never-reaches" aria-labelledby="ah-never-reaches-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="never-reaches" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustSeesTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustSeesIntro)]</BitText>
+        </header>
+        @{
+            var column = Localizer[nameof(LandingStrings.TrustSeesColumn)].Value;
+        }
+        <table class="ah-compare tr-sees" aria-labelledby="ah-never-reaches-title" role="table">
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th scope="col" role="columnheader">@Localizer[nameof(LandingStrings.TrustSeesOfYours)]</th>
+                    <th scope="col" role="columnheader">@column</th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                @foreach (var row in NeverReaches)
+                {
+                    <tr @key="row.Topic" role="row" class="tr-never">
+                        <th scope="row" role="rowheader">@row.Topic</th>
+                        @* The label shows only on a phone, where the column headers are gone *@
+                        <td role="cell" data-label="@column" class="is-ours">
+                            <div class="ah-compare-cell">
+                                <BitIcon IconName="@BitIconName.CheckMark" Color="BitColor.Success" Class="ah-compare-mark" />
+                                <span>@row.Text</span>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <BitText Typography="BitTypography.H5" Element="p" Class="ah-band-line">@Localizer[nameof(LandingStrings.AppHomeComparePromise)]</BitText>
+    </section>
+
+    @* 3. Where each piece lives, the home page's four and the server, with what Cloudflare sees said plainly *@
+    <section class="ah-band" id="ah-where" aria-labelledby="ah-where-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="where" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustWhereTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustWhereIntro)]</BitText>
+        </header>
+        <AppHomeTiles Tiles="Where" HeadingElement="@cardHeading" MinWidth="11rem" />
+        <div class="ah-band-note">
+            <BitIcon IconName="@BitIconName.Info" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
+            <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustWhereCloudflare)]</BitText>
+        </div>
+    </section>
+
+    @* 4. The home page's band, the same title, cards and note *@
+    <section class="ah-band" id="ah-if-we-stop" aria-labelledby="ah-if-we-stop-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="if-we-stop" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.AppHomeIfWeStopTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AppHomeIfWeStopIntro)]</BitText>
+        </header>
+        <AppHomeIfWeStop HeadingElement="@cardHeading" />
+        <div class="ah-band-note">
+            <BitIcon IconName="@BitIconName.Sync" Color="BitColor.Primary" FontSize="1.125rem" Class="ah-band-note-icon" />
+            <AppHomeUpgradesLine />
+        </div>
+    </section>
+
+    @* 5. What the wizard's green shield says, its own texts *@
+    <section class="ah-band" id="ah-check" aria-labelledby="ah-check-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="check" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustCheckTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustCheckIntro)]</BitText>
+        </header>
+        <AppHomeTiles Tiles="Check(installers, verify)" HeadingElement="@cardHeading" MinWidth="18rem" />
+        <div class="ah-band-links">
+            <BitButton Variant="BitVariant.Outline" Href="@CliUrl" IconName="@BitIconName.CommandPrompt">@Localizer[nameof(LandingStrings.AppHomeSeeCli)]</BitButton>
+        </div>
+    </section>
+
+    @* 6. The contact security.txt names *@
+    <section class="ah-band" id="ah-security" aria-labelledby="ah-security-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="security" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustSecurityTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustSecurityText)]</BitText>
+        </header>
+        <div class="ah-band-links">
+            <BitButton Variant="BitVariant.Outline" Href="@($"mailto:{FabricSite.Email}")" IconName="@BitIconName.Mail"><bdi>@FabricSite.Email</bdi></BitButton>
+            <BitButton Variant="BitVariant.Text" Href="@SecurityTxtUrl" Target="_blank" IconName="@BitIconName.OpenInNewWindow"><bdi dir="ltr">security.txt</bdi></BitButton>
+        </div>
+    </section>
+
+    @* 7. What bitfabric.co itself holds is the privacy notice's to say, not this page's *@
+    <section class="ah-band" id="ah-privacy" aria-labelledby="ah-privacy-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="privacy" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.TrustLegalTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.TrustLegalText)]</BitText>
+        </header>
+        <div class="ah-band-links">
+            <BitButton Variant="BitVariant.Outline" Href="@TermsUrl" IconName="@BitIconName.EntityExtraction">@Localizer[nameof(LandingStrings.TrustLegalLink)]</BitButton>
+        </div>
+    </section>
+
+    <section class="ah-final">
+        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer[nameof(LandingStrings.AppHomeFinalTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.AppHomeFinalText)]</BitText>
+        <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@Localizer[nameof(LandingStrings.AppHomeGetStarted)]</BitButton>
+    </section>
+</div>

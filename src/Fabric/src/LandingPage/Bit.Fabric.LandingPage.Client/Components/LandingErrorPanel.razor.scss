@@ -1,0 +1,21 @@
+@import '../Styles/abstracts/_bit-css-variables.scss';
+
+.lp-error {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    min-height: 80dvh;
+    padding: $bit-spacing-card-md;
+    text-align: center;
+
+    h1 {
+        font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+        letter-spacing: -.02em;
+    }
+
+    p {
+        margin: 0;
+        color: $bit-color-foreground-secondary;
+    }
+}

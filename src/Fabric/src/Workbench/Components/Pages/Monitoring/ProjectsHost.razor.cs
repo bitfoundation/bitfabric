@@ -5,8 +5,8 @@ namespace Bit.Fabric.Workbench.Components.Pages.Monitoring;
 
 /// <summary>
 /// Hosts the app's projects page: the team's projects as cards, some in every state or an agency's fourteen (the Projects
-/// switch, which the projects stand-in reads), a user without a team yet who creates one (the Team switch), and, with the
-/// view signed out, what signing in gives. Empty is a team with no project yet.
+/// switch, which the projects stand-in reads), and a user without a team yet who creates one (the Team switch). Empty is a
+/// team with no project yet.
 /// </summary>
 public partial class ProjectsHost
 {

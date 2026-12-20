@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
 
 namespace Bit.Fabric.Tests.Features.Home;
 

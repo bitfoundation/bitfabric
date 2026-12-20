@@ -1,0 +1,69 @@
+@inherits NewProjectPartBase
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectDatabaseTitle)]" Topic="@NewProjectHelpTopics.Database" HeadingElement="@HeadingElement">
+    @if (Answers.IsTry)
+    {
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+            @Localizer[nameof(LandingStrings.NewProjectDatabaseTryNote)]
+        </BitText>
+    }
+    else
+    {
+        <BitChoiceGroup TItem="BitChoiceGroupOption<NewProjectDatabase>" TValue="NewProjectDatabase"
+                        AriaLabel="@Localizer[nameof(LandingStrings.NewProjectDatabaseTitle)]"
+                        Variant="BitVariant.Outline" FullWidth
+                        Value="@Answers.Database"
+                        OnChange="(NewProjectDatabase database) => Store.PickDatabase(database)">
+            <ItemLabelTemplate Context="option">
+                <NewProjectChoiceLabel Text="@option.Text"
+                                       Badge="@(option.Value is NewProjectDatabase.PostgreSql ? Localizer[nameof(LandingStrings.NewProjectRecommended)].Value : null)"
+                                       Description="@DatabaseDescription(option.Value)" />
+            </ItemLabelTemplate>
+            <Options>
+                <BitChoiceGroupOption Value="NewProjectDatabase.PostgreSql" Text="PostgreSQL" />
+                <BitChoiceGroupOption Value="NewProjectDatabase.Sqlite" Text="SQLite" />
+                <BitChoiceGroupOption Value="NewProjectDatabase.SqlServer" Text="SQL Server" />
+                <BitChoiceGroupOption Value="NewProjectDatabase.MySql" Text="MySQL" />
+            </Options>
+        </BitChoiceGroup>
+
+        @if (Answers.Database is NewProjectDatabase.MySql)
+        {
+            <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(LandingStrings.NewProjectMySqlLicense)]</BitMessage>
+        }
+        else if (Answers.Database is NewProjectDatabase.SqlServer)
+        {
+            <BitMessage Color="BitColor.Info" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(LandingStrings.NewProjectSqlServerWarning)]</BitMessage>
+        }
+    }
+</NewProjectQuestion>
+
+<NewProjectOptionQuestion Option="FilesStorage" DefaultBadge="@Localizer[nameof(LandingStrings.NewProjectRecommended)].Value" HeadingElement="@HeadingElement" />
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectOfflineTitle)]" Topic="@NewProjectHelpTopics.Offline" HeadingElement="@HeadingElement">
+    <BitToggle Inline FullWidth
+               Label="@Localizer[nameof(LandingStrings.NewProjectOfflineLabel)]"
+               Description="@Localizer[nameof(LandingStrings.NewProjectOfflineText)]"
+               Value="@Answers.IsOffline"
+               OnChange="(bool isOn) => Store.SwitchOffline(isOn)" />
+    @if (Answers.IsOffline)
+    {
+        <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline" Tinted Multiline>@Localizer[nameof(LandingStrings.NewProjectOfflineWarning)]</BitMessage>
+    }
+</NewProjectQuestion>
+
+<NewProjectQuestion Title="@Localizer[nameof(LandingStrings.NewProjectGitHubTitle)]" Topic="@NewProjectHelpTopics.GitHub" HeadingElement="@HeadingElement">
+    <BitToggle Inline FullWidth
+               Label="@Localizer[nameof(LandingStrings.NewProjectGitHubLabel)]"
+               Description="@Localizer[nameof(LandingStrings.NewProjectGitHubText)]"
+               Value="@Answers.HasGitHubRepo"
+               OnChange="(bool isOn) => Store.SwitchGitHubRepo(isOn)" />
+</NewProjectQuestion>
+
+<NewProjectQuestion Title="@(NewProjectOptionTexts.Title(Localizer, "cloudflare"))" HeadingElement="@HeadingElement">
+    <BitToggle Inline FullWidth
+               Label="@Localizer[nameof(LandingStrings.NewProjectServeThroughCloudflare)]"
+               Description="@Localizer[nameof(LandingStrings.NewProjectServeThroughCloudflareText)]"
+               Value="@IsCloudflareOn"
+               OnChange="WrapHandled((bool isOn) => SwitchCloudflare(isOn))" />
+</NewProjectQuestion>

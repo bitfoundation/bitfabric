@@ -145,8 +145,8 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>यह बिल्कुल मंज़ूर किए गए जैसा ही बनेगा। अब इसके ऑटोमेटेड टेस्ट लिख रहा हूँ।</value>
   </data>
-  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
-    <value>bitfabric.co से लाइसेंस का इंतज़ार है। बनते ही bit इसे प्रोजेक्ट में सहेज देगा।</value>
+  <data name="Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>app.bitfabric.co से लाइसेंस का इंतज़ार है। बनते ही bit इसे प्रोजेक्ट में सहेज देगा।</value>
   </data>
   <data name="Open the page again" xml:space="preserve">
     <value>पेज फिर से खोलें</value>
@@ -166,8 +166,8 @@
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>10 मिनट में कोई लाइसेंस नहीं आया</value>
   </data>
-  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
-    <value>bitfabric.co पर बन जाने के बाद बटन फिर से दबाएँ।</value>
+  <data name="Press the button again once app.bitfabric.co has made it." xml:space="preserve">
+    <value>app.bitfabric.co पर बन जाने के बाद बटन फिर से दबाएँ।</value>
   </data>
   <data name="Your project's free trial ends on {0}." xml:space="preserve">
     <value>आपके प्रोजेक्ट का मुफ़्त ट्रायल {0} को खत्म होगा।</value>
@@ -187,14 +187,14 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>इस प्रोजेक्ट का अभी कोई लाइसेंस नहीं है।</value>
   </data>
-  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
-    <value>उससे पहले bitfabric.co पर इसे रिन्यू करें।</value>
+  <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
+    <value>उससे पहले app.bitfabric.co पर इसे रिन्यू करें।</value>
   </data>
-  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
-    <value>bit {0} तक काम करता रहेगा। bitfabric.co पर इसे रिन्यू करें।</value>
+  <data name="bit keeps working until {0}. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>bit {0} तक काम करता रहेगा। app.bitfabric.co पर इसे रिन्यू करें।</value>
   </data>
-  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
-    <value>रिन्यू होने तक bit के कमांड रुके रहेंगे। bitfabric.co पर इसे रिन्यू करें।</value>
+  <data name="bit's commands stop until it's renewed. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>रिन्यू होने तक bit के कमांड रुके रहेंगे। app.bitfabric.co पर इसे रिन्यू करें।</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>सेटिंग्स</value>
@@ -541,11 +541,11 @@
   <data name="Renew its license" xml:space="preserve">
     <value>इसका लाइसेंस रिन्यू करें</value>
   </data>
-  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
-    <value>उसके बाद भी {0} चलता रहेगा, लेकिन कोई फ़ीचर जोड़ने, बग ठीक करने या नया वर्ज़न रिलीज़ करने के लिए उसका लाइसेंस चाहिए। उससे पहले bitfabric.co पर साइन इन करके उसे ले लें।</value>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>उसके बाद भी {0} चलता रहेगा, लेकिन कोई फ़ीचर जोड़ने, बग ठीक करने या नया वर्ज़न रिलीज़ करने के लिए उसका लाइसेंस चाहिए। उससे पहले app.bitfabric.co पर साइन इन करके उसे ले लें।</value>
   </data>
-  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
-    <value>{0} चलता रहेगा, लेकिन कोई फ़ीचर जोड़ने, बग ठीक करने या नया वर्ज़न रिलीज़ करने के लिए उसका लाइसेंस चाहिए। bitfabric.co पर साइन इन करके उसे ले लें।</value>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>{0} चलता रहेगा, लेकिन कोई फ़ीचर जोड़ने, बग ठीक करने या नया वर्ज़न रिलीज़ करने के लिए उसका लाइसेंस चाहिए। app.bitfabric.co पर साइन इन करके उसे ले लें।</value>
   </data>
   <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
     <value>अगर {0} bit Fabric के साथ आपका पहला प्रोजेक्ट है, तो यह मुफ़्त है।</value>

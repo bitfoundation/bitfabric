@@ -1,3 +1,5 @@
+// [mirror] the window of the conversation the server reads - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAiHistoryWindow.cs
 using Bit.BlazorUI;
 
 namespace Bit.Fabric.Shared.Features.Chatbot;

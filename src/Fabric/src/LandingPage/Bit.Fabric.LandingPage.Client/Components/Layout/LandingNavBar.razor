@@ -1,0 +1,17 @@
+@* [mirror] the bottom bar - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/NavBar.razor *@
+@inherits LandingComponentBase
+
+<section class="bottom-bar">
+    <BitNavBar FullWidth TItem="BitNavBarOption">
+
+        @* On a phone, at the top of a page: what it costs, what a project comes with, and what bit Fabric promises. The rest
+           is in the top bar's menu. *@
+        <BitNavBarOption Text="@Localizer[nameof(LandingStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.Pricing)" />
+
+        <BitNavBarOption Text="@Localizer[nameof(LandingStrings.Features)]" IconName="@BitIconName.Puzzle" Url="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.Features)" />
+
+        <BitNavBarOption Text="@Localizer[nameof(LandingStrings.Trust)]" IconName="@BitIconName.Shield" Url="@LandingCultures.GetCurrentCultureUrl(LandingRoutes.Trust)" />
+
+    </BitNavBar>
+</section>

@@ -1,0 +1,11 @@
+// [mirror] the page's title - keep in sync with:
+// - src/Client/Bit.Fabric.Client.Core/Components/Layout/Header/Header.razor.scss
+@import '../../Styles/abstracts/_media-queries.scss';
+
+.page-title {
+    padding: 1rem 1rem 0;
+
+    @include gt-sm {
+        padding-inline: 1.5rem;
+    }
+}

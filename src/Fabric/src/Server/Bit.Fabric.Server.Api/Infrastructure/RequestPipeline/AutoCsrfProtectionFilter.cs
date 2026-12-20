@@ -13,6 +13,7 @@ namespace Bit.Fabric.Server.Api.Infrastructure.RequestPipeline;
 /// <list type="number">
 /// <item><strong>Safe Methods:</strong> GET, HEAD, OPTIONS, TRACE are allowed (Read-only operations).</item>
 /// <item><strong>Bearer Auth:</strong> Requests with an 'Authorization' header are allowed (Native/Hybrid clients).</item>
+/// <item><strong>No Cookies:</strong> Requests without cookies are allowed (Visitors posting from another site's page).</item>
 /// <item><strong>JSON Enforcement:</strong> Requests with 'application/json' are allowed (Relies on CORS preflight).</item>
 /// <item><strong>Strict Fallback:</strong> All other requests (Forms, Multipart, etc.) MUST have a valid Anti-forgery token.</item>
 /// </list>
@@ -39,7 +40,15 @@ public class AutoCsrfProtectionFilter(IAntiforgery antiforgery) : IAsyncActionFi
             return;
         }
 
-        // 3. Skip validation if the request is JSON.
+        // 3. Skip validation if the request carries no cookies.
+        // A forged request rides the cookies a browser attaches on its own; without any, it is as anonymous as it looks.
+        if (request.Cookies.Count is 0)
+        {
+            await next();
+            return;
+        }
+
+        // 4. Skip validation if the request is JSON.
         // Modern browsers enforce CORS preflight for JSON, which protects against cross-origin attacks.
         if (request.HasJsonContentType())
         {
@@ -47,7 +56,7 @@ public class AutoCsrfProtectionFilter(IAntiforgery antiforgery) : IAsyncActionFi
             return;
         }
 
-        // 4. Manual Antiforgery Validation:
+        // 5. Manual Antiforgery Validation:
         // If the request is not a safe method, not using Header Auth, and not JSON (e.g., a Form submission),
         // it MUST contain a valid Anti-forgery token.
         try

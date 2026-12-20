@@ -1,3 +1,5 @@
+// [mirror] the culture segment every page's address starts with - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/LandingPageBase.cs
 namespace Bit.Fabric.Client.Core.Components.Pages;
 
 public abstract partial class AppPageBase : AppComponentBase

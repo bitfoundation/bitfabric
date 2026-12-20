@@ -1,0 +1,12 @@
+{
+    "profiles": {
+        "Bit.Fabric.LandingPage.Server": {
+            "commandName": "Project",
+            "launchBrowser": true,
+            "applicationUrl": "http://localhost:7076",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        }
+    }
+}

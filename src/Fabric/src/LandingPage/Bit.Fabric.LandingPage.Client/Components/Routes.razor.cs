@@ -1,0 +1,34 @@
+namespace Bit.Fabric.LandingPage.Client.Components;
+
+public partial class Routes
+{
+    [AutoInject] private NavigationManager navigationManager = default!;
+
+    [AutoInject] private IStringLocalizer<LandingStrings> localizer = default!;
+
+    // [mirror] the component defaults every page gets - keep in sync with:
+    // - src/Client/Bit.Fabric.Client.Core/Components/AppBitParams.razor.cs
+    // Only those of the components the landing page uses
+    private IBitComponentParams[] bitParams => field ??=
+    [
+        new BitMarkdownViewerParams { StripBidiControlCharacters = true, Pipeline = BitMarkdownPipelines.Advanced },
+        // What a screen reader says after a link that opens a new tab, in the visitor's language
+        new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] }
+    ];
+
+    private Task OnNavigateAsync(NavigationContext context)
+    {
+        if (RendererInfo.IsInteractive is false)
+            return Task.CompletedTask;
+
+        var (culture, _) = LandingCultures.Split(navigationManager.ToAbsoluteUri(context.Path).AbsolutePath);
+
+        // WebAssembly started in one culture with only its resources, so a link into the other language reloads the page
+        if (culture.Name != CultureInfo.CurrentUICulture.Name)
+        {
+            navigationManager.NavigateTo(context.Path, forceLoad: true);
+        }
+
+        return Task.CompletedTask;
+    }
+}

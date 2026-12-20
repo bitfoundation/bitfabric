@@ -195,7 +195,7 @@ public partial class ProjectAlerter
             return (false, ProjectAlertProblem.NoConfirmedEmail, null);
 
         // In the frame every email shares (See EmailLayout), and in the route's language, as the message is.
-        var webAppUrl = settings.WebAppUrl ?? "https://bitfabric.co/";
+        var webAppUrl = settings.WebAppUrl ?? "https://app.bitfabric.co/";
         var body = await InCultureAsync(route.Culture, () => Render(new ProjectAlertEmailModel
         {
             Title = message.Title,

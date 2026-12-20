@@ -1,6 +1,6 @@
-using Bit.Fabric.Client.Core.Components.Pages.NewProject;
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Data;
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
 using Bunit;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -62,7 +62,7 @@ public class NewProjectLookTests
     [TestMethod, TestCategory("UITest")]
     public async Task PickingMaterial_Should_PutTheThemeInTheLine_AndLeaveSuperTechnicalWithoutIt()
     {
-        await using var server = new AppTestServer();
+        await using var server = new LandingTestServer();
         await server.Build().Start(TestContext.CancellationToken);
         await using var ctx = server.CreateBunitContext();
 
@@ -74,9 +74,9 @@ public class NewProjectLookTests
             .Add(p => p.Value, state)
             .AddChildContent<NewProjectStep>(part => part.Add(p => p.Step, 2)));
 
-        Assert.Contains(AppStrings.NewProjectLookTitle, step.Markup);
-        Assert.Contains(AppStrings.NewProjectLookChangeLater, step.Markup);
-        Assert.Contains(help => help.GetAttribute("aria-label") == string.Format(AppStrings.NewProjectHelpMeChooseFor, AppStrings.NewProjectLookTitle),
+        Assert.Contains(LandingStrings.NewProjectLookTitle, step.Markup);
+        Assert.Contains(LandingStrings.NewProjectLookChangeLater, step.Markup);
+        Assert.Contains(help => help.GetAttribute("aria-label") == string.Format(LandingStrings.NewProjectHelpMeChooseFor, LandingStrings.NewProjectLookTitle),
             step.FindAll(".np-question-help"), "The look question has its Help me choose.");
         Assert.Contains(name => name.TextContent == "Fluent 2", step.FindAll("bdi.app-latin-digits"), "Fluent 2 keeps its Latin digit in Persian and Arabic.");
         var material = step.FindAll("input[type=radio]").Single(radio => step.Find($"label[for='{radio.Id}']").TextContent.Contains("Material"));
@@ -90,8 +90,8 @@ public class NewProjectLookTests
             .AddChildContent<NewProjectStep>(part => part.Add(p => p.Step, 4)));
 
         getIt.WaitForAssertion(() => Assert.Contains("--theme Material", getIt.Find("code.np-line-text").TextContent));
-        Assert.Contains(toggle => toggle.TextContent.Contains(AppStrings.NewProjectSuperTechnicalDefaults), getIt.FindAll(".np-more-toggle"), "Picking a look changes no super technical option.");
-        Assert.Contains(AppStrings.NewProjectOptionCaptcha, getIt.Markup, "Super technical is open.");
+        Assert.Contains(toggle => toggle.TextContent.Contains(LandingStrings.NewProjectSuperTechnicalDefaults), getIt.FindAll(".np-more-toggle"), "Picking a look changes no super technical option.");
+        Assert.Contains(LandingStrings.NewProjectOptionCaptcha, getIt.Markup, "Super technical is open.");
         Assert.DoesNotContain("Glass", getIt.Markup, "Super technical no longer lists the looks.");
     }
 
@@ -99,7 +99,7 @@ public class NewProjectLookTests
     [TestMethod, TestCategory("UITest")]
     public async Task TheLooksHelp_Should_OfferAnotherLookAndASitesLook()
     {
-        await using var server = new AppTestServer();
+        await using var server = new LandingTestServer();
         await server.Build().Start(TestContext.CancellationToken);
         await using var ctx = server.CreateBunitContext();
 
@@ -110,8 +110,8 @@ public class NewProjectLookTests
             .Add(p => p.Value, state)
             .AddChildContent<NewProjectHelp>());
 
-        Assert.AreSequenceEqual([AppStrings.NewProjectHelpLookLater, AppStrings.NewProjectHelpLookLaterSite],
+        Assert.AreSequenceEqual([LandingStrings.NewProjectHelpLookLater, LandingStrings.NewProjectHelpLookLaterSite],
             help.FindAll("q.np-help-prompt").Select(prompt => prompt.TextContent).ToArray());
-        Assert.Contains(AppStrings.NewProjectHelpLookLaterAnySite, help.Markup);
+        Assert.Contains(LandingStrings.NewProjectHelpLookLaterAnySite, help.Markup);
     }
 }

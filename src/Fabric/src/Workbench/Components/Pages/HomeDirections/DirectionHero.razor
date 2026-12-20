@@ -16,13 +16,13 @@
         </BitText>
         <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="dh-lead">@Lead</BitText>
         <div class="dh-actions">
-            <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@AppLocalizer[nameof(AppStrings.AppHomeGetStarted)]</BitButton>
+            <BitButton Href="@GetStartedUrl" IconName="@BitIconName.Rocket">@LandingLocalizer[nameof(LandingStrings.AppHomeGetStarted)]</BitButton>
             @if (SecondaryText is not null)
             {
                 <BitButton Variant="BitVariant.Outline" Href="@SecondaryHref" IconName="@SecondaryIcon">@SecondaryText</BitButton>
             }
         </div>
-        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="dh-fine">@(Fine ?? AppLocalizer[nameof(AppStrings.AppHomeStartingIsFree)])</BitText>
+        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="dh-fine">@(Fine ?? LandingLocalizer[nameof(LandingStrings.AppHomeStartingIsFree)])</BitText>
         @ChildContent
     </div>
     @if (Aside is not null)

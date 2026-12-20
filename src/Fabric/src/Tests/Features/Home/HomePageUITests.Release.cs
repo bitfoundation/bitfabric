@@ -1,3 +1,4 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 using Bit.Fabric.Server.Shared.Features.ReleaseNotes;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -24,10 +25,10 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task TheNewProjectPage_Should_SayBitFabric11IsOut_AndShowItsHighlights()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.NewProject).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.NewProject).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Page.GetByRole(AriaRole.Button, new() { Name = ReleaseTitle }).ClickAsync();
@@ -35,7 +36,7 @@ public partial class HomePageUITests
         var stories = Page.GetByRole(AriaRole.Dialog, new() { Name = ReleaseTitle });
         await Expect(stories).ToBeVisibleAsync();
         await Expect(stories.GetByText($"1 / {StoryCount}")).ToBeVisibleAsync();
-        await Expect(stories.GetByRole(AriaRole.Button, new() { Name = AppStrings.Back })).ToBeDisabledAsync();
+        await Expect(stories.GetByRole(AriaRole.Button, new() { Name = LandingStrings.Back })).ToBeDisabledAsync();
         await Expect(stories.GetByRole(AriaRole.Button, new() { Name = ReleaseCta })).ToHaveCountAsync(0);
         await ReadEveryStory(stories);
 
@@ -50,10 +51,10 @@ public partial class HomePageUITests
     [TestMethod]
     public async Task TheHomePage_Should_SayBitFabric11IsOut_AndLeadToANewProject()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Page.GetByRole(AriaRole.Button, new() { Name = ReleaseTitle }).ClickAsync();
@@ -64,7 +65,7 @@ public partial class HomePageUITests
         await ReadEveryStory(stories);
 
         await stories.GetByRole(AriaRole.Link, new() { Name = ReleaseCta }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.NewProject}$"));
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.NewProject}$"));
     }
 
     /// <summary>
@@ -77,20 +78,20 @@ public partial class HomePageUITests
     {
         var latest = ReleaseNotesCatalog.Latest;
 
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await Page.GetByRole(AriaRole.Button, new() { Name = ReleaseTitle }).ClickAsync();
-        await Page.GetByRole(AriaRole.Dialog, new() { Name = ReleaseTitle }).GetByRole(AriaRole.Link, new() { Name = AppStrings.ReleasesEveryVersion }).ClickAsync();
+        await Page.GetByRole(AriaRole.Dialog, new() { Name = ReleaseTitle }).GetByRole(AriaRole.Link, new() { Name = LandingStrings.ReleasesEveryVersion }).ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(PageUrls.Releases)}$"));
+        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(LandingRoutes.Releases)}$"));
         await Page.GetByRole(AriaRole.Link, new() { Name = $"bit Fabric {latest.Version}", Exact = true }).ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(PageUrls.Release(latest.Version))}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(string.Format(CultureInfo.InvariantCulture, AppStrings.ReleasesVersionTitle, latest.Version));
+        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(LandingRoutes.Release(latest.Version))}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(string.Format(CultureInfo.InvariantCulture, LandingStrings.ReleasesVersionTitle, latest.Version));
         foreach (var group in latest.Groups)
         {
             await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 2, Name = group.Title.En })).ToBeVisibleAsync();
@@ -99,17 +100,17 @@ public partial class HomePageUITests
         {
             await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 3, Name = highlight.Title.En })).ToBeVisibleAsync();
         }
-        await Expect(Page.Locator(".rl-when").GetByText(AppStrings.ReleasesPrerelease, new() { Exact = true })).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".rl-when").GetByText(LandingStrings.ReleasesPrerelease, new() { Exact = true })).ToHaveCountAsync(0);
 
         // Every version is listed, this one marked as the page, and a prerelease's page opens from there
         var prerelease = ReleaseNotesCatalog.All.First(notes => notes.IsPrerelease);
         await Expect(Page.Locator("[aria-current='page']").GetByText(latest.Version)).ToBeVisibleAsync();
         await Page.GetByRole(AriaRole.Link, new() { Name = $"bit Fabric {prerelease.Version}" }).ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(PageUrls.Release(prerelease.Version))}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(string.Format(CultureInfo.InvariantCulture, AppStrings.ReleasesVersionTitle, prerelease.Version));
+        await Expect(Page).ToHaveURLAsync(new Regex($"/en-US{Regex.Escape(LandingRoutes.Release(prerelease.Version))}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(string.Format(CultureInfo.InvariantCulture, LandingStrings.ReleasesVersionTitle, prerelease.Version));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 3, Name = prerelease.Highlights.First().Title.En })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".rl-when").GetByText(AppStrings.ReleasesPrerelease, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.Locator(".rl-when").GetByText(LandingStrings.ReleasesPrerelease, new() { Exact = true })).ToBeVisibleAsync();
     }
 
     /// <summary>Next through the opening story and every highlight, to the last one.</summary>
@@ -117,10 +118,10 @@ public partial class HomePageUITests
     {
         for (var page = 2; page <= StoryCount; page++)
         {
-            await stories.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectNext }).ClickAsync();
+            await stories.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectNext }).ClickAsync();
             await Expect(stories.GetByText($"{page} / {StoryCount}")).ToBeVisibleAsync();
         }
 
-        await Expect(stories.GetByRole(AriaRole.Button, new() { Name = AppStrings.NewProjectNext })).ToHaveCountAsync(0);
+        await Expect(stories.GetByRole(AriaRole.Button, new() { Name = LandingStrings.NewProjectNext })).ToHaveCountAsync(0);
     }
 }

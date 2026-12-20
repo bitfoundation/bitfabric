@@ -59,7 +59,7 @@ public partial class AiChatAnswersAndActsTests : AiChatPanelTestBase
         // ---- An answer that did several things shows them as its steps, in the order they ran; one thing stays a line ----
         await AssertAnswerSteps(server, chatClient);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Home).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
         // Asks for the theme it isn't in, so the test sees a change rather than the theme the app already had.
         var html = Page.Locator("html");

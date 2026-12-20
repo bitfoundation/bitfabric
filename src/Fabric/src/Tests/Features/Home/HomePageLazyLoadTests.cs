@@ -1,5 +1,5 @@
 using System.Reflection;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -14,13 +14,13 @@ namespace Bit.Fabric.Tests.Features.Home;
 [TestClass, TestCategory("FastTest")]
 public class HomePageLazyLoadTests
 {
-    private static readonly string[] LazyAssemblies = ["Bit.Fabric.Client.Films", "Bit.Fabric.Client.Diagrams", "Bit.Blow", "Bit.Bmotion"];
+    private static readonly string[] LazyAssemblies = ["Bit.Fabric.LandingPage.Films", "Bit.Fabric.LandingPage.Diagrams", "Bit.Blow", "Bit.Bmotion"];
 
     /// <summary>The three pages and what they share (bitfabric-internal/specs/home-page.md, 2026-11-18), and the slot each picture loads in.</summary>
     private static readonly Type[] RunBeforeTheyLoad =
     [
         typeof(HomePage), typeof(FeaturesPage), typeof(ContentsPage), typeof(AppHomePageBase), typeof(AppHomeFilmDialog),
-        typeof(Bit.Fabric.Client.Core.Components.Pages.Home.Parts.AppHomePictureSlot)
+        typeof(Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts.AppHomePictureSlot)
     ];
 
     private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;

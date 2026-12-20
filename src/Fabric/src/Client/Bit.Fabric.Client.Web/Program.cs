@@ -17,6 +17,8 @@ public static partial class Program
 
         var js = (IJSInProcessRuntime)builder.Services.BuildServiceProvider().GetRequiredService<IJSRuntime>();
 
+        // [mirror] the tests' settings for the WebAssembly app - keep in sync with:
+        // - src/LandingPage/Bit.Fabric.LandingPage.Client/Program.cs
         // Let automated tests pass configuration (e.g. the ServerAddress) into the Blazor WebAssembly app through a
         // `startupParams` JS function they inject before the app boots, overriding the app's own configuration, so that
         // the Playwright tests run under WebAssembly talk to the test server (See AppTestServer.Start).

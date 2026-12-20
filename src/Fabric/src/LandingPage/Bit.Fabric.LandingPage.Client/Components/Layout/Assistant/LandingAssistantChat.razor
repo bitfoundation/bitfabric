@@ -1,0 +1,69 @@
+@* [mirror] the AI chat - keep in sync with: *@
+@* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AiChat/AppAiChat.razor *@
+@inherits LandingComponentBase
+
+@* A plain root element, so the scoped ::deep styles apply. *@
+<div class="landing-assistant-chat">
+    @if (session is not null)
+    {
+        <BitParams Parameters="parameters">
+            <BitAiChat @ref="chat"
+                       Session="session"
+                       UiOptions="uiOptions"
+                       Dir="@(CurrentCulture.TextInfo.IsRightToLeft ? BitDir.Rtl : null)"
+                       EmptyTitle="@Localizer[nameof(LandingStrings.AiChatPanelInitialResponse), string.Empty]"
+                       EmptyDescription=""
+                       Suggestions="suggestions"
+                       Placeholder="@Localizer[nameof(LandingStrings.AiChatPanelPlaceholder)]"
+                       AllowAttachments="@(isInVoiceCall is false && features.Images)"
+                       AttachmentUploader="UploadImage"
+                       MaxAttachmentSize="MaxImageSize"
+                       AllowDictation="@(isInVoiceCall is false && features.Dictation)"
+                       Transcriber="Transcribe"
+                       AllowReadAloud="@(isInVoiceCall is false && features.ReadAloud)"
+                       KeepReadingAloud="true"
+                       Synthesizer="Synthesize"
+                       OnSubmit="WrapHandled((BitAiPromptSubmission submission) => Submit(submission))"
+                       Class="chat">
+                <ComposerSuffixTemplate>
+                    @if (isInVoiceCall)
+                    {
+                        @* Drains towards the call's max duration: warning for the last 30%, error for the last 10%. *@
+                        <BitStack FitHeight Class="@($"speech-timer{(speechPercent >= 90 ? " ending" : null)}")">
+                            <BitProgress Rounded
+                                         Thickness="24"
+                                         Class="speech-timer-progress"
+                                         Percent="100 - speechPercent"
+                                         Color="SpeechTimerColor"
+                                         Classes="@(new() { Bar = "speech-timer-bar" })"
+                                         AriaValueText="@speechTimeLeft.ToString(@"m\:ss")"
+                                         AriaLabel="@Localizer[nameof(LandingStrings.AiChatPanelVoiceCallTimeLeft)]" />
+                            @* Over the whole pill rather than inside the fill, which gets too narrow to hold it near the end. *@
+                            <BitText Numeric
+                                     Class="speech-timer-text"
+                                     Weight="BitFontWeight.Semibold"
+                                     Typography="BitTypography.Caption1">@speechTimeLeft.ToString(@"m\:ss")</BitText>
+                        </BitStack>
+                    }
+                    @if (isVoiceCallSupported && features.VoiceCalls)
+                    {
+                        <BitButton IconOnly
+                                   Variant="BitVariant.Text"
+                                   Loading="isVoiceCallConnecting"
+                                   OnClick="WrapHandled(ToggleVoiceCall)"
+                                   Class="voice-call-button"
+                                   IconName="@(isInVoiceCall ? BitIconName.DeclineCall : BitIconName.Phone)"
+                                   Color="@(isInVoiceCall ? BitColor.Error : isVoiceCallConnecting ? BitColor.Primary : BitColor.SecondaryForeground)"
+                                   Title="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelStartVoiceCall)])"
+                                   AriaLabel="@(isInVoiceCall ? Localizer[nameof(LandingStrings.AiChatPanelEndVoiceCall)] : Localizer[nameof(LandingStrings.AiChatPanelStartVoiceCall)])" />
+                    }
+                </ComposerSuffixTemplate>
+            </BitAiChat>
+        </BitParams>
+    }
+
+    <audio @ref="voiceCallAudioRef" class="voice-call-audio" autoplay></audio>
+
+    @* The app's snack bar lives in its layout; the site has none, so the chat brings its own for what a call reports. *@
+    <BitSnackBar @ref="snackBar" AutoDismiss Multiline Position="BitPosition.BottomCenter" />
+</div>

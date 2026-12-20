@@ -1,5 +1,7 @@
-using Bit.Fabric.Client.Core.Components.Pages.NewProject;
-using Bit.Fabric.Client.Core.Components.Pages.NewProject.Parts;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Data;
+using Bit.Fabric.LandingPage.Client.Components.Pages.NewProject.Parts;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Services;
 using Bit.Fabric.Server.Api.Features.Growth;
 using Bunit;
 
@@ -47,13 +49,13 @@ public class GrowthMetricsTests
     {
         using var recorder = new MetricRecorder("site.lines_copied");
 
-        await using var server = new AppTestServer();
+        await using var server = new LandingTestServer();
         await server.Build().Start(TestContext.CancellationToken);
         await using var ctx = server.CreateBunitContext();
 
         var state = new NewProjectState();
         state.Restore(key => key is "name" ? "Bluebird" : null);
-        state.PickComputer(Client.Core.Components.Pages.NewProject.Data.NewProjectComputer.Linux);
+        state.PickComputer(NewProjectComputer.Linux);
 
         var cut = ctx.Render<CascadingValue<NewProjectState>>(parameters => parameters
             .Add(p => p.Value, state)
@@ -96,7 +98,7 @@ public class GrowthMetricsTests
     [DataRow("Bluebird", "other")]
     public void ALinesCommand_Should_BeKept_WithoutItsProject(string arguments, string expected)
     {
-        Assert.AreEqual(expected, SiteMetrics.CommandOf(arguments));
+        Assert.AreEqual(expected, LandingMetrics.CommandOf(arguments));
     }
 
     [TestMethod, TestCategory("FastTest")]

@@ -1,3 +1,5 @@
+// [mirror] the phone's menu - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Header/LandingTopBarSheet.razor.cs
 namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 
 /// <summary>

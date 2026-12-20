@@ -1,4 +1,6 @@
 using System.Net;
+using System.Security.Cryptography;
+using System.Text;
 using Bit.Fabric.Server.Api.Features.Chatbot.VoiceCall;
 using Bit.Fabric.Shared.Features.Chatbot;
 using Hangfire;
@@ -50,9 +52,11 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     /// Turns a recording made by the AI chat panel's microphone into the text it puts in the message box.
     /// </summary>
     [HttpPost]
+    [AllowAnonymous]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChatDictation))]
     public async Task<TranscribeSpeechResponseDto> TranscribeSpeech(IFormFile? file, CancellationToken cancellationToken)
     {
         if (file is null || file.Length is 0)
@@ -103,9 +107,11 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
     /// </para>
     /// </summary>
     [HttpPost]
+    [AllowAnonymous]
     [RequestSizeLimit(MaxSpeechUploadSizeBytes)]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChatReadAloud))]
     public async Task<IActionResult> SynthesizeSpeech(SynthesizeSpeechRequestDto request, CancellationToken cancellationToken)
     {
         // Before anything is read or reduced: whatever the answer turns out to be worth saying, this caller has to be
@@ -202,9 +208,11 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
 
     /// <summary>
     /// Starts a voice call. Audio flows browser-to-provider over WebRTC; the call itself is created here with the
-    /// server's key, prompt and tools, and <see cref="VoiceCallRunner"/> stays in it.
+    /// server's key, prompt and tools, and <see cref="VoiceCallRunner"/> stays in it. A visitor, whom the switch may let
+    /// call too, is one caller per address: one call at a time, the app's default length, and one id for the provider.
     /// </summary>
     [HttpPost]
+    [AllowAnonymous]
     [EnableRateLimiting(RateLimitOptionsExtensions.SPEECH)]
     // A call is the chat's, so turning the chat off ends calls too.
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
@@ -232,21 +240,26 @@ public partial class ChatbotController : AppControllerBase, IChatbotController
             {{UserCulture}}: "{{{culture?.NativeName ?? "English"}}}"
             {{DeviceInfo}}: "{{{SystemPromptProvider.SanitizeVariable(request.DeviceInfo) ?? "Generic Device"}}}"
             {{UserTimeZoneId}}: "{{{SystemPromptProvider.KnownTimeZoneId(request.TimeZoneId) ?? "Unknown"}}}"
-            {{IsAuthenticated}}: "True"
+            {{IsAuthenticated}}: "{{{User.IsAuthenticated()}}}"
             {{WebAppUrl}}: "{{{SystemPromptProvider.EscapeVariable(webAppUrl.ToString())}}}"
             """;
 
         var maxDuration = VoiceCallRunner.GetMaxCallDuration(AppSettings, User.GetQuota(AppQuotas.MaxVoiceCallMinutes));
 
-        var answerSdp = await voiceCallRunner.Start(new(UserId: User.GetUserId(),
+        var callerId = User.IsAuthenticated()
+            ? User.GetUserId()
+            : new Guid(SHA256.HashData(Encoding.UTF8.GetBytes($"visitor:{HttpContext.Connection.RemoteIpAddress}")).AsSpan(0, 16));
+
+        var answerSdp = await voiceCallRunner.Start(new(CallerId: callerId,
                                                         User: User.Clone(),
                                                         OfferSdp: request.Sdp,
                                                         Instructions: instructions,
                                                         BaseUrl: Request.GetBaseUrl(),
                                                         WebAppUrl: webAppUrl,
-                                                        SafetyIdentifier: Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(User.GetUserId().ToByteArray())),
+                                                        SafetyIdentifier: Convert.ToHexString(SHA256.HashData(callerId.ToByteArray())),
                                                         Language: culture?.TwoLetterISOLanguageName,
                                                         History: request.ChatMessagesHistory,
+                                                        SignalRConnectionId: request.SignalRConnectionId,
                                                         MaxDuration: maxDuration),
                                                     cancellationToken);
 

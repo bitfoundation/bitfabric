@@ -35,10 +35,10 @@ public class SecurityHeadersOnEveryResponseTests : AppPageTest
 
         foreach (var (url, isPage) in new (Uri, bool)[]
         {
-            (new(server.WebAppAddress, Localized(PageUrls.Home)), true),
+            (new(server.WebAppAddress, Localized(PageUrls.About)), true),
             (new(server.WebAppAddress, Localized(PageUrls.OAuthConsent)), true),
             (new(server.WebAppAddress, "/"), false),
-            (new(server.WebAppAddress, "sitemap.xml"), false),
+            (new(server.WebAppAddress, "robots.txt"), false),
             (new(server.ApiAppAddress, "openapi/v1.json"), false),
             (new(server.ApiAppAddress, "scalar/v1"), false),
             (new(server.ApiAppAddress, "api/v1/route/that-does-not-exist"), false),
@@ -61,7 +61,7 @@ public class SecurityHeadersOnEveryResponseTests : AppPageTest
             Assert.AreEqual(OwnPolicy, HeaderOf(ownPolicy, "Content-Security-Policy"), "An endpoint's own policy, a dashboard's or an api reference's, is replaced or added to, and it breaks.");
         }
 
-        using (var page = await httpClient.GetAsync(new Uri(server.WebAppAddress, Localized(PageUrls.Home)), TestContext.CancellationToken))
+        using (var page = await httpClient.GetAsync(new Uri(server.WebAppAddress, Localized(PageUrls.About)), TestContext.CancellationToken))
         {
             var html = await page.Content.ReadAsStringAsync(TestContext.CancellationToken);
             Assert.DoesNotContain("http-equiv=\"Content-Security-Policy\"", html, "The policy is a meta tag, which turns the browser's preload scanner off.");

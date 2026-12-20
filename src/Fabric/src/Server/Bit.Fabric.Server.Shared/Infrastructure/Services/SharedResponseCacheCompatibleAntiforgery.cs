@@ -1,3 +1,5 @@
+// [mirror] cache-friendly antiforgery - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Services/LandingAntiforgery.cs
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Net.Http.Headers;

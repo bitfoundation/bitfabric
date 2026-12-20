@@ -1,0 +1,75 @@
+// [mirror] the global styles of the app, whose brand and fonts it imports - keep in sync with:
+// - src/Client/Bit.Fabric.Client.Core/Styles/app.scss
+@import 'abstracts/_media-queries.scss';
+@import 'abstracts/_bit-css-variables.scss';
+@import '../../../Client/Bit.Fabric.Client.Core/Styles/_brand.scss';
+@import '../../../Client/Bit.Fabric.Client.Core/Styles/_rtl-fonts.scss';
+
+* {
+    box-sizing: border-box;
+    // Inherited rather than set on every element, so a part with a font of its own, such as code in a monospace font,
+    // keeps it for what it holds.
+    font-family: inherit;
+    -webkit-text-size-adjust: none;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: $bit-typography-font-family;
+}
+
+html, body, #app-container {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    scroll-behavior: smooth;
+
+    @include lt-md {
+        overflow: hidden;
+    }
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0;
+}
+
+// Routes's FocusOnNavigate moves the focus to it for screen readers, which the app doesn't, so it draws no ring
+h1:focus {
+    outline: none;
+}
+
+p {
+    margin: 0;
+}
+
+.bit-blazor-hybrid {
+    *:not(input) {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    &.bit-windows *, a {
+        -webkit-user-drag: none;
+    }
+}
+
+.max-width {
+    width: min(25rem, 100%);
+}
+
+.modal {
+    top: $bit-env-inset-top;
+    left: $bit-env-inset-left;
+    right: $bit-env-inset-right;
+    bottom: $bit-env-inset-bottom;
+    width: $bit-env-width-available;
+    height: $bit-env-height-available;
+}
+
+.selectable, .selectable * {
+    -webkit-user-select: all !important;
+    user-select: all !important;
+}

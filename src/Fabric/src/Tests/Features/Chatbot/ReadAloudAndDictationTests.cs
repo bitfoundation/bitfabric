@@ -16,8 +16,8 @@ public partial class ReadAloudAndDictationTests : AppPageTest
     /// Read-aloud and dictation are the server's, between the panel's player and recorder and a speech provider. Read
     /// aloud speaks an answer's words - no markup, link or emoji - a long one whole and in order, and nothing for an answer
     /// with nothing to say; dictation hands the provider the whole recording and answers with what it heard, which the
-    /// panel puts in the message box unsent. Both spend the customer's money, so neither serves an anonymous caller, text
-    /// the assistant never wrote or edited since, or a burst.
+    /// panel puts in the message box unsent. Both serve a visitor too while their switches let everyone in, and neither
+    /// serves text the assistant never wrote or edited since, or a burst.
     /// </summary>
     [TestMethod]
     public async Task ReadAloudAndDictation()
@@ -38,11 +38,16 @@ public partial class ReadAloudAndDictationTests : AppPageTest
         using var httpClient = server.CreateRawHttpClient();
         httpClient.DefaultRequestHeaders.Add("X-Origin", server.WebAppAddress.ToString());
 
-        // ---- Neither endpoint serves an anonymous caller ----
-        Assert.AreEqual(HttpStatusCode.Unauthorized, (await SynthesizeSpeech(httpClient, server, "read this to a stranger", signer.Sign("read this to a stranger"), accessToken: null)).StatusCode);
-        Assert.AreEqual(HttpStatusCode.Unauthorized, (await TranscribeSpeech(httpClient, [1, 2, 3], accessToken: null)).StatusCode);
-        Assert.IsEmpty(textToSpeech.Received, "An anonymous caller spent the customer's money at the provider.");
-        Assert.IsEmpty(speechToText.Received);
+        // ---- Both serve a visitor, while their switches let everyone in (bitfabric-internal/specs/ai-chat.md) ----
+        using (var forAVisitor = await SynthesizeSpeech(httpClient, server, "read this to a visitor", signer.Sign("read this to a visitor"), accessToken: null))
+        {
+            Assert.AreEqual(HttpStatusCode.OK, forAVisitor.StatusCode);
+        }
+
+        using (var fromAVisitor = await TranscribeSpeech(httpClient, [1, 2, 3], accessToken: null))
+        {
+            Assert.AreEqual(HttpStatusCode.OK, fromAVisitor.StatusCode);
+        }
 
         var accessToken = await SignIn(httpClient, server, await TestUser.Create(server, cancellationToken));
 
@@ -56,7 +61,7 @@ public partial class ReadAloudAndDictationTests : AppPageTest
             Assert.AreEqual(Heard, (await transcribed.Content.ReadFromJsonAsync(JsonOptions(server).GetTypeInfo<TranscribeSpeechResponseDto>(), cancellationToken))!.Text);
         }
 
-        Assert.AreSequenceEqual(recording, speechToText.Received.Single(), "A recording cut short hides the container the provider tells the format by.");
+        Assert.AreSequenceEqual(recording, speechToText.Received.Last(), "A recording cut short hides the container the provider tells the format by.");
 
         // ---- Read aloud answers with the provider's audio, as the media type the provider produced ----
         using (var spoken = await SynthesizeSpeech(httpClient, server, "bit platform is a set of dotnet libraries.", signer.Sign("bit platform is a set of dotnet libraries."), accessToken))

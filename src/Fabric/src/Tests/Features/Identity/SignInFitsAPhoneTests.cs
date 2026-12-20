@@ -44,7 +44,7 @@ public class SignInFitsAPhoneTests : AppPageTest
             await AssertFits(page);
         }
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
         await AppShellPage.OpenSheet(Page);
         await AppShellPage.SheetFootButton(Page, AppStrings.SignIn).ClickAsync();

@@ -1,3 +1,4 @@
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 namespace Bit.Fabric.Tests.Features.Home;
 
 /// <summary>
@@ -11,19 +12,19 @@ public partial class HomePageUITests : AppPageTest
     [TestMethod]
     public async Task AVisitor_Should_WatchAFeaturesFilm_ThenGetTheLineThatCreatesTheirProject()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(server.Address.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.AppHomeBuildWithAIOwnEverything })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = LandingStrings.AppHomeBuildWithAIOwnEverything })).ToBeVisibleAsync();
 
         // A feature's info button plays its film, which comes from the films' own library
         await Page.Locator(".ah-card-info").First.ClickAsync();
         var film = Page.Locator(".ah-film");
         await Expect(film).ToBeVisibleAsync();
-        await film.GetByRole(AriaRole.Button, new() { Name = AppStrings.Close }).ClickAsync();
+        await film.GetByRole(AriaRole.Button, new() { Name = LandingStrings.Close }).ClickAsync();
         await Expect(film).ToBeHiddenAsync();
 
         // The running cost follows what's on the bill
@@ -41,33 +42,33 @@ public partial class HomePageUITests : AppPageTest
         // A band's title copies the address that leads to it
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
         await Page.Locator("#ah-cost-title a").ClickAsync();
-        await Expect(Page.Locator("#ah-cost-title").GetByText(AppStrings.AppHomeLinkCopied)).ToBeVisibleAsync();
+        await Expect(Page.Locator("#ah-cost-title").GetByText(LandingStrings.AppHomeLinkCopied)).ToBeVisibleAsync();
         Assert.EndsWith("#cost", await Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"));
 
         // Everything else every project comes with is on /features, where each of the three pictures replaces its plain list
         // once the page is interactive and its band nears the screen; the lists stay for screen readers
         // (bitfabric-internal/specs/home-page.md, 2026-11-18)
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeSeeEverythingAProjectStartsWith }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.Features}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = AppStrings.FeaturesTitle })).ToBeVisibleAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeSeeEverythingAProjectStartsWith }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.Features}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Level = 1, Name = LandingStrings.FeaturesTitle })).ToBeVisibleAsync();
         await Expect(Page.Locator("#ah-values")).ToHaveCountAsync(0);
         await ScrollToEachPicture();
         await Expect(Page.Locator(".ahp")).ToHaveCountAsync(3);
         await Expect(Page.Locator(".ah-steps.is-behind")).ToHaveCountAsync(3);
 
-        await Page.Locator(".ah-actions").GetByRole(AriaRole.Link, new() { Name = AppStrings.AppHomeGetStarted }).ClickAsync();
+        await Page.Locator(".ah-actions").GetByRole(AriaRole.Link, new() { Name = LandingStrings.AppHomeGetStarted }).ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.NewProject}$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.NewProjectSetUpTitle, Exact = true }).Last).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"{LandingRoutes.NewProject}$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = LandingStrings.NewProjectSetUpTitle, Exact = true }).Last).ToBeVisibleAsync();
 
         // A name with a space can't name a C# project: the page says so, offers a valid one and goes no further without it
         await Page.Locator(".np-split-main input").First.FillAsync("Coffee Shop");
         await Page.Keyboard.PressAsync("Tab");
-        await Expect(Page.GetByText(AppStrings.NewProjectNameNotValid)).ToBeVisibleAsync();
+        await Expect(Page.GetByText(LandingStrings.NewProjectNameNotValid)).ToBeVisibleAsync();
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
         await Expect(LineToCopy).ToBeHiddenAsync();
-        await Page.GetByRole(AriaRole.Button, new() { Name = string.Format(AppStrings.NewProjectNameUseSuggestion, "CoffeeShop") }).ClickAsync();
-        await Expect(Page.GetByText(AppStrings.NewProjectNameNotValid)).ToBeHiddenAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = string.Format(LandingStrings.NewProjectNameUseSuggestion, "CoffeeShop") }).ClickAsync();
+        await Expect(Page.GetByText(LandingStrings.NewProjectNameNotValid)).ToBeHiddenAsync();
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
 
         await Expect(LineToCopy).ToContainTextAsync("new CoffeeShop");
@@ -83,12 +84,12 @@ public partial class HomePageUITests : AppPageTest
         // Mac first, then Windows: the page starts on the computer the browser runs on, so whatever computer runs the test,
         // at least one of them is a real click
         await Page.Locator(".np-stepper-step").Nth(3).ClickAsync();
-        await PickComputer(AppStrings.NewProjectMac);
+        await PickComputer(LandingStrings.NewProjectMac);
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
         await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^curl -fsSL --max-time 30 https://bitfabric\.co/install\.sh \| bash -s -- new CoffeeShop .*--yes$"));
 
         await Page.Locator(".np-stepper-step").Nth(3).ClickAsync();
-        await PickComputer(AppStrings.NewProjectWindows);
+        await PickComputer(LandingStrings.NewProjectWindows);
         await Page.Locator(".np-stepper-step").Last.ClickAsync();
         await Expect(LineToCopy).ToHaveTextAsync(new Regex(@"^powershell -c ""irm https://bitfabric\.co/install\.ps1 -TimeoutSec 30 \| iex; bit new CoffeeShop [^""]*--yes""$"));
     }
@@ -134,10 +135,10 @@ public partial class HomePageUITests : AppPageTest
     [TestMethod]
     public async Task AVisitor_Should_StayOnTheBandTheirLinkOpened()
     {
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, "#cost").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, "#cost").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         // A jump away would come a moment after the page is interactive, so this looks once there has been time for it
@@ -157,7 +158,7 @@ public partial class HomePageUITests : AppPageTest
         if (Microsoft.Playwright.TestAdapter.PlaywrightSettingsProvider.BrowserName is not Microsoft.Playwright.BrowserType.Chromium)
             Assert.Inconclusive("Only chromium takes a finger's swipe from a test.");
 
-        await using var server = new AppTestServer(Context);
+        await using var server = new LandingTestServer(Context);
         await server.Build().Start(TestContext.CancellationToken);
 
         await Page.SetViewportSizeAsync(390, 844);
@@ -165,7 +166,7 @@ public partial class HomePageUITests : AppPageTest
         await devTools.SendAsync("Emulation.setTouchEmulationEnabled", new() { ["enabled"] = true, ["maxTouchPoints"] = 5 });
 
         // The pictures are on /features (bitfabric-internal/specs/home-page.md, 2026-11-18)
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Features.TrimStart('/')).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.Features.TrimStart('/')).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
         await ScrollToEachPicture();

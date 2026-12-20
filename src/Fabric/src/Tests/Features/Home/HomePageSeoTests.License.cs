@@ -1,4 +1,5 @@
 using System.Net;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -22,10 +23,10 @@ public partial class HomePageSeoTests
 
         await using var server = await StartPrerenderingServer();
 
-        var pricing = Regex.Replace(WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{PageUrls.Pricing}"))), @"\s+", " ");
+        var pricing = Regex.Replace(WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{LandingRoutes.Pricing}"))), @"\s+", " ");
         Assert.Contains(projectDefinition.Groups[1].Value, pricing, "/pricing defines a project differently from LICENSE.md.");
 
-        var terms = Regex.Replace(WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{PageUrls.Terms}"))), @"\s+", " ");
+        var terms = Regex.Replace(WebUtility.HtmlDecode(WithoutScripts(await GetPage(server, Googlebot, $"/en-US{LandingRoutes.Terms}"))), @"\s+", " ");
         Assert.Contains(ifLicensingStops.Groups[1].Value, terms, "/terms says something else than LICENSE.md of what happens if bit Fabric stops issuing licenses.");
     }
 

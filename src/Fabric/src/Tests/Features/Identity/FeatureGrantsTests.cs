@@ -37,7 +37,7 @@ public partial class FeatureGrantsTests : AppPageTest
 
         try
         {
-            await Page.GoToInApp(PageUrls.Home);
+            await Page.GoToInApp(PageUrls.About);
             await Page.GoToInApp(PageUrls.Users);
 
             await Expect(Page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder)).ToBeVisibleAsync();
@@ -58,7 +58,7 @@ public partial class FeatureGrantsTests : AppPageTest
             // Just signed in with a password and no two-factor, so her session can't be elevated yet: the change must be challenged.
             await SetUserGroupRolesManageFeature(adminPage, server, userGroupName, granted: true, elevationIsRequired: true);
 
-            await Page.GoToInApp(PageUrls.Home);
+            await Page.GoToInApp(PageUrls.About);
             await Page.GoToInApp(PageUrls.Roles);
             await Expect(Page).ToHaveTitleAsync(AppStrings.RolesPageTitle);
 

@@ -27,7 +27,7 @@ public partial class KeptPagesStartEveryVisitorsCircuitTests : AppPageTest
             configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        var url = new Uri(server.WebAppAddress, PageUrls.Terms).ToString();
+        var url = new Uri(server.WebAppAddress, PageUrls.About).ToString();
 
         var first = await Visit(Page, url);
 

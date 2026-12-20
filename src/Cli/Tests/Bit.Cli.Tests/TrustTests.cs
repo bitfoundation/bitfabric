@@ -165,7 +165,7 @@ public class TrustTests
     }
 
     [TestMethod]
-    public void VsCode_Should_TrustBitfabricCo_KeepingTheDomainsTheUserTrusted()
+    public void VsCode_Should_TrustTheSiteAndTheApp_KeepingTheDomainsTheUserTrusted()
     {
         using var host = new TestHost();
         host.Runner.Executables["code"] = typeof(TrustTests).Assembly.Location;
@@ -175,19 +175,19 @@ public class TrustTests
 
         new VsCodeTrust().Trust(context, ProjectFolder(host));
 
-        CollectionAssert.AreEqual(new[] { VsCodeTrust.TrustedSite }, TrustedDomains(stable));
+        CollectionAssert.AreEqual(new[] { "https://bitfabric.co", "https://app.bitfabric.co" }, TrustedDomains(stable));
         Assert.IsFalse(File.Exists(insiders));
 
         Directory.CreateDirectory(Path.GetDirectoryName(insiders)!);
         File.Copy(stable, insiders);
-        SetItem(insiders, VsCodeTrust.TrustedDomainsKey, """["*.trycloudflare.com"]""");
+        SetItem(insiders, VsCodeTrust.TrustedDomainsKey, """["*.trycloudflare.com", "https://bitfabric.co"]""");
         SetItem(insiders, "http.linkProtectionTrustedDomainsContent", "// the user's own list");
 
         new VsCodeTrust().Trust(context, ProjectFolder(host));
         new VsCodeTrust().Trust(context, ProjectFolder(host));
 
-        CollectionAssert.AreEqual(new[] { "*.trycloudflare.com", VsCodeTrust.TrustedSite }, TrustedDomains(insiders));
-        CollectionAssert.AreEqual(new[] { VsCodeTrust.TrustedSite }, TrustedDomains(stable));
+        CollectionAssert.AreEqual(new[] { "*.trycloudflare.com", "https://bitfabric.co", "https://app.bitfabric.co" }, TrustedDomains(insiders));
+        CollectionAssert.AreEqual(new[] { "https://bitfabric.co", "https://app.bitfabric.co" }, TrustedDomains(stable));
         Assert.IsNull(Item(insiders, "http.linkProtectionTrustedDomainsContent"));
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
     }

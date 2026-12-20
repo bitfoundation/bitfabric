@@ -122,7 +122,7 @@ public static class AuditSampleRows
         yield return Account(1, "13:10", zahra, AuditAction.SignedIn, zahra, [new("Method", null, "Sms")], ZahraPhone, ZahraIp);
 
         // Two days ago
-        yield return Row(2, "16:44", yas, AuditAction.Updated, AuditItemType.StatusPage, MonitoringNoise.IdOf("yourapp-test:status-page"), MonitoringSamples.VisitorTestStatusSlug,
+        yield return Row(2, "16:44", yas, AuditAction.Updated, AuditItemType.StatusPage, MonitoringNoise.IdOf("yourapp-test:status-page"), "yourapp-test",
                          [new("IsPublished", "false", "true")], YasPc, YasPcIp);
         yield return Row(2, "11:30", saleh, AuditAction.MemberAdded, AuditItemType.Tenant, WorkbenchClaims.TenantId, "Amsterdam store",
                          [new("Member", null, zahra.Name)], SalehPc, SalehIp, about: zahra);

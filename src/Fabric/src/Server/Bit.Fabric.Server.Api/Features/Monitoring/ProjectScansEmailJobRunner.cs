@@ -123,7 +123,7 @@ public partial class ProjectScansEmailJobRunner
                 {
                     DisplayName = member.DisplayName ?? member.Email!,
                     TeamName = team,
-                    WebAppUrl = new Uri(settings.WebAppUrl ?? "https://bitfabric.co/"),
+                    WebAppUrl = new Uri(settings.WebAppUrl ?? "https://app.bitfabric.co/"),
                     Projects = [.. projects.Select(project => new ProjectScansEmailProject(
                         project.Name ?? "",
                         Uri.TryCreate(project.Address, UriKind.Absolute, out var address) ? address.Host : project.Address ?? "",
@@ -191,7 +191,7 @@ public partial class ProjectScansEmailJobRunner
 
     /// <summary>The project's Scans tab, under the reader's language, so it opens in the language the email is in.</summary>
     private Uri ScansLinkOf(Guid projectId, Guid monitoringId, CultureInfo culture)
-        => new($"{(settings.WebAppUrl ?? "https://bitfabric.co/").TrimEnd('/')}/{culture.Name}{PageUrls.ProjectEnvironment(projectId, monitoringId)}?tab=scans");
+        => new($"{(settings.WebAppUrl ?? "https://app.bitfabric.co/").TrimEnd('/')}/{culture.Name}{PageUrls.ProjectEnvironment(projectId, monitoringId)}?tab=scans");
 
     private async Task<string> Render(ProjectScansEmailModel model)
     {

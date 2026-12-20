@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Tests.Features.Home;
@@ -13,7 +13,7 @@ public partial class HomePageSeoTests
     [TestMethod, TestCategory("FastTest")]
     public void TheCliPage_Should_NameOnlyCommandsBitCliHas_AndListEveryOneItHas()
     {
-        var localizer = A.Fake<IStringLocalizer<AppStrings>>();
+        var localizer = A.Fake<IStringLocalizer<LandingStrings>>();
         var commands = BitCliCommands();
         var listed = AppCliGuide.Commands(localizer).Select(command => command.Command).ToArray();
 

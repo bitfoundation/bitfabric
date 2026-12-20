@@ -1,3 +1,5 @@
+// [mirror] the server keeps its cultures under -p:InvariantGlobalization=true - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Program.cs
 using Bit.Fabric.Server.Web.Infrastructure.Services;
 
 namespace Bit.Fabric.Server.Web;

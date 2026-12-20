@@ -15,7 +15,7 @@ public class AMessageRightAfterASoftRestartReachesTheAppTests : AppPageTest
         await using var server = new AppTestServer(Context);
         await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = blazorMode).Start(TestContext.CancellationToken);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
         await Page.WaitForFunctionAsync("() => !!window.App?.jsBridgeObj");
 
@@ -23,10 +23,10 @@ public class AMessageRightAfterASoftRestartReachesTheAppTests : AppPageTest
             () => {
                 const publish = (message, payload) => window.postMessage({ key: 'PUBLISH_MESSAGE', message, payload }, window.location.origin);
                 publish('{{ClientAppMessages.SOFT_RESTART}}');
-                publish('{{ClientAppMessages.NAVIGATE_TO}}', '{{PageUrls.PrivacyPolicy}}');
+                publish('{{ClientAppMessages.NAVIGATE_TO}}', '{{PageUrls.SignIn}}');
             }
             """);
 
-        await Expect(Page).ToHaveURLAsync(new Regex($"{Regex.Escape(PageUrls.PrivacyPolicy)}$"));
+        await Expect(Page).ToHaveURLAsync(new Regex($"{Regex.Escape(PageUrls.SignIn)}$"));
     }
 }

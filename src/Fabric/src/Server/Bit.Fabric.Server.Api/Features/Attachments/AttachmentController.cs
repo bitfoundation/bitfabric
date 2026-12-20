@@ -5,6 +5,7 @@ using Bit.Fabric.Server.Api.Features.Monitoring.Services;
 using Bit.Fabric.Server.Shared.Infrastructure.Services;
 using Bit.Fabric.Shared.Features.Attachments;
 using FluentStorage.Storage;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Bit.Fabric.Server.Api.Features.Attachments;
 
@@ -58,8 +59,11 @@ public partial class AttachmentController : AppControllerBase, IAttachmentContro
     /// </para>
     /// </summary>
     [HttpPost]
+    [AllowAnonymous]
     [RequestSizeLimit(MaxUploadSizeBytes)]
+    [EnableRateLimiting(RateLimitOptionsExtensions.AI_CHAT_IMAGE)]
     [FeatureSwitch(nameof(FeatureSwitches.AiChat))]
+    [FeatureSwitch(nameof(FeatureSwitches.AiChatImages))]
     public async Task<IActionResult> UploadAiChatImage(IFormFile? file, CancellationToken cancellationToken)
     {
         var attachmentId = Guid.CreateSequentialGuid();

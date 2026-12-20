@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
-using Bit.Fabric.Client.Core.Components.Pages.Home;
-using Bit.Fabric.Server.Web.Infrastructure.Services;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Server.Features.Seo;
 
 namespace Bit.Fabric.Tests.Features.Home;
 
@@ -20,7 +20,7 @@ public partial class HomePageSeoTests
     {
         await using var server = await StartPrerenderingServer();
         using var client = NoRedirectClient(server);
-        var origin = server.WebAppAddress.ToString().TrimEnd('/');
+        var origin = server.Address.ToString().TrimEnd('/');
 
         using var response = await client.GetAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken);
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -33,9 +33,9 @@ public partial class HomePageSeoTests
         // The plans by their names, with the prices, the trial and the line between Pro and Scale as AppPricing has them
         foreach (var fact in new[]
         {
-            AppStrings.PricingPlanCoreName, AppStrings.PricingPlanProName, AppStrings.PricingPlanScaleName,
-            $"{AppPricing.Euros(AppPricing.ProMonthly)} {AppStrings.PricingPerMonth}", $"{AppPricing.Euros(AppPricing.ScaleMonthly)} {AppStrings.PricingPerMonth}",
-            string.Format(AppStrings.PricingOrAYear, AppPricing.Euros(AppPricing.ProYearly)), string.Format(AppStrings.PricingPlansNote, AppPricing.TrialDays)
+            LandingStrings.PricingPlanCoreName, LandingStrings.PricingPlanProName, LandingStrings.PricingPlanScaleName,
+            $"{AppPricing.Euros(AppPricing.ProMonthly)} {LandingStrings.PricingPerMonth}", $"{AppPricing.Euros(AppPricing.ScaleMonthly)} {LandingStrings.PricingPerMonth}",
+            string.Format(LandingStrings.PricingOrAYear, AppPricing.Euros(AppPricing.ProYearly)), string.Format(LandingStrings.PricingPlansNote, AppPricing.TrialDays)
         })
         {
             Assert.Contains(fact, brief, $"/evaluate.txt says \"{fact}\".");
@@ -43,7 +43,7 @@ public partial class HomePageSeoTests
 
         // An AI can ask bit Fabric itself first, on its public MCP server, with no sign-in
         // (bitfabric-internal/specs/home-page.md, "The AI evaluation", 2026-12-01)
-        Assert.Contains(EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.ApiAppAddress)), brief, "/evaluate.txt names bit Fabric's public MCP server and its two tools.");
+        Assert.Contains(EvaluationBrief.PublicMcpLine(PublicMcp.Address(server.AppServer.ApiAppAddress)), brief, "/evaluate.txt names bit Fabric's public MCP server and its two tools.");
 
         // Every line leads to the page it comes from, and every such page answers
         var lines = brief.Split('\n').Where(line => line.StartsWith("- ", StringComparison.Ordinal)).ToArray();

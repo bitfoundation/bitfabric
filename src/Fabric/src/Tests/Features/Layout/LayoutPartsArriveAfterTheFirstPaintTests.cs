@@ -34,7 +34,7 @@ public class LayoutPartsArriveAfterTheFirstPaintTests : AppPageTest
 
         await Page.SetViewportSizeAsync(390, 844);
         await Page.AddInitScriptAsync(recordTheFirstPaint);
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
         await Page.WaitForFunctionAsync("() => window.firstPaint !== undefined");
 

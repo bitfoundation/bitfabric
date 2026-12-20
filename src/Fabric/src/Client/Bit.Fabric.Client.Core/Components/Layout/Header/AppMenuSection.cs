@@ -1,5 +1,5 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
-
+// [mirror] the top bar's sections - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Header/LandingMenuSection.cs
 namespace Bit.Fabric.Client.Core.Components.Layout.Header;
 
 /// <summary>
@@ -32,36 +32,43 @@ public sealed record AppMenuSection(string Key, string Text, string IconName, st
 /// The site's sections, in the order of the bar (bitfabric-internal/specs/app-shell.md, Horizon), then Management with the
 /// management pages the signed in user may open, when there is one. The app and the Workbench build them alike: each turns a
 /// page's address (a <see cref="PageUrls"/> constant) into the link it opens and the addresses that mark it, the app under
-/// the current culture, the Workbench to its own designs.
+/// the current culture, the Workbench to its own designs. The public pages are the landing page's, which
+/// <c>landing</c> turns into its full address.
 /// </summary>
 public static class AppMenuSections
 {
+    // [mirror] keep in sync with src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Pages/Home/AppHomeNumbers.cs (WorkbenchDemoUrl)
+    public const string WorkbenchDemoUrl = "https://workbench.bitfabric.co";
+
     public const string ProductKey = "product";
     public const string PricingKey = "pricing";
     public const string WorkbenchKey = "workbench";
     public const string CompanyKey = "company";
     public const string ManagementKey = "management";
 
-    public static AppMenuSection[] Create(IStringLocalizer<AppStrings> localizer, Func<string, string> href, Func<string[], string[]> addresses, AppMenuLink[] management)
+    public static AppMenuSection[] Create(IStringLocalizer<AppStrings> localizer, Func<string, string> href, Func<string[], string[]> addresses, Func<string, string> landing, AppMenuLink[] management)
     {
         AppMenuLink Link(string text, string? line, string? iconName, params string[] urls)
             => new(text, href(urls[0]), line, iconName) { Urls = addresses(urls) };
 
+        AppMenuLink Site(string text, string? line, string? iconName, string url)
+            => new(text, landing(url), line, iconName) { Urls = [] };
+
         static AppMenuLink Demo(string text, string line, string iconName, string path)
-            => new(text, $"{AppHomeNumbers.WorkbenchDemoUrl}/{path}", line, iconName) { NewTab = true };
+            => new(text, $"{WorkbenchDemoUrl}/{path}", line, iconName) { NewTab = true };
 
         AppMenuSection[] site =
         [
             new(ProductKey, localizer[nameof(AppStrings.AppMenuProduct)], BitIconName.Puzzle, localizer[nameof(AppStrings.AppMenuProductGives)],
             [
-                Link(localizer[nameof(AppStrings.Features)], localizer[nameof(AppStrings.FeaturesTitle)], BitIconName.Puzzle, PageUrls.Features),
+                Site(localizer[nameof(AppStrings.Features)], localizer[nameof(AppStrings.FeaturesTitle)], BitIconName.Puzzle, PageUrls.Features),
                 Link(localizer[nameof(AppStrings.MonitoringProjects)], localizer[nameof(AppStrings.MonitoringPitchTitle)], BitIconName.Health, PageUrls.Projects, PageUrls.AddProject, PageUrls.Licenses),
-                Link(localizer[nameof(AppStrings.Cost)], localizer[nameof(AppStrings.CostTitle)], BitIconName.Lightbulb, PageUrls.Cost)
+                Site(localizer[nameof(AppStrings.Cost)], localizer[nameof(AppStrings.CostTitle)], BitIconName.Lightbulb, PageUrls.Cost)
             ]),
 
             new(PricingKey, localizer[nameof(AppStrings.Pricing)], BitIconName.Savings, localizer[nameof(AppStrings.AppMenuPricingGives)],
             [
-                Link(localizer[nameof(AppStrings.Pricing)], null, BitIconName.Savings, PageUrls.Pricing)
+                Site(localizer[nameof(AppStrings.Pricing)], null, BitIconName.Savings, PageUrls.Pricing)
             ], IsPage: true),
 
             // The Workbench every project gets, in the template's demo
@@ -74,9 +81,9 @@ public static class AppMenuSections
 
             new(CompanyKey, localizer[nameof(AppStrings.AppMenuCompany)], BitIconName.Info, localizer[nameof(AppStrings.AppMenuCompanyGives)],
             [
-                Link(localizer[nameof(AppStrings.Trust)], localizer[nameof(AppStrings.TrustPageTitle)], BitIconName.Shield, PageUrls.Trust),
-                Link(localizer[nameof(AppStrings.Terms)], localizer[nameof(AppStrings.AppMenuTermsLine)], BitIconName.EntityExtraction, PageUrls.Terms, PageUrls.PrivacyPolicy),
-                Link(localizer[nameof(AppStrings.About)], localizer[nameof(AppStrings.AboutTitle)], BitIconName.Info, PageUrls.About, PageUrls.OpenSourceLicenses)
+                Site(localizer[nameof(AppStrings.Trust)], localizer[nameof(AppStrings.TrustPageTitle)], BitIconName.Shield, PageUrls.Trust),
+                Site(localizer[nameof(AppStrings.Terms)], localizer[nameof(AppStrings.AppMenuTermsLine)], BitIconName.EntityExtraction, PageUrls.Terms),
+                Site(localizer[nameof(AppStrings.About)], localizer[nameof(AppStrings.AboutTitle)], BitIconName.Info, PageUrls.About)
             ])
         ];
 

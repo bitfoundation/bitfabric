@@ -1,3 +1,5 @@
+// [mirror] the words of the AI chat - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAiStrings.cs
 using Bit.BlazorUI;
 
 namespace Bit.Fabric.Shared.Features.Chatbot;

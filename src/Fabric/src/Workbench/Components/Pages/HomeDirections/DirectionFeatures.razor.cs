@@ -1,4 +1,4 @@
-using Bit.Fabric.Client.Core.Components.Pages.Home;
+using Bit.Fabric.LandingPage.Client.Components.Pages.Home;
 
 namespace Bit.Fabric.Workbench.Components.Pages.HomeDirections;
 
@@ -7,13 +7,13 @@ public partial class DirectionFeatures
     /// <summary>The app's home page's eight (HomePage.DayOne), in its words and with its films.</summary>
     private AppHomeFeature[] DayOne =>
     [
-        new("website", BitIconName.Globe, AppLocalizer[nameof(AppStrings.AppHomeAFastWebsiteSearchEnginesLove)], AppLocalizer[nameof(AppStrings.AppHomePagesThatOpenFastAndAreReadyFor)]),
-        new("two-step", BitIconName.Fingerprint, AppLocalizer[nameof(AppStrings.AppHomeDayOneIdentity)], AppLocalizer[nameof(AppStrings.AppHomeDayOneIdentityText)]),
-        new("tenants", BitIconName.Org, AppLocalizer[nameof(AppStrings.AppHomeManyCompaniesOneApp)], AppLocalizer[nameof(AppStrings.AppHomeDayOneTenantsText)]),
-        new("admin-panel", BitIconName.BarChartVerticalFill, AppLocalizer[nameof(AppStrings.NewProjectSummaryLiveDashboard)], AppLocalizer[nameof(AppStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)]),
-        new("focused", BitIconName.Chat, AppLocalizer[nameof(AppStrings.AppHomeDayOneAssistant)], AppLocalizer[nameof(AppStrings.AppHomeDayOneAssistantText)]),
-        new("rtl", BitIconName.LocaleLanguage, AppLocalizer[nameof(AppStrings.AppHomeDayOneLanguages)], AppLocalizer[nameof(AppStrings.AppHomeDayOneLanguagesText)]),
-        new("offline", BitIconName.CloudDownload, AppLocalizer[nameof(AppStrings.AppHomeWorksOffline)], AppLocalizer[nameof(AppStrings.AppHomeItKeepsWorkingWithoutAConnectionAnd)]),
-        new("gdpr", BitIconName.ShieldSolid, AppLocalizer[nameof(AppStrings.AppHomeGDPRFriendly)], AppLocalizer[nameof(AppStrings.AppHomeUsersChooseWhatTheyAllowDownload)])
+        new("website", BitIconName.Globe, LandingLocalizer[nameof(LandingStrings.AppHomeAFastWebsiteSearchEnginesLove)], LandingLocalizer[nameof(LandingStrings.AppHomePagesThatOpenFastAndAreReadyFor)]),
+        new("two-step", BitIconName.Fingerprint, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneIdentity)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneIdentityText)]),
+        new("tenants", BitIconName.Org, LandingLocalizer[nameof(LandingStrings.AppHomeManyCompaniesOneApp)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneTenantsText)]),
+        new("admin-panel", BitIconName.BarChartVerticalFill, LandingLocalizer[nameof(LandingStrings.NewProjectSummaryLiveDashboard)], LandingLocalizer[nameof(LandingStrings.AppHomeTheBackOfficeForYouAndYourTeamInThe)]),
+        new("focused", BitIconName.Chat, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneAssistant)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneAssistantText)]),
+        new("rtl", BitIconName.LocaleLanguage, LandingLocalizer[nameof(LandingStrings.AppHomeDayOneLanguages)], LandingLocalizer[nameof(LandingStrings.AppHomeDayOneLanguagesText)]),
+        new("offline", BitIconName.CloudDownload, LandingLocalizer[nameof(LandingStrings.AppHomeWorksOffline)], LandingLocalizer[nameof(LandingStrings.AppHomeItKeepsWorkingWithoutAConnectionAnd)]),
+        new("gdpr", BitIconName.ShieldSolid, LandingLocalizer[nameof(LandingStrings.AppHomeGDPRFriendly)], LandingLocalizer[nameof(LandingStrings.AppHomeUsersChooseWhatTheyAllowDownload)])
     ];
 }

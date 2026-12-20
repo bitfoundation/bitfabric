@@ -101,7 +101,7 @@ public partial class ProjectMonitoringTests
         Assert.DoesNotContain("favicon.ico", await Html($"/en-US/status/{page.Slug}", hostname));
 
         // Any other page of bit Fabric's, another team's status page and the not-found page included, goes to theirs.
-        foreach (var (path, home) in new[] { ("/en-US/features", "/en-US/"), ("/en-US/sign-in", "/en-US/"), ("/en-US/not-found", "/en-US/"), ($"/en-US/status/{squattersPage.Slug}", "/en-US/") })
+        foreach (var (path, home) in new[] { ("/en-US/projects", "/en-US/"), ("/en-US/sign-in", "/en-US/"), ("/en-US/not-found", "/en-US/"), ($"/en-US/status/{squattersPage.Slug}", "/en-US/") })
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, path);
             request.Headers.Host = hostname;

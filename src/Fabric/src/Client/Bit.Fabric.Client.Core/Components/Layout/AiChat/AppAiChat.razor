@@ -1,3 +1,5 @@
+@* [mirror] the AI chat - keep in sync with: *@
+@* - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAssistantChat.razor *@
 @inherits AppComponentBase
 
 @* A plain root element, so the scoped ::deep styles apply. The conversation is read back from the device first, so the
@@ -18,12 +20,12 @@
                            Suggestions="suggestions"
                            Commands="commands"
                            Placeholder="@Localizer[nameof(AppStrings.AiChatPanelPlaceholder)]"
-                           AllowAttachments="@(isInVoiceCall is false)"
+                           AllowAttachments="@(isInVoiceCall is false && FeatureSwitches.AiChatImages is not FeatureAccess.Off)"
                            AttachmentUploader="UploadImage"
                            MaxAttachmentSize="MaxImageSize"
-                           AllowDictation="@(isInVoiceCall is false)"
+                           AllowDictation="@(isInVoiceCall is false && FeatureSwitches.AiChatDictation is not FeatureAccess.Off)"
                            Transcriber="Transcribe"
-                           AllowReadAloud="@(isInVoiceCall is false)"
+                           AllowReadAloud="@(isInVoiceCall is false && FeatureSwitches.AiChatReadAloud is not FeatureAccess.Off)"
                            KeepReadingAloud="true"
                            Synthesizer="Synthesize"
                            OnSubmit="WrapHandled((BitAiPromptSubmission submission) => Submit(submission))"

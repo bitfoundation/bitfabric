@@ -1,0 +1,23 @@
+@attribute [Route(LandingRoutes.OpenSourceLicenses)]
+@attribute [Route("{culture:nonfile?}" + LandingRoutes.OpenSourceLicenses)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits LandingPageBase
+
+@* The open-source software the apps are made with, and its licenses: the license notice the About page's last section links
+   (bitfabric-internal/specs/home-page.md, 2026-11-19). It was on the About page until that became bit Fabric's own page,
+   which names nothing of the technology underneath (bitfabric-internal/specs/product.md, Q09); search engines leave it out,
+   as only the app sends people here (LandingRoutes.OpenSourceLicenses). *@
+
+<LandingPageData Title="@Localizer[nameof(LandingStrings.OpenSourceLicensesTitle)]"
+             PageTitle="@Localizer[nameof(LandingStrings.OpenSourceLicensesTitle)]" />
+
+<CascadingValue Value="BitDir.Ltr">
+    <section>
+        @if (showAcknowledgements)
+        {
+            <BitCard FullSize>
+                <Acknowledgements />
+            </BitCard>
+        }
+    </section>
+</CascadingValue>

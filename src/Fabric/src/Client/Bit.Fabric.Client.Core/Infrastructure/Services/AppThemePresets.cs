@@ -1,3 +1,5 @@
+// [mirror] the app's theme, which the landing page wears too - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/Infrastructure/Services/LandingThemePresets.cs
 namespace Bit.Fabric.Client.Core.Infrastructure.Services;
 
 /// <summary>

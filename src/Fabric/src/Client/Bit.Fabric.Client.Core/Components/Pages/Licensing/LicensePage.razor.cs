@@ -14,6 +14,7 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Licensing;
 public partial class LicensePage
 {
     [AutoInject] private ILicenseController licenseController = default!;
+    [AutoInject] private ClientCoreSettings clientCoreSettings = default!;
 
     [AutoInject] private ITenantController tenantController = default!;
 

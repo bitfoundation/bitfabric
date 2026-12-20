@@ -18,10 +18,10 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        // From the moment the prerendered page is parsed: the least text the page's article holds, and the fewest of the top bar's links and buttons.
+        // From the moment the prerendered page is parsed: the least text the page holds, and the fewest of the top bar's links and buttons.
         await Page.AddInitScriptAsync("""
             addEventListener('DOMContentLoaded', () => {
-                const text = () => document.querySelector('article')?.innerText.length ?? 0;
+                const text = () => document.querySelector('.about-this-app')?.innerText.length ?? 0;
                 const items = () => document.querySelectorAll('header.top-bar a, header.top-bar button').length;
                 window.prerendered = { text: text(), items: items() };
                 window.least = { ...window.prerendered };
@@ -30,14 +30,14 @@ public class APublicPageStaysWhileItsCircuitStartsTests : AppPageTest
             });
             """);
 
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.Terms).ToString());
+        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
         await Page.WaitForBlazorInteractive();
         // The page as the circuit renders it, after any render that came before it.
-        await Page.WaitForFunctionAsync("() => document.querySelector('article')?.innerText.length >= window.prerendered.text / 2");
+        await Page.WaitForFunctionAsync("() => document.querySelector('.about-this-app')?.innerText.length >= window.prerendered.text / 2");
 
         var prerenderedText = await Page.EvaluateAsync<int>("window.prerendered.text");
         var prerenderedItems = await Page.EvaluateAsync<int>("window.prerendered.items");
-        Assert.IsGreaterThan(500, prerenderedText, "The server prerendered the page.");
+        Assert.IsGreaterThan(100, prerenderedText, "The server prerendered the page.");
         Assert.IsGreaterThan(0, prerenderedItems, "The server prerendered the top bar's items.");
 
         Assert.IsGreaterThan(prerenderedText / 2, await Page.EvaluateAsync<int>("window.least.text"), "The page stayed on screen while its circuit started.");

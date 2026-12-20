@@ -1,0 +1,275 @@
+@attribute [Route(LandingRoutes.FeatureAudit)]
+@attribute [Route("{culture:nonfile?}" + LandingRoutes.FeatureAudit)]
+@attribute [LandingResponseCache(SharedMaxAge = 3600 * 24, MaxAge = 60 * 5)]
+@inherits LandingPageBase
+@using Bit.Fabric.LandingPage.Client.Components.Pages.Home.Parts
+
+@* Feature Audit, the free skill: why apps have a new standard and checking a whole app got within reach, what it checks,
+   that only the visitor's own AI reads the code, and how to install and run it. It introduces the skill, not bit Fabric, whose invitation is the report's own
+   closing card. Its title is its one h1, as on /cli. Commands and lines to paste read left to right whole. *@
+@{
+    const string sectionHeading = "h2";
+    const string cardHeading = "h3";
+
+    RenderFragment<string> chip = text => @<bdi dir="ltr" class="fa-chip"><code class="fa-code">@text</code></bdi>;
+
+    // A line to paste, with its copy button. It wraps between its words, and inside one only when it is an address too long
+    // for a phone's line
+    RenderFragment<string> paste = text => @<div class="fa-paste">
+        <code class="fa-paste-text" dir="ltr">
+            @foreach (var (word, i) in text.Split(' ').Select((word, i) => (word, i)))
+            {
+                @(i > 0 ? " " : null)<span class="@(word.Length > 32 ? "fa-word-long" : "fa-word")">@word</span>
+            }
+        </code>
+        <BitButton Size="BitSize.Small" Variant="BitVariant.Outline"
+                   IconName="@(copied == text ? BitIconName.CheckMark : BitIconName.Copy)"
+                   OnClick="WrapHandled(() => Copy(text))" Class="fa-paste-copy">
+            @(copied == text ? Localizer[nameof(LandingStrings.NewProjectCopied)] : Localizer[nameof(LandingStrings.NewProjectCopy)])
+        </BitButton>
+    </div>;
+
+    RenderFragment<string> lines = folder => @<div class="fa-lines">
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer[nameof(LandingStrings.CliInstallUnix)]</BitText>
+        @paste(AppFeatureAuditGuide.ShellLine(folder))
+        <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-os">@Localizer[nameof(LandingStrings.FeatureAuditWindowsPowerShell)]</BitText>
+        @paste(AppFeatureAuditGuide.PowerShellLine(folder))
+    </div>;
+}
+
+<LandingPageData PageTitle="@Localizer[nameof(LandingStrings.FeatureAuditPageTitle)]"
+             Description="@Localizer[nameof(LandingStrings.FeatureAuditPageDescription)]"
+             ShareCard="@AppFeatureAuditGuide.ShareCard"
+             ShareCardAlt="@Localizer[nameof(LandingStrings.FeatureAuditShareCardAlt)]">
+    <Head>
+        <script type="application/ld+json">@((MarkupString)BuildJsonLd())</script>
+    </Head>
+</LandingPageData>
+
+<div class="ah-page fa">
+    <section class="fa-hero">
+        <div class="fa-hero-words">
+            <span class="ah-eyebrow">@Localizer[nameof(LandingStrings.FeatureAuditEyebrow)]</span>
+            <BitText Typography="BitTypography.H2" Element="h1" Class="ah-hero-title fa-title">
+                <span class="ah-hero-line">@Localizer[nameof(LandingStrings.FeatureAuditTitleLine1)]</span>
+                <span class="ah-hero-line fa-title-accent">@Localizer[nameof(LandingStrings.FeatureAuditTitleLine2)]</span>
+            </BitText>
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">
+                @Localizer[nameof(LandingStrings.FeatureAuditLead)]
+            </BitText>
+            @* The skill's name starts its own paragraph, in bold, so it reads as a name *@
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="ah-hero-lead">
+                @foreach (var (part, index) in IntroParts.Select((part, index) => (part, index)))
+                {
+                    if (index > 0)
+                    {
+                        <span class="fa-name">Feature Audit</span>
+                    }
+                    @part
+                }
+            </BitText>
+            <div class="fa-actions">
+                <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer[nameof(LandingStrings.CliInstallTitle)]</BitButton>
+                <BitButton Variant="BitVariant.Outline" Href="@GitHubUrl" Target="_blank" IconName="@BitIconName.Code">@Localizer[nameof(LandingStrings.FeatureAuditSeeOnGitHub)]</BitButton>
+            </div>
+            <ul class="fa-facts">
+                <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer[nameof(LandingStrings.FeatureAuditFactFree)]</li>
+                <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer[nameof(LandingStrings.FeatureAuditFactAnyStack)]</li>
+                <li><BitIcon IconName="@BitIconName.CheckMark" Size="BitSize.Small" Color="BitColor.Success" />@Localizer[nameof(LandingStrings.FeatureAuditFactNoTelemetry)]</li>
+            </ul>
+        </div>
+    </section>
+
+    @* The QR code across the whole screen, for phones a few metres away *@
+    <BitModal @bind-IsOpen="isQrLarge" ModeFull NoBorder AriaLabel="@Localizer[nameof(LandingStrings.FeatureAuditQrLarge)]"
+              Classes="@(new() { Root = "fa-qr-modal", Content = "fa-qr-modal-content", Body = "fa-qr-modal-body" })">
+        <div class="fa-qr-large">
+            <div class="fa-qr-card">
+                <BitImage Src="@AppFeatureAuditGuide.QrImage" Alt="@Localizer[nameof(LandingStrings.FeatureAuditQrAlt), AppFeatureAuditGuide.QrAddress]" Class="fa-qr-large-image" />
+            </div>
+            <BitText Typography="BitTypography.H4" Element="span">@Localizer[nameof(LandingStrings.FeatureAuditQrScan)]</BitText>
+            <bdi dir="ltr" class="fa-qr-address">@AppFeatureAuditGuide.QrAddress</bdi>
+            <BitButton Variant="BitVariant.Outline" IconName="@BitIconName.ChromeClose" OnClick="() => isQrLarge = false">@Localizer[nameof(LandingStrings.Close)]</BitButton>
+        </div>
+    </BitModal>
+
+    @* 1. Why now: the bar moved, as building got fast and expectations went up, and checking all of it got within reach *@
+    <section class="ah-band" id="ah-why" aria-labelledby="ah-why-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="why" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.FeatureAuditWhyTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
+                @Localizer[nameof(LandingStrings.FeatureAuditWhyLead)]
+            </BitText>
+        </header>
+        <AppHomeTiles Tiles="Why" HeadingElement="@cardHeading" MinWidth="16rem" />
+    </section>
+
+    @* 2. What it checks: the checklist's groups, each with a few of its features *@
+    <section class="ah-band" id="ah-checks" aria-labelledby="ah-checks-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="checks" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.FeatureAuditChecksTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">
+                @Localizer[nameof(LandingStrings.FeatureAuditChecksLead)]
+            </BitText>
+        </header>
+        <ul class="fa-groups">
+            @foreach (var group in Groups)
+            {
+                <li @key="group.Name" class="fa-group">
+                    <BitIcon IconName="@group.Icon" Class="fa-group-icon" />
+                    <div class="fa-group-words">
+                        <BitText Typography="BitTypography.Subtitle2" Element="@cardHeading">@group.Name</BitText>
+                        @* app-latin-digits keeps names such as n8n, Base44 and v0 in Latin digits in Persian, whose prose writes its own digits *@
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@group.Examples</BitText>
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+
+    @* 3. How it works, beside an example of the report it ends with *@
+    <section class="ah-band" id="ah-how" aria-labelledby="ah-how-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="how" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.FeatureAuditHowTitle)]" />
+        </header>
+        <div class="fa-how">
+            <ol class="fa-steps">
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">1</span>
+                    <div>
+                        <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.CliInstallTitle)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditStepInstallText)]</BitText>
+                    </div>
+                </li>
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">2</span>
+                    <div>
+                        <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.FeatureAuditStepRun)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditStepRunText)]</BitText>
+                    </div>
+                </li>
+                <li class="fa-step">
+                    <span class="fa-step-number" aria-hidden="true">3</span>
+                    <div>
+                        <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.FeatureAuditStepRead)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditStepReadText)]</BitText>
+                    </div>
+                </li>
+            </ol>
+
+            @* An example of the report, drawn here rather than a picture of it, so it follows the theme *@
+            <figure class="fa-report" aria-label="@Localizer[nameof(LandingStrings.FeatureAuditReportExample)]">
+                <div class="fa-report-head">
+                    <svg class="fa-ring" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="fa-ring-disc" cx="50" cy="50" r="45" />
+                        <circle class="fa-ring-arc" cx="50" cy="50" r="45" stroke-dasharray="203.6 282.7" transform="rotate(-90 50 50)" />
+                        <text x="50" y="51">72</text>
+                    </svg>
+                    <div class="fa-report-title">
+                        <BitText Typography="BitTypography.Subtitle1">@Localizer[nameof(LandingStrings.AppHomeYourApp)]</BitText>
+                        <div class="fa-report-counts">
+                            <span class="fa-pill fa-pill-has">@Localizer[nameof(LandingStrings.FeatureAuditReportHas), 312]</span>
+                            <span class="fa-pill fa-pill-missing">@Localizer[nameof(LandingStrings.FeatureAuditReportMissing), 146]</span>
+                            <span class="fa-pill">@Localizer[nameof(LandingStrings.FeatureAuditReportCheck), 39]</span>
+                        </div>
+                    </div>
+                </div>
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="fa-report-label">@Localizer[nameof(LandingStrings.FeatureAuditReportFirst)]</BitText>
+                <ul class="fa-report-rows">
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer[nameof(LandingStrings.FeatureAuditReportOwnData)]<span class="fa-weight" title="@Localizer[nameof(LandingStrings.FeatureAuditWeightOf), 5]">@Localizer[nameof(LandingStrings.FeatureAuditWeight), 5]</span></li>
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer[nameof(LandingStrings.FeatureAuditReportPasswordReset)]<span class="fa-weight" title="@Localizer[nameof(LandingStrings.FeatureAuditWeightOf), 5]">@Localizer[nameof(LandingStrings.FeatureAuditWeight), 5]</span></li>
+                    <li><i class="fa-shape" aria-hidden="true"></i>@Localizer[nameof(LandingStrings.AppHomeForceUpdate)]<span class="fa-weight" title="@Localizer[nameof(LandingStrings.FeatureAuditWeightOf), 4]">@Localizer[nameof(LandingStrings.FeatureAuditWeight), 4]</span></li>
+                </ul>
+                <figcaption class="fa-report-note">@Localizer[nameof(LandingStrings.FeatureAuditReportNote)]</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    @* 4. What happens to the visitor's code *@
+    <section class="ah-band" id="ah-private" aria-labelledby="ah-private-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="private" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.FeatureAuditPrivateTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditPrivateLead)]</BitText>
+        </header>
+        <AppHomeTiles Tiles="Privacy" HeadingElement="@cardHeading" MinWidth="14rem" />
+    </section>
+
+    @* 5. Installing it: one sentence to the agent, or the lines that put the files where each kind of agent reads skills *@
+    <section class="ah-band" id="ah-install" aria-labelledby="ah-install-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="install" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.FeatureAuditInstallTitle)]" />
+            <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditInstallLead)]</BitText>
+        </header>
+        <div class="fa-install">
+            <article class="fa-card">
+                <header class="fa-card-head">
+                    <BitIcon IconName="@BitIconName.Chat" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
+                    <div>
+                        <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.FeatureAuditAskAgent)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditAskAgentText)]</BitText>
+                    </div>
+                </header>
+                @paste(AppFeatureAuditGuide.AskLine)
+            </article>
+
+            <article class="fa-card">
+                <header class="fa-card-head">
+                    <BitIcon IconName="@BitIconName.CommandPrompt" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
+                    <div>
+                        <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.FeatureAuditCopyYourself)]</BitText>
+                        <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditCopyYourselfText)]</BitText>
+                    </div>
+                </header>
+                <BitPivot Class="fa-pivot">
+                    <BitPivotItem HeaderText="Claude Code" Key="claude-code">
+                        @lines(AppFeatureAuditGuide.ClaudeCodeFolder)
+                    </BitPivotItem>
+                    <BitPivotItem HeaderText="@Localizer[nameof(LandingStrings.FeatureAuditOtherAgents)]" Key="agents">
+                        @lines(AppFeatureAuditGuide.AgentsFolder)
+                    </BitPivotItem>
+                </BitPivot>
+                @* Outside the tabs, so the page names both folders whichever tab is open, and a crawler reads them too *@
+                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+                    @Localizer[nameof(LandingStrings.FeatureAuditFolders), ".claude/skills", ".agents/skills"]
+                </BitText>
+            </article>
+        </div>
+
+        <div class="fa-run">
+            <BitIcon IconName="@BitIconName.Play" Variant="BitVariant.Fill" Circular="true" Class="fa-card-icon" />
+            <div class="fa-run-words">
+                <BitText Typography="BitTypography.H6" Element="@cardHeading">@Localizer[nameof(LandingStrings.FeatureAuditThenRun)]</BitText>
+                <BitText Typography="BitTypography.Body2" Foreground="BitColorKind.Secondary">
+                    @Localizer[nameof(LandingStrings.FeatureAuditThenRunTell)] @chip(AppFeatureAuditGuide.RunLine)
+                    @Localizer[nameof(LandingStrings.FeatureAuditThenRunText)]
+                </BitText>
+            </div>
+        </div>
+    </section>
+
+    @* Questions, closed: the answers stay in the page for search engines and find-in-page *@
+    <section class="ah-band" id="ah-questions" aria-labelledby="ah-questions-title">
+        <header class="ah-band-head">
+            <AppHomeBandTitle Anchor="questions" Element="@sectionHeading" Text="@Localizer[nameof(LandingStrings.CompareQuestionsTitle)]" />
+        </header>
+        <div class="ah-faq">
+            @foreach (var question in Questions)
+            {
+                <BitAccordion @key="question.Question" Title="@question.Question" HeadingLevel="3" HiddenUntilFound Class="ah-faq-item">
+                    <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">@question.Answer</BitText>
+                </BitAccordion>
+            }
+        </div>
+    </section>
+
+    <section class="ah-final">
+        <BitText Typography="BitTypography.H3" Element="@sectionHeading">@Localizer[nameof(LandingStrings.FeatureAuditFinalTitle)]</BitText>
+        <BitText Typography="BitTypography.Body1" Foreground="BitColorKind.Secondary">@Localizer[nameof(LandingStrings.FeatureAuditFinalText)]</BitText>
+        <div class="fa-actions fa-actions-center">
+            <BitButton Href="@InPage("install")" IconName="@BitIconName.Download">@Localizer[nameof(LandingStrings.CliInstallTitle)]</BitButton>
+            <BitButton Variant="BitVariant.Outline" Href="@GitHubUrl" Target="_blank" IconName="@BitIconName.Code">@Localizer[nameof(LandingStrings.FeatureAuditSeeOnGitHub)]</BitButton>
+        </div>
+        @* The page's address as a QR code, for showing it on a screen at a talk or a stand, so phones in the room open it *@
+        <BitButton Variant="BitVariant.Text" Size="BitSize.Small" IconName="@BitIconName.QRCode" OnClick="() => isQrLarge = true">@Localizer[nameof(LandingStrings.FeatureAuditShowQr)]</BitButton>
+    </section>
+</div>

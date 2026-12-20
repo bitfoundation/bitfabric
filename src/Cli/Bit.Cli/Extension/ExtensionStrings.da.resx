@@ -145,8 +145,8 @@
   <data name="It ships as approved. Writing its automated tests now." xml:space="preserve">
     <value>Det bliver lavet som godkendt. Jeg skriver de automatiske tests nu.</value>
   </data>
-  <data name="Waiting for the license from bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
-    <value>Venter på licensen fra bitfabric.co. bit gemmer den i projektet, så snart den er lavet.</value>
+  <data name="Waiting for the license from app.bitfabric.co. bit saves it in the project as soon as it's made." xml:space="preserve">
+    <value>Venter på licensen fra app.bitfabric.co. bit gemmer den i projektet, så snart den er lavet.</value>
   </data>
   <data name="Open the page again" xml:space="preserve">
     <value>Åbn siden igen</value>
@@ -166,8 +166,8 @@
   <data name="No license came in 10 minutes" xml:space="preserve">
     <value>Der kom ingen licens inden for 10 minutter</value>
   </data>
-  <data name="Press the button again once bitfabric.co has made it." xml:space="preserve">
-    <value>Tryk på knappen igen, når bitfabric.co har lavet den.</value>
+  <data name="Press the button again once app.bitfabric.co has made it." xml:space="preserve">
+    <value>Tryk på knappen igen, når app.bitfabric.co har lavet den.</value>
   </data>
   <data name="Your project's free trial ends on {0}." xml:space="preserve">
     <value>Dit projekts gratis prøveperiode slutter {0}.</value>
@@ -187,14 +187,14 @@
   <data name="This project has no license yet." xml:space="preserve">
     <value>Projektet har ingen licens endnu.</value>
   </data>
-  <data name="Renew it before then on bitfabric.co." xml:space="preserve">
-    <value>Forny den inden da på bitfabric.co.</value>
+  <data name="Renew it before then on app.bitfabric.co." xml:space="preserve">
+    <value>Forny den inden da på app.bitfabric.co.</value>
   </data>
-  <data name="bit keeps working until {0}. Renew it on bitfabric.co." xml:space="preserve">
-    <value>bit virker fortsat indtil {0}. Forny den på bitfabric.co.</value>
+  <data name="bit keeps working until {0}. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>bit virker fortsat indtil {0}. Forny den på app.bitfabric.co.</value>
   </data>
-  <data name="bit's commands stop until it's renewed. Renew it on bitfabric.co." xml:space="preserve">
-    <value>bit-kommandoerne stopper, indtil den er fornyet. Forny den på bitfabric.co.</value>
+  <data name="bit's commands stop until it's renewed. Renew it on app.bitfabric.co." xml:space="preserve">
+    <value>bit-kommandoerne stopper, indtil den er fornyet. Forny den på app.bitfabric.co.</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Indstillinger</value>
@@ -541,11 +541,11 @@
   <data name="Renew its license" xml:space="preserve">
     <value>Forny dens licens</value>
   </data>
-  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on bitfabric.co." xml:space="preserve">
-    <value>Derefter kører {0} videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den inden da ved at logge ind på bitfabric.co.</value>
+  <data name="After that, {0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it before then by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>Derefter kører {0} videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den inden da ved at logge ind på app.bitfabric.co.</value>
   </data>
-  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on bitfabric.co." xml:space="preserve">
-    <value>{0} kører videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den ved at logge ind på bitfabric.co.</value>
+  <data name="{0} keeps running, but adding a feature, fixing a bug or releasing a new version needs its license. Get it by signing in on app.bitfabric.co." xml:space="preserve">
+    <value>{0} kører videre, men at tilføje en funktion, rette en fejl eller udgive en ny version kræver dens licens. Få den ved at logge ind på app.bitfabric.co.</value>
   </data>
   <data name="It's free if {0} is your first project with bit Fabric." xml:space="preserve">
     <value>Den er gratis, hvis {0} er dit første projekt med bit Fabric.</value>

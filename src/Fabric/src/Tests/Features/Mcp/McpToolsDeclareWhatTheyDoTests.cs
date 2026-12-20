@@ -63,7 +63,7 @@ public class McpToolsDeclareWhatTheyDoTests
             var text = result.Content.OfType<TextContentBlock>().First().Text;
 
             Assert.AreNotEqual(true, result.IsError, $"The tool call failed: '{text}'.");
-            Assert.Contains(PageUrls.Terms, text, $"The tool must list the app's pages: '{text}'.");
+            Assert.Contains(PageUrls.Projects, text, $"The tool must list the app's pages: '{text}'.");
         }
 
         // The address under the api version the controllers carry: the same chatbot tools, still none of /dev-mcp's.
