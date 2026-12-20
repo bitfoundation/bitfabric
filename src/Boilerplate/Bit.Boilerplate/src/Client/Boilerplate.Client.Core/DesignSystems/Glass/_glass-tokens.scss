@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "sass:list";
 @use "sass:map";
 @use "sass:math";
@@ -8,6 +9,53 @@
 
 @function glass($role) {
     @return var(--glass-#{$role});
+}
+
+@function glass-luminance($color) {
+    $luminance: 0;
+    @each $channel, $weight in ("red": 0.2126, "green": 0.7152, "blue": 0.0722) {
+        $value: math.div(color.channel($color, $channel, $space: rgb), 255);
+        @if $value <= 0.04045 {
+            $value: math.div($value, 12.92);
+        }
+        @else {
+            $value: math.pow(math.div($value + 0.055, 1.055), 2.4);
+        }
+        $luminance: $luminance + $value * $weight;
+    }
+    @return $luminance;
+}
+
+@function glass-contrast($a, $b) {
+    $la: glass-luminance($a);
+    $lb: glass-luminance($b);
+    @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+// A color for text and icons: moved toward black in light and toward white in dark until it reads 4.5:1 on $surface, by
+// default the one text sits on that is nearest to it, a pressed fill in light (#CECED4) and a hovered tinted card in
+// dark (#4B4B4F).
+@function glass-text($color, $theme, $surface: null) {
+    $toward: #000000;
+    $nearest: #CECED4;
+    @if $theme == 2 {
+        $toward: #FFFFFF;
+        $nearest: #4B4B4F;
+    }
+    @if not $surface {
+        $surface: $nearest;
+    }
+    $weight: 0%;
+    @while $weight < 100% and glass-contrast(glass-mix($toward, $color, $weight), $surface) < 4.5 {
+        $weight: $weight + 1%;
+    }
+    @return glass-mix($toward, $color, $weight);
+}
+
+// color.mix with whole channels, so the result is written as a hex color.
+@function glass-mix($a, $b, $weight) {
+    $mixed: color.mix($a, $b, $weight);
+    @return rgb(math.round(color.channel($mixed, "red", $space: rgb)), math.round(color.channel($mixed, "green", $space: rgb)), math.round(color.channel($mixed, "blue", $space: rgb)));
 }
 
 // $theme is 1 for light and 2 for dark; increased contrast adds 2.
@@ -28,7 +76,8 @@
         --glass-bg-2: #FFFFFF;
         --glass-bg-3: #F2F2F7;
         --glass-label: #000000;
-        --glass-label-2: rgb(60 60 67 / 0.6);
+        // 80% where iOS has 60%, which reads 3.3:1 on the grouped page: so it reads 4.5:1 on its strongest fill too.
+        --glass-label-2: rgb(60 60 67 / 0.8);
         --glass-label-3: rgb(60 60 67 / 0.3);
         --glass-label-4: rgb(60 60 67 / 0.18);
         --glass-fill: rgb(120 120 128 / 0.2);
@@ -39,9 +88,11 @@
         --glass-separator-opaque: #C6C6C8;
         // Labels on Liquid Glass are opaque, so they read over whatever is behind it.
         --glass-on-glass: #1A1A1A;
-        --glass-on-glass-2: #727272;
+        --glass-on-glass-2: #616161;
         --glass-on-glass-3: #BFBFBF;
         --glass-pressed: rgb(0 0 0 / 0.08);
+        // What a hovered or pressed color moves toward, so both its label and its text gain contrast.
+        --glass-shade: #000000;
         --glass-elevated: #FFFFFF;
         --glass-sidebar: #FAFAFA;
         --glass-segment-selected: #FFFFFF;
@@ -64,12 +115,14 @@
         --glass-separator: rgb(255 255 255 / 0.12);
         --glass-separator-opaque: #38383A;
         --glass-on-glass: #EDEDED;
-        --glass-on-glass-2: #8A8A8A;
+        --glass-on-glass-2: #9C9C9C;
         --glass-on-glass-3: #404040;
         --glass-pressed: rgb(255 255 255 / 0.1);
+        --glass-shade: #FFFFFF;
         --glass-elevated: #2C2C2E;
         --glass-sidebar: #1C1C1E;
-        --glass-segment-selected: #636366;
+        // Apple's Gray 3, a step darker than the kit's #636366, so a colored label on it reads 4.5:1 too.
+        --glass-segment-selected: #48484A;
         --glass-field: rgb(255 255 255 / 0.05);
         --glass-field-border: rgb(255 255 255 / 0.1);
     }
@@ -78,13 +131,19 @@
 @mixin glass-tint($accent, $theme) {
     $tints: map.get($glass-tints, $accent);
 
+    // The tint as text and icons reads 4.5:1 on every surface, and on the tint's own fill of a checked or selected
+    // control too; a prominent fill keeps the accent itself.
     @if $theme == 1 {
-        --glass-tint: #{list.nth($tints, 1)};
+        $tint: glass-text(list.nth($tints, 1), 1);
+        --glass-tint: #{$tint};
+        --glass-tint-on-tint: #{glass-text($tint, 1, glass-mix($tint, #F2F2F7, 34%))};
         --glass-tint-fill: #{list.nth($tints, 1)};
         --glass-on-tint: #FFFFFF;
     }
     @else {
-        --glass-tint: #{list.nth($tints, 2)};
+        $tint: glass-text(list.nth($tints, 2), 2);
+        --glass-tint: #{$tint};
+        --glass-tint-on-tint: #{glass-text($tint, 2, glass-mix($tint, #1C1C1E, 34%))};
         --glass-tint-fill: #{list.nth($tints, 3)};
         --glass-on-tint: #000000;
     }
@@ -94,8 +153,8 @@
 // one, so the mapping wins with !important: https://github.com/bitfoundation/bitplatform/issues/15825
 @mixin glass-bit-color-family($name, $fill, $on, $fg) {
     --bit-clr-#{$name}: #{$fill} !important;
-    --bit-clr-#{$name}-hover: color-mix(in srgb, #{$fill} 92%, #000000) !important;
-    --bit-clr-#{$name}-active: color-mix(in srgb, #{$fill} 84%, #000000) !important;
+    --bit-clr-#{$name}-hover: color-mix(in srgb, #{$fill} 92%, #{glass(shade)}) !important;
+    --bit-clr-#{$name}-active: color-mix(in srgb, #{$fill} 84%, #{glass(shade)}) !important;
     --bit-clr-#{$name}-dark: color-mix(in srgb, #{$fill} 80%, #000000) !important;
     --bit-clr-#{$name}-dark-hover: color-mix(in srgb, #{$fill} 74%, #000000) !important;
     --bit-clr-#{$name}-dark-active: color-mix(in srgb, #{$fill} 70%, #000000) !important;
@@ -119,23 +178,24 @@
     --bit-clr-#{$name}-focus: color-mix(in srgb, #{glass(tint)} 50%, transparent) !important;
 }
 
-// The system colors for the status roles, their text on a surface in the increased-contrast variant so it reads at 4.5:1,
-// and a light tint of each for a message's card.
+// The system colors for the status roles, each filling under a label that reads at 4.5:1, its text on a surface read at
+// 4.5:1 too, and a light tint of each for a message's card.
 @mixin glass-bit-colors {
     // In dark the tint is light, so what sits on it is black; a prominent button keeps its white label on --glass-tint-fill.
     @include glass-bit-color-family(pri, glass(tint), glass(on-tint), glass(tint));
     @include glass-bit-color-family(sec, glass(fill-3), glass(tint), glass(label-2));
-    @include glass-bit-color-family(ter, glass(indigo), #FFFFFF, glass(indigo));
-    @include glass-bit-color-family(err, glass(red), #FFFFFF, glass(red-text));
-    @include glass-bit-color-family(suc, glass(green), #FFFFFF, glass(green-text));
-    @include glass-bit-color-family(wrn, glass(yellow), #000000, glass(yellow-text));
-    @include glass-bit-color-family(swr, glass(orange), #000000, glass(orange-text));
-    @include glass-bit-color-family(inf, glass(gray), #FFFFFF, glass(label-2));
-    --bit-clr-req: #{glass(red)} !important;
+    @include glass-bit-color-family(ter, glass(indigo-fill), glass(on-indigo), glass(indigo-text));
+    @include glass-bit-color-family(err, glass(red-fill), glass(on-red), glass(red-text));
+    @include glass-bit-color-family(suc, glass(green-fill), glass(on-green), glass(green-text));
+    @include glass-bit-color-family(wrn, glass(yellow-fill), glass(on-yellow), glass(yellow-text));
+    @include glass-bit-color-family(swr, glass(orange-fill), glass(on-orange), glass(orange-text));
+    @include glass-bit-color-family(inf, glass(gray-fill), glass(on-gray), glass(label-2));
+    --bit-clr-req: #{glass(red-text)} !important;
 
     @include glass-bit-neutral(fg-pri, glass(label), glass(label), glass(label));
     @include glass-bit-neutral(fg-sec, glass(label-2), glass(label), glass(label));
-    @include glass-bit-neutral(fg-ter, glass(label-3), glass(label-2), glass(label-2));
+    // bit sets text in its tertiary foreground, so it is the secondary label; the tertiary one stays for disabled text.
+    @include glass-bit-neutral(fg-ter, glass(label-2), glass(label), glass(label));
     --bit-clr-fg-dis: #{glass(label-3)} !important;
 
     @include glass-bit-neutral(bg-pri, glass(bg), color-mix(in srgb, #{glass(bg)}, #{glass(label)} 4%), color-mix(in srgb, #{glass(bg)}, #{glass(label)} 8%));
@@ -153,10 +213,28 @@
     --bit-clr-tooltip-fg: #{glass(label)} !important;
 }
 
-// Each system color's text on a surface: its increased-contrast variant, which reads at 4.5:1 where the plain one doesn't.
+// The system colors a white label sits on in light; yellow and orange carry a black one.
+$glass-white-labels: "red", "green", "indigo", "gray";
+
+// Each system color's text on a surface: its increased-contrast variant, moved until it reads 4.5:1 on every surface. Its
+// fill under a label, which bit also sets text and icons in: in light the increased-contrast variant, which stands 3:1
+// from the page, under black, and moved like the text under white; in dark the plain color under black.
 @mixin glass-status-text($theme) {
     @each $name, $values in $glass-system-colors {
-        --glass-#{$name}-text: #{list.nth($values, $theme + 2)};
+        $text: glass-text(list.nth($values, $theme + 2), $theme);
+        --glass-#{$name}-text: #{$text};
+        @if $theme == 1 and list.index($glass-white-labels, $name) {
+            --glass-#{$name}-fill: #{$text};
+            --glass-on-#{$name}: #FFFFFF;
+        }
+        @else if $theme == 1 {
+            --glass-#{$name}-fill: #{list.nth($values, 3)};
+            --glass-on-#{$name}: #000000;
+        }
+        @else {
+            --glass-#{$name}-fill: #{glass($name)};
+            --glass-on-#{$name}: #000000;
+        }
     }
 }
 

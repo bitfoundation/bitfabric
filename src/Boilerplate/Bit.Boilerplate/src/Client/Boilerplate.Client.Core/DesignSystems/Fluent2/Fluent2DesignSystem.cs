@@ -32,6 +32,7 @@ public static class Fluent2DesignSystem
             new BitMenuButtonParams { Classes = new() { Callout = "fluent2-menu-popup", ItemButton = "fluent2-list-item" } },
             new BitCheckboxParams { Classes = new() { Box = "fluent2-checkbox-box" } },
             new BitToggleParams { Classes = new() { Button = "fluent2-toggle-track" } },
+            new BitTagParams { Classes = new() { Selected = "fluent2-tag-selected" } },
             new BitMessageParams
             {
                 Variant = BitVariant.Outline,
