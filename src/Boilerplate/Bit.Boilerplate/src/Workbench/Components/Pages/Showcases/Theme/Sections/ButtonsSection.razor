@@ -1,4 +1,5 @@
 @inherits WorkbenchComponentBase
+@using Boilerplate.Client.Core.Components.Pages.Identity.Components
 
 <ThemeSection Id="buttons" Title="@Localizer[nameof(WorkbenchStrings.ThemeButtons)]">
     @foreach (var variant in Enum.GetValues<BitVariant>())
@@ -51,6 +52,20 @@
             </StateSample>
         </ComponentStates>
     }
+
+    @* The sign-in page's provider buttons: the app's own logo inside a BitButton, which takes the button's color in each state.
+       The span is what this page's styles reach the button through, to draw it the size the sign-in page does. *@
+    <ComponentStates Name="ExternalSignInButton">
+        @foreach (var (nameKey, force) in ThemeSamples.InteractionStates)
+        {
+            <StateSample NameKey="@nameKey" Force="@force">
+                <span class="sign-in-sample"><ExternalSignInButton Title="@GoogleText"><GoogleIcon /></ExternalSignInButton></span>
+            </StateSample>
+        }
+        <StateSample NameKey="@nameof(WorkbenchStrings.ThemeDisabled)">
+            <span class="sign-in-sample"><ExternalSignInButton Title="@GoogleText" IsWaiting><GoogleIcon /></ExternalSignInButton></span>
+        </StateSample>
+    </ComponentStates>
 
     <ComponentStates Name="BitButton" Wide>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeButtonsWithASecondLine)]">

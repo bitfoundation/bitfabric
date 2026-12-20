@@ -1,4 +1,5 @@
 @import '../../../../../../Client/Boilerplate.Client.Core/Styles/abstracts/_bit-css-variables.scss';
+@import '../../../../../../Client/Boilerplate.Client.Core/Components/Pages/Identity/Components/external-sign-in-button';
 
 // The floating button is pinned to the stage, which doesn't scroll, rather than to the box that does.
 .scroll-top-stage {
@@ -16,4 +17,8 @@
     padding: 0.5rem 0.75rem;
     font-size: $bit-typography-fs-sm;
     border-bottom: 1px solid $bit-color-border-tertiary;
+}
+
+.sign-in-sample ::deep .external-sign-in-button {
+    @include external-sign-in-button;
 }

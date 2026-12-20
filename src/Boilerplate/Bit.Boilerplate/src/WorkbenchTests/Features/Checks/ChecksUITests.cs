@@ -114,6 +114,41 @@ public class ChecksUITests : WorkbenchPageTest
         await Expect(AccessibilityTitle).ToHaveTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.AccessibilityFindings, impacts.Count));
     }
 
+    /// <summary>
+    /// axe-core measures text only, and as the page shows it: an icon that fades into its control once the control is
+    /// hovered or pressed, as a logo in the text color did on an outline button that fills with that color, is the
+    /// Workbench's own finding, whether the icon is drawn or a font's glyph. The steady button and the disabled one aren't counted.
+    /// </summary>
+    [TestMethod, OnDesktops]
+    public async Task AnIconThatFadesIntoItsHoveredControl_Should_BeFound(WorkbenchSurface surface)
+    {
+        await OpenChecks();
+
+        await AddToTheView("""
+            <style>
+                .icons { background: #fff; padding: 8px; }
+                .icons button { background: transparent; border: 1px solid #222; }
+                .icons .fading:hover { background: #222; }
+                .icons .glyph { color: #222; }
+                .icons .glyph::before { content: '\2605'; }
+            </style>
+            <div class='icons'>
+                <button class='fading' aria-label='Fading'><svg width='16' height='16' viewBox='0 0 16 16'><path fill='#222' d='M2 2h12v12H2z'/></svg></button>
+                <button class='fading' aria-label='Fading glyph'><i class='glyph'></i></button>
+                <button class='steady' aria-label='Steady'><svg width='16' height='16' viewBox='0 0 16 16'><path fill='#222' d='M2 2h12v12H2z'/></svg></button>
+                <button class='fading' aria-label='Disabled' disabled><svg width='16' height='16' viewBox='0 0 16 16'><path fill='#222' d='M2 2h12v12H2z'/></svg></button>
+            </div>
+            """);
+
+        await RunTheChecks();
+
+        var finding = Panel.Locator(".finding").Filter(new() { HasText = "Icons in controls" });
+
+        await Expect(finding.Locator(".impact")).ToHaveTextAsync(WorkbenchStrings.ImpactSerious);
+        await Expect(finding.Locator(".count")).ToHaveTextAsync("× 2");
+        await Expect(finding.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.LearnMore })).ToHaveAttributeAsync("href", new Regex("non-text-contrast"));
+    }
+
     [TestMethod, OnDesktops]
     public async Task ShowOnPage_Should_ScrollToTheElementAndFlashIt(WorkbenchSurface surface)
     {
@@ -295,7 +330,8 @@ public class ChecksUITests : WorkbenchPageTest
         // The tab shown at the start is checked first, then every other one in turn.
         var tabs = WorkbenchPageCatalog.Find("theme")!.Switches.Single(pageSwitch => pageSwitch.Key == "section").Options;
         var inTurn = tabs.Where(tab => tab.Value == "pickers").Concat(tabs.Where(tab => tab.Value != "pickers")).ToArray();
-        var findings = Panel.Locator(".finding");
+        // The Workbench's own checks, which the stand-in doesn't replace, can find something too; only the stand-in's findings are counted.
+        var findings = Panel.Locator(".finding").Filter(new() { Has = Page.Locator("a.help[href='https://example.com']") });
 
         await Expect(findings.Locator(".where")).ToHaveTextAsync([.. inTurn.Select(tab => WorkbenchStrings.ResourceManager.GetString(tab.TextKey, CultureInfo.InvariantCulture)!)]);
         await Expect(findings.Locator(".finding-text")).ToContainTextAsync([.. inTurn.Select(tab => tab.Value)]);

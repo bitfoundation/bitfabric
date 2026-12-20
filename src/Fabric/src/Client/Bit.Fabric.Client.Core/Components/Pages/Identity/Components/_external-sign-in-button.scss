@@ -1,0 +1,14 @@
+@import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+// An icon button of the design system's large size: a square of its control height around a logo of its icon size.
+@mixin external-sign-in-button {
+    width: $bit-size-control-lg;
+    height: $bit-size-control-lg;
+    --bit-Button-padding: 0;
+    --bit-Button-min-width: auto;
+
+    svg {
+        width: $bit-size-icon-lg;
+        height: $bit-size-icon-lg;
+    }
+}

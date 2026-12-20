@@ -10,6 +10,8 @@ public partial class ButtonsSection
 
     private string SaveText => AppLocalizer[nameof(AppStrings.Save)];
 
+    private string GoogleText => AppLocalizer[nameof(AppStrings.GoogleSignInButtonText)];
+
     private string BackToTopText => Localizer[nameof(WorkbenchStrings.ThemeButtonsBackToTop)];
 
     private string FavoriteText => Localizer[nameof(WorkbenchStrings.ThemeFavorite)];
