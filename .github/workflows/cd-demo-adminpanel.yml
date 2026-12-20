@@ -471,10 +471,10 @@ jobs:
         GoogleClientId: ${{ env.GOOGLE_CLIENT_ID }}
         LinuxUpdate.FilesUrl: https://linux-adminpanel.bitfabric.co
 
-    # vpk makes the AppImage with mksquashfs, which it brings only for Windows.
+    # vpk makes the AppImage with mksquashfs, which it brings only for Windows, and Native AOT links the app with clang and zlib.
     - name: Install vpk
       run: |
-        sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools
+        sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools clang zlib1g-dev
         dotnet tool install vpk --version 1.3.39-g8d2844f --tool-path "$RUNNER_TEMP/vpk"
         echo "$RUNNER_TEMP/vpk" >> "$GITHUB_PATH"
 
@@ -488,7 +488,7 @@ jobs:
     - name: Publish
       run: |
           cd AdminPanel/src/Client/AdminPanel.Client.Linux
-          dotnet publish AdminPanel.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationId=${{ env.APP_BUNDLE_ID }} -p:PublishReadyToRun=true --self-contained
+          dotnet publish AdminPanel.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 -p:Version="${{ vars.APP_VERSION }}" -p:ApplicationId=${{ env.APP_BUNDLE_ID }} --self-contained
           vpk pack -u AdminPanel.Client.Linux -v "${{ vars.APP_VERSION }}" -p ./publish-result -e AdminPanel.Client.Linux -r linux-x64 --icon ./publish-result/appicon-256x256.png --packTitle 'AdminPanel'
 
     # An AppImage carries no signature Linux checks, so this attestation is how a user checks where it came from.

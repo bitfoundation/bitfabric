@@ -32,6 +32,16 @@
         <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
     </PropertyGroup>
 
+    <!-- A self-contained publish is Native AOT, which needs clang and zlib on the machine that builds it. Set PublishAot to
+         false to run the app on CoreCLR again, such as when a page fails with "missing native code or metadata". -->
+    <PropertyGroup Condition="'$(Environment)' != 'Development' And '$(SelfContained)' == 'true' And '$(PublishAot)' != 'false'">
+        <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+        <PublishAot>true</PublishAot>
+        <!-- The compiler's debug symbols, Boilerplate.Client.Linux.dbg, take three times the executable's size: they stay in obj,
+             out of the folder the AppImage is packed from. -->
+        <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    </PropertyGroup>
+
     <ItemGroup>
         <Compile Include="..\Boilerplate.Client.Maui\**\*.cs"
                  Exclude="..\Boilerplate.Client.Maui\Platforms\**;..\Boilerplate.Client.Maui\bin\**;..\Boilerplate.Client.Maui\obj\**;..\Boilerplate.Client.Maui\Infrastructure\Services\MauiAppUpdateService.cs"
@@ -95,6 +105,14 @@
         <CallTarget Targets="BuildCssFiles" />
         <ItemGroup>
             <Content Include="..\Boilerplate.Client.Maui\Components\**\*.razor.css" Exclude="@(Content);@(None)" />
+        </ItemGroup>
+    </Target>
+
+    <!-- Native AOT compiles in only this project's own satellite assemblies, so it adds the referenced projects' ones,
+         which hold AppStrings in every language but English. -->
+    <Target Name="AddReferencedSatelliteAssembliesToNativeAot" AfterTargets="_ComputeIlcCompileInputs">
+        <ItemGroup>
+            <IlcSatelliteAssembly Include="@(ResolvedFileToPublish)" Exclude="@(IlcSatelliteAssembly)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').EndsWith('.resources.dll'))" />
         </ItemGroup>
     </Target>
 

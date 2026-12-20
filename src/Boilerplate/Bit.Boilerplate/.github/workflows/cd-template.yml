@@ -882,7 +882,7 @@ jobs:
     if: false
     needs: ci
     runs-on: ubuntu-26.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
       id-token: write
@@ -928,24 +928,23 @@ jobs:
 #endif
           LinuxUpdate.FilesUrl: ${{ vars.LINUX_UPDATE_FILES_URL }}
 
-      # vpk makes the AppImage with mksquashfs, which it brings only for Windows.
-      - name: Install squashfs-tools
+      # vpk makes the AppImage with mksquashfs, which it brings only for Windows, and Native AOT links the app with clang and zlib.
+      - name: Install squashfs-tools, clang and zlib
         timeout-minutes: 5
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq squashfs-tools clang zlib1g-dev
 
       - name: Publish
-        timeout-minutes: 20
+        timeout-minutes: 40
         env:
           # Read from the environment, so no character of the title is read as part of the script.
           APP_TITLE: ${{ vars.APP_TITLE }}
           BUILD_NUMBER: ${{ inputs.ENV_NAME != 'Production' && github.run_number || '' }}
           # vpk runs on .NET 10, and the runner may have only the .NET the project builds with.
           DOTNET_ROLL_FORWARD: Major
-        # Trimming leaves .NET's own assemblies without their precompiled code, so without ReadyToRun every method is
-        # compiled as the app starts, and its first page takes almost twice as long.
+        # A self-contained publish is Native AOT, which the project file sets, so the app starts fastest.
         run: |
           cd src/Client/Boilerplate.Client.Linux
-          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:PublishReadyToRun=true -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
+          dotnet publish Boilerplate.Client.Linux.csproj -c Release -o ./publish-result -r linux-x64 --self-contained -p:ApplicationId=${{ vars.APP_ID }} -p:Environment=${{ inputs.ENV_NAME }}
           version=$(dotnet msbuild Boilerplate.Client.Linux.csproj -getProperty:Version)
           if [ -n "$BUILD_NUMBER" ]; then version="$version-build.$BUILD_NUMBER"; fi
           # Every environment's executable but Production's is named after it, such as Boilerplate.Client.Linux.Test.
