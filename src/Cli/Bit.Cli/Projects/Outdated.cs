@@ -121,11 +121,13 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
     private static readonly string[] skippedFolders = ["bin", "obj", "node_modules", ".git", ".vs", "artifacts"];
 
-    public IReadOnlyList<Pin> ReadPins(bool includeGitHubFolderAbove = true)
+    /// <summary>The pins of the project's own files, not those of build output, of what git ignores or of a working tree inside it.</summary>
+    public async Task<IReadOnlyList<Pin>> ReadPinsAsync(CancellationToken cancellationToken, bool includeGitHubFolderAbove = true)
     {
+        var leftOut = await LeftOutPaths.ReadAsync(cli, folder, cancellationToken);
         var pins = new List<Pin>();
 
-        foreach (var file in Files(folder, "*.props", "*.targets", "*.csproj", "*.fsproj", "dotnet-tools.json", "global.json", "package.json"))
+        foreach (var file in Files(folder, leftOut, "*.props", "*.targets", "*.csproj", "*.fsproj", "dotnet-tools.json", "global.json", "package.json"))
         {
             var name = Path.GetFileName(file);
             var lines = ReadLines(file);
@@ -150,7 +152,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
 
         foreach (var workflows in GitHubFolders(includeGitHubFolderAbove))
         {
-            foreach (var file in Files(workflows, "*.yml", "*.yaml"))
+            foreach (var file in Files(workflows, leftOut, "*.yml", "*.yaml"))
             {
                 pins.AddRange(ActionPins(file, ReadLines(file)));
             }
@@ -224,7 +226,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
     /// <summary>The folder a hold's In column is relative to: the one that holds the .github folder.</summary>
     public static string HoldsRoot(Hold hold) => Path.GetDirectoryName(Path.GetDirectoryName(hold.File)!)!;
 
-    /// <param name="pins">The pins <see cref="ReadPins"/> found.</param>
+    /// <param name="pins">The pins <see cref="ReadPinsAsync"/> found.</param>
     /// <param name="includePrerelease">Compare stable pins with prereleases too.</param>
     /// <param name="progress">Told how far it got.</param>
     /// <param name="cancellationToken">Ends the lookups.</param>
@@ -785,7 +787,7 @@ public sealed partial class Outdated(CliServices cli, string folder)
         }
     }
 
-    private static IEnumerable<string> Files(string root, params string[] patterns)
+    private static IEnumerable<string> Files(string root, LeftOutPaths leftOut, params string[] patterns)
     {
         var pending = new Stack<string>([root]);
 
@@ -804,12 +806,12 @@ public sealed partial class Outdated(CliServices cli, string folder)
                 continue;
             }
 
-            foreach (var file in files.Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal))
+            foreach (var file in files.Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal).Where(file => leftOut.Contains(file) is false))
             {
                 yield return file;
             }
 
-            foreach (var child in children.OrderDescending(StringComparer.Ordinal).Where(child => skippedFolders.Contains(Path.GetFileName(child), StringComparer.OrdinalIgnoreCase) is false))
+            foreach (var child in children.OrderDescending(StringComparer.Ordinal).Where(child => skippedFolders.Contains(Path.GetFileName(child), StringComparer.OrdinalIgnoreCase) is false && ProjectContext.IsWorkingTree(child) is false && leftOut.Contains(child) is false))
             {
                 pending.Push(child);
             }
