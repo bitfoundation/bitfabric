@@ -283,6 +283,39 @@ public class ActivityLogTests
     }
 
     [TestMethod]
+    public async Task AUserGroupsHistoryStartsWithItsCreation()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var (_, globalAdminGrant) = await SignInGlobalAdmin(adminClient);
+        await using var _ = globalAdminGrant;
+
+        var roles = adminClient.GetController<IRoleManagementController>();
+
+        // Without an id, as the User groups page sends it, so on PostgreSQL and SQL Server the database would make one.
+        var group = await roles.Create(new() { Name = $"history-{Guid.NewGuid():N}" }, cancellationToken);
+
+        try
+        {
+            group.Name = $"renamed-{Guid.NewGuid():N}";
+            await roles.Update(group, cancellationToken);
+
+            var history = (await adminClient.GetController<IAuditController>().GetItemHistory(AuditItemType.UserGroup, group.Id.ToString(), cancellationToken)).Items!;
+
+            Assert.Contains(row => row.Action is AuditAction.Updated, history, "The control: renaming the group wrote no row of it.");
+            Assert.Contains(row => row.Action is AuditAction.Created, history, "The user group's history doesn't start with its creation.");
+        }
+        finally
+        {
+            await roles.Delete(group.Id, CancellationToken.None);
+        }
+    }
+
+    [TestMethod]
     public async Task AWrongPasswordWhenAskingForTheSecondFactorIsAFailedSignInItsOwnerSees()
     {
         var cancellationToken = TestContext.CancellationToken;
