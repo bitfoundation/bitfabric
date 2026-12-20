@@ -52,13 +52,20 @@ public static class WebApplicationExtensions
             var otlpOrigin = app.Configuration.GetBrowserOtlpEndpoint()?.Endpoint.GetLeftPart(UriPartial.Authority);
             var telemetryOrigins = "https://*.applicationinsights.azure.com https://dc.services.visualstudio.com";
 
+            // The assistant's: its hub, the images it shows and every request of its features go to the api
+            var api = app.Services.GetRequiredService<LandingAddresses>().Api;
+            var apiOrigin = api.GetLeftPart(UriPartial.Authority);
+            var apiSocketOrigin = $"{(api.Scheme == Uri.UriSchemeHttps ? Uri.UriSchemeWss : Uri.UriSchemeWs)}://{api.Authority}";
+
             var csp = string.Join(' ',
                 "default-src 'self';",
                 "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';",
                 "style-src 'self' 'unsafe-inline';",
-                "img-src 'self' data: blob:;",
+                $"img-src 'self' data: blob: {apiOrigin};",
                 "font-src 'self';",
-                $"connect-src 'self' {telemetryOrigins}{(otlpOrigin is null ? null : $" {otlpOrigin}")};",
+                $"connect-src 'self' {apiOrigin} {apiSocketOrigin} {telemetryOrigins}{(otlpOrigin is null ? null : $" {otlpOrigin}")};",
+                // An answer read aloud plays from a blob, after the silent data: clip its click plays to let a phone play it
+                "media-src 'self' blob: data:;",
                 "frame-src https://www.openstreetmap.org;",
                 "object-src 'none';",
                 "frame-ancestors 'self';",
@@ -81,7 +88,8 @@ public static class WebApplicationExtensions
                     headers.XContentTypeOptions = "nosniff";
                     headers.XFrameOptions = "SAMEORIGIN";
                     headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(), payment=(), usb=(), display-capture=()";
+                    // The assistant's dictation and voice calls use the microphone
+                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(self), payment=(), usb=(), display-capture=()";
                     headers["Cross-Origin-Opener-Policy"] = "same-origin";
 
                     if (headers.ContentType.ToString().StartsWith("text/html", StringComparison.OrdinalIgnoreCase))

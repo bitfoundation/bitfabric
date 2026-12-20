@@ -1,6 +1,5 @@
 @* [mirror] the AI chat's button and panel - keep in sync with: *@
 @* - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppAiChatPanel.razor *@
-@using Bit.Fabric.LandingPage.Client.Components.Layout.Assistant
 @inherits LandingComponentBase
 
 <BitMediaQuery ScreenQuery="BitScreenQuery.LtSm" OnChange="isMatched => isSmallScreen = isMatched" />
@@ -46,7 +45,7 @@
                                IconName="@BitIconName.Delete"
                                OnClick="WrapHandled(ClearChat)"
                                Color="BitColor.SecondaryBackground"
-                               Disabled="chat is null"
+                               Disabled="Chat is null"
                                Title="@Localizer[nameof(LandingStrings.Clear)]"
                                AriaLabel="@Localizer[nameof(LandingStrings.Clear)]" />
 
@@ -62,10 +61,10 @@
             </Header>
             <Body>
                 <div class="body" onpointerdown="event.stopPropagation()">
-                    @* Built on Bit.BlazorUI.AI and SignalR, so it renders only once EnsureLoaded has loaded them. *@
+                    @* Built on Bit.BlazorUI.AI and SignalR, so it renders only once EnsureLoaded has loaded them, by a type only ChatType names. *@
                     @if (isLoaded)
                     {
-                        <LandingAssistantChat @ref="chat" InitialPrompt="@initialPrompt" InitialEvaluation="initialEvaluation" OnVoiceCallChanged="HandleOnVoiceCallChanged" />
+                        <DynamicComponent @ref="chatComponent" Type="ChatType()" Parameters="ChatParameters()" />
                     }
                     else if (hasFailed)
                     {
