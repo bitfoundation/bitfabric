@@ -1,7 +1,7 @@
 namespace Bit.Fabric.E2ETests.Features.CodeSigning;
 
 /// <summary>The installed Windows app is signed, so Windows trusts it, and names the commit it was built from.</summary>
-[TestClass, TestCategory(TestCategories.Windows), Retry(2)]
+[TestClass, TestCategory(TestCategories.Windows), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WindowsCodeSigningTests
 {
     [TestMethod]

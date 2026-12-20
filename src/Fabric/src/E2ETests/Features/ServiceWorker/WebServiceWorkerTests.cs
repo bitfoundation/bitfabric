@@ -4,7 +4,7 @@ namespace Bit.Fabric.E2ETests.Features.ServiceWorker;
 /// The PWA as the deployment serves it. It is there for installing, updating and push, not for working offline (See
 /// service-worker.published.js' AlwaysPrerender), so what is checked is that its asset lists name only what the site serves.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Web), Retry(2)]
+[TestClass, TestCategory(TestCategories.Web), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WebServiceWorkerTests : AppTestBase
 {
     /// <summary>

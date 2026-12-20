@@ -59,7 +59,7 @@ public partial class ClientIpForwardingTests : AppTestBase
     }
 
     /// <summary>The page's document alone, so nothing but the server-side render asks the api.</summary>
-    [TestMethod, TestCategory(TestCategories.Web)]
+    [TestMethod, TestCategory(TestCategories.Web), TestCategory(TestCategories.ReadOnly)]
     public async Task PrerenderedDiagnosticPage_Should_ReportTheBrowsersPublicIp_AndAnAnonymousCaller()
     {
         var publicIps = await PublicIpProvider.ResolveFromBrowser(Context);

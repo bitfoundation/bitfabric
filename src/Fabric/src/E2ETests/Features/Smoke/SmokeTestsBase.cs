@@ -8,7 +8,8 @@ public abstract class SmokeTestsBase : AppTestBase
 {
     /// <summary>
     /// Waits for AppShell's shell, then opens the header's account menu: prerendered html shows both without a .NET app
-    /// behind them, but only a booted app handles the click.
+    /// behind them, but only a booted app handles the click. On the About page: the app's address leads a signed-out
+    /// visitor to the sign-in page, whose header has no account menu (See StartPage).
     /// </summary>
     [TestMethod]
     public virtual async Task App_Should_BecomeInteractive()
@@ -16,6 +17,8 @@ public abstract class SmokeTestsBase : AppTestBase
         var page = await OpenApp();
 
         await WaitUntilInteractive(page);
+
+        await GoToWhenInteractive(page, PageUrls.About);
 
         await OpenAppMenu(page);
 

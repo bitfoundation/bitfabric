@@ -7,7 +7,7 @@ namespace Bit.Fabric.E2ETests.Features.AppUpdate;
 /// leaves it, and the feed still serves a downloadable full release, no older than what is installed. Applying an update
 /// is not driven here: it replaces the machine's installation, and Velopack restarts the app to finish.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Windows), Retry(2)]
+[TestClass, TestCategory(TestCategories.Windows), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WindowsAppUpdateFeedTests
 {
     private const string releasesFile = "releases.win.json";
