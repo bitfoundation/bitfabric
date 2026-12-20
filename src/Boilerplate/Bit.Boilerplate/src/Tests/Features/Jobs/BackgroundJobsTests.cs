@@ -60,7 +60,7 @@ public class BackgroundJobsTests
         Assert.Contains("Your code is 482910", details.Arguments);
         Assert.AreEqual("Scheduled", details.History[0].State);
 
-        var read = await AuditRow(server, AuditAction.Viewed, soon);
+        var read = await AuditRow(server, adminId, AuditAction.Viewed, soon);
         Assert.AreEqual("EmailServiceJobsRunner.SendEmailJob", read.ItemTitle);
         //#if (multitenant == true)
         Assert.IsNull(read.TenantId, "Jobs belong to no tenant: the row is in the whole app's log.");
@@ -70,7 +70,7 @@ public class BackgroundJobsTests
         var deleted = await jobs.GetJobs(BackgroundJobState.Deleted, 0, 20, null, cancellationToken);
         Assert.Contains(later, deleted.Items!.Select(job => job.Id).ToArray());
         Assert.AreEqual(1, (await jobs.GetOverview(cancellationToken)).Scheduled);
-        await AuditRow(server, AuditAction.Deleted, later);
+        await AuditRow(server, adminId, AuditAction.Deleted, later);
 
         var recurring = await jobs.GetRecurringJobs(cancellationToken);
         var sessions = recurring.Single(job => job.Id == UserSessionsRetentionJobRunner.RecurringJobId);
@@ -80,7 +80,7 @@ public class BackgroundJobsTests
         await jobs.RunRecurringJob(UserSessionsRetentionJobRunner.RecurringJobId, cancellationToken);
         var run = await server.WaitForBackgroundJob<UserSessionsRetentionJobRunner>(null, cancellationToken);
         await server.WaitForBackgroundJobToSucceed(run.Id, cancellationToken);
-        Assert.AreEqual("UserSessionsRetentionJobRunner.EnforceRetention", (await AuditRow(server, AuditAction.Created, run.Id)).ItemTitle);
+        Assert.AreEqual("UserSessionsRetentionJobRunner.EnforceRetention", (await AuditRow(server, adminId, AuditAction.Created, run.Id)).ItemTitle);
 
         Assert.IsNull(await jobs.GetJob("no-such-job", cancellationToken));
         Assert.HasCount(24, (await jobs.GetHistory(BackgroundJobsPeriod.Day, cancellationToken)).Starts);
@@ -109,7 +109,7 @@ public class BackgroundJobsTests
         await jobs.Retry([failed], cancellationToken);
         await WaitForState(server, failed, SucceededState.StateName);
 
-        var retried = await AuditRow(server, AuditAction.Updated, failed);
+        var retried = await AuditRow(server, adminId, AuditAction.Updated, failed);
         Assert.AreEqual("FailsOnce.Run", retried.ItemTitle);
         var change = retried.Changes.Single();
         Assert.AreEqual(("JobState", FailedState.StateName, EnqueuedState.StateName), (change.Field, change.Before, change.After));
@@ -156,13 +156,16 @@ public class BackgroundJobsTests
         Assert.AreEqual(HttpStatusCode.NotFound, dashboard.StatusCode);
     }
 
-    /// <summary>The one row of the activity log about the job that the action wrote.</summary>
-    private async Task<AuditEntry> AuditRow(AppTestServer server, AuditAction action, string jobId)
+    /// <summary>
+    /// The one row the test's admin wrote in the activity log about the job: every test server's Hangfire numbers its jobs
+    /// from 1 again, while the database keeps the rows of earlier runs.
+    /// </summary>
+    private async Task<AuditEntry> AuditRow(AppTestServer server, Guid adminId, AuditAction action, string jobId)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();
 
         return await scope.ServiceProvider.GetRequiredService<AppDbContext>().AuditEntries.IgnoreQueryFilters()
-            .SingleAsync(entry => entry.ItemType == AuditItemType.BackgroundJob && entry.Action == action && entry.ItemId == jobId, TestContext.CancellationToken);
+            .SingleAsync(entry => entry.ItemType == AuditItemType.BackgroundJob && entry.Action == action && entry.ItemId == jobId && entry.UserId == adminId, TestContext.CancellationToken);
     }
 
     private async Task WaitForState(AppTestServer server, string jobId, string state)
