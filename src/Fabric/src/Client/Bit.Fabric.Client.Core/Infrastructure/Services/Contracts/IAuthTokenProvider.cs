@@ -11,7 +11,7 @@ public interface IAuthTokenProvider
     public static bool IsTokenStorageKey(string key) => key is "access_token" or "refresh_token" or "pin_lock" or "user_sessions" or "temp_user_sessions";
 
     private const string RoleType = "role";
-    private const string NameType = "name";
+    private const string NameType = "unique_name";
 
     public static ClaimsPrincipal ParseAccessToken(string? accessToken, bool validateExpiry)
     {
