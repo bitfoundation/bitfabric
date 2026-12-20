@@ -273,7 +273,7 @@ jobs:
   deploy_blazor_wasm_standalone_aot:
     name: build blazor wasm standalone (AOT)
     if: inputs.wasm
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: Demos
 
     steps:
@@ -339,7 +339,7 @@ jobs:
   deploy_blazor_wasm_standalone_offlineDb:
     name: build blazor wasm standalone (Offline database)
     if: inputs.wasm
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: Demos
 
     steps:
@@ -384,7 +384,7 @@ jobs:
 
     - name: Optimize DbContext
       run: |
-          cd TodoSample/src/Server/TodoSample.Server.Web && dotnet build -c Release && dnx dotnet-ef@10.0.16 -- dbcontext optimize --context AppOfflineDbContext --output-dir Infrastructure/Data/CompiledModel --namespace TodoSample.Client.Core.Infrastructure.Data --project ../../Client/TodoSample.Client.Core/TodoSample.Client.Core.csproj --verbose
+          cd TodoSample/src/Server/TodoSample.Server.Web && dotnet build -c Release && dnx dotnet-ef@11.0.1 -- dbcontext optimize --context AppOfflineDbContext --output-dir Infrastructure/Data/CompiledModel --namespace TodoSample.Client.Core.Infrastructure.Data --project ../../Client/TodoSample.Client.Core/TodoSample.Client.Core.csproj --verbose
 
     - name: Publish
       working-directory: TodoSample
@@ -398,7 +398,7 @@ jobs:
   deploy_blazor_wasm_standalone_small:
     name: build blazor wasm standalone (small)
     if: inputs.wasm
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     environment: Demos
 
     steps:
