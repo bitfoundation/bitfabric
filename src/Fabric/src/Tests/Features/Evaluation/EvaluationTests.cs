@@ -36,7 +36,7 @@ public partial class EvaluationTests
     {
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(new FakeEvaluator("unused"), platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         Assert.AreEqual("bitfabric-public", mcp.ServerInfo!.Name);
         Assert.Contains(EvaluationMcpTools.Instructions, mcp.ServerInstructions!, "An AI that connects learns it can evaluate bit Fabric with no project.");
@@ -65,7 +65,7 @@ public partial class EvaluationTests
         var startedAt = DateTimeOffset.UtcNow;
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         var answer = await Call(mcp, PublicMcp.EvaluateToolName, new()
         {
@@ -83,7 +83,7 @@ public partial class EvaluationTests
         Assert.Contains("Its concerns: What happens to the app if we stop paying", model.LastUserMessage);
         Assert.AreEqual(EvaluationMcpTools.MaxOutputTokens, model.MaxOutputTokens, "Each answer is capped.");
 
-        var kept = await Kept(server, EvaluationSource.Evaluate, startedAt, concerns);
+        var kept = await Kept(server.AppServer, EvaluationSource.Evaluate, startedAt, concerns);
         Assert.HasCount(1, kept, "One evaluation keeps one record.");
         Assert.AreEqual((concerns, "nl"), (kept[0].Concerns, kept[0].Culture), "Only the concerns, in the language they were written in.");
     }
@@ -96,7 +96,7 @@ public partial class EvaluationTests
         var startedAt = DateTimeOffset.UtcNow;
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         var first = await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Is an app that builds other apps with AI a competing product under the license?" });
         var challenge = await Call(mcp, PublicMcp.AskToolName, new()
@@ -113,9 +113,9 @@ public partial class EvaluationTests
         Assert.Contains("Check it again.", model.LastUserMessage);
         Assert.Contains($"What it depends on: {FakeEvaluator.Answer}", model.LastUserMessage, "The answer it challenges reaches the model.");
 
-        var kept = await Kept(server, EvaluationSource.Ask, startedAt, concern);
+        var kept = await Kept(server.AppServer, EvaluationSource.Ask, startedAt, concern);
         Assert.HasCount(2, kept, "Each question keeps one record, of the concern behind it.");
-        Assert.DoesNotContain(record => record.Concerns!.Contains("Check it again.") || record.Concerns.Contains(FakeEvaluator.Answer), await Kept(server, EvaluationSource.Ask, startedAt),
+        Assert.DoesNotContain(record => record.Concerns!.Contains("Check it again.") || record.Concerns.Contains(FakeEvaluator.Answer), await Kept(server.AppServer, EvaluationSource.Ask, startedAt),
             "Never the question or the answer.");
 
         var empty = await mcp.CallToolAsync(PublicMcp.AskToolName, new Dictionary<string, object?>(), cancellationToken: TestContext.CancellationToken);
@@ -133,14 +133,14 @@ public partial class EvaluationTests
         var startedAt = DateTimeOffset.UtcNow;
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         var answer = await Call(mcp, tool, tool is PublicMcp.EvaluateToolName
             ? new() { ["business"] = "A chain of cafés", ["needs"] = "A point of sale" }
             : new() { ["question"] = "Does a project work offline?" });
 
         Assert.AreEqual(FakeEvaluator.Answer, answer);
-        Assert.IsEmpty(await Kept(server, tool is PublicMcp.EvaluateToolName ? EvaluationSource.Evaluate : EvaluationSource.Ask, startedAt, concerns), "Concerns that hold an email address aren't kept.");
+        Assert.IsEmpty(await Kept(server.AppServer, tool is PublicMcp.EvaluateToolName ? EvaluationSource.Evaluate : EvaluationSource.Ask, startedAt, concerns), "Concerns that hold an email address aren't kept.");
     }
 
     [TestMethod]
@@ -149,7 +149,7 @@ public partial class EvaluationTests
         var model = new FakeEvaluator("Who owns the code.");
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         var tooLong = await mcp.CallToolAsync(PublicMcp.EvaluateToolName, new Dictionary<string, object?> { ["business"] = new string('a', EvaluationMcpTools.MaxArgumentLength + 1), ["needs"] = "An app" }, cancellationToken: TestContext.CancellationToken);
         Assert.IsTrue(tooLong.IsError ?? false, "An argument is a few lines, never a page: nothing reaches the model.");
@@ -174,8 +174,8 @@ public partial class EvaluationTests
         var model = new FakeEvaluator("Who owns the code.");
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform, configuration => configuration["EvaluationMcp:CallsPerDay"] = "2");
-        await using var mcp = await Connect(server);
-        await using var other = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
+        await using var other = await Connect(server.AppServer);
 
         await Call(mcp, PublicMcp.AskToolName, new() { ["question"] = "Who owns the code?" });
         await Call(other, PublicMcp.AskToolName, new() { ["question"] = "Who owns the data?" });
@@ -193,7 +193,7 @@ public partial class EvaluationTests
         var model = new GreedyModel();
         await using var platform = new FakeBitPlatform();
         await using var server = await StartServer(model, platform);
-        await using var mcp = await Connect(server);
+        await using var mcp = await Connect(server.AppServer);
 
         var answer = await Call(mcp, PublicMcp.EvaluateToolName, new() { ["business"] = "A chain of cafés", ["needs"] = "A point of sale" });
 
@@ -209,7 +209,7 @@ public partial class EvaluationTests
         var startedAt = DateTimeOffset.UtcNow;
         await using var server = await StartServer(model);
 
-        var answer = await Chat(server, "A small bakery chain with three shops wants pre-orders and loyalty points on iPhone and Android. Fact-check it for me.", evaluation: true);
+        var answer = await Chat(server.AppServer, "A small bakery chain with three shops wants pre-orders and loyalty points on iPhone and Android. Fact-check it for me.", evaluation: true);
 
         Assert.Contains(FakeEvaluator.Answer, answer, "The model's answer is the panel's.");
         Assert.Contains("Evaluating bit Fabric for this visitor", model.Instructions, "It is told to evaluate.");
@@ -218,7 +218,7 @@ public partial class EvaluationTests
         Assert.Contains(FakeLicense, model.Instructions, "It reads the license.");
         Assert.Contains("A small bakery chain", model.LastUserMessage);
 
-        var kept = await Kept(server, EvaluationSource.Chat, startedAt, concerns);
+        var kept = await Kept(server.AppServer, EvaluationSource.Chat, startedAt, concerns);
         Assert.HasCount(1, kept, "An evaluation keeps its concerns once.");
         Assert.AreEqual("en", kept[0].Culture);
     }
@@ -231,11 +231,11 @@ public partial class EvaluationTests
         var startedAt = DateTimeOffset.UtcNow;
         await using var server = await StartServer(model);
 
-        var answer = await Chat(server, "What does a project come with?", evaluation: false);
+        var answer = await Chat(server.AppServer, "What does a project come with?", evaluation: false);
 
         Assert.Contains(FakeEvaluator.Answer, answer);
         Assert.DoesNotContain("Evaluating bit Fabric for this visitor", model.Instructions, "Only a chat opened from the fact-check band evaluates.");
-        Assert.IsEmpty(await Kept(server, EvaluationSource.Chat, startedAt, concerns), "Nothing of a normal chat is kept, even when the model asks to.");
+        Assert.IsEmpty(await Kept(server.AppServer, EvaluationSource.Chat, startedAt, concerns), "Nothing of a normal chat is kept, even when the model asks to.");
     }
 
     [TestMethod]
@@ -352,16 +352,17 @@ public partial class EvaluationTests
     /// given, <paramref name="platform"/> for everything /public-mcp reaches. A key is configured so the assistant is
     /// registered, as on the site; the model it would reach is replaced.
     /// </summary>
-    private async Task<AppTestServer> StartServer(IChatClient model, FakeBitPlatform? platform = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
+    /// <summary>The api, with the landing page beside it, whose pages the site content reads.</summary>
+    private async Task<LandingTestServer> StartServer(IChatClient model, FakeBitPlatform? platform = null, Action<Microsoft.Extensions.Configuration.ConfigurationManager>? configure = null)
     {
         if (platform is not null)
         {
             await platform.Start(TestContext.CancellationToken);
         }
 
-        var server = new AppTestServer();
+        var server = new LandingTestServer();
 
-        await server.Build(configureTestServices: services =>
+        await server.Build(configureTestAppServices: services =>
         {
             services.Replace(ServiceDescriptor.Singleton<IChatClient>(new ChatClientBuilder(model).UseFunctionInvocation().Build()));
             services.AddHttpClient(SiteContent.HttpClientName).AddHttpMessageHandler(() => new LicenseHandler());
@@ -370,7 +371,7 @@ public partial class EvaluationTests
             {
                 services.AddHttpClient(DocsMcpHttp.ClientName).AddHttpMessageHandler(() => new FakeBitPlatform.Handler(platform));
             }
-        }, configureTestConfiguration: configuration =>
+        }, configureTestAppConfiguration: configuration =>
         {
             configuration["WebAppRender:PrerenderEnabled"] = "true";
             configuration["AI:Anthropic:ChatApiKey"] = "stood-in";
@@ -378,7 +379,7 @@ public partial class EvaluationTests
         }).Start(TestContext.CancellationToken);
 
         // The distributed cache outlives a run: a test that read the real license an hour ago would otherwise hand it to this one.
-        await server.ApiApp.Services.GetRequiredService<IFusionCache>().RemoveAsync($"SiteContent:{SiteContent.LicenseUrl}", token: TestContext.CancellationToken);
+        await server.AppServer.ApiApp.Services.GetRequiredService<IFusionCache>().RemoveAsync($"SiteContent:{SiteContent.LicenseUrl}", token: TestContext.CancellationToken);
 
         return server;
     }

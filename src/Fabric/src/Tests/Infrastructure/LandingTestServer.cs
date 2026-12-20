@@ -39,15 +39,17 @@ public sealed class LandingTestServer : IAsyncDisposable
     /// <param name="configureTestServices">Overrides the landing page's services, the client services it hosts included.</param>
     /// <param name="configureTestConfiguration">Overrides the landing page's configuration.</param>
     /// <param name="configureTestAppConfiguration">Overrides the configuration of <see cref="AppServer"/>'s hosts.</param>
+    /// <param name="configureTestAppServices">Overrides the services of <see cref="AppServer"/>'s hosts.</param>
     public LandingTestServer Build(Action<IServiceCollection>? configureTestServices = null,
         Action<ConfigurationManager>? configureTestConfiguration = null,
-        Action<ConfigurationManager>? configureTestAppConfiguration = null)
+        Action<ConfigurationManager>? configureTestAppConfiguration = null,
+        Action<IServiceCollection>? configureTestAppServices = null)
     {
         if (app != null)
             throw new InvalidOperationException("Server is already built.");
 
         // The api reads the landing page's pages for the AI evaluation, and the web app links its public pages there
-        AppServer.Build(configureTestConfiguration: configuration =>
+        AppServer.Build(configureTestServices: configureTestAppServices, configureTestConfiguration: configuration =>
         {
             configuration["LandingPageUrl"] = Address.ToString();
             configureTestAppConfiguration?.Invoke(configuration);
