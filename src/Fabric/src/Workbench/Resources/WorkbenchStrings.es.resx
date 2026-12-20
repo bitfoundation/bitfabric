@@ -4111,7 +4111,7 @@
         <value>Ya está hecho</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Ahora mismo nada te necesita. {0} te avisará aquí cuando haga falta.</value>
+        <value>Continúa con tu día. {0} sigue trabajando y un aviso sonoro te llamará cuando haya algo que te toque decidir o hacer.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Pasos</value>

@@ -4694,7 +4694,7 @@
         <value>C’est fait</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Rien ne vous attend pour l’instant. {0} vous appellera ici quand il le faudra.</value>
+        <value>Poursuivez votre journée. {0} continue de travailler, et un signal sonore vous rappelle dès que vous avez quelque chose à décider ou à faire.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Étapes</value>

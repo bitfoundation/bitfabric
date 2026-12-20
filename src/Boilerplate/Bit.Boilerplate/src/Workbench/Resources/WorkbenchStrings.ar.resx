@@ -4694,7 +4694,7 @@
         <value>أنجزتها</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>لا شيء يحتاجك الآن. سيناديك {0} هنا عند الحاجة.</value>
+        <value>تابع يومك براحة. يواصل {0} العمل، وتعيدك نغمة قصيرة إلى هنا حين يكون هناك ما يعود إليك أن تقرره أو تفعله.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>الخطوات</value>

@@ -4114,7 +4114,7 @@
         <value>I've done it</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Nothing needs you right now. {0} calls you here when it does.</value>
+        <value>Get on with your day. {0} keeps working, and a chime calls you back when something is yours to decide or do.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Steps</value>

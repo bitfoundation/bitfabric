@@ -4694,7 +4694,7 @@
         <value>मैंने कर दिया</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>अभी आपकी ज़रूरत नहीं है। ज़रूरत होने पर {0} आपको यहाँ बुलाएगा।</value>
+        <value>अपना दिन आराम से जारी रखें। {0} काम करता रहेगा, और जब कोई फ़ैसला या काम आपके ज़िम्मे होगा, तो एक छोटी-सी आवाज़ आपको वापस बुलाएगी।</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>कदम</value>

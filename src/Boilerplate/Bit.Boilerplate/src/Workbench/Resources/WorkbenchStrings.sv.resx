@@ -4694,7 +4694,7 @@
         <value>Klart</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Inget väntar på dig just nu. {0} kallar på dig här när det behövs.</value>
+        <value>Fortsätt med din dag. {0} jobbar vidare, och en ljudsignal kallar tillbaka dig när det finns något du behöver bestämma eller göra.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Steg</value>

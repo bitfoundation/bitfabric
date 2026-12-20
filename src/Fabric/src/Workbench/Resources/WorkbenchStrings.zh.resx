@@ -4111,7 +4111,7 @@
         <value>我已完成</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>目前没有需要您处理的事。需要时 {0} 会在这里叫您。</value>
+        <value>您尽管忙别的。{0} 会继续工作，遇到需要您决定或亲自处理的事时，会响起提示音叫您回来。</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>步骤</value>

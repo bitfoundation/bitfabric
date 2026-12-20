@@ -4694,7 +4694,7 @@
         <value>Jeg har gjort det</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Intet venter på dig lige nu. {0} kalder på dig her, når der er noget.</value>
+        <value>Fortsæt bare med din dag. {0} arbejder videre, og en lyd kalder dig tilbage, når der er noget, du skal beslutte eller gøre.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Trin</value>
