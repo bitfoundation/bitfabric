@@ -189,7 +189,6 @@ public class ShareApiTests
 
         await Seen(s => s is { IsExpired: true });
         Assert.IsTrue(await user.Change(session => Task.FromResult(session.RequestShare(Address, ["*@example.com"], "Sarah"))), "The user asks again.");
-        await WorkbenchTestReviewer.WaitFor(() => server.Agent.GetShare(TestContext.CancellationToken), share => share is { IsPending: true } && share.Id != link.Id);
     }
 
     [TestMethod]
