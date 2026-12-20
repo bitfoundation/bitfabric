@@ -35,6 +35,8 @@ public static partial class Program
 
         builder.AddServerSharedServices();
 
+        // [mirror] the data-protection keys in Redis - keep in sync with:
+        // - src/LandingPage/Bit.Fabric.LandingPage.Server/Program.Services.cs
         // Every instance reads the same keys, and a deployment doesn't lose them: left alone, each container keeps its own
         // in its file system. Absent when the app host runs without a container runtime.
         if (string.IsNullOrEmpty(configuration.GetConnectionString("redis-persistent")) is false)
@@ -171,6 +173,8 @@ public static partial class Program
             }
         });
 
+        // [mirror] the server's calls to the api for a visitor - keep in sync with:
+        // - src/LandingPage/Bit.Fabric.LandingPage.Server/Program.Services.cs (CreateApiClient)
         services.AddScoped<HttpClient>(sp =>
         {
             // This HTTP client is utilized during pre-rendering and within Blazor Auto/Server sessions for API calls. 

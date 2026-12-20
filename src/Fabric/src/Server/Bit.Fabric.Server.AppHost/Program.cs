@@ -91,6 +91,7 @@ serverApiProject.WithEnvironment("Monitoring__LighthouseUrl", lighthouse.GetEndp
 serverApiProject.WithReference(redisCache).WaitFor(redisCache);
 serverWebProject.WithReference(redisCache).WaitFor(redisCache);
 serverWebProject.WithReference(redisPersistent).WaitFor(redisPersistent); // Its Data Protection keys
+landingPageProject.WithReference(redisPersistent).WaitFor(redisPersistent); // Its Data Protection keys
 serverApiProject.WithReference(redisPersistent).WaitFor(redisPersistent);
 
 // Published, cloudflared connects straight to the projects (no reverse proxy). Running, there is no tunnel: bit share gives

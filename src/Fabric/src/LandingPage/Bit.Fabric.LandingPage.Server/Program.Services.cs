@@ -2,9 +2,13 @@ using System.IO.Compression;
 using Bit.Belemetry;
 using Bit.Bmotion;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.StackExchangeRedis;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.Extensions.Options;
+using StackExchange.Redis;
 
 namespace Bit.Fabric.LandingPage.Server;
 
@@ -28,10 +32,29 @@ public static partial class Program
 
             builder.AddLandingTelemetry();
 
-            // The api's client for prerendering, from the factory, ahead of the client's own (See AddLandingPageClientServices)
-            services.AddHttpClient(LandingApi.HttpClientKey, client => client.BaseAddress = new Uri(configuration["ServerAddress"]
-                ?? throw new InvalidOperationException("Set ServerAddress, the api's address.")));
-            services.AddKeyedScoped(LandingApi.HttpClientKey, (sp, _) => sp.GetRequiredService<IHttpClientFactory>().CreateClient(LandingApi.HttpClientKey));
+            // [mirror] the data-protection keys in Redis - keep in sync with:
+            // - src/Server/Bit.Fabric.Server.Web/Program.Services.cs
+            // The old and the new container of a deployment, and the next deployment's, read the same keys, which protect the
+            // circuit tickets of the pages the edge keeps (See NonExpiringCircuitTickets). Absent when the app host runs without
+            // a container runtime.
+            if (string.IsNullOrEmpty(configuration.GetConnectionString("redis-persistent")) is false)
+            {
+                builder.AddKeyedRedisClient("redis-persistent", settings =>
+                {
+                    settings.DisableHealthChecks = true;
+                    settings.DisableTracing = true;
+                });
+                services.AddDataProtection();
+                services.AddOptions<KeyManagementOptions>().Configure<IServiceProvider>((options, serviceProvider) =>
+                    options.XmlRepository = new RedisXmlRepository(() => serviceProvider.GetRequiredKeyedService<IConnectionMultiplexer>("redis-persistent").GetDatabase(), "landingpage:data-protection-keys"));
+            }
+
+            // The api's client for prerendering and Blazor Server, ahead of the client's own (See AddLandingPageClientServices).
+            // It calls ServerSideHttpClientBaseAddress, the api's address inside the deployment, when there is one.
+            var serverAddress = new Uri(configuration["ServerAddress"] ?? throw new InvalidOperationException("Set ServerAddress, the api's address."));
+            var serverSideAddress = Uri.TryCreate(configuration["ServerSideHttpClientBaseAddress"], UriKind.Absolute, out var address) ? address : null;
+            services.AddHttpClient(LandingApi.HttpClientKey, client => client.BaseAddress = serverSideAddress ?? serverAddress);
+            services.AddKeyedScoped(LandingApi.HttpClientKey, (sp, _) => CreateApiClient(sp, configuration, serverAddress, serverSideAddress));
 
             services.AddHttpClient(PageMarkdown.HttpClientName, client => client.DefaultRequestHeaders.UserAgent.ParseAdd(PageMarkdown.UserAgent));
             services.AddSingleton<PageMarkdown>();
@@ -108,5 +131,41 @@ public static partial class Program
 
             services.AddHealthChecks();
         }
+    }
+
+    // [mirror] the server's calls to the api for a visitor - keep in sync with:
+    // - src/Server/Bit.Fabric.Server.Web/Program.Services.cs
+    /// <summary>
+    /// The api counts an anonymous caller by address, so a call made here for a visitor tells it the visitor's, which
+    /// UseLandingForwardedHeaders resolved; it would otherwise count every visitor as this server.
+    /// </summary>
+    private static HttpClient CreateApiClient(IServiceProvider sp, IConfiguration configuration, Uri serverAddress, Uri? serverSideAddress)
+    {
+        var api = sp.GetRequiredService<IHttpClientFactory>().CreateClient(LandingApi.HttpClientKey);
+
+        if (sp.GetRequiredService<IHttpContextAccessor>().HttpContext is not { } visitor)
+            return api;
+
+        var forwardedHeaders = configuration.GetSection("ForwardedHeaders");
+        string HeaderName(string key, string defaultName) => forwardedHeaders.GetValue(key, defaultName)!;
+
+        if (visitor.Connection.RemoteIpAddress is { } ip)
+        {
+            api.DefaultRequestHeaders.Add(HeaderName(nameof(ForwardedHeadersOptions.ForwardedForHeaderName), ForwardedHeadersDefaults.XForwardedForHeaderName), ip.ToString());
+        }
+
+        // Reached at its address inside the deployment, the api still builds its links and redirects on its public one
+        if (serverSideAddress is not null)
+        {
+            api.DefaultRequestHeaders.Add(HeaderName(nameof(ForwardedHeadersOptions.ForwardedProtoHeaderName), ForwardedHeadersDefaults.XForwardedProtoHeaderName), serverAddress.Scheme);
+            api.DefaultRequestHeaders.Add(HeaderName(nameof(ForwardedHeadersOptions.ForwardedHostHeaderName), ForwardedHeadersDefaults.XForwardedHostHeaderName), serverAddress.Authority);
+        }
+
+        foreach (var userAgent in visitor.Request.Headers.UserAgent)
+        {
+            api.DefaultRequestHeaders.UserAgent.TryParseAdd(userAgent);
+        }
+
+        return api;
     }
 }

@@ -243,6 +243,8 @@ public partial class AppHubConnection : IAsyncDisposable
                     // Avoid enabling long polling or Server-Sent Events. Focus on resolving the issue with WebSockets instead.
                     // WebSockets should be enabled on services like IIS or Cloudflare CDN, offering significantly better performance.
                     options.HttpMessageHandlerFactory = httpClientHandler => sp.GetRequiredService<HttpMessageHandlersChainFactory>().Invoke(httpClientHandler);
+                    // [mirror] the server's hub connection to the api - keep in sync with:
+                    // - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/Layout/Assistant/LandingAssistantChat.razor.cs
                     // The WebSocket's upgrade doesn't go through those handlers: it carries the headers the HttpClient adds to every
                     // call here, which a browser can't set on a WebSocket.
                     if (AppPlatform.IsBrowser is false)
