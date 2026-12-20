@@ -4694,7 +4694,7 @@
         <value>Erledigt</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Gerade wartet nichts auf Sie. {0} ruft Sie hierher, sobald es so weit ist.</value>
+        <value>Gehen Sie in Ruhe Ihrem Tag nach. {0} arbeitet weiter, und ein Signalton ruft Sie zurück, sobald Sie etwas entscheiden oder erledigen müssen.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Schritte</value>

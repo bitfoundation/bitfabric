@@ -4114,7 +4114,7 @@
         <value>انجامش دادم</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>فعلاً کاری با شما نیست. هر وقت لازم شود، {0} شما را اینجا صدا می‌زند.</value>
+        <value>با خیال راحت سراغ کارهای دیگرتان بروید؛ {0} کار را پیش می‌برد و هر جا تصمیم یا کاری به عهده‌ی خودتان باشد، با یک زنگ صدایتان می‌زند.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>مراحل</value>

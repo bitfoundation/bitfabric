@@ -4694,7 +4694,7 @@
         <value>Gedaan</value>
     </data>
     <data name="ProgressNothingForYou" xml:space="preserve">
-        <value>Er wacht nu niets op je. {0} roept je hier zodra dat wel zo is.</value>
+        <value>Ga gerust verder met je dag. {0} werkt door, en een geluidje roept je terug zodra er iets is wat jij moet beslissen of doen.</value>
     </data>
     <data name="ProgressSteps" xml:space="preserve">
         <value>Stappen</value>

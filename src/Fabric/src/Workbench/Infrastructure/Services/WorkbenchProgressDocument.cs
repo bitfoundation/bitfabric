@@ -24,7 +24,7 @@ public static partial class WorkbenchProgressDocument
     public const int MaxSteps = 60;
     public const int MaxNotes = 30;
     public const int MaxLinks = 12;
-    public const int MaxAsks = 40;
+    public const int MaxOpenAsks = 40;
     public const int MaxOptions = 8;
     public const int MaxFeed = 200;
     public const int MaxTasks = 50;
@@ -232,8 +232,28 @@ public static partial class WorkbenchProgressDocument
         if (steps > MaxSteps)
             return $"A task holds up to {MaxSteps} steps.";
 
-        if ((existing?.Asks.Length ?? 0) + (update.Asks ?? []).Count(a => existing?.Asks.Any(x => x.Id == a.Id) is not true) > MaxAsks)
-            return $"A task holds up to {MaxAsks} questions.";
+        // The questions that wait for the user once the update is applied; answered and withdrawn ones leave room for new ones.
+        var open = (existing?.Asks.Where(a => a.IsOpen).Select(a => a.Id) ?? []).ToHashSet();
+
+        foreach (var ask in update.Asks ?? [])
+        {
+            var id = ask.Id.Trim();
+
+            if (existing?.Asks.Any(a => a.Id == id && a.Answer is not null) is true)
+                continue;
+
+            if (ask.Withdraw)
+            {
+                open.Remove(id);
+            }
+            else
+            {
+                open.Add(id);
+            }
+        }
+
+        if (open.Count > MaxOpenAsks)
+            return $"A task holds up to {MaxOpenAsks} open questions; withdraw one that no longer matters.";
 
         return null;
     }
@@ -346,9 +366,16 @@ public static partial class WorkbenchProgressDocument
 
         if (task.GetArray("asks") is { } asks)
         {
+            var addsQuestion = (update.Asks ?? []).Any(a => a.Withdraw is false && FindItem(asks, a.Id) is null);
+
             foreach (var ask in update.Asks ?? [])
             {
                 ApplyAsk(asks, ask);
+            }
+
+            if (addsQuestion)
+            {
+                RemoveClosedAsks(asks, task.GetArray("feed"));
             }
         }
 
@@ -451,7 +478,7 @@ public static partial class WorkbenchProgressDocument
         if (progress.GetMap(taskId) is not { } task || ReadString(task, "status") is not nameof(WorkbenchProgressStatus.Working))
             return null;
 
-        if (FindItem(task.GetArray("asks"), askId) is not { } ask || ReadTime(ask, "answeredAt") is not null || ReadBool(ask, "withdrawn"))
+        if (FindItem(task.GetArray("asks"), askId) is not { } ask || IsOpen(ask) is false)
             return null;
 
         return (task, ask);
@@ -734,9 +761,6 @@ public static partial class WorkbenchProgressDocument
 
         if (ask is null)
         {
-            if (asks.Count >= MaxAsks)
-                return;
-
             ask = NewMap(("id", update.Id.Trim()), ("kind", nameof(WorkbenchProgressAskKind.Text)), ("at", Now()), ("withdrawn", false));
             ask.Set("options", new BcrdtArray());
             asks.Push(ask);
@@ -773,6 +797,25 @@ public static partial class WorkbenchProgressDocument
         // Asked again, it is new to the user again.
         ask.Set("withdrawn", false);
     }
+
+    /// <summary>
+    /// Drops the answered and withdrawn questions whose answer no line of the activity shows any more, so a long task's
+    /// questions stay as many as its open ones and the answers its activity still holds.
+    /// </summary>
+    private static void RemoveClosedAsks(BcrdtArray asks, BcrdtArray? feed)
+    {
+        var shown = ReadMaps(feed).Where(entry => ReadString(entry, "kind") is nameof(WorkbenchProgressEntryKind.Answer)).Select(entry => ReadString(entry, "ref")).ToHashSet();
+
+        for (var index = asks.Count - 1; index >= 0; index--)
+        {
+            if (asks.GetMap(index) is { } ask && IsOpen(ask) is false && shown.Contains(ReadString(ask, "id")) is false)
+            {
+                asks.Delete(index, 1);
+            }
+        }
+    }
+
+    private static bool IsOpen(BcrdtMap ask) => ReadTime(ask, "answeredAt") is null && ReadBool(ask, "withdrawn") is false;
 
     /// <summary>Adds a line to the activity, dropping the oldest once it is full.</summary>
     private static void AddEntry(BcrdtMap task, WorkbenchProgressEntryKind kind, string author, string text, long sequence, string? refId, WorkbenchProgressNoteKind? tone = null)

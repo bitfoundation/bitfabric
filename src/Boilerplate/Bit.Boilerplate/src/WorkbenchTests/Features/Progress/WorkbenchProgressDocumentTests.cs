@@ -163,6 +163,49 @@ public class WorkbenchProgressDocumentTests
     }
 
     [TestMethod]
+    public void AnsweredAndWithdrawnQuestions_Should_LeaveRoomForNewOnes()
+    {
+        var max = WorkbenchProgressDocument.MaxOpenAsks;
+
+        Create(Update("Port", asks: [.. Enumerable.Range(1, max).Select(i => new WorkbenchProgressAskUpdate($"q{i}", $"Question {i}?", null, null, null, null))]));
+
+        Assert.Contains($"up to {max} open questions", WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task())!);
+        Assert.IsNull(WorkbenchProgressDocument.Check(Update(asks: [new("q1", null, null, null, null, null, Withdraw: true), new("next", "Next?", null, null, null, null)]), Task()));
+
+        for (var i = 1; i <= max; i++)
+        {
+            var id = $"q{i}";
+            Assert.IsTrue(Edit(() => WorkbenchProgressDocument.Answer(Progress, "t", id, [], "Yes", "Sarah")));
+        }
+
+        var wave = Update(asks: [.. Enumerable.Range(1, max).Select(i => new WorkbenchProgressAskUpdate($"w{i}", $"Wave question {i}?", null, null, null, null))]);
+
+        Assert.IsNull(WorkbenchProgressDocument.Check(wave, Task()));
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", wave));
+
+        Assert.HasCount(max, Task().OpenAsks);
+        Assert.Contains($"up to {max} open questions", WorkbenchProgressDocument.Check(Update(asks: [new("next", "Next?", null, null, null, null)]), Task())!);
+    }
+
+    [TestMethod]
+    public void AClosedQuestion_Should_StayWhileTheActivityShowsItsAnswer()
+    {
+        Create(Update("Task", asks: [new("a", "Domain?", null, null, null, null), new("b", "Region?", null, "choice", ["Europe", "US"], null), new("c", "Name?", null, null, null, null)]));
+
+        Edit(() => WorkbenchProgressDocument.Answer(Progress, "t", "a", [], "test.example.com", "Sarah"));
+        Edit(() => WorkbenchProgressDocument.Answer(Progress, "t", "b", ["US"], null, "Sarah"));
+        Edit(() => WorkbenchProgressDocument.RemoveEntry(Progress, "t", Task().Feed.Single(e => e.RefId == "a").Id, "Sarah"));
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("c", null, null, null, null, null, Withdraw: true)])));
+
+        Assert.AreSequenceEqual(new[] { "a", "b", "c" }, Task().Asks.Select(a => a.Id).ToArray(), "Nothing is dropped until a new question comes.");
+
+        Edit(() => WorkbenchProgressDocument.Apply(Progress, "t", "Claude Code", Update(asks: [new("d", "Plan?", null, null, null, null)])));
+
+        Assert.AreSequenceEqual(new[] { "b", "d" }, Task().Asks.Select(a => a.Id).ToArray(), "The answer whose line was removed and the withdrawn question go.");
+        Assert.AreEqual(("Region?", "US"), (Task().Asks[0].Question, Task().Asks[0].Answer!.Choices.Single()));
+    }
+
+    [TestMethod]
     public void AnAnswer_Should_FitItsQuestion()
     {
         Create(Update("Task", asks: [new("text", "Domain?", null, "text", null, null),
