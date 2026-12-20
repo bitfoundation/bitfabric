@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net;
+using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
 using Bit.Cli.Tests.Infrastructure;
 
@@ -9,12 +10,12 @@ namespace Bit.Cli.Tests;
 public class OutdatedTests
 {
     [TestMethod]
-    public void ReadPins_Should_FindEveryKindOfPinWithItsFileAndLine()
+    public async Task ReadPins_Should_FindEveryKindOfPinWithItsFileAndLine()
     {
         using var host = new TestHost();
         var project = CreateProject(host);
 
-        var pins = new Outdated(host.Services, project).ReadPins();
+        var pins = await new Outdated(host.Services, project).ReadPinsAsync(CancellationToken.None);
 
         Assert.Contains(new Pin(PinKind.NuGet, "Bit.BlazorUI", "11.0.0-pre-3", Path.Combine(project, "src", "Directory.Packages.props"), 3), pins);
         Assert.Contains(new Pin(PinKind.NuGet, "Humanizer", "2.14.1", Path.Combine(project, "src", "Contoso.Server.Api", "Contoso.Server.Api.csproj"), 1), pins);
@@ -25,6 +26,29 @@ public class OutdatedTests
         Assert.Contains(new Pin(PinKind.Action, "actions/checkout", "v5.0.0", Path.Combine(project, ".github", "workflows", "ci.yml"), 5), pins);
         Assert.IsFalse(pins.Any(p => p.Name is "Contoso.Shared"), "A version from an MSBuild property isn't a pin.");
         Assert.IsFalse(pins.Any(p => p.Name is "local-tool"), "A file: dependency isn't a pin.");
+    }
+
+    [TestMethod]
+    public async Task ReadPins_Should_LeaveOutTheWorktreesInsideTheProjectAndWhatGitIgnores()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var project = CreateProject(host);
+        Write(Path.Combine(project, ".gitignore"), "node_modules/\n.playwright-mcp/\n");
+        await GitAsync(project, "init", "-b", "main");
+        await GitAsync(project, "add", ".");
+        await GitAsync(project, "commit", "-m", "First");
+        await GitAsync(project, "worktree", "add", Path.Combine(project, ".claude", "worktrees", "cart"), "-b", "cart");
+        Write(Path.Combine(project, ".playwright-mcp", "scratch", "package.json"), """{ "dependencies": { "left-pad": "^1.3.0" } }""");
+
+        var pins = await new Outdated(host.Services, project).ReadPinsAsync(CancellationToken.None);
+
+        Assert.Contains(new Pin(PinKind.NuGet, "Humanizer", "2.14.1", Path.Combine(project, "src", "Contoso.Server.Api", "Contoso.Server.Api.csproj"), 1), pins);
+        Assert.AreEqual(1, pins.Count(p => p.Name is "Humanizer"), string.Join('\n', pins.Where(p => p.Name is "Humanizer").Select(p => p.File)));
+        Assert.IsFalse(pins.Any(p => p.Name is "left-pad"), "A folder git ignores isn't the project's.");
     }
 
     [TestMethod]
@@ -486,6 +510,13 @@ public class OutdatedTests
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, text);
+    }
+
+    private static async Task GitAsync(string folder, params string[] arguments)
+    {
+        using var host = new TestHost(variables: GitIdentity.RealPath());
+        var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(new ProcessSpec { FileName = "git", Arguments = arguments, WorkingDirectory = folder });
+        Assert.IsTrue(result.Succeeded, $"git {string.Join(' ', arguments)}: {result.Output}");
     }
 
     private sealed class Registries(IReadOnlyDictionary<string, string> answers) : HttpMessageHandler

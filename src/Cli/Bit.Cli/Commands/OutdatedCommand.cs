@@ -36,7 +36,7 @@ public static class OutdatedCommand
 
             directory ??= folder;
             var outdated = new Outdated(cli, directory);
-            var pins = outdated.ReadPins();
+            var pins = await outdated.ReadPinsAsync(cancellationToken);
             var holds = outdated.ReadHolds();
 
             cli.Console.Out.MarkupLine($"Checking {pins.Select(p => (p.Kind, p.Name)).Distinct().Count()} pins [grey]in {Markup.Escape(directory)}[/]");

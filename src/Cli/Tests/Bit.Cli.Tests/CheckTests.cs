@@ -57,6 +57,21 @@ public class CheckTests
     }
 
     [TestMethod]
+    public async Task Check_Should_LeaveWhatGitIgnoresAndTheWorktreesInsideTheProjectOutOfTheFormatting()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project);
+        host.Runner.On("git", "ls-files --others --exclude-standard", 0, ".claude/worktrees/cart/\nsrc/Shared/Dtos/ProductDto.cs\n");
+        host.Runner.On("git", "ls-files --others --ignored --exclude-standard --directory", 0, ".playwright-mcp/\nsrc/Server/Contoso.Server.Api/bin/\n.env\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
+
+        var format = host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "format" && c.Arguments[1] is "whitespace");
+        CollectionAssert.AreEqual(new[] { "format", "whitespace", "--folder", ".", "--exclude", ".playwright-mcp/", "src/Server/Contoso.Server.Api/bin/", ".env", ".claude/worktrees/cart/", "--verify-no-changes" }, format.Arguments.ToArray());
+    }
+
+    [TestMethod]
     public async Task Check_Should_FailWhenAChangedFileBreaksTheCodeStyleAndSayHowToFixIt()
     {
         using var host = new TestHost();
@@ -121,6 +136,39 @@ public class CheckTests
         StringAssert.Contains(host.FlatOutput, "Not ready yet");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.WorkingDirectory?.Contains("E2E", StringComparison.Ordinal) is true), "End-to-end tests run against a deployed app.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.WorkingDirectory?.Contains("Contoso.Tests.Internal", StringComparison.Ordinal) is true), "The tests under src/Internal never ship, and some run against a deployed app.");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_CountTheTestsAsTheirResultsFileDoes_NotEachTryOfARetriedOne()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+        var results = Path.Combine(project, "src", "Tests", "TestResults", "TestResults.trx");
+        Write(results, Trx(("Create_Should_Save", "Passed"), ("Opens", "Passed")));
+        host.Runner.On("dotnet", "test", 0, $"failed Create_Should_Save (12ms)\n  In process file artifacts produced:\n    - {results}\nTest run summary: Passed!\n  total: 3\n  failed: 1\n  succeeded: 2\n  skipped: 0\n");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "2 passed, 0 failed");
+        StringAssert.Contains(host.FlatOutput, "Ready for a pull request");
+    }
+
+    [TestMethod]
+    public async Task Check_Should_NameOnlyTheTestsThatFailedEveryTry()
+    {
+        using var host = new TestHost();
+        var project = CreateProject(host);
+        Changed(host, project, "src/Server/Contoso.Server.Api/Features/Products/ProductController.cs");
+        var results = Path.Combine(project, "src", "Tests", "TestResults", "TestResults.trx");
+        Write(results, Trx(("Create_Should_Save", "Passed"), ("Opens", "Passed"), ("Delete_Should_Remove", "Failed")));
+        host.Runner.On("dotnet", "test", 2, $"failed Create_Should_Save (12ms)\nfailed Delete_Should_Remove (3ms)\nfailed Delete_Should_Remove (3ms)\nfailed Delete_Should_Remove (3ms)\n  In process file artifacts produced:\n    - {results}\nTest run summary: Failed!\n  total: 6\n  failed: 4\n  succeeded: 2\n  skipped: 0\n");
+
+        Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("check", "--project", project, "--no-api"), host.Output);
+
+        StringAssert.Contains(host.FlatOutput, "2 passed, 1 failed");
+        StringAssert.Contains(host.FlatOutput, "Delete_Should_Remove");
+        Assert.IsFalse(host.FlatOutput.Contains("Create_Should_Save", StringComparison.Ordinal), "A test that passed on a later try didn't fail.");
     }
 
     [TestMethod]
@@ -227,4 +275,17 @@ public class CheckTests
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, text);
     }
+
+    /// <summary>A results file as --report-trx writes it: one result for each test, its last try's.</summary>
+    private static string Trx(params (string Test, string Outcome)[] results) => $"""
+        <?xml version="1.0" encoding="utf-8"?>
+        <TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+          <Results>
+            {string.Join("\n    ", results.Select(r => $"<UnitTestResult testName=\"{r.Test}\" outcome=\"{r.Outcome}\" />"))}
+          </Results>
+          <ResultSummary outcome="Completed">
+            <Counters total="{results.Length}" executed="{results.Length}" passed="{results.Count(r => r.Outcome is "Passed")}" failed="{results.Count(r => r.Outcome is "Failed")}" error="0" timeout="0" aborted="0" />
+          </ResultSummary>
+        </TestRun>
+        """;
 }

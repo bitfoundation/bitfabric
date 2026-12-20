@@ -1,4 +1,7 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
+using System.Xml;
+using System.Xml.Linq;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Telemetry;
 
@@ -29,6 +32,8 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
 
     // Names every part of a project has, which would make every test look related
     private static readonly HashSet<string> commonNames = new(["Program", "Startup", "Usings", "GlobalUsings", "_Imports", "AssemblyInfo", "Routes", "AppStrings"], StringComparer.Ordinal);
+
+    private static readonly HashSet<string> failedOutcomes = new(["failed", "error", "timeout", "aborted"], StringComparer.OrdinalIgnoreCase);
 
     private static readonly HashSet<string> codeExtensions = new([".cs", ".razor", ".cshtml", ".ts", ".js", ".scss", ".css", ".json", ".resx"], StringComparer.OrdinalIgnoreCase);
 
@@ -166,9 +171,12 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         return StepResult.FromProcess(result, "", fix ? "Couldn't fix the code style" : "Couldn't check the code style", $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', check)} --verify-no-changes");
     }
 
+    /// <summary>The formatting of the project's own files, not those git ignores or of a working tree inside the project.</summary>
     public async Task<StepResult> FormatAsync(bool fix, Action<string> progress, CancellationToken cancellationToken)
     {
-        string[] arguments = ["format", "whitespace", "--folder", ".", .. fix ? Array.Empty<string>() : ["--verify-no-changes"]];
+        var leftOut = (await LeftOutPaths.ReadAsync(cli, project.Directory, cancellationToken)).Entries;
+        var excluded = leftOut.Count > 0 && leftOut.Sum(entry => entry.Length + 1) <= MaxIncludeLength ? ["--exclude", .. leftOut] : Array.Empty<string>();
+        string[] arguments = ["format", "whitespace", "--folder", ".", .. excluded, .. fix ? Array.Empty<string>() : ["--verify-no-changes"]];
         var result = await cli.Runner.RunAsync(Dotnet(arguments, project.Directory, progress, TimeSpan.FromMinutes(20)), cancellationToken);
 
         if (result.Succeeded)
@@ -189,7 +197,8 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         var name = Path.GetFileNameWithoutExtension(testProject);
         var result = await cli.Runner.RunAsync(Dotnet(arguments, folder, progress, TimeSpan.FromMinutes(60)), cancellationToken);
         var followUp = $"cd {ProcessSpec.Quote(folder)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
-        var summary = TestSummaryRegex().Matches(result.Output).LastOrDefault() is { } match ? $"{match.Groups["passed"].Value} passed, {match.Groups["failed"].Value} failed" : null;
+        var outcome = Outcome(result, folder);
+        var summary = outcome is null ? null : $"{outcome.Passed} passed, {outcome.Failed} failed";
 
         if (result.Succeeded)
             return StepResult.Succeeded($"{name} passed", summary);
@@ -203,7 +212,50 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
         if (BuildErrorRegex().IsMatch(result.Output))
             return StepResult.Failed($"{name} didn't build", DiagnosticCodes.FirstErrorLine(result.Output), followUp) with { Attempt = result.Spec?.Attempt };
 
-        return StepResult.Failed($"{name} has failing tests", summary ?? $"dotnet test ended with exit code {result.ExitCode}", followUp, resultCode: "tests", hint: string.Join('\n', FailedTestRegex().Matches(result.Output).Select(m => m.Groups["name"].Value).Distinct(StringComparer.Ordinal).Take(10)));
+        return StepResult.Failed($"{name} has failing tests", summary ?? $"dotnet test ended with exit code {result.ExitCode}", followUp, resultCode: "tests", hint: string.Join('\n', (outcome?.FailedTests ?? []).Take(10)));
+    }
+
+    private sealed record TestOutcome(int Passed, int Failed, IReadOnlyList<string> FailedTests);
+
+    /// <summary>
+    /// How the tests ended, from the results file the run names, which keeps each test's last try: dotnet test's own summary
+    /// counts every try of a test that [Retry] runs again, so without that file, a run that passed has no test that failed.
+    /// </summary>
+    private static TestOutcome? Outcome(ProcessResult result, string folder)
+    {
+        if (ResultsFileRegex().Matches(result.Output).LastOrDefault() is { } file && ReadResultsFile(Path.Combine(folder, file.Groups["file"].Value.Trim())) is { } fromFile)
+            return fromFile;
+
+        if (TestSummaryRegex().Matches(result.Output).LastOrDefault() is not { } summary)
+            return null;
+
+        var passed = int.Parse(summary.Groups["passed"].Value, CultureInfo.InvariantCulture);
+
+        return result.Succeeded
+            ? new(passed, 0, [])
+            : new(passed, int.Parse(summary.Groups["failed"].Value, CultureInfo.InvariantCulture), [.. FailedTestRegex().Matches(result.Output).Select(m => m.Groups["name"].Value).Distinct(StringComparer.Ordinal)]);
+    }
+
+    private static TestOutcome? ReadResultsFile(string trx)
+    {
+        try
+        {
+            var elements = XDocument.Load(trx).Descendants().ToList();
+
+            if (elements.FirstOrDefault(e => e.Name.LocalName is "Counters") is not { } counters)
+                return null;
+
+            int Counter(string name) => int.TryParse((string?)counters.Attribute(name), CultureInfo.InvariantCulture, out var count) ? count : 0;
+
+            var failed = elements.Where(e => e.Name.LocalName is "UnitTestResult" && failedOutcomes.Contains((string?)e.Attribute("outcome") ?? ""))
+                .Select(e => (string?)e.Attribute("testName") ?? "").Where(test => test.Length > 0).Distinct(StringComparer.Ordinal);
+
+            return new(Counter("passed"), failedOutcomes.Sum(Counter), [.. failed]);
+        }
+        catch (Exception exp) when (exp is IOException or UnauthorizedAccessException or XmlException)
+        {
+            return null;
+        }
     }
 
     private static ProcessSpec Dotnet(string[] arguments, string folder, Action<string> progress, TimeSpan timeout) => new()
@@ -240,4 +292,7 @@ public sealed partial class ProjectCheck(CliServices cli, ProjectContext project
 
     [GeneratedRegex(@"^\s*failed\s+(?<name>\S+)\s+\(", RegexOptions.CultureInvariant | RegexOptions.Multiline)]
     private static partial Regex FailedTestRegex();
+
+    [GeneratedRegex(@"^\s*-\s+(?<file>\S.*\.trx)\s*$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase | RegexOptions.Multiline)]
+    private static partial Regex ResultsFileRegex();
 }
