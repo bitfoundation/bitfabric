@@ -130,6 +130,40 @@ public class ActivityLogTests
         Assert.AreEqual(1, alerts, "A sign-in from a new IP sends one New sign-in email, and the next one from it none.");
     }
 
+    [TestMethod]
+    public async Task AUserGroupsHistoryStartsWithItsCreation()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new AppTestServer();
+        await server.Build().Start(cancellationToken);
+
+        await using var adminClient = server.CreateAppClient();
+        var (adminEmail, adminId) = await TestAccountUtils.CreateAndSignIn(adminClient, cancellationToken);
+        await using var globalAdminGrant = await TestAccountUtils.MakeGlobalAdmin(adminClient, adminId, cancellationToken);
+        await TestAccountUtils.Elevate(adminClient, adminEmail, cancellationToken);
+
+        var roles = adminClient.GetController<IRoleManagementController>();
+
+        // Without an id, as the User groups page sends it, so the database would make one.
+        var group = await roles.Create(new() { Name = $"history-{Guid.NewGuid():N}" }, cancellationToken);
+
+        try
+        {
+            group.Name = $"renamed-{Guid.NewGuid():N}";
+            await roles.Update(group, cancellationToken);
+
+            var history = (await adminClient.GetController<IAuditController>().GetItemHistory(AuditItemType.UserGroup, group.Id.ToString(), cancellationToken)).Items!;
+
+            Assert.Contains(row => row.Action is AuditAction.Updated, history, "The control: renaming the group wrote no row of it.");
+            Assert.Contains(row => row.Action is AuditAction.Created, history, "The user group's history doesn't start with its creation.");
+        }
+        finally
+        {
+            await roles.Delete(group.Id, CancellationToken.None);
+        }
+    }
+
     private static async Task<Guid> SessionIdOf(AppClient client)
     {
         var accessToken = await client.Services.GetRequiredService<IStorageService>().GetItem("access_token");

@@ -87,6 +87,14 @@ public partial class AppDbContext
             earlier.State = EntityState.Detached;
         }
 
+        // An id the database makes arrives only after the rows are written, so a new item gets its id here.
+        foreach (var key in ChangeTracker.Entries().Where(e => e is { State: EntityState.Added, Entity: IAuditable }).SelectMany(e => e.Properties)
+                     .Where(p => p.IsTemporary && p.Metadata.IsPrimaryKey() && p.Metadata.ClrType == typeof(Guid)).ToList())
+        {
+            key.CurrentValue = Guid.CreateSequentialGuid();
+            key.IsTemporary = false;
+        }
+
         List<AuditEntry> rows = [];
         Dictionary<(AuditItemType Type, Guid Owner, AuditAction Action), AuditEntry> grants = [];
 
