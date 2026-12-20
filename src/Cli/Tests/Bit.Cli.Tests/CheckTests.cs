@@ -179,6 +179,8 @@ public class CheckTests
     {
         using var host = new TestHost();
         var project = CreateProject(host);
+        Write(Path.Combine(project, ".claude", "worktrees", "cart", ".git"), "gitdir: ../../../.git/worktrees/cart");
+        Write(Path.Combine(project, ".claude", "worktrees", "cart", "src", "Tests", "Contoso.Tests.csproj"), "<Project Sdk=\"MSTest.Sdk/4.0.0\" />");
         var check = new ProjectCheck(host.Services, ProjectContext.At(project, "Contoso"));
         var tests = check.TestProjects();
 
@@ -187,7 +189,7 @@ public class CheckTests
             Path.Combine(project, "src", "Server", "Contoso.Server.Api", "Program.cs")
         ]);
 
-        Assert.AreEqual("Contoso.Tests.csproj", Path.GetFileName(tests.Single()), "The end-to-end tests and the ones under src/Internal aren't run.");
+        Assert.AreEqual("Contoso.Tests.csproj", Path.GetFileName(tests.Single()), "The end-to-end tests, the ones under src/Internal and those of a worktree inside the project aren't run.");
         Assert.AreEqual("ProductsPageTests", related.Single().Classes.Single());
         Assert.AreEqual("FullyQualifiedName~.ProductsPageTests.", related.Single().Filter);
         CollectionAssert.AreEquivalent(new[] { "ProductsPage" }, ProjectCheck.DeclaredNames("ProductsPage.razor.cs").ToArray());
