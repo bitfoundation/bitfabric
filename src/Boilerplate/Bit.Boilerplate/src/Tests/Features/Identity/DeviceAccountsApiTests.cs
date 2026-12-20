@@ -29,10 +29,13 @@ public class DeviceAccountsApiTests
             // Adding a second account keeps the first one signed in...
             var (firstEmail, firstUserId) = await TestAccountUtils.CreateAndSignIn(device, cancellationToken);
             var firstSessionId = (await CurrentUser(device)).GetSessionId();
+            var firstUserName = (await device.GetController<IUserController>().GetCurrentUser(cancellationToken)).UserName;
+            Assert.AreEqual(firstUserName, (await CurrentUser(device)).Identity!.Name);
             var (_, secondUserId) = await TestAccountUtils.CreateAndAddAccount(device, cancellationToken);
 
             Assert.AreEqual(secondUserId, (await CurrentUser(device)).GetUserId());
             Assert.AreSequenceEqual(new[] { firstUserId }, await OtherAccountIds(device));
+            Assert.AreEqual(firstUserName, (await authManager.GetOtherUserSessions()).Single().UserName, "An account kept before the app loaded its profile keeps its user name.");
             Assert.AreEqual(1, await CountSessions(server, firstUserId));
 
             // ...and switching back acts as the first account, on its own session.
