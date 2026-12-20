@@ -282,9 +282,10 @@ deployment; the response cache isn't, so settle it here even when prerendering s
 <!--#if (multitenant == true)-->
 - Pages that differ per tenant stay out of the edge cache (`UserAgnostic`).
 <!--#endif-->
-- The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor WebAssembly (`WebAppRender:BlazorMode`
-  in its settings), so a visitor holds no connection to the server. It is always prerendered, since being found is
-  what it is for.
+- The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor Auto (`WebAppRender:BlazorMode` in its
+  settings): a first visit runs on a Blazor Server circuit while the browser downloads the site, and later visits run
+  in the browser, except on a device too slow for WebAssembly, which stays on the server. It is always prerendered,
+  since being found is what it is for.
 <!--#if (cloudflare == true)-->
   Its pages set no cookies and a short shared cache lifetime, so the cache rule of section 8 serves them from the edge.
 - The Workbench (`src/Workbench`), when the user deploys it, runs as Blazor Server, the only mode it has, and only on

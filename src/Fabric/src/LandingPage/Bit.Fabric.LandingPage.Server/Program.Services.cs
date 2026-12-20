@@ -66,6 +66,7 @@ public static partial class Program
             services.AddRazorComponents()
                 .AddInteractiveServerComponents()
                 .AddInteractiveWebAssemblyComponents();
+            NonExpiringCircuitTickets.Add(services);
 
             // Pages set no antiforgery cookie, so a CDN can cache them
             services.AddSingleton<IAntiforgery, LandingAntiforgery>();

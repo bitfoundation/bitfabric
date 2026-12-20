@@ -32,7 +32,7 @@ public static class LandingTourFacts
                 "`bit new` and `bit setup` build it, without starting it, so its first start doesn't wait for a build.",
                 "Run `dotnet watch` in `src/LandingPage/Boilerplate.LandingPage.Server`, on its own. It answers at `http://localhost:7030` (its `Properties/launchSettings.json`).",
                 "`bit share 7030 --allowed-mail <email>` gives it a link that opens on your phone or another computer while it runs, only for the addresses you name, each after a code Cloudflare emails them."),
-            new GuideText("In Development it runs on Blazor Server, as the app does, so an edit shows without a WebAssembly build. Every deployed environment keeps WebAssembly (stop 10):"),
+            new GuideText("In Development it runs on Blazor Server, as the app does, so an edit shows without a WebAssembly build. Every deployed environment runs Blazor Auto (stop 10):"),
             new GuideCode(LandingFacts.DevelopmentMode),
             //#if (aspire == true)
             new GuideText("The Aspire app host lists it too, as `landingpage`, and starts it only when you press its start in the dashboard; it then sends its emails to Mailpit and its telemetry to the dashboard. The `landing-page` skill runs it with `dotnet watch` on its own."),
@@ -154,7 +154,7 @@ public static class LandingTourFacts
     public static readonly GuideStop Built = new("built", "How it's built", BitIconName.SpeedHigh, "Speed, caching and analytics",
         "Prerendered, small to download, safe to cache, without scripts for crawlers, and analytics only with consent.",
         [
-            new GuideText("Prerendered: the server renders each page to HTML, so a crawler, a link preview and a visitor on a slow phone all see it at once, then WebAssembly takes over. bit Bswup runs it as a PWA in `AlwaysPrerender` mode: its service worker never answers a page from the device's cache, so every visit gets the page from the server (or a CDN's copy of it, below), while the app's files come from the device's cache. A new version reloads the page as soon as it's ready."),
+            new GuideText("Prerendered: the server renders each page to HTML, so a crawler, a link preview and a visitor on a slow phone all see it at once. Blazor Auto then runs a first visit on a Blazor Server circuit while the browser downloads the site, and later visits in the browser, except on a device too slow for WebAssembly. bit Bswup runs it as a PWA in `AlwaysPrerender` mode: its service worker never answers a page from the device's cache, so every visit gets the page from the server (or a CDN's copy of it, below), while the app's files come from the device's cache. A new version reloads the page as soon as it's ready."),
             new GuideCode(LandingFacts.AlwaysPrerender),
             new GuideText("Small to download:"),
             new GuideList(
@@ -245,7 +245,7 @@ public static class LandingTourFacts
                 ["`Email:DefaultFromEmail`, `Email:DefaultFromName`", "The sender of the waitlist emails."],
                 ["`ConnectionStrings:smtp`", "The SMTP server, in the same format as the app's server. Without it, emails are logged and `/health` answers `Degraded`."],
                 ["`AI:ChatOptions`, `AI:OpenAI:ChatModel`, `AI:OpenAI:ChatUseResponsesApi`, `AI:OpenAI:ChatApiKey`, `AI:OpenAI:ChatEndpoint`", "The chat's model and what it is sent: the same settings and user secrets as the app's server, so one key serves both."],
-                ["`WebAppRender:BlazorMode`", "`BlazorWebAssembly`, always prerendered, since being found is what the site is for; Development runs on `BlazorServer`."],
+                ["`WebAppRender:BlazorMode`", "`BlazorAuto`, always prerendered, since being found is what the site is for; Development runs on `BlazorServer`."],
                 ["`ApplicationInsights:ConnectionString`", "In the client's `appsettings.json`: where errors go, and analytics after consent. The server sends its logs, traces and metrics there too."],
                 //#if (sentry == true)
                 ["`Sentry:Dsn`", "In the client's `appsettings.json`: where errors go as well."],

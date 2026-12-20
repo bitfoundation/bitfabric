@@ -31,9 +31,12 @@ public sealed class LandingResponseCachePolicy : IOutputCachePolicy
         context.CacheVaryByRules.VaryByHost = true;
 
         var response = context.HttpContext.Response;
+        var keptPage = sharedCache && context.HttpContext.IsBlazorPageContext();
         response.OnStarting(() =>
         {
-            if (response.StatusCode is StatusCodes.Status200OK && response.GetTypedHeaders().CacheControl is null)
+            // Blazor writes no-cache, no-store on a page with a Server or Auto component, for a circuit ticket that would
+            // expire 5 minutes after the page is rendered; this site's don't (See NonExpiringCircuitTickets).
+            if (response.StatusCode is StatusCodes.Status200OK && (keptPage || response.GetTypedHeaders().CacheControl is null))
             {
                 response.GetTypedHeaders().CacheControl = sharedCache
                     ? new() { Public = true, MaxAge = TimeSpan.FromSeconds(attribute.MaxAge), SharedMaxAge = TimeSpan.FromSeconds(attribute.SharedMaxAge) }

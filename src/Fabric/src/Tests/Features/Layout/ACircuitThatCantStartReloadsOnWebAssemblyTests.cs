@@ -1,12 +1,15 @@
 using System.Collections.Concurrent;
 using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.LandingPage.Client.Components;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.Layout;
 
 /// <summary>
 /// Under Blazor Auto, a device kept on Blazor Server has the WebAssembly app's blazor-resource-hash keys set aside with
 /// .bak before each start (See App.razor), so a page whose circuit can't start shows the error card. Its Reload puts the
-/// keys back and removes the device's mark, and the page starts on WebAssembly, which needs no circuit (See reconnect.ts).
+/// keys back and removes the device's mark, and the page starts on WebAssembly, which needs no circuit (See reconnect.ts,
+/// and landing.js on the landing page).
 /// The test refuses every connection of a circuit; only its negotiation reaches the server.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
@@ -25,6 +28,23 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
+        await ReloadsOnWebAssembly(new Uri(server.WebAppAddress, PageUrls.About), AppClientCoordinator.StayOnBlazorServerKey);
+    }
+
+    [TestMethod]
+    public async Task TheSitesCircuitThatCantStartReloadsOnWebAssembly()
+    {
+        await using var server = new LandingTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
+        }).Start(TestContext.CancellationToken);
+
+        await ReloadsOnWebAssembly(new Uri(server.Address, LandingRoutes.About), LandingClientCoordinator.StayOnBlazorServerKey);
+    }
+
+    private async Task ReloadsOnWebAssembly(Uri page, string stayOnBlazorServerKey)
+    {
         var visit = 1;
         ConcurrentBag<int> circuits = [];
         await Page.RouteWebSocketAsync(new Regex("/_blazor"), socket =>
@@ -38,17 +58,17 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         var errorCard = Page.Locator("#blazor-error-ui");
 
         // The first visit downloads the WebAssembly app while its circuit fails to start.
-        await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.About).ToString());
+        await Page.GotoAsync(page.ToString());
         await Expect(errorCard).ToBeVisibleAsync();
         await Page.WaitForFunctionAsync(ResourceHashWritten, null, new() { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
         Assert.Contains(1, circuits, "The first visit tried to start a circuit.");
 
-        // .NET 10 starts WebAssembly on this visit once its circuit has failed, and AppClientCoordinator there can remove the mark
+        // .NET 10 starts WebAssembly on this visit once its circuit has failed, and the coordinator there can remove the mark
         // before the reload, as it does in Firefox, which reports no long animation frames. It goes in as the reload's page starts.
         await Page.AddInitScriptAsync($$"""
             if (sessionStorage.getItem('kept-on-blazor-server') === null) {
                 sessionStorage.setItem('kept-on-blazor-server', 'true');
-                localStorage.setItem('{{AppClientCoordinator.StayOnBlazorServerKey}}', 'true');
+                localStorage.setItem('{{stayOnBlazorServerKey}}', 'true');
             }
             """);
 

@@ -29,7 +29,8 @@
 </div>
 
 @* What Blazor shows instead when the circuit can't start, or ends on an error the page doesn't catch, so the page doesn't
-   freeze without a word. Blazor shows it by setting its display, and its Reload reloads the page (See landing.js). *@
+   freeze without a word. Blazor shows it by setting its display, and its Reload starts the page on WebAssembly once the
+   browser holds it (See landing.js). *@
 <div id="blazor-error-ui" class="lp-circuit-error" role="alert" data-nosnippet data-permanent>
     <div class="lp-circuit-error-card">
         <span class="lp-reconnect-down" aria-hidden="true">

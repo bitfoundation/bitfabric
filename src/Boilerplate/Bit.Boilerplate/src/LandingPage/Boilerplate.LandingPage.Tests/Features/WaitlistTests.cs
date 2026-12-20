@@ -1,6 +1,9 @@
 using System.Reflection;
 using FluentEmail.Core.Interfaces;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Http;
+using Boilerplate.LandingPage.Client.Resources;
+using Boilerplate.LandingPage.Server.Features.Waitlist;
 
 namespace Boilerplate.LandingPage.Tests.Features;
 
@@ -162,6 +165,26 @@ public class WaitlistTests
         Assert.AreEqual(HttpStatusCode.TooManyRequests, refused.StatusCode);
     }
 
+    /// <summary>
+    /// On Blazor Server, which runs a first visit under Blazor Auto, the form calls the service itself rather than the
+    /// endpoints, and gets the same allowance.
+    /// </summary>
+    [TestMethod]
+    public async Task OneVisitor_OnBlazorServer_Should_GetFiveTriesInTenMinutes()
+    {
+        await using var scope = server.Services.CreateAsyncScope();
+        var connection = new HttpContextAccessor { HttpContext = new DefaultHttpContext { Connection = { RemoteIpAddress = IPAddress.Parse(NextVisitor()) } } };
+        var form = ActivatorUtilities.CreateInstance<DirectWaitlistClient>(scope.ServiceProvider, new SiteNavigationManager(), connection);
+
+        for (var i = 0; i < 5; i++)
+        {
+            await form.JoinAsync(new() { Site = site!.Key, Email = $"circuit{i}@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default);
+        }
+
+        var refused = await Assert.ThrowsExactlyAsync<WaitlistException>(() => form.JoinAsync(new() { Site = site!.Key, Email = "circuit5@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default));
+        Assert.AreEqual(LandingStrings.WaitlistTooManyRequests, refused.Message);
+    }
+
     private static Task<HttpResponseMessage> Join(string address, string? visitor = null, string? website = null, long elapsedMilliseconds = 4000, string? host = null)
     {
         var request = new WaitlistJoinRequest { Site = site!.Key, Email = address, Culture = "en-US", Website = website, ElapsedMilliseconds = elapsedMilliseconds };
@@ -178,4 +201,9 @@ public class WaitlistTests
     }
 
     private static string NextVisitor() => $"203.0.113.{Interlocked.Increment(ref visitors)}";
+
+    private sealed class SiteNavigationManager : NavigationManager
+    {
+        public SiteNavigationManager() => Initialize("http://trusted.example/", "http://trusted.example/");
+    }
 }

@@ -54,6 +54,7 @@ public static partial class Program
             services.AddRazorComponents()
                 .AddInteractiveServerComponents()
                 .AddInteractiveWebAssemblyComponents();
+            NonExpiringCircuitTickets.Add(services);
 
             // Pages set no antiforgery cookie, so a CDN can cache them
             services.AddSingleton<IAntiforgery, LandingAntiforgery>();
@@ -90,13 +91,7 @@ public static partial class Program
             {
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
-                options.AddPolicy(LandingRateLimits.Waitlist, context => RateLimitPartition.GetSlidingWindowLimiter(context.GetClientIp(), _ => new()
-                {
-                    PermitLimit = 5,
-                    Window = TimeSpan.FromMinutes(10),
-                    SegmentsPerWindow = 5,
-                    QueueLimit = 0
-                }));
+                options.AddPolicy(LandingRateLimits.Waitlist, context => RateLimitPartition.GetSlidingWindowLimiter(context.GetClientIp(), _ => LandingRateLimits.WaitlistAllowance));
 
                 // A socket per question, so this is a little above the questions LandingChatQuestionLimiter allows: that one
                 // answers in words the visitor can read, and this one turns away whatever ignores it

@@ -1,12 +1,15 @@
 using System.Collections.Concurrent;
 using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.LandingPage.Client.Components;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Under Blazor Auto, a device whose scripts take 50 ms or more of long animation frames to start a page stays on Blazor
-/// Server (See AppClientCoordinator and App.razor), though the WebAssembly download Auto runs on each of its visits writes
-/// blazor-resource-hash back. The CPU is slowed down twentyfold, so the measure doesn't depend on the machine running the test.
+/// Server (See AppClientCoordinator and App.razor, and the landing page's LandingClientCoordinator and App.razor), though the
+/// WebAssembly download Auto runs on each of its visits writes blazor-resource-hash back. The CPU is slowed down twentyfold,
+/// so the measure doesn't depend on the machine running the test.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
@@ -24,7 +27,27 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        var url = new Uri(server.WebAppAddress, PageUrls.About).ToString();
+        await VisitThreeTimesOnASlowDevice(new Uri(server.WebAppAddress, PageUrls.About), AppClientCoordinator.StayOnBlazorServerKey);
+    }
+
+    [TestMethod]
+    public async Task TheSitesSlowDeviceStaysOnBlazorServer()
+    {
+        if (Microsoft.Playwright.TestAdapter.PlaywrightSettingsProvider.BrowserName is not Microsoft.Playwright.BrowserType.Chromium)
+            Assert.Inconclusive("Only chromium measures long animation frames and slows its CPU down for a test.");
+
+        await using var server = new LandingTestServer(Context);
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorAuto);
+        }).Start(TestContext.CancellationToken);
+
+        await VisitThreeTimesOnASlowDevice(new Uri(server.Address, LandingRoutes.About), LandingClientCoordinator.StayOnBlazorServerKey);
+    }
+
+    private async Task VisitThreeTimesOnASlowDevice(Uri page, string stayOnBlazorServerKey)
+    {
+        var url = page.ToString();
         var downloadTimeout = new PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };
 
         var visit = 1;
@@ -39,7 +62,7 @@ public class SlowDeviceStaysOnBlazorServerTests : AppPageTest
         await devTools.SendAsync("Emulation.setCPUThrottlingRate", new Dictionary<string, object> { ["rate"] = 20 });
 
         await Page.GotoAsync(url);
-        await Page.WaitForFunctionAsync($"() => localStorage.getItem('{AppClientCoordinator.StayOnBlazorServerKey}') !== null");
+        await Page.WaitForFunctionAsync($"() => localStorage.getItem('{stayOnBlazorServerKey}') !== null");
         await Page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
 
         foreach (var nextVisit in new[] { 2, 3 })

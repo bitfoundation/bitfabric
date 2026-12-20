@@ -171,6 +171,8 @@ public partial class AppClientCoordinator : AppComponentBase
         }
     }
 
+    // [mirror] a device too slow for WebAssembly stays on Blazor Server - keep in sync with:
+    // - src/LandingPage/Bit.Fabric.LandingPage.Client/Components/LandingClientCoordinator.cs
     private async Task KeepSlowDevicesOnBlazorServer()
     {
         try

@@ -3,12 +3,14 @@ using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Web;
 using Bit.Fabric.Client.Core.Components;
+using Bit.Fabric.LandingPage.Client.Components;
+using Bit.Fabric.LandingPage.Client.Infrastructure;
 
 namespace Bit.Fabric.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Blazor Auto runs a first visit on a circuit and downloads the WebAssembly app meanwhile, all but the files only starting
-/// WebAssembly fetches. The page prefetches those (See App.razor) under the ?v= the service worker asks for them with, its
+/// WebAssembly fetches. The page prefetches those (See App.razor, and the landing page's) under the ?v= the service worker asks for them with, its
 /// content hash, so the next visit, on WebAssembly, finds every file of the runtime in the browser's cache. The server runs
 /// as Production, whose cache headers let the browser keep them: Firefox cancels a prefetch of Development's no-cache files.
 /// </summary>
@@ -26,8 +28,20 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
             configuration["WebAppRender:PrerenderEnabled"] = "true";
         }).Start(TestContext.CancellationToken);
 
-        var url = new Uri(server.WebAppAddress, PageUrls.About);
+        await FirstVisitFetchesTheRuntime(new Uri(server.WebAppAddress, PageUrls.About), AppClientCoordinator.StayOnBlazorServerKey);
+    }
 
+    [TestMethod]
+    public async Task TheSitesAutoFirstVisitFetchesTheRuntimeTheNextVisitNeeds()
+    {
+        await using var server = new LandingTestServer(Context, Environments.Production);
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await FirstVisitFetchesTheRuntime(new Uri(server.Address, LandingRoutes.About), LandingClientCoordinator.StayOnBlazorServerKey);
+    }
+
+    private async Task FirstVisitFetchesTheRuntime(Uri url, string stayOnBlazorServerKey)
+    {
         var visit = 1;
         ConcurrentBag<(int Visit, string Path)> runtimeFiles = [];
         ConcurrentDictionary<string, bool> fetched = new();
@@ -57,7 +71,7 @@ public class AutoFirstVisitFetchesTheRuntimeTheNextVisitNeedsTests : AppPageTest
         }
 
         // A first visit to a server that has just started can be slow enough to keep this browser on Blazor Server.
-        await Page.EvaluateAsync($"() => localStorage.removeItem('{AppClientCoordinator.StayOnBlazorServerKey}')");
+        await Page.EvaluateAsync($"() => localStorage.removeItem('{stayOnBlazorServerKey}')");
 
         visit = 2;
         await Page.GotoAsync(url.ToString());

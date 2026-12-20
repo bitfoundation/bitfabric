@@ -184,11 +184,36 @@ window.landing = {
         }
     }, true);
 
+    // The error card's Reload, for a page whose circuit can't start: the server is out of reach, or the page a cache kept
+    // carries a ticket the server can no longer read. WebAssembly needs neither. Blazor Auto starts WebAssembly when the
+    // browser holds the site's hash under keys starting with blazor-resource-hash, which App.razor sets aside with .bak on a
+    // device kept on Blazor Server: this puts them back and removes the device's mark, which LandingClientCoordinator sets
+    // again on that load if the device is still too slow. Without any key, the browser has never downloaded the site, and
+    // it only reloads.
+    const reloadAfterError = () => {
+        const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
+
+        for (const setAside of keys.filter(key => key.endsWith('.bak'))) {
+            const key = setAside.slice(0, -'.bak'.length);
+            // A hash Auto's download wrote back on this visit is the newer one
+            if (localStorage.getItem(key) === null) {
+                localStorage.setItem(key, localStorage.getItem(setAside));
+            }
+            localStorage.removeItem(setAside);
+        }
+
+        if (keys.length > 0) {
+            // LandingClientCoordinator.StayOnBlazorServerKey
+            localStorage.removeItem('stay-on-blazor-server');
+        }
+
+        location.reload();
+    };
+
     document.addEventListener('click', event => {
         const action = event.target instanceof Element ? event.target.closest('[data-reconnect-action]') : null;
-        // The error card's Reload. The landing page runs a circuit only in Development, where Blazor Auto never starts it.
         if (action?.dataset.reconnectAction === 'reload-after-error') {
-            location.reload();
+            reloadAfterError();
             return;
         }
 
