@@ -92,7 +92,7 @@ public class AdministratorTests
             var project = new ProjectContext { Name = "Contoso", Directory = directory, Platforms = new HashSet<Platform> { Platform.Android } };
             string? installer = null;
             string? globalJson = null;
-            host.Runner.On("dotnet", "build", spec =>
+            host.Runner.On("dotnet", "build android.csproj", spec =>
             {
                 installer = File.ReadAllText(Path.Combine(spec.WorkingDirectory!, "android.csproj"));
                 globalJson = File.ReadAllText(Path.Combine(spec.WorkingDirectory!, "global.json"));
@@ -105,9 +105,8 @@ public class AdministratorTests
             var result = await new ProjectSteps(host.Services, project).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
             Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-            var call = host.Runner.Calls.Single();
+            var call = host.Runner.Calls.Single(c => c.Arguments.Contains("-t:InstallAndroidDependencies"));
             Assert.IsFalse(call.WorkingDirectory!.StartsWith(directory, StringComparison.OrdinalIgnoreCase), "The project's own build files would run as administrator.");
-            CollectionAssert.Contains(call.Arguments.ToArray(), "-t:InstallAndroidDependencies");
             CollectionAssert.Contains(call.Arguments.ToArray(), "-noAutoResponse");
             StringAssert.Contains(installer, "-android</TargetFramework>");
             StringAssert.Contains(globalJson, "\"10.0.100\"");

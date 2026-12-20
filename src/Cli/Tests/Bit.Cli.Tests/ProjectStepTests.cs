@@ -920,6 +920,7 @@ public class ProjectStepTests
         {
             string.Join(' ', Workloads.Arguments(project.MauiProject)),
             "workload install maui",
+            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -t:GetAndroidDependencies -f net10.0-android -getProperty:AndroidSdkDirectory -getProperty:JavaSdkDirectory",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj -t:InstallAndroidDependencies -f net10.0-android -p:AcceptAndroidSDKLicenses=True",
             "restore Contoso.slnx",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj",
@@ -1263,7 +1264,51 @@ public class ProjectStepTests
         var result = await new ProjectSteps(ci.Services, CreateFakeProject(ci, "Contoso")).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        StringAssert.Contains(ci.Runner.Calls.Single().CommandLine, "-t:InstallAndroidDependencies");
+        StringAssert.Contains(ci.Runner.Calls.Last().CommandLine, "-t:InstallAndroidDependencies");
+    }
+
+    [TestMethod]
+    [DataRow(HostOs.Linux)]
+    [DataRow(HostOs.MacOS)]
+    [DataRow(HostOs.Windows)]
+    public async Task TheAndroidSdkAndJava_Should_GoWhereDotnetForAndroidLooksForThem_OnAMachineWithNeither(HostOs os)
+    {
+        using var host = new TestHost(os);
+        var project = CreateFakeProject(host, "Contoso");
+        host.Runner.On("dotnet", $"build {project.MauiProject} -t:GetAndroidDependencies", 0, """{ "Properties": { "AndroidSdkDirectory": "", "JavaSdkDirectory": "" } }""");
+        host.Runner.On("dotnet", $"build {project.MauiProject} -t:InstallAndroidDependencies", spec => new ProcessResult
+        {
+            ExitCode = spec.Arguments.Any(a => a.StartsWith("-p:AndroidSdkDirectory=", StringComparison.Ordinal)) ? 0 : 1,
+            Output = """error MSB4044: The "InstallAndroidDependencies" task was not given a value for the required parameter "AndroidSdkPath"."""
+        });
+        var sdk = os switch
+        {
+            HostOs.Windows => Path.Combine(host.Environment.GetVariable("LOCALAPPDATA")!, "Android", "Sdk"),
+            HostOs.MacOS => Path.Combine(host.Home, "Library", "Android", "sdk"),
+            _ => Path.Combine(host.Home, "Android", "Sdk")
+        };
+        var java = Path.Combine(host.Home, "android-toolchain", "jdk");
+
+        var result = await new ProjectSteps(host.Services, project).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
+
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
+        Assert.AreEqual($"the SDK in {sdk}, Java in {java}", result.Detail);
+        var install = host.Runner.Calls.Single(c => c.Arguments.Contains("-t:InstallAndroidDependencies"));
+        CollectionAssert.IsSubsetOf(new[] { $"-p:AndroidSdkDirectory={sdk}", $"-p:JavaSdkDirectory={java}" }, install.Arguments.ToArray());
+    }
+
+    [TestMethod]
+    public async Task TheAndroidSdk_Should_StayWhereItIs_WhenOnlyJavaIsMissing()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var project = CreateFakeProject(host, "Contoso");
+        host.Runner.On("dotnet", $"build {project.MauiProject} -t:GetAndroidDependencies", 0, """{ "Properties": { "AndroidSdkDirectory": "/opt/android-sdk", "JavaSdkDirectory": "" } }""");
+
+        await new ProjectSteps(host.Services, project).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
+
+        var install = host.Runner.Calls.Single(c => c.Arguments.Contains("-t:InstallAndroidDependencies"));
+        Assert.IsFalse(install.Arguments.Any(a => a.StartsWith("-p:AndroidSdkDirectory=", StringComparison.Ordinal)), install.CommandLine);
+        CollectionAssert.Contains(install.Arguments.ToArray(), $"-p:JavaSdkDirectory={Path.Combine(host.Home, "android-toolchain", "jdk")}");
     }
 
     [TestMethod]

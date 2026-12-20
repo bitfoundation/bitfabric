@@ -307,12 +307,13 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
 
     public async Task<StepResult> AndroidDependenciesAsync(Action<string> progress, CancellationToken cancellationToken)
     {
-        string[] arguments = ["build", project.MauiProject, "-t:InstallAndroidDependencies", "-f", $"{project.TargetFrameworkVersion}-android", "-p:AcceptAndroidSDKLicenses=True"];
+        var (directories, detail) = await AndroidDirectoriesAsync(progress, cancellationToken);
+        string[] arguments = ["build", project.MauiProject, "-t:InstallAndroidDependencies", "-f", $"{project.TargetFrameworkVersion}-android", "-p:AcceptAndroidSDKLicenses=True", .. directories];
         var followUp = $"cd {ProcessSpec.Quote(project.Directory)} && dotnet {string.Join(' ', arguments.Select(ProcessSpec.Quote))}";
         var administrator = cli.Environment.IsWindows && AdministratorNeeds.AndroidSdkNeedsIt(cli.Environment) ? cli.Administrator : null;
         var result = administrator is null
             ? await Dotnet(arguments, cancellationToken, progress, TimeSpan.FromMinutes(60))
-            : await WithAndroidInstallerAsync(installer => administrator.RunAsync(installer with { OnOutputLine = progress }, cancellationToken));
+            : await WithAndroidInstallerAsync(directories, installer => administrator.RunAsync(installer with { OnOutputLine = progress }, cancellationToken));
 
         if (result.Succeeded is false && administrator is null && cli.Environment.IsWindows && cli.Environment.IsElevated is false && NeedsElevation(result.Output))
         {
@@ -329,7 +330,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 Commands = []
             };
 
-            var elevated = await WithAndroidInstallerAsync(installer => ToolInstaller.RunAsAdministratorAsync(cli, [install with { Commands = [installer] }], progress, cancellationToken));
+            var elevated = await WithAndroidInstallerAsync(directories, installer => ToolInstaller.RunAsAdministratorAsync(cli, [install with { Commands = [installer] }], progress, cancellationToken));
 
             if (elevated.Declined)
                 return StepResult.Warning("The Android SDK and Java weren't installed", "administrator permission was declined", followUp);
@@ -339,7 +340,38 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
                 : StepResult.Failed("Couldn't install the Android SDK and Java", "as administrator", followUp, hint: ToolInstaller.AdministratorOutput(elevated.Log, install.Title));
         }
 
-        return StepResult.FromProcess(result, "Installed the Android SDK and Java", "Couldn't install the Android SDK and Java", followUp);
+        return StepResult.FromProcess(result, "Installed the Android SDK and Java", "Couldn't install the Android SDK and Java", followUp, detail);
+    }
+
+    /// <summary>InstallAndroidDependencies stops without an Android SDK folder, and installs Java only into a folder it's given.</summary>
+    private async Task<(string[] Arguments, string? Detail)> AndroidDirectoriesAsync(Action<string> progress, CancellationToken cancellationToken)
+    {
+        var probe = await Dotnet(["build", project.MauiProject, "-t:GetAndroidDependencies", "-f", $"{project.TargetFrameworkVersion}-android", "-getProperty:AndroidSdkDirectory", "-getProperty:JavaSdkDirectory"], cancellationToken, progress, TimeSpan.FromMinutes(30));
+        var found = NativeRun.ReadMSBuildProperties(probe.Output);
+        List<string> arguments = [];
+        List<string> detail = [];
+
+        if (found.TryGetValue("AndroidSdkDirectory", out var sdk) && string.IsNullOrWhiteSpace(sdk))
+        {
+            var directory = cli.Environment.Os switch
+            {
+                HostOs.Windows => Path.Combine(cli.Environment.GetVariable("LOCALAPPDATA") ?? Path.Combine(cli.Environment.HomeDirectory, "AppData", "Local"), "Android", "Sdk"),
+                HostOs.MacOS => Path.Combine(cli.Environment.HomeDirectory, "Library", "Android", "sdk"),
+                _ => Path.Combine(cli.Environment.HomeDirectory, "Android", "Sdk")
+            };
+            arguments.Add($"-p:AndroidSdkDirectory={directory}");
+            detail.Add($"the SDK in {directory}");
+        }
+
+        if (found.TryGetValue("JavaSdkDirectory", out var java) && string.IsNullOrWhiteSpace(java))
+        {
+            // The only user folder where every .NET for Android version, on every OS, looks for a JDK
+            var directory = Path.Combine(cli.Environment.HomeDirectory, "android-toolchain", "jdk");
+            arguments.Add($"-p:JavaSdkDirectory={directory}");
+            detail.Add($"Java in {directory}");
+        }
+
+        return ([.. arguments], detail.Count == 0 ? null : string.Join(", ", detail));
     }
 
     public async Task<StepResult> XcodeAsync(Action<string> progress, CancellationToken cancellationToken)
@@ -1510,7 +1542,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
         return administrator is null ? Runner.RunAsync(spec, cancellationToken) : administrator.RunAsync(spec, cancellationToken);
     }
 
-    private async Task<T> WithAndroidInstallerAsync<T>(Func<ProcessSpec, Task<T>> run)
+    private async Task<T> WithAndroidInstallerAsync<T>(string[] directories, Func<ProcessSpec, Task<T>> run)
     {
         var folder = System.IO.Directory.CreateTempSubdirectory("bit-android-").FullName;
 
@@ -1532,7 +1564,7 @@ public sealed partial class ProjectSteps(CliServices cli, ProjectContext project
             return await run(new ProcessSpec
             {
                 FileName = "dotnet",
-                Arguments = ["build", "android.csproj", "-t:InstallAndroidDependencies", "-p:AcceptAndroidSDKLicenses=True", "-noAutoResponse", "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false", "-p:ImportDirectoryPackagesProps=false"],
+                Arguments = ["build", "android.csproj", "-t:InstallAndroidDependencies", "-p:AcceptAndroidSDKLicenses=True", "-noAutoResponse", "-p:ImportDirectoryBuildProps=false", "-p:ImportDirectoryBuildTargets=false", "-p:ImportDirectoryPackagesProps=false", .. directories],
                 WorkingDirectory = folder,
                 Timeout = TimeSpan.FromMinutes(60),
                 Environment = new Dictionary<string, string?> { ["DOTNET_NOLOGO"] = "1", ["MSBUILDTERMINALLOGGER"] = "off", ["DOTNET_CLI_UI_LANGUAGE"] = "en" }
