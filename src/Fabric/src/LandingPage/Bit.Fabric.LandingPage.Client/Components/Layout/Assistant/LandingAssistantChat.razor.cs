@@ -18,7 +18,7 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 /// member here.
 /// </para>
 /// </summary>
-public partial class LandingAssistantChat
+public partial class LandingAssistantChat : ILandingAssistantChat
 {
     /// <summary>The largest image the composer takes; the server refuses anything larger.</summary>
     private const long MaxImageSize = 10 * 1024 * 1024;
