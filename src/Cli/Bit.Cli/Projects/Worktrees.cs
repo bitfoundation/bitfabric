@@ -127,7 +127,10 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
         return (await GitAsync(cli, MainFolder, ["worktree", "add", "--no-track", "-b", branch, folder, from], cancellationToken), $"off {from}");
     }
 
-    /// <summary>Copies the main working tree's git-ignored local files (<see cref="LocalFiles"/>) into the new worktree, leaving any it already has.</summary>
+    /// <summary>
+    /// Copies the main working tree's own git-ignored local files (<see cref="LocalFiles"/>) into the new worktree, not those
+    /// of a repository or worktree inside it, leaving any it already has.
+    /// </summary>
     public async Task<IReadOnlyList<string>> CopyLocalFilesAsync(string folder, CancellationToken cancellationToken)
     {
         var ignored = await GitAsync(cli, MainFolder, ["ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "--no-empty-directory"], cancellationToken);
@@ -142,7 +145,7 @@ public sealed class Worktrees(CliServices cli, string mainFolder)
 
         // git names a folder whose files it all ignores, like .claude/ with only settings.local.json in it, as that folder alone
         var entries = ignored.OutputLines.Select(l => l.Trim().Replace('\\', '/')).Where(l => l.Length > 0).SelectMany(entry => entry.EndsWith('/')
-            ? entry.TrimEnd('/').Split('/').Any(part => skippedFolders.Contains(part, StringComparer.OrdinalIgnoreCase))
+            ? entry.TrimEnd('/').Split('/').Any(part => skippedFolders.Contains(part, StringComparer.OrdinalIgnoreCase)) || ProjectContext.IsWorkingTree(Path.Combine(MainFolder, entry))
                 ? []
                 : ProjectContext.FilesUnder(Path.Combine(MainFolder, entry), "*").Select(file => Path.GetRelativePath(MainFolder, file).Replace('\\', '/'))
             : [entry]);

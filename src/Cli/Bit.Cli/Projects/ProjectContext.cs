@@ -197,6 +197,10 @@ public sealed partial class ProjectContext
 
     private static readonly string[] skippedFolders = ["bin", "obj", "node_modules"];
 
+    /// <summary>Whether a folder is a git working tree of its own, a repository's or a worktree's, such as one an AI tool keeps in <c>.claude/worktrees</c>.</summary>
+    public static bool IsWorkingTree(string folder) => Path.Exists(Path.Combine(folder, ".git"));
+
+    /// <summary>The files under <paramref name="folder"/> that match <paramref name="pattern"/>, but those of build output, node_modules and working trees inside it.</summary>
     public static IEnumerable<string> FilesUnder(string folder, string pattern)
     {
         var pending = new Stack<string>([folder]);
@@ -221,7 +225,7 @@ public sealed partial class ProjectContext
                 yield return file;
             }
 
-            foreach (var child in children.OrderDescending(StringComparer.Ordinal).Where(child => skippedFolders.Contains(Path.GetFileName(child), StringComparer.OrdinalIgnoreCase) is false))
+            foreach (var child in children.OrderDescending(StringComparer.Ordinal).Where(child => skippedFolders.Contains(Path.GetFileName(child), StringComparer.OrdinalIgnoreCase) is false && IsWorkingTree(child) is false))
             {
                 pending.Push(child);
             }

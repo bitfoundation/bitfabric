@@ -35,6 +35,34 @@ public class WorktreeTests
     }
 
     [TestMethod]
+    public async Task Add_Should_LeaveTheLocalFilesOfTheWorktreesAndRepositoriesInsideTheMainWorkingTree()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var main = await CreateRepositoryAsync(host);
+        File.AppendAllText(Path.Combine(main, ".gitignore"), ".claude/worktrees/\n/payments/\n");
+        Directory.CreateDirectory(Path.Combine(main, ".claude"));
+        File.WriteAllText(Path.Combine(main, ".claude", "settings.local.json"), "{}");
+        var orders = Path.Combine(main, ".claude", "worktrees", "orders");
+        await GitAsync(main, "worktree", "add", "--quiet", "-b", "orders", orders);
+        Directory.CreateDirectory(Path.Combine(orders, ".claude"));
+        File.WriteAllText(Path.Combine(orders, ".claude", "settings.local.json"), "{}");
+        await GitAsync(main, "clone", "--quiet", main, "payments");
+        File.WriteAllText(Path.Combine(main, "payments", ".env"), "Stripe__ApiKey=local");
+
+        Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
+
+        var folder = Path.Combine($"{main}.Worktrees", "cart");
+        Assert.IsTrue(File.Exists(Path.Combine(folder, ".claude", "settings.local.json")));
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, ".claude", "worktrees")));
+        Assert.IsFalse(Directory.Exists(Path.Combine(folder, "payments")));
+        StringAssert.Contains(host.FlatOutput, "Copied 1 local file");
+    }
+
+    [TestMethod]
     public async Task Add_Should_CheckOutABranchThatExistsAndRefuseOneCheckedOutElsewhere()
     {
         if (await GitIdentity.GitAvailableAsync() is false)
