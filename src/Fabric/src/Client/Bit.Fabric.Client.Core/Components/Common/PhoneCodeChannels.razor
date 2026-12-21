@@ -9,11 +9,24 @@
 
             if (outcome is not { Sent: true })
             {
-                <BitLink IconName="@(channel is PhoneCodeChannel.WhatsApp ? BitIconName.Chat : BitIconName.Send)"
-                         Disabled="@(secondsLeft > 0 || sending is not null || outcome is { Final: true })"
-                         OnClick="WrapHandled(() => Send(channel))">
-                    @LabelOf(channel)
-                </BitLink>
+                <BitButton ButtonType="BitButtonType.Button"
+                           Variant="BitVariant.Outline"
+                           Size="BitSize.Small"
+                           Disabled="@(secondsLeft > 0 || sending is not null || outcome is { Final: true })"
+                           Loading="@(sending == channel)"
+                           OnClick="WrapHandled(() => Send(channel))">
+                    <IconTemplate>
+                        @if (channel is PhoneCodeChannel.WhatsApp)
+                        {
+                            <WhatsAppIcon />
+                        }
+                        else
+                        {
+                            <TelegramIcon />
+                        }
+                    </IconTemplate>
+                    <ChildContent>@LabelOf(channel)</ChildContent>
+                </BitButton>
             }
 
             if (outcome is not null)
