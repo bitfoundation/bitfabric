@@ -193,7 +193,7 @@ public class AppPageTest : PageTest
     }
 
     /// <summary>A 16 kHz, 16-bit, mono wav of a 440 Hz tone, the format chromium's fake microphone plays.</summary>
-    private static string WriteToneWavFile(TimeSpan length)
+    protected static string WriteToneWavFile(TimeSpan length)
     {
         const int sampleRate = 16_000;
 

@@ -88,7 +88,8 @@ public static class WebApplicationExtensions
                     headers.XContentTypeOptions = "nosniff";
                     headers.XFrameOptions = "SAMEORIGIN";
                     headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(), payment=(), usb=(), display-capture=()";
+                    // The chat's dictation uses the microphone
+                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(self), payment=(), usb=(), display-capture=()";
                     headers["Cross-Origin-Opener-Policy"] = "same-origin";
 
                     if (headers.ContentType.ToString().StartsWith("text/html", StringComparison.OrdinalIgnoreCase))

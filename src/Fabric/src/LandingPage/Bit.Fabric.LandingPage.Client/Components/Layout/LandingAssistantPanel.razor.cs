@@ -1,5 +1,6 @@
 // [mirror] the AI chat's button and panel - keep in sync with:
 // - src/Client/Bit.Fabric.Client.Core/Components/Layout/AppAiChatPanel.razor.cs
+using System.Runtime.CompilerServices;
 using Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 using Microsoft.AspNetCore.Components.WebAssembly.Services;
 
@@ -8,7 +9,8 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout;
 /// <summary>
 /// bit Fabric's assistant on every page of the site: its floating button and panel. The chat itself
 /// (<see cref="LandingAssistantChat"/>) is built on Bit.BlazorUI.AI and SignalR, whose assemblies the browser downloads only
-/// when the chat is first reached for, so this shell holds nothing of them.
+/// when the chat is first reached for, so this shell holds nothing of them, and the chat only through
+/// <see cref="ILandingAssistantChat"/>.
 /// </summary>
 public partial class LandingAssistantPanel
 {
@@ -48,7 +50,7 @@ public partial class LandingAssistantPanel
     private bool hasFailed;
     private bool isSmallScreen;
     private Task<bool>? loading;
-    private LandingAssistantChat? chat;
+    private DynamicComponent? chatComponent;
     private string? initialPrompt;
     private bool initialEvaluation;
 
@@ -57,6 +59,8 @@ public partial class LandingAssistantPanel
     /// reopen, the way a maximized window does.
     /// </summary>
     private bool isMaximized;
+
+    private ILandingAssistantChat? Chat => chatComponent?.Instance as ILandingAssistantChat;
 
     protected override Task OnInitAsync()
     {
@@ -85,7 +89,7 @@ public partial class LandingAssistantPanel
         await InvokeAsync(async () =>
         {
             // A chat already there sends it now; one about to be created sends it as it starts
-            sendNow = chat is not null;
+            sendNow = Chat is not null;
             initialPrompt = sendNow ? null : prompt;
             initialEvaluation = evaluation;
 
@@ -96,7 +100,7 @@ public partial class LandingAssistantPanel
 
         if (sendNow)
         {
-            await (evaluation ? chat!.Evaluate(prompt) : chat!.SendPrompt(prompt));
+            await (evaluation ? Chat!.Evaluate(prompt) : Chat!.SendPrompt(prompt));
         }
     }
 
@@ -158,9 +162,25 @@ public partial class LandingAssistantPanel
         }
     }
 
+    /// <summary>
+    /// The chat's component, named only here, which runs once EnsureLoaded has loaded its assemblies: the WebAssembly
+    /// interpreter resolves a type, its fields' types with it, as it compiles code that uses it, and a type that failed to
+    /// resolve before the download stays failed for the rest of the visit. Never inlined, so the render code that calls it
+    /// names nothing of the chat.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static Type ChatType() => typeof(LandingAssistantChat);
+
+    private Dictionary<string, object?> ChatParameters() => new()
+    {
+        [nameof(LandingAssistantChat.InitialPrompt)] = initialPrompt,
+        [nameof(LandingAssistantChat.InitialEvaluation)] = initialEvaluation,
+        [nameof(LandingAssistantChat.OnVoiceCallChanged)] = EventCallback.Factory.Create<bool>(this, HandleOnVoiceCallChanged)
+    };
+
     private async Task ClearChat()
     {
-        if (chat is not null)
+        if (Chat is { } chat)
         {
             await chat.Clear();
         }
@@ -174,7 +194,7 @@ public partial class LandingAssistantPanel
     /// <summary>Stops only what's read aloud: a voice call and a streaming answer go on with the panel closed.</summary>
     private async Task HandleOnDismissPanel()
     {
-        if (chat is not null)
+        if (Chat is { } chat)
         {
             await chat.OnPanelClosed();
         }
