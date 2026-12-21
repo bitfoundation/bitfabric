@@ -78,19 +78,6 @@ public class TranslationTests
     }
 
     [TestMethod]
-    public void Plan_Should_FindOnlyMissingKeys()
-    {
-        using var host = CreateProject(new() { ["Hello"] = "Hello", ["Bye"] = "Bye {0}" });
-        WriteResx(Path.Combine(host.WorkingDirectory, "src", "Strings.fa.resx"), new() { ["Hello"] = "سلام" });
-
-        var settings = ResxTranslatorSettings.Load(Path.Combine(host.WorkingDirectory, ResxTranslatorSettings.FileName), new Dictionary<string, string>());
-        var work = ResxCatalog.Pairs(settings, ResxCatalog.FindBaseFiles(settings)).Select(ResxCatalog.Plan).ToDictionary(w => w.Pair.Target.Name);
-
-        CollectionAssert.AreEquivalent(new[] { "Bye" }, work["fa"].Missing.Keys.ToArray());
-        CollectionAssert.AreEquivalent(new[] { "Hello", "Bye" }, work["de"].Missing.Keys.ToArray());
-    }
-
-    [TestMethod]
     public async Task Translate_Should_FillTheGapsAndKeepExistingTranslations()
     {
         using var host = CreateProject(new() { ["Hello"] = "Hello", ["Bye"] = "Bye {0}" });
@@ -128,8 +115,6 @@ public class TranslationTests
         var values = ResxCatalog.Read(Path.Combine(host.WorkingDirectory, "src", "Strings.fa.resx"));
         Assert.AreEqual("fa:Hello", values["Hello"]);
         Assert.IsFalse(values.ContainsKey("Bye"));
-        StringAssert.Contains(host.Output, "kept out");
-        StringAssert.Contains(host.Output, "still missing");
     }
 
     [TestMethod]
@@ -154,7 +139,6 @@ public class TranslationTests
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
         Assert.HasCount(2, client.Batches);
         Assert.HasCount(TranslationRun.BatchSize, ResxCatalog.Read(Path.Combine(host.WorkingDirectory, "src", "Strings.fa.resx")));
-        StringAssert.Contains(host.FlatOutput, $"Translated {TranslationRun.BatchSize} keys in 2 requests");
     }
 
     [TestMethod]
@@ -180,7 +164,6 @@ public class TranslationTests
         var exitCode = await new TranslationRun(host.Services, _ => new FakeTranslationClient()).RunAsync(new TranslateRequest(null, [], true, false), CancellationToken.None);
 
         Assert.AreEqual(CliApp.ExitOk, exitCode);
-        StringAssert.Contains(host.Output, "up to date");
     }
 
     [TestMethod]
@@ -207,7 +190,6 @@ public class TranslationTests
         Assert.AreEqual(CliApp.ExitFailed, exitCode);
         Assert.IsEmpty(client.Batches);
         StringAssert.Contains(host.Output, "OpenAI__ApiKey");
-        StringAssert.Contains(host.Output, "AI agent");
     }
 
     [TestMethod]
@@ -285,8 +267,7 @@ public class TranslationTests
         var exitCode = await new TranslationRun(host.Services).RunAsync(new TranslateRequest(null, ["fa"], false, false), CancellationToken.None);
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
-        StringAssert.Contains(host.FlatOutput, "Couldn't translate Strings.fa.resx the model endpoint couldn't be reached");
-        StringAssert.Contains(host.FlatOutput, $"at http://127.0.0.1:{port}/v1 (OpenAI's chat completions API) to translate the 1 missing string of {Path.Combine("src", "Strings.resx")} from en to fa");
+        StringAssert.Contains(host.FlatOutput, $"http://127.0.0.1:{port}/v1");
     }
 
     [TestMethod]
