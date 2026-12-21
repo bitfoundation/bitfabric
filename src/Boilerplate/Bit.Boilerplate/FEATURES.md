@@ -127,7 +127,9 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Change history** (`specs/audit-log.md`): Each record keeps who changed what and when, each field with its value before and after.
 - **Migration rollback on a failed deploy**: A release that fails takes its schema change back with it.
 - **Paging, filtering and sorting on the server**: Long lists load page by page, with filters and sorting done by the database.
-<!--#if ((module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer"))-->
+<!--#if ((database == "PostgreSQL" || database == "SqlServer") && module == "Admin")-->
+- **Semantic search** (`specs/search.md`): Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). It's off as shipped: `AppDbContext.IsEmbeddingEnabled` and a migration turn it on.
+<!--#elif ((database == "PostgreSQL" || database == "SqlServer") && module == "Sales")-->
 - **Semantic search** (`specs/search.md`): Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). It's off as shipped: `AppDbContext.IsEmbeddingEnabled` and a migration turn it on.
 <!--#else-->
 - **Semantic search**: Content is indexed by meaning, results are re-ranked, and the same index feeds the AI's answers (RAG). It's off as shipped: `AppDbContext.IsEmbeddingEnabled` and a migration turn it on. This project was created without it: the `template-diff` skill brings it in with `(module == "Admin" || module == "Sales") && (database == "PostgreSQL" || database == "SqlServer")`.
@@ -213,7 +215,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 - **Switchable AI provider**: OpenAI, Azure, Anthropic or another provider is a setting, not a rewrite. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 - **Self-hosted models**: The assistant runs on a model you host, so prompts never leave. This project was created without it: the `template-diff` skill brings it in with `signalR == true`.
 <!--#endif-->
-<!--#if (signalR == true && module == "Sales" && (database == "PostgreSQL" || database == "SqlServer"))-->
+<!--#if ((database == "PostgreSQL" || database == "SqlServer") && signalR == true && module == "Sales")-->
 - **Answers from your own content** (`specs/search.md`): The assistant searches your documents and data before it answers.
 <!--#else-->
 - **Answers from your own content**: The assistant searches your documents and data before it answers. This project was created without it: the `template-diff` skill brings it in with `signalR == true && module == "Sales" && (database == "PostgreSQL" || database == "SqlServer")`.
@@ -242,7 +244,7 @@ What this project already does, one line each, in the groups of bit Fabric's Fea
 <!--#else-->
 - **Instructions per customer**: Each customer organization gets its own assistant instructions. This project was created without it: the `template-diff` skill brings it in with `signalR == true && multitenant == true`.
 <!--#endif-->
-<!--#if (signalR == true && (module == "Admin" || module == "Sales"))-->
+<!--#if ((module == "Admin" || module == "Sales") && signalR == true)-->
 - **AI alt text for images** (`specs/products.md`): Uploaded images get a description for screen readers.
 - **AI checks of uploaded images** (`specs/products.md`): An uploaded image is checked to be what it should be.
 <!--#else-->

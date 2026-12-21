@@ -41,7 +41,7 @@
 
         <BitNavBarOption Text="@Localizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="@UrlOf(PageUrls.Terms)" AdditionalUrls="@AddressesOf(PageUrls.Terms)" />
 
-        @*#if (module != "Admin" && (sample != true && offlineDb != true))*@
+        @*#if (module != "Admin" && sample != true && offlineDb != true)*@
         <BitNavBarOption Text="@Localizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="@UrlOf(PageUrls.About)" AdditionalUrls="@AddressesOf(PageUrls.About)" />
         @*#endif*@
     </text>;

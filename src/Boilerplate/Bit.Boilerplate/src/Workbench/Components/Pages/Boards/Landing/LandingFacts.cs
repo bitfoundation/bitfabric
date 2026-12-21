@@ -128,7 +128,7 @@ public static class LandingFacts
         {
             "WebAppRender": {
                 "BlazorMode": "BlazorServer",
-                "BlazorMode_Comment": "Development runs on Blazor Server, as the app does, so an edit shows without a WebAssembly build. appsettings.json keeps the deployed environments on BlazorWebAssembly."
+                "BlazorMode_Comment": "Development runs on Blazor Server, as the app does, so an edit shows without a WebAssembly build. appsettings.json keeps the deployed environments on Blazor Auto."
             }
         }
         """, [3]);

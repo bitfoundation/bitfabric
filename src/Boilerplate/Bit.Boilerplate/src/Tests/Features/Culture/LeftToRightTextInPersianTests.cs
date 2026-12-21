@@ -23,7 +23,7 @@ public class LeftToRightTextInPersianTests : AppPageTest
         var user = await TestUser.CreateAndSignIn(Page, server, TestContext.CancellationToken);
         await OpenInPersian(server, PageUrls.Home);
 
-        var menuButtonName = Page.GetByText(user.Email, new() { Exact = true }).Filter(new() { Visible = true });
+        var menuButtonName = Page.GetByText(user.Email, new() { Exact = true }).Filter(new() { Visible = true }).First;
         await ExpectLatinDigits(menuButtonName);
 
         await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}", persian.Name);

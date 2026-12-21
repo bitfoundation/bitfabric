@@ -268,6 +268,14 @@ public static class DockerComposePublishingExtensions
                 composeFile.Services[serverWebProject.Resource.Name].AddVolume(new Volume { Name = serverWebHome, Type = "volume", Source = serverWebHome, Target = "/home/app", ReadOnly = false });
                 //#endif
 
+                // The landing page keeps its data-protection keys under its home folder. On a volume, the old and the new
+                // container of a deployment and the next deployment's read the same keys: a page one of them rendered starts
+                // its Blazor Server circuit on another, and a page kept from before a deployment still starts one. A new
+                // volume takes the folder's owner, `app`, from the image.
+                var landingPageHome = VolumeNameGenerator.Generate(landingPageProject, "home");
+                composeFile.AddVolume(new Volume { Name = landingPageHome, Driver = "local" });
+                composeFile.Services[landingPageProject.Resource.Name].AddVolume(new Volume { Name = landingPageHome, Type = "volume", Source = landingPageHome, Target = "/home/app", ReadOnly = false });
+
                 // Aspire writes WaitFor as `service_started`: wait for health instead wherever the dependency reports it.
                 foreach (var service in composeFile.Services.Values)
                 {

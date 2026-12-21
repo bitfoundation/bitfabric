@@ -111,12 +111,41 @@
                 };
             })();
         </script>
+        if (renderMode is InteractiveAutoRenderMode)
+        {
+            @* Without its blazor-resource-hash keys, Blazor Auto runs a visit on Blazor Server. Before every start of a device
+               LandingClientCoordinator found too slow for WebAssembly they are set aside under the same names with .bak, since
+               the download Auto still runs on such a visit writes them back. The error card's Reload puts them back and
+               removes the device's mark, so the load it asks for starts on WebAssembly (See landing.js). *@
+            <script>
+                (() => {
+                    const start = Blazor.start;
+                    Blazor.start = options => {
+                        if (localStorage.getItem('@LandingClientCoordinator.StayOnBlazorServerKey')) {
+                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
+                                localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
+                                localStorage.removeItem(k);
+                            });
+                        }
+                        return start(options);
+                    };
+                })();
+            </script>
+        }
         <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="600" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>
         <Script Src="_content/Bit.BlazorUI/scripts/bit.blazorui.js"></Script>
         <Script Src="_content/Bit.BlazorUI.Extras/scripts/bit.blazorui.extras.js"></Script>
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>
         <Script Src="scripts/landing.js"></Script>
+        @* Blazor Auto's download on a first visit leaves out these, which only starting WebAssembly fetches. Prefetched under the
+           ?v= Bswup asks for too, the service worker takes them from the browser's cache on the next visit. *@
+        if (renderMode is InteractiveAutoRenderMode)
+        {
+            <Link rel="prefetch" Href="_framework/dotnet.native.wasm" />
+            <Link rel="prefetch" Href="_framework/dotnet.native.js" />
+            <Link rel="prefetch" Href="_framework/dotnet.runtime.js" />
+        }
     }
 </body>
 

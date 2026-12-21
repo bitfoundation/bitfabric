@@ -1,4 +1,5 @@
 using Bit.Fabric.Client.Core.Infrastructure.Services.HttpMessageHandlers;
+using Bit.Fabric.LandingPage.Client.Infrastructure.Api;
 using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Services;
@@ -215,6 +216,77 @@ public class ServerSideCallsCarryOnlyWhatTheyShouldTests
 
         Assert.Contains("Client IP: 198.51.100.9", report, $"The api counts the call against another ip than the visitor's.{Environment.NewLine}{report}");
         Assert.Contains("Endpoint: GET https://api.example.com/api/v1/Diagnostic/PerformDiagnostic", report, $"The api takes the private address for the one it was reached at.{Environment.NewLine}{report}");
+    }
+
+    /// <summary>
+    /// The landing page's server calls the api for its visitors while it pre-renders and on Blazor Server, and the api
+    /// counts an anonymous caller by address: told who each visitor is, one who runs out of a limit leaves the next their
+    /// own, rather than every visitor sharing the landing server's.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSitesServerSideCallsCountEachVisitorOnTheirOwn()
+    {
+        await using var server = new LandingTestServer();
+        await server.Build().Start(TestContext.CancellationToken);
+
+        await using var first = CreateLandingVisitorScope(server, "198.51.100.31");
+        await using var second = CreateLandingVisitorScope(server, "198.51.100.32");
+
+        var firstVisitorsCalls = 0;
+        while (await TranscribeSpeech(first) is not HttpStatusCode.TooManyRequests)
+        {
+            Assert.IsLessThan(50, ++firstVisitorsCalls, "The api never refuses a visitor who keeps transcribing speech, so the check below proves nothing.");
+        }
+
+        Assert.AreNotEqual(HttpStatusCode.TooManyRequests, await TranscribeSpeech(second), "A visitor is refused for what another visitor of the site did.");
+    }
+
+    /// <summary>
+    /// Published, the landing page's server calls the api at its address inside the deployment, where the api has to see
+    /// each call as if it had come in at its public address, from the visitor, as Server.Web's do.
+    /// </summary>
+    [TestMethod]
+    public async Task TheSitesServerSideCallsOverAPrivateAddressReachTheApiAtItsPublicAddress()
+    {
+        await using var server = new LandingTestServer();
+        await server.Build(configureTestConfiguration: configuration =>
+        {
+            configuration["ServerAddress"] = "https://api.example.com/";
+            configuration["ServerSideHttpClientBaseAddress"] = server.AppServer.ApiAppAddress.ToString();
+        }).Start(TestContext.CancellationToken);
+
+        await using var visitor = CreateLandingVisitorScope(server, "198.51.100.33");
+
+        var report = await visitor.ServiceProvider.GetRequiredKeyedService<HttpClient>(LandingApi.HttpClientKey)
+            .GetStringAsync("api/v1/Diagnostic/PerformDiagnostic", TestContext.CancellationToken);
+
+        Assert.Contains("Client IP: 198.51.100.33", report, $"The api counts the call against another ip than the visitor's.{Environment.NewLine}{report}");
+        Assert.Contains("Endpoint: GET https://api.example.com/api/v1/Diagnostic/PerformDiagnostic", report, $"The api takes the private address for the one it was reached at.{Environment.NewLine}{report}");
+    }
+
+    /// <summary>A call the api counts against the speech limit, whatever it answers to its empty recording.</summary>
+    private async Task<HttpStatusCode> TranscribeSpeech(AsyncServiceScope visitor)
+    {
+        using var response = await visitor.ServiceProvider.GetRequiredKeyedService<HttpClient>(LandingApi.HttpClientKey)
+            .PostAsync("api/v1/Chatbot/TranscribeSpeech", new MultipartFormDataContent(), TestContext.CancellationToken);
+
+        return response.StatusCode;
+    }
+
+    /// <summary>A scope of the landing page's server serving a visitor at <paramref name="ip"/>, as a pre-render or a Blazor Server session does.</summary>
+    private static AsyncServiceScope CreateLandingVisitorScope(LandingTestServer server, string ip)
+    {
+        var scope = server.App.Services.CreateAsyncScope();
+
+        var httpContext = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
+        httpContext.Request.Headers.UserAgent = VisitorUserAgent;
+        httpContext.Connection.RemoteIpAddress = IPAddress.Parse(ip);
+        scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext = httpContext;
+
+        // Made now, while the accessor holds this visitor rather than the next one's
+        scope.ServiceProvider.GetRequiredKeyedService<HttpClient>(LandingApi.HttpClientKey);
+
+        return scope;
     }
 
     /// <summary>Starts a server whose Server.Web calls the api at <paramref name="privateApiAddress"/>, the api's own address unless given, with <paramref name="serverAddress"/> as the public one.</summary>

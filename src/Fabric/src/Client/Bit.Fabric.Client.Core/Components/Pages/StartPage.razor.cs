@@ -10,6 +10,9 @@ public partial class StartPage
     {
         await base.OnInitAsync();
 
+        // A navigation while prerendering throws, and the page would answer 500: the interactive render sends the visitor on.
+        if (InPrerenderSession) return;
+
         var user = (await AuthenticationStateTask).User;
         var projects = CultureInfoManager.GetCurrentCultureUrl(PageUrls.Projects);
 

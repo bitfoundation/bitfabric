@@ -1,0 +1,11 @@
+{
+    // bitfabric.co's Production, which RunTests.bat Production runs the ReadOnly tests against (See appsettings.json).
+    "TestSite": {
+        "WebApp": "https://app.bitfabric.co/",
+        "Api": "https://api.bitfabric.co/",
+        "LandingPage": "https://bitfabric.co/",
+        "AppId": "co.bitfabric.app",
+        "Environment": "Production",
+        "WindowsUpdateFeed": "https://windows.bitfabric.co/"
+    }
+}

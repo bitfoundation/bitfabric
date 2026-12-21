@@ -96,6 +96,7 @@ public partial class ContentSecurityPolicy
         connectSrc.Add("https://*.service.signalr.net");
         connectSrc.Add(apiUrl.Replace("http:", "ws:").Replace("https:", "wss:"));
         mediaSrc.Add("blob:");
+        mediaSrc.Add("data:"); // The silent clip read aloud plays on a click, so a phone lets it play the answer after
         //#endif
 
         // The About page's GitHub stars.

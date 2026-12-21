@@ -18,7 +18,7 @@ namespace Bit.Fabric.LandingPage.Client.Components.Layout.Assistant;
 /// member here.
 /// </para>
 /// </summary>
-public partial class LandingAssistantChat
+public partial class LandingAssistantChat : ILandingAssistantChat
 {
     /// <summary>The largest image the composer takes; the server refuses anything larger.</summary>
     private const long MaxImageSize = 10 * 1024 * 1024;
@@ -90,11 +90,22 @@ public partial class LandingAssistantChat
         // The app's address as the origin: the pages the assistant opens are the app's, and the api reads the site's own
         // from the landing page it is configured with
         hubConnection = new HubConnectionBuilder()
-            .WithUrl(new Uri(addresses.Api, $"app-hub?origin={Uri.EscapeDataString(AppOrigin)}"), options =>
+            .WithUrl(new Uri(Api.BaseAddress!, $"app-hub?origin={Uri.EscapeDataString(AppOrigin)}"), options =>
             {
                 // No negotiate request, so no sticky sessions behind the Redis backplane
                 options.SkipNegotiation = true;
                 options.Transports = HttpTransportType.WebSockets;
+                // [mirror] the server's hub connection to the api - keep in sync with:
+                // - src/Client/Bit.Fabric.Client.Core/Infrastructure/Services/AppHubConnection.cs
+                // On the server, the WebSocket's upgrade tells the api who the visitor is, as the api's client does (See the
+                // landing server's Program.Services.cs); a browser can't set headers on a WebSocket.
+                if (OperatingSystem.IsBrowser() is false)
+                {
+                    foreach (var header in Api.DefaultRequestHeaders.NonValidated)
+                    {
+                        options.Headers[header.Key] = header.Value.ToString();
+                    }
+                }
             })
             .WithAutomaticReconnect()
             .Build();

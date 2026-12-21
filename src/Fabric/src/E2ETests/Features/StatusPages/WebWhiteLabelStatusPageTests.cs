@@ -5,7 +5,7 @@ namespace Bit.Fabric.E2ETests.Features.StatusPages;
 /// page on bit platform's own host name, with bit platform's brand and nothing of bit Fabric's. Production serves it, so
 /// this only reads it.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Web), Retry(2)]
+[TestClass, TestCategory(TestCategories.Web), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WebWhiteLabelStatusPageTests : AppPageTest
 {
     public override BrowserNewContextOptions ContextOptions()

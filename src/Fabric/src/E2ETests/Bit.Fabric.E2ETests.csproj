@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <!-- End-to-end tests against a deployed bit Fabric (Test, see appsettings.json): the web app (category Web), the
-         Windows and Android apps (Windows, Android) and the api over http (Api). They sign in and change data, so they
-         never run against Production, beyond reading the White-labeling demo's status page, nor in ci-fabric or bit
-         check, which leaves out every project named *E2E*.
+    <!-- End-to-end tests against a deployed bit Fabric (Test, see appsettings.json): the web app and the landing page
+         (category Web), the Windows and Android apps (Windows, Android) and the api over http (Api). Against Production
+         (TestSite.Production.json) only those of the ReadOnly category run, which neither sign in nor change data.
+         They never run in ci-fabric or bit check, which leaves out every project named *E2E*.
          RunTests.bat runs them stage by stage. -->
 
     <PropertyGroup>
@@ -27,7 +27,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="appsettings.json;TestSite.Production.json" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>

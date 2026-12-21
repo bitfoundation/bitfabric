@@ -4,7 +4,7 @@ namespace Bit.Fabric.E2ETests.Features.HealthChecks;
 
 /// <summary>
 /// MapAppHealthChecks on the web app and the api: /health runs every check, /alive only the "live" ones, and both answer
-/// anyone with the bare status. The names and details are /bitfabric/v1/health's, which only a session with
+/// anyone with the bare status, as the landing page's /health does. The names and details are /bitfabric/v1/health's, which only a session with
 /// Operations_View reads.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
@@ -14,14 +14,15 @@ public partial class HealthCheckTests
 
     public TestContext TestContext { get; set; } = default!;
 
-    [TestMethod]
+    [TestMethod, TestCategory(TestCategories.ReadOnly)]
     [DataRow("WebApp", "health")]
     [DataRow("WebApp", "alive")]
     [DataRow("Api", "health")]
     [DataRow("Api", "alive")]
+    [DataRow("LandingPage", "health")]
     public async Task TheBareStatus_Should_BeHealthyForAnyone(string host, string path)
     {
-        var address = new Uri(host is "Api" ? TestSite.Api : TestSite.WebApp, path);
+        var address = new Uri(host switch { "Api" => TestSite.Api, "LandingPage" => TestSite.LandingPage, _ => TestSite.WebApp }, path);
 
         using var response = await httpClient.GetAsync(address, TestContext.CancellationToken);
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);

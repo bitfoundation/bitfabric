@@ -88,7 +88,8 @@ public static class WebApplicationExtensions
                     headers.XContentTypeOptions = "nosniff";
                     headers.XFrameOptions = "SAMEORIGIN";
                     headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(), payment=(), usb=(), display-capture=()";
+                    // The chat's dictation uses the microphone
+                    headers["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(self), payment=(), usb=(), display-capture=()";
                     headers["Cross-Origin-Opener-Policy"] = "same-origin";
 
                     if (headers.ContentType.ToString().StartsWith("text/html", StringComparison.OrdinalIgnoreCase))
@@ -201,7 +202,8 @@ public static class WebApplicationExtensions
                     }
                     else if (context.Response.StatusCode is StatusCodes.Status200OK && context.Response.ContentType?.StartsWith("text/html", StringComparison.OrdinalIgnoreCase) is true)
                     {
-                        // Browsers ask again on every visit, while a CDN may serve the page for ten minutes
+                        // Browsers ask again on every visit, while a CDN may serve the page for ten minutes. This replaces the
+                        // no-store Blazor writes for a circuit ticket that would expire; this site's don't (See NonExpiringCircuitTickets).
                         headers.CacheControl = new() { Public = true, MaxAge = TimeSpan.Zero, SharedMaxAge = TimeSpan.FromMinutes(10) };
                     }
 
