@@ -1,11 +1,22 @@
 using Bit.Bcrdt;
 using Bit.Bonboarding;
+using Bit.Fabric.Shared.Features.AppSettings;
 using Bit.Fabric.Shared.Features.Attachments;
 using Bit.Fabric.Shared.Features.Audit;
+using Bit.Fabric.Shared.Features.Chatbot;
+using Bit.Fabric.Shared.Features.Diagnostic;
 using Bit.Fabric.Shared.Features.Identity;
+using Bit.Fabric.Shared.Features.Identity.OAuth;
+using Bit.Fabric.Shared.Features.Licensing;
 using Bit.Fabric.Shared.Features.Monitoring;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Chatbot.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Diagnostic.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Licensing.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Management.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.OAuth.Data;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 using Microsoft.Extensions.Localization;
 
@@ -70,6 +81,17 @@ public static class IWorkbenchServiceCollectionExtensions
 
             // The Background jobs page, on the sample jobs of BackgroundJobsSamples.
             services.AddScoped<Bit.Fabric.Shared.Features.BackgroundJobs.IBackgroundJobsController, Components.Pages.AppPages.BackgroundJobs.Data.WorkbenchBackgroundJobsController>();
+
+            // The rest of the app's own pages, on stand-ins of their controllers (Components/Pages/AppPages/*/Data).
+            services.AddScoped<ITenantManagementController, WorkbenchTenantManagementController>();
+            services.AddScoped<IChatbotController, WorkbenchChatbotController>();
+            services.AddScoped<IAppSettingsController, WorkbenchAppSettingsController>();
+            services.AddScoped<IRoleManagementController, WorkbenchRoleManagementController>();
+            services.AddScoped<IUserManagementController, WorkbenchUserManagementController>();
+            services.AddScoped<IOAuthClientManagementController, WorkbenchOAuthClientManagementController>();
+            services.AddScoped<IOAuthController, WorkbenchOAuthController>();
+            services.AddScoped<IDiagnosticController, WorkbenchDiagnosticController>();
+            services.AddScoped<ILicenseController, WorkbenchLicenseController>();
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
             // user and attachment controllers and the device's passkeys, and the dashboard on a sample product catalog.

@@ -98,7 +98,7 @@ public partial class ChromeShell
             {
                 Text = AppLocalizer[nameof(AppStrings.Home)],
                 IconName = BitIconName.Home,
-                Url = "#home"
+                Url = PageUrl("home", "#home")
             }
         ];
 
@@ -151,7 +151,7 @@ public partial class ChromeShell
             {
                 adminPanelItem.ChildItems.AddRange(
                 [
-                    new() { Text = AppLocalizer[nameof(AppStrings.Categories)], IconName = BitIconName.BuildQueue, Url = "#categories" },
+                    new() { Text = AppLocalizer[nameof(AppStrings.Categories)], IconName = BitIconName.BuildQueue, Url = PageUrl("categories", "#categories") },
                     new() { Text = AppLocalizer[nameof(AppStrings.Products)], IconName = BitIconName.Product, Url = PageUrl("product-history", "#products") }
                 ]);
             }
@@ -162,14 +162,14 @@ public partial class ChromeShell
         if (await AuthorizationService.IsAuthorized(authUser, AppFeatures.Todo.Todo_Manage_Self))
         {
             //#if (offlineDb == true)
-            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.OfflineTodoTitle)], IconName = BitIconName.ToDoLogoOutline, Url = "#offline-todo" });
+            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.OfflineTodoTitle)], IconName = BitIconName.ToDoLogoOutline, Url = PageUrl("offline-todo", "#offline-todo") });
             //#elseif (sample == true)
-            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Todo)], IconName = BitIconName.ToDoLogoInverse, Url = "#todo" });
+            items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Todo)], IconName = BitIconName.ToDoLogoInverse, Url = PageUrl("todo", "#todo") });
             //#endif
         }
         //#endif
 
-        items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Terms)], IconName = BitIconName.EntityExtraction, Url = "#terms" });
+        items.Add(new() { Text = AppLocalizer[nameof(AppStrings.Terms)], IconName = BitIconName.EntityExtraction, Url = PageUrl("terms", "#terms") });
         items.Add(new() { Text = AppLocalizer[nameof(AppStrings.About)], IconName = BitIconName.Info, Url = "#about" });
 
         var manageRoles = await AuthorizationService.IsAuthorized(authUser, AppFeatures.UserGroupsPage);
@@ -214,12 +214,12 @@ public partial class ChromeShell
 
             if (manageRoles)
             {
-                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.UserGroups)], IconName = BitIconName.WorkforceManagement, Url = "#roles" });
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.UserGroups)], IconName = BitIconName.WorkforceManagement, Url = PageUrl("roles", "#roles") });
             }
 
             if (manageUsers)
             {
-                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.Users)], IconName = BitIconName.SecurityGroup, Url = "#users" });
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.Users)], IconName = BitIconName.SecurityGroup, Url = PageUrl("users", "#users") });
             }
 
             if (viewActivityLog)
@@ -229,7 +229,7 @@ public partial class ChromeShell
 
             if (manageOAuthClients)
             {
-                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.OAuthClients)], IconName = BitIconName.PlugConnected, Url = "#oauth-clients" });
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.OAuthClients)], IconName = BitIconName.PlugConnected, Url = PageUrl("oauth-clients", "#oauth-clients") });
             }
 
             if (manageJobs)
@@ -240,14 +240,14 @@ public partial class ChromeShell
             //#if (signalR == true)
             if (manageAiPrompt)
             {
-                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], IconName = BitIconName.TextDocumentSettings, Url = "#system-prompts" });
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.SystemPromptsTitle)], IconName = BitIconName.TextDocumentSettings, Url = PageUrl("system-prompts", "#system-prompts") });
             }
             //#endif
 
             //#if (multitenant == true)
             if (manageTenantsGlobally)
             {
-                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.ManageAllTenants)], IconName = BitIconName.Org, Url = "#tenants" });
+                managementItem.ChildItems.Add(new() { Text = AppLocalizer[nameof(AppStrings.ManageAllTenants)], IconName = BitIconName.Org, Url = PageUrl("all-tenants", "#tenants") });
             }
             //#endif
         }

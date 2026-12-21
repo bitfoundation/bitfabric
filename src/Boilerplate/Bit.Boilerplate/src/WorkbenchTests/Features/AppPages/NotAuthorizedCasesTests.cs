@@ -21,7 +21,7 @@ public class NotAuthorizedCasesTests
         foreach (var auth in signIns)
         {
             // The tenant admin: a member of one tenant, invited to the other.
-            var text = await Render(NotAuthorizedPage.NoTenantCase, new() { Auth = auth, User = 1 });
+            var text = await Render(NotAuthorizedHost.NoTenantCase, new() { Auth = auth, User = 1 });
 
             Assert.Contains(AppStrings.SelectTenantMessage, text);
             Assert.Contains(AppStrings.PendingInvitations, text);
@@ -35,7 +35,7 @@ public class NotAuthorizedCasesTests
     [TestMethod]
     public async Task NoTenant_Should_OfferAGlobalAdminNoInvitation()
     {
-        var text = await Render(NotAuthorizedPage.NoTenantCase, new() { User = 0 });
+        var text = await Render(NotAuthorizedHost.NoTenantCase, new() { User = 0 });
 
         Assert.Contains(AppStrings.SwitchTenant, text);
         Assert.Contains(WorkbenchStrings.DemoTenantHeadOffice, text);
@@ -48,7 +48,7 @@ public class NotAuthorizedCasesTests
     {
         foreach (var auth in signIns)
         {
-            var text = await Render(NotAuthorizedPage.NoTenantsCase, new() { Auth = auth });
+            var text = await Render(NotAuthorizedHost.NoTenantsCase, new() { Auth = auth });
 
             Assert.Contains(AppStrings.SelectTenantMessage, text);
             Assert.Contains(AppStrings.ManageMyTenants, text);
@@ -63,7 +63,7 @@ public class NotAuthorizedCasesTests
     {
         foreach (var auth in signIns)
         {
-            var text = await Render(NotAuthorizedPage.PrivilegeCase, new() { Auth = auth });
+            var text = await Render(NotAuthorizedHost.PrivilegeCase, new() { Auth = auth });
 
             Assert.Contains(AppStrings.TryRemovingOtherSessions, text);
             //#if (multitenant == true)
@@ -77,7 +77,7 @@ public class NotAuthorizedCasesTests
     {
         foreach (var auth in signIns)
         {
-            var text = await Render(NotAuthorizedPage.ForbiddenCase, new() { Auth = auth });
+            var text = await Render(NotAuthorizedHost.ForbiddenCase, new() { Auth = auth });
 
             Assert.Contains(AppStrings.ForbiddenException, text);
             Assert.Contains(WorkbenchDemoUsers.All[0].Email, text);
@@ -93,7 +93,7 @@ public class NotAuthorizedCasesTests
     {
         foreach (var auth in signIns)
         {
-            var text = await Render(NotAuthorizedPage.SignedOutCase, new() { Auth = auth });
+            var text = await Render(NotAuthorizedHost.SignedOutCase, new() { Auth = auth });
 
             Assert.Contains(AppStrings.YouAreNotAuthorized, text);
             Assert.DoesNotContain(AppStrings.ForbiddenException, text);
@@ -105,7 +105,7 @@ public class NotAuthorizedCasesTests
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = RenderView(ctx, new WorkbenchScenario { Data = WorkbenchDataState.Loading }.WithSwitch(NotAuthorizedHost.CaseSwitch, NotAuthorizedPage.ForbiddenCase));
+        var cut = RenderView(ctx, new WorkbenchScenario { Data = WorkbenchDataState.Loading }.WithSwitch(NotAuthorizedHost.CaseSwitch, NotAuthorizedHost.ForbiddenCase));
 
         cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(".bit-lds-grid")), timeout);
         Assert.DoesNotContain(AppStrings.ForbiddenException, cut.Markup);
@@ -117,8 +117,13 @@ public class NotAuthorizedCasesTests
 
         var cut = RenderView(ctx, scenario.WithSwitch(NotAuthorizedHost.CaseSwitch, pageCase));
 
+        // The app's page shows its loading indicator until it has checked the user's access.
         var text = "";
-        cut.WaitForAssertion(() => Assert.IsNotEmpty(text = string.Concat(cut.Nodes.Select(node => node.TextContent)).Trim()), timeout);
+        cut.WaitForAssertion(() =>
+        {
+            Assert.IsEmpty(cut.FindAll(".bit-lds-grid"));
+            Assert.IsNotEmpty(text = string.Concat(cut.Nodes.Select(node => node.TextContent)).Trim());
+        }, timeout);
 
         return text;
     }

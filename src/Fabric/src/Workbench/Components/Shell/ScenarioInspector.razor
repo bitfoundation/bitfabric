@@ -104,6 +104,13 @@
         {
             <BitToggle Text="@Localizer[nameof(WorkbenchStrings.AppChrome)]" Value="Value.Chrome" ValueChanged="(bool chrome) => Update(Value with { Chrome = chrome })" />
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.AppChromeHint)]</BitText>
+
+            @* Only where the app has something to ask about, as its banner shows nothing otherwise (See AppConsentBanner). *@
+            @if (ConsentService.AskableCategories.Length > 0)
+            {
+                <BitCheckbox Label="@Localizer["Consent banner"]" Value="Value.Consent" ValueChanged="(bool consent) => Update(Value with { Consent = consent })" />
+                <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer["The app's privacy question, as on a first visit."]</BitText>
+            }
         }
 
         <BitToggle Text="@Localizer[nameof(WorkbenchStrings.Backdrop)]" Value="Value.Backdrop is not null" ValueChanged="(bool backdrop) => ToggleBackdrop(backdrop)" />

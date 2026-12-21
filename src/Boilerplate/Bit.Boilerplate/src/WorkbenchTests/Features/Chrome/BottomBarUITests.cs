@@ -79,7 +79,7 @@ public class BottomBarUITests : AppViewPageTest
         await OpenWorkbench("settings");
 
         await OpenMore();
-        await Press(MoreLink(AppStrings.Terms));
+        await Press(MoreLink(AppStrings.About));
 
         await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
         await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToBeVisibleAsync();

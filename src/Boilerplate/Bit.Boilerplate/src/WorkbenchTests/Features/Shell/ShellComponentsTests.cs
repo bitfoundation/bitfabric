@@ -19,6 +19,12 @@ public class ShellComponentsTests
 
         var cut = ctx.Render<PageNavigator>(p => p.Add(x => x.CurrentKey, "buildings").Add(x => x.Query, store.QueryString));
 
+        // A long group shows its first few pages until it is opened.
+        while (cut.FindAll(".show-all[aria-expanded='false']") is { Count: > 0 } folded)
+        {
+            folded[0].Click();
+        }
+
         var links = PageLinks(cut);
 
         Assert.HasCount(WorkbenchPageCatalog.Pages.Count, links);

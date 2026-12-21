@@ -168,6 +168,9 @@ public partial class PreviewPane
         if (scenario.Chrome is false && Page.HasAppShell)
             yield return Localizer[nameof(WorkbenchStrings.NoChrome)];
 
+        if (scenario.Consent && Page.HasAppShell)
+            yield return Localizer["Consent banner"];
+
         if (scenario.Backdrop is { } backdrop)
             yield return Localizer[$"Backdrop{backdrop}"];
 

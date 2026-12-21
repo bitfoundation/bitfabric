@@ -2696,10 +2696,10 @@
         <value>आप देख सकते हैं, व्यू बदल सकते हैं, स्क्रीनशॉट ले सकते हैं और टिप्पणियाँ लिख सकते हैं। कुछ और बदलने के लिए किसी AI एजेंट का Workbench चलाना ज़रूरी है।</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>साइन-इन पेज अभी Workbench में नहीं हैं</value>
+        <value>View टैब से साइन इन करें</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>व्यू टैब में अपने मनचाहे उपयोगकर्ता समूह वाला उपयोगकर्ता चुनें, या अपने एजेंट से इन पेजों को Workbench में लाने को कहें, वह संभाल लेगा।</value>
+        <value>View टैब में अपना उपयोगकर्ता चुनें, जिस उपयोगकर्ता समूह के साथ चाहें: यहाँ साइन-इन पेज अपने चरणों से गुज़रते हैं, पर साइन इन नहीं करते।</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>यहाँ अपने मनचाहे उपयोगकर्ता समूह वाला उपयोगकर्ता चुनें, या अपने एजेंट से इन पेजों को Workbench में लाने को कहें, वह संभाल लेगा।</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>एक विफल जॉब</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>साइन इन</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>ऐप का अपना साइन-इन पेज: पासवर्ड, ईमेल से कोड, पासकी और दो-चरण कोड, हर चरण डेमो जवाबों पर।</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>साइन अप</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>ऐप का अपना साइन-अप पेज, ईमेल या फ़ोन से, बाहरी साइन-इन बटनों के साथ।</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>पुष्टि करें</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो नए खाते के ईमेल या फ़ोन की पुष्टि भेजे गए कोड से करता है।</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>पासवर्ड भूल गए</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो ईमेल या फ़ोन पर रीसेट कोड भेजता है।</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>पासवर्ड रीसेट करें</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो रीसेट कोड से नया पासवर्ड सेट करता है।</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>होम</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>ऐप का अपना होम पेज।</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>श्रेणियाँ</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>ऐप का अपना श्रेणियों वाला पेज, डेमो उत्पाद सूची के ब्रांडों पर।</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>उत्पाद जोड़ें</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>ऐप का अपना उत्पाद फ़ॉर्म, जैसा वह नए उत्पाद के लिए खुलता है।</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>उत्पाद</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>ऐप का अपना उत्पाद पेज, डेमो सूची के पहले उत्पाद पर।</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>जल्द आ रहा है</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो जल्द आने वाले मेनू आइटमों के लिए है।</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>कार्य</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>ऐप की अपनी कार्य सूची, एक छोटी डेमो सूची पर।</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>शर्तें</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>ऐप की अपनी गोपनीयता सूचना और उपयोग की शर्तें।</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>नहीं मिला</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो ऐसे पते के लिए है जो उसमें नहीं है।</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>ऐप सेटिंग्स</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>ऐप का अपना ऐप सेटिंग्स पेज, जिसमें एक सेटिंग पहले से बदली हुई है।</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>उपयोगकर्ता समूह</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>ऐप का अपना उपयोगकर्ता समूह पेज, हर समूह के सदस्यों, सुविधाओं और कोटा के साथ।</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>उपयोगकर्ता</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>ऐप का अपना उपयोगकर्ता पेज, हर उपयोगकर्ता के डिवाइस, सुविधाओं और कोटा के साथ।</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>एप्लिकेशन</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जिसमें वे ऐप हैं जिन्हें उपयोगकर्ता अपनी ओर से काम करने देते हैं, और हर एक के पास कितनी अनुमतियाँ हैं।</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>सहमति</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जो उपयोगकर्ता से पूछता है कि क्या कोई ऐप उसकी ओर से काम कर सकता है।</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>सिस्टम प्रॉम्प्ट्स</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>ऐप का अपना सिस्टम प्रॉम्प्ट्स पेज, उन प्रॉम्प्ट्स के साथ जिन्हें AI चैट और उत्पाद चित्र इस्तेमाल करते हैं।</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>सभी टेनेंट्स</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जिसमें हर टेनेंट है, ग्लोबल एडमिन के लिए।</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>मेरे टेनेंट्स</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>ऐप का वह पेज जिसमें वे टेनेंट्स हैं जिनका उपयोगकर्ता सदस्य है या जिनमें उसे आमंत्रित किया गया है।</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>निदान</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>ऐप का अपना निदान पेज, जिसमें सर्वर किसी अनुरोध के बारे में क्या कहता है।</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>सहमति बैनर</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>ऐप का गोपनीयता प्रश्न, जैसे पहली बार आने पर।</value>
     </data>
 </root>

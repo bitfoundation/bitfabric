@@ -26,6 +26,7 @@ public class WorkbenchScenarioTests
             Design = AppDesignSystems.Current.Key,
             Culture = "fa-IR",
             Chrome = false,
+            Consent = true,
             Auth = WorkbenchAuthState.SignedIn,
             User = 2,
             Device = "galaxy-s26",

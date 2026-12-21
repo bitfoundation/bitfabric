@@ -2128,10 +2128,10 @@
         <value>Sie können sich umsehen, Ansichten wechseln, Screenshots machen und Kommentare schreiben. Für alle anderen Änderungen muss ein KI-Agent die Workbench ausführen.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Die Anmeldeseiten sind noch nicht in der Workbench</value>
+        <value>Über den Tab View anmelden</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Wählen Sie Ihren Benutzer im Tab „Ansicht“ mit der gewünschten Benutzergruppe aus, oder bitten Sie Ihren Agenten, diese Seiten in die Workbench zu holen. Er kümmert sich darum.</value>
+        <value>Wähle im Tab View deinen Benutzer mit der gewünschten Benutzergruppe: Die Anmeldeseiten hier gehen ihre Schritte durch, ohne anzumelden.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Wählen Sie hier Ihren Benutzer mit der gewünschten Benutzergruppe aus, oder bitten Sie Ihren Agenten, diese Seiten in die Workbench zu holen. Er kümmert sich darum.</value>

@@ -6,13 +6,38 @@ using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.BackgroundJobs;
+using Boilerplate.Shared.Features.AppSettings;
+using Boilerplate.Shared.Features.Diagnostic;
+using Boilerplate.Shared.Features.Identity.OAuth;
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
-//#if (module == "Admin")
-using Boilerplate.Shared.Features.Dashboard;
+using Boilerplate.Workbench.Components.Pages.AppPages.Diagnostic.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
+using Boilerplate.Workbench.Components.Pages.AppPages.OAuth.Data;
+//#if (module == "Admin" || module == "Sales")
 using Boilerplate.Shared.Features.Products;
+//#endif
+//#if (module == "Admin")
+using Boilerplate.Shared.Features.Categories;
+using Boilerplate.Shared.Features.Dashboard;
+using Boilerplate.Workbench.Components.Pages.AppPages.Categories.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard.Data;
 using Boilerplate.Workbench.Components.Pages.AppPages.Products.Data;
+//#endif
+//#if (module == "Sales")
+using Boilerplate.Workbench.Components.Pages.AppPages.Sales.Data;
+//#endif
+//#if (sample == true && offlineDb != true)
+using Boilerplate.Shared.Features.Todo;
+using Boilerplate.Workbench.Components.Pages.AppPages.Todo.Data;
+//#endif
+//#if (signalR == true)
+using Boilerplate.Shared.Features.Chatbot;
+using Boilerplate.Workbench.Components.Pages.AppPages.Chatbot.Data;
+//#endif
+//#if (multitenant == true)
+using Boilerplate.Shared.Features.Tenants;
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 
 namespace Boilerplate.Workbench.Infrastructure.Extensions;
@@ -39,9 +64,9 @@ public static class IWorkbenchServiceCollectionExtensions
             //#endif
 
             // The app's own pages, on stand-ins of its server: the settings page on the view's sample account, through the
-            // user and attachment controllers and the device's passkeys, the dashboard on a sample product catalog, the
-            // activity log and the Products page on the activity log's sample rows, and the Background jobs page on the sample
-            // jobs of BackgroundJobsSamples.
+            // user and attachment controllers and the device's passkeys, the dashboard, the product pages and the categories
+            // on a sample product catalog, the activity log on its sample rows, the Background jobs page on the sample jobs of
+            // BackgroundJobsSamples, and the management pages on sample users, groups, settings and apps.
             services.AddScoped<SettingsSampleAccount>();
             services.AddScoped<IUserController, WorkbenchUserController>();
             services.AddScoped<IAttachmentController, WorkbenchAttachmentController>();
@@ -55,7 +80,27 @@ public static class IWorkbenchServiceCollectionExtensions
             //#if (module == "Admin")
             services.AddScoped<IDashboardController, WorkbenchDashboardController>();
             services.AddScoped<IProductController, WorkbenchProductController>();
+            services.AddScoped<ICategoryController, WorkbenchCategoryController>();
             //#endif
+            //#if (module == "Sales")
+            services.AddScoped<IProductViewController, WorkbenchProductViewController>();
+            //#endif
+            //#if (sample == true && offlineDb != true)
+            services.AddScoped<ITodoItemController, WorkbenchTodoItemController>();
+            //#endif
+            //#if (signalR == true)
+            services.AddScoped<IChatbotController, WorkbenchChatbotController>();
+            //#endif
+            //#if (multitenant == true)
+            services.AddScoped<ITenantController, WorkbenchTenantController>();
+            services.AddScoped<ITenantManagementController, WorkbenchTenantManagementController>();
+            //#endif
+            services.AddScoped<IAppSettingsController, WorkbenchAppSettingsController>();
+            services.AddScoped<IRoleManagementController, WorkbenchRoleManagementController>();
+            services.AddScoped<IUserManagementController, WorkbenchUserManagementController>();
+            services.AddScoped<IOAuthClientManagementController, WorkbenchOAuthClientManagementController>();
+            services.AddScoped<IOAuthController, WorkbenchOAuthController>();
+            services.AddScoped<IDiagnosticController, WorkbenchDiagnosticController>();
 
             // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>

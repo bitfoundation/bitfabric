@@ -10,17 +10,38 @@ public partial class PreviewPageView
 {
     private RouteData routeData = default!;
     private PreviewErrorBoundary? errorBoundary;
+    private bool isReady;
 
     [AutoInject] private BlexManager blexManager = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+
+        // The app's pages load their data once interactive, and may read what the device keeps, which is the view's own
+        // (See WorkbenchViewStorage), so they wait for it to be restored.
+        if (Page.IsAppPage is false)
+        {
+            isReady = true;
+            return;
+        }
+
+        if (IsPrerendering)
+            return;
+
+        await WhenStateRestored();
+
+        isReady = true;
+    }
 
     protected override void OnParametersSet()
     {
         // A new RouteData only for another page, so a re-render doesn't recreate the page.
         if (routeData?.PageType != Page.ComponentType)
         {
-            routeData = new(Page.ComponentType, new Dictionary<string, object?>());
+            routeData = new(Page.ComponentType, new Dictionary<string, object?>(Page.RouteValues));
         }
     }
 

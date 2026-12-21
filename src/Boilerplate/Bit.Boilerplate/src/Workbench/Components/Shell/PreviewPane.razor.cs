@@ -171,6 +171,9 @@ public partial class PreviewPane
         if (scenario.Chrome is false && Page.HasAppShell)
             yield return (Localizer[nameof(WorkbenchStrings.NoChrome)], false);
 
+        if (scenario.Consent && Page.HasAppShell)
+            yield return (Localizer[nameof(WorkbenchStrings.ConsentBanner)], false);
+
         if (scenario.Backdrop is { } backdrop)
             yield return (Localizer[$"Backdrop{backdrop}"], false);
 

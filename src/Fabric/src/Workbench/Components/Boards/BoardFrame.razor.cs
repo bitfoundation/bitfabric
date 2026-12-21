@@ -11,6 +11,9 @@ namespace Bit.Fabric.Workbench.Components.Boards;
 public partial class BoardFrame
 {
     private BitDir? dir;
+    private (string Src, string Alt)? viewed;
+    private bool isViewing;
+    private BitImageViewerStrings? viewerStrings;
 
     /// <summary>
     /// The board as the catalog has it, which the Boards section hands the board it opens: its current version shows under
@@ -68,8 +71,38 @@ public partial class BoardFrame
     protected override void OnParametersSet()
     {
         dir = IsRightToLeft(BoardLanguage) ? BitDir.Rtl : BitDir.Ltr;
+        viewerStrings = new()
+        {
+            ZoomIn = Text(nameof(WorkbenchStrings.ZoomIn)),
+            ZoomOut = Text(nameof(WorkbenchStrings.ZoomOut)),
+            Reset = Text(nameof(WorkbenchStrings.ZoomFit)),
+            ToolbarAriaLabel = Text(nameof(WorkbenchStrings.Zoom)),
+            EnterFullScreen = Text(nameof(WorkbenchStrings.FullScreen)),
+            ExitFullScreen = Text(nameof(WorkbenchStrings.ExitFullScreen)),
+        };
 
         base.OnParametersSet();
+    }
+
+    /// <summary>Shows a picture of the board (BoardImage) large over the page, until Escape or its close button.</summary>
+    internal void View(string src, string alt)
+    {
+        viewed = (src, alt);
+        isViewing = true;
+        StateHasChanged();
+    }
+
+    // In the board's language, like the rest of its own words.
+    private string Text(string key)
+    {
+        try
+        {
+            return WorkbenchStrings.ResourceManager.GetString(key, CultureInfo.GetCultureInfo(BoardLanguage)) ?? key;
+        }
+        catch (CultureNotFoundException)
+        {
+            return Localizer[key];
+        }
     }
 
     private bool IsPersian => BoardLanguage.StartsWith("fa", StringComparison.OrdinalIgnoreCase);

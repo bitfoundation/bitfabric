@@ -1,0 +1,75 @@
+//+:cnd:noEmit
+using Boilerplate.Shared.Features.Identity;
+using Boilerplate.Shared.Features.Identity.Dtos;
+using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
+using Microsoft.Extensions.Localization;
+
+namespace Boilerplate.Workbench.Components.Pages.AppPages.Management.Data;
+
+/// <summary>
+/// The stand-in for the app's <see cref="IUserManagementController"/>: the sample users (See ManagementSamples), the devices
+/// each is signed in on, and the features and quotas each has, of their own and through their groups. What a view deletes,
+/// signs out, gives or takes away stays there.
+/// </summary>
+public sealed class WorkbenchUserManagementController(WorkbenchScenarioState scenarioState, IStringLocalizer<WorkbenchStrings> localizer)
+    : WorkbenchQueryStandIn(scenarioState, "users"), IUserManagementController
+{
+    private readonly HashSet<Guid> deleted = [];
+    private readonly HashSet<Guid> revokedSessions = [];
+    private readonly Dictionary<Guid, List<ClaimDto>> claims = [];
+
+    private IEnumerable<UserDto> Users => ManagementSamples.Users(key => localizer[key]).Where(user => deleted.Contains(user.Id) is false);
+
+    public Task<PagedResponse<UserDto>> GetUsers(CancellationToken cancellationToken)
+        => Load("list", () => Paged(Users), NoRows<UserDto>, cancellationToken);
+
+    public Task<int> GetOnlineUsersCount(CancellationToken cancellationToken)
+        => Load("online", () => Users.Count(user => user.LastSeenOn >= DateTimeOffset.UtcNow.AddMinutes(-5).ToUnixTimeSeconds()), () => 0, cancellationToken);
+
+    public Task<List<UserSessionDto>> GetUserSessions(Guid userId, CancellationToken cancellationToken)
+        => Load("sessions", () => SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
+                                                       .Where(session => revokedSessions.Contains(SessionId(userId, session.Id)) is false)
+                                                       .Select(session => { session.Id = SessionId(userId, session.Id); return session; })
+                                                       .ToList(),
+                () => [], cancellationToken);
+
+    public Task Delete(Guid userId, CancellationToken cancellationToken) => Save(() => deleted.Add(userId), cancellationToken);
+
+    public Task RevokeUserSession(Guid id, CancellationToken cancellationToken) => Save(() => revokedSessions.Add(id), cancellationToken);
+
+    public Task RevokeAllUserSessions(Guid userId, CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            foreach (var session in SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions)
+            {
+                revokedSessions.Add(SessionId(userId, session.Id));
+            }
+        }, cancellationToken);
+
+    public Task<UserClaimsDto> GetClaims(Guid userId, CancellationToken cancellationToken)
+        => Load("claims", () => new UserClaimsDto
+        {
+            Claims = [.. ClaimsOf(userId)],
+            GroupClaims = [.. ManagementSamples.Roles().Where(role => role.Members.Any(index => WorkbenchClaims.UserIdOf(index) == userId))
+                                                    .SelectMany(role => role.Claims.Select(claim => new UserGroupClaimDto { RoleName = role.Role.Name, ClaimType = claim.ClaimType, ClaimValue = claim.ClaimValue }))]
+        }, () => new UserClaimsDto(), cancellationToken);
+
+    public Task AddClaims(Guid userId, List<ClaimDto> added, CancellationToken cancellationToken)
+        => Save(() => ClaimsOf(userId).AddRange(added), cancellationToken);
+
+    public Task UpdateClaims(Guid userId, List<ClaimDto> changed, CancellationToken cancellationToken)
+        => Save(() =>
+        {
+            var own = ClaimsOf(userId);
+            own.RemoveAll(claim => changed.Any(c => c.ClaimType == claim.ClaimType));
+            own.AddRange(changed);
+        }, cancellationToken);
+
+    public Task DeleteClaims(Guid userId, List<ClaimDto> removed, CancellationToken cancellationToken)
+        => Save(() => ClaimsOf(userId).RemoveAll(claim => removed.Any(r => r.ClaimType == claim.ClaimType && r.ClaimValue == claim.ClaimValue)), cancellationToken);
+
+    private List<ClaimDto> ClaimsOf(Guid userId) => claims.TryGetValue(userId, out var own) ? own : claims[userId] = [];
+
+    /// <summary>A session of this user: the sample sessions are the same for everyone, so their ids are made the user's own.</summary>
+    private static Guid SessionId(Guid userId, Guid sessionId) => new([.. userId.ToByteArray().Take(8), .. sessionId.ToByteArray().Take(8)]);
+}

@@ -2128,10 +2128,10 @@
         <value>Du kan titta runt, byta vy, ta skärmbilder och skriva kommentarer. För att ändra något annat måste en AI-agent köra Workbench.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Inloggningssidorna finns inte i Workbench än</value>
+        <value>Logga in från fliken View</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Välj din användare på fliken Vy, med den användargrupp du vill ha, eller be din agent att lägga till sidorna i Workbench så tar den hand om det.</value>
+        <value>Välj din användare i fliken View, med den användargrupp du vill: inloggningssidorna här går igenom sina steg utan att logga in.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Välj din användare här, med den användargrupp du vill ha, eller be din agent att lägga till sidorna i Workbench så tar den hand om det.</value>

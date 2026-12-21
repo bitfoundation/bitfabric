@@ -1,7 +1,22 @@
 //+:cnd:noEmit
+using ClientPages = Boilerplate.Client.Core.Components.Pages;
+using Boilerplate.Client.Core.Components.Layout.Diagnostic;
+using Boilerplate.Client.Core.Components.Pages.Home;
+using Boilerplate.Client.Core.Components.Pages.Identity;
+using Boilerplate.Client.Core.Components.Pages.Identity.SignIn;
+using Boilerplate.Client.Core.Components.Pages.Identity.SignUp;
+using Boilerplate.Client.Core.Components.Pages.Management;
+using Boilerplate.Client.Core.Components.Pages.Management.BackgroundJobs;
+using Boilerplate.Client.Core.Components.Pages.OAuth;
+using Boilerplate.Client.Core.Components.Pages.Settings;
 //#if (module == "Admin")
-using Boilerplate.Workbench.Components.Pages.AppPages.Dashboard;
+using Boilerplate.Client.Core.Components.Pages.Categories;
+using Boilerplate.Client.Core.Components.Pages.Dashboard;
+using Boilerplate.Client.Core.Components.Pages.Products;
 using Boilerplate.Workbench.Components.Pages.AppPages.Products;
+//#endif
+//#if (multitenant == true)
+using Boilerplate.Client.Core.Components.Pages.Tenants;
 //#endif
 using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
 using Boilerplate.Workbench.Components.Pages.AppPages.BackgroundJobs;
@@ -141,8 +156,8 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.AppDashboardTitle),
             nameof(WorkbenchStrings.AppDashboardDescription),
             BitIconName.BarChartVerticalFill,
-            // The app's own page, on a sample product catalog (See DashboardHost).
-            typeof(DashboardHost),
+            // The app's own page, on a sample product catalog (See WorkbenchDashboardController).
+            typeof(DashboardPage),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitChart", "BitCard", "BitPersona", "BitProgress", "BitShimmer", "BitSortable"],
             nameof(WorkbenchStrings.AppDashboardCaption)),
@@ -166,6 +181,7 @@ public static class WorkbenchPageCatalog
             ["BitDataGrid", "BitDropdown", "BitPanel", "BitTag"],
             nameof(WorkbenchStrings.ActivityLogCaption))
         {
+            AppPageType = typeof(ActivityLogPage),
             Switches =
             [
                 //#if (module == "Admin" || module == "Sales")
@@ -192,6 +208,7 @@ public static class WorkbenchPageCatalog
             ["BitDataGrid", "BitChart", "BitPanel", "BitTimeline"],
             nameof(WorkbenchStrings.BackgroundJobsCaption))
         {
+            AppPageType = typeof(BackgroundJobsPage),
             Switches =
             [
                 new(BackgroundJobsSamples.FailuresSwitch, nameof(WorkbenchStrings.BackgroundJobsFailures),
@@ -223,6 +240,7 @@ public static class WorkbenchPageCatalog
             ["BitDataGrid", "BitPanel", "BitPersona"],
             nameof(WorkbenchStrings.ProductHistoryCaption))
         {
+            AppPageType = typeof(ProductsPage),
             Switches =
             [
                 new(ProductsHost.AccessSwitch, nameof(WorkbenchStrings.ProductHistoryAccess),
@@ -248,6 +266,7 @@ public static class WorkbenchPageCatalog
             ["BitAccordionList", "BitPivot", "BitOtpInput", "BitFileUpload"],
             nameof(WorkbenchStrings.SettingsCaption))
         {
+            AppPageType = typeof(SettingsPage),
             Switches =
             [
                 new(SettingsHost.SectionSwitch, nameof(WorkbenchStrings.SettingsSwitchSection),
@@ -289,21 +308,190 @@ public static class WorkbenchPageCatalog
             ["BitImage", "BitStack", "BitButton"],
             nameof(WorkbenchStrings.NotAuthorizedCaption))
         {
+            AppPageType = typeof(ClientPages.NotAuthorizedPage),
             Switches =
             [
                 // One per branch of the app's page; its loading one is the Loading data state.
                 new(NotAuthorizedHost.CaseSwitch, nameof(WorkbenchStrings.NotAuthorizedSwitchCase),
                 [
                     //#if (multitenant == true)
-                    new(NotAuthorizedPage.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
-                    new(NotAuthorizedPage.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
+                    new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
                     //#endif
-                    new(NotAuthorizedPage.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
-                    new(NotAuthorizedPage.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
-                    new(NotAuthorizedPage.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
+                    new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
+                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
+                    new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
                 ])
             ]
         },
+        new("sign-in",
+            nameof(WorkbenchStrings.AppSignInTitle),
+            nameof(WorkbenchStrings.AppSignInDescription),
+            BitIconName.Signin,
+            typeof(SignInPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitOtpInput", "BitButton", "BitLink"]),
+        new("sign-up",
+            nameof(WorkbenchStrings.AppSignUpTitle),
+            nameof(WorkbenchStrings.AppSignUpDescription),
+            BitIconName.AddFriend,
+            typeof(SignUpPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitButton", "BitLink"]),
+        new("confirm",
+            nameof(WorkbenchStrings.AppConfirmTitle),
+            nameof(WorkbenchStrings.AppConfirmDescription),
+            BitIconName.MailCheck,
+            typeof(ConfirmPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitOtpInput", "BitPivot", "BitButton"]),
+        new("forgot-password",
+            nameof(WorkbenchStrings.AppForgotPasswordTitle),
+            nameof(WorkbenchStrings.AppForgotPasswordDescription),
+            BitIconName.Permissions,
+            typeof(ForgotPasswordPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitButton"]),
+        new("reset-password",
+            nameof(WorkbenchStrings.AppResetPasswordTitle),
+            nameof(WorkbenchStrings.AppResetPasswordDescription),
+            BitIconName.PasswordField,
+            typeof(ResetPasswordPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitOtpInput", "BitTextField", "BitPhoneInput", "BitButton"]),
+        new("home",
+            nameof(WorkbenchStrings.AppHomeTitle),
+            nameof(WorkbenchStrings.AppHomeDescription),
+            BitIconName.Home,
+            typeof(HomePage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitButton", "BitIcon"]),
+        //#if (module == "Admin")
+        new("categories",
+            nameof(WorkbenchStrings.AppCategoriesTitle),
+            nameof(WorkbenchStrings.AppCategoriesDescription),
+            BitIconName.BuildQueue,
+            typeof(CategoriesPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitDialog", "BitButton"]),
+        new("add-product",
+            nameof(WorkbenchStrings.AppAddProductTitle),
+            nameof(WorkbenchStrings.AppAddProductDescription),
+            BitIconName.Add,
+            typeof(AddOrEditProductPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitRichTextEditor", "BitShimmer", "BitButton"]),
+        //#endif
+        //#if (module == "Sales")
+        new("product",
+            nameof(WorkbenchStrings.AppProductTitle),
+            nameof(WorkbenchStrings.AppProductDescription),
+            BitIconName.Product,
+            // The app's own page, on the first product of the sample catalog.
+            typeof(ClientPages.ProductPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitRating", "BitShimmer"])
+        {
+            RouteValues = new Dictionary<string, object?> { ["Id"] = 1 }
+        },
+        new("coming-soon",
+            nameof(WorkbenchStrings.AppComingSoonTitle),
+            nameof(WorkbenchStrings.AppComingSoonDescription),
+            BitIconName.Clock,
+            typeof(ClientPages.ComingSoonPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitButton", "BitLink"]),
+        //#endif
+        //#if (sample == true && offlineDb != true)
+        new("todo",
+            nameof(WorkbenchStrings.AppTodoTitle),
+            nameof(WorkbenchStrings.AppTodoDescription),
+            BitIconName.ToDoLogoInverse,
+            typeof(ClientPages.TodoPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitDropdown", "BitButton"]),
+        //#endif
+        new("terms",
+            nameof(WorkbenchStrings.AppTermsTitle),
+            nameof(WorkbenchStrings.AppTermsDescription),
+            BitIconName.EntityExtraction,
+            typeof(ClientPages.TermsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitText", "BitLink"]),
+        new("not-found",
+            nameof(WorkbenchStrings.AppNotFoundTitle),
+            nameof(WorkbenchStrings.AppNotFoundDescription),
+            BitIconName.Unknown,
+            typeof(ClientPages.NotFoundPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitText", "BitButton"]),
+        new("app-settings",
+            nameof(WorkbenchStrings.AppAppSettingsTitle),
+            nameof(WorkbenchStrings.AppAppSettingsDescription),
+            BitIconName.Settings,
+            typeof(AppSettingsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitNumberField", "BitDropdown", "BitPivot", "BitTextField"]),
+        new("roles",
+            nameof(WorkbenchStrings.AppRolesTitle),
+            nameof(WorkbenchStrings.AppRolesDescription),
+            BitIconName.WorkforceManagement,
+            typeof(RolesPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDialog", "BitTextField", "BitShimmer", "BitButton"]),
+        new("users",
+            nameof(WorkbenchStrings.AppUsersTitle),
+            nameof(WorkbenchStrings.AppUsersDescription),
+            BitIconName.SecurityGroup,
+            typeof(UsersPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitPersona", "BitPivot", "BitCard", "BitButton"]),
+        new("oauth-clients",
+            nameof(WorkbenchStrings.AppOAuthClientsTitle),
+            nameof(WorkbenchStrings.AppOAuthClientsDescription),
+            BitIconName.PlugConnected,
+            typeof(OAuthClientsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTag", "BitButton", "BitRollingSquareLoading"]),
+        new("oauth-consent",
+            nameof(WorkbenchStrings.AppOAuthConsentTitle),
+            nameof(WorkbenchStrings.AppOAuthConsentDescription),
+            BitIconName.Shield,
+            typeof(ConsentPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitMessage", "BitProgress", "BitButton"]),
+        //#if (signalR == true)
+        new("system-prompts",
+            nameof(WorkbenchStrings.AppSystemPromptsTitle),
+            nameof(WorkbenchStrings.AppSystemPromptsDescription),
+            BitIconName.TextDocumentSettings,
+            typeof(ClientPages.SystemPromptsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitMarkdownEditor", "BitPivot", "BitSticky", "BitButton"]),
+        //#endif
+        //#if (multitenant == true)
+        new("all-tenants",
+            nameof(WorkbenchStrings.AppAllTenantsTitle),
+            nameof(WorkbenchStrings.AppAllTenantsDescription),
+            BitIconName.Org,
+            typeof(ManageAllTenantsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitToggle", "BitButton"]),
+        new("my-tenants",
+            nameof(WorkbenchStrings.AppMyTenantsTitle),
+            nameof(WorkbenchStrings.AppMyTenantsDescription),
+            BitIconName.Org,
+            typeof(ManageMyTenantsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitAccordionList", "BitTextField", "BitButton"]),
+        //#endif
+        new("diagnostic",
+            nameof(WorkbenchStrings.AppDiagnosticTitle),
+            nameof(WorkbenchStrings.AppDiagnosticDescription),
+            BitIconName.DiagnosticDataViewerApp,
+            typeof(DiagnosticReport),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitButton", "BitSeparator", "BitText"]),
         new("landing-minimal",
             nameof(WorkbenchStrings.LandingMinimalTitle),
             nameof(WorkbenchStrings.LandingMinimalDescription),

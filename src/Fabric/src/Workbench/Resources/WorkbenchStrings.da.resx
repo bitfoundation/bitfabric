@@ -2356,10 +2356,10 @@
         <value>Du kan se dig omkring, skifte visning, tage skærmbilleder og skrive kommentarer. For at ændre noget andet skal en AI-agent køre arbejdsbænken.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Loginsiderne er ikke i arbejdsbænken endnu</value>
+        <value>Log ind fra fanen View</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Vælg din bruger under fanen Visning med den brugergruppe, du vil have, eller bed din agent om at bringe disse sider ind i arbejdsbænken, så tager den sig af det.</value>
+        <value>Vælg din bruger i fanen View, med den brugergruppe du vil have: log ind-siderne her går gennem deres trin uden at logge ind.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Vælg din bruger her med den brugergruppe, du vil have, eller bed din agent om at bringe disse sider ind i arbejdsbænken, så tager den sig af det.</value>

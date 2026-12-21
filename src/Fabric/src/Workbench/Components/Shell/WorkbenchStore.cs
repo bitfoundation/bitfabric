@@ -295,6 +295,7 @@ public partial class WorkbenchStore
             Theme = previous.Theme != current.Theme ? current.Theme : target.Theme,
             Culture = previous.Culture != current.Culture ? current.Culture : target.Culture,
             Chrome = previous.Chrome != current.Chrome ? current.Chrome : target.Chrome,
+            Consent = previous.Consent != current.Consent ? current.Consent : target.Consent,
             Auth = previous.Auth != current.Auth ? current.Auth : target.Auth,
             User = previous.User != current.User ? current.User : target.User,
             Frame = previous.Frame != current.Frame ? current.Frame : target.Frame,
