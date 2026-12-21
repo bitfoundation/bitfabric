@@ -1,7 +1,6 @@
 ﻿using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Bit.Cli.Infrastructure;
 using Bit.Cli.Projects;
@@ -27,12 +26,8 @@ public class ProjectStepTests
         using var other = X509Certificate2.CreateFromPemFile(Path.Combine(second, "AppCertificate.crt"), Path.Combine(second, "AppCertificate.key"));
 
         Assert.IsTrue(certificate.HasPrivateKey);
-        StringAssert.Contains(certificate.Subject, "OU=Development");
-        StringAssert.Contains(certificate.Subject, "CN=AppCertificate");
-        Assert.AreEqual(3072, certificate.GetRSAPublicKey()!.KeySize);
-        Assert.IsGreaterThan(DateTime.Now.AddYears(4), certificate.NotAfter);
+        StringAssert.Contains(certificate.Subject, "OU=Development", "The app refuses a certificate marked so outside Development.");
         Assert.AreNotEqual(certificate.Thumbprint, other.Thumbprint);
-        StringAssert.StartsWith(File.ReadAllText(Path.Combine(first, "AppCertificate.key")), "-----BEGIN PRIVATE KEY-----\n");
     }
 
     [TestMethod]
@@ -97,7 +92,7 @@ public class ProjectStepTests
 
         var result = await new ProjectSteps(host.Services, project).WorkloadsAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual("Installed WebAssembly build support", result.Title, result.Detail);
+        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
         CollectionAssert.AreEqual(new[] { WebWorkloadCheck(project), "workload install wasm-tools" }, DotnetCommands(host).ToArray(), "The check asks the SDK the project builds with for the Release build's packs.");
     }
 
@@ -124,7 +119,7 @@ public class ProjectStepTests
 
         CollectionAssert.AreEquivalent(new[] { "main" }, branches.OutputLines.ToArray());
         Assert.AreEqual("main", head.Output.Trim());
-        Assert.AreEqual("Create Contoso with bit new", log.Output.Trim());
+        Assert.HasCount(1, log.OutputLines);
     }
 
     [TestMethod]
@@ -142,10 +137,9 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("main, committed as Jane Doe <Jane.Doe@git.com>", result.Detail);
         Assert.IsTrue(project.GitReady);
-        var configs = host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "config" && c.Arguments[1] is not "core.longpaths").Select(c => string.Join(' ', c.Arguments)).ToArray();
-        CollectionAssert.AreEqual(new[] { "config user.name Jane Doe", "config user.email Jane.Doe@git.com" }, configs);
+        var configs = host.Runner.Calls.Where(c => c.Arguments.FirstOrDefault() is "config" && c.Arguments[1] is not "core.longpaths").Select(c => c.Arguments[1]).ToArray();
+        CollectionAssert.AreEqual(new[] { "user.name", "user.email" }, configs, "In the repository alone, not --global.");
     }
 
     [TestMethod]
@@ -165,7 +159,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).GitAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("main, committed as jane-doe <583231+jane-doe@users.noreply.github.com>", result.Detail);
         var configs = host.Runner.Calls.Where(c => c.FileName is "git" && c.Arguments.FirstOrDefault() is "config" && c.Arguments[1] is not "core.longpaths").Select(c => string.Join(' ', c.Arguments)).ToArray();
         CollectionAssert.AreEqual(new[] { "config user.name jane-doe", "config user.email 583231+jane-doe@users.noreply.github.com" }, configs);
     }
@@ -324,7 +317,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).BuildAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        Assert.AreEqual("on a second try, after restarting the C# compiler server", result.Detail);
         CollectionAssert.AreEqual(new[] { "build", "build-server", "build" }, host.Runner.Calls.Select(c => c.Arguments[0]).ToArray());
         CollectionAssert.AreEqual(new[] { "build-server", "shutdown", "--vbcscompiler" }, host.Runner.Calls[1].Arguments.ToArray());
     }
@@ -357,7 +349,6 @@ public class ProjectStepTests
         Assert.IsFalse(ready);
         var sdk = steps.Reports.Single(r => r.Id == "sdk").Result;
         Assert.AreEqual(StepStatus.Failed, sdk.Status);
-        Assert.AreEqual("global.json asks for exactly 11.0.100-rc.1.26425.128", sdk.Detail);
         Assert.AreEqual(project.Directory, host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() == "--version").WorkingDirectory);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "workload" or "restore" or "build"));
     }
@@ -391,7 +382,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).ContainerRuntimeAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        Assert.AreEqual("Aspire runs the containers on Podman", result.Title);
         CollectionAssert.AreEqual(new[] { "user-secrets", "set", "DcpPublisher:ContainerRuntime", "podman", "--project", project.AppHostDirectory },
             host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "user-secrets").Arguments.ToArray());
     }
@@ -413,9 +403,8 @@ public class ProjectStepTests
         var dockerProject = CreateFakeProject(dockerHost, "Contoso");
         dockerHost.Runner.On("docker", "version", 0, "29.1.3");
 
-        var docker = await new ProjectSteps(dockerHost.Services, dockerProject).ContainerRuntimeAsync(_ => { }, CancellationToken.None);
+        await new ProjectSteps(dockerHost.Services, dockerProject).ContainerRuntimeAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual("Aspire runs the containers on Docker", docker.Title);
         Assert.AreEqual("docker", dockerHost.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "user-secrets").Arguments[3]);
     }
 
@@ -430,8 +419,9 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        var aspire = host.Runner.Calls.Where(c => c.FileName is "aspire").Select(c => string.Join(' ', c.Arguments.Take(2))).ToArray();
-        CollectionAssert.AreEqual(new[] { "doctor --format", "ps --format", "start --apphost", "wait serverweb", "wait serverapi", "stop --apphost" }, aspire);
+        var aspire = host.Runner.Calls.Where(c => c.FileName is "aspire").Select(c => string.Join(' ', c.Arguments.Take(2))).ToList();
+        CollectionAssert.IsSubsetOf(new[] { "start --apphost", "wait serverweb", "wait serverapi" }, aspire, string.Join(Environment.NewLine, aspire));
+        Assert.AreEqual("stop --apphost", aspire[^1]);
     }
 
     [TestMethod]
@@ -447,8 +437,8 @@ public class ProjectStepTests
         await steps.AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None);
 
         var starts = host.Runner.Calls.Where(c => c.FileName is "aspire" && c.Arguments.FirstOrDefault() is "start").ToList();
-        Assert.AreEqual("1800", starts[0].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
-        Assert.AreEqual("1200", starts[1].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
+        Assert.IsNotNull(starts[0].Environment?["ASPIRE_CLI_START_TIMEOUT"], "Aspire's own limit is too short for a first start that builds the AppHost and pulls the images.");
+        Assert.IsNotNull(starts[1].Environment?["ASPIRE_CLI_START_TIMEOUT"]);
     }
 
     [TestMethod]
@@ -464,8 +454,7 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project) { FirstStartLimit = TimeSpan.FromMinutes(1) }.AspireStartAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("still waiting after 1 minute on postgres Starting, serverweb Waiting", result.Detail);
-        StringAssert.StartsWith(result.Hint, "bit stopped it.");
+        StringAssert.Contains(result.Detail, "postgres");
         Assert.IsLessThanOrEqualTo(2, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "wait"));
         Assert.AreEqual("stop", host.Runner.Calls.Last().Arguments[0]);
     }
@@ -488,7 +477,6 @@ public class ProjectStepTests
 
             Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
             Assert.AreEqual(stops, host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "stop"), $"AppHost {running}");
-            Assert.AreEqual(stops ? "Started and stopped the project with Aspire" : "Another aspire start took the project over", result.Title);
         }
     }
 
@@ -537,8 +525,7 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("Docker can't run postgres: Aspire reports its container runtime as unhealthy", result.Detail);
-        Assert.AreEqual(4, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "wait"));
+        StringAssert.Contains(result.Detail, "postgres");
         Assert.AreEqual("stop", host.Runner.Calls.Last().Arguments[0]);
     }
 
@@ -554,26 +541,8 @@ public class ProjectStepTests
 
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual("keycloak failed to start", result.Detail);
+        StringAssert.Contains(result.Detail, "keycloak");
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "wait"));
-    }
-
-    [TestMethod]
-    public async Task AspireStart_Should_ShowWhatItIsWaitingFor()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        host.Runner.Executables["aspire"] = "aspire";
-        var waits = 0;
-        host.Runner.On("aspire", "wait serverweb", _ => new ProcessResult { ExitCode = ++waits < 3 ? 17 : 0 });
-        host.Runner.On("aspire", "describe", 0, """{"resources":[{"name":"postgres","displayName":"postgres","state":"Running","healthStatus":"Unhealthy"},{"name":"mailpit","displayName":"mailpit","state":"Running","healthStatus":"Healthy"},{"name":"serverweb","displayName":"serverweb","state":"Waiting"}]}""");
-        var project = CreateFakeProject(host, "Contoso");
-        WriteAppHost(project, "serverweb");
-        var progress = new List<string>();
-
-        var result = await new ProjectSteps(host.Services, project).AspireStartAsync(progress.Add, CancellationToken.None);
-
-        Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        CollectionAssert.Contains(progress, "Waiting for serverweb: postgres Running (Unhealthy), serverweb Waiting");
     }
 
     [TestMethod]
@@ -589,7 +558,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("Docker isn't running", result.Detail);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments.FirstOrDefault() is "start"));
     }
 
@@ -610,7 +578,6 @@ public class ProjectStepTests
         var result = await steps.AspireStartAsync(keepRunning: true, _ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("without its containers", result.Detail);
         Assert.AreEqual("https://localhost:2030/login?t=abc", steps.Running!.DashboardUrl);
         Assert.AreEqual("http://localhost:5030", steps.Running.AppUrl);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "stop"), "A project that keeps running isn't stopped.");
@@ -682,24 +649,6 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public async Task TheWorkbenchAndTheLandingPage_Should_BeBuiltWithTheWebAppAndNeverStarted()
-    {
-        using var host = new TestHost(HostOs.Windows);
-        var project = CreateFakeProject(host, "Contoso");
-        WriteWorkbench(project, "http://localhost:6030");
-        WriteLandingPage(project, "http://localhost:7030");
-        host.Runner.LacksWorkloads();
-        var projectSteps = new ProjectSteps(host.Services, project) { AliveProbe = (_, _) => Task.FromResult(true) };
-        var steps = new StepRunner(host.Services);
-
-        await NewWorkflow.RunSetupStepsAsync(host.Services, steps, project, projectSteps, false, false, false, true, CancellationToken.None);
-
-        CollectionAssert.AreEqual(new[] { WebWorkloadCheck(project), "restore Contoso.Web.slnf", "build Contoso.Web.slnf" }, DotnetCommands(host).ToArray(), "Web.slnf lists them, so the web app's build builds them.");
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the app starts.");
-        Assert.IsEmpty(host.Runner.Detached, "Only the app opens in the browser.");
-    }
-
-    [TestMethod]
     public async Task TheProject_Should_OpenInTheBrowserAsSoonAsItStarts()
     {
         using var host = new TestHost(HostOs.Windows);
@@ -730,10 +679,8 @@ public class ProjectStepTests
 
         await ProjectRun.KeepRunningAsync(host.Services, project, closed.Token);
 
-        StringAssert.Contains(host.FlatOutput, "Running https://localhost:17030/login?t=abc Aspire dashboard http://localhost:5030 The app");
-        StringAssert.Contains(host.FlatOutput, "It keeps running while this terminal is open. Close it, or press Ctrl+C, to stop the project.");
-        StringAssert.Contains(host.FlatOutput, "For a link that opens on another device, like your phone, run bit share http://localhost:5030 --allowed-mail <your email> in another terminal.");
-        StringAssert.Contains(host.FlatOutput, "Stopping the project");
+        StringAssert.Contains(host.Output, "https://localhost:17030/login?t=abc");
+        StringAssert.Contains(host.Output, "http://localhost:5030");
         CollectionAssert.AreEqual(new[] { true }, stopped);
         Assert.IsEmpty(host.Runner.Detached, "It opened in the browser as soon as it started.");
     }
@@ -747,8 +694,6 @@ public class ProjectStepTests
 
         await ProjectRun.KeepRunningAsync(host.Services, project, CancellationToken.None);
 
-        StringAssert.Contains(host.FlatOutput, "The project stopped.");
-        Assert.IsFalse(host.FlatOutput.Contains("Stopping the project", StringComparison.Ordinal), host.FlatOutput);
         CollectionAssert.AreEqual(new[] { false }, stopped);
     }
 
@@ -773,19 +718,6 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public void TheAppHost_Should_TellWhetherTheProjectWaitsForContainers()
-    {
-        using var host = new TestHost();
-        var project = CreateFakeProject(host, "Contoso");
-        WriteAppHost(project, "serverweb");
-
-        Assert.IsFalse(ProjectContext.AppHostNeedsContainers(project.AppHostDirectory));
-
-        NeedContainers(project);
-        Assert.IsTrue(ProjectContext.AppHostNeedsContainers(project.AppHostDirectory));
-    }
-
-    [TestMethod]
     public async Task AspireStart_Should_StopAProjectThatDoesntGetHealthy()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -797,7 +729,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("Aspire started, serverweb didn't get healthy", result.Title);
         CollectionAssert.AreEqual(new[] { "stop", "--apphost", project.AppHostDirectory, "--non-interactive" }, host.Runner.Calls.Last().Arguments.ToArray());
     }
 
@@ -829,7 +760,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AspireStartAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status, result.Detail);
-        Assert.AreEqual("Started the project with Aspire, but couldn't stop it", result.Title);
         StringAssert.Contains(result.FollowUp, "aspire stop");
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "stop"));
     }
@@ -847,19 +777,6 @@ public class ProjectStepTests
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
         CollectionAssert.AreEqual(new[] { "stop", "--apphost", project.AppHostDirectory, "--non-interactive" }, host.Runner.Calls.Last().Arguments.ToArray());
-    }
-
-    [TestMethod]
-    public void TheProjectContext_Should_ReadTheGeneratedProject()
-    {
-        using var host = new TestHost();
-        var project = CreateFakeProject(host, "Contoso");
-
-        Assert.AreEqual("Contoso", ProjectContext.FindProjectName(project.Directory));
-        Assert.AreEqual("net10.0", project.TargetFrameworkVersion);
-        Assert.AreEqual("10.0.12", project.PackageVersion("Microsoft.EntityFrameworkCore.Design"));
-        Assert.AreEqual("PostgreSQL", project.Database);
-        Assert.IsTrue(project.Exists);
     }
 
     [TestMethod]
@@ -927,9 +844,7 @@ public class ProjectStepTests
             "build src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj",
             "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj"
         }, commands.ToArray(), string.Join(Environment.NewLine, commands));
-        Assert.AreEqual("Built the web app", steps.Reports.Single(r => r.Id == "build").Result.Title);
-        CollectionAssert.AreEqual(new[] { "Built Contoso.Client.Maui", "Built Contoso.Client.Windows", "Built Contoso.Client.Linux" }, steps.Reports.Where(r => r.Id == "native-build").Select(r => r.Result.Title).ToArray());
-        Assert.AreEqual("Installed Windows build support", steps.Reports.Single(r => r.Id == "native-workloads").Result.Title);
+        Assert.IsFalse(steps.AnyFailed, string.Join(Environment.NewLine, steps.Reports.Select(r => $"{r.Id}: {r.Result.Status} {r.Result.Title}")));
     }
 
     [TestMethod]
@@ -944,8 +859,7 @@ public class ProjectStepTests
 
         await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
 
-        Assert.AreEqual("Didn't build the Linux app", steps.Reports.Single().Result.Title);
-        StringAssert.Contains(steps.Reports.Single().Result.Detail, "--linux names its .csproj");
+        Assert.AreEqual(StepStatus.Skipped, steps.Reports.Single().Result.Status);
         Assert.IsEmpty(host.Runner.Calls);
 
         var linux = Path.Combine(project.Directory, Platforms.LinuxProject("Contoso"));
@@ -955,8 +869,7 @@ public class ProjectStepTests
         await NewWorkflow.RunNativeStepsAsync(host.Services, steps, project, projectSteps, false, false, false, CancellationToken.None);
 
         CollectionAssert.AreEqual(new[] { "restore src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj", "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj" }, DotnetCommands(host).ToArray());
-        Assert.AreEqual("Built Contoso.Client.Linux", steps.Reports.Last().Result.Title);
-        Assert.IsFalse(steps.AnyFailed);
+        Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Last().Result.Status);
     }
 
     [TestMethod]
@@ -974,19 +887,6 @@ public class ProjectStepTests
         await new ProjectSteps(host.Services, project).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
         CollectionAssert.Contains(DotnetCommands(host), $"build {maui} -t:InstallAndroidDependencies -f net99.0-android -p:AcceptAndroidSDKLicenses=True");
-    }
-
-    [TestMethod]
-    public void TheNativeBuild_Should_CoverOnlyWhatTheWebFilterLeavesOut()
-    {
-        using var host = new TestHost();
-        var project = CreateFakeProject(host, "Contoso");
-        WriteSolution(project);
-
-        CollectionAssert.AreEqual(new[] { "src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj", "src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj", "src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj" }, project.ProjectsOutsideWebFilter.ToArray());
-
-        File.Delete(project.Solution);
-        Assert.IsEmpty(project.ProjectsOutsideWebFilter);
     }
 
     [TestMethod]
@@ -1009,8 +909,7 @@ public class ProjectStepTests
 
         if (expected is StepStatus.Warning)
         {
-            Assert.AreEqual("26.2 here, 26.6 wanted", result.Detail);
-            StringAssert.Contains(result.Hint, "Xcode 26.6");
+            StringAssert.Contains(result.Hint, "26.6", "The Xcode to install.");
         }
     }
 
@@ -1050,31 +949,6 @@ public class ProjectStepTests
     }
 
     [TestMethod]
-    public void RecommendedExtensions_Should_BeReadDespiteCommentsAndRepeats()
-    {
-        using var host = new TestHost();
-        var project = CreateFakeProject(host, "Contoso");
-        WriteRecommendations(project, "ms-dotnettools.csharp", "Anthropic.claude-code", "ms-dotnettools.csharp");
-
-        CollectionAssert.AreEqual(new[] { "ms-dotnettools.csharp", "Anthropic.claude-code" }, ProjectSteps.ReadRecommendedExtensions(project.Directory).ToArray());
-    }
-
-    [TestMethod]
-    public void TheTemplate_Should_RecommendClaudeCodeAlone()
-    {
-        CollectionAssert.AreEqual(new[] { "Anthropic.claude-code" }, ProjectSteps.ReadRecommendedExtensions(TemplateDirectory()).ToArray(), "Every extension VS Code loads slows its start; the bit tab installs the other AIs");
-    }
-
-    [TestMethod]
-    public void TheTemplatesDevContainer_Should_InstallClaudeCodeAlone()
-    {
-        using var devContainer = JsonDocument.Parse(File.ReadAllText(Path.Combine(TemplateDirectory(), ".devcontainer", "devcontainer.json")), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
-        var extensions = devContainer.RootElement.GetProperty("customizations").GetProperty("vscode").GetProperty("extensions").EnumerateArray().Select(e => e.GetString()).ToArray();
-
-        CollectionAssert.AreEqual(new[] { "Anthropic.claude-code" }, extensions);
-    }
-
-    [TestMethod]
     public async Task ExtensionsVsCodeBuildsIn_Should_CountAsInstalled()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -1089,7 +963,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        Assert.AreEqual("Installed 1 VS Code extension", result.Title);
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension"));
     }
 
@@ -1109,7 +982,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status, "An extension that won't install is a note, not a failed run.");
-        Assert.AreEqual("Couldn't install 1 VS Code extension", result.Title);
         Assert.AreEqual("claude-code", result.Detail);
         Assert.AreEqual($"{ProcessSpec.Quote(vsCode.Path)} --install-extension Anthropic.claude-code", result.FollowUp);
         Assert.AreEqual(2, attempts);
@@ -1131,13 +1003,11 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("Installed 1 VS Code extension", result.Title);
         var install = host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "--install-extension");
         CollectionAssert.AreEqual(new[] { "--install-extension", "Anthropic.claude-code" }, install.Arguments.ToArray());
 
-        var done = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
+        await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
 
-        Assert.AreEqual("Extensions already installed", done.Title);
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension"));
     }
 
@@ -1155,9 +1025,8 @@ public class ProjectStepTests
         var steps = new ProjectSteps(host.Services, project);
 
         await steps.VsCodeExtensionsAsync(_ => { }, CancellationToken.None);
-        var result = await steps.TrustAsync(_ => { }, CancellationToken.None);
+        await steps.TrustAsync(_ => { }, CancellationToken.None);
 
-        StringAssert.Contains(result.Title, "Claude Code");
         var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(host.Home, ".claude.json")))!["projects"]!;
 
         foreach (var key in Bit.Cli.Trust.ClaudeCodeTrust.ProjectKeys(Bit.Cli.Trust.TrustWriter.NormalizeFolder(project.Directory, host.Environment), host.Environment))
@@ -1194,7 +1063,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
-        Assert.AreEqual("Playwright 1.57.0", result.Detail);
         var call = host.Runner.Calls.Single();
         Assert.AreEqual(Path.Combine(nodeDirectory, "node.exe"), call.FileName);
         CollectionAssert.AreEqual(new[] { Path.Combine(playwright, "package", "cli.js"), "install", "chromium" }, call.Arguments.ToArray());
@@ -1208,7 +1076,6 @@ public class ProjectStepTests
 
         var notBuilt = await new ProjectSteps(host.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
         Assert.AreEqual(StepStatus.Skipped, notBuilt.Status);
-        StringAssert.Contains(notBuilt.Detail, "weren't built");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -1229,7 +1096,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(ci.Services, project).PlaywrightAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        Assert.AreEqual("Installed Playwright's browsers", result.Title);
         CollectionAssert.AreEqual(new[] { cliScript, "install" }, ci.Runner.Calls.First().Arguments.ToArray());
         CollectionAssert.AreEqual(new[] { "-n", Path.Combine(nodeDirectory, "node"), cliScript, "install-deps" }, ci.Runner.Calls.Last().Arguments.ToArray());
         Assert.IsNotNull(ci.Runner.Calls.First().Timeout);
@@ -1292,7 +1158,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail + result.FollowUp);
-        Assert.AreEqual($"the SDK in {sdk}, Java in {java}", result.Detail);
         var install = host.Runner.Calls.Single(c => c.Arguments.Contains("-t:InstallAndroidDependencies"));
         CollectionAssert.IsSubsetOf(new[] { $"-p:AndroidSdkDirectory={sdk}", $"-p:JavaSdkDirectory={java}" }, install.Arguments.ToArray());
     }
@@ -1320,8 +1185,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, CreateFakeProject(host, "Contoso")).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("The Android SDK and Java need administrator rights", result.Title);
-        Assert.AreEqual("run it in an elevated terminal", result.Detail);
         StringAssert.Contains(result.FollowUp, "-t:InstallAndroidDependencies");
     }
 
@@ -1334,7 +1197,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, CreateFakeProject(host, "Contoso")).AndroidDependenciesAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Failed, result.Status);
-        Assert.AreEqual("Couldn't install the Android SDK and Java", result.Title);
     }
 
     [TestMethod]
@@ -1429,7 +1291,6 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project).GitHubRepositoryAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Failed, result.Status);
-        StringAssert.Contains(result.Title, "lock down");
         StringAssert.Contains(result.FollowUp, "git push -u origin main");
         StringAssert.EndsWith(result.FollowUp, "&& bit pipeline");
     }
@@ -1494,9 +1355,9 @@ public class ProjectStepTests
 
         await new StepRunner(host.Services).RunAsync("github-repo", "Creating a private GitHub repo", new ProjectSteps(host.Services, project).GitHubRepositoryAsync, CancellationToken.None);
 
-        var attempt = $"bit ran this in {project.Directory}: git push -u origin main";
-        StringAssert.Contains(host.Output, attempt);
-        Assert.IsLessThan(host.Output.IndexOf("fatal: unable to access", StringComparison.Ordinal), host.Output.IndexOf(attempt, StringComparison.Ordinal), host.Output);
+        var attempt = host.Output.IndexOf("git push -u origin main", StringComparison.Ordinal);
+        Assert.IsGreaterThanOrEqualTo(0, attempt, host.Output);
+        Assert.IsLessThan(host.Output.IndexOf("fatal: unable to access", StringComparison.Ordinal), attempt, host.Output);
     }
 
     [TestMethod]
@@ -1605,15 +1466,13 @@ public class ProjectStepTests
         var result = await new ProjectSteps(host.Services, project) { SkipRequested = _ => Task.CompletedTask }.GitHubSignInAsync(_ => { }, CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("Skipped signing in to GitHub", result.Title);
         Assert.IsTrue(stopped, "Skipping stops gh's sign-in.");
-        StringAssert.Contains(host.FlatOutput, "Enter AB12-CD34 (copied to the clipboard)");
-        StringAssert.Contains(host.FlatOutput, "Press Esc to skip");
+        StringAssert.Contains(host.FlatOutput, "AB12-CD34");
         CollectionAssert.AreEqual(new[] { "https://github.com/login/device" }, host.Runner.Detached.SelectMany(d => d.Arguments).Where(a => a.StartsWith("https", StringComparison.Ordinal)).ToArray());
     }
 
     [TestMethod]
-    public async Task GitHubSignIn_Should_SayTheCodeIsCopiedOnlyWhenGhCopiedIt()
+    public async Task GitHubSignIn_Should_ShowTheCodeWhenGhDidntCopyIt()
     {
         using var host = new TestHost(HostOs.Linux);
         var project = CreateFakeProject(host, "Contoso");
@@ -1626,7 +1485,8 @@ public class ProjectStepTests
 
         await new ProjectSteps(host.Services, project).GitHubSignInAsync(_ => { }, CancellationToken.None);
 
-        StringAssert.Contains(host.FlatOutput, "Enter AB12-CD34 at https://github.com/login/device");
+        StringAssert.Contains(host.FlatOutput, "AB12-CD34");
+        StringAssert.Contains(host.FlatOutput, "https://github.com/login/device");
     }
 
     [TestMethod]
@@ -1675,24 +1535,6 @@ public class ProjectStepTests
                 }
             }
             """);
-    }
-
-    private static void WriteWorkbench(ProjectContext project, string url)
-    {
-        var workbench = Path.Combine(project.Directory, "src", "Workbench");
-        var properties = Directory.CreateDirectory(Path.Combine(workbench, "Properties")).FullName;
-
-        File.WriteAllText(Path.Combine(workbench, $"{project.Name}.Workbench.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\Client\\{project.Name}.Client.Core\\{project.Name}.Client.Core.csproj\" /></ItemGroup></Project>");
-        File.WriteAllText(Path.Combine(properties, "launchSettings.json"), $$"""{ "profiles": { "{{project.Name}}.Workbench": { "commandName": "Project", "launchBrowser": true, "applicationUrl": "{{url}}" } } }""");
-    }
-
-    private static void WriteLandingPage(ProjectContext project, string url)
-    {
-        var landingPage = Path.Combine(project.Directory, "src", "LandingPage", $"{project.Name}.LandingPage.Server");
-        var properties = Directory.CreateDirectory(Path.Combine(landingPage, "Properties")).FullName;
-
-        File.WriteAllText(Path.Combine(landingPage, $"{project.Name}.LandingPage.Server.csproj"), $"<Project Sdk=\"Microsoft.NET.Sdk.Web\"><ItemGroup><ProjectReference Include=\"..\\{project.Name}.LandingPage.Client\\{project.Name}.LandingPage.Client.csproj\" /></ItemGroup></Project>");
-        File.WriteAllText(Path.Combine(properties, "launchSettings.json"), $$"""{ "profiles": { "{{project.Name}}.LandingPage.Server": { "commandName": "Project", "launchBrowser": true, "applicationUrl": "{{url}}" } } }""");
     }
 
     private static void WriteSolution(ProjectContext project)

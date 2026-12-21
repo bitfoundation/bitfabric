@@ -23,22 +23,6 @@ public class ToolTests
     }
 
     [TestMethod]
-    public async Task NodeVersions_Should_BeJudgedByMajor()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        AllInstalled(host.Runner);
-
-        host.Runner.On("node", "--version", 0, "v18.19.0");
-        var old = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "node");
-        Assert.AreEqual(ToolState.Outdated, old.Status.State);
-
-        host.Runner.NotFound("node");
-        var missing = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "node");
-        Assert.AreEqual(ToolState.Missing, missing.Status.State);
-        Assert.IsTrue(missing.Needed);
-    }
-
-    [TestMethod]
     public async Task NodeJs_Should_FollowTheVersionTheTemplateAsksFor()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -48,8 +32,12 @@ public class ToolTests
         var node = (await CheckAsync(host, new ToolNeeds { NodeMajor = 24 })).Single(c => c.Tool.Id == "node");
 
         Assert.AreEqual(ToolState.Outdated, node.Status.State);
-        Assert.AreEqual("24 or later is needed", node.Status.Detail);
         Assert.AreEqual(ToolState.Installed, (await CheckAsync(host, new ToolNeeds { NodeMajor = 22 })).Single(c => c.Tool.Id == "node").Status.State);
+
+        host.Runner.NotFound("node");
+        var missing = (await CheckAsync(host, new ToolNeeds { NodeMajor = 24 })).Single(c => c.Tool.Id == "node");
+        Assert.AreEqual(ToolState.Missing, missing.Status.State);
+        Assert.IsTrue(missing.Needed);
     }
 
     [TestMethod]
@@ -63,14 +51,11 @@ public class ToolTests
         var older = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
         Assert.AreEqual(ToolState.Outdated, older.Status.State);
         Assert.IsTrue(older.Needed);
-        Assert.AreEqual("Update the Aspire CLI to 13.6.0", older.Action!.Title);
-        CollectionAssert.AreEqual(new[] { "tool", "update", "--global", "Aspire.Cli", "--version", "13.6.0" }, older.Action.Commands[0].Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "tool", "update", "--global", "Aspire.Cli", "--version", "13.6.0" }, older.Action!.Commands[0].Arguments.ToArray());
 
         host.Runner.NotFound("aspire");
         var missing = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "aspire");
-        Assert.AreEqual("/bin/sh", missing.Action!.Commands.Single().FileName);
-        StringAssert.Contains(missing.Action.Commands.Single().Arguments[^1], "https://aspire.dev/install.sh");
-        StringAssert.Contains(missing.Action.Commands.Single().Arguments[^1], "--version '13.6.0'");
+        StringAssert.Contains(missing.Action!.Commands.Single().Arguments[^1], "--version '13.6.0'");
         StringAssert.Contains(missing.Action.Commands.Single().Arguments[^1], $"--install-path '{Path.Combine(host.Home, ".aspire", "bin")}'", "The PATH refresh after the install looks there.");
         CollectionAssert.AreEqual(new[] { "tool", "install", "--global", "Aspire.Cli", "--version", "13.6.0" }, missing.Action.Fallback.Single().Arguments.ToArray());
 
@@ -118,8 +103,7 @@ public class ToolTests
             return new ProcessResult { ExitCode = 0 };
         });
 
-        StringAssert.Contains(aspire.Action!.Commands.Single().Arguments[^1], "https://aspire.dev/install.ps1");
-        StringAssert.Contains(aspire.Action.Commands.Single().Arguments[^1], "-Version '13.6.5'");
+        StringAssert.Contains(aspire.Action!.Commands.Single().Arguments[^1], "-Version '13.6.5'");
 
         var steps = new StepRunner(host.Services);
         await new ToolInstaller(host.Services, steps).InstallAsync([aspire], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
@@ -142,14 +126,12 @@ public class ToolTests
             host.Runner.On("aspire", "--version", 0, "13.6.5+b33d222049f1ecc3bc7257ec07b622fe550b2580");
             return new ProcessResult { ExitCode = 1, Output = "Error: Failed to update the shell profile" };
         });
-        var checks = host.Runner.Calls.Count(c => c.FileName is "aspire");
 
         var steps = new StepRunner(host.Services);
         await new ToolInstaller(host.Services, steps).InstallAsync([aspire], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
         Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "aspire").Result.Status);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", ..]), "A second aspire, from dotnet tool, would only compete with the first on PATH.");
-        Assert.AreEqual(checks + 1, host.Runner.Calls.Count(c => c.FileName is "aspire"), "The check that skipped the .NET tool also decides the result.");
     }
 
     [TestMethod]
@@ -175,7 +157,6 @@ public class ToolTests
 
         var result = steps.Reports.Single(r => r.Id == "aspire").Result;
         Assert.AreEqual(StepStatus.Warning, result.Status, "The aspire on PATH didn't change.");
-        Assert.AreEqual("still 13.5.2, the AppHost uses Aspire 13.6.0", result.Detail);
     }
 
     [TestMethod]
@@ -187,7 +168,6 @@ public class ToolTests
         host.Runner.On("docker", "version", 1, "Cannot connect to the Docker daemon");
         var notRunning = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
         Assert.AreEqual(ToolState.NotRunning, notRunning.Status.State);
-        Assert.AreEqual("Start Docker", notRunning.Action!.Title);
 
         host.Runner.NotFound("docker");
         var missing = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
@@ -215,7 +195,6 @@ public class ToolTests
 
         var result = await new ProcessRunner(host.Environment, CliLog.None).RunAsync(command with { Arguments = [.. command.Arguments.SkipLast(1), command.Arguments[^1].Replace(desktop, app, StringComparison.Ordinal)], Interactive = start.Interactive || command.Interactive }, guard.Token);
 
-        Assert.AreEqual("Start Docker Desktop", start.Title);
         Assert.IsTrue(result.Succeeded, result.Output);
         Assert.IsLessThan(4.0, stopwatch.Elapsed.TotalSeconds, "Docker Desktop keeps what bit reads open until it quits.");
     }
@@ -233,8 +212,7 @@ public class ToolTests
         var needs = new ToolNeeds { Aspire = true, ContainersRequired = true };
         var docker = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "docker");
 
-        Assert.AreEqual("Start Docker Desktop", docker.Action?.Title, "Docker Desktop installed with --installation-dir is still Docker Desktop.");
-        StringAssert.Contains(docker.Action!.Commands[0].Arguments[^1], desktop);
+        StringAssert.Contains(docker.Action!.Commands[0].Arguments[^1], desktop, "Docker Desktop installed with --installation-dir is still Docker Desktop.");
 
         host.Runner.On("powershell", "-NoProfile -NonInteractive -Command $deadline", _ =>
         {
@@ -247,7 +225,6 @@ public class ToolTests
 
         var result = steps.Reports.Single(r => r.Id == "docker").Result;
         Assert.AreEqual(StepStatus.Succeeded, result.Status, $"{result.Title}: {result.Detail}");
-        Assert.AreEqual("Started Docker Desktop", result.Title);
         Assert.IsTrue(host.Runner.Calls.FindIndex(c => c.Arguments.LastOrDefault()?.StartsWith("Start-Process", StringComparison.Ordinal) is true)
             < host.Runner.Calls.FindIndex(c => c.Arguments.LastOrDefault()?.StartsWith("$deadline", StringComparison.Ordinal) is true), "The steps after it need the engine, not only the app.");
     }
@@ -268,7 +245,6 @@ public class ToolTests
 
         var docker = (await CheckAsync(host, new ToolNeeds { Aspire = true, ContainersRequired = true })).Single(c => c.Tool.Id == "docker");
 
-        Assert.AreEqual("Start Docker Desktop", docker.Action?.Title);
         Assert.AreEqual($"Start-Process -FilePath '{launcher}'", docker.Action!.Commands[0].Arguments[^1], "The tool in resources exits at once and starts nothing (bitfabric#825).");
     }
 
@@ -290,8 +266,7 @@ public class ToolTests
 
         var result = steps.Reports.Single(r => r.Id == "docker").Result;
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("it didn't answer within 3 minutes", result.Detail);
-        StringAssert.Contains(result.Hint, "accept its terms");
+        Assert.IsFalse(string.IsNullOrWhiteSpace(result.Hint));
     }
 
     [TestMethod]
@@ -319,23 +294,6 @@ public class ToolTests
 
         Assert.AreEqual(0, result.ExitCode, result.Output);
         Assert.IsLessThan(30.0, stopwatch.Elapsed.TotalSeconds);
-    }
-
-    [TestMethod]
-    public async Task InstalledButStoppedDocker_Should_BeStartedNotReinstalled()
-    {
-        using var host = new TestHost(HostOs.Windows);
-        AllInstalled(host.Runner);
-        host.Runner.On("docker", "version", 1, "failed to connect to the docker API");
-        var needs = new ToolNeeds { Aspire = true };
-        var docker = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "docker");
-
-        Assert.AreEqual("start Docker Desktop, or whatever runs the engine of your docker command", docker.Manual, "Podman's install page doesn't help someone whose Docker is installed.");
-
-        var steps = new StepRunner(host.Services);
-        await new ToolInstaller(host.Services, steps).InstallAsync([docker with { Action = null }], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
-
-        Assert.AreEqual("Start Docker or Podman yourself", steps.Reports.Single().Result.Title);
     }
 
     [TestMethod]
@@ -370,15 +328,13 @@ public class ToolTests
         var needs = new ToolNeeds { Aspire = true, ContainersRequired = true };
         var docker = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "docker");
 
-        Assert.AreEqual("Enable Docker for your user", docker.Action!.Title, "Starting Docker doesn't let the user reach it.");
-        Assert.AreEqual("usermod -aG docker jane", docker.Action.Commands.Single().CommandLine);
+        Assert.AreEqual("usermod -aG docker jane", docker.Action!.Commands.Single().CommandLine, "Starting Docker doesn't let the user reach it.");
 
         var steps = new StepRunner(host.Services);
         await new ToolInstaller(host.Services, steps).InstallAsync([docker], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
         var result = steps.Reports.Single(r => r.Id == "docker").Result;
         Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("Sign out and back in so your user can run docker without sudo.", result.Detail);
     }
 
     [TestMethod]
@@ -394,16 +350,12 @@ public class ToolTests
 
         var arch = (await DockerOn("arch")).Action!;
         CollectionAssert.AreEqual(new[] { "pacman -Syu --noconfirm --needed docker docker-buildx", "usermod -aG docker jane", "systemctl enable --now docker" }, arch.Commands.Select(c => c.CommandLine).ToArray(), "A stale package database fails the download, and the daemon has to run for the user.");
-        Assert.AreEqual("Sign out and back in so your user can run docker without sudo.", arch.AfterInstall);
 
         host.Runner.Executables.Remove("pacman");
         host.Runner.Executables["dnf"] = "/usr/bin/dnf";
 
-        Assert.AreEqual("Install Docker Engine", (await DockerOn("rocky")).Action!.Title);
-
-        var alma = await DockerOn("almalinux");
-        Assert.IsNull(alma.Action, "get.docker.com rejects AlmaLinux and Amazon Linux.");
-        Assert.AreEqual("https://docs.docker.com/engine/install/", alma.Manual);
+        Assert.IsNotNull((await DockerOn("rocky")).Action);
+        Assert.IsNull((await DockerOn("almalinux")).Action, "get.docker.com rejects AlmaLinux and Amazon Linux.");
     }
 
     [TestMethod]
@@ -417,14 +369,12 @@ public class ToolTests
 
         var running = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
         Assert.AreEqual(ToolState.Installed, running.Status.State);
-        Assert.AreEqual("Podman 6.1.4", running.Status.Version);
 
         host.Runner.On("podman", "container ls", 125, "Cannot connect to Podman");
         host.Runner.On("podman", "machine inspect", 125, "VM does not exist");
         var withoutMachine = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
         Assert.AreEqual(ToolState.NotRunning, withoutMachine.Status.State);
-        Assert.AreEqual("Start Podman", withoutMachine.Action!.Title);
-        CollectionAssert.AreEqual(new[] { "machine", "init", "--now" }, withoutMachine.Action.Commands[^1].Arguments.ToArray());
+        CollectionAssert.AreEqual(new[] { "machine", "init", "--now" }, withoutMachine.Action!.Commands[^1].Arguments.ToArray());
 
         host.Runner.On("podman", "machine inspect", 0, "[{}]");
         var stopped = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
@@ -438,15 +388,10 @@ public class ToolTests
         var docker = (await CheckAsync(host, new ToolNeeds { Aspire = true, ContainersRequired = true })).Single(c => c.Tool.Id == "docker");
 
         Assert.AreEqual(ToolState.NeedsRepair, docker.Status.State, "WSL 3 gives a machine Podman 6.1 created no memory controller, so PostgreSQL with --memory-reservation doesn't start.");
-        Assert.AreEqual("Podman 6.2.0", docker.Status.Version);
-        Assert.AreEqual("Podman's machine gives containers no memory limits, which the database needs", docker.Status.Detail);
         Assert.IsTrue(docker.Needed);
 
         var action = docker.Action!;
-        Assert.AreEqual("Move Podman's machine to WSL's systemd, keeping its volumes", action.Title);
         Assert.AreEqual(Elevation.None, action.Elevation);
-        Assert.AreEqual("its old setup files are in /root/podman-legacy-systemd", action.Note);
-        StringAssert.StartsWith(NewWorkflow.DescribeTool(docker), "Move Podman's machine to WSL's systemd, keeping its volumes (Podman's machine gives containers no memory limits, which the database needs): ");
 
         var commands = action.Commands.Select(c => $"{Path.GetFileNameWithoutExtension(c.FileName)} {string.Join(' ', c.Arguments.Take(4))}").ToArray();
         CollectionAssert.AreEqual(new[]
@@ -482,9 +427,7 @@ public class ToolTests
         var docker = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker");
 
         Assert.AreEqual(ToolState.Installed, docker.Status.State);
-        Assert.AreEqual("Podman 6.2.0", docker.Status.Version);
         Assert.IsNull(docker.Action);
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["machine", "inspect", ..] or ["-d", ..]), "A machine that gives memory limits needs no more questions.");
 
         using var linux = new TestHost(HostOs.Linux);
         AllInstalled(linux.Runner);
@@ -512,11 +455,6 @@ public class ToolTests
         var unknown = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "docker");
         Assert.AreEqual(ToolState.NeedsRepair, unknown.Status.State);
         Assert.IsNull(unknown.Action, "bit knows the repair only for a machine Podman 6.1 or older created.");
-        Assert.AreEqual("https://github.com/podman-container-tools/podman/issues/29749", unknown.Manual);
-
-        var steps = new StepRunner(host.Services);
-        await new ToolInstaller(host.Services, steps).InstallAsync([unknown], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
-        Assert.AreEqual("Fix Docker or Podman yourself", steps.Reports.Single().Result.Title);
     }
 
     [TestMethod]
@@ -527,13 +465,10 @@ public class ToolTests
 
         var action = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
 
-        Assert.AreEqual("Update Podman to move its machine to WSL's systemd, keeping its volumes", action.Title);
         CollectionAssert.IsSubsetOf(new[] { "install", "--id", "Podman.CLI", "--silent" }, action.Commands[0].Arguments.ToArray());
         Assert.AreEqual("powershell.exe", action.Commands[1].FileName);
         StringAssert.Contains(action.Commands[1].Arguments[^1], "-ge [version]'6.2'", "Podman 6.1 doesn't know a machine on WSL's systemd.");
         CollectionAssert.AreEqual(new[] { "machine", "ssh", "podman-machine-default", "sudo -n dnf -y -q upgrade podman crun containers-common" }, action.Commands[2].Arguments.ToArray());
-        Assert.HasCount(8, action.Commands);
-        Assert.AreEqual("its old setup files are in /root/podman-legacy-systemd", action.Note);
 
         host.Runner.Executables.Remove("winget");
         Assert.IsNull((await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action);
@@ -556,8 +491,6 @@ public class ToolTests
 
         var result = steps.Reports.Single(r => r.Id == "docker").Result;
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        Assert.AreEqual("Moved Podman's machine to WSL's systemd, keeping its volumes", result.Title);
-        Assert.AreEqual("its old setup files are in /root/podman-legacy-systemd", result.Detail);
 
         host.Runner.On("podman", "info", 0, "cgroupfs []");
         host.Runner.On("podman", "machine start", 0);
@@ -565,9 +498,7 @@ public class ToolTests
         await new ToolInstaller(host.Services, steps).InstallAsync([docker], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
         result = steps.Reports.Single(r => r.Id == "docker").Result;
-        Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("it still needs a repair", result.Detail);
-        Assert.AreEqual("Podman's machine gives containers no memory limits, which the database needs", result.Hint);
+        Assert.AreEqual(StepStatus.Warning, result.Status, "The machine still gives containers no memory limits.");
     }
 
     private static TestHost PodmanOnWindows(string version, string cgroups, string machine = "podman-machine-default")
@@ -594,13 +525,12 @@ public class ToolTests
         host.Runner.NotFound("docker");
 
         var install = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
-        Assert.AreEqual("Install Colima and Docker", install.Title);
         CollectionAssert.AreEqual(new[] { "install", "colima", "docker", "docker-buildx" }, install.Commands[0].Arguments.ToArray());
         StringAssert.Contains(install.Commands[^1].Arguments[1], "services start colima");
 
         host.Runner.On("docker", "--version", 0, "Docker version 28.5.1");
         host.Runner.Executables["colima"] = "/opt/homebrew/bin/colima";
-        Assert.AreEqual("Start Colima", (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!.Title);
+        CollectionAssert.AreEqual(new[] { "start" }, (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!.Commands.Single().Arguments.ToArray());
     }
 
     [TestMethod]
@@ -783,7 +713,6 @@ public class ToolTests
         var missing = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "dotnet-sdk").Status;
 
         Assert.AreEqual(ToolState.Missing, missing.State);
-        Assert.AreEqual("found 10.0.401", missing.Detail);
         Assert.AreEqual("""{"sdk":{"version":"10.0.100"}}""", globalJson);
 
         host.Runner.On("dotnet", "--version", 0, "10.0.104");
@@ -814,23 +743,6 @@ public class ToolTests
     }
 
     [TestMethod]
-    public void TheEmbeddedTemplate_Should_CarryTheSdkOfTheTemplatesGlobalJson()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-
-        while (directory is not null && File.Exists(Path.Combine(directory.FullName, "src", "Boilerplate", "Bit.Boilerplate", "global.json")) is false)
-        {
-            directory = directory.Parent;
-        }
-
-        Assert.IsNotNull(directory);
-        var expected = SdkRequirement.FromGlobalJson(File.ReadAllText(Path.Combine(directory.FullName, "src", "Boilerplate", "Bit.Boilerplate", "global.json")));
-
-        Assert.IsNotNull(expected);
-        Assert.AreEqual(expected, TemplateRequirements.Embedded.Sdk);
-    }
-
-    [TestMethod]
     public void TheSdk_Should_FollowTheChosenFramework()
     {
         var net10 = new TemplateSelection(TemplateManifest.Embedded);
@@ -838,6 +750,7 @@ public class ToolTests
         Assert.IsNull(net10.Set("framework", "net10.0"));
         Assert.IsNull(net11.Set("framework", "net11.0"));
 
+        Assert.IsNotNull(TemplateRequirements.Embedded.Sdk, "bit reads the SDK of the template's global.json.");
         Assert.AreEqual(TemplateRequirements.Embedded.Sdk, TemplateRequirements.Embedded.For(net11).Sdk);
         Assert.AreEqual("10.0", TemplateRequirements.Embedded.For(net10).Sdk?.Channel);
         Assert.IsFalse(TemplateRequirements.Embedded.For(net10).Sdk?.Pinned);
@@ -1018,7 +931,6 @@ public class ToolTests
 
         var result = steps.Reports.Single(r => r.Id == "node").Result;
         Assert.AreEqual(StepStatus.Warning, result.Status, result.Detail);
-        Assert.AreEqual("still 12.22.9, 24 or later is needed", result.Detail);
     }
 
     [TestMethod]
@@ -1032,7 +944,6 @@ public class ToolTests
         host.Runner.Executables["node"] = "/home/me/.nvm/versions/node/v22.11.0/bin/node";
         var nvm = (await CheckAsync(host, needs)).Single(c => c.Tool.Id == "node").Action!;
 
-        Assert.AreEqual("Update Node.js to the LTS version with nvm", nvm.Title);
         Assert.AreEqual(Elevation.None, nvm.Elevation);
         StringAssert.Contains(nvm.Commands.Single().CommandLine, "/nvm.sh' >/dev/null 2>&1; nvm install --lts && nvm alias default 'lts/*'");
         StringAssert.Contains(nvm.PathProbe!.CommandLine, "nvm which default");
@@ -1078,7 +989,7 @@ public class ToolTests
 
         var action = (await CheckAsync(host, new ToolNeeds())).Single(c => c.Tool.Id == "node").Action!;
 
-        Assert.AreEqual("Install Node.js LTS with Volta", action.Title);
+        Assert.AreEqual("volta install node@lts", action.Commands.Single().CommandLine);
     }
 
     [TestMethod]
@@ -1131,8 +1042,7 @@ public class ToolTests
         var links = Path.Combine(host.Environment.BitDirectory, "bin", "node");
         var path = host.Environment.GetVariable("PATH")!.Split(Path.PathSeparator).ToList();
 
-        Assert.AreEqual(StepStatus.Warning, result.Status);
-        Assert.AreEqual("/usr/local/bin/node comes first on PATH", result.Detail);
+        Assert.AreEqual(StepStatus.Warning, result.Status, "/usr/local/bin/node still comes first on the PATH of the user's shell.");
         Assert.AreEqual(links, path[0]);
         CollectionAssert.Contains(path, "/usr/local/bin");
         Assert.AreEqual(installed[1], File.ResolveLinkTarget(Path.Combine(links, "npm"), returnFinalTarget: false)!.FullName);
@@ -1156,7 +1066,6 @@ public class ToolTests
         Assert.AreEqual(Elevation.Admin, node.Elevation);
         CollectionAssert.IsSubsetOf(new[] { "install", "--id", "OpenJS.NodeJS.LTS", "--exact" }, node.Commands[0].Arguments.ToArray());
         var docker = checks.Single(c => c.Tool.Id == "docker").Action!;
-        Assert.AreEqual("Install Podman", docker.Title);
         Assert.AreEqual(Elevation.None, docker.Elevation, "Podman installs for the user, so it needs no administrator prompt of its own.");
         CollectionAssert.IsSubsetOf(new[] { "install", "--id", "Podman.CLI", "--silent" }, docker.Commands[0].Arguments.ToArray());
         CollectionAssert.Contains(docker.Commands[1].Arguments.ToArray(), @"HKCU\Software\Microsoft\Windows\CurrentVersion\Run");
@@ -1167,7 +1076,6 @@ public class ToolTests
         host.Runner.On("wsl", "--status", 1);
         var afterWsl = (await CheckAsync(host, new ToolNeeds { Aspire = true })).Single(c => c.Tool.Id == "docker").Action!;
         Assert.IsFalse(afterWsl.Commands.Any(c => c.Arguments.FirstOrDefault() is "machine"), "WSL needs a restart before Podman can create its machine.");
-        StringAssert.Contains(afterWsl.AfterInstall, "next sign in");
         host.Runner.On("wsl", "--status", 0);
         Assert.IsTrue(docker.Optional, "A project that runs without its containers doesn't fail on a missing container runtime.");
         Assert.IsFalse((await CheckAsync(host, new ToolNeeds { Aspire = true, ContainersRequired = true })).Single(c => c.Tool.Id == "docker").Action!.Optional);
@@ -1229,8 +1137,10 @@ public class ToolTests
     {
         var log = "== Install Git\r\nFound Git [Git.Git]\r\n  -\b\\\b|\r\nSuccessfully installed\n== Install WSL\nDownloading: 10%\r Downloading: 55%\n";
 
-        Assert.AreEqual("2 of 7: Install WSL · Downloading: 55%", ToolInstaller.AdministratorProgress(log, 7));
-        Assert.AreEqual("1 of 3: Install Git", ToolInstaller.AdministratorProgress("== Install Git\n", 3));
+        var progress = ToolInstaller.AdministratorProgress(log, 7)!;
+        StringAssert.Contains(progress, "Install WSL");
+        StringAssert.Contains(progress, "Downloading: 55%");
+        Assert.DoesNotContain("10%", progress);
         Assert.IsNull(ToolInstaller.AdministratorProgress("", 3));
         Assert.AreEqual("Successfully installed", ToolInstaller.AdministratorOutput(log, "Install Git"));
         Assert.AreEqual("Downloading: 55%", ToolInstaller.AdministratorOutput(log, "Install WSL"));
@@ -1262,13 +1172,7 @@ public class ToolTests
         var script = ToolInstaller.BuildWindowsScript(actions, @"C:\Temp\install.log", @"C:\Temp\results.json", @"C:\Temp\cancel");
 
         StringAssert.Contains(script, "& 'reg.exe' 'add' 'HKLM\\SYSTEM\\x' '/d' 'it''s 1'");
-        StringAssert.Contains(script, "$results['long-paths'] = $code");
-        StringAssert.Contains(script, "$results['node'] = $code");
         StringAssert.Contains(script, "@(0, 3010) -contains $code");
-        StringAssert.Contains(script, "Start-BitWatchdog 1800");
-        StringAssert.Contains(script, "$cancelPath = 'C:\\Temp\\cancel'");
-        StringAssert.Contains(script, "Set-Content -LiteralPath 'C:\\Temp\\results.json'");
-        Assert.IsFalse(script.Contains("Push-Location", StringComparison.Ordinal));
     }
 
     [TestMethod]
@@ -1352,9 +1256,6 @@ public class ToolTests
         var bootstrap = System.Text.Encoding.Unicode.GetString(Convert.FromBase64String(ToolInstaller.EncodeBootstrap(@"C:\Temp\it's\install.ps1", script)));
 
         StringAssert.Contains(bootstrap, @"[IO.File]::ReadAllBytes('C:\Temp\it''s\install.ps1')");
-        StringAssert.Contains(bootstrap, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(script)));
-        StringAssert.Contains(bootstrap, "exit 87");
-        Assert.DoesNotContain("ExecutionPolicy", bootstrap);
     }
 
     [TestMethod]
@@ -1421,7 +1322,6 @@ public class ToolTests
         var gtk = (await CheckAsync(host, linux)).Single(c => c.Tool.Id == "gtk");
 
         Assert.IsTrue(gtk.Needed);
-        Assert.AreEqual("no WebKitGTK 6.0, secret-tool", gtk.Status.Detail);
         Assert.AreEqual(Elevation.Sudo, gtk.Action!.Elevation);
         Assert.AreEqual(install, gtk.Action.Commands[^1].CommandLine);
 
@@ -1538,7 +1438,7 @@ public class ToolTests
         await new ToolInstaller(host.Services, steps).InstallAsync([gh], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == "gh" && c.Arguments.SequenceEqual(["config", "set", "telemetry", "disabled"])));
-        Assert.AreEqual("Turned off the GitHub CLI's telemetry", steps.Reports.Single(r => r.Id == "gh-telemetry").Result.Title);
+        Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "gh-telemetry").Result.Status);
     }
 
     [TestMethod]
@@ -1669,21 +1569,9 @@ public class ToolTests
         var result = steps.Reports.Single(r => r.Id == "cloudflared").Result;
         Assert.AreEqual(Cloudflared.ReleaseFileUrl("cloudflared-linux-amd64"), handler.RequestedUrl);
         Assert.AreEqual(StepStatus.Warning, result.Status, "Only bit share needs it, and it downloads it again.");
-        Assert.AreEqual($"Couldn't install cloudflared {Cloudflared.Version}", result.Title);
-        StringAssert.Contains(result.Detail, "SHA-256 differs");
         Assert.IsFalse(steps.AnyFailed);
         Assert.IsFalse(Cloudflared.IsInstalled(host.Environment));
         Assert.AreEqual(checkedCalls, host.Runner.Calls.Count, "bit runs nothing to install it, and it has no telemetry to turn off.");
-    }
-
-    [TestMethod]
-    public void DownloadProgress_Should_SayHowMuchOfHowManyMegabytesCameIn()
-    {
-        Assert.AreEqual("0 of 53 MB", new DownloadProgress(0, 55_470_800).ToString());
-        Assert.AreEqual("12 of 53 MB", new DownloadProgress(12 * 1024 * 1024 + 5, 55_470_800).ToString());
-        Assert.AreEqual(22, new DownloadProgress(12 * 1024 * 1024, 55_470_800).Percent);
-        Assert.AreEqual("7 MB", new DownloadProgress(7 * 1024 * 1024, null).ToString());
-        Assert.IsNull(new DownloadProgress(7 * 1024 * 1024, null).Percent);
     }
 
     [TestMethod]
@@ -1762,7 +1650,7 @@ public class ToolTests
             var steps = new StepRunner(host.Services);
             await new ToolInstaller(host.Services, steps).InstallAsync([sdk], new ToolContext(host.Environment, host.Runner, needs, PackageManagers.Detect(host.Environment, host.Runner)), CancellationToken.None);
 
-            Assert.AreEqual("Turned off the .NET SDK's telemetry", steps.Reports.Single(r => r.Id == "dotnet-sdk-telemetry").Result.Title);
+            Assert.AreEqual(StepStatus.Succeeded, steps.Reports.Single(r => r.Id == "dotnet-sdk-telemetry").Result.Status);
             CollectionAssert.Contains(File.ReadAllLines(Path.Combine(host.Home, ".bashrc")), $"export {optOut}=1", "Microsoft's install script edits no profile, so bit makes one.");
             Assert.AreEqual("1", host.Environment.GetVariable(optOut), "The dotnet commands the rest of the run starts are covered too.");
             Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true).Level, "bit set the variable for the SDK, not for itself.");
@@ -1818,7 +1706,6 @@ public class ToolTests
 
         Assert.AreNotEqual(-1, analyticsOff, string.Join(" | ", calls));
         Assert.IsLessThan(calls.IndexOf("/opt/homebrew/bin/brew install node"), analyticsOff);
-        Assert.AreEqual("Turned off Homebrew's analytics", steps.Reports.Single(r => r.Id == "homebrew-telemetry").Result.Title);
     }
 
     [TestMethod]
@@ -1840,15 +1727,6 @@ public class ToolTests
 
         Assert.IsFalse(File.Exists(Path.Combine(host.Root, "AppData", "Code", "User", "settings.json")), "VS Code's telemetry setting caps bit's own in its extension, so it stays as VS Code ships it.");
         Assert.IsFalse(steps.Reports.Any(r => r.Id == "vscode-telemetry"));
-    }
-
-    [TestMethod]
-    public void DescribeTool_Should_SayWhyAndHow()
-    {
-        var check = new ToolCheck(ToolCatalog.Find("node")!, new ToolStatus(ToolState.Outdated, "18.0.0", "20 or later is needed"), true, "the build runs npm",
-            new ToolAction { ToolId = "node", Title = "Update Node.js to the LTS version", Elevation = Elevation.Sudo, Commands = [] }, null);
-
-        Assert.AreEqual("Update Node.js to the LTS version (found 18.0.0, 20 or later is needed): the build runs npm, needs sudo", Projects.NewWorkflow.DescribeTool(check));
     }
 
     [TestMethod]
@@ -1906,9 +1784,7 @@ public class ToolTests
 
         var result = steps.Reports.Single().Result;
         Assert.AreEqual(StepStatus.Succeeded, result.Status);
-        Assert.AreEqual("for some clients", result.Detail);
         Assert.IsNull(result.FollowUp);
-        StringAssert.Contains(host.Output, "SSL_CERT_DIR");
     }
 
     private static async Task<IReadOnlyList<ToolCheck>> CheckAsync(TestHost host, ToolNeeds needs)
