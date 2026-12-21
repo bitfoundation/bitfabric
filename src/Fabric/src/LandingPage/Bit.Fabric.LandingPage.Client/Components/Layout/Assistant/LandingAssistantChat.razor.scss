@@ -20,6 +20,22 @@
         --bit-AiChat-background: transparent;
     }
 
+    .chat-starting,
+    .start-failed {
+        flex: 1;
+        min-height: 0;
+        gap: calc(#{$bit-spacing-scaling-factor} * 3);
+    }
+
+    .chat-starting {
+        padding: $bit-spacing-card-md;
+    }
+
+    .chat-starting-greeting {
+        flex: 1;
+        justify-content: center;
+    }
+
     // Floats in the composer beside the call button, with the time left written on it.
     .speech-timer {
         width: 4rem;

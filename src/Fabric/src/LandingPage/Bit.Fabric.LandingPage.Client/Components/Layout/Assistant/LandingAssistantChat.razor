@@ -61,6 +61,25 @@
             </BitAiChat>
         </BitParams>
     }
+    else if (hasFailed)
+    {
+        <BitStack Alignment="BitAlignment.Center" Class="start-failed">
+            <BitText Color="BitColor.SecondaryForeground">@Localizer[nameof(LandingStrings.AiChatPanelVoiceCallAssistantFailed)]</BitText>
+            <BitButton Variant="BitVariant.Outline" OnClick="WrapHandled(Start)">@Localizer[nameof(LandingStrings.AiChatRetry)]</BitButton>
+        </BitStack>
+    }
+    else
+    {
+        @* The chat's shape while its connection opens, held back so a quick one never flashes it. *@
+        <BitStack Class="chat-starting">
+            <BitStack Alignment="BitAlignment.Center" Class="chat-starting-greeting">
+                <BitShimmer Circle ShowDelay="300" Size="BitSize.Large" />
+                <BitShimmer ShowDelay="300" Width="60%" />
+                <BitShimmer ShowDelay="300" Lines="3" Width="80%" Height="2.25rem" Shape="BitShape.Pill" LastLineWidth="100%" />
+            </BitStack>
+            <BitShimmer ShowDelay="300" Height="3.5rem" />
+        </BitStack>
+    }
 
     <audio @ref="voiceCallAudioRef" class="voice-call-audio" autoplay></audio>
 

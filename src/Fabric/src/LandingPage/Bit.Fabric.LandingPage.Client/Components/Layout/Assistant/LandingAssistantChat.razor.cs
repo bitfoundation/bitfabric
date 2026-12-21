@@ -35,6 +35,11 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     /// <summary>The image types the api takes (the app's ImageUploadContentTypes.Accept).</summary>
     private const string ImageAccept = "image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp";
 
+    private const int StartTries = 2;
+
+    /// <summary>One try at opening the hub connection, well short of the 20 seconds Firefox can wait on a socket that never opens.</summary>
+    private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(8);
+
     /// <summary>A question of the site's own the chat sends as it opens (See LandingAssistantPanel).</summary>
     [Parameter] public string? InitialPrompt { get; set; }
 
@@ -59,14 +64,16 @@ public partial class LandingAssistantChat : ILandingAssistantChat
     private BitSnackBar? snackBar;
     private HubConnection? hubConnection;
     private BitAiChatSession? session;
+    private LandingAiStrings strings = default!;
     private BitAiUiOptions uiOptions = default!;
     private IBitComponentParams[] parameters = [];
     private string[] suggestions = [];
     private LandingChatFeatures features = LandingChatFeatures.Defaults;
+    private bool hasFailed;
 
     protected override async Task OnInitAsync()
     {
-        var strings = new LandingAiStrings(Localizer);
+        strings = new LandingAiStrings(Localizer);
 
         // What the server does for an answer - reading the site's pages, keeping an evaluation's concerns - is its own business
         uiOptions = BitAiUiOptions.Default with { Strings = strings, ToolCallDisplay = _ => BitAiToolCallDisplay.Hidden };
@@ -113,9 +120,23 @@ public partial class LandingAssistantChat : ILandingAssistantChat
         // What a voice call's tools show arrives over this connection (See LandingAssistantChat.razor.Voice.cs)
         hubConnection.On<string[], string?>(ShowAiChatEvents, ShowVoiceCallEvents);
 
+        await Start();
+
+        await base.OnInitAsync();
+    }
+
+    /// <summary>Opens the hub connection and the chat on it, or the Try again of a connection that wouldn't open.</summary>
+    private async Task Start()
+    {
+        hasFailed = false;
+
         var reading = ReadFeatures();
 
-        await hubConnection.StartAsync(CurrentCancellationToken);
+        if (await Connect() is false)
+        {
+            hasFailed = true;
+            return;
+        }
 
         features = await reading;
 
@@ -139,8 +160,28 @@ public partial class LandingAssistantChat : ILandingAssistantChat
             // Not awaited, so the chat renders while the answer streams; what goes wrong is still handled, as an awaited one's would be
             _ = WrapHandled<string>(SendPrompt)(InitialPrompt);
         }
+    }
 
-        await base.OnInitAsync();
+    private async Task<bool> Connect()
+    {
+        for (var tries = 1; ; tries++)
+        {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(CurrentCancellationToken);
+            timeout.CancelAfter(StartTimeout);
+
+            try
+            {
+                await hubConnection!.StartAsync(timeout.Token);
+
+                return true;
+            }
+            catch (Exception exp) when (CurrentCancellationToken.IsCancellationRequested is false)
+            {
+                logger.LogWarning(exp, "The assistant's hub connection did not open, on try {Tries}.", tries);
+
+                if (tries == StartTries) return false;
+            }
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

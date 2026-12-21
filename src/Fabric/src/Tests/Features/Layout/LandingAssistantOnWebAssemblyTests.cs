@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Bit.Fabric.LandingPage.Client.Infrastructure;
 using Bit.Fabric.Tests.Features.Chatbot;
 using Microsoft.Extensions.AI;
@@ -107,6 +108,48 @@ public class LandingAssistantOnWebAssemblyTests : AppPageTest
         {
             Assert.IsEmpty(consoleErrors.Where(error => error.Contains("TypeLoadException")), string.Join(Environment.NewLine, consoleErrors));
         }
+    }
+
+    /// <summary>
+    /// A hub connection that opens and never answers, as Firefox's sometimes does when it sends the socket over a connection
+    /// that can't carry it: the chat's shape shows while it waits, then a Try again that opens the chat.
+    /// </summary>
+    [TestMethod]
+    public async Task AHubConnectionThatNeverAnswers_Should_ShowAPlaceholder_ThenATryAgainThatOpensTheChat()
+    {
+        var cancellationToken = TestContext.CancellationToken;
+
+        await using var server = new LandingTestServer(environmentName: Environments.Production);
+        await server.Build(configureTestConfiguration: configuration => configuration["WebAppRender:BlazorMode"] = nameof(BlazorWebAppMode.BlazorWebAssembly))
+                    .Start(cancellationToken);
+
+        await server.AppServer.ConfigureBrowserApp(Page.Context);
+
+        var reachesTheApi = new StrongBox<bool>(false);
+        await Page.RouteWebSocketAsync(new Regex("/app-hub"), socket =>
+        {
+            // Left alone, the socket opens and its handshake gets no answer
+            if (Volatile.Read(ref reachesTheApi.Value))
+            {
+                socket.ConnectToServer();
+            }
+        });
+
+        await Page.GotoAsync(new Uri(server.Address, LandingRoutes.Features).ToString());
+        await Page.WaitForBlazorInteractive();
+        await Page.Locator(".open-panel-button").ClickAsync();
+
+        var panel = Page.Locator(".panel-cnt");
+        await Expect(panel.Locator(".chat-starting")).ToBeVisibleAsync(new() { Timeout = 30_000 });
+
+        var tryAgain = panel.GetByRole(AriaRole.Button, new() { Name = LandingStrings.AiChatRetry, Exact = true });
+        await Expect(tryAgain).ToBeVisibleAsync(new() { Timeout = 60_000 });
+        await Expect(panel.Locator(".chat-starting")).ToHaveCountAsync(0);
+
+        Volatile.Write(ref reachesTheApi.Value, true);
+        await tryAgain.ClickAsync();
+
+        await Expect(panel.Locator("textarea").First).ToBeVisibleAsync(new() { Timeout = 30_000 });
     }
 
     /// <summary>Stands in for the text-to-speech provider with a recording a browser can play.</summary>

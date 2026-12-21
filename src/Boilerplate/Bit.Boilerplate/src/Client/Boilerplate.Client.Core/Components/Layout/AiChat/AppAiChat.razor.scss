@@ -20,6 +20,18 @@ $space: calc(#{$bit-spacing-scaling-factor} * #{$bit-layout-density-scale});
         --bit-AiChat-background: transparent;
     }
 
+    .chat-starting {
+        flex: 1;
+        min-height: 0;
+        gap: calc(#{$bit-spacing-scaling-factor} * 3);
+        padding: $bit-spacing-card-md;
+    }
+
+    .chat-starting-greeting {
+        flex: 1;
+        justify-content: center;
+    }
+
     // The tags of what a step of an answer called: the step's title already says it, in the user's language, where the
     // tags would only repeat it by the tool's name (See AppAiChat's BitAiAgentRunViewParams).
     .step-tool-calls {
