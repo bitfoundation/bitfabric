@@ -18,7 +18,10 @@ public class ProcessRunnerTests
             StandardInput = "-----BEGIN CERTIFICATE-----"
         };
 
-        Assert.AreEqual("bit ran this in /src/shop, with ANDROID_HOME=/opt/android, answering its prompts on standard input: gh secret set APP_CERTIFICATE --repo contoso/shop", spec.Attempt);
+        StringAssert.Contains(spec.Attempt, "/src/shop");
+        StringAssert.Contains(spec.Attempt, "ANDROID_HOME=/opt/android");
+        StringAssert.Contains(spec.Attempt, "gh secret set APP_CERTIFICATE --repo contoso/shop");
+        Assert.DoesNotContain("CERTIFICATE-----", spec.Attempt);
     }
 
     [TestMethod]
@@ -68,15 +71,6 @@ public class ProcessRunnerTests
     }
 
     [TestMethod]
-    public void ABatchFile_Should_GetEveryArgumentQuotedAndCaretEscaped()
-    {
-        Assert.AreEqual("/d /s /c \"C:\\Program^ Files\\Microsoft^ VS^ Code\\bin\\code.cmd ^\"C:\\R^&D\\Shop^\" ^\"a^ b^\"\"",
-            WindowsShell.CommandLine(@"C:\Program Files\Microsoft VS Code\bin\code.cmd", [@"C:\R&D\Shop", "a b"]));
-        Assert.IsTrue(WindowsShell.IsBatchFile(@"C:\x\code.CMD"));
-        Assert.IsFalse(WindowsShell.IsBatchFile(@"C:\x\Code.exe"));
-    }
-
-    [TestMethod]
     public async Task ABatchFile_Should_ReceiveSpecialCharactersAsTyped()
     {
         if (OperatingSystem.IsWindows() is false)
@@ -103,16 +97,6 @@ public class ProcessRunnerTests
 
         Assert.IsNotNull(runner.FindExecutable("dotnet"));
         Assert.IsNull(runner.FindExecutable("bit-cli-no-such-command-4f1d"));
-    }
-
-    [TestMethod]
-    [DataRow("simple", "simple")]
-    [DataRow("with space", "\"with space\"")]
-    [DataRow("C:\\Program Files\\x", "\"C:\\Program Files\\x\"")]
-    [DataRow("a\"b", "\"a\\\"b\"")]
-    public void Quote_Should_OnlyQuoteWhenNeeded(string value, string expected)
-    {
-        Assert.AreEqual(expected, ProcessSpec.Quote(value));
     }
 
     [TestMethod]

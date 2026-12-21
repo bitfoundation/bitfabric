@@ -98,21 +98,4 @@ public sealed class TemplateSelection(TemplateManifest manifest)
 
         return arguments;
     }
-
-    public IReadOnlyList<string> ToCommandLineTokens()
-    {
-        var tokens = new List<string>();
-
-        foreach (var (parameter, value) in NonDefaultValues())
-        {
-            tokens.Add($"--{parameter.Name}");
-
-            if (parameter.Type is not TemplateParameterType.Bool || value is not "true")
-            {
-                tokens.Add(value);
-            }
-        }
-
-        return tokens;
-    }
 }

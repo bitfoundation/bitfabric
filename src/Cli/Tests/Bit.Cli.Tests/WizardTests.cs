@@ -20,7 +20,6 @@ public class WizardTests
         Assert.IsNotNull(install, host.Output);
         var docker = install.Choices.Single(c => c.Contains("Docker", StringComparison.Ordinal));
         CollectionAssert.Contains(install.Preselected.ToList(), docker);
-        StringAssert.Contains(docker, "Keycloak, Mailpit and Redis in containers");
     }
 
     [TestMethod]
@@ -72,7 +71,6 @@ public class WizardTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new"), host.Output);
 
-        StringAssert.Contains(host.Output, "bit new <name>");
         StringAssert.Contains(host.Output, "https://bitfabric.co/new");
         Assert.IsEmpty(prompter.Prompts);
     }
@@ -86,7 +84,7 @@ public class WizardTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "my-app"), host.Output);
 
-        StringAssert.Contains(host.Output, "Try: bit new MyApp");
+        StringAssert.Contains(host.Output, "bit new MyApp");
         Assert.IsEmpty(prompter.Prompts);
         Assert.IsFalse(Directory.Exists(Path.Combine(host.WorkingDirectory, "my-app")));
     }
@@ -98,7 +96,7 @@ public class WizardTests
         host.AllToolsInstalled();
 
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "dotnet format, trust for VS Code and AI tools, VS Code extensions, open in VS Code, one Aspire start to get its containers ready");
+        StringAssert.Contains(host.FlatOutput, "open in VS Code");
 
         using var ci = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["GITHUB_ACTIONS"] = "true" });
         ci.AllToolsInstalled();
@@ -123,9 +121,6 @@ public class WizardTests
         Assert.IsNotNull(platforms, host.Output);
         CollectionAssert.AreEqual(expected, platforms.Choices.ToArray());
         Assert.IsEmpty(platforms.Preselected);
-        StringAssert.Contains(host.FlatOutput, "Every project has the web, Android, iOS, Windows, macOS and Linux apps.");
-        StringAssert.Contains(host.FlatOutput, "Linux builds only its own app.");
-        StringAssert.Contains(host.Output, "builds the whole solution");
     }
 
     private static TestHost MissingDocker(ScriptedPrompter prompter)

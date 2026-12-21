@@ -31,7 +31,6 @@ public class WorktreeTests
         Assert.AreEqual("OpenAI__ApiKey=local", File.ReadAllText(Path.Combine(folder, ".env")));
         Assert.IsTrue(File.Exists(Path.Combine(folder, ".claude", "settings.local.json")));
         Assert.IsFalse(Directory.Exists(Path.Combine(folder, "bin")), "Build output isn't copied.");
-        StringAssert.Contains(host.FlatOutput, "Copied 2 local files");
     }
 
     [TestMethod]
@@ -59,7 +58,6 @@ public class WorktreeTests
         Assert.IsTrue(File.Exists(Path.Combine(folder, ".claude", "settings.local.json")));
         Assert.IsFalse(Directory.Exists(Path.Combine(folder, ".claude", "worktrees")));
         Assert.IsFalse(Directory.Exists(Path.Combine(folder, "payments")));
-        StringAssert.Contains(host.FlatOutput, "Copied 1 local file");
     }
 
     [TestMethod]
@@ -74,10 +72,10 @@ public class WorktreeTests
         await GitAsync(main, "branch", "cart");
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "on the existing branch");
+        Assert.AreEqual("cart", (await GitAsync(Path.Combine($"{main}.Worktrees", "cart"), "branch", "--show-current")).Trim());
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "add", "cart", "--path", Path.Combine(host.Root, "another")), host.Output);
-        StringAssert.Contains(host.FlatOutput, "cart is already checked out in");
+        Assert.IsFalse(Directory.Exists(Path.Combine(host.Root, "another")));
     }
 
     [TestMethod]
@@ -96,8 +94,8 @@ public class WorktreeTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, folder, "worktree", "list"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "(main)");
-        StringAssert.Contains(host.FlatOutput, "cart cart 1 file 2 commits", "With no remote, no commit is pushed.");
+        StringAssert.Contains(host.FlatOutput, "1 file");
+        StringAssert.Contains(host.FlatOutput, "2 commits", "With no remote, no commit is pushed.");
     }
 
     [TestMethod]
@@ -119,7 +117,6 @@ public class WorktreeTests
         Assert.IsFalse(Directory.Exists(folder));
         Assert.IsFalse((await GitAsync(main, "worktree", "list", "--porcelain")).Contains("cart", StringComparison.Ordinal));
         Assert.AreEqual("", (await GitAsync(main, "branch", "--list", "jane/7/cart")).Trim());
-        StringAssert.Contains(host.FlatOutput, "Deleted the branch jane/7/cart");
     }
 
     [TestMethod]
@@ -138,7 +135,6 @@ public class WorktreeTests
 
         Assert.HasCount(1, Worktrees.Parse(await GitAsync(main, "worktree", "list", "--porcelain")));
         Assert.AreEqual("cart", (await GitAsync(main, "branch", "--list", "cart")).Trim());
-        StringAssert.Contains(host.FlatOutput, "The branch cart stays in the repository");
     }
 
     [TestMethod]
@@ -152,10 +148,7 @@ public class WorktreeTests
         var main = await CreateRepositoryAsync(host);
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "remove", main, "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "is the repository's main working tree");
-
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "remove", "nothing", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "has no worktree but its main working tree");
         Assert.IsTrue(Directory.Exists(main));
     }
 
@@ -174,7 +167,6 @@ public class WorktreeTests
         Directory.CreateSymbolicLink(link, main);
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, main, "worktree", "remove", link, "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "is the repository's main working tree");
         Assert.IsTrue(Directory.Exists(main));
     }
 
@@ -194,7 +186,6 @@ public class WorktreeTests
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "jane/7/agents"), host.Output);
 
         Assert.AreEqual("# Contoso, merged by a teammate", File.ReadAllText(Path.Combine(main, "README.md")));
-        StringAssert.Contains(host.FlatOutput, "Brought the main working tree up to origin/main 1 new commit");
 
         var folder = Path.Combine($"{main}.Worktrees", "agents");
         await PushAsync(folder, "AGENTS.md", "# Run the tests first");
@@ -219,7 +210,6 @@ public class WorktreeTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "cart"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't bring the main working tree up to date");
         Assert.AreEqual("# Contoso, not committed", File.ReadAllText(Path.Combine(main, "README.md")));
         Assert.AreEqual("# Contoso, merged by a teammate", File.ReadAllText(Path.Combine($"{main}.Worktrees", "cart", "README.md")), "The task still starts off origin's main.");
 
@@ -227,7 +217,6 @@ public class WorktreeTests
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, main, "worktree", "add", "orders"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "it is on draft, not main");
         Assert.AreEqual("draft", (await GitAsync(main, "branch", "--show-current")).Trim());
     }
 

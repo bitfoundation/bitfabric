@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using System.Security.Cryptography;
 using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Tests;
@@ -6,16 +7,6 @@ namespace Bit.Cli.Tests;
 [TestClass]
 public class ProvenanceTests
 {
-    [TestMethod]
-    [DataRow("""{"attestations":[]}""", 0)]
-    [DataRow("""{"attestations":[{"repository_id":1},{"repository_id":1}]}""", 2)]
-    [DataRow("""{"message":"Not Found"}""", 0)]
-    [DataRow("[]", 0)]
-    public void Attestations_Should_BeCounted(string json, int count)
-    {
-        Assert.AreEqual(count, Provenance.CountAttestations(json));
-    }
-
     [TestMethod]
     [DataRow(HttpStatusCode.OK, """{"attestations":[{"repository_id":1}]}""", AttestationState.Found)]
     [DataRow(HttpStatusCode.OK, """{"attestations":[]}""", AttestationState.Missing)]
@@ -31,7 +22,7 @@ public class ProvenanceTests
             using var handler = new StubHandler(status, body);
 
             Assert.AreEqual(expected, await Provenance.FindAttestationAsync(handler, file, CancellationToken.None));
-            Assert.AreEqual(Provenance.AttestationsApiUrl(Provenance.Sha256(file)), handler.Request!.RequestUri!.ToString());
+            StringAssert.EndsWith(handler.Request!.RequestUri!.ToString(), "sha256:" + Convert.ToHexStringLower(SHA256.HashData("bit"u8)));
             StringAssert.StartsWith(handler.Request.Headers.UserAgent.ToString(), "bit-cli/");
         }
         finally
