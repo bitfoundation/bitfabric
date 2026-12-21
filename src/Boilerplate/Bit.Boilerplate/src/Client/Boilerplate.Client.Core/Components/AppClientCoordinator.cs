@@ -194,6 +194,8 @@ public partial class AppClientCoordinator : AppComponentBase
     }
 
     //#if (offlineDb != true)
+    // [mirror] a device too slow for WebAssembly stays on Blazor Server - keep in sync with:
+    // - src/LandingPage/Boilerplate.LandingPage.Client/Components/LandingClientCoordinator.cs
     private async Task KeepSlowDevicesOnBlazorServer()
     {
         try

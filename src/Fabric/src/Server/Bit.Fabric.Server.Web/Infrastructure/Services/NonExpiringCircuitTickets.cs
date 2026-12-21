@@ -1,3 +1,5 @@
+// [mirror] circuit tickets that don't expire - keep in sync with:
+// - src/LandingPage/Bit.Fabric.LandingPage.Server/Infrastructure/Services/NonExpiringCircuitTickets.cs
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 

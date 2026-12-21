@@ -1,5 +1,6 @@
 using System.Net.Mail;
 using System.Security.Cryptography;
+using System.Threading.RateLimiting;
 using Boilerplate.LandingPage.Server.Features.Email;
 using Boilerplate.LandingPage.Server.Features.Email.Templates;
 
@@ -136,13 +137,19 @@ public static class WaitlistEndpoints
         services.AddSingleton<IWaitlistStore, InMemoryWaitlistStore>();
         services.AddScoped<WaitlistService>();
         services.AddScoped<IWaitlistClient, DirectWaitlistClient>();
+        services.AddSingleton(new LandingWaitlistLimiter(PartitionedRateLimiter.Create<string, string>(ip => RateLimitPartition.GetSlidingWindowLimiter(ip, _ => LandingRateLimits.WaitlistAllowance))));
 
         return services;
     }
 
     public static void MapLandingWaitlist(this WebApplication app)
     {
-        var group = app.MapGroup("/api/waitlist").RequireRateLimiting(LandingRateLimits.Waitlist).ExcludeFromDescription();
+        var group = app.MapGroup("/api/waitlist").AddEndpointFilter(async (context, next) =>
+        {
+            using var lease = context.HttpContext.RequestServices.GetRequiredService<LandingWaitlistLimiter>().Limiter.AttemptAcquire(context.HttpContext.GetClientIp());
+
+            return lease.IsAcquired ? await next(context) : Results.StatusCode(StatusCodes.Status429TooManyRequests);
+        }).ExcludeFromDescription();
 
         group.MapPost("/", async (WaitlistJoinRequest request, WaitlistService service, HttpContext context, CancellationToken cancellationToken) =>
         {
@@ -183,10 +190,27 @@ public static class WaitlistEndpoints
     }
 }
 
-public sealed partial class DirectWaitlistClient(WaitlistService service, NavigationManager navigationManager) : IWaitlistClient
+/// <summary>
+/// The waitlist under Blazor Server, where the form already runs on the server and never calls the endpoints. Its sign-ups
+/// count against the endpoints' allowance: the visitor is told by the address of the circuit's connection, read as the
+/// form first asks, and a circuit that can't tell counts as a visitor of its own.
+/// </summary>
+public sealed partial class DirectWaitlistClient(WaitlistService service,
+    NavigationManager navigationManager,
+    LandingWaitlistLimiter limiter,
+    IHttpContextAccessor httpContextAccessor,
+    IStringLocalizer<LandingStrings> localizer) : IWaitlistClient
 {
+    private readonly string visitor = httpContextAccessor.HttpContext?.GetClientIp() ?? $"circuit-{Guid.NewGuid():N}";
+
     public Task<WaitlistJoinResult> JoinAsync(WaitlistJoinRequest request, CancellationToken cancellationToken)
-        => service.JoinAsync(request, new Uri(navigationManager.BaseUri), cancellationToken);
+    {
+        using var lease = limiter.Limiter.AttemptAcquire(visitor);
+        if (lease.IsAcquired is false)
+            throw new WaitlistException(localizer[nameof(LandingStrings.WaitlistTooManyRequests)]);
+
+        return service.JoinAsync(request, new Uri(navigationManager.BaseUri), cancellationToken);
+    }
 
     public Task<WaitlistConfirmResult> ConfirmAsync(string token, CancellationToken cancellationToken)
         => Wrap(() => service.ConfirmAsync(token, cancellationToken));
@@ -206,3 +230,6 @@ public sealed partial class DirectWaitlistClient(WaitlistService service, Naviga
         }
     }
 }
+
+/// <summary>The one count of an address's tries, which the endpoints and DirectWaitlistClient both take from.</summary>
+public sealed record LandingWaitlistLimiter(PartitionedRateLimiter<string> Limiter);
