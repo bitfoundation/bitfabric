@@ -43,7 +43,7 @@ public static class ManagementSamples
         return
         [
             .. WorkbenchDemoUsers.All.Select((user, index) => User(index, nameOf(user.NameKey), user.Email, index is 0 ? "+31648217735" : null, index * 7)),
-            User(3, "Mina Rahimi", "mina@example.com", "+31612345678", 95),
+            User(3, "Mina Rahimi", "mina@example.com", "+31619283746", 95),
             User(4, "Daan de Vries", "daan@example.com", null, 60 * 26),
             User(5, "Sofia Jansen", "sofia@example.com", "+31687654321", 60 * 24 * 9)
         ];
