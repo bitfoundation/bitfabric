@@ -40,8 +40,8 @@ public class DeviceAccountsTests : AppPageTest
         // A wrong password typed while signed in is refused and keeps her session.
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
-        var emailAccepted = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(firstEmail, until: () => emailAccepted.IsEnabledAsync());
+        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(Page, firstEmail);
+        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(firstEmail, until: () => emailAccepted.IsVisibleAsync());
         await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable("not-the-password");
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
         await Expect(Page.GetByText(AppStrings.InvalidUserCredentials).First).ToBeVisibleAsync();

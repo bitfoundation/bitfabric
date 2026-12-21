@@ -9,7 +9,7 @@ namespace Boilerplate.Tests.Features.Identity;
 
 /// <summary>
 /// Google's own sign-in button can be a pill, which it is where the design system's buttons are, beside the sign-in page's
-/// other buttons. Rendered in memory on the web app's client services with the api client faked.
+/// other buttons. Rendered in memory on the web app's client services.
 /// </summary>
 [TestClass]
 public class GoogleButtonTakesTheButtonsShapeTests
@@ -31,7 +31,7 @@ public class GoogleButtonTakesTheButtonsShapeTests
 
             ctx.Render<CascadingValue<AppDesignSystem>>(parameters => parameters
                 .Add(p => p.Value, designSystem)
-                .AddChildContent<OneTapSignInButton>());
+                .AddChildContent<OneTapSignInButton>(button => button.Add(p => p.Providers, ["Google"])));
 
             var render = ctx.JSInterop.VerifyInvoke("GoogleSignIn.render");
 
@@ -39,7 +39,7 @@ public class GoogleButtonTakesTheButtonsShapeTests
         }
     }
 
-    /// <summary>A bUnit context with the web app's client services, a Google client id and an api that offers Google.</summary>
+    /// <summary>A bUnit context with the web app's client services and a Google client id.</summary>
     private static BunitContext CreateContext()
     {
         var ctx = new BunitContext();
@@ -63,10 +63,6 @@ public class GoogleButtonTakesTheButtonsShapeTests
         ctx.Services.AddScoped<ClientExceptionHandlerBase, WebClientExceptionHandler>();
         ctx.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("http://localhost/") });
         ctx.Services.AddBrowserlessClientServices();
-
-        var identityController = A.Fake<IIdentityController>();
-        A.CallTo(() => identityController.GetSupportedExternalAuthSchemes(A<CancellationToken>._)).Returns(new[] { "Google" });
-        ctx.Services.AddSingleton(identityController);
 
         ctx.SetRendererInfo(new RendererInfo("WebAssembly", isInteractive: true));
 

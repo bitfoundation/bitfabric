@@ -140,9 +140,8 @@ public class PasswordResetAndChangeTests : AppPageTest
     {
         await Page.GoToInApp(PageUrls.SignIn);
 
-        // The panel enables this button once it holds the address, so it says the app, not just the page, has it.
-        var emailAccepted = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsEnabledAsync());
+        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(Page, email);
+        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
         await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(password);
 
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();

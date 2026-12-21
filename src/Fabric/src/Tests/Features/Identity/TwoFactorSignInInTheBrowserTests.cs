@@ -93,9 +93,8 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
     {
         await page.GoToInApp(PageUrls.SignIn);
 
-        // The panel enables this button once it holds the address, so it says the app, not just the page, has it.
-        var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
+        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, user.Email);
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsVisibleAsync());
         await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(user.Password);
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();

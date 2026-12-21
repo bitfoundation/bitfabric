@@ -17,6 +17,9 @@ public partial class SignInPanel
     private SignInPanelType internalSignInPanelType;
     private readonly SignInRequestDto model = new();
     private AppDataAnnotationsValidator? validatorRef;
+    private BitTextField? emailField;
+    private BitPhoneInput? phoneField;
+    private bool HasIdentifier => string.IsNullOrWhiteSpace(model.Email) is false || string.IsNullOrWhiteSpace(model.PhoneNumber) is false;
     private string GetSafeReturnUrl()
     {
         var returnUrl = ReturnUrl ?? ReturnUrlQueryString;
@@ -52,6 +55,12 @@ public partial class SignInPanel
 
     [Parameter] public Action? OnSuccess { get; set; } // The SignInModalService will show this page as a modal dialog, and this action will be invoked when the sign-in is successful.
     [Parameter] public SignInPanelType SignInPanelType { get; set; } // Check out SignInModalService for more details
+
+    /// <summary>
+    /// The outside providers the server offers, for the providers' row and the one-tap button. Kept from the pre-render,
+    /// so the page doesn't load them again, and move its form, as it becomes interactive.
+    /// </summary>
+    [PersistentState] public string[]? ExternalProviders { get; set; }
 
     [AutoInject] private IWebAuthnService webAuthnService = default!;
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
@@ -97,6 +106,8 @@ public partial class SignInPanel
         {
             SnackBarService.Error(Localizer[nameof(AppStrings.ExternalSignInUnknownError)]);
         }
+
+        ExternalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
     }
 
     private async Task HideTfaAndOtpPanels(LocationChangingContext args)
@@ -314,7 +325,19 @@ public partial class SignInPanel
 
             CleanModel();
 
-            if (model.Email is null && model.PhoneNumber is null) return;
+            if (model.Email is null && model.PhoneNumber is null)
+            {
+                SnackBarService.Error(string.Format(AppStrings.RequiredAttribute_ValidationError, currentTab is SignInPanelTab.Email ? AppStrings.Email : AppStrings.PhoneNumber));
+                if (currentTab is SignInPanelTab.Email && emailField is not null)
+                {
+                    await emailField.FocusAsync();
+                }
+                else if (phoneField is not null)
+                {
+                    await phoneField.FocusAsync();
+                }
+                return;
+            }
 
             if (model.Email is not null && new EmailAddressAttribute().IsValid(model.Email) is false)
             {

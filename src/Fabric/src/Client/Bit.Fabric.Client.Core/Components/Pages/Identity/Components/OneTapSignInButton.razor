@@ -1,6 +1,6 @@
 @inherits AppComponentBase
 
-@if (showsGoogleButton || nativeProvider is not null)
+@if (showsGoogleButton || nativeProvider is not null || WaitsForNativeProvider)
 {
     <div class="one-tap">
         @if (showsGoogleButton)

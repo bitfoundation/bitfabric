@@ -25,7 +25,7 @@
                                 </BitText>
                             </BitStack>
 
-                            <ExternalIdentityProviders IsWaiting="isWaiting" OnClick="ExternalSignIn" IsInModal="SignInPanelType != SignInPanelType.Full" />
+                            <ExternalIdentityProviders Providers="ExternalProviders" IsWaiting="isWaiting" OnClick="ExternalSignIn" IsInModal="SignInPanelType != SignInPanelType.Full" />
 
                             <BitStack FillContent Size="BitSize.Large">
                                 <BitStack FillContent>
@@ -38,7 +38,8 @@
                                     <BitStack Gap="0" FillContent>
                                         @if (currentTab is SignInPanelTab.Email)
                                         {
-                                            <BitTextField @bind-Value="model.Email"
+                                            <BitTextField @ref="emailField"
+                                                          @bind-Value="model.Email"
                                                           TabIndex="1"
                                                           Type="BitInputType.Email"
                                                           AutoComplete="@BitAutoCompleteValue.UserName"
@@ -49,7 +50,8 @@
                                         }
                                         else
                                         {
-                                            <BitPhoneInput @bind-Value="model.PhoneNumber"
+                                            <BitPhoneInput @ref="phoneField"
+                                                          @bind-Value="model.PhoneNumber"
                                                           AutoFocus TabIndex="1"
                                                           Immediate DebounceTime="500"
                                                           Label="@Localizer[nameof(AppStrings.PhoneNumber)]"
@@ -125,18 +127,19 @@
                                         </BitButton>
                                     }
 
+                                    @* On the page it is there and pressable before anything is typed, so someone without a password sees a way in. *@
                                     @if (internalSignInPanelType is SignInPanelType.Full or SignInPanelType.Otp)
                                     {
                                         <BitButton Loading="isWaiting"
                                                    ButtonType="BitButtonType.Button"
                                                    OnClick="WrapHandled(() => SendOtp(resend: true))"
                                                    Variant="@(internalSignInPanelType is SignInPanelType.Otp ? BitVariant.Fill : BitVariant.Outline)"
-                                                   Disabled="@(model.Email is null && model.PhoneNumber is null)">
+                                                   Disabled="@(internalSignInPanelType is SignInPanelType.Otp && HasIdentifier is false)">
                                             @(currentTab == SignInPanelTab.Email ? Localizer[nameof(AppStrings.SendMagicLinkButtonText)] : Localizer[nameof(AppStrings.SendOtpButtonText)])
                                         </BitButton>
                                     }
 
-                                    <OneTapSignInButton IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
+                                    <OneTapSignInButton Providers="ExternalProviders" IsWaiting="isWaiting" ReturnUrl="@GetSafeReturnUrl()" OnSignInPage="WrapHandled((string uri) => ApplySignInPage(uri))" />
                                 </BitStack>
 
                                 @if (internalSignInPanelType is SignInPanelType.Otp)

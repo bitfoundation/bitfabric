@@ -7,6 +7,9 @@ public partial class SignUpPage
     [Parameter, SupplyParameterFromQuery(Name = "return-url")]
     public string? ReturnUrlQueryString { get; set; }
 
+    /// <inheritdoc cref="SignIn.SignInPanel.ExternalProviders"/>
+    [PersistentState] public string[]? ExternalProviders { get; set; }
+
     private bool isWaiting;
     private Action? pubSubUnsubscribe;
     private AppDataAnnotationsValidator? validatorRef;
@@ -37,6 +40,16 @@ public partial class SignUpPage
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
     [AutoInject] private IIdentityController identityController = default!;
     [AutoInject] private IExternalNavigationService externalNavigationService = default!;
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        if (FeatureSwitches.SignUp)
+        {
+            ExternalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        }
+    }
 
     private async Task DoSignUp()
     {

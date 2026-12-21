@@ -12,14 +12,26 @@
 
         <DiagnosticSpacer />
 
+        @* Both are drawn and the page's theme shows one, so the right one is there from the first paint, before the app knows the theme. *@
         <BitButton IconOnly
                    FixedColor
+                   Class="to-dark-theme"
                    Variant="BitVariant.Text"
                    OnClick="WrapHandled(ToggleTheme)"
                    Color="BitColor.SecondaryBackground"
-                   Title="@ThemeToggleLabel"
-                   AriaLabel="@ThemeToggleLabel"
-                   IconName="@(CurrentTheme == AppThemeType.Light ? BitIconName.ClearNight : BitIconName.Sunny)" />
+                   Title="@Localizer[nameof(AppStrings.SwitchToDarkThemeTitle)]"
+                   AriaLabel="@Localizer[nameof(AppStrings.SwitchToDarkThemeTitle)]"
+                   IconName="@BitIconName.ClearNight" />
+
+        <BitButton IconOnly
+                   FixedColor
+                   Class="to-light-theme"
+                   Variant="BitVariant.Text"
+                   OnClick="WrapHandled(ToggleTheme)"
+                   Color="BitColor.SecondaryBackground"
+                   Title="@Localizer[nameof(AppStrings.SwitchToLightThemeTitle)]"
+                   AriaLabel="@Localizer[nameof(AppStrings.SwitchToLightThemeTitle)]"
+                   IconName="@BitIconName.Sunny" />
 
         @if (CultureInfoManager.InvariantGlobalization is false)
         {

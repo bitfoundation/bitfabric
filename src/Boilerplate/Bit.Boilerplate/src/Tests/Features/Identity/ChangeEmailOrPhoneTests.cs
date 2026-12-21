@@ -87,9 +87,9 @@ public class ChangeEmailOrPhoneTests : AppPageTest
         await using var magicLinkDevice = await NewBrowserContext(server);
         var magicLinkPage = await OpenSignInPage(magicLinkDevice, server);
 
-        var emailAccepted = magicLinkPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await magicLinkPage.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(newEmail, until: () => emailAccepted.IsEnabledAsync());
-        await emailAccepted.ClickAsync();
+        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(magicLinkPage, newEmail);
+        await magicLinkPage.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(newEmail, until: () => emailAccepted.IsVisibleAsync());
+        await magicLinkPage.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
 
         var magicLink = await server.WaitForCapturedEmail(newEmail, e => e.Kind is CapturedEmailKind.Otp, cancellationToken);
         await magicLinkPage.GotoAsync(new Uri(server.WebAppAddress, magicLink.Link!.PathAndQuery).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });

@@ -59,6 +59,8 @@ How people get an account and into it on every platform the app runs on: a passw
 <!--#if (module == "Sales")-->
   - So does Buy on a product page. Acceptance: a shopper signs in from a product page by the mailed link or by the code in Buy's dialog, is back on it, and the purchase goes through.
 <!--#endif-->
+- **The sign-in and sign-up forms hold still while they load**. The providers' row keeps its room, with the "or" under it, while the providers load, and the page loads them once, in the server's render when it has one, so the form doesn't move as the page starts. On the sign-in page Send Magic link can be pressed before anything is typed, so someone without a password sees a way in; pressed with the field empty, it asks for the email or phone and puts the cursor in that field. The dialog, which leads with it, enables it once an email or phone is typed. The header's theme button shows the right icon from the first paint, and Google's button speaks the browser's language when the app gives it none.
+  - Acceptance: with prerendering on, the email field of the sign-in and sign-up pages stays where it first painted until the page is interactive and the providers are in; on the sign-in page, Send Magic link pressed with nothing typed sends nothing and puts the cursor in the email field.
 <!--#if (signalR == true)-->
   - So does the AI chat when it needs the user signed in (`ai-chat.md`).
 <!--#endif-->

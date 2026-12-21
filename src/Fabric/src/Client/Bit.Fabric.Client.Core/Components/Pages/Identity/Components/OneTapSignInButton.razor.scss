@@ -2,12 +2,16 @@
 
 .one-tap {
     width: 100%;
+    min-height: $bit-size-control-lg;
 }
 
 .google-button {
     width: 100%;
-    min-height: $bit-size-control-lg;
+    // Google's frame is 44px tall around its 40px button, and briefly twice that while it draws it.
+    height: max(#{$bit-size-control-lg}, 44px);
+    overflow: hidden;
     display: flex;
+    align-items: center;
     justify-content: center;
     // Google's button is a light page in a frame, and a frame inside a dark page gets a white backdrop.
     color-scheme: light;

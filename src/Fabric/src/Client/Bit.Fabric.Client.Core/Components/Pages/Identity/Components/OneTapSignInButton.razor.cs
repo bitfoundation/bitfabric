@@ -9,6 +9,7 @@ public partial class OneTapSignInButton
 {
     private bool isWaiting;
     private bool showsGoogleButton;
+    private bool providersApplied;
     private string? nativeProvider;
     private ElementReference googleButtonRef;
     private IOneTapSignInService? nativeSignIn;
@@ -18,11 +19,17 @@ public partial class OneTapSignInButton
     [Parameter] public bool IsWaiting { get; set; }
     [Parameter] public string? ReturnUrl { get; set; }
 
+    /// <summary>The providers the server offers, which the page loads; null while they load.</summary>
+    [Parameter] public string[]? Providers { get; set; }
+
     /// <summary>The sign-in page's address with its one-time code, as an outside provider's sign-in ends.</summary>
     [Parameter] public EventCallback<string> OnSignInPage { get; set; }
 
     [AutoInject] private ClientCoreSettings settings = default!;
     [AutoInject] private IIdentityController identityController = default!;
+
+    // The native button's room is kept while the providers load, so it doesn't push the page's own content down as it appears.
+    private bool WaitsForNativeProvider => Providers is null && nativeSignIn is { IsSupported: true };
 
     protected override async Task OnInitAsync()
     {
@@ -34,17 +41,23 @@ public partial class OneTapSignInButton
         showsGoogleButton = AppPlatform.IsBlazorHybrid is false && string.IsNullOrWhiteSpace(settings.GoogleClientId) is false;
     }
 
-    protected override async Task OnAfterFirstRenderAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        await base.OnAfterFirstRenderAsync();
+        await base.OnAfterRenderAsync(firstRender);
 
-        if (showsGoogleButton is false && nativeSignIn is not { IsSupported: true }) return;
+        // The providers come with the first render, when the page kept them from its pre-render, or after it.
+        if (Providers is null || providersApplied) return;
 
-        var supportedProviders = await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        providersApplied = true;
 
+        await WrapHandled(ApplyProviders)();
+    }
+
+    private async Task ApplyProviders()
+    {
         if (showsGoogleButton)
         {
-            if (supportedProviders.Contains("Google"))
+            if (Providers!.Contains("Google"))
             {
                 dotnetObj = DotNetObjectReference.Create(this);
                 showsGoogleButton = await JSRuntime.InvokeAsync<bool>("GoogleSignIn.render", googleButtonRef, settings.GoogleClientId, IsSignUp, CultureInfo.CurrentUICulture.Name, dotnetObj);
@@ -59,11 +72,12 @@ public partial class OneTapSignInButton
             return;
         }
 
-        if (supportedProviders.Contains(nativeSignIn!.Provider))
+        if (nativeSignIn is { IsSupported: true } && Providers!.Contains(nativeSignIn.Provider))
         {
             nativeProvider = nativeSignIn.Provider;
-            StateHasChanged();
         }
+
+        StateHasChanged();
     }
 
     [JSInvokable(nameof(SignIn))]

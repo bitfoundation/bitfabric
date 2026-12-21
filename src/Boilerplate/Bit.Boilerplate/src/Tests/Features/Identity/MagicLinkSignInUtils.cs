@@ -28,6 +28,16 @@ public static class MagicLinkSignInUtils
     }
 
     /// <summary>
+    /// Shows once the sign in panel's model, not just its input, holds <paramref name="email"/>, which a value typed into
+    /// the pre-rendered panel never reaches: the sign in page's forgot password link then takes the address along, and
+    /// the dialog, which has no such link, enables its send button.
+    /// </summary>
+    public static ILocator AddressAccepted(IPage page, string email) =>
+        page.Locator($"a[href*='email={Uri.EscapeDataString(email)}']")
+            .Or(page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText, Disabled = false }))
+            .First;
+
+    /// <summary>
     /// Requests a magic link / OTP for <paramref name="email"/> through the <c>SignInPanel</c> that is already visible on
     /// the current page - e.g. the <c>SignInModal</c> that <c>SignInModalService</c> pops up over a public page such as
     /// the product page - without navigating to the Sign in page first. A brand-new e-mail makes the server register the
@@ -36,14 +46,13 @@ public static class MagicLinkSignInUtils
     public static async Task RequestMagicLinkAndOtpOnCurrentPanel(IPage page, string email)
     {
         // With pre-rendering on, this panel is on screen before the app is interactive: a value typed into the pre-rendered
-        // input is discarded when hydration swaps that subtree out. The send button enables once the panel's model holds
-        // the address, so it says the app, not just the page, has it.
+        // input is discarded when hydration swaps that subtree out.
         await page.WaitForBlazorInteractive();
 
-        var sendMagicLink = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => sendMagicLink.IsEnabledAsync());
+        var addressAccepted = AddressAccepted(page, email);
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => addressAccepted.IsVisibleAsync());
 
-        await sendMagicLink.ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
 
         // The OTP panel (its 6 input boxes) shows up once the confirmation e-mail has been sent for the new account.
         await page.Locator(".bit-otp-inp").First.WaitForAsync();

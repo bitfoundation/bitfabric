@@ -3,7 +3,7 @@
 <section>
     <BitStack>
         <BitStack Horizontal Wrap Alignment="BitAlignment.Center">
-            @if (isLoadingProviders)
+            @if (Providers is null)
             {
                 @for (int i = 0; i < 4; i++)
                 {
@@ -12,37 +12,37 @@
             }
             else
             {
-                @if (supportedProviders.Contains("Google"))
+                @if (Providers.Contains("Google"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGoogle)" Title="@Localizer[nameof(AppStrings.GoogleSignInButtonText)]">
                         <GoogleIcon />
                     </ExternalSignInButton>
                 }
-                @if (supportedProviders.Contains("GitHub"))
+                @if (Providers.Contains("GitHub"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGitHub)" Title="@Localizer[nameof(AppStrings.GitHubSignInButtonText)]">
                         <GitHubIcon />
                     </ExternalSignInButton>
                 }
-                @if (supportedProviders.Contains("Twitter"))
+                @if (Providers.Contains("Twitter"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleTwitter)" Title="@Localizer[nameof(AppStrings.TwitterSignInButtonText)]">
                         <TwitterIcon />
                     </ExternalSignInButton>
                 }
-                @if (supportedProviders.Contains("Apple"))
+                @if (Providers.Contains("Apple"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleApple)" Title="@Localizer[nameof(AppStrings.AppleSignInButtonText)]">
                         <AppleIcon />
                     </ExternalSignInButton>
                 }
-                @if (supportedProviders.Contains("AzureAD"))
+                @if (Providers.Contains("AzureAD"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleAzureAD)" Title="@Localizer[nameof(AppStrings.AzureEntraSignInButtonText)]">
                         <AzureEntraIcon />
                     </ExternalSignInButton>
                 }
-                @if (supportedProviders.Contains("Facebook"))
+                @if (Providers.Contains("Facebook"))
                 {
                     <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleFacebook)" Title="@Localizer[nameof(AppStrings.FacebookSignInButtonText)]">
                         <FacebookIcon />
@@ -51,7 +51,8 @@
             }
         </BitStack>
 
-        @if (supportedProviders.Any())
+        @* Drawn while the providers load too, so the form under it stays where it is once they arrive. *@
+        @if (Providers is not { Length: 0 })
         {
             <OrSeparator IsInModal="IsInModal" />
         }

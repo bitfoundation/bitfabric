@@ -44,8 +44,8 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
 
             // An api error reaches the snack bar: here, a sign-in with a wrong password.
             await page.GoToInApp(PageUrls.SignIn);
-            var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
+            var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, user.Email);
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsVisibleAsync());
             await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable("not-the-password");
             await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
             await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
@@ -94,9 +94,10 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
             var page = await OpenTheApp(server, screen);
 
             await page.GoToInApp(PageUrls.SignIn);
-            var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(MagicLinkSignInUtils.NewTestEmail(), until: () => emailAccepted.IsEnabledAsync());
-            await emailAccepted.ClickAsync();
+            var email = MagicLinkSignInUtils.NewTestEmail();
+            var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, email);
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
+            await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
 
             // Scoped to the panel: the refusal's own message is the same title, and may reach the snack bar too.
             await Expect(page.Locator(".force-update-snack-bar").GetByText(AppStrings.ForceUpdateTitle, new() { Exact = true })).ToBeVisibleAsync();

@@ -7,3 +7,8 @@ header {
     position: absolute;
     z-index: $bit-zindex-base;
 }
+
+:root[bit-theme$="dark"] header ::deep .to-dark-theme,
+:root:not([bit-theme$="dark"]) header ::deep .to-light-theme {
+    display: none;
+}
