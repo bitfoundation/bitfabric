@@ -48,6 +48,8 @@ to set up, and `AddBuilding`, how someone adds a building, told on the demo's bu
 - Write for someone who doesn't build software: everyday words for what happens ("Tested automatically", "Your server
   switches to the new version"), not the tools that do it. File names, commands and setting names go in small print or
   in a fold at the foot.
+- Each scenario stands on its own, with its own example (who, what they type, what they click) and its own outcome:
+  never "same as today" or "as in scenario 10". A before and an after are two boards with the same scenarios.
 
 ## 3. Build it
 
