@@ -89,6 +89,11 @@ public static class WebApplicationExtensions
                         headers.ContentSecurityPolicy = csp;
                     }
 
+                    if (app.Environment.IsProduction() is false)
+                    {
+                        headers["X-Robots-Tag"] = "noindex, nofollow";
+                    }
+
                     return Task.CompletedTask;
                 });
 
