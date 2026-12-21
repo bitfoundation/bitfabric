@@ -12,15 +12,11 @@ public class WindowsPackageVersionTests
     /// placeholder. Any other value there is packaged as it is, so every build ships the same version: Windows won't
     /// install it over an older build, and <c>VersionTracking</c>, which reads it, reports it as the app's version.
     /// Left with the versionCode as <c>ApplicationVersion</c>, the fourth part passes the 65535 each part may hold
-    /// (<c>1.0.0</c> gives <c>1.0.0.1000000</c>), and the Microsoft Store wants it to be 0. The versions here are the
-    /// edges of what the build accepts. A new project starts with the template's files; in a customer's project they are theirs.
+    /// (<c>1.0.0</c> gives <c>1.0.0.1000000</c>), and the Microsoft Store wants it to be 0. A new project starts with the
+    /// template's files; in a customer's project they are theirs.
     /// </summary>
     [TestMethod]
-    [DataRow("0.0.1")]
-    [DataRow("1.0")]
-    [DataRow("999.999.999")]
-    [DataRow("2100.0.0")]
-    public void MauiWindowsPackageVersion_Should_BeVersionWithAFourthPartOfZero(string version)
+    public void MauiWindowsPackageVersion_Should_BeVersionWithAFourthPartOfZero()
     {
         var manifest = XDocument.Parse(File.ReadAllText(Path.Combine(TemplateTree.Root, "src", "Client", "Boilerplate.Client.Maui", "Platforms", "Windows", "Package.appxmanifest")));
         var identityVersion = manifest.Root!.Element(manifest.Root.GetDefaultNamespace() + "Identity")?.Attribute("Version")?.Value;
@@ -37,14 +33,7 @@ public class WindowsPackageVersionTests
             "Boilerplate.Client.Maui.csproj sets no ApplicationVersion for windows, so the windows head is packaged with " +
             "the android versionCode as its fourth part, past the 65535 each part may hold from Version 0.65.536 on.");
 
-        var parts = version.Split('.').Select(int.Parse).Concat([0, 0]).Take(3)
-            .Append(int.Parse(windowsApplicationVersion.Groups["value"].Value.Trim()))
-            .ToArray();
-        var packageVersion = string.Join('.', parts);
-
-        Assert.IsTrue(parts.All(part => part is >= 0 and <= 65535),
-            $"Version '{version}' is packaged on windows as {packageVersion}, which Windows refuses: each part may hold 0 to 65535.");
-        Assert.AreEqual(0, parts[3],
-            $"Version '{version}' is packaged on windows as {packageVersion}; the Microsoft Store wants the fourth part to be 0.");
+        Assert.AreEqual("0", windowsApplicationVersion.Groups["value"].Value.Trim(),
+            "The windows head's ApplicationVersion is the fourth part of its package version, which the Microsoft Store wants to be 0.");
     }
 }

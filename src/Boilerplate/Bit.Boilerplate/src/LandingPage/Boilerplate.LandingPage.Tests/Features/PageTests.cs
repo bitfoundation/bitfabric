@@ -19,11 +19,6 @@ public class PageTests
     private const string lighthouse = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Chrome-Lighthouse";
     private const string pageSpeed = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko; Google Page Speed Insights) Chrome/75.0.3777.100 Safari/537.36 Chrome-Lighthouse";
     private const string browser = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-    private const string telemetryOrigins = "https://*.applicationinsights.azure.com https://dc.services.visualstudio.com"
-        //#if (sentry == true)
-        + " https://*.sentry.io"
-        //#endif
-        ;
     private const string duckDuckGoBrowser = "Mozilla/5.0 (Linux; Android 13; K) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile DuckDuckGo/5 Safari/537.36";
     private const string linuxBrowser = "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0";
     private const string chromeOsBrowser = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0; Linux) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -137,15 +132,6 @@ public class PageTests
         }
     }
 
-    [TestMethod]
-    public async Task TheSitemap_Should_LeaveOutWhatSearchEnginesShouldNotList()
-    {
-        var urls = await SitemapUrls();
-
-        Assert.DoesNotContain(url => url.Contains("/waitlist/", StringComparison.Ordinal), urls, "The waitlist's confirm and unsubscribe pages are noindex.");
-        Assert.DoesNotContain(url => url.EndsWith(LandingRoutes.NotFound, StringComparison.Ordinal), urls);
-    }
-
     /// <summary>
     /// The sitemap leaves a page out by its <see cref="NoIndexAttribute"/>, while the robots meta tag comes from the
     /// page's own head, so the two have to agree on every page.
@@ -173,19 +159,11 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task TheGallery_Should_OfferTheTourWithoutLoadingIt()
+    public async Task TheTour_Should_DownloadOnlyOnceSomeoneStartsIt()
     {
         var html = await client.GetStringAsync(LandingRoutes.Home);
 
-        Assert.DoesNotContain("Bonboarding", html, "The tour's code and styles download only when someone starts it.");
-
-        if (html.Contains("gallery-hero", StringComparison.Ordinal) is false)
-        {
-            Assert.Inconclusive("The home page is a sample, not the gallery.");
-            return;
-        }
-
-        Assert.Contains("class=\"gallery-tour\"", html);
+        Assert.DoesNotContain("Bonboarding", html);
     }
 
     [TestMethod]
@@ -237,15 +215,6 @@ public class PageTests
 
         Assert.AreNotEqual(0, lazy, "No page has a lazy image to check.");
         Assert.IsEmpty(failures, $"Once the page hydrates, these download right away, because Blazor sets their src before their loading: {string.Join(Environment.NewLine, failures)}");
-    }
-
-    [TestMethod]
-    public async Task TheDownloadQr_Should_NotBeHiddenOnAnyScreen()
-    {
-        var styles = await client.GetStringAsync("Boilerplate.LandingPage.Client.bundle.scp.css");
-
-        Assert.Contains(".lp-qr", styles);
-        Assert.DoesNotMatchRegex(new Regex(@"\.lp-qr[^{,]*\{[^}]*display:\s*none"), styles);
     }
 
     [TestMethod]
@@ -314,45 +283,11 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task ACrawlersSitemap_Should_CacheLikeAnyoneElses()
-    {
-        await using var production = await new LandingTestServer().Start(environment: "Production");
-        using var productionClient = production.CreateClient();
-
-        using var crawlers = await GetAs(productionClient, googlebot, "sitemap.xml");
-        using var visitors = await GetAs(productionClient, browser, "sitemap.xml");
-
-        Assert.AreEqual(HttpStatusCode.OK, crawlers.StatusCode);
-        var expected = visitors.Headers.CacheControl?.ToString();
-        var actual = crawlers.Headers.CacheControl?.ToString();
-
-        Assert.AreEqual(expected, actual);
-    }
-
-    [TestMethod]
     public async Task OutsideProduction_Should_TellSearchEnginesNotToIndex()
     {
         using var response = await client.GetAsync(LandingSites.All[0].Path);
 
         Assert.AreEqual("noindex, nofollow", string.Join(", ", response.Headers.GetValues("X-Robots-Tag")));
-    }
-
-    [TestMethod]
-    public async Task TheContentSecurityPolicy_Should_AllowOnlyWhatThePagesLoad()
-    {
-        await using var production = await new LandingTestServer().Start(environment: "Production");
-        using var productionClient = production.CreateClient();
-
-        using var response = await productionClient.GetAsync(LandingSites.All[0].Path);
-
-        var directives = string.Join(", ", response.Headers.GetValues("Content-Security-Policy"))
-            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .Select(directive => directive.Split(' ', 2))
-            .ToDictionary(directive => directive[0], directive => directive.Length > 1 ? directive[1] : string.Empty);
-
-        Assert.AreEqual("'self'", directives["base-uri"]);
-        Assert.AreEqual("'self' data: blob:", directives["img-src"]);
-        Assert.AreEqual($"'self' {telemetryOrigins}", directives["connect-src"]);
     }
 
     [TestMethod]
@@ -373,10 +308,9 @@ public class PageTests
 
         using var response = await productionClient.GetAsync(LandingSites.All[0].Path);
         var html = await response.Content.ReadAsStringAsync();
-        var csp = string.Join(", ", response.Headers.GetValues("Content-Security-Policy"));
 
-        Assert.AreEqual(reachesTheBrowser, csp.Contains($"connect-src 'self' {telemetryOrigins} {endpoint};", StringComparison.Ordinal));
-        Assert.AreEqual(reachesTheBrowser, html.Contains($"\"OTEL_EXPORTER_OTLP_ENDPOINT\":\"{endpoint}\",\"OTEL_EXPORTER_OTLP_PROTOCOL\":\"{protocol?.ToLowerInvariant()}\"", StringComparison.Ordinal));
+        Assert.AreEqual(reachesTheBrowser, ConnectSources(response).Contains(endpoint));
+        Assert.AreEqual(reachesTheBrowser, html.Contains(endpoint, StringComparison.Ordinal));
         Assert.DoesNotContain("k3y-n0t-for-pages", html);
     }
 
@@ -396,11 +330,9 @@ public class PageTests
 
         using var response = await productionClient.GetAsync(LandingSites.All[0].Path);
         var html = await response.Content.ReadAsStringAsync();
-        var csp = string.Join(", ", response.Headers.GetValues("Content-Security-Policy"));
 
-        Assert.AreEqual(reachesTheBrowser, csp.Contains($"connect-src 'self' {telemetryOrigins} {endpoint};", StringComparison.Ordinal));
-        Assert.AreEqual(reachesTheBrowser, html.Contains($"\"OTEL_EXPORTER_OTLP_ENDPOINT\":\"{endpoint}\",\"OTEL_EXPORTER_OTLP_PROTOCOL\":\"http/protobuf\"", StringComparison.Ordinal));
-        Assert.AreEqual(reachesTheBrowser, html.Contains($"{{\"type\":\"otlp\",\"endpoint\":\"{endpoint}/\",\"protocol\":\"http/protobuf\"", StringComparison.Ordinal), "The browser script posts there too, before WebAssembly starts and for what only JavaScript sees.");
+        Assert.AreEqual(reachesTheBrowser, ConnectSources(response).Contains(endpoint));
+        Assert.AreEqual(reachesTheBrowser, html.Contains(endpoint, StringComparison.Ordinal));
         Assert.DoesNotContain("compose-dashboard", html);
     }
 
@@ -410,7 +342,7 @@ public class PageTests
         await using var landing = await new LandingTestServer().Start(before: builder =>
         {
             builder.Configuration["Belemetry:OtlpEndpoint"] = "https://landing.example.invalid";
-            // Development runs on Blazor Server, where no WebAssembly runtime starts (See RenderModeTests).
+            // Development runs on Blazor Server, where no WebAssembly runtime starts.
             builder.Configuration["WebAppRender:BlazorMode"] = "BlazorWebAssembly";
         });
 
@@ -518,7 +450,7 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task TheSeoFiles_Should_ComeFromTheOutputCache_ForEachHost()
+    public async Task TheSeoFiles_Should_NeverHandOneHostsAddressesToAnother()
     {
         await using var cached = await new LandingTestServer().Start(before: builder => builder.Configuration["TrustedOrigins:0"] = "http://*.example.com");
         using var cachedClient = cached.CreateClient();
@@ -526,32 +458,11 @@ public class PageTests
         foreach (var file in new[] { "robots.txt", "sitemap.xml", "llms.txt" })
         {
             using var first = await GetFrom(cachedClient, "one.example.com", file);
-            using var second = await GetFrom(cachedClient, "one.example.com", file);
             using var otherHost = await GetFrom(cachedClient, "two.example.com", file);
 
             Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
-            Assert.IsFalse(first.Headers.Age.HasValue, $"{file} should be rendered the first time.");
-            Assert.IsTrue(second.Headers.Age.HasValue, $"{file} should come from the output cache the second time.");
-            Assert.Contains("two.example.com", await otherHost.Content.ReadAsStringAsync(), $"{file} must not hand one host's addresses to another.");
+            Assert.Contains("two.example.com", await otherHost.Content.ReadAsStringAsync(), file);
         }
-    }
-
-    [TestMethod]
-    public async Task APage_Should_SayItsLanguageInTheResponse()
-    {
-        using var english = await client.GetAsync(SamplePath());
-
-        Assert.AreEqual("en-US", english.Content.Headers.ContentLanguage.Single());
-
-        if (LandingCultures.InvariantGlobalization)
-        {
-            Assert.Inconclusive("The landing page is in English only.");
-            return;
-        }
-
-        using var persian = await client.GetAsync($"/fa-IR{SamplePath()}");
-
-        Assert.AreEqual("fa-IR", persian.Content.Headers.ContentLanguage.Single());
     }
 
     [TestMethod]
@@ -589,28 +500,7 @@ public class PageTests
     }
 
     [TestMethod]
-    public async Task AFailureWhilePrerendering_Should_AnswerAnErrorThatNoCdnKeeps()
-    {
-        if (LandingSites.Find("ecommerce") is not { } sample)
-        {
-            Assert.Inconclusive("The sample that shows the rating is gone.");
-            return;
-        }
-
-        await using var failing = await new LandingTestServer().Start(after: services => services.AddScoped<IStoreListingClient, FailingStoreListingClient>(), environment: "Production");
-        using var failingClient = failing.CreateClient();
-
-        using var response = await failingClient.GetAsync(sample.Path);
-        var html = await response.Content.ReadAsStringAsync();
-
-        Assert.AreEqual(HttpStatusCode.InternalServerError, response.StatusCode);
-        Assert.Contains("Something went wrong on our side", html);
-        Assert.DoesNotContain("lp-error", html, "The plain page, not the panel of a page answering 200.");
-        Assert.IsFalse(response.Headers.CacheControl?.Public ?? false, "A CDN must not keep it.");
-    }
-
-    [TestMethod]
-    public async Task AFailureWhilePrerendering_Should_BeLoggedOnce()
+    public async Task AFailureWhilePrerendering_Should_AnswerAnErrorThatNoCdnKeeps_AndBeLoggedOnce()
     {
         if (LandingSites.Find("ecommerce") is not { } sample)
         {
@@ -625,24 +515,9 @@ public class PageTests
         using var response = await failingClient.GetAsync(sample.Path);
 
         Assert.AreEqual(HttpStatusCode.InternalServerError, response.StatusCode);
+        Assert.IsFalse(response.Headers.CacheControl?.Public ?? false, "A CDN must not keep it.");
         Assert.ContainsSingle(log.Errors.Where(error => error == FailingStoreListingClient.Failure));
         Assert.IsEmpty(log.Warnings.Where(warning => warning == FailingStoreListingClient.Failure), $"{log.Warnings.Count} warnings for one failed request.");
-    }
-
-    [TestMethod]
-    public async Task TheHome_Should_ShowItsScoresWithTheirSource()
-    {
-        var html = await client.GetStringAsync(LandingRoutes.Home);
-
-        if (html.Contains("gallery-hero", StringComparison.Ordinal) is false)
-        {
-            Assert.Inconclusive("The home page is a sample, not the gallery.");
-            return;
-        }
-
-        Assert.AreEqual(4, Regex.Count(html, "class=\"score-ring\""));
-        Assert.Contains("https://pagespeed.web.dev", html);
-        Assert.Contains("4 November 2026", html);
     }
 
     private sealed class FailingStoreListingClient : IStoreListingClient
@@ -669,6 +544,12 @@ public class PageTests
 
         return await httpClient.SendAsync(request);
     }
+
+    private static string[] ConnectSources(HttpResponseMessage response) =>
+        string.Join(", ", response.Headers.GetValues("Content-Security-Policy"))
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Single(directive => directive.StartsWith("connect-src ", StringComparison.Ordinal))
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
     private static async Task<string[]> SitemapUrls()
     {

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components.Server.Circuits;
 namespace Boilerplate.LandingPage.Tests.Features;
 
 /// <summary>
-/// In Development the landing page runs on Blazor Server (See RenderModeTests), whose circuit talks over a WebSocket
+/// In Development the landing page runs on Blazor Server, whose circuit talks over a WebSocket
 /// request that carries no Referer and no culture in its address. Told nothing, the circuit ran in English, and Routes
 /// reloaded a Persian page to start it in Persian, which ran it in English again: the page reloaded about once a second.
 /// </summary>

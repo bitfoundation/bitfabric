@@ -8,20 +8,20 @@ namespace Boilerplate.Tests.Internal.Features.Realtime;
 /// <summary>
 /// A profile image changed in one session of a user shows in the user's other sessions at once: AttachmentController
 /// pushes PROFILE_UPDATED over AppHub to every other session of that user holding a SignalR connection, and MainLayout
-/// replaces the current user with what it carries. Both sessions must be of the same app - Sales, Todo and AdminPanel
-/// each have their own SignalR, with no backplane between them - but they need not be on the same platform: a hybrid
-/// app and a browser both connect to that app's api host.
+/// replaces the current user with what it carries (src/Tests' ProfileChangesReachOtherSessions, between two browsers).
+/// Both sessions must be of the same app - Sales, Todo and AdminPanel each have their own SignalR, with no backplane
+/// between them - but they need not be on the same platform: a hybrid app and a browser both connect to that app's api
+/// host.
 /// </summary>
 public abstract partial class RealtimeProfileTestsBase : AppTestBase
 {
     protected const string password = "12345678";
 
     /// <summary>
-    /// <paramref name="theAppUploads"/> says which of the two sessions posts the picture. Every head does both: CDP
-    /// intercepts the WebView's own file chooser, so a hybrid app uploads as well as it watches - and uploading from
-    /// one is the only thing that exercises a cross-origin post from the WebView's https://0.0.0.1 origin.
+    /// The app uploads: CDP intercepts the WebView's own file chooser, and this is the only thing that exercises a
+    /// cross-origin post from the WebView's https://0.0.0.1 origin.
     /// </summary>
-    protected async Task AProfileImageChange_Should_ReachTheUsersOtherSession(App app, bool theAppUploads)
+    protected async Task AProfileImageChangedInTheApp_Should_ReachTheUsersBrowserSession(App app)
     {
         await SkipWithoutGlobalAdminCredentials();
 
@@ -44,8 +44,8 @@ public abstract partial class RealtimeProfileTestsBase : AppTestBase
         await WaitUntilInteractive(browserPage);
         await SignIn(browserPage, email, password);
 
-        var uploader = theAppUploads ? appPage : browserPage;
-        var watcher = theAppUploads ? browserPage : appPage;
+        var uploader = appPage;
+        var watcher = browserPage;
 
         // BitPersona shows initials until the user has a picture.
         var watcherAvatar = watcher.Locator("header .persona img").First;

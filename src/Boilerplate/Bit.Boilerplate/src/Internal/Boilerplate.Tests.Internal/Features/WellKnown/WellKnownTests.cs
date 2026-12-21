@@ -1,10 +1,10 @@
 namespace Boilerplate.Tests.Internal.Features.WellKnown;
 
 /// <summary>
-/// The app links the static hosts publish under /.well-known/ (what Server.Web serves is src/Tests' WellKnownFilesAreServed) - Client.Web's wwwroot/.well-known, served by
-/// Server.Web's /.well-known branch or by the Static Web App: assetlinks.json (Android App Links) and
-/// apple-app-site-association (iOS universal links and Handoff). Without them, a link to the site opens the browser
-/// instead of the installed app.
+/// The app links the static hosts publish under /.well-known/ - Client.Web's wwwroot/.well-known, served by the Static
+/// Web App: assetlinks.json (Android App Links) and apple-app-site-association (iOS universal links and Handoff).
+/// Without them, a link to the site opens the browser instead of the installed app. What the files say, and how
+/// Server.Web serves them, is src/Tests' WellKnownFilesAreServed; here, that the static hosts serve the demos' own.
 /// </summary>
 [TestClass, TestCategory(TestCategories.Api), Retry(2)]
 public partial class WellKnownTests
@@ -32,11 +32,6 @@ public partial class WellKnownTests
         {
             var statement = statements.SingleOrDefault(s => s.GetProperty("target").GetProperty("package_name").GetString() == package);
             Assert.AreNotEqual(JsonValueKind.Undefined, statement.ValueKind, $"{app}'s assetlinks.json does not name {package}.");
-
-            Assert.Contains("delegate_permission/common.handle_all_urls", statement.GetProperty("relation").EnumerateArray().Select(r => r.GetString()).ToArray());
-            Assert.AreEqual("android_app", statement.GetProperty("target").GetProperty("namespace").GetString());
-            // Android verifies the installed app's signing certificate against these.
-            Assert.IsGreaterThan(0, statement.GetProperty("target").GetProperty("sha256_cert_fingerprints").GetArrayLength(), $"{package} has no certificate fingerprint.");
         }
     }
 
@@ -56,16 +51,6 @@ public partial class WellKnownTests
         {
             Assert.Contains(appId, appIds, $"{app}'s apple-app-site-association does not name {appId}.");
         }
-
-        // The server's own paths stay in the browser: an app cannot answer an api call or a health probe.
-        var paths = details.SelectMany(d => d.GetProperty("paths").EnumerateArray().Select(p => p.GetString())).ToArray();
-        foreach (var serverPath in (string[])["NOT /api/*", "NOT /.well-known/*"])
-        {
-            Assert.Contains(serverPath, paths, $"{app}'s apple-app-site-association does not exclude {serverPath}.");
-        }
-
-        var continuation = document.RootElement.GetProperty("activitycontinuation").GetProperty("apps").EnumerateArray().Select(a => a.GetString()).ToArray();
-        CollectionAssert.IsSubsetOf(iosAppIds, continuation, $"{app}'s apple-app-site-association does not offer Handoff to both apps.");
     }
 
     /// <summary>

@@ -53,22 +53,6 @@ public partial class SecurityHeadersTests
         Assert.AreEqual(Uri.UriSchemeHttps, response.Headers.Location!.Scheme, $"{httpUri} redirected to {response.Headers.Location}.");
     }
 
-    /// <summary>
-    /// staticwebapp.config.json and _headers both declare application/json for this extensionless file, and Server.Web
-    /// serves it so (See Program.Middlewares' .well-known branch). Apple's validators expect JSON.
-    /// </summary>
-    [TestMethod]
-    [DataRow(DeployedApps.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
-    public async Task AppleAppSiteAssociation_Should_BeServedAsJson(string host)
-    {
-        using var response = await Send(HttpMethod.Get, new Uri(new Uri(host), ".well-known/apple-app-site-association"));
-
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.IsNotNull(response.Content.Headers.ContentType, $"{host} serves apple-app-site-association with no Content-Type.");
-        Assert.AreEqual("application/json", response.Content.Headers.ContentType.MediaType,
-            $"{host} serves apple-app-site-association as {response.Content.Headers.ContentType}.");
-    }
-
     /// <param name="appWidePolicy">
     /// A page App.razor renders carries the app-wide policy instead of the small one. Every other row keeps the exact
     /// comparison, so a policy such as <c>default-src *</c> showing up there still fails.

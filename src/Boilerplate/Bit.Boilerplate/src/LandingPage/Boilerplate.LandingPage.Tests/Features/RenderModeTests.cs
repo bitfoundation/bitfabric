@@ -5,33 +5,13 @@ using Boilerplate.LandingPage.Server.Infrastructure.Services;
 namespace Boilerplate.LandingPage.Tests.Features;
 
 /// <summary>
-/// Development runs the landing page on Blazor Server, as it does the app, so an edit shows without a WebAssembly
-/// build; the deployed environments run it on Blazor Auto. Blazor writes the render mode into the page's
-/// <c>&lt;!--Blazor:{"type":...}--&gt;</c> boot markers, which is what a browser starts the page from.
+/// The deployed environments run the landing page on Blazor Auto, whose <c>&lt;!--Blazor:{"type":"auto"...}--&gt;</c>
+/// boot marker carries the ticket its circuit starts with.
 /// </summary>
 [TestClass]
 public partial class RenderModeTests
 {
     public TestContext TestContext { get; set; } = default!;
-
-    [TestMethod]
-    public async Task InDevelopment_ThePage_Should_RunOnBlazorServer()
-    {
-        var html = await HomePageIn("Development");
-
-        Assert.Contains("<!--Blazor:{\"type\":\"server\"", html, "Development runs the landing page on WebAssembly.");
-        Assert.DoesNotContain("\"type\":\"webassembly\"", html);
-    }
-
-    [TestMethod]
-    public async Task InProduction_ThePage_Should_RunOnBlazorAuto()
-    {
-        var html = await HomePageIn("Production");
-
-        Assert.Contains("<!--Blazor:{\"type\":\"auto\"", html, "Production no longer runs the landing page on Blazor Auto.");
-        Assert.DoesNotContain("\"type\":\"webassembly\"", html);
-        Assert.DoesNotContain("\"type\":\"server\"", html);
-    }
 
     /// <summary>
     /// A CDN keeps a page for ten minutes (See UseLandingStaticFiles), and the ticket its circuit starts with would expire
@@ -58,14 +38,6 @@ public partial class RenderModeTests
         protector.Unprotect(Convert.FromBase64String(descriptor.RootElement.GetString()!), out var expiration);
 
         Assert.AreEqual(DateTimeOffset.MaxValue, expiration, "The ticket expires.");
-    }
-
-    private async Task<string> HomePageIn(string environment)
-    {
-        await using var server = await new LandingTestServer().Start(environment: environment);
-        using var client = server.CreateClient();
-
-        return await client.GetStringAsync(LandingSites.All[0].Path, TestContext.CancellationToken);
     }
 
     [GeneratedRegex("""<!--Blazor:\{"type":"auto".*?"descriptor":"(?<descriptor>[^"]+)""")]

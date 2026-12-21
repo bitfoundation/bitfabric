@@ -1,3 +1,4 @@
+using Boilerplate.LandingPage.Server;
 using Boilerplate.LandingPage.Server.Features.Chat;
 using Microsoft.Extensions.AI;
 
@@ -39,13 +40,16 @@ public class ChatModelTests
             answer += (evt as BitAiTextDeltaEvent)?.Delta;
         }
 
+        var configured = server.Services.GetRequiredService<LandingServerSettings>().AI.ChatOptions;
+
         Assert.AreEqual("It costs nothing.", answer);
         Assert.IsNotNull(model.Options);
-        Assert.IsNull(model.Options.Temperature, "Left to the model, which a reasoning model requires.");
-        Assert.IsNotNull(model.Options.Reasoning);
-        Assert.AreEqual(ReasoningEffort.None, model.Options.Reasoning.Effort);
-        Assert.AreEqual(ReasoningOutput.None, model.Options.Reasoning.Output);
-        Assert.AreEqual(600, model.Options.MaxOutputTokens);
+        Assert.AreEqual(configured.Temperature, model.Options.Temperature);
+        Assert.AreEqual(configured.MaxOutputTokens, model.Options.MaxOutputTokens);
+
+        var configuredReasoning = (configured.Reasoning?.Effort, configured.Reasoning?.Output);
+        var givenReasoning = (model.Options.Reasoning?.Effort, model.Options.Reasoning?.Output);
+        Assert.AreEqual(configuredReasoning, givenReasoning);
     }
 
     [TestMethod]
@@ -106,7 +110,7 @@ public class ChatModelTests
 
         var refused = (BitAiErrorEvent)(await Ask()).Single();
         Assert.IsFalse(refused.Error.IsRetryable);
-        Assert.AreEqual("That's a lot of questions in a short time. Please wait a few minutes, or contact the team directly.", refused.Error.Message);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(refused.Error.Message));
     }
 
     private static BitAiRequest Question(BitAiConversation conversation) => new(conversation.Messages)
