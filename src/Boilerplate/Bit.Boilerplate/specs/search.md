@@ -10,7 +10,7 @@ Finding the app's data from what someone types, and giving an AI the data it ans
   - Acceptance: a part number is found with no call to a model; a row described in other words than its name is found by meaning.
 - **Hybrid search: keywords first.** Where both kinds of search matter, a full-text search runs first, and the vector search only when it finds too few. It isn't built yet.
 - **RAG.** An AI searches through a tool, narrows the results with its own filters, keeps the closest ten, and only picks and orders them. The names, prices and links it shows come from the data.
-<!--#if (module == "Sales" && signalR == true && (database == "PostgreSQL" || database == "SqlServer"))-->
+<!--#if ((database == "PostgreSQL" || database == "SqlServer") && module == "Sales" && signalR == true)-->
   - The AI chat's product recommendations work this way (`GetProductRecommendations`, `ai-chat.md`).
 <!--#endif-->
   - Acceptance: an answer names only rows the search returned.
