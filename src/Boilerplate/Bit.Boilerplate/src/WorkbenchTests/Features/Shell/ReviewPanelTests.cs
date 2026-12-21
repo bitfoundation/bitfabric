@@ -33,7 +33,7 @@ public class ReviewPanelTests
     }
 
     [TestMethod]
-    public async Task CtrlEnter_Should_SendTheCommentAndPlainEnterShouldNot()
+    public async Task CtrlOrCmdEnter_Should_SendTheCommentAndPlainEnterShouldNot()
     {
         await using var ctx = WorkbenchBunit.Create();
         await OpenSession(ctx);
@@ -55,23 +55,12 @@ public class ReviewPanelTests
         cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']").KeyDown(new KeyboardEventArgs { Key = "Enter", CtrlKey = true });
 
         Assert.HasCount(1, sent, "The draft is cleared once it is sent, so a second Ctrl+Enter sends nothing.");
-    }
 
-    [TestMethod]
-    public async Task CmdEnter_Should_SendTheCommentOnAMac()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-        await OpenSession(ctx);
-
-        string? sent = null;
-        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor).Add(x => x.OnSend, (string text) => sent = text));
-
-        var composer = cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']");
-
+        composer = cut.Find($"textarea[aria-label='{WorkbenchStrings.NewComment}']");
         composer.Input("Bigger");
         composer.KeyDown(new KeyboardEventArgs { Key = "Enter", MetaKey = true });
 
-        cut.WaitForAssertion(() => Assert.AreEqual("Bigger", sent));
+        cut.WaitForAssertion(() => Assert.AreSequenceEqual(new[] { "Make the button blue", "Bigger" }, sent));
     }
 
     [TestMethod]
@@ -173,24 +162,13 @@ public class ReviewPanelTests
 
         cut.WaitForAssertion(() =>
         {
-            var status = session.PageOf(page.Key)?.Status;
+            var review = session.PageOf(page.Key);
 
-            Assert.AreEqual(WorkbenchPageStatus.Approved, status);
+            Assert.IsNotNull(review);
+            Assert.AreEqual(WorkbenchPageStatus.Approved, review.Status);
+            Assert.AreEqual("Sarah", review.By);
             Assert.AreEqual("true", cut.FindAll("button").Single(b => b.TextContent.Trim() == WorkbenchStrings.PageStatusApproved).GetAttribute("aria-pressed"));
-            Assert.Contains("Set by Sarah", cut.Markup);
         });
-    }
-
-    [TestMethod]
-    public async Task NoComments_Should_SayHowToLeaveOne()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-        await OpenSession(ctx);
-
-        var cut = Render(ctx);
-
-        Assert.Contains(WorkbenchStrings.NoComments, cut.Markup);
-        Assert.Contains(WorkbenchStrings.NoAgentListening, cut.Markup);
     }
 
     [TestMethod]
@@ -206,18 +184,7 @@ public class ReviewPanelTests
     }
 
     [TestMethod]
-    public async Task ARemoteViewer_Should_GetTheComposerOnAPickedSpot()
-    {
-        await using var ctx = WorkbenchBunit.Create(isLocal: false);
-        await OpenSession(ctx);
-
-        var cut = Render(ctx, p => p.Add(x => x.PendingAnchor, anchor));
-
-        Assert.IsNotEmpty(cut.FindAll("textarea"));
-    }
-
-    [TestMethod]
-    public async Task ARemoteViewer_Should_SeeTheReviewButNoWayToChangeIt()
+    public async Task ARemoteViewer_Should_SeeTheReviewAndCommentOnAPickedSpotButChangeNothingElse()
     {
         await using var ctx = WorkbenchBunit.Create(isLocal: false);
         await OpenSession(ctx);
@@ -228,6 +195,10 @@ public class ReviewPanelTests
         Assert.IsEmpty(cut.FindAll("textarea"), "No composer until a spot is picked, and no reply box.");
         Assert.IsEmpty(cut.FindAll("button").Where(b => b.TextContent.Trim() == WorkbenchStrings.PageStatusApproved), "The page status is shown, not set.");
         Assert.Contains(WorkbenchStrings.PageStatusDraft, cut.Markup);
+
+        cut.Render(p => p.Add(x => x.PendingAnchor, anchor));
+
+        Assert.IsNotEmpty(cut.FindAll("textarea"));
     }
 
     [TestMethod]

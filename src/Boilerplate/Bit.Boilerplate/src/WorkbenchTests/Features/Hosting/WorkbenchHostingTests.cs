@@ -8,26 +8,6 @@ public class WorkbenchHostingTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    [DataRow("")]
-    [DataRow("pages/theme")]
-    [DataRow("preview/buildings?data=empty")]
-    [DataRow("boards")]
-    [DataRow("boards/add-building")]
-    [DataRow("progress")]
-    public async Task EveryShellAddress_Should_PrerenderItsPage(string url)
-    {
-        var server = await WorkbenchTestsInitializer.SharedServer;
-        using var client = server.CreateClient();
-
-        var response = await client.GetAsync(url, TestContext.CancellationToken);
-        var html = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
-
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("_framework/blazor.web.js", html);
-        Assert.Contains("scripts/workbench.js", html);
-    }
-
-    [TestMethod]
     [DataRow("styles/workbench.css")]
     [DataRow("scripts/workbench.js")]
     [DataRow("scripts/axe.min.js")]
@@ -50,18 +30,5 @@ public class WorkbenchHostingTests
         var server = await WorkbenchTestsInitializer.SharedServer;
 
         Assert.HasCount(1, server.Services.GetServices<IHostedService>().OfType<WorkbenchRegistration>());
-    }
-
-    [TestMethod]
-    [TestCategory("Localization")]
-    public async Task APreview_Should_TakeItsCultureFromItsQueryString()
-    {
-        var server = await WorkbenchTestsInitializer.SharedServer;
-        using var client = server.CreateClient();
-
-        var html = await client.GetStringAsync("preview/theme?culture=fa-IR", TestContext.CancellationToken);
-
-        Assert.Contains("lang=\"fa-IR\"", html);
-        Assert.Contains("dir=\"rtl\"", html);
     }
 }

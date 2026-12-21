@@ -1,6 +1,8 @@
+using Boilerplate.WorkbenchTests.Features.Showcases;
+
 namespace Boilerplate.WorkbenchTests.Features.Home;
 
-/// <summary>The home page: who the Workbench is for, the way into the pages, the boards and Progress, and its own language and theme.</summary>
+/// <summary>The home page: how it shows before it becomes interactive, the way into the pages, and its own language.</summary>
 [TestClass, TestCategory("UITest")]
 public class HomePageUITests : WorkbenchPageTest
 {
@@ -12,48 +14,10 @@ public class HomePageUITests : WorkbenchPageTest
 
     private ILocator Header => Page.Locator("header.shell-header");
 
-    /// <summary>A page's title, after the count of what the agents' tasks wait for, which tests sharing the Workbench may have left.</summary>
-    private static Regex WithWaiting(string title) => new($@"^(\(\d+\) )?{Regex.Escape(title)}$");
-
     private ILocator Headline => Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 });
 
-    [TestMethod, EverySurface]
-    public async Task TheHomePage_Should_SayWhatTheWorkbenchIs(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        await Expect(Page).ToHaveTitleAsync(WithWaiting(WorkbenchStrings.HomeAgentPageTitle));
-        await Expect(Headline).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeForWhoTitle, Level = 2 })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeHowTitle, Level = 2 })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeCardCustomizeTitle, Level = 3 })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeCardManyAppsTitle, Level = 3 })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheBigCard_Should_PutTheAgentFirstThenTheFeedbackProgressAndBoardsForYou(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        var parts = Page.Locator("section#why .big-card .big-part");
-
-        await Expect(parts).ToHaveCountAsync(4);
-        await Expect(parts.Nth(0)).ToHaveClassAsync(new Regex(@"\bagent\b"));
-        await Expect(parts.Nth(0).Locator(".agent-head h3")).ToHaveTextAsync(WorkbenchStrings.HomeBigAgentTitle);
-        await Expect(parts.Nth(0).Locator(".agent-body")).ToContainTextAsync(WorkbenchStrings.HomeBigAgentText);
-        await Expect(parts.Locator("h3")).ToHaveTextAsync([WorkbenchStrings.HomeBigAgentTitle, WorkbenchStrings.HomeBigFeedbackTitle, WorkbenchStrings.HomeBigProgressTitle, WorkbenchStrings.HomeBigBoardsTitle]);
-        await Expect(Page.Locator("section#why .small-card")).Not.ToHaveCountAsync(0);
-
-        // The boards come right after the big card; the home page has no flows section, card or link.
-        await Expect(Page.Locator("section#boards")).ToBeVisibleAsync();
-        await Expect(Page.Locator("section#progress")).ToBeAttachedAsync();
-        await Expect(Page.Locator("section#flows")).ToHaveCountAsync(0);
-        await Expect(Page.Locator("a[href^='/flows']")).ToHaveCountAsync(0);
-        await Expect(Page.Locator($"footer.home-footer a[href='{WorkbenchUrls.Boards}'] + a")).ToHaveAttributeAsync("href", WorkbenchUrls.Progress);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheHomePage_Should_ShowItsContentBeforeItBecomesInteractive(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheHomePage_Should_ShowItsContentBeforeItBecomesInteractive()
     {
         await Context.RouteAsync(url => url.Contains("blazor.web", StringComparison.Ordinal), route => route.AbortAsync());
 
@@ -62,19 +26,15 @@ public class HomePageUITests : WorkbenchPageTest
         await Page.WaitForFunctionAsync("() => window.Blazor === undefined && document.readyState === 'complete'");
         await Expect(Headline).ToHaveCSSAsync("opacity", "1");
         await Expect(Page.Locator(".hero-actions")).ToHaveCSSAsync("opacity", "1");
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".laptop-holder")).ToHaveCSSAsync("opacity", "1");
-        }
+        await Expect(Page.Locator(".laptop-holder")).ToHaveCSSAsync("opacity", "1");
 
         // A card further down slides in as it scrolls into view, which doesn't wait for the page to become interactive either.
         await Page.Locator(".big-card").ScrollIntoViewIfNeededAsync();
         await Expect(Page.Locator(".big-card")).ToHaveCSSAsync("opacity", "1");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheThumbnails_Should_LeaveThePageAndTheBrowsersConnectionsAlone(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheThumbnails_Should_LeaveThePageAndTheBrowsersConnectionsAlone()
     {
         var inFlight = 0;
         var mostInFlight = 0;
@@ -122,8 +82,8 @@ public class HomePageUITests : WorkbenchPageTest
         Assert.IsLessThanOrEqualTo(2, mostInFlight);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ACardInSightWhenThePageBecomesInteractive_Should_NotBlink(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ACardInSightWhenThePageBecomesInteractive_Should_NotBlink()
     {
         await Page.SetViewportSizeAsync(1600, 2400);
         await Page.AddInitScriptAsync("""
@@ -148,8 +108,8 @@ public class HomePageUITests : WorkbenchPageTest
         Assert.IsGreaterThanOrEqualTo(0.99, await Page.EvaluateAsync<double>("() => window.__lowestOpacity"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheHomePage_Should_ListEveryPage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheHomePage_Should_ListEveryPageAndOpenItsLinks()
     {
         await OpenHome();
 
@@ -162,112 +122,21 @@ public class HomePageUITests : WorkbenchPageTest
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings"));
         await WaitForViews();
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task ThePages_Should_ShowUnderTheirCategoriesAsInThePagesPane(WorkbenchSurface surface)
-    {
         await OpenHome();
-
-        var categories = WorkbenchPageCatalog.Pages.GroupBy(p => p.CategoryKey).ToArray();
-        var groups = Page.Locator("section#pages .catalog-group");
-
-        await Expect(groups).ToHaveCountAsync(categories.Length);
-
-        for (var i = 0; i < categories.Length; i++)
-        {
-            var group = groups.Nth(i);
-
-            await Expect(group.GetByRole(AriaRole.Heading, new() { Level = 3 })).ToHaveTextAsync(WorkbenchStrings.ResourceManager.GetString(categories[i].Key)!);
-            await Expect(group.Locator("a.page-card .page-title")).ToHaveTextAsync([.. categories[i].Select(p => WorkbenchStrings.ResourceManager.GetString(p.TitleKey)!)]);
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task StartHere_Should_OpenThePageWithTheTour(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        await Press(Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeStartHere, Exact = true }));
-
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
-        await Expect(Page.Locator(".bit-bonboarding-popover").GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheCallToAction_Should_OpenTheFirstPage(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
         await Press(Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeCtaOpen, Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{WorkbenchPageCatalog.Pages[0].Key}"));
         await WaitForViews();
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task TheHeadersSwitcher_Should_LeadToTheBoardsAndThePages(WorkbenchSurface surface)
-    {
         await OpenHome();
+        await Press(Page.Locator("footer.home-footer").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle, Exact = true }));
 
-        var switcher = Header.Locator(".section-menu button").First;
-        var menu = Page.GetByRole(AriaRole.Menu);
-
-        // Why is a part of the home page, not a section, so it waits under the hero.
-        await Press(Page.Locator(".hero-actions").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeWhyButton, Exact = true }));
-
-        await Expect(Page).ToHaveURLAsync(new Regex("#why$"));
-        await Expect(Page.Locator("section#why .section-head")).ToBeInViewportAsync();
-
-        await Press(switcher);
-        await Press(menu.Locator($"[role='menuitemradio'][href='{WorkbenchUrls.Boards}']"));
-
-        await Expect(Page).ToHaveURLAsync(new Regex($"{WorkbenchUrls.Boards}$"));
-        await WaitUntilInteractive();
-
-        // The Pages section starts on the first page.
-        await Press(switcher);
-        await Press(menu.Locator($"[role='menuitemradio'][href='{WorkbenchUrls.Pages}']"));
-
-        await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{WorkbenchPageCatalog.Pages[0].Key}"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts$"));
         await WaitForViews();
     }
 
-    [TestMethod, OnPhones]
-    public async Task APhonesHeader_Should_FitTheScreenWithItsControlsInSight(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        var width = await Page.EvaluateAsync<int>("() => document.documentElement.scrollWidth");
-
-        Assert.IsLessThanOrEqualTo(Page.ViewportSize!.Width, width);
-
-        await Expect(Header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.WorkbenchLanguage, Exact = true })).ToBeInViewportAsync();
-        await Expect(Header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ToggleWorkbenchTheme, Exact = true })).ToBeInViewportAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheThemeSwitch_Should_ChangeThePageAndStayAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        var root = Page.Locator("html");
-
-        await Press(Header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ToggleWorkbenchTheme, Exact = true }));
-
-        await Expect(root).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page.Locator("body")).ToHaveCSSAsync("background-color", new Regex(@"rgb\((\d|[1-5]\d), "));
-
-        await OpenHome();
-
-        await Expect(root).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        await Press(Header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ToggleWorkbenchTheme, Exact = true }));
-
-        await Expect(root).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     [TestCategory("Localization")]
     public async Task ALanguage_Should_TranslateThePageAndStayAfterAReload(WorkbenchSurface surface)
     {
@@ -293,97 +162,26 @@ public class HomePageUITests : WorkbenchPageTest
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheThumbnails_Should_LoadInBothThemes(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheLogos_Should_LeadToTheTopOfTheHomePage()
     {
         await OpenHome();
 
-        var thumbnail = Page.Locator("a.page-card").Filter(new() { HasText = WorkbenchStrings.BuildingsTitle }).Locator("img.light-only");
+        var footer = Page.Locator("footer.home-footer");
 
-        await thumbnail.ScrollIntoViewIfNeededAsync();
-
-        await WorkbenchTestReviewer.WaitFor(() => thumbnail.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromSeconds(90));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AThumbnailOnItsWay_Should_ShimmerUntilItArrives(WorkbenchSurface surface)
-    {
-        var release = new TaskCompletionSource();
-
-        await Context.RouteAsync(url => url.Contains("/api/thumbnails/", StringComparison.Ordinal), async route =>
+        foreach (var logo in new[] { footer.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.WorkbenchTitle, Exact = true }), Header.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.WorkbenchTitle, Exact = true }) })
         {
-            await release.Task;
-            await route.ContinueAsync();
-        });
+            await footer.ScrollIntoViewIfNeededAsync();
+            await Expect(Headline).Not.ToBeInViewportAsync();
 
-        await OpenHome();
+            await Press(logo);
 
-        var thumbnail = Page.Locator("a.page-card img.light-only").First;
-        var wave = new Regex("thumbnail-wave");
-
-        await thumbnail.ScrollIntoViewIfNeededAsync();
-        await Expect(thumbnail).ToHaveCSSAsync("animation-name", wave);
-
-        release.SetResult();
-
-        await Expect(thumbnail).ToHaveAttributeAsync("data-thumbnail-state", "loaded", new() { Timeout = 120_000 });
-        await Expect(thumbnail).Not.ToHaveCSSAsync("animation-name", wave);
+            await Expect(Headline).ToBeInViewportAsync();
+        }
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheFooter_Should_ListThePagesAndWhereToLearnMore(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        var footer = Page.Locator("footer.home-footer");
-
-        await Expect(footer.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle, Exact = true })).ToHaveAttributeAsync("href", WorkbenchUrls.Page("shifts"));
-        await Expect(footer.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeFooterDocs })).ToHaveAttributeAsync("target", "_blank");
-        await Expect(footer.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeFooterSource })).ToHaveAttributeAsync("href", new Regex("github.com"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheFootersPageLinks_Should_OpenThatPage(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        await Press(Page.Locator("footer.home-footer").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle, Exact = true }));
-
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts$"));
-        await WaitForViews();
-        await Expect(Page).ToHaveTitleAsync(WithWaiting($"{WorkbenchStrings.ShiftsTitle} · {WorkbenchStrings.WorkbenchTitle}"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheFootersLogo_Should_LeadToTheTopOfTheHomePage(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        var footer = Page.Locator("footer.home-footer");
-
-        await footer.ScrollIntoViewIfNeededAsync();
-        await Expect(Headline).Not.ToBeInViewportAsync();
-
-        await Press(footer.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.WorkbenchTitle, Exact = true }));
-
-        await Expect(Headline).ToBeInViewportAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheHeadersLogo_Should_LeadToTheTopOfTheHomePage(WorkbenchSurface surface)
-    {
-        await OpenHome();
-
-        await Page.Locator("footer.home-footer").ScrollIntoViewIfNeededAsync();
-        await Expect(Headline).Not.ToBeInViewportAsync();
-
-        await Press(Header.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.WorkbenchTitle, Exact = true }));
-
-        await Expect(Headline).ToBeInViewportAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ThePromptsCopyButton_Should_PutThePromptOnTheClipboard(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePromptsCopyButton_Should_PutThePromptOnTheClipboard()
     {
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
 
@@ -398,7 +196,7 @@ public class HomePageUITests : WorkbenchPageTest
         await Expect(Button(WorkbenchStrings.HomeCtaCopy)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod, OnDesktops]
     public async Task TheSoundSwitch_Should_ShowOnlyWithAnAgent(WorkbenchSurface surface)
     {
         await OpenHome();

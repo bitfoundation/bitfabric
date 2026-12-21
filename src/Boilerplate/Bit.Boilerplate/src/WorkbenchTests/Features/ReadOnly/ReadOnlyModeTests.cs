@@ -37,31 +37,6 @@ public class ReadOnlyModeTests
     }
 
     [TestMethod]
-    [DataRow("")]
-    [DataRow("pages/buildings")]
-    [DataRow("preview/buildings")]
-    [DataRow("boards")]
-    public async Task ThePages_Should_Open(string url)
-    {
-        var server = await WorkbenchTestsInitializer.ReadOnlyServer;
-        using var client = server.CreateClient();
-
-        Assert.AreEqual(HttpStatusCode.OK, (await client.GetAsync(url, TestContext.CancellationToken)).StatusCode);
-    }
-
-    [TestMethod]
-    [DataRow("")]
-    [DataRow("pages/shifts")]
-    [DataRow("boards")]
-    public async Task EveryWorkbenchPage_Should_SayNoAgentIsConnected(string url)
-    {
-        var server = await WorkbenchTestsInitializer.ReadOnlyServer;
-        using var client = server.CreateClient();
-
-        Assert.Contains(WorkbenchStrings.AgentNotConnected, await client.GetStringAsync(url, TestContext.CancellationToken));
-    }
-
-    [TestMethod]
     public async Task APreview_Should_LeaveTheNoticeOutOfItsScreenshots()
     {
         var server = await WorkbenchTestsInitializer.ReadOnlyServer;

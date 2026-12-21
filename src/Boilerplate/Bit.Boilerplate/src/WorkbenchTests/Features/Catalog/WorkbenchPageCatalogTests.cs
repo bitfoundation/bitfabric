@@ -95,17 +95,17 @@ public class WorkbenchPageCatalogTests
     }
 
     [TestMethod]
-    public void TheFirstOption_Should_BeTheDefault()
+    public void AnUnknownDesignOptionOrSwitchValue_Should_ShowThePageAsALinkWithoutOne()
     {
-        var buildings = WorkbenchPageCatalog.Find("buildings")!;
-        var amount = buildings.Switches.Single(s => s.Key == "amount");
+        foreach (var page in WorkbenchPageCatalog.Pages)
+        {
+            Assert.AreEqual(page.ResolveVariant(new()), page.ResolveVariant(new() { Variant = "unknown" }), page.Key);
 
-        Assert.AreEqual("table", buildings.ResolveVariant(new())!.Key);
-        Assert.AreEqual("cards", buildings.ResolveVariant(new() { Variant = "cards" })!.Key);
-        Assert.AreEqual("table", buildings.ResolveVariant(new() { Variant = "unknown" })!.Key);
-        Assert.AreEqual(amount.Options[0], amount.Resolve(new()));
-        Assert.AreEqual(amount.Options[0], amount.Resolve(new WorkbenchScenario().WithSwitch("amount", "unknown")));
-        Assert.IsNull(WorkbenchPageCatalog.Find("theme")!.ResolveVariant(new()));
+            foreach (var pageSwitch in page.Switches)
+            {
+                Assert.AreEqual(pageSwitch.Resolve(new()), pageSwitch.Resolve(new WorkbenchScenario().WithSwitch(pageSwitch.Key, "unknown")), $"{page.Key}'s {pageSwitch.Key}");
+            }
+        }
     }
 
     [TestMethod]

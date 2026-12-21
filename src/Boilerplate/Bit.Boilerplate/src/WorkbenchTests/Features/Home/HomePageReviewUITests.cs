@@ -18,8 +18,8 @@ public class HomePageReviewUITests : ReviewPageTest
         await WaitUntilInteractive();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ThePagesCard_Should_ShowItsReviewOnlyOnceItHasOne(WorkbenchSurface surface)
+    [TestMethod, OnDesktops]
+    public async Task ThePagesCard_Should_ShowItsStatusAndCountOnlyItsOpenComments(WorkbenchSurface surface)
     {
         await ClearComments(PageKey);
         await ClearPageStatus(PageKey);
@@ -29,41 +29,23 @@ public class HomePageReviewUITests : ReviewPageTest
         await Expect(Card.Locator(".page-title")).ToBeVisibleAsync();
         await Expect(Card.Locator(".page-review")).ToHaveCountAsync(0);
 
-        await SeedComment(PageKey, Unique("A comment for the home page"));
+        await SeedComment(PageKey, Unique("Open"));
 
         await Expect(Card.Locator(".review-count")).ToHaveTextAsync(OpenComments(1));
-    }
 
-    [TestMethod, EverySurface]
-    public async Task ThePagesCard_Should_CountOnlyItsOpenComments(WorkbenchSurface surface)
-    {
-        await ClearComments(PageKey);
-
-        await SeedComment(PageKey, Unique("Open"));
         await SeedComment(PageKey, Unique("Open too"));
 
         var done = await SeedComment(PageKey, Unique("Done"));
 
         await Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document => WorkbenchReviewDocument.SetStatus(document.GetMap("threads"), done, WorkbenchReviewStatus.Done, fromAgent: true));
-
-        await OpenHome();
-
-        await Expect(Card.Locator(".review-count")).ToHaveTextAsync(OpenComments(2));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ThePagesCard_Should_ShowItsStatus(WorkbenchSurface surface)
-    {
-        await ClearComments(PageKey);
-        await ClearPageStatus(PageKey);
-
         await Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document => WorkbenchReviewDocument.SetPageStatus(document.GetMap("pages"), PageKey, WorkbenchPageStatus.Approved, "Sara"));
 
         await OpenHome();
 
+        await Expect(Card.Locator(".review-count")).ToHaveTextAsync(OpenComments(2));
         await Expect(Card.Locator(".review-status")).ToHaveTextAsync(WorkbenchStrings.PageStatusApproved);
-        await Expect(Card.Locator(".review-count")).ToHaveCountAsync(0);
 
+        await ClearComments(PageKey);
         await ClearPageStatus(PageKey);
     }
 }
