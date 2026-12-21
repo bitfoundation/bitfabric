@@ -143,7 +143,7 @@ public class DevMcpReadsSafelyTests
             Assert.IsNull(TryParse(result)?["rows"], $"A filter of {filter.Length} characters was run: {result}");
         }
 
-        //#if (multitenant == true && (module == "Admin" || module == "Sales"))
+        //#if ((module == "Admin" || module == "Sales") && multitenant == true)
         // ---- It reads every tenant's rows: the global admin has no tenant selected, and hidden rows mislead the agent ----
         var hiddenName = $"hidden-{Guid.NewGuid():N}";
         var otherTenantId = Guid.CreateVersion7();
