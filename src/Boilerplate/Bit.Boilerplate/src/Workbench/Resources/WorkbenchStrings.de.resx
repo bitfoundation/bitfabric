@@ -2695,14 +2695,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>Sie können sich umsehen, Ansichten wechseln, Screenshots machen und Kommentare schreiben. Für alle anderen Änderungen muss ein KI-Agent die Workbench ausführen.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Über den Tab View anmelden</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>Wähle im Tab View deinen Benutzer mit der gewünschten Benutzergruppe: Die Anmeldeseiten hier gehen ihre Schritte durch, ohne anzumelden.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>Wählen Sie hier Ihren Benutzer mit der gewünschten Benutzergruppe aus, oder bitten Sie Ihren Agenten, diese Seiten in die Workbench zu holen. Er kümmert sich darum.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>Verstanden</value>
@@ -6071,5 +6065,56 @@
     </data>
     <data name="ConsentBannerHint" xml:space="preserve">
         <value>Die Datenschutzfrage der App, wie beim ersten Besuch.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>Im Browser des Telefons</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>Ein-Tipp-Schaltfläche</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Googles Schaltfläche (Web)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Googles Dialog (Android-App)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Apples Dialog (iPhone-App)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>Keine</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>Anbieter</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple und Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>Alle sieben, die die App unterstützt</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Nur Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>Keine</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>Passkey auf diesem Gerät</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>Nein</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>Angezeigt als</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>Seite</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>Dialog</value>
     </data>
 </root>

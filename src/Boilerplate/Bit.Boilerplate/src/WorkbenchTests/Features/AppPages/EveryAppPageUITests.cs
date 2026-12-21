@@ -24,6 +24,20 @@ public class EveryAppPageUITests : AppViewPageTest
         }
     }
 
+    [TestMethod]
+    public async Task EveryPageOfTheApp_Should_FitAPhonesWidth()
+    {
+        foreach (var page in WorkbenchPageCatalog.Pages.Where(page => page.AppPageType is not null))
+        {
+            await OpenWorkbench(page.Key, "?device=iphone-se");
+
+            // The page and the app shell's scroller: a grid or a shelf scrolls sideways inside itself on purpose.
+            var overflow = await View().Locator("html").EvaluateAsync<int>("html => Math.max(...[html, document.getElementById('BitAppShell-container')].filter(e => e).map(e => e.scrollWidth - e.clientWidth))");
+
+            Assert.IsLessThanOrEqualTo(1, overflow, $"{page.Key} scrolls sideways on a phone.");
+        }
+    }
+
     //#if (appInsights == true || ads == true)
     [TestMethod]
     public async Task TheConsentBanner_Should_ShowOnlyWhenTheViewAsksForIt()

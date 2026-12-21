@@ -48,7 +48,8 @@ export class GoogleSignIn {
             theme: (document.documentElement.getAttribute('bit-theme') || '').endsWith('dark') ? 'filled_black' : 'outline',
             text: isSignUp ? 'signup_with' : 'signin_with',
             width: Math.min(400, Math.max(200, element.clientWidth)),
-            locale,
+            // An app built without cultures has none to give, and Google would otherwise pick a language by the visitor's country.
+            locale: locale || navigator.language,
             state
         });
 

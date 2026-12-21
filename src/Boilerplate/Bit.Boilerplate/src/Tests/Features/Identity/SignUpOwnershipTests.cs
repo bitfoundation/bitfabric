@@ -107,7 +107,7 @@ public class SignUpOwnershipTests
 
             ctx.Services.GetRequiredService<NavigationManager>().NavigateTo($"{PageUrls.SignIn}?email={Uri.EscapeDataString(signsInOnThePage)}");
             var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters
-                .AddChildContent<SignInPanel>(panel => panel.Add(p => p.SignInPanelType, SignInPanelType.Full)));
+                .AddChildContent<SignInPanel>(panel => panel.Add(p => p.SignInPanelType, SignInPanelType.Password)));
 
             cut.Find($"input[placeholder='{AppStrings.PasswordPlaceholder}']").Change("1234");
             cut.Find("form").Submit();

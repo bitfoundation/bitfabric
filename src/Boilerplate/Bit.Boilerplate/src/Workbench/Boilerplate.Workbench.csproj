@@ -140,6 +140,7 @@
         <TypeScriptFiles Include="**\*.ts" Exclude="node_modules\**\*.ts" />
         <!-- Bundled into workbench.js too (See Scripts/index.ts), so a change to it builds workbench.js again -->
         <TypeScriptFiles Include="..\Client\Boilerplate.Client.Core\Scripts\reconnect.ts" />
+        <TypeScriptFiles Include="..\Client\Boilerplate.Client.Core\Scripts\GoogleSignIn.ts" />
         <TypeScriptFiles Include="..\Client\Boilerplate.Client.Core\DesignSystems\**\*.ts" />
     </ItemGroup>
 

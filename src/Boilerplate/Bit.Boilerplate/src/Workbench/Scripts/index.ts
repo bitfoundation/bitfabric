@@ -5,6 +5,8 @@ import { anchorInView, connectFrames, inspectAgain, prepareFrame, setComponentNa
 import { forceStates } from './states';
 // The reconnect state's buttons and attempt number, shared with Server.Web's app.js (See AppReconnectIndicator.razor).
 import '../../Client/Boilerplate.Client.Core/Scripts/reconnect';
+// The one-tap button's Google button, as Server.Web's app.js exposes it (See OneTapSignInButton.razor.cs).
+import { GoogleSignIn } from '../../Client/Boilerplate.Client.Core/Scripts/GoogleSignIn';
 //#if (theme == "Material")
 import '../../Client/Boilerplate.Client.Core/DesignSystems/Material/material';
 //#endif
@@ -14,6 +16,7 @@ import '../../Client/Boilerplate.Client.Core/DesignSystems/Glass/glass';
 
 /** The window, typed loosely to reach Blazor and the workbench interop object. */
 const host = window as any;
+host.GoogleSignIn = GoogleSignIn;
 /** True inside a view's page (/preview/...), false on the shell, the home page and the boards. */
 const isPreview = location.pathname.startsWith('/preview');
 
@@ -410,10 +413,6 @@ if (!isPreview) {
             callShell('ReportScenario', frame.dataset.paneId, String(event.data.query ?? ''));
         }
 
-        if (event.data?.type === 'workbench-sign-in-guide' && frame.dataset.paneId) {
-            callShell('ShowSignInGuide', frame.dataset.paneId);
-        }
-
         // Only a view moves the shell to another page; a screen of a board's flow doesn't.
         if (event.data?.type === 'workbench-page' && frame.dataset.paneId) {
             callShell('ReportPage', String(event.data.pageKey ?? ''));
@@ -559,7 +558,7 @@ if (isPreview) {
             window.parent.postMessage({ type: 'workbench-scenario', query: `?${query}` }, location.origin);
         }
 
-        if (event.data?.type === 'workbench-page' || event.data?.type === 'workbench-sign-in-guide') {
+        if (event.data?.type === 'workbench-page') {
             window.parent.postMessage(event.data, location.origin);
         }
     });
@@ -723,11 +722,6 @@ host.workbench = {
         if (hasShell) {
             window.parent.postMessage({ type: 'workbench-scenario', query }, location.origin);
         }
-    },
-
-    /** Asks the shell to point at its user picker. */
-    askForSignInGuide() {
-        window.parent.postMessage({ type: 'workbench-sign-in-guide' }, location.origin);
     },
 
     /** Scrolls an element of the shell into sight, for a guide that points at it along with something else. */

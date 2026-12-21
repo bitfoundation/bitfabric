@@ -33,7 +33,7 @@
     {
         rootAttributes[name] = value;
     }
-    var (insetTop, insetBottom) = scenario?.DevicePreset.GetSafeArea(scenario.Rotated) ?? (0, 0);
+    var (insetTop, insetBottom) = scenario is null || scenario.BrowserBars != (0, 0) ? (0, 0) : scenario.DevicePreset.GetSafeArea(scenario.Rotated);
     var insetStyle = scenario is null ? null : FormattableString.Invariant($"--bit-env-inset-top:{insetTop}px;--bit-env-inset-bottom:{insetBottom}px;--bit-env-inset-left:0px;--bit-env-inset-right:0px;{WorkbenchPreviewLook.GetRootStyle(scenario)}");
 }
 

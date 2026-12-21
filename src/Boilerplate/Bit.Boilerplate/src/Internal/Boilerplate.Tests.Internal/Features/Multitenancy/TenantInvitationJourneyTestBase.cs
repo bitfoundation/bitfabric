@@ -97,6 +97,7 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
     {
         await page.GoToInApp(PageUrls.SignIn);
         await WaitUntilInteractive(page);
+        await UsePassword(page);
 
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         var passwordBox = page.GetByPlaceholder(AppStrings.PasswordPlaceholder);

@@ -1,4 +1,3 @@
-@import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
 @import 'external-sign-in-button';
 
@@ -7,6 +6,30 @@ section {
 }
 
 ::deep {
+    .providers-row {
+        overflow-x: auto;
+        scrollbar-width: none;
+        // Room for the buttons' focus ring, which the scrolling row would clip.
+        padding: calc(#{$bit-spacing-scaling-factor} * 0.5);
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        > * {
+            flex-shrink: 0;
+        }
+
+        // Centered while they fit; from the first one on once they don't, which centering would cut off.
+        > :first-child {
+            margin-inline-start: auto;
+        }
+
+        > :last-child {
+            margin-inline-end: auto;
+        }
+    }
+
     .external-sign-in-button {
         @include external-sign-in-button;
     }
@@ -16,17 +39,5 @@ section {
         width: $bit-size-control-lg;
         height: $bit-size-control-lg;
         border-radius: $bit-shape-radius-button;
-    }
-
-    .lg-sep {
-        @include lt-md {
-            display: none;
-        }
-    }
-
-    .sm-sep {
-        @include gt-sm {
-            display: none;
-        }
     }
 }

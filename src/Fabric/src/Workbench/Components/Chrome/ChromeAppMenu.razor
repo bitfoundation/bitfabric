@@ -113,7 +113,7 @@
                                 </BitActionButton>
                             }
 
-                            <BitActionButton FullWidth IconName="@BitIconName.AddFriend" OnClick="SignIn">
+                            <BitActionButton FullWidth IconName="@BitIconName.AddFriend" OnClick="Shell.SignIn">
                                 @AppLocalizer[nameof(AppStrings.AddAnotherAccount)]
                             </BitActionButton>
 
@@ -125,11 +125,8 @@
                         }
                         else
                         {
-                            <BitActionButton FullWidth IconName="@BitIconName.Signin" OnClick="SignIn">
+                            <BitActionButton FullWidth IconName="@BitIconName.Signin" OnClick="Shell.SignIn">
                                 @AppLocalizer[nameof(AppStrings.SignIn)]
-                            </BitActionButton>
-                            <BitActionButton FullWidth IconName="@BitIconName.AddFriend" OnClick="SignIn">
-                                @AppLocalizer[nameof(AppStrings.SignUp)]
                             </BitActionButton>
                         }
 

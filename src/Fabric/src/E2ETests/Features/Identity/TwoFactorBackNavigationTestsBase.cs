@@ -21,8 +21,7 @@ public abstract class TwoFactorBackNavigationTestsBase : AppTestBase
 
         await GoToWhenInteractive(page, PageUrls.SignIn);
 
-        await SignInPanelUtils.FillCredentials(page, globalAdmin.Email, globalAdmin.Password);
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(page, globalAdmin.Email, globalAdmin.Password);
 
         var secondFactorStep = page.GetByText(AppStrings.TfaPanelTitle, new() { Exact = true });
         await Expect(secondFactorStep).ToBeVisibleAsync();

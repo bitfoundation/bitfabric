@@ -377,9 +377,6 @@
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>您确定要删除您的账户吗？</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>没有账户？</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>忘记密码</value>
   </data>
@@ -445,6 +442,15 @@
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>登录以继续</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>登录或创建账户</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>第一次来？输入你的电子邮件或电话号码，我们发送的验证码会为你创建账户。</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>如何创建账户</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>继续</value>
@@ -847,12 +853,6 @@
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>页面 URL 必须是应用内的相对 URL，例如 /products。</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>首次访问？</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>我们将自动为您创建账户。</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>将 {0} 添加到此用户组</value>

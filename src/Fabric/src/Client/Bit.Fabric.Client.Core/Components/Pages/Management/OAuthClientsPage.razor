@@ -9,7 +9,7 @@
              PageTitle="@Localizer[nameof(AppStrings.OAuthClientsPageTitle)]" />
 
 <section>
-    <BitStack Style="min-width:fit-content">
+    <BitStack>
         <BitStack Horizontal FitHeight VerticalAlign="BitAlignment.Center">
             <BitText Typography="BitTypography.Body1" Color="BitColor.SecondaryForeground">
                 @Localizer[nameof(AppStrings.OAuthClientsSubtitle)]
@@ -64,13 +64,13 @@
                                 </BitStack>
                             </BitStack>
 
-                            <BitText Typography="BitTypography.Caption1" NoWrap Monospace Dir="BitDir.Ltr" title="@client.ClientId">
+                            <BitText Typography="BitTypography.Caption1" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line" title="@client.ClientId">
                                 @client.ClientId
                             </BitText>
 
                             @if (client.RedirectUris.Any())
                             {
-                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr">
+                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line">
                                     @Localizer[nameof(AppStrings.OAuthClientRedirectUris)] <span class="app-latin-digits">@string.Join(" · ", client.RedirectUris)</span>
                                 </BitText>
                             }

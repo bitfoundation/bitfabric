@@ -2695,14 +2695,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>يمكنك الاستكشاف وتبديل العروض والتقاط لقطات الشاشة وكتابة التعليقات. أما أي تغيير آخر فيتطلب وكيل ذكاء اصطناعي يشغّل Workbench.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>سجّل الدخول من تبويب View</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>اختر مستخدمك في تبويب View، مع مجموعة المستخدمين التي تريدها: صفحات تسجيل الدخول هنا تمرّ بخطواتها دون أن تسجّل الدخول فعلًا.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>اختر المستخدم من هنا بمجموعة المستخدمين التي تريدها، أو اطلب من وكيلك إضافة هذه الصفحات إلى Workbench وسيتولى الأمر.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>فهمت</value>
@@ -6071,5 +6065,56 @@
     </data>
     <data name="ConsentBannerHint" xml:space="preserve">
         <value>سؤال الخصوصية في التطبيق، كما في أول زيارة.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>في متصفح الهاتف</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>زر الدخول بلمسة واحدة</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>زر Google (الويب)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>نافذة Google (تطبيق Android)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>نافذة Apple (تطبيق iPhone)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>لا شيء</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>مزوّدو الدخول</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google وGitHub وApple وMicrosoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>السبعة كلها التي يدعمها التطبيق</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Google فقط</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>لا شيء</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>مفتاح مرور على هذا الجهاز</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>نعم</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>لا</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>يُعرض كـ</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>صفحة</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>نافذة حوار</value>
     </data>
 </root>

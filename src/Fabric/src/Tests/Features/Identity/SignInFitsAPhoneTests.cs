@@ -3,9 +3,9 @@ using Bit.Fabric.Tests.Features.Layout;
 namespace Bit.Fabric.Tests.Features.Identity;
 
 /// <summary>
-/// On a phone, the sign-in page, the sign-up page and the sign-in popup fit the screen: nothing scrolls sideways, the
-/// form stays inside its margins, and the identity providers' buttons stay square and whole, on as many rows as they
-/// need, rather than running off both edges of the form.
+/// On a phone, the sign-in page, the sign-up page and the sign-in popup fit the screen: nothing scrolls sideways but the
+/// identity providers' row, the form stays inside its margins, and the providers' buttons stay square in that one row,
+/// which stays inside the screen and scrolls sideways when they don't all fit.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SignInFitsAPhoneTests : AppPageTest
@@ -73,8 +73,14 @@ public class SignInFitsAPhoneTests : AppPageTest
             for (const button of document.querySelectorAll('.external-sign-in-button')) {
                 if (button.checkVisibility() === false) continue;
                 const box = button.getBoundingClientRect();
-                if (box.left < 0 || box.right > width) problems.push(`${button.title} spans ${Math.round(box.left)}..${Math.round(box.right)}px`);
+                // The row scrolls sideways to the ones past its edge.
+                if (button.closest('.providers-row') === null && (box.left < 0 || box.right > width)) problems.push(`${button.title} spans ${Math.round(box.left)}..${Math.round(box.right)}px`);
                 if (Math.abs(box.width - box.height) > 1) problems.push(`${button.title} is ${Math.round(box.width)}x${Math.round(box.height)}px`);
+            }
+
+            for (const row of (root ?? document).querySelectorAll('.providers-row')) {
+                const box = row.getBoundingClientRect();
+                if (row.checkVisibility() && (box.left < 0 || box.right > width)) problems.push(`the providers' row spans ${Math.round(box.left)}..${Math.round(box.right)}px`);
             }
 
             for (const form of (root ?? document).querySelectorAll('form')) {
@@ -85,6 +91,7 @@ public class SignInFitsAPhoneTests : AppPageTest
             }
 
             for (const element of root ? [root, ...root.querySelectorAll('*')] : [document.scrollingElement, ...document.querySelectorAll('*')]) {
+                if (element.classList.contains('providers-row')) continue;
                 const scrolls = element === document.scrollingElement || ['auto', 'scroll'].includes(getComputedStyle(element).overflowX);
                 if (scrolls && element.scrollWidth > element.clientWidth + 1) problems.push(`${element.tagName.toLowerCase()}.${[...element.classList].join('.')} scrolls sideways (${element.scrollWidth} > ${element.clientWidth}px)`);
             }

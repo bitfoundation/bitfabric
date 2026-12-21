@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Boilerplate.Shared.Features.Identity.Dtos;
+using Boilerplate.Tests.Features.Identity;
 
 namespace Boilerplate.Tests.Infrastructure;
 
@@ -69,16 +70,7 @@ public sealed record TestUser(Guid Id, string Email, string Password)
     {
         await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        // With pre-rendering on, the form is on screen before the app listens to it, and a value typed into it then is lost.
-        await page.WaitForBlazorInteractive();
-
-        // The panel enables its send button once its model holds the address, so that button says the app, not just the DOM, has it.
-        var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(Email, until: () => emailAccepted.IsEnabledAsync());
-        await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(Password);
-
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(page, Email, Password);
 
         await Assertions.Expect(page).ToHaveURLAsync(server.WebAppAddress.ToString());
     }

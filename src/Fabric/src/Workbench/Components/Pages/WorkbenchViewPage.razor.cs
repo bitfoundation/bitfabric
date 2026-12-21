@@ -523,49 +523,6 @@ public partial class WorkbenchViewPage
 
     private void OnReviewChanged() => InvokeAsync(StateHasChanged);
 
-    /// <summary>
-    /// A sign-in or sign-up button pressed in a view. Those pages aren't here, so this brings the user picker into sight, whatever
-    /// mode, tab or collapsed column was hiding it, and points at it with the rest of the screen dimmed.
-    /// </summary>
-    [JSInvokable]
-    public async Task ShowSignInGuide(string paneId)
-    {
-        store.SelectPane(paneId);
-
-        SetMode(WorkbenchModes.Browse);
-
-        if (isSmallScreen)
-        {
-            isToolsOpen = true;
-        }
-        else
-        {
-            store.ShowColumn(WorkbenchModes.ViewColumn);
-        }
-
-        StateHasChanged();
-
-        await bonboardingService.StartAsync(new BonboardingTourDefinition
-        {
-            Id = "sign-in-guide",
-            Persist = false,
-            Steps =
-            {
-                new BonboardingStepDefinition
-                {
-                    Target = BonboardingStepTarget.Anchor("sign-in"),
-                    Title = nameof(WorkbenchStrings.SignInNoteTitle),
-                    Description = nameof(WorkbenchStrings.SignInGuide),
-                    Placement = BonboardingPlacement.InlineStart,
-                    Interaction = BonboardingInteractionMode.TargetOnly,
-                    Progress = BonboardingProgressStyle.None,
-                    ShowSkip = false,
-                    DoneLabel = Localizer[nameof(WorkbenchStrings.GotIt)]
-                }
-            }
-        });
-    }
-
     /// <summary>The views the address names, or, for a bare address, the page's own (WorkbenchPageInfo.DefaultViews).</summary>
     private string ViewsQuery()
     {

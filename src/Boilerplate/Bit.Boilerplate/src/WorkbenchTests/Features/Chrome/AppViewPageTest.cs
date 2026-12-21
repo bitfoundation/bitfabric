@@ -1,6 +1,6 @@
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
-/// <summary>What the tests of the app inside a view share: its header, account menu, side menu, sign-in guide and snack bars.</summary>
+/// <summary>What the tests of the app inside a view share: its header, account menu, side menu, sign-in dialog and snack bars.</summary>
 public abstract class AppViewPageTest : WorkbenchPageTest
 {
     protected ILocator Header => View().Locator(".main-body > header:not([data-bit-callout-link])");
@@ -22,11 +22,21 @@ public abstract class AppViewPageTest : WorkbenchPageTest
 
     protected ILocator BottomBar => View().Locator("section.nav-bar");
 
-    protected ILocator SignInGuide => Page.GetByText(WorkbenchStrings.SignInGuide);
-
-    protected ILocator SignInTools => Tools.Locator("[data-bonboarding-anchor='sign-in']");
+    protected ILocator SignInTools => Tools.Locator("div.sign-in");
 
     protected ILocator UserPicker => SignInTools.GetByRole(AriaRole.Combobox);
+
+    /// <summary>The app's own sign-in dialog, by the email field of its panel.</summary>
+    protected ILocator SignInDialog => View().GetByRole(AriaRole.Dialog).GetByPlaceholder(AppStrings.EmailPlaceholder);
+
+    /// <summary>Waits until the view has moved to this page of the catalog, and the shell's address with it.</summary>
+    protected async Task ExpectTheViewOn(string pageKey)
+    {
+        await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{pageKey}([?#]|$)"));
+        await WaitForViews();
+
+        Assert.AreEqual($"/preview/{pageKey}", await View().Locator("html").EvaluateAsync<string>("() => location.pathname"));
+    }
 
     /// <summary>A message on the view's snack bar.</summary>
     protected ILocator Snack(string text) => View().Locator(".bit-snb-ttl", new() { HasText = text }).First;

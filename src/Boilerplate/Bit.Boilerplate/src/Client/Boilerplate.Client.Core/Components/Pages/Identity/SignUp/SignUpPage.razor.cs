@@ -7,6 +7,9 @@ public partial class SignUpPage
     [Parameter, SupplyParameterFromQuery(Name = "return-url")]
     public string? ReturnUrlQueryString { get; set; }
 
+    // Loaded once for the providers' row and the one-tap button: the api client carries the pre-rendered answer over, which only one call can take.
+    private string[]? externalProviders;
+
     private bool isWaiting;
     private Action? pubSubUnsubscribe;
     private AppDataAnnotationsValidator? validatorRef;
@@ -37,6 +40,24 @@ public partial class SignUpPage
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
     [AutoInject] private IIdentityController identityController = default!;
     [AutoInject] private IExternalNavigationService externalNavigationService = default!;
+
+    protected override async Task OnInitAsync()
+    {
+        await base.OnInitAsync();
+
+        if (FeatureSwitches.SignUp is false) return;
+
+        try
+        {
+            externalProviders = await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        }
+        catch
+        {
+            // The providers' row stops waiting for them; the error still reaches the app's handler.
+            externalProviders = [];
+            throw;
+        }
+    }
 
     private async Task DoSignUp()
     {

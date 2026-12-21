@@ -15,6 +15,9 @@ public partial class DeviceFrame
     /// <summary>Whether the screen shows dark content, which turns the home indicator light; null follows the Workbench's own theme.</summary>
     [Parameter] public bool? OnDarkContent { get; set; }
 
+    /// <summary>What the phone's own parts over the page follow: its dark content, or the Workbench's theme without OnDarkContent.</summary>
+    private string? Tone => OnDarkContent switch { true => "on-dark", false => null, null => "follow-theme" };
+
     /// <summary>The OnDarkContent of a view in this theme: none for System, whose view shows the Workbench's own theme.</summary>
     public static bool? IsDarkContent(WorkbenchThemeMode theme) => theme switch
     {
@@ -24,6 +27,9 @@ public partial class DeviceFrame
     };
 
     [Parameter] public string? Address { get; set; }
+
+    /// <summary>The height a phone's browser takes above and below the page, which the frame draws; none for the installed app.</summary>
+    [Parameter] public (int Top, int Bottom) BrowserBars { get; set; }
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
@@ -67,6 +73,6 @@ public partial class DeviceFrame
         var (frameWidth, frameHeight) = GetFrameSize(Device, Rotated, ShowFrame);
         var radius = ShowFrame ? Device.CornerRadius : 0;
 
-        return FormattableString.Invariant($"width:{frameWidth}px;height:{frameHeight}px;--wb-screen-w:{width}px;--wb-screen-h:{height}px;--wb-screen-r:{radius}px;--wb-bezel-l:{left}px;--wb-bezel-t:{top}px;--wb-bezel-r:{right}px;--wb-bezel-b:{bottom}px;");
+        return FormattableString.Invariant($"width:{frameWidth}px;height:{frameHeight}px;--wb-screen-w:{width}px;--wb-screen-h:{height}px;--wb-screen-r:{radius}px;--wb-bezel-l:{left}px;--wb-bezel-t:{top}px;--wb-bezel-r:{right}px;--wb-bezel-b:{bottom}px;--wb-browser-t:{BrowserBars.Top}px;--wb-browser-b:{BrowserBars.Bottom}px;--wb-status-h:{Device.GetSafeArea(Rotated).Top}px;");
     }
 }

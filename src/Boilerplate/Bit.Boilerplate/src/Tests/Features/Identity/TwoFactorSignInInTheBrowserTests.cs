@@ -93,12 +93,7 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
     {
         await page.GoToInApp(PageUrls.SignIn);
 
-        // The panel enables this button once it holds the address, so it says the app, not just the page, has it.
-        var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsEnabledAsync());
-        await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(user.Password);
-
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(page, user.Email, user.Password);
     }
 
     /// <summary>The code an authenticator app shows for the shared key: TOTP, as ASP.NET Core Identity's authenticator uses.</summary>

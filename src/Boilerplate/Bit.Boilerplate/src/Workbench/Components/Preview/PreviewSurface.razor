@@ -3,7 +3,7 @@
 @* - src/Client/Boilerplate.Client.Core/Components/Layout/MainLayout.razor *@
 @inherits WorkbenchComponentBase
 
-@if (ShowStatusBar && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
+@if (ShowStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
 }
@@ -20,6 +20,11 @@ else if (Scenario.Chrome && Page.IsIdentityPage)
     <Boilerplate.Client.Core.Components.Layout.AppShell IsIdentityPage="true">
         <PreviewPageView Page="Page" />
     </Boilerplate.Client.Core.Components.Layout.AppShell>
+
+    @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
+    @*#if (signalR == true)*@
+    <Boilerplate.Client.Core.Components.Layout.AppAiChatPanel />
+    @*#endif*@
 }
 else if (Scenario.Chrome)
 {

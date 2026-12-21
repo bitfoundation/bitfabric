@@ -77,7 +77,7 @@
                                                      IconName="@BitIconName.Signin"
                                                      Title="@AppLocalizer[nameof(AppStrings.SignIn)]"
                                                      AriaLabel="@AppLocalizer[nameof(AppStrings.SignIn)]"
-                                                     OnClick="ShowSignInNote">
+                                                     OnClick="SignIn">
                                         @AppLocalizer[nameof(AppStrings.SignIn)]
                                     </BitActionButton>
                                     @if (chromeStore.IsNavPanelToggled is false)
@@ -88,16 +88,19 @@
                                                    IconName="@(CurrentDir is BitDir.Rtl ? BitIconName.ArrowTallUpLeft : BitIconName.ArrowTallUpRight)"
                                                    Title="@AppLocalizer[nameof(AppStrings.OpenSignInPage)]"
                                                    AriaLabel="@AppLocalizer[nameof(AppStrings.OpenSignInPage)]"
-                                                   OnClick="ShowSignInNote" />
+                                                   OnClick="() => GoTo(PageUrls.SignIn)" />
                                     }
                                 </div>
-                                <BitActionButton IconOnly="chromeStore.IsNavPanelToggled"
-                                                 IconName="@BitIconName.AddFriend"
-                                                 Title="@AppLocalizer[nameof(AppStrings.SignUp)]"
-                                                 AriaLabel="@AppLocalizer[nameof(AppStrings.SignUp)]"
-                                                 OnClick="ShowSignInNote">
-                                    @AppLocalizer[nameof(AppStrings.SignUp)]
-                                </BitActionButton>
+                                @if (CanSignUp)
+                                {
+                                    <BitActionButton IconOnly="chromeStore.IsNavPanelToggled"
+                                                     IconName="@BitIconName.AddFriend"
+                                                     Title="@AppLocalizer[nameof(AppStrings.SignUp)]"
+                                                     AriaLabel="@AppLocalizer[nameof(AppStrings.SignUp)]"
+                                                     OnClick="() => GoTo(PageUrls.SignUp)">
+                                        @AppLocalizer[nameof(AppStrings.SignUp)]
+                                    </BitActionButton>
+                                }
                             }
                             @if (chromeStore.IsNavPanelToggled is false)
                             {

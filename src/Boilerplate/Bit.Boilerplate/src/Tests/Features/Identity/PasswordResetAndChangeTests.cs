@@ -44,6 +44,7 @@ public class PasswordResetAndChangeTests : AppPageTest
 
         // She sets her first password from the sign-in page's "forgot password" link, with the code mailed to her.
         await Page.GoToInApp(PageUrls.SignIn);
+        await SignInPanelUtils.UsePassword(Page);
         await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ForgotPasswordLink }).ClickAsync();
         await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
@@ -140,12 +141,7 @@ public class PasswordResetAndChangeTests : AppPageTest
     {
         await Page.GoToInApp(PageUrls.SignIn);
 
-        // The panel enables this button once it holds the address, so it says the app, not just the page, has it.
-        var emailAccepted = Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsEnabledAsync());
-        await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(password);
-
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(Page, email, password);
     }
 
     private static async Task SetPasswordHash(AppTestServer server, string email, string password)

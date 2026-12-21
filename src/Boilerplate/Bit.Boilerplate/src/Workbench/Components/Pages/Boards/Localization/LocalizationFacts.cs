@@ -315,7 +315,7 @@ public static class LocalizationFacts
         """, [2, 4, 10, 11]);
 
     public static readonly GuideExcerpt ChangeCulture = new(CultureServiceFile, """
-        public async Task ChangeCulture(string? cultureName)
+        public virtual async Task ChangeCulture(string? cultureName)
         {
             cultureName ??= CultureInfoManager.DefaultCulture.Name;
 

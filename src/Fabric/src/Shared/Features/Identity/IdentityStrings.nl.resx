@@ -368,9 +368,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Weet u zeker dat u uw account wilt verwijderen?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Hebt u geen account?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Wachtwoord vergeten</value>
   </data>
@@ -436,6 +433,15 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Meld u aan om verder te gaan</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Meld u aan of maak een account aan</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>Nieuw hier? Vul uw e-mailadres of telefoonnummer in en de code die we sturen maakt uw account aan.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>Zo maakt u een account aan</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Aanmelden met Google</value>
@@ -660,10 +666,10 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
     <value>Magic link en OTP verzenden</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
-    <value>Wachtwoord gebruiken</value>
+    <value>Met wachtwoord</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>OTP gebruiken</value>
+    <value>Met OTP</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
     <value>Geef een wachtwoord of OTP op</value>
@@ -799,12 +805,6 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>De pagina-URL moet een relatieve URL binnen de app zijn, zoals /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Eerste keer hier?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>We maken automatisch een account voor je aan.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} aan deze gebruikersgroep toevoegen</value>

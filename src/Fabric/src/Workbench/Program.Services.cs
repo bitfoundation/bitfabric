@@ -1,6 +1,8 @@
 using Bit.Belemetry;
+using Bit.Fabric.Client.Core;
 using Bit.Fabric.Shared.Features.Identity;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 
 namespace Bit.Fabric.Workbench;
 
@@ -19,6 +21,14 @@ public static partial class Program
             // Wins over Client.Core's, which only tries to add one: a view's accent color comes from its own store, not the browser.
             services.AddSingleton(new BitAccentColorConfig { Persistence = BitAccentColorPersistence.None, FirstPaintStrategy = BitAccentColorFirstPaintStrategy.None });
             services.AddClientCoreProjectServices(configuration);
+            // Each view's own, as the sign-in page's switch picks whether Google's button draws (See SignInHost).
+            services.AddScoped(sp =>
+            {
+                ClientCoreSettings settings = new();
+                configuration.Bind(settings);
+                settings.GoogleClientId = WorkbenchOneTapSignIn.PlaceholderGoogleClientId;
+                return settings;
+            });
 
             services.AddHttpContextAccessor();
             // Stand-ins for what the app's client projects provide: device features, permissions, updates, storage, sign-in state and error handling.
@@ -32,6 +42,10 @@ public static partial class Program
             services.AddScoped<WorkbenchElevation>();
             services.AddScoped<IAuthTokenProvider, WorkbenchAuthTokenProvider>();
             services.AddScoped<IIdentityController, WorkbenchIdentityController>();
+            services.AddSingleton<WorkbenchCircuitServices>();
+            services.AddScoped<CircuitHandler, WorkbenchCircuitServicesHandler>();
+            services.AddSingleton<WorkbenchOneTapSignIn>();
+            services.AddSingleton<IOneTapSignInService>(sp => sp.GetRequiredService<WorkbenchOneTapSignIn>());
             services.AddScoped(sp =>
             {
                 // Built as the app builds it, while the sign-in state itself comes from the stand-in provider above.
@@ -41,6 +55,7 @@ public static partial class Program
             });
             services.AddCascadingAuthenticationState();
             services.AddScoped<ClientExceptionHandlerBase, WorkbenchExceptionHandler>();
+            services.AddScoped<CultureService, WorkbenchCultureService>();
             services.AddScoped<SharedExceptionHandler>(sp => sp.GetRequiredService<ClientExceptionHandlerBase>());
             services.AddScoped(sp =>
             {

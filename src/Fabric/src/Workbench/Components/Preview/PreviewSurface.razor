@@ -2,7 +2,7 @@
 @* - src/Client/Bit.Fabric.Client.Core/Components/Layout/MainLayout.razor *@
 @inherits WorkbenchComponentBase
 
-@if (ShowStatusBar && Page.HasDeviceStatusBar && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
+@if (ShowStatusBar && Page.HasDeviceStatusBar && Scenario.BrowserBars == (0, 0) && Scenario.DevicePreset.IsHandheld && Scenario.DevicePreset.GetSafeArea(Scenario.Rotated).Top > 0)
 {
     <DeviceStatusBar Device="Scenario.DevicePreset" />
 }
@@ -19,6 +19,9 @@ else if (Scenario.Chrome && Page.IsIdentityPage)
     <Bit.Fabric.Client.Core.Components.Layout.AppShell IsIdentityPage="true">
         <PreviewPageView Page="Page" />
     </Bit.Fabric.Client.Core.Components.Layout.AppShell>
+
+    @* The AI chat's floating button, which the app shows over its sign-in pages too. *@
+    <Bit.Fabric.Client.Core.Components.Layout.AppAiChatPanel />
 }
 else if (Scenario.Chrome)
 {

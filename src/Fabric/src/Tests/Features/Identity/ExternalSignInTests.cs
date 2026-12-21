@@ -56,7 +56,7 @@ public class ExternalSignInTests : AppPageTest
         {
             var shownMessages = CaptureSnackBars(ctx, out var keepAlive);
 
-            var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>(panel => panel.Add(p => p.SignInPanelType, SignInPanelType.Full)));
+            var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
 
             ctx.Services.GetRequiredService<PubSubService>().Publish(ClientAppMessages.EXTERNAL_SIGN_IN_CALLBACK, FailedCallbackUrl);
             await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);

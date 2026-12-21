@@ -18,6 +18,10 @@ public partial class SignInPanel
     private SignInPanelType internalSignInPanelType;
     private readonly SignInRequestDto model = new();
     private AppDataAnnotationsValidator? validatorRef;
+    private BitTextField? emailField;
+    private BitPhoneInput? phoneField;
+    // Loaded once for the providers' row and the one-tap button: the api client carries the pre-rendered answer over, which only one call can take.
+    private string[]? externalProviders;
     private string GetSafeReturnUrl()
     {
         var returnUrl = ReturnUrl ?? ReturnUrlQueryString;
@@ -52,7 +56,7 @@ public partial class SignInPanel
     public string? ErrorQueryString { get; set; }
 
     [Parameter] public Action? OnSuccess { get; set; } // The SignInModalService will show this page as a modal dialog, and this action will be invoked when the sign-in is successful.
-    [Parameter] public SignInPanelType SignInPanelType { get; set; } // Check out SignInModalService for more details
+    [Parameter] public SignInPanelType SignInPanelType { get; set; } // Where the panel starts; its user can switch.
 
     [AutoInject] private IWebAuthnService webAuthnService = default!;
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
@@ -97,6 +101,17 @@ public partial class SignInPanel
         if (string.IsNullOrWhiteSpace(ErrorQueryString) is false)
         {
             SnackBarService.Error(Localizer[nameof(AppStrings.ExternalSignInUnknownError)]);
+        }
+
+        try
+        {
+            externalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        }
+        catch
+        {
+            // The providers' row stops waiting for them; the error still reaches the app's handler.
+            externalProviders = [];
+            throw;
         }
     }
 
@@ -325,7 +340,19 @@ public partial class SignInPanel
 
             CleanModel();
 
-            if (model.Email is null && model.PhoneNumber is null) return;
+            if (model.Email is null && model.PhoneNumber is null)
+            {
+                SnackBarService.Error(string.Format(AppStrings.RequiredAttribute_ValidationError, currentTab is SignInPanelTab.Email ? AppStrings.Email : AppStrings.PhoneNumber));
+                if (currentTab is SignInPanelTab.Email && emailField is not null)
+                {
+                    await emailField.FocusAsync();
+                }
+                else if (phoneField is not null)
+                {
+                    await phoneField.FocusAsync();
+                }
+                return;
+            }
 
             if (model.Email is not null && new EmailAddressAttribute().IsValid(model.Email) is false)
             {

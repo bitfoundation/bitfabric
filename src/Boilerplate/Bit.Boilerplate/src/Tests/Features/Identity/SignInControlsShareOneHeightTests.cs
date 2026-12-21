@@ -32,7 +32,7 @@ public class SignInControlsShareOneHeightTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await AssertOneHeight("the sign-in page", Page.Locator("form").Filter(new() { Has = EmailField(Page) }), AppStrings.Continue);
+        await AssertOneHeight("the sign-in page", Page.Locator("form").Filter(new() { Has = EmailField(Page) }), AppStrings.SendMagicLinkButtonText);
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
@@ -79,15 +79,5 @@ public class SignInControlsShareOneHeightTests : AppPageTest
         }
 
         Assert.IsEmpty(problems, $"On {where}, at {phoneWidth}px wide in {AppDesignSystems.Current.Name}, the email field is {emailHeight:0.#}px tall but {string.Join(", ", problems)}.");
-    }
-
-    /// <summary>Apple's own sign-in sheet of the iPhone app, which the one-tap button opens; never opened here.</summary>
-    private sealed class AppleSheetStandIn : IOneTapSignInService
-    {
-        public string Provider => "Apple";
-
-        public bool IsSupported => true;
-
-        public Task<(string IdToken, string? FullName)?> SignIn(CancellationToken cancellationToken) => Task.FromResult<(string, string?)?>(null);
     }
 }

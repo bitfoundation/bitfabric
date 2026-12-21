@@ -32,6 +32,7 @@ public static class TestingFacts
     public const string StorageFile = "src/Tests/Infrastructure/Services/TestStorageService.cs";
     public const string TokenProviderFile = "src/Tests/Infrastructure/Services/TestAuthTokenProvider.cs";
     public const string TestUserFile = "src/Tests/Infrastructure/TestUser.cs";
+    public const string SignInPanelUtilsFile = "src/Tests/Features/Identity/SignInPanelUtils.cs";
     public const string UnitExampleFile = "src/Tests/Features/Identity/RedirectsStayOnTheAppsOriginsTests.cs";
     public const string RuleExampleFile = "src/Tests/Features/Culture/SupportedCulturesInMainActivityTests.cs";
     public const string FastExampleFile = "src/Tests/Features/Configuration/SettingsFilesHoldNoSecretsTests.cs";
@@ -409,25 +410,29 @@ public static class TestingFacts
             }
         """, [1, 2, 10, 14, 17, 22, 28, 29]);
 
-    public static readonly GuideExcerpt SignInForm = new(TestUserFile, """
-        public async Task SignIn(IPage page, AppTestServer server)
+    public static readonly GuideExcerpt SignInForm = new(SignInPanelUtilsFile, """
+        public static async Task UsePassword(IPage page)
         {
-            await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-
-            // With pre-rendering on, the form is on screen before the app listens to it, and a value typed into it then is lost.
             await page.WaitForBlazorInteractive();
 
-            // The panel enables its send button once its model holds the address, so that button says the app, not just the DOM, has it.
-            var emailAccepted = page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText });
+            var passwordField = page.GetByPlaceholder(AppStrings.PasswordPlaceholder);
+            if (await passwordField.IsVisibleAsync())
+                return;
 
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(Email, until: () => emailAccepted.IsEnabledAsync());
-            await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(Password);
-
-            await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
-
-            await Assertions.Expect(page).ToHaveURLAsync(server.WebAppAddress.ToString());
+            await page.GetByText(AppStrings.SignInByPassword, new() { Exact = true }).ClickAsync();
+            await passwordField.WaitForAsync();
         }
-        """, [6, 9, 11]);
+
+        public static async Task FillCredentials(IPage page, string email, string password)
+        {
+            await UsePassword(page);
+
+            var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, email);
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
+
+            await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(password);
+        }
+        """, [3, 9, 17, 18]);
 
     public static readonly GuideExcerpt PageTest = new(AppPageTestFile, """
         public class AppPageTest : PageTest
@@ -650,6 +655,7 @@ public static class TestingFacts
         new(StorageFile),
         new(TokenProviderFile),
         new(TestUserFile),
+        new(SignInPanelUtilsFile),
         new(UnitExampleFile),
         new(RuleExampleFile),
         new(FastExampleFile),

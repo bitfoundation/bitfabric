@@ -49,6 +49,29 @@ public sealed partial record WorkbenchScenario
     /// <summary>Whether the device is drawn around the screen.</summary>
     public bool Frame { get; init; } = true;
 
+    /// <summary>
+    /// Whether a phone shows the page in its browser, Safari on an iPhone and Chrome on Android, whose bars take part
+    /// of the screen, rather than as the installed app or PWA.
+    /// </summary>
+    public bool Browser { get; init; }
+
+    /// <summary>The height the phone's browser takes above and below the page; none outside <see cref="Browser"/>.</summary>
+    [JsonIgnore]
+    public (int Top, int Bottom) BrowserBars
+    {
+        get
+        {
+            var device = DevicePreset;
+            if (Browser is false || device.Kind is not DeviceKind.Phone || device.IsLandscape(Rotated))
+                return (0, 0);
+
+            var (top, bottom) = device.GetSafeArea(Rotated);
+
+            // Chrome's address bar sits at the top; Safari's address bar and toolbar at the bottom.
+            return device.IsAndroid ? (top + 56, bottom) : (top, bottom + 99);
+        }
+    }
+
     /// <summary>The background of a store screenshot; null shows the page without one.</summary>
     public WorkbenchBackdrop? Backdrop { get; init; }
 
@@ -140,6 +163,7 @@ public sealed partial record WorkbenchScenario
             Device = string.Equals(device, DevicePresets.CustomKey, StringComparison.OrdinalIgnoreCase) ? DevicePresets.CustomKey : DevicePresets.Find(device).Key,
             Rotated = bool.TryParse(Read("rotated"), out var rotated) ? rotated : defaults.Rotated,
             Frame = bool.TryParse(Read("frame"), out var frame) ? frame : defaults.Frame,
+            Browser = Read("browser") is "true",
             Backdrop = Member<WorkbenchBackdrop>("backdrop"),
             Caption = caption is null ? null : caption[..Math.Min(caption.Length, MaxCaptionLength)],
             Variant = Read("variant") is { } variant && TokenRegex().IsMatch(variant) ? variant : null,
@@ -171,6 +195,7 @@ public sealed partial record WorkbenchScenario
         if (Device == DevicePresets.CustomKey) values["size"] = FormattableString.Invariant($"{DevicePreset.Width}x{DevicePreset.Height}");
         if (Rotated != defaults.Rotated) values["rotated"] = Rotated.ToString().ToLowerInvariant();
         if (Frame != defaults.Frame) values["frame"] = Frame.ToString().ToLowerInvariant();
+        if (Browser) values["browser"] = "true";
         if (Backdrop is not null) values["backdrop"] = Backdrop.Value.ToString().ToLowerInvariant();
         if (Backdrop is not null && string.IsNullOrWhiteSpace(Caption) is false) values["caption"] = Caption;
         if (Variant is not null) values["variant"] = Variant;

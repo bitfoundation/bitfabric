@@ -56,12 +56,6 @@ public partial class ChromeAppMenu
         StateHasChanged();
     }
 
-    private Task SignIn()
-    {
-        chromeStore.OpenMenu(false);
-
-        return ShowSignInNote();
-    }
 
     /// <summary>Opens the Settings page on its Profile section, as the app's link to its profile does.</summary>
     private void GoToProfile()

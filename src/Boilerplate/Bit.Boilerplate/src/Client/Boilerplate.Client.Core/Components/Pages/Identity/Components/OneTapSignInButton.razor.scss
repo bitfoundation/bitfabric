@@ -1,13 +1,41 @@
+@import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+.one-tap-bar {
+    width: 100%;
+
+    &:not(:has(*)) {
+        display: none;
+    }
+
+    // On a phone it stays at the bottom of the screen, where the thumb reaches, while the form scrolls under it.
+    @include lt-sm {
+        position: sticky;
+        bottom: 0;
+        z-index: $bit-zindex-base;
+        padding-block: calc(1.5 * #{$bit-spacing-scaling-factor}) calc(1.5 * #{$bit-spacing-scaling-factor} + #{$bit-env-inset-bottom});
+        // A modal sets it to its own surface.
+        background-color: var(--one-tap-bar-background, #{$bit-color-background-primary});
+    }
+}
+
+// While a field has focus it goes back to its place in the form, where a phone's keyboard doesn't lift it over the field.
+:root:has(input:not([type=checkbox]):focus) .one-tap-bar {
+    position: static;
+}
 
 .one-tap {
     width: 100%;
+    min-height: $bit-size-control-lg;
 }
 
 .google-button {
     width: 100%;
-    min-height: $bit-size-control-lg;
+    // Google's frame is 44px tall around its 40px button, and briefly twice that while it draws it.
+    height: max(#{$bit-size-control-lg}, 44px);
+    overflow: hidden;
     display: flex;
+    align-items: center;
     justify-content: center;
     // Google's button is a light page in a frame, and a frame inside a dark page gets a white backdrop.
     color-scheme: light;

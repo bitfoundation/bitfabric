@@ -2695,14 +2695,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>Du kan se dig omkring, skifte visning, tage skærmbilleder og skrive kommentarer. For at ændre noget andet skal en AI-agent køre arbejdsbænken.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Log ind fra fanen View</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>Vælg din bruger i fanen View, med den brugergruppe du vil have: log ind-siderne her går gennem deres trin uden at logge ind.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>Vælg din bruger her med den brugergruppe, du vil have, eller bed din agent om at bringe disse sider ind i arbejdsbænken, så tager den sig af det.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>Forstået</value>
@@ -6071,5 +6065,56 @@
     </data>
     <data name="ConsentBannerHint" xml:space="preserve">
         <value>Appens spørgsmål om privatliv, som ved et første besøg.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>I telefonens browser</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>Knap med ét tryk</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Googles knap (web)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Googles ark (Android-app)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Apples ark (iPhone-app)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>Udbydere</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple og Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>Alle syv, appen understøtter</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Kun Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>Adgangsnøgle på denne enhed</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>Nej</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>Vist som</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>Side</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>Dialog</value>
     </data>
 </root>

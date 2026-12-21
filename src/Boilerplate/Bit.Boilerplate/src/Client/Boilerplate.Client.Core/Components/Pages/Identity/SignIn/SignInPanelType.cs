@@ -1,25 +1,18 @@
 namespace Boilerplate.Client.Core.Components.Pages.Identity.SignIn;
 
 /// <summary>
-/// The layout type of the SignIn panel UI. Check out <see cref="SignInModalService"/> for more details
+/// The way the sign-in panel signs in, which its user can switch.
 /// </summary>
 public enum SignInPanelType
 {
     /// <summary>
-    /// Shows email, phone and password fields alongside with sign-in, send otp and sign-up buttons,
-    /// suitable for standalone sign-in page.
+    /// Shows the email or phone field and the button that sends a magic link and a one-time code,
+    /// where the sign-in page and the sign-in dialog start.
     /// </summary>
-    Full,
+    Otp,
 
     /// <summary>
-    /// Shows email, phone and password fields alongside with sign-in button,
-    /// suitable for sign-in modal dialog.
+    /// Shows the email or phone field and the password, with Continue.
     /// </summary>
-    Password,
-
-    /// <summary>
-    /// Shows email, phone and send otp button,
-    /// suitable for sign-in modal dialog.
-    /// </summary>
-    Otp
+    Password
 }

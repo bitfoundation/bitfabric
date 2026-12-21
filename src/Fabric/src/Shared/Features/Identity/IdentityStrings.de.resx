@@ -368,9 +368,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Sind Sie sicher, dass Sie Ihr Konto löschen möchten?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Kein Konto?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Passwort vergessen</value>
   </data>
@@ -436,6 +433,15 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Melden Sie sich an, um fortzufahren</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Melden Sie sich an oder erstellen Sie ein Konto</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>Neu hier? Geben Sie Ihre E-Mail-Adresse oder Telefonnummer ein, und der Code, den wir senden, erstellt Ihr Konto.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>So erstellen Sie ein Konto</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Mit Google anmelden</value>
@@ -660,10 +666,10 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
     <value>Magic-Link und OTP senden</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
-    <value>Passwort verwenden</value>
+    <value>Mit Passwort</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>OTP verwenden</value>
+    <value>Mit OTP</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
     <value>Geben Sie entweder ein Passwort oder eine OTP ein</value>
@@ -799,12 +805,6 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Die Seiten-URL muss eine relative URL innerhalb der App sein, z. B. /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Erstes Mal hier?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Wir erstellen automatisch ein Konto für Sie.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} zu dieser Benutzergruppe hinzufügen</value>

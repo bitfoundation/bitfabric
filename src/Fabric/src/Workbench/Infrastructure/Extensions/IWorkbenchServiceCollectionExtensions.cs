@@ -32,6 +32,7 @@ public static class IWorkbenchServiceCollectionExtensions
         public void AddWorkbenchServices(IConfiguration configuration)
         {
             services.AddScoped<WorkbenchScenarioState>();
+            services.AddScoped<WorkbenchScenarioReporter>();
             // What a link of the app's own pages opens in a view (See PreviewPage.StayInThePreview).
             services.AddScoped<WorkbenchAppLinks>();
             services.AddSingleton<WorkbenchScreenshotService>();

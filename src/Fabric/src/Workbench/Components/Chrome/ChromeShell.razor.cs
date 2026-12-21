@@ -21,6 +21,7 @@ public partial class ChromeShell
     private AppMenuSection[] menuSections = [];
 
     [AutoInject] private ChromeStore chromeStore = default!;
+    [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private AuthenticationStateProvider authenticationStateProvider = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
@@ -56,6 +57,14 @@ public partial class ChromeShell
         ScenarioState.Changed += OnScenarioChanged;
 
         await SetMenuItems();
+    }
+
+    /// <summary>Opens the app's own sign-in dialog, as the app's top bar and menu do to sign in or add an account.</summary>
+    public async Task SignIn()
+    {
+        chromeStore.OpenMenu(false);
+
+        await signInModalService.SignIn();
     }
 
     // The account actions change the view's scenario instead of calling a server.
