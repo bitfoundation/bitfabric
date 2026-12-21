@@ -324,13 +324,43 @@ public static class WorkbenchPageCatalog
                 ])
             ]
         },
-        new("sign-in",
+        new(SignInHost.PageKey,
             nameof(WorkbenchStrings.AppSignInTitle),
             nameof(WorkbenchStrings.AppSignInDescription),
             BitIconName.Signin,
-            typeof(SignInPage),
+            typeof(SignInHost),
             nameof(WorkbenchStrings.CategoryAppPages),
-            ["BitTextField", "BitOtpInput", "BitButton", "BitLink"]),
+            ["BitTextField", "BitOtpInput", "BitButton", "BitLink"])
+        {
+            AppPageType = typeof(SignInPage),
+            Switches =
+            [
+                new(SignInHost.OneTapSwitch, nameof(WorkbenchStrings.SignInSwitchOneTap),
+                [
+                    new(SignInHost.GoogleWeb, nameof(WorkbenchStrings.SignInOneTapGoogleWeb)),
+                    new(SignInHost.GoogleAndroid, nameof(WorkbenchStrings.SignInOneTapGoogleAndroid)),
+                    new(SignInHost.AppleIos, nameof(WorkbenchStrings.SignInOneTapAppleIos)),
+                    new(SignInHost.NoOneTap, nameof(WorkbenchStrings.SignInOneTapNone))
+                ]),
+                new(SignInHost.ProvidersSwitch, nameof(WorkbenchStrings.SignInSwitchProviders),
+                [
+                    new(SignInHost.FourProviders, nameof(WorkbenchStrings.SignInProvidersFour)),
+                    new(SignInHost.EveryProvider, nameof(WorkbenchStrings.SignInProvidersEvery)),
+                    new(SignInHost.GoogleOnly, nameof(WorkbenchStrings.SignInProvidersGoogleOnly)),
+                    new(SignInHost.NoProviders, nameof(WorkbenchStrings.SignInProvidersNone))
+                ]),
+                new(SignInHost.PasskeySwitch, nameof(WorkbenchStrings.SignInSwitchPasskey),
+                [
+                    new(SignInHost.PasskeyShown, nameof(WorkbenchStrings.SignInPasskeyYes)),
+                    new(SignInHost.NoPasskey, nameof(WorkbenchStrings.SignInPasskeyNo))
+                ]),
+                new(SignInHost.SurfaceSwitch, nameof(WorkbenchStrings.SignInSwitchSurface),
+                [
+                    new(SignInHost.PageSurface, nameof(WorkbenchStrings.SignInSurfacePage)),
+                    new(SignInHost.DialogSurface, nameof(WorkbenchStrings.SignInSurfaceDialog))
+                ])
+            ]
+        },
         new("sign-up",
             nameof(WorkbenchStrings.AppSignUpTitle),
             nameof(WorkbenchStrings.AppSignUpDescription),

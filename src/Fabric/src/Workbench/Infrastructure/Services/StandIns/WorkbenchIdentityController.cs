@@ -2,6 +2,7 @@ using System.Text.Json;
 using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Infrastructure.Exceptions;
+using Bit.Fabric.Workbench.Components.Pages.AppPages;
 using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
@@ -21,9 +22,6 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
                                                 IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
     : WorkbenchStandIn(scenarioState, "identity"), IIdentityController
 {
-    /// <summary>The external sign-ins an app usually offers, which the sign-in and sign-up pages show buttons for.</summary>
-    private static readonly string[] externalSchemes = ["Google", "Apple", "GitHub"];
-
     public async Task<TokenResponseDto> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken)
     {
         await ScenarioState.Save(cancellationToken);
@@ -99,7 +97,7 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
     public Task VerifyWebAuthAndSendTwoFactorToken(JsonElement clientResponse, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken) => Load("external-schemes", () => externalSchemes, () => [], cancellationToken);
+    public Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken) => Load("external-schemes", () => SignInHost.Providers(ScenarioState.Scenario), () => [], cancellationToken);
 
     private async Task<T> SignsInFromTheViewTab<T>(CancellationToken cancellationToken)
     {

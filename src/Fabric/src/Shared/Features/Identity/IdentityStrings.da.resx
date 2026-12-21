@@ -347,9 +347,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Er du sikker på, at du vil slette din konto?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Har du ikke en konto?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Glemt adgangskode</value>
   </data>
@@ -415,6 +412,15 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Log ind for at fortsætte</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Log ind eller opret en konto</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>Ny her? Skriv din e-mail eller dit telefonnummer, så opretter koden, vi sender, din konto.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>Sådan opretter du en konto</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Log ind med Google</value>
@@ -778,12 +784,6 @@ Når du har nået {0}, får ekstra logins begrænsede funktioner.</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Sidens URL skal være en relativ URL i appen, f.eks. /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Første gang her?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Vi opretter automatisk en konto til dig.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Tilføj {0} til denne brugergruppe</value>

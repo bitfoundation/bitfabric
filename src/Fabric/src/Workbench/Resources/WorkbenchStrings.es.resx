@@ -2127,14 +2127,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>Puedes explorar, cambiar de vista, hacer capturas y escribir comentarios. Para cambiar cualquier otra cosa hace falta un agente de IA que ejecute el Workbench.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Inicia sesión desde la pestaña View</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>Elige tu usuario en la pestaña View, con el grupo de usuarios que quieras: aquí las páginas de inicio de sesión recorren sus pasos sin iniciar sesión.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>Elige aquí tu usuario, con el grupo de usuarios que quieras, o pide a tu agente que traiga estas páginas al Workbench y él se encarga.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>Entendido</value>
@@ -5381,5 +5375,56 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Esta es una respuesta de ejemplo. En la app, la respuesta viene del modelo de IA del servidor, que también puede abrir páginas y cambiar el tema o el idioma.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>En el navegador del teléfono</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>Botón de un toque</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Botón de Google (web)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Hoja de Google (app de Android)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Hoja de Apple (app de iPhone)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>Ninguno</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>Proveedores</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple y Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>Los seis que admite la app</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Solo Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>Ninguno</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>Llave de acceso en este dispositivo</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>Sí</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>No</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>Se muestra como</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>Página</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>Diálogo</value>
     </data>
 </root>

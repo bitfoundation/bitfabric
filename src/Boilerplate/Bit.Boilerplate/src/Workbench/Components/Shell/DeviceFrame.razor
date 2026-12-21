@@ -7,7 +7,26 @@
         </div>
     }
 
-    <div class="screen">
+    <div class="screen@(BrowserBars != (0, 0) ? " in-browser" : null)">
+        @if (BrowserBars != (0, 0))
+        {
+            @* The phone's status bar and its browser's bars, around the page the browser leaves room for. *@
+            <div class="phone-browser-top @(Device.IsAndroid ? "chrome" : "safari") @Tone">
+                <div class="phone-status"><span>9:41</span></div>
+                @if (Device.IsAndroid)
+                {
+                    <div class="phone-browser-address-row"><span class="phone-browser-address">@Address</span></div>
+                }
+            </div>
+            <div class="phone-browser-bottom @(Device.IsAndroid ? "chrome" : "safari") @Tone">
+                @if (Device.IsAndroid is false)
+                {
+                    <span class="phone-browser-address">@Address</span>
+                    <span class="phone-browser-tools"><i></i><i></i><i></i><i></i><i></i></span>
+                }
+            </div>
+        }
+
         @ChildContent
 
         @* The camera cutout, drawn in portrait only *@
@@ -25,7 +44,7 @@
 
         @if (ShowFrame && Device.Kind is DeviceKind.Phone or DeviceKind.Foldable && Device.Cutout is not DeviceCutout.HomeButton)
         {
-            <div class="home-indicator @(OnDarkContent switch { true => "on-dark", false => null, null => "follow-theme" })"></div>
+            <div class="home-indicator @Tone"></div>
         }
     </div>
 

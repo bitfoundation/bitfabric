@@ -21,7 +21,7 @@
 
             @if (FeatureSwitches.SignUp)
             {
-                <ExternalIdentityProviders Providers="ExternalProviders" IsWaiting="isWaiting" OnClick="ExternalSignUp" />
+                <ExternalIdentityProviders Providers="externalProviders" IsWaiting="isWaiting" OnClick="ExternalSignUp" />
 
                 <EditForm Model="signUpModel" OnValidSubmit="WrapHandled(DoSignUp)" novalidate>
                     <AppDataAnnotationsValidator @ref="validatorRef" />
@@ -71,7 +71,7 @@
                             @Localizer[nameof(AppStrings.SignUp)]
                         </BitButton>
 
-                        <OneTapSignInButton IsSignUp Providers="ExternalProviders" IsWaiting="isWaiting" ReturnUrl="@ReturnUrlQueryString"
+                        <OneTapSignInButton IsSignUp Providers="externalProviders" IsWaiting="isWaiting" ReturnUrl="@ReturnUrlQueryString"
                                             OnSignInPage="WrapHandled((string url) => NavigationManager.NavigateTo(url, replace: true))" />
                     </BitStack>
                 </EditForm>

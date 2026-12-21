@@ -193,7 +193,7 @@ public static class TestingTourFacts
                 "Locators use the app's own resource strings, `AppStrings.TfaPanelTitle` and the rest, so a test follows a change of wording instead of breaking on it.",
                 "Prefer `GetByRole` and `GetByPlaceholder` to CSS selectors: they survive a change of markup, and they make the page keep its roles and labels right.",
                 "`Expect` waits and retries until its condition holds, so a test never needs a `Task.Delay`."),
-            new GuideText("With pre-rendering, the sign-in form is on screen before the app is interactive, and a value typed into it then is lost when Blazor takes over the page. `TestUser.SignIn` waits for Blazor to attach to the page, then `FillEnsuringStable` fills again until the value stays and the form's send button turns on, the sign that the app's C# holds the address:"),
+            new GuideText("With pre-rendering, the sign-in form is on screen before the app is interactive, and a value typed into it then is lost when Blazor takes over the page. `SignInPanelUtils` waits for Blazor to attach to the page and switches the panel to its password, then `FillEnsuringStable` fills again until the value stays and the forgot password link carries the address, the sign that the app's C# holds it:"),
             new GuideCode(TestingFacts.SignInForm),
             new GuideCode(TestingFacts.PageTest),
             new GuideList(

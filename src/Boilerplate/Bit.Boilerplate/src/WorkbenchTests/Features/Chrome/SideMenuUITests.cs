@@ -341,23 +341,23 @@ public class SideMenuUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task TheFootersSignInButtons_Should_PointAtTheUserPicker(WorkbenchSurface surface)
+    public async Task TheFootersSignInButtons_Should_OpenTheAppsSignInDialogAndPages(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme", "?auth=signedout");
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
+        await OpenSideMenu();
+        await Press(SideMenu.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }));
+
+        await Expect(SignInDialog).ToBeVisibleAsync();
+
+        foreach (var (name, pageKey) in new[] { (AppStrings.OpenSignInPage, "sign-in"), (AppStrings.SignUp, "sign-up") })
         {
+            await OpenWorkbench("theme", "?auth=signedout");
+
             await OpenSideMenu();
             await Press(SideMenu.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }));
 
-            await Expect(SignInGuide).ToBeVisibleAsync();
-
-            await Press(Button(WorkbenchStrings.GotIt));
-
-            await Expect(SignInGuide).ToHaveCountAsync(0);
-
-            await CloseTools();
-            await CloseSideMenu();
+            await ExpectTheViewOn(pageKey);
         }
     }
 

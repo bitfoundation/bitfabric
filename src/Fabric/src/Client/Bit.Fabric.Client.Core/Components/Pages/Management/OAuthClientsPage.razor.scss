@@ -12,4 +12,9 @@ section {
     .empty-state {
         max-width: 32rem;
     }
+
+    // Cut short with an ellipsis at the card's edge, rather than widen the page past a phone's.
+    .one-line {
+        max-width: 100%;
+    }
 }

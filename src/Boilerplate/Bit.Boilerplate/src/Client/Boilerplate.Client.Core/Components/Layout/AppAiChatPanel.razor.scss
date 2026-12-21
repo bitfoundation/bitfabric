@@ -110,3 +110,10 @@
 :root:has(.modal:not([inert])) section ::deep .open-panel-button {
     visibility: hidden;
 }
+
+// On a phone, the sign-in and sign-up pages keep their one-tap bar at the bottom of the screen, which the button would cover.
+@include lt-sm {
+    :root:has(.one-tap-bar .one-tap) section ::deep .open-panel-button {
+        visibility: hidden;
+    }
+}

@@ -21,6 +21,8 @@ public partial class ChromeShell
     private List<BitNavItem> navPanelItems = [];
 
     [AutoInject] private ChromeStore chromeStore = default!;
+    [AutoInject] private Boilerplate.Client.Core.ClientCoreSettings settings = default!;
+    [AutoInject] private SignInModalService signInModalService = default!;
     [AutoInject] private AuthenticationStateProvider authenticationStateProvider = default!;
 
     [Parameter] public WorkbenchPageInfo Page { get; set; } = default!;
@@ -32,6 +34,9 @@ public partial class ChromeShell
     public string TenantKey => chromeStore.TenantKey;
 
     public bool IsSignedIn => Auth is not WorkbenchAuthState.SignedOut;
+
+    /// <summary>Whether the app offers its sign-up page, which its menu and nav panel link to then.</summary>
+    public bool CanSignUp => settings.FeatureSwitches.SignUp;
 
     /// <summary>The demo user the view is signed in as.</summary>
     public WorkbenchDemoUser ActiveUser => WorkbenchDemoUsers.Find(Scenario.User);
@@ -48,6 +53,24 @@ public partial class ChromeShell
         ScenarioState.Changed += OnScenarioChanged;
 
         await SetNavPanelItems();
+    }
+
+    /// <summary>Opens the app's own sign-in dialog, as the app's menu and nav panel do to sign in or add an account.</summary>
+    public async Task SignIn()
+    {
+        chromeStore.OpenMenu(false);
+        chromeStore.OpenNavPanel(false);
+
+        await signInModalService.SignIn();
+    }
+
+    /// <summary>Follows the app's link to one of its pages, which the view opens when the Workbench has it (See PreviewPage).</summary>
+    public void GoTo(string pageUrl)
+    {
+        chromeStore.OpenMenu(false);
+        chromeStore.OpenNavPanel(false);
+
+        NavigationManager.NavigateTo(pageUrl);
     }
 
     // The account actions change the view's scenario instead of calling a server.

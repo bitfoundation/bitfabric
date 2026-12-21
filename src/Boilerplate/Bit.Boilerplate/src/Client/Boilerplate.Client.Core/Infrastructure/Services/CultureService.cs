@@ -17,7 +17,7 @@ public partial class CultureService
     [AutoInject] private IStringLocalizer<AppStrings> localizer = default!;
     [AutoInject] private ClientExceptionHandlerBase clientExceptionHandlerBase = default!;
 
-    public async Task ChangeCulture(string? cultureName)
+    public virtual async Task ChangeCulture(string? cultureName)
     {
         cultureName ??= CultureInfoManager.DefaultCulture.Name;
 

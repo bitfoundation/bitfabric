@@ -377,9 +377,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Êtes-vous sûr de vouloir supprimer votre compte ?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Vous n’avez pas de compte ?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Mot de passe oublié</value>
   </data>
@@ -446,6 +443,15 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Connectez-vous pour continuer</value>
   </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Connectez-vous ou créez un compte</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>Nouveau ici ? Saisissez votre adresse e-mail ou votre numéro de téléphone, et le code que nous envoyons crée votre compte.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>Comment créer un compte</value>
+  </data>
   <data name="Continue" xml:space="preserve">
     <value>Continuer</value>
   </data>
@@ -501,7 +507,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Femme</value>
   </data>
   <data name="RememberMe" xml:space="preserve">
-    <value>Se souvenir de moi ?</value>
+    <value>Rester connecté ?</value>
   </data>
   <data name="TfaTitle" xml:space="preserve">
     <value>Authentification à deux facteurs</value>
@@ -678,10 +684,10 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Envoyer le lien magique et OTP</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
-    <value>Utiliser le mot de passe</value>
+    <value>Par mot de passe</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>Utiliser OTP</value>
+    <value>Par OTP</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
     <value>Fournissez soit le mot de passe, soit OTP</value>
@@ -847,12 +853,6 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>L'URL de la page doit être une URL relative au sein de l'application, par exemple /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Première fois ici ?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Nous créerons automatiquement un compte pour vous.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Ajouter {0} à ce groupe d'utilisateurs</value>

@@ -93,11 +93,7 @@ public class TwoFactorSignInInTheBrowserTests : AppPageTest
     {
         await page.GoToInApp(PageUrls.SignIn);
 
-        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, user.Email);
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsVisibleAsync());
-        await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(user.Password);
-
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(page, user.Email, user.Password);
     }
 
     /// <summary>The code an authenticator app shows for the shared key: TOTP, as ASP.NET Core Identity's authenticator uses.</summary>

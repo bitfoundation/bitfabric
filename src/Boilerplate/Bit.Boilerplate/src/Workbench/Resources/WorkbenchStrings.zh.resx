@@ -2695,14 +2695,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>你可以浏览、切换视图、截图和写评论。要进行其他修改，需要由 AI 智能体运行 Workbench。</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>从 View 选项卡登录</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>在 View 选项卡中选择你的用户及所需的用户组：这里的登录页面会走完各个步骤，但不会真正登录。</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>请在这里选择所需用户组的用户，或让您的智能体把这些页面加入 Workbench，它会处理好。</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>知道了</value>
@@ -6071,5 +6065,56 @@
     </data>
     <data name="ConsentBannerHint" xml:space="preserve">
         <value>应用的隐私询问，就像首次访问时一样。</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>在手机浏览器中</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>一键登录按钮</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Google 按钮（网页）</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Google 弹窗（Android 应用）</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Apple 弹窗（iPhone 应用）</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>登录提供方</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google、GitHub、Apple 和 Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>应用支持的全部七个</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>仅 Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>无</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>此设备上的通行密钥</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>是</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>否</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>显示为</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>页面</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>对话框</value>
     </data>
 </root>

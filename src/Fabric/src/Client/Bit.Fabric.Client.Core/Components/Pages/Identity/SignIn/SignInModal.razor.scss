@@ -5,10 +5,13 @@ section {
     height: 100%;
     overflow: auto;
     max-height: $bit-env-height-available;
+    --one-tap-bar-background: var(--bit-Modal-background, #{$bit-color-background-primary});
 
     @include lt-sm {
         width: $bit-env-width-available;
-        height: $bit-env-height-available;
+        // Less the dialog's accent along its top edge, or the dialog scrolls the section's own height and, beside its scrollbar, its width.
+        height: calc(#{$bit-env-height-available} - var(--bit-Modal-border-width, 4px));
+        max-height: calc(#{$bit-env-height-available} - var(--bit-Modal-border-width, 4px));
     }
 }
 

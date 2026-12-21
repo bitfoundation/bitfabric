@@ -32,7 +32,7 @@ public class SignInControlsShareOneHeightTests : AppPageTest
         await Page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
 
-        await AssertOneHeight("the sign-in page", Page.Locator("form").Filter(new() { Has = EmailField(Page) }), AppStrings.Continue);
+        await AssertOneHeight("the sign-in page", Page.Locator("form").Filter(new() { Has = EmailField(Page) }), AppStrings.SendMagicLinkButtonText);
 
         await Page.GotoAsync(server.WebAppAddress.ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();

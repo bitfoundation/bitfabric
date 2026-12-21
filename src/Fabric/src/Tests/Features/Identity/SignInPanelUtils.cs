@@ -16,31 +16,42 @@ namespace Bit.Fabric.Tests.Features.Identity;
 public static class SignInPanelUtils
 {
     /// <summary>
-    /// Fills the e-mail field and does not return until the panel's model has the address. Only for the sign in panel:
-    /// other forms share nothing with it but the placeholder, and there the signal below never resolves.
+    /// Switches the panel, which starts with the magic link, to its password with the "Use Password" link. It waits for
+    /// the app to attach first: until then the panel is markup nobody is listening to, and on a cold WebAssembly boot
+    /// that lasts far longer than any fill loop can sensibly keep retrying for.
     /// </summary>
-    public static async Task FillEmail(IPage page, string email)
+    public static async Task UsePassword(IPage page)
     {
-        // Wait for the app to attach before touching anything: until then the panel is markup nobody is listening to,
-        // and on a cold WebAssembly boot that lasts far longer than any fill loop can sensibly keep retrying for.
         await page.WaitForBlazorInteractive();
 
-        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, email);
+        var passwordField = page.GetByPlaceholder(AppStrings.PasswordPlaceholder);
+        if (await passwordField.IsVisibleAsync())
+            return;
 
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder)
-                  .FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
+        await page.GetByText(AppStrings.SignInByPassword, new() { Exact = true }).ClickAsync();
+        await passwordField.WaitForAsync();
     }
 
     /// <summary>
-    /// Fills both credential fields. The e-mail goes first and carries the wait, so by the time the password is typed
-    /// the panel is known to be interactive - the password field has no signal of its own, since nothing on the panel
-    /// is gated on it.
+    /// Switches the panel to its password and fills both fields. The e-mail carries the wait, until the forgot password
+    /// link takes the address along, which only the panel's model gives it; the password field has no signal of its own.
     /// </summary>
     public static async Task FillCredentials(IPage page, string email, string password)
     {
-        await FillEmail(page, email);
+        await UsePassword(page);
+
+        var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, email);
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
 
         await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(password);
+    }
+
+    /// <summary><see cref="FillCredentials"/>, then Continue.</summary>
+    public static async Task SubmitCredentials(IPage page, string email, string password)
+    {
+        await FillCredentials(page, email, password);
+
+        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
     }
 
     /// <summary>
@@ -51,8 +62,7 @@ public static class SignInPanelUtils
     {
         await page.GotoAsync(new Uri(server.WebAppAddress, PageUrls.SignIn).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
 
-        await FillCredentials(page, email, password);
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SubmitCredentials(page, email, password);
 
         await Assertions.Expect(page).ToHaveURLAsync(new Regex($"^{Regex.Escape(server.WebAppAddress.ToString())}.*{PageUrls.Projects}$"));
         await Assertions.Expect(AppShellPage.AccountMenuButton(page, displayName)).ToBeVisibleAsync();

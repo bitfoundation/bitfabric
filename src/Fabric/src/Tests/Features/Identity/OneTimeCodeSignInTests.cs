@@ -95,6 +95,7 @@ public class OneTimeCodeSignInTests
             await linkRefused.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
             unsubscribe();
 
+            cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SignInByPassword).Click();
             cut.Find($"input[placeholder='{AppStrings.PasswordPlaceholder}']").Change(userWithAPassword.Password);
             cut.Find("form").Submit();
 
@@ -155,9 +156,7 @@ public class OneTimeCodeSignInTests
     private static IRenderedComponent<CascadingAuthenticationState> RenderSignInPanel(BunitContext ctx)
     {
         return ctx.Render<CascadingAuthenticationState>(parameters => parameters
-            .AddChildContent<SignInPanel>(panel => panel
-                .Add(p => p.SignInPanelType, SignInPanelType.Full)
-                .Add(p => p.ReturnUrl, PageUrls.Settings)));
+            .AddChildContent<SignInPanel>(panel => panel.Add(p => p.ReturnUrl, PageUrls.Settings)));
     }
 
     /// <summary>

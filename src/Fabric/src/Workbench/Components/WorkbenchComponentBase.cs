@@ -14,11 +14,11 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     [AutoInject] protected IStringLocalizer<LandingStrings> LandingLocalizer = default!;
     [AutoInject] protected NavigationManager NavigationManager = default!;
     [AutoInject] protected WorkbenchScenarioState ScenarioState = default!;
+    [AutoInject] protected WorkbenchScenarioReporter ScenarioReporter = default!;
     [AutoInject] protected BlexStatePersistor Persistor = default!;
     [AutoInject] protected WorkbenchStore WorkbenchStore = default!;
     [AutoInject] protected IJSRuntime JSRuntime = default!;
     [AutoInject] protected SnackBarService SnackBarService = default!;
-    [AutoInject] protected BitMessageBoxService MessageBoxService = default!;
     [AutoInject] protected IAuthorizationService AuthorizationService = default!;
 
     private CancellationTokenSource? cancellationTokenSource = new();
@@ -44,21 +44,6 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     /// <summary>Completes once the Blex stores hold what the browser saved for this view; at once while prerendering.</summary>
     protected Task WhenStateRestored() => IsPrerendering ? Task.CompletedTask : Persistor.WhenHydratedAsync();
 
-    /// <summary>
-    /// Says the sign-in and sign-up pages aren't here, and how to get what they would lead to: the shell points at its user
-    /// picker, and a preview opened on its own, with no shell around it, says it in a message.
-    /// </summary>
-    protected async Task ShowSignInNote()
-    {
-        if (PaneId is null)
-        {
-            await MessageBoxService.ShowInfo(Localizer[nameof(WorkbenchStrings.SignInNoteTitle)], Localizer[nameof(WorkbenchStrings.SignInNote)]);
-            return;
-        }
-
-        await JSRuntime.InvokeVoidAsync("workbench.askForSignInGuide");
-    }
-
     /// <summary>The id of the shell's pane this preview is shown in, or null outside a pane.</summary>
     protected string? PaneId => WorkbenchUrls.ReadQuery(NavigationManager.Uri, WorkbenchUrls.PaneQueryKey);
 
@@ -66,21 +51,7 @@ public partial class WorkbenchComponentBase : BlexComponentBase, IAsyncDisposabl
     /// Hands a scenario the page changed by itself (a theme or language picked in the app's chrome) to the shell.
     /// <paramref name="isApplied"/> false asks for a reload with the new scenario instead of updating the address in place.
     /// </summary>
-    protected async Task ReportScenario(WorkbenchScenario scenario, bool isApplied = true)
-    {
-        ScenarioState.Set(scenario);
-
-        var pageKey = new Uri(NavigationManager.Uri).Segments[^1].Trim('/');
-
-        try
-        {
-            await JSRuntime.InvokeVoidAsync("workbench.reportScenario", WorkbenchUrls.Preview(pageKey, scenario, PaneId), scenario.ToQueryString(), isApplied);
-        }
-        catch (JSDisconnectedException)
-        {
-            // The tab was closed or reloaded, so there is no shell left to tell.
-        }
-    }
+    protected Task ReportScenario(WorkbenchScenario scenario, bool isApplied = true) => ScenarioReporter.Report(scenario, isApplied);
 
     public virtual async ValueTask DisposeAsync()
     {

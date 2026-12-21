@@ -42,6 +42,10 @@
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[StoreRuleKey]</BitText>
             }
             <BitToggle Text="@Localizer[nameof(WorkbenchStrings.DeviceFrame)]" Value="Value.Frame" ValueChanged="(bool frame) => Update(Value with { Frame = frame })" />
+            @if (Value.DevicePreset.Kind is DeviceKind.Phone)
+            {
+                <BitToggle Text="@Localizer[nameof(WorkbenchStrings.PhoneBrowser)]" Value="Value.Browser" ValueChanged="(bool browser) => Update(Value with { Browser = browser })" />
+            }
             @if (ShowZoom)
             {
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.Zoom)]</BitText>
@@ -137,7 +141,7 @@
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.CaptionHint)]</BitText>
         }
 
-        <div class="sign-in" data-bonboarding-anchor="sign-in">
+        <div class="sign-in">
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.SignInState)]</BitText>
             <div class="segments three">
                 @foreach (var auth in Enum.GetValues<WorkbenchAuthState>())

@@ -44,10 +44,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
 
             // An api error reaches the snack bar: here, a sign-in with a wrong password.
             await page.GoToInApp(PageUrls.SignIn);
-            var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, user.Email);
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(user.Email, until: () => emailAccepted.IsVisibleAsync());
-            await page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable("not-the-password");
-            await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+            await SignInPanelUtils.SubmitCredentials(page, user.Email, "not-the-password");
             await Expect(BitSnackBarUtils.GetSnackBar(page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
 
             // Support walks a user into the dev tools with seven taps on the header's empty space; six open nothing.
@@ -95,8 +92,7 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
 
             await page.GoToInApp(PageUrls.SignIn);
             var email = MagicLinkSignInUtils.NewTestEmail();
-            var emailAccepted = MagicLinkSignInUtils.AddressAccepted(page, email);
-            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => emailAccepted.IsVisibleAsync());
+            await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
             await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
 
             // Scoped to the panel: the refusal's own message is the same title, and may reach the snack bar too.

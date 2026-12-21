@@ -279,3 +279,110 @@
 .landscape .side-button {
     display: none;
 }
+
+// A phone's browser: the page gets the screen between its bars.
+.screen.in-browser ::deep iframe {
+    position: absolute;
+    top: var(--wb-browser-t);
+    height: calc(100% - var(--wb-browser-t) - var(--wb-browser-b));
+}
+
+.phone-browser-top,
+.phone-browser-bottom {
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    position: absolute;
+    align-items: center;
+    flex-direction: column;
+    box-sizing: border-box;
+    color: #1c1c1e;
+    background: #f2f2f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+.phone-browser-top {
+    top: 0;
+    height: var(--wb-browser-t);
+}
+
+// The time sits in the status bar's own height, which a phone with a notch or an island makes taller.
+.phone-status {
+    width: 100%;
+    display: flex;
+    flex-shrink: 0;
+    font-weight: 600;
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline: 28px;
+    height: var(--wb-status-h);
+    font-size: min(15px, calc(var(--wb-status-h) * 0.6));
+}
+
+.phone-browser-address-row {
+    width: 100%;
+    height: 56px;
+    display: flex;
+    padding: 0 12px;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.phone-browser-bottom {
+    bottom: 0;
+    height: var(--wb-browser-b);
+    gap: 10px;
+    padding: 8px 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+    &.chrome {
+        border-top: 0;
+    }
+}
+
+.phone-browser-top.chrome {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.phone-browser-address {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 15px;
+    overflow: hidden;
+    align-items: center;
+    border-radius: 12px;
+    white-space: nowrap;
+    justify-content: center;
+    background: rgba(118, 118, 128, 0.16);
+}
+
+.phone-browser-tools {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+
+    i {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: rgba(0, 122, 255, 0.85);
+    }
+}
+
+.phone-browser-top.on-dark,
+.phone-browser-bottom.on-dark,
+:root[bit-theme$="dark"] .phone-browser-top.follow-theme,
+:root[bit-theme$="dark"] .phone-browser-bottom.follow-theme {
+    color: #f2f2f7;
+    background: #1c1c1e;
+}
+
+.on-dark .phone-browser-address,
+:root[bit-theme$="dark"] .follow-theme .phone-browser-address {
+    background: rgba(118, 118, 128, 0.32);
+}
+

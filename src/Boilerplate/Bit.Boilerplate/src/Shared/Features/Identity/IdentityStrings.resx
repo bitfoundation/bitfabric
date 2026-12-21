@@ -377,9 +377,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Are you sure you want to delete your account?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Don't have an account?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Forgot password</value>
   </data>
@@ -445,6 +442,15 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Sign in to continue</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Sign in or create an account</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>New here? Enter your email or phone number and the code we send creates your account.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>How to create an account</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Continue</value>
@@ -847,12 +853,6 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>The page URL must be a relative URL within the app, such as /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>First time here?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>We'll automatically create an account for you.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Add {0} to this user group</value>

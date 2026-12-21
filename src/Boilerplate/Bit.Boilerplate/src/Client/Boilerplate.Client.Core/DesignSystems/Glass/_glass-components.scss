@@ -1306,6 +1306,8 @@ $glass-activity-spokes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         background: #{glass(bg-2)};
+        // What sits on the sheet and needs its fill, such as the sign-in popup's one-tap bar, reads it here.
+        --bit-Modal-background: #{glass(bg-2)};
         box-shadow: 0 15px 50px rgb(0 0 0 / 0.18);
     }
 

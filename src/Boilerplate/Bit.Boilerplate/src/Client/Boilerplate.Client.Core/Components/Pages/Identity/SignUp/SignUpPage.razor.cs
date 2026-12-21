@@ -7,8 +7,8 @@ public partial class SignUpPage
     [Parameter, SupplyParameterFromQuery(Name = "return-url")]
     public string? ReturnUrlQueryString { get; set; }
 
-    /// <inheritdoc cref="SignIn.SignInPanel.ExternalProviders"/>
-    [PersistentState] public string[]? ExternalProviders { get; set; }
+    // Loaded once for the providers' row and the one-tap button: the api client carries the pre-rendered answer over, which only one call can take.
+    private string[]? externalProviders;
 
     private bool isWaiting;
     private Action? pubSubUnsubscribe;
@@ -45,9 +45,17 @@ public partial class SignUpPage
     {
         await base.OnInitAsync();
 
-        if (FeatureSwitches.SignUp)
+        if (FeatureSwitches.SignUp is false) return;
+
+        try
         {
-            ExternalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+            externalProviders = await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        }
+        catch
+        {
+            // The providers' row stops waiting for them; the error still reaches the app's handler.
+            externalProviders = [];
+            throw;
         }
     }
 

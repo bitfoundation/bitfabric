@@ -1,66 +1,60 @@
 @inherits AppComponentBase
 
 <section>
-    <BitStack>
-        <BitStack Horizontal Wrap Alignment="BitAlignment.Center">
-            @if (Providers is null)
-            {
-                @for (int i = 0; i < 4; i++)
-                {
-                    <BitShimmer Class="external-sign-in-placeholder" />
-                }
-            }
-            else
-            {
-                @if (Providers.Contains("Keycloak"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleKeycloak)" Title="@Localizer[nameof(AppStrings.KeycloakSignInButtonText)]">
-                        <KeycloakIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("Google"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGoogle)" Title="@Localizer[nameof(AppStrings.GoogleSignInButtonText)]">
-                        <GoogleIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("GitHub"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGitHub)" Title="@Localizer[nameof(AppStrings.GitHubSignInButtonText)]">
-                        <GitHubIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("Twitter"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleTwitter)" Title="@Localizer[nameof(AppStrings.TwitterSignInButtonText)]">
-                        <TwitterIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("Apple"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleApple)" Title="@Localizer[nameof(AppStrings.AppleSignInButtonText)]">
-                        <AppleIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("AzureAD"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleAzureAD)" Title="@Localizer[nameof(AppStrings.AzureEntraSignInButtonText)]">
-                        <AzureEntraIcon />
-                    </ExternalSignInButton>
-                }
-                @if (Providers.Contains("Facebook"))
-                {
-                    <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleFacebook)" Title="@Localizer[nameof(AppStrings.FacebookSignInButtonText)]">
-                        <FacebookIcon />
-                    </ExternalSignInButton>
-                }
-            }
-        </BitStack>
-
-        @* Drawn while the providers load too, so the form under it stays where it is once they arrive. *@
-        @if (Providers is not { Length: 0 })
+    @* One row however many there are: it scrolls sideways, with no scrollbar, rather than wrap. *@
+    <BitStack Horizontal Class="providers-row">
+        @if (Providers is null)
         {
-            <OrSeparator IsInModal="IsInModal" />
+            @for (int i = 0; i < 4; i++)
+            {
+                <BitShimmer Class="external-sign-in-placeholder" />
+            }
+        }
+        else
+        {
+            @* By how many people use each, so the ones a phone shows before the row scrolls are the most used. *@
+            @if (Providers.Contains("Google"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGoogle)" Title="@Localizer[nameof(AppStrings.GoogleSignInButtonText)]">
+                    <GoogleIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("Apple"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleApple)" Title="@Localizer[nameof(AppStrings.AppleSignInButtonText)]">
+                    <AppleIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("AzureAD"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleAzureAD)" Title="@Localizer[nameof(AppStrings.AzureEntraSignInButtonText)]">
+                    <AzureEntraIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("Facebook"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleFacebook)" Title="@Localizer[nameof(AppStrings.FacebookSignInButtonText)]">
+                    <FacebookIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("GitHub"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleGitHub)" Title="@Localizer[nameof(AppStrings.GitHubSignInButtonText)]">
+                    <GitHubIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("Twitter"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleTwitter)" Title="@Localizer[nameof(AppStrings.TwitterSignInButtonText)]">
+                    <TwitterIcon />
+                </ExternalSignInButton>
+            }
+            @if (Providers.Contains("Keycloak"))
+            {
+                <ExternalSignInButton IsWaiting="IsWaiting" OnClick="WrapHandled(HandleKeycloak)" Title="@Localizer[nameof(AppStrings.KeycloakSignInButtonText)]">
+                    <KeycloakIcon />
+                </ExternalSignInButton>
+            }
         }
     </BitStack>
 </section>

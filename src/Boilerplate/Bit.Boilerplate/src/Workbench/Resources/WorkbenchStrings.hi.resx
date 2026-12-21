@@ -2695,14 +2695,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>आप देख सकते हैं, व्यू बदल सकते हैं, स्क्रीनशॉट ले सकते हैं और टिप्पणियाँ लिख सकते हैं। कुछ और बदलने के लिए किसी AI एजेंट का Workbench चलाना ज़रूरी है।</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>View टैब से साइन इन करें</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>View टैब में अपना उपयोगकर्ता चुनें, जिस उपयोगकर्ता समूह के साथ चाहें: यहाँ साइन-इन पेज अपने चरणों से गुज़रते हैं, पर साइन इन नहीं करते।</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>यहाँ अपने मनचाहे उपयोगकर्ता समूह वाला उपयोगकर्ता चुनें, या अपने एजेंट से इन पेजों को Workbench में लाने को कहें, वह संभाल लेगा।</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>ठीक है</value>
@@ -6071,5 +6065,56 @@
     </data>
     <data name="ConsentBannerHint" xml:space="preserve">
         <value>ऐप का गोपनीयता प्रश्न, जैसे पहली बार आने पर।</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>फ़ोन के ब्राउज़र में</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>वन-टैप बटन</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Google का बटन (वेब)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Google की शीट (Android ऐप)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Apple की शीट (iPhone ऐप)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>प्रदाता</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple और Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>ऐप के सभी सात</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>केवल Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>कोई नहीं</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>इस डिवाइस पर पासकी</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>हाँ</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>नहीं</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>इस रूप में दिखे</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>पेज</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>डायलॉग</value>
     </data>
 </root>

@@ -29,13 +29,11 @@ public static class MagicLinkSignInUtils
 
     /// <summary>
     /// Shows once the sign in panel's model, not just its input, holds <paramref name="email"/>, which a value typed into
-    /// the pre-rendered panel never reaches: the sign in page's forgot password link then takes the address along, and
-    /// the dialog, which has no such link, enables its send button.
+    /// the pre-rendered panel never reaches: with the password showing, its forgot password link then takes the address
+    /// along.
     /// </summary>
     public static ILocator AddressAccepted(IPage page, string email) =>
-        page.Locator($"a[href*='email={Uri.EscapeDataString(email)}']")
-            .Or(page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText, Disabled = false }))
-            .First;
+        page.Locator($"a[href*='email={Uri.EscapeDataString(email)}']").First;
 
     /// <summary>
     /// Requests a magic link / OTP for <paramref name="email"/> through the <c>SignInPanel</c> that is already visible on
@@ -49,8 +47,8 @@ public static class MagicLinkSignInUtils
         // input is discarded when hydration swaps that subtree out.
         await page.WaitForBlazorInteractive();
 
-        var addressAccepted = AddressAccepted(page, email);
-        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email, until: () => addressAccepted.IsVisibleAsync());
+        // Pressing the button commits the field, so its debounce needs no waiting out.
+        await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText }).ClickAsync();
 

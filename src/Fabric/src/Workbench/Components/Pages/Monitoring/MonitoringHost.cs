@@ -81,14 +81,11 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
         }
     }
 
-    /// <summary>What a link of the app means here: a monitoring page in the view's settings, the sign-in note, or another language.</summary>
+    /// <summary>What a link of the app means here: a monitoring page in the view's settings, or another language.</summary>
     private Func<Task>? TranslateAppLink(Uri target)
     {
         var path = CultureSegmentRegex().Replace(target.AbsolutePath, "/").TrimEnd('/');
         var query = QueryHelpers.ParseQuery(target.Query).ToDictionary(pair => pair.Key, pair => pair.Value.ToString());
-
-        if (path is PageUrls.SignIn or PageUrls.SignUp)
-            return ShowSignInNote;
 
         if (StatusLinkRegex().Match(target.AbsolutePath) is { Success: true } statusLink)
             return () => ReportScenario(Scenario with { Culture = statusLink.Groups["culture"].Value }, isApplied: false);

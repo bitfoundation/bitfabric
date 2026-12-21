@@ -38,13 +38,10 @@ public abstract partial class SitePageHost : WorkbenchComponentBase
         linkHandler = appLinks.Add(TranslateAppLink);
     }
 
-    /// <summary>What a link of the app means here: the home page, the features page, the cost page, the bit CLI page, the Feature Audit page, the wizard, the setup page or the sign-in note; null leaves it to others.</summary>
+    /// <summary>What a link of the app means here: the home page, the features page, the cost page, the bit CLI page, the Feature Audit page, the wizard or the setup page; null leaves it to others.</summary>
     private Func<Task>? TranslateAppLink(Uri target)
     {
         var path = CultureSegmentRegex().Replace(target.AbsolutePath, string.Empty).TrimEnd('/');
-
-        if (path is PageUrls.SignIn or PageUrls.SignUp)
-            return ShowSignInNote;
 
         if (path.Length is 0)
             return Go(HomeKey);

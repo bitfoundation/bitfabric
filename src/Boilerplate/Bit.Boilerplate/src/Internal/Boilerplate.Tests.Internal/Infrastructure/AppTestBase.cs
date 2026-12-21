@@ -157,9 +157,33 @@ public abstract class AppTestBase : AppPageTest
         }
     }
 
+    /// <summary>
+    /// Switches the sign in panel, which starts with the magic link, to its password. Until the app is interactive the
+    /// link does nothing, so it is pressed again until the field shows.
+    /// </summary>
+    protected static async Task UsePassword(IPage page)
+    {
+        var passwordBox = page.GetByPlaceholder(AppStrings.PasswordPlaceholder);
+        var usePassword = page.GetByText(AppStrings.SignInByPassword, new() { Exact = true });
+        var deadline = DateTimeOffset.UtcNow + TimeSpan.FromSeconds(60);
+
+        while (await passwordBox.IsVisibleAsync() is false)
+        {
+            if (DateTimeOffset.UtcNow > deadline)
+                throw new InvalidOperationException("The sign in panel never showed its password field.");
+
+            if (await usePassword.IsVisibleAsync())
+                await usePassword.ClickAsync();
+
+            await page.WaitForTimeoutAsync(500);
+        }
+    }
+
     /// <summary>Fills the sign in form's email and password and submits it.</summary>
     protected static async Task SubmitCredentials(IPage page, string email, string password)
     {
+        await UsePassword(page);
+
         var emailBox = page.GetByPlaceholder(AppStrings.EmailPlaceholder);
 
         await emailBox.FillEnsuringStable(email);
@@ -246,6 +270,7 @@ public abstract class AppTestBase : AppPageTest
     {
         await GoToWhenInteractive(page, PageUrls.SignIn);
         await WaitUntilInteractive(page);
+        await UsePassword(page);
 
         await page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
         var passwordBox = page.GetByPlaceholder(AppStrings.PasswordPlaceholder);

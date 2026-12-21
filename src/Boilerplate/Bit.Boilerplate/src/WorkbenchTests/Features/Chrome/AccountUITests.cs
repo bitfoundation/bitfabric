@@ -119,7 +119,7 @@ public class AccountUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task AddAnotherAccount_Should_PointAtTheUserPicker(WorkbenchSurface surface)
+    public async Task AddAnotherAccount_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme");
 
@@ -127,12 +127,7 @@ public class AccountUITests : AppViewPageTest
         await Press(MenuItem(AppStrings.AddAnotherAccount));
 
         await ExpectTheAccountMenuClosed();
-        await Expect(SignInGuide).ToBeVisibleAsync();
-        await Expect(SignInTools).ToBeInViewportAsync(new() { Ratio = 1 });
-
-        await Press(Button(WorkbenchStrings.GotIt));
-
-        await Expect(SignInGuide).ToHaveCountAsync(0);
+        await Expect(SignInDialog).ToBeVisibleAsync();
     }
 
     [TestMethod, EverySurface]
@@ -189,85 +184,49 @@ public class AccountUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task EverySignInOfASignedOutMenu_Should_PointAtTheUserPicker(WorkbenchSurface surface)
+    public async Task SignInOfASignedOutMenu_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme", "?auth=signedout");
-
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
-        {
-            await OpenAccountMenu();
-            await Press(MenuItem(name));
-
-            await ExpectTheAccountMenuClosed();
-            await Expect(SignInGuide).ToBeVisibleAsync();
-
-            await Press(Button(WorkbenchStrings.GotIt));
-
-            await Expect(SignInGuide).ToHaveCountAsync(0);
-
-            await CloseTools();
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task SignInInAView_Should_BringTheUserPickerIntoSightAndPointAtIt(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?auth=signedout");
-
-        if (IsPhone is false)
-        {
-            await Page.Locator("#wb-tab-review").ClickAsync();
-            await Button(WorkbenchStrings.Tools).ClickAsync();
-            await Expect(Page.Locator("#wb-tab-review")).Not.ToBeInViewportAsync();
-        }
 
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.SignIn));
 
-        await Expect(SignInGuide).ToBeVisibleAsync();
-        await Expect(SignInTools).ToBeInViewportAsync(new() { Ratio = 1 });
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
-        }
-
-        var signedIn = SignInTools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SignedIn, Exact = true });
-
-        await Press(signedIn);
-        await Expect(signedIn).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await PickUser(WorkbenchStrings.DemoUserZahra);
-
-        await Press(Button(WorkbenchStrings.GotIt));
-
-        await Expect(SignInGuide).ToHaveCountAsync(0);
-
-        await CloseTools();
-
-        await Expect(AccountButton(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
+        await ExpectTheAccountMenuClosed();
+        await Expect(SignInDialog).ToBeVisibleAsync();
     }
 
     [TestMethod, EverySurface]
-    public async Task SignInInAPreviewAlone_Should_ExplainInAMessageBox(WorkbenchSurface surface)
+    public async Task TheSignInAndSignUpPagesOfASignedOutMenu_Should_OpenInTheView(WorkbenchSurface surface)
     {
+        foreach (var (name, pageKey) in new[] { (AppStrings.OpenSignInPage, "sign-in"), (AppStrings.SignUp, "sign-up") })
+        {
+            await OpenWorkbench("theme", "?auth=signedout");
+
+            await OpenAccountMenu();
+            await Press(MenuItem(name));
+
+            await ExpectTheViewOn(pageKey);
+        }
+    }
+
+    [TestMethod, EverySurface]
+    public async Task SignInInAPreviewAlone_Should_OpenTheAppsSignInDialogAndPage(WorkbenchSurface surface)
+    {
+        var appMenu = Page.Locator(".app-menu-card");
+
         await OpenPreview("theme", "?auth=signedout");
 
-        var note = Page.GetByText(WorkbenchStrings.SignInNote);
+        await Press(Page.Locator("header .persona").First);
+        await Press(appMenu.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }));
 
-        foreach (var name in new[] { AppStrings.SignIn, AppStrings.OpenSignInPage, AppStrings.SignUp })
-        {
-            await Press(Page.Locator("header .persona").First);
-            await Press(Page.Locator(".app-menu-card").GetByRole(AriaRole.Button, new() { Name = name, Exact = true }));
+        await Expect(Page.GetByRole(AriaRole.Dialog).GetByPlaceholder(AppStrings.EmailPlaceholder)).ToBeVisibleAsync();
 
-            await Expect(note).ToBeVisibleAsync();
+        await OpenPreview("theme", "?auth=signedout");
 
-            await Press(Page.GetByRole(AriaRole.Dialog).Filter(new() { HasText = WorkbenchStrings.SignInNote }).GetByRole(AriaRole.Button).Last);
+        await Press(Page.Locator("header .persona").First);
+        await Press(appMenu.GetByRole(AriaRole.Button, new() { Name = AppStrings.OpenSignInPage, Exact = true }));
 
-            await Expect(note).ToHaveCountAsync(0);
-        }
-
-        await Expect(SignInGuide).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(new Regex("/preview/sign-in([?#]|$)"));
     }
 
     [TestMethod, EverySurface]

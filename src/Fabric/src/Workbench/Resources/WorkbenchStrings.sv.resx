@@ -2127,14 +2127,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>Du kan titta runt, byta vy, ta skärmbilder och skriva kommentarer. För att ändra något annat måste en AI-agent köra Workbench.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Logga in från fliken View</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>Välj din användare i fliken View, med den användargrupp du vill: inloggningssidorna här går igenom sina steg utan att logga in.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>Välj din användare här, med den användargrupp du vill ha, eller be din agent att lägga till sidorna i Workbench så tar den hand om det.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>Uppfattat</value>
@@ -5381,5 +5375,56 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Det här är ett exempelsvar. I appen kommer svaret från serverns AI-modell, som också kan öppna sidor och byta tema eller språk.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>I telefonens webbläsare</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>Knapp med ett tryck</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Googles knapp (webb)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Googles ark (Android-app)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Apples ark (iPhone-app)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>Ingen</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>Leverantörer</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple och Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>Alla sex som appen stöder</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Bara Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>Inga</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>Nyckel på den här enheten</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>Nej</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>Visas som</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>Sida</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>Dialogruta</value>
     </data>
 </root>

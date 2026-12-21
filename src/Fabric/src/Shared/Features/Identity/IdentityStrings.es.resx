@@ -368,9 +368,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>¿Estás seguro de que deseas eliminar tu cuenta?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>¿No tienes una cuenta?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>¿Olvidaste tu contraseña?</value>
   </data>
@@ -436,6 +433,15 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Inicia sesión para continuar</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Inicia sesión o crea una cuenta</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>¿Eres nuevo? Escribe tu correo electrónico o tu número de teléfono y el código que te enviamos crea tu cuenta.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>Cómo crear una cuenta</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Iniciar sesión con Google</value>
@@ -799,12 +805,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>La URL de la página debe ser una URL relativa dentro de la aplicación, como /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>¿Primera vez aquí?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Crearemos automáticamente una cuenta para ti.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Agregar a {0} a este grupo de usuarios</value>

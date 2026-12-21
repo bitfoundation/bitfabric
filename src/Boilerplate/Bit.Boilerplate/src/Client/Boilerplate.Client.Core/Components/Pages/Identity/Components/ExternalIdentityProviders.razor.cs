@@ -3,7 +3,6 @@ namespace Boilerplate.Client.Core.Components.Pages.Identity.Components;
 public partial class ExternalIdentityProviders
 {
     [Parameter] public bool IsWaiting { get; set; }
-    [Parameter] public bool IsInModal { get; set; }
     [Parameter] public EventCallback<string> OnClick { get; set; }
 
     /// <summary>The providers the server offers, which the page loads for this row and its one-tap button; null while they load.</summary>

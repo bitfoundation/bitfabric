@@ -377,9 +377,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>Är du säker på att du vill ta bort ditt konto?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Har du inget konto?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>Glömt lösenord</value>
   </data>
@@ -445,6 +442,15 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>Logga in för att fortsätta</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>Logga in eller skapa ett konto</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>Ny här? Ange din e-postadress eller ditt telefonnummer, så skapar koden vi skickar ditt konto.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>Så skapar du ett konto</value>
   </data>
   <data name="Continue" xml:space="preserve">
     <value>Fortsätt</value>
@@ -847,12 +853,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>Sid-URL:en måste vara en relativ URL inom appen, till exempel /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Första gången här?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Vi skapar automatiskt ett konto åt dig.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>Lägg till {0} i den här användargruppen</value>

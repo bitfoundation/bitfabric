@@ -1,4 +1,28 @@
+@import '../../../../Styles/abstracts/_media-queries.scss';
 @import '../../../../Styles/abstracts/_bit-css-variables.scss';
+
+.one-tap-bar {
+    width: 100%;
+
+    &:not(:has(*)) {
+        display: none;
+    }
+
+    // On a phone it stays at the bottom of the screen, where the thumb reaches, while the form scrolls under it.
+    @include lt-sm {
+        position: sticky;
+        bottom: 0;
+        z-index: $bit-zindex-base;
+        padding-block: calc(1.5 * #{$bit-spacing-scaling-factor}) calc(1.5 * #{$bit-spacing-scaling-factor} + #{$bit-env-inset-bottom});
+        // A modal sets it to its own surface.
+        background-color: var(--one-tap-bar-background, #{$bit-color-background-primary});
+    }
+}
+
+// While a field has focus it goes back to its place in the form, where a phone's keyboard doesn't lift it over the field.
+:root:has(input:not([type=checkbox]):focus) .one-tap-bar {
+    position: static;
+}
 
 .one-tap {
     width: 100%;

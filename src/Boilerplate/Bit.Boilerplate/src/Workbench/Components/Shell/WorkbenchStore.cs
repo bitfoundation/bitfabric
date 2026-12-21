@@ -10,7 +10,7 @@ namespace Boilerplate.Workbench.Components.Shell;
 public partial class WorkbenchStore
 {
     // The query keys that carry a scenario; an address without any of them leaves the saved views as they are.
-    private static readonly string[] scenarioKeys = ["data", "theme", "design", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
+    private static readonly string[] scenarioKeys = ["data", "theme", "design", "culture", "chrome", "auth", "user", "device", "size", "rotated", "frame", "browser", "backdrop", "caption", "variant", "accent", "text", "motion", "vision", "panes"];
 
     [BlexState] private WorkbenchPane[] _panes = [new("1", new())];
     [BlexState] private string _selectedPaneId = "1";
@@ -298,6 +298,7 @@ public partial class WorkbenchStore
             Auth = previous.Auth != current.Auth ? current.Auth : target.Auth,
             User = previous.User != current.User ? current.User : target.User,
             Frame = previous.Frame != current.Frame ? current.Frame : target.Frame,
+            Browser = previous.Browser != current.Browser ? current.Browser : target.Browser,
             Backdrop = previous.Backdrop != current.Backdrop ? current.Backdrop : target.Backdrop,
             Caption = previous.Caption != current.Caption ? current.Caption : target.Caption,
             Variant = previous.Variant != current.Variant ? current.Variant : target.Variant,

@@ -242,14 +242,44 @@ public static class WorkbenchPageCatalog
             ]
         },
         // The app's own pages, named directly and shown on the stand-ins of their controllers (Components/Pages/AppPages/*/Data).
-        new("sign-in",
+        new(SignInHost.PageKey,
             "Sign in",
             "The app's own sign-in page: password, emailed code, passkey and the two-step code, each step on demo answers",
             BitIconName.Signin,
-            typeof(SignInPage),
+            typeof(SignInHost),
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitTextField", "BitOtpInput", "BitPivot", "BitButton"],
-            "Sign in your way"),
+            "Sign in your way")
+        {
+            AppPageType = typeof(SignInPage),
+            Switches =
+            [
+                new(SignInHost.OneTapSwitch, nameof(WorkbenchStrings.SignInSwitchOneTap),
+                [
+                    new(SignInHost.GoogleWeb, nameof(WorkbenchStrings.SignInOneTapGoogleWeb)),
+                    new(SignInHost.GoogleAndroid, nameof(WorkbenchStrings.SignInOneTapGoogleAndroid)),
+                    new(SignInHost.AppleIos, nameof(WorkbenchStrings.SignInOneTapAppleIos)),
+                    new(SignInHost.NoOneTap, nameof(WorkbenchStrings.SignInOneTapNone))
+                ]),
+                new(SignInHost.ProvidersSwitch, nameof(WorkbenchStrings.SignInSwitchProviders),
+                [
+                    new(SignInHost.FourProviders, nameof(WorkbenchStrings.SignInProvidersFour)),
+                    new(SignInHost.EveryProvider, nameof(WorkbenchStrings.SignInProvidersEvery)),
+                    new(SignInHost.GoogleOnly, nameof(WorkbenchStrings.SignInProvidersGoogleOnly)),
+                    new(SignInHost.NoProviders, nameof(WorkbenchStrings.SignInProvidersNone))
+                ]),
+                new(SignInHost.PasskeySwitch, nameof(WorkbenchStrings.SignInSwitchPasskey),
+                [
+                    new(SignInHost.PasskeyShown, nameof(WorkbenchStrings.SignInPasskeyYes)),
+                    new(SignInHost.NoPasskey, nameof(WorkbenchStrings.SignInPasskeyNo))
+                ]),
+                new(SignInHost.SurfaceSwitch, nameof(WorkbenchStrings.SignInSwitchSurface),
+                [
+                    new(SignInHost.PageSurface, nameof(WorkbenchStrings.SignInSurfacePage)),
+                    new(SignInHost.DialogSurface, nameof(WorkbenchStrings.SignInSurfaceDialog))
+                ])
+            ]
+        },
         new("sign-up",
             "Sign up",
             "The app's own sign-up page, by email or phone, with its external sign-in buttons",

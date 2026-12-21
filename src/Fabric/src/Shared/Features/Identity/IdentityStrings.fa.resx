@@ -368,9 +368,6 @@
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>آیا مطمئن هستید که می خواهید حساب خود را حذف کنید؟</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>حساب ندارید؟</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>فراموشی رمزعبور</value>
   </data>
@@ -436,6 +433,15 @@
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>برای ادامه وارد شوید</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>وارد شوید یا حساب بسازید</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>تازه آمده‌اید؟ ایمیل یا شماره تلفن خود را وارد کنید؛ کدی که می‌فرستیم حساب شما را می‌سازد.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>نحوه ساختن حساب</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>ورود با گوگل</value>
@@ -799,12 +805,6 @@
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>نشانی صفحه باید یک نشانی نسبی درون برنامه باشد، مانند /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>این اولین بار است؟</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>ما بصورت خودکار یک حساب کاربری برای شما ایجاد خواهیم کرد.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>افزودن {0} به این گروه کاربری</value>

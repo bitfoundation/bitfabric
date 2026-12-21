@@ -368,9 +368,6 @@
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>क्या आप वाकई अपना खाता हटाना चाहते हैं?</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>क्या आपके पास खाता नहीं है?</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>पासवर्ड भूल गए</value>
   </data>
@@ -436,6 +433,15 @@
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>जारी रखने के लिए साइन इन करें</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>साइन इन करें या खाता बनाएँ</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>यहाँ नए हैं? अपना ईमेल या फ़ोन नंबर डालें, और हमारा भेजा कोड आपका खाता बना देगा।</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>खाता कैसे बनाएँ</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>Google से साइन इन करें</value>
@@ -799,12 +805,6 @@
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>पेज URL ऐप के भीतर एक सापेक्ष URL होना चाहिए, जैसे /products।</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>पहली बार यहां?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>हम आपके लिए स्वचालित रूप से एक खाता बनाएंगे।</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>{0} को इस उपयोगकर्ता समूह में जोड़ें</value>

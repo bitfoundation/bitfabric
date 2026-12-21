@@ -1,0 +1,7 @@
+@* The app's sign-in page, or its dialog, with the providers and the one-tap button the switches pick. *@
+@inherits WorkbenchComponentBase
+
+@if (surface is not DialogSurface)
+{
+    <Boilerplate.Client.Core.Components.Pages.Identity.SignIn.SignInPage @key="key" />
+}

@@ -368,9 +368,6 @@
   <data name="DeleteAccountPrompt" xml:space="preserve">
     <value>هل أنت متأكد من رغبتك في حذف حسابك؟</value>
   </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>ليس لديك حساب؟</value>
-  </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
     <value>نسيت كلمة المرور</value>
   </data>
@@ -436,6 +433,15 @@
   </data>
   <data name="SignInPanelSubtitle" xml:space="preserve">
     <value>سجّل الدخول للمتابعة</value>
+  </data>
+  <data name="SignInOrCreateAccount" xml:space="preserve">
+    <value>سجّل الدخول أو أنشئ حسابًا</value>
+  </data>
+  <data name="SignInCreatesAccountHint" xml:space="preserve">
+    <value>جديد هنا؟ أدخل بريدك الإلكتروني أو رقم هاتفك، والرمز الذي نرسله يُنشئ حسابك.</value>
+  </data>
+  <data name="HowToCreateAccount" xml:space="preserve">
+    <value>كيفية إنشاء حساب</value>
   </data>
   <data name="GoogleSignInButtonText" xml:space="preserve">
     <value>تسجيل الدخول بـ Google</value>
@@ -799,12 +805,6 @@
   </data>
   <data name="InvalidPageUrl" xml:space="preserve">
     <value>يجب أن يكون عنوان الصفحة عنوانًا نسبيًا داخل التطبيق، مثل /products.</value>
-  </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>هل هذه أول مرة هنا؟</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>سنقوم تلقائيًا بإنشاء حساب لك.</value>
   </data>
   <data name="AddUserToGroupTitle" xml:space="preserve">
     <value>إضافة {0} إلى مجموعة المستخدمين هذه</value>

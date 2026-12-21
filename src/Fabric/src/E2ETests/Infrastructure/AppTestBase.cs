@@ -110,8 +110,7 @@ public abstract class AppTestBase : AppPageTest
     {
         await GoToWhenInteractive(page, PageUrls.SignIn);
 
-        await SignInPanelUtils.FillCredentials(page, account.Email, account.Password);
-        await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Continue, Exact = true }).ClickAsync();
+        await SignInPanelUtils.SubmitCredentials(page, account.Email, account.Password);
 
         await Expect(page).Not.ToHaveURLAsync(SignInPageUrl);
         await Expect(AppShellPage.AccountMenuButton(page, AppStrings.AccountMenuTitle)).ToHaveCountAsync(0);

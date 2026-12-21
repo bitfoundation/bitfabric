@@ -35,8 +35,8 @@ public sealed record WorkbenchPageInfo(string Key,
     /// <summary>True for one of the app's own pages, which the catalog names directly and the view shows on the stand-ins of its server.</summary>
     public bool IsAppPage => ComponentType.Assembly == typeof(Boilerplate.Client.Core.Components.AppComponentBase).Assembly;
 
-    /// <summary>A sign-in, sign-up or other identity page, which the app shows without its menu, as AppShell does.</summary>
-    public bool IsIdentityPage => IsAppPage && NeedsSignIn is false && ComponentType.Namespace?.Contains("Client.Core.Components.Pages.Identity", StringComparison.Ordinal) is true;
+    /// <summary>A sign-in, sign-up or other identity page, or a host of one, which the app shows without its menu, as AppShell does.</summary>
+    public bool IsIdentityPage => AppPageType is { } appPage && appPage.IsDefined(typeof(AuthorizeAttribute), inherit: true) is false && appPage.Namespace?.Contains("Client.Core.Components.Pages.Identity", StringComparison.Ordinal) is true;
 
     /// <summary>True when the page has an [Authorize] rule, so a signed-out visitor gets the not-authorized page instead.</summary>
     public bool NeedsSignIn => ComponentType.IsDefined(typeof(AuthorizeAttribute), inherit: true);

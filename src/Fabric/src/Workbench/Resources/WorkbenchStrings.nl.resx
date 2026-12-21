@@ -2127,14 +2127,8 @@
     <data name="AgentNotConnectedHint" xml:space="preserve">
         <value>Je kunt rondkijken, van weergave wisselen, schermafbeeldingen maken en opmerkingen schrijven. Om iets anders te wijzigen moet een AI-agent de Workbench uitvoeren.</value>
     </data>
-    <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Log in via het tabblad View</value>
-    </data>
     <data name="SignInNote" xml:space="preserve">
         <value>Kies je gebruiker in het tabblad View, met de gebruikersgroep die je wilt: de inlogpagina's hier doorlopen hun stappen zonder in te loggen.</value>
-    </data>
-    <data name="SignInGuide" xml:space="preserve">
-        <value>Kies hier je gebruiker, met de gebruikersgroep die je wilt, of vraag je agent deze pagina's naar de Workbench te halen, dan regelt hij het.</value>
     </data>
     <data name="GotIt" xml:space="preserve">
         <value>Begrepen</value>
@@ -5381,5 +5375,56 @@
     </data>
     <data name="AiChatSampleAnswer" xml:space="preserve">
         <value>Dit is een voorbeeldantwoord. In de app komt het antwoord van het AI-model op de server, dat ook pagina's kan openen en het thema of de taal kan wisselen.</value>
+    </data>
+    <data name="PhoneBrowser" xml:space="preserve">
+        <value>In de browser van de telefoon</value>
+    </data>
+    <data name="SignInSwitchOneTap" xml:space="preserve">
+        <value>Knop met één tik</value>
+    </data>
+    <data name="SignInOneTapGoogleWeb" xml:space="preserve">
+        <value>Knop van Google (web)</value>
+    </data>
+    <data name="SignInOneTapGoogleAndroid" xml:space="preserve">
+        <value>Venster van Google (Android-app)</value>
+    </data>
+    <data name="SignInOneTapAppleIos" xml:space="preserve">
+        <value>Venster van Apple (iPhone-app)</value>
+    </data>
+    <data name="SignInOneTapNone" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="SignInSwitchProviders" xml:space="preserve">
+        <value>Aanbieders</value>
+    </data>
+    <data name="SignInProvidersFour" xml:space="preserve">
+        <value>Google, GitHub, Apple en Microsoft</value>
+    </data>
+    <data name="SignInProvidersEvery" xml:space="preserve">
+        <value>Alle zes die de app ondersteunt</value>
+    </data>
+    <data name="SignInProvidersGoogleOnly" xml:space="preserve">
+        <value>Alleen Google</value>
+    </data>
+    <data name="SignInProvidersNone" xml:space="preserve">
+        <value>Geen</value>
+    </data>
+    <data name="SignInSwitchPasskey" xml:space="preserve">
+        <value>Passkey op dit apparaat</value>
+    </data>
+    <data name="SignInPasskeyYes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="SignInPasskeyNo" xml:space="preserve">
+        <value>Nee</value>
+    </data>
+    <data name="SignInSwitchSurface" xml:space="preserve">
+        <value>Getoond als</value>
+    </data>
+    <data name="SignInSurfacePage" xml:space="preserve">
+        <value>Pagina</value>
+    </data>
+    <data name="SignInSurfaceDialog" xml:space="preserve">
+        <value>Dialoogvenster</value>
     </data>
 </root>

@@ -19,7 +19,8 @@ public partial class SignInPanel
     private AppDataAnnotationsValidator? validatorRef;
     private BitTextField? emailField;
     private BitPhoneInput? phoneField;
-    private bool HasIdentifier => string.IsNullOrWhiteSpace(model.Email) is false || string.IsNullOrWhiteSpace(model.PhoneNumber) is false;
+    // Loaded once for the providers' row and the one-tap button: the api client carries the pre-rendered answer over, which only one call can take.
+    private string[]? externalProviders;
     private string GetSafeReturnUrl()
     {
         var returnUrl = ReturnUrl ?? ReturnUrlQueryString;
@@ -54,13 +55,7 @@ public partial class SignInPanel
     public string? ErrorQueryString { get; set; }
 
     [Parameter] public Action? OnSuccess { get; set; } // The SignInModalService will show this page as a modal dialog, and this action will be invoked when the sign-in is successful.
-    [Parameter] public SignInPanelType SignInPanelType { get; set; } // Check out SignInModalService for more details
-
-    /// <summary>
-    /// The outside providers the server offers, for the providers' row and the one-tap button. Kept from the pre-render,
-    /// so the page doesn't load them again, and move its form, as it becomes interactive.
-    /// </summary>
-    [PersistentState] public string[]? ExternalProviders { get; set; }
+    [Parameter] public SignInPanelType SignInPanelType { get; set; } // Where the panel starts; its user can switch.
 
     [AutoInject] private IWebAuthnService webAuthnService = default!;
     [AutoInject] private ILocalHttpServer localHttpServer = default!;
@@ -107,7 +102,16 @@ public partial class SignInPanel
             SnackBarService.Error(Localizer[nameof(AppStrings.ExternalSignInUnknownError)]);
         }
 
-        ExternalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        try
+        {
+            externalProviders ??= await identityController.GetSupportedExternalAuthSchemes(CurrentCancellationToken);
+        }
+        catch
+        {
+            // The providers' row stops waiting for them; the error still reaches the app's handler.
+            externalProviders = [];
+            throw;
+        }
     }
 
     private async Task HideTfaAndOtpPanels(LocationChangingContext args)

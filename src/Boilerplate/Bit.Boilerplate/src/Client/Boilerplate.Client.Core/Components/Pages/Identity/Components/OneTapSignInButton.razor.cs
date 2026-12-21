@@ -4,6 +4,7 @@ namespace Boilerplate.Client.Core.Components.Pages.Identity.Components;
 /// The one-tap button under the sign-in and sign-up pages' main button: Google's own button on the web, which shows the
 /// account's name and picture in Chrome and Edge, and the device's own sheet in the native apps (See <see cref="IOneTapSignInService"/>).
 /// Either hands the server an ID token, which answers with the sign-in page's address and its one-time code.
+/// On a phone, the button stays at the bottom of the screen.
 /// </summary>
 public partial class OneTapSignInButton
 {

@@ -60,7 +60,7 @@ public class IdTokenSignInTests
             var navigationManager = ctx.Services.GetRequiredService<NavigationManager>();
             navigationManager.NavigateTo($"{PageUrls.SignIn}?return-url={Uri.EscapeDataString(PageUrls.Settings)}");
 
-            var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>(panel => panel.Add(p => p.SignInPanelType, SignInPanelType.Full)));
+            var cut = ctx.Render<CascadingAuthenticationState>(parameters => parameters.AddChildContent<SignInPanel>());
 
             var phoneTab = cut.FindComponents<BitPivotItem>().Single(item => item.Instance.Key == nameof(SignInPanelTab.Phone)).Instance;
             await cut.InvokeAsync(() => cut.FindComponent<BitPivot>().Instance.OnChange.InvokeAsync(phoneTab));
