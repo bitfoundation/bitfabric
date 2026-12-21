@@ -162,23 +162,26 @@ window.landing = {
     // again on that load if the device is still too slow. Without any key, the browser has never downloaded the site, and
     // it only reloads.
     const reloadAfterError = () => {
-        const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
+        // Putting the hash back is best-effort: storage a browser refuses must not stop the reload
+        try {
+            const keys = Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash'));
 
-        for (const setAside of keys.filter(key => key.endsWith('.bak'))) {
-            const key = setAside.slice(0, -'.bak'.length);
-            // A hash Auto's download wrote back on this visit is the newer one
-            if (localStorage.getItem(key) === null) {
-                localStorage.setItem(key, localStorage.getItem(setAside));
+            for (const setAside of keys.filter(key => key.endsWith('.bak'))) {
+                const key = setAside.slice(0, -'.bak'.length);
+                // A hash Auto's download wrote back on this visit is the newer one
+                if (localStorage.getItem(key) === null) {
+                    localStorage.setItem(key, localStorage.getItem(setAside));
+                }
+                localStorage.removeItem(setAside);
             }
-            localStorage.removeItem(setAside);
-        }
 
-        if (keys.length > 0) {
-            // LandingClientCoordinator.StayOnBlazorServerKey
-            localStorage.removeItem('stay-on-blazor-server');
+            if (keys.length > 0) {
+                // LandingClientCoordinator.StayOnBlazorServerKey
+                localStorage.removeItem('stay-on-blazor-server');
+            }
+        } finally {
+            location.reload();
         }
-
-        location.reload();
     };
 
     document.addEventListener('click', event => {
