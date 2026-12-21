@@ -1,6 +1,6 @@
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Tests.Infrastructure.Components;
-using Boilerplate.Server.Api.Features.Identity.Resources;
+using Boilerplate.Server.Api.Resources;
 
 namespace Boilerplate.Tests.Internal.Features.Multitenancy;
 
@@ -64,7 +64,7 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
             var body = invitation.DecodedArguments();
             Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.Invite), faCulture)!, body, "The Hangfire job for the invitation must carry the Persian copy.");
             Assert.Contains("lang=\"fa-IR\"", body, "The invitation must declare fa-IR.");
-            var invitationButton = EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), faCulture)!;
+            var invitationButton = ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TenantInvitationButton), faCulture)!;
             Assert.Contains(invitationButton, body, "The invitation body must be rendered in the recipient's Persian session culture.");
 
             var invitationLink = invitation.LinkOf(invitationButton);

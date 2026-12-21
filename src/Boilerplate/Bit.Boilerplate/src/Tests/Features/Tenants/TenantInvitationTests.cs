@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Boilerplate.Shared.Features.Tenants.Dtos;
 using Boilerplate.Shared.Features.Identity.Dtos;
 using Boilerplate.Server.Api.Features.Identity.Services;
-using Boilerplate.Server.Api.Features.Identity.Resources;
+using Boilerplate.Server.Api.Resources;
 using Boilerplate.Client.Core.Components.Pages.Tenants;
 
 namespace Boilerplate.Tests.Features.Tenants;
@@ -219,9 +219,9 @@ public partial class TenantInvitationTests : AppPageTest
 
         var persian = CultureInfoManager.GetCultureInfo("fa-IR")!;
 
-        Assert.AreEqual(string.Format(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationSubject), persian)!, "Inviter Adminsson", "Contoso"), (string?)enqueuedJob.Args[2]);
+        Assert.AreEqual(string.Format(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TenantInvitationSubject), persian)!, "Inviter Adminsson", "Contoso"), (string?)enqueuedJob.Args[2]);
         Assert.IsNotNull(body);
-        Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TenantInvitationButton), persian)!, body);
+        Assert.Contains(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TenantInvitationButton), persian)!, body);
         Assert.Contains("lang=\"fa-IR\"", body, "The e-mail has to declare the language it is written in.");
     }
 

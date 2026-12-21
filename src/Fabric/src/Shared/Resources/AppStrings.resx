@@ -118,31 +118,6 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
-    <!-- .NET Validation messages -->
-    <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' and '{1}' do not match.</value>
-  </data>
-    <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>The {0} field is not a valid e-mail address.</value>
-  </data>
-    <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute must have a Length value that is greater than zero. Use MaxLength() without parameters to indicate that the string or array can have the maximum allowable length.</value>
-  </data>
-    <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>The field {0} must be a string or array type with a maximum length of '{1}'.</value>
-  </data>
-    <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>The field {0} must be a string or array type with a minimum length of '{1}'.</value>
-  </data>
-    <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>The field {0} must be between {1} and {2}.</value>
-  </data>
-    <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>The {0} field is required.</value>
-  </data>
-    <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>The {0} field is not a valid phone number.</value>
-  </data>
     <!-- Exceptions -->
     <data name="BadRequestException" xml:space="preserve">
     <value>Invalid request</value>

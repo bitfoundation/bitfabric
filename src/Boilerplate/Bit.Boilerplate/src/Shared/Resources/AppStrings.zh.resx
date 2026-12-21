@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' 和 '{1}' 不匹配。</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段不是有效的电子邮件地址。</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute 必须具有大于零的 Length 值。使用无参数的 MaxLength() 来表示字符串或数组可以具有最大允许长度。</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须是具有最大长度 '{1}' 的字符串或数组类型。</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须是具有最小长度 '{1}' 的字符串或数组类型。</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须介于 {1} 和 {2} 之间。</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段是必需的。</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段不是有效的电话号码。</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>无效请求</value>

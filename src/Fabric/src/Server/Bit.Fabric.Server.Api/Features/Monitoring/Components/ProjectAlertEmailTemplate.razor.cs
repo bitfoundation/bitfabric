@@ -1,4 +1,4 @@
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
+using Bit.Fabric.Server.Api.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Bit.Fabric.Server.Api.Features.Monitoring.Components;
@@ -8,7 +8,7 @@ public partial class ProjectAlertEmailTemplate
 {
     [Parameter] public ProjectAlertEmailModel Model { get; set; } = default!;
 
-    [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;
+    [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
 }
 
 public sealed class ProjectAlertEmailModel

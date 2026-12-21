@@ -1,4 +1,4 @@
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
+using Bit.Fabric.Server.Api.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.Emails;
@@ -24,7 +24,7 @@ public partial class EmailLayout
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;
+    [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
 
     /// <summary>
     /// The web app's logo, 94 by 63 pixels, shown at 36 by 24. The web app serves it, under a path base too; the api's own

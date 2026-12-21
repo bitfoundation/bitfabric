@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' en '{1}' komen niet overeen.</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} is geen geldig e-mailadres.</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute moet een Lengte-waarde hebben die groter is dan nul. Gebruik MaxLength() zonder parameters om aan te geven dat de tekenreeks of het array de maximale toegestane lengte kan hebben.</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} moet een tekenreeks- of arraytype zijn met een maximale lengte van '{1}'.</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} moet een tekenreeks- of arraytype zijn met een minimale lengte van '{1}'.</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} moet tussen {1} en {2} liggen.</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} is verplicht.</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>Het veld {0} is geen geldig telefoonnummer.</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>Ongeldig verzoek</value>

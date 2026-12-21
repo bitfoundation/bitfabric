@@ -6,7 +6,7 @@ public partial class AccountAlreadyExistsTemplate
 {
     [Parameter] public AccountAlreadyExistsTemplateModel Model { get; set; } = default!;
     [Parameter] public HttpContext HttpContext { get; set; } = default!;
-    [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;
+    [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
 }
 
 public partial class AccountAlreadyExistsTemplateModel

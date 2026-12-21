@@ -1,10 +1,10 @@
 @using Microsoft.Extensions.Localization
-@using Bit.Fabric.Server.Api.Features.Identity.Resources
+@using Bit.Fabric.Server.Api.Resources
 @using Bit.Fabric.Server.Api.Infrastructure.Emails
 
 <EmailLayout Title="@Localizer[nameof(AppStrings.MonitoringScansEmailSubject), Model.TeamName]"
              Preheader="@Localizer[nameof(AppStrings.MonitoringScansEmailIntro), Model.TeamName]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.ScansEmailHeading)]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.ScansEmailHeading)]"
              WebAppUrl="@Model.WebAppUrl"
              Why="@Localizer[nameof(AppStrings.MonitoringScansEmailWhy), Model.TeamName]">
     <EmailGreeting Name="@Model.DisplayName" />

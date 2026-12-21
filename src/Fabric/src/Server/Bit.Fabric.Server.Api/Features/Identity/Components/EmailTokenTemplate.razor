@@ -1,10 +1,10 @@
-<EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailSubject), Model.Token!]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailPreheader), Model.Token]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailHeading)]"
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.ConfirmEmailSubject), Model.Token!]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.ConfirmEmailPreheader), Model.Token]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.ConfirmEmailHeading)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
-             Why="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailWhy), Model.Email!]">
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.ConfirmEmailCodeIntro), Model.Email!]</EmailParagraph>
+             Why="@EmailLocalizer[nameof(ApiStrings.ConfirmEmailWhy), Model.Email!]">
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.ConfirmEmailCodeIntro), Model.Email!]</EmailParagraph>
     <EmailCode Code="@(Model.Token!)" ValidFor="@Model.ValidFor" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.ConfirmEmailButtonIntro)]</EmailParagraph>
-    <EmailButton Href="@(Model.Link!)" Text="@EmailLocalizer[nameof(EmailStrings.ConfirmEmailButton)]" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.ConfirmEmailButtonIntro)]</EmailParagraph>
+    <EmailButton Href="@(Model.Link!)" Text="@EmailLocalizer[nameof(ApiStrings.ConfirmEmailButton)]" />
 </EmailLayout>

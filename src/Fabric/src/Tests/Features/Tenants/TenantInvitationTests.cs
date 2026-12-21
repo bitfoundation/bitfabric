@@ -1,5 +1,5 @@
 using Bit.Fabric.Client.Core.Components.Pages.Tenants;
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
+using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Server.Api.Features.Identity.Services;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
@@ -208,9 +208,9 @@ public partial class TenantInvitationTests : AppPageTest
 
         var persian = CultureInfoManager.GetCultureInfo("fa-IR")!;
 
-        Assert.AreEqual(string.Format(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TeamInvitationSubject), persian)!, "Inviter Adminsson", "Contoso"), (string?)enqueuedJob.Args[2]);
+        Assert.AreEqual(string.Format(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TeamInvitationSubject), persian)!, "Inviter Adminsson", "Contoso"), (string?)enqueuedJob.Args[2]);
         Assert.IsNotNull(body);
-        Assert.Contains(EmailStrings.ResourceManager.GetString(nameof(EmailStrings.TeamInvitationButton), persian)!, body);
+        Assert.Contains(ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TeamInvitationButton), persian)!, body);
         Assert.Contains("lang=\"fa-IR\"", body, "The e-mail has to declare the language it is written in.");
     }
 

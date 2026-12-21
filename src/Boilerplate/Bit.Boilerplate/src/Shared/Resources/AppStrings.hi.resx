@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' और '{1}' मेल नहीं खाते।</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>{0} फ़ील्ड एक वैध ईमेल पता नहीं है।</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute में लंबाई मान शून्य से अधिक होना चाहिए। अधिकतम अनुमत लंबाई दर्शाने के लिए बिना पैरामीटर के MaxLength() का उपयोग करें।</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>फ़ील्ड {0} को '{1}' की अधिकतम लंबाई वाला स्ट्रिंग या ऐरे प्रकार का होना चाहिए।</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>फ़ील्ड {0} को '{1}' की न्यूनतम लंबाई वाला स्ट्रिंग या ऐरे प्रकार का होना चाहिए।</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>फ़ील्ड {0} को {1} और {2} के बीच होना चाहिए।</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>{0} फ़ील्ड आवश्यक है।</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>{0} फ़ील्ड एक वैध फ़ोन नंबर नहीं है।</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>अमान्य अनुरोध</value>

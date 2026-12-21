@@ -1,9 +1,9 @@
-<EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.TeamInvitationSubject), Model.InviterDisplayName, Model.TenantTitle]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.TeamInvitationPreheader)]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.TeamInvitationHeading), Model.TenantTitle]"
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.TeamInvitationSubject), Model.InviterDisplayName, Model.TenantTitle]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.TeamInvitationPreheader)]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.TeamInvitationHeading), Model.TenantTitle]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
-             Why="@EmailLocalizer[nameof(EmailStrings.TeamInvitationWhy), Model.InviterDisplayName]">
+             Why="@EmailLocalizer[nameof(ApiStrings.TeamInvitationWhy), Model.InviterDisplayName]">
     <EmailGreeting Name="@Model.DisplayName" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.TeamInvitationBody), Model.InviterDisplayName, Model.TenantTitle]</EmailParagraph>
-    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(EmailStrings.TeamInvitationButton)]" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.TeamInvitationBody), Model.InviterDisplayName, Model.TenantTitle]</EmailParagraph>
+    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(ApiStrings.TeamInvitationButton)]" />
 </EmailLayout>

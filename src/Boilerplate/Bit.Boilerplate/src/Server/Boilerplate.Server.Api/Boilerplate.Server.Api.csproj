@@ -5,8 +5,7 @@
         <Features Condition=" '$(framework)' != 'net10.0' ">$(Features);runtime-async=on</Features>
         <UserSecretsId>AC87AA5B-4B37-4E52-8468-2D5DF24AF256</UserSecretsId>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
-        <StringsClassName>EmailStrings</StringsClassName>
-        <StringsFolder>Features\Identity\Resources</StringsFolder>
+        <StringsClassName>ApiStrings</StringsClassName>
         <StaticWebAssetProjectMode Condition=" '$(api)' == 'Integrated' OR '$(api)' == ''">Default</StaticWebAssetProjectMode>
     </PropertyGroup>
 
@@ -35,7 +34,7 @@
         <Using Include="Boilerplate.Server.Api.Features.Identity.Models" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Services" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.HealthChecks" />
-        <Using Include="Boilerplate.Server.Api.Features.Identity.Resources" />
+        <Using Include="Boilerplate.Server.Api.Resources" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Components" />
         <Using Include="Boilerplate.Server.Api.Features.Audit" />
         <Using Include="Boilerplate.Shared.Features.Audit" />

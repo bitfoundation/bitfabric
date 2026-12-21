@@ -42,7 +42,7 @@ public class ResxDuplicateKeyTests
     /// <summary>
     /// The resource families and every locale of each, resolved from disk rather than listed, so a new locale is
     /// covered the day it is added. Shared's parts of <c>AppStrings</c> live in its feature folders, and
-    /// <c>EmailStrings</c> is globbed through <c>src/Server/*</c> because the project directory carries the generated
+    /// <c>ApiStrings</c>' are globbed through <c>src/Server/*</c> because the project directory carries the generated
     /// project's name in every configuration but this one.
     /// </summary>
     private static IEnumerable<string> ResourceFiles()
@@ -53,7 +53,7 @@ public class ResxDuplicateKeyTests
         [
             .. SourceFiles(Path.Combine(templateRoot, "src", "Shared"), "*Strings.resx"),
             Path.Combine(templateRoot, "src", "Workbench", "Resources", "WorkbenchStrings.resx"),
-            .. SourceFiles(Path.Combine(templateRoot, "src", "Server"), "EmailStrings.resx"),
+            .. SourceFiles(Path.Combine(templateRoot, "src", "Server"), "*Strings.resx"),
             .. SourceFiles(Path.Combine(templateRoot, "src", "LandingPage"), "*Strings.resx")
         ];
 

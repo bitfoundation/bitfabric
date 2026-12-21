@@ -1,11 +1,11 @@
-<EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.OtpCodeSubject), Model.Token]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.OtpPreheader), Model.Token]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.OtpHeading)]"
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.OtpCodeSubject), Model.Token]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.OtpPreheader), Model.Token]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.OtpHeading)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
-             Why="@EmailLocalizer[nameof(EmailStrings.OtpWhy)]">
+             Why="@EmailLocalizer[nameof(ApiStrings.OtpWhy)]">
     <EmailGreeting Name="@Model.DisplayName" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.OtpCodeIntro)]</EmailParagraph>
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.OtpCodeIntro)]</EmailParagraph>
     <EmailCode Code="@Model.Token" ValidFor="@Model.ValidFor" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.OtpButtonIntro)]</EmailParagraph>
-    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(EmailStrings.SignInButton)]" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.OtpButtonIntro)]</EmailParagraph>
+    <EmailButton Href="@Model.Link" Text="@EmailLocalizer[nameof(ApiStrings.SignInButton)]" />
 </EmailLayout>

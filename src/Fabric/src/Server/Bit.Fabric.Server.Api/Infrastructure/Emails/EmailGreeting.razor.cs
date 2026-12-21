@@ -1,4 +1,4 @@
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
+using Bit.Fabric.Server.Api.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Bit.Fabric.Server.Api.Infrastructure.Emails;
@@ -8,5 +8,5 @@ public partial class EmailGreeting
 {
     [Parameter] public string? Name { get; set; }
 
-    [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;
+    [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
 }
