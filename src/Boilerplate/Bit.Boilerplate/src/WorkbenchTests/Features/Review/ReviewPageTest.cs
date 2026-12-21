@@ -18,6 +18,8 @@ public abstract class ReviewPageTest : WorkbenchPageTest
 
     protected ILocator AgentLine => Tools.Locator(".agent");
 
+    protected ILocator SetByLine => Tools.GetByText(new Regex($"^{Regex.Escape(WorkbenchStrings.PageStatusSetBy[..WorkbenchStrings.PageStatusSetBy.IndexOf('{')])}"));
+
     protected ILocator ToolsButton(string name) => Tools.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     protected ILocator Pin(string threadId) => View().Locator($".wb-pin[data-id='{threadId}']");

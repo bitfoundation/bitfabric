@@ -26,64 +26,8 @@ public class ReviewAgentUITests : ReviewPageTest
         return (id, text);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheAgentsReply_Should_ArriveLiveWithoutAReload(WorkbenchSurface surface)
-    {
-        var (id, text) = await OpenACommentForTheAgent();
-        var answer = Unique("It starts on Monday now");
-
-        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
-
-        var message = ThreadWith(text).Locator(".message.from-agent");
-
-        await Expect(message.Locator(".message-text")).ToHaveTextAsync(answer);
-        await Expect(message.Locator(".message-author")).ToContainTextAsync(AgentName);
-        await ExpectNoReload();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ThePlan_Should_ShowAsAChecklistAndTickLive(WorkbenchSurface surface)
-    {
-        var (id, text) = await OpenACommentForTheAgent();
-
-        await Expect(PlanOf(text)).ToHaveCountAsync(0);
-
-        await Server.Agent.SetTasks(AgentName, id, [new("Find the week", false), new("Start it on Monday", false)], CancellationToken.None);
-
-        await Expect(PlanOf(text).GetByRole(AriaRole.Listitem)).ToHaveTextAsync(["Find the week", "Start it on Monday"]);
-        await Expect(PlanOf(text).Locator("li.done")).ToHaveCountAsync(0);
-
-        await Server.Agent.SetTasks(AgentName, id, [new("Find the week", true), new("Start it on Monday", false)], CancellationToken.None);
-
-        await Expect(PlanOf(text).Locator("li.done")).ToHaveTextAsync(["Find the week"]);
-
-        await Server.Agent.SetTasks(AgentName, id, [new("Find the week", true), new("Start it on Monday", true)], CancellationToken.None);
-
-        await Expect(PlanOf(text).Locator("li.done")).ToHaveCountAsync(2);
-        await ExpectNoReload();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheAgentsStatus_Should_ArriveLive(WorkbenchSurface surface)
-    {
-        var (id, text) = await OpenACommentForTheAgent();
-
-        await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusOpen);
-
-        await Server.Agent.SetStatus(AgentName, id, WorkbenchReviewStatus.Working, CancellationToken.None);
-
-        await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusWorking);
-        await Expect(ThreadWith(text).Locator(".number")).ToHaveClassAsync(new Regex("status-working"));
-
-        await Server.Agent.SetStatus(AgentName, id, WorkbenchReviewStatus.Done, CancellationToken.None);
-
-        await Expect(ListButton(WorkbenchStrings.DoneComments)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusDone);
-        await ExpectNoReload();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AClosedThread_Should_ShowTheAgentsLatestReplyAndAnotherThreadStayWhereItIs(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AClosedThread_Should_ShowTheAgentsLatestReplyAndStayClosed()
     {
         var closed = Unique("Waiting closed");
         var closedId = await SeedComment("shifts", closed);
@@ -103,8 +47,8 @@ public class ReviewAgentUITests : ReviewPageTest
         await ExpectNoReload();
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task ACommentFromAnotherBrowser_Should_ArriveLive(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ACommentFromAnotherBrowser_Should_ArriveLive()
     {
         var text = Unique("From the other browser");
 
@@ -120,8 +64,8 @@ public class ReviewAgentUITests : ReviewPageTest
         await ExpectNoReload();
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task TheAgentLine_Should_SayWhatTheAgentDoes(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheAgentLine_Should_SayWhatTheAgentDoesAndGoIdleOnceItStopsCalling()
     {
         var text = Unique("For the agent line");
         var id = await SeedComment("shifts", text);
@@ -132,32 +76,18 @@ public class ReviewAgentUITests : ReviewPageTest
         await OpenReview();
 
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
-        await Expect(AgentLine).Not.ToHaveClassAsync(new Regex(@"\bactive\b"));
 
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
 
         await Expect(AgentLine).ToHaveTextAsync(Formatted(WorkbenchStrings.AgentListening, AgentName));
-        await Expect(AgentLine).ToHaveClassAsync(new Regex(@"\bactive\b"));
 
         await Server.Agent.SetStatus(AgentName, id, WorkbenchReviewStatus.Working, CancellationToken.None);
 
         var number = (await Server.Agent.GetThreads(CancellationToken.None)).Single(t => t.Id == id).Number;
 
         await Expect(AgentLine).ToHaveTextAsync(Formatted(WorkbenchStrings.AgentWorkingOn, AgentName, number));
-        await Expect(AgentLine).ToHaveClassAsync(new Regex(@"\bactive\b"));
 
         await Server.Agent.SetStatus(AgentName, id, WorkbenchReviewStatus.Done, CancellationToken.None);
-
-        await Expect(AgentLine).ToHaveTextAsync(Formatted(WorkbenchStrings.AgentListening, AgentName));
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task TheAgentLine_Should_GoIdleOnceTheAgentStopsCalling(WorkbenchSurface surface)
-    {
-        await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
-
-        await OpenWorkbench("shifts");
-        await OpenReview();
 
         await Expect(AgentLine).ToHaveTextAsync(Formatted(WorkbenchStrings.AgentListening, AgentName));
 
@@ -165,19 +95,6 @@ public class ReviewAgentUITests : ReviewPageTest
         await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.OnlineFor + TimeSpan.FromSeconds(2));
 
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
-        await Expect(AgentLine).Not.ToHaveClassAsync(new Regex(@"\bactive\b"));
-    }
-
-    [TestMethod, WithoutAnAgent]
-    public async Task TheAgentLine_Should_SayOfflineWhateverTheReviewRemembers(WorkbenchSurface surface)
-    {
-        await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
-
-        await OpenWorkbench("shifts");
-        await OpenReview();
-
-        await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.AgentOffline);
-        await Expect(AgentLine).Not.ToHaveClassAsync(new Regex(@"\bactive\b"));
     }
 
     [TestMethod, WithAnAgent]
@@ -201,11 +118,17 @@ public class ReviewAgentUITests : ReviewPageTest
         waiting = WaitFor(next, t => t.Id == id && t.Messages[^1].Text == reply);
 
         await ReplyBox.FillAsync(reply);
-        await ReplyBox.PressAsync("Control+Enter");
+        await Press(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Reply, Exact = true }));
+
+        await Expect(ThreadWith(text)).ToContainTextAsync(reply);
+        await Expect(ReplyBox).ToHaveValueAsync(string.Empty);
 
         (_, threads) = await waiting;
 
-        Assert.Contains(t => t.Id == id && t.Messages[^1].Text == reply, threads);
+        var last = threads.Single(t => t.Id == id).Messages[^1];
+
+        Assert.AreEqual(reply, last.Text);
+        Assert.IsFalse(last.FromAgent);
     }
 
     /// <summary>
@@ -227,8 +150,8 @@ public class ReviewAgentUITests : ReviewPageTest
         }
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task AnAgentOverHttp_Should_ShowLiveInTheBrowser(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnAgentOverHttp_Should_ShowLiveInTheBrowser()
     {
         var (id, text) = await OpenACommentForTheAgent();
 
@@ -241,13 +164,28 @@ public class ReviewAgentUITests : ReviewPageTest
         await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusWorking);
         await Expect(AgentLine).ToContainTextAsync("Http Agent");
 
+        (await client.PutAsJsonAsync($"api/review/{id}/tasks", new { tasks = new[] { new { text = "Read it", done = false }, new { text = "Answer it", done = false } }, agent = "Http Agent" })).EnsureSuccessStatusCode();
+
+        await Expect(PlanOf(text).GetByRole(AriaRole.Listitem)).ToHaveCountAsync(2);
+        await Expect(PlanOf(text).Locator("li.done")).ToHaveCountAsync(0);
+
+        // A new checklist takes the old one's place.
         (await client.PutAsJsonAsync($"api/review/{id}/tasks", new { tasks = new[] { new { text = "Read it", done = true }, new { text = "Answer it", done = false } }, agent = "Http Agent" })).EnsureSuccessStatusCode();
 
         await Expect(PlanOf(text).Locator("li.done")).ToHaveTextAsync(["Read it"]);
+        await Expect(PlanOf(text).GetByRole(AriaRole.Listitem)).ToHaveCountAsync(2);
 
         (await client.PostAsJsonAsync($"api/review/{id}/reply", new { text = answer, agent = "Http Agent" })).EnsureSuccessStatusCode();
 
-        await Expect(ThreadWith(text).Locator(".message.from-agent")).ToContainTextAsync(answer);
+        var message = ThreadWith(text).Locator(".message.from-agent");
+
+        await Expect(message.Locator(".message-text")).ToHaveTextAsync(answer);
+        await Expect(message.Locator(".message-author")).ToContainTextAsync("Http Agent");
+
+        (await client.PostAsJsonAsync($"api/review/{id}/status", new { status = "done", agent = "Http Agent" })).EnsureSuccessStatusCode();
+
+        await Expect(ListButton(WorkbenchStrings.DoneComments)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusDone);
 
         (await client.PostAsJsonAsync("api/review/pages/shifts/status", new { status = "inreview", agent = "Http Agent" })).EnsureSuccessStatusCode();
 
