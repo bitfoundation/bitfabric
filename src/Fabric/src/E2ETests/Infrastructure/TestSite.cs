@@ -17,6 +17,9 @@ public static class TestSite
 
     private static readonly string[] addressKeys = ["TestSite:WebApp", "TestSite:Api", "TestSite:LandingPage", "TestSite:WindowsUpdateFeed"];
 
+    /// <summary>The categories a test needs to run against Production: it neither signs in nor changes data, or it never reaches the deployment.</summary>
+    private static readonly string[] productionCategories = [TestCategories.ReadOnly, TestCategories.Unit];
+
     public static IConfiguration Configuration { get; } = Load();
 
     public static Uri WebApp { get; } = Address("TestSite:WebApp");
@@ -75,7 +78,7 @@ public static class TestSite
     }
 
     /// <summary>Whether any address, the app id or the environment of <paramref name="configuration"/> is bitfabric.co's Production.</summary>
-    private static bool NamesProduction(IConfiguration configuration)
+    public static bool NamesProduction(IConfiguration configuration)
     {
         return addressKeys.Any(key => productionHosts.Contains(Address(configuration, key).Host, StringComparer.OrdinalIgnoreCase))
             || string.Equals(configuration["TestSite:AppId"], productionAppId, StringComparison.OrdinalIgnoreCase)
@@ -83,9 +86,12 @@ public static class TestSite
     }
 
     /// <summary>Called before every test: against Production, a test that signs in or changes data is stopped before it starts.</summary>
-    public static void EnsureMayRun(IEnumerable<string> categories)
+    public static void EnsureMayRun(IEnumerable<string> categories) => EnsureMayRun(Configuration, categories);
+
+    /// <inheritdoc cref="EnsureMayRun(IEnumerable{string})"/>
+    public static void EnsureMayRun(IConfiguration configuration, IEnumerable<string> categories)
     {
-        if (IsProduction && categories.Contains(TestCategories.ReadOnly, StringComparer.OrdinalIgnoreCase) is false)
+        if (NamesProduction(configuration) && categories.Intersect(productionCategories, StringComparer.OrdinalIgnoreCase).Any() is false)
             throw new InvalidOperationException($"This run is against bitfabric.co's Production, where only the tests of the {TestCategories.ReadOnly} category run: the others sign in or change data (See RunTests.bat).");
     }
 
