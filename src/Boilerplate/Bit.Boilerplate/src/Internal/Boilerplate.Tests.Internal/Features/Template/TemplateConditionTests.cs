@@ -14,6 +14,7 @@ public class TemplateConditionTests
     /// The template engine reads a parenthesized group that follows <c>&amp;&amp;</c> or <c>||</c> as if it had no parentheses:
     /// <c>multitenant == true &amp;&amp; (module == "Admin" || module == "Sales")</c> keeps its block in a Sales project made
     /// without multi-tenancy. A group that opens the condition is read correctly.
+    /// Reported as https://github.com/dotnet/templating/issues/10593.
     /// </summary>
     [TestMethod]
     public void EveryTemplateCondition_Should_OpenWithItsGroup()
