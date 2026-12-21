@@ -9,15 +9,15 @@
 
 @{
     RenderFragment navBarOptions = @<text>
-        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="#home" />
+        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Home)]" IconName="@BitIconName.Home" Url="@PageUrl("home", "#home")" />
 
         @*#if (offlineDb == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="#offline-todo" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.OfflineTodoTitle)]" IconName="@BitIconName.ToDoLogoOutline" Url="@PageUrl("offline-todo", "#offline-todo")" />
         </AuthorizeView>
         @*#elseif (sample == true)*@
         <AuthorizeView Policy="@AppFeatures.Todo.Todo_Manage_Self">
-            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="#todo" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Todo)]" IconName="@BitIconName.ToDoLogoInverse" Url="@PageUrl("todo", "#todo")" />
         </AuthorizeView>
         @*#endif*@
 
@@ -29,8 +29,8 @@
         </AuthorizeView>
         <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
             <AuthorizeView Policy="@AuthPolicies.TENANT_SELECTED" Context="_">
-                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
-                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
+                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@PageUrl("categories", "#categories")" />
+                <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@PageUrl("product-history", "#products")" />
             </AuthorizeView>
         </AuthorizeView>
         @*#elseif (module == "Admin")*@
@@ -38,12 +38,12 @@
             <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Dashboard)]" IconName="@BitIconName.BarChartVerticalFill" Url="@PageUrl("dashboard", "#dashboard")" />
         </AuthorizeView>
         <AuthorizeView Policy="@AppFeatures.AdminPanel.ProductCatalog_View">
-            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="#categories" />
-            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="#products" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Categories)]" IconName="@BitIconName.BuildQueue" Url="@PageUrl("categories", "#categories")" />
+            <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Products)]" IconName="@BitIconName.Product" Url="@PageUrl("product-history", "#products")" />
         </AuthorizeView>
         @*#endif*@
 
-        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="#terms" />
+        <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Terms)]" IconName="@BitIconName.EntityExtraction" Url="@PageUrl("terms", "#terms")" />
 
         @*#if (module != "Admin" && sample != true && offlineDb != true)*@
         <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.About)]" IconName="@BitIconName.Info" Url="#about" />

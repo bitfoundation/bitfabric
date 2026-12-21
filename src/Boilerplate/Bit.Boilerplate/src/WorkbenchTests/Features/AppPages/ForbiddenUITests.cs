@@ -48,16 +48,13 @@ public class ForbiddenUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task SignInAsDifferentUser_Should_MoveToTheNextUserAndOpenThePage(WorkbenchSurface surface)
+    public async Task SignInAsDifferentUser_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
     {
         await OpenWorkbench("dashboard", "?user=2");
 
         await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.SignInAsDifferentUser, Exact = true }));
 
-        await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
-        await Expect(Page).Not.ToHaveURLAsync(new Regex("user="));
-        await Expect(Figures).ToBeVisibleAsync();
-        await Expect(Forbidden).ToHaveCountAsync(0);
+        await Expect(View().GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText, Exact = true })).ToBeVisibleAsync();
     }
 
     [TestMethod, EverySurface]
@@ -66,7 +63,7 @@ public class ForbiddenUITests : AppViewPageTest
         await OpenWorkbench("dashboard", "?user=2");
 
         await Expect(Forbidden).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.TryRemovingOtherSessions, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Link, new() { Name = AppStrings.TryRemovingOtherSessions, Exact = true })).ToBeVisibleAsync();
     }
 
     //#if (multitenant == true)
@@ -76,7 +73,7 @@ public class ForbiddenUITests : AppViewPageTest
         await OpenWorkbench("dashboard", "?user=2");
 
         await Expect(View().GetByText(AppStrings.SelectTenantMessage)).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.ManageMyTenants, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Link, new() { Name = AppStrings.ManageMyTenants, Exact = true })).ToBeVisibleAsync();
     }
     //#endif
 

@@ -1,7 +1,20 @@
+using Bit.Fabric.Client.Core.Components.Layout.Diagnostic;
+using Bit.Fabric.Client.Core.Components.Pages.Identity;
+using Bit.Fabric.Client.Core.Components.Pages.Identity.SignIn;
+using Bit.Fabric.Client.Core.Components.Pages.Identity.SignUp;
+using Bit.Fabric.Client.Core.Components.Pages.Licensing;
+using Bit.Fabric.Client.Core.Components.Pages.Management;
+using Bit.Fabric.Client.Core.Components.Pages.Management.BackgroundJobs;
+using Bit.Fabric.Client.Core.Components.Pages.Monitoring;
+using Bit.Fabric.Client.Core.Components.Pages.OAuth;
+using Bit.Fabric.Client.Core.Components.Pages.Settings;
+using Bit.Fabric.Client.Core.Components.Pages.Status;
+using Bit.Fabric.Client.Core.Components.Pages.Tenants;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Audit;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.BackgroundJobs.Data;
 using Bit.Fabric.Workbench.Components.Pages.AppPages.Settings.Data;
+using ClientPages = Bit.Fabric.Client.Core.Components.Pages;
 
 [assembly: System.Reflection.Metadata.MetadataUpdateHandler(typeof(Bit.Fabric.Workbench.Infrastructure.Services.WorkbenchPageCatalog))]
 
@@ -115,6 +128,7 @@ public static class WorkbenchPageCatalog
             ["BitAccordionList", "BitPivot", "BitOtpInput", "BitFileUpload"],
             nameof(WorkbenchStrings.SettingsCaption))
         {
+            AppPageType = typeof(SettingsPage),
             Switches =
             [
                 new(SettingsHost.SectionSwitch, nameof(WorkbenchStrings.SettingsSwitchSection),
@@ -163,6 +177,7 @@ public static class WorkbenchPageCatalog
             ["BitDataGrid", "BitDropdown", "BitPanel", "BitTag"],
             "Who did what, and when")
         {
+            AppPageType = typeof(ActivityLogPage),
             Switches =
             [
                 new(ActivityLogHost.RowSwitch, "Row details",
@@ -182,6 +197,7 @@ public static class WorkbenchPageCatalog
             ["BitDataGrid", "BitChart", "BitPanel", "BitTimeline"],
             "What waits, runs, succeeded and failed")
         {
+            AppPageType = typeof(BackgroundJobsPage),
             Switches =
             [
                 new(BackgroundJobsSamples.FailuresSwitch, "Failures",
@@ -211,19 +227,157 @@ public static class WorkbenchPageCatalog
             ["BitImage", "BitStack", "BitButton"],
             nameof(WorkbenchStrings.NotAuthorizedCaption))
         {
+            AppPageType = typeof(ClientPages.NotAuthorizedPage),
             Switches =
             [
                 // One per branch of the app's page; its loading one is the Loading data state.
                 new(NotAuthorizedHost.CaseSwitch, nameof(WorkbenchStrings.NotAuthorizedSwitchCase),
                 [
-                    new(NotAuthorizedPage.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
-                    new(NotAuthorizedPage.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
-                    new(NotAuthorizedPage.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
-                    new(NotAuthorizedPage.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
-                    new(NotAuthorizedPage.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
+                    new(NotAuthorizedHost.NoTenantCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenant)),
+                    new(NotAuthorizedHost.NoTenantsCase, nameof(WorkbenchStrings.NotAuthorizedCaseNoTenants)),
+                    new(NotAuthorizedHost.PrivilegeCase, nameof(WorkbenchStrings.NotAuthorizedCasePrivilege)),
+                    new(NotAuthorizedHost.ForbiddenCase, nameof(WorkbenchStrings.NotAuthorizedCaseForbidden)),
+                    new(NotAuthorizedHost.SignedOutCase, nameof(WorkbenchStrings.SignedOut))
                 ])
             ]
         },
+        // The app's own pages, named directly and shown on the stand-ins of their controllers (Components/Pages/AppPages/*/Data).
+        new("sign-in",
+            "Sign in",
+            "The app's own sign-in page: password, emailed code, passkey and the two-step code, each step on demo answers",
+            BitIconName.Signin,
+            typeof(SignInPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitOtpInput", "BitPivot", "BitButton"],
+            "Sign in your way"),
+        new("sign-up",
+            "Sign up",
+            "The app's own sign-up page, by email or phone, with its external sign-in buttons",
+            BitIconName.AddFriend,
+            typeof(SignUpPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitButton"],
+            "Start in a minute"),
+        new("confirm",
+            "Confirm",
+            "The app's own page that confirms a new account's email or phone with the code sent to it",
+            BitIconName.MailCheck,
+            typeof(ConfirmPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitOtpInput", "BitPivot", "BitButton"],
+            "One code, and you are in"),
+        new("forgot-password",
+            "Forgot password",
+            "The app's own page that sends a reset code to an email or a phone",
+            BitIconName.Permissions,
+            typeof(ForgotPasswordPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitTextField", "BitPivot", "BitButton"],
+            "Back in without a password"),
+        new("reset-password",
+            "Reset password",
+            "The app's own page that sets a new password with the reset code",
+            BitIconName.PasswordField,
+            typeof(ResetPasswordPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitOtpInput", "BitTextField", "BitButton"],
+            "A new password, safely"),
+        new("licenses",
+            "Licenses",
+            "The app's Licenses page: every license of the user's teams, one in each state, with the prompt that puts it in a project",
+            BitIconName.Certificate,
+            typeof(LicensesPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitTag", "BitButton"],
+            "Every license, in one place"),
+        new("license",
+            "License",
+            "The app's page a link of bit CLI opens to license a project, here without the link's details",
+            BitIconName.Ribbon,
+            typeof(LicensePage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDropdown", "BitTextField", "BitButton", "BitMessage"],
+            "A license in a click"),
+        new("not-found",
+            "Not found",
+            "The app's own page for an address it doesn't have",
+            BitIconName.Unknown,
+            typeof(ClientPages.NotFoundPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitText", "BitButton"],
+            "Nothing here"),
+        new("app-settings",
+            "App settings",
+            "The app's own App settings page, with one setting already changed",
+            BitIconName.Settings,
+            typeof(AppSettingsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitToggle", "BitNumberField", "BitPivot"],
+            "Change the app without a deployment"),
+        new("roles",
+            "User groups",
+            "The app's own User groups page, with the members, features and quotas of each group",
+            BitIconName.WorkforceManagement,
+            typeof(RolesPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitNav", "BitPivot", "BitCheckbox", "BitPersona"],
+            "Who may do what"),
+        new("users",
+            "Users",
+            "The app's own Users page, with each user's devices, features and quotas",
+            BitIconName.SecurityGroup,
+            typeof(UsersPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitNav", "BitPivot", "BitPersona"],
+            "Everyone, and every device"),
+        new("oauth-clients",
+            "Applications",
+            "The app's own page of the apps users let act for them, with how many grants each holds",
+            BitIconName.PlugConnected,
+            typeof(OAuthClientsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitTag", "BitButton"],
+            "The apps your users trust"),
+        new("oauth-consent",
+            "Consent",
+            "The app's own page that asks the user whether an app may act for them",
+            BitIconName.Shield,
+            typeof(ConsentPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitButton", "BitPersona"],
+            "Your users decide"),
+        new("system-prompts",
+            "System prompts",
+            "The app's own System prompts page, with the prompts its AI chat uses",
+            BitIconName.TextDocumentSettings,
+            typeof(ClientPages.SystemPromptsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitNav", "BitTextField", "BitButton"],
+            "What your AI is told"),
+        new("all-tenants",
+            "All tenants",
+            "The app's own page of every team, for global admins",
+            BitIconName.Org,
+            typeof(ManageAllTenantsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitDataGrid", "BitButton"],
+            "Every team"),
+        new("my-tenants",
+            "My tenants",
+            "The app's own page of the teams the user belongs to or was invited to",
+            BitIconName.Org,
+            typeof(ManageMyTenantsPage),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitCard", "BitButton", "BitTag"],
+            "Your teams"),
+        new("diagnostic",
+            "Diagnostic",
+            "The app's own Diagnostic page, with what the server says about a request",
+            BitIconName.DiagnosticDataViewerApp,
+            typeof(DiagnosticReport),
+            nameof(WorkbenchStrings.CategoryAppPages),
+            ["BitAccordion", "BitButton"],
+            "What the server sees"),
         // bitfabric.co's own pages: the app's home page, then the wizard it leads to, rendered from Client.Core (See SitePageHost).
         new(SitePageHost.HomeKey,
             "Home page",
@@ -318,6 +472,7 @@ public static class WorkbenchPageCatalog
             ["BitChart", "BitButtonGroup", "BitShimmer", "BitEmptyState", "BitPivot", "BitInfiniteScrolling", "BitTag"],
             "Projects and licenses, over time")
         {
+            AppPageType = typeof(Bit.Fabric.Client.Core.Components.Pages.Management.Growth.GrowthPage),
             Switches =
             [
                 new(Bit.Fabric.Workbench.Components.Pages.Growth.Data.GrowthSamples.HistorySwitch, "History",
@@ -339,6 +494,7 @@ public static class WorkbenchPageCatalog
             ["BitTag", "BitShimmer", "BitImage", "BitSearchBox"],
             "Every part of your app, watched")
         {
+            AppPageType = typeof(ProjectsPage),
             Switches =
             [
                 new(ProjectsHost.AmountSwitch, "Projects",
@@ -362,6 +518,7 @@ public static class WorkbenchPageCatalog
             ["BitTextField", "BitMessage", "BitRingLoading", "BitTag"],
             "Connected in a minute, without touching your code")
         {
+            AppPageType = typeof(AddProjectPage),
             Switches =
             [
                 new(ProjectConnectHost.CaseSwitch, "Case",
@@ -393,6 +550,7 @@ public static class WorkbenchPageCatalog
             ["BitPivot", "BitResourceTimeline", "BitChart", "BitTimeline", "BitAccordion"],
             "What happened, part by part, minute by minute")
         {
+            AppPageType = typeof(ProjectPage),
             Switches =
             [
                 new(ProjectOpsHost.ProjectSwitch, "Project",
@@ -505,6 +663,7 @@ public static class WorkbenchPageCatalog
             ["BitImage", "BitIcon", "BitText"],
             "Your customers know before they ask")
         {
+            AppPageType = typeof(StatusPublicPage),
             // Served on the customer's status subdomain, so the app's shell is never around it.
             HasAppShell = false,
             Switches =

@@ -109,6 +109,15 @@ public partial class ChromeShell
         PageUrls.Growth => PageUrl("growth", "#growth"),
         PageUrls.ActivityLog => PageUrl(ActivityLogHost.PageKey, "#activity-log"),
         PageUrls.BackgroundJobs => PageUrl(BackgroundJobsHost.PageKey, "#background-jobs"),
+        PageUrls.Roles => PageUrl("roles", "#roles"),
+        PageUrls.Users => PageUrl("users", "#users"),
+        PageUrls.OAuthClients => PageUrl("oauth-clients", "#oauth-clients"),
+        PageUrls.AppSettings => PageUrl("app-settings", "#app-settings"),
+        PageUrls.SystemPrompts => PageUrl("system-prompts", "#system-prompts"),
+        PageUrls.ManageAllTenants => PageUrl("all-tenants", "#manage-all-tenants"),
+        PageUrls.ManageMyTenants => PageUrl("my-tenants", "#manage-my-tenants"),
+        PageUrls.Licenses => PageUrl("licenses", "#licenses"),
+        PageUrls.Diagnostic => PageUrl("diagnostic", "#diagnostic"),
         _ => $"#{pageUrl.Trim('/').Replace('/', '-')}"
     };
 

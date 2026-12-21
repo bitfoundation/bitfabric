@@ -1,4 +1,4 @@
-@* The not-authorized page in the case the Case switch picks, whoever the view is signed in as. *@
+@* The app's not-authorized page in the case the Case switch picks, whoever the view is signed in as. *@
 @inherits WorkbenchComponentBase
 
 @if (Scenario.Data is WorkbenchDataState.Loading)
@@ -9,6 +9,6 @@
 else
 {
     <CascadingValue Value="authenticationState">
-        <NotAuthorizedPage Case="@pageCase" />
+        <Bit.Fabric.Client.Core.Components.Pages.NotAuthorizedPage @key="pageCase" PageType="pageType" TryRefreshingToken="false" />
     </CascadingValue>
 }

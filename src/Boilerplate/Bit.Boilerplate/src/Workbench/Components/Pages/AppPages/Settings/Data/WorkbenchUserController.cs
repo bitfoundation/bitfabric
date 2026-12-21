@@ -4,6 +4,7 @@ using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Identity.Dtos;
 //#if (multitenant == true)
 using Boilerplate.Shared.Features.Tenants.Dtos;
+using Boilerplate.Workbench.Components.Pages.AppPages.Tenants.Data;
 //#endif
 using Boilerplate.Shared.Infrastructure.Exceptions;
 using Microsoft.Extensions.Localization;
@@ -20,7 +21,11 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
                                             SettingsSampleAccount account,
                                             WorkbenchScenarioSignOut signOut,
                                             WorkbenchElevation elevation,
-                                            IStringLocalizer<AppStrings> localizer)
+                                            IStringLocalizer<AppStrings> localizer
+                                            //#if (multitenant == true)
+                                            , IStringLocalizer<WorkbenchStrings> workbenchLocalizer
+                                            //#endif
+                                            )
     : WorkbenchStandIn(scenarioState, "settings"), IUserController
 {
     public Task<UserDto> GetCurrentUser(CancellationToken cancellationToken)
@@ -136,9 +141,18 @@ public sealed class WorkbenchUserController(WorkbenchScenarioState scenarioState
     public Task ChangeUserName(ChangeUserNameRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
     //#if (multitenant == true)
-    public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    /// <summary>
+    /// The tenants the user belongs to or was invited to (See TenantSamples), none in the not-authorized page's case of no
+    /// tenant to pick; one left in a view stays left there.
+    /// </summary>
+    public Task<List<TenantDto>> GetTenants(CancellationToken cancellationToken)
+        => Load("tenants", () => ScenarioState.Scenario.GetSwitch(NotAuthorizedHost.CaseSwitch) is NotAuthorizedHost.NoTenantsCase
+            ? []
+            : TenantSamples.All(key => workbenchLocalizer[key]).Where(tenant => leftTenants.Contains(tenant.Id) is false).ToList(), () => [], cancellationToken);
 
-    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task LeaveTenant(Guid tenantId, CancellationToken cancellationToken) => Save(() => leftTenants.Add(tenantId), cancellationToken);
+
+    private readonly HashSet<Guid> leftTenants = [];
     //#endif
 
     /// <summary>What the server answers: the enrolment material only while two-factor is off, and its QR code made the same way.</summary>

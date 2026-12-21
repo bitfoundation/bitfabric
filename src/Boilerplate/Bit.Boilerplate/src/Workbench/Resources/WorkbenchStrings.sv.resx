@@ -2696,10 +2696,10 @@
         <value>Du kan titta runt, byta vy, ta skärmbilder och skriva kommentarer. För att ändra något annat måste en AI-agent köra Workbench.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Inloggningssidorna finns inte i Workbench än</value>
+        <value>Logga in från fliken View</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Välj din användare på fliken Vy, med den användargrupp du vill ha, eller be din agent att lägga till sidorna i Workbench så tar den hand om det.</value>
+        <value>Välj din användare i fliken View, med den användargrupp du vill: inloggningssidorna här går igenom sina steg utan att logga in.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Välj din användare här, med den användargrupp du vill ha, eller be din agent att lägga till sidorna i Workbench så tar den hand om det.</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>Ett misslyckat jobb</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>Logga in</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>Appens egen inloggningssida: lösenord, kod via e-post, passkey och tvåstegskoden, varje steg med demosvar.</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>Registrera</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>Appens egen registreringssida, med e-post eller telefon, med knapparna för extern inloggning.</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>Bekräfta</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>Appens sida som bekräftar ett nytt kontos e-post eller telefon med koden som skickades dit.</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>Glömt lösenord</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>Appens sida som skickar en återställningskod till en e-post eller en telefon.</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>Återställ lösenord</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>Appens sida som sätter ett nytt lösenord med återställningskoden.</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>Hem</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>Appens egen startsida.</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>Kategorier</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>Appens egen kategorisida, med märkena i demokatalogen.</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>Lägg till produkt</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>Appens eget produktformulär, som det öppnas för en ny produkt.</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>Produkt</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>Appens egen produktsida, med den första produkten i demokatalogen.</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>Kommer snart</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>Appens sida för menyval som kommer snart.</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>Uppgifter</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>Appens egen uppgiftslista, med en kort demolista.</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>Villkor</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>Appens egen integritetspolicy och användarvillkor.</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>Hittades inte</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>Appens sida för en adress den inte har.</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>Appinställningar</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>Appens egen sida för appinställningar, med en inställning redan ändrad.</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>Användargrupper</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>Appens egen sida för användargrupper, med varje grupps medlemmar, funktioner och kvoter.</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>Användare</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>Appens egen användarsida, med varje användares enheter, funktioner och kvoter.</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>Applikationer</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>Appens sida med de appar som användarna låter agera för dem, och hur många behörigheter varje app har.</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>Samtycke</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>Appens sida som frågar användaren om en app får agera för dem.</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>Systemprompts</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>Appens egen sida för systemprompts, med de prompts som AI-chatten och produktbilderna använder.</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>Alla tenants</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>Appens sida med alla tenants, för globala administratörer.</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>Mina tenants</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>Appens sida med de tenants som användaren tillhör eller har bjudits in till.</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>Diagnostik</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>Appens egen diagnostiksida, med vad servern säger om en förfrågan.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Samtyckesbanner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>Appens integritetsfråga, som vid ett första besök.</value>
     </data>
 </root>

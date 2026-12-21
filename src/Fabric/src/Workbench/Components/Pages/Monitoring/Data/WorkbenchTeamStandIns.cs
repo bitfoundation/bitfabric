@@ -3,16 +3,19 @@ using Bit.Fabric.Shared.Features.Identity;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
+using Bit.Fabric.Workbench.Components.Pages.AppPages.Tenants.Data;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.Extensions.Localization;
 
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring.Data;
 
 /// <summary>
-/// The stand-in for the app's <see cref="ITenantController"/>, for the projects page's first step: creating a team. The new
-/// team has no project yet, and the page's host shows it; the app would then switch into it with a new token, which the
-/// Workbench has no server to issue, so the call ends when the host replaces the page.
+/// The stand-in for the app's <see cref="ITenantController"/>: for the projects page's first step, creating a team, whose new
+/// team has no project yet and which the page's host shows; the app would then switch into it with a new token, which the
+/// Workbench has no server to issue, so the call ends when the host replaces the page. For the My tenants page, the team of
+/// <see cref="TenantSamples"/> the view is in, renamed and invited to without sending anything.
 /// </summary>
-public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider)
+public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario, MonitoringSampleWorld world, AuthenticationStateProvider authenticationStateProvider, IStringLocalizer<WorkbenchStrings> localizer)
     : MonitoringSampleController(scenario, world, authenticationStateProvider), ITenantController
 {
     public async Task<TenantDto> Create(TenantDto request, CancellationToken cancellationToken)
@@ -27,11 +30,19 @@ public sealed class WorkbenchTenantController(IMonitoringSampleScenario scenario
         return request;
     }
 
-    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken) => throw NotUsedBySamples();
+    public Task<TenantDto?> GetCurrentTenant(CancellationToken cancellationToken)
+        => Task.FromResult<TenantDto?>(TenantSamples.All(key => localizer[key])[0]);
 
-    public Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken) => throw NotUsedBySamples();
+    public async Task<TenantDto> Update(TenantDto request, CancellationToken cancellationToken)
+    {
+        await Scenario.Save(cancellationToken);
 
-    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => throw NotUsedBySamples();
+        request.Version++;
+
+        return request;
+    }
+
+    public Task InviteUser(InviteUserToTenantRequestDto request, CancellationToken cancellationToken) => Scenario.Save(cancellationToken);
 }
 
 /// <summary>

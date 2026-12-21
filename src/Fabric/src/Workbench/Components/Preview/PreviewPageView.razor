@@ -3,12 +3,19 @@
 @* A page that throws shows this instead of a frame that never finishes, with a way back to its defaults. *@
 <PreviewErrorBoundary @ref="errorBoundary" OnError="OnPageFailed">
     <ChildContent>
-        @* Signed out, or without the role the page asks for, the app's own not-authorized page shows instead. *@
-        <AuthorizeRouteView RouteData="routeData">
-            <NotAuthorized>
-                <NotAuthorizedPage PageType="Page.ComponentType" />
-            </NotAuthorized>
-        </AuthorizeRouteView>
+        @if (isReady is false)
+        {
+            <AppPagePlaceholder />
+        }
+        else
+        {
+            @* Signed out, or without the role the page asks for, the app's own not-authorized page shows instead. *@
+            <AuthorizeRouteView RouteData="routeData">
+                <NotAuthorized>
+                    <Bit.Fabric.Client.Core.Components.Pages.NotAuthorizedPage PageType="Page.ComponentType" TryRefreshingToken="false" />
+                </NotAuthorized>
+            </AuthorizeRouteView>
+        }
     </ChildContent>
     <ErrorContent>
         <BitStack Alignment="BitAlignment.Center" Gap="1rem" Padding="2rem" role="alert">

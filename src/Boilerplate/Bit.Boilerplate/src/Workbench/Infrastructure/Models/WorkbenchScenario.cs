@@ -31,6 +31,9 @@ public sealed partial record WorkbenchScenario
     /// <summary>Whether the app's navigation, header and bottom bar are drawn around the page.</summary>
     public bool Chrome { get; init; } = true;
 
+    /// <summary>Whether the app's consent banner asks over the page, as on a first visit.</summary>
+    public bool Consent { get; init; }
+
     public WorkbenchAuthState Auth { get; init; } = WorkbenchAuthState.MultiAccount;
 
     /// <summary>The index of the signed-in demo user in <see cref="WorkbenchDemoUsers.All"/>.</summary>
@@ -137,6 +140,7 @@ public sealed partial record WorkbenchScenario
             Design = AppDesignSystems.Find(Read("design"))?.Key,
             Culture = CultureInfoManager.GetCultureInfo(Read("culture"))?.Name,
             Chrome = bool.TryParse(Read("chrome"), out var chrome) ? chrome : defaults.Chrome,
+            Consent = Read("consent") is "ask",
             Auth = Member<WorkbenchAuthState>("auth") ?? defaults.Auth,
             User = int.TryParse(Read("user"), NumberStyles.None, CultureInfo.InvariantCulture, out var user) && user < WorkbenchDemoUsers.All.Count ? user : defaults.User,
             Device = string.Equals(device, DevicePresets.CustomKey, StringComparison.OrdinalIgnoreCase) ? DevicePresets.CustomKey : DevicePresets.Find(device).Key,
@@ -167,6 +171,7 @@ public sealed partial record WorkbenchScenario
         if (Design is not null) values["design"] = Design;
         if (Culture is not null) values["culture"] = Culture;
         if (Chrome != defaults.Chrome) values["chrome"] = Chrome.ToString().ToLowerInvariant();
+        if (Consent) values["consent"] = "ask";
         if (Auth != defaults.Auth) values["auth"] = Auth.ToString().ToLowerInvariant();
         if (User != defaults.User) values["user"] = User.ToString(CultureInfo.InvariantCulture);
         if (Device != defaults.Device) values["device"] = Device;

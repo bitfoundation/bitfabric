@@ -2696,10 +2696,10 @@
         <value>你可以浏览、切换视图、截图和写评论。要进行其他修改，需要由 AI 智能体运行 Workbench。</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>登录页面尚未加入 Workbench</value>
+        <value>从 View 选项卡登录</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>请在“视图”标签页中选择所需用户组的用户，或让您的智能体把这些页面加入 Workbench，它会处理好。</value>
+        <value>在 View 选项卡中选择你的用户及所需的用户组：这里的登录页面会走完各个步骤，但不会真正登录。</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>请在这里选择所需用户组的用户，或让您的智能体把这些页面加入 Workbench，它会处理好。</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>一个失败的作业</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>登录</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>应用自己的登录页：密码、邮件验证码、通行密钥和两步验证码，每一步都用演示答复。</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>注册</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>应用自己的注册页，可用邮箱或手机，附带外部登录按钮。</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>确认</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>应用中用发送的验证码确认新账户邮箱或手机的页面。</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>忘记密码</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>应用中把重置码发送到邮箱或手机的页面。</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>重置密码</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>应用中用重置码设置新密码的页面。</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>首页</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>应用自己的首页。</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>类别</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>应用自己的类别页，使用演示产品目录中的品牌。</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>添加产品</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>应用自己的产品表单，就像为新产品打开时那样。</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>产品</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>应用自己的产品页，展示演示目录中的第一个产品。</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>即将推出</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>应用中为即将推出的菜单项准备的页面。</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>待办事项</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>应用自己的待办列表，使用一份简短的演示列表。</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>条款</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>应用自己的隐私声明和使用条款。</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>未找到</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>应用中针对不存在地址的页面。</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>应用设置</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>应用自己的应用设置页，其中一项设置已被更改。</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>用户组</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>应用自己的用户组页，包含每个组的成员、功能和配额。</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>用户</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>应用自己的用户页，包含每个用户的设备、功能和配额。</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>应用</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>应用中列出用户允许代为操作的应用的页面，以及每个应用持有的授权数。</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>授权同意</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>应用中询问用户是否允许某个应用代为操作的页面。</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>系统提示</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>应用自己的系统提示页，包含 AI 聊天和产品图片使用的提示。</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>所有租户</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>应用中列出所有租户的页面，供全局管理员使用。</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>我的租户</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>应用中列出用户所属或受邀加入的租户的页面。</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>诊断</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>应用自己的诊断页，显示服务器对一个请求的说明。</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>同意横幅</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>应用的隐私询问，就像首次访问时一样。</value>
     </data>
 </root>

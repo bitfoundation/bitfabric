@@ -2131,10 +2131,10 @@
         <value>You can look around, switch views, take screenshots and write comments. Changing anything else needs an AI agent running the Workbench.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Sign-in pages aren't in the Workbench yet</value>
+        <value>Sign in from the View tab</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Pick your user in the View tab, with the user group you want, or ask your agent to bring these pages into the Workbench and it will take care of it.</value>
+        <value>Pick your user in the View tab, with the user group you want: the sign-in pages here go through their steps without signing in.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Pick your user here, with the user group you want, or ask your agent to bring these pages into the Workbench and it will take care of it.</value>

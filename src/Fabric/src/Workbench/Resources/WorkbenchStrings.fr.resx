@@ -2128,10 +2128,10 @@
         <value>Vous pouvez explorer, changer de vue, faire des captures et écrire des commentaires. Pour modifier quoi que ce soit d’autre, un agent IA doit exécuter le Workbench.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Les pages de connexion ne sont pas encore dans le Workbench</value>
+        <value>Se connecter depuis l'onglet View</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Choisissez votre utilisateur dans l’onglet Vue, avec le groupe d’utilisateurs souhaité, ou demandez à votre agent d’ajouter ces pages au Workbench, il s’en occupe.</value>
+        <value>Choisissez votre utilisateur dans l'onglet View, avec le groupe d'utilisateurs voulu : ici, les pages de connexion passent par leurs étapes sans connecter personne.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Choisissez ici votre utilisateur, avec le groupe d’utilisateurs souhaité, ou demandez à votre agent d’ajouter ces pages au Workbench, il s’en occupe.</value>

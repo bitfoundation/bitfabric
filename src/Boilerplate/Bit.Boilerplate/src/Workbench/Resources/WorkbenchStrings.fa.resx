@@ -2696,10 +2696,10 @@
         <value>می‌توانید بگردید، نماها را عوض کنید، اسکرین‌شات بگیرید و نظر بنویسید. برای هر تغییر دیگری، باید یک عامل هوش مصنوعی Workbench را اجرا کند.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>صفحه‌های ورود هنوز در Workbench نیستند</value>
+        <value>از زبانه View وارد شو</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>کاربرتان را با گروه کاربری موردنظر از زبانه نما انتخاب کنید، یا از عاملتان بخواهید این صفحه‌ها را به Workbench بیاورد تا انجامش دهد.</value>
+        <value>کاربرت را با گروه کاربری‌ای که می‌خواهی در زبانه View انتخاب کن: صفحه‌های ورود اینجا قدم‌هایشان را طی می‌کنند، بی‌آنکه واقعاً وارد شوند.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>کاربرتان را با گروه کاربری موردنظر از همین‌جا انتخاب کنید، یا از عاملتان بخواهید این صفحه‌ها را به Workbench بیاورد تا انجامش دهد.</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>یک کار ناموفق</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>ورود</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>صفحه ورود خود اپ: رمز عبور، کد ایمیلی، passkey و کد دو مرحله‌ای، هر قدم با پاسخ‌های نمونه.</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>ثبت‌نام</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>صفحه ثبت‌نام خود اپ، با ایمیل یا تلفن، همراه با دکمه‌های ورود با حساب‌های دیگر.</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>تأیید</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ که ایمیل یا تلفن حساب تازه را با کدی که برایش فرستاده شده تأیید می‌کند.</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>فراموشی رمز عبور</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ که کد بازنشانی را به ایمیل یا تلفن می‌فرستد.</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>بازنشانی رمز عبور</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ که با کد بازنشانی، رمز عبور تازه می‌گذارد.</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>خانه</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>صفحه خانه خود اپ.</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>دسته‌ها</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>صفحه دسته‌های خود اپ، روی برندهای کاتالوگ نمونه محصولات.</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>افزودن محصول</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>فرم محصول خود اپ، همان‌طور که برای محصول تازه باز می‌شود.</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>محصول</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>صفحه محصول خود اپ، روی اولین محصول کاتالوگ نمونه.</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>به‌زودی</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ برای گزینه‌هایی از منو که به‌زودی می‌آیند.</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>کارها</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>فهرست کارهای خود اپ، روی یک فهرست کوتاه نمونه.</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>شرایط</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>اطلاعیه حریم خصوصی و شرایط استفاده خود اپ.</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>پیدا نشد</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ برای نشانی‌ای که ندارد.</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>تنظیمات اپ</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>صفحه تنظیمات اپ، که یکی از تنظیماتش از قبل عوض شده است.</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>گروه‌های کاربری</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>صفحه گروه‌های کاربری خود اپ، با اعضا، امکانات و سهمیه‌های هر گروه.</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>کاربران</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>صفحه کاربران خود اپ، با دستگاه‌ها، امکانات و سهمیه‌های هر کاربر.</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>برنامه‌ها</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ با برنامه‌هایی که کاربران اجازه داده‌اند به جایشان کار کنند، و تعداد مجوزهای هر کدام.</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>اجازه</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ که از کاربر می‌پرسد آیا برنامه‌ای می‌تواند به جای او کار کند.</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>پرامپت‌های سیستمی</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>صفحه پرامپت‌های سیستمی خود اپ، با پرامپت‌هایی که چت AI و تصاویر محصولات از آن‌ها استفاده می‌کنند.</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>همه مستأجرها</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ با همه مستأجرها، برای مدیران کل.</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>مستأجرهای من</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>صفحه‌ای از خود اپ با مستأجرهایی که کاربر عضوشان است یا به آن‌ها دعوت شده.</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>عیب‌یابی</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>صفحه عیب‌یابی خود اپ، با آنچه سرور درباره یک درخواست می‌گوید.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>بنر رضایت</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>پرسش حریم خصوصی اپ، مثل بار اولی که کسی سر می‌زند.</value>
     </data>
 </root>

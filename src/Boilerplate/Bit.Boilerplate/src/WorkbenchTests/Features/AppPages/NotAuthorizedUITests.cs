@@ -3,7 +3,7 @@ using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The copy of the app's not-authorized page, as a signed-out visitor gets it on a page that needs signing in.</summary>
+/// <summary>The app's not-authorized page, as a signed-out visitor gets it on a page that needs signing in.</summary>
 [TestClass, TestCategory("UITest")]
 public class NotAuthorizedUITests : AppViewPageTest
 {
@@ -40,39 +40,19 @@ public class NotAuthorizedUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task SignIn_Should_PointAtTheUserPickerAndThePageShouldOpenOnceSignedIn(WorkbenchSurface surface)
+    public async Task SignIn_Should_OpenTheAppsSignInDialogAndThePageShouldOpenOnceSignedIn(WorkbenchSurface surface)
     {
         await OpenWorkbench("settings", "?auth=signedout");
 
         await Press(SignIn);
 
-        await Expect(SignInGuide).ToBeVisibleAsync();
-        await Expect(SignInTools).ToBeInViewportAsync(new() { Ratio = 1 });
+        await Expect(View().GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText, Exact = true })).ToBeVisibleAsync();
 
+        await OpenTools();
         await Press(SignInTools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SignedIn, Exact = true }));
-        await Press(Button(WorkbenchStrings.GotIt));
-
-        await Expect(SignInGuide).ToHaveCountAsync(0);
-
         await CloseTools();
 
         await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
         await Expect(Title).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task SignInInAPreviewAlone_Should_ExplainInAMessageBox(WorkbenchSurface surface)
-    {
-        await OpenPreview("settings", "?auth=signedout");
-
-        await Press(Page.Locator(".body").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }));
-
-        var note = Page.GetByText(WorkbenchStrings.SignInNote);
-
-        await Expect(note).ToBeVisibleAsync();
-
-        await Press(Page.GetByRole(AriaRole.Dialog).Filter(new() { HasText = WorkbenchStrings.SignInNote }).GetByRole(AriaRole.Button).Last);
-
-        await Expect(note).ToHaveCountAsync(0);
     }
 }

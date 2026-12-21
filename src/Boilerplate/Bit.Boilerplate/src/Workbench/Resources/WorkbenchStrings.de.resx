@@ -2696,10 +2696,10 @@
         <value>Sie können sich umsehen, Ansichten wechseln, Screenshots machen und Kommentare schreiben. Für alle anderen Änderungen muss ein KI-Agent die Workbench ausführen.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Die Anmeldeseiten sind noch nicht in der Workbench</value>
+        <value>Über den Tab View anmelden</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Wählen Sie Ihren Benutzer im Tab „Ansicht“ mit der gewünschten Benutzergruppe aus, oder bitten Sie Ihren Agenten, diese Seiten in die Workbench zu holen. Er kümmert sich darum.</value>
+        <value>Wähle im Tab View deinen Benutzer mit der gewünschten Benutzergruppe: Die Anmeldeseiten hier gehen ihre Schritte durch, ohne anzumelden.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Wählen Sie hier Ihren Benutzer mit der gewünschten Benutzergruppe aus, oder bitten Sie Ihren Agenten, diese Seiten in die Workbench zu holen. Er kümmert sich darum.</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>Ein fehlgeschlagener Job</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>Anmelden</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>Die Anmeldeseite der App selbst: Passwort, Code per E-Mail, Passkey und der Zwei-Faktor-Code, jeder Schritt mit Demo-Antworten.</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>Registrieren</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>Die Registrierungsseite der App selbst, per E-Mail oder Telefon, mit ihren Schaltflächen für externe Anmeldung.</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>Bestätigen</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>Die Seite der App, die die E-Mail oder das Telefon eines neuen Kontos mit dem gesendeten Code bestätigt.</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>Passwort vergessen</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>Die Seite der App, die einen Code zum Zurücksetzen an eine E-Mail oder ein Telefon sendet.</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>Passwort zurücksetzen</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>Die Seite der App, die mit dem Code ein neues Passwort setzt.</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>Startseite</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>Die Startseite der App selbst.</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>Kategorien</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>Die Kategorienseite der App selbst, mit den Marken des Demo-Produktkatalogs.</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>Produkt hinzufügen</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>Das Produktformular der App selbst, so wie es sich für ein neues Produkt öffnet.</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>Produkt</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>Die Produktseite der App selbst, mit dem ersten Produkt des Demo-Katalogs.</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>Demnächst</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>Die Seite der App für Menüpunkte, die demnächst kommen.</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>Aufgaben</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>Die Aufgabenliste der App selbst, mit einer kurzen Demo-Liste.</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>Bedingungen</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>Die Datenschutzhinweise und Nutzungsbedingungen der App selbst.</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>Nicht gefunden</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>Die Seite der App für eine Adresse, die es nicht gibt.</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>App-Einstellungen</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>Die Seite App-Einstellungen der App selbst, mit einer bereits geänderten Einstellung.</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>Benutzergruppen</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>Die Seite Benutzergruppen der App selbst, mit den Mitgliedern, Funktionen und Kontingenten jeder Gruppe.</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>Benutzer</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>Die Benutzerseite der App selbst, mit den Geräten, Funktionen und Kontingenten jedes Benutzers.</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>Anwendungen</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>Die Seite der App mit den Apps, die Benutzer in ihrem Namen handeln lassen, und wie viele Freigaben jede hat.</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>Einwilligung</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>Die Seite der App, die den Benutzer fragt, ob eine App in seinem Namen handeln darf.</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>System-Prompts</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>Die Seite System-Prompts der App selbst, mit den Prompts, die der KI-Chat und die Produktbilder nutzen.</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>Alle Mandanten</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>Die Seite der App mit allen Mandanten, für globale Administratoren.</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>Meine Mandanten</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>Die Seite der App mit den Mandanten, zu denen der Benutzer gehört oder eingeladen wurde.</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>Diagnose</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>Die Diagnoseseite der App selbst, mit dem, was der Server über eine Anfrage sagt.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Einwilligungsbanner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>Die Datenschutzfrage der App, wie beim ersten Besuch.</value>
     </data>
 </root>

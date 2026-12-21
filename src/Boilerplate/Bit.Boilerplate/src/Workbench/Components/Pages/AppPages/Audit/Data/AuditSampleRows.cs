@@ -44,9 +44,20 @@ public static class AuditSampleRows
         (ProductId(10), "i4 eDrive40", "BMW", 57_900)
     ];
 
+    /// <summary>The catalog's categories, its brands, by the number of their id (See CategoryId).</summary>
+    public static readonly (int Number, string Name, string Color)[] Brands =
+    [
+        (1, "Tesla", "#CC0000"),
+        (2, "Ford", "#1F4E9C"),
+        (3, "Benz", "#5F6368"),
+        (4, "Nissan", "#C3002F"),
+        (5, "BMW", "#1C69D4"),
+        (6, "Rivian", "#F5A623")
+    ];
+
     public static Guid ProductId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 1]);
 
-    private static Guid CategoryId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 2]);
+    public static Guid CategoryId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 2]);
     //#endif
 
     private static Guid GroupId(int number) => new(number, 0, 0, [0, 0, 0, 0, 0, 0, 0, 3]);

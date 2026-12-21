@@ -847,6 +847,7 @@
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Dashboard/**",
                         "src/Workbench/Components/Pages/AppPages/Dashboard/**",
                         "src/Workbench/Components/Pages/AppPages/Products/**",
+                        "src/Workbench/Components/Pages/AppPages/Categories/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Categories/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.
@@ -867,6 +868,7 @@
                         // The Sales module's menu, a bar at the top, and the page its coming soon items open.
                         "src/Client/Boilerplate.Client.Core/Components/Layout/NavMenu/AppTopBar*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/ComingSoonPage.*",
+                        "src/Workbench/Components/Pages/AppPages/Sales/**",
                         "src/Tests/Features/Layout/SalesTopBarTests.cs"
                     ]
                 },
@@ -905,6 +907,7 @@
                         "src/Shared/Features/Todo/**",
                         "src/Server/Boilerplate.Server.Api/Features/Todo/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
+                        "src/Workbench/Components/Pages/AppPages/Todo/**",
                         "src/Client/Boilerplate.Client.Core/wwwroot/images/backgrounds/empty-todo-list-bg.svg"
                     ]
                 },
@@ -912,6 +915,7 @@
                     "condition": "(offlineDb == true)",
                     "exclude": [
                         "src/Client/Boilerplate.Client.Core/Components/Pages/TodoPage.*",
+                        "src/Workbench/Components/Pages/AppPages/Todo/**",
                         "src/Tests/Features/ServerWeb/SlowDeviceStaysOnBlazorServerTests.cs",
                         "src/Tests/Features/Layout/ACircuitThatCantStartReloadsOnWebAssemblyTests.cs"
                     ]
@@ -1056,6 +1060,7 @@
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AppAiChatPanel.*",
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AiChat/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/SystemPromptsPage.*",
+                        "src/Workbench/Components/Pages/AppPages/Chatbot/**",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/SignalRInfiniteRetryPolicy.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AppHubConnection.cs"
                     ]
@@ -1164,6 +1169,7 @@
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/TenantProvider.cs",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Components/TenantInvitationTemplate.*",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Tenants/**",
+                        "src/Workbench/Components/Pages/AppPages/Tenants/**",
                         "src/Server/Boilerplate.Server.Api/Features/Identity/Services/AppRoleValidator.cs",
                         "src/Server/Boilerplate.Server.Api/Infrastructure/Services/DomainVerification.cs"
                     ]

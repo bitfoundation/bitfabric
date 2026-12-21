@@ -2696,10 +2696,10 @@
         <value>Je kunt rondkijken, van weergave wisselen, schermafbeeldingen maken en opmerkingen schrijven. Om iets anders te wijzigen moet een AI-agent de Workbench uitvoeren.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>De aanmeldpagina's staan nog niet in de Workbench</value>
+        <value>Log in via het tabblad View</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Kies je gebruiker op het tabblad Weergave, met de gebruikersgroep die je wilt, of vraag je agent deze pagina's naar de Workbench te halen, dan regelt hij het.</value>
+        <value>Kies je gebruiker in het tabblad View, met de gebruikersgroep die je wilt: de inlogpagina's hier doorlopen hun stappen zonder in te loggen.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Kies hier je gebruiker, met de gebruikersgroep die je wilt, of vraag je agent deze pagina's naar de Workbench te halen, dan regelt hij het.</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>Een mislukte taak</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>Inloggen</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>De inlogpagina van de app zelf: wachtwoord, code per e-mail, passkey en de tweestapscode, elke stap met demoantwoorden.</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>Registreren</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>De registratiepagina van de app zelf, met e-mail of telefoon, met de knoppen voor extern inloggen.</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>Bevestigen</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>De pagina van de app die het e-mailadres of de telefoon van een nieuw account bevestigt met de gestuurde code.</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>Wachtwoord vergeten</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>De pagina van de app die een herstelcode naar een e-mailadres of telefoon stuurt.</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>Wachtwoord herstellen</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>De pagina van de app die met de herstelcode een nieuw wachtwoord instelt.</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>Home</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>De startpagina van de app zelf.</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>Categorieën</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>De categoriepagina van de app zelf, met de merken uit de demoproductcatalogus.</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>Product toevoegen</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>Het productformulier van de app zelf, zoals het opent voor een nieuw product.</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>Product</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>De productpagina van de app zelf, met het eerste product uit de democatalogus.</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>Binnenkort</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>De pagina van de app voor menu-items die binnenkort komen.</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>Taken</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>De takenlijst van de app zelf, met een korte demolijst.</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>Voorwaarden</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>De privacyverklaring en gebruiksvoorwaarden van de app zelf.</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>Niet gevonden</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>De pagina van de app voor een adres dat ze niet heeft.</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>App-instellingen</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>De pagina App-instellingen van de app zelf, met één instelling al gewijzigd.</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>Gebruikersgroepen</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>De pagina Gebruikersgroepen van de app zelf, met de leden, functies en quota van elke groep.</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>Gebruikers</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>De gebruikerspagina van de app zelf, met de apparaten, functies en quota van elke gebruiker.</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>Applicaties</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>De pagina van de app met de apps die gebruikers namens hen laten handelen, en hoeveel toestemmingen elke app heeft.</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>Toestemming</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>De pagina van de app die de gebruiker vraagt of een app namens hen mag handelen.</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>Systeem prompts</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>De pagina Systeem prompts van de app zelf, met de prompts die de AI-chat en de productafbeeldingen gebruiken.</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>Alle tenants</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>De pagina van de app met alle tenants, voor globale beheerders.</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>Mijn tenants</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>De pagina van de app met de tenants waar de gebruiker bij hoort of voor is uitgenodigd.</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>Diagnose</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>De diagnosepagina van de app zelf, met wat de server over een verzoek zegt.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Toestemmingsbanner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>De privacyvraag van de app, zoals bij een eerste bezoek.</value>
     </data>
 </root>

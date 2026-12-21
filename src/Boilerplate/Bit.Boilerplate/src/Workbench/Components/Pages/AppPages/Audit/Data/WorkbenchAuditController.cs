@@ -9,15 +9,13 @@ namespace Boilerplate.Workbench.Components.Pages.AppPages.Audit.Data;
 /// without another person's email, device and IP.
 /// </summary>
 public sealed class WorkbenchAuditController(WorkbenchScenarioState scenarioState)
-    : WorkbenchStandIn(scenarioState, "audit"), IAuditController, ICloneable
+    : WorkbenchQueryStandIn(scenarioState, "audit"), IAuditController
 {
-    private AppQueryStringCollection query = new();
-
     public Task<PagedResponse<AuditEntryDto>> GetMine(CancellationToken cancellationToken)
     {
         var me = WorkbenchClaims.UserIdOf(ScenarioState.Scenario.User);
 
-        return Load("mine", () => WorkbenchODataQuery.Apply(AuditSampleRows.All.Where(row => row.UserId == me || row.AboutUserId == me).Select(row =>
+        return Load("mine", () => Paged(AuditSampleRows.All.Where(row => row.UserId == me || row.AboutUserId == me).Select(row =>
         {
             var copy = Copy(row);
             if (copy.UserId is { } by && by != me)
@@ -25,35 +23,15 @@ public sealed class WorkbenchAuditController(WorkbenchScenarioState scenarioStat
                 copy.UserEmail = copy.Device = copy.Ip = null;
             }
             return copy;
-        }), query), Empty, cancellationToken);
+        })), NoRows<AuditEntryDto>, cancellationToken);
     }
 
     public Task<PagedResponse<AuditEntryDto>> GetLog(CancellationToken cancellationToken)
-        => Load("log", () => WorkbenchODataQuery.Apply(AuditSampleRows.All, query), Empty, cancellationToken);
+        => Load("log", () => Paged(AuditSampleRows.All), NoRows<AuditEntryDto>, cancellationToken);
 
     public Task<List<AuditPersonDto>> GetPeople(CancellationToken cancellationToken)
         => Load("people", () => AuditSampleRows.People.ToList(), () => [], cancellationToken);
 
     public Task<PagedResponse<AuditEntryDto>> GetItemHistory(AuditItemType itemType, string itemId, CancellationToken cancellationToken)
-        => Load("history", () => WorkbenchODataQuery.Apply(AuditSampleRows.All.Where(row => row.ItemType == itemType && row.ItemId == itemId), query), Empty, cancellationToken);
-
-    public void AddQueryString(string key, object? value) => query[key] = value;
-
-    public void AddQueryStrings(Dictionary<string, object?> queryString)
-    {
-        foreach (var (key, value) in queryString)
-        {
-            query[key] = value;
-        }
-    }
-
-    public object Clone()
-    {
-        var clone = (WorkbenchAuditController)MemberwiseClone();
-        clone.query = new();
-        clone.AddQueryStrings(query);
-        return clone;
-    }
-
-    private static PagedResponse<AuditEntryDto> Empty() => new([], 0);
+        => Load("history", () => Paged(AuditSampleRows.All.Where(row => row.ItemType == itemType && row.ItemId == itemId)), NoRows<AuditEntryDto>, cancellationToken);
 }

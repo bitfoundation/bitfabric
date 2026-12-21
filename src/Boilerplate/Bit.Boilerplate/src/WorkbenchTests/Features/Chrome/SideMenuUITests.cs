@@ -285,7 +285,7 @@ public class SideMenuUITests : AppViewPageTest
         await OpenWorkbench("settings");
 
         await OpenSideMenu();
-        await Press(SideMenuLink(AppStrings.Terms));
+        await Press(SideMenuLink(AppStrings.About));
 
         await Expect(Search).Not.ToBeInViewportAsync();
         await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
@@ -293,15 +293,22 @@ public class SideMenuUITests : AppViewPageTest
     }
 
     [TestMethod, EverySurface]
-    public async Task TheHomeItemAndTheLogo_Should_LeaveTheViewOnItsPage(WorkbenchSurface surface)
+    public async Task TheHomeItem_Should_MoveTheViewToTheHomePage(WorkbenchSurface surface)
     {
         await OpenWorkbench("settings");
 
         await OpenSideMenu();
         await Press(SideMenuLink(AppStrings.Home));
-        await Expect(Search).Not.ToBeInViewportAsync();
 
-        await ExpectTheViewStillOn("settings", WorkbenchStrings.SettingsTitle);
+        await Expect(Search).Not.ToBeInViewportAsync();
+        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AppHomeTitle);
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/home"));
+    }
+
+    [TestMethod, EverySurface]
+    public async Task TheLogo_Should_LeaveTheViewOnItsPage(WorkbenchSurface surface)
+    {
+        await OpenWorkbench("settings");
 
         await OpenSideMenu();
         await Press(SideMenu.Locator(".bit-npn-hln"));

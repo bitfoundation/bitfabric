@@ -13,6 +13,13 @@
         <PreviewPageView Page="Page" />
     </div>
 }
+else if (Scenario.Chrome && Page.IsIdentityPage)
+{
+    @* As MainLayout's: the app's own shell, without its menu, around a sign-in page. *@
+    <Bit.Fabric.Client.Core.Components.Layout.AppShell IsIdentityPage="true">
+        <PreviewPageView Page="Page" />
+    </Bit.Fabric.Client.Core.Components.Layout.AppShell>
+}
 else if (Scenario.Chrome)
 {
     <ChromeShell Page="Page">
@@ -27,6 +34,11 @@ else
     <div class="bare-surface wb-no-shell">
         <PreviewPageView Page="Page" />
     </div>
+}
+
+@if (Scenario.Consent && Page.HasAppShell)
+{
+    <PreviewConsentBanner />
 }
 
 @* The app's snack bars, which the page's messages show in. *@

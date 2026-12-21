@@ -2696,10 +2696,10 @@
         <value>You can look around, switch views, take screenshots and write comments. Changing anything else needs an AI agent running the Workbench.</value>
     </data>
     <data name="SignInNoteTitle" xml:space="preserve">
-        <value>Sign-in pages aren't in the Workbench yet</value>
+        <value>Sign in from the View tab</value>
     </data>
     <data name="SignInNote" xml:space="preserve">
-        <value>Pick your user in the View tab, with the user group you want, or ask your agent to bring these pages into the Workbench and it will take care of it.</value>
+        <value>Pick your user in the View tab, with the user group you want: the sign-in pages here go through their steps without signing in.</value>
     </data>
     <data name="SignInGuide" xml:space="preserve">
         <value>Pick your user here, with the user group you want, or ask your agent to bring these pages into the Workbench and it will take care of it.</value>
@@ -5933,5 +5933,143 @@
     </data>
     <data name="BackgroundJobsJobFailed" xml:space="preserve">
         <value>A failed job</value>
+    </data>
+    <data name="AppSignInTitle" xml:space="preserve">
+        <value>Sign in</value>
+    </data>
+    <data name="AppSignInDescription" xml:space="preserve">
+        <value>The app's own sign-in page: password, emailed code, passkey and the two-step code, each step on demo answers.</value>
+    </data>
+    <data name="AppSignUpTitle" xml:space="preserve">
+        <value>Sign up</value>
+    </data>
+    <data name="AppSignUpDescription" xml:space="preserve">
+        <value>The app's own sign-up page, by email or phone, with its external sign-in buttons.</value>
+    </data>
+    <data name="AppConfirmTitle" xml:space="preserve">
+        <value>Confirm</value>
+    </data>
+    <data name="AppConfirmDescription" xml:space="preserve">
+        <value>The app's own page that confirms a new account's email or phone with the code sent to it.</value>
+    </data>
+    <data name="AppForgotPasswordTitle" xml:space="preserve">
+        <value>Forgot password</value>
+    </data>
+    <data name="AppForgotPasswordDescription" xml:space="preserve">
+        <value>The app's own page that sends a reset code to an email or a phone.</value>
+    </data>
+    <data name="AppResetPasswordTitle" xml:space="preserve">
+        <value>Reset password</value>
+    </data>
+    <data name="AppResetPasswordDescription" xml:space="preserve">
+        <value>The app's own page that sets a new password with the reset code.</value>
+    </data>
+    <data name="AppHomeTitle" xml:space="preserve">
+        <value>Home</value>
+    </data>
+    <data name="AppHomeDescription" xml:space="preserve">
+        <value>The app's own home page.</value>
+    </data>
+    <data name="AppCategoriesTitle" xml:space="preserve">
+        <value>Categories</value>
+    </data>
+    <data name="AppCategoriesDescription" xml:space="preserve">
+        <value>The app's own categories page, on the brands of the demo product catalog.</value>
+    </data>
+    <data name="AppAddProductTitle" xml:space="preserve">
+        <value>Add product</value>
+    </data>
+    <data name="AppAddProductDescription" xml:space="preserve">
+        <value>The app's own product form, as it opens for a new product.</value>
+    </data>
+    <data name="AppProductTitle" xml:space="preserve">
+        <value>Product</value>
+    </data>
+    <data name="AppProductDescription" xml:space="preserve">
+        <value>The app's own product page, on the first product of the demo catalog.</value>
+    </data>
+    <data name="AppComingSoonTitle" xml:space="preserve">
+        <value>Coming soon</value>
+    </data>
+    <data name="AppComingSoonDescription" xml:space="preserve">
+        <value>The app's own page for the menu items that are coming soon.</value>
+    </data>
+    <data name="AppTodoTitle" xml:space="preserve">
+        <value>Todo</value>
+    </data>
+    <data name="AppTodoDescription" xml:space="preserve">
+        <value>The app's own to-do list, on a short demo list.</value>
+    </data>
+    <data name="AppTermsTitle" xml:space="preserve">
+        <value>Terms</value>
+    </data>
+    <data name="AppTermsDescription" xml:space="preserve">
+        <value>The app's own privacy notice and terms of use.</value>
+    </data>
+    <data name="AppNotFoundTitle" xml:space="preserve">
+        <value>Not found</value>
+    </data>
+    <data name="AppNotFoundDescription" xml:space="preserve">
+        <value>The app's own page for an address it doesn't have.</value>
+    </data>
+    <data name="AppAppSettingsTitle" xml:space="preserve">
+        <value>App settings</value>
+    </data>
+    <data name="AppAppSettingsDescription" xml:space="preserve">
+        <value>The app's own App settings page, with one setting already changed.</value>
+    </data>
+    <data name="AppRolesTitle" xml:space="preserve">
+        <value>User groups</value>
+    </data>
+    <data name="AppRolesDescription" xml:space="preserve">
+        <value>The app's own User groups page, with the members, features and quotas of each group.</value>
+    </data>
+    <data name="AppUsersTitle" xml:space="preserve">
+        <value>Users</value>
+    </data>
+    <data name="AppUsersDescription" xml:space="preserve">
+        <value>The app's own Users page, with each user's devices, features and quotas.</value>
+    </data>
+    <data name="AppOAuthClientsTitle" xml:space="preserve">
+        <value>Applications</value>
+    </data>
+    <data name="AppOAuthClientsDescription" xml:space="preserve">
+        <value>The app's own page of the apps users let act for them, with how many grants each holds.</value>
+    </data>
+    <data name="AppOAuthConsentTitle" xml:space="preserve">
+        <value>Consent</value>
+    </data>
+    <data name="AppOAuthConsentDescription" xml:space="preserve">
+        <value>The app's own page that asks the user whether an app may act for them.</value>
+    </data>
+    <data name="AppSystemPromptsTitle" xml:space="preserve">
+        <value>System prompts</value>
+    </data>
+    <data name="AppSystemPromptsDescription" xml:space="preserve">
+        <value>The app's own System prompts page, with the prompts its AI chat and product images use.</value>
+    </data>
+    <data name="AppAllTenantsTitle" xml:space="preserve">
+        <value>All tenants</value>
+    </data>
+    <data name="AppAllTenantsDescription" xml:space="preserve">
+        <value>The app's own page of every tenant, for global admins.</value>
+    </data>
+    <data name="AppMyTenantsTitle" xml:space="preserve">
+        <value>My tenants</value>
+    </data>
+    <data name="AppMyTenantsDescription" xml:space="preserve">
+        <value>The app's own page of the tenants the user belongs to or was invited to.</value>
+    </data>
+    <data name="AppDiagnosticTitle" xml:space="preserve">
+        <value>Diagnostic</value>
+    </data>
+    <data name="AppDiagnosticDescription" xml:space="preserve">
+        <value>The app's own Diagnostic page, with what the server says about a request.</value>
+    </data>
+    <data name="ConsentBanner" xml:space="preserve">
+        <value>Consent banner</value>
+    </data>
+    <data name="ConsentBannerHint" xml:space="preserve">
+        <value>The app's privacy question, as on a first visit.</value>
     </data>
 </root>

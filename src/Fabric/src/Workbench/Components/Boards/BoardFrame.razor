@@ -36,7 +36,9 @@
             }
         </header>
 
-        @ChildContent
+        <CascadingValue Value="this" IsFixed="true">
+            @ChildContent
+        </CascadingValue>
 
         @if (Picks || ProgressTask is not null)
         {
@@ -47,5 +49,8 @@
         {
             <BoardSources Items="Sources" Title="@SourcesTitle" />
         }
+
+        @* Outside the blocks, which slide in as they scroll into view and would hold it inside them. *@
+        <BitImageViewer Src="@viewed?.Src" Alt="@viewed?.Alt" FullScreenOnly @bind-FullScreen="isViewing" Strings="viewerStrings" />
     </article>
 </CascadingValue>

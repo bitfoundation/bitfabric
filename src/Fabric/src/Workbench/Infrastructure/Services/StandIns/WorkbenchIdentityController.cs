@@ -11,13 +11,19 @@ namespace Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 /// user with a code or a passkey (the refresh the app's ElevatedAccessModal makes), the passkey ceremony's options and its
 /// check, and the WhatsApp and Telegram links under a texted code. A code is any six digits, as no message carries one
 /// here; a passkey always passes, and both links show and send nothing.
+/// The sign-in and sign-up pages go through each of their steps on it, sending nothing, until the one that would sign in,
+/// which says the view signs in from the View tab instead.
 /// </summary>
 public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioState,
                                                 WorkbenchElevation elevation,
                                                 IAuthTokenProvider tokenProvider,
-                                                IStringLocalizer<AppStrings> localizer)
+                                                IStringLocalizer<AppStrings> localizer,
+                                                IStringLocalizer<WorkbenchStrings> workbenchLocalizer)
     : WorkbenchStandIn(scenarioState, "identity"), IIdentityController
 {
+    /// <summary>The external sign-ins an app usually offers, which the sign-in and sign-up pages show buttons for.</summary>
+    private static readonly string[] externalSchemes = ["Google", "Apple", "GitHub"];
+
     public async Task<TokenResponseDto> Refresh(RefreshTokenRequestDto request, CancellationToken cancellationToken)
     {
         await ScenarioState.Save(cancellationToken);
@@ -55,29 +61,36 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
     public Task SendPhoneCode(SendPhoneCodeRequestDto request, CancellationToken cancellationToken) => Task.CompletedTask;
 
-    public Task SendConfirmEmailToken(SendEmailTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task SendConfirmEmailToken(SendEmailTokenRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public Task<TokenResponseDto> ConfirmEmail(ConfirmEmailRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<TokenResponseDto> ConfirmEmail(ConfirmEmailRequestDto request, CancellationToken cancellationToken) => SignsInFromTheViewTab<TokenResponseDto>(cancellationToken);
 
     public Task<string> SignInWithIdToken(IdTokenSignInRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task SendConfirmPhoneToken(SendPhoneTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task SendConfirmPhoneToken(SendPhoneTokenRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public Task<TokenResponseDto> ConfirmPhone(ConfirmPhoneRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<TokenResponseDto> ConfirmPhone(ConfirmPhoneRequestDto request, CancellationToken cancellationToken) => SignsInFromTheViewTab<TokenResponseDto>(cancellationToken);
 
-    public Task SendResetPasswordToken(SendResetPasswordTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task SendResetPasswordToken(SendResetPasswordTokenRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public Task ResetPassword(ResetPasswordRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task ResetPassword(ResetPasswordRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
     public Task RevokeRefreshToken(RefreshTokenRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task SignUp(SignUpRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task SignUp(SignUpRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
 
-    public Task<SignInResponseDto> SignIn(SignInRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    /// <summary>A password leads on to the two-step code, as for an account that has it on, so that step can be seen too.</summary>
+    public async Task<SignInResponseDto> SignIn(SignInRequestDto request, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrEmpty(request.TwoFactorCode) is false)
+            return await SignsInFromTheViewTab<SignInResponseDto>(cancellationToken);
 
-    public Task SendTwoFactorToken(SignInRequestDto request, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+        return await Save(() => new SignInResponseDto { RequiresTwoFactor = true }, cancellationToken);
+    }
 
-    public Task SendOtp(IdentityRequestDto request, string? returnUrl = null, CancellationToken cancellationToken = default) => throw NotUsedByTheWorkbench();
+    public Task SendTwoFactorToken(SignInRequestDto request, CancellationToken cancellationToken) => Save(() => { }, cancellationToken);
+
+    public Task SendOtp(IdentityRequestDto request, string? returnUrl = null, CancellationToken cancellationToken = default) => Save(() => { }, cancellationToken);
 
     public Task<string> GetExternalSignInUri(string provider, string? returnUrl = null, int? localHttpPort = null, string? localHttpNonce = null, CancellationToken cancellationToken = default)
         => throw NotUsedByTheWorkbench();
@@ -86,5 +99,12 @@ public sealed class WorkbenchIdentityController(WorkbenchScenarioState scenarioS
 
     public Task VerifyWebAuthAndSendTwoFactorToken(JsonElement clientResponse, CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
 
-    public Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken) => throw NotUsedByTheWorkbench();
+    public Task<string[]> GetSupportedExternalAuthSchemes(CancellationToken cancellationToken) => Load("external-schemes", () => externalSchemes, () => [], cancellationToken);
+
+    private async Task<T> SignsInFromTheViewTab<T>(CancellationToken cancellationToken)
+    {
+        await ScenarioState.Save(cancellationToken);
+
+        throw new BadRequestException(workbenchLocalizer[nameof(WorkbenchStrings.SignInNote)]);
+    }
 }

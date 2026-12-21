@@ -1,0 +1,10 @@
+@inherits WorkbenchComponentBase
+
+<figure class="board-image">
+    <BitImage Src="@Src" Alt="@Alt" Width="100%" AspectRatio="@AspectRatio" ImageFit="@Fit" ImagePosition="@Position"
+              Rounded Bordered Loading="BitImageLoading.Lazy" Class="board-image-thumb" OnClick="View" />
+    @if (ChildContent is not null)
+    {
+        <figcaption class="board-image-caption">@ChildContent</figcaption>
+    }
+</figure>
