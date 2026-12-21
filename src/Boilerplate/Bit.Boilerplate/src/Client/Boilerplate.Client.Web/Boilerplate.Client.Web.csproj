@@ -101,6 +101,35 @@
         <WasmBitcodeCompileOptimizationFlag>-O3</WasmBitcodeCompileOptimizationFlag>
     </PropertyGroup>
 
+    <!--#if (offlineDb == true)-->
+    <!-- The browser opens the offline database with wa-sqlite in a worker. Bit.Bsqlite leaves out the native SQLite engine Client.Core
+         brings for Blazor Server and Blazor Hybrid only while WasmBuildNative is unset, so with it set above these targets do the same. -->
+    <Target Name="RemoveBrowserNativeSqlite" BeforeTargets="_CheckBrowserWorkloadNeededButNotAvailable;_SetWasmBuildNativeDefaults;Build" Condition=" '$(RuntimeIdentifier)' == 'browser-wasm' ">
+        <ItemGroup>
+            <NativeFileReference Remove="@(NativeFileReference)" Condition=" '%(Filename)%(Extension)' == 'e_sqlite3.a' " />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="RemoveBrowserNativeSqlitePackageAssets" AfterTargets="ResolvePackageAssets" Condition=" '$(RuntimeIdentifier)' == 'browser-wasm' ">
+        <ItemGroup>
+            <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition=" '%(Filename)%(Extension)' == 'e_sqlite3.a' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.batteries_v2.dll' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.provider.e_sqlite3.dll' " />
+            <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)" Condition=" '%(Filename)%(Extension)' == 'e_sqlite3.a' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.batteries_v2.dll' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.provider.e_sqlite3.dll' " />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="RemoveBrowserNativeSqliteCopyLocal" AfterTargets="ResolveLockFileCopyLocalFiles" Condition=" '$(RuntimeIdentifier)' == 'browser-wasm' ">
+        <ItemGroup>
+            <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition=" '%(Filename)%(Extension)' == 'e_sqlite3.a' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.batteries_v2.dll' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.provider.e_sqlite3.dll' " />
+        </ItemGroup>
+    </Target>
+
+    <Target Name="RemoveBrowserNativeSqlitePublishAssets" AfterTargets="_ComputeResolvedCopyLocalPublishAssets" Condition=" '$(RuntimeIdentifier)' == 'browser-wasm' ">
+        <ItemGroup>
+            <_ResolvedCopyLocalPublishAssets Remove="@(_ResolvedCopyLocalPublishAssets)" Condition=" '%(Filename)%(Extension)' == 'e_sqlite3.a' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.batteries_v2.dll' Or '%(Filename)%(Extension)' == 'SQLitePCLRaw.provider.e_sqlite3.dll' " />
+        </ItemGroup>
+    </Target>
+    <!--#endif-->
+
     <!--
         Blazor WebAssembly diagnostics https://learn.microsoft.com/en-us/aspnet/core/blazor/performance/webassembly-event-pipe-diagnostics
 
