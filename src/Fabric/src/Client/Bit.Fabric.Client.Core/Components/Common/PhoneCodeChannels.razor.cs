@@ -1,13 +1,13 @@
 namespace Bit.Fabric.Client.Core.Components.Common;
 
 /// <summary>
-/// Offers to send the code a step just texted over WhatsApp or Telegram too. It shows 5 seconds after the SMS, each channel
+/// Offers to send the code a step just texted over WhatsApp or Telegram too. It shows 3 seconds after the SMS, each channel
 /// counting down from 20 before it can be tapped, so the SMS gets its chance first; the server sends the same code, once
 /// per channel (See IdentityController.SendPhoneCode). Re-key it when the step texts a new code.
 /// </summary>
 public partial class PhoneCodeChannels
 {
-    public static readonly TimeSpan ShowAfter = TimeSpan.FromSeconds(5);
+    public static readonly TimeSpan ShowAfter = TimeSpan.FromSeconds(3);
     public static readonly TimeSpan CountDownFrom = TimeSpan.FromSeconds(20);
 
     /// <summary>The number the code was texted to; null for a signed-in user's own number.</summary>

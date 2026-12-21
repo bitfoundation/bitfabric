@@ -134,7 +134,7 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["whatsapp"].Status, report.Entries["whatsapp"].Description);
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["telegram"].Status, report.Entries["telegram"].Description);
 
-        // On the page, 5 seconds after the text both links show, disabled and counting down from 20, then a tap sends the
+        // On the page, 3 seconds after the text both links show, disabled and counting down from 20, then a tap sends the
         // code and says where it went.
         var pageNumber = NewNumber();
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { PhoneNumber = pageNumber }, null, cancellationToken));
@@ -276,7 +276,8 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         var links = Links(cut);
 
         Assert.AreSequenceEqual(texts, links.Select(link => link.TextContent.Trim()));
-        Assert.IsTrue(links.All(link => link.HasAttribute("disabled") == disabled), $"The links aren't {(disabled ? "disabled" : "enabled")}.");
+        Assert.IsTrue(links.All(link => link.GetAttribute("aria-disabled") is "true" == disabled), $"The links aren't {(disabled ? "disabled" : "enabled")}.");
+        Assert.IsTrue(links.All(link => link.QuerySelector("svg") is not null), "A link shows no logo of its service.");
     }
 
     /// <summary>Counts the page's one-second countdowns, so the test moves the clock only once one is waiting.</summary>
