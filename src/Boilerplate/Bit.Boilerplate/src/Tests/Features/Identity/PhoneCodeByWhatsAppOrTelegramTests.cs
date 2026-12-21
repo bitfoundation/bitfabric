@@ -152,7 +152,7 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         await Eventually(() => clock.Countdowns > 0, "The page never started its countdown.");
         Assert.IsEmpty(Links(cut), "The links showed before the SMS had its chance.");
 
-        clock.Advance(PhoneCodeChannels.ShowAfter);
+        clock.Advance(TimeSpan.FromSeconds(3));
         await cut.WaitForAssertionAsync(() => AssertLinks(cut, disabled: true, string.Format(AppStrings.SendPhoneCodeByWhatsAppCountdown, 20), string.Format(AppStrings.SendPhoneCodeByTelegramCountdown, 20)), timeout: TimeSpan.FromSeconds(30));
 
         clock.Advance(PhoneCodeChannels.CountDownFrom - TimeSpan.FromSeconds(1));
@@ -278,6 +278,7 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         Assert.AreSequenceEqual(texts, links.Select(link => link.TextContent.Trim()));
         Assert.IsTrue(links.All(link => link.GetAttribute("aria-disabled") is "true" == disabled), $"The links aren't {(disabled ? "disabled" : "enabled")}.");
         Assert.IsTrue(links.All(link => link.QuerySelector("svg") is not null), "A link shows no logo of its service.");
+        Assert.IsTrue(links.All(link => link.GetAttribute("type") is "button"), "A link would submit the form it sits in.");
     }
 
     /// <summary>Counts the page's one-second countdowns, so the test moves the clock only once one is waiting.</summary>

@@ -9,7 +9,8 @@
 
             if (outcome is not { Sent: true })
             {
-                <BitButton Variant="BitVariant.Outline"
+                <BitButton ButtonType="BitButtonType.Button"
+                           Variant="BitVariant.Outline"
                            Size="BitSize.Small"
                            Disabled="@(secondsLeft > 0 || sending is not null || outcome is { Final: true })"
                            Loading="@(sending == channel)"
