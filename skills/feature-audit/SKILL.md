@@ -40,8 +40,8 @@ Keep to it: the review only reads, and nothing of it goes to bit Fabric unless t
 
 Every feature ends up with one of three statuses:
 
-- **`has`**: the project has the feature. Name the file that proves it.
-- **`missing`**: you looked where the feature would live and didn't find it. When only part of it is there, it's still `missing`: say in the note what is there and what isn't.
+- **`has`**: the project has the feature, or its groundwork is there and a few small, quick changes put it to work, such as a pattern working on one screen that the others only need to repeat. Name the file that proves it, and say in the note what is left.
+- **`missing`**: you looked where the feature would live and didn't find it, or putting what is there to work takes more than a few small changes. Say in the note what is there and what isn't.
 - **`check`**: what decides it isn't in what you can read. The user's own AI agent can plan and check these too, but it needs more than the source code for them, so they're outside this skill.
 
 How to choose:
