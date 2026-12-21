@@ -126,10 +126,13 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 
 ## 3. A page the app already has
 
-- When the user wants screenshots, a review or every state of a page that already exists in the app, render the app's
-  own component from Client.Core in a host page, the way `settings` and `dashboard` are
-  (`src/Workbench/Components/Pages/AppPages`). A copy starts to drift the day it is made; the app's own page is what
-  ships, and a change to it shows here by itself.
+- Every page of the app is in the Workbench, so a change to the theme, a design system or a shared component shows on
+  all of them at once. Its catalog entry names the app's own component from Client.Core by its type, the way
+  `dashboard` and `users` are, with `RouteValues` for a route parameter, and `WorkbenchPageCatalogTests` fails on a page
+  with a route that has none. A host page wraps it, the way `settings` is
+  (`src/Workbench/Components/Pages/AppPages`), only for switches or what the app's layout gives it, and names it as its
+  `AppPageType`. A copy starts to drift the day it is made; the app's own page is what ships, and a change to it shows
+  here by itself. The `assistant` page is the example of a page the app doesn't have yet.
   - **Its data:** stand-ins of the controllers the page calls, on `WorkbenchStandIn` and registered after Client.Core's,
     answer from sample data the way the server answers. Every read goes through the scenario state, so the data states
     reach the page as the app shows them, and a write changes the view's own copy of the data. Keep that copy in a Blex
@@ -145,10 +148,11 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
     app. A finding in the page is fixed in the app, and shows here by itself.
   - Use the template conditions of the page and of what it calls, so a project without one of its features builds
     without its stand-ins too.
-- Bring a copy into `src/Workbench/Components/Pages/AppPages` only when the user wants to redesign the page here: the
-  same markup, styles, strings and validation, with sample data and a store, and the same template conditions as the
-  original. Both copies then start with a `[mirror]` comment that names the other, until the redesign is built into the
-  app (section 8).
+- Redesign a page the app has on the app's own page, on the task's branch: each change shows here at once, on every
+  device, theme, design system and language. Copy it into `src/Workbench/Components/Pages/AppPages` only to compare
+  designs too far apart to share one page, side by side: the same markup, styles, strings and validation, with sample
+  data and a store, and the same template conditions as the original. Each copy then starts with a `[mirror]` comment
+  that names the other, until the design the user picks is built into the app (section 8).
 - A page of the landing page (`src/LandingPage`), an app of its own that the Workbench doesn't reference, comes over as
   such a copy, the way `src/Workbench/Components/Pages/LandingPages/Minimal` is there. It isn't a page of the app, so
   its catalog entry sets `HasAppShell` to false and no app shell is drawn around it.
@@ -277,7 +281,7 @@ as its host here. The rest of this section is for a page of the Workbench's own.
 - Read the Workbench page again and build it into the app the way the rest of the app is built, following `AGENTS.md`:
   its base classes, services and conventions, its own resources, and real data from the server (DTOs, the controller,
   the client calls, the **scaffold-entity** skill for CRUD). Keep the markup and the styles the user approved.
-- Then replace the design with a host of the app's own page under the same catalog key, as section 3 says, so the
+- Then replace the design with the app's own page under the same catalog key, as section 3 says, so the
   page stays in the Workbench for review and screenshots with nothing to keep in sync. Keep the design only while the
   user goes on redesigning the page there; then each copy starts with a `[mirror]` comment that names the other
   (`AGENTS.md` section 5).
