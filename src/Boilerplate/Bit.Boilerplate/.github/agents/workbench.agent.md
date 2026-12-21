@@ -127,9 +127,8 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
 ## 3. A page the app already has
 
 - Every page of the app is in the Workbench, so a change to the theme, a design system or a shared component shows on
-  all of them at once. Its catalog entry names the app's own component from Client.Core by its type, the way
-  `dashboard` and `users` are, with `RouteValues` for a route parameter, and `WorkbenchPageCatalogTests` fails on a page
-  with a route that has none. A host page wraps it, the way `settings` is
+  all of them at once. Its catalog entry names the app's own component from Client.Core by its type, the way `users`
+  is, with `RouteValues` for a route parameter. A host page wraps it, the way `settings` is
   (`src/Workbench/Components/Pages/AppPages`), only for switches or what the app's layout gives it, and names it as its
   `AppPageType`. A copy starts to drift the day it is made; the app's own page is what ships, and a change to it shows
   here by itself. The `assistant` page is the example of a page the app doesn't have yet.
