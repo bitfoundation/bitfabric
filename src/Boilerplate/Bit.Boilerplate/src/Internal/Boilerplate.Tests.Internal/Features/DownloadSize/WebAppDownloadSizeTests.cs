@@ -46,7 +46,7 @@ public partial class WebAppDownloadSizeTests : AppPageTest
     [DataRow(DeployedApps.Todo, 5.7, DisplayName = nameof(DeployedApps.Todo))]
     [DataRow(DeployedApps.TodoAot, 8.5, DisplayName = nameof(DeployedApps.TodoAot))]
     [DataRow(DeployedApps.TodoSmall, 4.8, DisplayName = nameof(DeployedApps.TodoSmall))]
-    [DataRow(DeployedApps.TodoOffline, 11.2, DisplayName = nameof(DeployedApps.TodoOffline))]
+    [DataRow(DeployedApps.TodoOffline, 9.9, DisplayName = nameof(DeployedApps.TodoOffline))]
 
     [DataRow(DeployedApps.Sales, 5.8, DisplayName = nameof(DeployedApps.Sales))]
 
