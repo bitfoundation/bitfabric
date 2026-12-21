@@ -1,7 +1,7 @@
 namespace Bit.Fabric.E2ETests.Features.ServiceWorker;
 
 /// <summary>bit Fabric's pages are prerendered for every visit, so the page registers its service worker in bit Bswup's AlwaysPrerender.</summary>
-[TestClass, TestCategory(TestCategories.Api), Retry(2)]
+[TestClass, TestCategory(TestCategories.Api), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class ServiceWorkerModeTests
 {
     public TestContext TestContext { get; set; } = default!;

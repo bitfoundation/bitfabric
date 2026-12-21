@@ -12,11 +12,13 @@ public abstract partial class LanguageAndThemeTestsBase : AppTestBase
     /// <summary>The app back again with what it kept: a reload on the web, a restart of a native app.</summary>
     protected abstract Task<IPage> Reopen(IPage page);
 
+    /// <summary>Picked on the About page, whose header has the account menu that the sign-in page the app starts on lacks (See StartPage).</summary>
     [TestMethod]
     public virtual async Task TheLanguageAndThemePicked_Should_StayWhenTheAppComesBack()
     {
         var page = await OpenApp();
         await WaitUntilInteractive(page);
+        await GoToWhenInteractive(page, PageUrls.About);
 
         var dark = await IsDark(page);
         await ClickAppMenuItem(page, dark ? AppStrings.Dark : AppStrings.Light);

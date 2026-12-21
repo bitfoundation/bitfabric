@@ -21,4 +21,10 @@ public static class TestCategories
 
     /// <summary>Tests of the suite's own infrastructure, on this machine alone: they never reach the deployment.</summary>
     public const string Unit = "Unit";
+
+    /// <summary>
+    /// Tests that neither sign in nor change data, beside the platform category they run on: the only ones a run against
+    /// Production runs (See <see cref="TestSite.EnsureMayRun(IEnumerable{string})"/>).
+    /// </summary>
+    public const string ReadOnly = "ReadOnly";
 }

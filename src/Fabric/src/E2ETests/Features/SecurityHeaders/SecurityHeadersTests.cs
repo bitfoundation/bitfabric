@@ -5,7 +5,7 @@ namespace Bit.Fabric.E2ETests.Features.SecurityHeaders;
 /// reaches a visitor through Cloudflare and the tunnel, which may add to it but must not drop any of it: a page, a
 /// static file, the api, and a refusal of the api.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Api), Retry(2)]
+[TestClass, TestCategory(TestCategories.Api), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class SecurityHeadersTests
 {
     private static readonly Dictionary<string, string> baseline = new(StringComparer.OrdinalIgnoreCase)
@@ -16,8 +16,10 @@ public partial class SecurityHeadersTests
         ["Permissions-Policy"] = "geolocation=(), camera=(), microphone=(self), payment=(), usb=(), display-capture=()",
         ["Cross-Origin-Resource-Policy"] = "cross-origin",
         ["Content-Security-Policy"] = "object-src 'none'; frame-ancestors 'self'; form-action 'self'; worker-src 'self'; base-uri 'self'; upgrade-insecure-requests;",
-        ["X-Robots-Tag"] = "noindex, nofollow",
     };
+
+    /// <summary>What UseSecurityHeaders sends in every environment but Production, to keep the whole site out of search engines.</summary>
+    private const string notProductionRobots = "noindex, nofollow";
 
     /// <summary>AppSecurityHeaders.StrictTransportSecurity's 30 days; Cloudflare may only make it longer.</summary>
     private const int minHstsMaxAge = 2592000;
@@ -53,6 +55,13 @@ public partial class SecurityHeadersTests
 
             Assert.AreEqual(expected, HeaderOf(response, name), $"{name} on {address} ({(int)response.StatusCode}).");
         }
+
+        var robots = HeaderOf(response, "X-Robots-Tag");
+
+        if (TestSite.IsProduction)
+            Assert.DoesNotContain("nofollow", robots ?? "", $"X-Robots-Tag on {address} ({(int)response.StatusCode}).");
+        else
+            Assert.AreEqual(notProductionRobots, robots, $"X-Robots-Tag on {address} ({(int)response.StatusCode}).");
 
         var hsts = HeaderOf(response, "Strict-Transport-Security");
         Assert.IsNotNull(hsts, $"Strict-Transport-Security is missing on {address}.");

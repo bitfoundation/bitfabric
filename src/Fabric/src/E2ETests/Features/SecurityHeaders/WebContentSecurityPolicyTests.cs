@@ -4,7 +4,7 @@ namespace Bit.Fabric.E2ETests.Features.SecurityHeaders;
 /// The app-wide Content-Security-Policy (Client.Core's ContentSecurityPolicy.razor) in a real browser: every origin the
 /// deployed app loads from must be in it, or the browser blocks it - silently, from the user's point of view.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Web), Retry(2)]
+[TestClass, TestCategory(TestCategories.Web), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WebContentSecurityPolicyTests : AppTestBase
 {
     protected override IAppOpener AppOpener => new WebAppOpener();

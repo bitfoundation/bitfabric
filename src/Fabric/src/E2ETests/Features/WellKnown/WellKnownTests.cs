@@ -5,7 +5,7 @@ namespace Bit.Fabric.E2ETests.Features.WellKnown;
 /// apple-app-site-association (iOS universal links and Handoff). They tell a phone which installed apps may open this
 /// site's links, so they name bit Fabric's own apps and nobody else's.
 /// </summary>
-[TestClass, TestCategory(TestCategories.Api), Retry(2)]
+[TestClass, TestCategory(TestCategories.Api), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WellKnownTests
 {
     /// <summary>Every APP_ID cd-fabric.yml builds bit Fabric's native apps with is under it.</summary>

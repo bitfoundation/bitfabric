@@ -4,7 +4,7 @@ namespace Bit.Fabric.E2ETests.Features.ErrorPages;
 /// In the browser the error pages are also what a visitor lands on from outside, through the CDN, which must keep the
 /// status Server.Web answers with (src/Tests' ErrorPagesKeepStatusAndBodyTests checks Server.Web alone).
 /// </summary>
-[TestClass, TestCategory(TestCategories.Web), Retry(2)]
+[TestClass, TestCategory(TestCategories.Web), TestCategory(TestCategories.ReadOnly), Retry(2)]
 public partial class WebErrorPageTests : ErrorPageTestsBase
 {
     protected override IAppOpener AppOpener => new WebAppOpener();
