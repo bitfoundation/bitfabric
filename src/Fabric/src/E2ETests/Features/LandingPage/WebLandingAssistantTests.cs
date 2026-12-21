@@ -91,7 +91,7 @@ public partial class WebLandingAssistantTests : AppPageTest
             TestContext.WriteLine($"{type} {url}");
         }
 
-        var toTheLandingPage = sent.Where(request => request.Url.Host == TestSite.LandingPage.Host && IsStaticFile(request.Url) is false).ToArray();
+        var toTheLandingPage = sent.Where(request => request.Url.Host == TestSite.LandingPage.Host && IsStaticFile(request.Url) is false && IsTelemetry(request.Url) is false).ToArray();
         Assert.IsEmpty(toTheLandingPage, $"The assistant called the landing page's own host:{Environment.NewLine}{string.Join(Environment.NewLine, toTheLandingPage)}");
 
         if (onWebAssembly)
@@ -159,4 +159,7 @@ public partial class WebLandingAssistantTests : AppPageTest
     /// <summary>What the landing page serves of itself, such as the assemblies the chat loads as it opens.</summary>
     private static bool IsStaticFile(Uri url) => url.AbsolutePath.StartsWith("/_framework/", StringComparison.Ordinal)
                                                 || url.AbsolutePath.StartsWith("/_content/", StringComparison.Ordinal);
+
+    /// <summary>The page's own OTLP export of its logs, traces and metrics, which its host forwards to the dashboard.</summary>
+    private static bool IsTelemetry(Uri url) => url.AbsolutePath is "/v1/logs" or "/v1/traces" or "/v1/metrics";
 }
