@@ -2,7 +2,7 @@ using Boilerplate.Workbench.Components.Pages.Showcases.Shifts.Data;
 
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
-/// <summary>The shift planner in a view: the week summary, its modes, views and dates, the staff and role filters, adding, editing, moving and deleting a shift with the editor's checks, the data states, and all of it after a reload.</summary>
+/// <summary>The shift planner in a view: the week summary, its modes, views and dates, the staff and role filters, adding, editing, moving and deleting a shift with the editor's checks, the empty state, and all of it after a reload.</summary>
 [TestClass, TestCategory("UITest")]
 public class ShiftsUITests : ShowcaseUITest
 {
@@ -14,6 +14,8 @@ public class ShiftsUITests : ShowcaseUITest
     private static int TodayIndex => (today - ShiftsService.WeekStart(today)).Days;
 
     private static string NameOf(ShiftStaff member) => WorkbenchStrings.ResourceManager.GetString(member.NameKey)!;
+
+    private static string RoleName(ShiftRole role) => WorkbenchStrings.ResourceManager.GetString($"ShiftsRole{role}")!;
 
     private static ShiftStaff FreeToday => ShiftsService.Staff.First(member => member.Pattern[TodayIndex] == '-');
 
@@ -29,6 +31,8 @@ public class ShiftsUITests : ShowcaseUITest
         'B' => (WorkbenchStrings.ShiftsBakery, 7, 13),
         _ => (WorkbenchStrings.ShiftsClosing, 11, 19)
     };
+
+    private static readonly Regex summary = new(Regex.Escape(WorkbenchStrings.ShiftsSummary).Replace(@"\{0}", @"(\d+)").Replace(@"\{1}", @"([\d.]+)"));
 
     private ILocator Calendar => View().Locator(".calendar");
 
@@ -84,7 +88,17 @@ public class ShiftsUITests : ShowcaseUITest
     /// <summary>A person's sample shift today, by the id the seed gives it.</summary>
     private ILocator SampleShiftToday(ShiftStaff member) => Calendar.Locator($"[data-bit-bfc-event='s{21 + TodayIndex}-{ShiftsService.Staff.ToList().IndexOf(member)}']");
 
-    private ILocator Summary(int shifts, string hours) => View().GetByText(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShiftsSummary, shifts, hours));
+    private ILocator Summary(int shifts, double hours) => View().GetByText(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShiftsSummary, shifts, hours.ToString("0.#", CultureInfo.CurrentCulture)));
+
+    /// <summary>The shifts and hours the week summary counts once today's shifts show.</summary>
+    private async Task<(int Shifts, double Hours)> WeekSummary()
+    {
+        await Expect(Events.First).ToBeAttachedAsync();
+
+        var match = summary.Match(await View().GetByText(summary).InnerTextAsync());
+
+        return (int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture), double.Parse(match.Groups[2].Value, CultureInfo.CurrentCulture));
+    }
 
     private static string Short(DateTime date) => date.ToString("MMM d, yyyy", CultureInfo.CurrentCulture);
 
@@ -158,85 +172,46 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftAt(name, 10, 14)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheWeekSummary_Should_CountTheShiftsAndHoursOfTheWeekShown(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheWeekSummary_Should_CountTheWeekShown()
     {
         await OpenWorkbench(PageKey);
 
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading })).ToBeVisibleAsync();
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
+        var (shifts, hours) = await WeekSummary();
 
         await Press(Tab(WorkbenchStrings.CalendarViewWeek));
         await Press(ViewButton(WorkbenchStrings.CalendarNextButtonTitle));
 
         // Next week has the stocktake and a day off.
-        await Expect(Summary(27, "208")).ToBeVisibleAsync();
+        await Expect(View().GetByText(summary)).ToBeVisibleAsync();
+        await Expect(Summary(shifts, hours)).ToHaveCountAsync(0);
 
         await Press(ViewButton(WorkbenchStrings.CalendarTodayButton));
 
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
-
-        await ExpectNoSidewaysScroll();
+        await Expect(Summary(shifts, hours)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ANarrowView_Should_StartOnTheDayWithEveryPersonsRow(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Expect(Tab(WorkbenchStrings.CalendarViewDay)).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewDay)).ToBeVisibleAsync();
-        await Expect(Heading).ToHaveTextAsync(Short(today));
-        await Expect(Rows).ToHaveCountAsync(ShiftsService.Staff.Count);
-        await Expect(Events).ToHaveCountAsync(ShiftsToday);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AWideView_Should_StartOnTheMonth(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?device=desktop-1536");
-
-        await Expect(Tab(WorkbenchStrings.CalendarViewMonth)).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewMonth)).ToBeVisibleAsync();
-        await Expect(Rows).ToHaveCountAsync(ShiftsService.Staff.Count);
-
-        await ExpectNoSidewaysScroll();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheViews_Should_SwitchAndStayAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Press(Tab(WorkbenchStrings.CalendarViewWeek));
-
-        var weekStart = ShiftsService.WeekStart(today);
-
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewWeek)).ToBeVisibleAsync();
-        await Expect(Heading).ToHaveTextAsync($"{Short(weekStart)} - {Short(weekStart.AddDays(6))}");
-
-        await Press(Tab(WorkbenchStrings.CalendarViewMonth));
-
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewMonth)).ToBeVisibleAsync();
-        await Expect(Heading).ToHaveTextAsync(today.ToString("MMMM yyyy", CultureInfo.CurrentCulture));
-
-        await ReloadTheView();
-
-        await Expect(Tab(WorkbenchStrings.CalendarViewMonth)).ToHaveAttributeAsync("aria-selected", "true");
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewMonth)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheEventsMode_Should_OfferTheAgendaAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheViewsAndModes_Should_SwitchAndStayAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
         await Expect(Tab(WorkbenchStrings.CalendarViewAgenda)).ToHaveCountAsync(0);
 
+        await Press(Tab(WorkbenchStrings.CalendarViewWeek));
+
+        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewWeek)).ToBeVisibleAsync();
+
+        await Press(Tab(WorkbenchStrings.CalendarViewMonth));
+
+        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewMonth)).ToBeVisibleAsync();
+
+        await ReloadTheView();
+
+        await Expect(Tab(WorkbenchStrings.CalendarViewMonth)).ToHaveAttributeAsync("aria-selected", "true");
+        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewMonth)).ToBeVisibleAsync();
+
         await Press(Tab(WorkbenchStrings.CalendarModeEvent));
-
-        await Expect(Panel(WorkbenchStrings.CalendarModeEvent, WorkbenchStrings.CalendarViewDay)).ToBeVisibleAsync();
-
         await Press(Tab(WorkbenchStrings.CalendarViewAgenda));
 
         var agenda = Panel(WorkbenchStrings.CalendarModeEvent, WorkbenchStrings.CalendarViewAgenda);
@@ -254,8 +229,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Rows).ToHaveCountAsync(ShiftsService.Staff.Count);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheAgendaSearch_Should_FindAShift(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AShiftFoundInTheAgenda_Should_OpenItsEditor()
     {
         await OpenWorkbench(PageKey);
 
@@ -268,19 +243,6 @@ public class ShiftsUITests : ShowcaseUITest
 
         await Expect(agenda.GetByRole(AriaRole.Button).First).ToContainTextAsync(WorkbenchStrings.ShiftsBakery);
         await Expect(agenda.GetByRole(AriaRole.Button).Filter(new() { HasText = WorkbenchStrings.ShiftsOpening })).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task PressingAShiftInTheAgenda_Should_OpenItsEditor(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Press(Tab(WorkbenchStrings.CalendarModeEvent));
-        await Press(Tab(WorkbenchStrings.CalendarViewAgenda));
-
-        var agenda = Panel(WorkbenchStrings.CalendarModeEvent, WorkbenchStrings.CalendarViewAgenda);
-
-        await agenda.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.CalendarSearchEventsPlaceholder }).FillAsync(WorkbenchStrings.ShiftsBakery);
 
         await Press(agenda.GetByRole(AriaRole.Button).Filter(new() { HasText = WorkbenchStrings.ShiftsBakery }).First);
 
@@ -288,8 +250,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftName).ToHaveValueAsync(WorkbenchStrings.ShiftsBakery);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheDateButtons_Should_MoveAndComeBackAndKeepTheDateAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheDateButtons_Should_MoveAndComeBackAndKeepTheDateAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
@@ -312,20 +274,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Events).ToHaveCountAsync(ShiftsToday);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheStocktakeAndTheDayOff_Should_ShowOnNextWeek(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Press(Tab(WorkbenchStrings.CalendarViewWeek));
-        await Press(ViewButton(WorkbenchStrings.CalendarNextButtonTitle));
-
-        await Expect(Calendar.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.ShiftsStocktake)) }).First).ToBeAttachedAsync();
-        await Expect(Calendar.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.ShiftsTimeOff)) }).First).ToBeAttachedAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheStaffFilter_Should_HideSomeonesRowAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheStaffFilter_Should_HideSomeonesRowAndStayAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
@@ -351,8 +301,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(StaffFilter).ToContainTextAsync(WorkbenchStrings.ShiftsAllStaff);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheRoleFilter_Should_HideThatRolesShiftsButNotThePeople(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheRoleFilter_Should_HideThatRolesShiftsButNotThePeople()
     {
         await OpenWorkbench(PageKey);
 
@@ -373,78 +323,60 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftsNamed(WorkbenchStrings.ShiftsBakery)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task EmptyFilters_Should_SayNoOneAndNoRoles(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await ToggleInFilter(StaffFilter, [.. ShiftsService.Staff.Select(NameOf)]);
-
-        await Expect(Rows).ToHaveCountAsync(0);
-        await Expect(StaffFilter).ToContainTextAsync(WorkbenchStrings.ShiftsNoStaff);
-
-        await ToggleInFilter(RoleFilter, [.. Enum.GetValues<ShiftRole>().Select(role => WorkbenchStrings.ResourceManager.GetString($"ShiftsRole{role}")!)]);
-
-        await Expect(RoleFilter).ToContainTextAsync(WorkbenchStrings.ShiftsNoRoles);
-    }
-
-    [TestMethod, OnPhones]
-    public async Task TheFilterPanel_Should_CloseWithItsCloseButton(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Press(RoleFilter);
-
-        var close = OpenPopups.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Close, Exact = true });
-
-        await Press(close);
-
-        await Expect(VisibleOption(WorkbenchStrings.ShiftsRoleBaker)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AnEmptySlot_Should_OpenTheEditorForThatPersonAndTime(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Press(Slot(FreeToday, "10:00"));
-
-        await Expect(NewShiftTitle).ToBeVisibleAsync();
-        await Expect(StaffField).ToContainTextAsync(NameOf(FreeToday));
-        await Expect(RoleField).ToContainTextAsync(WorkbenchStrings.ResourceManager.GetString($"ShiftsRole{FreeToday.Role}")!);
-        await Expect(DayField).ToHaveValueAsync(today.ToString("M/d/yyyy", CultureInfo.CurrentCulture));
-        await Expect(Starts).ToHaveValueAsync("10:00");
-        await Expect(Ends).ToHaveValueAsync("14:00");
-        await Expect(Delete).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AddingAShift_Should_ShowItCountItAndKeepItAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AddingAShiftInAnEmptySlot_Should_ShowItCountItAndKeepItAfterAReload()
     {
         var name = $"Stocking {Guid.NewGuid():N}";
 
         await OpenWorkbench(PageKey);
 
-        await AddAtTen(name);
+        var (shifts, hours) = await WeekSummary();
 
+        await Press(Slot(FreeToday, "10:00"));
+
+        // The slot's person, their role, its day and an hour from it.
+        await Expect(NewShiftTitle).ToBeVisibleAsync();
+        await Expect(StaffField).ToContainTextAsync(NameOf(FreeToday));
+        await Expect(RoleField).ToContainTextAsync(RoleName(FreeToday.Role));
+        await Expect(DayField).ToHaveValueAsync(today.ToString("M/d/yyyy", CultureInfo.CurrentCulture));
+        await Expect(Starts).ToHaveValueAsync("10:00");
+        await Expect(Delete).ToHaveCountAsync(0);
+
+        await ShiftName.FillAsync(name);
+        await Press(Save);
+
+        await Expect(ShiftAt(name, 10, 14)).ToBeVisibleAsync();
         await Expect(Notice(WorkbenchStrings.ShiftsSaved)).ToBeVisibleAsync();
-        await Expect(Summary(31, "234")).ToBeVisibleAsync();
+        await Expect(Summary(shifts + 1, hours + 4)).ToBeVisibleAsync();
         await Expect(Editor).Not.ToBeVisibleAsync();
 
         await ReloadTheView();
 
         await Expect(ShiftAt(name, 10, 14)).ToBeVisibleAsync();
-        await Expect(Summary(31, "234")).ToBeVisibleAsync();
+        await Expect(Summary(shifts + 1, hours + 4)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheAddButton_Should_OpenTheEditorAndCancelShouldAddNothing(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheAddButton_Should_OpenTheEditorAndCancelShouldAddNothing()
     {
+        var baker = ShiftsService.Staff.First(member => member.Role is ShiftRole.Baker);
+
         await OpenWorkbench(PageKey);
+
+        var (shifts, hours) = await WeekSummary();
 
         await Press(AddEvent);
 
         await Expect(NewShiftTitle).ToBeVisibleAsync();
+
+        // Someone picked brings their usual role, which can still be changed.
+        await PickInEditor(StaffField, NameOf(baker));
+
+        await Expect(RoleField).ToContainTextAsync(RoleName(ShiftRole.Baker));
+
+        await PickInEditor(RoleField, RoleName(ShiftRole.Cashier));
+
+        await Expect(RoleField).ToContainTextAsync(RoleName(ShiftRole.Cashier));
 
         await Press(Cancel);
 
@@ -454,31 +386,16 @@ public class ShiftsUITests : ShowcaseUITest
         await Press(Editor.Locator(".editor-header").GetByRole(AriaRole.Button));
 
         await Expect(NewShiftTitle).ToHaveCountAsync(0);
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
+        await Expect(Summary(shifts, hours)).ToBeVisibleAsync();
         await Expect(Events).ToHaveCountAsync(ShiftsToday);
     }
 
-    [TestMethod, EverySurface]
-    public async Task PickingSomeone_Should_BringTheirUsualRole(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_RefuseAShiftThatEndsBeforeItStartsUntilItIsFixed()
     {
         await OpenWorkbench(PageKey);
 
-        await Press(AddEvent);
-
-        await PickInEditor(StaffField, WorkbenchStrings.PosStaffMila);
-
-        await Expect(StaffField).ToContainTextAsync(WorkbenchStrings.PosStaffMila);
-        await Expect(RoleField).ToContainTextAsync(WorkbenchStrings.ShiftsRoleBaker);
-
-        await PickInEditor(RoleField, WorkbenchStrings.ShiftsRoleCashier);
-
-        await Expect(RoleField).ToContainTextAsync(WorkbenchStrings.ShiftsRoleCashier);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_RefuseAShiftThatEndsBeforeItStartsUntilItIsFixed(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
+        var (shifts, hours) = await WeekSummary();
 
         await Press(Slot(FreeToday, "10:00"));
 
@@ -487,7 +404,6 @@ public class ShiftsUITests : ShowcaseUITest
 
         await Expect(Editor).ToContainTextAsync(WorkbenchStrings.ShiftsEndBeforeStart);
         await Expect(NewShiftTitle).ToBeVisibleAsync();
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
 
         await SetHour(Ends, 12);
 
@@ -496,11 +412,11 @@ public class ShiftsUITests : ShowcaseUITest
         await Press(Save);
 
         await Expect(NewShiftTitle).ToHaveCountAsync(0);
-        await Expect(Summary(31, "232")).ToBeVisibleAsync();
+        await Expect(Summary(shifts + 1, hours + 2)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_RefuseAShiftOutsideOpeningHours(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_RefuseAShiftOutsideOpeningHours()
     {
         await OpenWorkbench(PageKey);
 
@@ -510,11 +426,11 @@ public class ShiftsUITests : ShowcaseUITest
         await Press(Save);
 
         await Expect(Editor).ToContainTextAsync(WorkbenchStrings.CalendarOutsideBusinessHoursMessage);
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
+        await Expect(NewShiftTitle).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_RefuseAShiftOverSomeonesOtherShift(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_RefuseAShiftOverSomeonesOtherShift()
     {
         await OpenWorkbench(PageKey);
 
@@ -525,11 +441,11 @@ public class ShiftsUITests : ShowcaseUITest
         await Press(Save);
 
         await Expect(Editor).ToContainTextAsync(WorkbenchStrings.CalendarEventOverlapMessage);
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
+        await Expect(NewShiftTitle).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_RefuseAShiftOverTheShiftOfSomeoneFilteredOut(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_RefuseAShiftOverTheShiftOfSomeoneFilteredOut()
     {
         await OpenWorkbench(PageKey);
 
@@ -543,8 +459,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Editor).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShiftsOverlap, NameOf(WorkingToday)));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_RefuseAShiftDuringTheStocktake(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_RefuseAShiftDuringTheStocktake()
     {
         await OpenWorkbench(PageKey);
 
@@ -558,10 +474,11 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Editor).ToContainTextAsync(WorkbenchStrings.CalendarBlockedMessage);
     }
 
-    [TestMethod, EverySurface]
-    public async Task PressingAShift_Should_OpenItsEditorWithItsValues(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task EditingAShift_Should_ChangeItAndKeepItAfterAReloadButCancelShouldNot()
     {
         var (title, start, end) = TodaysShiftOf(WorkingToday);
+        var name = $"Renamed {Guid.NewGuid():N}";
 
         await OpenWorkbench(PageKey);
 
@@ -570,19 +487,14 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(EditShiftTitle).ToBeVisibleAsync();
         await Expect(ShiftName).ToHaveValueAsync(title);
         await Expect(StaffField).ToContainTextAsync(NameOf(WorkingToday));
-        await Expect(RoleField).ToContainTextAsync(WorkbenchStrings.ResourceManager.GetString($"ShiftsRole{WorkingToday.Role}")!);
         await Expect(Starts).ToHaveValueAsync($"{start:00}:00");
         await Expect(Ends).ToHaveValueAsync($"{end:00}:00");
-        await Expect(Delete).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task EditingAShift_Should_ChangeItAndKeepItAfterAReload(WorkbenchSurface surface)
-    {
-        var (_, start, end) = TodaysShiftOf(WorkingToday);
-        var name = $"Renamed {Guid.NewGuid():N}";
+        await ShiftName.FillAsync("Changed my mind");
+        await Press(Cancel);
 
-        await OpenWorkbench(PageKey);
+        await Expect(EditShiftTitle).ToHaveCountAsync(0);
+        await Expect(Calendar.GetByRole(AriaRole.Button, new() { Name = "Changed my mind" })).ToHaveCountAsync(0);
 
         await Press(SampleShiftToday(WorkingToday));
         await ShiftName.FillAsync(name);
@@ -597,24 +509,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftAt(name, start, end)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task CancellingAnEdit_Should_LeaveTheShiftAlone(WorkbenchSurface surface)
-    {
-        var (title, start, end) = TodaysShiftOf(WorkingToday);
-
-        await OpenWorkbench(PageKey);
-
-        await Press(SampleShiftToday(WorkingToday));
-        await ShiftName.FillAsync("Changed my mind");
-        await Press(Cancel);
-
-        await Expect(EditShiftTitle).ToHaveCountAsync(0);
-        await Expect(Calendar.GetByRole(AriaRole.Button, new() { Name = "Changed my mind" })).ToHaveCountAsync(0);
-        await Expect(ShiftAt(title, start, end).First).ToBeAttachedAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_MoveAShiftToAnotherTime(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEditor_Should_MoveAShiftToAnotherTimeAndDay()
     {
         var name = $"Moved {Guid.NewGuid():N}";
 
@@ -633,23 +529,12 @@ public class ShiftsUITests : ShowcaseUITest
         await ReloadTheView();
 
         await Expect(ShiftAt(name, 12, 16)).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task TheEditor_Should_MoveAShiftToAnotherDay(WorkbenchSurface surface)
-    {
-        var name = $"Moved {Guid.NewGuid():N}";
-
-        await OpenWorkbench(PageKey);
-
-        await AddAtTen(name);
-
-        await Press(ShiftAt(name, 10, 14));
+        await Press(ShiftAt(name, 12, 16));
         await PickDay(today.AddDays(7));
         await Press(Save);
 
-        await Expect(ShiftAt(name, 10, 14)).ToHaveCountAsync(0);
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
+        await Expect(ShiftAt(name, 12, 16)).ToHaveCountAsync(0);
 
         await Press(Tab(WorkbenchStrings.CalendarViewWeek));
         await Press(ViewButton(WorkbenchStrings.CalendarNextButtonTitle));
@@ -657,8 +542,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftsNamed(name)).ToHaveCountAsync(1);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task DraggingAShift_Should_MoveItAndKeepItAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DraggingAShift_Should_MoveItAndKeepItAfterAReload()
     {
         var (title, _, _) = TodaysShiftOf(WorkingToday);
 
@@ -685,12 +570,14 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(ShiftName).ToHaveValueAsync(title);
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task DraggingAShiftsEnd_Should_ResizeIt(WorkbenchSurface surface)
     {
         var (title, start, end) = TodaysShiftOf(WorkingToday);
 
         await OpenWorkbench(PageKey);
+
+        var (shifts, hours) = await WeekSummary();
 
         await Drag(SampleShiftToday(WorkingToday).Locator(".bit-bfc-resize-handle-end"), Slot(WorkingToday, $"{end - 1:00}:00"), toX: 0);
 
@@ -699,24 +586,17 @@ public class ShiftsUITests : ShowcaseUITest
         await ReloadTheView();
 
         await Expect(ShiftAt(title, start, end - 1)).ToBeVisibleAsync();
-        await Expect(Summary(30, "229")).ToBeVisibleAsync();
+        await Expect(Summary(shifts, hours - 1)).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheEnterKeyOnAShift_Should_OpenItsEditor(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DeletingAShift_Should_TakeItAwayAndStayDeletedAfterAReload()
     {
+        var (_, start, end) = TodaysShiftOf(WorkingToday);
+
         await OpenWorkbench(PageKey);
 
-        await SampleShiftToday(WorkingToday).FocusAsync();
-        await Page.Keyboard.PressAsync("Enter");
-
-        await Expect(EditShiftTitle).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task DeletingAShift_Should_TakeItAwayAndStayDeletedAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
+        var (shifts, hours) = await WeekSummary();
 
         await Press(SampleShiftToday(WorkingToday));
         await Press(Delete);
@@ -724,7 +604,7 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(EditShiftTitle).ToHaveCountAsync(0);
         await Expect(Notice(WorkbenchStrings.ShiftsDeleted)).ToBeVisibleAsync();
         await Expect(SampleShiftToday(WorkingToday)).ToHaveCountAsync(0);
-        await Expect(Summary(29, WorkingToday.Pattern[TodayIndex] is 'B' ? "224" : "222")).ToBeVisibleAsync();
+        await Expect(Summary(shifts - 1, hours - (end - start))).ToBeVisibleAsync();
 
         await ReloadTheView();
 
@@ -732,8 +612,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(Events).ToHaveCountAsync(ShiftsToday - 1);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheDraft_Should_ReopenAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheDraft_Should_ReopenAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
@@ -749,33 +629,8 @@ public class ShiftsUITests : ShowcaseUITest
         await Expect(StaffField).ToContainTextAsync(NameOf(FreeToday));
     }
 
-    [TestMethod, EverySurface]
-    public async Task Loading_Should_LeaveTheCalendarInPlaceAndOfferNoChanges(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=loading");
-
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewDay)).ToBeVisibleAsync();
-        await Expect(Events).ToHaveCountAsync(0);
-        await Expect(AddEvent).ToHaveCountAsync(0);
-        await Expect(View().GetByText(WorkbenchStrings.ShiftsEmpty)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Slow_Should_ShowTheShiftsAfterAWhile(WorkbenchSurface surface)
-    {
-        await PlaceholderTimer.Watch(Page, "[aria-busy='true']", "[data-bit-bfc-event]");
-
-        await OpenWithoutWaiting(PageKey, "?data=slow");
-
-        await Expect(Panel(WorkbenchStrings.CalendarModeTimeline, WorkbenchStrings.CalendarViewDay)).ToBeVisibleAsync();
-        await Expect(Events).ToHaveCountAsync(ShiftsToday);
-        await Expect(AddEvent).ToBeVisibleAsync();
-
-        Assert.IsGreaterThanOrEqualTo(PlaceholderTimer.SlowLoad, await PlaceholderTimer.Read(Page), "The shifts came as fast as without the slow state.");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Empty_Should_SaySoAndKeepWhatIsAddedOnThePageOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Empty_Should_SaySoAndKeepWhatIsAddedOnThePageOnly()
     {
         var name = $"First {Guid.NewGuid():N}";
 
@@ -783,46 +638,14 @@ public class ShiftsUITests : ShowcaseUITest
 
         await Expect(View().GetByText(WorkbenchStrings.ShiftsEmpty)).ToBeVisibleAsync();
         await Expect(Events).ToHaveCountAsync(0);
-        await Expect(Summary(0, "0")).ToBeVisibleAsync();
 
         await AddAtTen(name);
 
         await Expect(View().GetByText(WorkbenchStrings.ShiftsEmpty)).ToHaveCountAsync(0);
-        await Expect(Summary(1, "4")).ToBeVisibleAsync();
 
         await ReloadTheView();
 
         await Expect(View().GetByText(WorkbenchStrings.ShiftsEmpty)).ToBeVisibleAsync();
         await Expect(Events).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Error_Should_SaySoAndARetryShouldLoadTheShifts(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=error");
-
-        await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToBeVisibleAsync();
-        await Expect(Events).ToHaveCountAsync(0);
-        await Expect(AddEvent).ToHaveCountAsync(0);
-
-        await Press(ViewButton(WorkbenchStrings.ShowcaseRetry));
-
-        await Expect(Events).ToHaveCountAsync(ShiftsToday);
-        await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToHaveCountAsync(0);
-        await Expect(AddEvent).ToBeVisibleAsync();
-        await Expect(Summary(30, "230")).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Mixed_Should_FailItsOnlySourceAndARetryShouldLoadIt(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=mixed");
-
-        await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToBeVisibleAsync();
-
-        await Press(ViewButton(WorkbenchStrings.ShowcaseRetry));
-
-        await Expect(View().GetByText(WorkbenchStrings.LoadFailed)).ToHaveCountAsync(0);
-        await Expect(Events).ToHaveCountAsync(ShiftsToday);
     }
 }

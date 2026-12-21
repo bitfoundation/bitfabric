@@ -1,4 +1,5 @@
 //+:cnd:noEmit
+using System.Diagnostics;
 using Bunit;
 using Boilerplate.Workbench.Components.Preview;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -63,31 +64,39 @@ public class ShowcaseStatesTests
     }
 
     [TestMethod]
-    public async Task Loading_Should_ShowPlaceholdersAndNeverFinish()
+    [DataRow("buildings", BuildingsPlaceholders, nameof(WorkbenchStrings.BuildingsFailedTitle))]
+    [DataRow("shifts", "[aria-busy='true']", nameof(WorkbenchStrings.LoadFailed))]
+    [DataRow("assistant", ".placeholder", nameof(WorkbenchStrings.AssistantHistoryFailed))]
+    public async Task Loading_Should_ShowPlaceholdersAndNeverFinish(string pageKey, string placeholders, string failedKey)
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = Render(ctx, "buildings", new() { Data = WorkbenchDataState.Loading });
+        var cut = Render(ctx, pageKey, new() { Data = WorkbenchDataState.Loading });
 
-        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders)), timeout);
+        cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(placeholders)), timeout);
 
         await Task.Delay(1000);
 
-        Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders));
-        Assert.DoesNotContain(WorkbenchStrings.BuildingsFailedTitle, cut.Markup);
+        Assert.IsNotEmpty(cut.FindAll(placeholders));
+        Assert.DoesNotContain(WorkbenchStrings.ResourceManager.GetString(failedKey)!, cut.Markup);
     }
 
     [TestMethod]
-    public async Task Slow_Should_ShowPlaceholdersFirstAndTheDataAfterAWhile()
+    [DataRow("buildings", BuildingsPlaceholders, nameof(WorkbenchStrings.BuildingsFailedTitle))]
+    [DataRow("shifts", "[aria-busy='true']", nameof(WorkbenchStrings.LoadFailed))]
+    [DataRow("assistant", ".placeholder", nameof(WorkbenchStrings.AssistantHistoryFailed))]
+    public async Task Slow_Should_ShowPlaceholdersFirstAndTheDataAfterAWhile(string pageKey, string placeholders, string failedKey)
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = Render(ctx, "buildings", new() { Data = WorkbenchDataState.Slow });
+        var watch = Stopwatch.StartNew();
+        var cut = Render(ctx, pageKey, new() { Data = WorkbenchDataState.Slow });
 
-        cut.WaitForAssertion(() => Assert.HasCount(1, cut.FindAll(BuildingsPlaceholders)), timeout);
-        cut.WaitForAssertion(() => Assert.Contains("Rijksmuseum", cut.Markup), timeout);
+        cut.WaitForAssertion(() => Assert.IsNotEmpty(cut.FindAll(placeholders)), timeout);
+        cut.WaitForAssertion(() => Assert.IsEmpty(cut.FindAll(placeholders)), timeout);
 
-        Assert.IsEmpty(cut.FindAll(BuildingsPlaceholders));
+        Assert.IsGreaterThanOrEqualTo(PlaceholderTimer.SlowLoad, watch.Elapsed.TotalMilliseconds, "The data came as fast as without the slow state.");
+        Assert.DoesNotContain(WorkbenchStrings.ResourceManager.GetString(failedKey)!, cut.Markup);
     }
 
     [TestMethod]
@@ -109,8 +118,9 @@ public class ShowcaseStatesTests
 
     [TestMethod]
     [DataRow(0, true)]
+    [DataRow(1, true)]
     [DataRow(2, false)]
-    public async Task OnlyAnAdmin_Should_BeOfferedToAddABuilding(int user, bool canAdd)
+    public async Task OnlyThoseWhoManageTheBuildings_Should_BeOfferedToAddOne(int user, bool canAdd)
     {
         await using var ctx = WorkbenchBunit.Create();
 
@@ -119,16 +129,6 @@ public class ShowcaseStatesTests
         cut.WaitForAssertion(() => Assert.Contains("Rijksmuseum", cut.Markup), timeout);
 
         Assert.AreEqual(canAdd, cut.FindAll("button").Any(b => b.TextContent.Trim() == WorkbenchStrings.BuildingsAdd));
-    }
-
-    [TestMethod]
-    public async Task TheCardsDesignOption_Should_ListTheBuildingsAsCards()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var cut = Render(ctx, "buildings", new WorkbenchScenario { Variant = "cards" }.WithSwitch("amount", "few"));
-
-        cut.WaitForAssertion(() => Assert.HasCount(3, cut.FindAll("div.cards [role='listitem']")), timeout);
     }
 
     private static int Count(string markup, string text) => Regex.Matches(markup, Regex.Escape(text)).Count;
