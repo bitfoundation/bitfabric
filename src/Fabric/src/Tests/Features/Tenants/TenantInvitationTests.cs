@@ -1,6 +1,6 @@
 using Bit.Fabric.Client.Core.Components.Pages.Tenants;
-using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Shared.Features.Identity.Dtos;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 using Bunit;

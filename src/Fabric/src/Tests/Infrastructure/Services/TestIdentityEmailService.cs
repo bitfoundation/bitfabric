@@ -1,6 +1,6 @@
 using Bit.Fabric.Server.Api;
-using Bit.Fabric.Server.Api.Resources;
 using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Server.Api.Resources;
 using Hangfire;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Logging;
