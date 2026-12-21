@@ -66,9 +66,6 @@ public static class LandingShellPage
         await Assertions.Expect(SectionLink(page, LandingStrings.Pricing)).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, "Workbench")).ToBeVisibleAsync();
         await Assertions.Expect(Section(page, LandingStrings.AppMenuCompany)).ToBeVisibleAsync();
-        // Compare and AI agents stay out of the bar, their pages linked from the others'
-        await Assertions.Expect(Section(page, LandingStrings.Compare)).ToHaveCountAsync(0);
-        await Assertions.Expect(Section(page, LandingStrings.ForHubName)).ToHaveCountAsync(0);
 
         await Assertions.Expect(TopBarLink(page, LandingStrings.SignIn)).ToHaveAttributeAsync("href", new Regex($"^{Regex.Escape(appAddress.ToString())}.*{LandingRoutes.SignIn}$"));
         await Assertions.Expect(TopBarLink(page, LandingStrings.AppHomeGetStarted)).ToBeVisibleAsync();

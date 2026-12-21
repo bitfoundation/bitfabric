@@ -17,7 +17,11 @@ public class AppFeaturesPanelTests
     [TestMethod, TestCategory("FastTest")]
     public async Task TheFeaturesTab_Should_ShowWhatIsOnForThisUser()
     {
-        await using var ctx = CreateContext(configuration => configuration["FeatureSwitches:SignUp"] = "false");
+        await using var ctx = CreateContext(configuration =>
+        {
+            configuration["FeatureSwitches:SignUp"] = "false";
+            configuration["FeatureSwitches:BirthDateAndGender"] = "true";
+        });
 
         ClaimsPrincipal user = new(new ClaimsIdentity([new Claim(AppClaimTypes.FEATURES, AppFeatures.Management.Users_View)], "Test"));
 

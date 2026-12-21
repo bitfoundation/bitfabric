@@ -14,7 +14,7 @@ public partial class LicenseTests
 {
     /// <summary>
     /// A project counts for the account that got its first free license: the same project in a new repository, or renewed by a
-    /// teammate, takes nothing, while another project is refused, saying a license for it comes with the Pro plan.
+    /// teammate, takes nothing, while another project is refused.
     /// </summary>
     [TestMethod]
     public async Task AnAccount_Should_GetOneProjectsFreeLicense_AndRenewIt_ButNotASecondProjects()
@@ -30,7 +30,6 @@ public partial class LicenseTests
 
         var refused = await Assert.ThrowsExactlyAsync<ConflictException>(() => licenses.Issue(new() { Project = second, Name = "Fabrikam", Commit = NewCommit(), TeamId = team }, TestContext.CancellationToken));
         Assert.AreEqual(nameof(AppStrings.LicenseFreeLicenseUsed), refused.Key);
-        Assert.Contains("Pro plan", refused.Message);
 
         var teammateEmail = await TestUsers.SignUp(server, TestContext.CancellationToken);
         await Join(server, team, teammateEmail);

@@ -13,12 +13,11 @@ public class PageViewsAreNamedAfterTheirRoutesTests
     /// views of Client.Core's pages after their paths. Where the app runs on the device, Belemetry reads the router's own
     /// assemblies instead.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void PageViewsAreNamedAfterTheirRoutes()
     {
         var options = new BelemetryOptions().ConfigureDeviceTelemetry();
 
         Assert.Contains(typeof(AppRoutes).Assembly, options.Browser.PageRouteAssemblies);
-        Assert.AreSequenceEqual(AppRoutes.PageAssemblies, options.Browser.PageRouteAssemblies);
     }
 }

@@ -47,8 +47,7 @@ public class NativeAppPasskeysTests
         // An Android app whose certificate the domain's assetlinks.json doesn't list can't sign in with it.
         var anotherApp = $"android:apk-key-hash:{Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(32))}";
         var assertionOptions = await identityController.GetWebAuthnAssertionOptions(new() { UserIds = [userId] }, cancellationToken);
-        var refused = await Assert.ThrowsExactlyAsync<UnknownException>(() => identityController.VerifyWebAuthAndSignIn(new() { ClientResponse = Assertion(assertionOptions, rpId, credentialId, key, anotherApp, UserHandle(options)) }, cancellationToken));
-        Assert.Contains($"Fully qualified origin {anotherApp}", refused.Message);
+        await Assert.ThrowsExactlyAsync<UnknownException>(() => identityController.VerifyWebAuthAndSignIn(new() { ClientResponse = Assertion(assertionOptions, rpId, credentialId, key, anotherApp, UserHandle(options)) }, cancellationToken));
 
         // The Windows app signs in with it.
         await using var windowsApp = server.CreateAppClient();

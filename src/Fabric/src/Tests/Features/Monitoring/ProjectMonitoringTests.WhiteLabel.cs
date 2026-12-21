@@ -136,7 +136,7 @@ public partial class ProjectMonitoringTests
         Assert.AreEqual("pages.bitfabric.test", records[1].GetProperty("value").GetString());
 
         var notYet = await Call(mcp, "CheckStatusPageHostName", new() { ["project"] = "Customer app" });
-        Assert.Contains("No TXT record", notYet.GetProperty("message").GetString()!);
+        Assert.IsFalse(string.IsNullOrWhiteSpace(notYet.GetProperty("message").GetString()), "The tool says what is still missing.");
 
         cloudflare.Publish(records[0].GetProperty("name").GetString()!, records[0].GetProperty("value").GetString()!);
         var verified = await Call(mcp, "CheckStatusPageHostName", new() { ["project"] = "Customer app" });

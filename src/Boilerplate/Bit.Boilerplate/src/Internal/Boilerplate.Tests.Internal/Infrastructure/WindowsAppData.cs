@@ -176,9 +176,6 @@ public static class WindowsAppData
                && windowsAppIds.Any(windowsAppId => commandLine.Contains(WebView2FolderNameOf(windowsAppId), StringComparison.OrdinalIgnoreCase));
     }
 
-    /// <summary>The WebView2 profile, WebView2's default, named after the executable, which keeps the project's name in the Production builds the demos are.</summary>
-    public static string WebView2UserDataFolderOf(string windowsAppId) => Path.Combine(localAppData, WebView2FolderNameOf(windowsAppId));
-
     internal static string WebView2FolderNameOf(string windowsAppId) => $"{windowsAppId}.WebView2";
 
     private static bool TryTakeOwnership()

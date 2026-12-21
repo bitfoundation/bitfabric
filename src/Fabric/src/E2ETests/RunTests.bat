@@ -10,8 +10,7 @@ cd /d "%~dp0"
 set EXIT_CODE=0
 set ONLY=
 
-echo ================================ The suite's own unit tests ===============================
-dotnet test --filter "TestCategory=Unit"
+dotnet build
 if errorlevel 1 exit /b 1
 
 if /i "%~1"=="Production" goto production

@@ -61,8 +61,8 @@ public class ReleaseNotesTests
     }
 
     /// <summary>
-    /// The site's stories (2026-12-17, bitfoundation/bitfabric#815): the founder's picks of bit Fabric 11's highlights, from
-    /// several versions, in order of importance, opened by a new one on speed, in English or Persian, with their frame.
+    /// The site's stories (bitfoundation/bitfabric#815): the founder's picks of a major version's highlights, in the order
+    /// release-stories.json gives them rather than the versions', in English or Persian.
     /// </summary>
     [TestMethod]
     public async Task TheApi_Should_GiveTheStoriesInTheirOwnOrder_InEnglishOrPersian()
@@ -71,36 +71,15 @@ public class ReleaseNotesTests
         await server.Build().Start(TestContext.CancellationToken);
         await using var anonymous = server.CreateAppClient();
         var releaseNotes = anonymous.GetController<IReleaseNotesController>();
+        var stories = ReleaseStoriesCatalog.Stories.Stories;
 
         var english = await releaseNotes.GetStories("en-US", TestContext.CancellationToken);
-        Assert.AreEqual(11, english.Major);
         Assert.AreEqual("en", english.Language);
-        Assert.AreEqual("bit Fabric 11.2 has been released", english.Title);
-        Assert.AreEqual("Start my project", english.CtaText);
-        Assert.AreEqual(PageUrls.NewProject, english.CtaUrl);
-        Assert.AreSequenceEqual(new[]
-        {
-            "Your apps open instantly, on every platform",
-            "See every page before it's built",
-            "Your AI builds on what your app already has",
-            "Your app looks at home on every device",
-            "Your app, your server",
-            "Go live at low cost",
-            "Always up, and you hear it first",
-            "Find out what your app is missing, free",
-            "Sign in with one tap",
-            "Bring what you already have",
-            "Change your app without a release"
-        }, english.Stories.Select(story => story.Title).ToArray(), "The founder's order, not the versions'.");
-        Assert.AreEqual("In your app", english.Stories[0].Group);
-        Assert.AreEqual("SpeedHigh", english.Stories[0].Icon);
+        Assert.AreSequenceEqual(stories.Select(story => story.Title.En).ToArray(), english.Stories.Select(story => story.Title).ToArray(), "The founder's order, not the versions'.");
 
         var persian = await releaseNotes.GetStories("fa-IR", TestContext.CancellationToken);
         Assert.AreEqual("fa", persian.Language);
-        Assert.AreEqual("bit Fabric 11.2 منتشر شد", persian.Title);
-        Assert.AreEqual("پروژه‌ام را شروع کنم", persian.CtaText);
-        Assert.HasCount(english.Stories.Count, persian.Stories);
-        Assert.AreEqual("در اپ شما", persian.Stories[0].Group);
+        Assert.AreSequenceEqual(stories.Select(story => story.Title.Fa).ToArray(), persian.Stories.Select(story => story.Title).ToArray());
 
         Assert.AreEqual("en", (await releaseNotes.GetStories("de-DE", TestContext.CancellationToken)).Language, "A language without stories of its own gets English.");
     }

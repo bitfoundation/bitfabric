@@ -42,59 +42,8 @@ public class PasswordResetAndChangeTests : AppPageTest
 
         Assert.DoesNotContain(e => e.IsTo(email) && e.Kind is CapturedEmailKind.ResetPassword, server.ApiApp.Services.GetRequiredService<EmailCaptureStore>().Captured);
 
-        // She sets her first password from the sign-in page's "forgot password" link, with the code mailed to her.
-        await Page.GoToInApp(PageUrls.SignIn);
-        await SignInPanelUtils.UsePassword(Page);
-        await Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ForgotPasswordLink }).ClickAsync();
-        await Page.GetByPlaceholder(AppStrings.EmailPlaceholder).FillEnsuringStable(email);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Submit }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex(Regex.Escape(PageUrls.ResetPassword), RegexOptions.IgnoreCase));
-
-        var reset = await server.WaitForCapturedEmail(email, e => e.Kind is CapturedEmailKind.ResetPassword, cancellationToken);
-        await BitOtpInputUtils.FillOtpInputs(Page, reset.Token!);
-
-        await Page.GetByPlaceholder(AppStrings.PasswordPlaceholder).FillEnsuringStable(FirstPassword);
-        await Page.GetByPlaceholder(AppStrings.ConfirmPassword).FillEnsuringStable(FirstPassword);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ResetPasswordButtonText }).ClickAsync();
-        await Expect(Page.GetByText(AppStrings.ResetPasswordSuccessTitle)).ToBeVisibleAsync();
-
-        await SubmitCredentials(email, FirstPassword);
-        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
-
-        // A password set before the app asked for longer ones still lets her change it: here, one shorter than allowed.
-        const string legacyPassword = "123456";
-        await SetPasswordHash(server, email, legacyPassword);
-
-        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
-        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Password, Exact = true }).ClickAsync();
-        await Page.GetByLabel(AppStrings.OldPassword, new() { Exact = true }).FillEnsuringStable(legacyPassword);
-        await Page.GetByLabel(AppStrings.NewPassword, new() { Exact = true }).FillEnsuringStable(SecondPassword);
-        await Page.GetByLabel(AppStrings.ConfirmNewPassword, new() { Exact = true }).FillEnsuringStable(SecondPassword);
-        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ChangePasswordButtonText }).ClickAsync();
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.PasswordChangedSuccessfullyMessage)).ToBeVisibleAsync();
-
-        // The password she replaced is refused, which a success message can't show, and the new one lets her in.
-        await SignOut();
-        await SubmitCredentials(email, legacyPassword);
-        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
-
-        await SubmitCredentials(email, SecondPassword);
-        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
-    }
-
-    [TestMethod]
-    public async Task ForgotPasswordTakesTheTypedEmail_And_AnExpiredCodeGoesBackToResend()
-    {
-        var cancellationToken = TestContext.CancellationToken;
-
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(cancellationToken);
-
-        var email = MagicLinkSignInUtils.NewTestEmail();
-        await MagicLinkSignInUtils.SignInViaMagicLinkOtp(Page, server, email, cancellationToken);
-        await SignOut();
-
-        // A wrong password is refused, and the "forgot password" link opens on the email tab with her address in it.
+        // She sets her first password with the code mailed to her: a password she doesn't have yet is refused, and the
+        // "forgot password" link opens on the email tab with her address in it.
         await SubmitCredentials(email, FirstPassword);
         await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
 
@@ -122,6 +71,29 @@ public class PasswordResetAndChangeTests : AppPageTest
         await Expect(Page.GetByPlaceholder(AppStrings.PasswordPlaceholder)).ToHaveValueAsync(FirstPassword);
         await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ResetPasswordButtonText }).ClickAsync();
         await Expect(Page.GetByText(AppStrings.ResetPasswordSuccessTitle)).ToBeVisibleAsync();
+
+        await SubmitCredentials(email, FirstPassword);
+        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
+
+        // A password set before the app asked for longer ones still lets her change it: here, one shorter than allowed.
+        const string legacyPassword = "123456";
+        await SetPasswordHash(server, email, legacyPassword);
+
+        await Page.GoToInApp($"{PageUrls.Settings}/{PageUrls.SettingsSections.Account}");
+        await Page.GetByRole(AriaRole.Tab, new() { Name = AppStrings.Password, Exact = true }).ClickAsync();
+        await Page.GetByLabel(AppStrings.OldPassword, new() { Exact = true }).FillEnsuringStable(legacyPassword);
+        await Page.GetByLabel(AppStrings.NewPassword, new() { Exact = true }).FillEnsuringStable(SecondPassword);
+        await Page.GetByLabel(AppStrings.ConfirmNewPassword, new() { Exact = true }).FillEnsuringStable(SecondPassword);
+        await Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.ChangePasswordButtonText }).ClickAsync();
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.PasswordChangedSuccessfullyMessage)).ToBeVisibleAsync();
+
+        // The password she replaced is refused, which a success message can't show, and the new one lets her in.
+        await SignOut();
+        await SubmitCredentials(email, legacyPassword);
+        await Expect(BitSnackBarUtils.GetSnackBar(Page, AppStrings.InvalidUserCredentials)).ToBeVisibleAsync();
+
+        await SubmitCredentials(email, SecondPassword);
+        await Expect(Page).Not.ToHaveURLAsync(SignInPageUrl);
     }
 
     private static async Task ExpireResetPasswordCode(AppTestServer server, string email)

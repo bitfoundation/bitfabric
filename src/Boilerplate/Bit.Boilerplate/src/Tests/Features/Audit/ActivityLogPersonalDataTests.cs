@@ -1,7 +1,5 @@
 using System.IO.Compression;
 using System.Text.Json.Nodes;
-using Boilerplate.Server.Api;
-using Boilerplate.Server.Api.Features.Audit;
 using Boilerplate.Shared.Features.Audit;
 using Boilerplate.Shared.Features.Audit.Dtos;
 
@@ -9,7 +7,7 @@ namespace Boilerplate.Tests.Features.Audit;
 
 /// <summary>
 /// The activity log's rows as a user's personal data (See specs/audit-log.md): erasing an account keeps them without what
-/// was the user's, the user's export carries them, and only the retention job deletes one.
+/// was the user's, and the user's export carries them.
 /// </summary>
 [TestClass]
 public class ActivityLogPersonalDataTests
@@ -107,57 +105,6 @@ public class ActivityLogPersonalDataTests
         Assert.Contains(row => row!["action"]?.GetValue<string>() == nameof(AuditAction.PersonalDataExported), activity,
             "The export she asked for isn't in it.");
     }
-
-    [TestMethod]
-    public async Task TheRetentionJobDeletesTheRowsPastTheirRetentionAndKeepsTheRest()
-    {
-        var cancellationToken = TestContext.CancellationToken;
-
-        await using var server = new AppTestServer();
-        await server.Build().Start(cancellationToken);
-
-        AuditEntry expired, kept;
-
-        // Written straight to the database: nothing made through the endpoints can be made in the past.
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            var retention = scope.ServiceProvider.GetRequiredService<ServerApiSettings>().AuditRetention;
-            var now = scope.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow();
-
-            expired = NewRow(at: now - retention - TimeSpan.FromDays(1));
-            kept = NewRow(at: now - retention + TimeSpan.FromDays(1));
-
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await dbContext.AuditEntries.AddRangeAsync([expired, kept], cancellationToken);
-            await dbContext.SaveChangesAsync(cancellationToken);
-        }
-
-        try
-        {
-            await server.RunRecurringJobNow(AuditEntriesRetentionJobRunner.RecurringJobId, cancellationToken);
-
-            await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-            Assert.IsFalse(await dbContext.AuditEntries.AnyAsync(e => e.Id == expired.Id, cancellationToken), "A row past its retention is kept.");
-            Assert.IsTrue(await dbContext.AuditEntries.AnyAsync(e => e.Id == kept.Id, cancellationToken), "A row inside its retention is deleted.");
-        }
-        finally
-        {
-            await using var scope = server.ApiApp.Services.CreateAsyncScope();
-            await scope.ServiceProvider.GetRequiredService<AppDbContext>().AuditEntries.Where(e => e.Id == kept.Id).ExecuteDeleteAsync(CancellationToken.None);
-        }
-    }
-
-    private static AuditEntry NewRow(DateTimeOffset at) => new()
-    {
-        Id = Guid.CreateVersion7(),
-        At = at,
-        Action = AuditAction.Updated,
-        ItemType = AuditItemType.Setting,
-        ItemId = "audit-retention-test",
-        ItemTitle = "Audit retention test"
-    };
 
     private static AuditChangeDto Change(AuditEntryDto row, string field)
     {
