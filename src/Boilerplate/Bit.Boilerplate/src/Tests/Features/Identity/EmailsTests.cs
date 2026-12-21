@@ -1,6 +1,6 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api.Features.Identity.Components;
-using Boilerplate.Server.Api.Features.Identity.Resources;
+using Boilerplate.Server.Api.Resources;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Boilerplate.Tests.Features.Identity;
@@ -31,7 +31,7 @@ public class EmailsTests
 
         try
         {
-            var appName = EmailStrings.ResourceManager.GetString(nameof(EmailStrings.AppName), CultureInfo.CurrentUICulture)!;
+            var appName = ApiStrings.ResourceManager.GetString(nameof(ApiStrings.AppName), CultureInfo.CurrentUICulture)!;
 
             (string Name, string Html, bool HasCode, Uri? Link)[] emails =
             [

@@ -1,0 +1,1247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>Optimistisk samtidighedsfejl: objektet er blevet ændret.</value>
+    <comment>Error when optimistic concurrency fails</comment>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>Der opstod en ukendt fejl.</value>
+    <comment>Default identity result error message</comment>
+  </data>
+  <data name="DuplicateEmail" xml:space="preserve">
+    <value>E-mailen '{0}' er allerede i brug.</value>
+    <comment>Error for duplicate emails</comment>
+  </data>
+  <data name="DuplicateRoleName" xml:space="preserve">
+    <value>Rollenavnet '{0}' er allerede i brug.</value>
+    <comment>Error for duplicate roles</comment>
+  </data>
+  <data name="DuplicateUserName" xml:space="preserve">
+    <value>Brugernavnet '{0}' er allerede i brug.</value>
+    <comment>Error for duplicate user names</comment>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>E-mailen '{0}' er ugyldig.</value>
+    <comment>Invalid email</comment>
+  </data>
+  <data name="InvalidRoleName" xml:space="preserve">
+    <value>Rollenavnet '{0}' er ugyldigt.</value>
+    <comment>Error for invalid role names</comment>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>Brugernavnet '{0}' er ugyldigt. Det må kun indeholde bogstaver og tal.</value>
+    <comment>User names can only contain letters or digits</comment>
+  </data>
+  <data name="LoginAlreadyAssociated" xml:space="preserve">
+    <value>Der findes allerede en bruger med dette login.</value>
+    <comment>Error when a login already linked</comment>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>Forkert adgangskode.</value>
+    <comment>Error when a password doesn't match</comment>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>Adgangskoder skal indeholde mindst ét tal ('0'-'9').</value>
+    <comment>Error when passwords do not have a digit</comment>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>Adgangskoder skal indeholde mindst ét lille bogstav ('a'-'z').</value>
+    <comment>Error when passwords do not have a lowercase letter</comment>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>Adgangskoder skal indeholde mindst ét tegn, der hverken er et bogstav eller et tal.</value>
+    <comment>Error when password does not have enough non alphanumeric characters</comment>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>Adgangskoder skal indeholde mindst ét stort bogstav ('A'-'Z').</value>
+    <comment>Error when passwords do not have an uppercase letter</comment>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>Adgangskoder skal være på mindst {0} tegn.</value>
+    <comment>Error message for passwords that are too short</comment>
+  </data>
+  <data name="RecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>Gendannelseskoden kunne ikke indløses.</value>
+    <comment>Error when a recovery code is not redeemed.</comment>
+  </data>
+  <data name="UserAlreadyHasPassword" xml:space="preserve">
+    <value>Brugeren har allerede en adgangskode.</value>
+    <comment>Error when AddPasswordAsync called when a user already has a password</comment>
+  </data>
+  <data name="UserAlreadyInRole" xml:space="preserve">
+    <value>Brugeren har allerede rollen '{0}'.</value>
+    <comment>Error when a user is already in a role</comment>
+  </data>
+  <data name="UserLockoutNotEnabled" xml:space="preserve">
+    <value>Spærring er ikke slået til for denne bruger.</value>
+    <comment>Error when lockout is not enabled</comment>
+  </data>
+  <data name="UserNotInRole" xml:space="preserve">
+    <value>Brugeren har ikke rollen '{0}'.</value>
+    <comment>Error when a user is not in the role</comment>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>Adgangskoder skal bestå af mindst {0} forskellige tegn.</value>
+    <comment>Error message for passwords that are based on similar characters</comment>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="ProfileSubtitle" xml:space="preserve">
+    <value>Rediger dine profiloplysninger</value>
+  </data>
+  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
+    <value>Koden til at skifte e-mail er sendt til dig</value>
+  </data>
+  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
+    <value>Koden til at skifte telefonnummer er sendt til dig</value>
+  </data>
+  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
+    <value>Koden er sendt til dig</value>
+  </data>
+  <data name="SessionsTitle" xml:space="preserve">
+    <value>Sessioner</value>
+  </data>
+  <data name="SessionsSubtitle" xml:space="preserve">
+    <value>Dine aktive sessioner på tværs af flere enheder</value>
+  </data>
+  <data name="CurrentSession" xml:space="preserve">
+    <value>Aktuel session</value>
+  </data>
+  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
+    <value>Du har brugt {1} af de {0} enheder, der giver adgang til alle funktioner.
+Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</value>
+  </data>
+  <data name="OtherSessions" xml:space="preserve">
+    <value>Andre sessioner</value>
+  </data>
+  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
+    <value>Sessionen er fjernet</value>
+  </data>
+  <data name="SignInWithPasskeyButtonText" xml:space="preserve">
+    <value>Log ind med en adgangsnøgle</value>
+  </data>
+  <data name="OpenGmail" xml:space="preserve">
+    <value>Åbn Gmail</value>
+  </data>
+  <data name="OpenOutlook" xml:space="preserve">
+    <value>Åbn Outlook</value>
+  </data>
+  <data name="AgreeToTermsMessage" xml:space="preserve">
+    <value>Ved at oprette en konto accepterer du vores</value>
+  </data>
+  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
+    <value>Profilen er opdateret.</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Bekræft adgangskode</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>Bekræft ny adgangskode</value>
+  </data>
+  <data name="NewEmail" xml:space="preserve">
+    <value>Ny e-mail</value>
+  </data>
+  <data name="NewEmailPlaceholder" xml:space="preserve">
+    <value>Indtast ny e-mail</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="NewPhoneNumber" xml:space="preserve">
+    <value>Nyt telefonnummer</value>
+  </data>
+  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
+    <value>Indtast nyt telefonnummer</value>
+  </data>
+  <data name="PasswordPlaceholder" xml:space="preserve">
+    <value>Indtast adgangskode</value>
+  </data>
+  <data name="BirthDateInFuture" xml:space="preserve">
+    <value>Fødselsdatoen kan ikke ligge i fremtiden.</value>
+  </data>
+  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
+    <value>Angiv enten brugernavn, e-mail eller telefonnummer.</value>
+  </data>
+  <data name="InvalidUserCredentials" xml:space="preserve">
+    <value>Ugyldige loginoplysninger</value>
+  </data>
+  <data name="UserLockedOut" xml:space="preserve">
+    <value>Brugeren er låst ude. Prøv igen om {0}</value>
+  </data>
+  <data name="UserIsNotConfirmed" xml:space="preserve">
+    <value>Brugeren er ikke bekræftet.</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Brugeren findes ikke.</value>
+  </data>
+  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
+    <value>Denne e-mail eller dette telefonnummer er allerede i brug.</value>
+  </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>Adresser fra engangs-e-mailtjenester kan ikke bruges. Brug en e-mailadresse, du beholder.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>Ugyldig kode.</value>
+  </data>
+  <data name="ExpiredToken" xml:space="preserve">
+    <value>Koden er udløbet.</value>
+  </data>
+  <data name="SignInMessageInSignUp" xml:space="preserve">
+    <value>Har du allerede en konto?</value>
+  </data>
+  <data name="ConfirmMessageInProfile" xml:space="preserve">
+    <value>Har du allerede en kode?</value>
+  </data>
+  <data name="ConfirmEmailHeaderText" xml:space="preserve">
+    <value>E-mailadresse</value>
+  </data>
+  <data name="ConfirmEmailSubtitle" xml:space="preserve">
+    <value>Vi har sendt en bekræftelseskode til din e-mailadresse.</value>
+  </data>
+  <data name="ConfirmPageTitle" xml:space="preserve">
+    <value>Bekræft</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Bekræft din konto</value>
+  </data>
+  <data name="ConfirmEmailMessage" xml:space="preserve">
+    <value>Bekræft din e-mail ved at indtaste koden her.</value>
+  </data>
+  <data name="EmailToken" xml:space="preserve">
+    <value>Kode</value>
+  </data>
+  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
+    <value>Bekræft e-mailadresse</value>
+  </data>
+  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
+    <value>Din e-mailadresse ({0}) er blevet bekræftet.</value>
+  </data>
+  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
+    <value>Du kan nu logge ind med din konto.</value>
+  </data>
+  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
+    <value>Vi har sendt en bekræftelseskode til din telefon.</value>
+  </data>
+  <data name="ConfirmPhoneMessage" xml:space="preserve">
+    <value>Bekræft dit telefonnummer ved at indtaste koden her.</value>
+  </data>
+  <data name="PhoneToken" xml:space="preserve">
+    <value>Kode</value>
+  </data>
+  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
+    <value>Bekræft telefonnummer</value>
+  </data>
+  <data name="NotReceivedPhoneMessage" xml:space="preserve">
+    <value>Har du ikke modtaget koden på din telefon?</value>
+  </data>
+  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
+    <value>Send kode igen</value>
+  </data>
+  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
+    <value>Dit telefonnummer ({0}) er blevet bekræftet.</value>
+  </data>
+  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
+    <value>Du kan nu logge ind med din konto.</value>
+  </data>
+  <data name="AccountTitle" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="AccountSubtitle" xml:space="preserve">
+    <value>Skift din kontos e-mail, telefonnummer eller indstillinger for log-ind uden adgangskode</value>
+  </data>
+  <data name="DeleteAccount" xml:space="preserve">
+    <value>Slet konto</value>
+  </data>
+  <data name="DeleteAccountPrompt" xml:space="preserve">
+    <value>Er du sikker på, at du vil slette din konto?</value>
+  </data>
+  <data name="DontHaveAccountMessage" xml:space="preserve">
+    <value>Har du ikke en konto?</value>
+  </data>
+  <data name="ForgotPasswordPageTitle" xml:space="preserve">
+    <value>Glemt adgangskode</value>
+  </data>
+  <data name="ForgotPasswordTitle" xml:space="preserve">
+    <value>Glemt adgangskode</value>
+  </data>
+  <data name="ForgotPasswordMessage" xml:space="preserve">
+    <value>Indtast din e-mailadresse eller dit telefonnummer, så vi kan sende dig en kode til at nulstille din adgangskode.</value>
+  </data>
+  <data name="GenderMale" xml:space="preserve">
+    <value>Mand</value>
+  </data>
+  <data name="GenderOther" xml:space="preserve">
+    <value>Andet</value>
+  </data>
+  <data name="GoToToday" xml:space="preserve">
+    <value>Gå til i dag</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Ny adgangskode</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>Gammel adgangskode</value>
+  </data>
+  <data name="NotReceivedEmailMessage" xml:space="preserve">
+    <value>Har du ikke modtaget e-mailen?</value>
+  </data>
+  <data name="ResendEmailTokenButtonText" xml:space="preserve">
+    <value>Send kode igen</value>
+  </data>
+  <data name="ResetPasswordPageTitle" xml:space="preserve">
+    <value>Nulstil adgangskode</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Nulstil adgangskode</value>
+  </data>
+  <data name="ResetPasswordTitle" xml:space="preserve">
+    <value>Nulstil adgangskode</value>
+  </data>
+  <data name="ResetPasswordSubtitle" xml:space="preserve">
+    <value>Vi har sendt en kode til din telefon eller e-mail.</value>
+  </data>
+  <data name="ResetPasswordMessage" xml:space="preserve">
+    <value>Indtast koden sammen med din nye adgangskode her.</value>
+  </data>
+  <data name="ResetPasswordButtonText" xml:space="preserve">
+    <value>Angiv adgangskode</value>
+  </data>
+  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
+    <value>Din adgangskode er blevet nulstillet.</value>
+  </data>
+  <data name="ResetPasswordSuccessBody" xml:space="preserve">
+    <value>Du kan nu logge ind med din adgangskode.</value>
+  </data>
+  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
+    <value>Har du allerede en kode til nulstilling af adgangskoden?</value>
+  </data>
+  <data name="SignInPageTitle" xml:space="preserve">
+    <value>Log ind</value>
+  </data>
+  <data name="SignInPanelTitle" xml:space="preserve">
+    <value>Velkommen</value>
+  </data>
+  <data name="SignInPanelSubtitle" xml:space="preserve">
+    <value>Log ind for at fortsætte</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Fortsæt</value>
+  </data>
+  <data name="GoogleSignInButtonText" xml:space="preserve">
+    <value>Log ind med Google</value>
+  </data>
+  <data name="FacebookSignInButtonText" xml:space="preserve">
+    <value>Log ind med Facebook</value>
+  </data>
+  <data name="GitHubSignInButtonText" xml:space="preserve">
+    <value>Log ind med GitHub</value>
+  </data>
+  <data name="TwitterSignInButtonText" xml:space="preserve">
+    <value>Log ind med Twitter (X)</value>
+  </data>
+  <data name="AppleSignInButtonText" xml:space="preserve">
+    <value>Log ind med Apple</value>
+  </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>Tilmeld dig med Google</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>Tilmeld dig med Apple</value>
+  </data>
+  <data name="KeycloakSignInButtonText" xml:space="preserve">
+    <value>Log ind med Enterprise SSO</value>
+  </data>
+  <data name="AzureEntraSignInButtonText" xml:space="preserve">
+    <value>Log ind med Azure Entra</value>
+  </data>
+  <data name="SignUpPageTitle" xml:space="preserve">
+    <value>Opret konto</value>
+  </data>
+  <data name="SignUpPanelTitle" xml:space="preserve">
+    <value>Kom i gang i dag</value>
+  </data>
+  <data name="SignUpPanelSubtitle" xml:space="preserve">
+    <value>Opret en ny konto med</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="SelectBirthDate" xml:space="preserve">
+    <value>Vælg din fødselsdato</value>
+  </data>
+  <data name="CheckSpamMailMessage" xml:space="preserve">
+    <value>Tjek mappen Spam/Uønsket post, hvis du ikke kan finde den i indbakken.</value>
+  </data>
+  <data name="ForgotPasswordLink" xml:space="preserve">
+    <value>Glemt adgangskode?</value>
+  </data>
+  <data name="GenderFemale" xml:space="preserve">
+    <value>Kvinde</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Husk mig?</value>
+  </data>
+  <data name="TfaTitle" xml:space="preserve">
+    <value>Totrinsbekræftelse</value>
+  </data>
+  <data name="TfaSubtitle" xml:space="preserve">
+    <value>Administrer totrinsbekræftelse for din konto</value>
+  </data>
+  <data name="TwoFactorCode" xml:space="preserve">
+    <value>2FA-kode</value>
+  </data>
+  <data name="TfaPanelTitle" xml:space="preserve">
+    <value>Totrinsbekræftelse</value>
+  </data>
+  <data name="TfaPanelSubtitle" xml:space="preserve">
+    <value>Hent en ny kode i din godkendelsesapp, eller brug din gendannelseskode.</value>
+  </data>
+  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
+    <value>Prøv en anden måde</value>
+  </data>
+  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
+    <value>Du kan få en ny kode via din e-mail eller telefon.</value>
+  </data>
+  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
+    <value>Få kode</value>
+  </data>
+  <data name="TfaResetSharedKeyError" xml:space="preserve">
+    <value>Nulstilling af den delte 2FA-nøgle skal deaktivere 2FA, indtil en 2FA-kode baseret på den nye delte nøgle er valideret.</value>
+  </data>
+  <data name="TfaEmptyCodeError" xml:space="preserve">
+    <value>Anmodningen indeholdt ingen 2FA-kode. Der kræves en gyldig 2FA-kode for at aktivere 2FA.</value>
+  </data>
+  <data name="TfaInvalidCodeError" xml:space="preserve">
+    <value>2FA-koden i anmodningen var ugyldig. Der kræves en gyldig 2FA-kode for at aktivere 2FA.</value>
+  </data>
+  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
+    <value>Konfigurer godkendelsesapp</value>
+  </data>
+  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
+    <value>Følg disse trin for at bruge en godkendelsesapp:</value>
+  </data>
+  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
+    <value>Download en godkendelsesapp som Google Authenticator til {0} og {1}.</value>
+  </data>
+  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
+    <value>Scan/klik på QR-koden, eller indtast følgende nøgle i din godkendelsesapp (mellemrum og store/små bogstaver er ligegyldige):</value>
+  </data>
+  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
+    <value>Når du har scannet QR-koden eller indtastet nøglen ovenfor, giver din godkendelsesapp dig en unik kode. Indtast koden i bekræftelsesfeltet nedenfor.</value>
+  </data>
+  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
+    <value>Af hensyn til din sikkerhed bliver du logget ud af alle dine enheder, også denne, inden for få minutter. Log ind igen.</value>
+  </data>
+  <data name="ChangePasswordButtonText" xml:space="preserve">
+    <value>Skift adgangskode</value>
+  </data>
+  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
+    <value>Din adgangskode er blevet ændret.</value>
+  </data>
+  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
+    <value>Totrinsbekræftelse er blevet aktiveret.</value>
+  </data>
+  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
+    <value>Totrinsbekræftelse er blevet deaktiveret.</value>
+  </data>
+  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
+    <value>Bekræftelseskode:</value>
+  </data>
+  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
+    <value>Bekræft</value>
+  </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>Vis QR-kode og nøgle</value>
+  </data>
+  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
+    <value>Gendannelse</value>
+  </data>
+  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
+    <value>Du har ingen gendannelseskoder tilbage.</value>
+  </data>
+  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
+    <value>Du skal generere et nyt sæt gendannelseskoder, før du kan logge ind med en gendannelseskode.</value>
+  </data>
+  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
+    <value>Du har 1 gendannelseskode tilbage.</value>
+  </data>
+  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
+    <value>Du kan generere et nyt sæt gendannelseskoder.</value>
+  </data>
+  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
+    <value>Du har {0} gendannelseskoder tilbage.</value>
+  </data>
+  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
+    <value>Du bør generere et nyt sæt gendannelseskoder.</value>
+  </data>
+  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
+    <value>Når du genererer nye gendannelseskoder, ændres de nøgler, der bruges i godkendelsesapps, ikke. Hvis du vil ændre nøglen i en godkendelsesapp, skal du nulstille dine godkendelsesnøgler under næste fane.</value>
+  </data>
+  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
+    <value>Generer gendannelseskoder</value>
+  </data>
+  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
+    <value>Opbevar disse koder et sikkert sted.</value>
+  </data>
+  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
+    <value>Hvis du mister din godkendelsesenhed og ikke har gendannelseskoderne, mister du adgangen til din konto.</value>
+  </data>
+  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
+    <value>Gendannelseskoder:</value>
+  </data>
+  <data name="TfaAuthAppHeader" xml:space="preserve">
+    <value>Godkendelsesapp</value>
+  </data>
+  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
+    <value>Hvis du nulstiller din godkendelsesnøgle, virker din godkendelsesapp ikke, før du konfigurerer den igen.</value>
+  </data>
+  <data name="TfaAuthAppWarning" xml:space="preserve">
+    <value>Denne proces deaktiverer 2FA, indtil du bekræfter din godkendelsesapp. Hvis du ikke fuldfører konfigurationen af din godkendelsesapp, kan du miste adgangen til din konto.</value>
+  </data>
+  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
+    <value>Nulstil godkendelsesnøgle</value>
+  </data>
+  <data name="TfaDisable2faHeader" xml:space="preserve">
+    <value>Deaktivér</value>
+  </data>
+  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
+    <value>Denne handling deaktiverer kun 2FA.</value>
+  </data>
+  <data name="TfaDisable2faWarning" xml:space="preserve">
+    <value>Deaktivering af 2FA ændrer ikke de nøgler, der bruges i godkendelsesapps. Hvis du vil ændre nøglen i en godkendelsesapp, skal du nulstille dine godkendelsesnøgler under forrige fane.</value>
+  </data>
+  <data name="TfaDisable2faButtonText" xml:space="preserve">
+    <value>Deaktivér 2FA</value>
+  </data>
+  <data name="TfaTokenSentMessage" xml:space="preserve">
+    <value>2FA-koden er blevet genereret og sendt til dig.</value>
+  </data>
+  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om bekræftelsesmailen. Prøv igen om {0}</value>
+  </data>
+  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om bekræftelses-sms'en. Prøv igen om {0}</value>
+  </data>
+  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om en kode til nulstilling af adgangskoden. Prøv igen om {0}</value>
+  </data>
+  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om en OTP. Prøv igen om {0}</value>
+  </data>
+  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om en kode til udvidet adgang. Prøv igen om {0}</value>
+  </data>
+  <data name="Otp" xml:space="preserve">
+    <value>OTP</value>
+  </data>
+  <data name="OtpPanelTitle" xml:space="preserve">
+    <value>Tjek din {0}</value>
+  </data>
+  <data name="OtpPanelSubtitle" xml:space="preserve">
+    <value>Bekræft din {0} ved at indtaste koden, der blev sendt til {1}</value>
+  </data>
+  <data name="OtpResendMessage" xml:space="preserve">
+    <value>Fik du ikke koden?</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>Send igen</value>
+  </data>
+  <data name="SendOtpButtonText" xml:space="preserve">
+    <value>Send OTP</value>
+  </data>
+  <data name="SendMagicLinkButtonText" xml:space="preserve">
+    <value>Send magisk link og OTP</value>
+  </data>
+  <data name="SignInByPassword" xml:space="preserve">
+    <value>Brug adgangskode</value>
+  </data>
+  <data name="SignInByOtp" xml:space="preserve">
+    <value>Brug OTP</value>
+  </data>
+  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
+    <value>Angiv enten adgangskode eller OTP</value>
+  </data>
+  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
+    <value>Du har allerede anmodet om e-mailen med 2FA-koden. Prøv igen om {0}.</value>
+  </data>
+  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="TwoFactorTokenShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="OtpShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="ResetPasswordTokenShortText" xml:space="preserve">
+    <value>{0} er din kode i Boilerplate.</value>
+  </data>
+  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
+    <value>Ugyldigt Google reCAPTCHA-svar.</value>
+  </data>
+  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
+    <value>Du skal bestå Google reCAPTCHA-udfordringen.</value>
+  </data>
+  <data name="Passwordless" xml:space="preserve">
+    <value>Uden adgangskode</value>
+  </data>
+  <data name="PasswordlessTitle" xml:space="preserve">
+    <value>Log-ind uden adgangskode</value>
+  </data>
+  <data name="EnablePasswordless" xml:space="preserve">
+    <value>Aktivér log-ind uden adgangskode</value>
+  </data>
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
+    <value>Log-ind uden adgangskode er aktiveret</value>
+  </data>
+  <data name="DisablePasswordless" xml:space="preserve">
+    <value>Deaktivér log-ind uden adgangskode</value>
+  </data>
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
+    <value>Log-ind uden adgangskode er deaktiveret</value>
+  </data>
+  <data name="Upgrade" xml:space="preserve">
+    <value>Opgrader</value>
+  </data>
+  <data name="UpgradeTitle" xml:space="preserve">
+    <value>Opgrader konto</value>
+  </data>
+  <data name="UpgradeSubtitle" xml:space="preserve">
+    <value>Der er ingen kontoopgradering her. Dette er kun en demo af belønningsannoncer.</value>
+  </data>
+  <data name="UpgradeSuccessMessage" xml:space="preserve">
+    <value>Kontoen er opgraderet.</value>
+  </data>
+  <data name="UpgradeFailMessage" xml:space="preserve">
+    <value>Opgradering af kontoen mislykkedes.</value>
+  </data>
+  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
+    <value>Der er ingen tilgængelige annoncer lige nu. Prøv igen senere.</value>
+  </data>
+  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
+    <value>Problemer med at se annoncen?</value>
+  </data>
+  <data name="RolesPageTitle" xml:space="preserve">
+    <value>Administrer brugergrupper</value>
+  </data>
+  <data name="NoRoleMessage" xml:space="preserve">
+    <value>Ingen brugergrupper</value>
+  </data>
+  <data name="AddRole" xml:space="preserve">
+    <value>Tilføj brugergruppe</value>
+  </data>
+  <data name="EditRole" xml:space="preserve">
+    <value>Rediger brugergruppe</value>
+  </data>
+  <data name="Quota" xml:space="preserve">
+    <value>Kvote</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>Brugergruppens navn</value>
+  </data>
+  <data name="RoleNotificationLabel" xml:space="preserve">
+    <value>Notifikationsbesked</value>
+  </data>
+  <data name="SendRoleNotification" xml:space="preserve">
+    <value>Send notifikation</value>
+  </data>
+  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
+    <value>Din liveforbindelse til serveren er oppe. Denne besked kom igennem den, og fra nu af vises ændringer i samme øjeblik, de sker.</value>
+  </data>
+  <data name="UsersPageTitle" xml:space="preserve">
+    <value>Administrer brugere</value>
+  </data>
+  <data name="DeleteRole" xml:space="preserve">
+    <value>Slet brugergruppe</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>Slet bruger</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Appversion</value>
+  </data>
+  <data name="DeleteSession" xml:space="preserve">
+    <value>Slet session</value>
+  </data>
+  <data name="NoUserMessage" xml:space="preserve">
+    <value>Ingen brugere</value>
+  </data>
+  <data name="NoUserSessionMessage" xml:space="preserve">
+    <value>Ingen brugersessioner</value>
+  </data>
+  <data name="RevokeAllSessions" xml:space="preserve">
+    <value>Tilbagekald alle sessioner</value>
+  </data>
+  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil tilbagekalde alle sessioner for {0}? Godkendte applikationer bevares.</value>
+  </data>
+  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
+    <value>Du kan ikke fjerne denne bruger fra brugergruppen for globale administratorer.</value>
+  </data>
+  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
+    <value>Superadministratorens tilladelser kan ikke ændres.</value>
+  </data>
+  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
+    <value>Brugergruppen {0} kan ikke ændres.</value>
+  </data>
+  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
+    <value>Du kan ikke fjerne din egen bruger</value>
+  </data>
+  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
+    <value>Du kan ikke fjerne denne globale administrator</value>
+  </data>
+  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
+    <value>Du kan ikke tilbagekalde sessionerne for denne globale administrator</value>
+  </data>
+  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
+    <value>Du kan ikke fjerne din aktuelle session</value>
+  </data>
+  <data name="SearchRolesPlaceholder" xml:space="preserve">
+    <value>Søg i brugergrupper</value>
+  </data>
+  <data name="SearchUsersPlaceholder" xml:space="preserve">
+    <value>Søg efter brugere</value>
+  </data>
+  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
+    <value>Søg efter brugere</value>
+  </data>
+  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
+    <value>Søg i brugersessioner</value>
+  </data>
+  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
+    <value>Fjern alle brugere fra brugergruppen</value>
+  </data>
+  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
+    <value>Er du sikker på, at du vil fjerne alle brugere fra {0}?</value>
+  </data>
+  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
+    <value>Sidens URL</value>
+  </data>
+  <data name="InvalidPageUrl" xml:space="preserve">
+    <value>Sidens URL skal være en relativ URL i appen, f.eks. /products.</value>
+  </data>
+  <data name="SignInPasswordMessage1" xml:space="preserve">
+    <value>Første gang her?</value>
+  </data>
+  <data name="SignInPasswordMessage2" xml:space="preserve">
+    <value>Vi opretter automatisk en konto til dig.</value>
+  </data>
+  <data name="AddUserToGroupTitle" xml:space="preserve">
+    <value>Tilføj {0} til denne brugergruppe</value>
+  </data>
+  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
+    <value>Fjern {0} fra denne brugergruppe</value>
+  </data>
+  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
+    <value>Opdater den valgte brugergruppe</value>
+  </data>
+  <data name="RefreshSelectedUserTitle" xml:space="preserve">
+    <value>Opdater den valgte bruger</value>
+  </data>
+  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
+    <value>Ingen sessioner matcher din søgning.</value>
+  </data>
+  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
+    <value>Indtast den 6-cifrede kode fra din godkendelsesapp.</value>
+  </data>
+  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
+    <value>Åbn denne konto i din godkendelsesapp</value>
+  </data>
+  <data name="TfaQrCodeAlt" xml:space="preserve">
+    <value>QR-kode til opsætning af din godkendelsesapp</value>
+  </data>
+  <data name="SessionNoLongerValidMessage" xml:space="preserve">
+    <value>Denne session er ikke længere gyldig. Log ind igen.</value>
+  </data>
+  <data name="RevokeSessionTitle" xml:space="preserve">
+    <value>Tilbagekald denne session</value>
+  </data>
+  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
+    <value>Det er allerede dit telefonnummer. Indtast et andet.</value>
+  </data>
+  <data name="SameEmailErrorMessage" xml:space="preserve">
+    <value>Det er allerede din e-mailadresse. Indtast en anden.</value>
+  </data>
+  <data name="MoreTabsTitle" xml:space="preserve">
+    <value>Flere faner</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>Privatliv</value>
+  </data>
+  <data name="PrivacySubtitle" xml:space="preserve">
+    <value>Download en kopi af dine data</value>
+  </data>
+  <data name="PrivacyChoicesTitle" xml:space="preserve">
+    <value>Dine valg om privatliv</value>
+  </data>
+  <data name="PrivacyChoicesNote" xml:space="preserve">
+    <value>Login, husket sprogvalg og fejlrapporter er ikke på denne liste: appen kan ikke fungere uden de to første, og fejlrapporter indeholder intet, der identificerer din enhed.</value>
+  </data>
+  <data name="ConsentAnalytics" xml:space="preserve">
+    <value>Brugsstatistik</value>
+  </data>
+  <data name="ConsentAnalyticsDescription" xml:space="preserve">
+    <value>Lader os genkende din enhed mellem besøg, så vi kan se, hvilke sider der bruges, og hvor lang tid de tager. Hvis du slår dette fra, stopper fejlrapporterne ikke.</value>
+  </data>
+  <data name="ConsentAdvertising" xml:space="preserve">
+    <value>Annoncering</value>
+  </data>
+  <data name="ConsentAdvertisingDescription" xml:space="preserve">
+    <value>Indlæser annoncescriptet, som sætter sine egne id'er. Intet indlæses, før du slår dette til.</value>
+  </data>
+  <data name="AccountSettingsLink" xml:space="preserve">
+    <value>Kontoindstillinger</value>
+  </data>
+  <data name="ExportPersonalDataTitle" xml:space="preserve">
+    <value>Download dine data</value>
+  </data>
+  <data name="ExportPersonalDataMessage" xml:space="preserve">
+    <value>Få en kopi af alt, hvad denne app har om dig: din konto, de enheder, du er logget ind på, dit profilbillede og det indhold, du har oprettet. Du får det som en zip-fil med data.json og dine filer.</value>
+  </data>
+  <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
+    <value>Hver del af filen fortæller også, hvorfor den gemmes, hvor længe, hvem der ellers modtager den, og om den fjernes, når du sletter din konto.</value>
+  </data>
+  <data name="ExportPersonalDataButton" xml:space="preserve">
+    <value>Download mine data</value>
+  </data>
+  <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
+    <value>Hvis du hellere vil have dine data fjernet, kan du slette din konto fra</value>
+  </data>
+  <data name="ExportUserData" xml:space="preserve">
+    <value>Eksportér data</value>
+  </data>
+  <data name="ExportUserDataTitle" xml:space="preserve">
+    <value>Besvarer en dataanmodning, der ikke kom ind via appen.</value>
+  </data>
+  <data name="AdsConsentMessage" xml:space="preserve">
+    <value>Når du ser en annonce, indlæses Googles annoncescript, som sætter sine egne id'er på din enhed. Intet indlæses, før du giver dit samtykke.</value>
+  </data>
+  <data name="AdsConsentAgree" xml:space="preserve">
+    <value>Acceptér og fortsæt</value>
+  </data>
+  <data name="OAuthConsentPageTitle" xml:space="preserve">
+    <value>Godkend applikation</value>
+  </data>
+  <data name="OAuthConsentChecking" xml:space="preserve">
+    <value>Kontrollerer denne anmodning...</value>
+  </data>
+  <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
+    <value>Denne anmodning kan ikke godkendes</value>
+  </data>
+  <data name="OAuthConsentNothingShared" xml:space="preserve">
+    <value>Intet er blevet delt. Du kan lukke denne side og prøve igen fra applikationen.</value>
+  </data>
+  <data name="GoToHomePage" xml:space="preserve">
+    <value>Gå til forsiden</value>
+  </data>
+  <data name="OAuthConsentLeftForApp" xml:space="preserve">
+    <value>Du kan gå tilbage til applikationen</value>
+  </data>
+  <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
+    <value>Resultatet blev givet videre til {0}. Hvis den ikke selv kom frem, så skift til den.</value>
+  </data>
+  <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
+    <value>Vil du godkende {0}?</value>
+  </data>
+  <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
+    <value>Den beder om at handle på dine vegne. Fortsæt kun, hvis du startede dette fra en applikation, du stoler på.</value>
+  </data>
+  <data name="OAuthConsentApplication" xml:space="preserve">
+    <value>Applikation</value>
+  </data>
+  <data name="OAuthConsentCanAccess" xml:space="preserve">
+    <value>Får adgang til</value>
+  </data>
+  <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
+    <value>Sender dig tilbage til</value>
+  </data>
+  <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
+    <value>Den vil kunne:</value>
+  </data>
+  <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
+    <value>Din konto kan ikke give alt, hvad denne applikation bad om, så følgende bliver udeladt: {0}</value>
+  </data>
+  <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
+    <value>Denne applikation har selv beskrevet sig; ingen hos {0} har stået inde for den.</value>
+  </data>
+  <data name="Authorize" xml:space="preserve">
+    <value>Godkend</value>
+  </data>
+  <data name="OAuthErrorInvalidClient" xml:space="preserve">
+    <value>Applikationen, der sender denne anmodning, kunne ikke identificeres.</value>
+  </data>
+  <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
+    <value>Den adresse, som denne applikation vil sendes tilbage til, er ikke en, den har registreret.</value>
+  </data>
+  <data name="OAuthErrorInvalidRequest" xml:space="preserve">
+    <value>Denne godkendelsesanmodning er ikke gyldig.</value>
+  </data>
+  <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
+    <value>Læs diagnostiske oplysninger om denne udrulning - konfiguration, databaseskema, baggrundsjob. Den kan ikke ændre noget.</value>
+  </data>
+  <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>Adgang, der slår bit Fabrics funktioner til for dit projekt.</value>
+  </data>
+  <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>Læse denne udrulnings detaljerede helbredsrapport, uden fejldetaljerne om det, der fejler.</value>
+  </data>
+  <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>Læse hvilke af denne udrulnings funktioner og indstillinger der er slået til og fra, aldrig en hemmelighed.</value>
+  </data>
+  <data name="OAuthSessionsTitle" xml:space="preserve">
+    <value>Godkendte applikationer</value>
+  </data>
+  <data name="OAuthSessionsHint" xml:space="preserve">
+    <value>Det er ikke enheder, så de tæller ikke med i de enheder, der giver adgang til alle funktioner. Hver enkelt tilbagekaldes for sig.</value>
+  </data>
+  <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
+    <value>Vil du tilbagekalde adgangen for {0}? Den holder op med at virke, indtil den bliver godkendt igen.</value>
+  </data>
+  <data name="OAuthClientsPageTitle" xml:space="preserve">
+    <value>Godkendte applikationer</value>
+  </data>
+  <data name="OAuthClientsSubtitle" xml:space="preserve">
+    <value>Eksterne applikationer, som dine brugere har godkendt via OAuth.</value>
+  </data>
+  <data name="OAuthClientsEmptyTitle" xml:space="preserve">
+    <value>Ingen applikation er blevet godkendt endnu.</value>
+  </data>
+  <data name="OAuthClientsEmptyMessage" xml:space="preserve">
+    <value>Applikationer vises her, når nogen godkender en; intet skal registreres på forhånd.</value>
+  </data>
+  <data name="OAuthClientActiveGrants" xml:space="preserve">
+    <value>aktive tilladelser</value>
+  </data>
+  <data name="OAuthClientRedirectUris" xml:space="preserve">
+    <value>Sender brugere tilbage til:</value>
+  </data>
+  <data name="OAuthClientRevokeAccess" xml:space="preserve">
+    <value>Tilbagekald adgang</value>
+  </data>
+  <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
+    <value>{0} har i øjeblikket {1} tilladelse(r). Tilbagekaldelse logger den ud for alle, der har godkendt den; de kan godkende den igen.</value>
+  </data>
+  <data name="OAuthClientRevokedMessage" xml:space="preserve">
+    <value>{0} tilladelse(r) tilbagekaldt.</value>
+  </data>
+  <data name="OAuthClientKindConfigured" xml:space="preserve">
+    <value>Forudkonfigureret</value>
+  </data>
+  <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
+    <value>Selvbeskrevet</value>
+  </data>
+  <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
+    <value>Denne applikation kunne ikke identificeres, så der er intet at vende tilbage til.</value>
+  </data>
+  <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
+    <value>Denne godkendelsesanmodning er ikke gyldig ({0}).</value>
+  </data>
+  <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
+    <value>Din konto har ikke de tilladelser, som denne applikation beder om.</value>
+  </data>
+  <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
+    <value>Denne applikation kræver totrinsbekræftelse. Slå det til i dine kontoindstillinger, log ind igen, og start forfra fra applikationen.</value>
+  </data>
+  <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>Du skiftede konto, efter at denne anmodning blev vist. Gennemgå den igen, før du godkender den.</value>
+  </data>
+  <data name="OAuthConsentWorkspace" xml:space="preserve">
+    <value>Arbejdsområde</value>
+  </data>
+  <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
+    <value>Du er ikke medlem af det arbejdsområde, som denne applikation beder om.</value>
+  </data>
+  <data name="OAuthScopeChatDescription" xml:space="preserve">
+    <value>Brug denne apps assistent på dine vegne - stil den spørgsmål, og søg i det, den kan søge i. Den kan ikke handle på din enhed.</value>
+  </data>
+  <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
+    <value>Totrinsbekræftelse er slået til for denne konto. Indtast en kode fra din godkendelsesapp eller en af dine gendannelseskoder.</value>
+  </data>
+  <data name="AccountAlreadyExistsShortText" xml:space="preserve">
+    <value>Du har allerede en Boilerplate-konto med dette telefonnummer. Hvis du lige har forsøgt at oprette en konto, så log ind i stedet.</value>
+  </data>
+  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
+    <value>Totrinsbekræftelse er påkrævet</value>
+  </data>
+  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
+    <value>Kun en konto, der logger ind med totrinsbekræftelse, kan godkende denne applikation. Slå det til, og log ind igen med det, så kommer du tilbage hertil for at gøre det færdigt.</value>
+  </data>
+  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
+    <value>Slå totrinsbekræftelse til</value>
+  </data>
+  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
+    <value>Totrinsbekræftelse er slået til. Gem dine gendannelseskoder, og log derefter ind igen med det for at vende tilbage til, hvor du var.</value>
+  </data>
+  <data name="TfaReturnSignInAgain" xml:space="preserve">
+    <value>Log ind igen</value>
+  </data>
+  <data name="TfaReturnContinueMessage" xml:space="preserve">
+    <value>Totrinsbekræftelse er slået til, og du loggede ind med det. Du kan vende tilbage til, hvor du var.</value>
+  </data>
+  <data name="AddMembers" xml:space="preserve">
+    <value>Tilføj medlemmer</value>
+  </data>
+  <data name="MemberAdded" xml:space="preserve">
+    <value>Tilføjet</value>
+  </data>
+  <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>Indbygget</value>
+  </data>
+  <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>Indbygget: den kan ikke omdøbes eller slettes.</value>
+  </data>
+  <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>Hvert nyt medlem kommer med i denne gruppe, så det, den giver, får alle medlemmer.</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Opret</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>Alle er allerede i denne brugergruppe.</value>
+  </data>
+  <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>Der er endnu ingen i denne brugergruppe.</value>
+  </data>
+  <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>Intet matcher "{0}".</value>
+  </data>
+  <data name="Notify" xml:space="preserve">
+    <value>Send notifikation</value>
+  </data>
+  <data name="PickAUserGroup" xml:space="preserve">
+    <value>Vælg en brugergruppe for at se dens medlemmer, funktioner og kvote.</value>
+  </data>
+  <data name="PickAUser" xml:space="preserve">
+    <value>Vælg en bruger for at se profilen, sessionerne, funktionerne og kvoten.</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Omdøb</value>
+  </data>
+  <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>Sender en notifikation til hvert medlem af denne brugergruppe.</value>
+  </data>
+  <data name="MembersCount" xml:space="preserve">
+    <value>{0} medlemmer</value>
+  </data>
+  <data name="OnlineCount" xml:space="preserve">
+    <value>{0} online</value>
+  </data>
+  <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} brugergrupper</value>
+  </data>
+  <data name="UsersCount" xml:space="preserve">
+    <value>{0} brugere</value>
+  </data>
+  <data name="OneUser" xml:space="preserve">
+    <value>1 bruger</value>
+  </data>
+  <data name="OneMember" xml:space="preserve">
+    <value>1 medlem</value>
+  </data>
+  <data name="OneUserGroup" xml:space="preserve">
+    <value>1 brugergruppe</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>Søg i funktioner</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} af {1} tildelt</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>Tildeler eller fjerner alle funktioner i denne gruppe, der vises nedenfor.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>Fra {0}</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>Fra brugerens brugergrupper: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>Hvad medlemmerne af denne gruppe må gøre. En ændring når frem til dem inden for 5 minutter, uden at de skal logge ud.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>Denne admingruppe har alle de funktioner, den kan have, og de kan ikke ændres.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>Hvor meget medlemmerne af denne gruppe får. Lad en kvote stå tom for at bruge appens standard. Et medlem får det højeste tal blandt sine grupper.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>Hvad denne bruger må gøre ud over det, brugerens brugergrupper giver. En ændring når frem inden for 5 minutter.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>Hvor meget denne bruger får. Lad en kvote stå tom for at følge brugerens brugergrupper eller appens standard. Det højeste tal gælder.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>Din aktivitet</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>Dine ændringer, log-ind og sikkerhedshændelser</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>Hvad du har gjort, og hvad der er gjort ved din konto. Gemmes i et år.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>Vis</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>Alt</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>Din aktivitet kunne ikke indlæses.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>Intet her endnu</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>Det, du tilføjer, ændrer eller sletter, vises her, og det samme gør dine log-ind og sikkerhedsændringer.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>Ny IP: vi har sendt dig en e-mail og en sms</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>Vis ældre</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>Det er alt fra det seneste år.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>Denne app tager ikke imod nye konti lige nu.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>Hvis du er blevet inviteret, så log ind med den e-mail eller det telefonnummer, invitationen blev sendt til.</value>
+  </data>
+</root>

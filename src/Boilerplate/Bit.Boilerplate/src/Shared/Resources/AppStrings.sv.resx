@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' och '{1}' stämmer inte överens.</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} är inte en giltig e-postadress.</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute måste ha ett Length-värde som är större än noll. Använd MaxLength() utan parametrar för att ange att strängen eller arrayen kan ha den maximalt tillåtna längden.</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} måste vara en sträng- eller arraytyp med en största längd på '{1}'.</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} måste vara en sträng- eller arraytyp med en minsta längd på '{1}'.</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} måste vara mellan {1} och {2}.</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} krävs.</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>Fältet {0} är inte ett giltigt telefonnummer.</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>Ogiltig förfrågan</value>
@@ -191,18 +166,6 @@
   <data name="All" xml:space="preserve">
     <value>Alla</value>
   </data>
-  <data name="Alphabetical" xml:space="preserve">
-    <value>A-Ö</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>Slutförd</value>
-  </data>
-  <data name="Date" xml:space="preserve">
-    <value>Datum</value>
-  </data>
-  <data name="SettingsPageTitle" xml:space="preserve">
-    <value>Inställningar</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Inställningar</value>
   </data>
@@ -221,39 +184,8 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Profil</value>
   </data>
-  <data name="ProfileSubtitle" xml:space="preserve">
-    <value>Redigera din profildata</value>
-  </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>Koden för att byta e-post har skickats till dig</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>Koden för att byta telefonnummer har skickats till dig</value>
-  </data>
-  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>Koden har skickats till dig</value>
-  </data>
-  <data name="SessionsTitle" xml:space="preserve">
-    <value>Sessioner</value>
-  </data>
-  <data name="SessionsSubtitle" xml:space="preserve">
-    <value>Dina aktiva sessioner på flera enheter</value>
-  </data>
-  <data name="CurrentSession" xml:space="preserve">
-    <value>Nuvarande session</value>
-  </data>
-  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>Av {0} tillåtna enheter för fulla funktioner har du använt {1}.
-Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</value>
-  </data>
-  <data name="OtherSessions" xml:space="preserve">
-    <value>Andra sessioner</value>
-  </data>
   <data name="TryRemovingOtherSessions" xml:space="preserve">
     <value>Försök ta bort andra sessioner</value>
-  </data>
-  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
-    <value>Sessionen har tagits bort.</value>
   </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
@@ -271,33 +203,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="Close" xml:space="preserve">
     <value>Stäng</value>
   </data>
-    <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>Logga in med en lösenordsnyckel</value>
-  </data>
-    <data name="OpenGmail" xml:space="preserve">
-    <value>Öppna Gmail</value>
-  </data>
-    <data name="OpenOutlook" xml:space="preserve">
-    <value>Öppna Outlook</value>
-  </data>
-    <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>Genom att registrera dig godkänner du våra</value>
-  </data>
   <!--#if (signalR == true) -->
   <data name="SystemPromptsTitle" xml:space="preserve">
     <value>Systemprompts</value>
-  </data>
-  <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>Visa systemprompts för chattboten här.</value>
-  </data>
-  <data name="PromptKindSupport" xml:space="preserve">
-    <value>Support</value>
-  </data>
-  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
-    <value>Analysera produktbild</value>
-  </data>
-  <data name="PushNotificationJob" xml:space="preserve">
-    <value>Push-meddelandejobb</value>
   </data>
   <!--#endif-->
   <!--#if (offlineDb == true) -->
@@ -323,47 +231,17 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="Terms" xml:space="preserve">
     <value>Villkor</value>
   </data>
-  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
-    <value>Profilen har uppdaterats.</value>
-  </data>
-  <data name="ConfirmPassword" xml:space="preserve">
-    <value>Bekräfta lösenord</value>
-  </data>
-  <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>Bekräfta nytt lösenord</value>
-  </data>
   <data name="Email" xml:space="preserve">
     <value>E-post</value>
   </data>
-  <data name="NewEmail" xml:space="preserve">
-    <value>Ny e-post</value>
-  </data>
-  <data name="NewEmailPlaceholder" xml:space="preserve">
-    <value>Ange ny e-post</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>Telefon</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>Telefonnummer</value>
-  </data>
-  <data name="NewPhoneNumber" xml:space="preserve">
-    <value>Nytt telefonnummer</value>
-  </data>
-  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
-    <value>Ange nytt telefonnummer</value>
   </data>
   <data name="GoBack" xml:space="preserve">
     <value>Tillbaka</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Lösenord</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>Ange lösenord</value>
-  </data>
-  <data name="ImageCouldNotBeFound" xml:space="preserve">
-    <value>Bilden kunde inte hittas</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>Fel</value>
@@ -373,9 +251,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="BirthDate" xml:space="preserve">
     <value>Födelsedatum</value>
-  </data>
-  <data name="BirthDateInFuture" xml:space="preserve">
-    <value>Födelsedatumet kan inte ligga i framtiden.</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>Användarnamn</value>
@@ -392,14 +267,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>Ange antingen e-post eller telefonnummer.</value>
   </data>
-  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Ange antingen användarnamn, e-post eller telefonnummer.</value>
-  </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
     <value>Du måste vara inloggad för att fortsätta.</value>
-  </data>
-  <data name="InvalidUserCredentials" xml:space="preserve">
-    <value>Ogiltiga användaruppgifter</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Titel</value>
@@ -422,92 +291,17 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="BackToHome" xml:space="preserve">
     <value>Tillbaka till hem</value>
   </data>
-  <data name="UserLockedOut" xml:space="preserve">
-    <value>Användaren är utestängd. Försök igen om {0}</value>
-  </data>
-  <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>Användaren är inte bekräftad.</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>Användaren finns inte.</value>
-  </data>
-  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
-    <value>Denna e-post eller detta telefonnummer är redan upptaget.</value>
-  </data>
-  <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>Adresser från engångstjänster för e-post kan inte användas. Använd en e-postadress som du behåller.</value>
-  </data>
   <data name="Add" xml:space="preserve">
     <value>Lägg till</value>
   </data>
   <data name="Token" xml:space="preserve">
     <value>Token</value>
   </data>
-  <data name="InvalidToken" xml:space="preserve">
-    <value>Ogiltig token.</value>
-  </data>
-  <data name="ExpiredToken" xml:space="preserve">
-    <value>Utgånget token.</value>
-  </data>
-  <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>Har du redan ett konto?</value>
-  </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>Har du redan en token?</value>
-  </data>
-  <data name="ConfirmEmailHeaderText" xml:space="preserve">
-    <value>E-postadress</value>
-  </data>
-  <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>Vi har skickat en bekräftelsetoken till din e-postadress.</value>
-  </data>
-  <data name="ConfirmPageTitle" xml:space="preserve">
-    <value>Bekräfta</value>
-  </data>
-  <data name="ConfirmTitle" xml:space="preserve">
-    <value>Bekräfta ditt konto</value>
-  </data>
-  <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Vänligen bekräfta din e-post genom att skriva in koden här.</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Ange e-postadress</value>
   </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Kod</value>
-  </data>
-  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
-    <value>Bekräfta e-postadress</value>
-  </data>
-  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>Din e-postadress ({0}) har bekräftats.</value>
-  </data>
-  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>Du kan nu logga in med ditt konto.</value>
-  </data>
-  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
-    <value>Telefonnummer</value>
-  </data>
-  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>Vi har skickat en bekräftelsekod till din telefon.</value>
-  </data>
-  <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Vänligen bekräfta ditt telefonnummer genom att skriva in koden här.</value>
-  </data>
   <data name="PhoneNumberPlaceholder" xml:space="preserve">
     <value>Ange telefonnummer</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Kod</value>
-  </data>
-  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
-    <value>Bekräfta telefonnummer</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>Har du inte fått koden på din telefon?</value>
-  </data>
-  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>Skicka kod igen</value>
   </data>
   <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
     <value>Skicka via WhatsApp</value>
@@ -542,50 +336,11 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Det här numret har inte Telegram.</value>
   </data>
-  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>Ditt telefonnummer ({0}) har bekräftats.</value>
-  </data>
-  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>Du kan nu logga in med ditt konto.</value>
-  </data>
-  <data name="AccountTitle" xml:space="preserve">
-    <value>Konto</value>
-  </data>
-  <data name="AccountSubtitle" xml:space="preserve">
-    <value>Byt e-postadress för kontot, telefonnummer eller inställningar för lösenordslös inloggning.</value>
-  </data>
-  <data name="DeleteAccount" xml:space="preserve">
-    <value>Ta bort konto</value>
-  </data>
-  <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>Är du säker på att du vill ta bort ditt konto?</value>
-  </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>Har du inget konto?</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>Redigera</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
     <value>Ett fel uppstod vid uppladdning av filen</value>
-  </data>
-  <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>Glömt lösenord</value>
-  </data>
-  <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>Glömt lösenord</value>
-  </data>
-  <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>Ange din e-postadress eller telefonnummer så att vi kan skicka en kod för återställning av lösenord till dig.</value>
-  </data>
-  <data name="GenderMale" xml:space="preserve">
-    <value>Man</value>
-  </data>
-  <data name="GenderOther" xml:space="preserve">
-    <value>Annat</value>
-  </data>
-  <data name="GoToToday" xml:space="preserve">
-    <value>Gå till idag</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>Allt du ser fungerar redan, på webben, Android, iOS, Windows, macOS och Linux. Gör det till ditt och publicera.</value>
@@ -629,92 +384,14 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate, på webben, Android, iOS, Windows, macOS och Linux, där allt redan fungerar.</value>
   </data>
-  <data name="NewPassword" xml:space="preserve">
-    <value>Nytt lösenord</value>
-  </data>
-  <data name="OldPassword" xml:space="preserve">
-    <value>Gammalt lösenord</value>
-  </data>
-  <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>Har du inte fått e-posten?</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>eller</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Ta bort</value>
   </data>
-  <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>Skicka kod igen</value>
-  </data>
-  <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>Återställ lösenord</value>
-  </data>
-  <data name="ResetPassword" xml:space="preserve">
-    <value>Återställ lösenord</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>Återställ lösenord</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>Vi har skickat en kod till din telefon eller e-post.</value>
-  </data>
-  <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Vänligen skicka koden tillsammans med ditt nya lösenord här.</value>
-  </data>
-  <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>Ange lösenord</value>
-  </data>
-  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>Ditt lösenord har återställts.</value>
-  </data>
-  <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>Du kan nu logga in med ditt nya lösenord.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>Har du redan en kod för återställning av lösenord?</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Spara</value>
-  </data>
-  <data name="SignInPageTitle" xml:space="preserve">
-    <value>Logga in</value>
-  </data>
-  <data name="SignInPanelTitle" xml:space="preserve">
-    <value>Välkommen</value>
-  </data>
-  <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Logga in för att fortsätta</value>
-  </data>
-  <data name="Continue" xml:space="preserve">
-    <value>Fortsätt</value>
-  </data>
-  <data name="GoogleSignInButtonText" xml:space="preserve">
-    <value>Logga in med Google</value>
-  </data>
-  <data name="FacebookSignInButtonText" xml:space="preserve">
-    <value>Logga in med Facebook</value>
-  </data>
-  <data name="GitHubSignInButtonText" xml:space="preserve">
-    <value>Logga in med GitHub</value>
-  </data>
-  <data name="TwitterSignInButtonText" xml:space="preserve">
-    <value>Logga in med Twitter (X)</value>
-  </data>
-  <data name="AppleSignInButtonText" xml:space="preserve">
-    <value>Logga in med Apple</value>
-  </data>
-  <data name="GoogleSignUpButtonText" xml:space="preserve">
-    <value>Registrera dig med Google</value>
-  </data>
-  <data name="AppleSignUpButtonText" xml:space="preserve">
-    <value>Registrera dig med Apple</value>
-  </data>
-  <data name="KeycloakSignInButtonText" xml:space="preserve">
-    <value>Logga in med Enterprise SSO</value>
-  </data>
-  <data name="AzureEntraSignInButtonText" xml:space="preserve">
-    <value>Logga in med Azure Entra</value>
   </data>
   <data name="SignOut" xml:space="preserve">
     <value>Logga ut</value>
@@ -725,23 +402,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="SignUp" xml:space="preserve">
     <value>Registrera dig</value>
   </data>
-  <data name="SignUpPageTitle" xml:space="preserve">
-    <value>Registrera dig</value>
-  </data>
-  <data name="SignUpPanelTitle" xml:space="preserve">
-    <value>Kom igång idag</value>
-  </data>
-  <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Skapa nytt konto med</value>
-  </data>
-  <data name="Submit" xml:space="preserve">
-    <value>Skicka</value>
-  </data>
   <data name="UploadNewImage" xml:space="preserve">
     <value>Dra eller välj en bild</value>
-  </data>
-  <data name="SelectBirthDate" xml:space="preserve">
-    <value>Välj ditt födelsedatum</value>
   </data>
   <data name="Action" xml:space="preserve">
     <value>Åtgärd</value>
@@ -752,14 +414,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="Cancel" xml:space="preserve">
     <value>Avbryt</value>
   </data>
-  <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>Kontrollera din Spam/Skrot om du inte hittar den i Inkorgen.</value>
-  </data>
   <data name="Color" xml:space="preserve">
     <value>Färg</value>
-  </data>
-  <data name="CustomColor" xml:space="preserve">
-    <value>Anpassad färg</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Ta bort</value>
@@ -782,227 +438,17 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="YouAreSignedInAs" xml:space="preserve">
     <value>Du är inloggad som</value>
   </data>
-  <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>Glömt lösenord?</value>
-  </data>
-  <data name="GenderFemale" xml:space="preserve">
-    <value>Kvinna</value>
-  </data>
-  <data name="RememberMe" xml:space="preserve">
-    <value>Kom ihåg mig?</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>Kopiera</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Kopierad</value>
   </data>
-  <data name="TfaTitle" xml:space="preserve">
-    <value>Tvåfaktorsautentisering</value>
-  </data>
-  <data name="TfaSubtitle" xml:space="preserve">
-    <value>Hantera ditt kontos multifaktorautentisering</value>
-  </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA-kod</value>
-  </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
     <value>Återställningkod</value>
   </data>
-  <data name="TfaPanelTitle" xml:space="preserve">
-    <value>Tvåfaktorsautentisering</value>
-  </data>
-  <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Hämta en ny kod från din autentiseringsapp eller använd din återställningkod.</value>
-  </data>
-  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
-    <value>Försök ett annat sätt</value>
-  </data>
-  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>Du kan hämta en ny kod via din e-post eller telefon.</value>
-  </data>
-  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
-    <value>Hämta kod</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Återställning av 2FA-delnyckeln måste inaktivera 2FA tills en 2FA-token baserad på den nya delnyckeln är validerad.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>Ingen 2FA-token tillhandahölls av förfrågan. En giltig 2FA-token krävs för att aktivera 2FA.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>2FA-token som tillhandahölls av förfrågan var ogiltig. En giltig 2FA-token krävs för att aktivera 2FA.</value>
-  </data>
-  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>Konfigurera autentiseringsapp</value>
-  </data>
-  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>För att använda en autentiseringsapp, följ dessa steg:</value>
-  </data>
-  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>Ladda ner en tvåfaktorsautentiseringsapp som Google Authenticator för {0} och {1}.</value>
-  </data>
-  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>Skanna/klicka på QR-koden eller ange följande nyckel i din tvåfaktorsautentiseringsapp (mellanslag och skiftläge spelar ingen roll):</value>
-  </data>
-  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>När du har skannat QR-koden eller angett nyckeln ovan kommer din tvåfaktorsautentiseringsapp att ge dig en unik kod. Ange koden i bekräftelsefältet nedan.</value>
-  </data>
-  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>Av säkerhetsskäl loggas du ut från alla dina enheter, inklusive den här, inom några minuter. Logga in igen.</value>
-  </data>
-  <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>Ändra lösenord</value>
-  </data>
-  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>Ditt lösenord har ändrats.</value>
-  </data>
-  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>Tvåfaktorsautentisering har aktiverats.</value>
-  </data>
-  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>Tvåfaktorsautentisering har inaktiverats.</value>
-  </data>
-  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
-    <value>Verifieringskod:</value>
-  </data>
-  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
-    <value>Verifiera</value>
-  </data>
-  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
-    <value>Visa QR-kod och nyckel</value>
-  </data>
-  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
-    <value>Återställning</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>Du har inga återställningkoder kvar.</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>Du måste generera ett nytt set återställningkoder innan du kan logga in med en återställningkod.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>Du har 1 återställningskod kvar.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>Du kan generera ett nytt set återställningkoder.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>Du har {0} återställningkoder kvar.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>Du bör generera ett nytt set återställningkoder.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Generering av nya återställningkoder ändrar inte nycklarna som används i autentiseringsappar. Om du vill ändra nyckeln i en autentiseringsapp ska du återställa dina autentiseringsnycklar i nästa flik.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>Generera återställningkoder</value>
-  </data>
-  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
-    <value>Lägg dessa koder på en säker plats.</value>
-  </data>
-  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>Om du förlorar din autentiseringsenhet och inte har återställningskoderna förlorar du åtkomst till ditt konto.</value>
-  </data>
-  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>Återställningkoder:</value>
-  </data>
-  <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>Autentisator</value>
-  </data>
-  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Om du återställer din autentiseringsnyckel kommer din autentiseringsapp inte att fungera förrän du konfigurerar om den.</value>
-  </data>
-  <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>Denna process inaktiverar 2FA tills du verifierar din autentiseringsapp. Om du inte slutför konfigurationen av din autentiseringsapp riskerar du att förlora åtkomst till ditt konto.</value>
-  </data>
-  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
-    <value>Återställ autentiseringsnyckel</value>
-  </data>
-  <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>Inaktivera</value>
-  </data>
-  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>Denna åtgärd inaktiverar endast 2FA.</value>
-  </data>
-  <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>Inaktivering av 2FA ändrar inte nycklarna som används i autentiseringsappar. Om du vill ändra nyckeln i en autentiseringsapp ska du återställa dina autentiseringsnycklar i föregående flik.</value>
-  </data>
-  <data name="TfaDisable2faButtonText" xml:space="preserve">
-    <value>Inaktivera 2FA</value>
-  </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA-token har genererats och skickats till dig.</value>
-  </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
-  </data>
-  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt bekräftelsee-posten. Försök igen om {0}</value>
-  </data>
-  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt bekräftelse-SMS:et. Försök igen om {0}</value>
-  </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt kod för återställning av lösenord. Försök igen om {0}</value>
-  </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt en OTP. Försök igen om {0}</value>
-  </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt en höjd åtkomstkod. Försök igen om {0}</value>
-  </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
-  </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Kontrollera din {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Bekräfta din {0} genom att ange koden som skickats till {1}</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>Kod</value>
-  </data>
-  <data name="OtpResendMessage" xml:space="preserve">
-    <value>Fick du inte koden?</value>
-  </data>
-  <data name="Resend" xml:space="preserve">
-    <value>Skicka igen</value>
-  </data>
-  <data name="SendOtpButtonText" xml:space="preserve">
-    <value>Skicka OTP</value>
-  </data>
-  <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Skicka magisk länk och OTP</value>
-  </data>
-  <data name="SignInByPassword" xml:space="preserve">
-    <value>Använd lösenord</value>
-  </data>
-  <data name="SignInByOtp" xml:space="preserve">
-    <value>Använd OTP</value>
-  </data>
-  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Ange antingen lösenord eller OTP</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Du har redan begärt 2FA-token-e-posten. Försök igen om {0}.</value>
-  </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
-  </data>
-  <data name="OtpShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} är din kod i Boilerplate.</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>Online</value>
@@ -1026,46 +472,13 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Om</value>
   </data>
   <!--#if (sample == true || offlineDb == true) -->
-  <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>Lägg till en uppgift</value>
-  </data>
-  <data name="NoTodos" xml:space="preserve">
-    <value>Inga uppgifter än</value>
-  </data>
-  <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>Sök uppgift...</value>
-  </data>
-  <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>Uppgiften kunde inte hittas</value>
-  </data>
-  <data name="TodoPageTitle" xml:space="preserve">
-    <value>Uppgift</value>
-  </data>
   <data name="Todo" xml:space="preserve">
     <value>Uppgift</value>
   </data>
-  <data name="DeleteTodoItem" xml:space="preserve">
-    <value>Ta bort uppgift</value>
-  </data>
-  <data name="SortAscending" xml:space="preserve">
-    <value>Sortera stigande</value>
-  </data>
-  <data name="SortDescending" xml:space="preserve">
-    <value>Sortera fallande</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
-  <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Kategorin kunde inte hittas</value>
-  </data>
-  <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Produkten kunde inte hittas</value>
-  </data>
   <data name="Category" xml:space="preserve">
     <value>Kategori</value>
-  </data>
-  <data name="AltText" xml:space="preserve">
-    <value>Alternativtext</value>
   </data>
   <!--#endif -->
     <data name="Of" xml:space="preserve">
@@ -1078,167 +491,33 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AdminPanel" xml:space="preserve">
     <value>Adminpanel</value>
   </data>
-  <data name="AddProduct" xml:space="preserve">
-    <value>Lägg till produkt</value>
-  </data>
-  <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Sök i produktens namn, kategori och beskrivning här...</value>
-  </data>
-  <data name="SelectCategory" xml:space="preserve">
-    <value>Välj kategori</value>
-  </data>
-  <data name="EditCategory" xml:space="preserve">
-    <value>Redigera kategori</value>
-  </data>
-  <data name="AddCategory" xml:space="preserve">
-    <value>Ny kategori</value>
-  </data>
-  <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>Kategorier</value>
-  </data>
-  <data name="EnterCategoryName" xml:space="preserve">
-    <value>Ange kategorinamn</value>
-  </data>
-  <data name="EnterProductName" xml:space="preserve">
-    <value>Ange produktnamn</value>
-  </data>
-  <data name="ProductsPageTitle" xml:space="preserve">
-    <value>Produkter</value>
-  </data>
   <data name="Categories" xml:space="preserve">
     <value>Kategorier</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>Produkter</value>
   </data>
-  <data name="CategoryNotEmpty" xml:space="preserve">
-    <value>Kategorin innehåller produkter och kan därför inte tas bort</value>
-  </data>
-  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>Är du säker på att du vill ta bort produkten {0}?</value>
-  </data>
-  <data name="DeleteProduct" xml:space="preserve">
-    <value>Ta bort produkt</value>
-  </data>
-  <data name="EditProduct" xml:space="preserve">
-    <value>Redigera produkt {0}</value>
-  </data>
-  <data name="DuplicateProductName" xml:space="preserve">
-    <value>Dubblerat produktnamn</value>
-  </data>
-  <data name="DuplicateCategoryName" xml:space="preserve">
-    <value>Dubblerad kategori {0}</value>
-  </data>
-  <data name="DashboardPageTitle" xml:space="preserve">
-    <value>Översikt</value>
-  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Översikt</value>
   </data>
-  <data name="DashboardSubtitle" xml:space="preserve">
-    <value>Här är dina analysdata</value>
-  </data>
-  <data name="Resize" xml:space="preserve">
-    <value>Ändra storlek</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Dölj</value>
-  </data>
-    <data name="DeleteCategory" xml:space="preserve">
-    <value>Ta bort kategori</value>
-  </data>
-    <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>Är du säker på att du vill ta bort kategorin {0}?</value>
-  </data>
-    <data name="PresetColors" xml:space="preserve">
-    <value>Förinställda färger</value>
-  </data>
-    <data name="ProductCouldNotBeLoaded" xml:space="preserve">
-    <value>Produkten kunde inte laddas.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (captcha == "reCaptcha") -->
-  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
-    <value>Ogiltigt Google reCAPTCHA-svar.</value>
-  </data>
-  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
-    <value>Du måste klara Google reCAPTCHA-utmaningen.</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Sales") -->
-  <data name="SimilarProducts" xml:space="preserve">
-    <value>Liknande produkter</value>
-  </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Köp</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>Köpet lyckades!</value>
-  </data>
-    <data name="NoProductsToShow" xml:space="preserve">
-    <value>Inga produkter att visa just nu.</value>
-  </data>
     <data name="SearchProducts" xml:space="preserve">
     <value>Sök produkter</value>
   </data>
-    <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
-    <value>Produkterna kunde inte laddas.</value>
-  </data>
   <!--#endif -->
-  <data name="Passwordless" xml:space="preserve">
-    <value>Utan lösenord</value>
-  </data>
-  <data name="PasswordlessTitle" xml:space="preserve">
-    <value>Inloggning utan lösenord</value>
-  </data>
-  <data name="EnablePasswordless" xml:space="preserve">
-    <value>Aktivera inloggning utan lösenord</value>
-  </data>
-  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Lösenordslös inloggning har aktiverats</value>
-  </data>
-  <data name="DisablePasswordless" xml:space="preserve">
-    <value>Inaktivera inloggning utan lösenord</value>
-  </data>
-  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Lösenordslös inloggning har inaktiverats</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Rensa</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Skicka</value>
   </data>
-  <data name="Canceled" xml:space="preserve">
-    <value>Avbrutet</value>
-  </data>
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Ingen app på den här enheten kan öppna {0}-länkar.</value>
   </data>
   <!--#if (signalR == true) -->
-  <data name="AiChatPanelVoiceCall" xml:space="preserve">
-    <value>Röstsamtal</value>
-  </data>
-  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
-    <value>Starta röstsamtal</value>
-  </data>
-  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
-    <value>Avsluta röstsamtal</value>
-  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Tillbaka till röstsamtalet</value>
-  </data>
-  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
-    <value>Återstående tid för röstsamtalet</value>
-  </data>
-  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
-    <value>Röstsamtalet har avslutats.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
-    <value>Meddelandet kunde inte skickas till samtalet.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>Assistenten är upptagen. Försök igen om {0} sekunder.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantFailed" xml:space="preserve">
     <value>Assistenten kunde inte svara. Försök igen.</value>
@@ -1246,120 +525,11 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AiChatTooManyRequests" xml:space="preserve">
     <value>Du chattar för snabbt. Vänta en minut och försök igen.</value>
   </data>
-  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Lämna dina kontaktuppgifter så hör en handläggare av sig till dig.</value>
-  </data>
-  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
-    <value>Sammanfattning av konversationen</value>
-  </data>
-  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
-    <value>Inloggad som</value>
-  </data>
-  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Din begäran har skickats. En handläggare hör snart av sig till dig.</value>
-  </data>
-  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
-    <value>Vad som händer</value>
-  </data>
-  <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>Väntar på ditt svar</value>
-  </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>En nystart löser de flesta problem som orsakas av skadade lokala data.</value>
   </data>
-  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>Du loggas ut</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
-    <value>Den här konversationen raderas</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
-    <value>Appen startas om</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
-    <value>Röstsamtalet avslutas</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
-    <value>Rensa filer</value>
-  </data>
-  <data name="AiChatApprovalApprove" xml:space="preserve">
-    <value>Godkänn</value>
-  </data>
-  <data name="AiChatApprovalDecline" xml:space="preserve">
-    <value>Avböj</value>
-  </data>
-  <!--#if (module == "Sales") -->
-  <!--#if (database == "PostgreSQL" || database == "SqlServer") -->
-  <data name="AiChatProductsBestMatch" xml:space="preserve">
-    <value>Bästa matchning</value>
-  </data>
-  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
-    <value>Passar också bra</value>
-  </data>
-  <data name="AiChatProductsAsk" xml:space="preserve">
-    <value>Fråga</value>
-  </data>
-  <data name="AiChatProductsTellMeMore" xml:space="preserve">
-    <value>Berätta mer om {0}</value>
-  </data>
-  <!--#endif -->
-  <!--#endif -->
   <data name="AiChatPanelTitle" xml:space="preserve">
     <value>AI-chattpanel</value>
-  </data>
-  <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>Diktera ditt meddelande</value>
-  </data>
-  <data name="AiChatPanelStopDictation" xml:space="preserve">
-    <value>Sluta diktera</value>
-  </data>
-  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>Åtkomsten till mikrofonen är blockerad. Tillåt den i dina inställningar för att kunna diktera.</value>
-  </data>
-  <data name="AiChatPanelDictationStopped" xml:space="preserve">
-    <value>Dikteringen stoppades: {0}</value>
-  </data>
-  <data name="AiChatPanelReadAloud" xml:space="preserve">
-    <value>Läs upp</value>
-  </data>
-  <data name="AiChatPanelStopReading" xml:space="preserve">
-    <value>Sluta läsa upp</value>
-  </data>
-  <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>Skriver ner det du sa</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
-    <value>Rösten kräver ett konto</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>Diktering och uppläsning körs båda på servern. Logga in en gång så kan du diktera dina meddelanden och lyssna på svaren.</value>
-  </data>
-  <data name="AiChatPanelAttachImage" xml:space="preserve">
-    <value>Bifoga en bild</value>
-  </data>
-  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
-    <value>Bilden är större än 10 MB.</value>
-  </data>
-  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
-    <value>Endast bilder kan bifogas.</value>
-  </data>
-  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
-    <value>Bilden kunde inte bifogas.</value>
-  </data>
-  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
-    <value>Bilder kräver ett konto</value>
-  </data>
-  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>Logga in för att skicka en bild tillsammans med ditt meddelande.</value>
-  </data>
-  <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>Hej{0}! Jag är här för att göra din app-upplevelse fantastisk! Har du en fråga eller behöver du hjälp?</value>
-  </data>
-  <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>Öppna sidan för lösenordsåterställning och berätta hur det fungerar</value>
-  </data>
-  <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>Hur installerar jag PWA-versionen av appen?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
   <!--#if (module == "Admin") -->
@@ -1370,146 +540,17 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <value>Jag har lite feedback jag vill dela med mig av!</value>
   <!--#endif -->
   </data>
-  <data name="AiChatPanelPlaceholder" xml:space="preserve">
-    <value>Skriv ett meddelande...</value>
-  </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maximera</value>
   </data>
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Återställ</value>
   </data>
-  <data name="AiChatStop" xml:space="preserve">
-    <value>Stoppa</value>
-  </data>
-  <data name="AiChatRegenerate" xml:space="preserve">
-    <value>Svara igen</value>
-  </data>
   <data name="AiChatRetry" xml:space="preserve">
     <value>Försök igen</value>
   </data>
-  <data name="AiChatGoodAnswer" xml:space="preserve">
-    <value>Bra svar</value>
-  </data>
-  <data name="AiChatBadAnswer" xml:space="preserve">
-    <value>Dåligt svar</value>
-  </data>
-  <data name="AiChatScrollToLatest" xml:space="preserve">
-    <value>Gå till det senaste meddelandet</value>
-  </data>
-  <data name="AiChatThinking" xml:space="preserve">
-    <value>Tänker…</value>
-  </data>
-  <data name="AiChatFollowUps" xml:space="preserve">
-    <value>Föreslagna följdfrågor</value>
-  </data>
-  <data name="AiChatListening" xml:space="preserve">
-    <value>Lyssnar</value>
-  </data>
-  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
-    <value>{0} kvar</value>
-  </data>
-  <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} s</value>
-  </data>
-  <data name="AiChatRecordingStarted" xml:space="preserve">
-    <value>Spelar in, {0} kvar</value>
-  </data>
-  <data name="AiChatCommands" xml:space="preserve">
-    <value>Kommandon</value>
-  </data>
-  <data name="AiChatRetryIn" xml:space="preserve">
-    <value>Försök igen om {0}.</value>
-  </data>
-  <data name="AiChatReasoning" xml:space="preserve">
-    <value>Resonemang</value>
-  </data>
-  <data name="AiChatReasonedFor" xml:space="preserve">
-    <value>Tänkte i {0}</value>
-  </data>
-  <data name="AiChatSteps" xml:space="preserve">
-    <value>Steg</value>
-  </data>
-  <data name="AiChatInProgress" xml:space="preserve">
-    <value>Pågår</value>
-  </data>
-  <data name="AiChatDone" xml:space="preserve">
-    <value>Klart</value>
-  </data>
-  <data name="AiChatFailed" xml:space="preserve">
-    <value>Misslyckades</value>
-  </data>
-  <data name="AiChatSkipped" xml:space="preserve">
-    <value>Hoppades över</value>
-  </data>
-  <data name="AiChatNotStarted" xml:space="preserve">
-    <value>Inte påbörjad</value>
-  </data>
-  <data name="AiChatElapsed" xml:space="preserve">
-    <value>Förfluten tid</value>
-  </data>
-  <data name="AiChatToolCalls" xml:space="preserve">
-    <value>Använda verktyg</value>
-  </data>
-  <data name="AiChatDropImage" xml:space="preserve">
-    <value>Släpp bilden för att bifoga den</value>
-  </data>
-  <data name="AiChatTooManyImages" xml:space="preserve">
-    <value>Högst {0} bilder per meddelande</value>
-  </data>
-  <data name="AiChatToolProductSearch" xml:space="preserve">
-    <value>Produktsökning</value>
-  </data>
-  <data name="AiChatToolNavigation" xml:space="preserve">
-    <value>Sidnavigering</value>
-  </data>
-  <data name="AiChatToolThemeChange" xml:space="preserve">
-    <value>Byte av tema</value>
-  </data>
-  <data name="AiChatToolLanguageChange" xml:space="preserve">
-    <value>Byte av språk</value>
-  </data>
-  <data name="AiChatToolSignIn" xml:space="preserve">
-    <value>Inloggning</value>
-  </data>
-  <data name="AiChatToolErrorCheck" xml:space="preserve">
-    <value>Kontroll av felrapport</value>
-  </data>
-  <data name="AiChatToolFailed" xml:space="preserve">
-    <value>{0} misslyckades</value>
-  </data>
-  <data name="AiChatToolDeclined" xml:space="preserve">
-    <value>{0} avböjdes</value>
-  </data>
-  <data name="AiChatToolCancelled" xml:space="preserve">
-    <value>{0} avbröts</value>
-  </data>
   <!--#endif -->
   <!--#if (ads == true) -->
-  <data name="Upgrade" xml:space="preserve">
-    <value>Uppgradera</value>
-  </data>
-  <data name="UpgradeTitle" xml:space="preserve">
-    <value>Uppgradera konto</value>
-  </data>
-  <data name="UpgradeSubtitle" xml:space="preserve">
-    <value>Det finns ingen konto-uppgradering här. Detta är bara en demo för belönande annonser.</value>
-  </data>
-  <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>Konto-uppgradering slutförd.</value>
-  </data>
-  <data name="UpgradeFailMessage" xml:space="preserve">
-    <value>Konto-uppgradering misslyckades.</value>
-  </data>
-  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
-    <value>Inga annonser är tillgängliga just nu. Försök igen senare.</value>
-  </data>
-  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
-    <value>Problem med att titta på annons?</value>
-  </data>
   <data name="UpgradeAdHaveTroublePrompt" xml:space="preserve">
     <value>Jag har problem med att titta på annonser i appen.</value>
   </data>
@@ -1520,18 +561,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="UserGroups" xml:space="preserve">
     <value>Användargrupper</value>
   </data>
-  <data name="RolesPageTitle" xml:space="preserve">
-    <value>Hantera användargrupper</value>
-  </data>
-  <data name="NoRoleMessage" xml:space="preserve">
-    <value>Inga användargrupper</value>
-  </data>
-  <data name="AddRole" xml:space="preserve">
-    <value>Lägg till användargrupp</value>
-  </data>
-  <data name="EditRole" xml:space="preserve">
-    <value>Redigera användargrupp</value>
-  </data>
   <data name="NewRoleName" xml:space="preserve">
     <value>Nytt användargruppsnamn</value>
   </data>
@@ -1541,25 +570,10 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="Features" xml:space="preserve">
     <value>Funktioner</value>
   </data>
-  <data name="Quota" xml:space="preserve">
-    <value>Kvot</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Max privilegierade sessioner</value>
   </data>
-  <data name="General" xml:space="preserve">
-    <value>Allmänt</value>
-  </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>Användargruppsnamn</value>
-  </data>
   <!--#if (notification == true || signalR == true) -->
-  <data name="RoleNotificationLabel" xml:space="preserve">
-    <value>Notismeddelande</value>
-  </data>
-  <data name="SendRoleNotification" xml:space="preserve">
-    <value>Skicka notis</value>
-  </data>
   <data name="SessionNotificationsAllowedTitle" xml:space="preserve">
     <value>Notiser är aktiverade för den här sessionen.</value>
   </data>
@@ -1581,22 +595,7 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="TestPushNotificationMessage" xml:space="preserve">
     <value>Vi skickade den här så att du kan se att aviseringar når den här enheten. Tryck på den för att läsa vår integritetspolicy.</value>
   </data>
-  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
-    <value>Din liveanslutning till servern är aktiv. Det här meddelandet kom via den, och kommande ändringar visas på samma sätt, i samma stund som de sker.</value>
-  </data>
   <!--#endif -->
-  <data name="UsersPageTitle" xml:space="preserve">
-    <value>Hantera användare</value>
-  </data>
-  <data name="DeleteRole" xml:space="preserve">
-    <value>Ta bort användargrupp</value>
-  </data>
-  <data name="DeleteUser" xml:space="preserve">
-    <value>Ta bort användare</value>
-  </data>
-  <data name="AppVersion" xml:space="preserve">
-    <value>Appversion</value>
-  </data>
   <data name="IP" xml:space="preserve">
     <value>IP</value>
   </data>
@@ -1615,68 +614,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="OnlineUsers" xml:space="preserve">
     <value>Användare online: {0}</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Ta bort session</value>
-  </data>
-  <data name="NoUserMessage" xml:space="preserve">
-    <value>Inga användare</value>
-  </data>
-  <data name="NoUserSessionMessage" xml:space="preserve">
-    <value>Ingen användarsession</value>
-  </data>
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Välj en användare först</value>
-  </data>
-  <data name="RevokeAllSessions" xml:space="preserve">
-    <value>Återkalla alla sessioner</value>
-  </data>
-  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
-    <value>Är du säker på att du vill återkalla alla sessioner för {0}? Auktoriserade applikationer behålls.</value>
-  </data>
-  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>Du kan inte ta bort denna användare från användargruppen för globala administratörer.</value>
-  </data>
-  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
-    <value>Superadmin-behörigheter kan inte ändras.</value>
-  </data>
-  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>Användargrupp {0} kan inte ändras.</value>
-  </data>
-  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>Du kan inte ta bort din egen användare</value>
-  </data>
-  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>Du kan inte ta bort denna globala administratör</value>
-  </data>
-  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>Du kan inte återkalla sessionerna för den här globala administratören</value>
-  </data>
-  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>Du kan inte ta bort din nuvarande session</value>
-  </data>
-  <data name="SearchRolesPlaceholder" xml:space="preserve">
-    <value>Sök användargrupper</value>
-  </data>
-  <data name="SearchUsersPlaceholder" xml:space="preserve">
-    <value>Sök användare</value>
-  </data>
-  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
-    <value>Sök användare</value>
-  </data>
-  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
-    <value>Sök användarsessioner</value>
-  </data>
-  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
-    <value>Ta bort alla användare från användargrupp</value>
-  </data>
-  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>Är du säker på att du vill ta bort alla användare från {0}?</value>
-  </data>
-  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>Sido-URL</value>
-  </data>
-  <data name="InvalidPageUrl" xml:space="preserve">
-    <value>Sid-URL:en måste vara en relativ URL inom appen, till exempel /products.</value>
   </data>
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>Du är inte behörig</value>
@@ -1684,65 +623,14 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
     <value>Du har inte behörighet att komma åt denna sida.</value>
   </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>Första gången här?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Vi skapar automatiskt ett konto åt dig.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>Bilden är för liten. Minsta tillåtna dimensioner är {0}x{1}, men nuvarande dimensioner är {2}x{3}.</value>
-  </data>
-  <data name="UnsupportedImageFormat" xml:space="preserve">
-    <value>Den uppladdade filen är inte en bild som stöds.</value>
-  </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>Den medföljande bilden innehåller inte någon bil.</value>
-  </data>
-      <data name="AddUserToGroupTitle" xml:space="preserve">
-    <value>Lägg till {0} i den här användargruppen</value>
-  </data>
-  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
-    <value>Ta bort {0} från den här användargruppen</value>
-  </data>
-  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
-    <value>Uppdatera den valda användargruppen</value>
-  </data>
-  <data name="RefreshSelectedUserTitle" xml:space="preserve">
-    <value>Uppdatera den valda användaren</value>
-  </data>
-  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>Ingen session matchar din sökning.</value>
-  </data>
-  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>Ange den 6-siffriga koden från din autentiseringsapp.</value>
-  </data>
-  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>Öppna det här kontot i din autentiseringsapp</value>
-  </data>
-  <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>QR-kod för att konfigurera din autentiseringsapp</value>
-  </data>
-  <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>Den här sessionen är inte längre giltig. Logga in igen.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Återkalla den här sessionen</value>
   </data>
   <data name="ImageMaxSizeErrorMessage" xml:space="preserve">
     <value>Bilden får vara högst {0}.</value>
   </data>
   <data name="OnlyImageFilesAllowedErrorMessage" xml:space="preserve">
     <value>Endast bildfiler kan användas</value>
-  </data>
-  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>Det är redan ditt telefonnummer. Ange ett annat.</value>
-  </data>
-  <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>Det är redan din e-postadress. Ange en annan.</value>
-  </data>
-  <data name="MoreTabsTitle" xml:space="preserve">
-    <value>Fler flikar</value>
   </data>
   <data name="MoreTab" xml:space="preserve">
     <value>Mer</value>
@@ -1771,134 +659,23 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="ManageAllTenants" xml:space="preserve">
     <value>Hantera alla tenants</value>
   </data>
-    <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Hantera alla tenants</value>
-  </data>
     <data name="ManageMyTenants" xml:space="preserve">
     <value>Hantera mina tenants</value>
-  </data>
-    <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Hantera mina tenants</value>
-  </data>
-    <data name="CreateNewTenant" xml:space="preserve">
-    <value>Skapa ny tenant</value>
-  </data>
-    <data name="AddTenant" xml:space="preserve">
-    <value>Lägg till tenant</value>
-  </data>
-    <data name="EditTenant" xml:space="preserve">
-    <value>Redigera tenant</value>
-  </data>
-    <data name="LeaveTenant" xml:space="preserve">
-    <value>Lämna tenant</value>
-  </data>
-    <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>Är du säker på att du vill lämna tenanten {0}?</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
     <value>Byt tenant</value>
   </data>
-    <data name="InviteUserToTenant" xml:space="preserve">
-    <value>Bjud in användare till {0}</value>
-  </data>
-    <data name="Invite" xml:space="preserve">
-    <value>Bjud in</value>
-  </data>
-    <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
-    <value>Användaren har bjudits in.</value>
-  </data>
-    <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Den här användaren är redan medlem i tenanten.</value>
-  </data>
-    <data name="DuplicateTenantName" xml:space="preserve">
-    <value>Tenantnamnet '{0}' är redan upptaget.</value>
-  </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>Tenantnamnet '{0}' är reserverat och kan inte användas.</value>
-  </data>
-    <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>Tenanten kunde inte hittas.</value>
-  </data>
-    <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} måste vara ett giltigt subdomännamn som består av små bokstäver, siffror och bindestreck (t.ex. my-tenant).</value>
-  </data>
-    <data name="EnterTenantName" xml:space="preserve">
-    <value>Ange tenantnamn</value>
-  </data>
-    <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Ange tenanttitel</value>
-  </data>
     <data name="Domain" xml:space="preserve">
     <value>Domän</value>
-  </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Ange tenantens anpassade domän (t.ex. myapp.com)</value>
-  </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} måste vara ett giltigt domännamn utan schema eller sökväg (t.ex. myapp.com).</value>
-  </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>Domänen '{0}' är redan upptagen.</value>
-  </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>Domänen '{0}' är reserverad och kan inte användas.</value>
-  </data>
-    <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Ingen TXT-post på {0} innehåller ännu den här tenantens värde. DNS-ändringar kan ta några minuter att spridas, så försök igen om en stund.</value>
-  </data>
-    <data name="TenantDomainVerified" xml:space="preserve">
-    <value>Verifierad</value>
-  </data>
-    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>För att visa att {0} är ditt lägger du till den här TXT-posten i dess DNS och verifierar den sedan. Tills dess öppnar domänen inte den här tenanten.</value>
-  </data>
-    <data name="TenantDomainRecordName" xml:space="preserve">
-    <value>TXT-postens namn</value>
-  </data>
-    <data name="TenantDomainRecordValue" xml:space="preserve">
-    <value>Värde</value>
-  </data>
-    <data name="TenantDomainVerify" xml:space="preserve">
-    <value>Verifiera</value>
-  </data>
-    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} öppnar nu den här tenanten.</value>
-  </data>
-    <data name="TenantDomainNotVerified" xml:space="preserve">
-    <value>{0} (inte verifierad)</value>
-  </data>
-    <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>Resten av inställningarna finns på den här sidan:</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Du har inte valt någon tenant ännu. Byt till en av dina tenants eller skapa en ny för att komma igång.</value>
   </data>
-    <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} har bjudit in dig att gå med i {1}. Öppna {2} och logga in för att vara i den tenanten.</value>
-  </data>
-    <data name="Switch" xml:space="preserve">
-    <value>Byt</value>
-  </data>
-    <data name="AcceptInvitation" xml:space="preserve">
-    <value>Acceptera</value>
-  </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Väntande inbjudan</value>
   </data>
-    <data name="PendingInvitations" xml:space="preserve">
-    <value>Väntande inbjudningar</value>
-  </data>
     <data name="CurrentTenant" xml:space="preserve">
     <value>Nuvarande tenant</value>
-  </data>
-    <data name="Inactive" xml:space="preserve">
-    <value>Inaktiv</value>
-  </data>
-      <data name="DeclineInvitation" xml:space="preserve">
-    <value>Avböj inbjudan</value>
-  </data>
-  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>Avböja inbjudan till {0}? Detta kan inte ångras - du behöver en ny inbjudan för att gå med.</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1918,30 +695,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Pushnotiser är blockerade för den här appen. Tillåt notiser i webbläsarens eller operativsystemets inställningar och försök igen.</value>
   </data>
   <!--#endif-->
-    <data name="PrivacyTitle" xml:space="preserve">
-    <value>Integritet</value>
-  </data>
-    <data name="PrivacySubtitle" xml:space="preserve">
-    <value>Ladda ner en kopia av dina uppgifter</value>
-  </data>
-    <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>Dina integritetsval</value>
-  </data>
-    <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>Att logga in dig, komma ihåg ditt språk och rapportera fel finns inte i den här listan: appen fungerar inte utan de två första, och felrapporter innehåller ingen identifierare för din enhet.</value>
-  </data>
-    <data name="ConsentAnalytics" xml:space="preserve">
-    <value>Användningsanalys</value>
-  </data>
-    <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>Låter oss känna igen din enhet mellan besök så att vi kan se vilka sidor som används och hur lång tid de tar. Att stänga av detta stoppar inte felrapporter.</value>
-  </data>
-    <data name="ConsentAdvertising" xml:space="preserve">
-    <value>Annonsering</value>
-  </data>
-    <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>Laddar annonsskriptet, som sätter egna identifierare. Ingenting laddas förrän du slår på detta.</value>
-  </data>
     <data name="ConsentBannerTitle" xml:space="preserve">
     <value>Din integritet</value>
   </data>
@@ -1957,186 +710,16 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="PrivacySettings" xml:space="preserve">
     <value>Integritetsinställningar</value>
   </data>
-    <data name="AccountSettingsLink" xml:space="preserve">
-    <value>Kontoinställningar</value>
-  </data>
-    <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>Ladda ner dina uppgifter</value>
-  </data>
-    <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>Få en kopia av allt den här appen sparar om dig: ditt konto, enheterna du är inloggad på, din profilbild och innehållet du skapat. Du får en zip-fil med data.json och dina filer.</value>
-  </data>
-    <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>Varje del av filen anger också varför den sparas, hur länge, vem mer som tar emot den och om radering av ditt konto tar bort den.</value>
-  </data>
-    <data name="ExportPersonalDataButton" xml:space="preserve">
-    <value>Ladda ner mina uppgifter</value>
-  </data>
-    <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>Om du i stället vill få dina uppgifter raderade, radera ditt konto från</value>
-  </data>
-    <data name="ExportUserData" xml:space="preserve">
-    <value>Exportera data</value>
-  </data>
-    <data name="ExportUserDataTitle" xml:space="preserve">
-    <value>Besvarar en begäran om uppgifter som inte kom in via appen.</value>
-  </data>
-    <data name="AdsConsentMessage" xml:space="preserve">
-    <value>Att titta på en annons laddar Googles annonsskript, som sätter egna identifierare på din enhet. Ingenting laddas förrän du samtycker.</value>
-  </data>
-    <data name="AdsConsentAgree" xml:space="preserve">
-    <value>Godkänn och fortsätt</value>
-  </data>
-    <data name="OAuthConsentPageTitle" xml:space="preserve">
-    <value>Auktorisera applikation</value>
-  </data>
-    <data name="OAuthConsentChecking" xml:space="preserve">
-    <value>Kontrollerar den här begäran...</value>
-  </data>
-    <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
-    <value>Den här begäran kan inte auktoriseras</value>
-  </data>
-    <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>Ingenting har delats. Du kan stänga den här sidan och försöka igen från applikationen.</value>
-  </data>
-    <data name="GoToHomePage" xml:space="preserve">
-    <value>Gå till startsidan</value>
-  </data>
-    <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>Du kan gå tillbaka till applikationen</value>
-  </data>
-    <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
-    <value>Resultatet lämnades över till {0}. Om den inte kom fram av sig själv, växla till den.</value>
-  </data>
-    <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
-    <value>Auktorisera {0}?</value>
-  </data>
-    <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>Den ber om att få agera å dina vägnar. Fortsätt bara om du själv startade detta från en applikation du litar på.</value>
-  </data>
-    <data name="OAuthConsentApplication" xml:space="preserve">
-    <value>Applikation</value>
-  </data>
-    <data name="OAuthConsentCanAccess" xml:space="preserve">
-    <value>Kan komma åt</value>
-  </data>
-    <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>Skickar tillbaka dig till</value>
-  </data>
-    <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
-    <value>Den kommer att kunna:</value>
-  </data>
-    <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>Ditt konto kan inte bevilja allt som den här applikationen bad om, så följande utelämnas: {0}</value>
-  </data>
-    <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
-    <value>Den här applikationen beskrev sig själv; ingen hos {0} har gått i god för den.</value>
-  </data>
-    <data name="Authorize" xml:space="preserve">
-    <value>Auktorisera</value>
-  </data>
-    <data name="OAuthErrorInvalidClient" xml:space="preserve">
-    <value>Applikationen som gör den här begäran kunde inte identifieras.</value>
-  </data>
-    <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
-    <value>Adressen som den här applikationen vill skickas tillbaka till är inte någon av dem den har registrerat.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequest" xml:space="preserve">
-    <value>Den här auktoriseringsbegäran är inte giltig.</value>
-  </data>
-    <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
-    <value>Läsa diagnostikinformation om den här driftsättningen - konfiguration, databasschema, bakgrundsjobb. Den kan inte ändra något.</value>
-  </data>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Läsa diagnostikinformation om den här driftsättningen.</value>
-  </data>
-    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
-    <value>bit Fabric</value>
-  </data>
-    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
-    <value>Åtkomst som slår på bit Fabrics funktioner för ditt projekt.</value>
   </data>
     <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
     <value>Slå på bit Fabrics funktioner för den här appen.</value>
   </data>
-    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
-    <value>Läsa den här driftsättningens detaljerade hälsorapport, utan feldetaljerna för det som inte fungerar.</value>
-  </data>
-    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
-    <value>Läsa vilka av den här driftsättningens funktioner och inställningar som är på och av, aldrig en hemlighet.</value>
-  </data>
-    <data name="OAuthSessionsTitle" xml:space="preserve">
-    <value>Auktoriserade applikationer</value>
-  </data>
-    <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>Det här är inga enheter, så de räknas inte till de enheter som tillåts fulla funktioner. Var och en återkallas för sig.</value>
-  </data>
-    <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>Återkalla åtkomsten för {0}? Den slutar fungera tills den auktoriseras igen.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Applikationer</value>
   </data>
-    <data name="OAuthClientsPageTitle" xml:space="preserve">
-    <value>Auktoriserade applikationer</value>
-  </data>
-    <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>Externa applikationer som dina användare har auktoriserat via OAuth.</value>
-  </data>
-    <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Ingen applikation har auktoriserats än.</value>
-  </data>
-    <data name="OAuthClientsEmptyMessage" xml:space="preserve">
-    <value>Applikationer dyker upp här så fort någon auktoriserar en; ingenting behöver registreras i förväg.</value>
-  </data>
-    <data name="OAuthClientActiveGrants" xml:space="preserve">
-    <value>aktiva behörigheter</value>
-  </data>
-    <data name="OAuthClientRedirectUris" xml:space="preserve">
-    <value>Skickar tillbaka användare till:</value>
-  </data>
-    <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>Återkalla åtkomst</value>
-  </data>
-    <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>{0} har för närvarande {1} behörighet(er). Att återkalla loggar ut den för alla som auktoriserat den; de kan auktorisera den igen.</value>
-  </data>
-    <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>{0} behörighet(er) återkallade.</value>
-  </data>
-    <data name="OAuthClientKindConfigured" xml:space="preserve">
-    <value>Förkonfigurerad</value>
-  </data>
-    <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
-    <value>Självbeskriven</value>
-  </data>
-    <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
-    <value>Den här applikationen kunde inte identifieras, så det finns ingenstans att återvända till.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
-    <value>Den här auktoriseringsbegäran är inte giltig ({0}).</value>
-  </data>
-    <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>Ditt konto har inte de behörigheter som den här applikationen ber om.</value>
-  </data>
-    <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>Den här applikationen kräver tvåfaktorsautentisering. Slå på den i dina kontoinställningar, logga in igen och börja sedan om från applikationen.</value>
-  </data>
-    <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>Du bytte konto efter att den här begäran visades. Granska den igen innan du auktoriserar den.</value>
-  </data>
-  <!--#if (multitenant == true) -->
-    <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Arbetsyta</value>
-  </data>
-    <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>Du är inte medlem i arbetsytan som den här applikationen frågar efter.</value>
-  </data>
-  <!--#endif -->
   <!--#if (signalR == true) -->
-    <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>Använda appens assistent å dina vägnar - ställa frågor till den och söka i det den kan söka i. Den kan inte agera på din enhet.</value>
-  </data>
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
     <value>Använda appens assistent å dina vägnar.</value>
   </data>
@@ -2230,12 +813,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>Ladda upp som den är</value>
-  </data>
-    <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>Tvåfaktorsautentisering är aktiverad för det här kontot. Ange en kod från din autentiseringsapp eller en av dina återställningskoder.</value>
-  </data>
-    <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Du har redan ett Boilerplate-konto med det här telefonnumret. Om du just försökte registrera dig, logga in i stället.</value>
   </data>
     <data name="AddAnotherAccount" xml:space="preserve">
     <value>Lägg till ett annat konto</value>
@@ -2341,24 +918,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="StatusNoticeMaintenanceFromTo" xml:space="preserve">
     <value>{0} till {1}</value>
   </data>
-  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
-    <value>Tvåfaktorsautentisering krävs</value>
-  </data>
-  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>Endast ett konto som loggar in med tvåfaktorsautentisering kan auktorisera den här applikationen. Slå på den och logga in igen med den, så kommer du tillbaka hit för att slutföra.</value>
-  </data>
-  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
-    <value>Slå på tvåfaktorsautentisering</value>
-  </data>
-  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>Tvåfaktorsautentisering är påslagen. Spara dina återställningskoder och logga sedan in igen med den för att komma tillbaka dit du var.</value>
-  </data>
-  <data name="TfaReturnSignInAgain" xml:space="preserve">
-    <value>Logga in igen</value>
-  </data>
-  <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>Tvåfaktorsautentisering är påslagen och du loggade in med den. Du kan gå tillbaka dit du var.</value>
-  </data>
   <data name="ReconnectConnectionLost" xml:space="preserve">
     <value>Anslutningen bröts</value>
   </data>
@@ -2386,77 +945,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="ReconnectResume" xml:space="preserve">
     <value>Återuppta</value>
   </data>
-    <data name="AddMembers" xml:space="preserve">
-    <value>Lägg till medlemmar</value>
-  </data>
-    <data name="MemberAdded" xml:space="preserve">
-    <value>Tillagd</value>
-  </data>
-    <data name="BuiltInUserGroup" xml:space="preserve">
-    <value>Inbyggd</value>
-  </data>
-    <data name="BuiltInUserGroupHint" xml:space="preserve">
-    <value>Inbyggd: den kan inte döpas om eller tas bort.</value>
-  </data>
-    <data name="MembersUserGroupHint" xml:space="preserve">
-    <value>Varje ny medlem går med i den här gruppen, så det gruppen ger får alla medlemmar.</value>
-  </data>
-    <data name="Create" xml:space="preserve">
-    <value>Skapa</value>
-  </data>
-    <data name="Done" xml:space="preserve">
-    <value>Klar</value>
-  </data>
-    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Alla är redan med i den här användargruppen.</value>
-  </data>
     <data name="Members" xml:space="preserve">
     <value>Medlemmar</value>
-  </data>
-    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Ingen är med i den här användargruppen ännu.</value>
-  </data>
-    <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Inget matchar ”{0}”.</value>
-  </data>
-    <data name="Notify" xml:space="preserve">
-    <value>Skicka notis</value>
-  </data>
-    <data name="PickAUserGroup" xml:space="preserve">
-    <value>Välj en användargrupp för att se dess medlemmar, funktioner och kvot.</value>
-  </data>
-    <data name="PickAUser" xml:space="preserve">
-    <value>Välj en användare för att se profilen, sessionerna, funktionerna och kvoten.</value>
-  </data>
-    <data name="Rename" xml:space="preserve">
-    <value>Byt namn</value>
-  </data>
-    <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Skickar en notis till varje medlem i den här användargruppen.</value>
-  </data>
-    <data name="MembersCount" xml:space="preserve">
-    <value>{0} medlemmar</value>
-  </data>
-    <data name="OnlineCount" xml:space="preserve">
-    <value>{0} online</value>
-  </data>
-    <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} användargrupper</value>
-  </data>
-    <data name="UsersCount" xml:space="preserve">
-    <value>{0} användare</value>
-  </data>
-    <data name="OneUser" xml:space="preserve">
-    <value>1 användare</value>
-  </data>
-    <data name="OneMember" xml:space="preserve">
-    <value>1 medlem</value>
-  </data>
-    <data name="OneUserGroup" xml:space="preserve">
-    <value>1 användargrupp</value>
-  </data>
-    <data name="Loading" xml:space="preserve">
-    <value>Laddar</value>
   </data>
     <data name="NoActiveSession" xml:space="preserve">
     <value>Ingen aktiv session</value>
@@ -2464,97 +954,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <data name="LastSeenAt" xml:space="preserve">
     <value>Senast sedd {0}</value>
   </data>
-    <!--#if (module == "Admin") -->
-    <data name="DashboardKeyFigures" xml:space="preserve">
-    <value>Nyckeltal</value>
-  </data>
-    <data name="DashboardRevenue" xml:space="preserve">
-    <value>Intäkter</value>
-  </data>
-    <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Sålda bilar</value>
-  </data>
-    <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Provkörningar</value>
-  </data>
-    <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>Från provkörning till köp</value>
-  </data>
-    <data name="DashboardPoints" xml:space="preserve">
-    <value>{0} p.e.</value>
-  </data>
-    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
-    <value>jämfört med de 30 dagarna innan</value>
-  </data>
-    <data name="DashboardRevenueByMonth" xml:space="preserve">
-    <value>Intäkter per månad</value>
-  </data>
-    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
-    <value>De senaste 12 månaderna, bredvid året innan</value>
-  </data>
-    <data name="DashboardLast12Months" xml:space="preserve">
-    <value>Senaste 12 månaderna</value>
-  </data>
-    <data name="DashboardTheYearBefore" xml:space="preserve">
-    <value>Året innan</value>
-  </data>
-    <data name="DashboardRevenueSummary" xml:space="preserve">
-    <value>{0} de senaste 12 månaderna, {1} mer än året innan.</value>
-  </data>
-    <data name="DashboardProductsPerCategory" xml:space="preserve">
-    <value>Produkter per kategori</value>
-  </data>
-    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
-    <value>Hur många produkter varje kategori har</value>
-  </data>
-    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
-    <value>{0} produkter i {1} kategorier, flest i {2}.</value>
-  </data>
-    <data name="DashboardNoProductsYet" xml:space="preserve">
-    <value>Inga produkter än</value>
-  </data>
-    <data name="DashboardNoProductsYetHint" xml:space="preserve">
-    <value>Lägg till en kategori och dess produkter för att se dem här.</value>
-  </data>
-    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Produkter per kategori kommer från din databas.</value>
-  </data>
-    <!--#if (signalR == true) -->
-    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Den uppdateras live när du lägger till eller ändrar en produkt eller kategori.</value>
-  </data>
-    <!--#endif -->
-    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
-    <value>Övriga siffror är exempeldata.</value>
-  </data>
-    <data name="DashboardTopModels" xml:space="preserve">
-    <value>Toppmodeller</value>
-  </data>
-    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Efter sålda bilar de senaste 30 dagarna</value>
-  </data>
-    <data name="DashboardSold" xml:space="preserve">
-    <value>{0} sålda</value>
-  </data>
-    <data name="DashboardRecentOrders" xml:space="preserve">
-    <value>Senaste beställningar</value>
-  </data>
-    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
-    <value>De senaste beställningarna och hur långt var och en har kommit</value>
-  </data>
-    <data name="DashboardOrderPending" xml:space="preserve">
-    <value>Väntande</value>
-  </data>
-    <data name="DashboardOrderPaid" xml:space="preserve">
-    <value>Betald</value>
-  </data>
-    <data name="DashboardOrderDelivered" xml:space="preserve">
-    <value>Levererad</value>
-  </data>
-    <data name="DashboardOrderCancelled" xml:space="preserve">
-    <value>Avbeställd</value>
-  </data>
-    <!--#endif -->
     <!--#if (module != "Sales") -->
     <data name="HomeFeatureIdentity" xml:space="preserve">
     <value>En komplett identitetslösning</value>
@@ -2704,41 +1103,11 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Hur många av en användares enheter som samtidigt kan öppna sidorna som kräver en privilegierad session, som de här adminsidorna.</value>
   </data>
-  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>Sök funktioner</value>
-  </data>
-  <data name="FeaturesGrantedCount" xml:space="preserve">
-    <value>{0} av {1} beviljade</value>
-  </data>
-  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>Beviljar eller återkallar alla funktioner i den här gruppen som visas nedan.</value>
-  </data>
-  <data name="FromUserGroup" xml:space="preserve">
-    <value>Från {0}</value>
-  </data>
   <data name="QuotaDefaultPlaceholder" xml:space="preserve">
     <value>Standard: {0}</value>
   </data>
   <data name="QuotaNoLimit" xml:space="preserve">
     <value>Ingen gräns</value>
-  </data>
-  <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>Från användarens användargrupper: {0} ({1}).</value>
-  </data>
-  <data name="UserGroupFeaturesHint" xml:space="preserve">
-    <value>Vad medlemmarna i den här gruppen får göra. En ändring når dem inom 5 minuter, utan att de behöver logga ut.</value>
-  </data>
-  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Den här admingruppen har alla funktioner den kan ha, och de kan inte ändras.</value>
-  </data>
-  <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>Hur mycket medlemmarna i den här gruppen får. Lämna en kvot tom för appens standardvärde. En medlem får det högsta talet bland sina grupper.</value>
-  </data>
-  <data name="UserFeaturesHint" xml:space="preserve">
-    <value>Vad den här användaren får göra, utöver det som användarens grupper ger. En ändring når användaren inom 5 minuter.</value>
-  </data>
-  <data name="UserQuotaHint" xml:space="preserve">
-    <value>Hur mycket den här användaren får. Lämna en kvot tom för att följa användarens grupper eller appens standardvärde. Det högsta talet gäller.</value>
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
@@ -2771,9 +1140,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="MaxTenantsDescription" xml:space="preserve">
     <value>Hur många tenants en användare kan vara administratör för. När gränsen är nådd nekas det att skapa en till. Bara globala administratörer anger den.</value>
   </data>
-  <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Du är redan administratör för {0} tenants, vilket är så många du kan ha.</value>
-  </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
   <data name="FeatureNotificationsSend" xml:space="preserve">
@@ -2794,36 +1160,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AppSettingsTitle" xml:space="preserve">
     <value>Appinställningar</value>
   </data>
-  <data name="AppSettingsSubTitle" xml:space="preserve">
-    <value>Ändra hur appen fungerar, utan en ny driftsättning</value>
-  </data>
-  <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>En användargrupp eller en användare kan också få egna gränser, på sin flik Kvot:</value>
-  </data>
-  <data name="AppSettingsTechnicalHint" xml:space="preserve">
-    <value>Tekniska inställningar, som anslutningssträngar, nycklar och e-post- och SMS-tjänsterna, finns inte här. En AI-agent eller en utvecklare ändrar dem i GitHub-repositoryts secrets och variabler och driftsätter sedan appen utan avbrott.</value>
-  </data>
-  <data name="AppSettingsSaved" xml:space="preserve">
-    <value>Sparat. Servern tillämpar det inom 5 minuter, och apparna på enheter från nästa start.</value>
-  </data>
-  <data name="AppSettingsChanged" xml:space="preserve">
-    <value>Ändrad</value>
-  </data>
-  <data name="AppSettingsResetToDefault" xml:space="preserve">
-    <value>Återställ till standard</value>
-  </data>
-  <data name="AppSettingsSeconds" xml:space="preserve">
-    <value>sekunder</value>
-  </data>
-  <data name="AppSettingsMinutes" xml:space="preserve">
-    <value>minuter</value>
-  </data>
-  <data name="AppSettingsHours" xml:space="preserve">
-    <value>timmar</value>
-  </data>
-  <data name="AppSettingsDays" xml:space="preserve">
-    <value>dagar</value>
-  </data>
   <data name="AppSettingsOn" xml:space="preserve">
     <value>På</value>
   </data>
@@ -2832,12 +1168,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="AppSettingInvalidValue" xml:space="preserve">
     <value>Det här är inte ett giltigt värde för {0}.</value>
-  </data>
-  <data name="AppSettingGroupSecurity" xml:space="preserve">
-    <value>Säkerhet</value>
-  </data>
-  <data name="AppSettingGroupAdvanced" xml:space="preserve">
-    <value>Avancerat</value>
   </data>
   <data name="FeatureAppSettingsManage" xml:space="preserve">
     <value>Ändra appinställningar</value>
@@ -2851,95 +1181,23 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="FeatureAuditViewDescription" xml:space="preserve">
     <value>Se vem som ändrade vad och när, i aktivitetsloggen och i ett objekts historik.</value>
   </data>
-  <data name="AuditActivityTitle" xml:space="preserve">
-    <value>Din aktivitet</value>
-  </data>
-  <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>Dina ändringar, inloggningar och säkerhetshändelser</value>
-  </data>
-  <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Vad du har gjort och vad som har gjorts med ditt konto. Sparas i ett år.</value>
-  </data>
-  <data name="AuditShow" xml:space="preserve">
-    <value>Visa</value>
-  </data>
-  <data name="AuditFilterEverything" xml:space="preserve">
-    <value>Allt</value>
-  </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Inloggningar och säkerhet</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>Din aktivitet kunde inte läsas in.</value>
   </data>
   <data name="AuditCheckConnection" xml:space="preserve">
     <value>Kontrollera din anslutning och försök igen.</value>
   </data>
-  <data name="AuditMineEmpty" xml:space="preserve">
-    <value>Inget här än</value>
-  </data>
-  <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>Det du lägger till, ändrar eller tar bort visas här, liksom dina inloggningar och säkerhetsändringar.</value>
-  </data>
-  <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Ny IP: vi har skickat ett e-postmeddelande och ett sms till dig</value>
-  </data>
-  <data name="AuditShowOlder" xml:space="preserve">
-    <value>Visa äldre</value>
-  </data>
-  <data name="AuditMineEnd" xml:space="preserve">
-    <value>Det är allt från det senaste året.</value>
-  </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Aktivitetslogg</value>
   </data>
-  <data name="AuditLogSubtitle" xml:space="preserve">
-    <value>Vem gjorde vad, och när.</value>
-  </data>
-  <data name="AuditSearchPlaceholder" xml:space="preserve">
-    <value>Sök objekt och personer</value>
-  </data>
-  <data name="AuditPerson" xml:space="preserve">
-    <value>Person</value>
-  </data>
-  <data name="AuditItem" xml:space="preserve">
-    <value>Objekt</value>
-  </data>
   <data name="AuditPeriod" xml:space="preserve">
     <value>Period</value>
-  </data>
-  <data name="AuditAnyone" xml:space="preserve">
-    <value>Alla</value>
-  </data>
-  <data name="AuditAnyItem" xml:space="preserve">
-    <value>Alla objekt</value>
-  </data>
-  <data name="AuditAnyAction" xml:space="preserve">
-    <value>Alla åtgärder</value>
   </data>
   <data name="AuditToday" xml:space="preserve">
     <value>I dag</value>
   </data>
   <data name="AuditYesterday" xml:space="preserve">
     <value>I går</value>
-  </data>
-  <data name="AuditLast7Days" xml:space="preserve">
-    <value>Senaste 7 dagarna</value>
-  </data>
-  <data name="AuditLast30Days" xml:space="preserve">
-    <value>Senaste 30 dagarna</value>
-  </data>
-  <data name="AuditLastYear" xml:space="preserve">
-    <value>Senaste året</value>
-  </data>
-  <data name="AuditOnlyItem" xml:space="preserve">
-    <value>Endast {0}</value>
-  </data>
-  <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} rader</value>
-  </data>
-  <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>{0} rad</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>Visa ändringar</value>
@@ -2953,26 +1211,11 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="AuditAfter" xml:space="preserve">
     <value>Efter</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>Aktivitetsloggen kunde inte läsas in.</value>
-  </data>
-  <data name="AuditLogEmpty" xml:space="preserve">
-    <value>Inget har hänt än</value>
-  </data>
-  <data name="AuditLogEmptyDescription" xml:space="preserve">
-    <value>När någon lägger till, ändrar eller tar bort något, eller loggar in, visas det här.</value>
-  </data>
   <data name="AuditWhen" xml:space="preserve">
     <value>När</value>
   </data>
-  <data name="AuditWho" xml:space="preserve">
-    <value>Vem</value>
-  </data>
   <data name="AuditChanges" xml:space="preserve">
     <value>Ändringar</value>
-  </data>
-  <data name="AuditFrom" xml:space="preserve">
-    <value>Från</value>
   </data>
   <data name="AuditDevice" xml:space="preserve">
     <value>Enhet</value>
@@ -2994,9 +1237,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="AuditBecame" xml:space="preserve">
     <value>blev</value>
-  </data>
-  <data name="AuditHistory" xml:space="preserve">
-    <value>Historik</value>
   </data>
   <data name="AuditHistoryOf" xml:space="preserve">
     <value>Historik för {0}</value>
@@ -3317,21 +1557,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Ladda ned allt först, fungera sedan även offline</value>
   </data>
     <!--#if (multitenant == true) -->
-  <data name="AppSettingsWholeApp" xml:space="preserve">
-    <value>Hela appen</value>
-  </data>
-  <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>Denna tenant</value>
-  </data>
-  <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Dessa gäller för alla tenants. Har en tenant ett eget värde för en inställning går det före.</value>
-  </data>
-  <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>Dessa gäller bara för denna tenant, i stället för hela appens värden.</value>
-  </data>
-  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
-    <value>Använd hela appens värde</value>
-  </data>
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
     <value>Tenants som en användare kan skapa</value>
   </data>
@@ -3340,9 +1565,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
-  <data name="AppSettingGroupAI" xml:space="preserve">
-    <value>AI</value>
-  </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>Längsta röstsamtal (minuter)</value>
   </data>
@@ -3362,9 +1584,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Bilder som bifogats meddelanden i AI-chatten tas bort efter denna tid.</value>
   </data>
     <!--#endif -->
-  <data name="AppSettingGroupFeatures" xml:space="preserve">
-    <value>Funktioner</value>
-  </data>
     <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI-chatt</value>
@@ -3403,14 +1622,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="FeatureTurnedOff" xml:space="preserve">
     <value>Den här funktionen är avstängd.</value>
   </data>
-  <data name="SignUpClosed" xml:space="preserve">
-    <value>Den här appen tar inte emot nya konton just nu.</value>
-  </data>
-    <!--#if (multitenant == true) -->
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Om du har blivit inbjuden loggar du in med den e-postadress eller det telefonnummer som inbjudan skickades till.</value>
-  </data>
-    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Exempel</value>
   </data>
@@ -3481,143 +1692,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <value>Kunderna bjuder in vänner och båda får en belöning.</value>
   </data>
   <!--#if (module == "Sales") -->
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Antal</value>
-  </data>
-  <data name="ProductInStock" xml:space="preserve">
-    <value>I lager</value>
-  </data>
-  <data name="ProductDeliveryAndReturns" xml:space="preserve">
-    <value>Leverans och returer</value>
-  </data>
-  <data name="ProductSpecifications" xml:space="preserve">
-    <value>Specifikationer</value>
-  </data>
-  <data name="ProductReviews" xml:space="preserve">
-    <value>Omdömen</value>
-  </data>
-  <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0} ({1} omdömen)</value>
-  </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Baserat på {0} omdömen</value>
-  </data>
-  <data name="ProductStarCount" xml:space="preserve">
-    <value>{0}-stjärniga recensioner</value>
-  </data>
-  <data name="ProductRatingAriaLabel" xml:space="preserve">
-    <value>Betyg {0} av {1}</value>
-  </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Verifierad ägare</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ProductItemNumber" xml:space="preserve">
-    <value>Artikelnummer</value>
-  </data>
-  <data name="MoreFromCategory" xml:space="preserve">
-    <value>Mer från {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Levereras inom 5 till 10 arbetsdagar</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>När du har köpt mejlar vi din order och ringer dig inom en dag för att boka leveransen.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Skick</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Ny</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Exteriörfärg</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Obsidiansvart</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Interiör</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Svart läder</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Växellåda</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automat</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garanti</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 år</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Vägassistans</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Dygnet runt i 4 år</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Fri hemleverans</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>Hem till dig inom 5 till 10 arbetsdagar, med en genomgång av varje funktion.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 dagars returrätt</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>Ångrat dig? Lämna tillbaka den inom 7 dagar och få pengarna tillbaka.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Säker betalning</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Betala med kort eller banköverföring. Dina pengar är skyddade fram till leveransen.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sara M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>för 2 veckor sedan</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Bättre än provkörningen</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Levererades precis i tid och specialisten gick igenom varje funktion. Tyst, mjuk och en fröjd på långresor.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>för 1 månad sedan</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>Den enklaste bil jag någonsin köpt</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>Jag beställde en måndag och veckan efter stod den på uppfarten. Allt pappersarbete skedde online.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>för 3 månader sedan</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Fantastisk bil, leveransen blev lite sen</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Allt jag hoppats på. Leveransen tog nio dagar i stället för sju, men de höll mig uppdaterad hela vägen.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>Hitta din nästa bil</value>
   </data>
@@ -3626,9 +1700,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Handla nu</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Nyheter</value>
   </data>
   <data name="StorePromisesLabel" xml:space="preserve">
     <value>Därför handlar du hos oss</value>
@@ -3654,30 +1725,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
     <!--#else -->
     <value>Vårt team svarar på dina frågor inom en dag.</value>
     <!--#endif -->
-  </data>
-  <data name="StoreAllProducts" xml:space="preserve">
-    <value>Alla produkter</value>
-  </data>
-  <data name="StoreShopByCategory" xml:space="preserve">
-    <value>Handla efter kategori</value>
-  </data>
-  <data name="StoreProductsCount" xml:space="preserve">
-    <value>{0} produkter</value>
-  </data>
-  <data name="StoreOneProduct" xml:space="preserve">
-    <value>1 produkt</value>
-  </data>
-  <data name="StoreSearchResults" xml:space="preserve">
-    <value>Resultat för ”{0}”</value>
-  </data>
-  <data name="StoreNoSearchResults" xml:space="preserve">
-    <value>Inga produkter matchar ”{0}”.</value>
-  </data>
-  <data name="StoreClearSearch" xml:space="preserve">
-    <value>Rensa sökningen</value>
-  </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Visa fler</value>
   </data>
   <!--#if (signalR == true) -->
   <data name="StoreAskAiAssistant" xml:space="preserve">
@@ -3823,252 +1870,6 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Bakgrundsjobb</value>
   </data>
-  <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>E-post, sms, aviseringar och återkommande arbete som appen kör i bakgrunden.</value>
-  </data>
-  <data name="BackgroundJobsLoading" xml:space="preserve">
-    <value>Laddar…</value>
-  </data>
-  <data name="BackgroundJobsUpdated" xml:space="preserve">
-    <value>Uppdaterad {0}</value>
-  </data>
-  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
-    <value>Uppdatera automatiskt</value>
-  </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>Bakgrundsjobben kunde inte läsas</value>
-  </data>
-  <data name="BackgroundJobsByState" xml:space="preserve">
-    <value>Jobb per status</value>
-  </data>
-  <data name="BackgroundJobsRecurring" xml:space="preserve">
-    <value>Återkommande</value>
-  </data>
-  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
-    <value>Lyckade och misslyckade</value>
-  </data>
-  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
-    <value>24 timmar</value>
-  </data>
-  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
-    <value>7 dagar</value>
-  </data>
-  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
-    <value>Servrar och köer</value>
-  </data>
-  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
-    <value>{0} workers</value>
-  </data>
-  <data name="BackgroundJobsNoServer" xml:space="preserve">
-    <value>Ingen server kör jobb: de väntar tills en startar.</value>
-  </data>
-  <data name="BackgroundJobsServerFacts" xml:space="preserve">
-    <value>{0} workers · startad {1} · sedd {2}</value>
-  </data>
-  <data name="BackgroundJobsQueueLength" xml:space="preserve">
-    <value>{0} väntar, {1} körs</value>
-  </data>
-  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
-    <value>Återkommande jobb</value>
-  </data>
-  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
-    <value>Arbetet som appen schemalägger åt sig själv. ”Kör nu” startar ett direkt och behåller dess schema.</value>
-  </data>
-  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
-    <value>Inga återkommande jobb</value>
-  </data>
-  <data name="BackgroundJobsJob" xml:space="preserve">
-    <value>Jobb</value>
-  </data>
-  <data name="BackgroundJobsSchedule" xml:space="preserve">
-    <value>Schema</value>
-  </data>
-  <data name="BackgroundJobsNextRun" xml:space="preserve">
-    <value>Nästa körning</value>
-  </data>
-  <data name="BackgroundJobsLastRun" xml:space="preserve">
-    <value>Senaste körning</value>
-  </data>
-  <data name="BackgroundJobsRunNow" xml:space="preserve">
-    <value>Kör nu</value>
-  </data>
-  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
-    <value>Valda: {0}</value>
-  </data>
-  <data name="BackgroundJobsEmpty" xml:space="preserve">
-    <value>Inga jobb här just nu</value>
-  </data>
-  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
-    <value>Alla jobb som körts nyligen gjorde sitt arbete.</value>
-  </data>
-  <data name="BackgroundJobsQueue" xml:space="preserve">
-    <value>Kö</value>
-  </data>
-  <data name="BackgroundJobsTook" xml:space="preserve">
-    <value>Körtid</value>
-  </data>
-  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
-    <value>Ta bort jobb</value>
-  </data>
-  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
-    <value>Ta bort jobb #{0}? Det körs inte.</value>
-  </data>
-  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>Ta bort {0} jobb? De körs inte.</value>
-  </data>
-  <data name="BackgroundJobsRuns" xml:space="preserve">
-    <value>Planerad körning</value>
-  </data>
-  <data name="BackgroundJobsStarted" xml:space="preserve">
-    <value>Startad</value>
-  </data>
-  <data name="BackgroundJobsQueued" xml:space="preserve">
-    <value>Köad</value>
-  </data>
-  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
-    <value>{0} lyckades och {1} misslyckades</value>
-  </data>
-  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
-    <value>Jobb #{0} är tillbaka i sin kö.</value>
-  </data>
-  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>{0} jobb är tillbaka i sina köer.</value>
-  </data>
-  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
-    <value>Jobb #{0} togs bort.</value>
-  </data>
-  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>{0} jobb togs bort.</value>
-  </data>
-  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
-    <value>{0} har startats.</value>
-  </data>
-  <data name="BackgroundJobsGone" xml:space="preserve">
-    <value>Det här jobbet finns inte längre</value>
-  </data>
-  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
-    <value>Hangfire tar bort ett jobb när dess tid har gått ut.</value>
-  </data>
-  <data name="BackgroundJobsCreated" xml:space="preserve">
-    <value>Skapad</value>
-  </data>
-  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
-    <value>Sparas till</value>
-  </data>
-  <data name="BackgroundJobsLoadError" xml:space="preserve">
-    <value>Servern hittar inte koden som det här jobbet kör, så det körs inte förrän det är åtgärdat: {0}</value>
-  </data>
-  <data name="BackgroundJobsStackTrace" xml:space="preserve">
-    <value>Stackspårning</value>
-  </data>
-  <data name="BackgroundJobsArguments" xml:space="preserve">
-    <value>Argument</value>
-  </data>
-  <data name="BackgroundJobsNoArguments" xml:space="preserve">
-    <value>Det körs utan argument.</value>
-  </data>
-  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Argument kan innehålla koder och adresser, så aktivitetsloggen registrerar vem som öppnade dem.</value>
-  </data>
-  <data name="BackgroundJobsHistory" xml:space="preserve">
-    <value>Historik</value>
-  </data>
-  <data name="BackgroundJobsServer" xml:space="preserve">
-    <value>Server</value>
-  </data>
-  <data name="BackgroundJobsWaited" xml:space="preserve">
-    <value>Väntetid</value>
-  </data>
-  <data name="BackgroundJobsResult" xml:space="preserve">
-    <value>Resultat</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
-    <value>I kö</value>
-  </data>
-  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
-    <value>Schemalagd</value>
-  </data>
-  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
-    <value>Körs</value>
-  </data>
-  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
-    <value>Lyckades</value>
-  </data>
-  <data name="BackgroundJobsStateFailed" xml:space="preserve">
-    <value>Misslyckades</value>
-  </data>
-  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
-    <value>Väntar</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
-    <value>Väntar i sina köer på en ledig worker.</value>
-  </data>
-  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
-    <value>Väntar på sin tid, till exempel ett misslyckat jobbs nästa försök.</value>
-  </data>
-  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
-    <value>Körs på en server just nu.</value>
-  </data>
-  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
-    <value>Klara. Hangfire behåller dem en stund och tar sedan bort dem.</value>
-  </data>
-  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>Inga försök kvar. De stannar här tills du försöker igen eller tar bort dem.</value>
-  </data>
-  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
-    <value>Borttagna av någon eller av Hangfire. Sparas en stund och försvinner sedan.</value>
-  </data>
-  <data name="BackgroundJobsRetry" xml:space="preserve">
-    <value>Försök igen</value>
-  </data>
-  <data name="BackgroundJobsRunAgain" xml:space="preserve">
-    <value>Kör igen</value>
-  </data>
-  <data name="BackgroundJobsSeconds" xml:space="preserve">
-    <value>{0} s</value>
-  </data>
-  <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} h</value>
-  </data>
-  <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} d</value>
-  </data>
-  <data name="BackgroundJobsInFuture" xml:space="preserve">
-    <value>om {0}</value>
-  </data>
-  <data name="BackgroundJobsAgo" xml:space="preserve">
-    <value>för {0} sedan</value>
-  </data>
-  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
-    <value>{0} ms</value>
-  </data>
-  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} min {1} s</value>
-  </data>
-  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} h {1} min</value>
-  </data>
-  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
-    <value>Varje minut</value>
-  </data>
-  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>Var {0}:e minut</value>
-  </data>
-  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
-    <value>Varje timme, vid minut {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>Var {0}:e timme, vid minut {1}</value>
-  </data>
-  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
-    <value>Varje dag kl. {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
-    <value>Varje {0} kl. {1}</value>
-  </data>
   <data name="AuditActionViewed" xml:space="preserve">
     <value>Visad</value>
   </data>
@@ -4077,5 +1878,8 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   </data>
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
   </data>
 </root>

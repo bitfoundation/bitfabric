@@ -445,4 +445,175 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>الآن</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>جارٍ البحث</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>اقتراحات</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>طي</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>توسيع</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>اكتمل التحديث</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>جارٍ التحديث</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>أفلت للتحديث</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>تعديل الصورة</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>تعديل الصورة</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>جارٍ التحميل...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>تحميل المزيد</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>الحقل {0} غير صالح.</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>إلغاء الكل</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>تم إلغاء رفع الملف</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>تم اختيار هذا الملف بالفعل</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>فشل حذف الملف</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>فشل رفع الملف</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>الملفات المحددة</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>استعراض</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>تم تجاوز الحد الأقصى لعدد الملفات</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>حجم الملف أكبر من الحد الأقصى</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>الحجم الإجمالي للملفات أكبر من الحد الأقصى المسموح به</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>حجم الملف أصغر من الحد الأدنى</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>نوع الملف غير مسموح به</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>تم رفعه مسبقًا</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>في انتظار الرفع</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>تم رفع الملف بنجاح</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>رفع الكل</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>التشبع والسطوع</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>شريط تمرير ثنائي الأبعاد</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}، التشبع {1}%، السطوع {2}%، {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>درجة اللون</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>درجة اللون {0} درجة، {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>الشفافية</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>الشفافية {0}%</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>أحمر</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>أخضر</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>التشبع</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>الإضاءة</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>السطوع</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>منتقي الألوان، {0}، الأحمر {1} الأخضر {2} الأزرق {3} محدد.</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>منتقي الألوان، {0}، الأحمر {1} الأخضر {2} الأزرق {3} والشفافية {4}% محدد.</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>اختر لونًا من الشاشة</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>مدخلات اللون: {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>مدخلات اللون: {0}. التبديل إلى المجموعة التالية.</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>ألوان جاهزة</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>نسبة التباين {0} إلى 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>WCAG AA للنص العادي: {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA كبير</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>WCAG AA للنص الكبير: {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>ناجح</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>راسب</value>
+  </data>
 </root>

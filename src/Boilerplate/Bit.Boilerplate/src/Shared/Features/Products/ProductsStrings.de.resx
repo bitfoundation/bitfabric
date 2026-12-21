@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ProductCouldNotBeFound" xml:space="preserve">
+    <value>Produkt-Entität konnte nicht gefunden werden</value>
+  </data>
+  <data name="AltText" xml:space="preserve">
+    <value>Alt-Text</value>
+  </data>
+  <data name="AddProduct" xml:space="preserve">
+    <value>Produkt hinzufügen</value>
+  </data>
+  <data name="SearchProductsPlaceholder" xml:space="preserve">
+    <value>Hier nach Produktname, Kategorie und Beschreibung suchen...</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>Kategorie auswählen</value>
+  </data>
+  <data name="EnterProductName" xml:space="preserve">
+    <value>Produktname eingeben</value>
+  </data>
+  <data name="ProductsPageTitle" xml:space="preserve">
+    <value>Produkte</value>
+  </data>
+  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie das Produkt {0} löschen möchten?</value>
+  </data>
+  <data name="DeleteProduct" xml:space="preserve">
+    <value>Produkt löschen</value>
+  </data>
+  <data name="EditProduct" xml:space="preserve">
+    <value>Produkt {0} bearbeiten</value>
+  </data>
+  <data name="DuplicateProductName" xml:space="preserve">
+    <value>Doppelter Produktname</value>
+  </data>
+  <data name="ProductCouldNotBeLoaded" xml:space="preserve">
+    <value>Dieses Produkt konnte nicht geladen werden.</value>
+  </data>
+  <data name="SimilarProducts" xml:space="preserve">
+    <value>Ähnliche Produkte</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>Kaufen</value>
+  </data>
+  <data name="PurchaseSuccessful" xml:space="preserve">
+    <value>Kauf erfolgreich!</value>
+  </data>
+  <data name="NoProductsToShow" xml:space="preserve">
+    <value>Derzeit sind keine Produkte vorhanden.</value>
+  </data>
+  <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
+    <value>Produkte konnten nicht geladen werden.</value>
+  </data>
+  <data name="AuditHistory" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="ProductQuantity" xml:space="preserve">
+    <value>Menge</value>
+  </data>
+  <data name="ProductInStock" xml:space="preserve">
+    <value>Auf Lager</value>
+  </data>
+  <data name="ProductDeliveryAndReturns" xml:space="preserve">
+    <value>Lieferung und Rückgabe</value>
+  </data>
+  <data name="ProductSpecifications" xml:space="preserve">
+    <value>Technische Daten</value>
+  </data>
+  <data name="ProductReviews" xml:space="preserve">
+    <value>Bewertungen</value>
+  </data>
+  <data name="ProductRatingAndReviews" xml:space="preserve">
+    <value>{0} ({1} Bewertungen)</value>
+  </data>
+  <data name="ProductReviewsBasedOn" xml:space="preserve">
+    <value>Aus {0} Bewertungen</value>
+  </data>
+  <data name="ProductStarCount" xml:space="preserve">
+    <value>{0}-Sterne-Bewertungen</value>
+  </data>
+  <data name="ProductRatingAriaLabel" xml:space="preserve">
+    <value>Mit {0} von {1} bewertet</value>
+  </data>
+  <data name="ProductVerifiedOwner" xml:space="preserve">
+    <value>Verifizierter Besitzer</value>
+  </data>
+  <data name="ProductReviewMeta" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="ProductItemNumber" xml:space="preserve">
+    <value>Artikelnummer</value>
+  </data>
+  <data name="MoreFromCategory" xml:space="preserve">
+    <value>Mehr von {0}</value>
+  </data>
+  <data name="ProductSampleStockNote" xml:space="preserve">
+    <value>Lieferung in 5 bis 10 Werktagen</value>
+  </data>
+  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
+    <value>Nach dem Kauf schicken wir dir deine Bestellung per E-Mail und rufen dich innerhalb eines Tages an, um die Lieferung abzustimmen.</value>
+  </data>
+  <data name="ProductSampleConditionLabel" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="ProductSampleCondition" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="ProductSampleColorLabel" xml:space="preserve">
+    <value>Außenfarbe</value>
+  </data>
+  <data name="ProductSampleColor" xml:space="preserve">
+    <value>Obsidianschwarz</value>
+  </data>
+  <data name="ProductSampleInteriorLabel" xml:space="preserve">
+    <value>Innenausstattung</value>
+  </data>
+  <data name="ProductSampleInterior" xml:space="preserve">
+    <value>Leder Schwarz</value>
+  </data>
+  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
+    <value>Getriebe</value>
+  </data>
+  <data name="ProductSampleTransmission" xml:space="preserve">
+    <value>Automatik</value>
+  </data>
+  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
+    <value>Garantie</value>
+  </data>
+  <data name="ProductSampleWarranty" xml:space="preserve">
+    <value>4 Jahre</value>
+  </data>
+  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
+    <value>Pannenhilfe</value>
+  </data>
+  <data name="ProductSampleRoadside" xml:space="preserve">
+    <value>Rund um die Uhr, 4 Jahre lang</value>
+  </data>
+  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
+    <value>Kostenlose Lieferung nach Hause</value>
+  </data>
+  <data name="ProductSampleDelivery" xml:space="preserve">
+    <value>In 5 bis 10 Werktagen bis vor deine Tür, mit einer Einweisung in jede Funktion.</value>
+  </data>
+  <data name="ProductSampleReturnsTitle" xml:space="preserve">
+    <value>7 Tage Rückgaberecht</value>
+  </data>
+  <data name="ProductSampleReturns" xml:space="preserve">
+    <value>Doch nicht das Richtige? Gib es innerhalb von 7 Tagen zurück und erhalte den vollen Betrag.</value>
+  </data>
+  <data name="ProductSamplePaymentTitle" xml:space="preserve">
+    <value>Sichere Zahlung</value>
+  </data>
+  <data name="ProductSamplePayment" xml:space="preserve">
+    <value>Zahle per Karte oder Überweisung. Dein Geld ist bis zur Lieferung geschützt.</value>
+  </data>
+  <data name="ProductSampleReview1Author" xml:space="preserve">
+    <value>Sarah M.</value>
+  </data>
+  <data name="ProductSampleReview1When" xml:space="preserve">
+    <value>vor 2 Wochen</value>
+  </data>
+  <data name="ProductSampleReview1Title" xml:space="preserve">
+    <value>Besser als die Probefahrt</value>
+  </data>
+  <data name="ProductSampleReview1" xml:space="preserve">
+    <value>Pünktlich geliefert, und der Experte hat mir jede Funktion gezeigt. Leise, sanft und ein Genuss auf langen Fahrten.</value>
+  </data>
+  <data name="ProductSampleReview2Author" xml:space="preserve">
+    <value>Daniel K.</value>
+  </data>
+  <data name="ProductSampleReview2When" xml:space="preserve">
+    <value>vor 1 Monat</value>
+  </data>
+  <data name="ProductSampleReview2Title" xml:space="preserve">
+    <value>Der einfachste Autokauf meines Lebens</value>
+  </data>
+  <data name="ProductSampleReview2" xml:space="preserve">
+    <value>An einem Montag bestellt, in der Woche darauf stand es vor meiner Tür. Der ganze Papierkram lief online.</value>
+  </data>
+  <data name="ProductSampleReview3Author" xml:space="preserve">
+    <value>Priya R.</value>
+  </data>
+  <data name="ProductSampleReview3When" xml:space="preserve">
+    <value>vor 3 Monaten</value>
+  </data>
+  <data name="ProductSampleReview3Title" xml:space="preserve">
+    <value>Tolles Auto, Lieferung etwas verspätet</value>
+  </data>
+  <data name="ProductSampleReview3" xml:space="preserve">
+    <value>Alles, was ich mir erhofft hatte. Die Lieferung dauerte neun statt sieben Tage, aber ich war die ganze Zeit auf dem Laufenden.</value>
+  </data>
+  <data name="StoreNewArrivals" xml:space="preserve">
+    <value>Neuheiten</value>
+  </data>
+  <data name="StoreAllProducts" xml:space="preserve">
+    <value>Alle Produkte</value>
+  </data>
+  <data name="StoreShopByCategory" xml:space="preserve">
+    <value>Nach Kategorie einkaufen</value>
+  </data>
+  <data name="StoreProductsCount" xml:space="preserve">
+    <value>{0} Produkte</value>
+  </data>
+  <data name="StoreOneProduct" xml:space="preserve">
+    <value>1 Produkt</value>
+  </data>
+  <data name="StoreSearchResults" xml:space="preserve">
+    <value>Ergebnisse für „{0}“</value>
+  </data>
+  <data name="StoreNoSearchResults" xml:space="preserve">
+    <value>Keine Produkte passen zu „{0}“.</value>
+  </data>
+  <data name="StoreClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="StoreShowMore" xml:space="preserve">
+    <value>Mehr anzeigen</value>
+  </data>
+</root>

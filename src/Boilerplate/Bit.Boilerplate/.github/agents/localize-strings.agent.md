@@ -15,13 +15,14 @@ This is the pass `AGENTS.md` section 5 leaves for later: it moves the English li
 
 ## Keys
 
-- Reuse a key when `AppStrings.resx` already holds the same text.
+- Reuse a key when one of the `AppStrings` files already holds the same text.
+- A text only one feature shows goes into that feature's `src/Shared/Features/<Feature>/<Feature>Strings.resx`, so it leaves with the feature; a text several features share goes into `src/Shared/Resources/AppStrings.resx`. The build merges them all into the one `AppStrings` class, and a key two files declare fails the build.
 - Otherwise add one with a short name that says what the text is for; related keys share a prefix, as the existing `SignIn*` and `Email*` ones do. A placeholder such as `{0}` stays in the value, and the call site keeps passing its argument.
 - Each call site becomes `Localizer[nameof(AppStrings.Key)]`, and the strongly typed class is regenerated with the command in `AGENTS.md` section 4. An attribute takes a constant instead, so a DTO's `[Display(Name = "Delivery date")]` becomes `[Display(Name = nameof(AppStrings.DeliveryDate))]`.
 
 ## Every language
 
-`AppStrings.resx` holds the English text. `Bit.ResxTranslator.json` lists every other language the project ships, each with its own `AppStrings.<language>.resx`, and a key missing there shows in English to that language's users.
+Each of those files holds the English text. `Bit.ResxTranslator.json` lists every other language the project ships, each with its own `<file>.<language>.resx` beside it, and a key missing there shows in English to that language's users.
 
 Run `bit translate` from the project folder. It fills in every key the other languages lack, keeps the translations they already have, and uses the AI provider set in `Bit.ResxTranslator.json`. Its API key belongs in the `OpenAI__ApiKey` environment variable, not in the file. If no key is set, ask the user to set it in their environment, never to paste it into the conversation, or whether you should write the translations yourself.
 

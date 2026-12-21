@@ -13,7 +13,14 @@ public partial class Routes
     [
         new BitMarkdownViewerParams { StripBidiControlCharacters = true, Pipeline = BitMarkdownPipelines.Advanced },
         // What a screen reader says after a link that opens a new tab, in the visitor's language
-        new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] }
+        new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] },
+        new BitCarouselParams
+        {
+            DotAriaLabel = localizer[nameof(LandingStrings.CarouselDotAriaLabel)],
+            DotsAriaLabel = localizer[nameof(LandingStrings.CarouselDotsAriaLabel)],
+            PauseButtonAriaLabel = localizer[nameof(LandingStrings.CarouselPauseButtonAriaLabel)],
+            PlayButtonAriaLabel = localizer[nameof(LandingStrings.CarouselPlayButtonAriaLabel)]
+        }
     ];
 
     private Task OnNavigateAsync(NavigationContext context)

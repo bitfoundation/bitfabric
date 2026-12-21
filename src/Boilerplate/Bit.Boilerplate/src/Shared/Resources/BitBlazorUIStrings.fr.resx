@@ -442,4 +442,190 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>Maintenant</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>Recherche en cours</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>Réduire</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>Développer</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>Actualisation terminée</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>Actualisation en cours</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>Relâchez pour actualiser</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>Modifier l’image</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>Modifier l’image</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>Chargement...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>Charger plus</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>Le champ {0} n’est pas valide.</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>Tout annuler</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>Envoi du fichier annulé</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>Le fichier est déjà sélectionné</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>Échec de la suppression du fichier</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>Échec de l’envoi du fichier</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>Fichiers sélectionnés</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>Le nombre maximal de fichiers est dépassé</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>La taille du fichier dépasse la taille maximale</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>La taille totale des fichiers dépasse la taille totale maximale</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>La taille du fichier est inférieure à la taille minimale</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>Ce type de fichier n’est pas autorisé</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>Déjà envoyé</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>En attente d’envoi</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>Fichier envoyé avec succès</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>Tout envoyer</value>
+  </data>
+  <data name="LinkNewTabHint" xml:space="preserve">
+    <value>(s’ouvre dans un nouvel onglet)</value>
+  </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Diapositive</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Choisir la diapositive à afficher</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Arrêter le diaporama automatique</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Lancer le diaporama automatique</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>Saturation et luminosité</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>Curseur 2D</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}, saturation {1} %, luminosité {2} %, {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>Teinte</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>Teinte {0} degrés, {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>Alpha</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>Alpha {0} %</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>Saturation</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>Clarté</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>Luminosité</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>Sélecteur de couleur, {0}, rouge {1} vert {2} bleu {3} sélectionné.</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>Sélecteur de couleur, {0}, rouge {1} vert {2} bleu {3} et alpha {4} % sélectionné.</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>Choisir une couleur à l’écran</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>Saisie de la couleur : {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>Saisie de la couleur : {0}. Passer au jeu suivant.</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>Couleurs prédéfinies</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>Rapport de contraste {0} pour 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>WCAG AA pour le texte normal : {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA grand</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>WCAG AA pour le texte de grande taille : {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>réussi</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>échec</value>
+  </data>
 </root>

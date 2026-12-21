@@ -1,0 +1,3017 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string" />
+                            <xsd:attribute name="type" type="xsd:string" />
+                            <xsd:attribute name="mimetype" type="xsd:string" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string" />
+                            <xsd:attribute name="name" type="xsd:string" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+                            <xsd:attribute ref="xml:space" />
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" />
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="AssistantToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="AppHomeNow" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="AppHomePerformance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="AppHomeStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} ms</value>
+  </data>
+  <data name="AppHomeS" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>I'm on it</value>
+  </data>
+  <data name="MonitoringYourProjects" xml:space="preserve">
+    <value>Your projects</value>
+  </data>
+  <data name="MonitoringAddAProject" xml:space="preserve">
+    <value>Add a project</value>
+  </data>
+  <data name="MonitoringLoadingYourProjects" xml:space="preserve">
+    <value>Loading your projects</value>
+  </data>
+  <data name="MonitoringFirstATeam" xml:space="preserve">
+    <value>First, a team for your projects</value>
+  </data>
+  <data name="MonitoringFirstATeamHelp" xml:space="preserve">
+    <value>Your projects belong to your team, so the people you invite later see them too. You can rename it any time.</value>
+  </data>
+  <data name="MonitoringTeamName" xml:space="preserve">
+    <value>Team name</value>
+  </data>
+  <data name="MonitoringCreateTheTeam" xml:space="preserve">
+    <value>Create the team</value>
+  </data>
+  <data name="MonitoringUsersTeam" xml:space="preserve">
+    <value>{0}'s team</value>
+  </data>
+  <data name="MonitoringAddYourFirstApp" xml:space="preserve">
+    <value>Add your first app</value>
+  </data>
+  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
+    <value>Type its address and approve bit Fabric in your app's own sign-in page. By design, your app's data and its users never reach bit Fabric.</value>
+  </data>
+  <data name="MonitoringAllProjectsFine" xml:space="preserve">
+    <value>All {0} projects are fine.</value>
+  </data>
+  <data name="MonitoringProjectsNeedYou" xml:space="preserve">
+    <value>{0} of {1} projects need you.</value>
+  </data>
+  <data name="MonitoringNotWorkingRightNow" xml:space="preserve">
+    <value>Not working right now: {0}</value>
+  </data>
+  <data name="MonitoringFirstChecksAreRunning" xml:space="preserve">
+    <value>The first checks are running.</value>
+  </data>
+  <data name="MonitoringResponseTime" xml:space="preserve">
+    <value>Response time</value>
+  </data>
+  <data name="MonitoringSlowest5Percent" xml:space="preserve">
+    <value>Slowest 5%</value>
+  </data>
+  <data name="MonitoringResponseTimeLast24Hours" xml:space="preserve">
+    <value>Response time, the last 24 hours</value>
+  </data>
+  <data name="MonitoringCheckedAt" xml:space="preserve">
+    <value>Checked {0}</value>
+  </data>
+  <data name="MonitoringNotCheckedYet" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
+  <data name="MonitoringCacheIgnoresQueryString" xml:space="preserve">
+    <value>A cache ignores the query string</value>
+  </data>
+  <data name="MonitoringNeedsReconnecting" xml:space="preserve">
+    <value>Needs reconnecting</value>
+  </data>
+  <data name="MonitoringFirstChecksRunning" xml:space="preserve">
+    <value>First checks running</value>
+  </data>
+  <data name="MonitoringDown" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="MonitoringSomeFeaturesDoNotWork" xml:space="preserve">
+    <value>Some features don't work</value>
+  </data>
+  <data name="MonitoringEverythingWorks" xml:space="preserve">
+    <value>Everything works</value>
+  </data>
+  <data name="MonitoringNoData" xml:space="preserve">
+    <value>No data</value>
+  </data>
+  <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
+    <value>Approved. bit Fabric is reading your app's health for the first time…</value>
+  </data>
+  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
+    <value>The project wasn't added</value>
+  </data>
+  <data name="MonitoringAddItAgain" xml:space="preserve">
+    <value>Add it again</value>
+  </data>
+  <data name="MonitoringYourAppAddress" xml:space="preserve">
+    <value>Your app's address</value>
+  </data>
+  <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
+    <value>The address your customers open. bit Fabric finds where its health report is, then asks you to approve it in your app's own sign-in page.</value>
+  </data>
+  <data name="MonitoringFindMyApp" xml:space="preserve">
+    <value>Find my app</value>
+  </data>
+  <data name="MonitoringFoundApp" xml:space="preserve">
+    <value>Found {0}</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricVersion" xml:space="preserve">
+    <value>Made with bit Fabric, version {0}.</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricUnknownVersion" xml:space="preserve">
+    <value>Made with bit Fabric, a version it can't tell.</value>
+  </data>
+  <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
+    <value>Its health report is on its server,</value>
+  </data>
+  <data name="MonitoringAlreadyWatched" xml:space="preserve">
+    <value>Your team already watches it; approving again reconnects it.</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>If it's already one of your team's projects, it joins that project once you approve.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} already had an environment of the name this one came with, so this one is named after its address. You can rename it in its Settings.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>This app's bit.json names a different project from the one you added it to, so it is in {0}.</value>
+  </data>
+  <data name="MonitoringProjectName" xml:space="preserve">
+    <value>Project name</value>
+  </data>
+  <data name="MonitoringContinueToApproval" xml:space="preserve">
+    <value>Continue to your app's approval</value>
+  </data>
+  <data name="MonitoringApprovalHelp" xml:space="preserve">
+    <value>Your app asks you to sign in with two-step verification and approve reading its health. By design, its data and its users never reach bit Fabric.</value>
+  </data>
+  <data name="MonitoringNoAppAnswered" xml:space="preserve">
+    <value>No bit Fabric app answered there</value>
+  </data>
+  <data name="MonitoringOlderAppUpdate" xml:space="preserve">
+    <value>If it's made with bit Fabric but older, an update lets it share its health:</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
+    <value>{0} didn't answer</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
+    <value>Check the address for a typo, and that the app is published and opens in your browser. Then try again.</value>
+  </data>
+  <data name="MonitoringLoadingTheProject" xml:space="preserve">
+    <value>Loading the project</value>
+  </data>
+  <data name="MonitoringProjectNotHereAnymore" xml:space="preserve">
+    <value>This project isn't here anymore</value>
+  </data>
+  <data name="MonitoringProjectMayHaveBeenRemoved" xml:space="preserve">
+    <value>It may have been removed by someone in your team.</value>
+  </data>
+  <data name="MonitoringBackToProjects" xml:space="preserve">
+    <value>Back to projects</value>
+  </data>
+  <data name="MonitoringServerLabel" xml:space="preserve">
+    <value>server</value>
+  </data>
+  <data name="MonitoringFromRegions" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="MonitoringCheckedAtTime" xml:space="preserve">
+    <value>checked {0}</value>
+  </data>
+  <data name="MonitoringDeployedAt" xml:space="preserve">
+    <value>deployed {0}</value>
+  </data>
+  <data name="MonitoringOpenTheApp" xml:space="preserve">
+    <value>Open the app</value>
+  </data>
+  <data name="MonitoringCannotReadHealth" xml:space="preserve">
+    <value>bit Fabric can't read this app's health report</value>
+  </data>
+  <data name="MonitoringReconnect" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
+    <value>A cache answers for your home page</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePageHelp" xml:space="preserve">
+    <value>bit Fabric asked for the home page with a query string nobody else uses, and the answer still came from a cache. Your cache ignores the query string, so pages can be served to the wrong visitors.</value>
+  </data>
+  <data name="MonitoringOverview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="MonitoringNoHealthReportYet" xml:space="preserve">
+    <value>No health report has been read yet.</value>
+  </data>
+  <data name="MonitoringFailing" xml:space="preserve">
+    <value>Failing</value>
+  </data>
+  <data name="MonitoringDegraded" xml:space="preserve">
+    <value>Degraded</value>
+  </data>
+  <data name="MonitoringWorks" xml:space="preserve">
+    <value>Works</value>
+  </data>
+  <data name="MonitoringEveryPartEveryMinute" xml:space="preserve">
+    <value>Every part, every minute</value>
+  </data>
+  <data name="MonitoringTimelineHelp" xml:space="preserve">
+    <value>A bar's height is how long the part took, its color how it did. Zoom in for every minute's check, out for the weeks. Ctrl + scroll or pinch to zoom; drag sideways to move.</value>
+  </data>
+  <data name="MonitoringHowMuchToShow" xml:space="preserve">
+    <value>How much to show</value>
+  </data>
+  <data name="MonitoringZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="MonitoringZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="MonitoringTimelineAriaLabel" xml:space="preserve">
+    <value>How long every part of the app took, over time</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorking" xml:space="preserve">
+    <value>Slow or partly working</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnswering" xml:space="preserve">
+    <value>Failing or not answering</value>
+  </data>
+  <data name="MonitoringDeploy" xml:space="preserve">
+    <value>Deploy</value>
+  </data>
+  <data name="MonitoringRestart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="MonitoringHomePageRegion" xml:space="preserve">
+    <value>Home page · {0}</value>
+  </data>
+  <data name="MonitoringHomePagePastCache" xml:space="preserve">
+    <value>The home page is requested past any cache, so its times are your server's own.</value>
+  </data>
+  <data name="MonitoringHealthReport" xml:space="preserve">
+    <value>Health report</value>
+  </data>
+  <data name="MonitoringDeploysAndRestarts" xml:space="preserve">
+    <value>Deploys and restarts</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnsweringLower" xml:space="preserve">
+    <value>failing or not answering</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorkingLower" xml:space="preserve">
+    <value>slow or partly working</value>
+  </data>
+  <data name="MonitoringWorksLower" xml:space="preserve">
+    <value>works</value>
+  </data>
+  <data name="MonitoringBarMsState" xml:space="preserve">
+    <value>{0} ms, {1}</value>
+  </data>
+  <data name="MonitoringBarNoAnswerState" xml:space="preserve">
+    <value>no answer, {0}</value>
+  </data>
+  <data name="MonitoringBarAverageAndSlowest" xml:space="preserve">
+    <value>{0} ms on average, {1} ms the slowest</value>
+  </data>
+  <data name="MonitoringBarNoAnswer" xml:space="preserve">
+    <value>no answer</value>
+  </data>
+  <data name="MonitoringBarChecksFailedSlow" xml:space="preserve">
+    <value>{0} checks: {1} failed, {2} slow</value>
+  </data>
+  <data name="MonitoringBarChecksAllFine" xml:space="preserve">
+    <value>{0} checks, all fine</value>
+  </data>
+  <data name="Monitoring6Hours" xml:space="preserve">
+    <value>6 hours</value>
+  </data>
+  <data name="Monitoring1Day" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Monitoring3Days" xml:space="preserve">
+    <value>3 days</value>
+  </data>
+  <data name="Monitoring2Weeks" xml:space="preserve">
+    <value>2 weeks</value>
+  </data>
+  <data name="MonitoringBarIsOneMinute" xml:space="preserve">
+    <value>A bar is one check, every minute.</value>
+  </data>
+  <data name="MonitoringBarIs15Minutes" xml:space="preserve">
+    <value>A bar is 15 minutes of checks.</value>
+  </data>
+  <data name="MonitoringBarIsAnHour" xml:space="preserve">
+    <value>A bar is an hour of checks.</value>
+  </data>
+  <data name="MonitoringBarIsHours" xml:space="preserve">
+    <value>A bar is {0} hours of checks.</value>
+  </data>
+  <data name="MonitoringHealthReportNotFoundAtAddress" xml:space="preserve">
+    <value>bit Fabric can't find your app's health report at that address.</value>
+  </data>
+  <data name="MonitoringProjectsLimit" xml:space="preserve">
+    <value>A team can watch up to {0} projects.</value>
+  </data>
+  <data name="MonitoringAppDoesNotAcceptApprovals" xml:space="preserve">
+    <value>Your app's sign-in doesn't accept approvals from other apps yet.</value>
+  </data>
+  <data name="MonitoringApprovalExpired" xml:space="preserve">
+    <value>This approval has expired. Add the project again.</value>
+  </data>
+  <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
+    <value>This approval was started by someone else. Add the project again.</value>
+  </data>
+  <data name="MonitoringApprovalDeclined" xml:space="preserve">
+    <value>The approval was declined in your app.</value>
+  </data>
+  <data name="MonitoringAppDidNotApprove" xml:space="preserve">
+    <value>Your app didn't approve bit Fabric ({0}).</value>
+  </data>
+  <data name="MonitoringApprovalFromDifferentApp" xml:space="preserve">
+    <value>The approval came from a different app than the one asked.</value>
+  </data>
+  <data name="MonitoringAppDidNotAcceptApproval" xml:space="preserve">
+    <value>Your app didn't accept the approval ({0}).</value>
+  </data>
+  <data name="MonitoringGroupPlatform" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="MonitoringGroupMessaging" xml:space="preserve">
+    <value>Messaging</value>
+  </data>
+  <data name="MonitoringGroupIdentity" xml:space="preserve">
+    <value>Identity</value>
+  </data>
+  <data name="MonitoringGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="MonitoringGroupIntegrations" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="MonitoringGroupOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MonitoringPartsByStatus" xml:space="preserve">
+    <value>Parts of the app by status</value>
+  </data>
+  <data name="MonitoringPartsWork" xml:space="preserve">
+    <value>{0} of {1} parts work</value>
+  </data>
+  <data name="MonitoringReportCheckedAt" xml:space="preserve">
+    <value>Checked at {0}</value>
+  </data>
+  <data name="MonitoringReportReadIn" xml:space="preserve">
+    <value>Report read in {0}</value>
+  </data>
+  <data name="MonitoringReportReadInHelp" xml:space="preserve">
+    <value>The whole report takes as long as its slowest part</value>
+  </data>
+  <data name="MonitoringStatShowThem" xml:space="preserve">
+    <value>{0} {1}, show them</value>
+  </data>
+  <data name="MonitoringOnePartNeedsAttention" xml:space="preserve">
+    <value>1 part needs attention:</value>
+  </data>
+  <data name="MonitoringPartsNeedAttention" xml:space="preserve">
+    <value>{0} parts need attention:</value>
+  </data>
+  <data name="MonitoringShowThem" xml:space="preserve">
+    <value>Show them</value>
+  </data>
+  <data name="MonitoringSearchParts" xml:space="preserve">
+    <value>Search names, keys and descriptions</value>
+  </data>
+  <data name="MonitoringNoPartMatches" xml:space="preserve">
+    <value>No part matches</value>
+  </data>
+  <data name="MonitoringClearTheFilters" xml:space="preserve">
+    <value>Clear the filters</value>
+  </data>
+  <data name="MonitoringOfATimeout" xml:space="preserve">
+    <value>of a {0} timeout</value>
+  </data>
+  <data name="MonitoringVerifiedHelp" xml:space="preserve">
+    <value>Your app reuses a healthy result of this part for a few minutes, so checking it doesn't turn into a paid call. This is how long its last real run took.</value>
+  </data>
+  <data name="MonitoringVerifiedAgo" xml:space="preserve">
+    <value>Verified {0}</value>
+  </data>
+  <data name="MonitoringTimeoutShare" xml:space="preserve">
+    <value>Share of the timeout the part used</value>
+  </data>
+  <data name="MonitoringSince" xml:space="preserve">
+    <value>Since {0}</value>
+  </data>
+  <data name="MonitoringLastChecksOf" xml:space="preserve">
+    <value>The last {0} checks of {1}</value>
+  </data>
+  <data name="MonitoringApproveInTheWindow" xml:space="preserve">
+    <value>Approve bit Fabric in the window that opened. This page goes on by itself once you do.</value>
+  </data>
+  <data name="MonitoringOpenItAgain" xml:space="preserve">
+    <value>Open it again</value>
+  </data>
+  <data name="MonitoringNotABitApp" xml:space="preserve">
+    <value>{0} doesn't say it's an app made with bit platform's template: such an app tells where its server is at /.well-known/bit-app/v1.json.</value>
+  </data>
+  <data name="MonitoringPartsCount" xml:space="preserve">
+    <value>{0} parts</value>
+  </data>
+  <data name="MonitoringNotConfigured" xml:space="preserve">
+    <value>Not configured</value>
+  </data>
+  <data name="MonitoringNeedsAttention" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="MonitoringAllSystemsOperational" xml:space="preserve">
+    <value>All systems operational</value>
+  </data>
+  <data name="MonitoringRunningWithDegradedParts" xml:space="preserve">
+    <value>Running with degraded parts</value>
+  </data>
+  <data name="MonitoringSomePartsAreFailing" xml:space="preserve">
+    <value>Some parts are failing</value>
+  </data>
+  <data name="MonitoringEveryPartPassed" xml:space="preserve">
+    <value>Every part of your app passed its check.</value>
+  </data>
+  <data name="MonitoringEveryConfiguredPartPassed" xml:space="preserve">
+    <value>Every configured part passed. Configure the ones marked Not configured in your app, or remove the code that uses them.</value>
+  </data>
+  <data name="MonitoringDegradedExplanation" xml:space="preserve">
+    <value>Your app answers, but the features behind the parts below may be slow or fail. The error details stay in your app.</value>
+  </data>
+  <data name="MonitoringFailingExplanation" xml:space="preserve">
+    <value>The features behind the failing parts don't work. The error details stay in your app.</value>
+  </data>
+  <data name="MonitoringJustNow" xml:space="preserve">
+    <value>just now</value>
+  </data>
+  <data name="MonitoringSecondsAgo" xml:space="preserve">
+    <value>{0} s ago</value>
+  </data>
+  <data name="MonitoringMinutesAgo" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="MonitoringHoursAgo" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="MonitoringLessThanOneMs" xml:space="preserve">
+    <value>&lt;1 ms</value>
+  </data>
+  <data name="MonitoringGroupPlatformAbout" xml:space="preserve">
+    <value>What every request depends on: storage, database, jobs and the edge.</value>
+  </data>
+  <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
+    <value>How the app reaches people: email, SMS, push and realtime.</value>
+  </data>
+  <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
+    <value>External sign in providers and bot protection.</value>
+  </data>
+  <data name="MonitoringGroupAIAbout" xml:space="preserve">
+    <value>The models behind the chatbot, search and voice calls.</value>
+  </data>
+  <data name="MonitoringGroupIntegrationsAbout" xml:space="preserve">
+    <value>The other services the app calls, such as a payment gateway or a map.</value>
+  </data>
+  <data name="MonitoringOngoingSince" xml:space="preserve">
+    <value>Ongoing since {0}.</value>
+  </data>
+  <data name="MonitoringOpenTheIncident" xml:space="preserve">
+    <value>Open the incident</value>
+  </data>
+  <data name="MonitoringHistory" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="MonitoringIncidents" xml:space="preserve">
+    <value>Incidents</value>
+  </data>
+  <data name="MonitoringAlerts" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="MonitoringLoadingTheHistory" xml:space="preserve">
+    <value>Loading the history</value>
+  </data>
+  <data name="MonitoringLast90Days" xml:space="preserve">
+    <value>The last 90 days</value>
+  </data>
+  <data name="MonitoringBarADayHelp" xml:space="preserve">
+    <value>A bar a day, in your time zone. Pick a day to see what happened.</value>
+  </data>
+  <data name="MonitoringMaintenance" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="MonitoringNotWatchedYet" xml:space="preserve">
+    <value>Not watched yet</value>
+  </data>
+  <data name="MonitoringUptimeValue" xml:space="preserve">
+    <value>Uptime {0}</value>
+  </data>
+  <data name="MonitoringNothingHappenedThatDay" xml:space="preserve">
+    <value>Nothing happened that day: every part worked.</value>
+  </data>
+  <data name="MonitoringNow" xml:space="preserve">
+    <value>now</value>
+  </data>
+  <data name="MonitoringDeployed" xml:space="preserve">
+    <value>Deployed</value>
+  </data>
+  <data name="MonitoringRestarted" xml:space="preserve">
+    <value>Restarted</value>
+  </data>
+  <data name="MonitoringPartsThatDidNotWork" xml:space="preserve">
+    <value>Parts that didn't work</value>
+  </data>
+  <data name="MonitoringDayNotWatchedYet" xml:space="preserve">
+    <value>{0}, {1}: not watched yet</value>
+  </data>
+  <data name="MonitoringDayNotInTheReport" xml:space="preserve">
+    <value>{0}, {1}: not in the app's report that day</value>
+  </data>
+  <data name="MonitoringDayDown" xml:space="preserve">
+    <value>{0}, {1}: {2} down</value>
+  </data>
+  <data name="MonitoringDayDegraded" xml:space="preserve">
+    <value>{0}, {1}: {2} degraded</value>
+  </data>
+  <data name="MonitoringDayMaintenance" xml:space="preserve">
+    <value>{0}, {1}: maintenance</value>
+  </data>
+  <data name="MonitoringDayWorkedAllDay" xml:space="preserve">
+    <value>{0}, {1}: worked all day</value>
+  </data>
+  <data name="MonitoringLessThanAMinute" xml:space="preserve">
+    <value>less than a minute</value>
+  </data>
+  <data name="MonitoringDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="MonitoringDurationHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="MonitoringDurationHoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="MonitoringDurationDaysHours" xml:space="preserve">
+    <value>{0} d {1} h</value>
+  </data>
+  <data name="MonitoringLoadingTheIncidents" xml:space="preserve">
+    <value>Loading the incidents</value>
+  </data>
+  <data name="MonitoringNothingToReport" xml:space="preserve">
+    <value>Nothing to report</value>
+  </data>
+  <data name="MonitoringNoIncidentsHelp" xml:space="preserve">
+    <value>When a part of your app fails in two checks in a row, bit Fabric opens an incident here by itself, alerts your team, and closes it once it works again.</value>
+  </data>
+  <data name="MonitoringDuringMaintenance" xml:space="preserve">
+    <value>During maintenance</value>
+  </data>
+  <data name="MonitoringIsOnIt" xml:space="preserve">
+    <value>{0} is on it</value>
+  </data>
+  <data name="MonitoringOngoing" xml:space="preserve">
+    <value>Ongoing</value>
+  </data>
+  <data name="MonitoringResolved" xml:space="preserve">
+    <value>Resolved</value>
+  </data>
+  <data name="MonitoringBeganAfterDeploymentAt" xml:space="preserve">
+    <value>It began {0} after a deployment, at {1}.</value>
+  </data>
+  <data name="MonitoringIMOnItHelp" xml:space="preserve">
+    <value>Stops the next alerts, and tells the team you have it.</value>
+  </data>
+  <data name="MonitoringByBitFabricInEveryLanguage" xml:space="preserve">
+    <value>By bit Fabric, in every language</value>
+  </data>
+  <data name="MonitoringBy" xml:space="preserve">
+    <value>By {0}</value>
+  </data>
+  <data name="MonitoringAddAnUpdate" xml:space="preserve">
+    <value>Add an update</value>
+  </data>
+  <data name="MonitoringAddAnUpdatePlaceholder" xml:space="preserve">
+    <value>What you found, or what you're doing about it</value>
+  </data>
+  <data name="MonitoringWhereYouAre" xml:space="preserve">
+    <value>Where you are</value>
+  </data>
+  <data name="MonitoringPost" xml:space="preserve">
+    <value>Post</value>
+  </data>
+  <data name="MonitoringWhoWasTold" xml:space="preserve">
+    <value>Who was told</value>
+  </data>
+  <data name="MonitoringInvestigating" xml:space="preserve">
+    <value>Investigating</value>
+  </data>
+  <data name="MonitoringIdentified" xml:space="preserve">
+    <value>Identified</value>
+  </data>
+  <data name="MonitoringMonitoringAFix" xml:space="preserve">
+    <value>Monitoring a fix</value>
+  </data>
+  <data name="MonitoringPush" xml:space="preserve">
+    <value>Push</value>
+  </data>
+  <data name="MonitoringSms" xml:space="preserve">
+    <value>SMS</value>
+  </data>
+  <data name="MonitoringWebhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheAlerts" xml:space="preserve">
+    <value>Loading the alerts</value>
+  </data>
+  <data name="MonitoringWhoHearsAboutAnIncident" xml:space="preserve">
+    <value>Who hears about an incident</value>
+  </data>
+  <data name="MonitoringAlertStepsHelp" xml:space="preserve">
+    <value>One alert per step, not a flood. Pressing "I'm on it" stops the steps after it, and everyone a step reached hears when it's over.</value>
+  </data>
+  <data name="MonitoringNobodyHears" xml:space="preserve">
+    <value>Nobody hears about this project's incidents. Add someone below.</value>
+  </data>
+  <data name="MonitoringAtOnce" xml:space="preserve">
+    <value>At once</value>
+  </data>
+  <data name="MonitoringIfNobodyIsOnItYet" xml:space="preserve">
+    <value>if nobody is on it yet</value>
+  </data>
+  <data name="MonitoringAddSomeone" xml:space="preserve">
+    <value>Add someone</value>
+  </data>
+  <data name="MonitoringTo" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="MonitoringWebhookAddress" xml:space="preserve">
+    <value>Webhook address</value>
+  </data>
+  <data name="MonitoringWho" xml:space="preserve">
+    <value>Who</value>
+  </data>
+  <data name="MonitoringWhen" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="MonitoringANewLaterStep" xml:space="preserve">
+    <value>A new later step</value>
+  </data>
+  <data name="MonitoringWithStep" xml:space="preserve">
+    <value>With step {0}</value>
+  </data>
+  <data name="MonitoringWebhookHelp" xml:space="preserve">
+    <value>Make an incoming webhook in your Slack, Discord or Microsoft Teams channel, and paste its address here.</value>
+  </data>
+  <data name="MonitoringTeamsWebhookHelp" xml:space="preserve">
+    <value>In your Teams channel, open Workflows, pick "Send webhook alerts to a channel" and paste the address it gives here.</value>
+  </data>
+  <data name="MonitoringSendATestAlert" xml:space="preserve">
+    <value>Send a test alert</value>
+  </data>
+  <data name="MonitoringSent" xml:space="preserve">
+    <value>sent</value>
+  </data>
+  <data name="MonitoringNoConfirmedEmail" xml:space="preserve">
+    <value>They have no confirmed email address.</value>
+  </data>
+  <data name="MonitoringNoConfirmedPhoneNumber" xml:space="preserve">
+    <value>They have no confirmed phone number.</value>
+  </data>
+  <data name="MonitoringAPush" xml:space="preserve">
+    <value>A push</value>
+  </data>
+  <data name="MonitoringAnEmail" xml:space="preserve">
+    <value>An email</value>
+  </data>
+  <data name="MonitoringAnSms" xml:space="preserve">
+    <value>An SMS</value>
+  </data>
+  <data name="MonitoringAWebhook" xml:space="preserve">
+    <value>A webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheSettings" xml:space="preserve">
+    <value>Loading the settings</value>
+  </data>
+  <data name="MonitoringTheConnection" xml:space="preserve">
+    <value>The connection</value>
+  </data>
+  <data name="MonitoringApprovedBy" xml:space="preserve">
+    <value>Approved by</value>
+  </data>
+  <data name="MonitoringApprovedOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="MonitoringReads" xml:space="preserve">
+    <value>Reads</value>
+  </data>
+  <data name="MonitoringAndNothingElse" xml:space="preserve">
+    <value>and nothing else</value>
+  </data>
+  <data name="MonitoringMadeWith" xml:space="preserve">
+    <value>Made with</value>
+  </data>
+  <data name="MonitoringRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="MonitoringApprovalStopsWorkingHelp" xml:space="preserve">
+    <value>The approval stops working if that person's password changes or they lose permission to see your app's health report. You'll get an alert, and anyone in your team with that permission can reconnect it.</value>
+  </data>
+  <data name="MonitoringTheProject" xml:space="preserve">
+    <value>The project</value>
+  </data>
+  <data name="MonitoringItsTimeZone" xml:space="preserve">
+    <value>Its time zone</value>
+  </data>
+  <data name="MonitoringTimeZoneHelp" xml:space="preserve">
+    <value>An SLA month starts at midnight here. Every other time on these pages is in your own time zone.</value>
+  </data>
+  <data name="MonitoringMaintenanceWindows" xml:space="preserve">
+    <value>Maintenance windows</value>
+  </data>
+  <data name="MonitoringMaintenanceWindowsHelp" xml:space="preserve">
+    <value>During a window bit Fabric keeps checking, but nobody is alerted and nothing counts against your SLA. A deployment needs none: your app swaps to a new version without going down.</value>
+  </data>
+  <data name="MonitoringWhatTheWorkIs" xml:space="preserve">
+    <value>What the work is</value>
+  </data>
+  <data name="MonitoringAddAWindow" xml:space="preserve">
+    <value>Add a window</value>
+  </data>
+  <data name="MonitoringYesRemove" xml:space="preserve">
+    <value>Yes, remove {0}</value>
+  </data>
+  <data name="MonitoringRemove" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="MonitoringSaved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="MonitoringEveryWeekday" xml:space="preserve">
+    <value>Every {0}, {1}–{2}</value>
+  </data>
+  <data name="MonitoringIsOnItUpdate" xml:space="preserve">
+    <value>{0} is on it.</value>
+  </data>
+  <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
+    <value>An incident bit Fabric opened closes by itself once its parts pass two checks in a row.</value>
+  </data>
+  <data name="MonitoringWindowEndsAfterItStarts" xml:space="preserve">
+    <value>A window ends after it starts, and a weekly one within the week.</value>
+  </data>
+  <data name="MonitoringEachAlertNeedsATarget" xml:space="preserve">
+    <value>Each alert needs a member of the team, or an https webhook address and its kind.</value>
+  </data>
+  <data name="MonitoringUnknownTimeZone" xml:space="preserve">
+    <value>That time zone isn't known.</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostTitle" xml:space="preserve">
+    <value>bit Fabric can't read {0}'s health report anymore</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
+    <value>Someone allowed to see its health report has to reconnect it.</value>
+  </data>
+  <data name="MonitoringTestAlertTitle" xml:space="preserve">
+    <value>A test alert for {0}</value>
+  </data>
+  <data name="MonitoringTestAlertBody" xml:space="preserve">
+    <value>This is where bit Fabric's alerts about {0} reach you.</value>
+  </data>
+  <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
+    <value>Over: {0}</value>
+  </data>
+  <data name="MonitoringAskYourAIAgent" xml:space="preserve">
+    <value>Ask your AI agent: {0}</value>
+  </data>
+  <data name="MonitoringAlertEscalatedBody" xml:space="preserve">
+    <value>Still failing after {0}, and nobody said they're on it.</value>
+  </data>
+  <data name="MonitoringIncidentPartsJoined" xml:space="preserve">
+    <value>{0} failed too.</value>
+  </data>
+  <data name="MonitoringIncidentResolvedUpdate" xml:space="preserve">
+    <value>{0} works again. It lasted {1}.</value>
+  </data>
+  <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
+    <value>{0} failed two checks in a row. It began {1} after a deployment.</value>
+  </data>
+  <data name="MonitoringIncidentOpened" xml:space="preserve">
+    <value>{0} failed two checks in a row.</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
+    <value>{0} isn't answering</value>
+  </data>
+  <data name="MonitoringIncidentTitleStoppedWorking" xml:space="preserve">
+    <value>{0} stopped working</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotWorkingProperly" xml:space="preserve">
+    <value>{0} not working properly</value>
+  </data>
+  <data name="MonitoringPartsAnd" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="MonitoringDurationOneDayHours" xml:space="preserve">
+    <value>1 day {0} h</value>
+  </data>
+  <data name="MonitoringDot" xml:space="preserve">
+    <value> · </value>
+    <comment>Separates the parts of a line, such as a time and a duration. Persian takes its comma: a middle dot beside Persian digits reads as a zero.</comment>
+  </data>
+  <data name="MonitoringPartsSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="MonitoringAlertProblemFailed" xml:space="preserve">
+    <value>Sending failed.</value>
+  </data>
+  <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
+    <value>None of their devices allows notifications from bit Fabric.</value>
+  </data>
+  <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
+    <value>The webhook's address isn't valid.</value>
+  </data>
+  <data name="MonitoringAlertProblemWebhookRefused" xml:space="preserve">
+    <value>The webhook answered HTTP {0}.</value>
+  </data>
+  <data name="MonitoringWhereYourAppIsCheckedFrom" xml:space="preserve">
+    <value>Where your app is checked from</value>
+  </data>
+  <data name="MonitoringNetworkAbout" xml:space="preserve">
+    <value>bit Fabric's server in Germany reads your app's health report every minute. The bitplatform Network times your home page every minute from each location you pick, the way a visitor there waits for it. It opens only what any visitor can, so your app's approval never leaves bit Fabric.</value>
+  </data>
+  <data name="MonitoringLocationGermany" xml:space="preserve">
+    <value>Germany</value>
+  </data>
+  <data name="MonitoringGermanyAbout" xml:space="preserve">
+    <value>bit Fabric's own server, which reads the health report. Always on.</value>
+  </data>
+  <data name="MonitoringOnTheNetwork" xml:space="preserve">
+    <value>On the bitplatform Network</value>
+  </data>
+  <data name="MonitoringLocationWesternNorthAmerica" xml:space="preserve">
+    <value>Western North America</value>
+  </data>
+  <data name="MonitoringLocationEasternNorthAmerica" xml:space="preserve">
+    <value>Eastern North America</value>
+  </data>
+  <data name="MonitoringLocationWesternEurope" xml:space="preserve">
+    <value>Western Europe</value>
+  </data>
+  <data name="MonitoringLocationEasternEurope" xml:space="preserve">
+    <value>Eastern Europe</value>
+  </data>
+  <data name="MonitoringLocationAsiaPacific" xml:space="preserve">
+    <value>Asia-Pacific</value>
+  </data>
+  <data name="MonitoringLocationNortheastAsiaPacific" xml:space="preserve">
+    <value>Northeast Asia-Pacific</value>
+  </data>
+  <data name="MonitoringLocationSoutheastAsiaPacific" xml:space="preserve">
+    <value>Southeast Asia-Pacific</value>
+  </data>
+  <data name="MonitoringLocationOceania" xml:space="preserve">
+    <value>Oceania</value>
+  </data>
+  <data name="MonitoringSaveLocations" xml:space="preserve">
+    <value>Save locations</value>
+  </data>
+  <data name="MonitoringLocationHelp" xml:space="preserve">
+    <value>A location is where the check is asked to run. Each reading names the data center it really ran in, which is nearly always in that area.</value>
+  </data>
+  <data name="MonitoringLocationsSaved" xml:space="preserve">
+    <value>Locations saved. Their first readings come within a minute or two.</value>
+  </data>
+  <data name="MonitoringNoReadingInTheLastHour" xml:space="preserve">
+    <value>No reading in the last hour yet.</value>
+  </data>
+  <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
+    <value>{0} from data center {1}, {2}</value>
+  </data>
+  <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
+    <value>No answer from data center {0}, {1}</value>
+  </data>
+  <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
+    <value>The bitplatform Network has no such location.</value>
+  </data>
+  <data name="MonitoringLoadingTheStatusPage" xml:space="preserve">
+    <value>Loading the status page</value>
+  </data>
+  <data name="MonitoringPostOnThePage" xml:space="preserve">
+    <value>Post on the page</value>
+  </data>
+  <data name="MonitoringWhat" xml:space="preserve">
+    <value>What</value>
+  </data>
+  <data name="MonitoringANewIncident" xml:space="preserve">
+    <value>A new incident</value>
+  </data>
+  <data name="MonitoringAnAnnouncement" xml:space="preserve">
+    <value>An announcement</value>
+  </data>
+  <data name="MonitoringAnUpdateTo" xml:space="preserve">
+    <value>An update to: {0}</value>
+  </data>
+  <data name="MonitoringImpact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="MonitoringOutage" xml:space="preserve">
+    <value>Outage</value>
+  </data>
+  <data name="MonitoringWhichParts" xml:space="preserve">
+    <value>Which parts</value>
+  </data>
+  <data name="MonitoringNoneInParticular" xml:space="preserve">
+    <value>None in particular</value>
+  </data>
+  <data name="MonitoringMainLanguageName" xml:space="preserve">
+    <value>{0} (main)</value>
+  </data>
+  <data name="MonitoringWhatYouTellTheAppsUsers" xml:space="preserve">
+    <value>What you tell the app's users</value>
+  </data>
+  <data name="MonitoringDraftOtherLanguagesWithAI" xml:space="preserve">
+    <value>Draft the other languages with AI</value>
+  </data>
+  <data name="MonitoringTellThePagesFollowers" xml:space="preserve">
+    <value>Tell the page's {0} followers</value>
+  </data>
+  <data name="MonitoringReviewADraftHelp" xml:space="preserve">
+    <value>Review a draft before posting it. A reader in a language you didn't write in gets the main one, with a note.</value>
+  </data>
+  <data name="MonitoringThePage" xml:space="preserve">
+    <value>The page</value>
+  </data>
+  <data name="MonitoringVisitorsSeeIt" xml:space="preserve">
+    <value>Visitors see it</value>
+  </data>
+  <data name="MonitoringOnlyYourTeamSeesIt" xml:space="preserve">
+    <value>Only your team sees it</value>
+  </data>
+  <data name="MonitoringMainLanguage" xml:space="preserve">
+    <value>Main language</value>
+  </data>
+  <data name="MonitoringAlsoWrittenIn" xml:space="preserve">
+    <value>Also written in</value>
+  </data>
+  <data name="MonitoringNoOtherLanguage" xml:space="preserve">
+    <value>No other language</value>
+  </data>
+  <data name="MonitoringStatusPageWordsHelp" xml:space="preserve">
+    <value>Its own words, such as "All systems operational", come in all of bit Fabric's languages; visitors pick theirs. What you post comes in the languages you write it in.</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThem" xml:space="preserve">
+    <value>Parts of the app, as your users know them</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
+    <value>Each one is made of checks of the health report: an incident about one of them shows on it.</value>
+  </data>
+  <data name="MonitoringNameIn" xml:space="preserve">
+    <value>Name in {0}</value>
+  </data>
+  <data name="MonitoringNoCheck" xml:space="preserve">
+    <value>No check</value>
+  </data>
+  <data name="MonitoringAddAPart" xml:space="preserve">
+    <value>Add a part</value>
+  </data>
+  <data name="MonitoringOnYourOwnAddress" xml:space="preserve">
+    <value>On your own address</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUp" xml:space="preserve">
+    <value>Status pages on your own address aren't set up on this server yet. The page is on bit Fabric's address meanwhile.</value>
+  </data>
+  <data name="MonitoringConnect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="MonitoringAddACnameRecord" xml:space="preserve">
+    <value>Add a CNAME record for {0} that points at {1}. Cloudflare checks it and issues its certificate, which takes a few minutes.</value>
+  </data>
+  <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>To prove {0} is yours, add this TXT record where your domain's DNS is managed, then check again. Once it's found, you'll add a CNAME record.</value>
+  </data>
+  <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>Record name</value>
+  </data>
+  <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>Record value</value>
+  </data>
+  <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>Not verified yet</value>
+  </data>
+  <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>No TXT record at {0} holds the value yet. A DNS change can take a few minutes to spread, so try again shortly.</value>
+  </data>
+  <data name="MonitoringWaitingState" xml:space="preserve">
+    <value>Waiting: {0}</value>
+  </data>
+  <data name="MonitoringCheckAgain" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="MonitoringDisconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="MonitoringFollowersBelongToAddress" xml:space="preserve">
+    <value>Followers belong to the address they followed from: settle the address before people follow the page.</value>
+  </data>
+  <data name="MonitoringInYourAppAndElsewhere" xml:space="preserve">
+    <value>In your app and elsewhere</value>
+  </data>
+  <data name="MonitoringEmbedLabel" xml:space="preserve">
+    <value>A bar in your app, only while something is wrong</value>
+  </data>
+  <data name="MonitoringBadgeLabel" xml:space="preserve">
+    <value>A badge for your README</value>
+  </data>
+  <data name="MonitoringPosted" xml:space="preserve">
+    <value>Posted.</value>
+  </data>
+  <data name="MonitoringAppStatus" xml:space="preserve">
+    <value>{0} status</value>
+  </data>
+  <data name="MonitoringStatusPageDescription" xml:space="preserve">
+    <value>Whether {0} works right now, its incidents and its last 90 days.</value>
+  </data>
+  <data name="MonitoringFollowing" xml:space="preserve">
+    <value>Following</value>
+  </data>
+  <data name="MonitoringBrowserDidNotAllowNotifications" xml:space="preserve">
+    <value>Your browser didn't allow notifications.</value>
+  </data>
+  <data name="MonitoringAddToHomeScreenFirst" xml:space="preserve">
+    <value>On an iPhone or iPad, add this page to your Home Screen first, then open it from there.</value>
+  </data>
+  <data name="MonitoringGetNotified" xml:space="preserve">
+    <value>Get notified</value>
+  </data>
+  <data name="MonitoringGoTo" xml:space="preserve">
+    <value>Go to {0}</value>
+  </data>
+  <data name="MonitoringCheckedEveryMinuteLastAt" xml:space="preserve">
+    <value>Checked every minute · last at {0}</value>
+  </data>
+  <data name="MonitoringEveryPartOf" xml:space="preserve">
+    <value>Every part of {0}</value>
+  </data>
+  <data name="MonitoringUptimeOverTheLast90Days" xml:space="preserve">
+    <value>Uptime over the last 90 days</value>
+  </data>
+  <data name="MonitoringPart90Days" xml:space="preserve">
+    <value>{0}, 90 days</value>
+  </data>
+  <data name="Monitoring90DaysAgo" xml:space="preserve">
+    <value>90 days ago</value>
+  </data>
+  <data name="MonitoringUptimePercent" xml:space="preserve">
+    <value>{0} uptime</value>
+  </data>
+  <data name="MonitoringOperational" xml:space="preserve">
+    <value>Operational</value>
+  </data>
+  <data name="MonitoringUptime90Days" xml:space="preserve">
+    <value>Uptime, 90 days</value>
+  </data>
+  <data name="MonitoringTypicalResponseTime" xml:space="preserve">
+    <value>Typical response time</value>
+  </data>
+  <data name="MonitoringForVisitors" xml:space="preserve">
+    <value>For visitors</value>
+  </data>
+  <data name="MonitoringForVisitorsHelp" xml:space="preserve">
+    <value>The home page as visitors get it, through the cache in front of your app.</value>
+  </data>
+  <data name="MonitoringServerTime" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="MonitoringHomePageForVisitors" xml:space="preserve">
+    <value>Home page for visitors</value>
+  </data>
+  <data name="MonitoringTypicalForVisitors" xml:space="preserve">
+    <value>Typical for visitors</value>
+  </data>
+  <data name="MonitoringTypicalServerTime" xml:space="preserve">
+    <value>Typical server time</value>
+  </data>
+  <data name="MonitoringConnectedVisitorsAndServer" xml:space="preserve">
+    <value>{0} for visitors ({1} server)</value>
+  </data>
+  <data name="MonitoringPastIncidents" xml:space="preserve">
+    <value>Past incidents</value>
+  </data>
+  <data name="MonitoringNoIncidents" xml:space="preserve">
+    <value>No incidents.</value>
+  </data>
+  <data name="MonitoringOtherWaysToFollow" xml:space="preserve">
+    <value>Other ways to follow</value>
+  </data>
+  <data name="MonitoringMaintenanceCalendar" xml:space="preserve">
+    <value>Maintenance calendar</value>
+  </data>
+  <data name="MonitoringContactSupport" xml:space="preserve">
+    <value>Contact support</value>
+  </data>
+  <data name="MonitoringTimesAreIn" xml:space="preserve">
+    <value>Times are in {0}.</value>
+  </data>
+  <data name="MonitoringWatchedBy" xml:space="preserve">
+    <value>Watched by</value>
+  </data>
+  <data name="MonitoringSomePartsAreDown" xml:space="preserve">
+    <value>Some parts are down</value>
+  </data>
+  <data name="MonitoringSomePartsAreNotWorkingProperly" xml:space="preserve">
+    <value>Some parts aren't working properly</value>
+  </data>
+  <data name="MonitoringWeCannotCheckRightNow" xml:space="preserve">
+    <value>We can't check right now</value>
+  </data>
+  <data name="MonitoringUnderMaintenance" xml:space="preserve">
+    <value>Under maintenance</value>
+  </data>
+  <data name="MonitoringDayNoData" xml:space="preserve">
+    <value>{0}, {1}: no data</value>
+  </data>
+  <data name="MonitoringDayOutageMinutes" xml:space="preserve">
+    <value>{0}, {1}: {2} min outage</value>
+  </data>
+  <data name="MonitoringDayDegradedMinutes" xml:space="preserve">
+    <value>{0}, {1}: {2} min degraded</value>
+  </data>
+  <data name="MonitoringDayNoIncidents" xml:space="preserve">
+    <value>{0}, {1}: no incidents</value>
+  </data>
+  <data name="MonitoringComponentWebsiteAndApp" xml:space="preserve">
+    <value>Website and app</value>
+  </data>
+  <data name="MonitoringComponentSignIn" xml:space="preserve">
+    <value>Sign-in</value>
+  </data>
+  <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
+    <value>Email, SMS and notifications</value>
+  </data>
+  <data name="MonitoringComponentAIAssistant" xml:space="preserve">
+    <value>AI assistant</value>
+  </data>
+  <data name="MonitoringComponentConnectedServices" xml:space="preserve">
+    <value>Connected services</value>
+  </data>
+  <data name="MonitoringInvalidStatusPageAddress" xml:space="preserve">
+    <value>An address is lowercase letters, digits and hyphens.</value>
+  </data>
+  <data name="MonitoringStatusPageAddressTaken" xml:space="preserve">
+    <value>Another status page has that address.</value>
+  </data>
+  <data name="MonitoringStatusPageNeedsALanguage" xml:space="preserve">
+    <value>A page needs at least one language.</value>
+  </data>
+  <data name="MonitoringComponentNeedsAName" xml:space="preserve">
+    <value>Each component needs a name in the page's main language.</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUpOnServer" xml:space="preserve">
+    <value>Status pages on your own address aren't set up on this server yet.</value>
+  </data>
+  <data name="MonitoringUseYourOwnHostName" xml:space="preserve">
+    <value>Use a host name of your own, such as status.yourapp.com.</value>
+  </data>
+  <data name="MonitoringHostNameTaken" xml:space="preserve">
+    <value>Another status page uses that host name.</value>
+  </data>
+  <data name="MonitoringWriteInTheMainLanguage" xml:space="preserve">
+    <value>Write it in the page's main language at least.</value>
+  </data>
+  <data name="MonitoringDraftingNeedsAI" xml:space="preserve">
+    <value>Drafting in other languages needs the AI to be set up on this server.</value>
+  </data>
+  <data name="MonitoringCloudflareRefusedHostName" xml:space="preserve">
+    <value>Cloudflare didn't take the host name: {0}</value>
+  </data>
+  <data name="MonitoringFeedDescription" xml:space="preserve">
+    <value>Incidents and announcements of {0}</value>
+  </data>
+  <data name="MonitoringSummaryAllSystemsOperational" xml:space="preserve">
+    <value>All Systems Operational</value>
+  </data>
+  <data name="MonitoringMaintenanceOf" xml:space="preserve">
+    <value>{0} maintenance</value>
+  </data>
+  <data name="MonitoringComponentName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="MonitoringHostnameActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="MonitoringSla" xml:space="preserve">
+    <value>SLA</value>
+  </data>
+  <data name="MonitoringSlaLoading" xml:space="preserve">
+    <value>Loading the SLA</value>
+  </data>
+  <data name="MonitoringSlaPdfOf" xml:space="preserve">
+    <value>PDF of {0}</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityInSoFar" xml:space="preserve">
+    <value>Availability in {0}, so far</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityIn" xml:space="preserve">
+    <value>Availability in {0}</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYetHelp" xml:space="preserve">
+    <value>Nothing counted yet: bit Fabric didn't watch your app this month.</value>
+  </data>
+  <data name="MonitoringSlaMeetsYourPromise" xml:space="preserve">
+    <value>Meets your {0} promise</value>
+  </data>
+  <data name="MonitoringSlaBelowYourPromise" xml:space="preserve">
+    <value>Below your {0} promise</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAffordThisMonth" xml:space="preserve">
+    <value>Downtime you can still afford this month</value>
+  </data>
+  <data name="MonitoringSlaDowntimeLeftOverThatMonth" xml:space="preserve">
+    <value>Downtime left over that month</value>
+  </data>
+  <data name="MonitoringSlaErrorBudgetLeft" xml:space="preserve">
+    <value>Error budget left</value>
+  </data>
+  <data name="MonitoringSlaUsedOf" xml:space="preserve">
+    <value>{0} of {1} used</value>
+  </data>
+  <data name="MonitoringSlaServiceCredit" xml:space="preserve">
+    <value>Service credit</value>
+  </data>
+  <data name="MonitoringSlaCreditBack" xml:space="preserve">
+    <value>{0}% back</value>
+  </data>
+  <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
+    <value>Below {0} in your contract</value>
+  </data>
+  <data name="MonitoringSlaNoCredit" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="MonitoringSlaCreditsNotSet" xml:space="preserve">
+    <value>Your contract's credits aren't set</value>
+  </data>
+  <data name="MonitoringSlaAboveEveryTier" xml:space="preserve">
+    <value>Above every tier of your contract</value>
+  </data>
+  <data name="MonitoringSlaLast12Months" xml:space="preserve">
+    <value>The last 12 months</value>
+  </data>
+  <data name="MonitoringSlaMonthsAriaLabel" xml:space="preserve">
+    <value>Availability per month against your promise</value>
+  </data>
+  <data name="MonitoringSlaMonthNotWatched" xml:space="preserve">
+    <value>{0}: not watched</value>
+  </data>
+  <data name="MonitoringSlaMonthAvailability" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MonitoringSlaMonthsHelp" xml:space="preserve">
+    <value>The dashed line is your promise. Pick a month to see its report.</value>
+  </data>
+  <data name="MonitoringSlaHowItsCounted" xml:space="preserve">
+    <value>How it's counted</value>
+  </data>
+  <data name="MonitoringSlaHowItsCountedHelp" xml:space="preserve">
+    <value>Every minute of the month counts, except maintenance you announced, the time before bit Fabric watched your app, and time it couldn't read your app's health. Months start at midnight in the project's time zone, {0}.</value>
+  </data>
+  <data name="MonitoringSlaAppDownCountsInFull" xml:space="preserve">
+    <value>The app down: counts in full</value>
+  </data>
+  <data name="MonitoringSlaPartFailingCountsAs" xml:space="preserve">
+    <value>A part failing while the rest works counts as</value>
+  </data>
+  <data name="MonitoringSlaSlowCountsAs" xml:space="preserve">
+    <value>Slow but working counts as</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceDoesntCount" xml:space="preserve">
+    <value>Announced maintenance: doesn't count</value>
+  </data>
+  <data name="MonitoringSlaFormula" xml:space="preserve">
+    <value>availability = (counted − down − {0} × partial − {1} × slow) ÷ counted</value>
+  </data>
+  <data name="MonitoringSlaMonthMinutes" xml:space="preserve">
+    <value>{0}: {1} counted, {2} down, {3} partly down, {4} slow.</value>
+  </data>
+  <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
+    <value>Atlassian Statuspage and GitHub count a partial outage as 30%. Your app's health report can't tell slow from working yet, so nothing is slow for now. Whatever you pick is printed on every report.</value>
+  </data>
+  <data name="MonitoringSlaEachPartIn" xml:space="preserve">
+    <value>Each part of your app, in {0}</value>
+  </data>
+  <data name="MonitoringSlaPartAsYourAppCallsIt" xml:space="preserve">
+    <value>Part, as your app calls it</value>
+  </data>
+  <data name="MonitoringSlaAvailability" xml:space="preserve">
+    <value>Availability</value>
+  </data>
+  <data name="MonitoringSlaDown" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="MonitoringSlaPartly" xml:space="preserve">
+    <value>Partly</value>
+  </data>
+  <data name="MonitoringSlaAsAWhole" xml:space="preserve">
+    <value>{0}, as a whole</value>
+  </data>
+  <data name="MonitoringSlaPartsHelp" xml:space="preserve">
+    <value>A part is down while it fails and while your whole app is down, and partly down while it reports a problem but works.</value>
+  </data>
+  <data name="MonitoringSlaServiceCreditsHelp" xml:space="preserve">
+    <value>What you give back when a month falls short, as your contract says. The report shows it to your customer.</value>
+  </data>
+  <data name="MonitoringSlaBelowInPercent" xml:space="preserve">
+    <value>Below, in %</value>
+  </data>
+  <data name="MonitoringSlaBackInPercent" xml:space="preserve">
+    <value>Back, in %</value>
+  </data>
+  <data name="MonitoringSlaAddATier" xml:space="preserve">
+    <value>Add a tier</value>
+  </data>
+  <data name="MonitoringSlaNoCreditsYet" xml:space="preserve">
+    <value>None yet. Add your contract's, and every report says which one a month falls into.</value>
+  </data>
+  <data name="MonitoringSlaBelow" xml:space="preserve">
+    <value>Below {0}</value>
+  </data>
+  <data name="MonitoringSlaChangeTheCredits" xml:space="preserve">
+    <value>Change the credits</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOf" xml:space="preserve">
+    <value>Left out of {0}</value>
+  </data>
+  <data name="MonitoringSlaNoMaintenanceThisMonth" xml:space="preserve">
+    <value>No maintenance this month.</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} to {1} · {2} left out</value>
+  </data>
+  <data name="MonitoringSlaNoReading" xml:space="preserve">
+    <value>{0} without a reading of your app's health, such as while it needed reconnecting.</value>
+  </data>
+  <data name="MonitoringSlaBeforeWatched" xml:space="preserve">
+    <value>{0} before bit Fabric watched your app.</value>
+  </data>
+  <data name="MonitoringDurationDays" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="MonitoringSlaPdfTitle" xml:space="preserve">
+    <value>{0}: SLA report for {1}</value>
+  </data>
+  <data name="MonitoringSlaPdfFooter" xml:space="preserve">
+    <value>Made by bit Fabric on {0}, {1} · bitfabric.co</value>
+  </data>
+  <data name="MonitoringSlaPdfPage" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="MonitoringSlaReport" xml:space="preserve">
+    <value>SLA report</value>
+  </data>
+  <data name="MonitoringSlaSoFar" xml:space="preserve">
+    <value>{0}, so far</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthRuns" xml:space="preserve">
+    <value>{0}. A month runs from midnight on {1} to midnight on {2}, {3}.</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYet" xml:space="preserve">
+    <value>Nothing counted yet</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAfford" xml:space="preserve">
+    <value>Downtime you can still afford</value>
+  </data>
+  <data name="MonitoringSlaPdfFormula" xml:space="preserve">
+    <value>availability = (counted − down − {0} × partly down − {1} × slow) ÷ counted</value>
+  </data>
+  <data name="MonitoringSlaPdfHowItsCounted" xml:space="preserve">
+    <value>Every minute of the month counts, except maintenance you announced, the time before bit Fabric watched your app, and time it couldn't read your app's health. The app down counts in full; a part failing while the rest works counts {0}% down; slow but working counts {1}%.</value>
+  </data>
+  <data name="MonitoringSlaPdfThisMonth" xml:space="preserve">
+    <value>This month: {0} counted, {1} down, {2} partly down, {3} slow.</value>
+  </data>
+  <data name="MonitoringSlaEachPart" xml:space="preserve">
+    <value>Each part of your app</value>
+  </data>
+  <data name="MonitoringSlaPartlyDown" xml:space="preserve">
+    <value>Partly down</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthsHelp" xml:space="preserve">
+    <value>The dashed line is your {0} promise; an empty month is one bit Fabric didn't watch.</value>
+  </data>
+  <data name="MonitoringSlaPdfNoCredits" xml:space="preserve">
+    <value>None are set. The owner can add them on the project's SLA tab.</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOfTheCount" xml:space="preserve">
+    <value>Left out of the count</value>
+  </data>
+  <data name="MonitoringSlaPdfMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} to {1}, {2} · {3} left out</value>
+  </data>
+  <data name="MonitoringSlaInvalidTarget" xml:space="preserve">
+    <value>A promise is a percentage above 0 and below 100.</value>
+  </data>
+  <data name="MonitoringSlaInvalidWeight" xml:space="preserve">
+    <value>A weight counts from none to all of a minute.</value>
+  </data>
+  <data name="MonitoringSlaInvalidCredits" xml:space="preserve">
+    <value>Each credit gives back more than 0% and at most 100% below its own availability, up to {0} of them.</value>
+  </data>
+  <data name="MonitoringSlaMonthOutOfRange" xml:space="preserve">
+    <value>An SLA report covers one of the last {0} months.</value>
+  </data>
+  <data name="MonitoringAnotherSiteOfYoursSuchAsAWordPress" xml:space="preserve">
+    <value>Another site of yours, such as a WordPress blog? Add it to your bit app's HealthChecks:Websites setting, and bit Fabric watches it along with your app.</value>
+  </data>
+  <data name="MonitoringScans" xml:space="preserve">
+    <value>Scans</value>
+  </data>
+  <data name="MonitoringScanSecurity" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="MonitoringScanSeo" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificate" xml:space="preserve">
+    <value>Domain and certificate</value>
+  </data>
+  <data name="MonitoringScanPerformance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="MonitoringScanAccessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="MonitoringScanSecurityAbout" xml:space="preserve">
+    <value>Headers, cookies, HTTPS and the parts of your app that must ask for sign-in.</value>
+  </data>
+  <data name="MonitoringScanSeoAbout" xml:space="preserve">
+    <value>Your home page and up to 10 pages of your sitemap, as a search engine reads them.</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificateAbout" xml:space="preserve">
+    <value>When your TLS certificates and your domain's registration end.</value>
+  </data>
+  <data name="MonitoringScansRunNow" xml:space="preserve">
+    <value>Run scans now</value>
+  </data>
+  <data name="MonitoringScansRunAgainIn" xml:space="preserve">
+    <value>You can run them again in {0} min.</value>
+  </data>
+  <data name="MonitoringScansRunNowLimit" xml:space="preserve">
+    <value>Scans run by hand at most once every {0} minutes. Try again in {1} min.</value>
+  </data>
+  <data name="MonitoringScansStarted" xml:space="preserve">
+    <value>The scans have started. Their results show here within a few minutes.</value>
+  </data>
+  <data name="MonitoringScansLoading" xml:space="preserve">
+    <value>Loading the scans</value>
+  </data>
+  <data name="MonitoringScanNotRun" xml:space="preserve">
+    <value>Not run</value>
+  </data>
+  <data name="MonitoringScanNotRunYet" xml:space="preserve">
+    <value>Not run yet</value>
+  </data>
+  <data name="MonitoringScanQueued" xml:space="preserve">
+    <value>Waiting to run</value>
+  </data>
+  <data name="MonitoringScanRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="MonitoringScanCouldNotReach" xml:space="preserve">
+    <value>bit Fabric couldn't reach your app</value>
+  </data>
+  <data name="MonitoringScanCouldNotReachHelp" xml:space="preserve">
+    <value>It didn't answer bit Fabric's server in Germany. The next scan tries again.</value>
+  </data>
+  <data name="MonitoringScanDidNotFinish" xml:space="preserve">
+    <value>This scan didn't finish. It runs again with the next one.</value>
+  </data>
+  <data name="MonitoringScanTriggerDeployment" xml:space="preserve">
+    <value>after the deployment of {0}</value>
+  </data>
+  <data name="MonitoringScanTriggerDeploymentNoVersion" xml:space="preserve">
+    <value>after a deployment</value>
+  </data>
+  <data name="MonitoringScanTriggerWeekly" xml:space="preserve">
+    <value>weekly scan</value>
+  </data>
+  <data name="MonitoringScanTriggerManual" xml:space="preserve">
+    <value>run by hand</value>
+  </data>
+  <data name="MonitoringScanTriggerConnected" xml:space="preserve">
+    <value>first scan after connecting</value>
+  </data>
+  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="MonitoringScanExpired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="MonitoringScanDaysLeftHelp" xml:space="preserve">
+    <value>Days until the first of your certificates and domain registrations ends.</value>
+  </data>
+  <data name="MonitoringScanGradeHelp" xml:space="preserve">
+    <value>Graded A+ to F the way Mozilla Observatory grades a site.</value>
+  </data>
+  <data name="MonitoringScanScoreHelp" xml:space="preserve">
+    <value>Out of 100.</value>
+  </data>
+  <data name="MonitoringScanUrgent" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="MonitoringScanImportant" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="MonitoringScanImprovement" xml:space="preserve">
+    <value>Improvement</value>
+  </data>
+  <data name="MonitoringScanFindings" xml:space="preserve">
+    <value>What to fix, most urgent first</value>
+  </data>
+  <data name="MonitoringScanNoFindings" xml:space="preserve">
+    <value>Nothing to fix. Well done.</value>
+  </data>
+  <data name="MonitoringScanNoFindingsYet" xml:space="preserve">
+    <value>Once the scans run, what to fix shows here.</value>
+  </data>
+  <data name="MonitoringScanWhyItMatters" xml:space="preserve">
+    <value>Why it matters</value>
+  </data>
+  <data name="MonitoringScanTheFix" xml:space="preserve">
+    <value>The fix</value>
+  </data>
+  <data name="MonitoringScanSeenAt" xml:space="preserve">
+    <value>Where bit Fabric saw it</value>
+  </data>
+  <data name="MonitoringScanPromptCopied" xml:space="preserve">
+    <value>Copied. Paste it to the AI agent of your project.</value>
+  </data>
+  <data name="MonitoringScanThisIsWrong" xml:space="preserve">
+    <value>This is wrong</value>
+  </data>
+  <data name="MonitoringScanReportedWrong" xml:space="preserve">
+    <value>Reported as wrong. Thank you, bit Fabric's team will look at it.</value>
+  </data>
+  <data name="MonitoringScanFixEverything" xml:space="preserve">
+    <value>Fix everything</value>
+  </data>
+  <data name="MonitoringScanFixEverythingHelp" xml:space="preserve">
+    <value>One prompt for your AI agent that fixes every finding in order, most urgent first, then runs the build and the tests and sums up what it changed.</value>
+  </data>
+  <data name="MonitoringScanPastRuns" xml:space="preserve">
+    <value>Past runs</value>
+  </data>
+  <data name="MonitoringScanNoPastRuns" xml:space="preserve">
+    <value>No scan has run yet.</value>
+  </data>
+  <data name="MonitoringScanFindingsCount" xml:space="preserve">
+    <value>{0} to fix</value>
+  </data>
+  <data name="MonitoringScanShowFindings" xml:space="preserve">
+    <value>Show what it found</value>
+  </data>
+  <data name="MonitoringScanHideFindings" xml:space="preserve">
+    <value>Hide what it found</value>
+  </data>
+  <data name="MonitoringScanColumnScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="MonitoringScanColumnWhen" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="MonitoringScanColumnWhy" xml:space="preserve">
+    <value>Why it ran</value>
+  </data>
+  <data name="MonitoringScanColumnResult" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="MonitoringScanSettings" xml:space="preserve">
+    <value>When bit Fabric scans</value>
+  </data>
+  <data name="MonitoringScanAfterDeploymentsHelp" xml:space="preserve">
+    <value>bit Fabric sees every new deployment of yours in the health check it reads all the time. Allow it, and it runs these scans on each one a couple of minutes after it starts.</value>
+  </data>
+  <data name="MonitoringScanWeeklyHelp" xml:space="preserve">
+    <value>Security and SEO decay without a deployment too: a certificate runs out, a page loses its description.</value>
+  </data>
+  <data name="MonitoringScanReadsOnly" xml:space="preserve">
+    <value>The scans read only what any visitor of your app sees: its headers, its public pages and its certificates. They never sign in or try a password.</value>
+  </data>
+  <data name="MonitoringScanPerformanceAbout" xml:space="preserve">
+    <value>Your home page and a couple of your sitemap's pages, loaded by Lighthouse on a phone and on a computer.</value>
+  </data>
+  <data name="MonitoringScanAccessibilityAbout" xml:space="preserve">
+    <value>The same pages, checked with axe-core, the engine Lighthouse uses, for people who use a screen reader, a keyboard or zoom.</value>
+  </data>
+  <data name="MonitoringScanLowestScoreHelp" xml:space="preserve">
+    <value>Out of 100: the lowest of the pages and devices measured.</value>
+  </data>
+  <data name="MonitoringScanWebVitals" xml:space="preserve">
+    <value>Core Web Vitals</value>
+  </data>
+  <data name="MonitoringScanVitalsHelp" xml:space="preserve">
+    <value>Lighthouse's lab numbers, as a mid-range phone on a slow 4G network and a computer on a fast connection load each page. TBT stands in for INP, which needs a real visitor.</value>
+  </data>
+  <data name="MonitoringScanPhone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="MonitoringScanComputer" xml:space="preserve">
+    <value>Computer</value>
+  </data>
+  <data name="MonitoringScanColumnPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="MonitoringScanColumnScore" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="MonitoringScanLcpName" xml:space="preserve">
+    <value>Main content shown</value>
+  </data>
+  <data name="MonitoringScanClsName" xml:space="preserve">
+    <value>Layout shift</value>
+  </data>
+  <data name="MonitoringScanTbtName" xml:space="preserve">
+    <value>Blocking time</value>
+  </data>
+  <data name="MonitoringScanFcpName" xml:space="preserve">
+    <value>First content shown</value>
+  </data>
+  <data name="MonitoringScanVitalGood" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="MonitoringScanVitalNeedsImprovement" xml:space="preserve">
+    <value>Needs improvement</value>
+  </data>
+  <data name="MonitoringScanVitalPoor" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="MonitoringDurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="MonitoringScanMore" xml:space="preserve">
+    <value>+{0} more</value>
+  </data>
+  <data name="MonitoringScanMoreToFix" xml:space="preserve">
+    <value>+{0} more, {1} to fix</value>
+  </data>
+  <data name="MonitoringScanRunScans" xml:space="preserve">
+    <value>Run scans</value>
+  </data>
+  <data name="MonitoringScanAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissing" xml:space="preserve">
+    <value>Your app's http:// address doesn't send visitors to https://</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingWhy" xml:space="preserve">
+    <value>Someone who types your address without https:// gets a page anyone on their network can read and change.</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingFix" xml:space="preserve">
+    <value>Redirect every http:// request to https:// with a 301 or 308: keep app.UseHttpsRedirection() in Server.Web and the api, or turn on Always Use HTTPS in Cloudflare.</value>
+  </data>
+  <data name="ScanFindingHstsMissing" xml:space="preserve">
+    <value>Browsers aren't told to always use HTTPS for your app (no HSTS)</value>
+  </data>
+  <data name="ScanFindingHstsMissingWhy" xml:space="preserve">
+    <value>Without Strict-Transport-Security, a visitor's first request can still go over plain http, where it can be intercepted.</value>
+  </data>
+  <data name="ScanFindingHstsMissingFix" xml:space="preserve">
+    <value>Send Strict-Transport-Security: max-age=31536000; includeSubDomains on every https response: app.UseHsts() outside Development, or the HSTS setting of your CDN.</value>
+  </data>
+  <data name="ScanFindingHstsShort" xml:space="preserve">
+    <value>HTTPS is enforced for only {0} days (HSTS max-age)</value>
+  </data>
+  <data name="ScanFindingHstsShortWhy" xml:space="preserve">
+    <value>A short max-age lets a browser forget it within days, so a later visit may start over plain http again. Six months is the least that counts.</value>
+  </data>
+  <data name="ScanFindingHstsShortFix" xml:space="preserve">
+    <value>Raise max-age to at least 15768000 (six months), better 31536000 (a year), in your HSTS options or your CDN.</value>
+  </data>
+  <data name="ScanFindingCspMissing" xml:space="preserve">
+    <value>No Content-Security-Policy is set</value>
+  </data>
+  <data name="ScanFindingCspMissingWhy" xml:space="preserve">
+    <value>Without one, a script someone manages to inject into a page runs with your users' sign-in and data.</value>
+  </data>
+  <data name="ScanFindingCspMissingFix" xml:space="preserve">
+    <value>Send a Content-Security-Policy header from Server.Web, starting from default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'self', then allow only the other origins your app really uses.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInline" xml:space="preserve">
+    <value>Your Content-Security-Policy still lets inline scripts run ('unsafe-inline')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineWhy" xml:space="preserve">
+    <value>'unsafe-inline' in script-src lets an injected script run anyway, which is most of what the policy is for.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineFix" xml:space="preserve">
+    <value>Remove 'unsafe-inline' from script-src and default-src. Move inline scripts into files, or allow each one by a nonce or a hash.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEval" xml:space="preserve">
+    <value>Your Content-Security-Policy lets scripts run text as code ('unsafe-eval')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalWhy" xml:space="preserve">
+    <value>eval() turns data into code, a common way an injected value becomes an attack. Blazor WebAssembly needs only 'wasm-unsafe-eval'.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalFix" xml:space="preserve">
+    <value>Replace 'unsafe-eval' with 'wasm-unsafe-eval' in script-src, or remove it when no library of yours calls eval().</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissing" xml:space="preserve">
+    <value>Other sites can show your app inside a frame</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingWhy" xml:space="preserve">
+    <value>A page that frames yours can trick your users into clicking buttons they can't see (clickjacking).</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingFix" xml:space="preserve">
+    <value>Add frame-ancestors 'self' to your Content-Security-Policy, or send X-Frame-Options: SAMEORIGIN.</value>
+  </data>
+  <data name="ScanFindingNosniffMissing" xml:space="preserve">
+    <value>Browsers may guess the type of your files (no X-Content-Type-Options)</value>
+  </data>
+  <data name="ScanFindingNosniffMissingWhy" xml:space="preserve">
+    <value>A browser that guesses may run an uploaded file as a script.</value>
+  </data>
+  <data name="ScanFindingNosniffMissingFix" xml:space="preserve">
+    <value>Send X-Content-Type-Options: nosniff on every response, from Server.Web and the api.</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissing" xml:space="preserve">
+    <value>No Referrer-Policy is set</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingWhy" xml:space="preserve">
+    <value>Without one, older browsers send the full address of a page, its query string included, to every site it links to.</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingFix" xml:space="preserve">
+    <value>Send Referrer-Policy: strict-origin-when-cross-origin from Server.Web.</value>
+  </data>
+  <data name="ScanFindingCookieNotSecure" xml:space="preserve">
+    <value>Cookies go over plain http too: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureWhy" xml:space="preserve">
+    <value>A cookie without Secure travels unencrypted whenever the browser makes an http request, where anyone on the network can read it.</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureFix" xml:space="preserve">
+    <value>Set Secure on these cookies: CookieSecurePolicy.Always in the cookie's options, or Secure = true where the app appends it.</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnly" xml:space="preserve">
+    <value>Scripts can read sign-in cookies: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyWhy" xml:space="preserve">
+    <value>A session cookie that JavaScript can read is stolen by the first script someone injects.</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyFix" xml:space="preserve">
+    <value>Set HttpOnly on these cookies (HttpOnly = true in their options), unless the app's own scripts really need to read them.</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSite" xml:space="preserve">
+    <value>Cookies don't say which sites may send them: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteWhy" xml:space="preserve">
+    <value>Without SameSite, older browsers attach them to requests other sites start, which cross-site request forgery relies on.</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteFix" xml:space="preserve">
+    <value>Set SameSite=Lax, or Strict, in these cookies' options.</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosed" xml:space="preserve">
+    <value>Your server says which software and version it runs: {0}</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedWhy" xml:space="preserve">
+    <value>A version number tells an attacker which known flaws to try first.</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedFix" xml:space="preserve">
+    <value>Remove these headers: AddServerHeader = false in Kestrel's options, and X-Powered-By and X-AspNet-Version in your reverse proxy or hosting settings.</value>
+  </data>
+  <data name="ScanFindingHealthzOpen" xml:space="preserve">
+    <value>Your app's detailed health report is open to everyone</value>
+  </data>
+  <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
+    <value>/bitfabric/v1/health lists every service your app depends on with its errors, which can carry host names and database queries.</value>
+  </data>
+  <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
+    <value>Keep /bitfabric/v1/health behind its authorization, as the template maps it: MapBitFabricEndpoints with AppFeatures.System.Operations_View. Leave only /health and /alive anonymous.</value>
+  </data>
+  <data name="ScanFindingDevMcpOpen" xml:space="preserve">
+    <value>dev-mcp answers without asking anyone to sign in</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenWhy" xml:space="preserve">
+    <value>/dev-mcp lets an AI read your live app's data, logs and background jobs. Open, it hands them to anyone.</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenFix" xml:space="preserve">
+    <value>Map /dev-mcp with RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.DevMcpPath)) in Server.Api, as the template does.</value>
+  </data>
+  <data name="ScanFindingApiDocsOpen" xml:space="preserve">
+    <value>Your API's docs are open to everyone</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenWhy" xml:space="preserve">
+    <value>The docs map every endpoint of your api with its parameters, which makes the next step of an attack easy.</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenFix" xml:space="preserve">
+    <value>Map OpenAPI and Scalar only outside Production, as the template does in Server.Api (if (app.Environment.IsProduction() is false)), or put them behind sign-in.</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpen" xml:space="preserve">
+    <value>Your OData data model ($metadata) is open to everyone</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenWhy" xml:space="preserve">
+    <value>$metadata describes every entity your api serves and how they relate: a map of your data.</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenFix" xml:space="preserve">
+    <value>Require sign-in on the route that serves /odata, or don't add the route components that publish $metadata.</value>
+  </data>
+  <data name="ScanFindingCertificateExpired" xml:space="preserve">
+    <value>The TLS certificate of {0} has expired</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredWhy" xml:space="preserve">
+    <value>Browsers refuse to open the app and show a security warning instead.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredFix" xml:space="preserve">
+    <value>Renew the certificate now, then find out why it didn't renew itself: your host's or Cloudflare's automatic renewal, or the certbot timer.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoon" xml:space="preserve">
+    <value>The TLS certificate of {0} expires in {1} days</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonWhy" xml:space="preserve">
+    <value>Once it expires, browsers refuse to open the app. From February 2027 certificates last at most 64 days, so renewing them has to be automatic.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonFix" xml:space="preserve">
+    <value>Check that automatic renewal works (your host, Cloudflare or certbot), and renew the certificate now if it hasn't.</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatch" xml:space="preserve">
+    <value>The TLS certificate of {0} is for another name</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchWhy" xml:space="preserve">
+    <value>Browsers show a security warning instead of your app.</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchFix" xml:space="preserve">
+    <value>Issue a certificate that names {0}, or a wildcard that covers it, and install it on the server or the CDN that answers there.</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalid" xml:space="preserve">
+    <value>Browsers can't trust the TLS certificate of {0}</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidWhy" xml:space="preserve">
+    <value>It is self-signed, from an unknown authority, or misses its intermediate certificate, so some browsers and apps refuse to connect.</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidFix" xml:space="preserve">
+    <value>Install a certificate from a public authority such as Let's Encrypt, with its full chain (fullchain.pem rather than cert.pem).</value>
+  </data>
+  <data name="ScanFindingDomainExpired" xml:space="preserve">
+    <value>The registration of {0} has ended</value>
+  </data>
+  <data name="ScanFindingDomainExpiredWhy" xml:space="preserve">
+    <value>Once the registrar's grace period is over, the domain stops working and anyone can register it.</value>
+  </data>
+  <data name="ScanFindingDomainExpiredFix" xml:space="preserve">
+    <value>Renew it at your registrar today, and turn on automatic renewal.</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoon" xml:space="preserve">
+    <value>The registration of {0} ends in {1} days</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonWhy" xml:space="preserve">
+    <value>When it ends, your app, its emails and its sign-in links stop working.</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonFix" xml:space="preserve">
+    <value>Renew it at your registrar, and turn on automatic renewal with a payment method that won't expire.</value>
+  </data>
+  <data name="ScanFindingNoIndex" xml:space="preserve">
+    <value>Search engines are told not to list these pages (noindex)</value>
+  </data>
+  <data name="ScanFindingNoIndexWhy" xml:space="preserve">
+    <value>A page with noindex never shows up in Google, however good it is.</value>
+  </data>
+  <data name="ScanFindingNoIndexFix" xml:space="preserve">
+    <value>Remove noindex from the robots meta tag and the X-Robots-Tag header of public pages; keep it only on pages that need sign-in.</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAll" xml:space="preserve">
+    <value>robots.txt tells every search engine to stay away</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllWhy" xml:space="preserve">
+    <value>Disallow: / for every user agent keeps your whole app out of search results.</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllFix" xml:space="preserve">
+    <value>In robots.txt, replace Disallow: / with the paths that really must stay out, such as /api/ and the pages that need sign-in.</value>
+  </data>
+  <data name="ScanFindingNotPrerendered" xml:space="preserve">
+    <value>These pages reach search engines empty, without their text</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedWhy" xml:space="preserve">
+    <value>The HTML your server sends has almost no text, so search engines and link previews see an empty app shell until scripts run.</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedFix" xml:space="preserve">
+    <value>Turn prerendering on for public pages (PrerenderEnabled in Server.Web's appsettings.json), and keep pages that only work in a browser out of the sitemap.</value>
+  </data>
+  <data name="ScanFindingTitleMissing" xml:space="preserve">
+    <value>These pages have no title</value>
+  </data>
+  <data name="ScanFindingTitleMissingWhy" xml:space="preserve">
+    <value>The title is the line search results show as the link; without one, search engines make one up.</value>
+  </data>
+  <data name="ScanFindingTitleMissingFix" xml:space="preserve">
+    <value>Give each of these pages a title of 30 to 60 characters that says what it is about: PageTitle of AppPageData in a bit app.</value>
+  </data>
+  <data name="ScanFindingTitleLength" xml:space="preserve">
+    <value>These pages' titles are too short or too long</value>
+  </data>
+  <data name="ScanFindingTitleLengthWhy" xml:space="preserve">
+    <value>Search results cut titles at about 60 characters, and a very short one says too little to be clicked.</value>
+  </data>
+  <data name="ScanFindingTitleLengthFix" xml:space="preserve">
+    <value>Rewrite each title to 30 to 60 characters, the main words first.</value>
+  </data>
+  <data name="ScanFindingDescriptionMissing" xml:space="preserve">
+    <value>These pages have no description</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingWhy" xml:space="preserve">
+    <value>Search results show the description under the title; without one, they show whatever text they pick from the page.</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingFix" xml:space="preserve">
+    <value>Give each of these pages a meta description of 70 to 160 characters: Description of AppPageData in a bit app.</value>
+  </data>
+  <data name="ScanFindingDescriptionLength" xml:space="preserve">
+    <value>These pages' descriptions are too short or too long</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthWhy" xml:space="preserve">
+    <value>Search results cut descriptions at about 160 characters, and a very short one leaves the space to text they pick themselves.</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthFix" xml:space="preserve">
+    <value>Rewrite each description to 70 to 160 characters that make someone want to open the page.</value>
+  </data>
+  <data name="ScanFindingDuplicateTitles" xml:space="preserve">
+    <value>These pages share one title: {0}</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesWhy" xml:space="preserve">
+    <value>Search engines can't tell same-titled pages apart, and may show only one of them.</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesFix" xml:space="preserve">
+    <value>Give each of these pages a title of its own that says what sets it apart.</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptions" xml:space="preserve">
+    <value>These pages share one description</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsWhy" xml:space="preserve">
+    <value>A description repeated across pages tells search engines nothing about any of them.</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsFix" xml:space="preserve">
+    <value>Write a description of its own for each of these pages.</value>
+  </data>
+  <data name="ScanFindingCanonicalMissing" xml:space="preserve">
+    <value>These pages don't name their canonical address</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingWhy" xml:space="preserve">
+    <value>A page reached by several addresses, with and without a culture or a query string, splits its ranking between them.</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingFix" xml:space="preserve">
+    <value>Add &lt;link rel="canonical" href="..."&gt; with the page's preferred address to the head of each page.</value>
+  </data>
+  <data name="ScanFindingLangMissing" xml:space="preserve">
+    <value>These pages don't say which language they are in</value>
+  </data>
+  <data name="ScanFindingLangMissingWhy" xml:space="preserve">
+    <value>Without &lt;html lang&gt;, search engines and screen readers may read the page in the wrong language.</value>
+  </data>
+  <data name="ScanFindingLangMissingFix" xml:space="preserve">
+    <value>Set lang on the html element to the page's culture, such as &lt;html lang="en-US"&gt;.</value>
+  </data>
+  <data name="ScanFindingHreflangMissing" xml:space="preserve">
+    <value>These pages don't point to their other languages (hreflang)</value>
+  </data>
+  <data name="ScanFindingHreflangMissingWhy" xml:space="preserve">
+    <value>Without hreflang, search engines may show a page in the wrong language to people searching in another.</value>
+  </data>
+  <data name="ScanFindingHreflangMissingFix" xml:space="preserve">
+    <value>Add &lt;link rel="alternate" hreflang="..." href="..."&gt; for each culture the page exists in, and one with hreflang="x-default".</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissing" xml:space="preserve">
+    <value>Links to these pages show no preview when shared ({0} missing)</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingWhy" xml:space="preserve">
+    <value>Without og:title and og:image, a link shared on WhatsApp, LinkedIn or X shows as a bare address.</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingFix" xml:space="preserve">
+    <value>Add &lt;meta property="og:title"&gt; and &lt;meta property="og:image"&gt;, with an image of 1200×630, to each public page.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAlt" xml:space="preserve">
+    <value>{0} images have no text alternative</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltWhy" xml:space="preserve">
+    <value>Screen readers and search engines can't tell what an image without alt shows.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltFix" xml:space="preserve">
+    <value>Give each image an alt text that says what it shows, or alt="" for a purely decorative one; on BitImage, its Alt parameter.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissing" xml:space="preserve">
+    <value>Your app has no robots.txt</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingWhy" xml:space="preserve">
+    <value>robots.txt tells search engines what to skip, such as /api/, and where your sitemap is.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingFix" xml:space="preserve">
+    <value>Serve /robots.txt with User-agent: *, the paths to skip and a Sitemap: line with your sitemap's full address, as UseSiteMap in Server.Web does.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemap" xml:space="preserve">
+    <value>robots.txt doesn't say where your sitemap is</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapWhy" xml:space="preserve">
+    <value>Search engines find new pages sooner through a sitemap they are told about.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapFix" xml:space="preserve">
+    <value>Add a Sitemap: line with your sitemap's full address to robots.txt; the template adds it in Production.</value>
+  </data>
+  <data name="ScanFindingSitemapMissing" xml:space="preserve">
+    <value>Your app has no sitemap</value>
+  </data>
+  <data name="ScanFindingSitemapMissingWhy" xml:space="preserve">
+    <value>A sitemap lists your public pages, so search engines find all of them, not only those linked from the home page.</value>
+  </data>
+  <data name="ScanFindingSitemapMissingFix" xml:space="preserve">
+    <value>Serve /sitemap.xml with every public page in every culture, as UseSiteMap in Server.Web does.</value>
+  </data>
+  <data name="MonitoringCard30Days" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="MonitoringLast30DaysOpenHistory" xml:space="preserve">
+    <value>The last 30 days, a bar a day. Opens the history.</value>
+  </data>
+  <data name="MonitoringDisconnected" xml:space="preserve">
+    <value>Disconnected</value>
+  </data>
+  <data name="MonitoringDisconnectedNotice" xml:space="preserve">
+    <value>Disconnected: bit Fabric has forgotten its approval and reads nothing. Its history is kept until you reconnect it.</value>
+  </data>
+  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
+    <value>Reconnect as someone else</value>
+  </data>
+  <data name="MonitoringYesDisconnect" xml:space="preserve">
+    <value>Yes, disconnect {0}</value>
+  </data>
+  <data name="MonitoringDisconnectHelp" xml:space="preserve">
+    <value>bit Fabric forgets its approval and stops checking, alerting and scanning, and keeps the history. Its sign-in in your app ends when it expires; to end it now, remove it from your app's Settings, under Sessions.</value>
+  </data>
+  <data name="MonitoringCheckingTitle" xml:space="preserve">
+    <value>Checking</value>
+  </data>
+  <data name="MonitoringHowOften" xml:space="preserve">
+    <value>How often</value>
+  </data>
+  <data name="MonitoringEveryMinute" xml:space="preserve">
+    <value>Every minute</value>
+  </data>
+  <data name="MonitoringFromWhere" xml:space="preserve">
+    <value>From where</value>
+  </data>
+  <data name="MonitoringIncidentRuleHelp" xml:space="preserve">
+    <value>An incident opens when a part fails two checks in a row, and closes after two checks pass. bit Fabric's server in Germany reads the health report; the other locations time your home page.</value>
+  </data>
+  <data name="MonitoringChangeTheLocations" xml:space="preserve">
+    <value>Change the locations</value>
+  </data>
+  <data name="MonitoringYourHistory" xml:space="preserve">
+    <value>Your history</value>
+  </data>
+  <data name="MonitoringYourHistoryHelp" xml:space="preserve">
+    <value>Every change of each part, every incident with its updates, every deployment and restart, and every maintenance window, for as long as bit Fabric keeps them: 13 months. Times are in the project's time zone, with UTC alongside. It's yours: take it with you any time.</value>
+  </data>
+  <data name="MonitoringProjectIsConnected" xml:space="preserve">
+    <value>{0} is connected</value>
+  </data>
+  <data name="MonitoringFirstChecksFromEveryLocation" xml:space="preserve">
+    <value>The first checks are running from every location it's watched from.</value>
+  </data>
+  <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
+    <value>Every location has answered. bit Fabric checks your app every minute from now on.</value>
+  </data>
+  <data name="MonitoringFirstChecks" xml:space="preserve">
+    <value>First checks</value>
+  </data>
+  <data name="MonitoringCheckingFrom" xml:space="preserve">
+    <value>Checking from {0}</value>
+  </data>
+  <data name="MonitoringChecking" xml:space="preserve">
+    <value>checking…</value>
+  </data>
+  <data name="MonitoringReportRead" xml:space="preserve">
+    <value>health report read</value>
+  </data>
+  <data name="MonitoringConnectedReading" xml:space="preserve">
+    <value>{0} ms, data center {1}</value>
+  </data>
+  <data name="MonitoringConnectedNoAnswer" xml:space="preserve">
+    <value>no answer, data center {0}</value>
+  </data>
+  <data name="MonitoringPartsFound" xml:space="preserve">
+    <value>{0} parts of your app found</value>
+  </data>
+  <data name="MonitoringNext" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="MonitoringNextAlertsTitle" xml:space="preserve">
+    <value>Alerts on this device</value>
+  </data>
+  <data name="MonitoringNextAlertsText" xml:space="preserve">
+    <value>A push within a minute when a part of your app breaks. Who else hears it, and how, is on the Alerts tab.</value>
+  </data>
+  <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
+    <value>This device doesn't allow bit Fabric's notifications. Allow them in its settings, or get the alerts by email on the Alerts tab.</value>
+  </data>
+  <data name="MonitoringAlertsAreOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="MonitoringTurnOn" xml:space="preserve">
+    <value>Turn on</value>
+  </data>
+  <data name="MonitoringNextStatusTitle" xml:space="preserve">
+    <value>Your status page</value>
+  </data>
+  <data name="MonitoringNextStatusText" xml:space="preserve">
+    <value>A public page of your app's health that its users can follow, on your own domain when you like.</value>
+  </data>
+  <data name="MonitoringSetItUp" xml:space="preserve">
+    <value>Set it up</value>
+  </data>
+  <data name="MonitoringNextTeamTitle" xml:space="preserve">
+    <value>Your team</value>
+  </data>
+  <data name="MonitoringNextTeamText" xml:space="preserve">
+    <value>Invite whoever else should get the alerts and post updates.</value>
+  </data>
+  <data name="MonitoringOpenTheProject" xml:space="preserve">
+    <value>Open the project</value>
+  </data>
+  <data name="MonitoringScanWeeklyEmailHelp" xml:space="preserve">
+    <value>Once a week, everyone in your team gets one short email with the latest scans of your projects and what's urgent to fix, with a link here.</value>
+  </data>
+  <data name="MonitoringScanVerdictGood" xml:space="preserve">
+    <value>good</value>
+  </data>
+  <data name="MonitoringScanVerdictNeedsWork" xml:space="preserve">
+    <value>needs work</value>
+  </data>
+  <data name="MonitoringScanVerdictPoor" xml:space="preserve">
+    <value>poor</value>
+  </data>
+  <data name="MonitoringScansEmailSubject" xml:space="preserve">
+    <value>{0}: this week's scans</value>
+  </data>
+  <data name="MonitoringScansEmailIntro" xml:space="preserve">
+    <value>Here is how the apps of {0} did in their latest scans.</value>
+  </data>
+  <data name="MonitoringScansEmailResult" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="MonitoringScansEmailUrgent" xml:space="preserve">
+    <value>Urgent, fix these first</value>
+  </data>
+  <data name="MonitoringScansEmailNothingUrgent" xml:space="preserve">
+    <value>Nothing urgent to fix.</value>
+  </data>
+  <data name="MonitoringScansEmailOpenTheScans" xml:space="preserve">
+    <value>Open the scans</value>
+  </data>
+  <data name="MonitoringScansEmailWhy" xml:space="preserve">
+    <value>You get this email once a week because you're in the {0} team on bit Fabric. To leave a project out, turn off "Email the team every week" on its Scans tab.</value>
+  </data>
+  <data name="ScanFindingLcpSlow" xml:space="preserve">
+    <value>The main content takes {0} s to show on a phone</value>
+  </data>
+  <data name="ScanFindingLcpSlowWhy" xml:space="preserve">
+    <value>Largest Contentful Paint (LCP) is when the biggest text or image of the page shows. Google counts over 2.5 s as needing improvement and over 4 s as poor, and visitors leave a page that stays blank.</value>
+  </data>
+  <data name="ScanFindingLcpSlowFix" xml:space="preserve">
+    <value>Keep prerendering on for public pages and cache them with [AppResponseCache] so the CDN answers them, serve the main image small and early (not loading="lazy"), and keep scripts and styles from holding up the first paint.</value>
+  </data>
+  <data name="ScanFindingClsHigh" xml:space="preserve">
+    <value>The page moves as it loads, a layout shift of {0} on a phone</value>
+  </data>
+  <data name="ScanFindingClsHighWhy" xml:space="preserve">
+    <value>Cumulative Layout Shift (CLS) measures how much content jumps while the page loads, which makes people tap the wrong thing. Google counts over 0.1 as needing improvement and over 0.25 as poor.</value>
+  </data>
+  <data name="ScanFindingClsHighFix" xml:space="preserve">
+    <value>Give images, videos and embeds a width and height or an aspect-ratio, reserve the space of what loads later, such as ads and banners, and don't insert content above what is already shown.</value>
+  </data>
+  <data name="ScanFindingTbtHigh" xml:space="preserve">
+    <value>The page doesn't respond for {0} ms while it loads on a phone</value>
+  </data>
+  <data name="ScanFindingTbtHighWhy" xml:space="preserve">
+    <value>Total Blocking Time (TBT) adds up the time scripts keep the page from answering a tap or a key while it loads; it stands in for INP, which needs a real visitor. Over 200 ms needs improvement and over 600 ms is poor.</value>
+  </data>
+  <data name="ScanFindingTbtHighFix" xml:space="preserve">
+    <value>Do less in scripts while the page loads: prerender public pages so they show before WebAssembly starts, move heavy work out of the first render (OnAfterFirstRenderAsync), lazy-load assemblies only some pages use (BlazorWebAssemblyLazyLoad), and load third-party scripts later.</value>
+  </data>
+  <data name="ScanFindingFcpSlow" xml:space="preserve">
+    <value>Nothing shows for {0} s on a phone</value>
+  </data>
+  <data name="ScanFindingFcpSlowWhy" xml:space="preserve">
+    <value>First Contentful Paint (FCP) is when the first text or image shows. Google counts over 1.8 s as needing improvement and over 3 s as poor; until then the visitor looks at a blank screen.</value>
+  </data>
+  <data name="ScanFindingFcpSlowFix" xml:space="preserve">
+    <value>Keep prerendering on and cache public pages with [AppResponseCache], cut the CSS and fonts the first view waits for, and link to the page itself rather than through a redirect, such as http to https or / to the culture's path.</value>
+  </data>
+  <data name="ScanFindingImagesTooBig" xml:space="preserve">
+    <value>Images could be {0} KiB smaller</value>
+  </data>
+  <data name="ScanFindingImagesTooBigWhy" xml:space="preserve">
+    <value>Images bigger than they're shown, or in older formats, take longest to download on a phone's connection and delay the page's main content.</value>
+  </data>
+  <data name="ScanFindingImagesTooBigFix" xml:space="preserve">
+    <value>Serve images in WebP or AVIF, at the size they're shown, with srcset and sizes for smaller screens, and compress them; start with the files listed.</value>
+  </data>
+  <data name="ScanFindingFilesNotCached" xml:space="preserve">
+    <value>Files downloaded again on every visit: {0}</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedWhy" xml:space="preserve">
+    <value>Without a long cache lifetime, a returning visitor's browser downloads the same scripts, styles and images again, so every visit is as slow as the first.</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedFix" xml:space="preserve">
+    <value>Send Cache-Control: public, max-age=31536000, immutable for files whose name or query carries a version, as the template's fingerprinted _framework and _content files do, give the others a version too, and cache public pages at the CDN with [AppResponseCache(SharedMaxAge = ...)].</value>
+  </data>
+  <data name="ScanFindingRenderBlocking" xml:space="preserve">
+    <value>Scripts and styles hold up the first view by {0} ms</value>
+  </data>
+  <data name="ScanFindingRenderBlockingWhy" xml:space="preserve">
+    <value>The browser draws nothing until it has downloaded and run the CSS and scripts in the head, so each one on that path delays what the visitor sees.</value>
+  </data>
+  <data name="ScanFindingRenderBlockingFix" xml:space="preserve">
+    <value>Load scripts with defer or at the end of the body, as blazor.web.js already is in a template app, inline or preload the little CSS the first view needs, and load the rest without blocking.</value>
+  </data>
+  <data name="ScanFindingUnusedCode" xml:space="preserve">
+    <value>Scripts and styles could be {0} KiB smaller</value>
+  </data>
+  <data name="ScanFindingUnusedCodeWhy" xml:space="preserve">
+    <value>Code the page downloads but doesn't use, duplicated or not minified, still comes over the network and is parsed, which slows the first view on a phone the most.</value>
+  </data>
+  <data name="ScanFindingUnusedCodeFix" xml:space="preserve">
+    <value>Publish in Release so files are trimmed and minified, drop libraries the pages don't use, lazy-load assemblies only some pages need (BlazorWebAssemblyLazyLoad with LazyAssemblyLoader), and keep each page's styles in its scoped .razor.scss file.</value>
+  </data>
+  <data name="ScanFindingMainThreadBusy" xml:space="preserve">
+    <value>The browser spends {0} s running the page's code</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyWhy" xml:space="preserve">
+    <value>While scripts run and the page is styled and laid out, the browser can't answer the visitor, and a phone does this several times slower than a computer.</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyFix" xml:space="preserve">
+    <value>Prerender public pages so they show before scripts start, move heavy work out of the first render (OnAfterFirstRenderAsync), avoid reading the layout right after changing it, and lazy-load what the first view doesn't need; the files listed take the most time.</value>
+  </data>
+  <data name="ScanFindingThirdPartyCode" xml:space="preserve">
+    <value>Third parties that slow the page down: {0}</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeWhy" xml:space="preserve">
+    <value>Chat widgets, analytics, ads and embeds from other sites download and run on every page, and the page waits for them.</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeFix" xml:space="preserve">
+    <value>Drop the third parties you don't need, and load the rest after the page shows, on interaction, or with async or defer.</value>
+  </data>
+  <data name="ScanFindingPageSlowToArrive" xml:space="preserve">
+    <value>The page takes {0} ms to start arriving</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveWhy" xml:space="preserve">
+    <value>Everything else waits for the page's HTML: a slow answer from the server, a redirect on the way or a page sent uncompressed delays the whole load.</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveFix" xml:space="preserve">
+    <value>Cache public pages with [AppResponseCache] so the CDN answers them (ResponseCaching:EnableCdnEdgeCaching in Server.Web's appsettings.json), keep the server near your users, compress responses, and link to the final address rather than through a redirect.</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLate" xml:space="preserve">
+    <value>The page's main image is found late</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateWhy" xml:space="preserve">
+    <value>When the largest image is lazy-loaded, set by a script or named only in CSS, the browser finds it after everything else and the main content shows late.</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateFix" xml:space="preserve">
+    <value>Put the main image in the HTML as an img with fetchpriority="high" and without loading="lazy", or preload it with &lt;link rel="preload" as="image"&gt;.</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCauses" xml:space="preserve">
+    <value>Elements that move the page as it loads: {0}</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesWhy" xml:space="preserve">
+    <value>Images without a size, fonts that swap and content inserted late push away what the visitor is reading or about to tap.</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesFix" xml:space="preserve">
+    <value>Give images and embeds a width and height or an aspect-ratio, reserve space for late content, and animate with transform and opacity rather than size and position.</value>
+  </data>
+  <data name="ScanFindingFontsHideText" xml:space="preserve">
+    <value>Text stays invisible while web fonts load</value>
+  </data>
+  <data name="ScanFindingFontsHideTextWhy" xml:space="preserve">
+    <value>A web font without font-display hides the text until it arrives, which on a phone's connection can take seconds.</value>
+  </data>
+  <data name="ScanFindingFontsHideTextFix" xml:space="preserve">
+    <value>Add font-display: swap (or optional) to every @font-face, and preload the one font the first view uses.</value>
+  </data>
+  <data name="ScanFindingDomTooLarge" xml:space="preserve">
+    <value>The page has {0} elements</value>
+  </data>
+  <data name="ScanFindingDomTooLargeWhy" xml:space="preserve">
+    <value>A very large page takes long to style, lay out and update, and every change to it costs more, above all on a phone.</value>
+  </data>
+  <data name="ScanFindingDomTooLargeFix" xml:space="preserve">
+    <value>Render long lists and grids virtualized (BitBasicList or BitDataGrid with Virtualize), page the rest, and keep hidden parts such as closed menus and tabs out of the page until they open.</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocol" xml:space="preserve">
+    <value>Requests still made over HTTP/1.1: {0}</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolWhy" xml:space="preserve">
+    <value>HTTP/1.1 needs a connection for every few files, while HTTP/2 and HTTP/3 carry them all over one, which matters most on a phone's slower network.</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolFix" xml:space="preserve">
+    <value>Turn HTTP/2 or HTTP/3 on where the app is served: at the CDN or the reverse proxy (Cloudflare has them on by default), or in Kestrel, which speaks HTTP/2 over TLS.</value>
+  </data>
+  <data name="ScanFindingPageTooHeavy" xml:space="preserve">
+    <value>The page downloads {0} KiB</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyWhy" xml:space="preserve">
+    <value>Every KiB costs time on a phone's connection, and money on a metered plan.</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyFix" xml:space="preserve">
+    <value>Compress and resize images, drop unused libraries, publish in Release, and lazy-load what the first view doesn't need.</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlocked" xml:space="preserve">
+    <value>Going back loads the page again instead of showing it at once</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedWhy" xml:space="preserve">
+    <value>Browsers keep a page in their back-forward cache to show it instantly when the visitor goes back, unless something on the page stops them.</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedFix" xml:space="preserve">
+    <value>Avoid unload handlers and Cache-Control: no-store on pages, and close open connections such as WebSockets when the page is hidden (pagehide), then open them again on pageshow.</value>
+  </data>
+  <data name="ScanFindingViewportNotSet" xml:space="preserve">
+    <value>The page isn't set up for phone screens</value>
+  </data>
+  <data name="ScanFindingViewportNotSetWhy" xml:space="preserve">
+    <value>Without a viewport meta tag, a phone draws the page at a computer's width, shrinks it, and waits before every tap.</value>
+  </data>
+  <data name="ScanFindingViewportNotSetFix" xml:space="preserve">
+    <value>Add &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt; to the head, as App.razor does in a template app.</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailed" xml:space="preserve">
+    <value>Lighthouse's {0} check fails</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse found something that slows these pages down, which bit Fabric has no words of its own for yet.</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedFix" xml:space="preserve">
+    <value>Open these pages in Chrome, run Lighthouse from DevTools, and do what its {0} check lists.</value>
+  </data>
+  <data name="ScanFindingContrastTooLow" xml:space="preserve">
+    <value>Text that's hard to read against its background: {0}</value>
+  </data>
+  <data name="ScanFindingContrastTooLowWhy" xml:space="preserve">
+    <value>Text whose color is too close to its background's, such as light grey prices, is hard to read for people with low vision and for anyone in bright sunlight. WCAG asks for a contrast of 4.5:1, or 3:1 for large text.</value>
+  </data>
+  <data name="ScanFindingContrastTooLowFix" xml:space="preserve">
+    <value>Use the theme's foreground colors (BitColor and BitCss.Class.Color.Foreground) instead of light greys, or darken the text until it reaches 4.5:1, in light and dark mode alike; a link inside text also needs an underline, not its color alone.</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutName" xml:space="preserve">
+    <value>Buttons with no name for screen readers: {0}</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameWhy" xml:space="preserve">
+    <value>A screen reader announces such a button as just "button", so someone who can't see it doesn't know what it does.</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameFix" xml:space="preserve">
+    <value>Give each icon-only button an AriaLabel (BitButton's AriaLabel parameter), or visible text that says what it does.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescription" xml:space="preserve">
+    <value>Images with no text alternative for screen readers: {0}</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionWhy" xml:space="preserve">
+    <value>Someone using a screen reader hears nothing, or the file's name, for an image without alt, and misses what it shows.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionFix" xml:space="preserve">
+    <value>Give each meaningful image an alt text that says what it shows, and a purely decorative one alt=""; on BitImage, its Alt parameter.</value>
+  </data>
+  <data name="ScanFindingLinksWithoutName" xml:space="preserve">
+    <value>Links with no name for screen readers: {0}</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameWhy" xml:space="preserve">
+    <value>A link that is only an icon, or an image without alt, is announced as just "link", so someone who can't see it doesn't know where it goes.</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameFix" xml:space="preserve">
+    <value>Give each link text that says where it goes, or an AriaLabel when it is only an icon.</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabel" xml:space="preserve">
+    <value>Form fields with no label: {0}</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelWhy" xml:space="preserve">
+    <value>Without a label, a screen reader can't say what a field is for, and a placeholder is gone as soon as someone types.</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelFix" xml:space="preserve">
+    <value>Give every field one label: BitTextField's Label, or an AriaLabel where no label shows.</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrong" xml:space="preserve">
+    <value>The page doesn't say its language correctly</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongWhy" xml:space="preserve">
+    <value>A screen reader reads a page in the language its html element names, so a missing or wrong lang makes Persian or English sound garbled.</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongFix" xml:space="preserve">
+    <value>Set lang on the html element to the page's culture, such as &lt;html lang="en-US"&gt; or &lt;html lang="fa-IR"&gt;, and lang on any part in another language.</value>
+  </data>
+  <data name="ScanFindingZoomBlocked" xml:space="preserve">
+    <value>The page doesn't let people zoom in</value>
+  </data>
+  <data name="ScanFindingZoomBlockedWhy" xml:space="preserve">
+    <value>user-scalable=no, or a maximum-scale below 5, stops people with low vision from enlarging the text on their phone.</value>
+  </data>
+  <data name="ScanFindingZoomBlockedFix" xml:space="preserve">
+    <value>Remove user-scalable=no and maximum-scale from the viewport meta tag: width=device-width, initial-scale=1 is enough.</value>
+  </data>
+  <data name="ScanFindingAriaMisused" xml:space="preserve">
+    <value>Elements whose ARIA roles or attributes don't fit them: {0}</value>
+  </data>
+  <data name="ScanFindingAriaMisusedWhy" xml:space="preserve">
+    <value>Wrong ARIA tells a screen reader something an element isn't, such as a menu without items, or a hidden part that can still get the focus, which is worse than no ARIA at all.</value>
+  </data>
+  <data name="ScanFindingAriaMisusedFix" xml:space="preserve">
+    <value>Prefer the native element, or the Bit.BlazorUI component that already has the right roles, and use only the ARIA roles and attributes that are valid where they are, with the children and parents they require.</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmall" xml:space="preserve">
+    <value>Buttons and links too small or too close together to tap: {0}</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallWhy" xml:space="preserve">
+    <value>Targets under 24 by 24 pixels, or packed together, are hard to hit with a finger, above all for people whose hands shake.</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallFix" xml:space="preserve">
+    <value>Make buttons and links at least 24 by 24 CSS pixels with space between them, for example with the theme's control sizes ($bit-size-control-md).</value>
+  </data>
+  <data name="ScanFindingStructureUnclear" xml:space="preserve">
+    <value>Headings, lists or tables that don't say how the page is built: {0}</value>
+  </data>
+  <data name="ScanFindingStructureUnclearWhy" xml:space="preserve">
+    <value>Screen reader users move through a page by its headings, lists, tables and landmarks; skipped heading levels, fake lists and tables without headers leave them lost.</value>
+  </data>
+  <data name="ScanFindingStructureUnclearFix" xml:space="preserve">
+    <value>Use headings in order (one h1, then h2, h3...), real ul, ol and li for lists, th for table headers, and one main landmark a page; on BitText, its Element parameter sets the heading level.</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigation" xml:space="preserve">
+    <value>Parts of the page that are hard to use with a keyboard: {0}</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationWhy" xml:space="preserve">
+    <value>People who can't use a mouse move with Tab: a tabindex above 0 jumbles that order, and without a way to skip the menu they tab through it on every page.</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationFix" xml:space="preserve">
+    <value>Don't use a tabindex above 0, add a skip link to the main content, give frames a title, and keep access keys unique.</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailed" xml:space="preserve">
+    <value>Lighthouse's {0} accessibility check fails</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse found something on these pages that keeps some people from using them, which bit Fabric has no words of its own for yet.</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedFix" xml:space="preserve">
+    <value>Open these pages in Chrome, run Lighthouse from DevTools, and do what its {0} check lists.</value>
+  </data>
+  <data name="MonitoringStepTypeTheAddress" xml:space="preserve">
+    <value>Type your app's address</value>
+  </data>
+  <data name="MonitoringStepApproveInYourApp" xml:space="preserve">
+    <value>Approve bit Fabric in your app</value>
+  </data>
+  <data name="MonitoringStepSeeEveryPart" xml:space="preserve">
+    <value>See every part of it, live</value>
+  </data>
+  <data name="MonitoringShowProjects" xml:space="preserve">
+    <value>Show projects</value>
+  </data>
+  <data name="MonitoringSearchProjects" xml:space="preserve">
+    <value>Search by name or address</value>
+  </data>
+  <data name="MonitoringNoProjectMatches" xml:space="preserve">
+    <value>No project matches</value>
+  </data>
+  <data name="MonitoringShowAllProjects" xml:space="preserve">
+    <value>Show all projects</value>
+  </data>
+  <data name="MonitoringWhatBitFabricReads" xml:space="preserve">
+    <value>What bit Fabric reads</value>
+  </data>
+  <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
+    <value>Whether each part of your app works: the database, email, SMS, push, background jobs, AI and the rest</value>
+  </data>
+  <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
+    <value>How long each part takes to answer</value>
+  </data>
+  <data name="MonitoringReadsNeverYourData" xml:space="preserve">
+    <value>Never your data, your users or your code</value>
+  </data>
+  <data name="MonitoringReadsNeverErrorDetails" xml:space="preserve">
+    <value>Never error details: they stay in your app</value>
+  </data>
+  <data name="MonitoringReadsDisconnectAnyTime" xml:space="preserve">
+    <value>You can disconnect it any time, from the project's Settings here or from your app's Settings, under Sessions.</value>
+  </data>
+  <data name="MonitoringStopFollowing" xml:space="preserve">
+    <value>Stop following</value>
+  </data>
+  <data name="MonitoringUnfollowed" xml:space="preserve">
+    <value>You won't get this page's notifications anymore.</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoad" xml:space="preserve">
+    <value>The project didn't load</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoadHelp" xml:space="preserve">
+    <value>bit Fabric's server didn't answer. Check your connection, then try again.</value>
+  </data>
+  <data name="MonitoringLastReportSaid" xml:space="preserve">
+    <value>Below is what its last report said, at {0}.</value>
+  </data>
+  <data name="MonitoringConnectionNoApproval" xml:space="preserve">
+    <value>bit Fabric has no approval for this app.</value>
+  </data>
+  <data name="MonitoringConnectionApprovalExpired" xml:space="preserve">
+    <value>The approval has expired.</value>
+  </data>
+  <data name="MonitoringConnectionRefused" xml:space="preserve">
+    <value>Your app refused bit Fabric's approval.</value>
+  </data>
+  <data name="MonitoringConnectionApproverLostAccess" xml:space="preserve">
+    <value>The person who approved bit Fabric no longer has permission to see your app's health report.</value>
+  </data>
+  <data name="MonitoringConnectionRenewRefused" xml:space="preserve">
+    <value>Your app refused to renew bit Fabric's approval ({0}).</value>
+  </data>
+  <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
+    <value>Your app no longer accepts bit Fabric's approval: {0}</value>
+  </data>
+  <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
+    <value>Your app no longer knows bit Fabric's approval: it was withdrawn, or your app's data was reset.</value>
+  </data>
+  <data name="MonitoringConnectionReportGone" xml:space="preserve">
+    <value>Your app no longer serves the health report bit Fabric reads. Its code may have changed.</value>
+  </data>
+  <data name="MonitoringConnectionServerError" xml:space="preserve">
+    <value>For an hour, your app's server has failed when bit Fabric renews its approval ({0}).</value>
+  </data>
+  <data name="MonitoringConnectionReportFailing" xml:space="preserve">
+    <value>For an hour, your app has failed to give bit Fabric its health report ({0}), though it says it is up.</value>
+  </data>
+  <data name="MonitoringStillCheckingUp" xml:space="preserve">
+    <value>It still checks every minute that the app is up.</value>
+  </data>
+  <data name="MonitoringTroubleshoot" xml:space="preserve">
+    <value>Troubleshoot</value>
+  </data>
+  <data name="MonitoringTroubleshootTitle" xml:space="preserve">
+    <value>Troubleshoot with your AI</value>
+  </data>
+  <data name="MonitoringTroubleshootHelp" xml:space="preserve">
+    <value>Copy this prompt into the AI that works on your app's code, such as Claude Code, Codex or Copilot. It's in English, which every AI reads.</value>
+  </data>
+  <data name="MonitoringGroupWebsites" xml:space="preserve">
+    <value>Websites</value>
+  </data>
+  <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
+    <value>The project's other sites, such as its landing page, a blog or the docs.</value>
+  </data>
+  <data name="MonitoringScansRunningNow" xml:space="preserve">
+    <value>Scans are running. You can run them again once they're done.</value>
+  </data>
+  <data name="MonitoringAppMap" xml:space="preserve">
+    <value>Checks map</value>
+  </data>
+  <data name="MonitoringAppMapAria" xml:space="preserve">
+    <value>What {0} talks to, and how each part is doing</value>
+  </data>
+  <data name="MonitoringAppMapPick" xml:space="preserve">
+    <value>Pick a part on the map to see how it has done.</value>
+  </data>
+  <data name="MonitoringAppMapLastRun" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="MonitoringAppMapTypical" xml:space="preserve">
+    <value>Typical</value>
+  </data>
+  <data name="MonitoringAppMapSlowest" xml:space="preserve">
+    <value>Slowest</value>
+  </data>
+  <data name="MonitoringAppMapLast24Hours" xml:space="preserve">
+    <value>Last 24 hours</value>
+  </data>
+  <data name="MonitoringAppMapTrouble" xml:space="preserve">
+    <value>Had trouble in {0} of {1} checks</value>
+  </data>
+  <data name="MonitoringAppMapNoTrouble" xml:space="preserve">
+    <value>No trouble in {0} checks</value>
+  </data>
+  <data name="MonitoringAppMapRan" xml:space="preserve">
+    <value>Last ran {0}</value>
+  </data>
+  <data name="MonitoringAppMapIncident" xml:space="preserve">
+    <value>Incident</value>
+  </data>
+  <data name="MonitoringAppMapHomePage" xml:space="preserve">
+    <value>Home page {0}</value>
+  </data>
+  <data name="MonitoringAppMapTalksTo" xml:space="preserve">
+    <value>Talks to</value>
+  </data>
+  <data name="MonitoringAppMapModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="MonitoringAppMapHost" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="MonitoringShowEveryPart" xml:space="preserve">
+    <value>Show every part</value>
+  </data>
+  <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
+    <value>Add a server to {0}</value>
+  </data>
+  <data name="MonitoringEachProjectsLicense" xml:space="preserve">
+    <value>Each project's license. bit prints the link that renews one, free, a month before it ends.</value>
+  </data>
+  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
+    <value>Every license of your teams</value>
+  </data>
+  <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
+    <value>No environment yet</value>
+  </data>
+  <data name="MonitoringEnvironments" xml:space="preserve">
+    <value>Environments</value>
+  </data>
+  <data name="MonitoringAddAnEnvironment" xml:space="preserve">
+    <value>Add your server</value>
+  </data>
+  <data name="MonitoringWatchItsApp" xml:space="preserve">
+    <value>Watch its app</value>
+  </data>
+  <data name="MonitoringWatchItsAppHelp" xml:space="preserve">
+    <value>Add the address of its Production or Test deployment, and approve bit Fabric in the app.</value>
+  </data>
+  <data name="MonitoringThisEnvironment" xml:space="preserve">
+    <value>This environment</value>
+  </data>
+  <data name="MonitoringEnvironmentExamples" xml:space="preserve">
+    <value>Production, Test or Staging</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironment" xml:space="preserve">
+    <value>Remove this environment</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironmentHelp" xml:space="preserve">
+    <value>bit Fabric stops watching it and deletes its history. A project goes with its last environment, unless it holds a license.</value>
+  </data>
+  <data name="MonitoringSwitchProject" xml:space="preserve">
+    <value>Switch project</value>
+  </data>
+  <data name="MonitoringFindAProject" xml:space="preserve">
+    <value>Find a project</value>
+  </data>
+  <data name="MonitoringNoProjectMatchesShort" xml:space="preserve">
+    <value>No project matches.</value>
+  </data>
+  <data name="MonitoringAllProjects" xml:space="preserve">
+    <value>All projects</value>
+  </data>
+  <data name="MonitoringAppNotWatchedYet" xml:space="preserve">
+    <value>bit Fabric doesn't watch its app yet.</value>
+  </data>
+  <data name="MonitoringEnvironmentTaken" xml:space="preserve">
+    <value>This project already has an environment named {0}.</value>
+  </data>
+  <data name="MonitoringDeployments" xml:space="preserve">
+    <value>Deployments</value>
+  </data>
+  <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+    <value>Loading the deployments</value>
+  </data>
+  <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+    <value>Every deployment bit Fabric saw, newest first, with what it changed in your app&apos;s settings.</value>
+  </data>
+  <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+    <value>No deployment yet</value>
+  </data>
+  <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+    <value>When a new version of your app goes out, it shows here: when it went out, its version, and what it changed in your app&apos;s settings.</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+    <value>bit Fabric can&apos;t see your deployments right now</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+    <value>It reads each deployment, and your app&apos;s settings after it, with the approval your app gave it. Reconnect it on the Settings tab, and your next deployment shows here.</value>
+  </data>
+  <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+    <value>bit Fabric can&apos;t read your app right now, so a new deployment won&apos;t show here until it&apos;s reconnected on the Settings tab.</value>
+  </data>
+  <data name="MonitoringGoToSettings" xml:space="preserve">
+    <value>Go to Settings</value>
+  </data>
+  <data name="MonitoringRunningNow" xml:space="preserve">
+    <value>Running now</value>
+  </data>
+  <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+    <value>Template upgraded</value>
+  </data>
+  <data name="MonitoringOneSettingChanged" xml:space="preserve">
+    <value>1 setting changed</value>
+  </data>
+  <data name="MonitoringSettingsChanged" xml:space="preserve">
+    <value>{0} settings changed</value>
+  </data>
+  <data name="MonitoringNoSettingChanged" xml:space="preserve">
+    <value>No setting changed</value>
+  </data>
+  <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+    <value>Your app&apos;s settings are the same as before it.</value>
+  </data>
+  <data name="MonitoringSettingsNotRead" xml:space="preserve">
+    <value>Settings not read</value>
+  </data>
+  <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+    <value>bit Fabric has no settings of your app from right after this deployment: it saw it before it read an app&apos;s settings, or couldn&apos;t read them then.</value>
+  </data>
+  <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+    <value>First settings read</value>
+  </data>
+  <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+    <value>These are the first settings bit Fabric read from your app, so there was nothing before them to compare them with.</value>
+  </data>
+  <data name="MonitoringWhatChanged" xml:space="preserve">
+    <value>What changed</value>
+  </data>
+  <data name="MonitoringShowItsSettings" xml:space="preserve">
+    <value>Show all its settings</value>
+  </data>
+  <data name="MonitoringHideItsSettings" xml:space="preserve">
+    <value>Hide its settings</value>
+  </data>
+  <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+    <value>Show older deployments</value>
+  </data>
+  <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+    <value>{0} turned on</value>
+  </data>
+  <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+    <value>{0} turned off</value>
+  </data>
+  <data name="MonitoringSettingOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="MonitoringSettingOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="MonitoringSettingNotSet" xml:space="preserve">
+    <value>Not set</value>
+  </data>
+  <data name="MonitoringSettingNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+    <value>Changed in this deployment</value>
+  </data>
+  <data name="MonitoringADayAgo" xml:space="preserve">
+    <value>a day ago</value>
+  </data>
+  <data name="MonitoringDaysAgo" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="MonitoringAppVersion" xml:space="preserve">
+    <value>App version</value>
+  </data>
+  <data name="MonitoringCommit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="MonitoringTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="MonitoringSettingOption" xml:space="preserve">
+    <value>{0} option</value>
+  </data>
+  <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+    <value>Deployment</value>
+  </data>
+  <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+    <value>Rendering</value>
+  </data>
+  <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+    <value>Caching</value>
+  </data>
+  <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+    <value>Apps and stores</value>
+  </data>
+  <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+    <value>Telemetry</value>
+  </data>
+  <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+    <value>Template version</value>
+  </data>
+  <data name="MonitoringSettingStartedAt" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+    <value>.NET version</value>
+  </data>
+  <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+    <value>Blazor mode</value>
+  </data>
+  <data name="MonitoringSettingPrerender" xml:space="preserve">
+    <value>Pre-rendering</value>
+  </data>
+  <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+    <value>Service worker&apos;s file list</value>
+  </data>
+  <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+    <value>Output caching</value>
+  </data>
+  <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+    <value>CDN edge caching</value>
+  </data>
+  <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+    <value>Purging Cloudflare&apos;s cache</value>
+  </data>
+  <data name="MonitoringSettingHsts" xml:space="preserve">
+    <value>Strict-Transport-Security (HSTS)</value>
+  </data>
+  <data name="MonitoringSettingCsp" xml:space="preserve">
+    <value>Content-Security-Policy</value>
+  </data>
+  <data name="MonitoringSettingRateLimits" xml:space="preserve">
+    <value>Rate limit policies</value>
+  </data>
+  <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+    <value>Two-factor sign-in for everyone</value>
+  </data>
+  <data name="MonitoringSettingPasskeys" xml:space="preserve">
+    <value>Passkeys</value>
+  </data>
+  <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+    <value>Anyone can sign up</value>
+  </data>
+  <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+    <value>Languages offered</value>
+  </data>
+  <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+    <value>Default language</value>
+  </data>
+  <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+    <value>App Store id</value>
+  </data>
+  <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+    <value>Google Play id</value>
+  </data>
+  <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+    <value>Microsoft Store id</value>
+  </data>
+  <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+    <value>Minimum Android version</value>
+  </data>
+  <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+    <value>Minimum iOS version</value>
+  </data>
+  <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+    <value>Minimum macOS version</value>
+  </data>
+  <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+    <value>Minimum Windows version</value>
+  </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>Minimum Linux version</value>
+  </data>
+  <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+    <value>Minimum web version</value>
+  </data>
+  <data name="MonitoringSettingSampling" xml:space="preserve">
+    <value>Sampling</value>
+  </data>
+  <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+    <value>Logs the dashboard keeps</value>
+  </data>
+  <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+    <value>Traces the dashboard keeps</value>
+  </data>
+  <data name="MonitoringSettingOtlp" xml:space="preserve">
+    <value>OTLP exporter</value>
+  </data>
+  <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+    <value>Azure Monitor</value>
+  </data>
+  <data name="MonitoringSettingSentry" xml:space="preserve">
+    <value>Sentry</value>
+  </data>
+</root>

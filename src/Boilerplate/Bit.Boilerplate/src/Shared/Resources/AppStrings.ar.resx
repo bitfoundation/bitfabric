@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>لا يتطابق '{0}' و'{1}'</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>حقل {0} ليس عنوان بريد إلكتروني صالحًا</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>يجب أن تكون قيمة Length في MaxLengthAttribute أكبر من صفر. استخدم MaxLength() بدون معاملات للإشارة إلى أن السلسلة أو المصفوفة يمكن أن تكون بأقصى طول مسموح.</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>يجب أن يكون حقل {0} من نوع سلسلة أو مصفوفة بطول أقصى '{1}'</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>يجب أن يكون حقل {0} من نوع سلسلة أو مصفوفة بطول أدنى '{1}'</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>يجب أن يكون حقل {0} بين {1} و{2}</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>حقل {0} مطلوب</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>حقل {0} ليس رقم هاتف صالحًا</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>طلب غير صالح</value>
@@ -191,18 +166,6 @@
   <data name="All" xml:space="preserve">
     <value>الكل</value>
   </data>
-  <data name="Alphabetical" xml:space="preserve">
-    <value>أ-ي</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>مكتمل</value>
-  </data>
-  <data name="Date" xml:space="preserve">
-    <value>التاريخ</value>
-  </data>
-  <data name="SettingsPageTitle" xml:space="preserve">
-    <value>الإعدادات</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>الإعدادات</value>
   </data>
@@ -221,39 +184,8 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>الملف الشخصي</value>
   </data>
-  <data name="ProfileSubtitle" xml:space="preserve">
-    <value>تحرير بيانات ملفك الشخصي</value>
-  </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>تم إرسال رمز تغيير البريد الإلكتروني إليك</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>تم إرسال رمز تغيير رقم الهاتف إليك</value>
-  </data>
-  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>تم إرسال الرمز إليك</value>
-  </data>
-  <data name="SessionsTitle" xml:space="preserve">
-    <value>الجلسات</value>
-  </data>
-  <data name="SessionsSubtitle" xml:space="preserve">
-    <value>جلساتك النشطة عبر أجهزة متعددة</value>
-  </data>
-  <data name="CurrentSession" xml:space="preserve">
-    <value>الجلسة الحالية</value>
-  </data>
-  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>من {0} أجهزة مسموح بها للميزات الكاملة، لقد استخدمت {1}.
-بعد الوصول إلى {0}، ستكون تسجيلات الدخول الإضافية بميزات مخفضة</value>
-  </data>
-  <data name="OtherSessions" xml:space="preserve">
-    <value>جلسات أخرى</value>
-  </data>
   <data name="TryRemovingOtherSessions" xml:space="preserve">
     <value>جرب إزالة جلسات أخرى</value>
-  </data>
-  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
-    <value>تم إزالة الجلسة بنجاح</value>
   </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
@@ -271,33 +203,9 @@
     <data name="Close" xml:space="preserve">
     <value>إغلاق</value>
   </data>
-    <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>تسجيل الدخول باستخدام مفتاح مرور</value>
-  </data>
-    <data name="OpenGmail" xml:space="preserve">
-    <value>فتح Gmail</value>
-  </data>
-    <data name="OpenOutlook" xml:space="preserve">
-    <value>فتح Outlook</value>
-  </data>
-    <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>بالتسجيل، أنت توافق على</value>
-  </data>
   <!--#if (signalR == true) -->
   <data name="SystemPromptsTitle" xml:space="preserve">
     <value>تلقينات النظام</value>
-  </data>
-  <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>عرض تلقينات النظام للدردشة الآلية هنا</value>
-  </data>
-  <data name="PromptKindSupport" xml:space="preserve">
-    <value>الدعم</value>
-  </data>
-  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
-    <value>تحليل صورة المنتج</value>
-  </data>
-  <data name="PushNotificationJob" xml:space="preserve">
-    <value>مهمة إشعارات الدفع</value>
   </data>
   <!--#endif-->
   <!--#if (offlineDb == true) -->
@@ -323,47 +231,17 @@
   <data name="Terms" xml:space="preserve">
     <value>الشروط</value>
   </data>
-  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
-    <value>تم تحديث الملف الشخصي بنجاح</value>
-  </data>
-  <data name="ConfirmPassword" xml:space="preserve">
-    <value>تأكيد كلمة المرور</value>
-  </data>
-  <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>تأكيد كلمة المرور الجديدة</value>
-  </data>
   <data name="Email" xml:space="preserve">
     <value>البريد الإلكتروني</value>
   </data>
-  <data name="NewEmail" xml:space="preserve">
-    <value>البريد الإلكتروني الجديد</value>
-  </data>
-  <data name="NewEmailPlaceholder" xml:space="preserve">
-    <value>أدخل البريد الإلكتروني الجديد</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>الهاتف</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>رقم الهاتف</value>
-  </data>
-  <data name="NewPhoneNumber" xml:space="preserve">
-    <value>رقم الهاتف الجديد</value>
-  </data>
-  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
-    <value>أدخل رقم الهاتف الجديد</value>
   </data>
   <data name="GoBack" xml:space="preserve">
     <value>رجوع</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>كلمة المرور</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>أدخل كلمة المرور</value>
-  </data>
-  <data name="ImageCouldNotBeFound" xml:space="preserve">
-    <value>تعذر العثور على الصورة</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>خطأ</value>
@@ -373,9 +251,6 @@
   </data>
   <data name="BirthDate" xml:space="preserve">
     <value>تاريخ الميلاد</value>
-  </data>
-  <data name="BirthDateInFuture" xml:space="preserve">
-    <value>لا يمكن أن يكون تاريخ الميلاد في المستقبل.</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>اسم المستخدم</value>
@@ -392,14 +267,8 @@
   <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>يجب تقديم البريد الإلكتروني أو رقم الهاتف</value>
   </data>
-  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>يجب تقديم اسم المستخدم أو البريد الإلكتروني أو رقم الهاتف</value>
-  </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
     <value>يجب أن تكون مسجل الدخول للمتابعة</value>
-  </data>
-  <data name="InvalidUserCredentials" xml:space="preserve">
-    <value>بيانات اعتماد المستخدم غير صالحة</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>العنوان</value>
@@ -422,92 +291,17 @@
   <data name="BackToHome" xml:space="preserve">
     <value>العودة إلى الرئيسية</value>
   </data>
-  <data name="UserLockedOut" xml:space="preserve">
-    <value>المستخدم محظور. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>المستخدم غير مؤكد</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>المستخدم غير موجود</value>
-  </data>
-  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
-    <value>هذا البريد الإلكتروني أو رقم الهاتف مستخدم بالفعل</value>
-  </data>
-  <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>لا يمكن استخدام عناوين خدمات البريد الإلكتروني المؤقتة. يُرجى استخدام عنوان بريد إلكتروني تحتفظ به.</value>
-  </data>
   <data name="Add" xml:space="preserve">
     <value>إضافة</value>
   </data>
   <data name="Token" xml:space="preserve">
     <value>الرمز</value>
   </data>
-  <data name="InvalidToken" xml:space="preserve">
-    <value>رمز غير صالح</value>
-  </data>
-  <data name="ExpiredToken" xml:space="preserve">
-    <value>رمز منتهي الصلاحية</value>
-  </data>
-  <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>لديك حساب بالفعل؟</value>
-  </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>لديك رمز بالفعل؟</value>
-  </data>
-  <data name="ConfirmEmailHeaderText" xml:space="preserve">
-    <value>عنوان البريد الإلكتروني</value>
-  </data>
-  <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>لقد أرسلنا رمز التأكيد إلى عنوان بريدك الإلكتروني</value>
-  </data>
-  <data name="ConfirmPageTitle" xml:space="preserve">
-    <value>تأكيد</value>
-  </data>
-  <data name="ConfirmTitle" xml:space="preserve">
-    <value>تأكيد حسابك</value>
-  </data>
-  <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>يرجى تأكيد بريدك الإلكتروني بكتابة الرمز هنا</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>أدخل عنوان البريد الإلكتروني</value>
   </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>الكود</value>
-  </data>
-  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
-    <value>تأكيد عنوان البريد الإلكتروني</value>
-  </data>
-  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>تم تأكيد عنوان بريدك الإلكتروني ({0})</value>
-  </data>
-  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>يمكنك الآن تسجيل الدخول بحسابك</value>
-  </data>
-  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
-    <value>رقم الهاتف</value>
-  </data>
-  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>لقد أرسلنا رمز التأكيد إلى هاتفك</value>
-  </data>
-  <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>يرجى تأكيد رقم هاتفك بكتابة الرمز هنا</value>
-  </data>
   <data name="PhoneNumberPlaceholder" xml:space="preserve">
     <value>أدخل رقم الهاتف</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>الكود</value>
-  </data>
-  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
-    <value>تأكيد رقم الهاتف</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>ألم تتلق الرمز على هاتفك؟</value>
-  </data>
-  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>إعادة إرسال الكود</value>
   </data>
   <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
     <value>إرسال عبر واتساب</value>
@@ -542,50 +336,11 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>لا يوجد حساب تيليجرام لهذا الرقم.</value>
   </data>
-  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>تم تأكيد رقم هاتفك ({0})</value>
-  </data>
-  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>يمكنك الآن تسجيل الدخول بحسابك</value>
-  </data>
-  <data name="AccountTitle" xml:space="preserve">
-    <value>الحساب</value>
-  </data>
-  <data name="AccountSubtitle" xml:space="preserve">
-    <value>تغيير بريد الحساب الإلكتروني أو رقم الهاتف أو إعدادات كلمة المرور الخالية</value>
-  </data>
-  <data name="DeleteAccount" xml:space="preserve">
-    <value>حذف الحساب</value>
-  </data>
-  <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>هل أنت متأكد من رغبتك في حذف حسابك؟</value>
-  </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>ليس لديك حساب؟</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>تحرير</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
     <value>حدث خطأ أثناء رفع الملف</value>
-  </data>
-  <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>نسيت كلمة المرور</value>
-  </data>
-  <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>نسيت كلمة المرور</value>
-  </data>
-  <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>يرجى إدخال عنوان بريدك الإلكتروني أو رقم هاتفك حتى نتمكن من إرسال رمز إعادة تعيين كلمة المرور إليك</value>
-  </data>
-  <data name="GenderMale" xml:space="preserve">
-    <value>ذكر</value>
-  </data>
-  <data name="GenderOther" xml:space="preserve">
-    <value>آخر</value>
-  </data>
-  <data name="GoToToday" xml:space="preserve">
-    <value>الانتقال إلى اليوم</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>كل ما تراه هنا يعمل بالفعل، على الويب وأندرويد وiOS وويندوز وماك ولينكس. اجعله لك وانشره.</value>
@@ -629,92 +384,14 @@
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate، على الويب وأندرويد وiOS وويندوز وmacOS ولينكس، وكل شيء فيه يعمل بالفعل.</value>
   </data>
-  <data name="NewPassword" xml:space="preserve">
-    <value>كلمة المرور الجديدة</value>
-  </data>
-  <data name="OldPassword" xml:space="preserve">
-    <value>كلمة المرور القديمة</value>
-  </data>
-  <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>ألم تتلق البريد الإلكتروني؟</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>أو</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>إزالة</value>
   </data>
-  <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>إعادة إرسال الكود</value>
-  </data>
-  <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>إعادة تعيين كلمة المرور</value>
-  </data>
-  <data name="ResetPassword" xml:space="preserve">
-    <value>إعادة تعيين كلمة المرور</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>إعادة تعيين كلمة المرور</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>لقد أرسلنا رمزًا إلى هاتفك أو بريدك الإلكتروني</value>
-  </data>
-  <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>يرجى تقديم الرمز مع كلمة المرور الجديدة هنا</value>
-  </data>
-  <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>تعيين كلمة المرور</value>
-  </data>
-  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>تم إعادة تعيين كلمة المرور الخاصة بك</value>
-  </data>
-  <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>يمكنك الآن تسجيل الدخول بكلمة مرورك</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>لديك رمز إعادة تعيين كلمة مرور بالفعل؟</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>حفظ</value>
-  </data>
-  <data name="SignInPageTitle" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="SignInPanelTitle" xml:space="preserve">
-    <value>مرحبًا بك</value>
-  </data>
-  <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>سجّل الدخول للمتابعة</value>
-  </data>
-  <data name="Continue" xml:space="preserve">
-    <value>متابعة</value>
-  </data>
-  <data name="GoogleSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ Google</value>
-  </data>
-  <data name="FacebookSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ Facebook</value>
-  </data>
-  <data name="GitHubSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ GitHub</value>
-  </data>
-  <data name="TwitterSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ Twitter (X)</value>
-  </data>
-  <data name="AppleSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ Apple</value>
-  </data>
-  <data name="GoogleSignUpButtonText" xml:space="preserve">
-    <value>التسجيل بـ Google</value>
-  </data>
-  <data name="AppleSignUpButtonText" xml:space="preserve">
-    <value>التسجيل بـ Apple</value>
-  </data>
-  <data name="KeycloakSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ SSO المؤسسي</value>
-  </data>
-  <data name="AzureEntraSignInButtonText" xml:space="preserve">
-    <value>تسجيل الدخول بـ Azure Entra</value>
   </data>
   <data name="SignOut" xml:space="preserve">
     <value>تسجيل الخروج</value>
@@ -725,23 +402,8 @@
   <data name="SignUp" xml:space="preserve">
     <value>إنشاء حساب</value>
   </data>
-  <data name="SignUpPageTitle" xml:space="preserve">
-    <value>التسجيل</value>
-  </data>
-  <data name="SignUpPanelTitle" xml:space="preserve">
-    <value>ابدأ اليوم</value>
-  </data>
-  <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>إنشاء حساب جديد باستخدام</value>
-  </data>
-  <data name="Submit" xml:space="preserve">
-    <value>إرسال</value>
-  </data>
   <data name="UploadNewImage" xml:space="preserve">
     <value>اسحب أو اختر صورة</value>
-  </data>
-  <data name="SelectBirthDate" xml:space="preserve">
-    <value>اختر تاريخ ميلادك</value>
   </data>
   <data name="Action" xml:space="preserve">
     <value>الإجراء</value>
@@ -752,14 +414,8 @@
   <data name="Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
-  <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>تحقق من مجلد البريد غير المرغوب فيه/المزعج إذا لم تجده في البريد الوارد</value>
-  </data>
   <data name="Color" xml:space="preserve">
     <value>اللون</value>
-  </data>
-  <data name="CustomColor" xml:space="preserve">
-    <value>لون مخصص</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>حذف</value>
@@ -782,227 +438,17 @@
   <data name="YouAreSignedInAs" xml:space="preserve">
     <value>أنت مسجل الدخول كـ</value>
   </data>
-  <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>نسيت كلمة المرور؟</value>
-  </data>
-  <data name="GenderFemale" xml:space="preserve">
-    <value>أنثى</value>
-  </data>
-  <data name="RememberMe" xml:space="preserve">
-    <value>تذكرني؟</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>نسخ</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>تم النسخ</value>
   </data>
-  <data name="TfaTitle" xml:space="preserve">
-    <value>مصادقة عاملين</value>
-  </data>
-  <data name="TfaSubtitle" xml:space="preserve">
-    <value>إدارة مصادقة الحساب متعددة العوامل</value>
-  </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>كود 2FA</value>
-  </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
     <value>كود الاسترداد</value>
   </data>
-  <data name="TfaPanelTitle" xml:space="preserve">
-    <value>مصادقة عاملين</value>
-  </data>
-  <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>احصل على كود جديد من تطبيق المصادقة أو استخدم كود الاسترداد الخاص بك</value>
-  </data>
-  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
-    <value>جرب طريقة أخرى</value>
-  </data>
-  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>يمكنك الحصول على كود جديد عبر بريدك الإلكتروني أو هاتفك</value>
-  </data>
-  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
-    <value>الحصول على الكود</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>يجب أن تعطل 2FA حتى يتم التحقق من رمز 2FA بناءً على المفتاح المشترك الجديد عند إعادة تعيين مفتاح 2FA المشترك</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>لم يتم تقديم رمز 2FA في الطلب. يلزم رمز 2FA صالح لتفعيل 2FA</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>كان رمز 2FA المقدم في الطلب غير صالح. يلزم رمز 2FA صالح لتفعيل 2FA</value>
-  </data>
-  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>إعداد تطبيق المصادقة</value>
-  </data>
-  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>لاستخدام تطبيق مصادقة، اتبع الخطوات التالية:</value>
-  </data>
-  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>قم بتنزيل تطبيق مصادقة عاملين مثل Google Authenticator لـ {0} و {1}</value>
-  </data>
-  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>امسح/انقر على رمز QR أو أدخل المفتاح التالي في تطبيق المصادقة عاملين (المسافات وحساسية الأحرف غير مهمة):</value>
-  </data>
-  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>بعد مسح رمز QR أو إدخال المفتاح أعلاه، سيوفر تطبيق المصادقة عاملين كودًا فريدًا. أدخل الكود في مربع التأكيد أدناه</value>
-  </data>
-  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>لأسباب أمنية، سيتم تسجيل خروجك من جميع أجهزتك، بما في ذلك هذا الجهاز، خلال بضع دقائق. يُرجى تسجيل الدخول مرة أخرى.</value>
-  </data>
-  <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>تغيير كلمة المرور</value>
-  </data>
-  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>تم تغيير كلمة المرور الخاصة بك بنجاح.</value>
-  </data>
-  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>تم تفعيل المصادقة عاملين</value>
-  </data>
-  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>تم تعطيل المصادقة عاملين</value>
-  </data>
-  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
-    <value>كود التحقق:</value>
-  </data>
-  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
-    <value>التحقق</value>
-  </data>
-  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
-    <value>إظهار رمز QR والمفتاح</value>
-  </data>
-  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
-    <value>الاسترداد</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>لا توجد أكواد استرداد متبقية</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>يجب إنشاء مجموعة جديدة من أكواد الاسترداد قبل تسجيل الدخول بكود استرداد</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>تبقى كود استرداد واحد</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>يمكنك إنشاء مجموعة جديدة من أكواد الاسترداد</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>تبقى {0} أكواد استرداد</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>يجب عليك إنشاء مجموعة جديدة من أكواد الاسترداد</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>إنشاء أكواد استرداد جديدة لا يغير المفاتيح المستخدمة في تطبيقات المصادقة. إذا كنت ترغب في تغيير المفتاح المستخدم في تطبيق مصادقة، قم بإعادة تعيين مفاتيح المصادقة في علامة التبويب التالية</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>إنشاء أكواد استرداد</value>
-  </data>
-  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
-    <value>ضع هذه الأكواد في مكان آمن</value>
-  </data>
-  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>إذا فقدت جهاز المصادقة وليس لديك أكواد الاسترداد، ستفقد الوصول إلى حسابك</value>
-  </data>
-  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>أكواد الاسترداد:</value>
-  </data>
-  <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>المصادقة</value>
-  </data>
-  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>إذا أعدت تعيين مفتاح المصادقة، لن يعمل تطبيق المصادقة حتى تعيد تهيئته</value>
-  </data>
-  <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>هذه العملية تعطل 2FA حتى تتحقق من تطبيق المصادقة. إذا لم تكمل تهيئة تطبيق المصادقة، قد تفقد الوصول إلى حسابك</value>
-  </data>
-  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
-    <value>إعادة تعيين مفتاح المصادقة</value>
-  </data>
-  <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>تعطيل</value>
-  </data>
-  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>هذا الإجراء يعطل 2FA فقط</value>
-  </data>
-  <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>تعطيل 2FA لا يغير المفاتيح المستخدمة في تطبيقات المصادقة. إذا كنت ترغب في تغيير المفتاح المستخدم في تطبيق مصادقة، قم بإعادة تعيين مفاتيح المصادقة في علامة التبويب السابقة</value>
-  </data>
-  <data name="TfaDisable2faButtonText" xml:space="preserve">
-    <value>تعطيل 2FA</value>
-  </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>تم إنشاء رمز 2FA وإرساله إليك</value>
-  </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} هو كودك في Boilerplate</value>
-  </data>
-  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبت بريد التأكيد بالفعل. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبت رسالة التأكيد SMS بالفعل. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبت رمز إعادة تعيين كلمة المرور بالفعل. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبت OTP بالفعل. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبت رمز وصول مرتفع بالفعل. جرب مرة أخرى بعد {0}</value>
-  </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
-  </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>قم بالتحقق من {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>أكد {0} الخاص بك بإدخال الرمز المرسل إلى {1}</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>الرمز</value>
-  </data>
-  <data name="OtpResendMessage" xml:space="preserve">
-    <value>لم تتلقَ الرمز؟</value>
-  </data>
-  <data name="Resend" xml:space="preserve">
-    <value>إعادة الإرسال</value>
-  </data>
-  <data name="SendOtpButtonText" xml:space="preserve">
-    <value>إرسال OTP</value>
-  </data>
-  <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>إرسال الرابط السحري ورمز OTP</value>
-  </data>
-  <data name="SignInByPassword" xml:space="preserve">
-    <value>استخدام كلمة المرور</value>
-  </data>
-  <data name="SignInByOtp" xml:space="preserve">
-    <value>استخدام OTP</value>
-  </data>
-  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>قدّم كلمة المرور أو OTP</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>لقد طلبتَ بريد رمز التحقق بخطوتين بالفعل. حاولَ مرةً أخرى بعد {0}.</value>
-  </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="OtpShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} هو رمزك في Boilerplate.</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>متصل</value>
@@ -1026,46 +472,13 @@
     <value>حول</value>
   </data>
   <!--#if (sample == true || offlineDb == true) -->
-  <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>إضافة مهمة</value>
-  </data>
-  <data name="NoTodos" xml:space="preserve">
-    <value>لا توجد مهام بعد</value>
-  </data>
-  <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>البحث في المهام...</value>
-  </data>
-  <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على عنصر المهمة</value>
-  </data>
-  <data name="TodoPageTitle" xml:space="preserve">
-    <value>مهمة</value>
-  </data>
   <data name="Todo" xml:space="preserve">
     <value>مهمة</value>
   </data>
-  <data name="DeleteTodoItem" xml:space="preserve">
-    <value>حذف عنصر المهمة</value>
-  </data>
-  <data name="SortAscending" xml:space="preserve">
-    <value>ترتيب تصاعدي</value>
-  </data>
-  <data name="SortDescending" xml:space="preserve">
-    <value>ترتيب تنازلي</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
-  <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على كيان الفئة</value>
-  </data>
-  <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على كيان المنتج</value>
-  </data>
   <data name="Category" xml:space="preserve">
     <value>فئة</value>
-  </data>
-  <data name="AltText" xml:space="preserve">
-    <value>النص البديل</value>
   </data>
   <!--#endif -->
     <data name="Of" xml:space="preserve">
@@ -1078,167 +491,33 @@
   <data name="AdminPanel" xml:space="preserve">
     <value>لوحة الإدارة</value>
   </data>
-  <data name="AddProduct" xml:space="preserve">
-    <value>إضافة منتج</value>
-  </data>
-  <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>ابحث في اسم المنتج والفئة والوصف هنا...</value>
-  </data>
-  <data name="SelectCategory" xml:space="preserve">
-    <value>اختر الفئة</value>
-  </data>
-  <data name="EditCategory" xml:space="preserve">
-    <value>تعديل الفئة</value>
-  </data>
-  <data name="AddCategory" xml:space="preserve">
-    <value>فئة جديدة</value>
-  </data>
-  <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>الفئات</value>
-  </data>
-  <data name="EnterCategoryName" xml:space="preserve">
-    <value>أدخل اسم الفئة</value>
-  </data>
-  <data name="EnterProductName" xml:space="preserve">
-    <value>أدخل اسم المنتج</value>
-  </data>
-  <data name="ProductsPageTitle" xml:space="preserve">
-    <value>المنتجات</value>
-  </data>
   <data name="Categories" xml:space="preserve">
     <value>الفئات</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>المنتجات</value>
   </data>
-  <data name="CategoryNotEmpty" xml:space="preserve">
-    <value>تحتوي هذه الفئة على بعض المنتجات، لذا لا يمكنك حذفها</value>
-  </data>
-  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>هل أنت متأكد من رغبتك في حذف المنتج {0}؟</value>
-  </data>
-  <data name="DeleteProduct" xml:space="preserve">
-    <value>حذف المنتج</value>
-  </data>
-  <data name="EditProduct" xml:space="preserve">
-    <value>تعديل المنتج {0}</value>
-  </data>
-  <data name="DuplicateProductName" xml:space="preserve">
-    <value>اسم منتج مكرر</value>
-  </data>
-  <data name="DuplicateCategoryName" xml:space="preserve">
-    <value>فئة مكررة {0}</value>
-  </data>
-  <data name="DashboardPageTitle" xml:space="preserve">
-    <value>لوحة التحكم</value>
-  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
-  <data name="DashboardSubtitle" xml:space="preserve">
-    <value>إليك بيانات التحليل الخاصة بك</value>
-  </data>
-  <data name="Resize" xml:space="preserve">
-    <value>تغيير الحجم</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>إخفاء</value>
-  </data>
-    <data name="DeleteCategory" xml:space="preserve">
-    <value>حذف الفئة</value>
-  </data>
-    <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>هل أنت متأكد من رغبتك في حذف الفئة {0}؟</value>
-  </data>
-    <data name="PresetColors" xml:space="preserve">
-    <value>ألوان جاهزة</value>
-  </data>
-    <data name="ProductCouldNotBeLoaded" xml:space="preserve">
-    <value>تعذر تحميل هذا المنتج.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (captcha == "reCaptcha") -->
-  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
-    <value>استجابة Google reCAPTCHA غير صالحة.</value>
-  </data>
-  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
-    <value>تحتاج إلى اجتياز تحدي Google reCAPTCHA.</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Sales") -->
-  <data name="SimilarProducts" xml:space="preserve">
-    <value>منتجات مشابهة</value>
-  </data>
-  <data name="Buy" xml:space="preserve">
-    <value>شراء</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>تم الشراء بنجاح!</value>
-  </data>
-    <data name="NoProductsToShow" xml:space="preserve">
-    <value>لا توجد منتجات لعرضها في الوقت الحالي.</value>
-  </data>
     <data name="SearchProducts" xml:space="preserve">
     <value>البحث عن المنتجات</value>
   </data>
-    <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
-    <value>تعذر تحميل المنتجات.</value>
-  </data>
   <!--#endif -->
-  <data name="Passwordless" xml:space="preserve">
-    <value>بدون كلمة مرور</value>
-  </data>
-  <data name="PasswordlessTitle" xml:space="preserve">
-    <value>تسجيل الدخول بدون كلمة مرور</value>
-  </data>
-  <data name="EnablePasswordless" xml:space="preserve">
-    <value>تمكين تسجيل الدخول بدون كلمة مرور</value>
-  </data>
-  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>تم تمكين تسجيل الدخول بدون كلمة مرور بنجاح</value>
-  </data>
-  <data name="DisablePasswordless" xml:space="preserve">
-    <value>تعطيل تسجيل الدخول بدون كلمة مرور</value>
-  </data>
-  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>تم تعطيل تسجيل الدخول بدون كلمة مرور بنجاح</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>مسح</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>إرسال</value>
   </data>
-  <data name="Canceled" xml:space="preserve">
-    <value>ملغى</value>
-  </data>
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>لا يوجد تطبيق على هذا الجهاز يمكنه فتح روابط {0}.</value>
   </data>
   <!--#if (signalR == true) -->
-  <data name="AiChatPanelVoiceCall" xml:space="preserve">
-    <value>مكالمة صوتية</value>
-  </data>
-  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
-    <value>بدء مكالمة صوتية</value>
-  </data>
-  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
-    <value>إنهاء المكالمة الصوتية</value>
-  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>العودة إلى المكالمة الصوتية</value>
-  </data>
-  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
-    <value>الوقت المتبقي للمكالمة الصوتية</value>
-  </data>
-  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
-    <value>انتهت المكالمة الصوتية.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
-    <value>تعذّر إرسال الرسالة إلى المكالمة.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>المساعد مشغول. حاول مرة أخرى بعد {0} ثانية.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantFailed" xml:space="preserve">
     <value>تعذّر على المساعد الرد. حاول مرة أخرى.</value>
@@ -1246,120 +525,11 @@
   <data name="AiChatTooManyRequests" xml:space="preserve">
     <value>أنت ترسل الرسائل بسرعة كبيرة. يرجى الانتظار دقيقة ثم المحاولة مرة أخرى.</value>
   </data>
-  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>اترك بيانات التواصل الخاصة بك وسيتواصل معك أحد موظفي الدعم.</value>
-  </data>
-  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
-    <value>ملخص المحادثة</value>
-  </data>
-  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
-    <value>تم تسجيل الدخول باسم</value>
-  </data>
-  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>تم إرسال طلبك بنجاح. سيتواصل معك أحد موظفي الدعم قريبًا.</value>
-  </data>
-  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
-    <value>ما الذي سيحدث</value>
-  </data>
-  <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>في انتظار ردك</value>
-  </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>البدء من جديد يحل معظم المشكلات الناتجة عن تلف البيانات المحلية.</value>
   </data>
-  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>سيتم تسجيل خروجك</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
-    <value>سيتم حذف هذه المحادثة</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
-    <value>سيُعاد تشغيل التطبيق</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
-    <value>ستنتهي المكالمة الصوتية</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
-    <value>مسح الملفات</value>
-  </data>
-  <data name="AiChatApprovalApprove" xml:space="preserve">
-    <value>موافقة</value>
-  </data>
-  <data name="AiChatApprovalDecline" xml:space="preserve">
-    <value>رفض</value>
-  </data>
-  <!--#if (module == "Sales") -->
-  <!--#if (database == "PostgreSQL" || database == "SqlServer") -->
-  <data name="AiChatProductsBestMatch" xml:space="preserve">
-    <value>الأنسب</value>
-  </data>
-  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
-    <value>خيارات مناسبة أيضًا</value>
-  </data>
-  <data name="AiChatProductsAsk" xml:space="preserve">
-    <value>اسأل</value>
-  </data>
-  <data name="AiChatProductsTellMeMore" xml:space="preserve">
-    <value>أخبرني المزيد عن {0}</value>
-  </data>
-  <!--#endif -->
-  <!--#endif -->
   <data name="AiChatPanelTitle" xml:space="preserve">
     <value>لوحة الدردشة بالذكاء الاصطناعي</value>
-  </data>
-  <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>أملِ رسالتك</value>
-  </data>
-  <data name="AiChatPanelStopDictation" xml:space="preserve">
-    <value>إيقاف الإملاء</value>
-  </data>
-  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>تم حظر الوصول إلى الميكروفون. اسمح به من الإعدادات لكي تتمكن من الإملاء.</value>
-  </data>
-  <data name="AiChatPanelDictationStopped" xml:space="preserve">
-    <value>توقف الإملاء: {0}</value>
-  </data>
-  <data name="AiChatPanelReadAloud" xml:space="preserve">
-    <value>القراءة بصوت عالٍ</value>
-  </data>
-  <data name="AiChatPanelStopReading" xml:space="preserve">
-    <value>إيقاف القراءة</value>
-  </data>
-  <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>جارٍ تحويل ما قلته إلى نص</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
-    <value>الميزات الصوتية تتطلب حساباً</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>الإملاء والقراءة بصوت عالٍ يعملان على الخادم. سجّل الدخول مرة واحدة لتتمكن من إملاء رسائلك وسماع الردود.</value>
-  </data>
-  <data name="AiChatPanelAttachImage" xml:space="preserve">
-    <value>إرفاق صورة</value>
-  </data>
-  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
-    <value>حجم الصورة أكبر من 10 ميجابايت.</value>
-  </data>
-  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
-    <value>يمكن إرفاق الصور فقط.</value>
-  </data>
-  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
-    <value>تعذّر إرفاق الصورة.</value>
-  </data>
-  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
-    <value>إرفاق الصور يتطلب حساباً</value>
-  </data>
-  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>سجّل الدخول لإرسال صورة مع رسالتك.</value>
-  </data>
-  <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>مرحبًا{0}! أنا هنا لجعل تجربة التطبيق رائعة! هل لديك سؤال أو تحتاج مساعدة؟</value>
-  </data>
-  <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>افتح صفحة إعادة تعيين كلمة المرور وأخبرني كيف تعمل</value>
-  </data>
-  <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>كيف يمكنني تثبيت إصدار PWA من التطبيق؟</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
   <!--#if (module == "Admin") -->
@@ -1370,146 +540,17 @@
   <value>لدي بعض التعليقات أود مشاركتها!</value>
   <!--#endif -->
   </data>
-  <data name="AiChatPanelPlaceholder" xml:space="preserve">
-    <value>اكتب رسالة...</value>
-  </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>تكبير</value>
   </data>
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>استعادة</value>
   </data>
-  <data name="AiChatStop" xml:space="preserve">
-    <value>إيقاف</value>
-  </data>
-  <data name="AiChatRegenerate" xml:space="preserve">
-    <value>أجب مرة أخرى</value>
-  </data>
   <data name="AiChatRetry" xml:space="preserve">
     <value>حاول مرة أخرى</value>
   </data>
-  <data name="AiChatGoodAnswer" xml:space="preserve">
-    <value>إجابة جيدة</value>
-  </data>
-  <data name="AiChatBadAnswer" xml:space="preserve">
-    <value>إجابة سيئة</value>
-  </data>
-  <data name="AiChatScrollToLatest" xml:space="preserve">
-    <value>الانتقال إلى أحدث رسالة</value>
-  </data>
-  <data name="AiChatThinking" xml:space="preserve">
-    <value>يفكر…</value>
-  </data>
-  <data name="AiChatFollowUps" xml:space="preserve">
-    <value>أسئلة مقترحة تالية</value>
-  </data>
-  <data name="AiChatListening" xml:space="preserve">
-    <value>يستمع</value>
-  </data>
-  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
-    <value>متبقٍ {0}</value>
-  </data>
-  <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} دقيقة</value>
-  </data>
-  <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} ثانية</value>
-  </data>
-  <data name="AiChatRecordingStarted" xml:space="preserve">
-    <value>جارٍ التسجيل، متبقٍ {0}</value>
-  </data>
-  <data name="AiChatCommands" xml:space="preserve">
-    <value>الأوامر</value>
-  </data>
-  <data name="AiChatRetryIn" xml:space="preserve">
-    <value>حاول مرة أخرى بعد {0}.</value>
-  </data>
-  <data name="AiChatReasoning" xml:space="preserve">
-    <value>الاستدلال</value>
-  </data>
-  <data name="AiChatReasonedFor" xml:space="preserve">
-    <value>فكّر لمدة {0}</value>
-  </data>
-  <data name="AiChatSteps" xml:space="preserve">
-    <value>الخطوات</value>
-  </data>
-  <data name="AiChatInProgress" xml:space="preserve">
-    <value>قيد التنفيذ</value>
-  </data>
-  <data name="AiChatDone" xml:space="preserve">
-    <value>تم</value>
-  </data>
-  <data name="AiChatFailed" xml:space="preserve">
-    <value>فشل</value>
-  </data>
-  <data name="AiChatSkipped" xml:space="preserve">
-    <value>تم تخطيه</value>
-  </data>
-  <data name="AiChatNotStarted" xml:space="preserve">
-    <value>لم يبدأ</value>
-  </data>
-  <data name="AiChatElapsed" xml:space="preserve">
-    <value>الوقت المنقضي</value>
-  </data>
-  <data name="AiChatToolCalls" xml:space="preserve">
-    <value>الأدوات المستخدمة</value>
-  </data>
-  <data name="AiChatDropImage" xml:space="preserve">
-    <value>أفلت الصورة لإرفاقها</value>
-  </data>
-  <data name="AiChatTooManyImages" xml:space="preserve">
-    <value>حتى {0} صور لكل رسالة</value>
-  </data>
-  <data name="AiChatToolProductSearch" xml:space="preserve">
-    <value>البحث عن المنتجات</value>
-  </data>
-  <data name="AiChatToolNavigation" xml:space="preserve">
-    <value>التنقل إلى صفحة</value>
-  </data>
-  <data name="AiChatToolThemeChange" xml:space="preserve">
-    <value>تغيير المظهر</value>
-  </data>
-  <data name="AiChatToolLanguageChange" xml:space="preserve">
-    <value>تغيير اللغة</value>
-  </data>
-  <data name="AiChatToolSignIn" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="AiChatToolErrorCheck" xml:space="preserve">
-    <value>فحص تقرير الأخطاء</value>
-  </data>
-  <data name="AiChatToolFailed" xml:space="preserve">
-    <value>فشل {0}</value>
-  </data>
-  <data name="AiChatToolDeclined" xml:space="preserve">
-    <value>تم رفض {0}</value>
-  </data>
-  <data name="AiChatToolCancelled" xml:space="preserve">
-    <value>تم إلغاء {0}</value>
-  </data>
   <!--#endif -->
   <!--#if (ads == true) -->
-  <data name="Upgrade" xml:space="preserve">
-    <value>ترقية</value>
-  </data>
-  <data name="UpgradeTitle" xml:space="preserve">
-    <value>ترقية الحساب</value>
-  </data>
-  <data name="UpgradeSubtitle" xml:space="preserve">
-    <value>لا توجد ترقية حساب هنا. هذا مجرّد عرض توضيحي للإعلانات المجزية.</value>
-  </data>
-  <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>تمت ترقية الحساب بنجاح.</value>
-  </data>
-  <data name="UpgradeFailMessage" xml:space="preserve">
-    <value>فشلت ترقية الحساب.</value>
-  </data>
-  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
-    <value>لا تتوفر إعلانات في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقاً.</value>
-  </data>
-  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
-    <value>تواجه مشكلة في مشاهدة الإعلان؟</value>
-  </data>
   <data name="UpgradeAdHaveTroublePrompt" xml:space="preserve">
     <value>أواجه مشكلة في مشاهدة الإعلانات داخل التطبيق.</value>
   </data>
@@ -1520,18 +561,6 @@
   <data name="UserGroups" xml:space="preserve">
     <value>مجموعات المستخدمين</value>
   </data>
-  <data name="RolesPageTitle" xml:space="preserve">
-    <value>إدارة مجموعات المستخدمين</value>
-  </data>
-  <data name="NoRoleMessage" xml:space="preserve">
-    <value>لا توجد مجموعات مستخدمين</value>
-  </data>
-  <data name="AddRole" xml:space="preserve">
-    <value>إضافة مجموعة مستخدمين</value>
-  </data>
-  <data name="EditRole" xml:space="preserve">
-    <value>تعديل مجموعة المستخدمين</value>
-  </data>
   <data name="NewRoleName" xml:space="preserve">
     <value>اسم مجموعة المستخدمين الجديدة</value>
   </data>
@@ -1541,25 +570,10 @@
   <data name="Features" xml:space="preserve">
     <value>الميزات</value>
   </data>
-  <data name="Quota" xml:space="preserve">
-    <value>الحصة</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>الحد الأقصى للجلسات المميزة</value>
   </data>
-  <data name="General" xml:space="preserve">
-    <value>عام</value>
-  </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>اسم مجموعة المستخدمين</value>
-  </data>
   <!--#if (notification == true || signalR == true) -->
-  <data name="RoleNotificationLabel" xml:space="preserve">
-    <value>رسالة الإشعار</value>
-  </data>
-  <data name="SendRoleNotification" xml:space="preserve">
-    <value>إرسال إشعار</value>
-  </data>
   <data name="SessionNotificationsAllowedTitle" xml:space="preserve">
     <value>الإشعارات مفعّلة في هذه الجلسة.</value>
   </data>
@@ -1581,22 +595,7 @@
   <data name="TestPushNotificationMessage" xml:space="preserve">
     <value>أرسلنا هذا الإشعار لتتأكد من وصول الإشعارات إلى هذا الجهاز. اضغط عليه لقراءة سياسة الخصوصية.</value>
   </data>
-  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
-    <value>اتصالك المباشر بالخادم يعمل؛ وصلت هذه الرسالة عبره، وستظهر التغييرات التالية بالطريقة نفسها لحظة حدوثها.</value>
-  </data>
   <!--#endif -->
-  <data name="UsersPageTitle" xml:space="preserve">
-    <value>إدارة المستخدمين</value>
-  </data>
-  <data name="DeleteRole" xml:space="preserve">
-    <value>حذف مجموعة المستخدمين</value>
-  </data>
-  <data name="DeleteUser" xml:space="preserve">
-    <value>حذف المستخدم</value>
-  </data>
-  <data name="AppVersion" xml:space="preserve">
-    <value>إصدار التطبيق</value>
-  </data>
   <data name="IP" xml:space="preserve">
     <value>IP</value>
   </data>
@@ -1615,68 +614,8 @@
   <data name="OnlineUsers" xml:space="preserve">
     <value>المستخدمون المتصلون: {0}</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>حذف الجلسة</value>
-  </data>
-  <data name="NoUserMessage" xml:space="preserve">
-    <value>لا يوجد مستخدمون</value>
-  </data>
-  <data name="NoUserSessionMessage" xml:space="preserve">
-    <value>لا توجد جلسة مستخدم</value>
-  </data>
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>يرجى اختيار مستخدم أولاً</value>
-  </data>
-  <data name="RevokeAllSessions" xml:space="preserve">
-    <value>إلغاء جميع الجلسات</value>
-  </data>
-  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
-    <value>هل أنت متأكد من إلغاء جميع جلسات {0}؟ تبقى التطبيقات المصرّح لها.</value>
-  </data>
-  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>لا يمكنك إزالة هذا المستخدم من مجموعة المسؤولين العامين.</value>
-  </data>
-  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
-    <value>لا يمكن تعديل صلاحيات المشرف الفائق.</value>
-  </data>
-  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>لا يمكن تعديل مجموعة المستخدمين {0}.</value>
-  </data>
-  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>لا يمكنك إزالة مستخدمك الخاص</value>
-  </data>
-  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>لا يمكنك إزالة هذا المستخدم المسؤول العام</value>
-  </data>
-  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>لا يمكنك إنهاء جلسات هذا المستخدم المسؤول العام</value>
-  </data>
-  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>لا يمكنك إزالة جلساتك الحالية</value>
-  </data>
-  <data name="SearchRolesPlaceholder" xml:space="preserve">
-    <value>البحث في مجموعات المستخدمين</value>
-  </data>
-  <data name="SearchUsersPlaceholder" xml:space="preserve">
-    <value>البحث عن المستخدمين</value>
-  </data>
-  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
-    <value>البحث عن المستخدمين</value>
-  </data>
-  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
-    <value>البحث في جلسات المستخدمين</value>
-  </data>
-  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
-    <value>إزالة جميع المستخدمين من مجموعة المستخدمين</value>
-  </data>
-  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>هل أنت متأكد من إزالة جميع المستخدمين من {0}؟</value>
-  </data>
-  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>رابط الصفحة</value>
-  </data>
-  <data name="InvalidPageUrl" xml:space="preserve">
-    <value>يجب أن يكون عنوان الصفحة عنوانًا نسبيًا داخل التطبيق، مثل /products.</value>
   </data>
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>غير مصرح لك</value>
@@ -1684,65 +623,14 @@
   <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
     <value>ليس لديك إذن للوصول إلى هذه الصفحة.</value>
   </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>هل هذه أول مرة هنا؟</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>سنقوم تلقائيًا بإنشاء حساب لك.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>الصورة صغيرة جدًا. الأبعاد المطلوبة الدنيا هي {0}×{1}، لكن الأبعاد الحالية هي {2}×{3}.</value>
-  </data>
-  <data name="UnsupportedImageFormat" xml:space="preserve">
-    <value>الملف المرفوع ليس صورة مدعومة.</value>
-  </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>الصورة المقدمة لا تحتوي على سيارة.</value>
-  </data>
-      <data name="AddUserToGroupTitle" xml:space="preserve">
-    <value>إضافة {0} إلى مجموعة المستخدمين هذه</value>
-  </data>
-  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
-    <value>إزالة {0} من مجموعة المستخدمين هذه</value>
-  </data>
-  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
-    <value>تحديث مجموعة المستخدمين المحددة</value>
-  </data>
-  <data name="RefreshSelectedUserTitle" xml:space="preserve">
-    <value>تحديث المستخدم المحدد</value>
-  </data>
-  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>لا توجد جلسة تطابق بحثك.</value>
-  </data>
-  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.</value>
-  </data>
-  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>فتح هذا الحساب في تطبيق المصادقة</value>
-  </data>
-  <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>رمز QR لإعداد تطبيق المصادقة</value>
-  </data>
-  <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>لم تعد هذه الجلسة صالحة. يرجى تسجيل الدخول مرة أخرى.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>إلغاء هذه الجلسة</value>
   </data>
   <data name="ImageMaxSizeErrorMessage" xml:space="preserve">
     <value>يجب ألا يزيد حجم الصورة عن {0}.</value>
   </data>
   <data name="OnlyImageFilesAllowedErrorMessage" xml:space="preserve">
     <value>يمكن استخدام ملفات الصور فقط</value>
-  </data>
-  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>هذا هو رقم هاتفك بالفعل. أدخل رقمًا مختلفًا.</value>
-  </data>
-  <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>هذا هو بريدك الإلكتروني بالفعل. أدخل بريدًا مختلفًا.</value>
-  </data>
-  <data name="MoreTabsTitle" xml:space="preserve">
-    <value>علامات تبويب أخرى</value>
   </data>
   <data name="MoreTab" xml:space="preserve">
     <value>المزيد</value>
@@ -1771,134 +659,23 @@
     <data name="ManageAllTenants" xml:space="preserve">
     <value>إدارة جميع المستأجرين</value>
   </data>
-    <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>إدارة جميع المستأجرين</value>
-  </data>
     <data name="ManageMyTenants" xml:space="preserve">
     <value>إدارة المستأجرين الخاصين بي</value>
-  </data>
-    <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>إدارة المستأجرين الخاصين بي</value>
-  </data>
-    <data name="CreateNewTenant" xml:space="preserve">
-    <value>إنشاء مستأجر جديد</value>
-  </data>
-    <data name="AddTenant" xml:space="preserve">
-    <value>إضافة مستأجر</value>
-  </data>
-    <data name="EditTenant" xml:space="preserve">
-    <value>تعديل المستأجر</value>
-  </data>
-    <data name="LeaveTenant" xml:space="preserve">
-    <value>مغادرة المستأجر</value>
-  </data>
-    <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد مغادرة المستأجر {0}؟</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
     <value>تبديل المستأجر</value>
   </data>
-    <data name="InviteUserToTenant" xml:space="preserve">
-    <value>دعوة مستخدم إلى {0}</value>
-  </data>
-    <data name="Invite" xml:space="preserve">
-    <value>دعوة</value>
-  </data>
-    <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
-    <value>تمت دعوة المستخدم بنجاح.</value>
-  </data>
-    <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>هذا المستخدم عضو بالفعل في المستأجر.</value>
-  </data>
-    <data name="DuplicateTenantName" xml:space="preserve">
-    <value>اسم المستأجر '{0}' مستخدم بالفعل.</value>
-  </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>اسم المستأجر '{0}' محجوز ولا يمكن استخدامه.</value>
-  </data>
-    <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>لم يتم العثور على المستأجر.</value>
-  </data>
-    <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>يجب أن يكون {0} اسم نطاق فرعي صالحًا يتكون من أحرف صغيرة وأرقام وشرطات (مثل my-tenant).</value>
-  </data>
-    <data name="EnterTenantName" xml:space="preserve">
-    <value>أدخل اسم المستأجر</value>
-  </data>
-    <data name="EnterTenantTitle" xml:space="preserve">
-    <value>أدخل عنوان المستأجر</value>
-  </data>
     <data name="Domain" xml:space="preserve">
     <value>النطاق</value>
-  </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>أدخل النطاق المخصص للمستأجر (مثل myapp.com)</value>
-  </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>يجب أن يكون {0} اسم نطاق صالحًا بدون مخطط أو مسار (مثل myapp.com).</value>
-  </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>النطاق '{0}' مستخدم بالفعل.</value>
-  </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>النطاق '{0}' محجوز ولا يمكن استخدامه.</value>
-  </data>
-    <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>لا يوجد بعد سجل TXT في {0} يحمل قيمة هذا المستأجر. قد تستغرق تغييرات DNS بضع دقائق للانتشار، لذا حاول مرة أخرى بعد قليل.</value>
-  </data>
-    <data name="TenantDomainVerified" xml:space="preserve">
-    <value>تم التحقق</value>
-  </data>
-    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا إلى DNS الخاص به، ثم تحقق منه. وحتى ذلك الحين، لا يفتح النطاق هذا المستأجر.</value>
-  </data>
-    <data name="TenantDomainRecordName" xml:space="preserve">
-    <value>اسم سجل TXT</value>
-  </data>
-    <data name="TenantDomainRecordValue" xml:space="preserve">
-    <value>القيمة</value>
-  </data>
-    <data name="TenantDomainVerify" xml:space="preserve">
-    <value>تحقق</value>
-  </data>
-    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} يفتح الآن هذا المستأجر.</value>
-  </data>
-    <data name="TenantDomainNotVerified" xml:space="preserve">
-    <value>{0} (لم يتم التحقق)</value>
-  </data>
-    <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>بقية الإعدادات في هذه الصفحة:</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>لم تقم بتحديد أي مستأجر بعد. بدّل إلى أحد مستأجريك أو أنشئ مستأجرًا جديدًا للبدء.</value>
   </data>
-    <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>قام {0} بدعوتك للانضمام إلى {1}. افتح {2} وسجل الدخول لتكون في هذا المستأجر.</value>
-  </data>
-    <data name="Switch" xml:space="preserve">
-    <value>تبديل</value>
-  </data>
-    <data name="AcceptInvitation" xml:space="preserve">
-    <value>قبول</value>
-  </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>دعوة معلقة</value>
   </data>
-    <data name="PendingInvitations" xml:space="preserve">
-    <value>دعوات معلقة</value>
-  </data>
     <data name="CurrentTenant" xml:space="preserve">
     <value>المستأجر الحالي</value>
-  </data>
-    <data name="Inactive" xml:space="preserve">
-    <value>غير نشط</value>
-  </data>
-      <data name="DeclineInvitation" xml:space="preserve">
-    <value>رفض الدعوة</value>
-  </data>
-  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>رفض الدعوة إلى {0}؟ لا يمكن التراجع عن هذا الإجراء - ستحتاج إلى دعوة جديدة للانضمام.</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1918,30 +695,6 @@
     <value>الإشعارات الفورية محظورة لهذا التطبيق. اسمح بالإشعارات في إعدادات المتصفح أو نظام التشغيل ثم حاول مرة أخرى.</value>
   </data>
   <!--#endif-->
-    <data name="PrivacyTitle" xml:space="preserve">
-    <value>الخصوصية</value>
-  </data>
-    <data name="PrivacySubtitle" xml:space="preserve">
-    <value>تنزيل نسخة من بياناتك</value>
-  </data>
-    <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>خيارات الخصوصية الخاصة بك</value>
-  </data>
-    <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>تسجيل الدخول وتذكّر لغتك والإبلاغ عن الأخطاء ليست ضمن هذه القائمة: لا يمكن للتطبيق العمل بدون الأولين، وتقارير الأخطاء لا تحمل أي معرّف لجهازك.</value>
-  </data>
-    <data name="ConsentAnalytics" xml:space="preserve">
-    <value>تحليلات الاستخدام</value>
-  </data>
-    <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>تتيح لنا التعرّف على جهازك بين الزيارات لنرى الصفحات المستخدمة والوقت الذي تستغرقه. إيقاف هذا الخيار لا يوقف تقارير الأخطاء.</value>
-  </data>
-    <data name="ConsentAdvertising" xml:space="preserve">
-    <value>الإعلانات</value>
-  </data>
-    <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>يحمّل نص الإعلانات البرمجي الذي يضع معرّفات خاصة به. لا يتم تحميل أي شيء حتى تُفعّل هذا الخيار.</value>
-  </data>
     <data name="ConsentBannerTitle" xml:space="preserve">
     <value>خصوصيتك</value>
   </data>
@@ -1957,186 +710,16 @@
     <data name="PrivacySettings" xml:space="preserve">
     <value>إعدادات الخصوصية</value>
   </data>
-    <data name="AccountSettingsLink" xml:space="preserve">
-    <value>إعدادات الحساب</value>
-  </data>
-    <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>تنزيل بياناتك</value>
-  </data>
-    <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>احصل على نسخة من كل ما يحتفظ به هذا التطبيق عنك: حسابك، والأجهزة التي سجّلت الدخول منها، وصورة ملفك الشخصي، والمحتوى الذي أنشأته. تصل على هيئة ملف zip يحتوي على data.json وملفاتك.</value>
-  </data>
-    <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>يوضّح كل جزء من الملف أيضًا سبب الاحتفاظ به، ومدته، ومن يتلقاه غيرنا، وما إذا كان حذف حسابك يزيله.</value>
-  </data>
-    <data name="ExportPersonalDataButton" xml:space="preserve">
-    <value>تنزيل بياناتي</value>
-  </data>
-    <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>لحذف بياناتك بدلًا من ذلك، احذف حسابك من</value>
-  </data>
-    <data name="ExportUserData" xml:space="preserve">
-    <value>تصدير البيانات</value>
-  </data>
-    <data name="ExportUserDataTitle" xml:space="preserve">
-    <value>للردّ على طلب بيانات لم يصل عبر التطبيق.</value>
-  </data>
-    <data name="AdsConsentMessage" xml:space="preserve">
-    <value>مشاهدة إعلان تُحمّل نص إعلانات Google البرمجي الذي يضع معرّفات خاصة به على جهازك. لا يتم تحميل أي شيء حتى توافق.</value>
-  </data>
-    <data name="AdsConsentAgree" xml:space="preserve">
-    <value>أوافق وأتابع</value>
-  </data>
-    <data name="OAuthConsentPageTitle" xml:space="preserve">
-    <value>منح إذن للتطبيق</value>
-  </data>
-    <data name="OAuthConsentChecking" xml:space="preserve">
-    <value>جارٍ فحص هذا الطلب...</value>
-  </data>
-    <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
-    <value>لا يمكن منح الإذن لهذا الطلب</value>
-  </data>
-    <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>لم تتم مشاركة أي شيء. يمكنك إغلاق هذه الصفحة والمحاولة مرة أخرى من التطبيق.</value>
-  </data>
-    <data name="GoToHomePage" xml:space="preserve">
-    <value>الانتقال إلى الصفحة الرئيسية</value>
-  </data>
-    <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>يمكنك العودة إلى التطبيق</value>
-  </data>
-    <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
-    <value>تم تسليم النتيجة إلى {0}. إذا لم يظهر من تلقاء نفسه، فانتقل إليه.</value>
-  </data>
-    <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
-    <value>منح الإذن لـ {0}؟</value>
-  </data>
-    <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>إنه يطلب التصرف نيابةً عنك. تابع فقط إذا كنت قد بدأت هذا من تطبيق تثق به.</value>
-  </data>
-    <data name="OAuthConsentApplication" xml:space="preserve">
-    <value>التطبيق</value>
-  </data>
-    <data name="OAuthConsentCanAccess" xml:space="preserve">
-    <value>يمكنه الوصول إلى</value>
-  </data>
-    <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>يعيدك إلى</value>
-  </data>
-    <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
-    <value>سيكون بإمكانه:</value>
-  </data>
-    <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>لا يستطيع حسابك منح كل ما طلبه هذا التطبيق، لذا سيتم استبعاد ما يلي: {0}</value>
-  </data>
-    <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
-    <value>هذا التطبيق وصف نفسه بنفسه؛ ولم يضمنه أحد في {0}.</value>
-  </data>
-    <data name="Authorize" xml:space="preserve">
-    <value>منح الإذن</value>
-  </data>
-    <data name="OAuthErrorInvalidClient" xml:space="preserve">
-    <value>تعذر التعرف على التطبيق الذي قدّم هذا الطلب.</value>
-  </data>
-    <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
-    <value>العنوان الذي يريد هذا التطبيق أن يُعاد إليه ليس من العناوين التي سجّلها.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequest" xml:space="preserve">
-    <value>طلب منح الإذن هذا غير صالح.</value>
-  </data>
-    <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
-    <value>قراءة معلومات تشخيصية عن هذا النشر - الإعدادات ومخطط قاعدة البيانات والمهام الخلفية. لا يمكنه تغيير أي شيء.</value>
-  </data>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>قراءة معلومات تشخيصية عن هذا النشر.</value>
-  </data>
-    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
-    <value>bit Fabric</value>
-  </data>
-    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
-    <value>وصول يفعّل ميزات bit Fabric لمشروعك.</value>
   </data>
     <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
     <value>تفعيل ميزات bit Fabric لهذا التطبيق.</value>
   </data>
-    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
-    <value>قراءة تقرير الحالة التفصيلي لهذا النشر، دون تفاصيل أخطاء ما هو معطّل.</value>
-  </data>
-    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
-    <value>قراءة ما هو مفعّل وما هو معطّل من ميزات هذا النشر وإعداداته، دون أي سر.</value>
-  </data>
-    <data name="OAuthSessionsTitle" xml:space="preserve">
-    <value>التطبيقات المصرّح لها</value>
-  </data>
-    <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>هذه ليست أجهزة، لذا لا تُحتسب ضمن الأجهزة المسموح بها للميزات الكاملة. يُلغى كل منها على حدة.</value>
-  </data>
-    <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>إلغاء وصول {0}؟ سيتوقف عن العمل حتى يُصرَّح له من جديد.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>التطبيقات</value>
   </data>
-    <data name="OAuthClientsPageTitle" xml:space="preserve">
-    <value>التطبيقات المصرّح لها</value>
-  </data>
-    <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>التطبيقات الخارجية التي صرّح لها مستخدموك عبر OAuth.</value>
-  </data>
-    <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>لم يتم التصريح لأي تطبيق بعد.</value>
-  </data>
-    <data name="OAuthClientsEmptyMessage" xml:space="preserve">
-    <value>تظهر التطبيقات هنا بمجرد أن يصرّح أحدهم لأحدها؛ لا حاجة لتسجيل أي شيء مسبقًا.</value>
-  </data>
-    <data name="OAuthClientActiveGrants" xml:space="preserve">
-    <value>تصاريح نشطة</value>
-  </data>
-    <data name="OAuthClientRedirectUris" xml:space="preserve">
-    <value>يعيد المستخدمين إلى:</value>
-  </data>
-    <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>إلغاء الوصول</value>
-  </data>
-    <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>يملك {0} حاليًا {1} تصريح. الإلغاء يسجّل خروجه لكل من صرّح له؛ ويمكنهم التصريح له من جديد.</value>
-  </data>
-    <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>تم إلغاء {0} تصريح.</value>
-  </data>
-    <data name="OAuthClientKindConfigured" xml:space="preserve">
-    <value>مُهيّأ مسبقًا</value>
-  </data>
-    <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
-    <value>معرّف لنفسه</value>
-  </data>
-    <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
-    <value>تعذر التعرف على هذا التطبيق، لذا لا توجد جهة للعودة إليها.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
-    <value>طلب منح الإذن هذا غير صالح ({0}).</value>
-  </data>
-    <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>لا يملك حسابك الصلاحيات التي يطلبها هذا التطبيق.</value>
-  </data>
-    <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>يتطلب هذا التطبيق المصادقة الثنائية. فعّلها في إعدادات حسابك، وسجّل الدخول مرة أخرى، ثم ابدأ من جديد من التطبيق.</value>
-  </data>
-    <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>لقد بدّلت الحساب بعد عرض هذا الطلب. راجعه مرة أخرى قبل تفويضه.</value>
-  </data>
-  <!--#if (multitenant == true) -->
-    <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>مساحة العمل</value>
-  </data>
-    <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>أنت لست عضوًا في مساحة العمل التي يطلبها هذا التطبيق.</value>
-  </data>
-  <!--#endif -->
   <!--#if (signalR == true) -->
-    <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>استخدام مساعد هذا التطبيق نيابةً عنك - طرح الأسئلة عليه والبحث فيما يمكنه البحث فيه. لا يمكنه التصرف على جهازك.</value>
-  </data>
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
     <value>استخدام مساعد هذا التطبيق نيابةً عنك.</value>
   </data>
@@ -2230,12 +813,6 @@
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>رفع كما هي</value>
-  </data>
-    <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>المصادقة الثنائية مفعّلة لهذا الحساب. أدخل رمزًا من تطبيق المصادقة أو أحد رموز الاسترداد الخاصة بك.</value>
-  </data>
-    <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>لديك بالفعل حساب في Boilerplate بهذا الرقم. إذا كنت قد حاولت التسجيل للتو، فسجّل الدخول بدلًا من ذلك.</value>
   </data>
     <data name="AddAnotherAccount" xml:space="preserve">
     <value>إضافة حساب آخر</value>
@@ -2341,24 +918,6 @@
     <data name="StatusNoticeMaintenanceFromTo" xml:space="preserve">
     <value>من {0} إلى {1}</value>
   </data>
-  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
-    <value>المصادقة الثنائية مطلوبة</value>
-  </data>
-  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>لا يمكن تفويض هذا التطبيق إلا من حساب يسجّل الدخول باستخدام المصادقة الثنائية. فعّلها ثم سجّل الدخول مرة أخرى باستخدامها، وستعود إلى هنا لإكمال العملية.</value>
-  </data>
-  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
-    <value>تفعيل المصادقة الثنائية</value>
-  </data>
-  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>المصادقة الثنائية مفعّلة. احتفظ برموز الاسترداد، ثم سجّل الدخول مرة أخرى باستخدامها للعودة إلى حيث كنت.</value>
-  </data>
-  <data name="TfaReturnSignInAgain" xml:space="preserve">
-    <value>تسجيل الدخول مرة أخرى</value>
-  </data>
-  <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>المصادقة الثنائية مفعّلة وقد سجّلت الدخول باستخدامها. يمكنك العودة إلى حيث كنت.</value>
-  </data>
   <data name="ReconnectConnectionLost" xml:space="preserve">
     <value>انقطع الاتصال</value>
   </data>
@@ -2386,77 +945,8 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>استئناف</value>
   </data>
-    <data name="AddMembers" xml:space="preserve">
-    <value>إضافة أعضاء</value>
-  </data>
-    <data name="MemberAdded" xml:space="preserve">
-    <value>تمت الإضافة</value>
-  </data>
-    <data name="BuiltInUserGroup" xml:space="preserve">
-    <value>مدمجة</value>
-  </data>
-    <data name="BuiltInUserGroupHint" xml:space="preserve">
-    <value>مدمجة: لا يمكن إعادة تسميتها أو حذفها.</value>
-  </data>
-    <data name="MembersUserGroupHint" xml:space="preserve">
-    <value>ينضم كل عضو جديد إلى هذه المجموعة، لذا يحصل كل الأعضاء على ما تمنحه.</value>
-  </data>
-    <data name="Create" xml:space="preserve">
-    <value>إنشاء</value>
-  </data>
-    <data name="Done" xml:space="preserve">
-    <value>تم</value>
-  </data>
-    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>الجميع في مجموعة المستخدمين هذه بالفعل.</value>
-  </data>
     <data name="Members" xml:space="preserve">
     <value>الأعضاء</value>
-  </data>
-    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>لا يوجد أحد في مجموعة المستخدمين هذه بعد.</value>
-  </data>
-    <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>لا شيء يطابق «{0}».</value>
-  </data>
-    <data name="Notify" xml:space="preserve">
-    <value>إرسال إشعار</value>
-  </data>
-    <data name="PickAUserGroup" xml:space="preserve">
-    <value>اختر مجموعة مستخدمين لعرض أعضائها وميزاتها وحصتها.</value>
-  </data>
-    <data name="PickAUser" xml:space="preserve">
-    <value>اختر مستخدمًا لعرض ملفه الشخصي وجلساته وميزاته وحصته.</value>
-  </data>
-    <data name="Rename" xml:space="preserve">
-    <value>إعادة تسمية</value>
-  </data>
-    <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>يرسل إشعارًا إلى كل عضو في مجموعة المستخدمين هذه.</value>
-  </data>
-    <data name="MembersCount" xml:space="preserve">
-    <value>{0} عضو</value>
-  </data>
-    <data name="OnlineCount" xml:space="preserve">
-    <value>{0} متصل</value>
-  </data>
-    <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} مجموعة مستخدمين</value>
-  </data>
-    <data name="UsersCount" xml:space="preserve">
-    <value>{0} مستخدم</value>
-  </data>
-    <data name="OneUser" xml:space="preserve">
-    <value>1 مستخدم</value>
-  </data>
-    <data name="OneMember" xml:space="preserve">
-    <value>1 عضو</value>
-  </data>
-    <data name="OneUserGroup" xml:space="preserve">
-    <value>1 مجموعة مستخدمين</value>
-  </data>
-    <data name="Loading" xml:space="preserve">
-    <value>جارٍ التحميل</value>
   </data>
     <data name="NoActiveSession" xml:space="preserve">
     <value>لا توجد جلسة نشطة</value>
@@ -2464,97 +954,6 @@
     <data name="LastSeenAt" xml:space="preserve">
     <value>آخر ظهور {0}</value>
   </data>
-    <!--#if (module == "Admin") -->
-    <data name="DashboardKeyFigures" xml:space="preserve">
-    <value>الأرقام الرئيسية</value>
-  </data>
-    <data name="DashboardRevenue" xml:space="preserve">
-    <value>الإيرادات</value>
-  </data>
-    <data name="DashboardCarsSold" xml:space="preserve">
-    <value>السيارات المباعة</value>
-  </data>
-    <data name="DashboardTestDrives" xml:space="preserve">
-    <value>تجارب القيادة</value>
-  </data>
-    <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>من تجربة القيادة إلى البيع</value>
-  </data>
-    <data name="DashboardPoints" xml:space="preserve">
-    <value>{0} نقطة</value>
-  </data>
-    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
-    <value>مقارنةً بالـ 30 يومًا السابقة</value>
-  </data>
-    <data name="DashboardRevenueByMonth" xml:space="preserve">
-    <value>الإيرادات حسب الشهر</value>
-  </data>
-    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
-    <value>آخر 12 شهرًا، بجانب العام الذي سبقها</value>
-  </data>
-    <data name="DashboardLast12Months" xml:space="preserve">
-    <value>آخر 12 شهرًا</value>
-  </data>
-    <data name="DashboardTheYearBefore" xml:space="preserve">
-    <value>العام السابق</value>
-  </data>
-    <data name="DashboardRevenueSummary" xml:space="preserve">
-    <value>{0} في آخر 12 شهرًا، بزيادة {1} عن العام السابق.</value>
-  </data>
-    <data name="DashboardProductsPerCategory" xml:space="preserve">
-    <value>المنتجات حسب الفئة</value>
-  </data>
-    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
-    <value>عدد المنتجات في كل فئة</value>
-  </data>
-    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
-    <value>{0} منتج في {1} فئات، أكثرها في {2}.</value>
-  </data>
-    <data name="DashboardNoProductsYet" xml:space="preserve">
-    <value>لا توجد منتجات بعد</value>
-  </data>
-    <data name="DashboardNoProductsYetHint" xml:space="preserve">
-    <value>أضف فئة ومنتجاتها لتظهر هنا.</value>
-  </data>
-    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>بيانات المنتجات حسب الفئة تأتي من قاعدة بياناتك.</value>
-  </data>
-    <!--#if (signalR == true) -->
-    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>وتتحدّث مباشرةً عند إضافة منتج أو فئة أو تعديلهما.</value>
-  </data>
-    <!--#endif -->
-    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
-    <value>الأرقام الأخرى بيانات نموذجية.</value>
-  </data>
-    <data name="DashboardTopModels" xml:space="preserve">
-    <value>الطرازات الأكثر مبيعًا</value>
-  </data>
-    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>حسب السيارات المباعة في آخر 30 يومًا</value>
-  </data>
-    <data name="DashboardSold" xml:space="preserve">
-    <value>{0} مباعة</value>
-  </data>
-    <data name="DashboardRecentOrders" xml:space="preserve">
-    <value>أحدث الطلبات</value>
-  </data>
-    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
-    <value>أحدث الطلبات وحالة كل منها</value>
-  </data>
-    <data name="DashboardOrderPending" xml:space="preserve">
-    <value>قيد الانتظار</value>
-  </data>
-    <data name="DashboardOrderPaid" xml:space="preserve">
-    <value>مدفوع</value>
-  </data>
-    <data name="DashboardOrderDelivered" xml:space="preserve">
-    <value>تم التسليم</value>
-  </data>
-    <data name="DashboardOrderCancelled" xml:space="preserve">
-    <value>ملغى</value>
-  </data>
-    <!--#endif -->
     <!--#if (module != "Sales") -->
     <data name="HomeFeatureIdentity" xml:space="preserve">
     <value>حل هوية متكامل</value>
@@ -2704,41 +1103,11 @@
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>عدد أجهزة المستخدم التي يمكنها فتح الصفحات التي تتطلب جلسة مميزة، مثل صفحات الإدارة هذه، في الوقت نفسه.</value>
   </data>
-  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>البحث في الميزات</value>
-  </data>
-  <data name="FeaturesGrantedCount" xml:space="preserve">
-    <value>تم منح {0} من {1}</value>
-  </data>
-  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>يمنح أو يلغي كل ميزات هذه المجموعة المعروضة أدناه.</value>
-  </data>
-  <data name="FromUserGroup" xml:space="preserve">
-    <value>من {0}</value>
-  </data>
   <data name="QuotaDefaultPlaceholder" xml:space="preserve">
     <value>الافتراضي: {0}</value>
   </data>
   <data name="QuotaNoLimit" xml:space="preserve">
     <value>بلا حد</value>
-  </data>
-  <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>من مجموعات المستخدمين التي ينتمي إليها: {0} ({1}).</value>
-  </data>
-  <data name="UserGroupFeaturesHint" xml:space="preserve">
-    <value>ما يمكن لأعضاء هذه المجموعة فعله. يصل إليهم أي تغيير خلال 5 دقائق، دون تسجيل الخروج.</value>
-  </data>
-  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>تمتلك مجموعة الإدارة هذه كل الميزات الممكنة، ولا يمكن تغييرها.</value>
-  </data>
-  <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>ما يحصل عليه أعضاء هذه المجموعة. اترك الحصة فارغة لاستخدام القيمة الافتراضية للتطبيق. يحصل العضو على أعلى رقم بين مجموعاته.</value>
-  </data>
-  <data name="UserFeaturesHint" xml:space="preserve">
-    <value>ما يمكن لهذا المستخدم فعله، إضافةً إلى ما تمنحه له مجموعات المستخدمين التي ينتمي إليها. يصل إليه أي تغيير خلال 5 دقائق.</value>
-  </data>
-  <data name="UserQuotaHint" xml:space="preserve">
-    <value>ما يحصل عليه هذا المستخدم. اترك الحصة فارغة للاعتماد على مجموعات المستخدمين التي ينتمي إليها أو على القيمة الافتراضية للتطبيق. الرقم الأعلى هو المعتمد.</value>
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
@@ -2771,9 +1140,6 @@
   <data name="MaxTenantsDescription" xml:space="preserve">
     <value>عدد المستأجرين الذين يمكن للمستخدم أن يكون مسؤولًا عنهم. يُرفض إنشاء مستأجر آخر عند بلوغ هذا العدد. يحدده المسؤولون العامون فقط.</value>
   </data>
-  <data name="MaxTenantsReached" xml:space="preserve">
-    <value>أنت بالفعل مسؤول عن {0} من المستأجرين، وهو الحد الأقصى المسموح لك.</value>
-  </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
   <data name="FeatureNotificationsSend" xml:space="preserve">
@@ -2794,36 +1160,6 @@
   <data name="AppSettingsTitle" xml:space="preserve">
     <value>إعدادات التطبيق</value>
   </data>
-  <data name="AppSettingsSubTitle" xml:space="preserve">
-    <value>غيّر طريقة عمل التطبيق، دون نشر جديد</value>
-  </data>
-  <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>يمكن أيضًا أن تكون لمجموعة مستخدمين أو لمستخدم حدود خاصة به، في علامة التبويب الحصة الخاصة به:</value>
-  </data>
-  <data name="AppSettingsTechnicalHint" xml:space="preserve">
-    <value>الإعدادات التقنية، مثل سلاسل الاتصال والمفاتيح وخدمات البريد الإلكتروني والرسائل النصية، ليست هنا. يغيّرها وكيل ذكاء اصطناعي أو مطوّر في أسرار ومتغيرات مستودع GitHub، ثم ينشر التطبيق دون توقف.</value>
-  </data>
-  <data name="AppSettingsSaved" xml:space="preserve">
-    <value>تم الحفظ. يطبّقه الخادم خلال 5 دقائق، والتطبيقات على الأجهزة من تشغيلها التالي.</value>
-  </data>
-  <data name="AppSettingsChanged" xml:space="preserve">
-    <value>تم التغيير</value>
-  </data>
-  <data name="AppSettingsResetToDefault" xml:space="preserve">
-    <value>إعادة إلى الافتراضي</value>
-  </data>
-  <data name="AppSettingsSeconds" xml:space="preserve">
-    <value>ثوانٍ</value>
-  </data>
-  <data name="AppSettingsMinutes" xml:space="preserve">
-    <value>دقائق</value>
-  </data>
-  <data name="AppSettingsHours" xml:space="preserve">
-    <value>ساعات</value>
-  </data>
-  <data name="AppSettingsDays" xml:space="preserve">
-    <value>أيام</value>
-  </data>
   <data name="AppSettingsOn" xml:space="preserve">
     <value>تشغيل</value>
   </data>
@@ -2832,12 +1168,6 @@
   </data>
   <data name="AppSettingInvalidValue" xml:space="preserve">
     <value>هذه ليست قيمة صالحة لـ {0}.</value>
-  </data>
-  <data name="AppSettingGroupSecurity" xml:space="preserve">
-    <value>الأمان</value>
-  </data>
-  <data name="AppSettingGroupAdvanced" xml:space="preserve">
-    <value>متقدم</value>
   </data>
   <data name="FeatureAppSettingsManage" xml:space="preserve">
     <value>تغيير إعدادات التطبيق</value>
@@ -2851,95 +1181,23 @@
   <data name="FeatureAuditViewDescription" xml:space="preserve">
     <value>اعرف من غيّر ماذا ومتى، في سجل النشاط وفي سجل كل عنصر.</value>
   </data>
-  <data name="AuditActivityTitle" xml:space="preserve">
-    <value>نشاطك</value>
-  </data>
-  <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>تغييراتك وعمليات تسجيل دخولك وأحداث الأمان</value>
-  </data>
-  <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>ما فعلته، وما حدث لحسابك. يُحتفظ به لمدة عام.</value>
-  </data>
-  <data name="AuditShow" xml:space="preserve">
-    <value>عرض</value>
-  </data>
-  <data name="AuditFilterEverything" xml:space="preserve">
-    <value>الكل</value>
-  </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>تسجيلات الدخول والأمان</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>تعذّر تحميل نشاطك.</value>
   </data>
   <data name="AuditCheckConnection" xml:space="preserve">
     <value>تحقّق من اتصالك وحاول مرة أخرى.</value>
   </data>
-  <data name="AuditMineEmpty" xml:space="preserve">
-    <value>لا شيء هنا بعد</value>
-  </data>
-  <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>ما تضيفه أو تغيّره أو تحذفه يظهر هنا، وكذلك عمليات تسجيل دخولك وتغييرات الأمان.</value>
-  </data>
-  <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>عنوان IP جديد: أرسلنا إليك بريدًا إلكترونيًا ورسالة نصية</value>
-  </data>
-  <data name="AuditShowOlder" xml:space="preserve">
-    <value>عرض الأقدم</value>
-  </data>
-  <data name="AuditMineEnd" xml:space="preserve">
-    <value>هذا كل شيء من العام الماضي.</value>
-  </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>سجل النشاط</value>
   </data>
-  <data name="AuditLogSubtitle" xml:space="preserve">
-    <value>من فعل ماذا، ومتى.</value>
-  </data>
-  <data name="AuditSearchPlaceholder" xml:space="preserve">
-    <value>ابحث في العناصر والأشخاص</value>
-  </data>
-  <data name="AuditPerson" xml:space="preserve">
-    <value>الشخص</value>
-  </data>
-  <data name="AuditItem" xml:space="preserve">
-    <value>العنصر</value>
-  </data>
   <data name="AuditPeriod" xml:space="preserve">
     <value>الفترة</value>
-  </data>
-  <data name="AuditAnyone" xml:space="preserve">
-    <value>أي شخص</value>
-  </data>
-  <data name="AuditAnyItem" xml:space="preserve">
-    <value>أي عنصر</value>
-  </data>
-  <data name="AuditAnyAction" xml:space="preserve">
-    <value>أي إجراء</value>
   </data>
   <data name="AuditToday" xml:space="preserve">
     <value>اليوم</value>
   </data>
   <data name="AuditYesterday" xml:space="preserve">
     <value>أمس</value>
-  </data>
-  <data name="AuditLast7Days" xml:space="preserve">
-    <value>آخر 7 أيام</value>
-  </data>
-  <data name="AuditLast30Days" xml:space="preserve">
-    <value>آخر 30 يومًا</value>
-  </data>
-  <data name="AuditLastYear" xml:space="preserve">
-    <value>العام الماضي</value>
-  </data>
-  <data name="AuditOnlyItem" xml:space="preserve">
-    <value>{0} فقط</value>
-  </data>
-  <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} صفوف</value>
-  </data>
-  <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>{0} صف</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>عرض التغييرات</value>
@@ -2953,26 +1211,11 @@
   <data name="AuditAfter" xml:space="preserve">
     <value>بعد</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>تعذّر تحميل سجل النشاط.</value>
-  </data>
-  <data name="AuditLogEmpty" xml:space="preserve">
-    <value>لم يحدث شيء بعد</value>
-  </data>
-  <data name="AuditLogEmptyDescription" xml:space="preserve">
-    <value>عندما يضيف الأشخاص شيئًا أو يغيّرونه أو يحذفونه، أو يسجّلون الدخول، يظهر ذلك هنا.</value>
-  </data>
   <data name="AuditWhen" xml:space="preserve">
     <value>متى</value>
   </data>
-  <data name="AuditWho" xml:space="preserve">
-    <value>من</value>
-  </data>
   <data name="AuditChanges" xml:space="preserve">
     <value>التغييرات</value>
-  </data>
-  <data name="AuditFrom" xml:space="preserve">
-    <value>من أين</value>
   </data>
   <data name="AuditDevice" xml:space="preserve">
     <value>الجهاز</value>
@@ -2994,9 +1237,6 @@
   </data>
   <data name="AuditBecame" xml:space="preserve">
     <value>أصبح</value>
-  </data>
-  <data name="AuditHistory" xml:space="preserve">
-    <value>السجل</value>
   </data>
   <data name="AuditHistoryOf" xml:space="preserve">
     <value>سجل {0}</value>
@@ -3317,21 +1557,6 @@
     <value>تنزيل كل شيء أولًا، ثم العمل دون اتصال أيضًا</value>
   </data>
     <!--#if (multitenant == true) -->
-  <data name="AppSettingsWholeApp" xml:space="preserve">
-    <value>التطبيق كله</value>
-  </data>
-  <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>هذا المستأجر</value>
-  </data>
-  <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>تنطبق هذه على كل المستأجرين. إذا كانت للمستأجر قيمة خاصة به لإعداد ما، فالأولوية لها.</value>
-  </data>
-  <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>تنطبق هذه على هذا المستأجر فقط، بدلًا من قيم التطبيق كله.</value>
-  </data>
-  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
-    <value>استخدام قيمة التطبيق كله</value>
-  </data>
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
     <value>المستأجرون الذين يمكن للمستخدم إنشاؤهم</value>
   </data>
@@ -3340,9 +1565,6 @@
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
-  <data name="AppSettingGroupAI" xml:space="preserve">
-    <value>الذكاء الاصطناعي</value>
-  </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>أطول مكالمة صوتية (بالدقائق)</value>
   </data>
@@ -3362,9 +1584,6 @@
     <value>تُحذف الصور المرفقة برسائل دردشة الذكاء الاصطناعي بعد هذه المدة.</value>
   </data>
     <!--#endif -->
-  <data name="AppSettingGroupFeatures" xml:space="preserve">
-    <value>الميزات</value>
-  </data>
     <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>دردشة الذكاء الاصطناعي</value>
@@ -3403,14 +1622,6 @@
   <data name="FeatureTurnedOff" xml:space="preserve">
     <value>هذه الميزة متوقفة.</value>
   </data>
-  <data name="SignUpClosed" xml:space="preserve">
-    <value>لا يقبل هذا التطبيق حسابات جديدة حاليًا.</value>
-  </data>
-    <!--#if (multitenant == true) -->
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>إذا تمت دعوتك، فسجّل الدخول بالبريد الإلكتروني أو رقم الهاتف الذي أُرسلت إليه الدعوة.</value>
-  </data>
-    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>أمثلة</value>
   </data>
@@ -3481,143 +1692,6 @@
     <value>يدعو العملاء أصدقاءهم ويحصل كلاهما على مكافأة.</value>
   </data>
   <!--#if (module == "Sales") -->
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>الكمية</value>
-  </data>
-  <data name="ProductInStock" xml:space="preserve">
-    <value>متوفر</value>
-  </data>
-  <data name="ProductDeliveryAndReturns" xml:space="preserve">
-    <value>التوصيل والإرجاع</value>
-  </data>
-  <data name="ProductSpecifications" xml:space="preserve">
-    <value>المواصفات</value>
-  </data>
-  <data name="ProductReviews" xml:space="preserve">
-    <value>التقييمات</value>
-  </data>
-  <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0} ({1} تقييمًا)</value>
-  </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>بناءً على {0} تقييمًا</value>
-  </data>
-  <data name="ProductStarCount" xml:space="preserve">
-    <value>تقييمات بدرجة {0}</value>
-  </data>
-  <data name="ProductRatingAriaLabel" xml:space="preserve">
-    <value>التقييم {0} من {1}</value>
-  </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>مالك موثّق</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0}، {1}</value>
-  </data>
-  <data name="ProductItemNumber" xml:space="preserve">
-    <value>رقم المنتج</value>
-  </data>
-  <data name="MoreFromCategory" xml:space="preserve">
-    <value>المزيد من {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>التوصيل خلال 5 إلى 10 أيام عمل</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>بعد الشراء نرسل إليك طلبك بالبريد الإلكتروني ونتصل بك خلال يوم لترتيب التوصيل.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>الحالة</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>جديدة</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>اللون الخارجي</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>أسود أوبسيديان</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>المقصورة</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>جلد أسود</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>ناقل الحركة</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>أوتوماتيكي</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>الضمان</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 سنوات</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>المساعدة على الطريق</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>على مدار الساعة لمدة 4 سنوات</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>توصيل مجاني إلى المنزل</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>إلى باب منزلك خلال 5 إلى 10 أيام عمل، مع شرح لكل ميزة.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>إرجاع خلال 7 أيام</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>غيّرت رأيك؟ أعِدها خلال 7 أيام واسترد كامل المبلغ.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>دفع آمن</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>ادفع بالبطاقة أو بالتحويل البنكي. أموالك محمية حتى التسليم.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>سارة م.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>قبل أسبوعين</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>أفضل من تجربة القيادة</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>وصلت في موعدها تمامًا، وشرح لي المختص كل ميزة. هادئة وسلسة وممتعة في الرحلات الطويلة.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>دانيال ك.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>قبل شهر</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>أسهل سيارة اشتريتها على الإطلاق</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>طلبتها يوم الاثنين وكانت أمام منزلي في الأسبوع التالي. أُنجزت كل الأوراق عبر الإنترنت.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>بريا ر.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>قبل 3 أشهر</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>سيارة رائعة، والتوصيل تأخر قليلًا</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>كل ما تمنيته. استغرق التوصيل تسعة أيام بدلًا من سبعة، لكنهم أبقوني على اطلاع طوال الوقت.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>اعثر على سيارتك القادمة</value>
   </data>
@@ -3626,9 +1700,6 @@
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>تسوّق الآن</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>وصل حديثًا</value>
   </data>
   <data name="StorePromisesLabel" xml:space="preserve">
     <value>لماذا تتسوق معنا</value>
@@ -3654,30 +1725,6 @@
     <!--#else -->
     <value>يجيب فريقنا عن أسئلتك خلال يوم واحد.</value>
     <!--#endif -->
-  </data>
-  <data name="StoreAllProducts" xml:space="preserve">
-    <value>كل المنتجات</value>
-  </data>
-  <data name="StoreShopByCategory" xml:space="preserve">
-    <value>تسوّق حسب الفئة</value>
-  </data>
-  <data name="StoreProductsCount" xml:space="preserve">
-    <value>المنتجات: {0}</value>
-  </data>
-  <data name="StoreOneProduct" xml:space="preserve">
-    <value>منتج واحد</value>
-  </data>
-  <data name="StoreSearchResults" xml:space="preserve">
-    <value>نتائج البحث عن «{0}»</value>
-  </data>
-  <data name="StoreNoSearchResults" xml:space="preserve">
-    <value>لا توجد منتجات تطابق «{0}».</value>
-  </data>
-  <data name="StoreClearSearch" xml:space="preserve">
-    <value>مسح البحث</value>
-  </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>عرض المزيد</value>
   </data>
   <!--#if (signalR == true) -->
   <data name="StoreAskAiAssistant" xml:space="preserve">
@@ -3823,252 +1870,6 @@
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>المهام الخلفية</value>
   </data>
-  <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>الرسائل الإلكترونية والرسائل النصية والإشعارات والأعمال المتكررة التي يشغّلها التطبيق في الخلفية.</value>
-  </data>
-  <data name="BackgroundJobsLoading" xml:space="preserve">
-    <value>جارٍ التحميل…</value>
-  </data>
-  <data name="BackgroundJobsUpdated" xml:space="preserve">
-    <value>حُدّث {0}</value>
-  </data>
-  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
-    <value>تحديث تلقائي</value>
-  </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>تعذّرت قراءة المهام الخلفية</value>
-  </data>
-  <data name="BackgroundJobsByState" xml:space="preserve">
-    <value>المهام حسب الحالة</value>
-  </data>
-  <data name="BackgroundJobsRecurring" xml:space="preserve">
-    <value>المتكررة</value>
-  </data>
-  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
-    <value>الناجحة والفاشلة</value>
-  </data>
-  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
-    <value>24 ساعة</value>
-  </data>
-  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
-    <value>7 أيام</value>
-  </data>
-  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
-    <value>الخوادم وقوائم الانتظار</value>
-  </data>
-  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
-    <value>العمّال: {0}</value>
-  </data>
-  <data name="BackgroundJobsNoServer" xml:space="preserve">
-    <value>لا يوجد خادم يشغّل المهام: ستنتظر حتى يبدأ أحدها.</value>
-  </data>
-  <data name="BackgroundJobsServerFacts" xml:space="preserve">
-    <value>العمّال: {0}، بدأ {1}، آخر ظهور {2}</value>
-  </data>
-  <data name="BackgroundJobsQueueLength" xml:space="preserve">
-    <value>{0} في الانتظار، {1} قيد التشغيل</value>
-  </data>
-  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
-    <value>المهام المتكررة</value>
-  </data>
-  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
-    <value>الأعمال التي يجدولها التطبيق لنفسه. «تشغيل الآن» يبدأ إحداها فورًا ويُبقي على جدولها.</value>
-  </data>
-  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
-    <value>لا توجد مهام متكررة</value>
-  </data>
-  <data name="BackgroundJobsJob" xml:space="preserve">
-    <value>المهمة</value>
-  </data>
-  <data name="BackgroundJobsSchedule" xml:space="preserve">
-    <value>الجدول</value>
-  </data>
-  <data name="BackgroundJobsNextRun" xml:space="preserve">
-    <value>التشغيل التالي</value>
-  </data>
-  <data name="BackgroundJobsLastRun" xml:space="preserve">
-    <value>آخر تشغيل</value>
-  </data>
-  <data name="BackgroundJobsRunNow" xml:space="preserve">
-    <value>تشغيل الآن</value>
-  </data>
-  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
-    <value>تم تحديد {0}</value>
-  </data>
-  <data name="BackgroundJobsEmpty" xml:space="preserve">
-    <value>لا توجد مهام هنا الآن</value>
-  </data>
-  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
-    <value>كل مهمة شُغّلت مؤخرًا أدّت عملها.</value>
-  </data>
-  <data name="BackgroundJobsQueue" xml:space="preserve">
-    <value>قائمة الانتظار</value>
-  </data>
-  <data name="BackgroundJobsTook" xml:space="preserve">
-    <value>المدة</value>
-  </data>
-  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
-    <value>حذف المهام</value>
-  </data>
-  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
-    <value>حذف المهمة #{0}؟ لن تُشغَّل.</value>
-  </data>
-  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>حذف {0} مهمة؟ لن تُشغَّل.</value>
-  </data>
-  <data name="BackgroundJobsRuns" xml:space="preserve">
-    <value>موعد التشغيل</value>
-  </data>
-  <data name="BackgroundJobsStarted" xml:space="preserve">
-    <value>بدأ</value>
-  </data>
-  <data name="BackgroundJobsQueued" xml:space="preserve">
-    <value>دخل قائمة الانتظار</value>
-  </data>
-  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
-    <value>نجحت {0} وفشلت {1}</value>
-  </data>
-  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
-    <value>عادت المهمة #{0} إلى قائمة انتظارها.</value>
-  </data>
-  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>عادت {0} مهمة إلى قوائم انتظارها.</value>
-  </data>
-  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
-    <value>حُذفت المهمة #{0}.</value>
-  </data>
-  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>حُذفت {0} مهمة.</value>
-  </data>
-  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
-    <value>بدأ {0}.</value>
-  </data>
-  <data name="BackgroundJobsGone" xml:space="preserve">
-    <value>لم تعد هذه المهمة موجودة</value>
-  </data>
-  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
-    <value>يحذف Hangfire المهمة عند انتهاء مدتها.</value>
-  </data>
-  <data name="BackgroundJobsCreated" xml:space="preserve">
-    <value>تاريخ الإنشاء</value>
-  </data>
-  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
-    <value>محفوظة حتى</value>
-  </data>
-  <data name="BackgroundJobsLoadError" xml:space="preserve">
-    <value>لا يجد الخادم الشيفرة التي تشغّلها هذه المهمة، لذا لن تُشغَّل حتى يُصلَح ذلك: {0}</value>
-  </data>
-  <data name="BackgroundJobsStackTrace" xml:space="preserve">
-    <value>تتبّع المكدس</value>
-  </data>
-  <data name="BackgroundJobsArguments" xml:space="preserve">
-    <value>الوسائط</value>
-  </data>
-  <data name="BackgroundJobsNoArguments" xml:space="preserve">
-    <value>تُشغَّل من دون وسائط.</value>
-  </data>
-  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>قد تحمل الوسائط رموزًا وعناوين، لذا يسجّل سجل النشاط من فتحها.</value>
-  </data>
-  <data name="BackgroundJobsHistory" xml:space="preserve">
-    <value>السجل</value>
-  </data>
-  <data name="BackgroundJobsServer" xml:space="preserve">
-    <value>الخادم</value>
-  </data>
-  <data name="BackgroundJobsWaited" xml:space="preserve">
-    <value>مدة الانتظار</value>
-  </data>
-  <data name="BackgroundJobsResult" xml:space="preserve">
-    <value>النتيجة</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
-    <value>في قائمة الانتظار</value>
-  </data>
-  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
-    <value>مجدول</value>
-  </data>
-  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
-    <value>قيد التشغيل</value>
-  </data>
-  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
-    <value>نجح</value>
-  </data>
-  <data name="BackgroundJobsStateFailed" xml:space="preserve">
-    <value>فشل</value>
-  </data>
-  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
-    <value>بانتظار</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
-    <value>تنتظر في قوائم انتظارها عاملًا متاحًا.</value>
-  </data>
-  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
-    <value>تنتظر موعدها، مثل المحاولة التالية لمهمة فاشلة.</value>
-  </data>
-  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
-    <value>تعمل على خادم الآن.</value>
-  </data>
-  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
-    <value>اكتملت. يحتفظ بها Hangfire مدةً ثم يحذفها.</value>
-  </data>
-  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>استنفدت محاولاتها. تبقى هنا حتى تعيد محاولتها أو تحذفها.</value>
-  </data>
-  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
-    <value>حذفها شخص ما أو Hangfire. تُحفظ مدةً ثم تختفي.</value>
-  </data>
-  <data name="BackgroundJobsRetry" xml:space="preserve">
-    <value>إعادة المحاولة</value>
-  </data>
-  <data name="BackgroundJobsRunAgain" xml:space="preserve">
-    <value>تشغيل مرة أخرى</value>
-  </data>
-  <data name="BackgroundJobsSeconds" xml:space="preserve">
-    <value>{0} ث</value>
-  </data>
-  <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} دقيقة</value>
-  </data>
-  <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} ساعة</value>
-  </data>
-  <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} يوم</value>
-  </data>
-  <data name="BackgroundJobsInFuture" xml:space="preserve">
-    <value>بعد {0}</value>
-  </data>
-  <data name="BackgroundJobsAgo" xml:space="preserve">
-    <value>منذ {0}</value>
-  </data>
-  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
-    <value>{0} مللي ثانية</value>
-  </data>
-  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} دقيقة و{1} ث</value>
-  </data>
-  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} ساعة و{1} دقيقة</value>
-  </data>
-  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
-    <value>كل دقيقة</value>
-  </data>
-  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>كل {0} دقيقة</value>
-  </data>
-  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
-    <value>كل ساعة، عند الدقيقة {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>كل {0} ساعة، عند الدقيقة {1}</value>
-  </data>
-  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
-    <value>يوميًا الساعة {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
-    <value>كل يوم {0} الساعة {1}</value>
-  </data>
   <data name="AuditActionViewed" xml:space="preserve">
     <value>عُرض</value>
   </data>
@@ -4077,5 +1878,8 @@
   </data>
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>الحالة</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
   </data>
 </root>

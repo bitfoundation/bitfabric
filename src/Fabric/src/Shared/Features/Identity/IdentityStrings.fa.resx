@@ -1,0 +1,1193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ConcurrencyFailure" xml:space="preserve">
+    <value>منبع تغییر داده شده بوده، شکست همزمانی</value>
+    <comment>Error when optimistic concurrency fails</comment>
+  </data>
+  <data name="DefaultError" xml:space="preserve">
+    <value>یک خطای ناشناخته رخ داده است.</value>
+    <comment>Default identity result error message</comment>
+  </data>
+  <data name="DuplicateEmail" xml:space="preserve">
+    <value>ایمیل '{0}' قبلا گرفته شده است.</value>
+    <comment>Error for duplicate emails</comment>
+  </data>
+  <data name="DuplicateRoleName" xml:space="preserve">
+    <value>نام نقش '{0}' قبلا گرفته شده است.</value>
+    <comment>Error for duplicate roles</comment>
+  </data>
+  <data name="DuplicateUserName" xml:space="preserve">
+    <value>نام کاربری '{0}' قبلا گرفته شده است.</value>
+    <comment>Error for duplicate user names</comment>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>ایمیل '{0}' نامعتبر است.</value>
+    <comment>Invalid email</comment>
+  </data>
+  <data name="InvalidRoleName" xml:space="preserve">
+    <value>نام نقش '{0}' نامعتبر است.</value>
+    <comment>Error for invalid role names</comment>
+  </data>
+  <data name="InvalidUserName" xml:space="preserve">
+    <value>نام کاربری '{0}' نامعتبر است، فقط می تواند حاوی حروف یا ارقام باشد.</value>
+    <comment>User names can only contain letters or digits</comment>
+  </data>
+  <data name="LoginAlreadyAssociated" xml:space="preserve">
+    <value>در حال حاضر یک کاربر با این لاگین وجود دارد.</value>
+    <comment>Error when a login already linked</comment>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>رمز عبور نادرست.</value>
+    <comment>Error when a password doesn't match</comment>
+  </data>
+  <data name="PasswordRequiresDigit" xml:space="preserve">
+    <value>رمز عبور باید حداقل یک رقم ('۰'-'۹') داشته باشند.</value>
+    <comment>Error when passwords do not have a digit</comment>
+  </data>
+  <data name="PasswordRequiresLower" xml:space="preserve">
+    <value>رمز عبور باید حداقل یک حروف کوچک ('a'-'z') داشته باشند.</value>
+    <comment>Error when passwords do not have a lowercase letter</comment>
+  </data>
+  <data name="PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>رمزهای عبور باید حداقل یک کاراکتر غیر عددی داشته باشند.</value>
+    <comment>Error when password does not have enough non alphanumeric characters</comment>
+  </data>
+  <data name="PasswordRequiresUpper" xml:space="preserve">
+    <value>کلمه عبور باید حداقل یک بزرگ ('A'-'Z') داشته باشد.</value>
+    <comment>Error when passwords do not have an uppercase letter</comment>
+  </data>
+  <data name="PasswordTooShort" xml:space="preserve">
+    <value>رمزهای عبور باید حداقل {0} حرف باشند.</value>
+    <comment>Error message for passwords that are too short</comment>
+  </data>
+  <data name="RecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>بازیابی کد شکست خورد.</value>
+    <comment>Error when a recovery code is not redeemed.</comment>
+  </data>
+  <data name="UserAlreadyHasPassword" xml:space="preserve">
+    <value>کاربر در حال حاضر دارای یک مجموعه رمز عبور است.</value>
+    <comment>Error when AddPasswordAsync called when a user already has a password</comment>
+  </data>
+  <data name="UserAlreadyInRole" xml:space="preserve">
+    <value>کاربر در حال حاضر در نقش '{0}' است.</value>
+    <comment>Error when a user is already in a role</comment>
+  </data>
+  <data name="UserLockoutNotEnabled" xml:space="preserve">
+    <value>قفل کردن برای این کاربر فعال نیست.</value>
+    <comment>Error when lockout is not enabled</comment>
+  </data>
+  <data name="UserNotInRole" xml:space="preserve">
+    <value>کاربر در نقش '{0}' نیست.</value>
+    <comment>Error when a user is not in the role</comment>
+  </data>
+  <data name="PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>رمزهای عبور باید حداقل از {0} حرف مختلف استفاده کنند.</value>
+    <comment>Error message for passwords that are based on similar characters</comment>
+  </data>
+  <data name="SettingsPageTitle" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="ProfileSubtitle" xml:space="preserve">
+    <value>داده های پروفایل خود را تغییر دهید</value>
+  </data>
+  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
+    <value>توکن تغییر ایمیل برای شما ارسال شد</value>
+  </data>
+  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
+    <value>توکن تغییر شماره تلفن برای شما ارسال شد</value>
+  </data>
+  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
+    <value>توکن برای شما ارسال شد</value>
+  </data>
+  <data name="SessionsTitle" xml:space="preserve">
+    <value>نشست‌ها</value>
+  </data>
+  <data name="SessionsSubtitle" xml:space="preserve">
+    <value>نشست‌های فعال شما در دستگاههای مختلف</value>
+  </data>
+  <data name="CurrentSession" xml:space="preserve">
+    <value>نشست جاری</value>
+  </data>
+  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
+    <value>از مجموع {0} دستگاه با دسترسی کامل، شما {1} دستگاه را استفاده کرده‌اید.
+پس از رسیدن به {0} دستگاه، دستگاه‌های اضافی با امکانات محدود خواهد بود.</value>
+  </data>
+  <data name="OtherSessions" xml:space="preserve">
+    <value>سایر نشست‌ها</value>
+  </data>
+  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
+    <value>حذف نشست با موفقیت انجام شد</value>
+  </data>
+  <data name="SignInWithPasskeyButtonText" xml:space="preserve">
+    <value>ورود با کلید عبور</value>
+  </data>
+  <data name="OpenGmail" xml:space="preserve">
+    <value>باز کردن Gmail</value>
+  </data>
+  <data name="OpenOutlook" xml:space="preserve">
+    <value>باز کردن Outlook</value>
+  </data>
+  <data name="AgreeToTermsMessage" xml:space="preserve">
+    <value>با ثبت‌نام، شما با موارد زیر موافقت می‌کنید:</value>
+  </data>
+  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
+    <value>پروفایل با موفقیت به روز شد.</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>تایید رمز عبور</value>
+  </data>
+  <data name="ConfirmNewPassword" xml:space="preserve">
+    <value>تایید رمز عبور جدید</value>
+  </data>
+  <data name="NewEmail" xml:space="preserve">
+    <value>ایمیل جدید</value>
+  </data>
+  <data name="NewEmailPlaceholder" xml:space="preserve">
+    <value>ایمیل جدید را وارد کنید</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>تلفن</value>
+  </data>
+  <data name="NewPhoneNumber" xml:space="preserve">
+    <value>شماره تلفن جدید</value>
+  </data>
+  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
+    <value>شماره تلفن جدید را وارد کنید</value>
+  </data>
+  <data name="BirthDateInFuture" xml:space="preserve">
+    <value>تاریخ تولد نمی‌تواند در آینده باشد.</value>
+  </data>
+  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
+    <value>یا ایمیل یا شماره تلفن یا نام کاربری را وارد کنید.</value>
+  </data>
+  <data name="InvalidUserCredentials" xml:space="preserve">
+    <value>اطلاعات کاربری نادرست است</value>
+  </data>
+  <data name="AreYouSureWannaDelete" xml:space="preserve">
+    <value>آیا مطمئن هستید که می خواهید {0} را حذف کنید؟</value>
+  </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>کاربر وجود ندارد.</value>
+  </data>
+  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
+    <value>این ایمیل یا شماره تلفن قبلا گرفته شده است.</value>
+  </data>
+  <data name="DisposableEmailNotAllowed" xml:space="preserve">
+    <value>نشانی‌های سرویس‌های ایمیل یکبارمصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
+  </data>
+  <data name="InvalidToken" xml:space="preserve">
+    <value>توکن معتبر نیست.</value>
+  </data>
+  <data name="ExpiredToken" xml:space="preserve">
+    <value>توکن منقضی شده است.</value>
+  </data>
+  <data name="SignInMessageInSignUp" xml:space="preserve">
+    <value>از قبل حساب کاربری دارید؟</value>
+  </data>
+  <data name="ConfirmMessageInProfile" xml:space="preserve">
+    <value>توکنی از قبل دارید؟</value>
+  </data>
+  <data name="ConfirmEmailHeaderText" xml:space="preserve">
+    <value>آدرس ایمیل</value>
+  </data>
+  <data name="ConfirmEmailSubtitle" xml:space="preserve">
+    <value>ما یک توکن به آدرس ایمیل شما ارسال کرده ایم.</value>
+  </data>
+  <data name="ConfirmPageTitle" xml:space="preserve">
+    <value>تایید</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>تایید حساب کاربری</value>
+  </data>
+  <data name="ConfirmEmailMessage" xml:space="preserve">
+    <value>لطفا ایمیل خود را با تایپ توکن در اینجا تایید کنید.</value>
+  </data>
+  <data name="EmailToken" xml:space="preserve">
+    <value>توکن ایمیل</value>
+  </data>
+  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
+    <value>تایید آدرس ایمیل</value>
+  </data>
+  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
+    <value>آدرس ایمیل شما ({0}) تایید شد.</value>
+  </data>
+  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
+    <value>اکنون می توانید با حساب کاربری خود وارد شوید.</value>
+  </data>
+  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
+    <value>شماره تلفن</value>
+  </data>
+  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
+    <value>ما یک توکن به تلفن شما ارسال کرده ایم.</value>
+  </data>
+  <data name="ConfirmPhoneMessage" xml:space="preserve">
+    <value>لطفاً شماره تلفن خود را با تایپ توکن در اینجا تأیید کنید.</value>
+  </data>
+  <data name="PhoneToken" xml:space="preserve">
+    <value>توکن تلفن</value>
+  </data>
+  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
+    <value>تایید شماره تلفن</value>
+  </data>
+  <data name="NotReceivedPhoneMessage" xml:space="preserve">
+    <value>آیا توکن تلفن خود را دریافت نکرده اید؟</value>
+  </data>
+  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
+    <value>ارسال دوباره توکن تلفن</value>
+  </data>
+  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
+    <value>شماره تلفن شما ({0}) تایید شد.</value>
+  </data>
+  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
+    <value>اکنون می توانید با حساب کاربری خود وارد شوید.</value>
+  </data>
+  <data name="AccountTitle" xml:space="preserve">
+    <value>حساب کاربری</value>
+  </data>
+  <data name="AccountSubtitle" xml:space="preserve">
+    <value>ایمیل، شماره تلفن یا تنظیمات بی رمز حساب کاربری خود را تغییر دهید</value>
+  </data>
+  <data name="DeleteAccountPrompt" xml:space="preserve">
+    <value>آیا مطمئن هستید که می خواهید حساب خود را حذف کنید؟</value>
+  </data>
+  <data name="DontHaveAccountMessage" xml:space="preserve">
+    <value>حساب ندارید؟</value>
+  </data>
+  <data name="ForgotPasswordPageTitle" xml:space="preserve">
+    <value>فراموشی رمزعبور</value>
+  </data>
+  <data name="ForgotPasswordTitle" xml:space="preserve">
+    <value>رمزعبور را فراموش کردم</value>
+  </data>
+  <data name="ForgotPasswordMessage" xml:space="preserve">
+    <value>لطفا آدرس ایمیل یا شماره تلفن خود را وارد کنید تا بتوانیم توکن بازنشانی رمزعبور را برای شما ارسال کنیم.</value>
+  </data>
+  <data name="GenderMale" xml:space="preserve">
+    <value>مرد</value>
+  </data>
+  <data name="GenderOther" xml:space="preserve">
+    <value>غیره</value>
+  </data>
+  <data name="GoToToday" xml:space="preserve">
+    <value>برو به امروز</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>رمز عبور جدید</value>
+  </data>
+  <data name="OldPassword" xml:space="preserve">
+    <value>رمز عبور قبلی</value>
+  </data>
+  <data name="NotReceivedEmailMessage" xml:space="preserve">
+    <value>ایمیلی دریافت نکرده اید؟</value>
+  </data>
+  <data name="ResendEmailTokenButtonText" xml:space="preserve">
+    <value>ارسال دوباره ایمیل</value>
+  </data>
+  <data name="ResetPasswordPageTitle" xml:space="preserve">
+    <value>ریست رمز عبور</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>ریست رمز عبور</value>
+  </data>
+  <data name="ResetPasswordTitle" xml:space="preserve">
+    <value>ریست رمز عبور</value>
+  </data>
+  <data name="ResetPasswordSubtitle" xml:space="preserve">
+    <value>ما یک توکن به تلفن یا ایمیل شما ارسال کرده ایم.</value>
+  </data>
+  <data name="ResetPasswordMessage" xml:space="preserve">
+    <value>لطفا توکن را همراه با رمز عبور جدید خود در اینجا ارسال کنید.</value>
+  </data>
+  <data name="ResetPasswordButtonText" xml:space="preserve">
+    <value>تغییر پسورد</value>
+  </data>
+  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
+    <value>رمزعبور شما بازنشانی شد.</value>
+  </data>
+  <data name="ResetPasswordSuccessBody" xml:space="preserve">
+    <value>اکنون می توانید با رمزعبور خود وارد شوید.</value>
+  </data>
+  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
+    <value>از قبل یک توکن بازنشانی رمزعبور دارید?</value>
+  </data>
+  <data name="SignInPageTitle" xml:space="preserve">
+    <value>ورود به برنامه</value>
+  </data>
+  <data name="SignInPanelTitle" xml:space="preserve">
+    <value>خوش آمدید</value>
+  </data>
+  <data name="SignInPanelSubtitle" xml:space="preserve">
+    <value>برای ادامه وارد شوید</value>
+  </data>
+  <data name="GoogleSignInButtonText" xml:space="preserve">
+    <value>ورود با گوگل</value>
+  </data>
+  <data name="FacebookSignInButtonText" xml:space="preserve">
+    <value>ورود با فیسبوک</value>
+  </data>
+  <data name="GitHubSignInButtonText" xml:space="preserve">
+    <value>ورود با گیتهاب</value>
+  </data>
+  <data name="TwitterSignInButtonText" xml:space="preserve">
+    <value>ورود با توییتر (X)</value>
+  </data>
+  <data name="AppleSignInButtonText" xml:space="preserve">
+    <value>ورود با اپل</value>
+  </data>
+  <data name="GoogleSignUpButtonText" xml:space="preserve">
+    <value>ثبت‌نام با گوگل</value>
+  </data>
+  <data name="AppleSignUpButtonText" xml:space="preserve">
+    <value>ثبت‌نام با اپل</value>
+  </data>
+  <data name="AzureEntraSignInButtonText" xml:space="preserve">
+    <value>ورود با Azure Entra</value>
+  </data>
+  <data name="SignUpPageTitle" xml:space="preserve">
+    <value>ثبت نام</value>
+  </data>
+  <data name="SignUpPanelTitle" xml:space="preserve">
+    <value>امروز آغاز کنید</value>
+  </data>
+  <data name="SignUpPanelSubtitle" xml:space="preserve">
+    <value>یک اکانت جدید بسازید با</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="SelectBirthDate" xml:space="preserve">
+    <value>تاریخ تولد خود را انتخاب کنید</value>
+  </data>
+  <data name="CheckSpamMailMessage" xml:space="preserve">
+    <value>اگر ایمیل را در Inbox نیافتید، فولدر اسپم / Junk خود را بررسی کنید</value>
+  </data>
+  <data name="ForgotPasswordLink" xml:space="preserve">
+    <value>رمز عبور را فراموش کرده اید؟</value>
+  </data>
+  <data name="GenderFemale" xml:space="preserve">
+    <value>زن</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>من رو به خاطر بسپار؟</value>
+  </data>
+  <data name="TfaTitle" xml:space="preserve">
+    <value>احراز هویت دو عاملی</value>
+  </data>
+  <data name="TfaSubtitle" xml:space="preserve">
+    <value>احراز هویت چند عاملی حساب کاربری خود را مدیریت کنید</value>
+  </data>
+  <data name="TwoFactorCode" xml:space="preserve">
+    <value>کد 2-عاملی</value>
+  </data>
+  <data name="TfaPanelSubtitle" xml:space="preserve">
+    <value>یک کد جدید از برنامه احراز هویت خود دریافت کنید یا از کد بازیابی خود استفاده کنید.</value>
+  </data>
+  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
+    <value>راه دیگری را آزمایش کنید</value>
+  </data>
+  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
+    <value>شما میتوانید یک کد جدید در ایمیل یا تلفن خود دریافت کنید.</value>
+  </data>
+  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
+    <value>دریافت کد</value>
+  </data>
+  <data name="TfaResetSharedKeyError" xml:space="preserve">
+    <value>تنظیم مجدد کلید مشترک 2fa باید 2fa را غیرفعال کند تا زمانی که یک توکن 2fa بر اساس کلید مشترک جدید تأیید شود.</value>
+  </data>
+  <data name="TfaEmptyCodeError" xml:space="preserve">
+    <value>هیچ کد 2fa توسط درخواست ارائه نشد. یک توکن معتبر 2fa برای فعال کردن 2fa لازم است.</value>
+  </data>
+  <data name="TfaInvalidCodeError" xml:space="preserve">
+    <value>توکن 2fa ارائه شده توسط درخواست نامعتبر بود. یک توکن معتبر 2fa برای فعال کردن 2fa لازم است.</value>
+  </data>
+  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
+    <value>پیکربندی برنامه احراز هویت</value>
+  </data>
+  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
+    <value>برای استفاده از برنامه احراز هویت مراحل زیر را طی کنید:</value>
+  </data>
+  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
+    <value>دانلود یک برنامه احراز هویت دو مرحله ای مانند Google Authenticator برای {0} و {1}.</value>
+  </data>
+  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
+    <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت دو عاملی خود وارد کنید (فضاها و بدنه مهم نیستند):</value>
+  </data>
+  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
+    <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت دو عاملی شما یک کد منحصر به فرد را در اختیار شما قرار می دهد. کد را در کادر تایید زیر وارد کنید.</value>
+  </data>
+  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
+    <value>به‌دلیل مسائل امنیتی، طی چند دقیقه‌ی آینده از همه‌ی دستگاه‌های شما، از جمله همین دستگاه، خارج خواهید شد. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="ChangePasswordButtonText" xml:space="preserve">
+    <value>تغییر گذرواژه</value>
+  </data>
+  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
+    <value>گذرواژه‌ی شما با موفقیت تغییر کرد.</value>
+  </data>
+  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
+    <value>احراز هویت دو مرحله‌ای فعال شد.</value>
+  </data>
+  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
+    <value>احراز هویت دو مرحله‌ای غیرفعال شد.</value>
+  </data>
+  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
+    <value>کد تایید:</value>
+  </data>
+  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
+    <value>تأیید</value>
+  </data>
+  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
+    <value>نمایش کد QR و کلید</value>
+  </data>
+  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
+    <value>بازیابی</value>
+  </data>
+  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
+    <value>هیچ کد بازیابی ندارید.</value>
+  </data>
+  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
+    <value>قبل از اینکه بتوانید با کد بازیابی وارد شوید، باید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
+  </data>
+  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
+    <value>شما 1 کد بازیابی باقی مانده است.</value>
+  </data>
+  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
+    <value>می توانید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
+  </data>
+  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
+    <value>شما {0} کد بازیابی باقی مانده است.</value>
+  </data>
+  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
+    <value>شما باید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
+  </data>
+  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
+    <value>ایجاد کدهای بازیابی جدید، کلیدهای مورد استفاده در برنامه های احراز هویت را تغییر نمی دهد. اگر می خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در تب بعدی بازنشانی کنید.</value>
+  </data>
+  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
+    <value>کدهای بازیابی را ایجاد کنید</value>
+  </data>
+  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
+    <value>این کدها را در مکانی امن قرار دهید.</value>
+  </data>
+  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
+    <value>اگر دستگاه احراز هویت خود را گم کنید و کدهای بازیابی را نداشته باشید، دسترسی به حساب خود را از دست خواهید داد.</value>
+  </data>
+  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
+    <value>کدهای بازیابی:</value>
+  </data>
+  <data name="TfaAuthAppHeader" xml:space="preserve">
+    <value>برنامه</value>
+  </data>
+  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
+    <value>اگر کلید احراز هویت خود را بازنشانی کنید، برنامه احراز هویت شما تا زمانی که آن را دوباره پیکربندی نکنید، کار نخواهد کرد.</value>
+  </data>
+  <data name="TfaAuthAppWarning" xml:space="preserve">
+    <value>این فرآیند تا زمانی که برنامه احراز هویت خود را تأیید نکنید، 2FA را غیرفعال می کند. اگر پیکربندی برنامه authenticator خود را کامل نکنید، ممکن است دسترسی به حساب خود را از دست بدهید.</value>
+  </data>
+  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
+    <value>کلید احراز هویت را بازنشانی کنید</value>
+  </data>
+  <data name="TfaDisable2faHeader" xml:space="preserve">
+    <value>غیرفعالسازی</value>
+  </data>
+  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
+    <value>این عمل فقط 2FA را غیرفعال می کند.</value>
+  </data>
+  <data name="TfaDisable2faWarning" xml:space="preserve">
+    <value>غیرفعال کردن 2FA کلیدهای مورد استفاده در برنامه های احراز هویت را تغییر نمی دهد. اگر می خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در برگه قبلی بازنشانی کنید.</value>
+  </data>
+  <data name="TfaDisable2faButtonText" xml:space="preserve">
+    <value>2FA را غیرفعال کنید</value>
+  </data>
+  <data name="TfaTokenSentMessage" xml:space="preserve">
+    <value>توکن 2FA تولید و برای شما ارسال شده است.</value>
+  </data>
+  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا ایمیل تایید را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا پیامک تایید را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا توکن تغییر رمز‌عبور را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا رمز عبور یک‌بار مصرف را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا توکن دسترسی ویژه را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="Otp" xml:space="preserve">
+    <value>رمز یک‌بار مصرف</value>
+  </data>
+  <data name="OtpPanelTitle" xml:space="preserve">
+    <value>{0} خود را بررسی کنید</value>
+  </data>
+  <data name="OtpPanelSubtitle" xml:space="preserve">
+    <value>{0} خود را با ورود کد ارسال شده به {1} تایید کنید</value>
+  </data>
+  <data name="OtpResendMessage" xml:space="preserve">
+    <value>آیا کدی دریافت نکردید?</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>ارسال دوباره</value>
+  </data>
+  <data name="SendOtpButtonText" xml:space="preserve">
+    <value>ارسال رمز یکبار مصرف</value>
+  </data>
+  <data name="SendMagicLinkButtonText" xml:space="preserve">
+    <value>ارسال رمز یکبار مصرف و لینک جادویی</value>
+  </data>
+  <data name="SignInByPassword" xml:space="preserve">
+    <value>استفاده از رمز</value>
+  </data>
+  <data name="SignInByOtp" xml:space="preserve">
+    <value>استفاده از رمز یکبار مصرف</value>
+  </data>
+  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
+    <value>رمز عبور اصلی یا یک‌بار مصرف را وارد کنید</value>
+  </data>
+  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
+    <value>شما قبلا درخواست ایمیل توکن 2FA را دارید. دوباره امتحان کنید در {0}</value>
+  </data>
+  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="TwoFactorTokenShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="OtpShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="ResetPasswordTokenShortText" xml:space="preserve">
+    <value>{0} کد شماست در Bit.Fabric</value>
+  </data>
+  <data name="Passwordless" xml:space="preserve">
+    <value>بی رمز</value>
+  </data>
+  <data name="PasswordlessTitle" xml:space="preserve">
+    <value>ورود بی رمز</value>
+  </data>
+  <data name="EnablePasswordless" xml:space="preserve">
+    <value>فعالسازی ورود بی رمز</value>
+  </data>
+  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
+    <value>ورود بی رمز با موفقیت فعال شد</value>
+  </data>
+  <data name="DisablePasswordless" xml:space="preserve">
+    <value>غیرفعالسازی ورود بی رمز</value>
+  </data>
+  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
+    <value>ورود بی رمز با موفقیت غیرفعال شد</value>
+  </data>
+  <data name="RolesPageTitle" xml:space="preserve">
+    <value>مدیریت گروههای کاربری</value>
+  </data>
+  <data name="NoRoleMessage" xml:space="preserve">
+    <value>گروه کاربری وجود ندارد</value>
+  </data>
+  <data name="AddRole" xml:space="preserve">
+    <value>افزودن گروه کاربری</value>
+  </data>
+  <data name="EditRole" xml:space="preserve">
+    <value>ویرایش گروه کاربری</value>
+  </data>
+  <data name="Quota" xml:space="preserve">
+    <value>ظرفیت</value>
+  </data>
+  <data name="RoleName" xml:space="preserve">
+    <value>نام گروه کاربری</value>
+  </data>
+  <data name="RoleNotificationLabel" xml:space="preserve">
+    <value>پیام اعلان</value>
+  </data>
+  <data name="SendRoleNotification" xml:space="preserve">
+    <value>ارسال اعلان</value>
+  </data>
+  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
+    <value>اتصال زنده شما به سرور فعال است؛ این پیام هم از همان راه رسید و تغییرات بعدی هم به همین شکل در لحظه نمایش داده می‌شوند.</value>
+  </data>
+  <data name="UsersPageTitle" xml:space="preserve">
+    <value>مدیریت کاربران</value>
+  </data>
+  <data name="DeleteRole" xml:space="preserve">
+    <value>حذف گروه کاربران</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>حذف کاربر</value>
+  </data>
+  <data name="DeleteSession" xml:space="preserve">
+    <value>حذف نشست</value>
+  </data>
+  <data name="NoUserMessage" xml:space="preserve">
+    <value>کاربری وجود ندارد</value>
+  </data>
+  <data name="NoUserSessionMessage" xml:space="preserve">
+    <value>نشستی وجود ندارد</value>
+  </data>
+  <data name="RevokeAllSessions" xml:space="preserve">
+    <value>حذف تمام نشست‌ها</value>
+  </data>
+  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
+    <value>آیا برای حذف تمام نشست‌های کاربر {0} مطمئن هستید؟ برنامه‌های مجاز شده حذف نمی‌شوند.</value>
+  </data>
+  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
+    <value>شما نمیتوانید گروه کاربری مدیر کل را از این کاربر بگیرید</value>
+  </data>
+  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
+    <value>دسترسی‌های گروه کاربری SuperAdmin قابل ویرایش نیست</value>
+  </data>
+  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
+    <value>شما نمیتوانید تغییری در گروه کاربری {0} ایجاد کنید</value>
+  </data>
+  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
+    <value>شما نمیتوانید کاربر خود را حذف کنید</value>
+  </data>
+  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
+    <value>شما نمیتوانید این کاربر مدیر کل را حذف کنید</value>
+  </data>
+  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
+    <value>شما نمی‌توانید نشست‌های این کاربر مدیر کل را باطل کنید</value>
+  </data>
+  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
+    <value>شما نمیتوانید نشست جاری خود را حذف کنید</value>
+  </data>
+  <data name="SearchRolesPlaceholder" xml:space="preserve">
+    <value>جستجوی گروه‌های کاربری</value>
+  </data>
+  <data name="SearchUsersPlaceholder" xml:space="preserve">
+    <value>جستجوی کاربران</value>
+  </data>
+  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
+    <value>جستجوی کاربران</value>
+  </data>
+  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
+    <value>جستجوی نشست کاربران</value>
+  </data>
+  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
+    <value>حذف تمام کاربران از گروه کاربران</value>
+  </data>
+  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
+    <value>آیا برای حذف گروه کاربری {0} از تمام کاربران مطمئن هستید?</value>
+  </data>
+  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
+    <value>نشانی صفحه</value>
+  </data>
+  <data name="InvalidPageUrl" xml:space="preserve">
+    <value>نشانی صفحه باید یک نشانی نسبی درون برنامه باشد، مانند /products.</value>
+  </data>
+  <data name="SignInPasswordMessage1" xml:space="preserve">
+    <value>این اولین بار است؟</value>
+  </data>
+  <data name="SignInPasswordMessage2" xml:space="preserve">
+    <value>ما بصورت خودکار یک حساب کاربری برای شما ایجاد خواهیم کرد.</value>
+  </data>
+  <data name="AddUserToGroupTitle" xml:space="preserve">
+    <value>افزودن {0} به این گروه کاربری</value>
+  </data>
+  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
+    <value>حذف {0} از این گروه کاربری</value>
+  </data>
+  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
+    <value>به‌روزرسانی گروه کاربری انتخاب‌شده</value>
+  </data>
+  <data name="RefreshSelectedUserTitle" xml:space="preserve">
+    <value>به‌روزرسانی کاربر انتخاب‌شده</value>
+  </data>
+  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
+    <value>هیچ نشستی با جست‌وجوی شما مطابقت ندارد.</value>
+  </data>
+  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
+    <value>کد ۶ رقمی را از برنامهٔ احراز هویت خود وارد کنید.</value>
+  </data>
+  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
+    <value>باز کردن این حساب در برنامهٔ احراز هویت</value>
+  </data>
+  <data name="TfaQrCodeAlt" xml:space="preserve">
+    <value>کد QR برای راه‌اندازی برنامهٔ احراز هویت</value>
+  </data>
+  <data name="SessionNoLongerValidMessage" xml:space="preserve">
+    <value>این نشست دیگر معتبر نیست. لطفاً دوباره وارد شوید.</value>
+  </data>
+  <data name="RevokeSessionTitle" xml:space="preserve">
+    <value>ابطال این نشست</value>
+  </data>
+  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
+    <value>این همان شمارهٔ تلفن فعلی شماست. شمارهٔ دیگری وارد کنید.</value>
+  </data>
+  <data name="SameEmailErrorMessage" xml:space="preserve">
+    <value>این همان نشانی ایمیل فعلی شماست. نشانی دیگری وارد کنید.</value>
+  </data>
+  <data name="MoreTabsTitle" xml:space="preserve">
+    <value>زبانه‌های بیشتر</value>
+  </data>
+  <data name="PrivacyTitle" xml:space="preserve">
+    <value>حریم خصوصی</value>
+  </data>
+  <data name="PrivacySubtitle" xml:space="preserve">
+    <value>دریافت یک نسخه از اطلاعات شما</value>
+  </data>
+  <data name="PrivacyChoicesTitle" xml:space="preserve">
+    <value>انتخاب‌های حریم خصوصی شما</value>
+  </data>
+  <data name="PrivacyChoicesNote" xml:space="preserve">
+    <value>ورود به حساب، به خاطر سپردن زبان و گزارش خطاها در این فهرست نیستند: برنامه بدون دو مورد اول کار نمی‌کند و گزارش‌های خطا هیچ شناسه‌ای از دستگاه شما ندارند.</value>
+  </data>
+  <data name="ConsentAnalytics" xml:space="preserve">
+    <value>تحلیل استفاده</value>
+  </data>
+  <data name="ConsentAnalyticsDescription" xml:space="preserve">
+    <value>به ما اجازه می‌دهد دستگاه شما را بین بازدیدها بشناسیم تا ببینیم کدام صفحه‌ها استفاده می‌شوند و چقدر زمان می‌برند. خاموش کردن این گزینه جلوی گزارش خطاها را نمی‌گیرد.</value>
+  </data>
+  <data name="ConsentAdvertising" xml:space="preserve">
+    <value>تبلیغات</value>
+  </data>
+  <data name="ConsentAdvertisingDescription" xml:space="preserve">
+    <value>اسکریپت تبلیغات را بارگذاری می‌کند که شناسه‌های خودش را تنظیم می‌کند. تا وقتی این گزینه را روشن نکنید چیزی بارگذاری نمی‌شود.</value>
+  </data>
+  <data name="AccountSettingsLink" xml:space="preserve">
+    <value>تنظیمات حساب کاربری</value>
+  </data>
+  <data name="ExportPersonalDataTitle" xml:space="preserve">
+    <value>دریافت اطلاعات شما</value>
+  </data>
+  <data name="ExportPersonalDataMessage" xml:space="preserve">
+    <value>یک نسخه از هر چیزی که این برنامه دربارهٔ شما نگه می‌دارد بگیرید: حساب کاربری، دستگاه‌هایی که با آن‌ها وارد شده‌اید، تصویر پروفایل و محتوایی که ساخته‌اید. خروجی یک فایل zip شامل data.json و فایل‌های شماست.</value>
+  </data>
+  <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
+    <value>هر بخش از این فایل می‌گوید چرا نگهداری می‌شود، تا چه مدت، چه کسان دیگری آن را دریافت می‌کنند و آیا حذف حساب کاربری آن را پاک می‌کند یا نه.</value>
+  </data>
+  <data name="ExportPersonalDataButton" xml:space="preserve">
+    <value>دریافت اطلاعات من</value>
+  </data>
+  <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
+    <value>اگر می‌خواهید اطلاعاتتان حذف شود، حساب کاربری خود را از اینجا حذف کنید:</value>
+  </data>
+  <data name="ExportUserData" xml:space="preserve">
+    <value>خروجی اطلاعات</value>
+  </data>
+  <data name="ExportUserDataTitle" xml:space="preserve">
+    <value>پاسخ به درخواست اطلاعاتی که از داخل برنامه ارسال نشده است.</value>
+  </data>
+  <data name="OAuthConsentPageTitle" xml:space="preserve">
+    <value>اجازه دادن به برنامه</value>
+  </data>
+  <data name="OAuthConsentChecking" xml:space="preserve">
+    <value>در حال بررسی این درخواست...</value>
+  </data>
+  <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
+    <value>این درخواست قابل تأیید نیست</value>
+  </data>
+  <data name="OAuthConsentNothingShared" xml:space="preserve">
+    <value>چیزی به اشتراک گذاشته نشد. می‌توانید این صفحه را ببندید و دوباره از خود برنامه شروع کنید.</value>
+  </data>
+  <data name="GoToHomePage" xml:space="preserve">
+    <value>رفتن به صفحه اصلی</value>
+  </data>
+  <data name="OAuthConsentLeftForApp" xml:space="preserve">
+    <value>می‌توانید به برنامه برگردید</value>
+  </data>
+  <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
+    <value>نتیجه به {0} تحویل داده شد. اگر خودش جلو نیامد، به آن سوییچ کنید.</value>
+  </data>
+  <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
+    <value>به {0} اجازه داده شود؟</value>
+  </data>
+  <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
+    <value>این برنامه می‌خواهد از طرف شما عمل کند. فقط در صورتی ادامه دهید که خودتان این کار را از برنامه‌ای مورد اعتماد شروع کرده‌اید.</value>
+  </data>
+  <data name="OAuthConsentApplication" xml:space="preserve">
+    <value>برنامه</value>
+  </data>
+  <data name="OAuthConsentCanAccess" xml:space="preserve">
+    <value>دسترسی به</value>
+  </data>
+  <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
+    <value>شما را برمی‌گرداند به</value>
+  </data>
+  <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
+    <value>این برنامه می‌تواند:</value>
+  </data>
+  <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
+    <value>حساب شما نمی‌تواند همه چیزهایی را که این برنامه خواسته بدهد، بنابراین این موارد کنار گذاشته می‌شوند: {0}</value>
+  </data>
+  <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
+    <value>این برنامه خودش را معرفی کرده است؛ هیچ‌کس در {0} آن را تأیید نکرده است.</value>
+  </data>
+  <data name="Authorize" xml:space="preserve">
+    <value>اجازه دادن</value>
+  </data>
+  <data name="OAuthErrorInvalidClient" xml:space="preserve">
+    <value>برنامه‌ای که این درخواست را فرستاده شناسایی نشد.</value>
+  </data>
+  <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
+    <value>آدرسی که این برنامه می‌خواهد به آن برگردانده شود، جزو آدرس‌های ثبت‌شده‌اش نیست.</value>
+  </data>
+  <data name="OAuthErrorInvalidRequest" xml:space="preserve">
+    <value>این درخواست اجازه‌دهی معتبر نیست.</value>
+  </data>
+  <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
+    <value>خواندن اطلاعات تشخیصی این استقرار - پیکربندی، شمای دیتابیس، کارهای پس‌زمینه. نمی‌تواند چیزی را تغییر دهد.</value>
+  </data>
+  <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
+    <value>bit Fabric</value>
+  </data>
+  <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
+    <value>دسترسی‌ای که امکانات bit Fabric را برای پروژه‌ی شما روشن می‌کند.</value>
+  </data>
+  <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
+    <value>خواندن گزارش تفصیلی سلامت این استقرار، بدون جزئیات خطای چیزهایی که از کار افتاده‌اند.</value>
+  </data>
+  <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
+    <value>خواندن این‌که کدام امکانات و تنظیمات این استقرار روشن و کدام خاموش‌اند، بدون هیچ مقدار محرمانه‌ای.</value>
+  </data>
+  <data name="OAuthClientsPageTitle" xml:space="preserve">
+    <value>برنامه‌های مجاز شده</value>
+  </data>
+  <data name="OAuthClientsSubtitle" xml:space="preserve">
+    <value>برنامه‌های بیرونی که کاربران شما با OAuth به آن‌ها اجازه داده‌اند.</value>
+  </data>
+  <data name="OAuthClientsEmptyTitle" xml:space="preserve">
+    <value>هنوز به هیچ برنامه‌ای اجازه داده نشده است.</value>
+  </data>
+  <data name="OAuthClientsEmptyMessage" xml:space="preserve">
+    <value>به محض اینکه کسی به برنامه‌ای اجازه بدهد اینجا ظاهر می‌شود؛ لازم نیست چیزی از قبل ثبت شود.</value>
+  </data>
+  <data name="OAuthClientActiveGrants" xml:space="preserve">
+    <value>اجازه فعال</value>
+  </data>
+  <data name="OAuthClientRedirectUris" xml:space="preserve">
+    <value>کاربران را برمی‌گرداند به:</value>
+  </data>
+  <data name="OAuthClientRevokeAccess" xml:space="preserve">
+    <value>لغو دسترسی</value>
+  </data>
+  <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
+    <value>{0} در حال حاضر {1} اجازه فعال دارد. با لغو، برای همه کسانی که به آن اجازه داده‌اند خارج می‌شود؛ می‌توانند دوباره اجازه بدهند.</value>
+  </data>
+  <data name="OAuthClientRevokedMessage" xml:space="preserve">
+    <value>{0} اجازه لغو شد.</value>
+  </data>
+  <data name="OAuthClientKindConfigured" xml:space="preserve">
+    <value>از پیش پیکربندی‌شده</value>
+  </data>
+  <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
+    <value>خودمعرفی‌شده</value>
+  </data>
+  <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
+    <value>این برنامه شناسایی نشد، بنابراین جایی برای برگرداندن نتیجه وجود ندارد.</value>
+  </data>
+  <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
+    <value>این درخواست اجازه‌دهی معتبر نیست ({0}).</value>
+  </data>
+  <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
+    <value>حساب شما دسترسی‌هایی را که این برنامه خواسته ندارد.</value>
+  </data>
+  <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
+    <value>این برنامه به ورود دو مرحله‌ای نیاز دارد. آن را در تنظیمات حسابتان روشن کنید، دوباره وارد شوید، و بعد از خود برنامه از نو شروع کنید.</value>
+  </data>
+  <data name="OAuthErrorAccountChanged" xml:space="preserve">
+    <value>پس از نمایش این درخواست، حساب کاربری را عوض کردید. پیش از اجازه دادن، دوباره آن را بررسی کنید.</value>
+  </data>
+  <data name="OAuthConsentWorkspace" xml:space="preserve">
+    <value>فضای کاری</value>
+  </data>
+  <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
+    <value>شما عضو فضای کاری‌ای که این برنامه خواسته نیستید.</value>
+  </data>
+  <data name="OAuthScopeChatDescription" xml:space="preserve">
+    <value>استفاده از دستیار این برنامه از طرف شما - پرسیدن سؤال و جست‌وجو در چیزهایی که می‌تواند جست‌وجو کند. نمی‌تواند روی دستگاه شما کاری انجام دهد.</value>
+  </data>
+  <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
+    <value>احراز هویت دو مرحله‌ای برای این حساب فعال است. کدی از برنامه احراز هویت خود یا یکی از کدهای بازیابی خود را وارد کنید.</value>
+  </data>
+  <data name="AccountAlreadyExistsShortText" xml:space="preserve">
+    <value>شما قبلاً با این شماره تلفن یک حساب Bit.Fabric دارید. اگر همین حالا قصد ثبت‌نام داشتید، به‌جای آن وارد شوید.</value>
+  </data>
+  <data name="OAuthSessionsTitle" xml:space="preserve">
+    <value>برنامه‌های مجاز شده</value>
+  </data>
+  <data name="OAuthSessionsHint" xml:space="preserve">
+    <value>این‌ها دستگاه نیستند، پس جزو دستگاه‌های با دسترسی کامل حساب نمی‌شوند. هر کدام جداگانه لغو می‌شود.</value>
+  </data>
+  <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
+    <value>دسترسی {0} لغو شود؟ تا وقتی دوباره به آن اجازه داده نشود کار نمی‌کند.</value>
+  </data>
+  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
+    <value>ورود دو مرحله‌ای لازم است</value>
+  </data>
+  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
+    <value>فقط حسابی که با ورود دو مرحله‌ای وارد می‌شود می‌تواند به این برنامه اجازه بدهد. آن را روشن کنید و دوباره با آن وارد شوید تا به همین‌جا برگردید و کار را تمام کنید.</value>
+  </data>
+  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
+    <value>روشن کردن ورود دو مرحله‌ای</value>
+  </data>
+  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
+    <value>ورود دو مرحله‌ای روشن است. کدهای بازیابی را نگه دارید، بعد دوباره با آن وارد شوید تا به جایی که بودید برگردید.</value>
+  </data>
+  <data name="TfaReturnSignInAgain" xml:space="preserve">
+    <value>دوباره وارد شوید</value>
+  </data>
+  <data name="TfaReturnContinueMessage" xml:space="preserve">
+    <value>ورود دو مرحله‌ای روشن است و با آن وارد شده‌اید. می‌توانید به جایی که بودید برگردید.</value>
+  </data>
+  <data name="AddMembers" xml:space="preserve">
+    <value>افزودن اعضا</value>
+  </data>
+  <data name="MemberAdded" xml:space="preserve">
+    <value>افزوده شد</value>
+  </data>
+  <data name="BuiltInUserGroup" xml:space="preserve">
+    <value>پیش‌ساخته</value>
+  </data>
+  <data name="BuiltInUserGroupHint" xml:space="preserve">
+    <value>پیش‌ساخته: نمی‌توان نامش را تغییر داد یا حذفش کرد.</value>
+  </data>
+  <data name="MembersUserGroupHint" xml:space="preserve">
+    <value>هر عضو تازه به این گروه می‌پیوندد، پس هرچه این گروه بدهد، همه‌ی اعضا می‌گیرند.</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>ایجاد</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+  <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
+    <value>همه از قبل در این گروه کاربری هستند.</value>
+  </data>
+  <data name="NoOneIsInThisUserGroup" xml:space="preserve">
+    <value>هنوز کسی در این گروه کاربری نیست.</value>
+  </data>
+  <data name="NothingMatchesSearch" xml:space="preserve">
+    <value>چیزی با «{0}» پیدا نشد.</value>
+  </data>
+  <data name="Notify" xml:space="preserve">
+    <value>ارسال اعلان</value>
+  </data>
+  <data name="PickAUserGroup" xml:space="preserve">
+    <value>یک گروه کاربری انتخاب کنید تا اعضا، امکانات و ظرفیت آن را ببینید.</value>
+  </data>
+  <data name="PickAUser" xml:space="preserve">
+    <value>یک کاربر انتخاب کنید تا پروفایل، نشست‌ها، امکانات و ظرفیتش را ببینید.</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+  <data name="NotifyUserGroupHint" xml:space="preserve">
+    <value>برای همهٔ اعضای این گروه کاربری اعلان می‌فرستد.</value>
+  </data>
+  <data name="MembersCount" xml:space="preserve">
+    <value>{0} عضو</value>
+  </data>
+  <data name="OnlineCount" xml:space="preserve">
+    <value>{0} آنلاین</value>
+  </data>
+  <data name="UserGroupsCount" xml:space="preserve">
+    <value>{0} گروه کاربری</value>
+  </data>
+  <data name="UsersCount" xml:space="preserve">
+    <value>{0} کاربر</value>
+  </data>
+  <data name="OneUser" xml:space="preserve">
+    <value>1 کاربر</value>
+  </data>
+  <data name="OneMember" xml:space="preserve">
+    <value>1 عضو</value>
+  </data>
+  <data name="OneUserGroup" xml:space="preserve">
+    <value>1 گروه کاربری</value>
+  </data>
+  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
+    <value>جستجوی امکانات</value>
+  </data>
+  <data name="FeaturesGrantedCount" xml:space="preserve">
+    <value>{0} از {1} داده شده</value>
+  </data>
+  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
+    <value>همه امکانات این گروه را که در پایین نشان داده شده‌اند می‌دهد یا پس می‌گیرد.</value>
+  </data>
+  <data name="FromUserGroup" xml:space="preserve">
+    <value>از {0}</value>
+  </data>
+  <data name="QuotaFromUserGroups" xml:space="preserve">
+    <value>از گروه‌های کاربری این کاربر: {0} ({1}).</value>
+  </data>
+  <data name="UserGroupFeaturesHint" xml:space="preserve">
+    <value>کارهایی که اعضای این گروه مجازند انجام دهند. هر تغییر ظرف 5 دقیقه به آن‌ها می‌رسد، بی‌آنکه لازم باشد از حساب خارج شوند.</value>
+  </data>
+  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
+    <value>این گروه مدیریت همه امکاناتی را که می‌تواند داشته باشد دارد، و قابل تغییر نیستند.</value>
+  </data>
+  <data name="UserGroupQuotaHint" xml:space="preserve">
+    <value>اعضای این گروه چقدر دریافت می‌کنند. برای استفاده از مقدار پیش‌فرض برنامه، ظرفیت را خالی بگذارید. هر عضو بالاترین عدد را از میان گروه‌هایش می‌گیرد.</value>
+  </data>
+  <data name="UserFeaturesHint" xml:space="preserve">
+    <value>کارهایی که این کاربر مجاز است انجام دهد، علاوه بر آنچه گروه‌های کاربری‌اش به او می‌دهند. هر تغییر ظرف 5 دقیقه به او می‌رسد.</value>
+  </data>
+  <data name="UserQuotaHint" xml:space="preserve">
+    <value>این کاربر چقدر دریافت می‌کند. ظرفیت را خالی بگذارید تا طبق گروه‌های کاربری‌اش یا پیش‌فرض برنامه باشد. بالاترین عدد اعمال می‌شود.</value>
+  </data>
+  <data name="SignUpClosed" xml:space="preserve">
+    <value>این اپ فعلاً حساب جدید نمی‌پذیرد.</value>
+  </data>
+  <data name="SignUpClosedInvitationHint" xml:space="preserve">
+    <value>اگر دعوت شده‌اید، با همان ایمیل یا شماره تلفنی وارد شوید که دعوت‌نامه به آن ارسال شده است.</value>
+  </data>
+  <data name="AuditActivityTitle" xml:space="preserve">
+    <value>فعالیت شما</value>
+  </data>
+  <data name="AuditActivitySubtitle" xml:space="preserve">
+    <value>تغییرات، ورودها و رویدادهای امنیتی شما</value>
+  </data>
+  <data name="AuditMineSubtitle" xml:space="preserve">
+    <value>کارهایی که انجام داده‌اید و کارهایی که روی حساب شما انجام شده است. تا یک سال نگه داشته می‌شود.</value>
+  </data>
+  <data name="AuditShow" xml:space="preserve">
+    <value>نمایش</value>
+  </data>
+  <data name="AuditFilterEverything" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="AuditMineFailed" xml:space="preserve">
+    <value>فعالیت شما بارگذاری نشد.</value>
+  </data>
+  <data name="AuditMineEmpty" xml:space="preserve">
+    <value>هنوز چیزی اینجا نیست</value>
+  </data>
+  <data name="AuditMineEmptyDescription" xml:space="preserve">
+    <value>هر چه اضافه، تغییر یا حذف کنید اینجا نشان داده می‌شود، و ورودها و تغییرات امنیتی شما هم.</value>
+  </data>
+  <data name="AuditNewIpAlerted" xml:space="preserve">
+    <value>IP جدید: برایتان ایمیل و پیامک فرستادیم</value>
+  </data>
+  <data name="AuditShowOlder" xml:space="preserve">
+    <value>نمایش قدیمی‌ترها</value>
+  </data>
+  <data name="AuditMineEnd" xml:space="preserve">
+    <value>این همه‌ی موارد یک سال گذشته است.</value>
+  </data>
+</root>

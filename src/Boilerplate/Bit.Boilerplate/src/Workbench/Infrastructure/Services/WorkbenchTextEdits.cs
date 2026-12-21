@@ -75,7 +75,8 @@ public sealed partial class WorkbenchTextEdits
         if (CanChange is false || KeepsPlaceholders(resource, key, value) is false)
             return false;
 
-        if (WorkbenchFolders.Project is not { } folder || ResxFile(folder, resource, culture) is not { } path || File.Exists(path) is false)
+        if (WorkbenchFolders.Project is not { } folder || NeutralFile(folder, resource, key) is not { } neutral
+            || ResxFile(neutral, culture) is not { } path || File.Exists(path) is false)
             return false;
 
         var fileLock = fileLocks.GetOrAdd(Path.GetFullPath(path), _ => new(1, 1));
@@ -104,7 +105,7 @@ public sealed partial class WorkbenchTextEdits
         }
 
         // The languages that share the file, like the default's other regions, show the text as well.
-        foreach (var (_, sharing) in CultureInfoManager.SupportedCultures.Where(supported => ResxFile(folder, resource, supported.Culture.Name) == path))
+        foreach (var (_, sharing) in CultureInfoManager.SupportedCultures.Where(supported => ResxFile(neutral, supported.Culture.Name) == path))
         {
             edited[(resource, sharing.Name, key)] = value;
         }
@@ -115,22 +116,40 @@ public sealed partial class WorkbenchTextEdits
     /// <summary>Whether the current request, or the circuit it started, may change the texts.</summary>
     private bool CanChange => httpContextAccessor.HttpContext is { } context && WorkbenchLocalRequests.CanChange(context, configuration);
 
-    /// <summary>The resx of a resource in a culture: the neutral file for the default culture's language, otherwise the language's file.</summary>
-    private static string? ResxFile(string projectFolder, string resource, string culture)
+    /// <summary>The neutral resx that holds a resource's key, or that a new key goes into.</summary>
+    private static string? NeutralFile(string projectFolder, string resource, string key)
     {
-        var folder = resource switch
+        return resource switch
         {
-            nameof(WorkbenchStrings) => Path.Combine(projectFolder, "Resources"),
-            nameof(AppStrings) => Path.Combine(projectFolder, "..", "Shared", "Resources"),
+            nameof(WorkbenchStrings) => Path.Combine(projectFolder, "Resources", $"{resource}.resx"),
+            nameof(AppStrings) => AppStringsFile(Path.GetFullPath(Path.Combine(projectFolder, "..", "Shared")), key),
             _ => null
         };
+    }
 
-        if (folder is null || CultureInfoManager.GetCultureInfo(culture) is not { } info)
+    /// <summary>
+    /// AppStrings is built from every *Strings.resx in Shared, a feature's own included, so a key is saved into the file it
+    /// is in, and a new key into Resources/AppStrings.resx.
+    /// </summary>
+    private static string AppStringsFile(string sharedFolder, string key)
+    {
+        var entry = $"<data name=\"{SecurityElement.Escape(key)}\"";
+
+        return Directory.EnumerateFiles(sharedFolder, "*Strings.resx", SearchOption.AllDirectories)
+                        .Where(file => Path.GetRelativePath(sharedFolder, file).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj") is false)
+                        .FirstOrDefault(file => File.ReadAllText(file).Contains(entry, StringComparison.Ordinal))
+               ?? Path.Combine(sharedFolder, "Resources", $"{nameof(AppStrings)}.resx");
+    }
+
+    /// <summary>A culture's resx next to the neutral one: the neutral file itself for the default culture's language.</summary>
+    private static string? ResxFile(string neutralFile, string culture)
+    {
+        if (CultureInfoManager.GetCultureInfo(culture) is not { } info)
             return null;
 
         return info.TwoLetterISOLanguageName == CultureInfoManager.DefaultCulture.TwoLetterISOLanguageName
-            ? Path.Combine(folder, $"{resource}.resx")
-            : Path.Combine(folder, $"{resource}.{info.TwoLetterISOLanguageName}.resx");
+            ? neutralFile
+            : Path.ChangeExtension(neutralFile, $"{info.TwoLetterISOLanguageName}.resx");
     }
 
     /// <summary>The indexes of a format string's placeholders, or null when the text isn't a valid format string.</summary>

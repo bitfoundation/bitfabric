@@ -7985,4 +7985,16 @@ En moins de 250 mots : ce qui tient et ce qui ne tient pas pour chacune des troi
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Revenir à l'appel vocal</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Diapositive</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Choisir la diapositive à afficher</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Arrêter le diaporama automatique</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Lancer le diaporama automatique</value>
+  </data>
 </root>

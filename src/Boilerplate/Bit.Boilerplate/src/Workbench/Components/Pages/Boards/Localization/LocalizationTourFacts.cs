@@ -15,16 +15,17 @@ public static class LocalizationTourFacts
             new GuideCode(LocalizationFacts.PersianFile),
             new GuideVisual(LocalizationVisuals.Keys),
             new GuideText("The key is what ties the languages together, so a key is never renamed in one file alone. A key a language file doesn't have shows the default file's English, and nothing reports it."),
-            new GuideText("Four families, the first three in `src/Shared/Resources/`, where the client and the server both read them, and the last in `src/Server/Boilerplate.Server.Api/Features/Identity/Resources/`, kept apart from what the client shows:"),
+            new GuideText("`AppStrings` is split into files in `src/Shared`, where the client and the server both read them, so a feature's texts sit in its own folder and go with it when it is removed. `ApiStrings` is built the same way from the files in `src/Server/Boilerplate.Server.Api`, and holds what only the server shows, apart from the client's texts:"),
             new GuideTable(["Files", "What they hold"],
             [
-                ["`AppStrings`", "the app's own texts and the validation messages"],
-                ["`IdentityStrings`", "ASP.NET Core Identity's errors, through `AppIdentityErrorDescriber`"],
-                ["`BitBlazorUIStrings`", "bit BlazorUI's built-in texts (a dialog's OK and Cancel, the data grid's), set in `AppBitParams`"],
-                ["`EmailStrings`", "the emails the server sends"]
+                ["`Resources/AppStrings`", "the texts several features share"],
+                ["`Resources/DotNetStrings`", ".NET's own texts, translated: the validation messages of `[Required]`, `[EmailAddress]` and the rest"],
+                ["`Features/<Feature>/<Feature>Strings`", "one feature's texts: `Features/Identity/IdentityStrings` holds sign-in's, ASP.NET Core Identity's errors included"],
+                ["`Resources/BitBlazorUIStrings`", "bit BlazorUI's built-in texts (a dialog's OK and Cancel, the data grid's), set in `AppBitParams`"],
+                ["`Features/Identity/Resources/EmailStrings`", "the emails the server sends, part of `ApiStrings`"]
             ]),
             new GuideText("Each family ships English and ten translations: `ar`, `da`, `de`, `es`, `fa`, `fr`, `hi`, `nl`, `sv` and `zh`, two-letter ISO 639-1 language codes. A culture the app supports, such as `fa-IR`, reads its language's file, `fa`."),
-            new GuideText("The build turns each default file into a C# class of the same name, with a member per key, so code names a key as `nameof(AppStrings.Settings)`. The class is regenerated on every build of `Boilerplate.Shared`; `dotnet build -t:PrepareResources` in `src/Shared` regenerates it alone."),
+            new GuideText("The build merges each language's `AppStrings` files into one and turns the default one into the `AppStrings` class, with a member per key, so code names a key as `nameof(AppStrings.Settings)` whichever file holds it, and a key two files declare fails the build. `ApiStrings` is built the same way, as a class of its own. The classes are regenerated on every build; `dotnet build -t:PrepareResources` in `src/Shared` regenerates `AppStrings` alone."),
             new GuideCode(LocalizationFacts.StronglyTyped)
         ],
         new("missing", "You add Export to AppStrings.resx and nowhere else. What does a Swedish user see?",
@@ -42,7 +43,7 @@ public static class LocalizationTourFacts
             new GuideCode(LocalizationFacts.Razor),
             new GuideText("A controller that inherits `AppControllerBase` has one too:"),
             new GuideCode(LocalizationFacts.ControllerBase),
-            new GuideText("Anything else asks for it: a service with `[AutoInject]`, a class with a primary constructor through that constructor. Another family takes its own class, as the email templates take `IStringLocalizer<EmailStrings>`."),
+            new GuideText("Anything else asks for it: a service with `[AutoInject]`, a class with a primary constructor through that constructor. Another family takes its own class, as the email templates take `IStringLocalizer<ApiStrings>`."),
             new GuideCode(LocalizationFacts.ServiceInjection),
             new GuideCode(LocalizationFacts.HandlerInjection),
             new GuideCallout(false, "While you build, write the English", $"`.resx` changes aren't hot reloaded and force a full restart. So while you work, `{LocalizationFacts.AgentsFile}` has you, and your AI agent, pass the English text itself, `Localizer[\"Welcome back {{0}}!\", user.GetDisplayName()]`: a text that is no key shows as it is, placeholders filled. Keep `Localizer[nameof(AppStrings.X)]` for keys that exist. Before you push, ask your agent to run the `localize-strings` skill (`{LocalizationFacts.LocalizeStringsSkillFile}`): it moves those texts into `AppStrings.resx`, switches the call sites to `nameof` and fills in the other languages.")
@@ -73,7 +74,7 @@ public static class LocalizationTourFacts
             */
             //#endif
             //#endif
-            new GuideText("Identity's own errors, like a wrong old password, come from `IdentityStrings` through `AppIdentityErrorDescriber`:"),
+            new GuideText("Identity's own errors, like a wrong old password, come from Identity's texts through `AppIdentityErrorDescriber`:"),
             new GuideCode(LocalizationFacts.IdentityErrors),
             new GuideCode(LocalizationFacts.Parameters),
             new GuideList(
@@ -261,7 +262,7 @@ public static class LocalizationTourFacts
     /// <summary>The guide on one screen.</summary>
     public static readonly GuideRecap[] Recap =
     [
-        new(BitIconName.TextDocument, "A text is a key in AppStrings.resx; each language has the same keys in AppStrings.<language>.resx, and a missing one falls back to English."),
+        new(BitIconName.TextDocument, "A text is a key in AppStrings.resx, or in its feature's <Feature>Strings.resx; each language has the same keys in its <language>.resx, and a missing one falls back to English."),
         new(BitIconName.Code, "Read it with Localizer[nameof(AppStrings.Key)], with parameters for anything filled in; write the English while you build, and localize-strings moves it."),
         new(BitIconName.Server, "The server localizes from the request's Accept-Language, so its messages arrive translated."),
         new(BitIconName.Contact, "[DtoResourceType] on a DTO makes its rules and labels resource keys, on the client and the server."),

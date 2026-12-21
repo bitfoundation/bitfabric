@@ -4,7 +4,7 @@ using Boilerplate.Server.Api;
 using Microsoft.Extensions.Logging;
 using Microsoft.AspNetCore.Components.Web;
 using Boilerplate.Server.Api.Features.Identity.Services;
-using Boilerplate.Server.Api.Features.Identity.Resources;
+using Boilerplate.Server.Api.Resources;
 
 namespace Boilerplate.Tests.Infrastructure.Services;
 
@@ -28,7 +28,7 @@ public partial class TestIdentityEmailService : IdentityEmailService
         ServerApiSettings appSettings,
         IBackgroundJobClient backgroundJobClient,
         AppDbContext dbContext,
-        IStringLocalizer<EmailStrings> emailLocalizer,
+        IStringLocalizer<ApiStrings> emailLocalizer,
         IHostEnvironment hostEnvironment,
         HtmlRenderer htmlRenderer,
         IHttpContextAccessor httpContextAccessor,

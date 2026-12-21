@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ManageAllTenantsPageTitle" xml:space="preserve">
+    <value>सभी टेनेंट्स प्रबंधित करें</value>
+  </data>
+  <data name="ManageMyTenantsPageTitle" xml:space="preserve">
+    <value>मेरे टेनेंट्स प्रबंधित करें</value>
+  </data>
+  <data name="CreateNewTenant" xml:space="preserve">
+    <value>नया टेनेंट बनाएं</value>
+  </data>
+  <data name="AddTenant" xml:space="preserve">
+    <value>टेनेंट जोड़ें</value>
+  </data>
+  <data name="EditTenant" xml:space="preserve">
+    <value>टेनेंट संपादित करें</value>
+  </data>
+  <data name="LeaveTenant" xml:space="preserve">
+    <value>टेनेंट छोड़ें</value>
+  </data>
+  <data name="LeaveTenantConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} टेनेंट छोड़ना चाहते हैं?</value>
+  </data>
+  <data name="InviteUserToTenant" xml:space="preserve">
+    <value>{0} में उपयोगकर्ता को आमंत्रित करें</value>
+  </data>
+  <data name="Invite" xml:space="preserve">
+    <value>आमंत्रित करें</value>
+  </data>
+  <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
+    <value>उपयोगकर्ता को सफलतापूर्वक आमंत्रित किया गया है।</value>
+  </data>
+  <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
+    <value>यह उपयोगकर्ता पहले से ही टेनेंट का सदस्य है।</value>
+  </data>
+  <data name="DuplicateTenantName" xml:space="preserve">
+    <value>टेनेंट नाम '{0}' पहले से उपयोग में है।</value>
+  </data>
+  <data name="ReservedTenantName" xml:space="preserve">
+    <value>टेनेंट नाम '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
+  </data>
+  <data name="TenantCouldNotBeFound" xml:space="preserve">
+    <value>टेनेंट नहीं मिला।</value>
+  </data>
+  <data name="TenantNameRegexPatternError" xml:space="preserve">
+    <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-tenant)।</value>
+  </data>
+  <data name="EnterTenantName" xml:space="preserve">
+    <value>टेनेंट नाम दर्ज करें</value>
+  </data>
+  <data name="EnterTenantTitle" xml:space="preserve">
+    <value>टेनेंट शीर्षक दर्ज करें</value>
+  </data>
+  <data name="EnterTenantDomain" xml:space="preserve">
+    <value>टेनेंट का कस्टम डोमेन दर्ज करें (जैसे myapp.com)</value>
+  </data>
+  <data name="TenantDomainRegexPatternError" xml:space="preserve">
+    <value>{0} एक मान्य डोमेन नाम होना चाहिए जिसमें कोई स्कीम या पाथ न हो (जैसे myapp.com)।</value>
+  </data>
+  <data name="DuplicateTenantDomain" xml:space="preserve">
+    <value>डोमेन '{0}' पहले से उपयोग में है।</value>
+  </data>
+  <data name="ReservedTenantDomain" xml:space="preserve">
+    <value>डोमेन '{0}' आरक्षित है और इसका उपयोग नहीं किया जा सकता।</value>
+  </data>
+  <data name="TenantDomainRecordNotFound" xml:space="preserve">
+    <value>{0} पर अभी कोई TXT रिकॉर्ड इस टेनेंट का मान नहीं रखता। DNS बदलावों को फैलने में कुछ मिनट लग सकते हैं, इसलिए थोड़ी देर में फिर से कोशिश करें।</value>
+  </data>
+  <data name="TenantDomainVerified" xml:space="preserve">
+    <value>सत्यापित</value>
+  </data>
+  <data name="TenantDomainAddTxtRecord" xml:space="preserve">
+    <value>{0} आपका है, यह साबित करने के लिए इसके DNS में यह TXT रिकॉर्ड जोड़ें, फिर इसे सत्यापित करें। तब तक यह डोमेन इस टेनेंट को नहीं खोलता।</value>
+  </data>
+  <data name="TenantDomainRecordName" xml:space="preserve">
+    <value>TXT रिकॉर्ड का नाम</value>
+  </data>
+  <data name="TenantDomainRecordValue" xml:space="preserve">
+    <value>मान</value>
+  </data>
+  <data name="TenantDomainVerify" xml:space="preserve">
+    <value>सत्यापित करें</value>
+  </data>
+  <data name="TenantDomainVerifiedMessage" xml:space="preserve">
+    <value>{0} अब इस टेनेंट को खोलता है।</value>
+  </data>
+  <data name="TenantDomainNotVerified" xml:space="preserve">
+    <value>{0} (सत्यापित नहीं)</value>
+  </data>
+  <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
+  </data>
+  <data name="TenantInvitationShortText" xml:space="preserve">
+    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। {2} खोलें और उस टेनेंट में रहने के लिए साइन इन करें।</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="AcceptInvitation" xml:space="preserve">
+    <value>स्वीकार करें</value>
+  </data>
+  <data name="PendingInvitations" xml:space="preserve">
+    <value>लंबित आमंत्रण</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
+  <data name="DeclineInvitation" xml:space="preserve">
+    <value>निमंत्रण अस्वीकार करें</value>
+  </data>
+  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
+    <value>{0} का निमंत्रण अस्वीकार करें? इसे पूर्ववत नहीं किया जा सकता - शामिल होने के लिए आपको नए निमंत्रण की आवश्यकता होगी।</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>आप पहले से {0} टेनेंट्स के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
+  </data>
+</root>

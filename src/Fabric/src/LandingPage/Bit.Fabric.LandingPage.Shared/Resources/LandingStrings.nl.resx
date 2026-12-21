@@ -7985,4 +7985,16 @@ In minder dan 250 woorden: wat klopt en wat niet voor elk van de drie, en jouw k
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Terug naar het spraakgesprek</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Dia</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Kies de dia die je wilt zien</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Automatische diavoorstelling stoppen</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Automatische diavoorstelling starten</value>
+  </data>
 </root>

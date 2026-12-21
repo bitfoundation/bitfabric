@@ -7985,4 +7985,16 @@
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>返回语音通话</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>幻灯片</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>选择要显示的幻灯片</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>停止自动播放幻灯片</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>开始自动播放幻灯片</value>
+  </data>
 </root>

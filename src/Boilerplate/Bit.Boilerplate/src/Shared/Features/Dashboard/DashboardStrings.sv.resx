@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DashboardPageTitle" xml:space="preserve">
+    <value>Översikt</value>
+  </data>
+  <data name="DashboardSubtitle" xml:space="preserve">
+    <value>Här är dina analysdata</value>
+  </data>
+  <data name="Resize" xml:space="preserve">
+    <value>Ändra storlek</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Dölj</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Laddar</value>
+  </data>
+  <data name="DashboardKeyFigures" xml:space="preserve">
+    <value>Nyckeltal</value>
+  </data>
+  <data name="DashboardRevenue" xml:space="preserve">
+    <value>Intäkter</value>
+  </data>
+  <data name="DashboardCarsSold" xml:space="preserve">
+    <value>Sålda bilar</value>
+  </data>
+  <data name="DashboardTestDrives" xml:space="preserve">
+    <value>Provkörningar</value>
+  </data>
+  <data name="DashboardTestDriveToSale" xml:space="preserve">
+    <value>Från provkörning till köp</value>
+  </data>
+  <data name="DashboardPoints" xml:space="preserve">
+    <value>{0} p.e.</value>
+  </data>
+  <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
+    <value>jämfört med de 30 dagarna innan</value>
+  </data>
+  <data name="DashboardRevenueByMonth" xml:space="preserve">
+    <value>Intäkter per månad</value>
+  </data>
+  <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
+    <value>De senaste 12 månaderna, bredvid året innan</value>
+  </data>
+  <data name="DashboardLast12Months" xml:space="preserve">
+    <value>Senaste 12 månaderna</value>
+  </data>
+  <data name="DashboardTheYearBefore" xml:space="preserve">
+    <value>Året innan</value>
+  </data>
+  <data name="DashboardRevenueSummary" xml:space="preserve">
+    <value>{0} de senaste 12 månaderna, {1} mer än året innan.</value>
+  </data>
+  <data name="DashboardProductsPerCategory" xml:space="preserve">
+    <value>Produkter per kategori</value>
+  </data>
+  <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
+    <value>Hur många produkter varje kategori har</value>
+  </data>
+  <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
+    <value>{0} produkter i {1} kategorier, flest i {2}.</value>
+  </data>
+  <data name="DashboardNoProductsYet" xml:space="preserve">
+    <value>Inga produkter än</value>
+  </data>
+  <data name="DashboardNoProductsYetHint" xml:space="preserve">
+    <value>Lägg till en kategori och dess produkter för att se dem här.</value>
+  </data>
+  <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
+    <value>Produkter per kategori kommer från din databas.</value>
+  </data>
+  <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
+    <value>Den uppdateras live när du lägger till eller ändrar en produkt eller kategori.</value>
+  </data>
+  <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
+    <value>Övriga siffror är exempeldata.</value>
+  </data>
+  <data name="DashboardTopModels" xml:space="preserve">
+    <value>Toppmodeller</value>
+  </data>
+  <data name="DashboardTopModelsSubtitle" xml:space="preserve">
+    <value>Efter sålda bilar de senaste 30 dagarna</value>
+  </data>
+  <data name="DashboardSold" xml:space="preserve">
+    <value>{0} sålda</value>
+  </data>
+  <data name="DashboardRecentOrders" xml:space="preserve">
+    <value>Senaste beställningar</value>
+  </data>
+  <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
+    <value>De senaste beställningarna och hur långt var och en har kommit</value>
+  </data>
+  <data name="DashboardOrderPending" xml:space="preserve">
+    <value>Väntande</value>
+  </data>
+  <data name="DashboardOrderPaid" xml:space="preserve">
+    <value>Betald</value>
+  </data>
+  <data name="DashboardOrderDelivered" xml:space="preserve">
+    <value>Levererad</value>
+  </data>
+  <data name="DashboardOrderCancelled" xml:space="preserve">
+    <value>Avbeställd</value>
+  </data>
+</root>

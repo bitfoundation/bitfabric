@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' y '{1}' no coinciden.</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} no es una dirección de correo electrónico válida.</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute debe tener un valor Length mayor que cero. Use MaxLength() sin parámetros para indicar que la cadena o el arreglo puede tener la longitud máxima permitida.</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} debe ser un tipo cadena o arreglo con una longitud máxima de '{1}'.</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} debe ser un tipo cadena o arreglo con una longitud mínima de '{1}'.</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} debe estar entre {1} y {2}.</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} es requerido.</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>El campo {0} no es un número de teléfono válido.</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>Solicitud inválida</value>
@@ -191,18 +166,6 @@
   <data name="All" xml:space="preserve">
     <value>Todos</value>
   </data>
-  <data name="Alphabetical" xml:space="preserve">
-    <value>A-Z</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>Completado</value>
-  </data>
-  <data name="Date" xml:space="preserve">
-    <value>Fecha</value>
-  </data>
-  <data name="SettingsPageTitle" xml:space="preserve">
-    <value>Configuración</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Configuración</value>
   </data>
@@ -221,39 +184,8 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>Perfil</value>
   </data>
-  <data name="ProfileSubtitle" xml:space="preserve">
-    <value>Editar los datos de tu perfil</value>
-  </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>El token para cambiar el correo electrónico ha sido enviado</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>El token para cambiar el número de teléfono ha sido enviado</value>
-  </data>
-  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>El token ha sido enviado</value>
-  </data>
-  <data name="SessionsTitle" xml:space="preserve">
-    <value>Sesiones</value>
-  </data>
-  <data name="SessionsSubtitle" xml:space="preserve">
-    <value>Tus sesiones activas en múltiples dispositivos</value>
-  </data>
-  <data name="CurrentSession" xml:space="preserve">
-    <value>Sesión actual</value>
-  </data>
-  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>De {0} dispositivos permitidos para funciones completas, has usado {1}.
-Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones reducidas.</value>
-  </data>
-  <data name="OtherSessions" xml:space="preserve">
-    <value>Otras sesiones</value>
-  </data>
   <data name="TryRemovingOtherSessions" xml:space="preserve">
     <value>Intenta eliminar otras sesiones</value>
-  </data>
-  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
-    <value>Sesión eliminada exitosamente</value>
   </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
@@ -271,33 +203,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="Close" xml:space="preserve">
     <value>Cerrar</value>
   </data>
-    <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>Iniciar sesión con una clave de acceso</value>
-  </data>
-    <data name="OpenGmail" xml:space="preserve">
-    <value>Abrir Gmail</value>
-  </data>
-    <data name="OpenOutlook" xml:space="preserve">
-    <value>Abrir Outlook</value>
-  </data>
-    <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>Al registrarte, aceptas nuestros</value>
-  </data>
   <!--#if (signalR == true) -->
   <data name="SystemPromptsTitle" xml:space="preserve">
     <value>Instrucciones del sistema</value>
-  </data>
-  <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>Ver las instrucciones del sistema para el chatbot aquí.</value>
-  </data>
-  <data name="PromptKindSupport" xml:space="preserve">
-    <value>Soporte</value>
-  </data>
-  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
-    <value>Analizar la imagen del producto</value>
-  </data>
-  <data name="PushNotificationJob" xml:space="preserve">
-    <value>Trabajo de notificaciones push</value>
   </data>
   <!--#endif-->
   <!--#if (offlineDb == true) -->
@@ -323,47 +231,17 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="Terms" xml:space="preserve">
     <value>Términos</value>
   </data>
-  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
-    <value>Perfil actualizado exitosamente.</value>
-  </data>
-  <data name="ConfirmPassword" xml:space="preserve">
-    <value>Confirmar contraseña</value>
-  </data>
-  <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>Confirmar nueva contraseña</value>
-  </data>
   <data name="Email" xml:space="preserve">
     <value>Correo electrónico</value>
   </data>
-  <data name="NewEmail" xml:space="preserve">
-    <value>Nuevo correo electrónico</value>
-  </data>
-  <data name="NewEmailPlaceholder" xml:space="preserve">
-    <value>Ingresar nuevo correo electrónico</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>Teléfono</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>Número de teléfono</value>
-  </data>
-  <data name="NewPhoneNumber" xml:space="preserve">
-    <value>Nuevo número de teléfono</value>
-  </data>
-  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
-    <value>Ingresar nuevo número de teléfono</value>
   </data>
   <data name="GoBack" xml:space="preserve">
     <value>Atrás</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Contraseña</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>Ingresar contraseña</value>
-  </data>
-  <data name="ImageCouldNotBeFound" xml:space="preserve">
-    <value>La imagen no se pudo encontrar</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>Error</value>
@@ -373,9 +251,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="BirthDate" xml:space="preserve">
     <value>Fecha de nacimiento</value>
-  </data>
-  <data name="BirthDateInFuture" xml:space="preserve">
-    <value>La fecha de nacimiento no puede estar en el futuro.</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>Nombre de usuario</value>
@@ -392,14 +267,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>Proporciona correo electrónico o número de teléfono.</value>
   </data>
-  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>Proporciona nombre de usuario, correo electrónico o número de teléfono.</value>
-  </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
     <value>Debes iniciar sesión para continuar.</value>
-  </data>
-  <data name="InvalidUserCredentials" xml:space="preserve">
-    <value>Credenciales de usuario inválidas</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>Título</value>
@@ -422,92 +291,17 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="BackToHome" xml:space="preserve">
     <value>Volver al inicio</value>
   </data>
-  <data name="UserLockedOut" xml:space="preserve">
-    <value>El usuario está bloqueado. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>El usuario no está confirmado.</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>El usuario no existe.</value>
-  </data>
-  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
-    <value>Este correo electrónico o número de teléfono ya está en uso.</value>
-  </data>
-  <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>No se pueden usar direcciones de servicios de correo desechable. Usa una dirección de correo que vayas a conservar.</value>
-  </data>
   <data name="Add" xml:space="preserve">
     <value>Agregar</value>
   </data>
   <data name="Token" xml:space="preserve">
     <value>Token</value>
   </data>
-  <data name="InvalidToken" xml:space="preserve">
-    <value>Token inválido.</value>
-  </data>
-  <data name="ExpiredToken" xml:space="preserve">
-    <value>Token expirado.</value>
-  </data>
-  <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>¿Ya tienes una cuenta?</value>
-  </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>¿Ya tienes un token?</value>
-  </data>
-  <data name="ConfirmEmailHeaderText" xml:space="preserve">
-    <value>Dirección de correo electrónico</value>
-  </data>
-  <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token de confirmación a tu dirección de correo electrónico.</value>
-  </data>
-  <data name="ConfirmPageTitle" xml:space="preserve">
-    <value>Confirmar</value>
-  </data>
-  <data name="ConfirmTitle" xml:space="preserve">
-    <value>Confirmar tu cuenta</value>
-  </data>
-  <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>Confirma tu correo electrónico escribiendo el token aquí.</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>Ingresar dirección de correo electrónico</value>
   </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>Código</value>
-  </data>
-  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
-    <value>Confirmar dirección de correo electrónico</value>
-  </data>
-  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>Tu dirección de correo electrónico ({0}) ha sido confirmada.</value>
-  </data>
-  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>Ahora puedes iniciar sesión con tu cuenta.</value>
-  </data>
-  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
-    <value>Número de teléfono</value>
-  </data>
-  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token de confirmación a tu teléfono.</value>
-  </data>
-  <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>Confirma tu número de teléfono escribiendo el token aquí.</value>
-  </data>
   <data name="PhoneNumberPlaceholder" xml:space="preserve">
     <value>Ingresar número de teléfono</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>Código</value>
-  </data>
-  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
-    <value>Confirmar número de teléfono</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>¿No has recibido el token en tu teléfono?</value>
-  </data>
-  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>Reenviar código</value>
   </data>
   <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
     <value>Enviar por WhatsApp</value>
@@ -542,50 +336,11 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>Este número no tiene Telegram.</value>
   </data>
-  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>Tu número de teléfono ({0}) ha sido confirmado.</value>
-  </data>
-  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>Ahora puedes iniciar sesión con tu cuenta.</value>
-  </data>
-  <data name="AccountTitle" xml:space="preserve">
-    <value>Cuenta</value>
-  </data>
-  <data name="AccountSubtitle" xml:space="preserve">
-    <value>Cambia el correo electrónico, número de teléfono o configuraciones sin contraseña de tu cuenta</value>
-  </data>
-  <data name="DeleteAccount" xml:space="preserve">
-    <value>Eliminar cuenta</value>
-  </data>
-  <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>¿Estás seguro de que deseas eliminar tu cuenta?</value>
-  </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>¿No tienes una cuenta?</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>Editar</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
     <value>Ocurrió un error al cargar el archivo</value>
-  </data>
-  <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>¿Olvidaste tu contraseña?</value>
-  </data>
-  <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>¿Olvidaste tu contraseña?</value>
-  </data>
-  <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>Ingresa tu dirección de correo electrónico o número de teléfono para que podamos enviarte un token de restablecimiento de contraseña.</value>
-  </data>
-  <data name="GenderMale" xml:space="preserve">
-    <value>Masculino</value>
-  </data>
-  <data name="GenderOther" xml:space="preserve">
-    <value>Otro</value>
-  </data>
-  <data name="GoToToday" xml:space="preserve">
-    <value>Ir a hoy</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>Todo lo que ves ya funciona, en web, Android, iOS, Windows, macOS y Linux. Hazlo tuyo y publícalo.</value>
@@ -629,92 +384,14 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate, en web, Android, iOS, Windows, macOS y Linux, con todo funcionando ya.</value>
   </data>
-  <data name="NewPassword" xml:space="preserve">
-    <value>Nueva contraseña</value>
-  </data>
-  <data name="OldPassword" xml:space="preserve">
-    <value>Contraseña anterior</value>
-  </data>
-  <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>¿No has recibido el correo electrónico?</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>o</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Eliminar</value>
   </data>
-  <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>Reenviar código</value>
-  </data>
-  <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>Restablecer contraseña</value>
-  </data>
-  <data name="ResetPassword" xml:space="preserve">
-    <value>Restablecer contraseña</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>Restablecer contraseña</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>Hemos enviado un token a tu teléfono o correo electrónico.</value>
-  </data>
-  <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>Envía el token junto con tu nueva contraseña aquí.</value>
-  </data>
-  <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>Establecer contraseña</value>
-  </data>
-  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>Tu contraseña ha sido restablecida.</value>
-  </data>
-  <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>Ahora puedes iniciar sesión con tu contraseña.</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>¿Ya tienes un token de restablecimiento de contraseña?</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>Guardar</value>
-  </data>
-  <data name="SignInPageTitle" xml:space="preserve">
-    <value>Iniciar sesión</value>
-  </data>
-  <data name="SignInPanelTitle" xml:space="preserve">
-    <value>Bienvenido</value>
-  </data>
-  <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>Inicia sesión para continuar</value>
-  </data>
-  <data name="Continue" xml:space="preserve">
-    <value>Continuar</value>
-  </data>
-  <data name="GoogleSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con Google</value>
-  </data>
-  <data name="FacebookSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con Facebook</value>
-  </data>
-  <data name="GitHubSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con GitHub</value>
-  </data>
-  <data name="TwitterSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con Twitter (X)</value>
-  </data>
-  <data name="AppleSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con Apple</value>
-  </data>
-  <data name="GoogleSignUpButtonText" xml:space="preserve">
-    <value>Registrarse con Google</value>
-  </data>
-  <data name="AppleSignUpButtonText" xml:space="preserve">
-    <value>Registrarse con Apple</value>
-  </data>
-  <data name="KeycloakSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con SSO empresarial</value>
-  </data>
-  <data name="AzureEntraSignInButtonText" xml:space="preserve">
-    <value>Iniciar sesión con Azure Entra</value>
   </data>
   <data name="SignOut" xml:space="preserve">
     <value>Cerrar sesión</value>
@@ -725,23 +402,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="SignUp" xml:space="preserve">
     <value>Registrarse</value>
   </data>
-  <data name="SignUpPageTitle" xml:space="preserve">
-    <value>Registrarse</value>
-  </data>
-  <data name="SignUpPanelTitle" xml:space="preserve">
-    <value>Comienza hoy</value>
-  </data>
-  <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>Crear nueva cuenta con</value>
-  </data>
-  <data name="Submit" xml:space="preserve">
-    <value>Enviar</value>
-  </data>
   <data name="UploadNewImage" xml:space="preserve">
     <value>Arrastra o selecciona una imagen</value>
-  </data>
-  <data name="SelectBirthDate" xml:space="preserve">
-    <value>Selecciona tu fecha de nacimiento</value>
   </data>
   <data name="Action" xml:space="preserve">
     <value>Acción</value>
@@ -752,14 +414,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>Revisa tu carpeta de Spam/Basura si no lo encuentras en la Bandeja de entrada.</value>
-  </data>
   <data name="Color" xml:space="preserve">
     <value>Color</value>
-  </data>
-  <data name="CustomColor" xml:space="preserve">
-    <value>Color personalizado</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Eliminar</value>
@@ -782,227 +438,17 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="YouAreSignedInAs" xml:space="preserve">
     <value>Has iniciado sesión como</value>
   </data>
-  <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>¿Olvidaste tu contraseña?</value>
-  </data>
-  <data name="GenderFemale" xml:space="preserve">
-    <value>Femenino</value>
-  </data>
-  <data name="RememberMe" xml:space="preserve">
-    <value>¿Recordarme?</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>Copiar</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>Copiado</value>
   </data>
-  <data name="TfaTitle" xml:space="preserve">
-    <value>Autenticación de dos factores</value>
-  </data>
-  <data name="TfaSubtitle" xml:space="preserve">
-    <value>Administra la autenticación multifactor de tu cuenta</value>
-  </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>Código 2FA</value>
-  </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
     <value>Código de recuperación</value>
   </data>
-  <data name="TfaPanelTitle" xml:space="preserve">
-    <value>Autenticación de dos factores</value>
-  </data>
-  <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>Obtén un nuevo código de tu app autenticadora o usa tu código de recuperación.</value>
-  </data>
-  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
-    <value>Intenta otra forma</value>
-  </data>
-  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>Puedes obtener un nuevo código en tu correo electrónico o teléfono.</value>
-  </data>
-  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
-    <value>Obtener código</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>Restablecer la clave compartida 2FA debe deshabilitar 2FA hasta que se valide un token 2FA basado en la nueva clave compartida.</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>La solicitud no proporcionó un token 2FA. Se requiere un token 2FA válido para habilitar 2FA.</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>El token 2FA proporcionado por la solicitud era inválido. Se requiere un token 2FA válido para habilitar 2FA.</value>
-  </data>
-  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>Configurar app autenticadora</value>
-  </data>
-  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>Para usar una app autenticadora, sigue estos pasos:</value>
-  </data>
-  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>Descarga una app autenticadora de dos factores como Google Authenticator para {0} y {1}.</value>
-  </data>
-  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>Escanea/haz clic en el código QR o ingresa la siguiente clave en tu app autenticadora de dos factores (los espacios y mayúsculas no importan):</value>
-  </data>
-  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>Una vez que hayas escaneado el código QR o ingresado la clave anterior, tu app de autenticación de dos factores te proporcionará un código único. Ingresa el código en el cuadro de confirmación a continuación.</value>
-  </data>
-  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>Por tu seguridad, se cerrará tu sesión en todos tus dispositivos, incluido este, en unos minutos. Vuelve a iniciar sesión.</value>
-  </data>
-  <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>Cambiar contraseña</value>
-  </data>
-  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>Tu contraseña se ha cambiado correctamente.</value>
-  </data>
-  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>La autenticación de dos factores ha sido habilitada.</value>
-  </data>
-  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>La autenticación de dos factores ha sido deshabilitada.</value>
-  </data>
-  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
-    <value>Código de verificación:</value>
-  </data>
-  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
-    <value>Verificar</value>
-  </data>
-  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
-    <value>Mostrar el código QR y la clave</value>
-  </data>
-  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
-    <value>Recuperación</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>No te quedan códigos de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>Debes generar un nuevo conjunto de códigos de recuperación antes de poder iniciar sesión con un código de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>Te queda 1 código de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>Puedes generar un nuevo conjunto de códigos de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>Te quedan {0} códigos de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>Deberías generar un nuevo conjunto de códigos de recuperación.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>Generar nuevos códigos de recuperación no cambia las claves usadas en las apps autenticadoras. Si deseas cambiar la clave usada en una app autenticadora, restablece tus claves autenticadoras en la siguiente pestaña.</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>Generar códigos de recuperación</value>
-  </data>
-  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
-    <value>Guarda estos códigos en un lugar seguro.</value>
-  </data>
-  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>Si pierdes tu dispositivo autenticador y no tienes los códigos de recuperación, perderás el acceso a tu cuenta.</value>
-  </data>
-  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>Códigos de recuperación:</value>
-  </data>
-  <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>Autenticador</value>
-  </data>
-  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>Si restableces tu clave autenticadora, tu app autenticadora no funcionará hasta que la reconfigures.</value>
-  </data>
-  <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>Este proceso deshabilita 2FA hasta que verifiques tu app autenticadora. Si no completas la configuración de tu app autenticadora, podrías perder el acceso a tu cuenta.</value>
-  </data>
-  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
-    <value>Restablecer clave autenticadora</value>
-  </data>
-  <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>Deshabilitar</value>
-  </data>
-  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>Esta acción solo deshabilita 2FA.</value>
-  </data>
-  <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>Deshabilitar 2FA no cambia las claves usadas en las apps autenticadoras. Si deseas cambiar la clave usada en una app autenticadora, restablece tus claves autenticadoras en la pestaña anterior.</value>
-  </data>
-  <data name="TfaDisable2faButtonText" xml:space="preserve">
-    <value>Deshabilitar 2FA</value>
-  </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>El token 2FA ha sido generado y enviado.</value>
-  </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el correo de confirmación. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el SMS de confirmación. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el token de restablecimiento de contraseña. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado un OTP. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado un token de acceso elevado. Intenta de nuevo en {0}</value>
-  </data>
-  <data name="Otp" xml:space="preserve">
-    <value>OTP</value>
-  </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>Verifica tu {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>Confirma tu {0} ingresando el código enviado a {1}</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>Código</value>
-  </data>
-  <data name="OtpResendMessage" xml:space="preserve">
-    <value>¿No recibiste el código?</value>
-  </data>
-  <data name="Resend" xml:space="preserve">
-    <value>Reenviar</value>
-  </data>
-  <data name="SendOtpButtonText" xml:space="preserve">
-    <value>Enviar OTP</value>
-  </data>
-  <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Enviar enlace mágico y OTP</value>
-  </data>
-  <data name="SignInByPassword" xml:space="preserve">
-    <value>Usar contraseña</value>
-  </data>
-  <data name="SignInByOtp" xml:space="preserve">
-    <value>Usar OTP</value>
-  </data>
-  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>Proporciona contraseña o OTP</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>Ya has solicitado el correo del token 2FA. Intenta de nuevo en {0}.</value>
-  </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="OtpShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>{0} es tu código en Boilerplate.</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>En línea</value>
@@ -1026,46 +472,13 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Acerca de</value>
   </data>
   <!--#if (sample == true || offlineDb == true) -->
-  <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>Agregar una tarea</value>
-  </data>
-  <data name="NoTodos" xml:space="preserve">
-    <value>No hay tareas aún</value>
-  </data>
-  <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>Buscar tarea...</value>
-  </data>
-  <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>Elemento de tarea no encontrado</value>
-  </data>
-  <data name="TodoPageTitle" xml:space="preserve">
-    <value>Tarea</value>
-  </data>
   <data name="Todo" xml:space="preserve">
     <value>Tarea</value>
   </data>
-  <data name="DeleteTodoItem" xml:space="preserve">
-    <value>Eliminar elemento de tarea</value>
-  </data>
-  <data name="SortAscending" xml:space="preserve">
-    <value>Orden ascendente</value>
-  </data>
-  <data name="SortDescending" xml:space="preserve">
-    <value>Orden descendente</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
-  <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>Entidad de categoría no encontrada</value>
-  </data>
-  <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>Entidad de producto no encontrada</value>
-  </data>
   <data name="Category" xml:space="preserve">
     <value>Categoría</value>
-  </data>
-  <data name="AltText" xml:space="preserve">
-    <value>Texto alternativo</value>
   </data>
   <!--#endif -->
     <data name="Of" xml:space="preserve">
@@ -1078,167 +491,33 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AdminPanel" xml:space="preserve">
     <value>Panel de administración</value>
   </data>
-  <data name="AddProduct" xml:space="preserve">
-    <value>Agregar producto</value>
-  </data>
-  <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>Buscar por nombre del producto, categoría y descripción aquí...</value>
-  </data>
-  <data name="SelectCategory" xml:space="preserve">
-    <value>Seleccionar categoría</value>
-  </data>
-  <data name="EditCategory" xml:space="preserve">
-    <value>Editar categoría</value>
-  </data>
-  <data name="AddCategory" xml:space="preserve">
-    <value>Nueva categoría</value>
-  </data>
-  <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>Categorías</value>
-  </data>
-  <data name="EnterCategoryName" xml:space="preserve">
-    <value>Ingresar nombre de categoría</value>
-  </data>
-  <data name="EnterProductName" xml:space="preserve">
-    <value>Ingresar nombre de producto</value>
-  </data>
-  <data name="ProductsPageTitle" xml:space="preserve">
-    <value>Productos</value>
-  </data>
   <data name="Categories" xml:space="preserve">
     <value>Categorías</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>Productos</value>
   </data>
-  <data name="CategoryNotEmpty" xml:space="preserve">
-    <value>Esta categoría contiene algunos productos, por lo que no puedes eliminarla</value>
-  </data>
-  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>¿Estás seguro de que quieres eliminar el producto {0}?</value>
-  </data>
-  <data name="DeleteProduct" xml:space="preserve">
-    <value>Eliminar producto</value>
-  </data>
-  <data name="EditProduct" xml:space="preserve">
-    <value>Editar producto {0}</value>
-  </data>
-  <data name="DuplicateProductName" xml:space="preserve">
-    <value>Nombre de producto duplicado</value>
-  </data>
-  <data name="DuplicateCategoryName" xml:space="preserve">
-    <value>Categoría duplicada {0}</value>
-  </data>
-  <data name="DashboardPageTitle" xml:space="preserve">
-    <value>Tablero</value>
-  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Tablero</value>
   </data>
-  <data name="DashboardSubtitle" xml:space="preserve">
-    <value>Aquí están tus datos analíticos</value>
-  </data>
-  <data name="Resize" xml:space="preserve">
-    <value>Cambiar tamaño</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>Ocultar</value>
-  </data>
-    <data name="DeleteCategory" xml:space="preserve">
-    <value>Eliminar categoría</value>
-  </data>
-    <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>¿Estás seguro de que quieres eliminar la categoría {0}?</value>
-  </data>
-    <data name="PresetColors" xml:space="preserve">
-    <value>Colores predefinidos</value>
-  </data>
-    <data name="ProductCouldNotBeLoaded" xml:space="preserve">
-    <value>No se pudo cargar este producto.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (captcha == "reCaptcha") -->
-  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
-    <value>Respuesta de Google reCAPTCHA inválida.</value>
-  </data>
-  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
-    <value>Debes pasar el desafío de Google reCAPTCHA.</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Sales") -->
-  <data name="SimilarProducts" xml:space="preserve">
-    <value>Productos similares</value>
-  </data>
-  <data name="Buy" xml:space="preserve">
-    <value>Comprar</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>¡Compra exitosa!</value>
-  </data>
-    <data name="NoProductsToShow" xml:space="preserve">
-    <value>No hay productos para mostrar en este momento.</value>
-  </data>
     <data name="SearchProducts" xml:space="preserve">
     <value>Buscar productos</value>
   </data>
-    <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
-    <value>No se pudieron cargar los productos.</value>
-  </data>
   <!--#endif -->
-  <data name="Passwordless" xml:space="preserve">
-    <value>Sin contraseña</value>
-  </data>
-  <data name="PasswordlessTitle" xml:space="preserve">
-    <value>Inicio de sesión sin contraseña</value>
-  </data>
-  <data name="EnablePasswordless" xml:space="preserve">
-    <value>Habilitar inicio de sesión sin contraseña</value>
-  </data>
-  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Inicio de sesión sin contraseña habilitado exitosamente</value>
-  </data>
-  <data name="DisablePasswordless" xml:space="preserve">
-    <value>Deshabilitar inicio de sesión sin contraseña</value>
-  </data>
-  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>Inicio de sesión sin contraseña deshabilitado exitosamente</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>Limpiar</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>Enviar</value>
   </data>
-  <data name="Canceled" xml:space="preserve">
-    <value>Cancelado</value>
-  </data>
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>Ninguna aplicación de este dispositivo puede abrir enlaces {0}.</value>
   </data>
   <!--#if (signalR == true) -->
-  <data name="AiChatPanelVoiceCall" xml:space="preserve">
-    <value>Llamada de voz</value>
-  </data>
-  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
-    <value>Iniciar llamada de voz</value>
-  </data>
-  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
-    <value>Finalizar llamada de voz</value>
-  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Volver a la llamada de voz</value>
-  </data>
-  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
-    <value>Tiempo restante de la llamada de voz</value>
-  </data>
-  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
-    <value>La llamada de voz ha finalizado.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
-    <value>No se pudo enviar el mensaje a la llamada.</value>
-  </data>
-  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>El asistente está ocupado. Inténtalo de nuevo en {0} segundos.</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantFailed" xml:space="preserve">
     <value>El asistente no pudo responder. Inténtalo de nuevo.</value>
@@ -1246,120 +525,11 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AiChatTooManyRequests" xml:space="preserve">
     <value>Estás chateando demasiado rápido. Espera un minuto e inténtalo de nuevo.</value>
   </data>
-  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>Deja tus datos de contacto y un operador se pondrá en contacto contigo.</value>
-  </data>
-  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
-    <value>Resumen de la conversación</value>
-  </data>
-  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
-    <value>Sesión iniciada como</value>
-  </data>
-  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>Tu solicitud se envió correctamente. Un operador se pondrá en contacto contigo pronto.</value>
-  </data>
-  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
-    <value>Qué pasará</value>
-  </data>
-  <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>Esperando tu respuesta</value>
-  </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>Empezar de cero soluciona la mayoría de los problemas causados por datos locales dañados.</value>
   </data>
-  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>Se cerrará tu sesión</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
-    <value>Se eliminará esta conversación</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
-    <value>La aplicación se reiniciará</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
-    <value>La llamada de voz finalizará</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
-    <value>Borrar archivos</value>
-  </data>
-  <data name="AiChatApprovalApprove" xml:space="preserve">
-    <value>Aprobar</value>
-  </data>
-  <data name="AiChatApprovalDecline" xml:space="preserve">
-    <value>Rechazar</value>
-  </data>
-  <!--#if (module == "Sales") -->
-  <!--#if (database == "PostgreSQL" || database == "SqlServer") -->
-  <data name="AiChatProductsBestMatch" xml:space="preserve">
-    <value>Mejor opción</value>
-  </data>
-  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
-    <value>También encajan bien</value>
-  </data>
-  <data name="AiChatProductsAsk" xml:space="preserve">
-    <value>Preguntar</value>
-  </data>
-  <data name="AiChatProductsTellMeMore" xml:space="preserve">
-    <value>Cuéntame más sobre {0}</value>
-  </data>
-  <!--#endif -->
-  <!--#endif -->
   <data name="AiChatPanelTitle" xml:space="preserve">
     <value>Panel de chat con IA</value>
-  </data>
-  <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>Dicta tu mensaje</value>
-  </data>
-  <data name="AiChatPanelStopDictation" xml:space="preserve">
-    <value>Detener el dictado</value>
-  </data>
-  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>El acceso al micrófono está bloqueado. Permítelo en tu configuración para poder dictar.</value>
-  </data>
-  <data name="AiChatPanelDictationStopped" xml:space="preserve">
-    <value>Dictado detenido: {0}</value>
-  </data>
-  <data name="AiChatPanelReadAloud" xml:space="preserve">
-    <value>Leer en voz alta</value>
-  </data>
-  <data name="AiChatPanelStopReading" xml:space="preserve">
-    <value>Detener la lectura</value>
-  </data>
-  <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>Poniendo por escrito lo que dijiste</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
-    <value>La voz necesita una cuenta</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>El dictado y la lectura en voz alta funcionan en el servidor. Inicia sesión una vez y podrás hablarle al chat y escuchar su respuesta.</value>
-  </data>
-  <data name="AiChatPanelAttachImage" xml:space="preserve">
-    <value>Adjuntar una imagen</value>
-  </data>
-  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
-    <value>La imagen supera los 10 MB.</value>
-  </data>
-  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
-    <value>Solo se pueden adjuntar imágenes.</value>
-  </data>
-  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
-    <value>No se pudo adjuntar la imagen.</value>
-  </data>
-  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
-    <value>Las imágenes necesitan una cuenta</value>
-  </data>
-  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>Inicia sesión para enviar una imagen junto con tu mensaje.</value>
-  </data>
-  <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>¡Saludos{0}! Estoy aquí para hacer que tu experiencia en la app sea genial. ¿Tienes una pregunta o necesitas ayuda?</value>
-  </data>
-  <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>Abrir página de restablecimiento de contraseña y dime cómo funciona</value>
-  </data>
-  <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>¿Cómo puedo instalar la versión PWA de la app?</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
   <!--#if (module == "Admin") -->
@@ -1370,146 +540,17 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <value>¡Tengo algunos comentarios que me gustaría compartir!</value>
   <!--#endif -->
   </data>
-  <data name="AiChatPanelPlaceholder" xml:space="preserve">
-    <value>Escribe un mensaje...</value>
-  </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>Maximizar</value>
   </data>
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>Restaurar</value>
   </data>
-  <data name="AiChatStop" xml:space="preserve">
-    <value>Detener</value>
-  </data>
-  <data name="AiChatRegenerate" xml:space="preserve">
-    <value>Responder de nuevo</value>
-  </data>
   <data name="AiChatRetry" xml:space="preserve">
     <value>Intentar de nuevo</value>
   </data>
-  <data name="AiChatGoodAnswer" xml:space="preserve">
-    <value>Buena respuesta</value>
-  </data>
-  <data name="AiChatBadAnswer" xml:space="preserve">
-    <value>Mala respuesta</value>
-  </data>
-  <data name="AiChatScrollToLatest" xml:space="preserve">
-    <value>Ir al último mensaje</value>
-  </data>
-  <data name="AiChatThinking" xml:space="preserve">
-    <value>Pensando…</value>
-  </data>
-  <data name="AiChatFollowUps" xml:space="preserve">
-    <value>Preguntas sugeridas</value>
-  </data>
-  <data name="AiChatListening" xml:space="preserve">
-    <value>Escuchando</value>
-  </data>
-  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
-    <value>Quedan {0}</value>
-  </data>
-  <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} s</value>
-  </data>
-  <data name="AiChatRecordingStarted" xml:space="preserve">
-    <value>Grabando, quedan {0}</value>
-  </data>
-  <data name="AiChatCommands" xml:space="preserve">
-    <value>Comandos</value>
-  </data>
-  <data name="AiChatRetryIn" xml:space="preserve">
-    <value>Vuelve a intentarlo en {0}.</value>
-  </data>
-  <data name="AiChatReasoning" xml:space="preserve">
-    <value>Razonamiento</value>
-  </data>
-  <data name="AiChatReasonedFor" xml:space="preserve">
-    <value>Pensó durante {0}</value>
-  </data>
-  <data name="AiChatSteps" xml:space="preserve">
-    <value>Pasos</value>
-  </data>
-  <data name="AiChatInProgress" xml:space="preserve">
-    <value>En curso</value>
-  </data>
-  <data name="AiChatDone" xml:space="preserve">
-    <value>Listo</value>
-  </data>
-  <data name="AiChatFailed" xml:space="preserve">
-    <value>Error</value>
-  </data>
-  <data name="AiChatSkipped" xml:space="preserve">
-    <value>Omitido</value>
-  </data>
-  <data name="AiChatNotStarted" xml:space="preserve">
-    <value>Sin empezar</value>
-  </data>
-  <data name="AiChatElapsed" xml:space="preserve">
-    <value>Tiempo transcurrido</value>
-  </data>
-  <data name="AiChatToolCalls" xml:space="preserve">
-    <value>Herramientas usadas</value>
-  </data>
-  <data name="AiChatDropImage" xml:space="preserve">
-    <value>Suelta la imagen para adjuntarla</value>
-  </data>
-  <data name="AiChatTooManyImages" xml:space="preserve">
-    <value>Hasta {0} imágenes por mensaje</value>
-  </data>
-  <data name="AiChatToolProductSearch" xml:space="preserve">
-    <value>Búsqueda de productos</value>
-  </data>
-  <data name="AiChatToolNavigation" xml:space="preserve">
-    <value>Navegación a una página</value>
-  </data>
-  <data name="AiChatToolThemeChange" xml:space="preserve">
-    <value>Cambio de tema</value>
-  </data>
-  <data name="AiChatToolLanguageChange" xml:space="preserve">
-    <value>Cambio de idioma</value>
-  </data>
-  <data name="AiChatToolSignIn" xml:space="preserve">
-    <value>Inicio de sesión</value>
-  </data>
-  <data name="AiChatToolErrorCheck" xml:space="preserve">
-    <value>Revisión del informe de errores</value>
-  </data>
-  <data name="AiChatToolFailed" xml:space="preserve">
-    <value>{0} falló</value>
-  </data>
-  <data name="AiChatToolDeclined" xml:space="preserve">
-    <value>{0} rechazado</value>
-  </data>
-  <data name="AiChatToolCancelled" xml:space="preserve">
-    <value>{0} cancelado</value>
-  </data>
   <!--#endif -->
   <!--#if (ads == true) -->
-  <data name="Upgrade" xml:space="preserve">
-    <value>Mejorar</value>
-  </data>
-  <data name="UpgradeTitle" xml:space="preserve">
-    <value>Mejorar cuenta</value>
-  </data>
-  <data name="UpgradeSubtitle" xml:space="preserve">
-    <value>No hay mejora de cuenta aquí. Esto es solo una demo para anuncios de recompensa.</value>
-  </data>
-  <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>Mejora de cuenta realizada exitosamente.</value>
-  </data>
-  <data name="UpgradeFailMessage" xml:space="preserve">
-    <value>Falla al mejorar la cuenta.</value>
-  </data>
-  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
-    <value>No hay anuncios disponibles en este momento. Inténtelo de nuevo más tarde.</value>
-  </data>
-  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
-    <value>¿Tienes problemas para ver el anuncio?</value>
-  </data>
   <data name="UpgradeAdHaveTroublePrompt" xml:space="preserve">
     <value>Tengo problemas para ver los anuncios en la app.</value>
   </data>
@@ -1520,18 +561,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="UserGroups" xml:space="preserve">
     <value>Grupos de usuarios</value>
   </data>
-  <data name="RolesPageTitle" xml:space="preserve">
-    <value>Gestionar grupos de usuarios</value>
-  </data>
-  <data name="NoRoleMessage" xml:space="preserve">
-    <value>No hay grupos de usuarios</value>
-  </data>
-  <data name="AddRole" xml:space="preserve">
-    <value>Agregar grupo de usuarios</value>
-  </data>
-  <data name="EditRole" xml:space="preserve">
-    <value>Editar grupo de usuarios</value>
-  </data>
   <data name="NewRoleName" xml:space="preserve">
     <value>Nombre del nuevo grupo de usuarios</value>
   </data>
@@ -1541,25 +570,10 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="Features" xml:space="preserve">
     <value>Características</value>
   </data>
-  <data name="Quota" xml:space="preserve">
-    <value>Cuota</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>Máximo de sesiones privilegiadas</value>
   </data>
-  <data name="General" xml:space="preserve">
-    <value>General</value>
-  </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>Nombre del grupo de usuarios</value>
-  </data>
   <!--#if (notification == true || signalR == true) -->
-  <data name="RoleNotificationLabel" xml:space="preserve">
-    <value>Mensaje de notificación</value>
-  </data>
-  <data name="SendRoleNotification" xml:space="preserve">
-    <value>Enviar notificación</value>
-  </data>
   <data name="SessionNotificationsAllowedTitle" xml:space="preserve">
     <value>Las notificaciones están habilitadas en esta sesión.</value>
   </data>
@@ -1581,22 +595,7 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="TestPushNotificationMessage" xml:space="preserve">
     <value>Enviamos esta para que compruebes que las notificaciones llegan a este dispositivo. Tócala para leer nuestra política de privacidad.</value>
   </data>
-  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
-    <value>Tu conexión en vivo con el servidor está activa. Este mensaje llegó por ella, y los próximos cambios aparecerán igual, en el momento en que ocurran.</value>
-  </data>
   <!--#endif -->
-  <data name="UsersPageTitle" xml:space="preserve">
-    <value>Gestionar usuarios</value>
-  </data>
-  <data name="DeleteRole" xml:space="preserve">
-    <value>Eliminar grupo de usuarios</value>
-  </data>
-  <data name="DeleteUser" xml:space="preserve">
-    <value>Eliminar usuario</value>
-  </data>
-  <data name="AppVersion" xml:space="preserve">
-    <value>Versión de la app</value>
-  </data>
   <data name="IP" xml:space="preserve">
     <value>IP</value>
   </data>
@@ -1615,68 +614,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="OnlineUsers" xml:space="preserve">
     <value>Usuarios en línea: {0}</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>Eliminar sesión</value>
-  </data>
-  <data name="NoUserMessage" xml:space="preserve">
-    <value>No hay usuarios</value>
-  </data>
-  <data name="NoUserSessionMessage" xml:space="preserve">
-    <value>No hay sesión de usuario</value>
-  </data>
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>Por favor selecciona un usuario primero</value>
-  </data>
-  <data name="RevokeAllSessions" xml:space="preserve">
-    <value>Revocar todas las sesiones</value>
-  </data>
-  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
-    <value>¿Estás seguro de que quieres revocar todas las sesiones de {0}? Las aplicaciones autorizadas se mantienen.</value>
-  </data>
-  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>No puedes remover este usuario del grupo de usuarios de administradores globales.</value>
-  </data>
-  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
-    <value>Los permisos de super administrador no pueden modificarse.</value>
-  </data>
-  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>El grupo de usuarios {0} no puede modificarse.</value>
-  </data>
-  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>No puedes eliminar tu propio usuario</value>
-  </data>
-  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>No puedes eliminar este usuario administrador global</value>
-  </data>
-  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>No puedes revocar las sesiones de este usuario administrador global</value>
-  </data>
-  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>No puedes eliminar tu sesión actual</value>
-  </data>
-  <data name="SearchRolesPlaceholder" xml:space="preserve">
-    <value>Buscar grupos de usuarios</value>
-  </data>
-  <data name="SearchUsersPlaceholder" xml:space="preserve">
-    <value>Buscar usuarios</value>
-  </data>
-  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
-    <value>Buscar usuarios</value>
-  </data>
-  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
-    <value>Buscar sesiones de usuarios</value>
-  </data>
-  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
-    <value>Remover todos los usuarios del grupo de usuarios</value>
-  </data>
-  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>¿Estás seguro de que quieres remover todos los usuarios de {0}?</value>
-  </data>
-  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>URL de la página</value>
-  </data>
-  <data name="InvalidPageUrl" xml:space="preserve">
-    <value>La URL de la página debe ser una URL relativa dentro de la aplicación, como /products.</value>
   </data>
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>No estás autorizado</value>
@@ -1684,65 +623,14 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
     <value>No tienes permiso para acceder a esta página.</value>
   </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>¿Primera vez aquí?</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>Crearemos automáticamente una cuenta para ti.</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>La imagen es demasiado pequeña. Las dimensiones mínimas requeridas son {0}x{1}, pero las dimensiones actuales son {2}x{3}.</value>
-  </data>
-  <data name="UnsupportedImageFormat" xml:space="preserve">
-    <value>El archivo subido no es una imagen compatible.</value>
-  </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>La imagen proporcionada no contiene un automóvil.</value>
-  </data>
-      <data name="AddUserToGroupTitle" xml:space="preserve">
-    <value>Agregar a {0} a este grupo de usuarios</value>
-  </data>
-  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
-    <value>Quitar a {0} de este grupo de usuarios</value>
-  </data>
-  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
-    <value>Actualizar el grupo de usuarios seleccionado</value>
-  </data>
-  <data name="RefreshSelectedUserTitle" xml:space="preserve">
-    <value>Actualizar el usuario seleccionado</value>
-  </data>
-  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>Ninguna sesión coincide con tu búsqueda.</value>
-  </data>
-  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>Introduce el código de 6 dígitos de tu aplicación de autenticación.</value>
-  </data>
-  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>Abrir esta cuenta en tu aplicación de autenticación</value>
-  </data>
-  <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>Código QR para configurar tu aplicación de autenticación</value>
-  </data>
-  <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>Esta sesión ya no es válida. Inicia sesión de nuevo.</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>Revocar esta sesión</value>
   </data>
   <data name="ImageMaxSizeErrorMessage" xml:space="preserve">
     <value>La imagen debe ser de {0} o menos.</value>
   </data>
   <data name="OnlyImageFilesAllowedErrorMessage" xml:space="preserve">
     <value>Solo se pueden usar archivos de imagen</value>
-  </data>
-  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>Ese ya es tu número de teléfono. Introduce uno diferente.</value>
-  </data>
-  <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>Esa ya es tu dirección de correo electrónico. Introduce otra.</value>
-  </data>
-  <data name="MoreTabsTitle" xml:space="preserve">
-    <value>Más pestañas</value>
   </data>
   <data name="MoreTab" xml:space="preserve">
     <value>Más</value>
@@ -1771,134 +659,23 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="ManageAllTenants" xml:space="preserve">
     <value>Administrar todos los inquilinos</value>
   </data>
-    <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>Administrar todos los inquilinos</value>
-  </data>
     <data name="ManageMyTenants" xml:space="preserve">
     <value>Administrar mis inquilinos</value>
-  </data>
-    <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>Administrar mis inquilinos</value>
-  </data>
-    <data name="CreateNewTenant" xml:space="preserve">
-    <value>Crear nuevo inquilino</value>
-  </data>
-    <data name="AddTenant" xml:space="preserve">
-    <value>Agregar inquilino</value>
-  </data>
-    <data name="EditTenant" xml:space="preserve">
-    <value>Editar inquilino</value>
-  </data>
-    <data name="LeaveTenant" xml:space="preserve">
-    <value>Abandonar inquilino</value>
-  </data>
-    <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>¿Estás seguro de que quieres abandonar el inquilino {0}?</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
     <value>Cambiar de inquilino</value>
   </data>
-    <data name="InviteUserToTenant" xml:space="preserve">
-    <value>Invitar usuario a {0}</value>
-  </data>
-    <data name="Invite" xml:space="preserve">
-    <value>Invitar</value>
-  </data>
-    <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
-    <value>El usuario ha sido invitado correctamente.</value>
-  </data>
-    <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>Este usuario ya es miembro del inquilino.</value>
-  </data>
-    <data name="DuplicateTenantName" xml:space="preserve">
-    <value>El nombre de inquilino '{0}' ya está en uso.</value>
-  </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>El nombre de inquilino '{0}' está reservado y no se puede utilizar.</value>
-  </data>
-    <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>No se pudo encontrar el inquilino.</value>
-  </data>
-    <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} debe ser un nombre de subdominio válido compuesto por letras minúsculas, dígitos y guiones (p. ej. my-tenant).</value>
-  </data>
-    <data name="EnterTenantName" xml:space="preserve">
-    <value>Introduce el nombre del inquilino</value>
-  </data>
-    <data name="EnterTenantTitle" xml:space="preserve">
-    <value>Introduce el título del inquilino</value>
-  </data>
     <data name="Domain" xml:space="preserve">
     <value>Dominio</value>
-  </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>Introduce el dominio personalizado del inquilino (p. ej. myapp.com)</value>
-  </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} debe ser un nombre de dominio válido sin esquema ni ruta (p. ej. myapp.com).</value>
-  </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>El dominio '{0}' ya está en uso.</value>
-  </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>El dominio '{0}' está reservado y no se puede utilizar.</value>
-  </data>
-    <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>Aún no hay ningún registro TXT en {0} con el valor de este inquilino. Los cambios de DNS pueden tardar unos minutos en propagarse, así que vuelve a intentarlo en breve.</value>
-  </data>
-    <data name="TenantDomainVerified" xml:space="preserve">
-    <value>Verificado</value>
-  </data>
-    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>Para demostrar que {0} es tuyo, añade este registro TXT a su DNS y luego verifícalo. Hasta entonces, el dominio no abre este inquilino.</value>
-  </data>
-    <data name="TenantDomainRecordName" xml:space="preserve">
-    <value>Nombre del registro TXT</value>
-  </data>
-    <data name="TenantDomainRecordValue" xml:space="preserve">
-    <value>Valor</value>
-  </data>
-    <data name="TenantDomainVerify" xml:space="preserve">
-    <value>Verificar</value>
-  </data>
-    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} ahora abre este inquilino.</value>
-  </data>
-    <data name="TenantDomainNotVerified" xml:space="preserve">
-    <value>{0} (sin verificar)</value>
-  </data>
-    <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>El resto de la configuración está en esta página:</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>Aún no has seleccionado ningún inquilino. Cambia a uno de tus inquilinos o crea uno nuevo para comenzar.</value>
   </data>
-    <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} te ha invitado a unirte a {1}. Abre {2} e inicia sesión para estar en ese inquilino.</value>
-  </data>
-    <data name="Switch" xml:space="preserve">
-    <value>Cambiar</value>
-  </data>
-    <data name="AcceptInvitation" xml:space="preserve">
-    <value>Aceptar</value>
-  </data>
     <data name="PendingInvitation" xml:space="preserve">
     <value>Invitación pendiente</value>
   </data>
-    <data name="PendingInvitations" xml:space="preserve">
-    <value>Invitaciones pendientes</value>
-  </data>
     <data name="CurrentTenant" xml:space="preserve">
     <value>Inquilino actual</value>
-  </data>
-    <data name="Inactive" xml:space="preserve">
-    <value>Inactivo</value>
-  </data>
-      <data name="DeclineInvitation" xml:space="preserve">
-    <value>Rechazar invitación</value>
-  </data>
-  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>¿Rechazar la invitación a {0}? Esto no se puede deshacer: necesitarás una nueva invitación para unirte.</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1918,30 +695,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Las notificaciones push están bloqueadas para esta aplicación. Permite las notificaciones en la configuración de tu navegador o sistema operativo e inténtalo de nuevo.</value>
   </data>
   <!--#endif-->
-    <data name="PrivacyTitle" xml:space="preserve">
-    <value>Privacidad</value>
-  </data>
-    <data name="PrivacySubtitle" xml:space="preserve">
-    <value>Descargue una copia de sus datos</value>
-  </data>
-    <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>Sus opciones de privacidad</value>
-  </data>
-    <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>Iniciar su sesión, recordar su idioma e informar de errores no están en esta lista: la aplicación no puede funcionar sin los dos primeros, y los informes de errores no llevan ningún identificador de su dispositivo.</value>
-  </data>
-    <data name="ConsentAnalytics" xml:space="preserve">
-    <value>Analítica de uso</value>
-  </data>
-    <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>Nos permite reconocer su dispositivo entre visitas para ver qué páginas se usan y cuánto tardan. Desactivarlo no detiene los informes de errores.</value>
-  </data>
-    <data name="ConsentAdvertising" xml:space="preserve">
-    <value>Publicidad</value>
-  </data>
-    <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>Carga el script de publicidad, que establece identificadores propios. No se carga nada hasta que lo active.</value>
-  </data>
     <data name="ConsentBannerTitle" xml:space="preserve">
     <value>Su privacidad</value>
   </data>
@@ -1957,186 +710,16 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="PrivacySettings" xml:space="preserve">
     <value>Configuración de privacidad</value>
   </data>
-    <data name="AccountSettingsLink" xml:space="preserve">
-    <value>Configuración de la cuenta</value>
-  </data>
-    <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>Descargue sus datos</value>
-  </data>
-    <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>Obtenga una copia de todo lo que esta aplicación guarda sobre usted: su cuenta, los dispositivos en los que ha iniciado sesión, su foto de perfil y el contenido que ha creado. Llega como un archivo zip con data.json y sus archivos.</value>
-  </data>
-    <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>Cada parte del archivo indica además por qué se conserva, durante cuánto tiempo, quién más la recibe y si al eliminar su cuenta se elimina.</value>
-  </data>
-    <data name="ExportPersonalDataButton" xml:space="preserve">
-    <value>Descargar mis datos</value>
-  </data>
-    <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>Si en cambio desea que se eliminen sus datos, elimine su cuenta desde</value>
-  </data>
-    <data name="ExportUserData" xml:space="preserve">
-    <value>Exportar datos</value>
-  </data>
-    <data name="ExportUserDataTitle" xml:space="preserve">
-    <value>Responde a una solicitud de datos que no llegó a través de la aplicación.</value>
-  </data>
-    <data name="AdsConsentMessage" xml:space="preserve">
-    <value>Ver un anuncio carga el script de publicidad de Google, que establece identificadores propios en su dispositivo. No se carga nada hasta que acepte.</value>
-  </data>
-    <data name="AdsConsentAgree" xml:space="preserve">
-    <value>Aceptar y continuar</value>
-  </data>
-    <data name="OAuthConsentPageTitle" xml:space="preserve">
-    <value>Autorizar aplicación</value>
-  </data>
-    <data name="OAuthConsentChecking" xml:space="preserve">
-    <value>Comprobando esta solicitud...</value>
-  </data>
-    <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
-    <value>Esta solicitud no se puede autorizar</value>
-  </data>
-    <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>No se ha compartido nada. Puede cerrar esta página e intentarlo de nuevo desde la aplicación.</value>
-  </data>
-    <data name="GoToHomePage" xml:space="preserve">
-    <value>Ir a la página de inicio</value>
-  </data>
-    <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>Puede volver a la aplicación</value>
-  </data>
-    <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
-    <value>El resultado se entregó a {0}. Si no ha pasado al frente por sí sola, cambie a ella.</value>
-  </data>
-    <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
-    <value>¿Autorizar {0}?</value>
-  </data>
-    <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>Está pidiendo actuar en su nombre. Continúe solo si usted inició esto desde una aplicación en la que confía.</value>
-  </data>
-    <data name="OAuthConsentApplication" xml:space="preserve">
-    <value>Aplicación</value>
-  </data>
-    <data name="OAuthConsentCanAccess" xml:space="preserve">
-    <value>Puede acceder a</value>
-  </data>
-    <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>Le devuelve a</value>
-  </data>
-    <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
-    <value>Podrá:</value>
-  </data>
-    <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>Su cuenta no puede conceder todo lo que esta aplicación ha pedido, así que quedará fuera lo siguiente: {0}</value>
-  </data>
-    <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
-    <value>Esta aplicación se describió a sí misma; nadie en {0} ha respondido por ella.</value>
-  </data>
-    <data name="Authorize" xml:space="preserve">
-    <value>Autorizar</value>
-  </data>
-    <data name="OAuthErrorInvalidClient" xml:space="preserve">
-    <value>No se pudo identificar la aplicación que hace esta solicitud.</value>
-  </data>
-    <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
-    <value>La dirección a la que esta aplicación quiere que se le devuelva no es una de las que ha registrado.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequest" xml:space="preserve">
-    <value>Esta solicitud de autorización no es válida.</value>
-  </data>
-    <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
-    <value>Leer información de diagnóstico de este despliegue - configuración, esquema de base de datos, trabajos en segundo plano. No puede cambiar nada.</value>
-  </data>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>Leer información de diagnóstico de este despliegue.</value>
-  </data>
-    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
-    <value>bit Fabric</value>
-  </data>
-    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
-    <value>Acceso que activa las funciones de bit Fabric para tu proyecto.</value>
   </data>
     <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
     <value>Activar las funciones de bit Fabric para esta app.</value>
   </data>
-    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
-    <value>Leer el informe detallado de estado de este despliegue, sin los detalles de error de lo que esté fallando.</value>
-  </data>
-    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
-    <value>Leer qué funciones y ajustes de este despliegue están activados y desactivados, nunca un secreto.</value>
-  </data>
-    <data name="OAuthSessionsTitle" xml:space="preserve">
-    <value>Aplicaciones autorizadas</value>
-  </data>
-    <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>No son dispositivos, así que no cuentan entre los dispositivos permitidos para funciones completas. Cada una se revoca por separado.</value>
-  </data>
-    <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>¿Revocar el acceso de {0}? Dejará de funcionar hasta que se vuelva a autorizar.</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>Aplicaciones</value>
   </data>
-    <data name="OAuthClientsPageTitle" xml:space="preserve">
-    <value>Aplicaciones autorizadas</value>
-  </data>
-    <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>Aplicaciones externas que sus usuarios han autorizado mediante OAuth.</value>
-  </data>
-    <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>Todavía no se ha autorizado ninguna aplicación.</value>
-  </data>
-    <data name="OAuthClientsEmptyMessage" xml:space="preserve">
-    <value>Las aplicaciones aparecen aquí en cuanto alguien autoriza una; no hace falta registrar nada de antemano.</value>
-  </data>
-    <data name="OAuthClientActiveGrants" xml:space="preserve">
-    <value>concesiones activas</value>
-  </data>
-    <data name="OAuthClientRedirectUris" xml:space="preserve">
-    <value>Devuelve a los usuarios a:</value>
-  </data>
-    <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>Revocar acceso</value>
-  </data>
-    <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>{0} tiene actualmente {1} concesión(es). Revocarlas la cierra para todos los que la autorizaron; pueden volver a autorizarla.</value>
-  </data>
-    <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>Se revocaron {0} concesión(es).</value>
-  </data>
-    <data name="OAuthClientKindConfigured" xml:space="preserve">
-    <value>Preconfigurada</value>
-  </data>
-    <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
-    <value>Autodescrita</value>
-  </data>
-    <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
-    <value>No se pudo identificar esta aplicación, así que no hay adónde volver.</value>
-  </data>
-    <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
-    <value>Esta solicitud de autorización no es válida ({0}).</value>
-  </data>
-    <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>Su cuenta no tiene los permisos que esta aplicación está pidiendo.</value>
-  </data>
-    <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>Esta aplicación requiere autenticación en dos pasos. Actívela en la configuración de su cuenta, inicie sesión de nuevo y vuelva a empezar desde la aplicación.</value>
-  </data>
-    <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>Cambió de cuenta después de que se mostrara esta solicitud. Revísela de nuevo antes de autorizarla.</value>
-  </data>
-  <!--#if (multitenant == true) -->
-    <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>Espacio de trabajo</value>
-  </data>
-    <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>No es miembro del espacio de trabajo que esta aplicación está pidiendo.</value>
-  </data>
-  <!--#endif -->
   <!--#if (signalR == true) -->
-    <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>Usar el asistente de esta app en su nombre - hacerle preguntas y buscar lo que él puede buscar. No puede actuar en su dispositivo.</value>
-  </data>
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
     <value>Usar el asistente de esta app en su nombre.</value>
   </data>
@@ -2230,12 +813,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>Cargar tal cual</value>
-  </data>
-    <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>La autenticación en dos pasos está activada en esta cuenta. Introduce un código de tu app autenticadora o uno de tus códigos de recuperación.</value>
-  </data>
-    <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>Ya tienes una cuenta de Boilerplate con este número de teléfono. Si acabas de intentar registrarte, inicia sesión en su lugar.</value>
   </data>
     <data name="AddAnotherAccount" xml:space="preserve">
     <value>Añadir otra cuenta</value>
@@ -2341,24 +918,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="StatusNoticeMaintenanceFromTo" xml:space="preserve">
     <value>De {0} a {1}</value>
   </data>
-  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
-    <value>Se necesita la autenticación en dos pasos</value>
-  </data>
-  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>Solo una cuenta que inicia sesión con autenticación en dos pasos puede autorizar esta aplicación. Actívela e inicie sesión de nuevo con ella, y volverá aquí para terminar.</value>
-  </data>
-  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
-    <value>Activar la autenticación en dos pasos</value>
-  </data>
-  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>La autenticación en dos pasos está activada. Guarde sus códigos de recuperación y luego inicie sesión de nuevo con ella para volver a donde estaba.</value>
-  </data>
-  <data name="TfaReturnSignInAgain" xml:space="preserve">
-    <value>Iniciar sesión de nuevo</value>
-  </data>
-  <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>La autenticación en dos pasos está activada e inició sesión con ella. Puede volver a donde estaba.</value>
-  </data>
   <data name="ReconnectConnectionLost" xml:space="preserve">
     <value>Conexión perdida</value>
   </data>
@@ -2386,77 +945,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="ReconnectResume" xml:space="preserve">
     <value>Reanudar</value>
   </data>
-    <data name="AddMembers" xml:space="preserve">
-    <value>Agregar miembros</value>
-  </data>
-    <data name="MemberAdded" xml:space="preserve">
-    <value>Agregado</value>
-  </data>
-    <data name="BuiltInUserGroup" xml:space="preserve">
-    <value>Integrado</value>
-  </data>
-    <data name="BuiltInUserGroupHint" xml:space="preserve">
-    <value>Integrado: no se puede renombrar ni eliminar.</value>
-  </data>
-    <data name="MembersUserGroupHint" xml:space="preserve">
-    <value>Cada nuevo miembro se une a este grupo, así que todos los miembros reciben lo que da.</value>
-  </data>
-    <data name="Create" xml:space="preserve">
-    <value>Crear</value>
-  </data>
-    <data name="Done" xml:space="preserve">
-    <value>Listo</value>
-  </data>
-    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>Todos ya están en este grupo de usuarios.</value>
-  </data>
     <data name="Members" xml:space="preserve">
     <value>Miembros</value>
-  </data>
-    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>Todavía no hay nadie en este grupo de usuarios.</value>
-  </data>
-    <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>Nada coincide con "{0}".</value>
-  </data>
-    <data name="Notify" xml:space="preserve">
-    <value>Notificar</value>
-  </data>
-    <data name="PickAUserGroup" xml:space="preserve">
-    <value>Elige un grupo de usuarios para ver sus miembros, características y cuota.</value>
-  </data>
-    <data name="PickAUser" xml:space="preserve">
-    <value>Elige un usuario para ver su perfil, sesiones, características y cuota.</value>
-  </data>
-    <data name="Rename" xml:space="preserve">
-    <value>Renombrar</value>
-  </data>
-    <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>Envía una notificación a cada miembro de este grupo de usuarios.</value>
-  </data>
-    <data name="MembersCount" xml:space="preserve">
-    <value>{0} miembros</value>
-  </data>
-    <data name="OnlineCount" xml:space="preserve">
-    <value>{0} en línea</value>
-  </data>
-    <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} grupos de usuarios</value>
-  </data>
-    <data name="UsersCount" xml:space="preserve">
-    <value>{0} usuarios</value>
-  </data>
-    <data name="OneUser" xml:space="preserve">
-    <value>1 usuario</value>
-  </data>
-    <data name="OneMember" xml:space="preserve">
-    <value>1 miembro</value>
-  </data>
-    <data name="OneUserGroup" xml:space="preserve">
-    <value>1 grupo de usuarios</value>
-  </data>
-    <data name="Loading" xml:space="preserve">
-    <value>Cargando</value>
   </data>
     <data name="NoActiveSession" xml:space="preserve">
     <value>Sin sesión activa</value>
@@ -2464,97 +954,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <data name="LastSeenAt" xml:space="preserve">
     <value>Visto por última vez el {0}</value>
   </data>
-    <!--#if (module == "Admin") -->
-    <data name="DashboardKeyFigures" xml:space="preserve">
-    <value>Cifras clave</value>
-  </data>
-    <data name="DashboardRevenue" xml:space="preserve">
-    <value>Ingresos</value>
-  </data>
-    <data name="DashboardCarsSold" xml:space="preserve">
-    <value>Autos vendidos</value>
-  </data>
-    <data name="DashboardTestDrives" xml:space="preserve">
-    <value>Pruebas de manejo</value>
-  </data>
-    <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>De prueba de manejo a venta</value>
-  </data>
-    <data name="DashboardPoints" xml:space="preserve">
-    <value>{0} pp</value>
-  </data>
-    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
-    <value>vs. los 30 días anteriores</value>
-  </data>
-    <data name="DashboardRevenueByMonth" xml:space="preserve">
-    <value>Ingresos por mes</value>
-  </data>
-    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
-    <value>Los últimos 12 meses, junto al año anterior</value>
-  </data>
-    <data name="DashboardLast12Months" xml:space="preserve">
-    <value>Últimos 12 meses</value>
-  </data>
-    <data name="DashboardTheYearBefore" xml:space="preserve">
-    <value>El año anterior</value>
-  </data>
-    <data name="DashboardRevenueSummary" xml:space="preserve">
-    <value>{0} en los últimos 12 meses, {1} más que el año anterior.</value>
-  </data>
-    <data name="DashboardProductsPerCategory" xml:space="preserve">
-    <value>Productos por categoría</value>
-  </data>
-    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
-    <value>Cuántos productos tiene cada categoría</value>
-  </data>
-    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
-    <value>{0} productos en {1} categorías, la mayoría en {2}.</value>
-  </data>
-    <data name="DashboardNoProductsYet" xml:space="preserve">
-    <value>Aún no hay productos</value>
-  </data>
-    <data name="DashboardNoProductsYetHint" xml:space="preserve">
-    <value>Añade una categoría y sus productos para verlos aquí.</value>
-  </data>
-    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>Productos por categoría viene de tu base de datos.</value>
-  </data>
-    <!--#if (signalR == true) -->
-    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>Se actualiza en directo cuando añades o cambias un producto o una categoría.</value>
-  </data>
-    <!--#endif -->
-    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
-    <value>Las demás cifras son datos de ejemplo.</value>
-  </data>
-    <data name="DashboardTopModels" xml:space="preserve">
-    <value>Modelos más vendidos</value>
-  </data>
-    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>Por autos vendidos en los últimos 30 días</value>
-  </data>
-    <data name="DashboardSold" xml:space="preserve">
-    <value>{0} vendidos</value>
-  </data>
-    <data name="DashboardRecentOrders" xml:space="preserve">
-    <value>Pedidos recientes</value>
-  </data>
-    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
-    <value>Los últimos pedidos y en qué estado está cada uno</value>
-  </data>
-    <data name="DashboardOrderPending" xml:space="preserve">
-    <value>Pendiente</value>
-  </data>
-    <data name="DashboardOrderPaid" xml:space="preserve">
-    <value>Pagado</value>
-  </data>
-    <data name="DashboardOrderDelivered" xml:space="preserve">
-    <value>Entregado</value>
-  </data>
-    <data name="DashboardOrderCancelled" xml:space="preserve">
-    <value>Cancelado</value>
-  </data>
-    <!--#endif -->
     <!--#if (module != "Sales") -->
     <data name="HomeFeatureIdentity" xml:space="preserve">
     <value>Una solución de identidad completa</value>
@@ -2704,41 +1103,11 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>Cuántos dispositivos de un usuario pueden abrir a la vez las páginas que requieren una sesión privilegiada, como estas páginas de administración.</value>
   </data>
-  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>Buscar características</value>
-  </data>
-  <data name="FeaturesGrantedCount" xml:space="preserve">
-    <value>{0} de {1} concedidas</value>
-  </data>
-  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>Concede o revoca todas las características de este grupo que se muestran abajo.</value>
-  </data>
-  <data name="FromUserGroup" xml:space="preserve">
-    <value>De {0}</value>
-  </data>
   <data name="QuotaDefaultPlaceholder" xml:space="preserve">
     <value>Predeterminado: {0}</value>
   </data>
   <data name="QuotaNoLimit" xml:space="preserve">
     <value>Sin límite</value>
-  </data>
-  <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>De sus grupos de usuarios: {0} ({1}).</value>
-  </data>
-  <data name="UserGroupFeaturesHint" xml:space="preserve">
-    <value>Lo que pueden hacer los miembros de este grupo. Un cambio les llega en 5 minutos, sin cerrar sesión.</value>
-  </data>
-  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>Este grupo de administración tiene todas las características posibles, y no se pueden cambiar.</value>
-  </data>
-  <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>Cuánto reciben los miembros de este grupo. Deja una cuota en blanco para usar el valor predeterminado de la app. Cada miembro recibe el número más alto entre sus grupos.</value>
-  </data>
-  <data name="UserFeaturesHint" xml:space="preserve">
-    <value>Lo que puede hacer este usuario, además de lo que le dan sus grupos de usuarios. Un cambio le llega en 5 minutos.</value>
-  </data>
-  <data name="UserQuotaHint" xml:space="preserve">
-    <value>Cuánto recibe este usuario. Deja una cuota en blanco para usar lo que den sus grupos de usuarios o el valor predeterminado de la app. Gana el número más alto.</value>
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
@@ -2771,9 +1140,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="MaxTenantsDescription" xml:space="preserve">
     <value>De cuántos inquilinos puede ser administrador un usuario. Al llegar a ese número, se rechaza crear otro. Solo los administradores globales lo establecen.</value>
   </data>
-  <data name="MaxTenantsReached" xml:space="preserve">
-    <value>Ya eres administrador de {0} inquilinos, que es el máximo que puedes tener.</value>
-  </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
   <data name="FeatureNotificationsSend" xml:space="preserve">
@@ -2794,36 +1160,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AppSettingsTitle" xml:space="preserve">
     <value>Configuración de la app</value>
   </data>
-  <data name="AppSettingsSubTitle" xml:space="preserve">
-    <value>Cambia cómo funciona la app, sin un nuevo despliegue</value>
-  </data>
-  <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>Un grupo de usuarios o un usuario también puede tener sus propios límites, en su pestaña Cuota:</value>
-  </data>
-  <data name="AppSettingsTechnicalHint" xml:space="preserve">
-    <value>Los ajustes técnicos, como las cadenas de conexión, las claves y los servicios de correo y SMS, no están aquí. Un agente de IA o un desarrollador los cambia en los secretos y variables del repositorio de GitHub y luego despliega la app sin tiempo de inactividad.</value>
-  </data>
-  <data name="AppSettingsSaved" xml:space="preserve">
-    <value>Guardado. El servidor lo aplica en 5 minutos como máximo, y las apps de los dispositivos desde su próximo inicio.</value>
-  </data>
-  <data name="AppSettingsChanged" xml:space="preserve">
-    <value>Cambiado</value>
-  </data>
-  <data name="AppSettingsResetToDefault" xml:space="preserve">
-    <value>Restablecer el valor predeterminado</value>
-  </data>
-  <data name="AppSettingsSeconds" xml:space="preserve">
-    <value>segundos</value>
-  </data>
-  <data name="AppSettingsMinutes" xml:space="preserve">
-    <value>minutos</value>
-  </data>
-  <data name="AppSettingsHours" xml:space="preserve">
-    <value>horas</value>
-  </data>
-  <data name="AppSettingsDays" xml:space="preserve">
-    <value>días</value>
-  </data>
   <data name="AppSettingsOn" xml:space="preserve">
     <value>Activado</value>
   </data>
@@ -2832,12 +1168,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="AppSettingInvalidValue" xml:space="preserve">
     <value>Este no es un valor válido para {0}.</value>
-  </data>
-  <data name="AppSettingGroupSecurity" xml:space="preserve">
-    <value>Seguridad</value>
-  </data>
-  <data name="AppSettingGroupAdvanced" xml:space="preserve">
-    <value>Avanzado</value>
   </data>
   <data name="FeatureAppSettingsManage" xml:space="preserve">
     <value>Cambiar la configuración de la app</value>
@@ -2851,95 +1181,23 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="FeatureAuditViewDescription" xml:space="preserve">
     <value>Consulta quién cambió qué y cuándo, en el registro de actividad y en el historial de cada elemento.</value>
   </data>
-  <data name="AuditActivityTitle" xml:space="preserve">
-    <value>Tu actividad</value>
-  </data>
-  <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>Tus cambios, inicios de sesión y eventos de seguridad</value>
-  </data>
-  <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>Lo que hiciste y lo que se hizo en tu cuenta. Se guarda durante un año.</value>
-  </data>
-  <data name="AuditShow" xml:space="preserve">
-    <value>Mostrar</value>
-  </data>
-  <data name="AuditFilterEverything" xml:space="preserve">
-    <value>Todo</value>
-  </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>Inicios de sesión y seguridad</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>No se pudo cargar tu actividad.</value>
   </data>
   <data name="AuditCheckConnection" xml:space="preserve">
     <value>Revisa tu conexión e inténtalo de nuevo.</value>
   </data>
-  <data name="AuditMineEmpty" xml:space="preserve">
-    <value>Aún no hay nada</value>
-  </data>
-  <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>Lo que añadas, cambies o elimines aparece aquí, al igual que tus inicios de sesión y cambios de seguridad.</value>
-  </data>
-  <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>Nueva IP: te enviamos un correo y un SMS</value>
-  </data>
-  <data name="AuditShowOlder" xml:space="preserve">
-    <value>Mostrar anteriores</value>
-  </data>
-  <data name="AuditMineEnd" xml:space="preserve">
-    <value>Eso es todo lo del último año.</value>
-  </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>Registro de actividad</value>
   </data>
-  <data name="AuditLogSubtitle" xml:space="preserve">
-    <value>Quién hizo qué y cuándo.</value>
-  </data>
-  <data name="AuditSearchPlaceholder" xml:space="preserve">
-    <value>Buscar elementos y personas</value>
-  </data>
-  <data name="AuditPerson" xml:space="preserve">
-    <value>Persona</value>
-  </data>
-  <data name="AuditItem" xml:space="preserve">
-    <value>Elemento</value>
-  </data>
   <data name="AuditPeriod" xml:space="preserve">
     <value>Periodo</value>
-  </data>
-  <data name="AuditAnyone" xml:space="preserve">
-    <value>Cualquiera</value>
-  </data>
-  <data name="AuditAnyItem" xml:space="preserve">
-    <value>Cualquier elemento</value>
-  </data>
-  <data name="AuditAnyAction" xml:space="preserve">
-    <value>Cualquier acción</value>
   </data>
   <data name="AuditToday" xml:space="preserve">
     <value>Hoy</value>
   </data>
   <data name="AuditYesterday" xml:space="preserve">
     <value>Ayer</value>
-  </data>
-  <data name="AuditLast7Days" xml:space="preserve">
-    <value>Últimos 7 días</value>
-  </data>
-  <data name="AuditLast30Days" xml:space="preserve">
-    <value>Últimos 30 días</value>
-  </data>
-  <data name="AuditLastYear" xml:space="preserve">
-    <value>Último año</value>
-  </data>
-  <data name="AuditOnlyItem" xml:space="preserve">
-    <value>Solo {0}</value>
-  </data>
-  <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} filas</value>
-  </data>
-  <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>{0} fila</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>Mostrar cambios</value>
@@ -2953,26 +1211,11 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="AuditAfter" xml:space="preserve">
     <value>Después</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>No se pudo cargar el registro de actividad.</value>
-  </data>
-  <data name="AuditLogEmpty" xml:space="preserve">
-    <value>Aún no ha pasado nada</value>
-  </data>
-  <data name="AuditLogEmptyDescription" xml:space="preserve">
-    <value>Cuando alguien añade, cambia o elimina algo, o inicia sesión, aparece aquí.</value>
-  </data>
   <data name="AuditWhen" xml:space="preserve">
     <value>Cuándo</value>
   </data>
-  <data name="AuditWho" xml:space="preserve">
-    <value>Quién</value>
-  </data>
   <data name="AuditChanges" xml:space="preserve">
     <value>Cambios</value>
-  </data>
-  <data name="AuditFrom" xml:space="preserve">
-    <value>Desde</value>
   </data>
   <data name="AuditDevice" xml:space="preserve">
     <value>Dispositivo</value>
@@ -2994,9 +1237,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="AuditBecame" xml:space="preserve">
     <value>pasó a</value>
-  </data>
-  <data name="AuditHistory" xml:space="preserve">
-    <value>Historial</value>
   </data>
   <data name="AuditHistoryOf" xml:space="preserve">
     <value>Historial de {0}</value>
@@ -3317,21 +1557,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Descargar todo primero y funcionar también sin conexión</value>
   </data>
     <!--#if (multitenant == true) -->
-  <data name="AppSettingsWholeApp" xml:space="preserve">
-    <value>Toda la app</value>
-  </data>
-  <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>Este inquilino</value>
-  </data>
-  <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>Se aplican a todos los inquilinos. Si un inquilino tiene su propio valor para un ajuste, ese valor tiene prioridad.</value>
-  </data>
-  <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>Se aplican solo a este inquilino, en lugar de los valores de toda la app.</value>
-  </data>
-  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
-    <value>Usar el valor de toda la app</value>
-  </data>
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
     <value>Inquilinos que puede crear un usuario</value>
   </data>
@@ -3340,9 +1565,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
-  <data name="AppSettingGroupAI" xml:space="preserve">
-    <value>IA</value>
-  </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>Llamada de voz más larga (minutos)</value>
   </data>
@@ -3362,9 +1584,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Las imágenes adjuntas a los mensajes del chat con IA se eliminan pasado este tiempo.</value>
   </data>
     <!--#endif -->
-  <data name="AppSettingGroupFeatures" xml:space="preserve">
-    <value>Funciones</value>
-  </data>
     <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>Chat con IA</value>
@@ -3403,14 +1622,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="FeatureTurnedOff" xml:space="preserve">
     <value>Esta función está desactivada.</value>
   </data>
-  <data name="SignUpClosed" xml:space="preserve">
-    <value>Esta aplicación no acepta cuentas nuevas en este momento.</value>
-  </data>
-    <!--#if (multitenant == true) -->
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>Si te invitaron, inicia sesión con el correo electrónico o el número de teléfono al que se envió la invitación.</value>
-  </data>
-    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>Ejemplos</value>
   </data>
@@ -3481,143 +1692,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <value>Los clientes invitan a amigos y ambos reciben una recompensa.</value>
   </data>
   <!--#if (module == "Sales") -->
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>Cantidad</value>
-  </data>
-  <data name="ProductInStock" xml:space="preserve">
-    <value>En stock</value>
-  </data>
-  <data name="ProductDeliveryAndReturns" xml:space="preserve">
-    <value>Entrega y devoluciones</value>
-  </data>
-  <data name="ProductSpecifications" xml:space="preserve">
-    <value>Especificaciones</value>
-  </data>
-  <data name="ProductReviews" xml:space="preserve">
-    <value>Opiniones</value>
-  </data>
-  <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0} ({1} opiniones)</value>
-  </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>Según {0} opiniones</value>
-  </data>
-  <data name="ProductStarCount" xml:space="preserve">
-    <value>Valoraciones de {0} sobre 5</value>
-  </data>
-  <data name="ProductRatingAriaLabel" xml:space="preserve">
-    <value>Valoración de {0} sobre {1}</value>
-  </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>Propietario verificado</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ProductItemNumber" xml:space="preserve">
-    <value>Número de artículo</value>
-  </data>
-  <data name="MoreFromCategory" xml:space="preserve">
-    <value>Más de {0}</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>Entrega en 5 a 10 días hábiles</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>Después de comprar, te enviamos tu pedido por correo y te llamamos en un día para acordar la entrega.</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>Estado</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>Nuevo</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>Color exterior</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>Negro obsidiana</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>Interior</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>Cuero negro</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>Transmisión</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>Automática</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>Garantía</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 años</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>Asistencia en carretera</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>Las 24 horas durante 4 años</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>Entrega gratis a domicilio</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>En tu puerta en 5 a 10 días hábiles, con un recorrido por cada función.</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>Devolución en 7 días</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>¿Cambiaste de opinión? Devuélvelo en 7 días y te reembolsamos todo.</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>Pago seguro</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>Paga con tarjeta o transferencia. Tu dinero está protegido hasta la entrega.</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>Sara M.</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>hace 2 semanas</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>Mejor que la prueba de manejo</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>Llegó justo a tiempo y el especialista me explicó cada función. Silencioso, suave y un placer en viajes largos.</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>Daniel K.</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>hace 1 mes</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>El coche más fácil que he comprado</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>Lo pedí un lunes y la semana siguiente ya estaba en mi garaje. Todo el papeleo se hizo en línea.</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>Priya R.</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>hace 3 meses</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>Gran coche, la entrega se retrasó un poco</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>Todo lo que esperaba. La entrega tardó nueve días en vez de siete, pero me mantuvieron informada en todo momento.</value>
-  </data>
-  <!--#endif -->
-  <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>Encuentra tu próximo coche</value>
   </data>
@@ -3626,9 +1700,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>Comprar ahora</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>Novedades</value>
   </data>
   <data name="StorePromisesLabel" xml:space="preserve">
     <value>Por qué comprar con nosotros</value>
@@ -3654,30 +1725,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
     <!--#else -->
     <value>Nuestro equipo responde a tus preguntas en un día.</value>
     <!--#endif -->
-  </data>
-  <data name="StoreAllProducts" xml:space="preserve">
-    <value>Todos los productos</value>
-  </data>
-  <data name="StoreShopByCategory" xml:space="preserve">
-    <value>Comprar por categoría</value>
-  </data>
-  <data name="StoreProductsCount" xml:space="preserve">
-    <value>{0} productos</value>
-  </data>
-  <data name="StoreOneProduct" xml:space="preserve">
-    <value>1 producto</value>
-  </data>
-  <data name="StoreSearchResults" xml:space="preserve">
-    <value>Resultados para «{0}»</value>
-  </data>
-  <data name="StoreNoSearchResults" xml:space="preserve">
-    <value>Ningún producto coincide con «{0}».</value>
-  </data>
-  <data name="StoreClearSearch" xml:space="preserve">
-    <value>Borrar búsqueda</value>
-  </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>Mostrar más</value>
   </data>
   <!--#if (signalR == true) -->
   <data name="StoreAskAiAssistant" xml:space="preserve">
@@ -3823,252 +1870,6 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>Trabajos en segundo plano</value>
   </data>
-  <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>Los correos, SMS, notificaciones y tareas recurrentes que la aplicación ejecuta en segundo plano.</value>
-  </data>
-  <data name="BackgroundJobsLoading" xml:space="preserve">
-    <value>Cargando…</value>
-  </data>
-  <data name="BackgroundJobsUpdated" xml:space="preserve">
-    <value>Actualizado {0}</value>
-  </data>
-  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
-    <value>Actualización automática</value>
-  </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>No se pudieron leer los trabajos en segundo plano</value>
-  </data>
-  <data name="BackgroundJobsByState" xml:space="preserve">
-    <value>Trabajos por estado</value>
-  </data>
-  <data name="BackgroundJobsRecurring" xml:space="preserve">
-    <value>Recurrentes</value>
-  </data>
-  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
-    <value>Correctos y fallidos</value>
-  </data>
-  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
-    <value>24 horas</value>
-  </data>
-  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
-    <value>7 días</value>
-  </data>
-  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
-    <value>Servidores y colas</value>
-  </data>
-  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
-    <value>{0} workers</value>
-  </data>
-  <data name="BackgroundJobsNoServer" xml:space="preserve">
-    <value>Ningún servidor está ejecutando trabajos: esperan hasta que arranque uno.</value>
-  </data>
-  <data name="BackgroundJobsServerFacts" xml:space="preserve">
-    <value>{0} workers · iniciado {1} · visto {2}</value>
-  </data>
-  <data name="BackgroundJobsQueueLength" xml:space="preserve">
-    <value>{0} en espera, {1} en ejecución</value>
-  </data>
-  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
-    <value>Trabajos recurrentes</value>
-  </data>
-  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
-    <value>El trabajo que la aplicación programa para sí misma. «Ejecutar ahora» inicia uno al momento y mantiene su programación.</value>
-  </data>
-  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
-    <value>No hay trabajos recurrentes</value>
-  </data>
-  <data name="BackgroundJobsJob" xml:space="preserve">
-    <value>Trabajo</value>
-  </data>
-  <data name="BackgroundJobsSchedule" xml:space="preserve">
-    <value>Programación</value>
-  </data>
-  <data name="BackgroundJobsNextRun" xml:space="preserve">
-    <value>Próxima ejecución</value>
-  </data>
-  <data name="BackgroundJobsLastRun" xml:space="preserve">
-    <value>Última ejecución</value>
-  </data>
-  <data name="BackgroundJobsRunNow" xml:space="preserve">
-    <value>Ejecutar ahora</value>
-  </data>
-  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
-    <value>Seleccionados: {0}</value>
-  </data>
-  <data name="BackgroundJobsEmpty" xml:space="preserve">
-    <value>Ahora mismo no hay trabajos aquí</value>
-  </data>
-  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
-    <value>Todos los trabajos ejecutados últimamente cumplieron su tarea.</value>
-  </data>
-  <data name="BackgroundJobsQueue" xml:space="preserve">
-    <value>Cola</value>
-  </data>
-  <data name="BackgroundJobsTook" xml:space="preserve">
-    <value>Duración</value>
-  </data>
-  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
-    <value>Eliminar trabajos</value>
-  </data>
-  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
-    <value>¿Eliminar el trabajo #{0}? No se ejecutará.</value>
-  </data>
-  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>¿Eliminar {0} trabajos? No se ejecutarán.</value>
-  </data>
-  <data name="BackgroundJobsRuns" xml:space="preserve">
-    <value>Se ejecuta</value>
-  </data>
-  <data name="BackgroundJobsStarted" xml:space="preserve">
-    <value>Iniciado</value>
-  </data>
-  <data name="BackgroundJobsQueued" xml:space="preserve">
-    <value>En cola desde</value>
-  </data>
-  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
-    <value>{0} correctos y {1} fallidos</value>
-  </data>
-  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
-    <value>El trabajo #{0} ha vuelto a su cola.</value>
-  </data>
-  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>{0} trabajos han vuelto a sus colas.</value>
-  </data>
-  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
-    <value>Se eliminó el trabajo #{0}.</value>
-  </data>
-  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>Se eliminaron {0} trabajos.</value>
-  </data>
-  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
-    <value>{0} se ha iniciado.</value>
-  </data>
-  <data name="BackgroundJobsGone" xml:space="preserve">
-    <value>Este trabajo ya no existe</value>
-  </data>
-  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
-    <value>Hangfire elimina un trabajo cuando se cumple su plazo.</value>
-  </data>
-  <data name="BackgroundJobsCreated" xml:space="preserve">
-    <value>Creado</value>
-  </data>
-  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
-    <value>Se conserva hasta</value>
-  </data>
-  <data name="BackgroundJobsLoadError" xml:space="preserve">
-    <value>El servidor no encuentra el código que ejecuta este trabajo, así que no se ejecutará hasta que se corrija: {0}</value>
-  </data>
-  <data name="BackgroundJobsStackTrace" xml:space="preserve">
-    <value>Traza de la pila</value>
-  </data>
-  <data name="BackgroundJobsArguments" xml:space="preserve">
-    <value>Argumentos</value>
-  </data>
-  <data name="BackgroundJobsNoArguments" xml:space="preserve">
-    <value>Se ejecuta sin argumentos.</value>
-  </data>
-  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>Los argumentos pueden contener códigos y direcciones, así que el registro de actividad anota quién los abrió.</value>
-  </data>
-  <data name="BackgroundJobsHistory" xml:space="preserve">
-    <value>Historial</value>
-  </data>
-  <data name="BackgroundJobsServer" xml:space="preserve">
-    <value>Servidor</value>
-  </data>
-  <data name="BackgroundJobsWaited" xml:space="preserve">
-    <value>Espera</value>
-  </data>
-  <data name="BackgroundJobsResult" xml:space="preserve">
-    <value>Resultado</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
-    <value>En cola</value>
-  </data>
-  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
-    <value>Programado</value>
-  </data>
-  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
-    <value>En proceso</value>
-  </data>
-  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
-    <value>Correcto</value>
-  </data>
-  <data name="BackgroundJobsStateFailed" xml:space="preserve">
-    <value>Fallido</value>
-  </data>
-  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
-    <value>En espera</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
-    <value>Esperan en sus colas a un worker libre.</value>
-  </data>
-  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
-    <value>Esperan su momento, como el próximo intento de un trabajo fallido.</value>
-  </data>
-  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
-    <value>Se están ejecutando ahora en un servidor.</value>
-  </data>
-  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
-    <value>Terminados. Hangfire los conserva un tiempo y luego los elimina.</value>
-  </data>
-  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>Sin más intentos. Se quedan aquí hasta que los reintentes o los elimines.</value>
-  </data>
-  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
-    <value>Eliminados por alguien o por Hangfire. Se conservan un tiempo y luego desaparecen.</value>
-  </data>
-  <data name="BackgroundJobsRetry" xml:space="preserve">
-    <value>Reintentar</value>
-  </data>
-  <data name="BackgroundJobsRunAgain" xml:space="preserve">
-    <value>Ejecutar de nuevo</value>
-  </data>
-  <data name="BackgroundJobsSeconds" xml:space="preserve">
-    <value>{0} s</value>
-  </data>
-  <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
-  <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} h</value>
-  </data>
-  <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} d</value>
-  </data>
-  <data name="BackgroundJobsInFuture" xml:space="preserve">
-    <value>en {0}</value>
-  </data>
-  <data name="BackgroundJobsAgo" xml:space="preserve">
-    <value>hace {0}</value>
-  </data>
-  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
-    <value>{0} ms</value>
-  </data>
-  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} min {1} s</value>
-  </data>
-  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} h {1} min</value>
-  </data>
-  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
-    <value>Cada minuto</value>
-  </data>
-  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>Cada {0} minutos</value>
-  </data>
-  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
-    <value>Cada hora, en el minuto {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>Cada {0} horas, en el minuto {1}</value>
-  </data>
-  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
-    <value>Cada día a las {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
-    <value>Cada {0} a las {1}</value>
-  </data>
   <data name="AuditActionViewed" xml:space="preserve">
     <value>Visto</value>
   </data>
@@ -4077,5 +1878,8 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   </data>
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>Estado</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Fecha</value>
   </data>
 </root>

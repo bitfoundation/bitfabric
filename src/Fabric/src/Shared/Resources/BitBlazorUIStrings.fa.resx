@@ -445,4 +445,175 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>اکنون</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>در حال جستجو</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>پیشنهادها</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>جمع کردن</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>به‌روزرسانی انجام شد</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>در حال به‌روزرسانی</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>برای به‌روزرسانی رها کنید</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>ویرایش تصویر</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>ویرایش تصویر</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>در حال بارگذاری...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>نمایش بیشتر</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>مقدار {0} معتبر نیست.</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>لغو همه</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>بارگذاری فایل لغو شد</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>این فایل قبلاً انتخاب شده است</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>حذف فایل انجام نشد</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>بارگذاری فایل انجام نشد</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>فایل‌های انتخاب‌شده</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>انتخاب فایل</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>تعداد فایل‌ها از حد مجاز بیشتر است</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>حجم فایل از حداکثر مجاز بیشتر است</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>حجم کل فایل‌ها از حداکثر مجاز بیشتر است</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>حجم فایل از حداقل مجاز کمتر است</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>این نوع فایل مجاز نیست</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>قبلاً بارگذاری شده</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>در انتظار بارگذاری</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>فایل با موفقیت بارگذاری شد</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>بارگذاری همه</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>اشباع و روشنایی</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>لغزنده‌ی دوبعدی</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}، اشباع {1}%، روشنایی {2}%، {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>فام</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>فام {0} درجه، {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>شفافیت</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>شفافیت {0}%</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>قرمز</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>سبز</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>آبی</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>اشباع</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>روشنی</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>روشنایی</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>انتخابگر رنگ، {0}، قرمز {1} سبز {2} آبی {3} انتخاب شده است.</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>انتخابگر رنگ، {0}، قرمز {1} سبز {2} آبی {3} و شفافیت {4}% انتخاب شده است.</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>انتخاب رنگ از صفحه</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>ورودی‌های رنگ: {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>ورودی‌های رنگ: {0}. رفتن به مجموعه‌ی بعدی.</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>رنگ‌های آماده</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>نسبت کنتراست {0} به 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>WCAG AA برای متن معمولی: {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA بزرگ</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>WCAG AA برای متن بزرگ: {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>قبول</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>رد</value>
+  </data>
 </root>

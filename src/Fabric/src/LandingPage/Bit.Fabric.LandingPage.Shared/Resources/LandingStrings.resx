@@ -7985,4 +7985,16 @@ In under 250 words, in words a fairly non-technical person can follow: what hold
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Back to the voice call</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Choose slide to display</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Stop automatic slide show</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Start automatic slide show</value>
+  </data>
 </root>

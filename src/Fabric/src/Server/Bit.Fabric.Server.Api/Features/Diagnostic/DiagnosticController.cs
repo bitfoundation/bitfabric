@@ -22,7 +22,7 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
     [AutoInject] private UserManager<User> userManager = default!;
     [AutoInject] private IFluentEmail fluentEmail = default!;
     [AutoInject] private ISmsClient smsClient = default!;
-    [AutoInject] private IStringLocalizer<EmailStrings> emailLocalizer = default!;
+    [AutoInject] private IStringLocalizer<ApiStrings> emailLocalizer = default!;
 
     // The report is reachable anonymously (the App panel of BevTools / the /diagnostic page), and an anonymous
     // visitor's subscription or connection is owned by no UserSession - so the rule is ownership, not
@@ -190,7 +190,7 @@ public partial class DiagnosticController : AppControllerBase, IDiagnosticContro
 
         var result = await fluentEmail
             .To(user.Email, user.DisplayName)
-            .SetFrom(AppSettings.Email!.DefaultFromEmail, emailLocalizer[nameof(EmailStrings.DefaultFromName)])
+            .SetFrom(AppSettings.Email!.DefaultFromEmail, emailLocalizer[nameof(ApiStrings.DefaultFromName)])
             .Subject("Test email")
             .Body($"This is a test email. {TimeProvider.GetUtcNow():HH:mm:ss} UTC")
             .SendAsync(cancellationToken);

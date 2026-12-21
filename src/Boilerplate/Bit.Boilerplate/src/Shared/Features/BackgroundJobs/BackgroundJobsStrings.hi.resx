@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackgroundJobsSubtitle" xml:space="preserve">
+    <value>ईमेल, SMS, सूचनाएँ और बार-बार होने वाले काम, जिन्हें ऐप बैकग्राउंड में चलाता है।</value>
+  </data>
+  <data name="BackgroundJobsLoading" xml:space="preserve">
+    <value>लोड हो रहा है…</value>
+  </data>
+  <data name="BackgroundJobsUpdated" xml:space="preserve">
+    <value>{0} अपडेट हुआ</value>
+  </data>
+  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
+    <value>अपने-आप रीफ़्रेश</value>
+  </data>
+  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
+    <value>बैकग्राउंड जॉब पढ़े नहीं जा सके</value>
+  </data>
+  <data name="BackgroundJobsByState" xml:space="preserve">
+    <value>स्थिति के अनुसार जॉब</value>
+  </data>
+  <data name="BackgroundJobsRecurring" xml:space="preserve">
+    <value>आवर्ती</value>
+  </data>
+  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
+    <value>सफल और विफल</value>
+  </data>
+  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
+    <value>24 घंटे</value>
+  </data>
+  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
+    <value>7 दिन</value>
+  </data>
+  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
+    <value>सर्वर और क्यू</value>
+  </data>
+  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
+    <value>{0} वर्कर</value>
+  </data>
+  <data name="BackgroundJobsNoServer" xml:space="preserve">
+    <value>कोई सर्वर जॉब नहीं चला रहा: वे किसी सर्वर के शुरू होने तक इंतज़ार करते हैं।</value>
+  </data>
+  <data name="BackgroundJobsServerFacts" xml:space="preserve">
+    <value>{0} वर्कर · {1} शुरू हुआ · {2} देखा गया</value>
+  </data>
+  <data name="BackgroundJobsQueueLength" xml:space="preserve">
+    <value>{0} इंतज़ार में, {1} चल रहे हैं</value>
+  </data>
+  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
+    <value>आवर्ती जॉब</value>
+  </data>
+  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
+    <value>वह काम जो ऐप अपने लिए तय करता है। "अभी चलाएँ" उसे तुरंत शुरू करता है और उसका शेड्यूल बनाए रखता है।</value>
+  </data>
+  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
+    <value>कोई आवर्ती जॉब नहीं</value>
+  </data>
+  <data name="BackgroundJobsJob" xml:space="preserve">
+    <value>जॉब</value>
+  </data>
+  <data name="BackgroundJobsSchedule" xml:space="preserve">
+    <value>शेड्यूल</value>
+  </data>
+  <data name="BackgroundJobsNextRun" xml:space="preserve">
+    <value>अगला रन</value>
+  </data>
+  <data name="BackgroundJobsLastRun" xml:space="preserve">
+    <value>पिछला रन</value>
+  </data>
+  <data name="BackgroundJobsRunNow" xml:space="preserve">
+    <value>अभी चलाएँ</value>
+  </data>
+  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
+    <value>{0} चुने गए</value>
+  </data>
+  <data name="BackgroundJobsEmpty" xml:space="preserve">
+    <value>अभी यहाँ कोई जॉब नहीं</value>
+  </data>
+  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
+    <value>हाल में चले हर जॉब ने अपना काम पूरा किया।</value>
+  </data>
+  <data name="BackgroundJobsQueue" xml:space="preserve">
+    <value>क्यू</value>
+  </data>
+  <data name="BackgroundJobsTook" xml:space="preserve">
+    <value>लगा समय</value>
+  </data>
+  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
+    <value>जॉब हटाएँ</value>
+  </data>
+  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
+    <value>जॉब #{0} हटाएँ? यह नहीं चलेगा।</value>
+  </data>
+  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
+    <value>{0} जॉब हटाएँ? ये नहीं चलेंगे।</value>
+  </data>
+  <data name="BackgroundJobsRuns" xml:space="preserve">
+    <value>चलने का समय</value>
+  </data>
+  <data name="BackgroundJobsStarted" xml:space="preserve">
+    <value>शुरू हुआ</value>
+  </data>
+  <data name="BackgroundJobsQueued" xml:space="preserve">
+    <value>क्यू में डाला गया</value>
+  </data>
+  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
+    <value>{0} सफल और {1} विफल</value>
+  </data>
+  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
+    <value>जॉब #{0} अपनी क्यू में वापस है।</value>
+  </data>
+  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
+    <value>{0} जॉब अपनी क्यू में वापस हैं।</value>
+  </data>
+  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
+    <value>जॉब #{0} हटा दिया गया।</value>
+  </data>
+  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
+    <value>{0} जॉब हटा दिए गए।</value>
+  </data>
+  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
+    <value>{0} शुरू हुआ।</value>
+  </data>
+  <data name="BackgroundJobsGone" xml:space="preserve">
+    <value>यह जॉब अब नहीं है</value>
+  </data>
+  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
+    <value>समय पूरा होने पर Hangfire जॉब हटा देता है।</value>
+  </data>
+  <data name="BackgroundJobsCreated" xml:space="preserve">
+    <value>बनाया गया</value>
+  </data>
+  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
+    <value>कब तक रखा जाएगा</value>
+  </data>
+  <data name="BackgroundJobsLoadError" xml:space="preserve">
+    <value>सर्वर को वह कोड नहीं मिल रहा जिसे यह जॉब चलाता है, इसलिए इसके ठीक होने तक यह नहीं चलेगा: {0}</value>
+  </data>
+  <data name="BackgroundJobsStackTrace" xml:space="preserve">
+    <value>स्टैक ट्रेस</value>
+  </data>
+  <data name="BackgroundJobsArguments" xml:space="preserve">
+    <value>आर्गुमेंट</value>
+  </data>
+  <data name="BackgroundJobsNoArguments" xml:space="preserve">
+    <value>यह बिना किसी आर्गुमेंट के चलता है।</value>
+  </data>
+  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
+    <value>आर्गुमेंट में कोड और पते हो सकते हैं, इसलिए गतिविधि लॉग दर्ज करता है कि उन्हें किसने खोला।</value>
+  </data>
+  <data name="BackgroundJobsHistory" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="BackgroundJobsServer" xml:space="preserve">
+    <value>सर्वर</value>
+  </data>
+  <data name="BackgroundJobsWaited" xml:space="preserve">
+    <value>इंतज़ार</value>
+  </data>
+  <data name="BackgroundJobsResult" xml:space="preserve">
+    <value>नतीजा</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
+    <value>क्यू में</value>
+  </data>
+  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
+    <value>निर्धारित</value>
+  </data>
+  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
+    <value>चल रहा है</value>
+  </data>
+  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
+    <value>सफल</value>
+  </data>
+  <data name="BackgroundJobsStateFailed" xml:space="preserve">
+    <value>विफल</value>
+  </data>
+  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
+    <value>प्रतीक्षारत</value>
+  </data>
+  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
+    <value>अपनी क्यू में किसी खाली वर्कर का इंतज़ार कर रहे हैं।</value>
+  </data>
+  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
+    <value>अपने समय का इंतज़ार कर रहे हैं, जैसे किसी विफल जॉब की अगली कोशिश।</value>
+  </data>
+  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
+    <value>अभी किसी सर्वर पर चल रहे हैं।</value>
+  </data>
+  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
+    <value>पूरे हो गए। Hangfire इन्हें कुछ समय रखता है, फिर हटा देता है।</value>
+  </data>
+  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
+    <value>कोशिशें खत्म। जब तक आप इन्हें दोबारा न चलाएँ या हटा न दें, ये यहीं रहेंगे।</value>
+  </data>
+  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
+    <value>किसी ने या Hangfire ने हटाया। कुछ समय रखे जाते हैं, फिर चले जाते हैं।</value>
+  </data>
+  <data name="BackgroundJobsRetry" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="BackgroundJobsRunAgain" xml:space="preserve">
+    <value>फिर से चलाएँ</value>
+  </data>
+  <data name="BackgroundJobsSeconds" xml:space="preserve">
+    <value>{0} सेकंड</value>
+  </data>
+  <data name="BackgroundJobsMinutes" xml:space="preserve">
+    <value>{0} मिनट</value>
+  </data>
+  <data name="BackgroundJobsHours" xml:space="preserve">
+    <value>{0} घंटे</value>
+  </data>
+  <data name="BackgroundJobsDays" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
+  <data name="BackgroundJobsInFuture" xml:space="preserve">
+    <value>{0} में</value>
+  </data>
+  <data name="BackgroundJobsAgo" xml:space="preserve">
+    <value>{0} पहले</value>
+  </data>
+  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
+    <value>{0} मि.से.</value>
+  </data>
+  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
+    <value>{0} मिनट {1} सेकंड</value>
+  </data>
+  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
+    <value>{0} घंटे {1} मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
+    <value>हर मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
+    <value>हर {0} मिनट</value>
+  </data>
+  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
+    <value>हर घंटे, मिनट {0} पर</value>
+  </data>
+  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
+    <value>हर {0} घंटे, मिनट {1} पर</value>
+  </data>
+  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
+    <value>हर दिन {0} बजे</value>
+  </data>
+  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
+    <value>हर {0} को {1} बजे</value>
+  </data>
+</root>

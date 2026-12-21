@@ -442,4 +442,190 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>现在</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>正在搜索</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>建议</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>展开</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>刷新完成</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>正在刷新</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>松开即可刷新</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>编辑图片</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>编辑图片</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>正在加载...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>加载更多</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>{0} 字段无效。</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>全部取消</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>文件上传已取消</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>已选择该文件</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>文件删除失败</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>文件上传失败</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>已选文件</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>已超过文件数量上限</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>文件大小超过上限</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>文件总大小超过上限</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>文件大小低于下限</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>不允许此文件类型</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>已上传</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>等待上传</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>文件上传成功</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>全部上传</value>
+  </data>
+  <data name="LinkNewTabHint" xml:space="preserve">
+    <value>（在新标签页中打开）</value>
+  </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>幻灯片</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>选择要显示的幻灯片</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>停止自动播放幻灯片</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>开始自动播放幻灯片</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>饱和度和亮度</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>二维滑块</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}，饱和度 {1}%，亮度 {2}%，{3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>色相</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>色相 {0} 度，{1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>透明度 {0}%</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>红</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>绿</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>蓝</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>饱和度</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>明度</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>亮度</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>颜色选择器，{0}，已选择 红 {1} 绿 {2} 蓝 {3}。</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>颜色选择器，{0}，已选择 红 {1} 绿 {2} 蓝 {3}，透明度 {4}%。</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>从屏幕上取色</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>颜色输入：{0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>颜色输入：{0}。切换到下一组。</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>预设颜色</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>对比度 {0} 比 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>普通文本的 WCAG AA：{0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA 大号</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>大号文本的 WCAG AA：{0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>通过</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>未通过</value>
+  </data>
 </root>

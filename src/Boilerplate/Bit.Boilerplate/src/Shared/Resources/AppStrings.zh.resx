@@ -118,31 +118,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <!-- .NET Validation messages -->
-  <data name="CompareAttribute_ValidationError" xml:space="preserve">
-    <value>'{0}' 和 '{1}' 不匹配。</value>
-  </data>
-  <data name="EmailAddressAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段不是有效的电子邮件地址。</value>
-  </data>
-  <data name="MaxLengthAttribute_InvalidMaxLength" xml:space="preserve">
-    <value>MaxLengthAttribute 必须具有大于零的 Length 值。使用无参数的 MaxLength() 来表示字符串或数组可以具有最大允许长度。</value>
-  </data>
-  <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须是具有最大长度 '{1}' 的字符串或数组类型。</value>
-  </data>
-  <data name="MinLengthAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须是具有最小长度 '{1}' 的字符串或数组类型。</value>
-  </data>
-  <data name="RangeAttribute_ValidationError" xml:space="preserve">
-    <value>字段 {0} 必须介于 {1} 和 {2} 之间。</value>
-  </data>
-  <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段是必需的。</value>
-  </data>
-  <data name="PhoneAttribute_ValidationError" xml:space="preserve">
-    <value>{0} 字段不是有效的电话号码。</value>
-  </data>
   <!-- Exceptions -->
   <data name="BadRequestException" xml:space="preserve">
     <value>无效请求</value>
@@ -191,18 +166,6 @@
   <data name="All" xml:space="preserve">
     <value>全部</value>
   </data>
-  <data name="Alphabetical" xml:space="preserve">
-    <value>A-Z</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>已完成</value>
-  </data>
-  <data name="Date" xml:space="preserve">
-    <value>日期</value>
-  </data>
-  <data name="SettingsPageTitle" xml:space="preserve">
-    <value>设置</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
   </data>
@@ -221,39 +184,8 @@
   <data name="ProfileTitle" xml:space="preserve">
     <value>个人资料</value>
   </data>
-  <data name="ProfileSubtitle" xml:space="preserve">
-    <value>编辑您的个人资料数据</value>
-  </data>
-  <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
-    <value>已向您发送更改邮箱的令牌</value>
-  </data>
-  <data name="SuccessfulSendChangePhoneNumberTokenMessage" xml:space="preserve">
-    <value>已向您发送更改电话号码的令牌</value>
-  </data>
-  <data name="SuccessfulSendTokenMessage" xml:space="preserve">
-    <value>令牌已发送给您</value>
-  </data>
-  <data name="SessionsTitle" xml:space="preserve">
-    <value>会话</value>
-  </data>
-  <data name="SessionsSubtitle" xml:space="preserve">
-    <value>您在多个设备上的活动会话</value>
-  </data>
-  <data name="CurrentSession" xml:space="preserve">
-    <value>当前会话</value>
-  </data>
-  <data name="PrivilegedDeviceLimitMessage" xml:space="preserve">
-    <value>允许 {0} 个设备使用完整功能，您已使用 {1} 个。
-达到 {0} 个后，额外的登录将具有减少的功能。</value>
-  </data>
-  <data name="OtherSessions" xml:space="preserve">
-    <value>其他会话</value>
-  </data>
   <data name="TryRemovingOtherSessions" xml:space="preserve">
     <value>尝试移除其他会话</value>
-  </data>
-  <data name="RemoveSessionSuccessMessage" xml:space="preserve">
-    <value>会话已成功移除</value>
   </data>
   <data name="NotFoundPageTitle" xml:space="preserve">
     <value>404</value>
@@ -271,33 +203,9 @@
     <data name="Close" xml:space="preserve">
     <value>关闭</value>
   </data>
-    <data name="SignInWithPasskeyButtonText" xml:space="preserve">
-    <value>使用通行密钥登录</value>
-  </data>
-    <data name="OpenGmail" xml:space="preserve">
-    <value>打开 Gmail</value>
-  </data>
-    <data name="OpenOutlook" xml:space="preserve">
-    <value>打开 Outlook</value>
-  </data>
-    <data name="AgreeToTermsMessage" xml:space="preserve">
-    <value>注册即表示您同意我们的</value>
-  </data>
   <!--#if (signalR == true) -->
   <data name="SystemPromptsTitle" xml:space="preserve">
     <value>系统提示</value>
-  </data>
-  <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>在此查看聊天机器人的系统提示。</value>
-  </data>
-  <data name="PromptKindSupport" xml:space="preserve">
-    <value>支持</value>
-  </data>
-  <data name="PromptKindAnalyzeProductImage" xml:space="preserve">
-    <value>分析产品图片</value>
-  </data>
-  <data name="PushNotificationJob" xml:space="preserve">
-    <value>推送通知作业</value>
   </data>
   <!--#endif-->
   <!--#if (offlineDb == true) -->
@@ -323,47 +231,17 @@
   <data name="Terms" xml:space="preserve">
     <value>条款</value>
   </data>
-  <data name="ProfileUpdatedSuccessfullyMessage" xml:space="preserve">
-    <value>个人资料已成功更新。</value>
-  </data>
-  <data name="ConfirmPassword" xml:space="preserve">
-    <value>确认密码</value>
-  </data>
-  <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>确认新密码</value>
-  </data>
   <data name="Email" xml:space="preserve">
     <value>电子邮件</value>
   </data>
-  <data name="NewEmail" xml:space="preserve">
-    <value>新邮箱</value>
-  </data>
-  <data name="NewEmailPlaceholder" xml:space="preserve">
-    <value>输入新邮箱</value>
-  </data>
-  <data name="Phone" xml:space="preserve">
-    <value>电话</value>
-  </data>
   <data name="PhoneNumber" xml:space="preserve">
     <value>电话号码</value>
-  </data>
-  <data name="NewPhoneNumber" xml:space="preserve">
-    <value>新电话号码</value>
-  </data>
-  <data name="NewPhoneNumberPlaceholder" xml:space="preserve">
-    <value>输入新电话号码</value>
   </data>
   <data name="GoBack" xml:space="preserve">
     <value>返回</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>密码</value>
-  </data>
-  <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>输入密码</value>
-  </data>
-  <data name="ImageCouldNotBeFound" xml:space="preserve">
-    <value>找不到图像</value>
   </data>
   <data name="Error" xml:space="preserve">
     <value>错误</value>
@@ -373,9 +251,6 @@
   </data>
   <data name="BirthDate" xml:space="preserve">
     <value>出生日期</value>
-  </data>
-  <data name="BirthDateInFuture" xml:space="preserve">
-    <value>出生日期不能是将来的日期。</value>
   </data>
   <data name="UserName" xml:space="preserve">
     <value>用户名</value>
@@ -392,14 +267,8 @@
   <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>请提供电子邮件或电话号码。</value>
   </data>
-  <data name="EitherProvideUserNameOrEmailOrPhoneNumber" xml:space="preserve">
-    <value>请提供用户名、电子邮件或电话号码。</value>
-  </data>
   <data name="YouNeedToSignIn" xml:space="preserve">
     <value>您必须登录才能继续。</value>
-  </data>
-  <data name="InvalidUserCredentials" xml:space="preserve">
-    <value>无效的用户凭据</value>
   </data>
   <data name="Title" xml:space="preserve">
     <value>标题</value>
@@ -422,92 +291,17 @@
   <data name="BackToHome" xml:space="preserve">
     <value>返回首页</value>
   </data>
-  <data name="UserLockedOut" xml:space="preserve">
-    <value>用户已被锁定。请在 {0} 后重试</value>
-  </data>
-  <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>用户未确认。</value>
-  </data>
-  <data name="UserNotFound" xml:space="preserve">
-    <value>用户不存在。</value>
-  </data>
-  <data name="DuplicateEmailOrPhoneNumber" xml:space="preserve">
-    <value>此电子邮件或电话号码已被占用。</value>
-  </data>
-  <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>不能使用一次性邮箱服务的地址。请使用您长期使用的邮箱地址。</value>
-  </data>
   <data name="Add" xml:space="preserve">
     <value>添加</value>
   </data>
   <data name="Token" xml:space="preserve">
     <value>令牌</value>
   </data>
-  <data name="InvalidToken" xml:space="preserve">
-    <value>无效令牌。</value>
-  </data>
-  <data name="ExpiredToken" xml:space="preserve">
-    <value>令牌已过期。</value>
-  </data>
-  <data name="SignInMessageInSignUp" xml:space="preserve">
-    <value>已有账户？</value>
-  </data>
-  <data name="ConfirmMessageInProfile" xml:space="preserve">
-    <value>已有令牌？</value>
-  </data>
-  <data name="ConfirmEmailHeaderText" xml:space="preserve">
-    <value>电子邮件地址</value>
-  </data>
-  <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>我们已向您的电子邮件地址发送确认令牌。</value>
-  </data>
-  <data name="ConfirmPageTitle" xml:space="preserve">
-    <value>确认</value>
-  </data>
-  <data name="ConfirmTitle" xml:space="preserve">
-    <value>确认您的账户</value>
-  </data>
-  <data name="ConfirmEmailMessage" xml:space="preserve">
-    <value>请在此输入令牌以确认您的电子邮件。</value>
-  </data>
   <data name="EmailPlaceholder" xml:space="preserve">
     <value>输入电子邮件地址</value>
   </data>
-  <data name="EmailToken" xml:space="preserve">
-    <value>代码</value>
-  </data>
-  <data name="EmailTokenConfirmButtonText" xml:space="preserve">
-    <value>确认电子邮件地址</value>
-  </data>
-  <data name="EmailConfirmationSuccessTitle" xml:space="preserve">
-    <value>您的电子邮件地址 ({0}) 已确认。</value>
-  </data>
-  <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>您现在可以使用您的账户登录。</value>
-  </data>
-  <data name="ConfirmPhoneHeaderText" xml:space="preserve">
-    <value>电话号码</value>
-  </data>
-  <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>我们已向您的电话发送确认令牌。</value>
-  </data>
-  <data name="ConfirmPhoneMessage" xml:space="preserve">
-    <value>请在此输入令牌以确认您的电话号码。</value>
-  </data>
   <data name="PhoneNumberPlaceholder" xml:space="preserve">
     <value>输入电话号码</value>
-  </data>
-  <data name="PhoneToken" xml:space="preserve">
-    <value>代码</value>
-  </data>
-  <data name="PhoneTokenConfirmButtonText" xml:space="preserve">
-    <value>确认电话号码</value>
-  </data>
-  <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>没有在手机上收到令牌吗？</value>
-  </data>
-  <data name="ResendPhoneTokenButtonText" xml:space="preserve">
-    <value>重新发送代码</value>
   </data>
   <data name="SendPhoneCodeByWhatsApp" xml:space="preserve">
     <value>通过 WhatsApp 发送</value>
@@ -542,50 +336,11 @@
   <data name="PhoneNumberHasNoTelegram" xml:space="preserve">
     <value>此号码没有 Telegram。</value>
   </data>
-  <data name="PhoneConfirmationSuccessTitle" xml:space="preserve">
-    <value>您的电话号码 ({0}) 已确认。</value>
-  </data>
-  <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>您现在可以使用您的账户登录。</value>
-  </data>
-  <data name="AccountTitle" xml:space="preserve">
-    <value>账户</value>
-  </data>
-  <data name="AccountSubtitle" xml:space="preserve">
-    <value>更改您的账户电子邮件、电话号码或无密码设置</value>
-  </data>
-  <data name="DeleteAccount" xml:space="preserve">
-    <value>删除账户</value>
-  </data>
-  <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>您确定要删除您的账户吗？</value>
-  </data>
-  <data name="DontHaveAccountMessage" xml:space="preserve">
-    <value>没有账户？</value>
-  </data>
   <data name="Edit" xml:space="preserve">
     <value>编辑</value>
   </data>
   <data name="FileUploadFailed" xml:space="preserve">
     <value>上传文件时发生错误</value>
-  </data>
-  <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>忘记密码</value>
-  </data>
-  <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>忘记密码</value>
-  </data>
-  <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>请输入您的电子邮件地址或电话号码，以便我们向您发送重置密码令牌。</value>
-  </data>
-  <data name="GenderMale" xml:space="preserve">
-    <value>男</value>
-  </data>
-  <data name="GenderOther" xml:space="preserve">
-    <value>其他</value>
-  </data>
-  <data name="GoToToday" xml:space="preserve">
-    <value>转到今天</value>
   </data>
   <data name="HomeMessage" xml:space="preserve">
     <value>你看到的一切都已经能用了 - 网页、Android、iOS、Windows、macOS 和 Linux。让它成为你的，然后发布。</value>
@@ -629,92 +384,14 @@
   <data name="DescriptionMetaTagValue" xml:space="preserve">
     <value>Boilerplate，覆盖网页、Android、iOS、Windows、macOS 和 Linux，一切都已可用。</value>
   </data>
-  <data name="NewPassword" xml:space="preserve">
-    <value>新密码</value>
-  </data>
-  <data name="OldPassword" xml:space="preserve">
-    <value>旧密码</value>
-  </data>
-  <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>没有收到电子邮件吗？</value>
-  </data>
   <data name="Or" xml:space="preserve">
     <value>或</value>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>移除</value>
   </data>
-  <data name="ResendEmailTokenButtonText" xml:space="preserve">
-    <value>重新发送代码</value>
-  </data>
-  <data name="ResetPasswordPageTitle" xml:space="preserve">
-    <value>重置密码</value>
-  </data>
-  <data name="ResetPassword" xml:space="preserve">
-    <value>重置密码</value>
-  </data>
-  <data name="ResetPasswordTitle" xml:space="preserve">
-    <value>重置密码</value>
-  </data>
-  <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>我们已向您的电话或电子邮件发送令牌。</value>
-  </data>
-  <data name="ResetPasswordMessage" xml:space="preserve">
-    <value>请在此提交令牌和新密码。</value>
-  </data>
-  <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>设置密码</value>
-  </data>
-  <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>您的密码已重置。</value>
-  </data>
-  <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>您现在可以使用密码登录。</value>
-  </data>
-  <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>已有重置密码令牌？</value>
-  </data>
   <data name="Save" xml:space="preserve">
     <value>保存</value>
-  </data>
-  <data name="SignInPageTitle" xml:space="preserve">
-    <value>登录</value>
-  </data>
-  <data name="SignInPanelTitle" xml:space="preserve">
-    <value>欢迎</value>
-  </data>
-  <data name="SignInPanelSubtitle" xml:space="preserve">
-    <value>登录以继续</value>
-  </data>
-  <data name="Continue" xml:space="preserve">
-    <value>继续</value>
-  </data>
-  <data name="GoogleSignInButtonText" xml:space="preserve">
-    <value>使用 Google 登录</value>
-  </data>
-  <data name="FacebookSignInButtonText" xml:space="preserve">
-    <value>使用 Facebook 登录</value>
-  </data>
-  <data name="GitHubSignInButtonText" xml:space="preserve">
-    <value>使用 GitHub 登录</value>
-  </data>
-  <data name="TwitterSignInButtonText" xml:space="preserve">
-    <value>使用 Twitter (X) 登录</value>
-  </data>
-  <data name="AppleSignInButtonText" xml:space="preserve">
-    <value>使用 Apple 登录</value>
-  </data>
-  <data name="GoogleSignUpButtonText" xml:space="preserve">
-    <value>使用 Google 注册</value>
-  </data>
-  <data name="AppleSignUpButtonText" xml:space="preserve">
-    <value>使用 Apple 注册</value>
-  </data>
-  <data name="KeycloakSignInButtonText" xml:space="preserve">
-    <value>使用企业SSO登录</value>
-  </data>
-  <data name="AzureEntraSignInButtonText" xml:space="preserve">
-    <value>使用 Azure Entra 登录</value>
   </data>
   <data name="SignOut" xml:space="preserve">
     <value>退出登录</value>
@@ -725,23 +402,8 @@
   <data name="SignUp" xml:space="preserve">
     <value>注册</value>
   </data>
-  <data name="SignUpPageTitle" xml:space="preserve">
-    <value>注册</value>
-  </data>
-  <data name="SignUpPanelTitle" xml:space="preserve">
-    <value>立即开始</value>
-  </data>
-  <data name="SignUpPanelSubtitle" xml:space="preserve">
-    <value>使用</value>
-  </data>
-  <data name="Submit" xml:space="preserve">
-    <value>提交</value>
-  </data>
   <data name="UploadNewImage" xml:space="preserve">
     <value>拖放或选择图像</value>
-  </data>
-  <data name="SelectBirthDate" xml:space="preserve">
-    <value>选择您的出生日期</value>
   </data>
   <data name="Action" xml:space="preserve">
     <value>操作</value>
@@ -752,14 +414,8 @@
   <data name="Cancel" xml:space="preserve">
     <value>取消</value>
   </data>
-  <data name="CheckSpamMailMessage" xml:space="preserve">
-    <value>如果在收件箱中找不到，请检查垃圾邮件/垃圾箱。</value>
-  </data>
   <data name="Color" xml:space="preserve">
     <value>颜色</value>
-  </data>
-  <data name="CustomColor" xml:space="preserve">
-    <value>自定义颜色</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>删除</value>
@@ -782,227 +438,17 @@
   <data name="YouAreSignedInAs" xml:space="preserve">
     <value>您已作为登录</value>
   </data>
-  <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>忘记密码？</value>
-  </data>
-  <data name="GenderFemale" xml:space="preserve">
-    <value>女</value>
-  </data>
-  <data name="RememberMe" xml:space="preserve">
-    <value>记住我？</value>
-  </data>
   <data name="Copy" xml:space="preserve">
     <value>复制</value>
   </data>
   <data name="Copied" xml:space="preserve">
     <value>已复制</value>
   </data>
-  <data name="TfaTitle" xml:space="preserve">
-    <value>两因素认证</value>
-  </data>
-  <data name="TfaSubtitle" xml:space="preserve">
-    <value>管理您的账户多因素认证</value>
-  </data>
-  <data name="TwoFactorCode" xml:space="preserve">
-    <value>2FA 代码</value>
-  </data>
   <data name="TwoFactorRecoveryCode" xml:space="preserve">
     <value>恢复代码</value>
   </data>
-  <data name="TfaPanelTitle" xml:space="preserve">
-    <value>两因素认证</value>
-  </data>
-  <data name="TfaPanelSubtitle" xml:space="preserve">
-    <value>从您的认证器应用获取新代码，或使用您的恢复代码。</value>
-  </data>
-  <data name="TfaPanelAnotherWayTitle" xml:space="preserve">
-    <value>尝试其他方式</value>
-  </data>
-  <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>您可以从电子邮件或电话获取新代码。</value>
-  </data>
-  <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
-    <value>获取代码</value>
-  </data>
-  <data name="TfaResetSharedKeyError" xml:space="preserve">
-    <value>重置 2FA 共享密钥必须禁用 2FA，直到基于新共享密钥的 2FA 令牌得到验证。</value>
-  </data>
-  <data name="TfaEmptyCodeError" xml:space="preserve">
-    <value>请求未提供 2FA 令牌。要启用 2FA，需要有效的 2FA 令牌。</value>
-  </data>
-  <data name="TfaInvalidCodeError" xml:space="preserve">
-    <value>请求提供的 2FA 令牌无效。要启用 2FA，需要有效的 2FA 令牌。</value>
-  </data>
-  <data name="TfaConfigureAutAppTitle" xml:space="preserve">
-    <value>配置认证器应用</value>
-  </data>
-  <data name="TfaConfigureAutAppSubtitle" xml:space="preserve">
-    <value>要使用认证器应用，请按照以下步骤操作：</value>
-  </data>
-  <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>下载像 Google Authenticator 这样的两因素认证器应用，用于 {0} 和 {1}。</value>
-  </data>
-  <data name="TfaConfigureAutAppStep2" xml:space="preserve">
-    <value>扫描/点击二维码，或将以下密钥输入到您的两因素认证器应用中（空格和大小写无关）：</value>
-  </data>
-  <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>扫描二维码或输入上述密钥后，您的两因素认证应用将为您提供唯一代码。请在下面的确认框中输入代码。</value>
-  </data>
-  <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
-    <value>出于安全考虑，几分钟后您将从包括本设备在内的所有设备上退出登录。请重新登录。</value>
-  </data>
-  <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>修改密码</value>
-  </data>
-  <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>您的密码已成功修改。</value>
-  </data>
-  <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
-    <value>两因素认证已启用。</value>
-  </data>
-  <data name="TwoFactorAuthenticationDisabled" xml:space="preserve">
-    <value>两因素认证已禁用。</value>
-  </data>
-  <data name="TfaConfigureAutAppVerificationCodeLabel" xml:space="preserve">
-    <value>验证码：</value>
-  </data>
-  <data name="TfaConfigureAutAppVerifyButtonText" xml:space="preserve">
-    <value>验证</value>
-  </data>
-  <data name="TfaConfigureAutAppShowKeyButtonText" xml:space="preserve">
-    <value>显示二维码和密钥</value>
-  </data>
-  <data name="TfaRecoveryCodesHeader" xml:space="preserve">
-    <value>恢复</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftTitle" xml:space="preserve">
-    <value>您没有剩余恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesZeroLeftSubtitle" xml:space="preserve">
-    <value>在使用恢复代码登录前，您必须生成一组新的恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftTitle" xml:space="preserve">
-    <value>您剩余 1 个恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>您可以生成一组新的恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
-    <value>您剩余 {0} 个恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesThreeLeftSubtitle" xml:space="preserve">
-    <value>您应该生成一组新的恢复代码。</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>生成新的恢复代码不会更改认证器应用中使用的密钥。如果您希望更改认证器应用中使用的密钥，请在下一个选项卡中重置您的认证器密钥。</value>
-  </data>
-  <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
-    <value>生成恢复代码</value>
-  </data>
-  <data name="TfaRecoveryCodesWarningTitle" xml:space="preserve">
-    <value>将这些代码放在安全的地方。</value>
-  </data>
-  <data name="TfaRecoveryCodesWarning" xml:space="preserve">
-    <value>如果您丢失认证器设备且没有恢复代码，您将失去对账户的访问权限。</value>
-  </data>
-  <data name="TfaRecoveryCodesTitle" xml:space="preserve">
-    <value>恢复代码：</value>
-  </data>
-  <data name="TfaAuthAppHeader" xml:space="preserve">
-    <value>认证器</value>
-  </data>
-  <data name="TfaAuthAppWarningTitle" xml:space="preserve">
-    <value>如果您重置认证器密钥，您的认证器应用将无法工作，直到您重新配置它。</value>
-  </data>
-  <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>此过程会禁用 2FA，直到您验证认证器应用。如果您未完成认证器应用配置，您可能会失去对账户的访问权限。</value>
-  </data>
-  <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
-    <value>重置认证器密钥</value>
-  </data>
-  <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>禁用</value>
-  </data>
-  <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>此操作仅禁用 2FA。</value>
-  </data>
-  <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>禁用 2FA 不会更改认证器应用中使用的密钥。如果您希望更改认证器应用中使用的密钥，请在上一个选项卡中重置您的认证器密钥。</value>
-  </data>
-  <data name="TfaDisable2faButtonText" xml:space="preserve">
-    <value>禁用 2FA</value>
-  </data>
-  <data name="TfaTokenSentMessage" xml:space="preserve">
-    <value>2FA 令牌已生成并发送给您。</value>
-  </data>
-  <data name="ElevatedAccessTokenShortText" xml:space="preserve">
-    <value>{0} 是您在 Boilerplate 中的代码。</value>
-  </data>
-  <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求确认电子邮件。请在 {0} 后重试</value>
-  </data>
-  <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求确认短信。请在 {0} 后重试</value>
-  </data>
-  <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求重置密码令牌。请在 {0} 后重试</value>
-  </data>
-  <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>您已请求 OTP。请在 {0} 后重试</value>
-  </data>
-  <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求提升访问令牌。请在 {0} 后重试</value>
-  </data>
-  <data name="Otp" xml:space="preserve">
-    <value>一次性密码</value>
-  </data>
-  <data name="OtpPanelTitle" xml:space="preserve">
-    <value>检查您的 {0}</value>
-  </data>
-  <data name="OtpPanelSubtitle" xml:space="preserve">
-    <value>输入发送到 {1} 的验证码以确认您的 {0}</value>
-  </data>
   <data name="Code" xml:space="preserve">
     <value>验证码</value>
-  </data>
-  <data name="OtpResendMessage" xml:space="preserve">
-    <value>没有收到验证码？</value>
-  </data>
-  <data name="Resend" xml:space="preserve">
-    <value>重新发送</value>
-  </data>
-  <data name="SendOtpButtonText" xml:space="preserve">
-    <value>发送验证码</value>
-  </data>
-  <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>发送魔法链接和验证码</value>
-  </data>
-  <data name="SignInByPassword" xml:space="preserve">
-    <value>使用密码</value>
-  </data>
-  <data name="SignInByOtp" xml:space="preserve">
-    <value>使用验证码</value>
-  </data>
-  <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
-    <value>请提供密码或验证码</value>
-  </data>
-  <data name="WaitForTwoFactorTokenRequestResendDelay" xml:space="preserve">
-    <value>您已请求 2FA 令牌邮件。请在 {0} 后重试。</value>
-  </data>
-  <data name="ChangePhoneNumberTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="ConfirmPhoneTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="TwoFactorTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="OtpShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
-  </data>
-  <data name="ResetPasswordTokenShortText" xml:space="preserve">
-    <value>Boilerplate 中的您的验证码是 {0}。</value>
   </data>
   <data name="Online" xml:space="preserve">
     <value>在线</value>
@@ -1026,46 +472,13 @@
     <value>关于</value>
   </data>
   <!--#if (sample == true || offlineDb == true) -->
-  <data name="TodoAddPlaceholder" xml:space="preserve">
-    <value>添加待办事项</value>
-  </data>
-  <data name="NoTodos" xml:space="preserve">
-    <value>暂无待办事项</value>
-  </data>
-  <data name="TodoSearchPlaceholder" xml:space="preserve">
-    <value>搜索待办事项...</value>
-  </data>
-  <data name="ToDoItemCouldNotBeFound" xml:space="preserve">
-    <value>未找到待办事项</value>
-  </data>
-  <data name="TodoPageTitle" xml:space="preserve">
-    <value>待办事项</value>
-  </data>
   <data name="Todo" xml:space="preserve">
     <value>待办事项</value>
   </data>
-  <data name="DeleteTodoItem" xml:space="preserve">
-    <value>删除待办事项</value>
-  </data>
-  <data name="SortAscending" xml:space="preserve">
-    <value>升序排序</value>
-  </data>
-  <data name="SortDescending" xml:space="preserve">
-    <value>降序排序</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Admin" || module == "Sales") -->
-  <data name="CategoryCouldNotBeFound" xml:space="preserve">
-    <value>未找到类别实体</value>
-  </data>
-  <data name="ProductCouldNotBeFound" xml:space="preserve">
-    <value>未找到产品实体</value>
-  </data>
   <data name="Category" xml:space="preserve">
     <value>类别</value>
-  </data>
-  <data name="AltText" xml:space="preserve">
-    <value>替代文本</value>
   </data>
   <!--#endif -->
     <data name="Of" xml:space="preserve">
@@ -1078,167 +491,33 @@
   <data name="AdminPanel" xml:space="preserve">
     <value>管理面板</value>
   </data>
-  <data name="AddProduct" xml:space="preserve">
-    <value>添加产品</value>
-  </data>
-  <data name="SearchProductsPlaceholder" xml:space="preserve">
-    <value>在此搜索产品名称、类别和描述...</value>
-  </data>
-  <data name="SelectCategory" xml:space="preserve">
-    <value>选择类别</value>
-  </data>
-  <data name="EditCategory" xml:space="preserve">
-    <value>编辑类别</value>
-  </data>
-  <data name="AddCategory" xml:space="preserve">
-    <value>新建类别</value>
-  </data>
-  <data name="CategoriesPageTitle" xml:space="preserve">
-    <value>类别</value>
-  </data>
-  <data name="EnterCategoryName" xml:space="preserve">
-    <value>输入类别名称</value>
-  </data>
-  <data name="EnterProductName" xml:space="preserve">
-    <value>输入产品名称</value>
-  </data>
-  <data name="ProductsPageTitle" xml:space="preserve">
-    <value>产品</value>
-  </data>
   <data name="Categories" xml:space="preserve">
     <value>类别</value>
   </data>
   <data name="Products" xml:space="preserve">
     <value>产品</value>
   </data>
-  <data name="CategoryNotEmpty" xml:space="preserve">
-    <value>此类别包含一些产品，因此无法删除</value>
-  </data>
-  <data name="AreYouSureWannaDeleteProduct" xml:space="preserve">
-    <value>您确定要删除产品 {0} 吗？</value>
-  </data>
-  <data name="DeleteProduct" xml:space="preserve">
-    <value>删除产品</value>
-  </data>
-  <data name="EditProduct" xml:space="preserve">
-    <value>编辑产品 {0}</value>
-  </data>
-  <data name="DuplicateProductName" xml:space="preserve">
-    <value>产品名称重复</value>
-  </data>
-  <data name="DuplicateCategoryName" xml:space="preserve">
-    <value>重复类别 {0}</value>
-  </data>
-  <data name="DashboardPageTitle" xml:space="preserve">
-    <value>仪表板</value>
-  </data>
   <data name="Dashboard" xml:space="preserve">
     <value>仪表板</value>
   </data>
-  <data name="DashboardSubtitle" xml:space="preserve">
-    <value>这是您的分析数据</value>
-  </data>
-  <data name="Resize" xml:space="preserve">
-    <value>调整大小</value>
-  </data>
-  <data name="Hide" xml:space="preserve">
-    <value>隐藏</value>
-  </data>
-    <data name="DeleteCategory" xml:space="preserve">
-    <value>删除类别</value>
-  </data>
-    <data name="AreYouSureWannaDeleteCategory" xml:space="preserve">
-    <value>您确定要删除类别 {0} 吗？</value>
-  </data>
-    <data name="PresetColors" xml:space="preserve">
-    <value>预设颜色</value>
-  </data>
-    <data name="ProductCouldNotBeLoaded" xml:space="preserve">
-    <value>无法加载此产品。</value>
-  </data>
-  <!--#endif -->
-  <!--#if (captcha == "reCaptcha") -->
-  <data name="InvalidGoogleRecaptchaResponse" xml:space="preserve">
-    <value>无效的 Google reCAPTCHA 响应。</value>
-  </data>
-  <data name="InvalidGoogleRecaptchaChallenge" xml:space="preserve">
-    <value>您需要通过 Google reCAPTCHA 验证。</value>
-  </data>
   <!--#endif -->
   <!--#if (module == "Sales") -->
-  <data name="SimilarProducts" xml:space="preserve">
-    <value>相似产品</value>
-  </data>
-  <data name="Buy" xml:space="preserve">
-    <value>购买</value>
-  </data>
-  <data name="PurchaseSuccessful" xml:space="preserve">
-    <value>购买成功！</value>
-  </data>
-    <data name="NoProductsToShow" xml:space="preserve">
-    <value>暂无可显示的产品。</value>
-  </data>
     <data name="SearchProducts" xml:space="preserve">
     <value>搜索产品</value>
   </data>
-    <data name="ProductsCouldNotBeLoaded" xml:space="preserve">
-    <value>无法加载产品。</value>
-  </data>
   <!--#endif -->
-  <data name="Passwordless" xml:space="preserve">
-    <value>无密码</value>
-  </data>
-  <data name="PasswordlessTitle" xml:space="preserve">
-    <value>无密码登录</value>
-  </data>
-  <data name="EnablePasswordless" xml:space="preserve">
-    <value>启用无密码登录</value>
-  </data>
-  <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>无密码登录启用成功</value>
-  </data>
-  <data name="DisablePasswordless" xml:space="preserve">
-    <value>禁用无密码登录</value>
-  </data>
-  <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>无密码登录禁用成功</value>
-  </data>
   <data name="Clear" xml:space="preserve">
     <value>清除</value>
   </data>
   <data name="Send" xml:space="preserve">
     <value>发送</value>
   </data>
-  <data name="Canceled" xml:space="preserve">
-    <value>已取消</value>
-  </data>
   <data name="NoAppCanOpenLinksOfScheme" xml:space="preserve">
     <value>此设备上没有可以打开 {0} 链接的应用。</value>
   </data>
   <!--#if (signalR == true) -->
-  <data name="AiChatPanelVoiceCall" xml:space="preserve">
-    <value>语音通话</value>
-  </data>
-  <data name="AiChatPanelStartVoiceCall" xml:space="preserve">
-    <value>开始语音通话</value>
-  </data>
-  <data name="AiChatPanelEndVoiceCall" xml:space="preserve">
-    <value>结束语音通话</value>
-  </data>
   <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>返回语音通话</value>
-  </data>
-  <data name="AiChatPanelVoiceCallTimeLeft" xml:space="preserve">
-    <value>语音通话剩余时间</value>
-  </data>
-  <data name="AiChatPanelVoiceCallEnded" xml:space="preserve">
-    <value>语音通话已结束。</value>
-  </data>
-  <data name="AiChatPanelVoiceCallMessageNotSent" xml:space="preserve">
-    <value>无法将消息发送到通话中。</value>
-  </data>
-  <data name="AiChatPanelVoiceCallAssistantBusy" xml:space="preserve">
-    <value>助手正忙。请在 {0} 秒后重试。</value>
   </data>
   <data name="AiChatPanelVoiceCallAssistantFailed" xml:space="preserve">
     <value>助手无法回答。请重试。</value>
@@ -1246,120 +525,11 @@
   <data name="AiChatTooManyRequests" xml:space="preserve">
     <value>您的聊天速度过快。请等待一分钟后再试。</value>
   </data>
-  <data name="AiChatHumanFollowUpPrompt" xml:space="preserve">
-    <value>留下你的联系方式，人工客服会与你联系。</value>
-  </data>
-  <data name="AiChatHumanFollowUpConversationSummary" xml:space="preserve">
-    <value>对话摘要</value>
-  </data>
-  <data name="AiChatHumanFollowUpSignedInAs" xml:space="preserve">
-    <value>当前登录身份</value>
-  </data>
-  <data name="AiChatHumanFollowUpSent" xml:space="preserve">
-    <value>你的请求已成功发送。人工客服很快会与你联系。</value>
-  </data>
-  <data name="AiChatApprovalWhatHappens" xml:space="preserve">
-    <value>将会发生什么</value>
-  </data>
-  <data name="AiChatApprovalWaiting" xml:space="preserve">
-    <value>正在等待你的答复</value>
-  </data>
   <data name="AiChatApprovalClearAppFilesDescription" xml:space="preserve">
     <value>从头开始可以解决大多数由本地数据损坏引起的问题。</value>
   </data>
-  <data name="AiChatApprovalClearAppFilesSignOut" xml:space="preserve">
-    <value>你将退出登录</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesDeleteConversation" xml:space="preserve">
-    <value>此对话将被删除</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesRestart" xml:space="preserve">
-    <value>应用将重新启动</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesEndVoiceCall" xml:space="preserve">
-    <value>语音通话将结束</value>
-  </data>
-  <data name="AiChatApprovalClearAppFilesApprove" xml:space="preserve">
-    <value>清除文件</value>
-  </data>
-  <data name="AiChatApprovalApprove" xml:space="preserve">
-    <value>批准</value>
-  </data>
-  <data name="AiChatApprovalDecline" xml:space="preserve">
-    <value>拒绝</value>
-  </data>
-  <!--#if (module == "Sales") -->
-  <!--#if (database == "PostgreSQL" || database == "SqlServer") -->
-  <data name="AiChatProductsBestMatch" xml:space="preserve">
-    <value>最佳匹配</value>
-  </data>
-  <data name="AiChatProductsAlsoAGoodFit" xml:space="preserve">
-    <value>同样合适</value>
-  </data>
-  <data name="AiChatProductsAsk" xml:space="preserve">
-    <value>询问</value>
-  </data>
-  <data name="AiChatProductsTellMeMore" xml:space="preserve">
-    <value>跟我多说说 {0}</value>
-  </data>
-  <!--#endif -->
-  <!--#endif -->
   <data name="AiChatPanelTitle" xml:space="preserve">
     <value>AI 聊天面板</value>
-  </data>
-  <data name="AiChatPanelDictate" xml:space="preserve">
-    <value>语音输入你的消息</value>
-  </data>
-  <data name="AiChatPanelStopDictation" xml:space="preserve">
-    <value>停止语音输入</value>
-  </data>
-  <data name="AiChatPanelMicrophoneBlocked" xml:space="preserve">
-    <value>麦克风访问已被阻止。请在设置中允许访问后再使用语音输入。</value>
-  </data>
-  <data name="AiChatPanelDictationStopped" xml:space="preserve">
-    <value>语音输入已停止：{0}</value>
-  </data>
-  <data name="AiChatPanelReadAloud" xml:space="preserve">
-    <value>朗读</value>
-  </data>
-  <data name="AiChatPanelStopReading" xml:space="preserve">
-    <value>停止朗读</value>
-  </data>
-  <data name="AiChatPanelTranscribing" xml:space="preserve">
-    <value>正在把你说的话转成文字</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInTitle" xml:space="preserve">
-    <value>语音功能需要账户</value>
-  </data>
-  <data name="AiChatPanelSpeechSignInMessage" xml:space="preserve">
-    <value>语音输入和朗读都在服务器上运行。登录一次，你就可以对聊天说话，并让它朗读回复。</value>
-  </data>
-  <data name="AiChatPanelAttachImage" xml:space="preserve">
-    <value>添加图片</value>
-  </data>
-  <data name="AiChatPanelImageTooLarge" xml:space="preserve">
-    <value>图片大于 10 MB。</value>
-  </data>
-  <data name="AiChatPanelOnlyImagesAllowed" xml:space="preserve">
-    <value>只能添加图片。</value>
-  </data>
-  <data name="AiChatPanelAttachmentFailed" xml:space="preserve">
-    <value>无法添加该图片。</value>
-  </data>
-  <data name="AiChatPanelImageSignInTitle" xml:space="preserve">
-    <value>图片功能需要账户</value>
-  </data>
-  <data name="AiChatPanelImageSignInMessage" xml:space="preserve">
-    <value>登录后即可在消息中附带图片。</value>
-  </data>
-  <data name="AiChatPanelInitialResponse" xml:space="preserve">
-    <value>您好{0}！我是来让您的应用体验更棒的！有问题或需要帮助吗？</value>
-  </data>
-  <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>打开重置密码页面并告诉我它是如何工作的</value>
-  </data>
-  <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>如何安装应用的 PWA 版本？</value>
   </data>
   <data name="AiChatPanelPrompt3" xml:space="preserve">
   <!--#if (module == "Admin") -->
@@ -1370,146 +540,17 @@
   <value>我有一些反馈想分享！</value>
   <!--#endif -->
   </data>
-  <data name="AiChatPanelPlaceholder" xml:space="preserve">
-    <value>写消息...</value>
-  </data>
     <data name="AiChatPanelMaximize" xml:space="preserve">
     <value>最大化</value>
   </data>
   <data name="AiChatPanelRestore" xml:space="preserve">
     <value>还原</value>
   </data>
-  <data name="AiChatStop" xml:space="preserve">
-    <value>停止</value>
-  </data>
-  <data name="AiChatRegenerate" xml:space="preserve">
-    <value>重新回答</value>
-  </data>
   <data name="AiChatRetry" xml:space="preserve">
     <value>重试</value>
   </data>
-  <data name="AiChatGoodAnswer" xml:space="preserve">
-    <value>回答很好</value>
-  </data>
-  <data name="AiChatBadAnswer" xml:space="preserve">
-    <value>回答不好</value>
-  </data>
-  <data name="AiChatScrollToLatest" xml:space="preserve">
-    <value>转到最新消息</value>
-  </data>
-  <data name="AiChatThinking" xml:space="preserve">
-    <value>思考中…</value>
-  </data>
-  <data name="AiChatFollowUps" xml:space="preserve">
-    <value>建议的后续问题</value>
-  </data>
-  <data name="AiChatListening" xml:space="preserve">
-    <value>正在聆听</value>
-  </data>
-  <data name="AiChatRecordingTimeLeft" xml:space="preserve">
-    <value>剩余 {0}</value>
-  </data>
-  <data name="AiChatDurationMinutes" xml:space="preserve">
-    <value>{0} 分钟</value>
-  </data>
-  <data name="AiChatDurationSeconds" xml:space="preserve">
-    <value>{0} 秒</value>
-  </data>
-  <data name="AiChatRecordingStarted" xml:space="preserve">
-    <value>正在录音，剩余 {0}</value>
-  </data>
-  <data name="AiChatCommands" xml:space="preserve">
-    <value>命令</value>
-  </data>
-  <data name="AiChatRetryIn" xml:space="preserve">
-    <value>请在 {0} 后重试。</value>
-  </data>
-  <data name="AiChatReasoning" xml:space="preserve">
-    <value>推理</value>
-  </data>
-  <data name="AiChatReasonedFor" xml:space="preserve">
-    <value>思考了 {0}</value>
-  </data>
-  <data name="AiChatSteps" xml:space="preserve">
-    <value>步骤</value>
-  </data>
-  <data name="AiChatInProgress" xml:space="preserve">
-    <value>进行中</value>
-  </data>
-  <data name="AiChatDone" xml:space="preserve">
-    <value>已完成</value>
-  </data>
-  <data name="AiChatFailed" xml:space="preserve">
-    <value>失败</value>
-  </data>
-  <data name="AiChatSkipped" xml:space="preserve">
-    <value>已跳过</value>
-  </data>
-  <data name="AiChatNotStarted" xml:space="preserve">
-    <value>未开始</value>
-  </data>
-  <data name="AiChatElapsed" xml:space="preserve">
-    <value>已用时间</value>
-  </data>
-  <data name="AiChatToolCalls" xml:space="preserve">
-    <value>使用的工具</value>
-  </data>
-  <data name="AiChatDropImage" xml:space="preserve">
-    <value>拖放图片以附加</value>
-  </data>
-  <data name="AiChatTooManyImages" xml:space="preserve">
-    <value>每条消息最多 {0} 张图片</value>
-  </data>
-  <data name="AiChatToolProductSearch" xml:space="preserve">
-    <value>产品搜索</value>
-  </data>
-  <data name="AiChatToolNavigation" xml:space="preserve">
-    <value>页面导航</value>
-  </data>
-  <data name="AiChatToolThemeChange" xml:space="preserve">
-    <value>更换主题</value>
-  </data>
-  <data name="AiChatToolLanguageChange" xml:space="preserve">
-    <value>更换语言</value>
-  </data>
-  <data name="AiChatToolSignIn" xml:space="preserve">
-    <value>登录</value>
-  </data>
-  <data name="AiChatToolErrorCheck" xml:space="preserve">
-    <value>检查错误报告</value>
-  </data>
-  <data name="AiChatToolFailed" xml:space="preserve">
-    <value>{0}失败</value>
-  </data>
-  <data name="AiChatToolDeclined" xml:space="preserve">
-    <value>{0}已拒绝</value>
-  </data>
-  <data name="AiChatToolCancelled" xml:space="preserve">
-    <value>{0}已取消</value>
-  </data>
   <!--#endif -->
   <!--#if (ads == true) -->
-  <data name="Upgrade" xml:space="preserve">
-    <value>升级</value>
-  </data>
-  <data name="UpgradeTitle" xml:space="preserve">
-    <value>升级账户</value>
-  </data>
-  <data name="UpgradeSubtitle" xml:space="preserve">
-    <value>此处没有账户升级。这只是奖励广告的演示。</value>
-  </data>
-  <data name="UpgradeSuccessMessage" xml:space="preserve">
-    <value>账户升级完成。</value>
-  </data>
-  <data name="UpgradeFailMessage" xml:space="preserve">
-    <value>账户升级失败。</value>
-  </data>
-  <data name="UpgradeAdNotAvailableMessage" xml:space="preserve">
-    <value>当前没有可用的广告。请稍后再试。</value>
-  </data>
-  <data name="UpgradeAdHaveTrouble" xml:space="preserve">
-    <value>观看广告有问题？</value>
-  </data>
   <data name="UpgradeAdHaveTroublePrompt" xml:space="preserve">
     <value>我在应用内观看广告有问题。</value>
   </data>
@@ -1520,18 +561,6 @@
   <data name="UserGroups" xml:space="preserve">
     <value>用户组</value>
   </data>
-  <data name="RolesPageTitle" xml:space="preserve">
-    <value>管理用户组</value>
-  </data>
-  <data name="NoRoleMessage" xml:space="preserve">
-    <value>暂无用户组</value>
-  </data>
-  <data name="AddRole" xml:space="preserve">
-    <value>添加用户组</value>
-  </data>
-  <data name="EditRole" xml:space="preserve">
-    <value>编辑用户组</value>
-  </data>
   <data name="NewRoleName" xml:space="preserve">
     <value>新用户组名称</value>
   </data>
@@ -1541,25 +570,10 @@
   <data name="Features" xml:space="preserve">
     <value>功能</value>
   </data>
-  <data name="Quota" xml:space="preserve">
-    <value>配额</value>
-  </data>
   <data name="MaxPrevilegedSessions" xml:space="preserve">
     <value>最大特权会话数</value>
   </data>
-  <data name="General" xml:space="preserve">
-    <value>常规</value>
-  </data>
-  <data name="RoleName" xml:space="preserve">
-    <value>用户组名称</value>
-  </data>
   <!--#if (notification == true || signalR == true) -->
-  <data name="RoleNotificationLabel" xml:space="preserve">
-    <value>通知消息</value>
-  </data>
-  <data name="SendRoleNotification" xml:space="preserve">
-    <value>发送通知</value>
-  </data>
   <data name="SessionNotificationsAllowedTitle" xml:space="preserve">
     <value>此会话已启用通知。</value>
   </data>
@@ -1581,22 +595,7 @@
   <data name="TestPushNotificationMessage" xml:space="preserve">
     <value>我们发送了这条通知，方便你确认通知能送达此设备。点按可查看我们的隐私政策。</value>
   </data>
-  <data name="TestRealtimeConnectionMessage" xml:space="preserve">
-    <value>你与服务器的实时连接已建立。这条消息就是通过它送达的，之后的变化也会以同样的方式即时显示。</value>
-  </data>
   <!--#endif -->
-  <data name="UsersPageTitle" xml:space="preserve">
-    <value>管理用户</value>
-  </data>
-  <data name="DeleteRole" xml:space="preserve">
-    <value>删除用户组</value>
-  </data>
-  <data name="DeleteUser" xml:space="preserve">
-    <value>删除用户</value>
-  </data>
-  <data name="AppVersion" xml:space="preserve">
-    <value>应用版本</value>
-  </data>
   <data name="IP" xml:space="preserve">
     <value>IP</value>
   </data>
@@ -1615,68 +614,8 @@
   <data name="OnlineUsers" xml:space="preserve">
     <value>在线用户：{0}</value>
   </data>
-  <data name="DeleteSession" xml:space="preserve">
-    <value>删除会话</value>
-  </data>
-  <data name="NoUserMessage" xml:space="preserve">
-    <value>暂无用户</value>
-  </data>
-  <data name="NoUserSessionMessage" xml:space="preserve">
-    <value>暂无用户会话</value>
-  </data>
   <data name="NoUserSelectedMessage" xml:space="preserve">
     <value>请先选择用户</value>
-  </data>
-  <data name="RevokeAllSessions" xml:space="preserve">
-    <value>撤销所有会话</value>
-  </data>
-  <data name="RevokeAllSessionsConfrimMessage" xml:space="preserve">
-    <value>您确定要撤销 {0} 的所有会话吗？已授权的应用会保留。</value>
-  </data>
-  <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>您不能从全局管理员用户组中移除此用户。</value>
-  </data>
-  <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
-    <value>超级管理员权限不可修改。</value>
-  </data>
-  <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>用户组 {0} 不可修改。</value>
-  </data>
-  <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>您不能删除自己的用户</value>
-  </data>
-  <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>您不能删除此全局管理员用户</value>
-  </data>
-  <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
-    <value>您无法撤销此全局管理员用户的会话</value>
-  </data>
-  <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>您不能删除当前会话</value>
-  </data>
-  <data name="SearchRolesPlaceholder" xml:space="preserve">
-    <value>搜索用户组</value>
-  </data>
-  <data name="SearchUsersPlaceholder" xml:space="preserve">
-    <value>搜索用户</value>
-  </data>
-  <data name="SearchRoleUsersPlaceholder" xml:space="preserve">
-    <value>搜索用户</value>
-  </data>
-  <data name="SearchUserSessionsPlaceholder" xml:space="preserve">
-    <value>搜索用户会话</value>
-  </data>
-  <data name="RemoveRoleFromAllUsers" xml:space="preserve">
-    <value>从用户组移除所有用户</value>
-  </data>
-  <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>您确定要从 {0} 移除所有用户吗？</value>
-  </data>
-  <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
-    <value>页面 URL</value>
-  </data>
-  <data name="InvalidPageUrl" xml:space="preserve">
-    <value>页面 URL 必须是应用内的相对 URL，例如 /products。</value>
   </data>
   <data name="YouAreNotAuthorized" xml:space="preserve">
     <value>您未获授权</value>
@@ -1684,65 +623,14 @@
   <data name="YouAreNotAuthorizedMessage" xml:space="preserve">
     <value>您无权访问此页面。</value>
   </data>
-  <data name="SignInPasswordMessage1" xml:space="preserve">
-    <value>首次访问？</value>
-  </data>
-  <data name="SignInPasswordMessage2" xml:space="preserve">
-    <value>我们将自动为您创建账户。</value>
-  </data>
   <data name="ImageTooSmall" xml:space="preserve">
     <value>图像太小。最小要求尺寸为 {0}x{1}，当前尺寸为 {2}x{3}。</value>
-  </data>
-  <data name="UnsupportedImageFormat" xml:space="preserve">
-    <value>上传的文件不是受支持的图像。</value>
-  </data>
-  <data name="ImageNotCarError" xml:space="preserve">
-    <value>提供的图像不包含汽车。</value>
-  </data>
-      <data name="AddUserToGroupTitle" xml:space="preserve">
-    <value>将 {0} 添加到此用户组</value>
-  </data>
-  <data name="RemoveUserFromGroupTitle" xml:space="preserve">
-    <value>将 {0} 从此用户组中移除</value>
-  </data>
-  <data name="RefreshSelectedUserGroupTitle" xml:space="preserve">
-    <value>刷新选定的用户组</value>
-  </data>
-  <data name="RefreshSelectedUserTitle" xml:space="preserve">
-    <value>刷新选定的用户</value>
-  </data>
-  <data name="NoMatchingUserSessionMessage" xml:space="preserve">
-    <value>没有与您的搜索匹配的会话。</value>
-  </data>
-  <data name="TfaVerificationCodeRequiredMessage" xml:space="preserve">
-    <value>请输入身份验证器应用中的 6 位验证码。</value>
-  </data>
-  <data name="TfaOpenInAuthenticatorAppTitle" xml:space="preserve">
-    <value>在身份验证器应用中打开此账户</value>
-  </data>
-  <data name="TfaQrCodeAlt" xml:space="preserve">
-    <value>用于设置身份验证器应用的二维码</value>
-  </data>
-  <data name="SessionNoLongerValidMessage" xml:space="preserve">
-    <value>此会话已失效，请重新登录。</value>
-  </data>
-  <data name="RevokeSessionTitle" xml:space="preserve">
-    <value>撤销此会话</value>
   </data>
   <data name="ImageMaxSizeErrorMessage" xml:space="preserve">
     <value>图片大小不得超过 {0}。</value>
   </data>
   <data name="OnlyImageFilesAllowedErrorMessage" xml:space="preserve">
     <value>只能使用图片文件</value>
-  </data>
-  <data name="SamePhoneNumberErrorMessage" xml:space="preserve">
-    <value>这已经是您的电话号码，请输入其他号码。</value>
-  </data>
-  <data name="SameEmailErrorMessage" xml:space="preserve">
-    <value>这已经是您的电子邮件地址，请输入其他地址。</value>
-  </data>
-  <data name="MoreTabsTitle" xml:space="preserve">
-    <value>更多选项卡</value>
   </data>
   <data name="MoreTab" xml:space="preserve">
     <value>更多</value>
@@ -1771,134 +659,23 @@
     <data name="ManageAllTenants" xml:space="preserve">
     <value>管理所有租户</value>
   </data>
-    <data name="ManageAllTenantsPageTitle" xml:space="preserve">
-    <value>管理所有租户</value>
-  </data>
     <data name="ManageMyTenants" xml:space="preserve">
     <value>管理我的租户</value>
-  </data>
-    <data name="ManageMyTenantsPageTitle" xml:space="preserve">
-    <value>管理我的租户</value>
-  </data>
-    <data name="CreateNewTenant" xml:space="preserve">
-    <value>新建租户</value>
-  </data>
-    <data name="AddTenant" xml:space="preserve">
-    <value>添加租户</value>
-  </data>
-    <data name="EditTenant" xml:space="preserve">
-    <value>编辑租户</value>
-  </data>
-    <data name="LeaveTenant" xml:space="preserve">
-    <value>离开租户</value>
-  </data>
-    <data name="LeaveTenantConfirmMessage" xml:space="preserve">
-    <value>您确定要离开 {0} 租户吗？</value>
   </data>
     <data name="SwitchTenant" xml:space="preserve">
     <value>切换租户</value>
   </data>
-    <data name="InviteUserToTenant" xml:space="preserve">
-    <value>邀请用户加入 {0}</value>
-  </data>
-    <data name="Invite" xml:space="preserve">
-    <value>邀请</value>
-  </data>
-    <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
-    <value>已成功邀请该用户。</value>
-  </data>
-    <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
-    <value>该用户已是此租户的成员。</value>
-  </data>
-    <data name="DuplicateTenantName" xml:space="preserve">
-    <value>租户名称 '{0}' 已被占用。</value>
-  </data>
-    <data name="ReservedTenantName" xml:space="preserve">
-    <value>租户名称 '{0}' 为保留名称，无法使用。</value>
-  </data>
-    <data name="TenantCouldNotBeFound" xml:space="preserve">
-    <value>未找到租户。</value>
-  </data>
-    <data name="TenantNameRegexPatternError" xml:space="preserve">
-    <value>{0} 必须是由小写字母、数字和连字符组成的有效子域名（例如 my-tenant）。</value>
-  </data>
-    <data name="EnterTenantName" xml:space="preserve">
-    <value>输入租户名称</value>
-  </data>
-    <data name="EnterTenantTitle" xml:space="preserve">
-    <value>输入租户标题</value>
-  </data>
     <data name="Domain" xml:space="preserve">
     <value>域名</value>
-  </data>
-    <data name="EnterTenantDomain" xml:space="preserve">
-    <value>输入租户自定义域名（例如 myapp.com）</value>
-  </data>
-    <data name="TenantDomainRegexPatternError" xml:space="preserve">
-    <value>{0} 必须是不含协议或路径的有效域名（例如 myapp.com）。</value>
-  </data>
-    <data name="DuplicateTenantDomain" xml:space="preserve">
-    <value>域名 '{0}' 已被占用。</value>
-  </data>
-    <data name="ReservedTenantDomain" xml:space="preserve">
-    <value>域名 '{0}' 为保留域名，无法使用。</value>
-  </data>
-    <data name="TenantDomainRecordNotFound" xml:space="preserve">
-    <value>{0} 上还没有包含此租户值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后重试。</value>
-  </data>
-    <data name="TenantDomainVerified" xml:space="preserve">
-    <value>已验证</value>
-  </data>
-    <data name="TenantDomainAddTxtRecord" xml:space="preserve">
-    <value>要证明 {0} 属于您，请将此 TXT 记录添加到其 DNS，然后进行验证。在此之前，该域名不会打开此租户。</value>
-  </data>
-    <data name="TenantDomainRecordName" xml:space="preserve">
-    <value>TXT 记录名称</value>
-  </data>
-    <data name="TenantDomainRecordValue" xml:space="preserve">
-    <value>值</value>
-  </data>
-    <data name="TenantDomainVerify" xml:space="preserve">
-    <value>验证</value>
-  </data>
-    <data name="TenantDomainVerifiedMessage" xml:space="preserve">
-    <value>{0} 现在会打开此租户。</value>
-  </data>
-    <data name="TenantDomainNotVerified" xml:space="preserve">
-    <value>{0}（未验证）</value>
-  </data>
-    <data name="TenantMoreSettingsHint" xml:space="preserve">
-    <value>其余设置在此页面：</value>
   </data>
     <data name="SelectTenantMessage" xml:space="preserve">
     <value>您尚未选择任何租户。切换到您的某个租户，或创建一个新租户即可开始。</value>
   </data>
-    <data name="TenantInvitationShortText" xml:space="preserve">
-    <value>{0} 邀请您加入 {1}。打开 {2} 并登录即可进入该租户。</value>
-  </data>
-    <data name="Switch" xml:space="preserve">
-    <value>切换</value>
-  </data>
-    <data name="AcceptInvitation" xml:space="preserve">
-    <value>接受</value>
-  </data>
     <data name="PendingInvitation" xml:space="preserve">
-    <value>待处理的邀请</value>
-  </data>
-    <data name="PendingInvitations" xml:space="preserve">
     <value>待处理的邀请</value>
   </data>
     <data name="CurrentTenant" xml:space="preserve">
     <value>当前租户</value>
-  </data>
-    <data name="Inactive" xml:space="preserve">
-    <value>未激活</value>
-  </data>
-      <data name="DeclineInvitation" xml:space="preserve">
-    <value>拒绝邀请</value>
-  </data>
-  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
-    <value>拒绝加入 {0} 的邀请？此操作无法撤销 - 您需要新的邀请才能加入。</value>
   </data>
   <!--#endif-->
     <data name="TimeZone" xml:space="preserve">
@@ -1918,30 +695,6 @@
     <value>此应用的推送通知已被阻止。请在浏览器或操作系统设置中允许通知，然后重试。</value>
   </data>
   <!--#endif-->
-    <data name="PrivacyTitle" xml:space="preserve">
-    <value>隐私</value>
-  </data>
-    <data name="PrivacySubtitle" xml:space="preserve">
-    <value>下载您的数据副本</value>
-  </data>
-    <data name="PrivacyChoicesTitle" xml:space="preserve">
-    <value>您的隐私选择</value>
-  </data>
-    <data name="PrivacyChoicesNote" xml:space="preserve">
-    <value>让您保持登录、记住您的语言以及报告错误不在此列表中：没有前两项应用无法运行，而错误报告不包含您设备的任何标识符。</value>
-  </data>
-    <data name="ConsentAnalytics" xml:space="preserve">
-    <value>使用情况分析</value>
-  </data>
-    <data name="ConsentAnalyticsDescription" xml:space="preserve">
-    <value>使我们能够在多次访问之间识别您的设备，以了解哪些页面被使用以及所需时间。关闭此项不会停止错误报告。</value>
-  </data>
-    <data name="ConsentAdvertising" xml:space="preserve">
-    <value>广告</value>
-  </data>
-    <data name="ConsentAdvertisingDescription" xml:space="preserve">
-    <value>加载广告脚本，该脚本会设置自己的标识符。在您开启之前不会加载任何内容。</value>
-  </data>
     <data name="ConsentBannerTitle" xml:space="preserve">
     <value>您的隐私</value>
   </data>
@@ -1957,186 +710,16 @@
     <data name="PrivacySettings" xml:space="preserve">
     <value>隐私设置</value>
   </data>
-    <data name="AccountSettingsLink" xml:space="preserve">
-    <value>账户设置</value>
-  </data>
-    <data name="ExportPersonalDataTitle" xml:space="preserve">
-    <value>下载您的数据</value>
-  </data>
-    <data name="ExportPersonalDataMessage" xml:space="preserve">
-    <value>获取本应用保存的与您有关的全部内容副本：您的账户、您已登录的设备、您的头像以及您创建的内容。它以包含 data.json 和您文件的 zip 压缩包形式提供。</value>
-  </data>
-    <data name="ExportPersonalDataMetadataNote" xml:space="preserve">
-    <value>文件的每个部分还会说明为何保留、保留多久、还有谁会收到，以及删除您的账户是否会将其移除。</value>
-  </data>
-    <data name="ExportPersonalDataButton" xml:space="preserve">
-    <value>下载我的数据</value>
-  </data>
-    <data name="ExportPersonalDataDeleteHint" xml:space="preserve">
-    <value>如果您希望删除数据，请从以下位置删除您的账户</value>
-  </data>
-    <data name="ExportUserData" xml:space="preserve">
-    <value>导出数据</value>
-  </data>
-    <data name="ExportUserDataTitle" xml:space="preserve">
-    <value>用于回应并非通过应用提交的数据请求。</value>
-  </data>
-    <data name="AdsConsentMessage" xml:space="preserve">
-    <value>观看广告会加载 Google 的广告脚本，该脚本会在您的设备上设置自己的标识符。在您同意之前不会加载任何内容。</value>
-  </data>
-    <data name="AdsConsentAgree" xml:space="preserve">
-    <value>同意并继续</value>
-  </data>
-    <data name="OAuthConsentPageTitle" xml:space="preserve">
-    <value>授权应用</value>
-  </data>
-    <data name="OAuthConsentChecking" xml:space="preserve">
-    <value>正在检查此请求...</value>
-  </data>
-    <data name="OAuthConsentRequestCannotBeAuthorized" xml:space="preserve">
-    <value>无法授权此请求</value>
-  </data>
-    <data name="OAuthConsentNothingShared" xml:space="preserve">
-    <value>未共享任何内容。您可以关闭此页面，然后从该应用重新尝试。</value>
-  </data>
-    <data name="GoToHomePage" xml:space="preserve">
-    <value>前往主页</value>
-  </data>
-    <data name="OAuthConsentLeftForApp" xml:space="preserve">
-    <value>您可以返回该应用</value>
-  </data>
-    <data name="OAuthConsentLeftForAppMessage" xml:space="preserve">
-    <value>结果已交给 {0}。如果它没有自动切换到前台，请手动切换过去。</value>
-  </data>
-    <data name="OAuthConsentAuthorizeTitle" xml:space="preserve">
-    <value>授权 {0}？</value>
-  </data>
-    <data name="OAuthConsentActOnYourBehalfMessage" xml:space="preserve">
-    <value>它请求代表您执行操作。只有在您确实是从信任的应用发起此操作时才继续。</value>
-  </data>
-    <data name="OAuthConsentApplication" xml:space="preserve">
-    <value>应用</value>
-  </data>
-    <data name="OAuthConsentCanAccess" xml:space="preserve">
-    <value>可访问</value>
-  </data>
-    <data name="OAuthConsentSendsYouBackTo" xml:space="preserve">
-    <value>将您送回至</value>
-  </data>
-    <data name="OAuthConsentItWillBeAbleTo" xml:space="preserve">
-    <value>它将能够：</value>
-  </data>
-    <data name="OAuthConsentDeniedScopesMessage" xml:space="preserve">
-    <value>您的账户无法授予该应用请求的全部内容，因此以下项目将被排除：{0}</value>
-  </data>
-    <data name="OAuthConsentSelfDescribedMessage" xml:space="preserve">
-    <value>该应用是自行描述的；{0} 没有任何人为其担保。</value>
-  </data>
-    <data name="Authorize" xml:space="preserve">
-    <value>授权</value>
-  </data>
-    <data name="OAuthErrorInvalidClient" xml:space="preserve">
-    <value>无法识别发出此请求的应用。</value>
-  </data>
-    <data name="OAuthErrorInvalidRedirectUri" xml:space="preserve">
-    <value>该应用希望被送回的地址不在它已注册的地址之中。</value>
-  </data>
-    <data name="OAuthErrorInvalidRequest" xml:space="preserve">
-    <value>此授权请求无效。</value>
-  </data>
-    <data name="OAuthScopeDevMcpDescription" xml:space="preserve">
-    <value>读取此部署的诊断信息 - 配置、数据库架构、后台作业。它无法更改任何内容。</value>
-  </data>
     <data name="OAuthScopeDevMcpShortDescription" xml:space="preserve">
     <value>读取此部署的诊断信息。</value>
-  </data>
-    <data name="OAuthScopeBitFabricTitle" xml:space="preserve">
-    <value>bit Fabric</value>
-  </data>
-    <data name="OAuthScopeBitFabricDescription" xml:space="preserve">
-    <value>为你的项目开启 bit Fabric 功能的访问权限。</value>
   </data>
     <data name="OAuthScopeBitFabricShortDescription" xml:space="preserve">
     <value>为此应用开启 bit Fabric 功能。</value>
   </data>
-    <data name="OAuthScopeBitFabricHealthReport" xml:space="preserve">
-    <value>读取此部署的详细健康报告，不含故障项的错误详情。</value>
-  </data>
-    <data name="OAuthScopeBitFabricSettings" xml:space="preserve">
-    <value>读取此部署的哪些功能和设置已开启或关闭，绝不包含机密。</value>
-  </data>
-    <data name="OAuthSessionsTitle" xml:space="preserve">
-    <value>已授权的应用</value>
-  </data>
-    <data name="OAuthSessionsHint" xml:space="preserve">
-    <value>它们不是设备，因此不计入允许使用完整功能的设备数量。每个应用需单独撤销。</value>
-  </data>
-    <data name="OAuthSessionRevokeConfirmMessage" xml:space="preserve">
-    <value>撤销 {0} 的访问权限？在重新授权之前它将无法工作。</value>
-  </data>
     <data name="OAuthClients" xml:space="preserve">
     <value>应用</value>
   </data>
-    <data name="OAuthClientsPageTitle" xml:space="preserve">
-    <value>已授权的应用</value>
-  </data>
-    <data name="OAuthClientsSubtitle" xml:space="preserve">
-    <value>您的用户通过 OAuth 授权过的外部应用。</value>
-  </data>
-    <data name="OAuthClientsEmptyTitle" xml:space="preserve">
-    <value>尚未授权任何应用。</value>
-  </data>
-    <data name="OAuthClientsEmptyMessage" xml:space="preserve">
-    <value>一旦有人授权某个应用，它就会出现在这里；无需提前注册任何内容。</value>
-  </data>
-    <data name="OAuthClientActiveGrants" xml:space="preserve">
-    <value>个有效授权</value>
-  </data>
-    <data name="OAuthClientRedirectUris" xml:space="preserve">
-    <value>将用户送回至：</value>
-  </data>
-    <data name="OAuthClientRevokeAccess" xml:space="preserve">
-    <value>撤销访问权限</value>
-  </data>
-    <data name="OAuthClientRevokeConfirmMessage" xml:space="preserve">
-    <value>{0} 目前持有 {1} 项授权。撤销会为所有授权过它的人注销；他们可以重新授权。</value>
-  </data>
-    <data name="OAuthClientRevokedMessage" xml:space="preserve">
-    <value>已撤销 {0} 项授权。</value>
-  </data>
-    <data name="OAuthClientKindConfigured" xml:space="preserve">
-    <value>预先配置</value>
-  </data>
-    <data name="OAuthClientKindSelfDescribed" xml:space="preserve">
-    <value>自行描述</value>
-  </data>
-    <data name="OAuthErrorClientNotIdentified" xml:space="preserve">
-    <value>无法识别该应用，因此没有可返回的去处。</value>
-  </data>
-    <data name="OAuthErrorInvalidRequestWithReason" xml:space="preserve">
-    <value>此授权请求无效（{0}）。</value>
-  </data>
-    <data name="OAuthErrorInsufficientPermissions" xml:space="preserve">
-    <value>您的账户没有该应用所请求的权限。</value>
-  </data>
-    <data name="OAuthErrorTwoFactorRequired" xml:space="preserve">
-    <value>该应用需要双重验证。请在您的账户设置中启用它，重新登录，然后从该应用重新开始。</value>
-  </data>
-    <data name="OAuthErrorAccountChanged" xml:space="preserve">
-    <value>显示此请求后，您切换了账户。请在授权前重新查看。</value>
-  </data>
-  <!--#if (multitenant == true) -->
-    <data name="OAuthConsentWorkspace" xml:space="preserve">
-    <value>工作区</value>
-  </data>
-    <data name="OAuthErrorNotAMemberOfWorkspace" xml:space="preserve">
-    <value>您不是该应用所请求的工作区的成员。</value>
-  </data>
-  <!--#endif -->
   <!--#if (signalR == true) -->
-    <data name="OAuthScopeChatDescription" xml:space="preserve">
-    <value>代表您使用此应用的助手 - 向它提问并搜索它能搜索的内容。它无法在您的设备上执行操作。</value>
-  </data>
     <data name="OAuthScopeChatShortDescription" xml:space="preserve">
     <value>代表您使用此应用的助手。</value>
   </data>
@@ -2230,12 +813,6 @@
   </data>
     <data name="UploadImageAsIs" xml:space="preserve">
     <value>按原样上传</value>
-  </data>
-    <data name="ResetPasswordTwoFactorCodeRequired" xml:space="preserve">
-    <value>此账户已开启双重身份验证。请输入您的认证器应用中的代码，或您的一个恢复代码。</value>
-  </data>
-    <data name="AccountAlreadyExistsShortText" xml:space="preserve">
-    <value>您已经使用此电话号码注册了 Boilerplate 账户。如果您刚才是想注册，请直接登录。</value>
   </data>
     <data name="AddAnotherAccount" xml:space="preserve">
     <value>添加其他账户</value>
@@ -2341,24 +918,6 @@
     <data name="StatusNoticeMaintenanceFromTo" xml:space="preserve">
     <value>{0} 至 {1}</value>
   </data>
-  <data name="OAuthConsentTwoFactorRequiredTitle" xml:space="preserve">
-    <value>需要双重验证</value>
-  </data>
-  <data name="OAuthConsentTwoFactorRequiredMessage" xml:space="preserve">
-    <value>只有使用双重验证登录的账户才能授权此应用。请启用它并使用它重新登录，之后您会回到这里完成授权。</value>
-  </data>
-  <data name="OAuthConsentTurnOnTwoFactor" xml:space="preserve">
-    <value>启用双重验证</value>
-  </data>
-  <data name="TfaReturnSignInAgainMessage" xml:space="preserve">
-    <value>双重验证已启用。请保存好恢复代码，然后使用它重新登录，以返回您之前所在的位置。</value>
-  </data>
-  <data name="TfaReturnSignInAgain" xml:space="preserve">
-    <value>重新登录</value>
-  </data>
-  <data name="TfaReturnContinueMessage" xml:space="preserve">
-    <value>双重验证已启用，且您已使用它登录。您可以返回之前所在的位置。</value>
-  </data>
   <data name="ReconnectConnectionLost" xml:space="preserve">
     <value>连接已断开</value>
   </data>
@@ -2386,77 +945,8 @@
   <data name="ReconnectResume" xml:space="preserve">
     <value>继续</value>
   </data>
-    <data name="AddMembers" xml:space="preserve">
-    <value>添加成员</value>
-  </data>
-    <data name="MemberAdded" xml:space="preserve">
-    <value>已添加</value>
-  </data>
-    <data name="BuiltInUserGroup" xml:space="preserve">
-    <value>内置</value>
-  </data>
-    <data name="BuiltInUserGroupHint" xml:space="preserve">
-    <value>内置：不能重命名或删除。</value>
-  </data>
-    <data name="MembersUserGroupHint" xml:space="preserve">
-    <value>每位新成员都会加入此组，因此此组提供的内容，每位成员都会获得。</value>
-  </data>
-    <data name="Create" xml:space="preserve">
-    <value>创建</value>
-  </data>
-    <data name="Done" xml:space="preserve">
-    <value>完成</value>
-  </data>
-    <data name="EveryoneIsInThisUserGroup" xml:space="preserve">
-    <value>所有人都已在此用户组中。</value>
-  </data>
     <data name="Members" xml:space="preserve">
     <value>成员</value>
-  </data>
-    <data name="NoOneIsInThisUserGroup" xml:space="preserve">
-    <value>此用户组中还没有任何人。</value>
-  </data>
-    <data name="NothingMatchesSearch" xml:space="preserve">
-    <value>没有与“{0}”匹配的结果。</value>
-  </data>
-    <data name="Notify" xml:space="preserve">
-    <value>通知</value>
-  </data>
-    <data name="PickAUserGroup" xml:space="preserve">
-    <value>选择一个用户组，查看其成员、功能和配额。</value>
-  </data>
-    <data name="PickAUser" xml:space="preserve">
-    <value>选择一个用户，查看其个人资料、会话、功能和配额。</value>
-  </data>
-    <data name="Rename" xml:space="preserve">
-    <value>重命名</value>
-  </data>
-    <data name="NotifyUserGroupHint" xml:space="preserve">
-    <value>向此用户组的每位成员发送通知。</value>
-  </data>
-    <data name="MembersCount" xml:space="preserve">
-    <value>{0} 位成员</value>
-  </data>
-    <data name="OnlineCount" xml:space="preserve">
-    <value>{0} 人在线</value>
-  </data>
-    <data name="UserGroupsCount" xml:space="preserve">
-    <value>{0} 个用户组</value>
-  </data>
-    <data name="UsersCount" xml:space="preserve">
-    <value>{0} 位用户</value>
-  </data>
-    <data name="OneUser" xml:space="preserve">
-    <value>1 个用户</value>
-  </data>
-    <data name="OneMember" xml:space="preserve">
-    <value>1 名成员</value>
-  </data>
-    <data name="OneUserGroup" xml:space="preserve">
-    <value>1 个用户组</value>
-  </data>
-    <data name="Loading" xml:space="preserve">
-    <value>加载中</value>
   </data>
     <data name="NoActiveSession" xml:space="preserve">
     <value>没有活动会话</value>
@@ -2464,97 +954,6 @@
     <data name="LastSeenAt" xml:space="preserve">
     <value>上次在线 {0}</value>
   </data>
-    <!--#if (module == "Admin") -->
-    <data name="DashboardKeyFigures" xml:space="preserve">
-    <value>关键指标</value>
-  </data>
-    <data name="DashboardRevenue" xml:space="preserve">
-    <value>营收</value>
-  </data>
-    <data name="DashboardCarsSold" xml:space="preserve">
-    <value>售出车辆</value>
-  </data>
-    <data name="DashboardTestDrives" xml:space="preserve">
-    <value>试驾</value>
-  </data>
-    <data name="DashboardTestDriveToSale" xml:space="preserve">
-    <value>试驾成交率</value>
-  </data>
-    <data name="DashboardPoints" xml:space="preserve">
-    <value>{0} 个百分点</value>
-  </data>
-    <data name="DashboardVsThe30DaysBefore" xml:space="preserve">
-    <value>较之前 30 天</value>
-  </data>
-    <data name="DashboardRevenueByMonth" xml:space="preserve">
-    <value>月度营收</value>
-  </data>
-    <data name="DashboardRevenueByMonthSubtitle" xml:space="preserve">
-    <value>最近 12 个月，与上一年对照</value>
-  </data>
-    <data name="DashboardLast12Months" xml:space="preserve">
-    <value>最近 12 个月</value>
-  </data>
-    <data name="DashboardTheYearBefore" xml:space="preserve">
-    <value>上一年</value>
-  </data>
-    <data name="DashboardRevenueSummary" xml:space="preserve">
-    <value>最近 12 个月营收 {0}，比上一年多 {1}。</value>
-  </data>
-    <data name="DashboardProductsPerCategory" xml:space="preserve">
-    <value>各类别产品数</value>
-  </data>
-    <data name="DashboardProductsPerCategorySubtitle" xml:space="preserve">
-    <value>每个类别有多少产品</value>
-  </data>
-    <data name="DashboardProductsPerCategorySummary" xml:space="preserve">
-    <value>{1} 个类别共 {0} 个产品，最多的是 {2}。</value>
-  </data>
-    <data name="DashboardNoProductsYet" xml:space="preserve">
-    <value>还没有产品</value>
-  </data>
-    <data name="DashboardNoProductsYetHint" xml:space="preserve">
-    <value>添加一个类别及其产品即可在此看到。</value>
-  </data>
-    <data name="DashboardProductsPerCategoryFromDatabase" xml:space="preserve">
-    <value>各类别产品数来自你的数据库。</value>
-  </data>
-    <!--#if (signalR == true) -->
-    <data name="DashboardProductsPerCategoryUpdatesLive" xml:space="preserve">
-    <value>添加或修改产品或类别时，它会实时更新。</value>
-  </data>
-    <!--#endif -->
-    <data name="DashboardOtherFiguresAreSamples" xml:space="preserve">
-    <value>其他数字是示例数据。</value>
-  </data>
-    <data name="DashboardTopModels" xml:space="preserve">
-    <value>热门车型</value>
-  </data>
-    <data name="DashboardTopModelsSubtitle" xml:space="preserve">
-    <value>按最近 30 天的销量排序</value>
-  </data>
-    <data name="DashboardSold" xml:space="preserve">
-    <value>已售 {0} 辆</value>
-  </data>
-    <data name="DashboardRecentOrders" xml:space="preserve">
-    <value>最近订单</value>
-  </data>
-    <data name="DashboardRecentOrdersSubtitle" xml:space="preserve">
-    <value>最新订单及各自的进度</value>
-  </data>
-    <data name="DashboardOrderPending" xml:space="preserve">
-    <value>待处理</value>
-  </data>
-    <data name="DashboardOrderPaid" xml:space="preserve">
-    <value>已付款</value>
-  </data>
-    <data name="DashboardOrderDelivered" xml:space="preserve">
-    <value>已交付</value>
-  </data>
-    <data name="DashboardOrderCancelled" xml:space="preserve">
-    <value>已取消</value>
-  </data>
-    <!--#endif -->
     <!--#if (module != "Sales") -->
     <data name="HomeFeatureIdentity" xml:space="preserve">
     <value>完整的身份认证方案</value>
@@ -2704,41 +1103,11 @@
   <data name="MaxPrivilegedSessionsDescription" xml:space="preserve">
     <value>一个用户最多有多少台设备可以同时打开需要特权会话的页面，例如这些管理页面。</value>
   </data>
-  <data name="SearchFeaturesPlaceholder" xml:space="preserve">
-    <value>搜索功能</value>
-  </data>
-  <data name="FeaturesGrantedCount" xml:space="preserve">
-    <value>已授予 {0}/{1}</value>
-  </data>
-  <data name="FeatureGroupCheckboxHint" xml:space="preserve">
-    <value>授予或撤销下方显示的此组中的所有功能。</value>
-  </data>
-  <data name="FromUserGroup" xml:space="preserve">
-    <value>来自 {0}</value>
-  </data>
   <data name="QuotaDefaultPlaceholder" xml:space="preserve">
     <value>默认：{0}</value>
   </data>
   <data name="QuotaNoLimit" xml:space="preserve">
     <value>无限制</value>
-  </data>
-  <data name="QuotaFromUserGroups" xml:space="preserve">
-    <value>来自其用户组：{0}（{1}）。</value>
-  </data>
-  <data name="UserGroupFeaturesHint" xml:space="preserve">
-    <value>该组成员可以做什么。更改会在 5 分钟内生效，无需退出登录。</value>
-  </data>
-  <data name="AdminUserGroupFeaturesHint" xml:space="preserve">
-    <value>此管理员组拥有所有可用的功能，且无法更改。</value>
-  </data>
-  <data name="UserGroupQuotaHint" xml:space="preserve">
-    <value>该组成员可获得的额度。将配额留空则使用应用的默认值。成员获得其所在各组中的最高数值。</value>
-  </data>
-  <data name="UserFeaturesHint" xml:space="preserve">
-    <value>该用户在其用户组授予的权限之外还可以做什么。更改会在 5 分钟内生效。</value>
-  </data>
-  <data name="UserQuotaHint" xml:space="preserve">
-    <value>该用户可获得的额度。将配额留空则按其用户组或应用的默认值。以最高数值为准。</value>
   </data>
     <!--#if (multitenant == true) -->
   <data name="FeatureTenantManage" xml:space="preserve">
@@ -2771,9 +1140,6 @@
   <data name="MaxTenantsDescription" xml:space="preserve">
     <value>一个用户最多可担任多少个租户的管理员。达到该数量后，将拒绝再创建新租户。只有全局管理员可以设置。</value>
   </data>
-  <data name="MaxTenantsReached" xml:space="preserve">
-    <value>您已经是 {0} 个租户的管理员，已达到您可拥有的上限。</value>
-  </data>
     <!--#endif -->
     <!--#if (notification == true || signalR == true) -->
   <data name="FeatureNotificationsSend" xml:space="preserve">
@@ -2794,36 +1160,6 @@
   <data name="AppSettingsTitle" xml:space="preserve">
     <value>应用设置</value>
   </data>
-  <data name="AppSettingsSubTitle" xml:space="preserve">
-    <value>无需重新部署，即可改变应用的运作方式</value>
-  </data>
-  <data name="AppSettingsQuotasHint" xml:space="preserve">
-    <value>用户组或用户也可以在其配额选项卡上拥有自己的限制：</value>
-  </data>
-  <data name="AppSettingsTechnicalHint" xml:space="preserve">
-    <value>连接字符串、密钥以及电子邮件和短信服务等技术设置不在这里。由 AI 智能体或开发者在 GitHub 仓库的机密和变量中修改，然后零停机部署应用。</value>
-  </data>
-  <data name="AppSettingsSaved" xml:space="preserve">
-    <value>已保存。服务器会在 5 分钟内应用，设备上的应用则从下次启动时应用。</value>
-  </data>
-  <data name="AppSettingsChanged" xml:space="preserve">
-    <value>已更改</value>
-  </data>
-  <data name="AppSettingsResetToDefault" xml:space="preserve">
-    <value>恢复默认值</value>
-  </data>
-  <data name="AppSettingsSeconds" xml:space="preserve">
-    <value>秒</value>
-  </data>
-  <data name="AppSettingsMinutes" xml:space="preserve">
-    <value>分钟</value>
-  </data>
-  <data name="AppSettingsHours" xml:space="preserve">
-    <value>小时</value>
-  </data>
-  <data name="AppSettingsDays" xml:space="preserve">
-    <value>天</value>
-  </data>
   <data name="AppSettingsOn" xml:space="preserve">
     <value>开</value>
   </data>
@@ -2832,12 +1168,6 @@
   </data>
   <data name="AppSettingInvalidValue" xml:space="preserve">
     <value>这不是 {0} 的有效值。</value>
-  </data>
-  <data name="AppSettingGroupSecurity" xml:space="preserve">
-    <value>安全</value>
-  </data>
-  <data name="AppSettingGroupAdvanced" xml:space="preserve">
-    <value>高级</value>
   </data>
   <data name="FeatureAppSettingsManage" xml:space="preserve">
     <value>更改应用设置</value>
@@ -2851,95 +1181,23 @@
   <data name="FeatureAuditViewDescription" xml:space="preserve">
     <value>在活动日志和每个项目的历史记录中，查看谁在何时更改了什么。</value>
   </data>
-  <data name="AuditActivityTitle" xml:space="preserve">
-    <value>您的活动</value>
-  </data>
-  <data name="AuditActivitySubtitle" xml:space="preserve">
-    <value>您的更改、登录和安全事件</value>
-  </data>
-  <data name="AuditMineSubtitle" xml:space="preserve">
-    <value>您做过的事，以及对您账户做过的事。保留一年。</value>
-  </data>
-  <data name="AuditShow" xml:space="preserve">
-    <value>显示</value>
-  </data>
-  <data name="AuditFilterEverything" xml:space="preserve">
-    <value>全部</value>
-  </data>
   <data name="AuditFilterSecurity" xml:space="preserve">
     <value>登录与安全</value>
-  </data>
-  <data name="AuditMineFailed" xml:space="preserve">
-    <value>无法加载您的活动。</value>
   </data>
   <data name="AuditCheckConnection" xml:space="preserve">
     <value>请检查网络连接后重试。</value>
   </data>
-  <data name="AuditMineEmpty" xml:space="preserve">
-    <value>暂无内容</value>
-  </data>
-  <data name="AuditMineEmptyDescription" xml:space="preserve">
-    <value>您添加、更改或删除的内容会显示在这里，您的登录和安全更改也一样。</value>
-  </data>
-  <data name="AuditNewIpAlerted" xml:space="preserve">
-    <value>新 IP：我们已向您发送电子邮件和短信</value>
-  </data>
-  <data name="AuditShowOlder" xml:space="preserve">
-    <value>显示更早的</value>
-  </data>
-  <data name="AuditMineEnd" xml:space="preserve">
-    <value>以上是过去一年的全部内容。</value>
-  </data>
   <data name="AuditLogTitle" xml:space="preserve">
     <value>活动日志</value>
   </data>
-  <data name="AuditLogSubtitle" xml:space="preserve">
-    <value>谁在何时做了什么。</value>
-  </data>
-  <data name="AuditSearchPlaceholder" xml:space="preserve">
-    <value>搜索项目和人员</value>
-  </data>
-  <data name="AuditPerson" xml:space="preserve">
-    <value>人员</value>
-  </data>
-  <data name="AuditItem" xml:space="preserve">
-    <value>项目</value>
-  </data>
   <data name="AuditPeriod" xml:space="preserve">
     <value>时间段</value>
-  </data>
-  <data name="AuditAnyone" xml:space="preserve">
-    <value>任何人</value>
-  </data>
-  <data name="AuditAnyItem" xml:space="preserve">
-    <value>任何项目</value>
-  </data>
-  <data name="AuditAnyAction" xml:space="preserve">
-    <value>任何操作</value>
   </data>
   <data name="AuditToday" xml:space="preserve">
     <value>今天</value>
   </data>
   <data name="AuditYesterday" xml:space="preserve">
     <value>昨天</value>
-  </data>
-  <data name="AuditLast7Days" xml:space="preserve">
-    <value>过去 7 天</value>
-  </data>
-  <data name="AuditLast30Days" xml:space="preserve">
-    <value>过去 30 天</value>
-  </data>
-  <data name="AuditLastYear" xml:space="preserve">
-    <value>过去一年</value>
-  </data>
-  <data name="AuditOnlyItem" xml:space="preserve">
-    <value>仅 {0}</value>
-  </data>
-  <data name="AuditRowsCount" xml:space="preserve">
-    <value>{0} 行</value>
-  </data>
-  <data name="AuditRowsCountOne" xml:space="preserve">
-    <value>{0} 行</value>
   </data>
   <data name="AuditShowChanges" xml:space="preserve">
     <value>显示更改</value>
@@ -2953,26 +1211,11 @@
   <data name="AuditAfter" xml:space="preserve">
     <value>之后</value>
   </data>
-  <data name="AuditLogFailed" xml:space="preserve">
-    <value>无法加载活动日志。</value>
-  </data>
-  <data name="AuditLogEmpty" xml:space="preserve">
-    <value>尚无任何活动</value>
-  </data>
-  <data name="AuditLogEmptyDescription" xml:space="preserve">
-    <value>当有人添加、更改或删除内容或登录时，就会显示在这里。</value>
-  </data>
   <data name="AuditWhen" xml:space="preserve">
     <value>时间</value>
   </data>
-  <data name="AuditWho" xml:space="preserve">
-    <value>操作人</value>
-  </data>
   <data name="AuditChanges" xml:space="preserve">
     <value>更改</value>
-  </data>
-  <data name="AuditFrom" xml:space="preserve">
-    <value>来源</value>
   </data>
   <data name="AuditDevice" xml:space="preserve">
     <value>设备</value>
@@ -2994,9 +1237,6 @@
   </data>
   <data name="AuditBecame" xml:space="preserve">
     <value>变为</value>
-  </data>
-  <data name="AuditHistory" xml:space="preserve">
-    <value>历史</value>
   </data>
   <data name="AuditHistoryOf" xml:space="preserve">
     <value>{0} 的历史</value>
@@ -3317,21 +1557,6 @@
     <value>先下载全部内容，之后也能离线使用</value>
   </data>
     <!--#if (multitenant == true) -->
-  <data name="AppSettingsWholeApp" xml:space="preserve">
-    <value>整个应用</value>
-  </data>
-  <data name="AppSettingsCurrentTenant" xml:space="preserve">
-    <value>此租户</value>
-  </data>
-  <data name="AppSettingsWholeAppHint" xml:space="preserve">
-    <value>这些设置适用于所有租户。如果租户对某项设置有自己的值，则以租户的值为准。</value>
-  </data>
-  <data name="AppSettingsTenantHint" xml:space="preserve">
-    <value>这些设置只适用于此租户，取代整个应用的值。</value>
-  </data>
-  <data name="AppSettingsResetToWholeApp" xml:space="preserve">
-    <value>使用整个应用的值</value>
-  </data>
   <data name="AppSettingMaxTenantsCount" xml:space="preserve">
     <value>用户可创建的租户数</value>
   </data>
@@ -3340,9 +1565,6 @@
   </data>
     <!--#endif -->
     <!--#if (signalR == true) -->
-  <data name="AppSettingGroupAI" xml:space="preserve">
-    <value>AI</value>
-  </data>
   <data name="AppSettingMaxVoiceCallMinutes" xml:space="preserve">
     <value>最长语音通话（分钟）</value>
   </data>
@@ -3362,9 +1584,6 @@
     <value>附在 AI 聊天消息中的图片会在这段时间后被删除。</value>
   </data>
     <!--#endif -->
-  <data name="AppSettingGroupFeatures" xml:space="preserve">
-    <value>功能</value>
-  </data>
     <!--#if (signalR == true) -->
   <data name="AppSettingAiChat" xml:space="preserve">
     <value>AI 聊天</value>
@@ -3403,14 +1622,6 @@
   <data name="FeatureTurnedOff" xml:space="preserve">
     <value>此功能已关闭。</value>
   </data>
-  <data name="SignUpClosed" xml:space="preserve">
-    <value>此应用目前不接受新账户。</value>
-  </data>
-    <!--#if (multitenant == true) -->
-  <data name="SignUpClosedInvitationHint" xml:space="preserve">
-    <value>如果你受到了邀请，请使用收到邀请的电子邮件或电话号码登录。</value>
-  </data>
-    <!--#endif -->
   <data name="CapabilityExamples" xml:space="preserve">
     <value>示例</value>
   </data>
@@ -3481,143 +1692,6 @@
     <value>客户邀请朋友，双方都能获得奖励。</value>
   </data>
   <!--#if (module == "Sales") -->
-  <data name="ProductQuantity" xml:space="preserve">
-    <value>数量</value>
-  </data>
-  <data name="ProductInStock" xml:space="preserve">
-    <value>有货</value>
-  </data>
-  <data name="ProductDeliveryAndReturns" xml:space="preserve">
-    <value>配送与退货</value>
-  </data>
-  <data name="ProductSpecifications" xml:space="preserve">
-    <value>规格</value>
-  </data>
-  <data name="ProductReviews" xml:space="preserve">
-    <value>评价</value>
-  </data>
-  <data name="ProductRatingAndReviews" xml:space="preserve">
-    <value>{0}（{1} 条评价）</value>
-  </data>
-  <data name="ProductReviewsBasedOn" xml:space="preserve">
-    <value>基于 {0} 条评价</value>
-  </data>
-  <data name="ProductStarCount" xml:space="preserve">
-    <value>{0} 星评价</value>
-  </data>
-  <data name="ProductRatingAriaLabel" xml:space="preserve">
-    <value>评分 {0}（满分 {1}）</value>
-  </data>
-  <data name="ProductVerifiedOwner" xml:space="preserve">
-    <value>已验证车主</value>
-  </data>
-  <data name="ProductReviewMeta" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="ProductItemNumber" xml:space="preserve">
-    <value>商品编号</value>
-  </data>
-  <data name="MoreFromCategory" xml:space="preserve">
-    <value>{0} 的更多商品</value>
-  </data>
-  <data name="ProductSampleStockNote" xml:space="preserve">
-    <value>5 至 10 个工作日内送达</value>
-  </data>
-  <data name="ProductSampleAfterBuyNote" xml:space="preserve">
-    <value>下单后，我们会通过电子邮件发送您的订单，并在一天内致电与您安排配送。</value>
-  </data>
-  <data name="ProductSampleConditionLabel" xml:space="preserve">
-    <value>车况</value>
-  </data>
-  <data name="ProductSampleCondition" xml:space="preserve">
-    <value>全新</value>
-  </data>
-  <data name="ProductSampleColorLabel" xml:space="preserve">
-    <value>车身颜色</value>
-  </data>
-  <data name="ProductSampleColor" xml:space="preserve">
-    <value>黑曜石黑</value>
-  </data>
-  <data name="ProductSampleInteriorLabel" xml:space="preserve">
-    <value>内饰</value>
-  </data>
-  <data name="ProductSampleInterior" xml:space="preserve">
-    <value>黑色真皮</value>
-  </data>
-  <data name="ProductSampleTransmissionLabel" xml:space="preserve">
-    <value>变速箱</value>
-  </data>
-  <data name="ProductSampleTransmission" xml:space="preserve">
-    <value>自动挡</value>
-  </data>
-  <data name="ProductSampleWarrantyLabel" xml:space="preserve">
-    <value>质保</value>
-  </data>
-  <data name="ProductSampleWarranty" xml:space="preserve">
-    <value>4 年</value>
-  </data>
-  <data name="ProductSampleRoadsideLabel" xml:space="preserve">
-    <value>道路救援</value>
-  </data>
-  <data name="ProductSampleRoadside" xml:space="preserve">
-    <value>4 年全天候</value>
-  </data>
-  <data name="ProductSampleDeliveryTitle" xml:space="preserve">
-    <value>免费送货上门</value>
-  </data>
-  <data name="ProductSampleDelivery" xml:space="preserve">
-    <value>5 至 10 个工作日送货上门，并为您讲解每一项功能。</value>
-  </data>
-  <data name="ProductSampleReturnsTitle" xml:space="preserve">
-    <value>7 天退货</value>
-  </data>
-  <data name="ProductSampleReturns" xml:space="preserve">
-    <value>改变主意了？7 天内退货，全额退款。</value>
-  </data>
-  <data name="ProductSamplePaymentTitle" xml:space="preserve">
-    <value>安全支付</value>
-  </data>
-  <data name="ProductSamplePayment" xml:space="preserve">
-    <value>可刷卡或银行转账付款。交付前您的资金全程受保护。</value>
-  </data>
-  <data name="ProductSampleReview1Author" xml:space="preserve">
-    <value>王女士</value>
-  </data>
-  <data name="ProductSampleReview1When" xml:space="preserve">
-    <value>2 周前</value>
-  </data>
-  <data name="ProductSampleReview1Title" xml:space="preserve">
-    <value>比试驾时还要好</value>
-  </data>
-  <data name="ProductSampleReview1" xml:space="preserve">
-    <value>准时送达，专员为我讲解了每一项功能。安静、平顺，长途驾驶很享受。</value>
-  </data>
-  <data name="ProductSampleReview2Author" xml:space="preserve">
-    <value>李先生</value>
-  </data>
-  <data name="ProductSampleReview2When" xml:space="preserve">
-    <value>1 个月前</value>
-  </data>
-  <data name="ProductSampleReview2Title" xml:space="preserve">
-    <value>我买过最省心的车</value>
-  </data>
-  <data name="ProductSampleReview2" xml:space="preserve">
-    <value>周一下单，下周车就停在了我家门口。所有手续都在网上办好了。</value>
-  </data>
-  <data name="ProductSampleReview3Author" xml:space="preserve">
-    <value>张女士</value>
-  </data>
-  <data name="ProductSampleReview3When" xml:space="preserve">
-    <value>3 个月前</value>
-  </data>
-  <data name="ProductSampleReview3Title" xml:space="preserve">
-    <value>车很棒，交付稍有延迟</value>
-  </data>
-  <data name="ProductSampleReview3" xml:space="preserve">
-    <value>完全符合期待。交付用了九天而不是七天，但他们全程都及时告知进度。</value>
-  </data>
-  <!--#endif -->
-  <!--#if (module == "Sales") -->
   <data name="StoreHeroTitle" xml:space="preserve">
     <value>找到你的下一辆车</value>
   </data>
@@ -3626,9 +1700,6 @@
   </data>
   <data name="StoreShopNow" xml:space="preserve">
     <value>立即选购</value>
-  </data>
-  <data name="StoreNewArrivals" xml:space="preserve">
-    <value>新品上架</value>
   </data>
   <data name="StorePromisesLabel" xml:space="preserve">
     <value>为什么选择我们</value>
@@ -3654,30 +1725,6 @@
     <!--#else -->
     <value>我们的团队会在一天内解答你的问题。</value>
     <!--#endif -->
-  </data>
-  <data name="StoreAllProducts" xml:space="preserve">
-    <value>全部商品</value>
-  </data>
-  <data name="StoreShopByCategory" xml:space="preserve">
-    <value>按类别选购</value>
-  </data>
-  <data name="StoreProductsCount" xml:space="preserve">
-    <value>{0} 件商品</value>
-  </data>
-  <data name="StoreOneProduct" xml:space="preserve">
-    <value>1 件商品</value>
-  </data>
-  <data name="StoreSearchResults" xml:space="preserve">
-    <value>“{0}”的搜索结果</value>
-  </data>
-  <data name="StoreNoSearchResults" xml:space="preserve">
-    <value>没有与“{0}”匹配的商品。</value>
-  </data>
-  <data name="StoreClearSearch" xml:space="preserve">
-    <value>清除搜索</value>
-  </data>
-  <data name="StoreShowMore" xml:space="preserve">
-    <value>显示更多</value>
   </data>
   <!--#if (signalR == true) -->
   <data name="StoreAskAiAssistant" xml:space="preserve">
@@ -3823,252 +1870,6 @@
   <data name="BackgroundJobsTitle" xml:space="preserve">
     <value>后台作业</value>
   </data>
-  <data name="BackgroundJobsSubtitle" xml:space="preserve">
-    <value>应用在后台运行的电子邮件、短信、通知和定期任务。</value>
-  </data>
-  <data name="BackgroundJobsLoading" xml:space="preserve">
-    <value>加载中…</value>
-  </data>
-  <data name="BackgroundJobsUpdated" xml:space="preserve">
-    <value>{0}更新</value>
-  </data>
-  <data name="BackgroundJobsAutoRefresh" xml:space="preserve">
-    <value>自动刷新</value>
-  </data>
-  <data name="BackgroundJobsLoadFailed" xml:space="preserve">
-    <value>无法读取后台作业</value>
-  </data>
-  <data name="BackgroundJobsByState" xml:space="preserve">
-    <value>按状态分类的作业</value>
-  </data>
-  <data name="BackgroundJobsRecurring" xml:space="preserve">
-    <value>定期</value>
-  </data>
-  <data name="BackgroundJobsSucceededAndFailed" xml:space="preserve">
-    <value>成功与失败</value>
-  </data>
-  <data name="BackgroundJobsPeriodDay" xml:space="preserve">
-    <value>24 小时</value>
-  </data>
-  <data name="BackgroundJobsPeriodWeek" xml:space="preserve">
-    <value>7 天</value>
-  </data>
-  <data name="BackgroundJobsServersAndQueues" xml:space="preserve">
-    <value>服务器和队列</value>
-  </data>
-  <data name="BackgroundJobsWorkersCount" xml:space="preserve">
-    <value>{0} 个工作线程</value>
-  </data>
-  <data name="BackgroundJobsNoServer" xml:space="preserve">
-    <value>没有服务器在运行作业：作业会等到有服务器启动。</value>
-  </data>
-  <data name="BackgroundJobsServerFacts" xml:space="preserve">
-    <value>{0} 个工作线程 · {1}启动 · {2}活跃</value>
-  </data>
-  <data name="BackgroundJobsQueueLength" xml:space="preserve">
-    <value>{0} 个等待中，{1} 个运行中</value>
-  </data>
-  <data name="BackgroundJobsRecurringJobs" xml:space="preserve">
-    <value>定期作业</value>
-  </data>
-  <data name="BackgroundJobsRecurringDescription" xml:space="preserve">
-    <value>应用为自己安排的工作。“立即运行”会马上启动一次，并保留其计划。</value>
-  </data>
-  <data name="BackgroundJobsNoRecurringJobs" xml:space="preserve">
-    <value>没有定期作业</value>
-  </data>
-  <data name="BackgroundJobsJob" xml:space="preserve">
-    <value>作业</value>
-  </data>
-  <data name="BackgroundJobsSchedule" xml:space="preserve">
-    <value>计划</value>
-  </data>
-  <data name="BackgroundJobsNextRun" xml:space="preserve">
-    <value>下次运行</value>
-  </data>
-  <data name="BackgroundJobsLastRun" xml:space="preserve">
-    <value>上次运行</value>
-  </data>
-  <data name="BackgroundJobsRunNow" xml:space="preserve">
-    <value>立即运行</value>
-  </data>
-  <data name="BackgroundJobsSelectedCount" xml:space="preserve">
-    <value>已选 {0} 个</value>
-  </data>
-  <data name="BackgroundJobsEmpty" xml:space="preserve">
-    <value>此处暂无作业</value>
-  </data>
-  <data name="BackgroundJobsNoneFailed" xml:space="preserve">
-    <value>最近运行的作业都已完成。</value>
-  </data>
-  <data name="BackgroundJobsQueue" xml:space="preserve">
-    <value>队列</value>
-  </data>
-  <data name="BackgroundJobsTook" xml:space="preserve">
-    <value>耗时</value>
-  </data>
-  <data name="BackgroundJobsDeleteTitle" xml:space="preserve">
-    <value>删除作业</value>
-  </data>
-  <data name="BackgroundJobsDeleteOne" xml:space="preserve">
-    <value>删除作业 #{0}？它将不会运行。</value>
-  </data>
-  <data name="BackgroundJobsDeleteMany" xml:space="preserve">
-    <value>删除 {0} 个作业？它们将不会运行。</value>
-  </data>
-  <data name="BackgroundJobsRuns" xml:space="preserve">
-    <value>运行时间</value>
-  </data>
-  <data name="BackgroundJobsStarted" xml:space="preserve">
-    <value>开始时间</value>
-  </data>
-  <data name="BackgroundJobsQueued" xml:space="preserve">
-    <value>入队时间</value>
-  </data>
-  <data name="BackgroundJobsHistorySummary" xml:space="preserve">
-    <value>{0} 个成功，{1} 个失败</value>
-  </data>
-  <data name="BackgroundJobsRequeuedOne" xml:space="preserve">
-    <value>作业 #{0} 已回到其队列。</value>
-  </data>
-  <data name="BackgroundJobsRequeuedMany" xml:space="preserve">
-    <value>{0} 个作业已回到各自的队列。</value>
-  </data>
-  <data name="BackgroundJobsDeletedOne" xml:space="preserve">
-    <value>作业 #{0} 已删除。</value>
-  </data>
-  <data name="BackgroundJobsDeletedMany" xml:space="preserve">
-    <value>已删除 {0} 个作业。</value>
-  </data>
-  <data name="BackgroundJobsRecurringStarted" xml:space="preserve">
-    <value>{0} 已启动。</value>
-  </data>
-  <data name="BackgroundJobsGone" xml:space="preserve">
-    <value>此作业已不存在</value>
-  </data>
-  <data name="BackgroundJobsGoneDescription" xml:space="preserve">
-    <value>作业到期后，Hangfire 会将其删除。</value>
-  </data>
-  <data name="BackgroundJobsCreated" xml:space="preserve">
-    <value>创建时间</value>
-  </data>
-  <data name="BackgroundJobsKeptUntil" xml:space="preserve">
-    <value>保留至</value>
-  </data>
-  <data name="BackgroundJobsLoadError" xml:space="preserve">
-    <value>服务器找不到此作业要运行的代码，修复之前它不会运行：{0}</value>
-  </data>
-  <data name="BackgroundJobsStackTrace" xml:space="preserve">
-    <value>堆栈跟踪</value>
-  </data>
-  <data name="BackgroundJobsArguments" xml:space="preserve">
-    <value>参数</value>
-  </data>
-  <data name="BackgroundJobsNoArguments" xml:space="preserve">
-    <value>运行时不带参数。</value>
-  </data>
-  <data name="BackgroundJobsArgumentsLogged" xml:space="preserve">
-    <value>参数可能包含验证码和地址，因此活动日志会记录谁打开过它们。</value>
-  </data>
-  <data name="BackgroundJobsHistory" xml:space="preserve">
-    <value>历史记录</value>
-  </data>
-  <data name="BackgroundJobsServer" xml:space="preserve">
-    <value>服务器</value>
-  </data>
-  <data name="BackgroundJobsWaited" xml:space="preserve">
-    <value>等待时间</value>
-  </data>
-  <data name="BackgroundJobsResult" xml:space="preserve">
-    <value>结果</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueued" xml:space="preserve">
-    <value>排队中</value>
-  </data>
-  <data name="BackgroundJobsStateScheduled" xml:space="preserve">
-    <value>已计划</value>
-  </data>
-  <data name="BackgroundJobsStateProcessing" xml:space="preserve">
-    <value>处理中</value>
-  </data>
-  <data name="BackgroundJobsStateSucceeded" xml:space="preserve">
-    <value>已成功</value>
-  </data>
-  <data name="BackgroundJobsStateFailed" xml:space="preserve">
-    <value>失败</value>
-  </data>
-  <data name="BackgroundJobsStateAwaiting" xml:space="preserve">
-    <value>等待中</value>
-  </data>
-  <data name="BackgroundJobsStateEnqueuedDescription" xml:space="preserve">
-    <value>在各自队列中等待空闲的工作线程。</value>
-  </data>
-  <data name="BackgroundJobsStateScheduledDescription" xml:space="preserve">
-    <value>等待预定时间，例如失败作业的下一次重试。</value>
-  </data>
-  <data name="BackgroundJobsStateProcessingDescription" xml:space="preserve">
-    <value>正在服务器上运行。</value>
-  </data>
-  <data name="BackgroundJobsStateSucceededDescription" xml:space="preserve">
-    <value>已完成。Hangfire 会保留一段时间，然后删除。</value>
-  </data>
-  <data name="BackgroundJobsStateFailedDescription" xml:space="preserve">
-    <value>已用完重试次数。它们会留在这里，直到你重试或删除。</value>
-  </data>
-  <data name="BackgroundJobsStateDeletedDescription" xml:space="preserve">
-    <value>由某人或 Hangfire 删除。会保留一段时间，然后消失。</value>
-  </data>
-  <data name="BackgroundJobsRetry" xml:space="preserve">
-    <value>重试</value>
-  </data>
-  <data name="BackgroundJobsRunAgain" xml:space="preserve">
-    <value>再次运行</value>
-  </data>
-  <data name="BackgroundJobsSeconds" xml:space="preserve">
-    <value>{0} 秒</value>
-  </data>
-  <data name="BackgroundJobsMinutes" xml:space="preserve">
-    <value>{0} 分钟</value>
-  </data>
-  <data name="BackgroundJobsHours" xml:space="preserve">
-    <value>{0} 小时</value>
-  </data>
-  <data name="BackgroundJobsDays" xml:space="preserve">
-    <value>{0} 天</value>
-  </data>
-  <data name="BackgroundJobsInFuture" xml:space="preserve">
-    <value>{0}后</value>
-  </data>
-  <data name="BackgroundJobsAgo" xml:space="preserve">
-    <value>{0}前</value>
-  </data>
-  <data name="BackgroundJobsMilliseconds" xml:space="preserve">
-    <value>{0} 毫秒</value>
-  </data>
-  <data name="BackgroundJobsMinutesSeconds" xml:space="preserve">
-    <value>{0} 分 {1} 秒</value>
-  </data>
-  <data name="BackgroundJobsHoursMinutes" xml:space="preserve">
-    <value>{0} 小时 {1} 分钟</value>
-  </data>
-  <data name="BackgroundJobsEveryMinute" xml:space="preserve">
-    <value>每分钟</value>
-  </data>
-  <data name="BackgroundJobsEveryMinutes" xml:space="preserve">
-    <value>每 {0} 分钟</value>
-  </data>
-  <data name="BackgroundJobsEveryHourAtMinute" xml:space="preserve">
-    <value>每小时第 {0} 分钟</value>
-  </data>
-  <data name="BackgroundJobsEveryHoursAtMinute" xml:space="preserve">
-    <value>每 {0} 小时的第 {1} 分钟</value>
-  </data>
-  <data name="BackgroundJobsEveryDayAt" xml:space="preserve">
-    <value>每天 {0}</value>
-  </data>
-  <data name="BackgroundJobsEveryWeekdayAt" xml:space="preserve">
-    <value>每{0} {1}</value>
-  </data>
   <data name="AuditActionViewed" xml:space="preserve">
     <value>已查看</value>
   </data>
@@ -4077,5 +1878,8 @@
   </data>
   <data name="AuditFieldJobState" xml:space="preserve">
     <value>状态</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>日期</value>
   </data>
 </root>

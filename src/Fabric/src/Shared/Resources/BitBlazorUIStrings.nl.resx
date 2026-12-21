@@ -445,4 +445,175 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>Nu</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>Bezig met zoeken</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>Zoeken</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>Suggesties</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>Samenvouwen</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>Uitvouwen</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>Vernieuwen voltooid</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>Bezig met vernieuwen</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>Loslaten om te vernieuwen</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>Afbeelding bewerken</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>Afbeelding bewerken</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>Laden...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>Meer laden</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>Het veld {0} is ongeldig.</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>Alles annuleren</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>Uploaden van bestand geannuleerd</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>Het bestand is al geselecteerd</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>Bestand verwijderen mislukt</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>Uploaden van bestand mislukt</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>Geselecteerde bestanden</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>Bladeren</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>Het maximale aantal bestanden is overschreden</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>Het bestand is groter dan de maximale grootte</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>De totale grootte van de bestanden is groter dan de maximale totale grootte</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>Het bestand is kleiner dan de minimale grootte</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>Dit bestandstype is niet toegestaan</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>Al geüpload</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>Wacht op uploaden</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>Bestand geüpload</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>Alles uploaden</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>Verzadiging en helderheid</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>2D-schuifregelaar</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}, verzadiging {1}%, helderheid {2}%, {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>Tint</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>Tint {0} graden, {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>Alfa</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>Alfa {0}%</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>Rood</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>Groen</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>Blauw</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>Verzadiging</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>Lichtheid</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>Helderheid</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>Kleurkiezer, {0}, rood {1} groen {2} blauw {3} geselecteerd.</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>Kleurkiezer, {0}, rood {1} groen {2} blauw {3} en alfa {4}% geselecteerd.</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>Kies een kleur op het scherm</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>Kleurinvoer: {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>Kleurinvoer: {0}. Naar de volgende set.</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>Vooraf ingestelde kleuren</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>Contrastverhouding {0} op 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>WCAG AA voor normale tekst: {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA groot</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>WCAG AA voor grote tekst: {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>geslaagd</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>niet geslaagd</value>
+  </data>
 </root>

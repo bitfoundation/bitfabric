@@ -7985,4 +7985,16 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>Tilbage til taleopkaldet</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>Vælg det slide, der skal vises</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>Stop automatisk diasshow</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>Start automatisk diasshow</value>
+  </data>
 </root>

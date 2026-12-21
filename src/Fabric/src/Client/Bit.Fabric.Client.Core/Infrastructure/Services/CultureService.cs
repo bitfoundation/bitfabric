@@ -184,7 +184,7 @@ public partial class CultureService
     }
 
     /// <summary>
-    /// Bit.Fabric.Shared is the app's only localized assembly (AppStrings, IdentityStrings, BitBlazorUIStrings); add any other assembly
+    /// Bit.Fabric.Shared is the app's only localized assembly (AppStrings); add any other assembly
     /// that gets its own resx files wherever this is fetched.
     /// </summary>
     private static string GetSatelliteAssemblyUrl(string languageName)

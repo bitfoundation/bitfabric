@@ -1,6 +1,6 @@
 using Bit.Fabric.Server.Api;
-using Bit.Fabric.Server.Api.Features.Identity.Resources;
 using Bit.Fabric.Server.Api.Features.Identity.Services;
+using Bit.Fabric.Server.Api.Resources;
 using Hangfire;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Logging;
@@ -27,7 +27,7 @@ public partial class TestIdentityEmailService : IdentityEmailService
         ServerApiSettings appSettings,
         IBackgroundJobClient backgroundJobClient,
         AppDbContext dbContext,
-        IStringLocalizer<EmailStrings> emailLocalizer,
+        IStringLocalizer<ApiStrings> emailLocalizer,
         IHostEnvironment hostEnvironment,
         HtmlRenderer htmlRenderer,
         IHttpContextAccessor httpContextAccessor,

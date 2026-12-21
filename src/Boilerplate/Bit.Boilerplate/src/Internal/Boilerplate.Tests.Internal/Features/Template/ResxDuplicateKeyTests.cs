@@ -41,8 +41,9 @@ public class ResxDuplicateKeyTests
 
     /// <summary>
     /// The resource families and every locale of each, resolved from disk rather than listed, so a new locale is
-    /// covered the day it is added. <c>EmailStrings</c> is globbed through <c>src/Server/*</c> because the project
-    /// directory carries the generated project's name in every configuration but this one.
+    /// covered the day it is added. Shared's parts of <c>AppStrings</c> live in its feature folders, and
+    /// <c>ApiStrings</c>' are globbed through <c>src/Server/*</c> because the project directory carries the generated
+    /// project's name in every configuration but this one.
     /// </summary>
     private static IEnumerable<string> ResourceFiles()
     {
@@ -50,12 +51,10 @@ public class ResxDuplicateKeyTests
 
         string[] neutralFiles =
         [
-            Path.Combine(templateRoot, "src", "Shared", "Resources", "AppStrings.resx"),
-            Path.Combine(templateRoot, "src", "Shared", "Resources", "IdentityStrings.resx"),
-            Path.Combine(templateRoot, "src", "Shared", "Resources", "BitBlazorUIStrings.resx"),
+            .. SourceFiles(Path.Combine(templateRoot, "src", "Shared"), "*Strings.resx"),
             Path.Combine(templateRoot, "src", "Workbench", "Resources", "WorkbenchStrings.resx"),
-            .. Directory.GetFiles(Path.Combine(templateRoot, "src", "Server"), "EmailStrings.resx", SearchOption.AllDirectories),
-            .. Directory.GetFiles(Path.Combine(templateRoot, "src", "LandingPage"), "*Strings.resx", SearchOption.AllDirectories)
+            .. SourceFiles(Path.Combine(templateRoot, "src", "Server"), "*Strings.resx"),
+            .. SourceFiles(Path.Combine(templateRoot, "src", "LandingPage"), "*Strings.resx")
         ];
 
         foreach (var neutral in neutralFiles)
@@ -68,6 +67,13 @@ public class ResxDuplicateKeyTests
             }
         }
     }
+
+    /// <summary>
+    /// Without what a build wrote under bin and obj, such as the merged <c>AppStrings</c>.
+    /// </summary>
+    private static IEnumerable<string> SourceFiles(string folder, string pattern) =>
+        Directory.GetFiles(folder, pattern, SearchOption.AllDirectories)
+                 .Where(file => Path.GetRelativePath(folder, file).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj") is false);
 
     /// <summary>
     /// The real entries only. Every .resx opens with the ResX schema documentation comment, whose example entries an

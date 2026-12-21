@@ -1,0 +1,129 @@
+<!--
+    [mirror] the merge of a project's *Strings.resx files into one class - keep in sync with:
+    src/Boilerplate/Bit.Boilerplate/src/Strings.targets
+-->
+<Project>
+
+    <!--
+        A project that sets StringsClassName and imports this file gets one class of that name from all of its *Strings.resx files,
+        wherever they sit: a feature keeps its texts in a .resx next to it, and deleting the feature's folder deletes them too.
+        The build merges each language's files into one .resx under obj, so the class and the localizer read one resource, and a key
+        that two files declare fails the build. The class is named, and placed, as if its .resx were in StringsFolder (Resources by default),
+        and StringsPartsExclude leaves out files that stay classes of their own.
+    -->
+    <ItemGroup Condition="'$(StringsClassName)' != ''">
+        <StringsPart Include="**/*Strings.resx;**/*Strings.*.resx" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder);$(StringsPartsExclude)" />
+        <EmbeddedResource Remove="@(StringsPart)" />
+        <None Include="@(StringsPart)" />
+        <None Update="**/*Strings.*.resx" DependentUpon="$([System.Text.RegularExpressions.Regex]::Replace('%(Filename)', '\.[^.]+$', '')).resx" />
+        <Watch Include="@(StringsPart)" />
+    </ItemGroup>
+
+    <UsingTask TaskName="MergeStringsParts" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+        <ParameterGroup>
+            <Parts ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+            <ClassName Required="true" />
+            <Folder Required="true" />
+            <OutputDirectory Required="true" />
+            <Neutral ParameterType="Microsoft.Build.Framework.ITaskItem" Output="true" />
+            <Cultures ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+        </ParameterGroup>
+        <Task>
+            <Using Namespace="System.Collections.Generic" />
+            <Using Namespace="System.IO" />
+            <Using Namespace="System.Linq" />
+            <Using Namespace="System.Text" />
+            <Using Namespace="System.Xml" />
+            <Using Namespace="System.Xml.Linq" />
+            <Code Type="Fragment" Language="cs"><![CDATA[
+var cultures = Parts.Select(part => part.ItemSpec)
+                    .OrderBy(part => Path.GetFileName(part).StartsWith(ClassName + ".") ? 0 : 1)
+                    .ThenBy(part => part, StringComparer.OrdinalIgnoreCase)
+                    .GroupBy(part =>
+                    {
+                        var name = Path.GetFileNameWithoutExtension(part);
+                        var dot = name.IndexOf('.');
+                        return dot < 0 ? "" : name.Substring(dot + 1);
+                    });
+
+Directory.CreateDirectory(OutputDirectory);
+var cultureItems = new List<ITaskItem>();
+
+foreach (var culture in cultures)
+{
+    var firstFileOfKey = new Dictionary<string, string>();
+    var root = new XElement("root");
+
+    foreach (var part in culture)
+    {
+        var document = XDocument.Load(part, LoadOptions.SetLineInfo);
+
+        if (root.HasElements is false)
+        {
+            root.Add(document.Root.Elements("resheader"));
+        }
+
+        foreach (var data in document.Root.Elements("data"))
+        {
+            var key = (string)data.Attribute("name");
+            if (firstFileOfKey.TryGetValue(key, out var firstFile))
+            {
+                Log.LogError(null, "STRINGS001", null, part, ((IXmlLineInfo)data).LineNumber, 0, 0, 0,
+                             "'{0}' is in {1} too. A key of {2} lives in one of its .resx files only.", key, firstFile, ClassName);
+                continue;
+            }
+
+            firstFileOfKey.Add(key, part);
+            root.Add(data);
+        }
+    }
+
+    var fileName = culture.Key == "" ? ClassName + ".resx" : ClassName + "." + culture.Key + ".resx";
+    var path = Path.Combine(OutputDirectory, fileName);
+    var text = root.ToString();
+
+    if (File.Exists(path) is false || File.ReadAllText(path) != text)
+    {
+        File.WriteAllText(path, text, new UTF8Encoding(false));
+    }
+
+    var item = new TaskItem(path);
+    item.SetMetadata("Link", Path.Combine(Folder, fileName));
+
+    if (culture.Key == "")
+        Neutral = item;
+    else
+        cultureItems.Add(item);
+}
+
+Cultures = cultureItems.ToArray();
+]]></Code>
+        </Task>
+    </UsingTask>
+
+    <Target Name="MergeStrings" BeforeTargets="AssignTargetPaths" Condition="'$(StringsClassName)' != ''">
+        <PropertyGroup>
+            <StringsFolder Condition="'$(StringsFolder)' == ''">Resources</StringsFolder>
+            <_StringsNamespace>$(RootNamespace).$(StringsFolder.Replace('\', '.').Replace('/', '.'))</_StringsNamespace>
+        </PropertyGroup>
+
+        <MergeStringsParts Parts="@(StringsPart)" ClassName="$(StringsClassName)" Folder="$(StringsFolder)" OutputDirectory="$(IntermediateOutputPath)Strings">
+            <Output TaskParameter="Neutral" ItemName="_MergedStrings" />
+            <Output TaskParameter="Cultures" ItemName="_MergedCultureStrings" />
+        </MergeStringsParts>
+
+        <!-- No condition on an item's metadata here: the template engine reads such conditions as its own, and drops the item. -->
+        <ItemGroup>
+            <EmbeddedResource Include="@(_MergedStrings)"
+                              Generator="MSBuild:Compile"
+                              StronglyTypedFileName="$(IntermediateOutputPath)$(StringsClassName).Designer.cs"
+                              StronglyTypedLanguage="CSharp"
+                              StronglyTypedNamespace="$(_StringsNamespace)"
+                              StronglyTypedClassName="$(StringsClassName)"
+                              PublicClass="true" />
+            <EmbeddedResource Include="@(_MergedCultureStrings)" />
+            <FileWrites Include="@(_MergedStrings);@(_MergedCultureStrings)" />
+        </ItemGroup>
+    </Target>
+
+</Project>

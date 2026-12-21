@@ -77,7 +77,8 @@ public sealed partial class WorkbenchTextEdits
         if (CanChange is false || KeepsPlaceholders(resource, key, value) is false)
             return false;
 
-        if (WorkbenchFolders.Project is not { } folder || ResxFile(folder, resource, culture) is not { } path || File.Exists(path) is false)
+        if (WorkbenchFolders.Project is not { } folder || NeutralFile(folder, resource, key) is not { } neutral
+            || ResxFile(neutral, culture) is not { } path || File.Exists(path) is false)
             return false;
 
         var fileLock = fileLocks.GetOrAdd(Path.GetFullPath(path), _ => new(1, 1));
@@ -106,7 +107,7 @@ public sealed partial class WorkbenchTextEdits
         }
 
         // The languages that share the file, like the default's other regions, show the text as well.
-        foreach (var (_, sharing) in CultureInfoManager.SupportedCultures.Where(supported => ResxFile(folder, resource, supported.Culture.Name) == path))
+        foreach (var (_, sharing) in CultureInfoManager.SupportedCultures.Where(supported => ResxFile(neutral, supported.Culture.Name) == path))
         {
             edited[(resource, sharing.Name, key)] = value;
         }
@@ -120,20 +121,39 @@ public sealed partial class WorkbenchTextEdits
     /// <summary>Whether a resource has a resx file of the culture's language; true when the project folder isn't on this machine to tell.</summary>
     private static bool HasLanguage(string resource, string culture)
     {
-        return WorkbenchFolders.Project is not { } folder || ResxFile(folder, resource, culture) is { } path && File.Exists(path);
+        return WorkbenchFolders.Project is not { } folder || NeutralFile(folder, resource) is { } neutral && ResxFile(neutral, culture) is { } path && File.Exists(path);
     }
 
-    /// <summary>The resx of a resource in a culture: the neutral file for the default culture's language, otherwise the language's file.</summary>
-    private static string? ResxFile(string projectFolder, string resource, string culture)
+    /// <summary>The neutral resx of a resource, or the one that holds its key, or that a new key goes into.</summary>
+    private static string? NeutralFile(string projectFolder, string resource, string? key = null)
     {
-        if (resources.TryGetValue(resource, out var entry) is false || CultureInfoManager.GetCultureInfo(culture) is not { } info)
+        if (resources.TryGetValue(resource, out var entry) is false)
             return null;
 
-        var folder = Path.Combine(projectFolder, entry.Folder);
+        var file = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder, $"{resource}.resx"));
+
+        return resource is nameof(AppStrings) && key is not null ? AppStringsFile(Path.GetDirectoryName(Path.GetDirectoryName(file))!, key) ?? file : file;
+    }
+
+    /// <summary>AppStrings is built from every *Strings.resx in Shared, a feature's own included, so a key is saved into the file it is in.</summary>
+    private static string? AppStringsFile(string sharedFolder, string key)
+    {
+        var entry = $"<data name=\"{SecurityElement.Escape(key)}\"";
+
+        return Directory.EnumerateFiles(sharedFolder, "*Strings.resx", SearchOption.AllDirectories)
+                        .Where(file => Path.GetRelativePath(sharedFolder, file).Split(Path.DirectorySeparatorChar).Any(part => part is "bin" or "obj") is false)
+                        .FirstOrDefault(file => File.ReadAllText(file).Contains(entry, StringComparison.Ordinal));
+    }
+
+    /// <summary>A culture's resx next to the neutral one: the neutral file itself for the default culture's language.</summary>
+    private static string? ResxFile(string neutralFile, string culture)
+    {
+        if (CultureInfoManager.GetCultureInfo(culture) is not { } info)
+            return null;
 
         return info.TwoLetterISOLanguageName == CultureInfoManager.DefaultCulture.TwoLetterISOLanguageName
-            ? Path.Combine(folder, $"{resource}.resx")
-            : Path.Combine(folder, $"{resource}.{info.TwoLetterISOLanguageName}.resx");
+            ? neutralFile
+            : Path.ChangeExtension(neutralFile, $"{info.TwoLetterISOLanguageName}.resx");
     }
 
     /// <summary>The indexes of a format string's placeholders, or null when the text isn't a valid format string.</summary>

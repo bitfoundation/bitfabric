@@ -1,0 +1,3016 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="AssistantToday" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="AppHomeNow" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="AppHomePerformance" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+  <data name="AppHomeStatus" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} مللي ثانية</value>
+  </data>
+  <data name="AppHomeS" xml:space="preserve">
+    <value>{0} ث</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>أنا أتولى الأمر</value>
+  </data>
+  <data name="MonitoringYourProjects" xml:space="preserve">
+    <value>مشاريعك</value>
+  </data>
+  <data name="MonitoringAddAProject" xml:space="preserve">
+    <value>إضافة مشروع</value>
+  </data>
+  <data name="MonitoringLoadingYourProjects" xml:space="preserve">
+    <value>جارٍ تحميل مشاريعك</value>
+  </data>
+  <data name="MonitoringFirstATeam" xml:space="preserve">
+    <value>أولًا، فريق لمشاريعك</value>
+  </data>
+  <data name="MonitoringFirstATeamHelp" xml:space="preserve">
+    <value>تنتمي مشاريعك إلى فريقك، لذا يراها أيضًا الأشخاص الذين تدعوهم لاحقًا. يمكنك إعادة تسميته في أي وقت.</value>
+  </data>
+  <data name="MonitoringTeamName" xml:space="preserve">
+    <value>اسم الفريق</value>
+  </data>
+  <data name="MonitoringCreateTheTeam" xml:space="preserve">
+    <value>أنشئ الفريق</value>
+  </data>
+  <data name="MonitoringUsersTeam" xml:space="preserve">
+    <value>فريق {0}</value>
+  </data>
+  <data name="MonitoringAddYourFirstApp" xml:space="preserve">
+    <value>أضف تطبيقك الأول</value>
+  </data>
+  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
+    <value>اكتب عنوانه ووافق على bit Fabric في صفحة تسجيل الدخول الخاصة بتطبيقك. وبحكم التصميم، لا تصل بيانات تطبيقك ولا مستخدموه أبدًا إلى bit Fabric.</value>
+  </data>
+  <data name="MonitoringAllProjectsFine" xml:space="preserve">
+    <value>جميع المشاريع ({0}) بخير.</value>
+  </data>
+  <data name="MonitoringProjectsNeedYou" xml:space="preserve">
+    <value>{0} من {1} مشاريع تحتاج إليك.</value>
+  </data>
+  <data name="MonitoringNotWorkingRightNow" xml:space="preserve">
+    <value>لا يعمل الآن: {0}</value>
+  </data>
+  <data name="MonitoringFirstChecksAreRunning" xml:space="preserve">
+    <value>الفحوصات الأولى قيد التشغيل.</value>
+  </data>
+  <data name="MonitoringResponseTime" xml:space="preserve">
+    <value>زمن الاستجابة</value>
+  </data>
+  <data name="MonitoringSlowest5Percent" xml:space="preserve">
+    <value>أبطأ 5%</value>
+  </data>
+  <data name="MonitoringResponseTimeLast24Hours" xml:space="preserve">
+    <value>زمن الاستجابة خلال آخر 24 ساعة</value>
+  </data>
+  <data name="MonitoringCheckedAt" xml:space="preserve">
+    <value>آخر فحص {0}</value>
+  </data>
+  <data name="MonitoringNotCheckedYet" xml:space="preserve">
+    <value>لم يُفحص بعد</value>
+  </data>
+  <data name="MonitoringCacheIgnoresQueryString" xml:space="preserve">
+    <value>ذاكرة تخزين مؤقت تتجاهل سلسلة الاستعلام</value>
+  </data>
+  <data name="MonitoringNeedsReconnecting" xml:space="preserve">
+    <value>يحتاج إلى إعادة الربط</value>
+  </data>
+  <data name="MonitoringFirstChecksRunning" xml:space="preserve">
+    <value>الفحوصات الأولى جارية</value>
+  </data>
+  <data name="MonitoringDown" xml:space="preserve">
+    <value>متوقف</value>
+  </data>
+  <data name="MonitoringSomeFeaturesDoNotWork" xml:space="preserve">
+    <value>بعض الميزات لا تعمل</value>
+  </data>
+  <data name="MonitoringEverythingWorks" xml:space="preserve">
+    <value>كل شيء يعمل</value>
+  </data>
+  <data name="MonitoringNoData" xml:space="preserve">
+    <value>لا توجد بيانات</value>
+  </data>
+  <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
+    <value>تمت الموافقة. يقرأ bit Fabric حالة تطبيقك لأول مرة…</value>
+  </data>
+  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
+    <value>لم تتم إضافة المشروع</value>
+  </data>
+  <data name="MonitoringAddItAgain" xml:space="preserve">
+    <value>أضفه مرة أخرى</value>
+  </data>
+  <data name="MonitoringYourAppAddress" xml:space="preserve">
+    <value>عنوان تطبيقك</value>
+  </data>
+  <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
+    <value>العنوان الذي يفتحه عملاؤك. يعثر bit Fabric على مكان تقرير الحالة الخاص به، ثم يطلب منك الموافقة عليه في صفحة تسجيل الدخول الخاصة بتطبيقك.</value>
+  </data>
+  <data name="MonitoringFindMyApp" xml:space="preserve">
+    <value>ابحث عن تطبيقي</value>
+  </data>
+  <data name="MonitoringFoundApp" xml:space="preserve">
+    <value>تم العثور على {0}</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricVersion" xml:space="preserve">
+    <value>مصنوع باستخدام bit Fabric، الإصدار {0}.</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricUnknownVersion" xml:space="preserve">
+    <value>مصنوع باستخدام bit Fabric، بإصدار لا يمكن تحديده.</value>
+  </data>
+  <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
+    <value>تقرير الحالة الخاص به موجود على خادمه،</value>
+  </data>
+  <data name="MonitoringAlreadyWatched" xml:space="preserve">
+    <value>فريقك يراقبه بالفعل؛ والموافقة مرة أخرى تعيد ربطه.</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>إذا كان بالفعل أحد مشاريع فريقك، فسينضم إلى ذلك المشروع بمجرد موافقتك.</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>كان لدى {0} بالفعل بيئة بالاسم الذي جاءت به هذه البيئة، لذا سُمّيت باسم عنوانها. يمكنك إعادة تسميتها من إعداداتها.</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>يذكر ملف bit.json لهذا التطبيق مشروعًا غير الذي أضفته إليه، لذا فهو في {0}.</value>
+  </data>
+  <data name="MonitoringProjectName" xml:space="preserve">
+    <value>اسم المشروع</value>
+  </data>
+  <data name="MonitoringContinueToApproval" xml:space="preserve">
+    <value>المتابعة إلى الموافقة في تطبيقك</value>
+  </data>
+  <data name="MonitoringApprovalHelp" xml:space="preserve">
+    <value>يطلب منك تطبيقك تسجيل الدخول بالتحقق بخطوتين والموافقة على قراءة سلامته. وبحكم التصميم، لا تصل بياناته ولا مستخدموه أبدًا إلى bit Fabric.</value>
+  </data>
+  <data name="MonitoringNoAppAnswered" xml:space="preserve">
+    <value>لم يستجب أي تطبيق bit Fabric هناك</value>
+  </data>
+  <data name="MonitoringOlderAppUpdate" xml:space="preserve">
+    <value>إذا كان مصنوعًا باستخدام bit Fabric لكنه أقدم، فإن تحديثه يتيح له مشاركة حالته:</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
+    <value>لم يستجب {0}</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
+    <value>تحقق من عدم وجود خطأ إملائي في العنوان، ومن أن التطبيق منشور ويفتح في متصفحك. ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="MonitoringLoadingTheProject" xml:space="preserve">
+    <value>جارٍ تحميل المشروع</value>
+  </data>
+  <data name="MonitoringProjectNotHereAnymore" xml:space="preserve">
+    <value>لم يعد هذا المشروع موجودًا</value>
+  </data>
+  <data name="MonitoringProjectMayHaveBeenRemoved" xml:space="preserve">
+    <value>ربما أزاله أحد أعضاء فريقك.</value>
+  </data>
+  <data name="MonitoringBackToProjects" xml:space="preserve">
+    <value>العودة إلى المشاريع</value>
+  </data>
+  <data name="MonitoringServerLabel" xml:space="preserve">
+    <value>الخادم</value>
+  </data>
+  <data name="MonitoringFromRegions" xml:space="preserve">
+    <value>من {0}</value>
+  </data>
+  <data name="MonitoringCheckedAtTime" xml:space="preserve">
+    <value>آخر فحص {0}</value>
+  </data>
+  <data name="MonitoringDeployedAt" xml:space="preserve">
+    <value>تم النشر {0}</value>
+  </data>
+  <data name="MonitoringOpenTheApp" xml:space="preserve">
+    <value>افتح التطبيق</value>
+  </data>
+  <data name="MonitoringCannotReadHealth" xml:space="preserve">
+    <value>لا يستطيع bit Fabric قراءة حالة هذا التطبيق</value>
+  </data>
+  <data name="MonitoringReconnect" xml:space="preserve">
+    <value>إعادة الربط</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
+    <value>ذاكرة تخزين مؤقت تجيب بدلًا من صفحتك الرئيسية</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePageHelp" xml:space="preserve">
+    <value>طلب bit Fabric الصفحة الرئيسية بسلسلة استعلام لا يستخدمها أحد غيره، ومع ذلك جاءت الإجابة من ذاكرة التخزين المؤقت. ذاكرة التخزين المؤقت لديك تتجاهل سلسلة الاستعلام، لذلك قد تُقدَّم الصفحات إلى الزوار الخطأ.</value>
+  </data>
+  <data name="MonitoringOverview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="MonitoringNoHealthReportYet" xml:space="preserve">
+    <value>لم تتم قراءة أي تقرير حالة بعد.</value>
+  </data>
+  <data name="MonitoringFailing" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="MonitoringDegraded" xml:space="preserve">
+    <value>أداء منخفض</value>
+  </data>
+  <data name="MonitoringWorks" xml:space="preserve">
+    <value>يعمل</value>
+  </data>
+  <data name="MonitoringEveryPartEveryMinute" xml:space="preserve">
+    <value>كل جزء، كل دقيقة</value>
+  </data>
+  <data name="MonitoringTimelineHelp" xml:space="preserve">
+    <value>ارتفاع الشريط هو المدة التي استغرقها الجزء، ولونه يبيّن كيف كان أداؤه. كبّر لترى فحص كل دقيقة، وصغّر لترى الأسابيع. استخدم Ctrl + التمرير أو القرص للتكبير، واسحب جانبيًا للتنقل.</value>
+  </data>
+  <data name="MonitoringHowMuchToShow" xml:space="preserve">
+    <value>مقدار ما يُعرض</value>
+  </data>
+  <data name="MonitoringZoomOut" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
+  <data name="MonitoringZoomIn" xml:space="preserve">
+    <value>تكبير</value>
+  </data>
+  <data name="MonitoringTimelineAriaLabel" xml:space="preserve">
+    <value>المدة التي استغرقها كل جزء من التطبيق على مر الوقت</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorking" xml:space="preserve">
+    <value>بطيء أو يعمل جزئيًا</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnswering" xml:space="preserve">
+    <value>معطّل أو لا يستجيب</value>
+  </data>
+  <data name="MonitoringDeploy" xml:space="preserve">
+    <value>نشر</value>
+  </data>
+  <data name="MonitoringRestart" xml:space="preserve">
+    <value>إعادة تشغيل</value>
+  </data>
+  <data name="MonitoringHomePageRegion" xml:space="preserve">
+    <value>الصفحة الرئيسية · {0}</value>
+  </data>
+  <data name="MonitoringHomePagePastCache" xml:space="preserve">
+    <value>تُطلب الصفحة الرئيسية متجاوزةً أي ذاكرة تخزين مؤقت، لذا فأزمنتها هي أزمنة خادمك نفسه.</value>
+  </data>
+  <data name="MonitoringHealthReport" xml:space="preserve">
+    <value>تقرير الحالة</value>
+  </data>
+  <data name="MonitoringDeploysAndRestarts" xml:space="preserve">
+    <value>عمليات النشر وإعادة التشغيل</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnsweringLower" xml:space="preserve">
+    <value>معطّل أو لا يستجيب</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorkingLower" xml:space="preserve">
+    <value>بطيء أو يعمل جزئيًا</value>
+  </data>
+  <data name="MonitoringWorksLower" xml:space="preserve">
+    <value>يعمل</value>
+  </data>
+  <data name="MonitoringBarMsState" xml:space="preserve">
+    <value>{0} مللي ثانية، {1}</value>
+  </data>
+  <data name="MonitoringBarNoAnswerState" xml:space="preserve">
+    <value>لا استجابة، {0}</value>
+  </data>
+  <data name="MonitoringBarAverageAndSlowest" xml:space="preserve">
+    <value>{0} مللي ثانية في المتوسط، و{1} مللي ثانية الأبطأ</value>
+  </data>
+  <data name="MonitoringBarNoAnswer" xml:space="preserve">
+    <value>لا استجابة</value>
+  </data>
+  <data name="MonitoringBarChecksFailedSlow" xml:space="preserve">
+    <value>{0} فحوصات: {1} فشلت، {2} بطيئة</value>
+  </data>
+  <data name="MonitoringBarChecksAllFine" xml:space="preserve">
+    <value>{0} فحوصات، كلها سليمة</value>
+  </data>
+  <data name="Monitoring6Hours" xml:space="preserve">
+    <value>6 ساعات</value>
+  </data>
+  <data name="Monitoring1Day" xml:space="preserve">
+    <value>يوم واحد</value>
+  </data>
+  <data name="Monitoring3Days" xml:space="preserve">
+    <value>3 أيام</value>
+  </data>
+  <data name="Monitoring2Weeks" xml:space="preserve">
+    <value>أسبوعان</value>
+  </data>
+  <data name="MonitoringBarIsOneMinute" xml:space="preserve">
+    <value>كل شريط فحص واحد، كل دقيقة.</value>
+  </data>
+  <data name="MonitoringBarIs15Minutes" xml:space="preserve">
+    <value>كل شريط يمثل 15 دقيقة من الفحوصات.</value>
+  </data>
+  <data name="MonitoringBarIsAnHour" xml:space="preserve">
+    <value>كل شريط يمثل ساعة من الفحوصات.</value>
+  </data>
+  <data name="MonitoringBarIsHours" xml:space="preserve">
+    <value>كل شريط يمثل {0} ساعات من الفحوصات.</value>
+  </data>
+  <data name="MonitoringHealthReportNotFoundAtAddress" xml:space="preserve">
+    <value>لا يستطيع bit Fabric العثور على تقرير حالة تطبيقك على هذا العنوان.</value>
+  </data>
+  <data name="MonitoringProjectsLimit" xml:space="preserve">
+    <value>يمكن للفريق مراقبة ما يصل إلى {0} مشروعًا.</value>
+  </data>
+  <data name="MonitoringAppDoesNotAcceptApprovals" xml:space="preserve">
+    <value>لا يقبل تسجيل الدخول في تطبيقك الموافقات من التطبيقات الأخرى بعد.</value>
+  </data>
+  <data name="MonitoringApprovalExpired" xml:space="preserve">
+    <value>انتهت صلاحية هذه الموافقة. أضف المشروع مرة أخرى.</value>
+  </data>
+  <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
+    <value>بدأ شخص آخر هذه الموافقة. أضف المشروع مرة أخرى.</value>
+  </data>
+  <data name="MonitoringApprovalDeclined" xml:space="preserve">
+    <value>تم رفض الموافقة في تطبيقك.</value>
+  </data>
+  <data name="MonitoringAppDidNotApprove" xml:space="preserve">
+    <value>لم يوافق تطبيقك على bit Fabric ({0}).</value>
+  </data>
+  <data name="MonitoringApprovalFromDifferentApp" xml:space="preserve">
+    <value>جاءت الموافقة من تطبيق غير الذي طُلبت منه.</value>
+  </data>
+  <data name="MonitoringAppDidNotAcceptApproval" xml:space="preserve">
+    <value>لم يقبل تطبيقك الموافقة ({0}).</value>
+  </data>
+  <data name="MonitoringGroupPlatform" xml:space="preserve">
+    <value>المنصة</value>
+  </data>
+  <data name="MonitoringGroupMessaging" xml:space="preserve">
+    <value>المراسلة</value>
+  </data>
+  <data name="MonitoringGroupIdentity" xml:space="preserve">
+    <value>الهوية</value>
+  </data>
+  <data name="MonitoringGroupAI" xml:space="preserve">
+    <value>الذكاء الاصطناعي</value>
+  </data>
+  <data name="MonitoringGroupIntegrations" xml:space="preserve">
+    <value>التكاملات</value>
+  </data>
+  <data name="MonitoringGroupOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="MonitoringPartsByStatus" xml:space="preserve">
+    <value>أجزاء التطبيق حسب الحالة</value>
+  </data>
+  <data name="MonitoringPartsWork" xml:space="preserve">
+    <value>{0} من {1} أجزاء تعمل</value>
+  </data>
+  <data name="MonitoringReportCheckedAt" xml:space="preserve">
+    <value>فُحص في الساعة {0}</value>
+  </data>
+  <data name="MonitoringReportReadIn" xml:space="preserve">
+    <value>قُرئ التقرير في {0}</value>
+  </data>
+  <data name="MonitoringReportReadInHelp" xml:space="preserve">
+    <value>يستغرق التقرير كله ما يستغرقه أبطأ أجزائه</value>
+  </data>
+  <data name="MonitoringStatShowThem" xml:space="preserve">
+    <value>{0} {1}، اعرضها</value>
+  </data>
+  <data name="MonitoringOnePartNeedsAttention" xml:space="preserve">
+    <value>جزء واحد يحتاج إلى انتباه:</value>
+  </data>
+  <data name="MonitoringPartsNeedAttention" xml:space="preserve">
+    <value>{0} أجزاء تحتاج إلى انتباه:</value>
+  </data>
+  <data name="MonitoringShowThem" xml:space="preserve">
+    <value>اعرضها</value>
+  </data>
+  <data name="MonitoringSearchParts" xml:space="preserve">
+    <value>ابحث في الأسماء والمفاتيح والأوصاف</value>
+  </data>
+  <data name="MonitoringNoPartMatches" xml:space="preserve">
+    <value>لا يوجد جزء مطابق</value>
+  </data>
+  <data name="MonitoringClearTheFilters" xml:space="preserve">
+    <value>امسح عوامل التصفية</value>
+  </data>
+  <data name="MonitoringOfATimeout" xml:space="preserve">
+    <value>من مهلة قدرها {0}</value>
+  </data>
+  <data name="MonitoringVerifiedHelp" xml:space="preserve">
+    <value>يعيد تطبيقك استخدام النتيجة السليمة لهذا الجزء لبضع دقائق، حتى لا يتحول فحصه إلى طلب مدفوع. هذه هي المدة التي استغرقها آخر تشغيل فعلي له.</value>
+  </data>
+  <data name="MonitoringVerifiedAgo" xml:space="preserve">
+    <value>تم التحقق {0}</value>
+  </data>
+  <data name="MonitoringTimeoutShare" xml:space="preserve">
+    <value>نسبة المهلة التي استهلكها الجزء</value>
+  </data>
+  <data name="MonitoringSince" xml:space="preserve">
+    <value>منذ {0}</value>
+  </data>
+  <data name="MonitoringLastChecksOf" xml:space="preserve">
+    <value>آخر {0} فحوصات لـ {1}</value>
+  </data>
+  <data name="MonitoringApproveInTheWindow" xml:space="preserve">
+    <value>وافق على bit Fabric في النافذة التي فُتحت. ستتابع هذه الصفحة من تلقاء نفسها بمجرد أن تفعل.</value>
+  </data>
+  <data name="MonitoringOpenItAgain" xml:space="preserve">
+    <value>افتحها مرة أخرى</value>
+  </data>
+  <data name="MonitoringNotABitApp" xml:space="preserve">
+    <value>لا يذكر {0} أنه تطبيق مصنوع باستخدام قالب bit platform: فمثل هذا التطبيق يخبر بمكان خادمه في /.well-known/bit-app/v1.json.</value>
+  </data>
+  <data name="MonitoringPartsCount" xml:space="preserve">
+    <value>{0} أجزاء</value>
+  </data>
+  <data name="MonitoringNotConfigured" xml:space="preserve">
+    <value>غير مُهيّأ</value>
+  </data>
+  <data name="MonitoringNeedsAttention" xml:space="preserve">
+    <value>يحتاج إلى انتباه</value>
+  </data>
+  <data name="MonitoringAllSystemsOperational" xml:space="preserve">
+    <value>جميع الأنظمة تعمل</value>
+  </data>
+  <data name="MonitoringRunningWithDegradedParts" xml:space="preserve">
+    <value>يعمل مع أجزاء ذات أداء منخفض</value>
+  </data>
+  <data name="MonitoringSomePartsAreFailing" xml:space="preserve">
+    <value>بعض الأجزاء معطّلة</value>
+  </data>
+  <data name="MonitoringEveryPartPassed" xml:space="preserve">
+    <value>اجتاز كل جزء من تطبيقك فحصه.</value>
+  </data>
+  <data name="MonitoringEveryConfiguredPartPassed" xml:space="preserve">
+    <value>اجتاز كل جزء مُهيّأ فحصه. هيّئ الأجزاء المعلَّمة بـ «غير مُهيّأ» في تطبيقك، أو احذف الشيفرة التي تستخدمها.</value>
+  </data>
+  <data name="MonitoringDegradedExplanation" xml:space="preserve">
+    <value>تطبيقك يستجيب، لكن الميزات المعتمدة على الأجزاء أدناه قد تكون بطيئة أو تتعطل. تبقى تفاصيل الأخطاء في تطبيقك.</value>
+  </data>
+  <data name="MonitoringFailingExplanation" xml:space="preserve">
+    <value>الميزات المعتمدة على الأجزاء المعطّلة لا تعمل. تبقى تفاصيل الأخطاء في تطبيقك.</value>
+  </data>
+  <data name="MonitoringJustNow" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="MonitoringSecondsAgo" xml:space="preserve">
+    <value>قبل {0} ثانية</value>
+  </data>
+  <data name="MonitoringMinutesAgo" xml:space="preserve">
+    <value>قبل {0} دقيقة</value>
+  </data>
+  <data name="MonitoringHoursAgo" xml:space="preserve">
+    <value>قبل {0} ساعة</value>
+  </data>
+  <data name="MonitoringLessThanOneMs" xml:space="preserve">
+    <value>&lt;1 مللي ثانية</value>
+  </data>
+  <data name="MonitoringGroupPlatformAbout" xml:space="preserve">
+    <value>ما يعتمد عليه كل طلب: التخزين وقاعدة البيانات والمهام وشبكة الحافة.</value>
+  </data>
+  <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
+    <value>كيف يصل التطبيق إلى الناس: البريد الإلكتروني والرسائل النصية والإشعارات الفورية والاتصال اللحظي.</value>
+  </data>
+  <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
+    <value>مزوّدو تسجيل الدخول الخارجيون والحماية من الروبوتات.</value>
+  </data>
+  <data name="MonitoringGroupAIAbout" xml:space="preserve">
+    <value>النماذج التي تقف وراء روبوت الدردشة والبحث والمكالمات الصوتية.</value>
+  </data>
+  <data name="MonitoringGroupIntegrationsAbout" xml:space="preserve">
+    <value>الخدمات الأخرى التي يستدعيها التطبيق، مثل بوابة الدفع أو الخريطة.</value>
+  </data>
+  <data name="MonitoringOngoingSince" xml:space="preserve">
+    <value>مستمر منذ {0}.</value>
+  </data>
+  <data name="MonitoringOpenTheIncident" xml:space="preserve">
+    <value>فتح الحادثة</value>
+  </data>
+  <data name="MonitoringHistory" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="MonitoringIncidents" xml:space="preserve">
+    <value>الحوادث</value>
+  </data>
+  <data name="MonitoringAlerts" xml:space="preserve">
+    <value>التنبيهات</value>
+  </data>
+  <data name="MonitoringLoadingTheHistory" xml:space="preserve">
+    <value>جارٍ تحميل السجل</value>
+  </data>
+  <data name="MonitoringLast90Days" xml:space="preserve">
+    <value>آخر 90 يومًا</value>
+  </data>
+  <data name="MonitoringBarADayHelp" xml:space="preserve">
+    <value>شريط لكل يوم، بحسب منطقتك الزمنية. اختر يومًا لترى ما حدث.</value>
+  </data>
+  <data name="MonitoringMaintenance" xml:space="preserve">
+    <value>صيانة</value>
+  </data>
+  <data name="MonitoringNotWatchedYet" xml:space="preserve">
+    <value>لم تبدأ المراقبة بعد</value>
+  </data>
+  <data name="MonitoringUptimeValue" xml:space="preserve">
+    <value>مدة التشغيل {0}</value>
+  </data>
+  <data name="MonitoringNothingHappenedThatDay" xml:space="preserve">
+    <value>لم يحدث شيء في ذلك اليوم: عملت كل الأجزاء.</value>
+  </data>
+  <data name="MonitoringNow" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="MonitoringDeployed" xml:space="preserve">
+    <value>تم النشر</value>
+  </data>
+  <data name="MonitoringRestarted" xml:space="preserve">
+    <value>أُعيد التشغيل</value>
+  </data>
+  <data name="MonitoringPartsThatDidNotWork" xml:space="preserve">
+    <value>أجزاء لم تعمل</value>
+  </data>
+  <data name="MonitoringDayNotWatchedYet" xml:space="preserve">
+    <value>{0}، {1}: لم تبدأ المراقبة بعد</value>
+  </data>
+  <data name="MonitoringDayNotInTheReport" xml:space="preserve">
+    <value>{0}، {1}: غير موجود في تقرير التطبيق ذلك اليوم</value>
+  </data>
+  <data name="MonitoringDayDown" xml:space="preserve">
+    <value>{0}، {1}: متوقف لمدة {2}</value>
+  </data>
+  <data name="MonitoringDayDegraded" xml:space="preserve">
+    <value>{0}، {1}: أداء منخفض لمدة {2}</value>
+  </data>
+  <data name="MonitoringDayMaintenance" xml:space="preserve">
+    <value>{0}، {1}: صيانة</value>
+  </data>
+  <data name="MonitoringDayWorkedAllDay" xml:space="preserve">
+    <value>{0}، {1}: عمل طوال اليوم</value>
+  </data>
+  <data name="MonitoringLessThanAMinute" xml:space="preserve">
+    <value>أقل من دقيقة</value>
+  </data>
+  <data name="MonitoringDurationMinutes" xml:space="preserve">
+    <value>{0} دقيقة</value>
+  </data>
+  <data name="MonitoringDurationHours" xml:space="preserve">
+    <value>{0} ساعة</value>
+  </data>
+  <data name="MonitoringDurationHoursMinutes" xml:space="preserve">
+    <value>{0} ساعة و{1} دقيقة</value>
+  </data>
+  <data name="MonitoringDurationDaysHours" xml:space="preserve">
+    <value>{0} يوم و{1} ساعة</value>
+  </data>
+  <data name="MonitoringLoadingTheIncidents" xml:space="preserve">
+    <value>جارٍ تحميل الحوادث</value>
+  </data>
+  <data name="MonitoringNothingToReport" xml:space="preserve">
+    <value>لا شيء للإبلاغ عنه</value>
+  </data>
+  <data name="MonitoringNoIncidentsHelp" xml:space="preserve">
+    <value>عندما يفشل جزء من تطبيقك في فحصين متتاليين، يفتح bit Fabric حادثة هنا من تلقاء نفسه، وينبّه فريقك، ويغلقها بمجرد أن يعود الجزء للعمل.</value>
+  </data>
+  <data name="MonitoringDuringMaintenance" xml:space="preserve">
+    <value>أثناء الصيانة</value>
+  </data>
+  <data name="MonitoringIsOnIt" xml:space="preserve">
+    <value>{0} يتولى الأمر</value>
+  </data>
+  <data name="MonitoringOngoing" xml:space="preserve">
+    <value>مستمرة</value>
+  </data>
+  <data name="MonitoringResolved" xml:space="preserve">
+    <value>تم الحل</value>
+  </data>
+  <data name="MonitoringBeganAfterDeploymentAt" xml:space="preserve">
+    <value>بدأت بعد {0} من عملية نشر جرت في {1}.</value>
+  </data>
+  <data name="MonitoringIMOnItHelp" xml:space="preserve">
+    <value>يوقف التنبيهات التالية، ويُعلم الفريق بأنك تتولى الأمر.</value>
+  </data>
+  <data name="MonitoringByBitFabricInEveryLanguage" xml:space="preserve">
+    <value>من bit Fabric، بكل اللغات</value>
+  </data>
+  <data name="MonitoringBy" xml:space="preserve">
+    <value>بواسطة {0}</value>
+  </data>
+  <data name="MonitoringAddAnUpdate" xml:space="preserve">
+    <value>إضافة تحديث</value>
+  </data>
+  <data name="MonitoringAddAnUpdatePlaceholder" xml:space="preserve">
+    <value>ما وجدته، أو ما تفعله حياله</value>
+  </data>
+  <data name="MonitoringWhereYouAre" xml:space="preserve">
+    <value>أين وصلت</value>
+  </data>
+  <data name="MonitoringPost" xml:space="preserve">
+    <value>نشر</value>
+  </data>
+  <data name="MonitoringWhoWasTold" xml:space="preserve">
+    <value>من تم إبلاغه</value>
+  </data>
+  <data name="MonitoringInvestigating" xml:space="preserve">
+    <value>قيد التحقيق</value>
+  </data>
+  <data name="MonitoringIdentified" xml:space="preserve">
+    <value>تم تحديد السبب</value>
+  </data>
+  <data name="MonitoringMonitoringAFix" xml:space="preserve">
+    <value>مراقبة الإصلاح</value>
+  </data>
+  <data name="MonitoringPush" xml:space="preserve">
+    <value>إشعار فوري</value>
+  </data>
+  <data name="MonitoringSms" xml:space="preserve">
+    <value>رسالة نصية</value>
+  </data>
+  <data name="MonitoringWebhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheAlerts" xml:space="preserve">
+    <value>جارٍ تحميل التنبيهات</value>
+  </data>
+  <data name="MonitoringWhoHearsAboutAnIncident" xml:space="preserve">
+    <value>من يُبلَّغ بالحادثة</value>
+  </data>
+  <data name="MonitoringAlertStepsHelp" xml:space="preserve">
+    <value>تنبيه واحد لكل خطوة، لا سيل من التنبيهات. الضغط على «أنا أتولى الأمر» يوقف الخطوات التي تليه، وكل من وصلته خطوة يُبلَّغ عند انتهاء الحادثة.</value>
+  </data>
+  <data name="MonitoringNobodyHears" xml:space="preserve">
+    <value>لا أحد يُبلَّغ بحوادث هذا المشروع. أضف شخصًا أدناه.</value>
+  </data>
+  <data name="MonitoringAtOnce" xml:space="preserve">
+    <value>فورًا</value>
+  </data>
+  <data name="MonitoringIfNobodyIsOnItYet" xml:space="preserve">
+    <value>إن لم يتولَّ أحد الأمر بعد</value>
+  </data>
+  <data name="MonitoringAddSomeone" xml:space="preserve">
+    <value>إضافة شخص</value>
+  </data>
+  <data name="MonitoringTo" xml:space="preserve">
+    <value>الوجهة</value>
+  </data>
+  <data name="MonitoringWebhookAddress" xml:space="preserve">
+    <value>عنوان Webhook</value>
+  </data>
+  <data name="MonitoringWho" xml:space="preserve">
+    <value>مَن</value>
+  </data>
+  <data name="MonitoringWhen" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="MonitoringANewLaterStep" xml:space="preserve">
+    <value>خطوة لاحقة جديدة</value>
+  </data>
+  <data name="MonitoringWithStep" xml:space="preserve">
+    <value>مع الخطوة {0}</value>
+  </data>
+  <data name="MonitoringWebhookHelp" xml:space="preserve">
+    <value>أنشئ Incoming Webhook في قناتك على Slack أو Discord أو Microsoft Teams، والصق عنوانه هنا.</value>
+  </data>
+  <data name="MonitoringTeamsWebhookHelp" xml:space="preserve">
+    <value>في قناة Teams، افتح Workflows، واختر "Send webhook alerts to a channel" والصق هنا العنوان الذي يعطيك إياه.</value>
+  </data>
+  <data name="MonitoringSendATestAlert" xml:space="preserve">
+    <value>إرسال تنبيه تجريبي</value>
+  </data>
+  <data name="MonitoringSent" xml:space="preserve">
+    <value>أُرسل</value>
+  </data>
+  <data name="MonitoringNoConfirmedEmail" xml:space="preserve">
+    <value>ليس لديه عنوان بريد إلكتروني مؤكد.</value>
+  </data>
+  <data name="MonitoringNoConfirmedPhoneNumber" xml:space="preserve">
+    <value>ليس لديه رقم هاتف مؤكد.</value>
+  </data>
+  <data name="MonitoringAPush" xml:space="preserve">
+    <value>إشعار فوري</value>
+  </data>
+  <data name="MonitoringAnEmail" xml:space="preserve">
+    <value>بريد إلكتروني</value>
+  </data>
+  <data name="MonitoringAnSms" xml:space="preserve">
+    <value>رسالة نصية</value>
+  </data>
+  <data name="MonitoringAWebhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheSettings" xml:space="preserve">
+    <value>جارٍ تحميل الإعدادات</value>
+  </data>
+  <data name="MonitoringTheConnection" xml:space="preserve">
+    <value>الاتصال</value>
+  </data>
+  <data name="MonitoringApprovedBy" xml:space="preserve">
+    <value>وافق عليه</value>
+  </data>
+  <data name="MonitoringApprovedOn" xml:space="preserve">
+    <value>بتاريخ</value>
+  </data>
+  <data name="MonitoringReads" xml:space="preserve">
+    <value>يقرأ</value>
+  </data>
+  <data name="MonitoringAndNothingElse" xml:space="preserve">
+    <value>ولا شيء غيره</value>
+  </data>
+  <data name="MonitoringMadeWith" xml:space="preserve">
+    <value>صُنع باستخدام</value>
+  </data>
+  <data name="MonitoringRunning" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="MonitoringApprovalStopsWorkingHelp" xml:space="preserve">
+    <value>تتوقف الموافقة عن العمل إذا تغيّرت كلمة مرور ذلك الشخص أو فقد صلاحية الاطلاع على تقرير حالة تطبيقك. سيصلك تنبيه، ويمكن لأي شخص في فريقك لديه تلك الصلاحية إعادة ربطه.</value>
+  </data>
+  <data name="MonitoringTheProject" xml:space="preserve">
+    <value>المشروع</value>
+  </data>
+  <data name="MonitoringItsTimeZone" xml:space="preserve">
+    <value>منطقته الزمنية</value>
+  </data>
+  <data name="MonitoringTimeZoneHelp" xml:space="preserve">
+    <value>يبدأ شهر SLA عند منتصف الليل في هذه المنطقة. أما كل الأوقات الأخرى في هذه الصفحات فهي بمنطقتك الزمنية.</value>
+  </data>
+  <data name="MonitoringMaintenanceWindows" xml:space="preserve">
+    <value>فترات الصيانة</value>
+  </data>
+  <data name="MonitoringMaintenanceWindowsHelp" xml:space="preserve">
+    <value>خلال فترة الصيانة يواصل bit Fabric الفحص، لكن لا يُنبَّه أحد ولا يُحتسب شيء ضمن SLA الخاص بك. النشر لا يحتاج إلى فترة صيانة: ينتقل تطبيقك إلى الإصدار الجديد دون أن يتوقف.</value>
+  </data>
+  <data name="MonitoringWhatTheWorkIs" xml:space="preserve">
+    <value>ما العمل المقرر</value>
+  </data>
+  <data name="MonitoringAddAWindow" xml:space="preserve">
+    <value>إضافة فترة</value>
+  </data>
+  <data name="MonitoringYesRemove" xml:space="preserve">
+    <value>نعم، أزل {0}</value>
+  </data>
+  <data name="MonitoringRemove" xml:space="preserve">
+    <value>إزالة {0}</value>
+  </data>
+  <data name="MonitoringSaved" xml:space="preserve">
+    <value>تم الحفظ.</value>
+  </data>
+  <data name="MonitoringEveryWeekday" xml:space="preserve">
+    <value>كل يوم {0}، {1}–{2}</value>
+  </data>
+  <data name="MonitoringIsOnItUpdate" xml:space="preserve">
+    <value>{0} يتولى الأمر.</value>
+  </data>
+  <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
+    <value>الحادثة التي فتحها bit Fabric تُغلق من تلقاء نفسها بمجرد أن تجتاز أجزاؤها فحصين متتاليين.</value>
+  </data>
+  <data name="MonitoringWindowEndsAfterItStarts" xml:space="preserve">
+    <value>يجب أن تنتهي الفترة بعد بدايتها، وأن تنتهي الفترة الأسبوعية خلال الأسبوع نفسه.</value>
+  </data>
+  <data name="MonitoringEachAlertNeedsATarget" xml:space="preserve">
+    <value>يحتاج كل تنبيه إلى عضو في الفريق، أو إلى عنوان Webhook يبدأ بـ https ونوعه.</value>
+  </data>
+  <data name="MonitoringUnknownTimeZone" xml:space="preserve">
+    <value>هذه المنطقة الزمنية غير معروفة.</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostTitle" xml:space="preserve">
+    <value>لم يعد bit Fabric قادرًا على قراءة حالة {0}</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
+    <value>يجب على شخص مسموح له بالاطلاع على تقرير حالته إعادة ربطه.</value>
+  </data>
+  <data name="MonitoringTestAlertTitle" xml:space="preserve">
+    <value>تنبيه تجريبي لـ {0}</value>
+  </data>
+  <data name="MonitoringTestAlertBody" xml:space="preserve">
+    <value>هنا ستصلك تنبيهات bit Fabric بشأن {0}.</value>
+  </data>
+  <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
+    <value>انتهى: {0}</value>
+  </data>
+  <data name="MonitoringAskYourAIAgent" xml:space="preserve">
+    <value>اسأل وكيل الذكاء الاصطناعي الخاص بك: {0}</value>
+  </data>
+  <data name="MonitoringAlertEscalatedBody" xml:space="preserve">
+    <value>لا يزال يفشل بعد {0}، ولم يقل أحد إنه يتولى الأمر.</value>
+  </data>
+  <data name="MonitoringIncidentPartsJoined" xml:space="preserve">
+    <value>فشل {0} أيضًا.</value>
+  </data>
+  <data name="MonitoringIncidentResolvedUpdate" xml:space="preserve">
+    <value>عاد {0} للعمل. استمر ذلك {1}.</value>
+  </data>
+  <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
+    <value>فشل {0} في فحصين متتاليين. بدأ ذلك بعد {1} من عملية نشر.</value>
+  </data>
+  <data name="MonitoringIncidentOpened" xml:space="preserve">
+    <value>فشل {0} في فحصين متتاليين.</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
+    <value>{0} لا يستجيب</value>
+  </data>
+  <data name="MonitoringIncidentTitleStoppedWorking" xml:space="preserve">
+    <value>{0} توقف عن العمل</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotWorkingProperly" xml:space="preserve">
+    <value>{0} لا يعمل بشكل صحيح</value>
+  </data>
+  <data name="MonitoringPartsAnd" xml:space="preserve">
+    <value>{0} و{1}</value>
+  </data>
+  <data name="MonitoringDurationOneDayHours" xml:space="preserve">
+    <value>يوم واحد و{0} ساعة</value>
+  </data>
+  <data name="MonitoringDot" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="MonitoringPartsSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+  <data name="MonitoringAlertProblemFailed" xml:space="preserve">
+    <value>تعذّر الإرسال.</value>
+  </data>
+  <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
+    <value>لا يسمح أي من أجهزته بالإشعارات من bit Fabric.</value>
+  </data>
+  <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
+    <value>عنوان الـ webhook غير صالح.</value>
+  </data>
+  <data name="MonitoringAlertProblemWebhookRefused" xml:space="preserve">
+    <value>أجاب الـ webhook بـ HTTP {0}.</value>
+  </data>
+  <data name="MonitoringWhereYourAppIsCheckedFrom" xml:space="preserve">
+    <value>من أين يُفحص تطبيقك</value>
+  </data>
+  <data name="MonitoringNetworkAbout" xml:space="preserve">
+    <value>يقرأ خادم bit Fabric في ألمانيا تقرير حالة تطبيقك كل دقيقة. ويقيس bitplatform Network كل دقيقة زمن صفحتك الرئيسية من كل موقع تختاره، كما ينتظرها الزائر هناك. ولا يفتح إلا ما يستطيع أي زائر فتحه، لذلك لا تغادر موافقة تطبيقك bit Fabric أبدًا.</value>
+  </data>
+  <data name="MonitoringLocationGermany" xml:space="preserve">
+    <value>ألمانيا</value>
+  </data>
+  <data name="MonitoringGermanyAbout" xml:space="preserve">
+    <value>خادم bit Fabric نفسه، الذي يقرأ تقرير الحالة. يعمل دائمًا.</value>
+  </data>
+  <data name="MonitoringOnTheNetwork" xml:space="preserve">
+    <value>على bitplatform Network</value>
+  </data>
+  <data name="MonitoringLocationWesternNorthAmerica" xml:space="preserve">
+    <value>غرب أمريكا الشمالية</value>
+  </data>
+  <data name="MonitoringLocationEasternNorthAmerica" xml:space="preserve">
+    <value>شرق أمريكا الشمالية</value>
+  </data>
+  <data name="MonitoringLocationWesternEurope" xml:space="preserve">
+    <value>أوروبا الغربية</value>
+  </data>
+  <data name="MonitoringLocationEasternEurope" xml:space="preserve">
+    <value>أوروبا الشرقية</value>
+  </data>
+  <data name="MonitoringLocationAsiaPacific" xml:space="preserve">
+    <value>آسيا والمحيط الهادئ</value>
+  </data>
+  <data name="MonitoringLocationNortheastAsiaPacific" xml:space="preserve">
+    <value>شمال شرق آسيا والمحيط الهادئ</value>
+  </data>
+  <data name="MonitoringLocationSoutheastAsiaPacific" xml:space="preserve">
+    <value>جنوب شرق آسيا والمحيط الهادئ</value>
+  </data>
+  <data name="MonitoringLocationOceania" xml:space="preserve">
+    <value>أوقيانوسيا</value>
+  </data>
+  <data name="MonitoringSaveLocations" xml:space="preserve">
+    <value>حفظ المواقع</value>
+  </data>
+  <data name="MonitoringLocationHelp" xml:space="preserve">
+    <value>الموقع هو المكان الذي يُطلب أن يُجرى منه الفحص. وتذكر كل قراءة مركز البيانات الذي جرت فيه فعلًا، وهو دائمًا تقريبًا في تلك المنطقة.</value>
+  </data>
+  <data name="MonitoringLocationsSaved" xml:space="preserve">
+    <value>تم حفظ المواقع. ستصل قراءاتها الأولى خلال دقيقة أو دقيقتين.</value>
+  </data>
+  <data name="MonitoringNoReadingInTheLastHour" xml:space="preserve">
+    <value>لا توجد قراءة في الساعة الأخيرة بعد.</value>
+  </data>
+  <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
+    <value>{0} من مركز البيانات {1}، {2}</value>
+  </data>
+  <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
+    <value>لا استجابة من مركز البيانات {0}، {1}</value>
+  </data>
+  <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
+    <value>لا يضم bitplatform Network موقعًا كهذا.</value>
+  </data>
+  <data name="MonitoringLoadingTheStatusPage" xml:space="preserve">
+    <value>جارٍ تحميل صفحة الحالة</value>
+  </data>
+  <data name="MonitoringPostOnThePage" xml:space="preserve">
+    <value>النشر على الصفحة</value>
+  </data>
+  <data name="MonitoringWhat" xml:space="preserve">
+    <value>ماذا</value>
+  </data>
+  <data name="MonitoringANewIncident" xml:space="preserve">
+    <value>حادثة جديدة</value>
+  </data>
+  <data name="MonitoringAnAnnouncement" xml:space="preserve">
+    <value>إعلان</value>
+  </data>
+  <data name="MonitoringAnUpdateTo" xml:space="preserve">
+    <value>تحديث لـ: {0}</value>
+  </data>
+  <data name="MonitoringImpact" xml:space="preserve">
+    <value>التأثير</value>
+  </data>
+  <data name="MonitoringOutage" xml:space="preserve">
+    <value>انقطاع</value>
+  </data>
+  <data name="MonitoringWhichParts" xml:space="preserve">
+    <value>أي الأجزاء</value>
+  </data>
+  <data name="MonitoringNoneInParticular" xml:space="preserve">
+    <value>لا جزء بعينه</value>
+  </data>
+  <data name="MonitoringMainLanguageName" xml:space="preserve">
+    <value>{0} (الرئيسية)</value>
+  </data>
+  <data name="MonitoringWhatYouTellTheAppsUsers" xml:space="preserve">
+    <value>ما تقوله لمستخدمي التطبيق</value>
+  </data>
+  <data name="MonitoringDraftOtherLanguagesWithAI" xml:space="preserve">
+    <value>صياغة اللغات الأخرى بالذكاء الاصطناعي</value>
+  </data>
+  <data name="MonitoringTellThePagesFollowers" xml:space="preserve">
+    <value>إبلاغ متابعي الصفحة ({0})</value>
+  </data>
+  <data name="MonitoringReviewADraftHelp" xml:space="preserve">
+    <value>راجع المسودة قبل نشرها. القارئ بلغة لم تكتب بها يرى نص اللغة الرئيسية مع ملاحظة.</value>
+  </data>
+  <data name="MonitoringThePage" xml:space="preserve">
+    <value>الصفحة</value>
+  </data>
+  <data name="MonitoringVisitorsSeeIt" xml:space="preserve">
+    <value>يراها الزوار</value>
+  </data>
+  <data name="MonitoringOnlyYourTeamSeesIt" xml:space="preserve">
+    <value>يراها فريقك فقط</value>
+  </data>
+  <data name="MonitoringMainLanguage" xml:space="preserve">
+    <value>اللغة الرئيسية</value>
+  </data>
+  <data name="MonitoringAlsoWrittenIn" xml:space="preserve">
+    <value>مكتوبة أيضًا بـ</value>
+  </data>
+  <data name="MonitoringNoOtherLanguage" xml:space="preserve">
+    <value>لا لغة أخرى</value>
+  </data>
+  <data name="MonitoringStatusPageWordsHelp" xml:space="preserve">
+    <value>كلمات الصفحة نفسها، مثل «جميع الأنظمة تعمل»، متوفرة بكل لغات bit Fabric، ويختار الزوار لغتهم. أما ما تنشره فيظهر باللغات التي تكتبه بها.</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThem" xml:space="preserve">
+    <value>أجزاء التطبيق كما يعرفها مستخدموك</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
+    <value>يتكوّن كلٌّ منها من فحوص تقرير الحالة: وأي حادثة تخص أحدها تظهر على ذلك الجزء.</value>
+  </data>
+  <data name="MonitoringNameIn" xml:space="preserve">
+    <value>الاسم ({0})</value>
+  </data>
+  <data name="MonitoringNoCheck" xml:space="preserve">
+    <value>بلا فحص</value>
+  </data>
+  <data name="MonitoringAddAPart" xml:space="preserve">
+    <value>إضافة جزء</value>
+  </data>
+  <data name="MonitoringOnYourOwnAddress" xml:space="preserve">
+    <value>على عنوانك الخاص</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUp" xml:space="preserve">
+    <value>لم تُهيَّأ صفحات الحالة على عنوانك الخاص على هذا الخادم بعد. وحتى ذلك الحين، تبقى الصفحة على عنوان bit Fabric.</value>
+  </data>
+  <data name="MonitoringConnect" xml:space="preserve">
+    <value>ربط</value>
+  </data>
+  <data name="MonitoringAddACnameRecord" xml:space="preserve">
+    <value>أضف سجل CNAME لـ {0} يشير إلى {1}. يتحقق Cloudflare منه ويُصدر شهادته، وهذا يستغرق بضع دقائق.</value>
+  </data>
+  <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>لإثبات أن {0} ملكك، أضف سجل TXT هذا حيث تُدار إعدادات DNS لنطاقك، ثم تحقّق مرة أخرى. بعد العثور عليه، ستضيف سجل CNAME.</value>
+  </data>
+  <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>اسم السجل</value>
+  </data>
+  <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>قيمة السجل</value>
+  </data>
+  <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>لم يتم التحقق بعد</value>
+  </data>
+  <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>لا يوجد بعد سجل TXT في {0} يحمل القيمة. قد يستغرق انتشار تغيير DNS بضع دقائق، لذا حاول مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="MonitoringWaitingState" xml:space="preserve">
+    <value>قيد الانتظار: {0}</value>
+  </data>
+  <data name="MonitoringCheckAgain" xml:space="preserve">
+    <value>تحقّق مجددًا</value>
+  </data>
+  <data name="MonitoringDisconnect" xml:space="preserve">
+    <value>فصل</value>
+  </data>
+  <data name="MonitoringFollowersBelongToAddress" xml:space="preserve">
+    <value>يرتبط المتابعون بالعنوان الذي تابعوا منه: ثبّت العنوان قبل أن يبدأ الناس بمتابعة الصفحة.</value>
+  </data>
+  <data name="MonitoringInYourAppAndElsewhere" xml:space="preserve">
+    <value>في تطبيقك وفي أماكن أخرى</value>
+  </data>
+  <data name="MonitoringEmbedLabel" xml:space="preserve">
+    <value>شريط في تطبيقك، يظهر فقط عند وجود مشكلة</value>
+  </data>
+  <data name="MonitoringBadgeLabel" xml:space="preserve">
+    <value>شارة لملف README الخاص بك</value>
+  </data>
+  <data name="MonitoringPosted" xml:space="preserve">
+    <value>تم النشر.</value>
+  </data>
+  <data name="MonitoringAppStatus" xml:space="preserve">
+    <value>حالة {0}</value>
+  </data>
+  <data name="MonitoringStatusPageDescription" xml:space="preserve">
+    <value>هل يعمل {0} الآن، وحوادثه، وآخر 90 يومًا له.</value>
+  </data>
+  <data name="MonitoringFollowing" xml:space="preserve">
+    <value>تتابعها</value>
+  </data>
+  <data name="MonitoringBrowserDidNotAllowNotifications" xml:space="preserve">
+    <value>لم يسمح متصفحك بالإشعارات.</value>
+  </data>
+  <data name="MonitoringAddToHomeScreenFirst" xml:space="preserve">
+    <value>على iPhone أو iPad، أضف هذه الصفحة إلى الشاشة الرئيسية أولًا، ثم افتحها من هناك.</value>
+  </data>
+  <data name="MonitoringGetNotified" xml:space="preserve">
+    <value>تلقَّ الإشعارات</value>
+  </data>
+  <data name="MonitoringGoTo" xml:space="preserve">
+    <value>الانتقال إلى {0}</value>
+  </data>
+  <data name="MonitoringCheckedEveryMinuteLastAt" xml:space="preserve">
+    <value>يُفحص كل دقيقة · آخر مرة {0}</value>
+  </data>
+  <data name="MonitoringEveryPartOf" xml:space="preserve">
+    <value>كل أجزاء {0}</value>
+  </data>
+  <data name="MonitoringUptimeOverTheLast90Days" xml:space="preserve">
+    <value>مدة التشغيل خلال آخر 90 يومًا</value>
+  </data>
+  <data name="MonitoringPart90Days" xml:space="preserve">
+    <value>{0}، 90 يومًا</value>
+  </data>
+  <data name="Monitoring90DaysAgo" xml:space="preserve">
+    <value>قبل 90 يومًا</value>
+  </data>
+  <data name="MonitoringUptimePercent" xml:space="preserve">
+    <value>مدة تشغيل {0}</value>
+  </data>
+  <data name="MonitoringOperational" xml:space="preserve">
+    <value>يعمل</value>
+  </data>
+  <data name="MonitoringUptime90Days" xml:space="preserve">
+    <value>مدة التشغيل، 90 يومًا</value>
+  </data>
+  <data name="MonitoringTypicalResponseTime" xml:space="preserve">
+    <value>زمن الاستجابة المعتاد</value>
+  </data>
+  <data name="MonitoringForVisitors" xml:space="preserve">
+    <value>للزوار</value>
+  </data>
+  <data name="MonitoringForVisitorsHelp" xml:space="preserve">
+    <value>الصفحة الرئيسية كما يحصل عليها الزوار، عبر ذاكرة التخزين المؤقت أمام تطبيقك.</value>
+  </data>
+  <data name="MonitoringServerTime" xml:space="preserve">
+    <value>الخادم</value>
+  </data>
+  <data name="MonitoringHomePageForVisitors" xml:space="preserve">
+    <value>الصفحة الرئيسية للزوار</value>
+  </data>
+  <data name="MonitoringTypicalForVisitors" xml:space="preserve">
+    <value>المعتاد للزوار</value>
+  </data>
+  <data name="MonitoringTypicalServerTime" xml:space="preserve">
+    <value>زمن الخادم المعتاد</value>
+  </data>
+  <data name="MonitoringConnectedVisitorsAndServer" xml:space="preserve">
+    <value>{0} للزوار ({1} للخادم)</value>
+  </data>
+  <data name="MonitoringPastIncidents" xml:space="preserve">
+    <value>الحوادث السابقة</value>
+  </data>
+  <data name="MonitoringNoIncidents" xml:space="preserve">
+    <value>لا حوادث.</value>
+  </data>
+  <data name="MonitoringOtherWaysToFollow" xml:space="preserve">
+    <value>طرق أخرى للمتابعة</value>
+  </data>
+  <data name="MonitoringMaintenanceCalendar" xml:space="preserve">
+    <value>تقويم الصيانة</value>
+  </data>
+  <data name="MonitoringContactSupport" xml:space="preserve">
+    <value>التواصل مع الدعم</value>
+  </data>
+  <data name="MonitoringTimesAreIn" xml:space="preserve">
+    <value>الأوقات بتوقيت {0}.</value>
+  </data>
+  <data name="MonitoringWatchedBy" xml:space="preserve">
+    <value>مراقَب بواسطة</value>
+  </data>
+  <data name="MonitoringSomePartsAreDown" xml:space="preserve">
+    <value>بعض الأجزاء متوقفة</value>
+  </data>
+  <data name="MonitoringSomePartsAreNotWorkingProperly" xml:space="preserve">
+    <value>بعض الأجزاء لا تعمل بشكل صحيح</value>
+  </data>
+  <data name="MonitoringWeCannotCheckRightNow" xml:space="preserve">
+    <value>لا يمكننا التحقق الآن</value>
+  </data>
+  <data name="MonitoringUnderMaintenance" xml:space="preserve">
+    <value>قيد الصيانة</value>
+  </data>
+  <data name="MonitoringDayNoData" xml:space="preserve">
+    <value>{0}، {1}: لا توجد بيانات</value>
+  </data>
+  <data name="MonitoringDayOutageMinutes" xml:space="preserve">
+    <value>{0}، {1}: انقطاع لمدة {2} دقيقة</value>
+  </data>
+  <data name="MonitoringDayDegradedMinutes" xml:space="preserve">
+    <value>{0}، {1}: أداء منخفض لمدة {2} دقيقة</value>
+  </data>
+  <data name="MonitoringDayNoIncidents" xml:space="preserve">
+    <value>{0}، {1}: لا حوادث</value>
+  </data>
+  <data name="MonitoringComponentWebsiteAndApp" xml:space="preserve">
+    <value>الموقع والتطبيق</value>
+  </data>
+  <data name="MonitoringComponentSignIn" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
+    <value>البريد الإلكتروني والرسائل النصية والإشعارات</value>
+  </data>
+  <data name="MonitoringComponentAIAssistant" xml:space="preserve">
+    <value>مساعد الذكاء الاصطناعي</value>
+  </data>
+  <data name="MonitoringComponentConnectedServices" xml:space="preserve">
+    <value>الخدمات المتصلة</value>
+  </data>
+  <data name="MonitoringInvalidStatusPageAddress" xml:space="preserve">
+    <value>يتكوّن العنوان من أحرف لاتينية صغيرة وأرقام وشرطات فقط.</value>
+  </data>
+  <data name="MonitoringStatusPageAddressTaken" xml:space="preserve">
+    <value>هناك صفحة حالة أخرى تستخدم هذا العنوان.</value>
+  </data>
+  <data name="MonitoringStatusPageNeedsALanguage" xml:space="preserve">
+    <value>تحتاج الصفحة إلى لغة واحدة على الأقل.</value>
+  </data>
+  <data name="MonitoringComponentNeedsAName" xml:space="preserve">
+    <value>يحتاج كل جزء إلى اسم باللغة الرئيسية للصفحة.</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUpOnServer" xml:space="preserve">
+    <value>لم تُهيَّأ صفحات الحالة على عنوانك الخاص على هذا الخادم بعد.</value>
+  </data>
+  <data name="MonitoringUseYourOwnHostName" xml:space="preserve">
+    <value>استخدم اسم مضيف خاصًا بك، مثل status.yourapp.com.</value>
+  </data>
+  <data name="MonitoringHostNameTaken" xml:space="preserve">
+    <value>هناك صفحة حالة أخرى تستخدم اسم المضيف هذا.</value>
+  </data>
+  <data name="MonitoringWriteInTheMainLanguage" xml:space="preserve">
+    <value>اكتبه باللغة الرئيسية للصفحة على الأقل.</value>
+  </data>
+  <data name="MonitoringDraftingNeedsAI" xml:space="preserve">
+    <value>تتطلب الصياغة بلغات أخرى تهيئة الذكاء الاصطناعي على هذا الخادم.</value>
+  </data>
+  <data name="MonitoringCloudflareRefusedHostName" xml:space="preserve">
+    <value>لم يقبل Cloudflare اسم المضيف: {0}</value>
+  </data>
+  <data name="MonitoringFeedDescription" xml:space="preserve">
+    <value>حوادث {0} وإعلاناته</value>
+  </data>
+  <data name="MonitoringSummaryAllSystemsOperational" xml:space="preserve">
+    <value>جميع الأنظمة تعمل</value>
+  </data>
+  <data name="MonitoringMaintenanceOf" xml:space="preserve">
+    <value>صيانة {0}</value>
+  </data>
+  <data name="MonitoringComponentName" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="MonitoringHostnameActive" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="MonitoringSla" xml:space="preserve">
+    <value>SLA</value>
+  </data>
+  <data name="MonitoringSlaLoading" xml:space="preserve">
+    <value>جارٍ تحميل SLA</value>
+  </data>
+  <data name="MonitoringSlaPdfOf" xml:space="preserve">
+    <value>PDF لشهر {0}</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityInSoFar" xml:space="preserve">
+    <value>التوفّر في {0} حتى الآن</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityIn" xml:space="preserve">
+    <value>التوفّر في {0}</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYetHelp" xml:space="preserve">
+    <value>لم يُحتسب شيء بعد: لم يراقب bit Fabric تطبيقك هذا الشهر.</value>
+  </data>
+  <data name="MonitoringSlaMeetsYourPromise" xml:space="preserve">
+    <value>يفي بالتزامك البالغ {0}</value>
+  </data>
+  <data name="MonitoringSlaBelowYourPromise" xml:space="preserve">
+    <value>أقل من التزامك البالغ {0}</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAffordThisMonth" xml:space="preserve">
+    <value>وقت التوقف المتبقي لك هذا الشهر</value>
+  </data>
+  <data name="MonitoringSlaDowntimeLeftOverThatMonth" xml:space="preserve">
+    <value>وقت التوقف الذي تبقّى في ذلك الشهر</value>
+  </data>
+  <data name="MonitoringSlaErrorBudgetLeft" xml:space="preserve">
+    <value>ما تبقّى من ميزانية الأخطاء</value>
+  </data>
+  <data name="MonitoringSlaUsedOf" xml:space="preserve">
+    <value>استُخدم {0} من {1}</value>
+  </data>
+  <data name="MonitoringSlaServiceCredit" xml:space="preserve">
+    <value>رصيد الخدمة</value>
+  </data>
+  <data name="MonitoringSlaCreditBack" xml:space="preserve">
+    <value>استرداد {0}%</value>
+  </data>
+  <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
+    <value>أقل من {0} وفق عقدك</value>
+  </data>
+  <data name="MonitoringSlaNoCredit" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="MonitoringSlaCreditsNotSet" xml:space="preserve">
+    <value>لم تُحدَّد أرصدة عقدك</value>
+  </data>
+  <data name="MonitoringSlaAboveEveryTier" xml:space="preserve">
+    <value>فوق كل مستويات عقدك</value>
+  </data>
+  <data name="MonitoringSlaLast12Months" xml:space="preserve">
+    <value>آخر 12 شهرًا</value>
+  </data>
+  <data name="MonitoringSlaMonthsAriaLabel" xml:space="preserve">
+    <value>التوفّر لكل شهر مقارنةً بالتزامك</value>
+  </data>
+  <data name="MonitoringSlaMonthNotWatched" xml:space="preserve">
+    <value>{0}: بلا مراقبة</value>
+  </data>
+  <data name="MonitoringSlaMonthAvailability" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MonitoringSlaMonthsHelp" xml:space="preserve">
+    <value>الخط المتقطع هو التزامك. اختر شهرًا لترى تقريره.</value>
+  </data>
+  <data name="MonitoringSlaHowItsCounted" xml:space="preserve">
+    <value>كيف يُحتسب</value>
+  </data>
+  <data name="MonitoringSlaHowItsCountedHelp" xml:space="preserve">
+    <value>تُحتسب كل دقيقة من الشهر، باستثناء الصيانة التي أعلنتها، والوقت الذي سبق مراقبة bit Fabric لتطبيقك، والوقت الذي تعذّرت فيه قراءة حالة تطبيقك. يبدأ الشهر عند منتصف الليل بحسب المنطقة الزمنية للمشروع، {0}.</value>
+  </data>
+  <data name="MonitoringSlaAppDownCountsInFull" xml:space="preserve">
+    <value>التطبيق متوقف: يُحتسب كاملًا</value>
+  </data>
+  <data name="MonitoringSlaPartFailingCountsAs" xml:space="preserve">
+    <value>تعطّل جزء بينما يعمل الباقي يُحتسب بنسبة</value>
+  </data>
+  <data name="MonitoringSlaSlowCountsAs" xml:space="preserve">
+    <value>البطء مع استمرار العمل يُحتسب بنسبة</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceDoesntCount" xml:space="preserve">
+    <value>الصيانة المُعلنة: لا تُحتسب</value>
+  </data>
+  <data name="MonitoringSlaFormula" xml:space="preserve">
+    <value>التوفّر = (المحتسب − الانقطاع − {0} × الجزئي − {1} × البطء) ÷ المحتسب</value>
+  </data>
+  <data name="MonitoringSlaMonthMinutes" xml:space="preserve">
+    <value>{0}: {1} محتسبة، {2} انقطاع، {3} انقطاع جزئي، {4} بطء.</value>
+  </data>
+  <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
+    <value>يحتسب Atlassian Statuspage وGitHub الانقطاع الجزئي بنسبة 30%. لا يستطيع تقرير حالة تطبيقك بعدُ التمييز بين البطء والعمل الطبيعي، لذا لا يُحتسب شيء بطيئًا حاليًا. وأيًّا كان ما تختاره، فإنه يُطبع في كل تقرير.</value>
+  </data>
+  <data name="MonitoringSlaEachPartIn" xml:space="preserve">
+    <value>كل جزء من تطبيقك في {0}</value>
+  </data>
+  <data name="MonitoringSlaPartAsYourAppCallsIt" xml:space="preserve">
+    <value>الجزء، كما يسمّيه تطبيقك</value>
+  </data>
+  <data name="MonitoringSlaAvailability" xml:space="preserve">
+    <value>التوفّر</value>
+  </data>
+  <data name="MonitoringSlaDown" xml:space="preserve">
+    <value>الانقطاع</value>
+  </data>
+  <data name="MonitoringSlaPartly" xml:space="preserve">
+    <value>جزئي</value>
+  </data>
+  <data name="MonitoringSlaAsAWhole" xml:space="preserve">
+    <value>{0}، ككل</value>
+  </data>
+  <data name="MonitoringSlaPartsHelp" xml:space="preserve">
+    <value>يكون الجزء منقطعًا ما دام متعطلًا وما دام تطبيقك كله متوقفًا، ومنقطعًا جزئيًا ما دام يبلّغ عن مشكلة لكنه يعمل.</value>
+  </data>
+  <data name="MonitoringSlaServiceCreditsHelp" xml:space="preserve">
+    <value>ما تعيده عندما يقصر شهر عن التزامك، كما ينص عقدك. يعرضه التقرير لعميلك.</value>
+  </data>
+  <data name="MonitoringSlaBelowInPercent" xml:space="preserve">
+    <value>أقل من (%)</value>
+  </data>
+  <data name="MonitoringSlaBackInPercent" xml:space="preserve">
+    <value>الاسترداد (%)</value>
+  </data>
+  <data name="MonitoringSlaAddATier" xml:space="preserve">
+    <value>إضافة مستوى</value>
+  </data>
+  <data name="MonitoringSlaNoCreditsYet" xml:space="preserve">
+    <value>لا شيء بعد. أضف أرصدة عقدك، وسيذكر كل تقرير المستوى الذي يقع فيه الشهر.</value>
+  </data>
+  <data name="MonitoringSlaBelow" xml:space="preserve">
+    <value>أقل من {0}</value>
+  </data>
+  <data name="MonitoringSlaChangeTheCredits" xml:space="preserve">
+    <value>تغيير الأرصدة</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOf" xml:space="preserve">
+    <value>ما استُبعد من {0}</value>
+  </data>
+  <data name="MonitoringSlaNoMaintenanceThisMonth" xml:space="preserve">
+    <value>لا صيانة هذا الشهر.</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceLeftOut" xml:space="preserve">
+    <value>من {0} إلى {1} · استُبعد {2}</value>
+  </data>
+  <data name="MonitoringSlaNoReading" xml:space="preserve">
+    <value>{0} دون قراءة لحالة تطبيقك، مثل الوقت الذي احتاج فيه إلى إعادة الربط.</value>
+  </data>
+  <data name="MonitoringSlaBeforeWatched" xml:space="preserve">
+    <value>{0} قبل أن يبدأ bit Fabric مراقبة تطبيقك.</value>
+  </data>
+  <data name="MonitoringDurationDays" xml:space="preserve">
+    <value>{0} يوم</value>
+  </data>
+  <data name="MonitoringSlaPdfTitle" xml:space="preserve">
+    <value>{0}: تقرير SLA لشهر {1}</value>
+  </data>
+  <data name="MonitoringSlaPdfFooter" xml:space="preserve">
+    <value>أعدّه bit Fabric في {0}، {1} · bitfabric.co</value>
+  </data>
+  <data name="MonitoringSlaPdfPage" xml:space="preserve">
+    <value>صفحة {0}</value>
+  </data>
+  <data name="MonitoringSlaReport" xml:space="preserve">
+    <value>تقرير SLA</value>
+  </data>
+  <data name="MonitoringSlaSoFar" xml:space="preserve">
+    <value>{0}، حتى الآن</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthRuns" xml:space="preserve">
+    <value>{0}. يمتد الشهر من منتصف ليل {1} إلى منتصف ليل {2}، {3}.</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYet" xml:space="preserve">
+    <value>لم يُحتسب شيء بعد</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAfford" xml:space="preserve">
+    <value>وقت التوقف المتبقي لك</value>
+  </data>
+  <data name="MonitoringSlaPdfFormula" xml:space="preserve">
+    <value>التوفّر = (المحتسب − الانقطاع − {0} × الانقطاع الجزئي − {1} × البطء) ÷ المحتسب</value>
+  </data>
+  <data name="MonitoringSlaPdfHowItsCounted" xml:space="preserve">
+    <value>تُحتسب كل دقيقة من الشهر، باستثناء الصيانة التي أعلنتها، والوقت الذي سبق مراقبة bit Fabric لتطبيقك، والوقت الذي تعذّرت فيه قراءة حالة تطبيقك. يُحتسب توقف التطبيق كاملًا؛ ويُحتسب تعطّل جزء بينما يعمل الباقي انقطاعًا بنسبة {0}%؛ ويُحتسب البطء مع استمرار العمل بنسبة {1}%.</value>
+  </data>
+  <data name="MonitoringSlaPdfThisMonth" xml:space="preserve">
+    <value>هذا الشهر: {0} محتسبة، {1} انقطاع، {2} انقطاع جزئي، {3} بطء.</value>
+  </data>
+  <data name="MonitoringSlaEachPart" xml:space="preserve">
+    <value>كل جزء من تطبيقك</value>
+  </data>
+  <data name="MonitoringSlaPartlyDown" xml:space="preserve">
+    <value>انقطاع جزئي</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthsHelp" xml:space="preserve">
+    <value>الخط المتقطع هو التزامك البالغ {0}؛ والشهر الفارغ شهر لم يراقبه bit Fabric.</value>
+  </data>
+  <data name="MonitoringSlaPdfNoCredits" xml:space="preserve">
+    <value>لم يُحدَّد أي منها. يمكن للمالك إضافتها في علامة تبويب SLA الخاصة بالمشروع.</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOfTheCount" xml:space="preserve">
+    <value>ما استُبعد من الاحتساب</value>
+  </data>
+  <data name="MonitoringSlaPdfMaintenanceLeftOut" xml:space="preserve">
+    <value>من {0} إلى {1}، {2} · استُبعد {3}</value>
+  </data>
+  <data name="MonitoringSlaInvalidTarget" xml:space="preserve">
+    <value>التعهّد نسبة مئوية أكبر من 0 وأقل من 100.</value>
+  </data>
+  <data name="MonitoringSlaInvalidWeight" xml:space="preserve">
+    <value>يتراوح الوزن بين لا شيء من الدقيقة والدقيقة كاملة.</value>
+  </data>
+  <data name="MonitoringSlaInvalidCredits" xml:space="preserve">
+    <value>يعيد كل رصيد أكثر من 0% وبحدّ أقصى 100% تحت نسبة التوفّر الخاصة به، وبحدّ أقصى {0} أرصدة.</value>
+  </data>
+  <data name="MonitoringSlaMonthOutOfRange" xml:space="preserve">
+    <value>يغطي تقرير SLA شهرًا واحدًا من آخر {0} شهرًا.</value>
+  </data>
+  <data name="MonitoringAnotherSiteOfYoursSuchAsAWordPress" xml:space="preserve">
+    <value>موقع آخر لديك، مثل مدونة WordPress؟ أضفه إلى إعداد HealthChecks:Websites في تطبيق bit الخاص بك، وسيراقبه bit Fabric مع تطبيقك.</value>
+  </data>
+  <data name="MonitoringScans" xml:space="preserve">
+    <value>الفحوصات</value>
+  </data>
+  <data name="MonitoringScanSecurity" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="MonitoringScanSeo" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificate" xml:space="preserve">
+    <value>النطاق والشهادة</value>
+  </data>
+  <data name="MonitoringScanPerformance" xml:space="preserve">
+    <value>الأداء</value>
+  </data>
+  <data name="MonitoringScanAccessibility" xml:space="preserve">
+    <value>إمكانية الوصول</value>
+  </data>
+  <data name="MonitoringScanSecurityAbout" xml:space="preserve">
+    <value>الترويسات وملفات تعريف الارتباط وHTTPS وأجزاء تطبيقك التي يجب أن تطلب تسجيل الدخول.</value>
+  </data>
+  <data name="MonitoringScanSeoAbout" xml:space="preserve">
+    <value>صفحتك الرئيسية وما يصل إلى 10 صفحات من خريطة موقعك، كما يقرؤها محرك البحث.</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificateAbout" xml:space="preserve">
+    <value>متى تنتهي شهادات TLS الخاصة بك وتسجيل نطاقك.</value>
+  </data>
+  <data name="MonitoringScansRunNow" xml:space="preserve">
+    <value>شغّل الفحوصات الآن</value>
+  </data>
+  <data name="MonitoringScansRunAgainIn" xml:space="preserve">
+    <value>يمكنك تشغيلها مجددًا بعد {0} دقيقة.</value>
+  </data>
+  <data name="MonitoringScansRunNowLimit" xml:space="preserve">
+    <value>تعمل الفحوصات اليدوية مرة واحدة على الأكثر كل {0} دقيقة. حاول مجددًا بعد {1} دقيقة.</value>
+  </data>
+  <data name="MonitoringScansStarted" xml:space="preserve">
+    <value>بدأت الفحوصات. ستظهر نتائجها هنا خلال بضع دقائق.</value>
+  </data>
+  <data name="MonitoringScansLoading" xml:space="preserve">
+    <value>جارٍ تحميل الفحوصات</value>
+  </data>
+  <data name="MonitoringScanNotRun" xml:space="preserve">
+    <value>لم يُشغَّل</value>
+  </data>
+  <data name="MonitoringScanNotRunYet" xml:space="preserve">
+    <value>لم يُشغَّل بعد</value>
+  </data>
+  <data name="MonitoringScanQueued" xml:space="preserve">
+    <value>في انتظار التشغيل</value>
+  </data>
+  <data name="MonitoringScanRunning" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="MonitoringScanCouldNotReach" xml:space="preserve">
+    <value>تعذّر على bit Fabric الوصول إلى تطبيقك</value>
+  </data>
+  <data name="MonitoringScanCouldNotReachHelp" xml:space="preserve">
+    <value>لم يستجب لخادم bit Fabric في ألمانيا. سيحاول الفحص التالي مجددًا.</value>
+  </data>
+  <data name="MonitoringScanDidNotFinish" xml:space="preserve">
+    <value>لم ينتهِ هذا الفحص. سيُشغَّل مجددًا مع الفحص التالي.</value>
+  </data>
+  <data name="MonitoringScanTriggerDeployment" xml:space="preserve">
+    <value>بعد نشر {0}</value>
+  </data>
+  <data name="MonitoringScanTriggerDeploymentNoVersion" xml:space="preserve">
+    <value>بعد نشر</value>
+  </data>
+  <data name="MonitoringScanTriggerWeekly" xml:space="preserve">
+    <value>فحص أسبوعي</value>
+  </data>
+  <data name="MonitoringScanTriggerManual" xml:space="preserve">
+    <value>تشغيل يدوي</value>
+  </data>
+  <data name="MonitoringScanTriggerConnected" xml:space="preserve">
+    <value>أول فحص بعد الاتصال</value>
+  </data>
+  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="MonitoringScanExpired" xml:space="preserve">
+    <value>منتهية</value>
+  </data>
+  <data name="MonitoringScanDaysLeftHelp" xml:space="preserve">
+    <value>الأيام المتبقية حتى انتهاء أول شهاداتك وتسجيلات نطاقاتك.</value>
+  </data>
+  <data name="MonitoringScanGradeHelp" xml:space="preserve">
+    <value>يُقيَّم من A+ إلى F بالطريقة التي يقيّم بها Mozilla Observatory المواقع.</value>
+  </data>
+  <data name="MonitoringScanScoreHelp" xml:space="preserve">
+    <value>من 100.</value>
+  </data>
+  <data name="MonitoringScanUrgent" xml:space="preserve">
+    <value>عاجل</value>
+  </data>
+  <data name="MonitoringScanImportant" xml:space="preserve">
+    <value>مهم</value>
+  </data>
+  <data name="MonitoringScanImprovement" xml:space="preserve">
+    <value>تحسين</value>
+  </data>
+  <data name="MonitoringScanFindings" xml:space="preserve">
+    <value>ما يجب إصلاحه، الأكثر إلحاحًا أولًا</value>
+  </data>
+  <data name="MonitoringScanNoFindings" xml:space="preserve">
+    <value>لا شيء يحتاج إلى إصلاح. أحسنت.</value>
+  </data>
+  <data name="MonitoringScanNoFindingsYet" xml:space="preserve">
+    <value>بمجرد تشغيل الفحوصات، سيظهر هنا ما يجب إصلاحه.</value>
+  </data>
+  <data name="MonitoringScanWhyItMatters" xml:space="preserve">
+    <value>لماذا يهم ذلك</value>
+  </data>
+  <data name="MonitoringScanTheFix" xml:space="preserve">
+    <value>الإصلاح</value>
+  </data>
+  <data name="MonitoringScanSeenAt" xml:space="preserve">
+    <value>أين رآه bit Fabric</value>
+  </data>
+  <data name="MonitoringScanPromptCopied" xml:space="preserve">
+    <value>تم النسخ. الصقها لوكيل الذكاء الاصطناعي في مشروعك.</value>
+  </data>
+  <data name="MonitoringScanThisIsWrong" xml:space="preserve">
+    <value>هذا خطأ</value>
+  </data>
+  <data name="MonitoringScanReportedWrong" xml:space="preserve">
+    <value>تم الإبلاغ عنه كخطأ. شكرًا لك، سيطّلع عليه فريق bit Fabric.</value>
+  </data>
+  <data name="MonitoringScanFixEverything" xml:space="preserve">
+    <value>أصلح كل شيء</value>
+  </data>
+  <data name="MonitoringScanFixEverythingHelp" xml:space="preserve">
+    <value>مطالبة واحدة لوكيل الذكاء الاصطناعي لديك تصلح كل مشكلة بالترتيب، الأكثر إلحاحًا أولًا، ثم تشغّل البناء والاختبارات وتلخّص ما غيّرته.</value>
+  </data>
+  <data name="MonitoringScanPastRuns" xml:space="preserve">
+    <value>التشغيلات السابقة</value>
+  </data>
+  <data name="MonitoringScanNoPastRuns" xml:space="preserve">
+    <value>لم يُشغَّل أي فحص بعد.</value>
+  </data>
+  <data name="MonitoringScanFindingsCount" xml:space="preserve">
+    <value>{0} للإصلاح</value>
+  </data>
+  <data name="MonitoringScanShowFindings" xml:space="preserve">
+    <value>اعرض ما وجده</value>
+  </data>
+  <data name="MonitoringScanHideFindings" xml:space="preserve">
+    <value>أخفِ ما وجده</value>
+  </data>
+  <data name="MonitoringScanColumnScan" xml:space="preserve">
+    <value>الفحص</value>
+  </data>
+  <data name="MonitoringScanColumnWhen" xml:space="preserve">
+    <value>متى</value>
+  </data>
+  <data name="MonitoringScanColumnWhy" xml:space="preserve">
+    <value>سبب التشغيل</value>
+  </data>
+  <data name="MonitoringScanColumnResult" xml:space="preserve">
+    <value>النتيجة</value>
+  </data>
+  <data name="MonitoringScanSettings" xml:space="preserve">
+    <value>متى يفحص bit Fabric</value>
+  </data>
+  <data name="MonitoringScanAfterDeploymentsHelp" xml:space="preserve">
+    <value>يرى bit Fabric كل نشر جديد لديك في فحص السلامة الذي يقرؤه طوال الوقت. اسمح له، وسيشغّل هذه الفحوصات على كل نشر بعد دقيقتين تقريبًا من بدئه.</value>
+  </data>
+  <data name="MonitoringScanWeeklyHelp" xml:space="preserve">
+    <value>يتراجع الأمان وتحسين محركات البحث حتى من دون نشر: تنتهي شهادة، أو تفقد صفحة وصفها.</value>
+  </data>
+  <data name="MonitoringScanReadsOnly" xml:space="preserve">
+    <value>لا تقرأ الفحوصات إلا ما يراه أي زائر لتطبيقك: ترويساته وصفحاته العامة وشهاداته. ولا تسجّل الدخول أبدًا ولا تجرّب أي كلمة مرور.</value>
+  </data>
+  <data name="MonitoringScanPerformanceAbout" xml:space="preserve">
+    <value>صفحتك الرئيسية وبضع صفحات من خريطة موقعك، يحمّلها Lighthouse على هاتف وعلى كمبيوتر.</value>
+  </data>
+  <data name="MonitoringScanAccessibilityAbout" xml:space="preserve">
+    <value>الصفحات نفسها، تُفحص باستخدام axe-core، المحرك الذي يستخدمه Lighthouse، من أجل الأشخاص الذين يستخدمون قارئ الشاشة أو لوحة المفاتيح أو التكبير.</value>
+  </data>
+  <data name="MonitoringScanLowestScoreHelp" xml:space="preserve">
+    <value>من 100: أدنى درجة بين الصفحات والأجهزة التي قيست.</value>
+  </data>
+  <data name="MonitoringScanWebVitals" xml:space="preserve">
+    <value>Core Web Vitals</value>
+  </data>
+  <data name="MonitoringScanVitalsHelp" xml:space="preserve">
+    <value>أرقام Lighthouse المخبرية، كما يحمّل كل صفحة هاتفٌ متوسط الفئة على شبكة 4G بطيئة وكمبيوترٌ على اتصال سريع. يحل TBT محل INP، الذي يحتاج إلى زائر حقيقي.</value>
+  </data>
+  <data name="MonitoringScanPhone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="MonitoringScanComputer" xml:space="preserve">
+    <value>الكمبيوتر</value>
+  </data>
+  <data name="MonitoringScanColumnPage" xml:space="preserve">
+    <value>الصفحة</value>
+  </data>
+  <data name="MonitoringScanColumnScore" xml:space="preserve">
+    <value>الدرجة</value>
+  </data>
+  <data name="MonitoringScanLcpName" xml:space="preserve">
+    <value>عرض المحتوى الرئيسي</value>
+  </data>
+  <data name="MonitoringScanClsName" xml:space="preserve">
+    <value>إزاحة التخطيط</value>
+  </data>
+  <data name="MonitoringScanTbtName" xml:space="preserve">
+    <value>زمن الحظر</value>
+  </data>
+  <data name="MonitoringScanFcpName" xml:space="preserve">
+    <value>عرض أول محتوى</value>
+  </data>
+  <data name="MonitoringScanVitalGood" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="MonitoringScanVitalNeedsImprovement" xml:space="preserve">
+    <value>يحتاج إلى تحسين</value>
+  </data>
+  <data name="MonitoringScanVitalPoor" xml:space="preserve">
+    <value>ضعيف</value>
+  </data>
+  <data name="MonitoringDurationSeconds" xml:space="preserve">
+    <value>{0} ث</value>
+  </data>
+  <data name="MonitoringScanMore" xml:space="preserve">
+    <value>+{0} أخرى</value>
+  </data>
+  <data name="MonitoringScanMoreToFix" xml:space="preserve">
+    <value>+{0} أخرى، {1} للإصلاح</value>
+  </data>
+  <data name="MonitoringScanRunScans" xml:space="preserve">
+    <value>شغّل الفحوصات</value>
+  </data>
+  <data name="MonitoringScanAll" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissing" xml:space="preserve">
+    <value>عنوان http:// لتطبيقك لا يوجّه الزوار إلى https://</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingWhy" xml:space="preserve">
+    <value>من يكتب عنوانك من دون https:// يحصل على صفحة يمكن لأي شخص على شبكته قراءتها وتغييرها.</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingFix" xml:space="preserve">
+    <value>أعد توجيه كل طلب http:// إلى https:// برمز 301 أو 308: أبقِ app.UseHttpsRedirection() في Server.Web وفي الـ api، أو فعّل Always Use HTTPS في Cloudflare.</value>
+  </data>
+  <data name="ScanFindingHstsMissing" xml:space="preserve">
+    <value>لا يُطلب من المتصفحات استخدام HTTPS دائمًا لتطبيقك (لا يوجد HSTS)</value>
+  </data>
+  <data name="ScanFindingHstsMissingWhy" xml:space="preserve">
+    <value>من دون Strict-Transport-Security، قد يمر أول طلب للزائر عبر http العادي، حيث يمكن اعتراضه.</value>
+  </data>
+  <data name="ScanFindingHstsMissingFix" xml:space="preserve">
+    <value>أرسل Strict-Transport-Security: max-age=31536000; includeSubDomains في كل استجابة https: app.UseHsts() خارج بيئة Development، أو إعداد HSTS في شبكة CDN لديك.</value>
+  </data>
+  <data name="ScanFindingHstsShort" xml:space="preserve">
+    <value>يُفرض HTTPS لمدة {0} يومًا فقط (HSTS max-age)</value>
+  </data>
+  <data name="ScanFindingHstsShortWhy" xml:space="preserve">
+    <value>تسمح قيمة max-age القصيرة للمتصفح بنسيانه خلال أيام، فقد تبدأ زيارة لاحقة عبر http العادي مجددًا. ستة أشهر هي الحد الأدنى المعتبر.</value>
+  </data>
+  <data name="ScanFindingHstsShortFix" xml:space="preserve">
+    <value>ارفع max-age إلى 15768000 على الأقل (ستة أشهر)، والأفضل 31536000 (سنة)، في خيارات HSTS أو في شبكة CDN لديك.</value>
+  </data>
+  <data name="ScanFindingCspMissing" xml:space="preserve">
+    <value>لم يتم تعيين Content-Security-Policy</value>
+  </data>
+  <data name="ScanFindingCspMissingWhy" xml:space="preserve">
+    <value>من دونها، يعمل أي سكربت يتمكن شخص ما من حقنه في صفحة بصلاحيات تسجيل دخول مستخدميك وبياناتهم.</value>
+  </data>
+  <data name="ScanFindingCspMissingFix" xml:space="preserve">
+    <value>أرسل ترويسة Content-Security-Policy من Server.Web، بدءًا من default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'self'، ثم اسمح فقط بالمصادر الأخرى التي يستخدمها تطبيقك فعلًا.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInline" xml:space="preserve">
+    <value>لا تزال Content-Security-Policy لديك تسمح بتشغيل السكربتات المضمّنة ('unsafe-inline')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineWhy" xml:space="preserve">
+    <value>تسمح 'unsafe-inline' في script-src بتشغيل السكربت المحقون على أي حال، وهو معظم ما وُجدت السياسة من أجله.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineFix" xml:space="preserve">
+    <value>أزل 'unsafe-inline' من script-src وdefault-src. انقل السكربتات المضمّنة إلى ملفات، أو اسمح بكل منها عبر nonce أو hash.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEval" xml:space="preserve">
+    <value>تسمح Content-Security-Policy لديك للسكربتات بتشغيل النص ككود ('unsafe-eval')</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalWhy" xml:space="preserve">
+    <value>تحوّل eval() البيانات إلى كود، وهي طريقة شائعة لتتحول قيمة محقونة إلى هجوم. لا يحتاج Blazor WebAssembly إلا إلى 'wasm-unsafe-eval'.</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalFix" xml:space="preserve">
+    <value>استبدل 'unsafe-eval' بـ 'wasm-unsafe-eval' في script-src، أو أزلها إذا لم تكن أي مكتبة لديك تستدعي eval().</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissing" xml:space="preserve">
+    <value>يمكن لمواقع أخرى عرض تطبيقك داخل إطار</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingWhy" xml:space="preserve">
+    <value>يمكن لصفحة تضع صفحتك في إطار أن تخدع مستخدميك للنقر على أزرار لا يرونها (clickjacking).</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingFix" xml:space="preserve">
+    <value>أضف frame-ancestors 'self' إلى Content-Security-Policy لديك، أو أرسل X-Frame-Options: SAMEORIGIN.</value>
+  </data>
+  <data name="ScanFindingNosniffMissing" xml:space="preserve">
+    <value>قد تخمّن المتصفحات نوع ملفاتك (لا يوجد X-Content-Type-Options)</value>
+  </data>
+  <data name="ScanFindingNosniffMissingWhy" xml:space="preserve">
+    <value>المتصفح الذي يخمّن قد يشغّل ملفًا مرفوعًا كسكربت.</value>
+  </data>
+  <data name="ScanFindingNosniffMissingFix" xml:space="preserve">
+    <value>أرسل X-Content-Type-Options: nosniff في كل استجابة، من Server.Web والـ api.</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissing" xml:space="preserve">
+    <value>لم يتم تعيين Referrer-Policy</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingWhy" xml:space="preserve">
+    <value>من دونها، ترسل المتصفحات القديمة العنوان الكامل للصفحة، بما فيه سلسلة الاستعلام، إلى كل موقع ترتبط به.</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingFix" xml:space="preserve">
+    <value>أرسل Referrer-Policy: strict-origin-when-cross-origin من Server.Web.</value>
+  </data>
+  <data name="ScanFindingCookieNotSecure" xml:space="preserve">
+    <value>ملفات تعريف الارتباط تمر عبر http العادي أيضًا: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureWhy" xml:space="preserve">
+    <value>ينتقل ملف تعريف الارتباط الذي لا يحمل Secure دون تشفير كلما أرسل المتصفح طلب http، حيث يمكن لأي شخص على الشبكة قراءته.</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureFix" xml:space="preserve">
+    <value>عيّن Secure على ملفات تعريف الارتباط هذه: CookieSecurePolicy.Always في خيارات ملف تعريف الارتباط، أو Secure = true حيث يضيفه التطبيق.</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnly" xml:space="preserve">
+    <value>يمكن للسكربتات قراءة ملفات تعريف ارتباط تسجيل الدخول: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyWhy" xml:space="preserve">
+    <value>ملف تعريف ارتباط الجلسة الذي يستطيع JavaScript قراءته يسرقه أول سكربت يحقنه شخص ما.</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyFix" xml:space="preserve">
+    <value>عيّن HttpOnly على ملفات تعريف الارتباط هذه (HttpOnly = true في خياراتها)، ما لم تكن سكربتات التطبيق نفسه تحتاج فعلًا إلى قراءتها.</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSite" xml:space="preserve">
+    <value>ملفات تعريف الارتباط لا تحدد المواقع التي يمكنها إرسالها: {0}</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteWhy" xml:space="preserve">
+    <value>من دون SameSite، ترفقها المتصفحات القديمة بالطلبات التي تبدؤها مواقع أخرى، وهو ما يعتمد عليه تزوير الطلبات عبر المواقع.</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteFix" xml:space="preserve">
+    <value>عيّن SameSite=Lax، أو Strict، في خيارات ملفات تعريف الارتباط هذه.</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosed" xml:space="preserve">
+    <value>يكشف خادمك عن البرنامج الذي يشغّله وإصداره: {0}</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedWhy" xml:space="preserve">
+    <value>رقم الإصدار يخبر المهاجم بالثغرات المعروفة التي يجربها أولًا.</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedFix" xml:space="preserve">
+    <value>أزل هذه الترويسات: AddServerHeader = false في خيارات Kestrel، وX-Powered-By وX-AspNet-Version في الوكيل العكسي أو إعدادات الاستضافة.</value>
+  </data>
+  <data name="ScanFindingHealthzOpen" xml:space="preserve">
+    <value>تقرير السلامة المفصل لتطبيقك مفتوح للجميع</value>
+  </data>
+  <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
+    <value>يسرد /bitfabric/v1/health كل خدمة يعتمد عليها تطبيقك مع أخطائها، والتي قد تتضمن أسماء مضيفين واستعلامات قاعدة بيانات.</value>
+  </data>
+  <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
+    <value>أبقِ /bitfabric/v1/health خلف التفويض الخاص به، كما يربطه القالب: MapBitFabricEndpoints مع AppFeatures.System.Operations_View. واترك /health و/alive فقط دون تسجيل دخول.</value>
+  </data>
+  <data name="ScanFindingDevMcpOpen" xml:space="preserve">
+    <value>يستجيب dev-mcp دون أن يطلب من أحد تسجيل الدخول</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenWhy" xml:space="preserve">
+    <value>يتيح /dev-mcp للذكاء الاصطناعي قراءة بيانات تطبيقك المباشر وسجلاته ومهامه الخلفية. وإذا كان مفتوحًا، فإنه يسلّمها لأي شخص.</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenFix" xml:space="preserve">
+    <value>اربط /dev-mcp باستخدام RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.DevMcpPath)) في Server.Api، كما يفعل القالب.</value>
+  </data>
+  <data name="ScanFindingApiDocsOpen" xml:space="preserve">
+    <value>وثائق واجهة API الخاصة بك مفتوحة للجميع</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenWhy" xml:space="preserve">
+    <value>ترسم الوثائق خريطة لكل نقطة نهاية في الـ api مع معاملاتها، مما يجعل الخطوة التالية من الهجوم سهلة.</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenFix" xml:space="preserve">
+    <value>اربط OpenAPI وScalar خارج بيئة Production فقط، كما يفعل القالب في Server.Api (if (app.Environment.IsProduction() is false))، أو ضعها خلف تسجيل الدخول.</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpen" xml:space="preserve">
+    <value>نموذج بيانات OData لديك ($metadata) مفتوح للجميع</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenWhy" xml:space="preserve">
+    <value>يصف $metadata كل كيان تقدمه الـ api لديك وكيف ترتبط الكيانات ببعضها: خريطة لبياناتك.</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenFix" xml:space="preserve">
+    <value>اشترط تسجيل الدخول على المسار الذي يقدّم /odata، أو لا تضف مكونات المسار التي تنشر $metadata.</value>
+  </data>
+  <data name="ScanFindingCertificateExpired" xml:space="preserve">
+    <value>انتهت صلاحية شهادة TLS الخاصة بـ {0}</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredWhy" xml:space="preserve">
+    <value>ترفض المتصفحات فتح التطبيق وتعرض تحذيرًا أمنيًا بدلًا منه.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredFix" xml:space="preserve">
+    <value>جدّد الشهادة الآن، ثم اكتشف لماذا لم تتجدد تلقائيًا: التجديد التلقائي لدى مستضيفك أو Cloudflare، أو مؤقت certbot.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoon" xml:space="preserve">
+    <value>تنتهي صلاحية شهادة TLS الخاصة بـ {0} خلال {1} يومًا</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonWhy" xml:space="preserve">
+    <value>بمجرد انتهاء صلاحيتها، ترفض المتصفحات فتح التطبيق. ومن فبراير 2027 تدوم الشهادات 64 يومًا على الأكثر، لذا يجب أن يكون تجديدها تلقائيًا.</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonFix" xml:space="preserve">
+    <value>تحقق من أن التجديد التلقائي يعمل (مستضيفك أو Cloudflare أو certbot)، وجدّد الشهادة الآن إن لم يكن يعمل.</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatch" xml:space="preserve">
+    <value>شهادة TLS الخاصة بـ {0} صادرة لاسم آخر</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchWhy" xml:space="preserve">
+    <value>تعرض المتصفحات تحذيرًا أمنيًا بدلًا من تطبيقك.</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchFix" xml:space="preserve">
+    <value>أصدر شهادة تسمّي {0}، أو شهادة wildcard تغطيه، وثبّتها على الخادم أو شبكة CDN التي تستجيب هناك.</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalid" xml:space="preserve">
+    <value>لا تستطيع المتصفحات الوثوق بشهادة TLS الخاصة بـ {0}</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidWhy" xml:space="preserve">
+    <value>إنها موقّعة ذاتيًا، أو صادرة عن جهة غير معروفة، أو تفتقد شهادتها الوسيطة، لذا ترفض بعض المتصفحات والتطبيقات الاتصال.</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidFix" xml:space="preserve">
+    <value>ثبّت شهادة من جهة عامة مثل Let's Encrypt، مع سلسلتها الكاملة (fullchain.pem بدلًا من cert.pem).</value>
+  </data>
+  <data name="ScanFindingDomainExpired" xml:space="preserve">
+    <value>انتهى تسجيل {0}</value>
+  </data>
+  <data name="ScanFindingDomainExpiredWhy" xml:space="preserve">
+    <value>بمجرد انتهاء فترة السماح لدى المسجّل، يتوقف النطاق عن العمل ويمكن لأي شخص تسجيله.</value>
+  </data>
+  <data name="ScanFindingDomainExpiredFix" xml:space="preserve">
+    <value>جدّده لدى المسجّل اليوم، وفعّل التجديد التلقائي.</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoon" xml:space="preserve">
+    <value>ينتهي تسجيل {0} خلال {1} يومًا</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonWhy" xml:space="preserve">
+    <value>عندما ينتهي، يتوقف تطبيقك ورسائل بريده الإلكتروني وروابط تسجيل الدخول فيه عن العمل.</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonFix" xml:space="preserve">
+    <value>جدّده لدى المسجّل، وفعّل التجديد التلقائي بوسيلة دفع لن تنتهي صلاحيتها.</value>
+  </data>
+  <data name="ScanFindingNoIndex" xml:space="preserve">
+    <value>يُطلب من محركات البحث عدم إدراج هذه الصفحات (noindex)</value>
+  </data>
+  <data name="ScanFindingNoIndexWhy" xml:space="preserve">
+    <value>الصفحة التي تحمل noindex لا تظهر أبدًا في Google، مهما كانت جيدة.</value>
+  </data>
+  <data name="ScanFindingNoIndexFix" xml:space="preserve">
+    <value>أزل noindex من وسم robots meta ومن ترويسة X-Robots-Tag في الصفحات العامة؛ وأبقِه فقط على الصفحات التي تحتاج إلى تسجيل الدخول.</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAll" xml:space="preserve">
+    <value>يطلب robots.txt من كل محركات البحث الابتعاد</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllWhy" xml:space="preserve">
+    <value>يُبقي Disallow: / لكل وكلاء المستخدم تطبيقك بالكامل خارج نتائج البحث.</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllFix" xml:space="preserve">
+    <value>في robots.txt، استبدل Disallow: / بالمسارات التي يجب فعلًا أن تبقى خارجًا، مثل /api/ والصفحات التي تحتاج إلى تسجيل الدخول.</value>
+  </data>
+  <data name="ScanFindingNotPrerendered" xml:space="preserve">
+    <value>تصل هذه الصفحات إلى محركات البحث فارغة، من دون نصوصها</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedWhy" xml:space="preserve">
+    <value>يكاد HTML الذي يرسله خادمك يخلو من النص، لذا ترى محركات البحث ومعاينات الروابط هيكل تطبيق فارغًا حتى تعمل السكربتات.</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedFix" xml:space="preserve">
+    <value>فعّل العرض المسبق للصفحات العامة (PrerenderEnabled في appsettings.json الخاص بـ Server.Web)، وأبقِ الصفحات التي لا تعمل إلا في المتصفح خارج خريطة الموقع.</value>
+  </data>
+  <data name="ScanFindingTitleMissing" xml:space="preserve">
+    <value>هذه الصفحات بلا عنوان</value>
+  </data>
+  <data name="ScanFindingTitleMissingWhy" xml:space="preserve">
+    <value>العنوان هو السطر الذي تعرضه نتائج البحث كرابط؛ ومن دونه، تختلق محركات البحث عنوانًا.</value>
+  </data>
+  <data name="ScanFindingTitleMissingFix" xml:space="preserve">
+    <value>امنح كل صفحة من هذه الصفحات عنوانًا من 30 إلى 60 حرفًا يوضح موضوعها: PageTitle في AppPageData في تطبيق bit.</value>
+  </data>
+  <data name="ScanFindingTitleLength" xml:space="preserve">
+    <value>عناوين هذه الصفحات قصيرة جدًا أو طويلة جدًا</value>
+  </data>
+  <data name="ScanFindingTitleLengthWhy" xml:space="preserve">
+    <value>تقطع نتائج البحث العناوين عند نحو 60 حرفًا، والعنوان القصير جدًا يقول أقل مما يكفي ليُنقر عليه.</value>
+  </data>
+  <data name="ScanFindingTitleLengthFix" xml:space="preserve">
+    <value>أعد كتابة كل عنوان ليكون من 30 إلى 60 حرفًا، مع الكلمات الرئيسية أولًا.</value>
+  </data>
+  <data name="ScanFindingDescriptionMissing" xml:space="preserve">
+    <value>هذه الصفحات بلا وصف</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingWhy" xml:space="preserve">
+    <value>تعرض نتائج البحث الوصف تحت العنوان؛ ومن دونه، تعرض أي نص تختاره من الصفحة.</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingFix" xml:space="preserve">
+    <value>امنح كل صفحة من هذه الصفحات وصف meta من 70 إلى 160 حرفًا: Description في AppPageData في تطبيق bit.</value>
+  </data>
+  <data name="ScanFindingDescriptionLength" xml:space="preserve">
+    <value>أوصاف هذه الصفحات قصيرة جدًا أو طويلة جدًا</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthWhy" xml:space="preserve">
+    <value>تقطع نتائج البحث الأوصاف عند نحو 160 حرفًا، والوصف القصير جدًا يترك المساحة لنص تختاره بنفسها.</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthFix" xml:space="preserve">
+    <value>أعد كتابة كل وصف ليكون من 70 إلى 160 حرفًا تجعل القارئ يرغب في فتح الصفحة.</value>
+  </data>
+  <data name="ScanFindingDuplicateTitles" xml:space="preserve">
+    <value>تشترك هذه الصفحات في عنوان واحد: {0}</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesWhy" xml:space="preserve">
+    <value>لا تستطيع محركات البحث التمييز بين الصفحات ذات العنوان نفسه، وقد تعرض واحدة منها فقط.</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesFix" xml:space="preserve">
+    <value>امنح كل صفحة من هذه الصفحات عنوانًا خاصًا بها يوضح ما يميزها.</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptions" xml:space="preserve">
+    <value>تشترك هذه الصفحات في وصف واحد</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsWhy" xml:space="preserve">
+    <value>الوصف المكرر عبر الصفحات لا يخبر محركات البحث بشيء عن أي منها.</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsFix" xml:space="preserve">
+    <value>اكتب وصفًا خاصًا لكل صفحة من هذه الصفحات.</value>
+  </data>
+  <data name="ScanFindingCanonicalMissing" xml:space="preserve">
+    <value>هذه الصفحات لا تحدد عنوانها الأساسي (canonical)</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingWhy" xml:space="preserve">
+    <value>الصفحة التي يمكن الوصول إليها عبر عدة عناوين، مع ثقافة أو سلسلة استعلام ومن دونهما، يتوزع ترتيبها بينها.</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingFix" xml:space="preserve">
+    <value>أضف &lt;link rel="canonical" href="..."&gt; مع العنوان المفضل للصفحة إلى قسم head في كل صفحة.</value>
+  </data>
+  <data name="ScanFindingLangMissing" xml:space="preserve">
+    <value>هذه الصفحات لا تذكر لغتها</value>
+  </data>
+  <data name="ScanFindingLangMissingWhy" xml:space="preserve">
+    <value>من دون &lt;html lang&gt;، قد تقرأ محركات البحث وقارئات الشاشة الصفحة بلغة خاطئة.</value>
+  </data>
+  <data name="ScanFindingLangMissingFix" xml:space="preserve">
+    <value>عيّن lang على عنصر html إلى ثقافة الصفحة، مثل &lt;html lang="en-US"&gt;.</value>
+  </data>
+  <data name="ScanFindingHreflangMissing" xml:space="preserve">
+    <value>هذه الصفحات لا تشير إلى نسخها بلغات أخرى (hreflang)</value>
+  </data>
+  <data name="ScanFindingHreflangMissingWhy" xml:space="preserve">
+    <value>من دون hreflang، قد تعرض محركات البحث صفحة بلغة خاطئة لأشخاص يبحثون بلغة أخرى.</value>
+  </data>
+  <data name="ScanFindingHreflangMissingFix" xml:space="preserve">
+    <value>أضف &lt;link rel="alternate" hreflang="..." href="..."&gt; لكل ثقافة توجد بها الصفحة، وواحدًا مع hreflang="x-default".</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissing" xml:space="preserve">
+    <value>روابط هذه الصفحات لا تعرض معاينة عند مشاركتها ({0} مفقودة)</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingWhy" xml:space="preserve">
+    <value>من دون og:title وog:image، يظهر الرابط المشارك على WhatsApp أو LinkedIn أو X كعنوان مجرد.</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingFix" xml:space="preserve">
+    <value>أضف &lt;meta property="og:title"&gt; و&lt;meta property="og:image"&gt;، مع صورة بمقاس 1200×630، إلى كل صفحة عامة.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAlt" xml:space="preserve">
+    <value>{0} صور بلا نص بديل</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltWhy" xml:space="preserve">
+    <value>لا تستطيع قارئات الشاشة ومحركات البحث معرفة ما تعرضه صورة بلا alt.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltFix" xml:space="preserve">
+    <value>امنح كل صورة نص alt يوضح ما تعرضه، أو alt="" للصورة الزخرفية فقط؛ وفي BitImage، معامل Alt الخاص بها.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissing" xml:space="preserve">
+    <value>لا يحتوي تطبيقك على robots.txt</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingWhy" xml:space="preserve">
+    <value>يخبر robots.txt محركات البحث بما يجب تخطيه، مثل /api/، وبمكان خريطة موقعك.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingFix" xml:space="preserve">
+    <value>قدّم /robots.txt مع User-agent: * والمسارات التي يجب تخطيها وسطر Sitemap: بالعنوان الكامل لخريطة موقعك، كما يفعل UseSiteMap في Server.Web.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemap" xml:space="preserve">
+    <value>لا يذكر robots.txt مكان خريطة موقعك</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapWhy" xml:space="preserve">
+    <value>تجد محركات البحث الصفحات الجديدة أسرع عبر خريطة موقع تُبلَّغ بها.</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapFix" xml:space="preserve">
+    <value>أضف سطر Sitemap: بالعنوان الكامل لخريطة موقعك إلى robots.txt؛ يضيفه القالب في بيئة Production.</value>
+  </data>
+  <data name="ScanFindingSitemapMissing" xml:space="preserve">
+    <value>لا يحتوي تطبيقك على خريطة موقع</value>
+  </data>
+  <data name="ScanFindingSitemapMissingWhy" xml:space="preserve">
+    <value>تسرد خريطة الموقع صفحاتك العامة، فتجدها محركات البحث كلها، لا تلك المرتبطة من الصفحة الرئيسية فقط.</value>
+  </data>
+  <data name="ScanFindingSitemapMissingFix" xml:space="preserve">
+    <value>قدّم /sitemap.xml مع كل صفحة عامة بكل ثقافة، كما يفعل UseSiteMap في Server.Web.</value>
+  </data>
+  <data name="MonitoringCard30Days" xml:space="preserve">
+    <value>30 يومًا</value>
+  </data>
+  <data name="MonitoringLast30DaysOpenHistory" xml:space="preserve">
+    <value>آخر 30 يومًا، شريط لكل يوم. يفتح السجل.</value>
+  </data>
+  <data name="MonitoringDisconnected" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="MonitoringDisconnectedNotice" xml:space="preserve">
+    <value>غير متصل: نسي bit Fabric موافقته ولا يقرأ شيئًا. ويُحتفظ بسجله حتى تعيد توصيله.</value>
+  </data>
+  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
+    <value>أعد التوصيل كشخص آخر</value>
+  </data>
+  <data name="MonitoringYesDisconnect" xml:space="preserve">
+    <value>نعم، افصل {0}</value>
+  </data>
+  <data name="MonitoringDisconnectHelp" xml:space="preserve">
+    <value>ينسى bit Fabric موافقته ويتوقف عن الفحص والتنبيه والمسح، ويحتفظ بالسجل. وتنتهي جلسة تسجيل دخوله في تطبيقك عند انتهاء صلاحيتها؛ ولإنهائها الآن، أزلها من إعدادات تطبيقك، ضمن الجلسات.</value>
+  </data>
+  <data name="MonitoringCheckingTitle" xml:space="preserve">
+    <value>الفحص</value>
+  </data>
+  <data name="MonitoringHowOften" xml:space="preserve">
+    <value>كم مرة</value>
+  </data>
+  <data name="MonitoringEveryMinute" xml:space="preserve">
+    <value>كل دقيقة</value>
+  </data>
+  <data name="MonitoringFromWhere" xml:space="preserve">
+    <value>من أين</value>
+  </data>
+  <data name="MonitoringIncidentRuleHelp" xml:space="preserve">
+    <value>يُفتح حادث عندما يفشل جزء في فحصين متتاليين، ويُغلق بعد نجاح فحصين. يقرأ خادم bit Fabric في ألمانيا تقرير السلامة؛ وتقيس المواقع الأخرى زمن صفحتك الرئيسية.</value>
+  </data>
+  <data name="MonitoringChangeTheLocations" xml:space="preserve">
+    <value>غيّر المواقع</value>
+  </data>
+  <data name="MonitoringYourHistory" xml:space="preserve">
+    <value>سجلك</value>
+  </data>
+  <data name="MonitoringYourHistoryHelp" xml:space="preserve">
+    <value>كل تغيير في كل جزء، وكل حادث مع تحديثاته، وكل نشر وإعادة تشغيل، وكل نافذة صيانة، طوال المدة التي يحتفظ بها bit Fabric: 13 شهرًا. الأوقات بالمنطقة الزمنية للمشروع، مع UTC بجانبها. إنه لك: خذه معك في أي وقت.</value>
+  </data>
+  <data name="MonitoringProjectIsConnected" xml:space="preserve">
+    <value>{0} متصل</value>
+  </data>
+  <data name="MonitoringFirstChecksFromEveryLocation" xml:space="preserve">
+    <value>تجري الفحوصات الأولى من كل موقع يُراقَب منه.</value>
+  </data>
+  <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
+    <value>استجابت كل المواقع. سيفحص bit Fabric تطبيقك كل دقيقة من الآن فصاعدًا.</value>
+  </data>
+  <data name="MonitoringFirstChecks" xml:space="preserve">
+    <value>الفحوصات الأولى</value>
+  </data>
+  <data name="MonitoringCheckingFrom" xml:space="preserve">
+    <value>الفحص من {0}</value>
+  </data>
+  <data name="MonitoringChecking" xml:space="preserve">
+    <value>جارٍ الفحص…</value>
+  </data>
+  <data name="MonitoringReportRead" xml:space="preserve">
+    <value>تمت قراءة تقرير السلامة</value>
+  </data>
+  <data name="MonitoringConnectedReading" xml:space="preserve">
+    <value>{0} مللي ثانية، مركز البيانات {1}</value>
+  </data>
+  <data name="MonitoringConnectedNoAnswer" xml:space="preserve">
+    <value>لا استجابة، مركز البيانات {0}</value>
+  </data>
+  <data name="MonitoringPartsFound" xml:space="preserve">
+    <value>تم العثور على {0} أجزاء من تطبيقك</value>
+  </data>
+  <data name="MonitoringNext" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="MonitoringNextAlertsTitle" xml:space="preserve">
+    <value>التنبيهات على هذا الجهاز</value>
+  </data>
+  <data name="MonitoringNextAlertsText" xml:space="preserve">
+    <value>إشعار فوري خلال دقيقة عندما يتعطل جزء من تطبيقك. من يعلم بذلك غيرك، وكيف، تجده في علامة تبويب التنبيهات.</value>
+  </data>
+  <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
+    <value>هذا الجهاز لا يسمح بإشعارات bit Fabric. اسمح بها في إعداداته، أو احصل على التنبيهات بالبريد الإلكتروني في علامة تبويب التنبيهات.</value>
+  </data>
+  <data name="MonitoringAlertsAreOn" xml:space="preserve">
+    <value>مفعّلة</value>
+  </data>
+  <data name="MonitoringTurnOn" xml:space="preserve">
+    <value>تفعيل</value>
+  </data>
+  <data name="MonitoringNextStatusTitle" xml:space="preserve">
+    <value>صفحة الحالة الخاصة بك</value>
+  </data>
+  <data name="MonitoringNextStatusText" xml:space="preserve">
+    <value>صفحة عامة لسلامة تطبيقك يمكن لمستخدميه متابعتها، على نطاقك الخاص إن شئت.</value>
+  </data>
+  <data name="MonitoringSetItUp" xml:space="preserve">
+    <value>إعدادها</value>
+  </data>
+  <data name="MonitoringNextTeamTitle" xml:space="preserve">
+    <value>فريقك</value>
+  </data>
+  <data name="MonitoringNextTeamText" xml:space="preserve">
+    <value>ادعُ كل من ينبغي أن يتلقى التنبيهات وينشر التحديثات.</value>
+  </data>
+  <data name="MonitoringOpenTheProject" xml:space="preserve">
+    <value>افتح المشروع</value>
+  </data>
+  <data name="MonitoringScanWeeklyEmailHelp" xml:space="preserve">
+    <value>مرة في الأسبوع، يتلقى كل من في فريقك رسالة بريد إلكتروني قصيرة واحدة بأحدث فحوصات مشاريعك وما هو عاجل إصلاحه، مع رابط إلى هنا.</value>
+  </data>
+  <data name="MonitoringScanVerdictGood" xml:space="preserve">
+    <value>جيد</value>
+  </data>
+  <data name="MonitoringScanVerdictNeedsWork" xml:space="preserve">
+    <value>يحتاج إلى عمل</value>
+  </data>
+  <data name="MonitoringScanVerdictPoor" xml:space="preserve">
+    <value>ضعيف</value>
+  </data>
+  <data name="MonitoringScansEmailSubject" xml:space="preserve">
+    <value>{0}: فحوصات هذا الأسبوع</value>
+  </data>
+  <data name="MonitoringScansEmailIntro" xml:space="preserve">
+    <value>إليك أداء تطبيقات {0} في أحدث فحوصاتها.</value>
+  </data>
+  <data name="MonitoringScansEmailResult" xml:space="preserve">
+    <value>{0}، {1}</value>
+  </data>
+  <data name="MonitoringScansEmailUrgent" xml:space="preserve">
+    <value>عاجل، أصلح هذه أولًا</value>
+  </data>
+  <data name="MonitoringScansEmailNothingUrgent" xml:space="preserve">
+    <value>لا شيء عاجل يحتاج إلى إصلاح.</value>
+  </data>
+  <data name="MonitoringScansEmailOpenTheScans" xml:space="preserve">
+    <value>افتح الفحوصات</value>
+  </data>
+  <data name="MonitoringScansEmailWhy" xml:space="preserve">
+    <value>تتلقى هذه الرسالة مرة في الأسبوع لأنك في فريق {0} على bit Fabric. لاستبعاد مشروع، أوقف "راسل الفريق بالبريد الإلكتروني كل أسبوع" في علامة تبويب الفحوصات الخاصة به.</value>
+  </data>
+  <data name="ScanFindingLcpSlow" xml:space="preserve">
+    <value>يستغرق المحتوى الرئيسي {0} ث ليظهر على الهاتف</value>
+  </data>
+  <data name="ScanFindingLcpSlowWhy" xml:space="preserve">
+    <value>Largest Contentful Paint (LCP) هو لحظة ظهور أكبر نص أو صورة في الصفحة. يعدّ Google ما يزيد على 2.5 ث بحاجة إلى تحسين وما يزيد على 4 ث ضعيفًا، ويغادر الزوار الصفحة التي تبقى فارغة.</value>
+  </data>
+  <data name="ScanFindingLcpSlowFix" xml:space="preserve">
+    <value>أبقِ العرض المسبق مفعّلًا للصفحات العامة وخزّنها مؤقتًا باستخدام [AppResponseCache] لتستجيب لها شبكة CDN، وقدّم الصورة الرئيسية صغيرة ومبكرًا (لا loading="lazy")، ولا تدع السكربتات والأنماط تؤخر أول رسم.</value>
+  </data>
+  <data name="ScanFindingClsHigh" xml:space="preserve">
+    <value>تتحرك الصفحة أثناء تحميلها، بإزاحة تخطيط قدرها {0} على الهاتف</value>
+  </data>
+  <data name="ScanFindingClsHighWhy" xml:space="preserve">
+    <value>يقيس Cumulative Layout Shift (CLS) مقدار قفز المحتوى أثناء تحميل الصفحة، مما يجعل الناس ينقرون على الشيء الخطأ. يعدّ Google ما يزيد على 0.1 بحاجة إلى تحسين وما يزيد على 0.25 ضعيفًا.</value>
+  </data>
+  <data name="ScanFindingClsHighFix" xml:space="preserve">
+    <value>امنح الصور ومقاطع الفيديو والعناصر المضمّنة عرضًا وارتفاعًا أو aspect-ratio، واحجز مساحة ما يُحمَّل لاحقًا، مثل الإعلانات واللافتات، ولا تُدرج محتوى فوق ما هو معروض بالفعل.</value>
+  </data>
+  <data name="ScanFindingTbtHigh" xml:space="preserve">
+    <value>لا تستجيب الصفحة لمدة {0} مللي ثانية أثناء تحميلها على الهاتف</value>
+  </data>
+  <data name="ScanFindingTbtHighWhy" xml:space="preserve">
+    <value>يجمع Total Blocking Time (TBT) الوقت الذي تمنع فيه السكربتات الصفحة من الاستجابة لنقرة أو مفتاح أثناء تحميلها؛ وهو يحل محل INP، الذي يحتاج إلى زائر حقيقي. ما يزيد على 200 مللي ثانية يحتاج إلى تحسين وما يزيد على 600 مللي ثانية ضعيف.</value>
+  </data>
+  <data name="ScanFindingTbtHighFix" xml:space="preserve">
+    <value>قلّل عمل السكربتات أثناء تحميل الصفحة: اعرض الصفحات العامة مسبقًا لتظهر قبل بدء WebAssembly، وانقل العمل الثقيل خارج أول عرض (OnAfterFirstRenderAsync)، وحمّل عند الطلب التجميعات التي لا تستخدمها إلا بعض الصفحات (BlazorWebAssemblyLazyLoad)، وحمّل سكربتات الجهات الخارجية لاحقًا.</value>
+  </data>
+  <data name="ScanFindingFcpSlow" xml:space="preserve">
+    <value>لا يظهر شيء لمدة {0} ث على الهاتف</value>
+  </data>
+  <data name="ScanFindingFcpSlowWhy" xml:space="preserve">
+    <value>First Contentful Paint (FCP) هو لحظة ظهور أول نص أو صورة. يعدّ Google ما يزيد على 1.8 ث بحاجة إلى تحسين وما يزيد على 3 ث ضعيفًا؛ وحتى ذلك الحين ينظر الزائر إلى شاشة فارغة.</value>
+  </data>
+  <data name="ScanFindingFcpSlowFix" xml:space="preserve">
+    <value>أبقِ العرض المسبق مفعّلًا وخزّن الصفحات العامة مؤقتًا باستخدام [AppResponseCache]، وقلّل CSS والخطوط التي ينتظرها العرض الأول، واربط بالصفحة نفسها بدلًا من المرور بإعادة توجيه، مثل http إلى https أو / إلى مسار الثقافة.</value>
+  </data>
+  <data name="ScanFindingImagesTooBig" xml:space="preserve">
+    <value>يمكن أن تكون الصور أصغر بمقدار {0} KiB</value>
+  </data>
+  <data name="ScanFindingImagesTooBigWhy" xml:space="preserve">
+    <value>الصور الأكبر من حجم عرضها، أو ذات الصيغ الأقدم، تستغرق أطول وقت في التنزيل على اتصال الهاتف وتؤخر المحتوى الرئيسي للصفحة.</value>
+  </data>
+  <data name="ScanFindingImagesTooBigFix" xml:space="preserve">
+    <value>قدّم الصور بصيغة WebP أو AVIF، بالحجم الذي تُعرض به، مع srcset وsizes للشاشات الأصغر، واضغطها؛ ابدأ بالملفات المدرجة.</value>
+  </data>
+  <data name="ScanFindingFilesNotCached" xml:space="preserve">
+    <value>ملفات تُنزَّل مجددًا في كل زيارة: {0}</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedWhy" xml:space="preserve">
+    <value>من دون مدة تخزين مؤقت طويلة، ينزّل متصفح الزائر العائد السكربتات والأنماط والصور نفسها مجددًا، فتكون كل زيارة بطيئة كالأولى.</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedFix" xml:space="preserve">
+    <value>أرسل Cache-Control: public, max-age=31536000, immutable للملفات التي يحمل اسمها أو استعلامها إصدارًا، كما تفعل ملفات _framework و_content ذات البصمة في القالب، وامنح الملفات الأخرى إصدارًا أيضًا، وخزّن الصفحات العامة مؤقتًا في شبكة CDN باستخدام [AppResponseCache(SharedMaxAge = ...)].</value>
+  </data>
+  <data name="ScanFindingRenderBlocking" xml:space="preserve">
+    <value>تؤخر السكربتات والأنماط العرض الأول بمقدار {0} مللي ثانية</value>
+  </data>
+  <data name="ScanFindingRenderBlockingWhy" xml:space="preserve">
+    <value>لا يرسم المتصفح شيئًا حتى ينزّل CSS والسكربتات الموجودة في head ويشغّلها، لذا يؤخر كل ملف على هذا المسار ما يراه الزائر.</value>
+  </data>
+  <data name="ScanFindingRenderBlockingFix" xml:space="preserve">
+    <value>حمّل السكربتات باستخدام defer أو في نهاية body، كما هو حال blazor.web.js بالفعل في تطبيق القالب، وضمّن أو حمّل مسبقًا القليل من CSS الذي يحتاجه العرض الأول، وحمّل الباقي دون حظر.</value>
+  </data>
+  <data name="ScanFindingUnusedCode" xml:space="preserve">
+    <value>يمكن أن تكون السكربتات والأنماط أصغر بمقدار {0} KiB</value>
+  </data>
+  <data name="ScanFindingUnusedCodeWhy" xml:space="preserve">
+    <value>الكود الذي تنزّله الصفحة ولا تستخدمه، أو المكرر أو غير المصغّر، يمر عبر الشبكة ويُحلَّل رغم ذلك، مما يبطئ العرض الأول على الهاتف أكثر من غيره.</value>
+  </data>
+  <data name="ScanFindingUnusedCodeFix" xml:space="preserve">
+    <value>انشر بإعداد Release لتُقلَّص الملفات وتُصغَّر، واستغنِ عن المكتبات التي لا تستخدمها الصفحات، وحمّل عند الطلب التجميعات التي لا تحتاجها إلا بعض الصفحات (BlazorWebAssemblyLazyLoad مع LazyAssemblyLoader)، وأبقِ أنماط كل صفحة في ملف .razor.scss المحدد النطاق الخاص بها.</value>
+  </data>
+  <data name="ScanFindingMainThreadBusy" xml:space="preserve">
+    <value>يقضي المتصفح {0} ث في تشغيل كود الصفحة</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyWhy" xml:space="preserve">
+    <value>بينما تعمل السكربتات وتُنسَّق الصفحة ويُحسب تخطيطها، لا يستطيع المتصفح الاستجابة للزائر، والهاتف يفعل ذلك أبطأ من الكمبيوتر بعدة مرات.</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyFix" xml:space="preserve">
+    <value>اعرض الصفحات العامة مسبقًا لتظهر قبل بدء السكربتات، وانقل العمل الثقيل خارج أول عرض (OnAfterFirstRenderAsync)، وتجنب قراءة التخطيط مباشرة بعد تغييره، وحمّل عند الطلب ما لا يحتاجه العرض الأول؛ الملفات المدرجة تستغرق أطول وقت.</value>
+  </data>
+  <data name="ScanFindingThirdPartyCode" xml:space="preserve">
+    <value>جهات خارجية تبطئ الصفحة: {0}</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeWhy" xml:space="preserve">
+    <value>أدوات الدردشة والتحليلات والإعلانات والعناصر المضمّنة من مواقع أخرى تُنزَّل وتعمل في كل صفحة، والصفحة تنتظرها.</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeFix" xml:space="preserve">
+    <value>استغنِ عن الجهات الخارجية التي لا تحتاجها، وحمّل الباقي بعد ظهور الصفحة، أو عند التفاعل، أو باستخدام async أو defer.</value>
+  </data>
+  <data name="ScanFindingPageSlowToArrive" xml:space="preserve">
+    <value>تستغرق الصفحة {0} مللي ثانية لتبدأ بالوصول</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveWhy" xml:space="preserve">
+    <value>كل ما عدا ذلك ينتظر HTML الصفحة: استجابة بطيئة من الخادم، أو إعادة توجيه في الطريق، أو صفحة مرسلة دون ضغط، تؤخر التحميل كله.</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveFix" xml:space="preserve">
+    <value>خزّن الصفحات العامة مؤقتًا باستخدام [AppResponseCache] لتستجيب لها شبكة CDN (ResponseCaching:EnableCdnEdgeCaching في appsettings.json الخاص بـ Server.Web)، وأبقِ الخادم قريبًا من مستخدميك، واضغط الاستجابات، واربط بالعنوان النهائي بدلًا من المرور بإعادة توجيه.</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLate" xml:space="preserve">
+    <value>يُعثر على الصورة الرئيسية للصفحة متأخرًا</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateWhy" xml:space="preserve">
+    <value>عندما تُحمَّل أكبر صورة عند الطلب، أو يعيّنها سكربت، أو تُذكر في CSS فقط، يجدها المتصفح بعد كل شيء آخر فيظهر المحتوى الرئيسي متأخرًا.</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateFix" xml:space="preserve">
+    <value>ضع الصورة الرئيسية في HTML كعنصر img مع fetchpriority="high" ومن دون loading="lazy"، أو حمّلها مسبقًا باستخدام &lt;link rel="preload" as="image"&gt;.</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCauses" xml:space="preserve">
+    <value>عناصر تحرّك الصفحة أثناء تحميلها: {0}</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesWhy" xml:space="preserve">
+    <value>الصور التي بلا حجم، والخطوط التي تتبدل، والمحتوى المُدرج متأخرًا، تدفع بعيدًا ما يقرؤه الزائر أو ما يوشك أن ينقر عليه.</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesFix" xml:space="preserve">
+    <value>امنح الصور والعناصر المضمّنة عرضًا وارتفاعًا أو aspect-ratio، واحجز مساحة للمحتوى المتأخر، واستخدم transform وopacity في الحركة بدلًا من الحجم والموضع.</value>
+  </data>
+  <data name="ScanFindingFontsHideText" xml:space="preserve">
+    <value>يبقى النص غير مرئي أثناء تحميل خطوط الويب</value>
+  </data>
+  <data name="ScanFindingFontsHideTextWhy" xml:space="preserve">
+    <value>خط الويب الذي لا يحمل font-display يخفي النص حتى يصل، وقد يستغرق ذلك ثوانيَ على اتصال الهاتف.</value>
+  </data>
+  <data name="ScanFindingFontsHideTextFix" xml:space="preserve">
+    <value>أضف font-display: swap (أو optional) إلى كل @font-face، وحمّل مسبقًا الخط الوحيد الذي يستخدمه العرض الأول.</value>
+  </data>
+  <data name="ScanFindingDomTooLarge" xml:space="preserve">
+    <value>تحتوي الصفحة على {0} عنصر</value>
+  </data>
+  <data name="ScanFindingDomTooLargeWhy" xml:space="preserve">
+    <value>الصفحة الكبيرة جدًا تستغرق وقتًا طويلًا في التنسيق والتخطيط والتحديث، وكل تغيير فيها يكلف أكثر، خاصة على الهاتف.</value>
+  </data>
+  <data name="ScanFindingDomTooLargeFix" xml:space="preserve">
+    <value>اعرض القوائم والشبكات الطويلة بالعرض الافتراضي (BitBasicList أو BitDataGrid مع Virtualize)، وقسّم الباقي إلى صفحات، وأبقِ الأجزاء المخفية مثل القوائم وعلامات التبويب المغلقة خارج الصفحة حتى تُفتح.</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocol" xml:space="preserve">
+    <value>طلبات لا تزال تُرسل عبر HTTP/1.1: {0}</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolWhy" xml:space="preserve">
+    <value>يحتاج HTTP/1.1 إلى اتصال لكل بضعة ملفات، بينما ينقلها HTTP/2 وHTTP/3 كلها عبر اتصال واحد، وهذا أهم ما يكون على شبكة الهاتف الأبطأ.</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolFix" xml:space="preserve">
+    <value>فعّل HTTP/2 أو HTTP/3 حيث يُقدَّم التطبيق: في شبكة CDN أو الوكيل العكسي (Cloudflare يفعّلهما افتراضيًا)، أو في Kestrel، الذي يتحدث HTTP/2 عبر TLS.</value>
+  </data>
+  <data name="ScanFindingPageTooHeavy" xml:space="preserve">
+    <value>تنزّل الصفحة {0} KiB</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyWhy" xml:space="preserve">
+    <value>كل KiB يكلف وقتًا على اتصال الهاتف، ومالًا على الباقات المحدودة.</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyFix" xml:space="preserve">
+    <value>اضغط الصور وغيّر حجمها، واستغنِ عن المكتبات غير المستخدمة، وانشر بإعداد Release، وحمّل عند الطلب ما لا يحتاجه العرض الأول.</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlocked" xml:space="preserve">
+    <value>العودة للخلف تحمّل الصفحة مجددًا بدلًا من عرضها فورًا</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedWhy" xml:space="preserve">
+    <value>تحتفظ المتصفحات بالصفحة في ذاكرة التخزين المؤقت للتنقل للخلف والأمام لتعرضها فورًا عندما يعود الزائر، ما لم يمنعها شيء في الصفحة.</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedFix" xml:space="preserve">
+    <value>تجنب معالجات unload وCache-Control: no-store في الصفحات، وأغلق الاتصالات المفتوحة مثل WebSockets عندما تُخفى الصفحة (pagehide)، ثم افتحها مجددًا عند pageshow.</value>
+  </data>
+  <data name="ScanFindingViewportNotSet" xml:space="preserve">
+    <value>الصفحة غير مهيأة لشاشات الهاتف</value>
+  </data>
+  <data name="ScanFindingViewportNotSetWhy" xml:space="preserve">
+    <value>من دون وسم viewport meta، يرسم الهاتف الصفحة بعرض الكمبيوتر، ثم يصغّرها، وينتظر قبل كل نقرة.</value>
+  </data>
+  <data name="ScanFindingViewportNotSetFix" xml:space="preserve">
+    <value>أضف &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt; إلى head، كما يفعل App.razor في تطبيق القالب.</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailed" xml:space="preserve">
+    <value>يفشل فحص {0} في Lighthouse</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedWhy" xml:space="preserve">
+    <value>وجد Lighthouse شيئًا يبطئ هذه الصفحات، ولا يملك bit Fabric بعد كلمات خاصة به لوصفه.</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedFix" xml:space="preserve">
+    <value>افتح هذه الصفحات في Chrome، وشغّل Lighthouse من DevTools، ونفّذ ما يسرده فحص {0} الخاص به.</value>
+  </data>
+  <data name="ScanFindingContrastTooLow" xml:space="preserve">
+    <value>نص يصعب قراءته على خلفيته: {0}</value>
+  </data>
+  <data name="ScanFindingContrastTooLowWhy" xml:space="preserve">
+    <value>النص الذي يقترب لونه كثيرًا من لون خلفيته، مثل الأسعار الرمادية الفاتحة، يصعب قراءته على ضعاف البصر وعلى أي شخص تحت ضوء الشمس الساطع. تطلب WCAG تباينًا بنسبة 4.5:1، أو 3:1 للنص الكبير.</value>
+  </data>
+  <data name="ScanFindingContrastTooLowFix" xml:space="preserve">
+    <value>استخدم ألوان المقدمة في المظهر (BitColor وBitCss.Class.Color.Foreground) بدلًا من الرمادي الفاتح، أو اجعل النص أغمق حتى يبلغ 4.5:1، في الوضعين الفاتح والداكن على حد سواء؛ ويحتاج الرابط داخل النص أيضًا إلى خط سفلي، لا إلى لونه وحده.</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutName" xml:space="preserve">
+    <value>أزرار بلا اسم لقارئات الشاشة: {0}</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameWhy" xml:space="preserve">
+    <value>يعلن قارئ الشاشة عن هذا الزر بكلمة "زر" فقط، فلا يعرف من لا يستطيع رؤيته ما الذي يفعله.</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameFix" xml:space="preserve">
+    <value>امنح كل زر يحتوي على أيقونة فقط AriaLabel (معامل AriaLabel في BitButton)، أو نصًا مرئيًا يوضح ما يفعله.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescription" xml:space="preserve">
+    <value>صور بلا نص بديل لقارئات الشاشة: {0}</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionWhy" xml:space="preserve">
+    <value>من يستخدم قارئ الشاشة لا يسمع شيئًا، أو يسمع اسم الملف، عن صورة بلا alt، ويفوته ما تعرضه.</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionFix" xml:space="preserve">
+    <value>امنح كل صورة ذات معنى نص alt يوضح ما تعرضه، والصورة الزخرفية فقط alt=""؛ وفي BitImage، معامل Alt الخاص بها.</value>
+  </data>
+  <data name="ScanFindingLinksWithoutName" xml:space="preserve">
+    <value>روابط بلا اسم لقارئات الشاشة: {0}</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameWhy" xml:space="preserve">
+    <value>الرابط الذي هو مجرد أيقونة، أو صورة بلا alt، يُعلن عنه بكلمة "رابط" فقط، فلا يعرف من لا يستطيع رؤيته إلى أين يؤدي.</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameFix" xml:space="preserve">
+    <value>امنح كل رابط نصًا يوضح إلى أين يؤدي، أو AriaLabel عندما يكون مجرد أيقونة.</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabel" xml:space="preserve">
+    <value>حقول نماذج بلا تسمية: {0}</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelWhy" xml:space="preserve">
+    <value>من دون تسمية، لا يستطيع قارئ الشاشة أن يقول الغرض من الحقل، والنص النائب يختفي بمجرد أن يكتب أحد.</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelFix" xml:space="preserve">
+    <value>امنح كل حقل تسمية واحدة: Label في BitTextField، أو AriaLabel حيث لا تظهر تسمية.</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrong" xml:space="preserve">
+    <value>الصفحة لا تذكر لغتها بشكل صحيح</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongWhy" xml:space="preserve">
+    <value>يقرأ قارئ الشاشة الصفحة باللغة التي يحددها عنصر html فيها، لذا فإن lang المفقودة أو الخاطئة تجعل الفارسية أو الإنجليزية تبدو مشوّهة.</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongFix" xml:space="preserve">
+    <value>عيّن lang على عنصر html إلى ثقافة الصفحة، مثل &lt;html lang="en-US"&gt; أو &lt;html lang="fa-IR"&gt;، وعيّن lang على أي جزء بلغة أخرى.</value>
+  </data>
+  <data name="ScanFindingZoomBlocked" xml:space="preserve">
+    <value>الصفحة لا تسمح للناس بالتكبير</value>
+  </data>
+  <data name="ScanFindingZoomBlockedWhy" xml:space="preserve">
+    <value>يمنع user-scalable=no، أو maximum-scale أقل من 5، ضعاف البصر من تكبير النص على هواتفهم.</value>
+  </data>
+  <data name="ScanFindingZoomBlockedFix" xml:space="preserve">
+    <value>أزل user-scalable=no وmaximum-scale من وسم viewport meta: يكفي width=device-width, initial-scale=1.</value>
+  </data>
+  <data name="ScanFindingAriaMisused" xml:space="preserve">
+    <value>عناصر لا تناسبها أدوار ARIA أو سماتها: {0}</value>
+  </data>
+  <data name="ScanFindingAriaMisusedWhy" xml:space="preserve">
+    <value>تخبر ARIA الخاطئة قارئ الشاشة بشيء ليس هو العنصر، مثل قائمة بلا عناصر، أو جزء مخفي لا يزال يمكن أن يحصل على التركيز، وهذا أسوأ من عدم وجود ARIA على الإطلاق.</value>
+  </data>
+  <data name="ScanFindingAriaMisusedFix" xml:space="preserve">
+    <value>فضّل العنصر الأصلي، أو مكون Bit.BlazorUI الذي يملك الأدوار الصحيحة بالفعل، ولا تستخدم إلا أدوار ARIA وسماتها الصالحة في موضعها، مع العناصر الأبناء والآباء التي تتطلبها.</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmall" xml:space="preserve">
+    <value>أزرار وروابط صغيرة جدًا أو متقاربة جدًا بحيث يصعب النقر عليها: {0}</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallWhy" xml:space="preserve">
+    <value>الأهداف الأصغر من 24 × 24 بكسل، أو المتراصة معًا، يصعب إصابتها بالإصبع، خاصة لمن ترتجف أيديهم.</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallFix" xml:space="preserve">
+    <value>اجعل الأزرار والروابط 24 × 24 بكسل CSS على الأقل مع مسافة بينها، مثلًا باستخدام أحجام عناصر التحكم في المظهر ($bit-size-control-md).</value>
+  </data>
+  <data name="ScanFindingStructureUnclear" xml:space="preserve">
+    <value>عناوين أو قوائم أو جداول لا توضح كيف بُنيت الصفحة: {0}</value>
+  </data>
+  <data name="ScanFindingStructureUnclearWhy" xml:space="preserve">
+    <value>يتنقل مستخدمو قارئات الشاشة في الصفحة عبر عناوينها وقوائمها وجداولها ومعالمها؛ ومستويات العناوين المتخطاة والقوائم الزائفة والجداول بلا ترويسات تتركهم تائهين.</value>
+  </data>
+  <data name="ScanFindingStructureUnclearFix" xml:space="preserve">
+    <value>استخدم العناوين بالترتيب (h1 واحد، ثم h2، h3...)، وعناصر ul وol وli حقيقية للقوائم، وth لترويسات الجداول، ومعلم main واحدًا لكل صفحة؛ وفي BitText، يحدد معامل Element مستوى العنوان.</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigation" xml:space="preserve">
+    <value>أجزاء من الصفحة يصعب استخدامها بلوحة المفاتيح: {0}</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationWhy" xml:space="preserve">
+    <value>يتنقل من لا يستطيعون استخدام الفأرة بمفتاح Tab: وقيمة tabindex أكبر من 0 تخلط هذا الترتيب، ومن دون طريقة لتخطي القائمة يمرون عبرها في كل صفحة.</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationFix" xml:space="preserve">
+    <value>لا تستخدم tabindex أكبر من 0، وأضف رابط تخطٍّ إلى المحتوى الرئيسي، وامنح الإطارات عنوانًا، وأبقِ مفاتيح الوصول فريدة.</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailed" xml:space="preserve">
+    <value>يفشل فحص إمكانية الوصول {0} في Lighthouse</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedWhy" xml:space="preserve">
+    <value>وجد Lighthouse شيئًا في هذه الصفحات يمنع بعض الناس من استخدامها، ولا يملك bit Fabric بعد كلمات خاصة به لوصفه.</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedFix" xml:space="preserve">
+    <value>افتح هذه الصفحات في Chrome، وشغّل Lighthouse من DevTools، ونفّذ ما يسرده فحص {0} الخاص به.</value>
+  </data>
+  <data name="MonitoringStepTypeTheAddress" xml:space="preserve">
+    <value>اكتب عنوان تطبيقك</value>
+  </data>
+  <data name="MonitoringStepApproveInYourApp" xml:space="preserve">
+    <value>وافق على bit Fabric في تطبيقك</value>
+  </data>
+  <data name="MonitoringStepSeeEveryPart" xml:space="preserve">
+    <value>شاهد كل جزء منه، مباشرة</value>
+  </data>
+  <data name="MonitoringShowProjects" xml:space="preserve">
+    <value>عرض المشاريع</value>
+  </data>
+  <data name="MonitoringSearchProjects" xml:space="preserve">
+    <value>ابحث بالاسم أو العنوان</value>
+  </data>
+  <data name="MonitoringNoProjectMatches" xml:space="preserve">
+    <value>لا يوجد مشروع مطابق</value>
+  </data>
+  <data name="MonitoringShowAllProjects" xml:space="preserve">
+    <value>عرض كل المشاريع</value>
+  </data>
+  <data name="MonitoringWhatBitFabricReads" xml:space="preserve">
+    <value>ما يقرؤه bit Fabric</value>
+  </data>
+  <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
+    <value>ما إذا كان كل جزء من تطبيقك يعمل: قاعدة البيانات والبريد الإلكتروني والرسائل النصية والإشعارات الفورية والمهام الخلفية والذكاء الاصطناعي وغيرها</value>
+  </data>
+  <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
+    <value>كم يستغرق كل جزء ليستجيب</value>
+  </data>
+  <data name="MonitoringReadsNeverYourData" xml:space="preserve">
+    <value>لا يقرأ أبدًا بياناتك أو مستخدميك أو كودك</value>
+  </data>
+  <data name="MonitoringReadsNeverErrorDetails" xml:space="preserve">
+    <value>لا يقرأ أبدًا تفاصيل الأخطاء: فهي تبقى في تطبيقك</value>
+  </data>
+  <data name="MonitoringReadsDisconnectAnyTime" xml:space="preserve">
+    <value>يمكنك فصله في أي وقت، من إعدادات المشروع هنا أو من إعدادات تطبيقك، ضمن الجلسات.</value>
+  </data>
+  <data name="MonitoringStopFollowing" xml:space="preserve">
+    <value>إيقاف المتابعة</value>
+  </data>
+  <data name="MonitoringUnfollowed" xml:space="preserve">
+    <value>لن تتلقى إشعارات هذه الصفحة بعد الآن.</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoad" xml:space="preserve">
+    <value>لم يُحمَّل المشروع</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoadHelp" xml:space="preserve">
+    <value>لم يستجب خادم bit Fabric. تحقق من اتصالك، ثم حاول مجددًا.</value>
+  </data>
+  <data name="MonitoringLastReportSaid" xml:space="preserve">
+    <value>فيما يلي ما قاله تقريره الأخير، في {0}.</value>
+  </data>
+  <data name="MonitoringConnectionNoApproval" xml:space="preserve">
+    <value>لا يملك bit Fabric موافقة على هذا التطبيق.</value>
+  </data>
+  <data name="MonitoringConnectionApprovalExpired" xml:space="preserve">
+    <value>انتهت صلاحية الموافقة.</value>
+  </data>
+  <data name="MonitoringConnectionRefused" xml:space="preserve">
+    <value>رفض تطبيقك موافقة bit Fabric.</value>
+  </data>
+  <data name="MonitoringConnectionApproverLostAccess" xml:space="preserve">
+    <value>الشخص الذي وافق على bit Fabric لم يعد يملك إذنًا برؤية تقرير سلامة تطبيقك.</value>
+  </data>
+  <data name="MonitoringConnectionRenewRefused" xml:space="preserve">
+    <value>رفض تطبيقك تجديد موافقة bit Fabric ({0}).</value>
+  </data>
+  <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
+    <value>لم يعد تطبيقك يقبل موافقة bit Fabric: {0}</value>
+  </data>
+  <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
+    <value>لم يعد تطبيقك يعرف موافقة bit Fabric: فقد سُحبت، أو أُعيد تعيين بيانات تطبيقك.</value>
+  </data>
+  <data name="MonitoringConnectionReportGone" xml:space="preserve">
+    <value>لم يعد تطبيقك يقدّم تقرير السلامة الذي يقرؤه bit Fabric. ربما تغيّر كوده.</value>
+  </data>
+  <data name="MonitoringConnectionServerError" xml:space="preserve">
+    <value>منذ ساعة، يفشل خادم تطبيقك عندما يجدد bit Fabric موافقته ({0}).</value>
+  </data>
+  <data name="MonitoringConnectionReportFailing" xml:space="preserve">
+    <value>منذ ساعة، يفشل تطبيقك في تقديم تقرير السلامة إلى bit Fabric ({0})، رغم أنه يقول إنه يعمل.</value>
+  </data>
+  <data name="MonitoringStillCheckingUp" xml:space="preserve">
+    <value>لا يزال يتحقق كل دقيقة من أن التطبيق يعمل.</value>
+  </data>
+  <data name="MonitoringTroubleshoot" xml:space="preserve">
+    <value>استكشاف الأخطاء وإصلاحها</value>
+  </data>
+  <data name="MonitoringTroubleshootTitle" xml:space="preserve">
+    <value>استكشف الأخطاء وأصلحها مع الذكاء الاصطناعي لديك</value>
+  </data>
+  <data name="MonitoringTroubleshootHelp" xml:space="preserve">
+    <value>انسخ هذه المطالبة إلى الذكاء الاصطناعي الذي يعمل على كود تطبيقك، مثل Claude Code أو Codex أو Copilot. إنها بالإنجليزية، التي يقرؤها كل ذكاء اصطناعي.</value>
+  </data>
+  <data name="MonitoringGroupWebsites" xml:space="preserve">
+    <value>مواقع الويب</value>
+  </data>
+  <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
+    <value>المواقع الأخرى للمشروع، مثل صفحة الهبوط أو مدونة أو الوثائق.</value>
+  </data>
+  <data name="MonitoringScansRunningNow" xml:space="preserve">
+    <value>الفحوصات قيد التشغيل. يمكنك تشغيلها مجددًا بعد انتهائها.</value>
+  </data>
+  <data name="MonitoringAppMap" xml:space="preserve">
+    <value>خريطة الفحوصات</value>
+  </data>
+  <data name="MonitoringAppMapAria" xml:space="preserve">
+    <value>ما يتواصل معه {0}، وحال كل جزء</value>
+  </data>
+  <data name="MonitoringAppMapPick" xml:space="preserve">
+    <value>اختر جزءًا على الخريطة لترى كيف كان أداؤه.</value>
+  </data>
+  <data name="MonitoringAppMapLastRun" xml:space="preserve">
+    <value>آخر تشغيل</value>
+  </data>
+  <data name="MonitoringAppMapTypical" xml:space="preserve">
+    <value>المعتاد</value>
+  </data>
+  <data name="MonitoringAppMapSlowest" xml:space="preserve">
+    <value>الأبطأ</value>
+  </data>
+  <data name="MonitoringAppMapLast24Hours" xml:space="preserve">
+    <value>آخر 24 ساعة</value>
+  </data>
+  <data name="MonitoringAppMapTrouble" xml:space="preserve">
+    <value>واجه مشكلة في {0} من {1} فحص</value>
+  </data>
+  <data name="MonitoringAppMapNoTrouble" xml:space="preserve">
+    <value>لا مشكلة في {0} فحص</value>
+  </data>
+  <data name="MonitoringAppMapRan" xml:space="preserve">
+    <value>آخر تشغيل {0}</value>
+  </data>
+  <data name="MonitoringAppMapIncident" xml:space="preserve">
+    <value>حادث</value>
+  </data>
+  <data name="MonitoringAppMapHomePage" xml:space="preserve">
+    <value>الصفحة الرئيسية {0}</value>
+  </data>
+  <data name="MonitoringAppMapTalksTo" xml:space="preserve">
+    <value>يتواصل مع</value>
+  </data>
+  <data name="MonitoringAppMapModel" xml:space="preserve">
+    <value>النموذج</value>
+  </data>
+  <data name="MonitoringAppMapHost" xml:space="preserve">
+    <value>المضيف</value>
+  </data>
+  <data name="MonitoringShowEveryPart" xml:space="preserve">
+    <value>اعرض كل جزء</value>
+  </data>
+  <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
+    <value>أضف خادمًا إلى {0}</value>
+  </data>
+  <data name="MonitoringEachProjectsLicense" xml:space="preserve">
+    <value>ترخيص كل مشروع. يطبع bit الرابط الذي يجدده، مجانًا، قبل انتهائه بشهر.</value>
+  </data>
+  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
+    <value>كل تراخيص فرقك</value>
+  </data>
+  <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
+    <value>لا توجد بيئة بعد</value>
+  </data>
+  <data name="MonitoringEnvironments" xml:space="preserve">
+    <value>البيئات</value>
+  </data>
+  <data name="MonitoringAddAnEnvironment" xml:space="preserve">
+    <value>أضف خادمك</value>
+  </data>
+  <data name="MonitoringWatchItsApp" xml:space="preserve">
+    <value>راقب تطبيقه</value>
+  </data>
+  <data name="MonitoringWatchItsAppHelp" xml:space="preserve">
+    <value>أضف عنوان نشر Production أو Test الخاص به، ووافق على bit Fabric في التطبيق.</value>
+  </data>
+  <data name="MonitoringThisEnvironment" xml:space="preserve">
+    <value>هذه البيئة</value>
+  </data>
+  <data name="MonitoringEnvironmentExamples" xml:space="preserve">
+    <value>Production أو Test أو Staging</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironment" xml:space="preserve">
+    <value>أزل هذه البيئة</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironmentHelp" xml:space="preserve">
+    <value>يتوقف bit Fabric عن مراقبتها ويحذف سجلها. ويُزال المشروع مع آخر بيئة له، ما لم يكن لديه ترخيص.</value>
+  </data>
+  <data name="MonitoringSwitchProject" xml:space="preserve">
+    <value>تبديل المشروع</value>
+  </data>
+  <data name="MonitoringFindAProject" xml:space="preserve">
+    <value>ابحث عن مشروع</value>
+  </data>
+  <data name="MonitoringNoProjectMatchesShort" xml:space="preserve">
+    <value>لا يوجد مشروع مطابق.</value>
+  </data>
+  <data name="MonitoringAllProjects" xml:space="preserve">
+    <value>كل المشاريع</value>
+  </data>
+  <data name="MonitoringAppNotWatchedYet" xml:space="preserve">
+    <value>لا يراقب bit Fabric تطبيقه بعد.</value>
+  </data>
+  <data name="MonitoringEnvironmentTaken" xml:space="preserve">
+    <value>يحتوي هذا المشروع بالفعل على بيئة باسم {0}.</value>
+  </data>
+  <data name="MonitoringDeployments" xml:space="preserve">
+    <value>عمليات النشر</value>
+  </data>
+  <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+    <value>جارٍ تحميل عمليات النشر</value>
+  </data>
+  <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+    <value>كل عملية نشر رآها bit Fabric، الأحدث أولًا، مع ما غيّرته في إعدادات تطبيقك.</value>
+  </data>
+  <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+    <value>لا توجد عملية نشر بعد</value>
+  </data>
+  <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+    <value>عندما تصدر نسخة جديدة من تطبيقك، تظهر هنا: متى صدرت، وإصدارها، وما غيّرته في إعدادات تطبيقك.</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+    <value>لا يستطيع bit Fabric رؤية عمليات النشر لديك حاليًا</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+    <value>يقرأ كل عملية نشر، وإعدادات تطبيقك بعدها، بالموافقة التي منحها له تطبيقك. أعد توصيله في علامة تبويب الإعدادات، وستظهر عملية النشر التالية هنا.</value>
+  </data>
+  <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+    <value>لا يستطيع bit Fabric قراءة تطبيقك حاليًا، لذا لن تظهر هنا أي عملية نشر جديدة حتى يُعاد توصيله في علامة تبويب الإعدادات.</value>
+  </data>
+  <data name="MonitoringGoToSettings" xml:space="preserve">
+    <value>انتقل إلى الإعدادات</value>
+  </data>
+  <data name="MonitoringRunningNow" xml:space="preserve">
+    <value>يعمل الآن</value>
+  </data>
+  <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+    <value>تمت ترقية القالب</value>
+  </data>
+  <data name="MonitoringOneSettingChanged" xml:space="preserve">
+    <value>تغيّر إعداد واحد</value>
+  </data>
+  <data name="MonitoringSettingsChanged" xml:space="preserve">
+    <value>تغيّر {0} إعدادات</value>
+  </data>
+  <data name="MonitoringNoSettingChanged" xml:space="preserve">
+    <value>لم يتغير أي إعداد</value>
+  </data>
+  <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+    <value>إعدادات تطبيقك هي نفسها كما كانت قبلها.</value>
+  </data>
+  <data name="MonitoringSettingsNotRead" xml:space="preserve">
+    <value>لم تُقرأ الإعدادات</value>
+  </data>
+  <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+    <value>لا يملك bit Fabric إعدادات تطبيقك من بعد عملية النشر هذه مباشرة: فقد رآها قبل أن يقرأ إعدادات التطبيقات، أو لم يتمكن من قراءتها حينها.</value>
+  </data>
+  <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+    <value>أول إعدادات مقروءة</value>
+  </data>
+  <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+    <value>هذه أول إعدادات قرأها bit Fabric من تطبيقك، لذا لم يكن هناك شيء قبلها لمقارنتها به.</value>
+  </data>
+  <data name="MonitoringWhatChanged" xml:space="preserve">
+    <value>ما الذي تغيّر</value>
+  </data>
+  <data name="MonitoringShowItsSettings" xml:space="preserve">
+    <value>اعرض كل إعداداتها</value>
+  </data>
+  <data name="MonitoringHideItsSettings" xml:space="preserve">
+    <value>أخفِ إعداداتها</value>
+  </data>
+  <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+    <value>اعرض عمليات النشر الأقدم</value>
+  </data>
+  <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+    <value>تم تفعيل {0}</value>
+  </data>
+  <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+    <value>تم تعطيل {0}</value>
+  </data>
+  <data name="MonitoringSettingOn" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="MonitoringSettingOff" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="MonitoringSettingNotSet" xml:space="preserve">
+    <value>غير معيّن</value>
+  </data>
+  <data name="MonitoringSettingNone" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+    <value>تغيّر في عملية النشر هذه</value>
+  </data>
+  <data name="MonitoringADayAgo" xml:space="preserve">
+    <value>منذ يوم</value>
+  </data>
+  <data name="MonitoringDaysAgo" xml:space="preserve">
+    <value>منذ {0} أيام</value>
+  </data>
+  <data name="MonitoringAppVersion" xml:space="preserve">
+    <value>إصدار التطبيق</value>
+  </data>
+  <data name="MonitoringCommit" xml:space="preserve">
+    <value>Commit</value>
+  </data>
+  <data name="MonitoringTemplate" xml:space="preserve">
+    <value>القالب</value>
+  </data>
+  <data name="MonitoringSettingOption" xml:space="preserve">
+    <value>خيار {0}</value>
+  </data>
+  <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+    <value>القالب</value>
+  </data>
+  <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+    <value>النشر</value>
+  </data>
+  <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+    <value>العرض</value>
+  </data>
+  <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+    <value>التخزين المؤقت</value>
+  </data>
+  <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+    <value>التطبيقات والمتاجر</value>
+  </data>
+  <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+    <value>القياس عن بُعد</value>
+  </data>
+  <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+    <value>أخرى</value>
+  </data>
+  <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+    <value>إصدار القالب</value>
+  </data>
+  <data name="MonitoringSettingStartedAt" xml:space="preserve">
+    <value>بدأ</value>
+  </data>
+  <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+    <value>إصدار .NET</value>
+  </data>
+  <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+    <value>وضع Blazor</value>
+  </data>
+  <data name="MonitoringSettingPrerender" xml:space="preserve">
+    <value>العرض المسبق</value>
+  </data>
+  <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+    <value>قائمة ملفات Service Worker</value>
+  </data>
+  <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+    <value>التخزين المؤقت للمخرجات</value>
+  </data>
+  <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+    <value>التخزين المؤقت على حافة CDN</value>
+  </data>
+  <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+    <value>مسح ذاكرة التخزين المؤقت في Cloudflare</value>
+  </data>
+  <data name="MonitoringSettingHsts" xml:space="preserve">
+    <value>Strict-Transport-Security (HSTS)</value>
+  </data>
+  <data name="MonitoringSettingCsp" xml:space="preserve">
+    <value>Content-Security-Policy</value>
+  </data>
+  <data name="MonitoringSettingRateLimits" xml:space="preserve">
+    <value>سياسات تحديد المعدل</value>
+  </data>
+  <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+    <value>تسجيل الدخول بخطوتين للجميع</value>
+  </data>
+  <data name="MonitoringSettingPasskeys" xml:space="preserve">
+    <value>مفاتيح المرور</value>
+  </data>
+  <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+    <value>يمكن لأي شخص التسجيل</value>
+  </data>
+  <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+    <value>اللغات المتاحة</value>
+  </data>
+  <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+    <value>اللغة الافتراضية</value>
+  </data>
+  <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+    <value>معرّف App Store</value>
+  </data>
+  <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+    <value>معرّف Google Play</value>
+  </data>
+  <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+    <value>معرّف Microsoft Store</value>
+  </data>
+  <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+    <value>الحد الأدنى لإصدار Android</value>
+  </data>
+  <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+    <value>الحد الأدنى لإصدار iOS</value>
+  </data>
+  <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+    <value>الحد الأدنى لإصدار macOS</value>
+  </data>
+  <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+    <value>الحد الأدنى لإصدار Windows</value>
+  </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>الحد الأدنى لإصدار Linux</value>
+  </data>
+  <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+    <value>الحد الأدنى لإصدار الويب</value>
+  </data>
+  <data name="MonitoringSettingSampling" xml:space="preserve">
+    <value>أخذ العينات</value>
+  </data>
+  <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+    <value>السجلات التي تحتفظ بها لوحة المعلومات</value>
+  </data>
+  <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+    <value>التتبعات التي تحتفظ بها لوحة المعلومات</value>
+  </data>
+  <data name="MonitoringSettingOtlp" xml:space="preserve">
+    <value>مُصدِّر OTLP</value>
+  </data>
+  <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+    <value>Azure Monitor</value>
+  </data>
+  <data name="MonitoringSettingSentry" xml:space="preserve">
+    <value>Sentry</value>
+  </data>
+</root>

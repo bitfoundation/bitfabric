@@ -7985,4 +7985,16 @@
     <data name="AiChatPanelBackToVoiceCall" xml:space="preserve">
     <value>بازگشت به تماس صوتی</value>
   </data>
+  <data name="CarouselDotAriaLabel" xml:space="preserve">
+    <value>اسلاید</value>
+  </data>
+  <data name="CarouselDotsAriaLabel" xml:space="preserve">
+    <value>اسلاید موردنظر را برای نمایش انتخاب کنید</value>
+  </data>
+  <data name="CarouselPauseButtonAriaLabel" xml:space="preserve">
+    <value>توقف نمایش خودکار اسلایدها</value>
+  </data>
+  <data name="CarouselPlayButtonAriaLabel" xml:space="preserve">
+    <value>شروع نمایش خودکار اسلایدها</value>
+  </data>
 </root>

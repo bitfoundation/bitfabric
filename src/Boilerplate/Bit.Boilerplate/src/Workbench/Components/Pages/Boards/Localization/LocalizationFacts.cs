@@ -51,8 +51,8 @@ public static class LocalizationFacts
         <data name="Settings" xml:space="preserve">
           <value>Settings</value>
         </data>
-        <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-          <value>The {0} field is required.</value>
+        <data name="AreYouSureWannaDelete" xml:space="preserve">
+          <value>Are you sure you want to delete {0}?</value>
         </data>
         """, [1, 2, 4, 5]);
 
@@ -60,30 +60,23 @@ public static class LocalizationFacts
         <data name="Settings" xml:space="preserve">
           <value>تنظیمات</value>
         </data>
-        <data name="RequiredAttribute_ValidationError" xml:space="preserve">
-          <value>مقدار {0} الزامی است.</value>
+        <data name="AreYouSureWannaDelete" xml:space="preserve">
+          <value>آیا مطمئن هستید که می خواهید {0} را حذف کنید؟</value>
         </data>
         """, [1, 2, 4, 5]);
 
     public static readonly GuideExcerpt StronglyTyped = new(SharedProjectFile, """
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>AppStrings</StringsClassName>
         <!-- ... -->
-        <EmbeddedResource Update="Resources\AppStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <StronglyTypedNamespace>Boilerplate.Shared.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>AppStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-        <EmbeddedResource Update="Resources\AppStrings.*.resx">
-            <DependentUpon>Resources\AppStrings.resx</DependentUpon>
-        </EmbeddedResource>
-        """, [1, 3, 6]);
+        <Import Project="..\Strings.targets" />
+        """, [2, 4]);
 
     public static readonly LocalizationKeyRow[] KeyRows =
     [
         new("Settings", "Settings", "تنظیمات", "Inställningar"),
         new("Language", "Language", "زبان", "Språk"),
-        new("RequiredAttribute_ValidationError", "The {0} field is required.", "مقدار {0} الزامی است.", "Fältet {0} krävs."),
+        new("AreYouSureWannaDelete", "Are you sure you want to delete {0}?", "آیا مطمئن هستید که می خواهید {0} را حذف کنید؟", "Är du säker på att du vill ta bort {0}?"),
         new("A key you just added", "Export", null, null)
     ];
 
@@ -179,9 +172,9 @@ public static class LocalizationFacts
     public static readonly GuideExcerpt IdentityErrors = new(IdentityErrorDescriberFile, """
         public partial class AppIdentityErrorDescriber : IdentityErrorDescriber
         {
-            [AutoInject] IStringLocalizer<IdentityStrings> localizer = default!;
+            [AutoInject] IStringLocalizer<AppStrings> localizer = default!;
             // ...
-            public override IdentityError PasswordMismatch() => CreateIdentityError(nameof(IdentityStrings.PasswordMismatch));
+            public override IdentityError PasswordMismatch() => CreateIdentityError(nameof(AppStrings.PasswordMismatch));
         }
         """, [3, 5]);
 

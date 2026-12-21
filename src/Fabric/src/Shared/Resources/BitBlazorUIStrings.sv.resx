@@ -445,4 +445,175 @@
   <data name="TimePickerNowButtonText" xml:space="preserve">
     <value>Nu</value>
   </data>
+  <data name="SearchBoxClearButtonAriaLabel" xml:space="preserve">
+    <value>Rensa</value>
+  </data>
+  <data name="SearchBoxLoadingAriaLabel" xml:space="preserve">
+    <value>Söker</value>
+  </data>
+  <data name="SearchBoxSearchButtonAriaLabel" xml:space="preserve">
+    <value>Sök</value>
+  </data>
+  <data name="SearchBoxSuggestItemsAriaLabel" xml:space="preserve">
+    <value>Förslag</value>
+  </data>
+  <data name="MessageCollapseAriaLabel" xml:space="preserve">
+    <value>Fäll ihop</value>
+  </data>
+  <data name="MessageDismissAriaLabel" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="MessageExpandAriaLabel" xml:space="preserve">
+    <value>Fäll ut</value>
+  </data>
+  <data name="PullToRefreshCompleteLabel" xml:space="preserve">
+    <value>Uppdateringen är klar</value>
+  </data>
+  <data name="PullToRefreshRefreshingLabel" xml:space="preserve">
+    <value>Uppdaterar</value>
+  </data>
+  <data name="PullToRefreshReleaseLabel" xml:space="preserve">
+    <value>Släpp för att uppdatera</value>
+  </data>
+  <data name="PersonaActionButtonTitle" xml:space="preserve">
+    <value>Redigera bild</value>
+  </data>
+  <data name="PersonaImageOverlayText" xml:space="preserve">
+    <value>Redigera bild</value>
+  </data>
+  <data name="BasicListLoadingLabel" xml:space="preserve">
+    <value>Läser in...</value>
+  </data>
+  <data name="BasicListLoadMoreText" xml:space="preserve">
+    <value>Läs in fler</value>
+  </data>
+  <data name="NumberFieldParsingErrorMessage" xml:space="preserve">
+    <value>Fältet {0} är ogiltigt.</value>
+  </data>
+  <data name="FileUploadCancelAllText" xml:space="preserve">
+    <value>Avbryt alla</value>
+  </data>
+  <data name="FileUploadCanceledUploadMessage" xml:space="preserve">
+    <value>Filuppladdningen avbröts</value>
+  </data>
+  <data name="FileUploadClearText" xml:space="preserve">
+    <value>Rensa</value>
+  </data>
+  <data name="FileUploadDuplicateErrorMessage" xml:space="preserve">
+    <value>Filen är redan vald</value>
+  </data>
+  <data name="FileUploadFailedRemoveMessage" xml:space="preserve">
+    <value>Filen kunde inte tas bort</value>
+  </data>
+  <data name="FileUploadFailedUploadMessage" xml:space="preserve">
+    <value>Filuppladdningen misslyckades</value>
+  </data>
+  <data name="FileUploadFileListAriaLabel" xml:space="preserve">
+    <value>Valda filer</value>
+  </data>
+  <data name="FileUploadLabel" xml:space="preserve">
+    <value>Bläddra</value>
+  </data>
+  <data name="FileUploadMaxCountErrorMessage" xml:space="preserve">
+    <value>Det högsta antalet filer har överskridits</value>
+  </data>
+  <data name="FileUploadMaxSizeErrorMessage" xml:space="preserve">
+    <value>Filen är större än den högsta tillåtna storleken</value>
+  </data>
+  <data name="FileUploadMaxTotalSizeErrorMessage" xml:space="preserve">
+    <value>Filernas totala storlek är större än den högsta tillåtna totala storleken</value>
+  </data>
+  <data name="FileUploadMinSizeErrorMessage" xml:space="preserve">
+    <value>Filen är mindre än den lägsta tillåtna storleken</value>
+  </data>
+  <data name="FileUploadNotAllowedExtensionErrorMessage" xml:space="preserve">
+    <value>Filtypen är inte tillåten</value>
+  </data>
+  <data name="FileUploadPreloadedFileMessage" xml:space="preserve">
+    <value>Redan uppladdad</value>
+  </data>
+  <data name="FileUploadQueuedUploadMessage" xml:space="preserve">
+    <value>Väntar på uppladdning</value>
+  </data>
+  <data name="FileUploadSuccessfulUploadMessage" xml:space="preserve">
+    <value>Filen har laddats upp</value>
+  </data>
+  <data name="FileUploadUploadAllText" xml:space="preserve">
+    <value>Ladda upp alla</value>
+  </data>
+  <data name="ColorPickerSaturationAreaLabel" xml:space="preserve">
+    <value>Mättnad och ljusstyrka</value>
+  </data>
+  <data name="ColorPickerSaturationAreaRoleDescription" xml:space="preserve">
+    <value>2D-reglage</value>
+  </data>
+  <data name="ColorPickerSaturationValueFormat" xml:space="preserve">
+    <value>{0}, mättnad {1} %, ljusstyrka {2} %, {3}</value>
+  </data>
+  <data name="ColorPickerHueLabel" xml:space="preserve">
+    <value>Nyans</value>
+  </data>
+  <data name="ColorPickerHueValueFormat" xml:space="preserve">
+    <value>Nyans {0} grader, {1}</value>
+  </data>
+  <data name="ColorPickerAlphaLabel" xml:space="preserve">
+    <value>Alfa</value>
+  </data>
+  <data name="ColorPickerAlphaValueFormat" xml:space="preserve">
+    <value>Alfa {0} %</value>
+  </data>
+  <data name="ColorPickerRedLabel" xml:space="preserve">
+    <value>Röd</value>
+  </data>
+  <data name="ColorPickerGreenLabel" xml:space="preserve">
+    <value>Grön</value>
+  </data>
+  <data name="ColorPickerBlueLabel" xml:space="preserve">
+    <value>Blå</value>
+  </data>
+  <data name="ColorPickerSaturationLabel" xml:space="preserve">
+    <value>Mättnad</value>
+  </data>
+  <data name="ColorPickerLightnessLabel" xml:space="preserve">
+    <value>Ljushet</value>
+  </data>
+  <data name="ColorPickerBrightnessLabel" xml:space="preserve">
+    <value>Ljusstyrka</value>
+  </data>
+  <data name="ColorPickerPickerLabelFormat" xml:space="preserve">
+    <value>Färgväljare, {0}, röd {1} grön {2} blå {3} vald.</value>
+  </data>
+  <data name="ColorPickerPickerLabelWithAlphaFormat" xml:space="preserve">
+    <value>Färgväljare, {0}, röd {1} grön {2} blå {3} och alfa {4} % vald.</value>
+  </data>
+  <data name="ColorPickerEyeDropperLabel" xml:space="preserve">
+    <value>Välj en färg från skärmen</value>
+  </data>
+  <data name="ColorPickerInputsModeFormat" xml:space="preserve">
+    <value>Färginmatning: {0}</value>
+  </data>
+  <data name="ColorPickerInputsModeSwitchFormat" xml:space="preserve">
+    <value>Färginmatning: {0}. Byt till nästa uppsättning.</value>
+  </data>
+  <data name="ColorPickerPresetsLabel" xml:space="preserve">
+    <value>Förinställda färger</value>
+  </data>
+  <data name="ColorPickerContrastRatioFormat" xml:space="preserve">
+    <value>Kontrastförhållande {0} till 1</value>
+  </data>
+  <data name="ColorPickerContrastAaFormat" xml:space="preserve">
+    <value>WCAG AA för normal text: {0}</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeBadge" xml:space="preserve">
+    <value>AA stor</value>
+  </data>
+  <data name="ColorPickerContrastAaLargeFormat" xml:space="preserve">
+    <value>WCAG AA för stor text: {0}</value>
+  </data>
+  <data name="ColorPickerContrastPassLabel" xml:space="preserve">
+    <value>godkänd</value>
+  </data>
+  <data name="ColorPickerContrastFailLabel" xml:space="preserve">
+    <value>underkänd</value>
+  </data>
 </root>

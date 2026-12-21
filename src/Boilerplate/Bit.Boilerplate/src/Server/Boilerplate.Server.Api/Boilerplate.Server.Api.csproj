@@ -5,6 +5,7 @@
         <Features Condition=" '$(framework)' != 'net10.0' ">$(Features);runtime-async=on</Features>
         <UserSecretsId>AC87AA5B-4B37-4E52-8468-2D5DF24AF256</UserSecretsId>
         <CoreCompileDependsOn>PrepareResources;$(CompileDependsOn)</CoreCompileDependsOn>
+        <StringsClassName>ApiStrings</StringsClassName>
         <StaticWebAssetProjectMode Condition=" '$(api)' == 'Integrated' OR '$(api)' == ''">Default</StaticWebAssetProjectMode>
     </PropertyGroup>
 
@@ -33,7 +34,7 @@
         <Using Include="Boilerplate.Server.Api.Features.Identity.Models" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Services" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.HealthChecks" />
-        <Using Include="Boilerplate.Server.Api.Features.Identity.Resources" />
+        <Using Include="Boilerplate.Server.Api.Resources" />
         <Using Include="Boilerplate.Server.Api.Features.Identity.Components" />
         <Using Include="Boilerplate.Server.Api.Features.Audit" />
         <Using Include="Boilerplate.Shared.Features.Audit" />
@@ -135,16 +136,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Update="Features\Identity\Resources\EmailStrings.resx">
-            <Generator>MSBuild:Compile</Generator>
-            <LastGenOutput>Features\Identity\Resources\EmailStrings.Designer.cs</LastGenOutput>
-            <StronglyTypedFileName>$(IntermediateOutputPath)\EmailStrings.Designer.cs</StronglyTypedFileName>
-            <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
-            <StronglyTypedNamespace>Boilerplate.Server.Api.Features.Identity.Resources</StronglyTypedNamespace>
-            <StronglyTypedClassName>EmailStrings</StronglyTypedClassName>
-            <PublicClass>true</PublicClass>
-        </EmbeddedResource>
-
         <!-- The Android apps the web app's domain lets use its passkeys, read by WebAuthnOrigins. -->
         <EmbeddedResource Include="..\..\Client\Boilerplate.Client.Web\wwwroot\.well-known\assetlinks.json" LogicalName="assetlinks.json" />
 
@@ -164,5 +155,7 @@
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
         <EnableSdkContainerDebugging Condition="'$(Environment)' == 'Development'">True</EnableSdkContainerDebugging>
     </PropertyGroup>
+
+    <Import Project="..\..\Strings.targets" />
 
 </Project>

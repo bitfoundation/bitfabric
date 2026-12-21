@@ -1,4 +1,4 @@
-using Boilerplate.Server.Api.Features.Identity.Resources;
+using Boilerplate.Server.Api.Resources;
 using Microsoft.AspNetCore.Components;
 
 namespace Boilerplate.Server.Api.Infrastructure.Emails;
@@ -21,7 +21,7 @@ public partial class EmailLayout
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    [AutoInject] public IStringLocalizer<EmailStrings> EmailLocalizer { get; set; } = default!;
+    [AutoInject] public IStringLocalizer<ApiStrings> EmailLocalizer { get; set; } = default!;
 
     private string LogoUrl => $"{WebAppUrl.AbsoluteUri.TrimEnd('/')}/images/icons/bit-logo.png";
 }

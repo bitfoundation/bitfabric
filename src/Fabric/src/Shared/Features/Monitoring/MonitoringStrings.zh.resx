@@ -1,0 +1,3016 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="AssistantToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="AppHomeNow" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="AppHomePerformance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="AppHomeStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="AppHomeMs" xml:space="preserve">
+    <value>{0} 毫秒</value>
+  </data>
+  <data name="AppHomeS" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="AppHomeIMOnIt" xml:space="preserve">
+    <value>我来处理</value>
+  </data>
+  <data name="MonitoringYourProjects" xml:space="preserve">
+    <value>您的项目</value>
+  </data>
+  <data name="MonitoringAddAProject" xml:space="preserve">
+    <value>添加项目</value>
+  </data>
+  <data name="MonitoringLoadingYourProjects" xml:space="preserve">
+    <value>正在加载您的项目</value>
+  </data>
+  <data name="MonitoringFirstATeam" xml:space="preserve">
+    <value>首先，为您的项目创建团队</value>
+  </data>
+  <data name="MonitoringFirstATeamHelp" xml:space="preserve">
+    <value>您的项目属于您的团队，因此您之后邀请的人也能看到它们。您可以随时重命名团队。</value>
+  </data>
+  <data name="MonitoringTeamName" xml:space="preserve">
+    <value>团队名称</value>
+  </data>
+  <data name="MonitoringCreateTheTeam" xml:space="preserve">
+    <value>创建团队</value>
+  </data>
+  <data name="MonitoringUsersTeam" xml:space="preserve">
+    <value>{0} 的团队</value>
+  </data>
+  <data name="MonitoringAddYourFirstApp" xml:space="preserve">
+    <value>添加您的第一个应用</value>
+  </data>
+  <data name="MonitoringAddYourFirstAppHelp" xml:space="preserve">
+    <value>输入应用的地址，然后在应用自己的登录页面中批准 bit Fabric。按照设计，应用的数据和用户绝不会到达 bit Fabric。</value>
+  </data>
+  <data name="MonitoringAllProjectsFine" xml:space="preserve">
+    <value>全部 {0} 个项目都正常。</value>
+  </data>
+  <data name="MonitoringProjectsNeedYou" xml:space="preserve">
+    <value>{1} 个项目中有 {0} 个需要您处理。</value>
+  </data>
+  <data name="MonitoringNotWorkingRightNow" xml:space="preserve">
+    <value>当前无法正常工作：{0}</value>
+  </data>
+  <data name="MonitoringFirstChecksAreRunning" xml:space="preserve">
+    <value>首次检查正在进行。</value>
+  </data>
+  <data name="MonitoringResponseTime" xml:space="preserve">
+    <value>响应时间</value>
+  </data>
+  <data name="MonitoringSlowest5Percent" xml:space="preserve">
+    <value>最慢的 5%</value>
+  </data>
+  <data name="MonitoringResponseTimeLast24Hours" xml:space="preserve">
+    <value>过去 24 小时的响应时间</value>
+  </data>
+  <data name="MonitoringCheckedAt" xml:space="preserve">
+    <value>检查于 {0}</value>
+  </data>
+  <data name="MonitoringNotCheckedYet" xml:space="preserve">
+    <value>尚未检查</value>
+  </data>
+  <data name="MonitoringCacheIgnoresQueryString" xml:space="preserve">
+    <value>某个缓存忽略了查询字符串</value>
+  </data>
+  <data name="MonitoringNeedsReconnecting" xml:space="preserve">
+    <value>需要重新连接</value>
+  </data>
+  <data name="MonitoringFirstChecksRunning" xml:space="preserve">
+    <value>首次检查进行中</value>
+  </data>
+  <data name="MonitoringDown" xml:space="preserve">
+    <value>宕机</value>
+  </data>
+  <data name="MonitoringSomeFeaturesDoNotWork" xml:space="preserve">
+    <value>部分功能无法使用</value>
+  </data>
+  <data name="MonitoringEverythingWorks" xml:space="preserve">
+    <value>一切正常</value>
+  </data>
+  <data name="MonitoringNoData" xml:space="preserve">
+    <value>无数据</value>
+  </data>
+  <data name="MonitoringApprovedReadingHealthFirstTime" xml:space="preserve">
+    <value>已批准。bit Fabric 正在首次读取您应用的健康状况…</value>
+  </data>
+  <data name="MonitoringProjectWasNotAdded" xml:space="preserve">
+    <value>未添加项目</value>
+  </data>
+  <data name="MonitoringAddItAgain" xml:space="preserve">
+    <value>重新添加</value>
+  </data>
+  <data name="MonitoringYourAppAddress" xml:space="preserve">
+    <value>您应用的地址</value>
+  </data>
+  <data name="MonitoringYourAppAddressHelp" xml:space="preserve">
+    <value>您的客户打开的地址。bit Fabric 会找到其健康报告的位置，然后请您在应用自己的登录页面中批准。</value>
+  </data>
+  <data name="MonitoringFindMyApp" xml:space="preserve">
+    <value>查找我的应用</value>
+  </data>
+  <data name="MonitoringFoundApp" xml:space="preserve">
+    <value>已找到 {0}</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricVersion" xml:space="preserve">
+    <value>使用 bit Fabric 构建，版本 {0}。</value>
+  </data>
+  <data name="MonitoringMadeWithBitFabricUnknownVersion" xml:space="preserve">
+    <value>使用 bit Fabric 构建，无法确定版本。</value>
+  </data>
+  <data name="MonitoringHealthReportIsOnItsServer" xml:space="preserve">
+    <value>其健康报告位于其服务器上，</value>
+  </data>
+  <data name="MonitoringAlreadyWatched" xml:space="preserve">
+    <value>您的团队已在监控它；再次批准将重新连接它。</value>
+  </data>
+  <data name="MonitoringJoinsItsProject" xml:space="preserve">
+    <value>如果它已经是您团队的项目之一，在您批准后它会加入该项目。</value>
+  </data>
+  <data name="MonitoringNamedAfterItsAddress" xml:space="preserve">
+    <value>{0} 已有一个与此环境自带名称相同的环境，因此此环境以其地址命名。您可以在其设置中重命名。</value>
+  </data>
+  <data name="MonitoringInAnotherProject" xml:space="preserve">
+    <value>此应用的 bit.json 指定的项目与您添加到的项目不同，因此它位于 {0} 中。</value>
+  </data>
+  <data name="MonitoringProjectName" xml:space="preserve">
+    <value>项目名称</value>
+  </data>
+  <data name="MonitoringContinueToApproval" xml:space="preserve">
+    <value>前往您应用中的批准页面</value>
+  </data>
+  <data name="MonitoringApprovalHelp" xml:space="preserve">
+    <value>您的应用会要求您通过双重验证登录，并批准读取其运行状况。按照设计，它的数据和用户绝不会到达 bit Fabric。</value>
+  </data>
+  <data name="MonitoringNoAppAnswered" xml:space="preserve">
+    <value>该地址没有 bit Fabric 应用响应</value>
+  </data>
+  <data name="MonitoringOlderAppUpdate" xml:space="preserve">
+    <value>如果它是用 bit Fabric 构建的较旧版本，更新后即可共享其健康状况：</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswer" xml:space="preserve">
+    <value>{0} 没有响应</value>
+  </data>
+  <data name="MonitoringAddressDidNotAnswerHelp" xml:space="preserve">
+    <value>请检查地址是否有拼写错误，以及应用是否已发布并能在浏览器中打开。然后重试。</value>
+  </data>
+  <data name="MonitoringLoadingTheProject" xml:space="preserve">
+    <value>正在加载项目</value>
+  </data>
+  <data name="MonitoringProjectNotHereAnymore" xml:space="preserve">
+    <value>此项目已不存在</value>
+  </data>
+  <data name="MonitoringProjectMayHaveBeenRemoved" xml:space="preserve">
+    <value>可能已被您团队中的某人移除。</value>
+  </data>
+  <data name="MonitoringBackToProjects" xml:space="preserve">
+    <value>返回项目</value>
+  </data>
+  <data name="MonitoringServerLabel" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="MonitoringFromRegions" xml:space="preserve">
+    <value>来自 {0}</value>
+  </data>
+  <data name="MonitoringCheckedAtTime" xml:space="preserve">
+    <value>检查于 {0}</value>
+  </data>
+  <data name="MonitoringDeployedAt" xml:space="preserve">
+    <value>部署于 {0}</value>
+  </data>
+  <data name="MonitoringOpenTheApp" xml:space="preserve">
+    <value>打开应用</value>
+  </data>
+  <data name="MonitoringCannotReadHealth" xml:space="preserve">
+    <value>bit Fabric 无法读取此应用的健康状况</value>
+  </data>
+  <data name="MonitoringReconnect" xml:space="preserve">
+    <value>重新连接</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePage" xml:space="preserve">
+    <value>缓存在代替您的首页响应</value>
+  </data>
+  <data name="MonitoringCacheAnswersForHomePageHelp" xml:space="preserve">
+    <value>bit Fabric 使用一个别人都不会用的查询字符串请求首页，但响应仍来自缓存。您的缓存忽略了查询字符串，因此页面可能会被提供给错误的访问者。</value>
+  </data>
+  <data name="MonitoringOverview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="MonitoringNoHealthReportYet" xml:space="preserve">
+    <value>尚未读取任何健康报告。</value>
+  </data>
+  <data name="MonitoringFailing" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="MonitoringDegraded" xml:space="preserve">
+    <value>性能下降</value>
+  </data>
+  <data name="MonitoringWorks" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="MonitoringEveryPartEveryMinute" xml:space="preserve">
+    <value>每个部分，每分钟</value>
+  </data>
+  <data name="MonitoringTimelineHelp" xml:space="preserve">
+    <value>柱条的高度表示该部分所用的时间，颜色表示其状态。放大可查看每分钟的检查，缩小可查看数周。按住 Ctrl 滚动或双指捏合进行缩放；左右拖动进行移动。</value>
+  </data>
+  <data name="MonitoringHowMuchToShow" xml:space="preserve">
+    <value>显示范围</value>
+  </data>
+  <data name="MonitoringZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="MonitoringZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="MonitoringTimelineAriaLabel" xml:space="preserve">
+    <value>应用各部分随时间的耗时</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorking" xml:space="preserve">
+    <value>缓慢或部分正常</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnswering" xml:space="preserve">
+    <value>失败或无响应</value>
+  </data>
+  <data name="MonitoringDeploy" xml:space="preserve">
+    <value>部署</value>
+  </data>
+  <data name="MonitoringRestart" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="MonitoringHomePageRegion" xml:space="preserve">
+    <value>首页 · {0}</value>
+  </data>
+  <data name="MonitoringHomePagePastCache" xml:space="preserve">
+    <value>首页请求会绕过所有缓存，因此其时间就是您服务器本身的时间。</value>
+  </data>
+  <data name="MonitoringHealthReport" xml:space="preserve">
+    <value>健康报告</value>
+  </data>
+  <data name="MonitoringDeploysAndRestarts" xml:space="preserve">
+    <value>部署和重启</value>
+  </data>
+  <data name="MonitoringFailingOrNotAnsweringLower" xml:space="preserve">
+    <value>失败或无响应</value>
+  </data>
+  <data name="MonitoringSlowOrPartlyWorkingLower" xml:space="preserve">
+    <value>缓慢或部分正常</value>
+  </data>
+  <data name="MonitoringWorksLower" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="MonitoringBarMsState" xml:space="preserve">
+    <value>{0} 毫秒，{1}</value>
+  </data>
+  <data name="MonitoringBarNoAnswerState" xml:space="preserve">
+    <value>无响应，{0}</value>
+  </data>
+  <data name="MonitoringBarAverageAndSlowest" xml:space="preserve">
+    <value>平均 {0} 毫秒，最慢 {1} 毫秒</value>
+  </data>
+  <data name="MonitoringBarNoAnswer" xml:space="preserve">
+    <value>无响应</value>
+  </data>
+  <data name="MonitoringBarChecksFailedSlow" xml:space="preserve">
+    <value>{0} 次检查：{1} 次失败，{2} 次缓慢</value>
+  </data>
+  <data name="MonitoringBarChecksAllFine" xml:space="preserve">
+    <value>{0} 次检查，全部正常</value>
+  </data>
+  <data name="Monitoring6Hours" xml:space="preserve">
+    <value>6 小时</value>
+  </data>
+  <data name="Monitoring1Day" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="Monitoring3Days" xml:space="preserve">
+    <value>3 天</value>
+  </data>
+  <data name="Monitoring2Weeks" xml:space="preserve">
+    <value>2 周</value>
+  </data>
+  <data name="MonitoringBarIsOneMinute" xml:space="preserve">
+    <value>每个柱条代表一次检查，每分钟一次。</value>
+  </data>
+  <data name="MonitoringBarIs15Minutes" xml:space="preserve">
+    <value>每个柱条代表 15 分钟的检查。</value>
+  </data>
+  <data name="MonitoringBarIsAnHour" xml:space="preserve">
+    <value>每个柱条代表 1 小时的检查。</value>
+  </data>
+  <data name="MonitoringBarIsHours" xml:space="preserve">
+    <value>每个柱条代表 {0} 小时的检查。</value>
+  </data>
+  <data name="MonitoringHealthReportNotFoundAtAddress" xml:space="preserve">
+    <value>bit Fabric 无法在该地址找到您应用的健康报告。</value>
+  </data>
+  <data name="MonitoringProjectsLimit" xml:space="preserve">
+    <value>一个团队最多可以监控 {0} 个项目。</value>
+  </data>
+  <data name="MonitoringAppDoesNotAcceptApprovals" xml:space="preserve">
+    <value>您应用的登录功能尚不接受来自其他应用的批准请求。</value>
+  </data>
+  <data name="MonitoringApprovalExpired" xml:space="preserve">
+    <value>此批准已过期。请重新添加项目。</value>
+  </data>
+  <data name="MonitoringApprovalStartedBySomeoneElse" xml:space="preserve">
+    <value>此批准由其他人发起。请重新添加项目。</value>
+  </data>
+  <data name="MonitoringApprovalDeclined" xml:space="preserve">
+    <value>已在您的应用中拒绝批准。</value>
+  </data>
+  <data name="MonitoringAppDidNotApprove" xml:space="preserve">
+    <value>您的应用未批准 bit Fabric（{0}）。</value>
+  </data>
+  <data name="MonitoringApprovalFromDifferentApp" xml:space="preserve">
+    <value>批准来自与请求对象不同的应用。</value>
+  </data>
+  <data name="MonitoringAppDidNotAcceptApproval" xml:space="preserve">
+    <value>您的应用未接受该批准（{0}）。</value>
+  </data>
+  <data name="MonitoringGroupPlatform" xml:space="preserve">
+    <value>平台</value>
+  </data>
+  <data name="MonitoringGroupMessaging" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="MonitoringGroupIdentity" xml:space="preserve">
+    <value>身份</value>
+  </data>
+  <data name="MonitoringGroupAI" xml:space="preserve">
+    <value>AI</value>
+  </data>
+  <data name="MonitoringGroupIntegrations" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="MonitoringGroupOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="MonitoringPartsByStatus" xml:space="preserve">
+    <value>按状态划分的应用各部分</value>
+  </data>
+  <data name="MonitoringPartsWork" xml:space="preserve">
+    <value>{1} 个部分中有 {0} 个正常</value>
+  </data>
+  <data name="MonitoringReportCheckedAt" xml:space="preserve">
+    <value>检查于 {0}</value>
+  </data>
+  <data name="MonitoringReportReadIn" xml:space="preserve">
+    <value>报告读取耗时 {0}</value>
+  </data>
+  <data name="MonitoringReportReadInHelp" xml:space="preserve">
+    <value>整个报告的耗时取决于其最慢的部分</value>
+  </data>
+  <data name="MonitoringStatShowThem" xml:space="preserve">
+    <value>{0} {1}，显示这些</value>
+  </data>
+  <data name="MonitoringOnePartNeedsAttention" xml:space="preserve">
+    <value>1 个部分需要关注：</value>
+  </data>
+  <data name="MonitoringPartsNeedAttention" xml:space="preserve">
+    <value>{0} 个部分需要关注：</value>
+  </data>
+  <data name="MonitoringShowThem" xml:space="preserve">
+    <value>显示它们</value>
+  </data>
+  <data name="MonitoringSearchParts" xml:space="preserve">
+    <value>搜索名称、键和描述</value>
+  </data>
+  <data name="MonitoringNoPartMatches" xml:space="preserve">
+    <value>没有匹配的部分</value>
+  </data>
+  <data name="MonitoringClearTheFilters" xml:space="preserve">
+    <value>清除筛选条件</value>
+  </data>
+  <data name="MonitoringOfATimeout" xml:space="preserve">
+    <value>（超时上限 {0}）</value>
+  </data>
+  <data name="MonitoringVerifiedHelp" xml:space="preserve">
+    <value>您的应用会在几分钟内复用此部分的健康结果，这样检查它就不会变成一次付费调用。这是它上一次实际运行所用的时间。</value>
+  </data>
+  <data name="MonitoringVerifiedAgo" xml:space="preserve">
+    <value>{0}验证</value>
+  </data>
+  <data name="MonitoringTimeoutShare" xml:space="preserve">
+    <value>该部分已用超时时间的比例</value>
+  </data>
+  <data name="MonitoringSince" xml:space="preserve">
+    <value>自 {0} 起</value>
+  </data>
+  <data name="MonitoringLastChecksOf" xml:space="preserve">
+    <value>{1} 的最近 {0} 次检查</value>
+  </data>
+  <data name="MonitoringApproveInTheWindow" xml:space="preserve">
+    <value>请在打开的窗口中批准 bit Fabric。完成后，此页面会自动继续。</value>
+  </data>
+  <data name="MonitoringOpenItAgain" xml:space="preserve">
+    <value>重新打开</value>
+  </data>
+  <data name="MonitoringNotABitApp" xml:space="preserve">
+    <value>{0} 没有表明它是使用 bit platform 模板构建的应用：这样的应用会在 /.well-known/bit-app/v1.json 中说明其服务器所在位置。</value>
+  </data>
+  <data name="MonitoringPartsCount" xml:space="preserve">
+    <value>{0} 个部分</value>
+  </data>
+  <data name="MonitoringNotConfigured" xml:space="preserve">
+    <value>未配置</value>
+  </data>
+  <data name="MonitoringNeedsAttention" xml:space="preserve">
+    <value>需要关注</value>
+  </data>
+  <data name="MonitoringAllSystemsOperational" xml:space="preserve">
+    <value>所有系统运行正常</value>
+  </data>
+  <data name="MonitoringRunningWithDegradedParts" xml:space="preserve">
+    <value>运行中，部分性能下降</value>
+  </data>
+  <data name="MonitoringSomePartsAreFailing" xml:space="preserve">
+    <value>有些部分失败</value>
+  </data>
+  <data name="MonitoringEveryPartPassed" xml:space="preserve">
+    <value>您应用的每个部分都通过了检查。</value>
+  </data>
+  <data name="MonitoringEveryConfiguredPartPassed" xml:space="preserve">
+    <value>所有已配置的部分都通过了检查。请在您的应用中配置标记为“未配置”的部分，或删除使用它们的代码。</value>
+  </data>
+  <data name="MonitoringDegradedExplanation" xml:space="preserve">
+    <value>您的应用有响应，但依赖下方各部分的功能可能会变慢或失败。错误详情保留在您的应用中。</value>
+  </data>
+  <data name="MonitoringFailingExplanation" xml:space="preserve">
+    <value>依赖失败部分的功能无法使用。错误详情保留在您的应用中。</value>
+  </data>
+  <data name="MonitoringJustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="MonitoringSecondsAgo" xml:space="preserve">
+    <value>{0} 秒前</value>
+  </data>
+  <data name="MonitoringMinutesAgo" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="MonitoringHoursAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="MonitoringLessThanOneMs" xml:space="preserve">
+    <value>&lt;1 毫秒</value>
+  </data>
+  <data name="MonitoringGroupPlatformAbout" xml:space="preserve">
+    <value>每个请求都依赖的部分：存储、数据库、后台任务和边缘网络。</value>
+  </data>
+  <data name="MonitoringGroupMessagingAbout" xml:space="preserve">
+    <value>应用如何联系用户：电子邮件、短信、推送和实时通信。</value>
+  </data>
+  <data name="MonitoringGroupIdentityAbout" xml:space="preserve">
+    <value>外部登录提供商和机器人防护。</value>
+  </data>
+  <data name="MonitoringGroupAIAbout" xml:space="preserve">
+    <value>支撑聊天机器人、搜索和语音通话的模型。</value>
+  </data>
+  <data name="MonitoringGroupIntegrationsAbout" xml:space="preserve">
+    <value>应用调用的其他服务，例如支付网关或地图。</value>
+  </data>
+  <data name="MonitoringOngoingSince" xml:space="preserve">
+    <value>自 {0} 起持续中。</value>
+  </data>
+  <data name="MonitoringOpenTheIncident" xml:space="preserve">
+    <value>打开事件</value>
+  </data>
+  <data name="MonitoringHistory" xml:space="preserve">
+    <value>历史</value>
+  </data>
+  <data name="MonitoringIncidents" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="MonitoringAlerts" xml:space="preserve">
+    <value>警报</value>
+  </data>
+  <data name="MonitoringLoadingTheHistory" xml:space="preserve">
+    <value>正在加载历史</value>
+  </data>
+  <data name="MonitoringLast90Days" xml:space="preserve">
+    <value>最近 90 天</value>
+  </data>
+  <data name="MonitoringBarADayHelp" xml:space="preserve">
+    <value>每天一个条形，按您的时区显示。选择某一天即可查看当天发生了什么。</value>
+  </data>
+  <data name="MonitoringMaintenance" xml:space="preserve">
+    <value>维护</value>
+  </data>
+  <data name="MonitoringNotWatchedYet" xml:space="preserve">
+    <value>尚未监控</value>
+  </data>
+  <data name="MonitoringUptimeValue" xml:space="preserve">
+    <value>正常运行时间 {0}</value>
+  </data>
+  <data name="MonitoringNothingHappenedThatDay" xml:space="preserve">
+    <value>那天一切正常：每个部分都在工作。</value>
+  </data>
+  <data name="MonitoringNow" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="MonitoringDeployed" xml:space="preserve">
+    <value>已部署</value>
+  </data>
+  <data name="MonitoringRestarted" xml:space="preserve">
+    <value>已重启</value>
+  </data>
+  <data name="MonitoringPartsThatDidNotWork" xml:space="preserve">
+    <value>未正常工作的部分</value>
+  </data>
+  <data name="MonitoringDayNotWatchedYet" xml:space="preserve">
+    <value>{0}，{1}：尚未监控</value>
+  </data>
+  <data name="MonitoringDayNotInTheReport" xml:space="preserve">
+    <value>{0}，{1}：当天不在应用的报告中</value>
+  </data>
+  <data name="MonitoringDayDown" xml:space="preserve">
+    <value>{0}，{1}：宕机 {2}</value>
+  </data>
+  <data name="MonitoringDayDegraded" xml:space="preserve">
+    <value>{0}，{1}：性能下降 {2}</value>
+  </data>
+  <data name="MonitoringDayMaintenance" xml:space="preserve">
+    <value>{0}，{1}：维护</value>
+  </data>
+  <data name="MonitoringDayWorkedAllDay" xml:space="preserve">
+    <value>{0}，{1}：全天正常</value>
+  </data>
+  <data name="MonitoringLessThanAMinute" xml:space="preserve">
+    <value>不到一分钟</value>
+  </data>
+  <data name="MonitoringDurationMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="MonitoringDurationHours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="MonitoringDurationHoursMinutes" xml:space="preserve">
+    <value>{0} 小时 {1} 分钟</value>
+  </data>
+  <data name="MonitoringDurationDaysHours" xml:space="preserve">
+    <value>{0} 天 {1} 小时</value>
+  </data>
+  <data name="MonitoringLoadingTheIncidents" xml:space="preserve">
+    <value>正在加载事件</value>
+  </data>
+  <data name="MonitoringNothingToReport" xml:space="preserve">
+    <value>没有需要报告的事件</value>
+  </data>
+  <data name="MonitoringNoIncidentsHelp" xml:space="preserve">
+    <value>当您应用的某个部分连续两次检查失败时，bit Fabric 会自动在此创建事件、通知您的团队，并在其恢复正常后关闭该事件。</value>
+  </data>
+  <data name="MonitoringDuringMaintenance" xml:space="preserve">
+    <value>维护期间</value>
+  </data>
+  <data name="MonitoringIsOnIt" xml:space="preserve">
+    <value>{0} 正在处理</value>
+  </data>
+  <data name="MonitoringOngoing" xml:space="preserve">
+    <value>进行中</value>
+  </data>
+  <data name="MonitoringResolved" xml:space="preserve">
+    <value>已解决</value>
+  </data>
+  <data name="MonitoringBeganAfterDeploymentAt" xml:space="preserve">
+    <value>它在 {1} 的一次部署后 {0} 开始。</value>
+  </data>
+  <data name="MonitoringIMOnItHelp" xml:space="preserve">
+    <value>停止后续警报，并告诉团队由您来处理。</value>
+  </data>
+  <data name="MonitoringByBitFabricInEveryLanguage" xml:space="preserve">
+    <value>由 bit Fabric 以所有语言发布</value>
+  </data>
+  <data name="MonitoringBy" xml:space="preserve">
+    <value>由 {0} 发布</value>
+  </data>
+  <data name="MonitoringAddAnUpdate" xml:space="preserve">
+    <value>添加更新</value>
+  </data>
+  <data name="MonitoringAddAnUpdatePlaceholder" xml:space="preserve">
+    <value>您发现了什么，或正在采取什么措施</value>
+  </data>
+  <data name="MonitoringWhereYouAre" xml:space="preserve">
+    <value>当前进展</value>
+  </data>
+  <data name="MonitoringPost" xml:space="preserve">
+    <value>发布</value>
+  </data>
+  <data name="MonitoringWhoWasTold" xml:space="preserve">
+    <value>已通知的人</value>
+  </data>
+  <data name="MonitoringInvestigating" xml:space="preserve">
+    <value>正在调查</value>
+  </data>
+  <data name="MonitoringIdentified" xml:space="preserve">
+    <value>已确定原因</value>
+  </data>
+  <data name="MonitoringMonitoringAFix" xml:space="preserve">
+    <value>正在监控修复</value>
+  </data>
+  <data name="MonitoringPush" xml:space="preserve">
+    <value>推送</value>
+  </data>
+  <data name="MonitoringSms" xml:space="preserve">
+    <value>短信</value>
+  </data>
+  <data name="MonitoringWebhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheAlerts" xml:space="preserve">
+    <value>正在加载警报</value>
+  </data>
+  <data name="MonitoringWhoHearsAboutAnIncident" xml:space="preserve">
+    <value>谁会收到事件通知</value>
+  </data>
+  <data name="MonitoringAlertStepsHelp" xml:space="preserve">
+    <value>每一步只发一条警报，不会狂轰滥炸。按下“我来处理”会停止之后的步骤，而且每一步通知过的人都会在事件结束时收到消息。</value>
+  </data>
+  <data name="MonitoringNobodyHears" xml:space="preserve">
+    <value>没有人会收到此项目的事件通知。请在下方添加人员。</value>
+  </data>
+  <data name="MonitoringAtOnce" xml:space="preserve">
+    <value>立即</value>
+  </data>
+  <data name="MonitoringIfNobodyIsOnItYet" xml:space="preserve">
+    <value>如果还没有人处理</value>
+  </data>
+  <data name="MonitoringAddSomeone" xml:space="preserve">
+    <value>添加人员</value>
+  </data>
+  <data name="MonitoringTo" xml:space="preserve">
+    <value>发送到</value>
+  </data>
+  <data name="MonitoringWebhookAddress" xml:space="preserve">
+    <value>Webhook 地址</value>
+  </data>
+  <data name="MonitoringWho" xml:space="preserve">
+    <value>人员</value>
+  </data>
+  <data name="MonitoringWhen" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="MonitoringANewLaterStep" xml:space="preserve">
+    <value>新的后续步骤</value>
+  </data>
+  <data name="MonitoringWithStep" xml:space="preserve">
+    <value>与第 {0} 步一起</value>
+  </data>
+  <data name="MonitoringWebhookHelp" xml:space="preserve">
+    <value>在您的 Slack、Discord 或 Microsoft Teams 频道中创建传入 Webhook，然后将其地址粘贴到这里。</value>
+  </data>
+  <data name="MonitoringTeamsWebhookHelp" xml:space="preserve">
+    <value>在您的 Teams 频道中打开“工作流”，选择“Send webhook alerts to a channel”，并将其提供的地址粘贴到这里。</value>
+  </data>
+  <data name="MonitoringSendATestAlert" xml:space="preserve">
+    <value>发送测试警报</value>
+  </data>
+  <data name="MonitoringSent" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="MonitoringNoConfirmedEmail" xml:space="preserve">
+    <value>此人没有已确认的电子邮件地址。</value>
+  </data>
+  <data name="MonitoringNoConfirmedPhoneNumber" xml:space="preserve">
+    <value>此人没有已确认的电话号码。</value>
+  </data>
+  <data name="MonitoringAPush" xml:space="preserve">
+    <value>推送通知</value>
+  </data>
+  <data name="MonitoringAnEmail" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="MonitoringAnSms" xml:space="preserve">
+    <value>短信</value>
+  </data>
+  <data name="MonitoringAWebhook" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="MonitoringLoadingTheSettings" xml:space="preserve">
+    <value>正在加载设置</value>
+  </data>
+  <data name="MonitoringTheConnection" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="MonitoringApprovedBy" xml:space="preserve">
+    <value>批准人</value>
+  </data>
+  <data name="MonitoringApprovedOn" xml:space="preserve">
+    <value>批准时间</value>
+  </data>
+  <data name="MonitoringReads" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="MonitoringAndNothingElse" xml:space="preserve">
+    <value>，不读取其他内容</value>
+  </data>
+  <data name="MonitoringMadeWith" xml:space="preserve">
+    <value>构建方式</value>
+  </data>
+  <data name="MonitoringRunning" xml:space="preserve">
+    <value>运行版本</value>
+  </data>
+  <data name="MonitoringApprovalStopsWorkingHelp" xml:space="preserve">
+    <value>如果此人的密码更改，或其失去查看您应用健康报告的权限，此批准将失效。届时您会收到警报，团队中任何拥有该权限的人都可以重新连接。</value>
+  </data>
+  <data name="MonitoringTheProject" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="MonitoringItsTimeZone" xml:space="preserve">
+    <value>项目时区</value>
+  </data>
+  <data name="MonitoringTimeZoneHelp" xml:space="preserve">
+    <value>SLA 月份从此时区的午夜开始。这些页面上的其他时间均采用您自己的时区。</value>
+  </data>
+  <data name="MonitoringMaintenanceWindows" xml:space="preserve">
+    <value>维护窗口</value>
+  </data>
+  <data name="MonitoringMaintenanceWindowsHelp" xml:space="preserve">
+    <value>在维护窗口期间，bit Fabric 会继续检查，但不会通知任何人，也不会计入您的 SLA。部署无需维护窗口：您的应用会在不停机的情况下切换到新版本。</value>
+  </data>
+  <data name="MonitoringWhatTheWorkIs" xml:space="preserve">
+    <value>工作内容</value>
+  </data>
+  <data name="MonitoringAddAWindow" xml:space="preserve">
+    <value>添加维护窗口</value>
+  </data>
+  <data name="MonitoringYesRemove" xml:space="preserve">
+    <value>是，移除 {0}</value>
+  </data>
+  <data name="MonitoringRemove" xml:space="preserve">
+    <value>移除 {0}</value>
+  </data>
+  <data name="MonitoringSaved" xml:space="preserve">
+    <value>已保存。</value>
+  </data>
+  <data name="MonitoringEveryWeekday" xml:space="preserve">
+    <value>每{0} {1}–{2}</value>
+  </data>
+  <data name="MonitoringIsOnItUpdate" xml:space="preserve">
+    <value>{0} 正在处理。</value>
+  </data>
+  <data name="MonitoringAutomaticIncidentClosesByItself" xml:space="preserve">
+    <value>bit Fabric 创建的事件会在其相关部分连续两次通过检查后自动关闭。</value>
+  </data>
+  <data name="MonitoringWindowEndsAfterItStarts" xml:space="preserve">
+    <value>维护窗口的结束时间必须晚于开始时间，每周窗口须在一周之内结束。</value>
+  </data>
+  <data name="MonitoringEachAlertNeedsATarget" xml:space="preserve">
+    <value>每条警报都需要一名团队成员，或一个 https Webhook 地址及其类型。</value>
+  </data>
+  <data name="MonitoringUnknownTimeZone" xml:space="preserve">
+    <value>无法识别该时区。</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostTitle" xml:space="preserve">
+    <value>bit Fabric 无法再读取 {0} 的健康状况</value>
+  </data>
+  <data name="MonitoringAlertConnectionLostBody" xml:space="preserve">
+    <value>需要由有权查看其健康报告的人重新连接。</value>
+  </data>
+  <data name="MonitoringTestAlertTitle" xml:space="preserve">
+    <value>{0} 的测试警报</value>
+  </data>
+  <data name="MonitoringTestAlertBody" xml:space="preserve">
+    <value>bit Fabric 关于 {0} 的警报将发送到这里。</value>
+  </data>
+  <data name="MonitoringAlertResolvedTitle" xml:space="preserve">
+    <value>已结束：{0}</value>
+  </data>
+  <data name="MonitoringAskYourAIAgent" xml:space="preserve">
+    <value>询问您的 AI 代理：{0}</value>
+  </data>
+  <data name="MonitoringAlertEscalatedBody" xml:space="preserve">
+    <value>{0} 后仍然失败，且没有人表示正在处理。</value>
+  </data>
+  <data name="MonitoringIncidentPartsJoined" xml:space="preserve">
+    <value>{0} 也出现了故障。</value>
+  </data>
+  <data name="MonitoringIncidentResolvedUpdate" xml:space="preserve">
+    <value>{0} 已恢复正常，持续了 {1}。</value>
+  </data>
+  <data name="MonitoringIncidentOpenedAfterDeploy" xml:space="preserve">
+    <value>{0} 连续两次检查失败。问题在一次部署后 {1} 开始。</value>
+  </data>
+  <data name="MonitoringIncidentOpened" xml:space="preserve">
+    <value>{0} 连续两次检查失败。</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotAnswering" xml:space="preserve">
+    <value>{0} 无响应</value>
+  </data>
+  <data name="MonitoringIncidentTitleStoppedWorking" xml:space="preserve">
+    <value>{0} 已停止工作</value>
+  </data>
+  <data name="MonitoringIncidentTitleNotWorkingProperly" xml:space="preserve">
+    <value>{0} 运行异常</value>
+  </data>
+  <data name="MonitoringPartsAnd" xml:space="preserve">
+    <value>{0}和{1}</value>
+  </data>
+  <data name="MonitoringDurationOneDayHours" xml:space="preserve">
+    <value>1 天 {0} 小时</value>
+  </data>
+  <data name="MonitoringDot" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="MonitoringPartsSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="MonitoringAlertProblemFailed" xml:space="preserve">
+    <value>发送失败。</value>
+  </data>
+  <data name="MonitoringAlertProblemNoDevice" xml:space="preserve">
+    <value>其所有设备均未允许 bit Fabric 发送通知。</value>
+  </data>
+  <data name="MonitoringAlertProblemInvalidWebhook" xml:space="preserve">
+    <value>webhook 地址无效。</value>
+  </data>
+  <data name="MonitoringAlertProblemWebhookRefused" xml:space="preserve">
+    <value>webhook 返回了 HTTP {0}。</value>
+  </data>
+  <data name="MonitoringWhereYourAppIsCheckedFrom" xml:space="preserve">
+    <value>您的应用从哪里接受检查</value>
+  </data>
+  <data name="MonitoringNetworkAbout" xml:space="preserve">
+    <value>bit Fabric 位于德国的服务器每分钟读取一次您应用的健康报告。bitplatform Network 每分钟从您选择的每个位置测量首页的加载时间，就像当地访客等待它打开一样。它只打开任何访客都能打开的内容，因此您应用的批准永远不会离开 bit Fabric。</value>
+  </data>
+  <data name="MonitoringLocationGermany" xml:space="preserve">
+    <value>德国</value>
+  </data>
+  <data name="MonitoringGermanyAbout" xml:space="preserve">
+    <value>bit Fabric 自己的服务器，负责读取健康报告。始终开启。</value>
+  </data>
+  <data name="MonitoringOnTheNetwork" xml:space="preserve">
+    <value>在 bitplatform Network 上</value>
+  </data>
+  <data name="MonitoringLocationWesternNorthAmerica" xml:space="preserve">
+    <value>北美西部</value>
+  </data>
+  <data name="MonitoringLocationEasternNorthAmerica" xml:space="preserve">
+    <value>北美东部</value>
+  </data>
+  <data name="MonitoringLocationWesternEurope" xml:space="preserve">
+    <value>西欧</value>
+  </data>
+  <data name="MonitoringLocationEasternEurope" xml:space="preserve">
+    <value>东欧</value>
+  </data>
+  <data name="MonitoringLocationAsiaPacific" xml:space="preserve">
+    <value>亚太地区</value>
+  </data>
+  <data name="MonitoringLocationNortheastAsiaPacific" xml:space="preserve">
+    <value>亚太地区东北部</value>
+  </data>
+  <data name="MonitoringLocationSoutheastAsiaPacific" xml:space="preserve">
+    <value>亚太地区东南部</value>
+  </data>
+  <data name="MonitoringLocationOceania" xml:space="preserve">
+    <value>大洋洲</value>
+  </data>
+  <data name="MonitoringSaveLocations" xml:space="preserve">
+    <value>保存位置</value>
+  </data>
+  <data name="MonitoringLocationHelp" xml:space="preserve">
+    <value>位置是请求运行检查的地方。每次读数都会注明它实际运行所在的数据中心，该数据中心几乎总是位于这一区域。</value>
+  </data>
+  <data name="MonitoringLocationsSaved" xml:space="preserve">
+    <value>位置已保存。它们的首批读数将在一两分钟内到达。</value>
+  </data>
+  <data name="MonitoringNoReadingInTheLastHour" xml:space="preserve">
+    <value>过去一小时内尚无读数。</value>
+  </data>
+  <data name="MonitoringReadingFromDataCenter" xml:space="preserve">
+    <value>{0}，来自数据中心 {1}，{2}</value>
+  </data>
+  <data name="MonitoringNoAnswerFromDataCenter" xml:space="preserve">
+    <value>数据中心 {0} 无响应，{1}</value>
+  </data>
+  <data name="MonitoringNoSuchNetworkLocation" xml:space="preserve">
+    <value>bitplatform Network 中没有这个位置。</value>
+  </data>
+  <data name="MonitoringLoadingTheStatusPage" xml:space="preserve">
+    <value>正在加载状态页</value>
+  </data>
+  <data name="MonitoringPostOnThePage" xml:space="preserve">
+    <value>在页面上发布</value>
+  </data>
+  <data name="MonitoringWhat" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="MonitoringANewIncident" xml:space="preserve">
+    <value>新事件</value>
+  </data>
+  <data name="MonitoringAnAnnouncement" xml:space="preserve">
+    <value>公告</value>
+  </data>
+  <data name="MonitoringAnUpdateTo" xml:space="preserve">
+    <value>更新：{0}</value>
+  </data>
+  <data name="MonitoringImpact" xml:space="preserve">
+    <value>影响</value>
+  </data>
+  <data name="MonitoringOutage" xml:space="preserve">
+    <value>中断</value>
+  </data>
+  <data name="MonitoringWhichParts" xml:space="preserve">
+    <value>哪些部分</value>
+  </data>
+  <data name="MonitoringNoneInParticular" xml:space="preserve">
+    <value>不限</value>
+  </data>
+  <data name="MonitoringMainLanguageName" xml:space="preserve">
+    <value>{0}（主要）</value>
+  </data>
+  <data name="MonitoringWhatYouTellTheAppsUsers" xml:space="preserve">
+    <value>您要告诉应用用户的内容</value>
+  </data>
+  <data name="MonitoringDraftOtherLanguagesWithAI" xml:space="preserve">
+    <value>用 AI 起草其他语言</value>
+  </data>
+  <data name="MonitoringTellThePagesFollowers" xml:space="preserve">
+    <value>通知页面的 {0} 位关注者</value>
+  </data>
+  <data name="MonitoringReviewADraftHelp" xml:space="preserve">
+    <value>发布前请检查草稿。使用您未撰写语言的读者会看到主要语言的内容，并附有说明。</value>
+  </data>
+  <data name="MonitoringThePage" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="MonitoringVisitorsSeeIt" xml:space="preserve">
+    <value>访客可见</value>
+  </data>
+  <data name="MonitoringOnlyYourTeamSeesIt" xml:space="preserve">
+    <value>仅您的团队可见</value>
+  </data>
+  <data name="MonitoringMainLanguage" xml:space="preserve">
+    <value>主要语言</value>
+  </data>
+  <data name="MonitoringAlsoWrittenIn" xml:space="preserve">
+    <value>其他语言</value>
+  </data>
+  <data name="MonitoringNoOtherLanguage" xml:space="preserve">
+    <value>无其他语言</value>
+  </data>
+  <data name="MonitoringStatusPageWordsHelp" xml:space="preserve">
+    <value>页面自带的文字（如“所有系统运行正常”）提供 bit Fabric 支持的所有语言，访客可自行选择。您发布的内容以您撰写时使用的语言显示。</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThem" xml:space="preserve">
+    <value>用户所熟知的应用组成部分</value>
+  </data>
+  <data name="MonitoringPartsAsYourUsersKnowThemHelp" xml:space="preserve">
+    <value>每个部分由健康报告中的检查项组成：任一检查项出现事件时，都会显示在该部分上。</value>
+  </data>
+  <data name="MonitoringNameIn" xml:space="preserve">
+    <value>名称（{0}）</value>
+  </data>
+  <data name="MonitoringNoCheck" xml:space="preserve">
+    <value>无检查项</value>
+  </data>
+  <data name="MonitoringAddAPart" xml:space="preserve">
+    <value>添加部分</value>
+  </data>
+  <data name="MonitoringOnYourOwnAddress" xml:space="preserve">
+    <value>使用您自己的地址</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUp" xml:space="preserve">
+    <value>此服务器尚未设置在您自己的地址上提供状态页。在此之前，页面使用 bit Fabric 的地址。</value>
+  </data>
+  <data name="MonitoringConnect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="MonitoringAddACnameRecord" xml:space="preserve">
+    <value>为 {0} 添加一条指向 {1} 的 CNAME 记录。Cloudflare 会进行检查并签发证书，这需要几分钟。</value>
+  </data>
+  <data name="MonitoringAddATxtRecord" xml:space="preserve">
+    <value>要证明 {0} 属于你，请在管理该域名 DNS 的地方添加此 TXT 记录，然后再次检查。找到后，你需要再添加一条 CNAME 记录。</value>
+  </data>
+  <data name="MonitoringTxtRecordName" xml:space="preserve">
+    <value>记录名称</value>
+  </data>
+  <data name="MonitoringTxtRecordValue" xml:space="preserve">
+    <value>记录值</value>
+  </data>
+  <data name="MonitoringHostNameNotVerified" xml:space="preserve">
+    <value>尚未验证</value>
+  </data>
+  <data name="MonitoringHostNameRecordNotFound" xml:space="preserve">
+    <value>{0} 处还没有包含该值的 TXT 记录。DNS 更改可能需要几分钟才能生效，请稍后再试。</value>
+  </data>
+  <data name="MonitoringWaitingState" xml:space="preserve">
+    <value>等待中：{0}</value>
+  </data>
+  <data name="MonitoringCheckAgain" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
+  <data name="MonitoringDisconnect" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="MonitoringFollowersBelongToAddress" xml:space="preserve">
+    <value>关注者绑定在其关注时所用的地址上：请在他人关注页面之前确定地址。</value>
+  </data>
+  <data name="MonitoringInYourAppAndElsewhere" xml:space="preserve">
+    <value>在您的应用及其他地方</value>
+  </data>
+  <data name="MonitoringEmbedLabel" xml:space="preserve">
+    <value>应用内横幅，仅在出现问题时显示</value>
+  </data>
+  <data name="MonitoringBadgeLabel" xml:space="preserve">
+    <value>用于 README 的徽章</value>
+  </data>
+  <data name="MonitoringPosted" xml:space="preserve">
+    <value>已发布。</value>
+  </data>
+  <data name="MonitoringAppStatus" xml:space="preserve">
+    <value>{0} 状态</value>
+  </data>
+  <data name="MonitoringStatusPageDescription" xml:space="preserve">
+    <value>{0} 当前是否正常运行、相关事件及最近 90 天的情况。</value>
+  </data>
+  <data name="MonitoringFollowing" xml:space="preserve">
+    <value>已关注</value>
+  </data>
+  <data name="MonitoringBrowserDidNotAllowNotifications" xml:space="preserve">
+    <value>您的浏览器未允许通知。</value>
+  </data>
+  <data name="MonitoringAddToHomeScreenFirst" xml:space="preserve">
+    <value>在 iPhone 或 iPad 上，请先将此页面添加到主屏幕，然后从主屏幕打开。</value>
+  </data>
+  <data name="MonitoringGetNotified" xml:space="preserve">
+    <value>接收通知</value>
+  </data>
+  <data name="MonitoringGoTo" xml:space="preserve">
+    <value>前往 {0}</value>
+  </data>
+  <data name="MonitoringCheckedEveryMinuteLastAt" xml:space="preserve">
+    <value>每分钟检查一次 · 上次检查于 {0}</value>
+  </data>
+  <data name="MonitoringEveryPartOf" xml:space="preserve">
+    <value>{0} 的所有部分</value>
+  </data>
+  <data name="MonitoringUptimeOverTheLast90Days" xml:space="preserve">
+    <value>最近 90 天的正常运行时间</value>
+  </data>
+  <data name="MonitoringPart90Days" xml:space="preserve">
+    <value>{0}，90 天</value>
+  </data>
+  <data name="Monitoring90DaysAgo" xml:space="preserve">
+    <value>90 天前</value>
+  </data>
+  <data name="MonitoringUptimePercent" xml:space="preserve">
+    <value>正常运行时间 {0}</value>
+  </data>
+  <data name="MonitoringOperational" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="MonitoringUptime90Days" xml:space="preserve">
+    <value>正常运行时间（90 天）</value>
+  </data>
+  <data name="MonitoringTypicalResponseTime" xml:space="preserve">
+    <value>典型响应时间</value>
+  </data>
+  <data name="MonitoringForVisitors" xml:space="preserve">
+    <value>访客视角</value>
+  </data>
+  <data name="MonitoringForVisitorsHelp" xml:space="preserve">
+    <value>访客实际获得的首页，经过您应用前面的缓存。</value>
+  </data>
+  <data name="MonitoringServerTime" xml:space="preserve">
+    <value>服务器</value>
+  </data>
+  <data name="MonitoringHomePageForVisitors" xml:space="preserve">
+    <value>访客看到的首页</value>
+  </data>
+  <data name="MonitoringTypicalForVisitors" xml:space="preserve">
+    <value>访客典型时间</value>
+  </data>
+  <data name="MonitoringTypicalServerTime" xml:space="preserve">
+    <value>典型服务器时间</value>
+  </data>
+  <data name="MonitoringConnectedVisitorsAndServer" xml:space="preserve">
+    <value>访客 {0}（服务器 {1}）</value>
+  </data>
+  <data name="MonitoringPastIncidents" xml:space="preserve">
+    <value>过往事件</value>
+  </data>
+  <data name="MonitoringNoIncidents" xml:space="preserve">
+    <value>无事件。</value>
+  </data>
+  <data name="MonitoringOtherWaysToFollow" xml:space="preserve">
+    <value>其他关注方式</value>
+  </data>
+  <data name="MonitoringMaintenanceCalendar" xml:space="preserve">
+    <value>维护日历</value>
+  </data>
+  <data name="MonitoringContactSupport" xml:space="preserve">
+    <value>联系支持</value>
+  </data>
+  <data name="MonitoringTimesAreIn" xml:space="preserve">
+    <value>时间均为 {0}。</value>
+  </data>
+  <data name="MonitoringWatchedBy" xml:space="preserve">
+    <value>监控方：</value>
+  </data>
+  <data name="MonitoringSomePartsAreDown" xml:space="preserve">
+    <value>部分服务中断</value>
+  </data>
+  <data name="MonitoringSomePartsAreNotWorkingProperly" xml:space="preserve">
+    <value>部分服务运行异常</value>
+  </data>
+  <data name="MonitoringWeCannotCheckRightNow" xml:space="preserve">
+    <value>暂时无法检查</value>
+  </data>
+  <data name="MonitoringUnderMaintenance" xml:space="preserve">
+    <value>维护中</value>
+  </data>
+  <data name="MonitoringDayNoData" xml:space="preserve">
+    <value>{0}，{1}：无数据</value>
+  </data>
+  <data name="MonitoringDayOutageMinutes" xml:space="preserve">
+    <value>{0}，{1}：中断 {2} 分钟</value>
+  </data>
+  <data name="MonitoringDayDegradedMinutes" xml:space="preserve">
+    <value>{0}，{1}：性能下降 {2} 分钟</value>
+  </data>
+  <data name="MonitoringDayNoIncidents" xml:space="preserve">
+    <value>{0}，{1}：无事件</value>
+  </data>
+  <data name="MonitoringComponentWebsiteAndApp" xml:space="preserve">
+    <value>网站和应用</value>
+  </data>
+  <data name="MonitoringComponentSignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="MonitoringComponentEmailSmsAndNotifications" xml:space="preserve">
+    <value>邮件、短信和通知</value>
+  </data>
+  <data name="MonitoringComponentAIAssistant" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="MonitoringComponentConnectedServices" xml:space="preserve">
+    <value>已连接的服务</value>
+  </data>
+  <data name="MonitoringInvalidStatusPageAddress" xml:space="preserve">
+    <value>地址只能包含小写字母、数字和连字符。</value>
+  </data>
+  <data name="MonitoringStatusPageAddressTaken" xml:space="preserve">
+    <value>另一个状态页已使用该地址。</value>
+  </data>
+  <data name="MonitoringStatusPageNeedsALanguage" xml:space="preserve">
+    <value>页面至少需要一种语言。</value>
+  </data>
+  <data name="MonitoringComponentNeedsAName" xml:space="preserve">
+    <value>每个部分都需要一个使用页面主要语言的名称。</value>
+  </data>
+  <data name="MonitoringOwnAddressNotSetUpOnServer" xml:space="preserve">
+    <value>此服务器尚未设置在您自己的地址上提供状态页。</value>
+  </data>
+  <data name="MonitoringUseYourOwnHostName" xml:space="preserve">
+    <value>请使用您自己的主机名，例如 status.yourapp.com。</value>
+  </data>
+  <data name="MonitoringHostNameTaken" xml:space="preserve">
+    <value>另一个状态页已在使用该主机名。</value>
+  </data>
+  <data name="MonitoringWriteInTheMainLanguage" xml:space="preserve">
+    <value>请至少用页面的主要语言撰写。</value>
+  </data>
+  <data name="MonitoringDraftingNeedsAI" xml:space="preserve">
+    <value>要起草其他语言的版本，需要在此服务器上设置 AI。</value>
+  </data>
+  <data name="MonitoringCloudflareRefusedHostName" xml:space="preserve">
+    <value>Cloudflare 未接受该主机名：{0}</value>
+  </data>
+  <data name="MonitoringFeedDescription" xml:space="preserve">
+    <value>{0} 的事件和公告</value>
+  </data>
+  <data name="MonitoringSummaryAllSystemsOperational" xml:space="preserve">
+    <value>所有系统运行正常</value>
+  </data>
+  <data name="MonitoringMaintenanceOf" xml:space="preserve">
+    <value>{0} 维护</value>
+  </data>
+  <data name="MonitoringComponentName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="MonitoringHostnameActive" xml:space="preserve">
+    <value>已生效</value>
+  </data>
+  <data name="MonitoringSla" xml:space="preserve">
+    <value>SLA</value>
+  </data>
+  <data name="MonitoringSlaLoading" xml:space="preserve">
+    <value>正在加载 SLA</value>
+  </data>
+  <data name="MonitoringSlaPdfOf" xml:space="preserve">
+    <value>{0} 的 PDF</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityInSoFar" xml:space="preserve">
+    <value>{0} 可用性（截至目前）</value>
+  </data>
+  <data name="MonitoringSlaAvailabilityIn" xml:space="preserve">
+    <value>{0} 可用性</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYetHelp" xml:space="preserve">
+    <value>尚未计入任何时间：bit Fabric 本月未监控您的应用。</value>
+  </data>
+  <data name="MonitoringSlaMeetsYourPromise" xml:space="preserve">
+    <value>达到您承诺的 {0}</value>
+  </data>
+  <data name="MonitoringSlaBelowYourPromise" xml:space="preserve">
+    <value>低于您承诺的 {0}</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAffordThisMonth" xml:space="preserve">
+    <value>本月仍可承受的停机时间</value>
+  </data>
+  <data name="MonitoringSlaDowntimeLeftOverThatMonth" xml:space="preserve">
+    <value>当月剩余的停机时间</value>
+  </data>
+  <data name="MonitoringSlaErrorBudgetLeft" xml:space="preserve">
+    <value>剩余错误预算</value>
+  </data>
+  <data name="MonitoringSlaUsedOf" xml:space="preserve">
+    <value>已用 {0}，共 {1}</value>
+  </data>
+  <data name="MonitoringSlaServiceCredit" xml:space="preserve">
+    <value>服务补偿</value>
+  </data>
+  <data name="MonitoringSlaCreditBack" xml:space="preserve">
+    <value>退还 {0}%</value>
+  </data>
+  <data name="MonitoringSlaBelowInYourContract" xml:space="preserve">
+    <value>合同中低于 {0} 的档位</value>
+  </data>
+  <data name="MonitoringSlaNoCredit" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="MonitoringSlaCreditsNotSet" xml:space="preserve">
+    <value>尚未设置合同中的补偿档位</value>
+  </data>
+  <data name="MonitoringSlaAboveEveryTier" xml:space="preserve">
+    <value>高于合同中的所有档位</value>
+  </data>
+  <data name="MonitoringSlaLast12Months" xml:space="preserve">
+    <value>最近 12 个月</value>
+  </data>
+  <data name="MonitoringSlaMonthsAriaLabel" xml:space="preserve">
+    <value>每月可用性与您承诺的对比</value>
+  </data>
+  <data name="MonitoringSlaMonthNotWatched" xml:space="preserve">
+    <value>{0}：未监控</value>
+  </data>
+  <data name="MonitoringSlaMonthAvailability" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="MonitoringSlaMonthsHelp" xml:space="preserve">
+    <value>虚线表示您的承诺。选择一个月份即可查看其报告。</value>
+  </data>
+  <data name="MonitoringSlaHowItsCounted" xml:space="preserve">
+    <value>计算方式</value>
+  </data>
+  <data name="MonitoringSlaHowItsCountedHelp" xml:space="preserve">
+    <value>每月的每一分钟都会计入，但不包括您已公布的维护、bit Fabric 开始监控您的应用之前的时间，以及无法读取应用健康状况的时间。每月从项目时区（{0}）的午夜开始。</value>
+  </data>
+  <data name="MonitoringSlaAppDownCountsInFull" xml:space="preserve">
+    <value>应用宕机：全额计入</value>
+  </data>
+  <data name="MonitoringSlaPartFailingCountsAs" xml:space="preserve">
+    <value>部分故障而其余正常时，计为</value>
+  </data>
+  <data name="MonitoringSlaSlowCountsAs" xml:space="preserve">
+    <value>变慢但仍可用时，计为</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceDoesntCount" xml:space="preserve">
+    <value>已公布的维护：不计入</value>
+  </data>
+  <data name="MonitoringSlaFormula" xml:space="preserve">
+    <value>可用性 = (计入 − 中断 − {0} × 部分中断 − {1} × 缓慢) ÷ 计入</value>
+  </data>
+  <data name="MonitoringSlaMonthMinutes" xml:space="preserve">
+    <value>{0}：计入 {1}，中断 {2}，部分中断 {3}，缓慢 {4}。</value>
+  </data>
+  <data name="MonitoringSlaWeightsHelp" xml:space="preserve">
+    <value>Atlassian Statuspage 和 GitHub 将部分中断按 30% 计算。您应用的健康报告目前还无法区分缓慢与正常，因此暂时不会计入缓慢时间。您的选择会印在每份报告上。</value>
+  </data>
+  <data name="MonitoringSlaEachPartIn" xml:space="preserve">
+    <value>{0} 应用各部分</value>
+  </data>
+  <data name="MonitoringSlaPartAsYourAppCallsIt" xml:space="preserve">
+    <value>部分（沿用应用中的名称）</value>
+  </data>
+  <data name="MonitoringSlaAvailability" xml:space="preserve">
+    <value>可用性</value>
+  </data>
+  <data name="MonitoringSlaDown" xml:space="preserve">
+    <value>中断</value>
+  </data>
+  <data name="MonitoringSlaPartly" xml:space="preserve">
+    <value>部分</value>
+  </data>
+  <data name="MonitoringSlaAsAWhole" xml:space="preserve">
+    <value>{0}（整体）</value>
+  </data>
+  <data name="MonitoringSlaPartsHelp" xml:space="preserve">
+    <value>某部分故障时或整个应用宕机时，该部分计为中断；某部分报告问题但仍可用时，计为部分中断。</value>
+  </data>
+  <data name="MonitoringSlaServiceCreditsHelp" xml:space="preserve">
+    <value>某月未达标时，您按合同退还的部分。报告会向您的客户展示。</value>
+  </data>
+  <data name="MonitoringSlaBelowInPercent" xml:space="preserve">
+    <value>低于 (%)</value>
+  </data>
+  <data name="MonitoringSlaBackInPercent" xml:space="preserve">
+    <value>退还 (%)</value>
+  </data>
+  <data name="MonitoringSlaAddATier" xml:space="preserve">
+    <value>添加档位</value>
+  </data>
+  <data name="MonitoringSlaNoCreditsYet" xml:space="preserve">
+    <value>尚未设置。添加合同中的补偿档位后，每份报告都会注明当月所属的档位。</value>
+  </data>
+  <data name="MonitoringSlaBelow" xml:space="preserve">
+    <value>低于 {0}</value>
+  </data>
+  <data name="MonitoringSlaChangeTheCredits" xml:space="preserve">
+    <value>更改补偿档位</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOf" xml:space="preserve">
+    <value>{0} 不计入的时间</value>
+  </data>
+  <data name="MonitoringSlaNoMaintenanceThisMonth" xml:space="preserve">
+    <value>本月没有维护。</value>
+  </data>
+  <data name="MonitoringSlaMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} 至 {1} · 不计入 {2}</value>
+  </data>
+  <data name="MonitoringSlaNoReading" xml:space="preserve">
+    <value>{0} 未读取到应用的健康状况，例如需要重新连接期间。</value>
+  </data>
+  <data name="MonitoringSlaBeforeWatched" xml:space="preserve">
+    <value>bit Fabric 开始监控您的应用之前的 {0}。</value>
+  </data>
+  <data name="MonitoringDurationDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="MonitoringSlaPdfTitle" xml:space="preserve">
+    <value>{0}：{1} SLA 报告</value>
+  </data>
+  <data name="MonitoringSlaPdfFooter" xml:space="preserve">
+    <value>由 bit Fabric 于 {0}（{1}）生成 · bitfabric.co</value>
+  </data>
+  <data name="MonitoringSlaPdfPage" xml:space="preserve">
+    <value>第 {0} 页</value>
+  </data>
+  <data name="MonitoringSlaReport" xml:space="preserve">
+    <value>SLA 报告</value>
+  </data>
+  <data name="MonitoringSlaSoFar" xml:space="preserve">
+    <value>{0}（截至目前）</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthRuns" xml:space="preserve">
+    <value>{0}。每月从 {1} 午夜到 {2} 午夜（{3}）。</value>
+  </data>
+  <data name="MonitoringSlaNothingCountedYet" xml:space="preserve">
+    <value>尚未计入</value>
+  </data>
+  <data name="MonitoringSlaDowntimeYouCanStillAfford" xml:space="preserve">
+    <value>仍可承受的停机时间</value>
+  </data>
+  <data name="MonitoringSlaPdfFormula" xml:space="preserve">
+    <value>可用性 = (计入 − 中断 − {0} × 部分中断 − {1} × 缓慢) ÷ 计入</value>
+  </data>
+  <data name="MonitoringSlaPdfHowItsCounted" xml:space="preserve">
+    <value>每月的每一分钟都会计入，但不包括您已公布的维护、bit Fabric 开始监控您的应用之前的时间，以及无法读取应用健康状况的时间。应用宕机全额计入；部分故障而其余正常时按 {0}% 计为中断；变慢但仍可用按 {1}% 计入。</value>
+  </data>
+  <data name="MonitoringSlaPdfThisMonth" xml:space="preserve">
+    <value>本月：计入 {0}，中断 {1}，部分中断 {2}，缓慢 {3}。</value>
+  </data>
+  <data name="MonitoringSlaEachPart" xml:space="preserve">
+    <value>应用各部分</value>
+  </data>
+  <data name="MonitoringSlaPartlyDown" xml:space="preserve">
+    <value>部分中断</value>
+  </data>
+  <data name="MonitoringSlaPdfMonthsHelp" xml:space="preserve">
+    <value>虚线表示您承诺的 {0}；空白月份表示 bit Fabric 当月未监控。</value>
+  </data>
+  <data name="MonitoringSlaPdfNoCredits" xml:space="preserve">
+    <value>尚未设置。所有者可以在项目的 SLA 选项卡中添加。</value>
+  </data>
+  <data name="MonitoringSlaLeftOutOfTheCount" xml:space="preserve">
+    <value>不计入的时间</value>
+  </data>
+  <data name="MonitoringSlaPdfMaintenanceLeftOut" xml:space="preserve">
+    <value>{0} 至 {1}（{2}）· 不计入 {3}</value>
+  </data>
+  <data name="MonitoringSlaInvalidTarget" xml:space="preserve">
+    <value>承诺值必须是大于 0 且小于 100 的百分比。</value>
+  </data>
+  <data name="MonitoringSlaInvalidWeight" xml:space="preserve">
+    <value>权重须介于不计入与整分钟全额计入之间。</value>
+  </data>
+  <data name="MonitoringSlaInvalidCredits" xml:space="preserve">
+    <value>每个补偿档位在其可用性阈值以下退还大于 0% 且不超过 100%，最多 {0} 个。</value>
+  </data>
+  <data name="MonitoringSlaMonthOutOfRange" xml:space="preserve">
+    <value>SLA 报告仅涵盖最近 {0} 个月中的某一个月。</value>
+  </data>
+  <data name="MonitoringAnotherSiteOfYoursSuchAsAWordPress" xml:space="preserve">
+    <value>您还有其他网站，比如 WordPress 博客？将它添加到您 bit 应用的 HealthChecks:Websites 设置中，bit Fabric 就会连同应用一起监控它。</value>
+  </data>
+  <data name="MonitoringScans" xml:space="preserve">
+    <value>扫描</value>
+  </data>
+  <data name="MonitoringScanSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="MonitoringScanSeo" xml:space="preserve">
+    <value>SEO</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificate" xml:space="preserve">
+    <value>域名和证书</value>
+  </data>
+  <data name="MonitoringScanPerformance" xml:space="preserve">
+    <value>性能</value>
+  </data>
+  <data name="MonitoringScanAccessibility" xml:space="preserve">
+    <value>无障碍</value>
+  </data>
+  <data name="MonitoringScanSecurityAbout" xml:space="preserve">
+    <value>标头、Cookie、HTTPS，以及应用中必须要求登录的部分。</value>
+  </data>
+  <data name="MonitoringScanSeoAbout" xml:space="preserve">
+    <value>您的首页和站点地图中最多 10 个页面，按搜索引擎读取的方式检查。</value>
+  </data>
+  <data name="MonitoringScanDomainAndCertificateAbout" xml:space="preserve">
+    <value>您的 TLS 证书和域名注册何时到期。</value>
+  </data>
+  <data name="MonitoringScansRunNow" xml:space="preserve">
+    <value>立即运行扫描</value>
+  </data>
+  <data name="MonitoringScansRunAgainIn" xml:space="preserve">
+    <value>您可以在 {0} 分钟后再次运行。</value>
+  </data>
+  <data name="MonitoringScansRunNowLimit" xml:space="preserve">
+    <value>手动运行扫描最多每 {0} 分钟一次。请在 {1} 分钟后重试。</value>
+  </data>
+  <data name="MonitoringScansStarted" xml:space="preserve">
+    <value>扫描已开始。结果将在几分钟内显示在这里。</value>
+  </data>
+  <data name="MonitoringScansLoading" xml:space="preserve">
+    <value>正在加载扫描</value>
+  </data>
+  <data name="MonitoringScanNotRun" xml:space="preserve">
+    <value>未运行</value>
+  </data>
+  <data name="MonitoringScanNotRunYet" xml:space="preserve">
+    <value>尚未运行</value>
+  </data>
+  <data name="MonitoringScanQueued" xml:space="preserve">
+    <value>等待运行</value>
+  </data>
+  <data name="MonitoringScanRunning" xml:space="preserve">
+    <value>正在运行</value>
+  </data>
+  <data name="MonitoringScanCouldNotReach" xml:space="preserve">
+    <value>bit Fabric 无法访问您的应用</value>
+  </data>
+  <data name="MonitoringScanCouldNotReachHelp" xml:space="preserve">
+    <value>它没有响应 bit Fabric 位于德国的服务器。下一次扫描会再试。</value>
+  </data>
+  <data name="MonitoringScanDidNotFinish" xml:space="preserve">
+    <value>此扫描未完成。它会随下一次扫描再次运行。</value>
+  </data>
+  <data name="MonitoringScanTriggerDeployment" xml:space="preserve">
+    <value>在 {0} 部署后</value>
+  </data>
+  <data name="MonitoringScanTriggerDeploymentNoVersion" xml:space="preserve">
+    <value>在一次部署后</value>
+  </data>
+  <data name="MonitoringScanTriggerWeekly" xml:space="preserve">
+    <value>每周扫描</value>
+  </data>
+  <data name="MonitoringScanTriggerManual" xml:space="preserve">
+    <value>手动运行</value>
+  </data>
+  <data name="MonitoringScanTriggerConnected" xml:space="preserve">
+    <value>连接后的首次扫描</value>
+  </data>
+  <data name="MonitoringScanWhenAndWhy" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="MonitoringScanExpired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="MonitoringScanDaysLeftHelp" xml:space="preserve">
+    <value>距离您最早到期的证书或域名注册还有多少天。</value>
+  </data>
+  <data name="MonitoringScanGradeHelp" xml:space="preserve">
+    <value>按照 Mozilla Observatory 给网站评分的方式，从 A+ 到 F 评级。</value>
+  </data>
+  <data name="MonitoringScanScoreHelp" xml:space="preserve">
+    <value>满分 100。</value>
+  </data>
+  <data name="MonitoringScanUrgent" xml:space="preserve">
+    <value>紧急</value>
+  </data>
+  <data name="MonitoringScanImportant" xml:space="preserve">
+    <value>重要</value>
+  </data>
+  <data name="MonitoringScanImprovement" xml:space="preserve">
+    <value>改进</value>
+  </data>
+  <data name="MonitoringScanFindings" xml:space="preserve">
+    <value>需要修复的问题，最紧急的在前</value>
+  </data>
+  <data name="MonitoringScanNoFindings" xml:space="preserve">
+    <value>没有需要修复的问题。干得好。</value>
+  </data>
+  <data name="MonitoringScanNoFindingsYet" xml:space="preserve">
+    <value>扫描运行后，需要修复的问题会显示在这里。</value>
+  </data>
+  <data name="MonitoringScanWhyItMatters" xml:space="preserve">
+    <value>为什么重要</value>
+  </data>
+  <data name="MonitoringScanTheFix" xml:space="preserve">
+    <value>修复方法</value>
+  </data>
+  <data name="MonitoringScanSeenAt" xml:space="preserve">
+    <value>bit Fabric 在哪里发现它</value>
+  </data>
+  <data name="MonitoringScanPromptCopied" xml:space="preserve">
+    <value>已复制。将其粘贴给您项目的 AI 代理。</value>
+  </data>
+  <data name="MonitoringScanThisIsWrong" xml:space="preserve">
+    <value>这是误报</value>
+  </data>
+  <data name="MonitoringScanReportedWrong" xml:space="preserve">
+    <value>已报告为误报。谢谢，bit Fabric 团队会查看。</value>
+  </data>
+  <data name="MonitoringScanFixEverything" xml:space="preserve">
+    <value>全部修复</value>
+  </data>
+  <data name="MonitoringScanFixEverythingHelp" xml:space="preserve">
+    <value>一条给您 AI 代理的提示，按顺序修复每个发现的问题（最紧急的在前），然后运行构建和测试，并总结它所做的更改。</value>
+  </data>
+  <data name="MonitoringScanPastRuns" xml:space="preserve">
+    <value>历史运行</value>
+  </data>
+  <data name="MonitoringScanNoPastRuns" xml:space="preserve">
+    <value>尚未运行过任何扫描。</value>
+  </data>
+  <data name="MonitoringScanFindingsCount" xml:space="preserve">
+    <value>{0} 个待修复</value>
+  </data>
+  <data name="MonitoringScanShowFindings" xml:space="preserve">
+    <value>显示发现的问题</value>
+  </data>
+  <data name="MonitoringScanHideFindings" xml:space="preserve">
+    <value>隐藏发现的问题</value>
+  </data>
+  <data name="MonitoringScanColumnScan" xml:space="preserve">
+    <value>扫描</value>
+  </data>
+  <data name="MonitoringScanColumnWhen" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="MonitoringScanColumnWhy" xml:space="preserve">
+    <value>运行原因</value>
+  </data>
+  <data name="MonitoringScanColumnResult" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="MonitoringScanSettings" xml:space="preserve">
+    <value>bit Fabric 何时扫描</value>
+  </data>
+  <data name="MonitoringScanAfterDeploymentsHelp" xml:space="preserve">
+    <value>bit Fabric 会在它持续读取的健康检查中看到您的每次新部署。允许后，它会在每次部署启动几分钟后运行这些扫描。</value>
+  </data>
+  <data name="MonitoringScanWeeklyHelp" xml:space="preserve">
+    <value>即使没有部署，安全和 SEO 也会退化：证书会到期，页面会丢失描述。</value>
+  </data>
+  <data name="MonitoringScanReadsOnly" xml:space="preserve">
+    <value>扫描只读取应用的任何访客都能看到的内容：标头、公开页面和证书。它们绝不会登录或尝试密码。</value>
+  </data>
+  <data name="MonitoringScanPerformanceAbout" xml:space="preserve">
+    <value>您的首页和站点地图中的几个页面，由 Lighthouse 分别在手机和电脑上加载。</value>
+  </data>
+  <data name="MonitoringScanAccessibilityAbout" xml:space="preserve">
+    <value>同样的页面，使用 Lighthouse 所用的引擎 axe-core，为使用屏幕阅读器、键盘或缩放的人进行检查。</value>
+  </data>
+  <data name="MonitoringScanLowestScoreHelp" xml:space="preserve">
+    <value>满分 100：所测页面和设备中的最低分。</value>
+  </data>
+  <data name="MonitoringScanWebVitals" xml:space="preserve">
+    <value>Core Web Vitals</value>
+  </data>
+  <data name="MonitoringScanVitalsHelp" xml:space="preserve">
+    <value>Lighthouse 的实验室数据，分别模拟慢速 4G 网络上的中端手机和快速网络上的电脑加载每个页面。TBT 代替 INP，因为 INP 需要真实访客。</value>
+  </data>
+  <data name="MonitoringScanPhone" xml:space="preserve">
+    <value>手机</value>
+  </data>
+  <data name="MonitoringScanComputer" xml:space="preserve">
+    <value>电脑</value>
+  </data>
+  <data name="MonitoringScanColumnPage" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="MonitoringScanColumnScore" xml:space="preserve">
+    <value>得分</value>
+  </data>
+  <data name="MonitoringScanLcpName" xml:space="preserve">
+    <value>主要内容显示</value>
+  </data>
+  <data name="MonitoringScanClsName" xml:space="preserve">
+    <value>布局偏移</value>
+  </data>
+  <data name="MonitoringScanTbtName" xml:space="preserve">
+    <value>阻塞时间</value>
+  </data>
+  <data name="MonitoringScanFcpName" xml:space="preserve">
+    <value>首次内容显示</value>
+  </data>
+  <data name="MonitoringScanVitalGood" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="MonitoringScanVitalNeedsImprovement" xml:space="preserve">
+    <value>需要改进</value>
+  </data>
+  <data name="MonitoringScanVitalPoor" xml:space="preserve">
+    <value>较差</value>
+  </data>
+  <data name="MonitoringDurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="MonitoringScanMore" xml:space="preserve">
+    <value>还有 {0} 个</value>
+  </data>
+  <data name="MonitoringScanMoreToFix" xml:space="preserve">
+    <value>还有 {0} 个，{1} 个待修复</value>
+  </data>
+  <data name="MonitoringScanRunScans" xml:space="preserve">
+    <value>运行扫描</value>
+  </data>
+  <data name="MonitoringScanAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissing" xml:space="preserve">
+    <value>应用的 http:// 地址没有将访客转到 https://</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingWhy" xml:space="preserve">
+    <value>不带 https:// 输入您地址的人，会得到一个同一网络中任何人都能读取和篡改的页面。</value>
+  </data>
+  <data name="ScanFindingHttpsRedirectMissingFix" xml:space="preserve">
+    <value>用 301 或 308 将每个 http:// 请求重定向到 https:// 上：在 Server.Web 和 api 中保留 app.UseHttpsRedirection()，或在 Cloudflare 中开启 Always Use HTTPS。</value>
+  </data>
+  <data name="ScanFindingHstsMissing" xml:space="preserve">
+    <value>浏览器没有被告知始终通过 HTTPS 访问您的应用（无 HSTS）</value>
+  </data>
+  <data name="ScanFindingHstsMissingWhy" xml:space="preserve">
+    <value>没有 Strict-Transport-Security 时，访客的第一个请求仍可能通过明文 http 发送，从而可能被拦截。</value>
+  </data>
+  <data name="ScanFindingHstsMissingFix" xml:space="preserve">
+    <value>在每个 https 响应中发送 Strict-Transport-Security: max-age=31536000; includeSubDomains：在 Development 以外使用 app.UseHsts()，或使用 CDN 的 HSTS 设置。</value>
+  </data>
+  <data name="ScanFindingHstsShort" xml:space="preserve">
+    <value>HTTPS 仅强制 {0} 天（HSTS max-age）</value>
+  </data>
+  <data name="ScanFindingHstsShortWhy" xml:space="preserve">
+    <value>max-age 太短，浏览器几天内就会忘记它，之后的访问可能又从明文 http 开始。至少要六个月才算数。</value>
+  </data>
+  <data name="ScanFindingHstsShortFix" xml:space="preserve">
+    <value>在 HSTS 选项或 CDN 中将 max-age 提高到至少 15768000（六个月），最好是 31536000（一年）。</value>
+  </data>
+  <data name="ScanFindingCspMissing" xml:space="preserve">
+    <value>未设置 Content-Security-Policy</value>
+  </data>
+  <data name="ScanFindingCspMissingWhy" xml:space="preserve">
+    <value>没有它，有人设法注入页面的脚本就会带着用户的登录状态和数据运行。</value>
+  </data>
+  <data name="ScanFindingCspMissingFix" xml:space="preserve">
+    <value>从 Server.Web 发送 Content-Security-Policy 标头，以 default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-ancestors 'self' 为起点，然后只允许应用真正使用的其他来源。</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInline" xml:space="preserve">
+    <value>您的 Content-Security-Policy 仍允许内联脚本运行（'unsafe-inline'）</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineWhy" xml:space="preserve">
+    <value>script-src 中的 'unsafe-inline' 会让注入的脚本照样运行，而阻止这一点正是该策略的主要用途。</value>
+  </data>
+  <data name="ScanFindingCspUnsafeInlineFix" xml:space="preserve">
+    <value>从 script-src 和 default-src 中移除 'unsafe-inline'。将内联脚本移到文件中，或通过 nonce 或哈希逐个允许。</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEval" xml:space="preserve">
+    <value>您的 Content-Security-Policy 允许脚本把文本当作代码运行（'unsafe-eval'）</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalWhy" xml:space="preserve">
+    <value>eval() 会把数据变成代码，这是注入的值演变为攻击的常见途径。Blazor WebAssembly 只需要 'wasm-unsafe-eval'。</value>
+  </data>
+  <data name="ScanFindingCspUnsafeEvalFix" xml:space="preserve">
+    <value>在 script-src 中将 'unsafe-eval' 替换为 'wasm-unsafe-eval'；如果您的库都不调用 eval()，则直接移除它。</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissing" xml:space="preserve">
+    <value>其他网站可以在框架中显示您的应用</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingWhy" xml:space="preserve">
+    <value>嵌入您页面的网页可以诱骗用户点击他们看不见的按钮（点击劫持）。</value>
+  </data>
+  <data name="ScanFindingFrameProtectionMissingFix" xml:space="preserve">
+    <value>在 Content-Security-Policy 中添加 frame-ancestors 'self'，或发送 X-Frame-Options: SAMEORIGIN。</value>
+  </data>
+  <data name="ScanFindingNosniffMissing" xml:space="preserve">
+    <value>浏览器可能会猜测您文件的类型（无 X-Content-Type-Options）</value>
+  </data>
+  <data name="ScanFindingNosniffMissingWhy" xml:space="preserve">
+    <value>会猜测类型的浏览器可能把上传的文件当作脚本运行。</value>
+  </data>
+  <data name="ScanFindingNosniffMissingFix" xml:space="preserve">
+    <value>从 Server.Web 和 api 在每个响应中发送 X-Content-Type-Options: nosniff。</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissing" xml:space="preserve">
+    <value>未设置 Referrer-Policy</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingWhy" xml:space="preserve">
+    <value>没有它，较旧的浏览器会把页面的完整地址（包括查询字符串）发送给它链接到的每个网站。</value>
+  </data>
+  <data name="ScanFindingReferrerPolicyMissingFix" xml:space="preserve">
+    <value>从 Server.Web 发送 Referrer-Policy: strict-origin-when-cross-origin。</value>
+  </data>
+  <data name="ScanFindingCookieNotSecure" xml:space="preserve">
+    <value>Cookie 也会通过明文 http 传输：{0}</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureWhy" xml:space="preserve">
+    <value>没有 Secure 的 Cookie 在浏览器发出 http 请求时会以未加密方式传输，网络中的任何人都能读取。</value>
+  </data>
+  <data name="ScanFindingCookieNotSecureFix" xml:space="preserve">
+    <value>为这些 Cookie 设置 Secure：在 Cookie 选项中使用 CookieSecurePolicy.Always，或在应用追加 Cookie 的位置设置 Secure = true。</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnly" xml:space="preserve">
+    <value>脚本可以读取登录 Cookie：{0}</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyWhy" xml:space="preserve">
+    <value>能被 JavaScript 读取的会话 Cookie，会被第一个注入的脚本窃取。</value>
+  </data>
+  <data name="ScanFindingCookieNotHttpOnlyFix" xml:space="preserve">
+    <value>为这些 Cookie 设置 HttpOnly（在其选项中设置 HttpOnly = true），除非应用自己的脚本确实需要读取它们。</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSite" xml:space="preserve">
+    <value>Cookie 没有说明哪些网站可以发送它们：{0}</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteWhy" xml:space="preserve">
+    <value>没有 SameSite 时，较旧的浏览器会把它们附加到其他网站发起的请求上，而跨站请求伪造正是利用这一点。</value>
+  </data>
+  <data name="ScanFindingCookieNoSameSiteFix" xml:space="preserve">
+    <value>在这些 Cookie 的选项中设置 SameSite=Lax 或 Strict。</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosed" xml:space="preserve">
+    <value>您的服务器暴露了它运行的软件和版本：{0}</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedWhy" xml:space="preserve">
+    <value>版本号会告诉攻击者应该先尝试哪些已知漏洞。</value>
+  </data>
+  <data name="ScanFindingServerVersionDisclosedFix" xml:space="preserve">
+    <value>移除这些标头：在 Kestrel 选项中设置 AddServerHeader = false，并在反向代理或托管设置中移除 X-Powered-By 和 X-AspNet-Version。</value>
+  </data>
+  <data name="ScanFindingHealthzOpen" xml:space="preserve">
+    <value>应用的详细健康报告对所有人开放</value>
+  </data>
+  <data name="ScanFindingHealthzOpenWhy" xml:space="preserve">
+    <value>/bitfabric/v1/health 会列出应用依赖的每个服务及其错误，其中可能包含主机名和数据库查询。</value>
+  </data>
+  <data name="ScanFindingHealthzOpenFix" xml:space="preserve">
+    <value>让 /bitfabric/v1/health 保持在授权之后，就像模板中映射的那样：MapBitFabricEndpoints 配合 AppFeatures.System.Operations_View。只让 /health 和 /alive 允许匿名访问。</value>
+  </data>
+  <data name="ScanFindingDevMcpOpen" xml:space="preserve">
+    <value>dev-mcp 无需任何人登录即可响应</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenWhy" xml:space="preserve">
+    <value>/dev-mcp 让 AI 读取线上应用的数据、日志和后台作业。一旦开放，它会把这些交给任何人。</value>
+  </data>
+  <data name="ScanFindingDevMcpOpenFix" xml:space="preserve">
+    <value>在 Server.Api 中用 RequireAuthorization(OAuthEndpoints.AuthorizationFor(OAuthResources.DevMcpPath)) 映射 /dev-mcp，就像模板中那样。</value>
+  </data>
+  <data name="ScanFindingApiDocsOpen" xml:space="preserve">
+    <value>您的 API 文档对所有人开放</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenWhy" xml:space="preserve">
+    <value>这些文档列出了 api 的每个端点及其参数，让攻击的下一步变得很容易。</value>
+  </data>
+  <data name="ScanFindingApiDocsOpenFix" xml:space="preserve">
+    <value>只在 Production 以外映射 OpenAPI 和 Scalar，就像模板在 Server.Api 中所做的那样（if (app.Environment.IsProduction() is false)），或将它们放在登录之后。</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpen" xml:space="preserve">
+    <value>您的 OData 数据模型（$metadata）对所有人开放</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenWhy" xml:space="preserve">
+    <value>$metadata 描述了 api 提供的每个实体及其相互关系：相当于一张数据地图。</value>
+  </data>
+  <data name="ScanFindingODataMetadataOpenFix" xml:space="preserve">
+    <value>在提供 /odata 的路由上要求登录，或不要添加发布 $metadata 的路由组件。</value>
+  </data>
+  <data name="ScanFindingCertificateExpired" xml:space="preserve">
+    <value>{0} 的 TLS 证书已过期</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredWhy" xml:space="preserve">
+    <value>浏览器会拒绝打开应用，并显示安全警告。</value>
+  </data>
+  <data name="ScanFindingCertificateExpiredFix" xml:space="preserve">
+    <value>立即续订证书，然后查明它为什么没有自动续订：主机或 Cloudflare 的自动续订，或 certbot 定时器。</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoon" xml:space="preserve">
+    <value>{0} 的 TLS 证书将在 {1} 天后过期</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonWhy" xml:space="preserve">
+    <value>一旦过期，浏览器就会拒绝打开应用。从 2027 年 2 月起，证书有效期最长 64 天，因此续订必须自动进行。</value>
+  </data>
+  <data name="ScanFindingCertificateExpiresSoonFix" xml:space="preserve">
+    <value>检查自动续订是否正常（主机、Cloudflare 或 certbot），如果尚未续订，请立即续订证书。</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatch" xml:space="preserve">
+    <value>{0} 的 TLS 证书是为其他名称签发的</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchWhy" xml:space="preserve">
+    <value>浏览器会显示安全警告，而不是您的应用。</value>
+  </data>
+  <data name="ScanFindingCertificateNameMismatchFix" xml:space="preserve">
+    <value>签发一个包含 {0} 的证书，或覆盖它的通配符证书，并安装到响应该地址的服务器或 CDN 上。</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalid" xml:space="preserve">
+    <value>浏览器无法信任 {0} 的 TLS 证书</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidWhy" xml:space="preserve">
+    <value>它是自签名的、来自未知机构，或缺少中间证书，因此一些浏览器和应用会拒绝连接。</value>
+  </data>
+  <data name="ScanFindingCertificateChainInvalidFix" xml:space="preserve">
+    <value>安装由 Let's Encrypt 等公共机构签发的证书，并附带完整证书链（使用 fullchain.pem 而不是 cert.pem）。</value>
+  </data>
+  <data name="ScanFindingDomainExpired" xml:space="preserve">
+    <value>{0} 的注册已到期</value>
+  </data>
+  <data name="ScanFindingDomainExpiredWhy" xml:space="preserve">
+    <value>注册商的宽限期一过，域名就会停止工作，任何人都可以注册它。</value>
+  </data>
+  <data name="ScanFindingDomainExpiredFix" xml:space="preserve">
+    <value>今天就在注册商处续费，并开启自动续费。</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoon" xml:space="preserve">
+    <value>{0} 的注册将在 {1} 天后到期</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonWhy" xml:space="preserve">
+    <value>一旦到期，您的应用、它的电子邮件和登录链接都会停止工作。</value>
+  </data>
+  <data name="ScanFindingDomainExpiresSoonFix" xml:space="preserve">
+    <value>在注册商处续费，并使用不会过期的付款方式开启自动续费。</value>
+  </data>
+  <data name="ScanFindingNoIndex" xml:space="preserve">
+    <value>搜索引擎被告知不要收录这些页面（noindex）</value>
+  </data>
+  <data name="ScanFindingNoIndexWhy" xml:space="preserve">
+    <value>带有 noindex 的页面无论多好，都不会出现在 Google 中。</value>
+  </data>
+  <data name="ScanFindingNoIndexFix" xml:space="preserve">
+    <value>从公开页面的 robots meta 标签和 X-Robots-Tag 标头中移除 noindex；只在需要登录的页面上保留它。</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAll" xml:space="preserve">
+    <value>robots.txt 让所有搜索引擎都远离</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllWhy" xml:space="preserve">
+    <value>对所有 user agent 设置 Disallow: / 会让整个应用都不出现在搜索结果中。</value>
+  </data>
+  <data name="ScanFindingRobotsBlocksAllFix" xml:space="preserve">
+    <value>在 robots.txt 中，将 Disallow: / 替换为真正需要排除的路径，例如 /api/ 和需要登录的页面。</value>
+  </data>
+  <data name="ScanFindingNotPrerendered" xml:space="preserve">
+    <value>这些页面到达搜索引擎时是空的，没有文字</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedWhy" xml:space="preserve">
+    <value>服务器发送的 HTML 几乎没有文字，因此在脚本运行之前，搜索引擎和链接预览只能看到一个空的应用外壳。</value>
+  </data>
+  <data name="ScanFindingNotPrerenderedFix" xml:space="preserve">
+    <value>为公开页面开启预渲染（Server.Web 的 appsettings.json 中的 PrerenderEnabled），并将只能在浏览器中运行的页面排除在站点地图之外。</value>
+  </data>
+  <data name="ScanFindingTitleMissing" xml:space="preserve">
+    <value>这些页面没有标题</value>
+  </data>
+  <data name="ScanFindingTitleMissingWhy" xml:space="preserve">
+    <value>标题是搜索结果中作为链接显示的那一行；没有标题，搜索引擎会自己编一个。</value>
+  </data>
+  <data name="ScanFindingTitleMissingFix" xml:space="preserve">
+    <value>为每个页面设置一个 30 到 60 个字符、说明页面内容的标题：在 bit 应用中是 AppPageData 的 PageTitle。</value>
+  </data>
+  <data name="ScanFindingTitleLength" xml:space="preserve">
+    <value>这些页面的标题过短或过长</value>
+  </data>
+  <data name="ScanFindingTitleLengthWhy" xml:space="preserve">
+    <value>搜索结果会在大约 60 个字符处截断标题，而太短的标题信息太少，难以吸引点击。</value>
+  </data>
+  <data name="ScanFindingTitleLengthFix" xml:space="preserve">
+    <value>将每个标题改写为 30 到 60 个字符，主要词语放在前面。</value>
+  </data>
+  <data name="ScanFindingDescriptionMissing" xml:space="preserve">
+    <value>这些页面没有描述</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingWhy" xml:space="preserve">
+    <value>搜索结果会在标题下方显示描述；没有描述时，会显示它们从页面中随意挑选的文字。</value>
+  </data>
+  <data name="ScanFindingDescriptionMissingFix" xml:space="preserve">
+    <value>为每个页面设置一个 70 到 160 个字符的 meta 描述：在 bit 应用中是 AppPageData 的 Description。</value>
+  </data>
+  <data name="ScanFindingDescriptionLength" xml:space="preserve">
+    <value>这些页面的描述过短或过长</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthWhy" xml:space="preserve">
+    <value>搜索结果会在大约 160 个字符处截断描述，而太短的描述会把空间留给它们自己挑选的文字。</value>
+  </data>
+  <data name="ScanFindingDescriptionLengthFix" xml:space="preserve">
+    <value>将每个描述改写为 70 到 160 个字符，让人想打开这个页面。</value>
+  </data>
+  <data name="ScanFindingDuplicateTitles" xml:space="preserve">
+    <value>这些页面使用同一个标题：{0}</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesWhy" xml:space="preserve">
+    <value>搜索引擎无法区分标题相同的页面，可能只显示其中一个。</value>
+  </data>
+  <data name="ScanFindingDuplicateTitlesFix" xml:space="preserve">
+    <value>为每个页面设置自己的标题，说明它与其他页面的不同之处。</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptions" xml:space="preserve">
+    <value>这些页面使用同一个描述</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsWhy" xml:space="preserve">
+    <value>在多个页面上重复的描述，无法告诉搜索引擎其中任何一个页面的内容。</value>
+  </data>
+  <data name="ScanFindingDuplicateDescriptionsFix" xml:space="preserve">
+    <value>为每个页面撰写自己的描述。</value>
+  </data>
+  <data name="ScanFindingCanonicalMissing" xml:space="preserve">
+    <value>这些页面没有指明其规范地址</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingWhy" xml:space="preserve">
+    <value>一个页面可以通过多个地址访问（带或不带区域设置或查询字符串），其排名就会被这些地址分摊。</value>
+  </data>
+  <data name="ScanFindingCanonicalMissingFix" xml:space="preserve">
+    <value>在每个页面的 head 中添加 &lt;link rel="canonical" href="..."&gt;，指向页面的首选地址。</value>
+  </data>
+  <data name="ScanFindingLangMissing" xml:space="preserve">
+    <value>这些页面没有说明自己使用的语言</value>
+  </data>
+  <data name="ScanFindingLangMissingWhy" xml:space="preserve">
+    <value>没有 &lt;html lang&gt;，搜索引擎和屏幕阅读器可能会以错误的语言读取页面。</value>
+  </data>
+  <data name="ScanFindingLangMissingFix" xml:space="preserve">
+    <value>将 html 元素的 lang 设置为页面的区域设置，例如 &lt;html lang="en-US"&gt;。</value>
+  </data>
+  <data name="ScanFindingHreflangMissing" xml:space="preserve">
+    <value>这些页面没有指向其他语言版本（hreflang）</value>
+  </data>
+  <data name="ScanFindingHreflangMissingWhy" xml:space="preserve">
+    <value>没有 hreflang，搜索引擎可能会向使用其他语言搜索的人显示错误语言的页面。</value>
+  </data>
+  <data name="ScanFindingHreflangMissingFix" xml:space="preserve">
+    <value>为页面存在的每种区域设置添加 &lt;link rel="alternate" hreflang="..." href="..."&gt;，并添加一个 hreflang="x-default" 的链接。</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissing" xml:space="preserve">
+    <value>分享这些页面的链接时不显示预览（缺少 {0}）</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingWhy" xml:space="preserve">
+    <value>没有 og:title 和 og:image，在 WhatsApp、LinkedIn 或 X 上分享的链接只会显示为一个光秃秃的地址。</value>
+  </data>
+  <data name="ScanFindingSocialPreviewMissingFix" xml:space="preserve">
+    <value>为每个公开页面添加 &lt;meta property="og:title"&gt; 和 &lt;meta property="og:image"&gt;，并使用 1200×630 的图片。</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAlt" xml:space="preserve">
+    <value>{0} 张图片没有替代文本</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltWhy" xml:space="preserve">
+    <value>对于没有 alt 的图片，屏幕阅读器和搜索引擎无法知道它显示的是什么。</value>
+  </data>
+  <data name="ScanFindingImagesWithoutAltFix" xml:space="preserve">
+    <value>为每张图片提供说明其内容的 alt 文本，纯装饰性图片则使用 alt=""；在 BitImage 上使用其 Alt 参数。</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissing" xml:space="preserve">
+    <value>您的应用没有 robots.txt</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingWhy" xml:space="preserve">
+    <value>robots.txt 告诉搜索引擎要跳过什么（例如 /api/），以及站点地图在哪里。</value>
+  </data>
+  <data name="ScanFindingRobotsTxtMissingFix" xml:space="preserve">
+    <value>提供 /robots.txt，包含 User-agent: *、要跳过的路径，以及一行带站点地图完整地址的 Sitemap:，就像 Server.Web 中的 UseSiteMap 那样。</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemap" xml:space="preserve">
+    <value>robots.txt 没有说明站点地图在哪里</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapWhy" xml:space="preserve">
+    <value>通过被告知的站点地图，搜索引擎能更快发现新页面。</value>
+  </data>
+  <data name="ScanFindingRobotsTxtNoSitemapFix" xml:space="preserve">
+    <value>在 robots.txt 中添加一行带站点地图完整地址的 Sitemap:；模板在 Production 中会添加它。</value>
+  </data>
+  <data name="ScanFindingSitemapMissing" xml:space="preserve">
+    <value>您的应用没有站点地图</value>
+  </data>
+  <data name="ScanFindingSitemapMissingWhy" xml:space="preserve">
+    <value>站点地图列出您的公开页面，让搜索引擎找到所有页面，而不仅是从首页链接的那些。</value>
+  </data>
+  <data name="ScanFindingSitemapMissingFix" xml:space="preserve">
+    <value>提供 /sitemap.xml，包含每种区域设置下的每个公开页面，就像 Server.Web 中的 UseSiteMap 那样。</value>
+  </data>
+  <data name="MonitoringCard30Days" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="MonitoringLast30DaysOpenHistory" xml:space="preserve">
+    <value>过去 30 天，每天一条。点击打开历史记录。</value>
+  </data>
+  <data name="MonitoringDisconnected" xml:space="preserve">
+    <value>已断开连接</value>
+  </data>
+  <data name="MonitoringDisconnectedNotice" xml:space="preserve">
+    <value>已断开连接：bit Fabric 已忘记其批准，不再读取任何内容。在您重新连接之前，历史记录会一直保留。</value>
+  </data>
+  <data name="MonitoringReconnectAsSomeoneElse" xml:space="preserve">
+    <value>以其他人身份重新连接</value>
+  </data>
+  <data name="MonitoringYesDisconnect" xml:space="preserve">
+    <value>是，断开 {0}</value>
+  </data>
+  <data name="MonitoringDisconnectHelp" xml:space="preserve">
+    <value>bit Fabric 会忘记其批准，停止检查、提醒和扫描，但保留历史记录。它在您应用中的登录会在到期时结束；如需立即结束，请在应用的“设置”中的“会话”下将其移除。</value>
+  </data>
+  <data name="MonitoringCheckingTitle" xml:space="preserve">
+    <value>检查</value>
+  </data>
+  <data name="MonitoringHowOften" xml:space="preserve">
+    <value>频率</value>
+  </data>
+  <data name="MonitoringEveryMinute" xml:space="preserve">
+    <value>每分钟</value>
+  </data>
+  <data name="MonitoringFromWhere" xml:space="preserve">
+    <value>检查地点</value>
+  </data>
+  <data name="MonitoringIncidentRuleHelp" xml:space="preserve">
+    <value>当某个部分连续两次检查失败时会创建事件，连续两次检查通过后关闭。bit Fabric 位于德国的服务器读取健康报告；其他地点测量首页的加载时间。</value>
+  </data>
+  <data name="MonitoringChangeTheLocations" xml:space="preserve">
+    <value>更改地点</value>
+  </data>
+  <data name="MonitoringYourHistory" xml:space="preserve">
+    <value>您的历史记录</value>
+  </data>
+  <data name="MonitoringYourHistoryHelp" xml:space="preserve">
+    <value>每个部分的每次变化、每个事件及其更新、每次部署和重启，以及每个维护窗口，bit Fabric 会保留 13 个月。时间以项目的时区显示，并附带 UTC。这些记录属于您：随时可以带走。</value>
+  </data>
+  <data name="MonitoringProjectIsConnected" xml:space="preserve">
+    <value>{0} 已连接</value>
+  </data>
+  <data name="MonitoringFirstChecksFromEveryLocation" xml:space="preserve">
+    <value>首次检查正在从所有监控地点进行。</value>
+  </data>
+  <data name="MonitoringFirstChecksAllIn" xml:space="preserve">
+    <value>所有地点都已响应。从现在起，bit Fabric 每分钟检查一次您的应用。</value>
+  </data>
+  <data name="MonitoringFirstChecks" xml:space="preserve">
+    <value>首次检查</value>
+  </data>
+  <data name="MonitoringCheckingFrom" xml:space="preserve">
+    <value>从 {0} 检查</value>
+  </data>
+  <data name="MonitoringChecking" xml:space="preserve">
+    <value>正在检查…</value>
+  </data>
+  <data name="MonitoringReportRead" xml:space="preserve">
+    <value>已读取健康报告</value>
+  </data>
+  <data name="MonitoringConnectedReading" xml:space="preserve">
+    <value>{0} 毫秒，数据中心 {1}</value>
+  </data>
+  <data name="MonitoringConnectedNoAnswer" xml:space="preserve">
+    <value>无响应，数据中心 {0}</value>
+  </data>
+  <data name="MonitoringPartsFound" xml:space="preserve">
+    <value>发现应用的 {0} 个部分</value>
+  </data>
+  <data name="MonitoringNext" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="MonitoringNextAlertsTitle" xml:space="preserve">
+    <value>此设备上的提醒</value>
+  </data>
+  <data name="MonitoringNextAlertsText" xml:space="preserve">
+    <value>应用的某个部分出现故障时，一分钟内推送通知。还有谁会收到提醒、以什么方式收到，请在“提醒”选项卡中设置。</value>
+  </data>
+  <data name="MonitoringPushBlockedOnThisDevice" xml:space="preserve">
+    <value>此设备不允许 bit Fabric 的通知。请在设备设置中允许，或在“提醒”选项卡中改为通过电子邮件接收提醒。</value>
+  </data>
+  <data name="MonitoringAlertsAreOn" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="MonitoringTurnOn" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="MonitoringNextStatusTitle" xml:space="preserve">
+    <value>您的状态页面</value>
+  </data>
+  <data name="MonitoringNextStatusText" xml:space="preserve">
+    <value>一个展示应用运行状况的公开页面，用户可以关注它；如果您愿意，可以放在您自己的域名上。</value>
+  </data>
+  <data name="MonitoringSetItUp" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="MonitoringNextTeamTitle" xml:space="preserve">
+    <value>您的团队</value>
+  </data>
+  <data name="MonitoringNextTeamText" xml:space="preserve">
+    <value>邀请其他应接收提醒和发布更新的人。</value>
+  </data>
+  <data name="MonitoringOpenTheProject" xml:space="preserve">
+    <value>打开项目</value>
+  </data>
+  <data name="MonitoringScanWeeklyEmailHelp" xml:space="preserve">
+    <value>每周一次，团队中的每个人都会收到一封简短的电子邮件，其中包含您项目的最新扫描结果和需要紧急修复的问题，并附带指向这里的链接。</value>
+  </data>
+  <data name="MonitoringScanVerdictGood" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="MonitoringScanVerdictNeedsWork" xml:space="preserve">
+    <value>需要改进</value>
+  </data>
+  <data name="MonitoringScanVerdictPoor" xml:space="preserve">
+    <value>较差</value>
+  </data>
+  <data name="MonitoringScansEmailSubject" xml:space="preserve">
+    <value>{0}：本周扫描结果</value>
+  </data>
+  <data name="MonitoringScansEmailIntro" xml:space="preserve">
+    <value>以下是 {0} 的应用在最近一次扫描中的表现。</value>
+  </data>
+  <data name="MonitoringScansEmailResult" xml:space="preserve">
+    <value>{0}，{1}</value>
+  </data>
+  <data name="MonitoringScansEmailUrgent" xml:space="preserve">
+    <value>紧急，请先修复这些</value>
+  </data>
+  <data name="MonitoringScansEmailNothingUrgent" xml:space="preserve">
+    <value>没有需要紧急修复的问题。</value>
+  </data>
+  <data name="MonitoringScansEmailOpenTheScans" xml:space="preserve">
+    <value>打开扫描</value>
+  </data>
+  <data name="MonitoringScansEmailWhy" xml:space="preserve">
+    <value>您每周收到一次此邮件，因为您是 bit Fabric 上 {0} 团队的成员。如果不想包含某个项目，请在该项目的“扫描”选项卡中关闭“每周给团队发送电子邮件”。</value>
+  </data>
+  <data name="ScanFindingLcpSlow" xml:space="preserve">
+    <value>在手机上，主要内容需要 {0} 秒才显示</value>
+  </data>
+  <data name="ScanFindingLcpSlowWhy" xml:space="preserve">
+    <value>Largest Contentful Paint（LCP）是页面中最大的文字或图片显示出来的时刻。Google 将超过 2.5 秒视为需要改进，超过 4 秒视为较差；页面一直空白，访客就会离开。</value>
+  </data>
+  <data name="ScanFindingLcpSlowFix" xml:space="preserve">
+    <value>为公开页面保持预渲染开启，并用 [AppResponseCache] 缓存它们，让 CDN 来响应；以较小尺寸尽早提供主图（不要使用 loading="lazy"）；不要让脚本和样式拖慢首次绘制。</value>
+  </data>
+  <data name="ScanFindingClsHigh" xml:space="preserve">
+    <value>页面在加载时会移动，在手机上的布局偏移为 {0}</value>
+  </data>
+  <data name="ScanFindingClsHighWhy" xml:space="preserve">
+    <value>Cumulative Layout Shift（CLS）衡量页面加载时内容跳动的程度，这会让人点错地方。Google 将超过 0.1 视为需要改进，超过 0.25 视为较差。</value>
+  </data>
+  <data name="ScanFindingClsHighFix" xml:space="preserve">
+    <value>为图片、视频和嵌入内容设置宽度和高度或 aspect-ratio，为稍后加载的内容（如广告和横幅）预留空间，不要在已显示的内容上方插入内容。</value>
+  </data>
+  <data name="ScanFindingTbtHigh" xml:space="preserve">
+    <value>在手机上加载时，页面有 {0} 毫秒无法响应</value>
+  </data>
+  <data name="ScanFindingTbtHighWhy" xml:space="preserve">
+    <value>Total Blocking Time（TBT）累计页面加载期间脚本阻止页面响应点击或按键的时间；它代替 INP，因为 INP 需要真实访客。超过 200 毫秒需要改进，超过 600 毫秒为较差。</value>
+  </data>
+  <data name="ScanFindingTbtHighFix" xml:space="preserve">
+    <value>减少页面加载期间脚本的工作：预渲染公开页面，让它们在 WebAssembly 启动之前就显示；将繁重的工作移出首次渲染（OnAfterFirstRenderAsync）；延迟加载只有部分页面使用的程序集（BlazorWebAssemblyLazyLoad）；稍后再加载第三方脚本。</value>
+  </data>
+  <data name="ScanFindingFcpSlow" xml:space="preserve">
+    <value>在手机上 {0} 秒内什么都不显示</value>
+  </data>
+  <data name="ScanFindingFcpSlowWhy" xml:space="preserve">
+    <value>First Contentful Paint（FCP）是第一段文字或第一张图片显示出来的时刻。Google 将超过 1.8 秒视为需要改进，超过 3 秒视为较差；在此之前，访客看到的是空白屏幕。</value>
+  </data>
+  <data name="ScanFindingFcpSlowFix" xml:space="preserve">
+    <value>保持预渲染开启，并用 [AppResponseCache] 缓存公开页面；减少首屏需要等待的 CSS 和字体；直接链接到页面本身，而不是经过重定向，例如从 http 到 https 或从 / 到区域设置路径。</value>
+  </data>
+  <data name="ScanFindingImagesTooBig" xml:space="preserve">
+    <value>图片可以缩小 {0} KiB</value>
+  </data>
+  <data name="ScanFindingImagesTooBigWhy" xml:space="preserve">
+    <value>尺寸大于显示尺寸或格式较旧的图片，在手机网络上下载最慢，会推迟页面主要内容的显示。</value>
+  </data>
+  <data name="ScanFindingImagesTooBigFix" xml:space="preserve">
+    <value>以 WebP 或 AVIF 格式、按显示尺寸提供图片，为较小屏幕使用 srcset 和 sizes，并压缩它们；从列出的文件开始。</value>
+  </data>
+  <data name="ScanFindingFilesNotCached" xml:space="preserve">
+    <value>每次访问都会重新下载的文件：{0}</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedWhy" xml:space="preserve">
+    <value>没有较长的缓存期限，回访者的浏览器会再次下载相同的脚本、样式和图片，每次访问都和第一次一样慢。</value>
+  </data>
+  <data name="ScanFindingFilesNotCachedFix" xml:space="preserve">
+    <value>对文件名或查询字符串中带有版本的文件发送 Cache-Control: public, max-age=31536000, immutable，就像模板中带指纹的 _framework 和 _content 文件那样；也为其他文件加上版本；并使用 [AppResponseCache(SharedMaxAge = ...)] 在 CDN 上缓存公开页面。</value>
+  </data>
+  <data name="ScanFindingRenderBlocking" xml:space="preserve">
+    <value>脚本和样式让首屏延迟了 {0} 毫秒</value>
+  </data>
+  <data name="ScanFindingRenderBlockingWhy" xml:space="preserve">
+    <value>在下载并运行 head 中的 CSS 和脚本之前，浏览器什么都不绘制，因此这条路径上的每个文件都会推迟访客看到的内容。</value>
+  </data>
+  <data name="ScanFindingRenderBlockingFix" xml:space="preserve">
+    <value>使用 defer 或在 body 末尾加载脚本（模板应用中的 blazor.web.js 已经如此），内联或预加载首屏所需的少量 CSS，其余部分以不阻塞的方式加载。</value>
+  </data>
+  <data name="ScanFindingUnusedCode" xml:space="preserve">
+    <value>脚本和样式可以缩小 {0} KiB</value>
+  </data>
+  <data name="ScanFindingUnusedCodeWhy" xml:space="preserve">
+    <value>页面下载了却没有使用、重复或未压缩的代码，仍要通过网络传输并被解析，这对手机上的首屏拖慢最明显。</value>
+  </data>
+  <data name="ScanFindingUnusedCodeFix" xml:space="preserve">
+    <value>以 Release 发布，以便裁剪和压缩文件；移除页面不使用的库；延迟加载只有部分页面需要的程序集（BlazorWebAssemblyLazyLoad 配合 LazyAssemblyLoader）；并将每个页面的样式放在其作用域内的 .razor.scss 文件中。</value>
+  </data>
+  <data name="ScanFindingMainThreadBusy" xml:space="preserve">
+    <value>浏览器花了 {0} 秒运行页面的代码</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyWhy" xml:space="preserve">
+    <value>在脚本运行、页面计算样式和布局时，浏览器无法响应访客，而手机做这些比电脑慢好几倍。</value>
+  </data>
+  <data name="ScanFindingMainThreadBusyFix" xml:space="preserve">
+    <value>预渲染公开页面，让它们在脚本启动之前就显示；将繁重的工作移出首次渲染（OnAfterFirstRenderAsync）；避免在更改布局后立即读取布局；延迟加载首屏不需要的内容；列出的文件耗时最多。</value>
+  </data>
+  <data name="ScanFindingThirdPartyCode" xml:space="preserve">
+    <value>拖慢页面的第三方：{0}</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeWhy" xml:space="preserve">
+    <value>来自其他网站的聊天小部件、分析工具、广告和嵌入内容会在每个页面上下载并运行，而页面要等待它们。</value>
+  </data>
+  <data name="ScanFindingThirdPartyCodeFix" xml:space="preserve">
+    <value>移除不需要的第三方，其余的在页面显示后、在用户交互时，或使用 async 或 defer 加载。</value>
+  </data>
+  <data name="ScanFindingPageSlowToArrive" xml:space="preserve">
+    <value>页面需要 {0} 毫秒才开始到达</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveWhy" xml:space="preserve">
+    <value>其他一切都要等待页面的 HTML：服务器响应缓慢、途中的重定向或未压缩发送的页面，都会拖慢整个加载过程。</value>
+  </data>
+  <data name="ScanFindingPageSlowToArriveFix" xml:space="preserve">
+    <value>用 [AppResponseCache] 缓存公开页面，让 CDN 来响应（Server.Web 的 appsettings.json 中的 ResponseCaching:EnableCdnEdgeCaching）；让服务器靠近您的用户；压缩响应；直接链接到最终地址，而不是经过重定向。</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLate" xml:space="preserve">
+    <value>页面的主图被发现得太晚</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateWhy" xml:space="preserve">
+    <value>当最大的图片被延迟加载、由脚本设置或只在 CSS 中引用时，浏览器会在其他一切之后才发现它，主要内容也就显示得晚。</value>
+  </data>
+  <data name="ScanFindingLcpImageFoundLateFix" xml:space="preserve">
+    <value>将主图以带 fetchpriority="high"、不带 loading="lazy" 的 img 放入 HTML，或用 &lt;link rel="preload" as="image"&gt; 预加载它。</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCauses" xml:space="preserve">
+    <value>在加载时让页面移动的元素：{0}</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesWhy" xml:space="preserve">
+    <value>没有尺寸的图片、会替换的字体以及较晚插入的内容，会把访客正在阅读或即将点击的内容挤开。</value>
+  </data>
+  <data name="ScanFindingLayoutShiftCausesFix" xml:space="preserve">
+    <value>为图片和嵌入内容设置宽度和高度或 aspect-ratio，为较晚出现的内容预留空间，并用 transform 和 opacity 而不是尺寸和位置来做动画。</value>
+  </data>
+  <data name="ScanFindingFontsHideText" xml:space="preserve">
+    <value>Web 字体加载期间文字不可见</value>
+  </data>
+  <data name="ScanFindingFontsHideTextWhy" xml:space="preserve">
+    <value>没有 font-display 的 Web 字体会隐藏文字直到字体到达，在手机网络上这可能需要好几秒。</value>
+  </data>
+  <data name="ScanFindingFontsHideTextFix" xml:space="preserve">
+    <value>为每个 @font-face 添加 font-display: swap（或 optional），并预加载首屏使用的那一种字体。</value>
+  </data>
+  <data name="ScanFindingDomTooLarge" xml:space="preserve">
+    <value>页面有 {0} 个元素</value>
+  </data>
+  <data name="ScanFindingDomTooLargeWhy" xml:space="preserve">
+    <value>非常大的页面在计算样式、布局和更新时都很耗时，每次更改的代价也更高，在手机上尤其如此。</value>
+  </data>
+  <data name="ScanFindingDomTooLargeFix" xml:space="preserve">
+    <value>以虚拟化方式渲染长列表和网格（BitBasicList 或带 Virtualize 的 BitDataGrid），其余内容分页显示，并让关闭的菜单和选项卡等隐藏部分在打开之前不出现在页面中。</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocol" xml:space="preserve">
+    <value>仍通过 HTTP/1.1 发出的请求：{0}</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolWhy" xml:space="preserve">
+    <value>HTTP/1.1 每几个文件就需要一个连接，而 HTTP/2 和 HTTP/3 通过一个连接传输所有文件，这在较慢的手机网络上最为重要。</value>
+  </data>
+  <data name="ScanFindingOldHttpProtocolFix" xml:space="preserve">
+    <value>在提供应用的地方开启 HTTP/2 或 HTTP/3：在 CDN 或反向代理上（Cloudflare 默认开启），或在 Kestrel 中，它通过 TLS 支持 HTTP/2。</value>
+  </data>
+  <data name="ScanFindingPageTooHeavy" xml:space="preserve">
+    <value>页面下载了 {0} KiB</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyWhy" xml:space="preserve">
+    <value>在手机网络上，每一 KiB 都要花时间；在按流量计费的套餐上还要花钱。</value>
+  </data>
+  <data name="ScanFindingPageTooHeavyFix" xml:space="preserve">
+    <value>压缩图片并调整尺寸，移除未使用的库，以 Release 发布，并延迟加载首屏不需要的内容。</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlocked" xml:space="preserve">
+    <value>返回时会重新加载页面，而不是立即显示</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedWhy" xml:space="preserve">
+    <value>浏览器会把页面保存在往返缓存中，以便访客返回时立即显示，除非页面上的某些内容阻止了这一点。</value>
+  </data>
+  <data name="ScanFindingBackForwardCacheBlockedFix" xml:space="preserve">
+    <value>避免在页面上使用 unload 处理程序和 Cache-Control: no-store，在页面隐藏时（pagehide）关闭 WebSockets 等打开的连接，然后在 pageshow 时重新打开。</value>
+  </data>
+  <data name="ScanFindingViewportNotSet" xml:space="preserve">
+    <value>页面没有针对手机屏幕进行设置</value>
+  </data>
+  <data name="ScanFindingViewportNotSetWhy" xml:space="preserve">
+    <value>没有 viewport meta 标签，手机会按电脑的宽度绘制页面再缩小，并且每次点击前都要等待。</value>
+  </data>
+  <data name="ScanFindingViewportNotSetFix" xml:space="preserve">
+    <value>在 head 中添加 &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;，就像模板应用中的 App.razor 那样。</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailed" xml:space="preserve">
+    <value>Lighthouse 的 {0} 检查未通过</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse 发现了拖慢这些页面的问题，而 bit Fabric 目前还没有自己的说明。</value>
+  </data>
+  <data name="ScanFindingPerformanceAuditFailedFix" xml:space="preserve">
+    <value>在 Chrome 中打开这些页面，从 DevTools 运行 Lighthouse，并按照其 {0} 检查列出的内容处理。</value>
+  </data>
+  <data name="ScanFindingContrastTooLow" xml:space="preserve">
+    <value>与背景对比不足、难以阅读的文字：{0}</value>
+  </data>
+  <data name="ScanFindingContrastTooLowWhy" xml:space="preserve">
+    <value>颜色与背景过于接近的文字（例如浅灰色的价格），对视力较差的人以及在强烈阳光下的任何人来说都难以阅读。WCAG 要求对比度达到 4.5:1，大号文字为 3:1。</value>
+  </data>
+  <data name="ScanFindingContrastTooLowFix" xml:space="preserve">
+    <value>使用主题的前景色（BitColor 和 BitCss.Class.Color.Foreground）而不是浅灰色，或加深文字颜色直到达到 4.5:1，浅色和深色模式都要如此；文字中的链接还需要下划线，而不只靠颜色区分。</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutName" xml:space="preserve">
+    <value>没有供屏幕阅读器读取名称的按钮：{0}</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameWhy" xml:space="preserve">
+    <value>屏幕阅读器只会把这样的按钮读作“按钮”，看不见它的人就不知道它的作用。</value>
+  </data>
+  <data name="ScanFindingButtonsWithoutNameFix" xml:space="preserve">
+    <value>为每个仅有图标的按钮设置 AriaLabel（BitButton 的 AriaLabel 参数），或添加说明其作用的可见文字。</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescription" xml:space="preserve">
+    <value>没有供屏幕阅读器使用的替代文本的图片：{0}</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionWhy" xml:space="preserve">
+    <value>对于没有 alt 的图片，使用屏幕阅读器的人什么也听不到，或只听到文件名，从而错过图片显示的内容。</value>
+  </data>
+  <data name="ScanFindingImagesWithoutDescriptionFix" xml:space="preserve">
+    <value>为每张有意义的图片提供说明其内容的 alt 文本，纯装饰性图片使用 alt=""；在 BitImage 上使用其 Alt 参数。</value>
+  </data>
+  <data name="ScanFindingLinksWithoutName" xml:space="preserve">
+    <value>没有供屏幕阅读器读取名称的链接：{0}</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameWhy" xml:space="preserve">
+    <value>只有图标或只有无 alt 图片的链接，只会被读作“链接”，看不见它的人就不知道它通向哪里。</value>
+  </data>
+  <data name="ScanFindingLinksWithoutNameFix" xml:space="preserve">
+    <value>为每个链接提供说明其去向的文字，仅有图标时则设置 AriaLabel。</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabel" xml:space="preserve">
+    <value>没有标签的表单字段：{0}</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelWhy" xml:space="preserve">
+    <value>没有标签，屏幕阅读器就无法说明字段的用途，而占位文字在用户开始输入时就消失了。</value>
+  </data>
+  <data name="ScanFindingFieldsWithoutLabelFix" xml:space="preserve">
+    <value>为每个字段提供一个标签：BitTextField 的 Label，或在不显示标签的地方使用 AriaLabel。</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrong" xml:space="preserve">
+    <value>页面没有正确说明其语言</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongWhy" xml:space="preserve">
+    <value>屏幕阅读器会用 html 元素指定的语言朗读页面，因此缺少或错误的 lang 会让波斯语或英语读起来含混不清。</value>
+  </data>
+  <data name="ScanFindingPageLanguageWrongFix" xml:space="preserve">
+    <value>将 html 元素的 lang 设置为页面的区域设置，例如 &lt;html lang="en-US"&gt; 或 &lt;html lang="fa-IR"&gt;，并为任何使用其他语言的部分设置 lang。</value>
+  </data>
+  <data name="ScanFindingZoomBlocked" xml:space="preserve">
+    <value>页面不允许用户放大</value>
+  </data>
+  <data name="ScanFindingZoomBlockedWhy" xml:space="preserve">
+    <value>user-scalable=no 或低于 5 的 maximum-scale，会阻止视力较差的人在手机上放大文字。</value>
+  </data>
+  <data name="ScanFindingZoomBlockedFix" xml:space="preserve">
+    <value>从 viewport meta 标签中移除 user-scalable=no 和 maximum-scale：width=device-width, initial-scale=1 就够了。</value>
+  </data>
+  <data name="ScanFindingAriaMisused" xml:space="preserve">
+    <value>ARIA 角色或属性不适用的元素：{0}</value>
+  </data>
+  <data name="ScanFindingAriaMisusedWhy" xml:space="preserve">
+    <value>错误的 ARIA 会向屏幕阅读器传达元素实际并不具备的信息，例如没有菜单项的菜单，或仍能获得焦点的隐藏部分，这比完全没有 ARIA 更糟。</value>
+  </data>
+  <data name="ScanFindingAriaMisusedFix" xml:space="preserve">
+    <value>优先使用原生元素，或已具备正确角色的 Bit.BlazorUI 组件，并只使用在当前位置有效的 ARIA 角色和属性，同时满足它们所需的子元素和父元素。</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmall" xml:space="preserve">
+    <value>太小或挨得太近而难以点按的按钮和链接：{0}</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallWhy" xml:space="preserve">
+    <value>小于 24×24 像素或挤在一起的目标很难用手指点中，对手部颤抖的人尤其如此。</value>
+  </data>
+  <data name="ScanFindingTapTargetsTooSmallFix" xml:space="preserve">
+    <value>让按钮和链接至少为 24×24 CSS 像素，并在它们之间留出间距，例如使用主题的控件尺寸（$bit-size-control-md）。</value>
+  </data>
+  <data name="ScanFindingStructureUnclear" xml:space="preserve">
+    <value>没有表明页面结构的标题、列表或表格：{0}</value>
+  </data>
+  <data name="ScanFindingStructureUnclearWhy" xml:space="preserve">
+    <value>屏幕阅读器用户通过标题、列表、表格和地标浏览页面；跳级的标题、假列表和没有表头的表格会让他们迷失方向。</value>
+  </data>
+  <data name="ScanFindingStructureUnclearFix" xml:space="preserve">
+    <value>按顺序使用标题（一个 h1，然后是 h2、h3……），列表使用真正的 ul、ol 和 li，表头使用 th，每个页面一个 main 地标；在 BitText 上，其 Element 参数用于设置标题级别。</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigation" xml:space="preserve">
+    <value>难以用键盘操作的页面部分：{0}</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationWhy" xml:space="preserve">
+    <value>无法使用鼠标的人通过 Tab 键移动：大于 0 的 tabindex 会打乱顺序，而如果没有跳过菜单的方法，他们在每个页面上都要逐项按 Tab 穿过菜单。</value>
+  </data>
+  <data name="ScanFindingKeyboardNavigationFix" xml:space="preserve">
+    <value>不要使用大于 0 的 tabindex，添加跳到主要内容的链接，为框架设置标题，并保持访问键唯一。</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailed" xml:space="preserve">
+    <value>Lighthouse 的 {0} 无障碍检查未通过</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedWhy" xml:space="preserve">
+    <value>Lighthouse 在这些页面上发现了妨碍部分人使用的问题，而 bit Fabric 目前还没有自己的说明。</value>
+  </data>
+  <data name="ScanFindingAccessibilityAuditFailedFix" xml:space="preserve">
+    <value>在 Chrome 中打开这些页面，从 DevTools 运行 Lighthouse，并按照其 {0} 检查列出的内容处理。</value>
+  </data>
+  <data name="MonitoringStepTypeTheAddress" xml:space="preserve">
+    <value>输入应用的地址</value>
+  </data>
+  <data name="MonitoringStepApproveInYourApp" xml:space="preserve">
+    <value>在您的应用中批准 bit Fabric</value>
+  </data>
+  <data name="MonitoringStepSeeEveryPart" xml:space="preserve">
+    <value>实时查看它的每个部分</value>
+  </data>
+  <data name="MonitoringShowProjects" xml:space="preserve">
+    <value>显示项目</value>
+  </data>
+  <data name="MonitoringSearchProjects" xml:space="preserve">
+    <value>按名称或地址搜索</value>
+  </data>
+  <data name="MonitoringNoProjectMatches" xml:space="preserve">
+    <value>没有匹配的项目</value>
+  </data>
+  <data name="MonitoringShowAllProjects" xml:space="preserve">
+    <value>显示所有项目</value>
+  </data>
+  <data name="MonitoringWhatBitFabricReads" xml:space="preserve">
+    <value>bit Fabric 读取什么</value>
+  </data>
+  <data name="MonitoringReadsWhetherEachPartWorks" xml:space="preserve">
+    <value>应用的每个部分是否正常工作：数据库、电子邮件、短信、推送、后台作业、AI 等</value>
+  </data>
+  <data name="MonitoringReadsHowLongEachPartTakes" xml:space="preserve">
+    <value>每个部分的响应时间</value>
+  </data>
+  <data name="MonitoringReadsNeverYourData" xml:space="preserve">
+    <value>绝不读取您的数据、用户或代码</value>
+  </data>
+  <data name="MonitoringReadsNeverErrorDetails" xml:space="preserve">
+    <value>绝不读取错误详情：它们留在您的应用中</value>
+  </data>
+  <data name="MonitoringReadsDisconnectAnyTime" xml:space="preserve">
+    <value>您可以随时断开连接，可在此处项目的“设置”中，或在应用“设置”中的“会话”下操作。</value>
+  </data>
+  <data name="MonitoringStopFollowing" xml:space="preserve">
+    <value>取消关注</value>
+  </data>
+  <data name="MonitoringUnfollowed" xml:space="preserve">
+    <value>您将不再收到此页面的通知。</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoad" xml:space="preserve">
+    <value>项目未能加载</value>
+  </data>
+  <data name="MonitoringProjectDidNotLoadHelp" xml:space="preserve">
+    <value>bit Fabric 的服务器没有响应。请检查您的网络连接，然后重试。</value>
+  </data>
+  <data name="MonitoringLastReportSaid" xml:space="preserve">
+    <value>以下是它在 {0} 的最后一份报告内容。</value>
+  </data>
+  <data name="MonitoringConnectionNoApproval" xml:space="preserve">
+    <value>bit Fabric 没有此应用的批准。</value>
+  </data>
+  <data name="MonitoringConnectionApprovalExpired" xml:space="preserve">
+    <value>批准已过期。</value>
+  </data>
+  <data name="MonitoringConnectionRefused" xml:space="preserve">
+    <value>您的应用拒绝了 bit Fabric 的批准。</value>
+  </data>
+  <data name="MonitoringConnectionApproverLostAccess" xml:space="preserve">
+    <value>批准 bit Fabric 的人已无权查看您应用的健康报告。</value>
+  </data>
+  <data name="MonitoringConnectionRenewRefused" xml:space="preserve">
+    <value>您的应用拒绝续订 bit Fabric 的批准（{0}）。</value>
+  </data>
+  <data name="MonitoringConnectionNoLongerAccepted" xml:space="preserve">
+    <value>您的应用不再接受 bit Fabric 的批准：{0}</value>
+  </data>
+  <data name="MonitoringConnectionApprovalWithdrawn" xml:space="preserve">
+    <value>您的应用已不再认识 bit Fabric 的批准：它已被撤销，或应用的数据已被重置。</value>
+  </data>
+  <data name="MonitoringConnectionReportGone" xml:space="preserve">
+    <value>您的应用不再提供 bit Fabric 读取的健康报告。它的代码可能已经更改。</value>
+  </data>
+  <data name="MonitoringConnectionServerError" xml:space="preserve">
+    <value>在过去一小时里，每当 bit Fabric 续订批准时，您应用的服务器都会出错（{0}）。</value>
+  </data>
+  <data name="MonitoringConnectionReportFailing" xml:space="preserve">
+    <value>在过去一小时里，您的应用一直未能向 bit Fabric 提供健康报告（{0}），尽管它显示自己在运行。</value>
+  </data>
+  <data name="MonitoringStillCheckingUp" xml:space="preserve">
+    <value>它仍会每分钟检查应用是否在线。</value>
+  </data>
+  <data name="MonitoringTroubleshoot" xml:space="preserve">
+    <value>排查问题</value>
+  </data>
+  <data name="MonitoringTroubleshootTitle" xml:space="preserve">
+    <value>与您的 AI 一起排查问题</value>
+  </data>
+  <data name="MonitoringTroubleshootHelp" xml:space="preserve">
+    <value>将此提示复制到负责您应用代码的 AI 中，例如 Claude Code、Codex 或 Copilot。提示使用英文，所有 AI 都能读懂。</value>
+  </data>
+  <data name="MonitoringGroupWebsites" xml:space="preserve">
+    <value>网站</value>
+  </data>
+  <data name="MonitoringGroupWebsitesAbout" xml:space="preserve">
+    <value>项目的其他网站，例如着陆页、博客或文档。</value>
+  </data>
+  <data name="MonitoringScansRunningNow" xml:space="preserve">
+    <value>扫描正在运行。完成后您可以再次运行。</value>
+  </data>
+  <data name="MonitoringAppMap" xml:space="preserve">
+    <value>检查地图</value>
+  </data>
+  <data name="MonitoringAppMapAria" xml:space="preserve">
+    <value>{0} 与哪些部分通信，以及每个部分的状况</value>
+  </data>
+  <data name="MonitoringAppMapPick" xml:space="preserve">
+    <value>在地图上选择一个部分，查看它的表现。</value>
+  </data>
+  <data name="MonitoringAppMapLastRun" xml:space="preserve">
+    <value>上次运行</value>
+  </data>
+  <data name="MonitoringAppMapTypical" xml:space="preserve">
+    <value>典型</value>
+  </data>
+  <data name="MonitoringAppMapSlowest" xml:space="preserve">
+    <value>最慢</value>
+  </data>
+  <data name="MonitoringAppMapLast24Hours" xml:space="preserve">
+    <value>过去 24 小时</value>
+  </data>
+  <data name="MonitoringAppMapTrouble" xml:space="preserve">
+    <value>{1} 次检查中有 {0} 次出现问题</value>
+  </data>
+  <data name="MonitoringAppMapNoTrouble" xml:space="preserve">
+    <value>{0} 次检查均无问题</value>
+  </data>
+  <data name="MonitoringAppMapRan" xml:space="preserve">
+    <value>上次运行于 {0}</value>
+  </data>
+  <data name="MonitoringAppMapIncident" xml:space="preserve">
+    <value>事件</value>
+  </data>
+  <data name="MonitoringAppMapHomePage" xml:space="preserve">
+    <value>首页 {0}</value>
+  </data>
+  <data name="MonitoringAppMapTalksTo" xml:space="preserve">
+    <value>通信对象</value>
+  </data>
+  <data name="MonitoringAppMapModel" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="MonitoringAppMapHost" xml:space="preserve">
+    <value>主机</value>
+  </data>
+  <data name="MonitoringShowEveryPart" xml:space="preserve">
+    <value>显示所有部分</value>
+  </data>
+  <data name="MonitoringAddAnEnvironmentTo" xml:space="preserve">
+    <value>向 {0} 添加服务器</value>
+  </data>
+  <data name="MonitoringEachProjectsLicense" xml:space="preserve">
+    <value>每个项目的许可证。bit 会在许可证到期前一个月打印免费续订的链接。</value>
+  </data>
+  <data name="MonitoringEveryLicenseOfYourTeams" xml:space="preserve">
+    <value>你团队的所有许可证</value>
+  </data>
+  <data name="MonitoringNoEnvironmentYet" xml:space="preserve">
+    <value>还没有环境</value>
+  </data>
+  <data name="MonitoringEnvironments" xml:space="preserve">
+    <value>环境</value>
+  </data>
+  <data name="MonitoringAddAnEnvironment" xml:space="preserve">
+    <value>添加你的服务器</value>
+  </data>
+  <data name="MonitoringWatchItsApp" xml:space="preserve">
+    <value>监控它的应用</value>
+  </data>
+  <data name="MonitoringWatchItsAppHelp" xml:space="preserve">
+    <value>添加其 Production 或 Test 部署的地址，并在应用中批准 bit Fabric。</value>
+  </data>
+  <data name="MonitoringThisEnvironment" xml:space="preserve">
+    <value>此环境</value>
+  </data>
+  <data name="MonitoringEnvironmentExamples" xml:space="preserve">
+    <value>Production、Test 或 Staging</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironment" xml:space="preserve">
+    <value>移除此环境</value>
+  </data>
+  <data name="MonitoringRemoveThisEnvironmentHelp" xml:space="preserve">
+    <value>bit Fabric 将停止监控它并删除其历史记录。移除最后一个环境时项目也会一并移除，除非它持有许可证。</value>
+  </data>
+  <data name="MonitoringSwitchProject" xml:space="preserve">
+    <value>切换项目</value>
+  </data>
+  <data name="MonitoringFindAProject" xml:space="preserve">
+    <value>查找项目</value>
+  </data>
+  <data name="MonitoringNoProjectMatchesShort" xml:space="preserve">
+    <value>没有匹配的项目。</value>
+  </data>
+  <data name="MonitoringAllProjects" xml:space="preserve">
+    <value>所有项目</value>
+  </data>
+  <data name="MonitoringAppNotWatchedYet" xml:space="preserve">
+    <value>bit Fabric 尚未监控它的应用。</value>
+  </data>
+  <data name="MonitoringEnvironmentTaken" xml:space="preserve">
+    <value>此项目已有名为 {0} 的环境。</value>
+  </data>
+  <data name="MonitoringDeployments" xml:space="preserve">
+    <value>部署</value>
+  </data>
+  <data name="MonitoringLoadingTheDeployments" xml:space="preserve">
+    <value>正在加载部署</value>
+  </data>
+  <data name="MonitoringDeploymentsIntro" xml:space="preserve">
+    <value>bit Fabric 看到的每次部署，最新的在前，并附带它对您应用设置所做的更改。</value>
+  </data>
+  <data name="MonitoringNoDeploymentYet" xml:space="preserve">
+    <value>还没有部署</value>
+  </data>
+  <data name="MonitoringNoDeploymentYetHelp" xml:space="preserve">
+    <value>当您应用的新版本发布时，会显示在这里：发布时间、版本，以及它对应用设置所做的更改。</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnection" xml:space="preserve">
+    <value>bit Fabric 目前无法看到您的部署</value>
+  </data>
+  <data name="MonitoringDeploymentsNeedConnectionHelp" xml:space="preserve">
+    <value>它会凭借您应用给予的批准，读取每次部署以及部署后的应用设置。在“设置”选项卡中重新连接后，您的下一次部署就会显示在这里。</value>
+  </data>
+  <data name="MonitoringDeploymentsPaused" xml:space="preserve">
+    <value>bit Fabric 目前无法读取您的应用，因此在“设置”选项卡中重新连接之前，新的部署不会显示在这里。</value>
+  </data>
+  <data name="MonitoringGoToSettings" xml:space="preserve">
+    <value>前往设置</value>
+  </data>
+  <data name="MonitoringRunningNow" xml:space="preserve">
+    <value>当前运行中</value>
+  </data>
+  <data name="MonitoringTemplateUpgraded" xml:space="preserve">
+    <value>模板已升级</value>
+  </data>
+  <data name="MonitoringOneSettingChanged" xml:space="preserve">
+    <value>1 项设置已更改</value>
+  </data>
+  <data name="MonitoringSettingsChanged" xml:space="preserve">
+    <value>{0} 项设置已更改</value>
+  </data>
+  <data name="MonitoringNoSettingChanged" xml:space="preserve">
+    <value>没有设置更改</value>
+  </data>
+  <data name="MonitoringNoSettingChangedHelp" xml:space="preserve">
+    <value>您应用的设置与部署前相同。</value>
+  </data>
+  <data name="MonitoringSettingsNotRead" xml:space="preserve">
+    <value>未读取设置</value>
+  </data>
+  <data name="MonitoringSettingsNotReadHelp" xml:space="preserve">
+    <value>bit Fabric 没有此次部署后紧接着的应用设置：它在开始读取应用设置之前就看到了这次部署，或当时无法读取。</value>
+  </data>
+  <data name="MonitoringFirstSettingsRead" xml:space="preserve">
+    <value>首次读取的设置</value>
+  </data>
+  <data name="MonitoringFirstSettingsReadHelp" xml:space="preserve">
+    <value>这是 bit Fabric 第一次从您的应用读取的设置，因此之前没有可供比较的内容。</value>
+  </data>
+  <data name="MonitoringWhatChanged" xml:space="preserve">
+    <value>更改内容</value>
+  </data>
+  <data name="MonitoringShowItsSettings" xml:space="preserve">
+    <value>显示全部设置</value>
+  </data>
+  <data name="MonitoringHideItsSettings" xml:space="preserve">
+    <value>隐藏设置</value>
+  </data>
+  <data name="MonitoringShowOlderDeployments" xml:space="preserve">
+    <value>显示更早的部署</value>
+  </data>
+  <data name="MonitoringSettingTurnedOn" xml:space="preserve">
+    <value>{0} 已开启</value>
+  </data>
+  <data name="MonitoringSettingTurnedOff" xml:space="preserve">
+    <value>{0} 已关闭</value>
+  </data>
+  <data name="MonitoringSettingOn" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="MonitoringSettingOff" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="MonitoringSettingNotSet" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="MonitoringSettingNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="MonitoringChangedInThisDeployment" xml:space="preserve">
+    <value>在此次部署中更改</value>
+  </data>
+  <data name="MonitoringADayAgo" xml:space="preserve">
+    <value>1 天前</value>
+  </data>
+  <data name="MonitoringDaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="MonitoringAppVersion" xml:space="preserve">
+    <value>应用版本</value>
+  </data>
+  <data name="MonitoringCommit" xml:space="preserve">
+    <value>提交</value>
+  </data>
+  <data name="MonitoringTemplate" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="MonitoringSettingOption" xml:space="preserve">
+    <value>{0} 选项</value>
+  </data>
+  <data name="MonitoringSettingsGroupTemplate" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="MonitoringSettingsGroupDeployment" xml:space="preserve">
+    <value>部署</value>
+  </data>
+  <data name="MonitoringSettingsGroupRendering" xml:space="preserve">
+    <value>渲染</value>
+  </data>
+  <data name="MonitoringSettingsGroupCaching" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="MonitoringSettingsGroupSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="MonitoringSettingsGroupLanguages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="MonitoringSettingsGroupApps" xml:space="preserve">
+    <value>应用和应用商店</value>
+  </data>
+  <data name="MonitoringSettingsGroupTelemetry" xml:space="preserve">
+    <value>遥测</value>
+  </data>
+  <data name="MonitoringSettingsGroupOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="MonitoringSettingTemplateVersion" xml:space="preserve">
+    <value>模板版本</value>
+  </data>
+  <data name="MonitoringSettingStartedAt" xml:space="preserve">
+    <value>启动时间</value>
+  </data>
+  <data name="MonitoringSettingDotnetVersion" xml:space="preserve">
+    <value>.NET 版本</value>
+  </data>
+  <data name="MonitoringSettingBlazorMode" xml:space="preserve">
+    <value>Blazor 模式</value>
+  </data>
+  <data name="MonitoringSettingPrerender" xml:space="preserve">
+    <value>预渲染</value>
+  </data>
+  <data name="MonitoringSettingServiceWorkerAssets" xml:space="preserve">
+    <value>Service worker 的文件列表</value>
+  </data>
+  <data name="MonitoringSettingOutputCaching" xml:space="preserve">
+    <value>输出缓存</value>
+  </data>
+  <data name="MonitoringSettingCdnEdgeCaching" xml:space="preserve">
+    <value>CDN 边缘缓存</value>
+  </data>
+  <data name="MonitoringSettingCloudflarePurge" xml:space="preserve">
+    <value>清除 Cloudflare 缓存</value>
+  </data>
+  <data name="MonitoringSettingHsts" xml:space="preserve">
+    <value>Strict-Transport-Security (HSTS)</value>
+  </data>
+  <data name="MonitoringSettingCsp" xml:space="preserve">
+    <value>Content-Security-Policy</value>
+  </data>
+  <data name="MonitoringSettingRateLimits" xml:space="preserve">
+    <value>速率限制策略</value>
+  </data>
+  <data name="MonitoringSettingTwoFactorRequired" xml:space="preserve">
+    <value>所有人都需双重验证登录</value>
+  </data>
+  <data name="MonitoringSettingPasskeys" xml:space="preserve">
+    <value>通行密钥</value>
+  </data>
+  <data name="MonitoringSettingSignUpOpen" xml:space="preserve">
+    <value>任何人都可以注册</value>
+  </data>
+  <data name="MonitoringSettingLanguagesSupported" xml:space="preserve">
+    <value>提供的语言</value>
+  </data>
+  <data name="MonitoringSettingLanguagesDefault" xml:space="preserve">
+    <value>默认语言</value>
+  </data>
+  <data name="MonitoringSettingAppStoreId" xml:space="preserve">
+    <value>App Store id</value>
+  </data>
+  <data name="MonitoringSettingGooglePlayId" xml:space="preserve">
+    <value>Google Play id</value>
+  </data>
+  <data name="MonitoringSettingMicrosoftStoreId" xml:space="preserve">
+    <value>Microsoft Store id</value>
+  </data>
+  <data name="MonitoringSettingMinimumAndroid" xml:space="preserve">
+    <value>最低 Android 版本</value>
+  </data>
+  <data name="MonitoringSettingMinimumIos" xml:space="preserve">
+    <value>最低 iOS 版本</value>
+  </data>
+  <data name="MonitoringSettingMinimumMacOS" xml:space="preserve">
+    <value>最低 macOS 版本</value>
+  </data>
+  <data name="MonitoringSettingMinimumWindows" xml:space="preserve">
+    <value>最低 Windows 版本</value>
+  </data>
+  <data name="MonitoringSettingMinimumLinux" xml:space="preserve">
+    <value>最低 Linux 版本</value>
+  </data>
+  <data name="MonitoringSettingMinimumWeb" xml:space="preserve">
+    <value>最低 Web 版本</value>
+  </data>
+  <data name="MonitoringSettingSampling" xml:space="preserve">
+    <value>采样</value>
+  </data>
+  <data name="MonitoringSettingDashboardLogs" xml:space="preserve">
+    <value>仪表板保留的日志</value>
+  </data>
+  <data name="MonitoringSettingDashboardTraces" xml:space="preserve">
+    <value>仪表板保留的跟踪</value>
+  </data>
+  <data name="MonitoringSettingOtlp" xml:space="preserve">
+    <value>OTLP 导出器</value>
+  </data>
+  <data name="MonitoringSettingAzureMonitor" xml:space="preserve">
+    <value>Azure Monitor</value>
+  </data>
+  <data name="MonitoringSettingSentry" xml:space="preserve">
+    <value>Sentry</value>
+  </data>
+</root>

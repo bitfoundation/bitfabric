@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- +:cnd:noEmit -->
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ManageAllTenantsPageTitle" xml:space="preserve">
+    <value>सभी टीमें प्रबंधित करें</value>
+  </data>
+  <data name="ManageMyTenantsPageTitle" xml:space="preserve">
+    <value>मेरी टीमें प्रबंधित करें</value>
+  </data>
+  <data name="CreateNewTenant" xml:space="preserve">
+    <value>नई टीम बनाएं</value>
+  </data>
+  <data name="AddTenant" xml:space="preserve">
+    <value>टीम जोड़ें</value>
+  </data>
+  <data name="EditTenant" xml:space="preserve">
+    <value>टीम संपादित करें</value>
+  </data>
+  <data name="LeaveTenant" xml:space="preserve">
+    <value>टीम छोड़ें</value>
+  </data>
+  <data name="LeaveTenantConfirmMessage" xml:space="preserve">
+    <value>क्या आप वाकई {0} टीम छोड़ना चाहते हैं?</value>
+  </data>
+  <data name="InviteUserToTenant" xml:space="preserve">
+    <value>{0} में उपयोगकर्ता को आमंत्रित करें</value>
+  </data>
+  <data name="UserInvitedSuccessfullyMessage" xml:space="preserve">
+    <value>उपयोगकर्ता को सफलतापूर्वक आमंत्रित किया गया है।</value>
+  </data>
+  <data name="UserIsAlreadyInTenantErrorMessage" xml:space="preserve">
+    <value>यह उपयोगकर्ता पहले से ही टीम का सदस्य है।</value>
+  </data>
+  <data name="DuplicateTenantName" xml:space="preserve">
+    <value>टीम नाम '{0}' पहले से उपयोग में है।</value>
+  </data>
+  <data name="TenantNameRegexPatternError" xml:space="preserve">
+    <value>{0} एक मान्य सब-डोमेन नाम होना चाहिए जिसमें छोटे अक्षर, अंक और हाइफ़न हों (जैसे my-team)।</value>
+  </data>
+  <data name="EnterTenantName" xml:space="preserve">
+    <value>टीम का नाम दर्ज करें</value>
+  </data>
+  <data name="EnterTenantTitle" xml:space="preserve">
+    <value>टीम का शीर्षक दर्ज करें</value>
+  </data>
+  <data name="TenantMoreSettingsHint" xml:space="preserve">
+    <value>बाकी सेटिंग्स इस पेज पर हैं:</value>
+  </data>
+  <data name="TeamBrandHint" xml:space="preserve">
+    <value>आपके स्टेटस पेज आपकी टीम का लोगो, रंग और वेबसाइट दिखाते हैं। आपके अपने डोमेन पर उनमें bit Fabric का कुछ भी नहीं दिखता।</value>
+  </data>
+  <data name="UploadTeamLogo" xml:space="preserve">
+    <value>लोगो अपलोड करें</value>
+  </data>
+  <data name="TeamWebsiteError" xml:space="preserve">
+    <value>https:// से शुरू होने वाला पूरा पता दर्ज करें</value>
+  </data>
+  <data name="TeamAccentColorError" xml:space="preserve">
+    <value>कोई रंग चुनें, जैसे #2563eb</value>
+  </data>
+  <data name="TeamAccentColorReset" xml:space="preserve">
+    <value>डिफ़ॉल्ट रंग का उपयोग करें</value>
+  </data>
+  <data name="TenantInvitationShortText" xml:space="preserve">
+    <value>{0} ने आपको {1} में शामिल होने के लिए आमंत्रित किया है। उस टीम में रहने के लिए {2} खोलें और साइन इन करें।</value>
+  </data>
+  <data name="Switch" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="AcceptInvitation" xml:space="preserve">
+    <value>स्वीकार करें</value>
+  </data>
+  <data name="PendingInvitations" xml:space="preserve">
+    <value>लंबित आमंत्रण</value>
+  </data>
+  <data name="CurrentTenant" xml:space="preserve">
+    <value>वर्तमान टीम</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>निष्क्रिय</value>
+  </data>
+  <data name="DeclineInvitation" xml:space="preserve">
+    <value>निमंत्रण अस्वीकार करें</value>
+  </data>
+  <data name="DeclineInvitationConfirmMessage" xml:space="preserve">
+    <value>{0} का निमंत्रण अस्वीकार करें? इसे पूर्ववत नहीं किया जा सकता - शामिल होने के लिए आपको नए निमंत्रण की आवश्यकता होगी।</value>
+  </data>
+  <data name="MaxTenantsReached" xml:space="preserve">
+    <value>आप पहले से {0} टीमों के एडमिन हैं, जो आपकी अधिकतम सीमा है।</value>
+  </data>
+</root>

@@ -1,11 +1,11 @@
-<EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.NewSignInSubject)]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.NewSignInPreheader)]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.NewSignInSubject)]"
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.NewSignInSubject)]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.NewSignInPreheader)]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.NewSignInSubject)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
-             Why="@EmailLocalizer[nameof(EmailStrings.NewSignInWhy)]">
+             Why="@EmailLocalizer[nameof(ApiStrings.NewSignInWhy)]">
     <EmailGreeting Name="@Model.DisplayName" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.NewSignInBody)]</EmailParagraph>
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.NewSignInBody)]</EmailParagraph>
     <EmailParagraph><strong>@Model.Device · @Model.Ip · @Model.At</strong></EmailParagraph>
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.NewSignInIfNotYou)]</EmailParagraph>
-    <EmailButton Href="@Model.SessionsLink" Text="@EmailLocalizer[nameof(EmailStrings.NewSignInButton)]" WithFallback="false" />
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.NewSignInIfNotYou)]</EmailParagraph>
+    <EmailButton Href="@Model.SessionsLink" Text="@EmailLocalizer[nameof(ApiStrings.NewSignInButton)]" WithFallback="false" />
 </EmailLayout>

@@ -1,9 +1,9 @@
-<EmailLayout Title="@EmailLocalizer[nameof(EmailStrings.ElevatedAccessCodeSubject), Model.Token]"
-             Preheader="@EmailLocalizer[nameof(EmailStrings.ElevatedAccessPreheader), Model.Token]"
-             Heading="@EmailLocalizer[nameof(EmailStrings.ElevatedAccessHeading)]"
+<EmailLayout Title="@EmailLocalizer[nameof(ApiStrings.ElevatedAccessCodeSubject), Model.Token]"
+             Preheader="@EmailLocalizer[nameof(ApiStrings.ElevatedAccessPreheader), Model.Token]"
+             Heading="@EmailLocalizer[nameof(ApiStrings.ElevatedAccessHeading)]"
              WebAppUrl="@HttpContext.Request.GetWebAppUrl()"
-             Why="@EmailLocalizer[nameof(EmailStrings.ElevatedAccessWhy)]">
+             Why="@EmailLocalizer[nameof(ApiStrings.ElevatedAccessWhy)]">
     <EmailGreeting Name="@Model.DisplayName" />
-    <EmailParagraph>@EmailLocalizer[nameof(EmailStrings.ElevatedAccessCodeIntro)]</EmailParagraph>
+    <EmailParagraph>@EmailLocalizer[nameof(ApiStrings.ElevatedAccessCodeIntro)]</EmailParagraph>
     <EmailCode Code="@Model.Token" ValidFor="@Model.ValidFor" />
 </EmailLayout>

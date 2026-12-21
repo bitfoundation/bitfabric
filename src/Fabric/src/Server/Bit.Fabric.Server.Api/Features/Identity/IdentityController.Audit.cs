@@ -5,7 +5,7 @@ namespace Bit.Fabric.Server.Api.Features.Identity;
 /// <summary>The activity log's sign-in rows and the New sign-in message (See bitfabric-internal/specs/audit-log.md).</summary>
 public partial class IdentityController
 {
-    [AutoInject] private IStringLocalizer<EmailStrings> emailLocalizer = default!;
+    [AutoInject] private IStringLocalizer<ApiStrings> emailLocalizer = default!;
 
     /// <summary>Added before the sign-in's SaveChanges, so the session and its row are saved together.</summary>
     private async Task<AuditEntry> RecordSignIn(User user, Guid? tenantId, string? method, string? secondFactor, CancellationToken cancellationToken)
@@ -64,7 +64,7 @@ public partial class IdentityController
         var sessionsLink = new Uri(HttpContext.Request.GetWebAppUrl(), $"{PageUrls.Settings}/{PageUrls.SettingsSections.Sessions}");
         var device = row.Device ?? "?";
         var ip = row.Ip ?? "?";
-        var message = emailLocalizer[nameof(EmailStrings.NewSignInShortText), device, ip, sessionsLink.ToString()].ToString();
+        var message = emailLocalizer[nameof(ApiStrings.NewSignInShortText), device, ip, sessionsLink.ToString()].ToString();
 
         List<Task> sendMessagesTasks = [];
 
