@@ -64,6 +64,9 @@ to set up, and `AddBuilding`, how someone adds a building, told on the demo's bu
   shows, its scenario, and the page's stores as JSON for a state a few taps reach) joined by arrows labeled with what
   the user does (`BoardFlowLink`). It lays them out itself and shows one screen at a time, which the reader steps
   through, zooms and takes full screen.
+- A picture, like a screenshot, is a `BoardImage`, its file in `src/Workbench/wwwroot/images/boards/<id>/`: a click
+  shows it large on the page, in bit BlazorUI's `BitImageViewer`, never in a new tab. A private board's pictures stay
+  out of git with a `.gitignore` of `*` in that folder.
 - Add it to `WorkbenchBoardCatalog.Build` (`src/Workbench/Infrastructure/Services/WorkbenchBoardCatalog.cs`) with its id,
   title, a one-line summary, an icon, its component, the day it was made, its tone and its kind (`HowItWorks`,
   `Comparison`, `Plan` or `Report`), which the list groups the boards by, and its `Versions`. Hot reload brings it in. While
