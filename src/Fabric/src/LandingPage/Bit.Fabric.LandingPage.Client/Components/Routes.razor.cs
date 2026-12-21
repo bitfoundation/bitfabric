@@ -11,16 +11,16 @@ public partial class Routes
     // Only those of the components the landing page uses
     private IBitComponentParams[] bitParams => field ??=
     [
-        new BitMarkdownViewerParams { StripBidiControlCharacters = true, Pipeline = BitMarkdownPipelines.Advanced },
+        new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams { StripBidiControlCharacters = true, Pipeline = BitMarkdownPipelines.Advanced }),
         // What a screen reader says after a link that opens a new tab, in the visitor's language
-        new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] },
-        new BitCarouselParams
+        new BitDeferredParams(BitLinkParams.ParamName, () => new BitLinkParams { NewTabHint = localizer[nameof(LandingStrings.LinkNewTabHint)] }),
+        new BitDeferredParams(BitCarouselParams.ParamName, () => new BitCarouselParams
         {
             DotAriaLabel = localizer[nameof(LandingStrings.CarouselDotAriaLabel)],
             DotsAriaLabel = localizer[nameof(LandingStrings.CarouselDotsAriaLabel)],
             PauseButtonAriaLabel = localizer[nameof(LandingStrings.CarouselPauseButtonAriaLabel)],
             PlayButtonAriaLabel = localizer[nameof(LandingStrings.CarouselPlayButtonAriaLabel)]
-        }
+        })
     ];
 
     private Task OnNavigateAsync(NavigationContext context)

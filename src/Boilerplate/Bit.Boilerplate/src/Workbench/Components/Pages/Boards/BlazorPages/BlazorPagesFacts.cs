@@ -303,14 +303,14 @@ public static class BlazorPagesFacts
     public static readonly GuideExcerpt BitParams = new(AppBitParamsFile, """
         parameters =
         [
-            new BitOtpInputParams
+            new BitDeferredParams(BitOtpInputParams.ParamName, () => new BitOtpInputParams
             {
                 Length = 6,
                 NormalizeDigits = true,
                 Size = BitSize.Large,
                 // ...
-            },
-            new BitNavParams { Accent = BitColor.SecondaryBackground },
+            }),
+            new BitDeferredParams(BitNavParams.ParamName, () => new BitNavParams { Accent = BitColor.SecondaryBackground }),
             // ...
         ];
         """, [3, 5, 10]);
