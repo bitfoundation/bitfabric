@@ -1,5 +1,95 @@
 [
     {
+        "version": "11.3.0-pre-01",
+        "releasedOn": "2026-12-21",
+        "groups": [
+            {
+                "title": { "en": "Starting and building", "fa": "شروع و ساختن" },
+                "highlights": [
+                    {
+                        "icon": "Robot",
+                        "title": { "en": "Cleaner work from your AI", "fa": "کار تمیزتر از AI شما" },
+                        "text": {
+                            "en": "Your AI writes comments only for what the code can't say, and each agent it starts works in a folder and a browser of its own, so agents running side by side don't get in each other's way.",
+                            "fa": "AI شما فقط برای چیزی comment می‌نویسد که خود کد نمی‌گوید، و هر agentی که راه می‌اندازد در پوشه و مرورگر مخصوص خودش کار می‌کند، پس agentهایی که کنار هم کار می‌کنند مزاحم هم نمی‌شوند."
+                        }
+                    },
+                    {
+                        "icon": "CellPhone",
+                        "title": { "en": "Android builds on a fresh computer", "fa": "build اندروید روی کامپیوتر تازه" },
+                        "text": {
+                            "en": "Setting up a project installs the Android SDK and Java where they're needed, on a computer that has neither.",
+                            "fa": "آماده کردن یک پروژه Android SDK و Java را همان‌جا که لازم است نصب می‌کند، روی کامپیوتری که هیچ‌کدام را ندارد."
+                        }
+                    },
+                    {
+                        "icon": "CheckList",
+                        "title": { "en": "A mistyped option stops at once", "fa": "گزینهٔ اشتباه همان اول متوقفش می‌کند" },
+                        "text": {
+                            "en": "Creating a project stops on an option it doesn't know, before it installs anything, and every yes-or-no option takes yes, no, 1 or 0.",
+                            "fa": "ساختن پروژه روی گزینه‌ای که نمی‌شناسد، پیش از نصب هر چیزی، متوقف می‌شود، و هر گزینهٔ بله یا نه، yes، no، 1 یا 0 را می‌پذیرد."
+                        }
+                    },
+                    {
+                        "icon": "LocaleLanguage",
+                        "title": { "en": "Each feature keeps its own texts", "fa": "هر feature متن‌های خودش را دارد" },
+                        "text": {
+                            "en": "A feature's texts and their translations live in a file of their own next to it, so they move with the feature.",
+                            "fa": "متن‌های هر feature و ترجمه‌هایشان در فایلی مخصوص خودش کنار آن هستند، پس همراه feature جابه‌جا می‌شوند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "Going live and staying healthy", "fa": "انتشار و سالم ماندن" },
+                "highlights": [
+                    {
+                        "icon": "System",
+                        "title": { "en": "Host on an ARM64 server too", "fa": "روی سرور ARM64 هم میزبانی کنید" },
+                        "text": {
+                            "en": "Your server images are built for your server's processor, x64 or ARM64, and the deploy skill reads it from the server for you.",
+                            "fa": "imageهای سرور شما برای پردازندهٔ سرورتان ساخته می‌شوند، x64 یا ARM64، و deploy skill خودش آن را از سرور می‌خواند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "In your app", "fa": "در اپ شما" },
+                "highlights": [
+                    {
+                        "icon": "SpeedHigh",
+                        "title": { "en": "Pages show sooner", "fa": "صفحه‌ها زودتر نمایش داده می‌شوند" },
+                        "text": {
+                            "en": "A page no longer waits for the parts a visitor can't see yet, or for the app's startup work, before it shows, so pages show sooner, most of all on slow phones.",
+                            "fa": "صفحه دیگر برای نمایش منتظر بخش‌هایی که بازدیدکننده هنوز نمی‌بیند، یا کارهای شروع اپ، نمی‌ماند، پس صفحه‌ها زودتر نمایش داده می‌شوند، به‌خصوص روی گوشی‌های کند."
+                        }
+                    },
+                    {
+                        "icon": "TVMonitor",
+                        "title": { "en": "A landing page that's quick from the first visit", "fa": "صفحهٔ landing که از همان بازدید اول سریع است" },
+                        "text": {
+                            "en": "Your landing page runs a first visit on your server and later ones in the browser, and a device too slow for that stays on your server.",
+                            "fa": "صفحهٔ landing شما بازدید اول را روی سرورتان اجرا می‌کند و بازدیدهای بعدی را در مرورگر، و دستگاهی که برای این کار کند است روی سرورتان می‌ماند."
+                        }
+                    }
+                ]
+            },
+            {
+                "title": { "en": "On bitfabric.co", "fa": "در bitfabric.co" },
+                "highlights": [
+                    {
+                        "icon": "Globe",
+                        "title": { "en": "A new home", "fa": "خانهٔ تازه" },
+                        "text": {
+                            "en": "bit Fabric's site is at bitfabric.co, and the app where you manage your projects and status pages moved to app.bitfabric.co.",
+                            "fa": "سایت bit Fabric در bitfabric.co است، و اپی که پروژه‌ها و status pageهایتان را در آن مدیریت می‌کنید به app.bitfabric.co رفته است."
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "version": "11.2.0",
         "releasedOn": "2026-12-18",
         "groups": [
