@@ -52,7 +52,7 @@ public static class ProjectFilesFacts
     //#endif
 
     // The guide's version lines, kept as the guide had them: version-bump moves them with every release.
-    public const string TranslateCommand = "dnx Bit.Cli --version 11.2.0 -- translate";
+    public const string TranslateCommand = "dnx Bit.Cli --version 11.3.0-pre-01 -- translate";
     public const string CentralPackageVersion = """<PackageVersion Include="Bit.BlazorUI" Version="11.2.0" />""";
 
     public static readonly GuideExcerpt EditorConfigAll = new(EditorConfigFile, """
@@ -289,7 +289,7 @@ public static class ProjectFilesFacts
     public static readonly GuideExcerpt BitJson = new(BitJsonFile, """
         {
             "template": "bit-bp",
-            "version": "11.2.0",
+            "version": "11.3.0-pre-01",
             "name": "Boilerplate",
             "options": {
                 "framework": "net11.0",
@@ -303,7 +303,7 @@ public static class ProjectFilesFacts
     public static readonly GuideExcerpt DevContainer = new(DevContainerFile, """
         "image": "mcr.microsoft.com/dotnet/sdk:11.0.101",
         "waitFor": "onCreateCommand",
-        "onCreateCommand": "dotnet tool install --global Bit.Cli --version 11.2.0 && /root/.dotnet/tools/bit setup --yes",
+        "onCreateCommand": "dotnet tool install --global Bit.Cli --version 11.3.0-pre-01 && /root/.dotnet/tools/bit setup --yes",
         "forwardPorts": [ 2030, 2031, 2032, 2033, 4030, 5030, 5031 ],
         "features": {
             "ghcr.io/devcontainers/features/docker-in-docker:4": {},
