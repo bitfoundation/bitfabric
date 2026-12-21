@@ -13,7 +13,7 @@ public partial class ProductionGuardTests
     [TestMethod]
     public void ProductionsSettings_Should_LetOnlyTheReadOnlyTestsThrough()
     {
-        var production = Settings("appsettings.Production.json");
+        var production = Settings("TestSite.Production.json");
 
         Assert.IsTrue(TestSite.NamesProduction(production));
 

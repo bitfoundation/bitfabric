@@ -2,7 +2,7 @@
 rem The stages against bit Fabric's Test environment (appsettings.json). Each account signs in once first, and nothing
 rem else runs when one can't: every test signing in again with a wrong password would lock the live account out. A
 rem refused one isn't tried again by a later run either, until the user secrets hold another (RefusedSignIns).
-rem "RunTests.bat Production" runs the same stages against Production (appsettings.Production.json), each with only its
+rem "RunTests.bat Production" runs the same stages against Production (TestSite.Production.json), each with only its
 rem ReadOnly tests, which neither sign in nor change data.
 setlocal
 cd /d "%~dp0"

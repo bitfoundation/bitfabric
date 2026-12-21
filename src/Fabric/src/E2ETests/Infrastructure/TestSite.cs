@@ -2,9 +2,10 @@ namespace Bit.Fabric.E2ETests.Infrastructure;
 
 /// <summary>
 /// The deployment under test and its accounts: <c>appsettings.json</c>, which is Test's, then the file of the environment
-/// <c>TestSite:Environment</c> names, such as <c>appsettings.Production.json</c> for the environment variable
+/// <c>TestSite:Environment</c> names, such as <c>TestSite.Production.json</c> for the environment variable
 /// <c>TestSite__Environment=Production</c>, then this project's user secrets (<c>bit-fabric-test-site</c>), then
-/// environment variables such as <c>TestSite__WebApp</c>.
+/// environment variables such as <c>TestSite__WebApp</c>. Not <c>appsettings.Production.json</c>, which would read as the
+/// settings of a deployed project (See EnvironmentParityTests).
 /// </summary>
 public static class TestSite
 {
@@ -70,7 +71,7 @@ public static class TestSite
         return new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false)
-            .AddJsonFile($"appsettings.{environment}.json", optional: true)
+            .AddJsonFile($"TestSite.{environment}.json", optional: true)
             .AddUserSecrets(typeof(TestSite).Assembly, optional: true)
             .AddEnvironmentVariables()
             .Build();

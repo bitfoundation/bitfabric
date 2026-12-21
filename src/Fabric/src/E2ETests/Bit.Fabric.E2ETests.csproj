@@ -2,7 +2,7 @@
 
     <!-- End-to-end tests against a deployed bit Fabric (Test, see appsettings.json): the web app and the landing page
          (category Web), the Windows and Android apps (Windows, Android) and the api over http (Api). Against Production
-         (appsettings.Production.json) only those of the ReadOnly category run, which neither sign in nor change data.
+         (TestSite.Production.json) only those of the ReadOnly category run, which neither sign in nor change data.
          They never run in ci-fabric or bit check, which leaves out every project named *E2E*.
          RunTests.bat runs them stage by stage. -->
 
@@ -27,7 +27,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Content Include="appsettings.json;appsettings.Production.json" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="appsettings.json;TestSite.Production.json" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
     <ItemGroup>
