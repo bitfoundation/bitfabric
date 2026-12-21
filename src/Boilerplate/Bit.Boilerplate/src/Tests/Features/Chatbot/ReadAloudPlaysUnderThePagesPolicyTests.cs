@@ -9,7 +9,7 @@ public class ReadAloudPlaysUnderThePagesPolicyTests
     /// Read aloud plays a silent data: clip on the click, which lets a phone play the answer's audio from a blob once it
     /// arrives, so the page's Content-Security-Policy has to allow both as media.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void ReadAloudPlaysUnderThePagesPolicy()
     {
         var csp = Boilerplate.Client.Core.Components.Layout.ContentSecurityPolicy.BuildCspString(new(),
