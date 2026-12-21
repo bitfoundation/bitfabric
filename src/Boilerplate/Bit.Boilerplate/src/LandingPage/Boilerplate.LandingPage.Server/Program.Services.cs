@@ -91,8 +91,6 @@ public static partial class Program
             {
                 options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
-                options.AddPolicy(LandingRateLimits.Waitlist, context => RateLimitPartition.GetSlidingWindowLimiter(context.GetClientIp(), _ => LandingRateLimits.WaitlistAllowance));
-
                 // A socket per question, so this is a little above the questions LandingChatQuestionLimiter allows: that one
                 // answers in words the visitor can read, and this one turns away whatever ignores it
                 options.AddPolicy(LandingRateLimits.Chat, context => RateLimitPartition.GetSlidingWindowLimiter(context.GetClientIp(), _ => new()

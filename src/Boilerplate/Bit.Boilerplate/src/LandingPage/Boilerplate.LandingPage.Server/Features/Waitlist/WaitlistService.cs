@@ -144,7 +144,12 @@ public static class WaitlistEndpoints
 
     public static void MapLandingWaitlist(this WebApplication app)
     {
-        var group = app.MapGroup("/api/waitlist").RequireRateLimiting(LandingRateLimits.Waitlist).ExcludeFromDescription();
+        var group = app.MapGroup("/api/waitlist").AddEndpointFilter(async (context, next) =>
+        {
+            using var lease = context.HttpContext.RequestServices.GetRequiredService<LandingWaitlistLimiter>().Limiter.AttemptAcquire(context.HttpContext.GetClientIp());
+
+            return lease.IsAcquired ? await next(context) : Results.StatusCode(StatusCodes.Status429TooManyRequests);
+        }).ExcludeFromDescription();
 
         group.MapPost("/", async (WaitlistJoinRequest request, WaitlistService service, HttpContext context, CancellationToken cancellationToken) =>
         {
@@ -226,4 +231,5 @@ public sealed partial class DirectWaitlistClient(WaitlistService service,
     }
 }
 
+/// <summary>The one count of an address's tries, which the endpoints and DirectWaitlistClient both take from.</summary>
 public sealed record LandingWaitlistLimiter(PartitionedRateLimiter<string> Limiter);
