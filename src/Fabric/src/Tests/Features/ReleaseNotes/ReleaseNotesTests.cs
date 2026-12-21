@@ -31,6 +31,7 @@ public class ReleaseNotesTests
         Assert.IsLessThan(order.IndexOf("11.0.0"), order.IndexOf("11.1.0-pre-01"), "A prerelease of the next version comes after the last stable one.");
         Assert.AreSequenceEqual(new[] { "11.1.0", "11.1.0-pre-02", "11.1.0-pre-01" }, order.Where(version => version.StartsWith("11.1.0")).ToArray());
         Assert.AreSequenceEqual(new[] { "11.2.0", "11.2.0-pre-02", "11.2.0-pre-01" }, order.Where(version => version.StartsWith("11.2.0")).ToArray());
+        Assert.AreSequenceEqual(new[] { "11.3.0-pre-01" }, order.Where(version => version.StartsWith("11.3.0")).ToArray());
         var stable = versions.Single(version => version.Version is "11.0.0");
         Assert.IsFalse(stable.IsPrerelease);
         Assert.AreEqual(new DateOnly(2026, 12, 2), stable.ReleasedOn);
@@ -184,7 +185,8 @@ public class ReleaseNotesTests
             foreach (var (framework, packages) in caps.Frameworks)
             {
                 Assert.IsTrue(packages.TryGetValue("Bit.BlazorUI", out var blazorUI), $"{version} on {framework} brings bit BlazorUI.");
-                Assert.AreEqual(version.Split('-')[0], blazorUI.Split('-')[0], $"{version} on {framework} brings a bit BlazorUI of its own version, or a prerelease of it, as 11.2.0 ships on 11.2.0-pre-03.");
+                Assert.AreEqual(version.Split('.')[0], blazorUI.Split('.')[0], $"{version} on {framework} brings a bit BlazorUI of its own major version.");
+                Assert.IsLessThanOrEqualTo(0, ReleaseNotesCatalog.VersionComparer.Instance.Compare(blazorUI, version), $"{version} on {framework} brings a bit BlazorUI no newer than itself, as 11.2.0 ships on 11.2.0-pre-03 and 11.3.0-pre-01 on 11.2.0.");
                 foreach (var database in new[] { "Microsoft.EntityFrameworkCore.SqlServer", "Npgsql.EntityFrameworkCore.PostgreSQL", "Microsoft.EntityFrameworkCore.Sqlite", "MySql.EntityFrameworkCore" })
                 {
                     Assert.IsTrue(packages.ContainsKey(database), $"{version} on {framework} has {database}, as its caps take every database option.");
