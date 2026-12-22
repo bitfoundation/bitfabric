@@ -13,6 +13,14 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Remove when:** how to tell the fix has arrived, and how to check it.
 -->
 
+## A page that calls NotFound() while it streams stays on its loading state
+
+- **Symptom:** a page that calls `NavigationManager.NotFound()` while its prerendered html streams, for an item that doesn't exist, could stay on its loading state, with `Cannot read properties of undefined (reading 'enhancedNavigationStarted')` in the browser's console. It happened when the html had fully arrived before `Blazor.start` ran.
+- **Cause:** `Blazor.start` of .NET 10 and 11 handles the streamed not-found message before it attaches enhanced navigation, which that message needs.
+- **Workaround:** the script after `bit.blazor.web.es2019.js` in `src/Server/Boilerplate.Server.Web/Components/App.razor` removes that message before the start, so the app starts and shows not-found itself.
+- **Upstream:** fixed for .NET 12 by https://github.com/dotnet/aspnetcore/pull/70526, and not in 10.0.16 or 11.0.1.
+- **Remove when:** the project moves to .NET 12, or a release of its .NET version attaches enhanced navigation first. To check, remove the script, turn the shared response cache off and open such a page several times, for an item that doesn't exist: not-found must show every time.
+
 <!--#if (aspire == true && redis == true)-->
 
 ## Published Redis runs without persistence

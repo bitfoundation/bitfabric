@@ -151,6 +151,8 @@
             <AppReconnectIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
+        @* Blazor.start fails on the not-found message of a page that called NotFound() while it streamed (See specs/workarounds.md). *@
+        <Script>{ const start = Blazor.start; Blazor.start = options => { document.querySelector('blazor-ssr template[type="not-found"]')?.remove(); return start(options); }; }</Script>
         if (CultureInfoManager.InvariantGlobalization is false)
         {
             @* [mirror] the culture the app starts in - keep in sync with: src/Client/Boilerplate.Client.Web/wwwroot/index.html
