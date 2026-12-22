@@ -207,24 +207,22 @@ window.landing = {
     const start = window.Blazor?.start;
     if (!start) return;
 
-    // Whether the browser has the exception handling .NET's WebAssembly runtime needs
+    //#if (framework == 'net11.0')
+    // Whether the browser has the exception handling .NET's WebAssembly runtime needs. No browser API names it, so this asks
+    // with a tiny module that uses it, as .NET's dotnet.js does: Chrome and Edge 137, Firefox 131, Safari 18.4
     const canRunWebAssembly = () =>
-        typeof WebAssembly === 'object'
-        //#if (framework == 'net10.0')
-        // Chrome and Edge 95, Firefox 100, Safari 15.2
-        && 'Tag' in WebAssembly
-        //#endif
-        //#if (framework == 'net11.0')
-        // No browser API names it, so this asks with a tiny module that uses it, as .NET's dotnet.js does: Chrome and Edge 137, Firefox 131, Safari 18.4
-        && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)))
-        //#endif
-        ;
+        typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)));
 
+    //#endif
     // Bswup calls Blazor.start itself. Blazor Auto starts WebAssembly when it finds its blazor-resource-hash keys, so they are
     // set aside before every start: the download Auto still runs on such a visit writes them back.
     Blazor.start = options => {
         // LandingClientCoordinator.StayOnBlazorServerKey
-        if (localStorage.getItem('stay-on-blazor-server') || canRunWebAssembly() === false) {
+        if (localStorage.getItem('stay-on-blazor-server')
+            //#if (framework == 'net11.0')
+            || canRunWebAssembly() === false
+            //#endif
+        ) {
             for (const key of Object.keys(localStorage).filter(key => key.startsWith('blazor-resource-hash') && key.endsWith('.bak') === false)) {
                 localStorage.setItem(`${key}.bak`, localStorage.getItem(key));
                 localStorage.removeItem(key);

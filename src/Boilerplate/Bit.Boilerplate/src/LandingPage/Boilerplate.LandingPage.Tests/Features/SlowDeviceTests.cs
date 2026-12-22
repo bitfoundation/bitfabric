@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Boilerplate.LandingPage.Client.Components;
 
@@ -12,6 +13,8 @@ namespace Boilerplate.LandingPage.Tests.Features;
 [TestClass]
 public class SlowDeviceTests
 {
+    private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
+
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
@@ -35,16 +38,17 @@ public class SlowDeviceTests
         await page.GotoAsync(url);
         Assert.IsTrue(await circuits.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken), "A first visit runs on a circuit.");
         await page.WaitForFunctionAsync($"() => localStorage.getItem('{LandingClientCoordinator.StayOnBlazorServerKey}') !== null");
-        await page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+        await page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
 
         foreach (var visit in new[] { 2, 3 })
         {
             await page.GotoAsync(url);
             Assert.IsTrue(await circuits.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken), $"Visit {visit} of a slow device runs on a circuit.");
-            await page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null, downloadTimeout);
+            await page.WaitForFunctionAsync(ResourceHashWritten, null, downloadTimeout);
         }
     }
 
+    //#if (framework == 'net11.0')
     /// <summary>
     /// A browser without a WebAssembly feature .NET's runtime needs, such as Safari 17 or Chrome 109, stays on Blazor Server too
     /// (See landing.js). This one has every feature and is made to say it has none.
@@ -60,19 +64,20 @@ public class SlowDeviceTests
         using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
         await using var chromium = await playwright.Chromium.LaunchAsync();
         var page = await chromium.NewPageAsync();
-        await page.AddInitScriptAsync("delete WebAssembly.Tag; WebAssembly.validate = () => false;");
+        await page.AddInitScriptAsync("WebAssembly.validate = () => false;");
 
         foreach (var visit in new[] { 1, 2, 3 })
         {
             await page.GotoAsync(new Uri(landing.Address, LandingSites.All[0].Path).ToString());
             Assert.IsTrue(await circuits.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken), $"Visit {visit} runs on a circuit.");
-            await page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null,
+            await page.WaitForFunctionAsync(ResourceHashWritten, null,
                 new Microsoft.Playwright.PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
 
             // The mark of a slow device keeps it on Blazor Server too, and the machine running the test can be that slow.
             await page.EvaluateAsync($"() => localStorage.removeItem('{LandingClientCoordinator.StayOnBlazorServerKey}')");
         }
     }
+    //#endif
 
     /// <summary>
     /// A device kept on Blazor Server whose circuit can't start, as when the server is out of reach, gets the error card. Its
@@ -97,7 +102,6 @@ public class SlowDeviceTests
         // Long polling, the transport SignalR falls back to
         await page.RouteAsync(new Regex(@"/_blazor\?"), route => route.AbortAsync());
 
-        const string resourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
         const string resourceHashSetAside = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak'))";
         var errorCard = page.Locator("#blazor-error-ui");
         var timeout = new Microsoft.Playwright.PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds };
@@ -105,7 +109,7 @@ public class SlowDeviceTests
         // The first visit downloads the WebAssembly site while its circuit fails to start
         await page.GotoAsync(new Uri(landing.Address, LandingSites.All[0].Path).ToString());
         await errorCard.WaitForAsync();
-        await page.WaitForFunctionAsync(resourceHashWritten, null, timeout);
+        await page.WaitForFunctionAsync(ResourceHashWritten, null, timeout);
 
         // .NET 10 starts WebAssembly on this visit once its circuit has failed, and LandingClientCoordinator there can remove
         // the mark before the reload, as it does in a browser that reports no long animation frames. It goes in as the reload's
