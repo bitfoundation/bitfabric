@@ -46,14 +46,14 @@ public class CleanTests
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
 
-        foreach (var gone in new[] { "bin", "obj", "node_modules", "Contoso.Client.csproj.user", "Components/HomePage.razor.css", "Components/HomePage.razor.css.map", "wwwroot/scripts" })
+        foreach (var gone in new[] { "bin", "obj", "node_modules", "Contoso.Client.csproj.user", "Components/HomePage.razor.css", "Components/HomePage.razor.css.map", "wwwroot/scripts", "Features" })
         {
             Assert.IsFalse(Path.Exists(Path.Combine(app, gone)), $"{gone} is still there.");
         }
 
         Assert.IsFalse(Directory.Exists(Path.Combine(folder, "artifacts")));
 
-        foreach (var kept in new[] { "src/Contoso.Client/wwwroot/service-worker.js", "src/Contoso.Client/wwwroot/styles/brand.css", "src/Contoso.Client/Components/HomePage.razor.scss", "src/Contoso.Client/Scripts/push.js", ".env", "src/Contoso.Client/Features", ".git", ".claude/worktrees/cart/src/Contoso.Client/bin", ".claude/worktrees/cart/src/Contoso.Client/wwwroot/service-worker.js" })
+        foreach (var kept in new[] { "src/Contoso.Client/wwwroot/service-worker.js", "src/Contoso.Client/wwwroot/styles/brand.css", "src/Contoso.Client/Components/HomePage.razor.scss", "src/Contoso.Client/Scripts/push.js", ".env", ".git", ".claude/worktrees/cart/src/Contoso.Client/bin", ".claude/worktrees/cart/src/Contoso.Client/wwwroot/service-worker.js" })
         {
             Assert.IsTrue(Path.Exists(Path.Combine(folder, kept)), $"{kept} was deleted.");
         }
@@ -64,14 +64,19 @@ public class CleanTests
     {
         using var host = new TestHost(HostOs.Linux);
         var folder = CreateProject(host);
+        Write(folder, "src/Contoso.Client/Contoso.Client.csproj", "<Project />");
         Write(folder, "src/Contoso.Client/obj/project.assets.json", "{}");
         Write(folder, "src/Contoso.Client/wwwroot/service-worker.js", "");
+        Write(folder, "tools/bin/backup.sh", "");
+        Write(folder, "web/dist/index.html", "");
         host.Runner.On("git", "check-ignore", 128, "fatal: not a git repository (or any of the parent directories): .git");
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
 
         Assert.IsFalse(Directory.Exists(Path.Combine(folder, "src", "Contoso.Client", "obj")));
         Assert.IsTrue(File.Exists(Path.Combine(folder, "src", "Contoso.Client", "wwwroot", "service-worker.js")));
+        Assert.IsTrue(File.Exists(Path.Combine(folder, "tools", "bin", "backup.sh")), "A bin folder with no project beside it was deleted.");
+        Assert.IsTrue(File.Exists(Path.Combine(folder, "web", "dist", "index.html")));
         StringAssert.Contains(host.FlatOutput, "not a git repository (or any of the parent directories): .git");
         Assert.IsTrue(host.Runner.Calls.All(call => call.FileName == "git"), "bit clean runs nothing but git: no dotnet clean, and no build server is stopped.");
     }
@@ -87,7 +92,7 @@ public class CleanTests
         var obj = Path.Combine(folder, "src", "Contoso.Server.Api.With.A.Name.Long.Enough.To.Pass.The.Width.Of.A.Terminal", "obj");
         Write(obj, "project.assets.json", "{}");
         Write(folder, "src/Contoso.Client/bin/Contoso.Client.dll", "");
-        host.Runner.On("git", "check-ignore", spec => new ProcessResult { ExitCode = 0, Output = spec.StandardInput ?? "" });
+        host.Runner.On("git", "check-ignore", spec => new ProcessResult { ExitCode = 0, Output = string.Join('\0', spec.StandardInput!.Split('\0').Where(path => path.EndsWith("/obj") || path.EndsWith("/bin"))) });
 
         using (File.Open(Path.Combine(obj, "project.assets.json"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
@@ -99,11 +104,49 @@ public class CleanTests
     }
 
     [TestMethod]
-    public async Task Clean_Should_NeedAProjectFolder()
+    public async Task Clean_Should_CleanAnyRepository()
+    {
+        if (await GitIdentity.GitAvailableAsync() is false)
+            return;
+
+        using var host = new TestHost(variables: GitIdentity.RealPath(), realProcesses: true);
+        using var identity = new GitIdentity(host.Root);
+        var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
+
+        Write(folder, ".gitignore", "node_modules/\ndist/\ntarget/\n__pycache__/\nbin/\n*.css\n*.local.js\n/scratch/\n");
+        Write(folder, "web/package.json", "{}");
+        Write(folder, "build/release.sh", "");
+        Write(folder, "apps/Contoso/Contoso.slnx", "<Solution />");
+        await GitAsync(folder, "init", "-b", "main");
+        await GitAsync(folder, "add", ".");
+        await GitAsync(folder, "commit", "-m", "First");
+
+        string[] gone = ["web/node_modules/react/index.js", "web/dist/index.html", "service/target/service.jar", "tools/__pycache__/seed.pyc", "build/tool/bin/tool.dll", "apps/Contoso/site.css", "scratch/app/node_modules/react/index.js"];
+        string[] kept = ["web/config.local.js", "web/brand.css", "build/release.sh", "web/new-page.js", "scratch/dist/notes.txt", "scratch/app/package.json"];
+
+        foreach (var path in gone.Concat(kept))
+        {
+            Write(folder, path, "x");
+        }
+
+        Directory.CreateDirectory(Path.Combine(folder, "web", "empty", "deeper"));
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+
+        CollectionAssert.AreEqual(Array.Empty<string>(), gone.Append("web/empty").Append("service").Where(path => Path.Exists(Path.Combine(folder, path))).ToArray(), "Still there.");
+        CollectionAssert.AreEqual(Array.Empty<string>(), kept.Where(path => Path.Exists(Path.Combine(folder, path)) is false).ToArray(), "Deleted.");
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_LeaveTheHomeFolderAlone()
     {
         using var host = new TestHost(HostOs.Linux);
+        Write(host.Home, "app/package.json", "{}");
+        Write(host.Home, "app/node_modules/react/index.js", "");
 
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean", host.WorkingDirectory));
+        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean", host.Home));
+
+        Assert.IsTrue(File.Exists(Path.Combine(host.Home, "app", "node_modules", "react", "index.js")));
         Assert.IsEmpty(host.Runner.Calls);
     }
 

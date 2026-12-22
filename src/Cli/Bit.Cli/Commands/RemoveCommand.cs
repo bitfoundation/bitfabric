@@ -320,10 +320,10 @@ public static class RemoveCommand
     };
 
     /// <summary>
-    /// The folders bit remove never deletes, with the folders that hold one: a drive's root, the home folder and the account's own folders,
+    /// The folders bit remove never deletes and bit clean never cleans, with the folders that hold one: a drive's root, the home folder and the account's own folders,
     /// the system's folders, and bit itself with the .NET it runs on, whose processes it would stop.
     /// </summary>
-    private static string? KeptFolder(CliServices cli, string folder, string realFolder)
+    internal static string? KeptFolder(CliServices cli, string folder, string realFolder)
     {
         if (Path.GetDirectoryName(folder) is null || Path.GetDirectoryName(realFolder) is null)
             return "is a drive's root";
