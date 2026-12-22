@@ -120,11 +120,11 @@ public static class ProjectFilesTourFacts
                 "On Windows, it first stops the apps that run from the project's folder, such as the app, its Aspire AppHost, or Node.js and Sass, which keep its files in use.",
                 "It deletes the build folders: `bin`, `obj`, `node_modules`, `.vs`, `TestResults`, `artifacts` and the like.",
                 "It deletes the CSS, JavaScript and source map files the build generates.",
-                "It deletes the folders this leaves empty, and says how much it deleted."),
+                "It deletes the empty folders, and says how much it deleted."),
             new GuideCallout(false, "It deletes only what git ignores", "A file git tracks, like `service-worker.js`, or a new one you haven't added yet, stays, and so does `.env`. When an app such as an IDE still holds a file, it names the app: close it and run `bit clean` again."),
             new GuideText("Reach for it when the project won't build for no reason the code explains, such as a stale cache, before switching to a branch with a very different structure, or whenever you want a clean build. `bit setup` then restores and builds again:"),
             new GuideCode(new(ProjectFilesFacts.CleanBatFile, """
-                bit clean    # in the project's folder; Clean.bat and ./Clean.sh do the same
+                bit clean    # in any folder; Clean.bat and ./Clean.sh run it on the project's
                 bit setup    # restores and builds again
                 """, []))
         ],

@@ -9,9 +9,9 @@ public static class CleanCommand
 {
     public static Command Create(Func<CliServices> services)
     {
-        var pathArgument = new Argument<string?>("path") { Description = "The project folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
+        var pathArgument = new Argument<string?>("path") { Description = "The folder to clean, any folder. Default: the current folder.", Arity = ArgumentArity.ZeroOrOne };
 
-        var command = new Command("clean", "Delete the build outputs git ignores in the project (bin, obj, node_modules, the generated css/js and the rest) so the next build starts from scratch.")
+        var command = new Command("clean", "Delete what can be made again in any folder: the build outputs, downloaded packages and caches git ignores (bin, obj, node_modules, dist, target, the generated css/js and the rest) and the empty folders. Your own files stay.")
         {
             pathArgument
         };
@@ -19,39 +19,40 @@ public static class CleanCommand
         command.SetAction(async (parseResult, cancellationToken) =>
         {
             var cli = services();
-            var folder = Path.GetFullPath(parseResult.GetValue(pathArgument) ?? ".", cli.Environment.CurrentDirectory);
-            var name = Directory.Exists(folder) ? ProjectContext.FindProjectName(folder) : null;
+            var folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(parseResult.GetValue(pathArgument) ?? ".", cli.Environment.CurrentDirectory));
 
-            if (name is null)
+            if (Directory.Exists(folder) is false)
             {
-                return cli.UsageError("not-a-project", $"{folder} isn't a bit Boilerplate project folder (no *.Web.slnf or *.slnx). Run bit clean in the project's folder.");
+                return cli.UsageError("no-folder", File.Exists(folder) ? $"{folder} is a file, not a folder." : $"{folder} doesn't exist.");
             }
 
-            cli.Console.Out.MarkupLine($"Cleaning [bold]{Markup.Escape(name)}[/] [grey]in {Markup.Escape(folder)}[/]");
+            var name = ProjectContext.FindProjectName(folder);
+
+            if (name is null && RemoveCommand.KeptFolder(cli, folder, RealPath.Of(folder)) is { } kept)
+            {
+                return cli.UsageError("unsafe-folder", $"{folder} {kept}, so bit clean won't clean it.");
+            }
+
+            cli.Console.Out.MarkupLine($"Cleaning [bold]{Markup.Escape(name ?? Path.GetFileName(folder))}[/] [grey]in {Markup.Escape(folder)}[/]");
 
             var steps = new StepRunner(cli);
-            var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, cancellationToken);
+            var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken);
 
             var found = ProjectCleaner.Find(folder);
-            var (ignored, gitSaid) = await ProjectCleaner.IgnoredAsync(cli, folder, found, cancellationToken);
+            var (outputs, submodules, gitSaid) = await ProjectCleaner.ChooseAsync(cli, folder, found, cancellationToken);
 
-            if (ignored is null)
+            if (gitSaid is not null && outputs.Count < found.Count)
             {
-                steps.Add("clean-files-left", StepResult.Warning("Left the generated CSS and JavaScript files", "git can't tell them from the project's own here"));
-
-                if (gitSaid is not null)
-                {
-                    cli.Console.StepHint(gitSaid);
-                }
+                steps.Add("clean-files-left", StepResult.Warning("Left what may be your own files", "git can't tell them from build outputs here"));
+                cli.Console.StepHint(gitSaid);
             }
 
-            var outputs = ignored ?? [.. found.Where(output => output.IsFolder)];
             var deletion = new BuildOutputDeletion([], [], 0);
             var holders = FreedFiles.None;
 
             var result = await steps.RunAsync("clean", "Deleting the build outputs", (progress, _) =>
             {
-                deletion = ProjectCleaner.Delete(folder, outputs);
+                deletion = ProjectCleaner.Delete(outputs);
 
                 if (deletion.Failures.Count > 0)
                 {
@@ -60,17 +61,18 @@ public static class CleanCommand
                     if (holders.Stopped.Count > 0)
                     {
                         progress($"Deleting the rest after stopping {string.Join(", ", holders.Stopped)}");
-                        var again = ProjectCleaner.Delete(folder, outputs.Except(deletion.Deleted));
+                        var again = ProjectCleaner.Delete(outputs.Except(deletion.Deleted));
                         deletion = new([.. deletion.Deleted, .. again.Deleted], again.Failures, deletion.Bytes + again.Bytes);
                         holders = deletion.Failures.Count > 0 ? ProjectProcesses.Free(cli, deletion.Failures.Select(failure => failure.Path), stopBuildProcesses: false) : FreedFiles.None;
                     }
                 }
 
-                var done = deletion.Deleted.Count == 0 ? null : $"{ProjectCleaner.Describe(deletion.Deleted)}, {ProjectCleaner.Size(deletion.Bytes)}";
+                var emptyFolders = submodules is null ? 0 : ProjectCleaner.DeleteEmptyFolders(folder, submodules);
+                var done = deletion.Deleted.Count == 0 && emptyFolders == 0 ? null : $"{ProjectCleaner.Size(deletion.Bytes)}: {ProjectCleaner.Describe(deletion.Deleted, emptyFolders)}";
 
                 return Task.FromResult(deletion.Failures.Count == 0
                     ? StepResult.Succeeded(done is null ? "Found no build outputs to delete" : "Deleted the build outputs", done)
-                    : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", "Close the IDEs and apps that use the project, then run bit clean again."));
+                    : StepResult.Failed("Couldn't delete some build outputs", done is null ? null : $"deleted {done}", "Close the IDEs and apps that use the folder, then run bit clean again."));
             }, cancellationToken);
 
             if (result.Status is StepStatus.Failed)

@@ -2,36 +2,72 @@ using Bit.Cli.Infrastructure;
 
 namespace Bit.Cli.Projects;
 
-/// <summary>A folder or a file that a build, a test run or a tool left in the project's folder.</summary>
-public sealed record BuildOutput(string Path, bool IsFolder);
+/// <summary>A folder or a file that a build, a test run or a tool left behind.</summary>
+/// <param name="IsCertain">It is one even where git can't tell.</param>
+public sealed record BuildOutput(string Path, bool IsFolder, bool IsCertain = false);
+
+/// <param name="Submodules">The folders of the repository's submodules, or null where git can't tell what is ignored.</param>
+/// <param name="GitSaid">Why it can't.</param>
+public sealed record BuildOutputs(IReadOnlyList<BuildOutput> Outputs, IReadOnlySet<string>? Submodules, string? GitSaid = null);
 
 /// <param name="Deleted">The outputs it deleted.</param>
 /// <param name="Bytes">The size of the files it deleted.</param>
 public sealed record BuildOutputDeletion(IReadOnlyList<BuildOutput> Deleted, IReadOnlyList<PathFailure> Failures, long Bytes);
 
-/// <summary>What bit clean deletes, and how. Git decides what is the project's own: a file it tracks, or a new one it would add, stays.</summary>
+/// <summary>What bit clean deletes, and how. Git decides what can be made again: a file it tracks, or a new one it would add, stays.</summary>
 public static class ProjectCleaner
 {
-    /// <summary>The folders that builds, test runs and tools write, which go whole.</summary>
-    public static readonly IReadOnlySet<string> Folders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    /// <summary>
+    /// The folders that builds, test runs and tools write, which go whole. Where git can't tell, one goes only with a file that
+    /// matches its pattern beside it, or always when that is empty, or never when it is null.
+    /// </summary>
+    private static readonly Dictionary<string, string?> folders = new(StringComparer.OrdinalIgnoreCase)
     {
-        "bin", "obj", "node_modules", ".vs", "TestResults", "AppPackages", "artifacts", "aspire-output", ".meteor", ".playwright-mcp"
+        ["bin"] = "*.*proj",
+        ["obj"] = "*.*proj",
+        ["node_modules"] = "package.json",
+        [".gradle"] = "*.gradle*",
+        [".vs"] = "",
+        ["TestResults"] = "",
+        ["AppPackages"] = "",
+        ["aspire-output"] = "",
+        [".playwright-mcp"] = "",
+        [".next"] = "",
+        [".nuxt"] = "",
+        [".svelte-kit"] = "",
+        [".angular"] = "",
+        [".parcel-cache"] = "",
+        ["__pycache__"] = "",
+        [".pytest_cache"] = "",
+        [".mypy_cache"] = "",
+        [".ruff_cache"] = "",
+        [".dart_tool"] = "",
+        ["artifacts"] = null,
+        [".meteor"] = null,
+        ["build"] = null,
+        ["dist"] = null,
+        ["out"] = null,
+        ["target"] = null,
+        ["coverage"] = null
     };
 
     /// <summary>The files builds write next to the project's own: the CSS Sass compiles, the JavaScript TypeScript compiles or a build copies, their source maps, and what Visual Studio and MSBuild leave.</summary>
     private static readonly string[] fileEndings = [".css", ".js", ".map", ".csproj.user", ".proj.Backup.tmp"];
 
     /// <summary>
-    /// The folders and files under <paramref name="root"/> that could be build outputs, looking neither into .git, a folder link,
-    /// a folder it found nor another repository or worktree inside it, such as one an AI agent made in .claude/worktrees.
+    /// The folders and files under <paramref name="root"/> that could be build outputs, looking neither into .git, a folder link
+    /// nor another repository or worktree inside it, such as one an AI agent made in .claude/worktrees. The files are only those in
+    /// a .NET solution's folder: elsewhere an ignored script can be someone's own.
     /// </summary>
     public static IReadOnlyList<BuildOutput> Find(string root)
     {
         var found = new List<BuildOutput>();
-        var pending = new Stack<DirectoryInfo>([new DirectoryInfo(root)]);
+        var repositories = new List<string>();
+        var pending = new Stack<(DirectoryInfo Folder, bool InProject)>([(new DirectoryInfo(root), false)]);
 
-        while (pending.TryPop(out var folder))
+        while (pending.TryPop(out var next))
         {
+            var (folder, inProject) = next;
             List<FileSystemInfo> entries;
 
             try
@@ -43,6 +79,8 @@ public static class ProjectCleaner
                 continue;
             }
 
+            inProject = inProject || ProjectContext.FindProjectName(folder.FullName) is not null;
+
             foreach (var entry in entries)
             {
                 if (entry.Name.Equals(".git", StringComparison.OrdinalIgnoreCase))
@@ -50,54 +88,91 @@ public static class ProjectCleaner
 
                 if (entry is DirectoryInfo directory)
                 {
-                    if (Folders.Contains(directory.Name))
+                    if (ProjectContext.IsWorkingTree(directory.FullName))
                     {
-                        found.Add(new(directory.FullName, true));
+                        repositories.Add(directory.FullName);
+                        continue;
                     }
-                    else if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint) is false && Path.Exists(Path.Combine(directory.FullName, ".git")) is false)
+
+                    if (folders.TryGetValue(directory.Name, out var beside))
                     {
-                        pending.Push(directory);
+                        found.Add(new(directory.FullName, true, beside is "" || (beside is not null && folder.EnumerateFiles(beside).Any())));
+
+                        if (beside is not null)
+                            continue;
+                    }
+
+                    if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint) is false)
+                    {
+                        pending.Push((directory, inProject));
                     }
                 }
-                else if (fileEndings.Any(ending => entry.Name.EndsWith(ending, StringComparison.OrdinalIgnoreCase)))
+                else if (inProject && fileEndings.Any(ending => entry.Name.EndsWith(ending, StringComparison.OrdinalIgnoreCase)))
                 {
                     found.Add(new(entry.FullName, false));
                 }
             }
         }
 
-        return found;
+        return [.. found.Where(output => repositories.Any(repository => ProjectProcesses.IsUnder(repository, output.Path)) is false)];
     }
 
     /// <summary>
-    /// The outputs git ignores, which leaves out every file it tracks and every new one it would add. Null when git can't tell,
-    /// as outside a git repository, with what git said.
+    /// The outputs to delete: those git ignores, which leaves out every file it tracks and every new one it would add. In a folder
+    /// it ignores as a whole, someone's scratch folder for one, or outside a git repository, only the certain ones. In a repository
+    /// where git doesn't answer, none.
     /// </summary>
-    public static async Task<(IReadOnlyList<BuildOutput>? Ignored, string? GitSaid)> IgnoredAsync(CliServices cli, string root, IReadOnlyList<BuildOutput> outputs, CancellationToken cancellationToken)
+    public static async Task<BuildOutputs> ChooseAsync(CliServices cli, string root, IReadOnlyList<BuildOutput> found, CancellationToken cancellationToken)
     {
-        if (outputs.Count == 0)
-            return ([], null);
-
-        var byPath = outputs.ToDictionary(output => Path.GetRelativePath(root, output.Path).Replace('\\', '/'), StringComparer.Ordinal);
+        var paths = found.SelectMany(output => new[] { output.Path, Path.GetDirectoryName(output.Path)! }).Append(root).Select(FromRoot).Distinct();
 
         var result = await cli.Runner.RunAsync(new ProcessSpec
         {
             FileName = "git",
             Arguments = ["check-ignore", "-z", "--stdin"],
             WorkingDirectory = root,
-            StandardInput = string.Join('\0', byPath.Keys) + '\0',
+            StandardInput = string.Join('\0', paths) + '\0',
             Timeout = TimeSpan.FromMinutes(2)
         }, cancellationToken);
 
         // check-ignore exits with 1 when it ignores none of them
         if (result.NotFound || result.TimedOut || result.ExitCode is not (0 or 1))
-            return (null, result.NotFound ? "git isn't installed" : result.OutputLines.FirstOrDefault()?.Replace("fatal: ", "", StringComparison.Ordinal));
+        {
+            var said = result.NotFound ? "git isn't installed" : result.OutputLines.FirstOrDefault()?.Replace("fatal: ", "", StringComparison.Ordinal) ?? "git didn't answer";
+            return new(IsInRepository(root) ? [] : [.. found.Where(output => output.IsCertain)], null, said);
+        }
 
-        return ([.. result.Output.Split('\0').Select(path => path.Trim('\r', '\n')).Where(byPath.ContainsKey).Select(path => byPath[path])], null);
+        var ignored = result.Output.Split('\0').Select(path => path.Trim('\r', '\n')).ToHashSet(StringComparer.Ordinal);
+        var chosen = found.Where(output => ignored.Contains(FromRoot(output.Path)) && (output.IsCertain || ignored.Contains(FromRoot(Path.GetDirectoryName(output.Path)!)) is false)).ToList();
+        var whole = chosen.Where(output => output.IsFolder).Select(output => output.Path).ToList();
+
+        return new([.. chosen.Where(output => whole.Any(folder => ProjectProcesses.IsUnder(output.Path, folder)) is false)], ignored.Contains(".") ? null : await SubmodulesAsync(cli, root, cancellationToken));
+
+        string FromRoot(string path) => Path.GetRelativePath(root, path).Replace('\\', '/');
     }
 
-    /// <summary>Deletes the outputs, then each folder under <paramref name="root"/> that this leaves empty.</summary>
-    public static BuildOutputDeletion Delete(string root, IEnumerable<BuildOutput> outputs)
+    private static async Task<IReadOnlySet<string>?> SubmodulesAsync(CliServices cli, string root, CancellationToken cancellationToken)
+    {
+        const string submoduleMode = "160000 ";
+
+        var result = await cli.Runner.RunAsync(new ProcessSpec { FileName = "git", Arguments = ["ls-files", "--stage", "-z"], WorkingDirectory = root, Timeout = TimeSpan.FromMinutes(2) }, cancellationToken);
+
+        return result.Succeeded is false ? null : result.Output.Split('\0').Select(line => line.Trim('\r', '\n')).Where(line => line.StartsWith(submoduleMode, StringComparison.Ordinal))
+            .Select(line => Path.GetFullPath(line[(line.IndexOf('\t') + 1)..], root)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    }
+
+    private static bool IsInRepository(string folder)
+    {
+        for (var current = new DirectoryInfo(folder); current is not null; current = current.Parent)
+        {
+            if (ProjectContext.IsWorkingTree(current.FullName))
+                return true;
+        }
+
+        return false;
+    }
+
+    public static BuildOutputDeletion Delete(IEnumerable<BuildOutput> outputs)
     {
         var deleted = new List<BuildOutput>();
         var failures = new List<PathFailure>();
@@ -140,25 +215,16 @@ public static class ProjectCleaner
             }
         }
 
-        DeleteEmptiedFolders(root, deleted);
-
         return new(deleted, failures, bytes);
     }
 
-    public static string Describe(IReadOnlyCollection<BuildOutput> outputs)
+    public static string Describe(IReadOnlyCollection<BuildOutput> outputs, int emptyFolders)
     {
         var folders = outputs.Count(output => output.IsFolder);
-        var files = outputs.Count - folders;
 
-        return (folders, files) switch
-        {
-            (0, 0) => "nothing to delete",
-            (_, 0) => Count(folders, "folder"),
-            (0, _) => Count(files, "file"),
-            _ => $"{Count(folders, "folder")} and {Count(files, "file")}"
-        };
+        return string.Join(", ", new[] { Count(folders, "folder"), Count(outputs.Count - folders, "file"), Count(emptyFolders, "empty folder") }.OfType<string>());
 
-        static string Count(int count, string what) => $"{count} {what}{(count == 1 ? "" : "s")}";
+        static string? Count(int count, string what) => count == 0 ? null : $"{count} {what}{(count == 1 ? "" : "s")}";
     }
 
     public static string Size(long bytes) => bytes switch
@@ -169,25 +235,42 @@ public static class ProjectCleaner
         _ => $"{bytes} bytes"
     };
 
-    private static void DeleteEmptiedFolders(string root, IEnumerable<BuildOutput> deleted)
+    /// <summary>Deletes the empty folders under <paramref name="root"/>, which git keeps none of but a submodule's, and says how many.</summary>
+    public static int DeleteEmptyFolders(string root, IReadOnlySet<string> submodules)
     {
-        var top = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
+        var count = 0;
 
-        foreach (var parent in deleted.Select(output => Path.GetDirectoryName(output.Path)).OfType<string>().Distinct().OrderByDescending(path => path.Length))
+        foreach (var folder in Children())
         {
-            for (var folder = parent; folder.Length > top.Length && folder.StartsWith(top, StringComparison.OrdinalIgnoreCase); folder = Path.GetDirectoryName(folder)!)
-            {
-                try
-                {
-                    if (Directory.Exists(folder) is false || Directory.EnumerateFileSystemEntries(folder).Any())
-                        break;
+            count += DeleteEmptyFolders(folder.FullName, submodules);
 
-                    Directory.Delete(folder);
-                }
-                catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            try
+            {
+                if (folder.EnumerateFileSystemInfos().Any() is false)
                 {
-                    break;
+                    folder.Delete();
+                    count++;
                 }
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+            }
+        }
+
+        return count;
+
+        IEnumerable<DirectoryInfo> Children()
+        {
+            try
+            {
+                return [.. new DirectoryInfo(root).EnumerateDirectories().Where(folder => folder.Name.Equals(".git", StringComparison.OrdinalIgnoreCase) is false
+                    && folder.Attributes.HasFlag(FileAttributes.ReparsePoint) is false
+                    && ProjectContext.IsWorkingTree(folder.FullName) is false
+                    && submodules.Contains(folder.FullName) is false)];
+            }
+            catch (Exception exp) when (exp is IOException or UnauthorizedAccessException)
+            {
+                return [];
             }
         }
     }
