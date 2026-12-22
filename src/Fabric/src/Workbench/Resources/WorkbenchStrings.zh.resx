@@ -5427,4 +5427,163 @@
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>对话框</value>
     </data>
+    <data name="SitePricingTitle" xml:space="preserve">
+        <value>价格</value>
+    </data>
+    <data name="SitePricingDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /pricing 页面：各个方案、钱花在哪里、谁付多少的例子、你付给别人的费用，以及大家常问的问题。</value>
+    </data>
+    <data name="SitePricingCaption" xml:space="preserve">
+        <value>你付多少，付给谁</value>
+    </data>
+    <data name="SiteCompareTitle" xml:space="preserve">
+        <value>比较</value>
+    </data>
+    <data name="SiteCompareDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /compare 页面，以及与 bit Fabric 比较的每个产品各自的页面：先给答案，再是表格、费用、问题，以及每个数字背后的来源。</value>
+    </data>
+    <data name="SiteCompareCaption" xml:space="preserve">
+        <value>bit Fabric，并排比较</value>
+    </data>
+    <data name="SiteForTitle" xml:space="preserve">
+        <value>AI 代理</value>
+    </data>
+    <data name="SiteForDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /for 页面，以及项目已为之准备好的每个 AI 代理和模型各自的页面：代理在项目中能找到什么、如何开始、费用多少，以及来源。</value>
+    </data>
+    <data name="SiteForCaption" xml:space="preserve">
+        <value>为你的 AI 准备就绪</value>
+    </data>
+    <data name="SiteTrustTitle" xml:space="preserve">
+        <value>信任</value>
+    </data>
+    <data name="SiteTrustDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /trust 页面：谁在打造 bit Fabric、项目中的哪些内容永远不会到达它、你的一切存放在哪里、它停止后会怎样，以及如何核实这一切。</value>
+    </data>
+    <data name="SiteTrustCaption" xml:space="preserve">
+        <value>我们永远看不到的内容</value>
+    </data>
+    <data name="SiteAboutTitle" xml:space="preserve">
+        <value>关于 bit Fabric</value>
+    </data>
+    <data name="SiteAboutDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /about 页面：名字的含义、bit Fabric 所依据的原则，以及谁在打造它。</value>
+    </data>
+    <data name="SiteAboutCaption" xml:space="preserve">
+        <value>为什么叫 bit Fabric</value>
+    </data>
+    <data name="SiteTermsTitle" xml:space="preserve">
+        <value>条款</value>
+    </data>
+    <data name="SiteTermsDescription" xml:space="preserve">
+        <value>bitfabric.co 的隐私声明和使用条款，/terms 和 /privacy-policy 是同一页面，所有语言下均为英文。</value>
+    </data>
+    <data name="SiteTermsCaption" xml:space="preserve">
+        <value>你的数据与你的权利</value>
+    </data>
+    <data name="SiteReleasesTitle" xml:space="preserve">
+        <value>发布说明</value>
+    </data>
+    <data name="SiteReleasesDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /releases 页面：所有版本，最新的在前，每个版本都有一页介绍它为你带来的内容，使用示例说明。</value>
+    </data>
+    <data name="SiteReleasesCaption" xml:space="preserve">
+        <value>每个版本为你带来什么</value>
+    </data>
+    <data name="SiteLicensesTitle" xml:space="preserve">
+        <value>开源许可证</value>
+    </data>
+    <data name="SiteLicensesDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /about/licenses 页面：构建这些应用所用的开源软件，以及各自的许可证。</value>
+    </data>
+    <data name="SiteLicensesCaption" xml:space="preserve">
+        <value>基于开源构建</value>
+    </data>
+    <data name="SiteNotFoundTitle" xml:space="preserve">
+        <value>页面未找到</value>
+    </data>
+    <data name="SiteNotFoundDescription" xml:space="preserve">
+        <value>bitfabric.co 为不存在的地址显示的页面，附有返回首页的路径。</value>
+    </data>
+    <data name="SiteNotFoundCaption" xml:space="preserve">
+        <value>这里什么都没有，这是回去的路</value>
+    </data>
+    <data name="SiteContentsTitle" xml:space="preserve">
+        <value>一页看全部</value>
+    </data>
+    <data name="SiteContentsDescription" xml:space="preserve">
+        <value>bitfabric.co 的 /contents 页面：原来的首页，包含所有板块，不在任何菜单中，供搜索引擎使用，也供团队发给他人的链接使用。</value>
+    </data>
+    <data name="SiteContentsCaption" xml:space="preserve">
+        <value>关于 bit Fabric 的一切</value>
+    </data>
+    <data name="SiteSwitchPage" xml:space="preserve">
+        <value>页面</value>
+    </data>
+    <data name="SiteCompareHub" xml:space="preserve">
+        <value>所有比较</value>
+    </data>
+    <data name="SiteCompareLovable" xml:space="preserve">
+        <value>Lovable</value>
+    </data>
+    <data name="SiteCompareBolt" xml:space="preserve">
+        <value>Bolt</value>
+    </data>
+    <data name="SiteCompareBase44" xml:space="preserve">
+        <value>Base44</value>
+    </data>
+    <data name="SiteCompareReplit" xml:space="preserve">
+        <value>Replit</value>
+    </data>
+    <data name="SiteCompareV0" xml:space="preserve">
+        <value>v0</value>
+    </data>
+    <data name="SiteCompareEmptyProject" xml:space="preserve">
+        <value>在空项目上使用 AI 代理</value>
+    </data>
+    <data name="SiteCompareStarterKits" xml:space="preserve">
+        <value>入门套件</value>
+    </data>
+    <data name="SiteForHub" xml:space="preserve">
+        <value>所有代理</value>
+    </data>
+    <data name="SiteForCopilot" xml:space="preserve">
+        <value>GitHub Copilot</value>
+    </data>
+    <data name="SiteForCodex" xml:space="preserve">
+        <value>Codex</value>
+    </data>
+    <data name="SiteForClaudeCode" xml:space="preserve">
+        <value>Claude Code</value>
+    </data>
+    <data name="SiteForGeminiCli" xml:space="preserve">
+        <value>Gemini CLI</value>
+    </data>
+    <data name="SiteForAntigravity" xml:space="preserve">
+        <value>Antigravity</value>
+    </data>
+    <data name="SiteForCursor" xml:space="preserve">
+        <value>Cursor</value>
+    </data>
+    <data name="SiteForJunie" xml:space="preserve">
+        <value>Junie</value>
+    </data>
+    <data name="SiteForWindsurf" xml:space="preserve">
+        <value>Windsurf (Devin Desktop)</value>
+    </data>
+    <data name="SiteForLocalModels" xml:space="preserve">
+        <value>本地模型</value>
+    </data>
+    <data name="SiteForChineseModels" xml:space="preserve">
+        <value>中国模型</value>
+    </data>
+    <data name="SiteReleasesEvery" xml:space="preserve">
+        <value>所有版本</value>
+    </data>
+    <data name="SiteReleasesRelease" xml:space="preserve">
+        <value>正式版</value>
+    </data>
+    <data name="SiteReleasesPrerelease" xml:space="preserve">
+        <value>预发布版</value>
+    </data>
 </root>

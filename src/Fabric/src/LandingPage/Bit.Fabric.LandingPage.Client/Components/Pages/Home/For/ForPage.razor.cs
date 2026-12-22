@@ -12,6 +12,9 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.Home.For;
 /// </summary>
 public partial class ForPage
 {
+    /// <summary>The address whose page to show, such as /for/codex, for a host that draws it away from that address; null reads the visitor's.</summary>
+    [Parameter] public string? Url { get; set; }
+
     private string? builtFor;
     private AgentPage current = default!;
     private AgentPage[] agents = [];
@@ -91,7 +94,7 @@ public partial class ForPage
 
     private void Build()
     {
-        var path = PathOf(new Uri(NavigationManager.Uri));
+        var path = Url ?? PathOf(new Uri(NavigationManager.Uri));
         var key = $"{CultureInfo.CurrentUICulture.Name}{path}";
         if (key == builtFor)
             return;

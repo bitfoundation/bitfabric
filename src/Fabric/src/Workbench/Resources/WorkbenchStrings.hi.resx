@@ -5427,4 +5427,163 @@
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>डायलॉग</value>
     </data>
+    <data name="SitePricingTitle" xml:space="preserve">
+        <value>कीमतें</value>
+    </data>
+    <data name="SitePricingDescription" xml:space="preserve">
+        <value>bitfabric.co का /pricing पेज: प्लान, पैसा किस चीज़ के लिए है, कौन क्या देता है इसके उदाहरण, आप दूसरों को क्या देते हैं, और लोग जो सवाल पूछते हैं।</value>
+    </data>
+    <data name="SitePricingCaption" xml:space="preserve">
+        <value>आप क्या देते हैं, और किसे</value>
+    </data>
+    <data name="SiteCompareTitle" xml:space="preserve">
+        <value>तुलनाएँ</value>
+    </data>
+    <data name="SiteCompareDescription" xml:space="preserve">
+        <value>bitfabric.co का /compare पेज और हर उस प्रोडक्ट का पेज जिससे bit Fabric की तुलना होती है: पहले जवाब, फिर एक टेबल, लागत, सवाल, और हर संख्या के पीछे के स्रोत।</value>
+    </data>
+    <data name="SiteCompareCaption" xml:space="preserve">
+        <value>bit Fabric, साथ-साथ</value>
+    </data>
+    <data name="SiteForTitle" xml:space="preserve">
+        <value>AI एजेंट</value>
+    </data>
+    <data name="SiteForDescription" xml:space="preserve">
+        <value>bitfabric.co का /for पेज और हर उस AI एजेंट और मॉडल का पेज जिसके लिए प्रोजेक्ट तैयार है: एजेंट प्रोजेक्ट में क्या पाता है, कैसे शुरू करें, कितना खर्च आता है, और स्रोत।</value>
+    </data>
+    <data name="SiteForCaption" xml:space="preserve">
+        <value>आपके AI के लिए तैयार</value>
+    </data>
+    <data name="SiteTrustTitle" xml:space="preserve">
+        <value>भरोसा</value>
+    </data>
+    <data name="SiteTrustDescription" xml:space="preserve">
+        <value>bitfabric.co का /trust पेज: bit Fabric कौन बनाता है, प्रोजेक्ट का क्या उस तक कभी नहीं पहुँचता, आपका सब कुछ कहाँ रहता है, अगर यह बंद हो जाए तो क्या होता है, और यह सब कैसे जाँचें।</value>
+    </data>
+    <data name="SiteTrustCaption" xml:space="preserve">
+        <value>जो हम कभी नहीं देखते</value>
+    </data>
+    <data name="SiteAboutTitle" xml:space="preserve">
+        <value>bit Fabric के बारे में</value>
+    </data>
+    <data name="SiteAboutDescription" xml:space="preserve">
+        <value>bitfabric.co का /about पेज: नाम का मतलब, जिन सिद्धांतों पर bit Fabric बना है, और इसे कौन बनाता है।</value>
+    </data>
+    <data name="SiteAboutCaption" xml:space="preserve">
+        <value>इसका नाम bit Fabric क्यों है</value>
+    </data>
+    <data name="SiteTermsTitle" xml:space="preserve">
+        <value>शर्तें</value>
+    </data>
+    <data name="SiteTermsDescription" xml:space="preserve">
+        <value>bitfabric.co की प्राइवेसी सूचना और उपयोग की शर्तें, /terms और /privacy-policy पर एक ही पेज, हर भाषा में अंग्रेज़ी में।</value>
+    </data>
+    <data name="SiteTermsCaption" xml:space="preserve">
+        <value>आपका डेटा और आपके अधिकार</value>
+    </data>
+    <data name="SiteReleasesTitle" xml:space="preserve">
+        <value>रिलीज़ नोट्स</value>
+    </data>
+    <data name="SiteReleasesDescription" xml:space="preserve">
+        <value>bitfabric.co का /releases पेज: हर वर्शन, सबसे नया पहले, और हर एक का पेज कि वह आपके लिए क्या लाता है, सैंपल नोट्स पर।</value>
+    </data>
+    <data name="SiteReleasesCaption" xml:space="preserve">
+        <value>हर वर्शन आपके लिए क्या लाता है</value>
+    </data>
+    <data name="SiteLicensesTitle" xml:space="preserve">
+        <value>ओपन सोर्स लाइसेंस</value>
+    </data>
+    <data name="SiteLicensesDescription" xml:space="preserve">
+        <value>bitfabric.co का /about/licenses पेज: ऐप्स जिन ओपन सोर्स सॉफ़्टवेयर से बने हैं, और हर एक का लाइसेंस।</value>
+    </data>
+    <data name="SiteLicensesCaption" xml:space="preserve">
+        <value>ओपन सोर्स पर बना</value>
+    </data>
+    <data name="SiteNotFoundTitle" xml:space="preserve">
+        <value>पेज नहीं मिला</value>
+    </data>
+    <data name="SiteNotFoundDescription" xml:space="preserve">
+        <value>उस पते के लिए bitfabric.co का पेज जो उसके पास नहीं है, होम पेज पर लौटने के रास्ते के साथ।</value>
+    </data>
+    <data name="SiteNotFoundCaption" xml:space="preserve">
+        <value>यहाँ कुछ नहीं है, और लौटने का रास्ता</value>
+    </data>
+    <data name="SiteContentsTitle" xml:space="preserve">
+        <value>सब कुछ एक पेज पर</value>
+    </data>
+    <data name="SiteContentsDescription" xml:space="preserve">
+        <value>bitfabric.co का /contents पेज: होम पेज जैसा वह था, अपने हर हिस्से के साथ, किसी मेन्यू में नहीं, सर्च इंजनों के लिए और उस लिंक के लिए जो टीम किसी को देती है।</value>
+    </data>
+    <data name="SiteContentsCaption" xml:space="preserve">
+        <value>bit Fabric के बारे में सब कुछ</value>
+    </data>
+    <data name="SiteSwitchPage" xml:space="preserve">
+        <value>पेज</value>
+    </data>
+    <data name="SiteCompareHub" xml:space="preserve">
+        <value>सभी तुलनाएँ</value>
+    </data>
+    <data name="SiteCompareLovable" xml:space="preserve">
+        <value>Lovable</value>
+    </data>
+    <data name="SiteCompareBolt" xml:space="preserve">
+        <value>Bolt</value>
+    </data>
+    <data name="SiteCompareBase44" xml:space="preserve">
+        <value>Base44</value>
+    </data>
+    <data name="SiteCompareReplit" xml:space="preserve">
+        <value>Replit</value>
+    </data>
+    <data name="SiteCompareV0" xml:space="preserve">
+        <value>v0</value>
+    </data>
+    <data name="SiteCompareEmptyProject" xml:space="preserve">
+        <value>खाली प्रोजेक्ट पर एक AI एजेंट</value>
+    </data>
+    <data name="SiteCompareStarterKits" xml:space="preserve">
+        <value>स्टार्टर किट</value>
+    </data>
+    <data name="SiteForHub" xml:space="preserve">
+        <value>सभी एजेंट</value>
+    </data>
+    <data name="SiteForCopilot" xml:space="preserve">
+        <value>GitHub Copilot</value>
+    </data>
+    <data name="SiteForCodex" xml:space="preserve">
+        <value>Codex</value>
+    </data>
+    <data name="SiteForClaudeCode" xml:space="preserve">
+        <value>Claude Code</value>
+    </data>
+    <data name="SiteForGeminiCli" xml:space="preserve">
+        <value>Gemini CLI</value>
+    </data>
+    <data name="SiteForAntigravity" xml:space="preserve">
+        <value>Antigravity</value>
+    </data>
+    <data name="SiteForCursor" xml:space="preserve">
+        <value>Cursor</value>
+    </data>
+    <data name="SiteForJunie" xml:space="preserve">
+        <value>Junie</value>
+    </data>
+    <data name="SiteForWindsurf" xml:space="preserve">
+        <value>Windsurf (Devin Desktop)</value>
+    </data>
+    <data name="SiteForLocalModels" xml:space="preserve">
+        <value>लोकल मॉडल</value>
+    </data>
+    <data name="SiteForChineseModels" xml:space="preserve">
+        <value>चीनी मॉडल</value>
+    </data>
+    <data name="SiteReleasesEvery" xml:space="preserve">
+        <value>सभी वर्शन</value>
+    </data>
+    <data name="SiteReleasesRelease" xml:space="preserve">
+        <value>एक रिलीज़</value>
+    </data>
+    <data name="SiteReleasesPrerelease" xml:space="preserve">
+        <value>एक प्रीरिलीज़</value>
+    </data>
 </root>

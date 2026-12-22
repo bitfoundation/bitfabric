@@ -4,24 +4,32 @@ using Bit.Fabric.Workbench.Infrastructure.Services.StandIns;
 namespace Bit.Fabric.Workbench.Components.Pages.Site;
 
 /// <summary>
-/// Stands in for bit Fabric's release notes api, which the home page's and the new project page's stories read: a sample
-/// version and sample stories, with a few highlights in English and Persian, through the view's data state. The real notes
-/// and stories are the server's (bitfabric-internal/specs/home-page.md, "The release notes").
+/// Stands in for bit Fabric's release notes api, which the home page's and the new project page's stories and the releases
+/// page read: two sample versions, a release and a prerelease, and sample stories, with a few highlights in English and
+/// Persian, through the view's data state. The real notes and stories are the server's
+/// (bitfabric-internal/specs/home-page.md, "The release notes").
 /// </summary>
 public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scenarioState) : WorkbenchStandIn(scenarioState, "release-notes"), IReleaseNotesClient
 {
-    private static readonly ReleaseVersionDto sampleVersion = new() { Version = "11.0.0", ReleasedOn = new(2026, 12, 1) };
+    public static readonly ReleaseVersionDto Prerelease = new() { Version = "11.3.0-pre-01", ReleasedOn = new(2026, 12, 21), IsPrerelease = true };
+
+    public static readonly ReleaseVersionDto Release = new() { Version = "11.2.0", ReleasedOn = new(2026, 12, 18) };
+
+    /// <summary>Newest first, as the server lists them.</summary>
+    private static readonly ReleaseVersionDto[] sampleVersions = [Prerelease, Release];
 
     public Task<ReleaseVersionDto[]> GetVersions(CancellationToken cancellationToken)
-        => Load("versions", () => new[] { sampleVersion }, () => [], cancellationToken);
+        => Load("versions", () => sampleVersions, () => [], cancellationToken);
 
     public Task<ReleaseNotesDto?> GetNotes(string version, string? language, CancellationToken cancellationToken)
-        => version == sampleVersion.Version ? Load<ReleaseNotesDto?>("notes", () => Sample(language), () => Sample(language), cancellationToken) : Task.FromResult<ReleaseNotesDto?>(null);
+        => sampleVersions.FirstOrDefault(sample => sample.Version == version) is { } found
+            ? Load<ReleaseNotesDto?>("notes", () => Sample(found, language), () => Sample(found, language), cancellationToken)
+            : Task.FromResult<ReleaseNotesDto?>(null);
 
     public Task<ReleaseStoriesDto?> GetStories(string? language, CancellationToken cancellationToken)
         => Load<ReleaseStoriesDto?>("stories", () => SampleStories(language), () => SampleStories(language), cancellationToken);
 
-    private static ReleaseNotesDto Sample(string? language)
+    private static ReleaseNotesDto Sample(ReleaseVersionDto version, string? language)
     {
         var fa = language?.StartsWith("fa", StringComparison.OrdinalIgnoreCase) is true;
 
@@ -30,8 +38,9 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
 
         return new()
         {
-            Version = sampleVersion.Version,
-            ReleasedOn = sampleVersion.ReleasedOn,
+            Version = version.Version,
+            ReleasedOn = version.ReleasedOn,
+            IsPrerelease = version.IsPrerelease,
             Language = fa ? "fa" : "en",
             Highlights = "",
             Groups =
@@ -64,7 +73,7 @@ public sealed class WorkbenchReleaseNotesController(WorkbenchScenarioState scena
     private static ReleaseStoriesDto SampleStories(string? language)
     {
         var fa = language?.StartsWith("fa", StringComparison.OrdinalIgnoreCase) is true;
-        var notes = Sample(language);
+        var notes = Sample(Release, language);
 
         return new()
         {

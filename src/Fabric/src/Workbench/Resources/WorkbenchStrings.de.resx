@@ -5427,4 +5427,163 @@
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>Dialog</value>
     </data>
+    <data name="SitePricingTitle" xml:space="preserve">
+        <value>Preise</value>
+    </data>
+    <data name="SitePricingDescription" xml:space="preserve">
+        <value>Die Seite /pricing von bitfabric.co: die Pläne, wofür das Geld bezahlt, Beispiele, wer was bezahlt, was Sie anderen zahlen, und die Fragen, die gestellt werden.</value>
+    </data>
+    <data name="SitePricingCaption" xml:space="preserve">
+        <value>Was Sie zahlen, und an wen</value>
+    </data>
+    <data name="SiteCompareTitle" xml:space="preserve">
+        <value>Vergleiche</value>
+    </data>
+    <data name="SiteCompareDescription" xml:space="preserve">
+        <value>Die Seite /compare von bitfabric.co und ihre Seite für jedes Produkt, mit dem bit Fabric verglichen wird: zuerst die Antwort, dann eine Tabelle, die Kosten, die Fragen und die Quellen hinter jeder Zahl.</value>
+    </data>
+    <data name="SiteCompareCaption" xml:space="preserve">
+        <value>bit Fabric im direkten Vergleich</value>
+    </data>
+    <data name="SiteForTitle" xml:space="preserve">
+        <value>KI-Agenten</value>
+    </data>
+    <data name="SiteForDescription" xml:space="preserve">
+        <value>Die Seite /for von bitfabric.co und ihre Seite für jeden KI-Agenten und jedes Modell, für die ein Projekt bereit ist: was der Agent im Projekt findet, wie Sie anfangen, was es kostet, und die Quellen.</value>
+    </data>
+    <data name="SiteForCaption" xml:space="preserve">
+        <value>Bereit für Ihre KI</value>
+    </data>
+    <data name="SiteTrustTitle" xml:space="preserve">
+        <value>Vertrauen</value>
+    </data>
+    <data name="SiteTrustDescription" xml:space="preserve">
+        <value>Die Seite /trust von bitfabric.co: wer bit Fabric macht, was von einem Projekt es nie erreicht, wo alles von Ihnen liegt, was passiert, wenn es aufhört, und wie Sie das alles prüfen.</value>
+    </data>
+    <data name="SiteTrustCaption" xml:space="preserve">
+        <value>Was wir nie sehen</value>
+    </data>
+    <data name="SiteAboutTitle" xml:space="preserve">
+        <value>Über bit Fabric</value>
+    </data>
+    <data name="SiteAboutDescription" xml:space="preserve">
+        <value>Die Seite /about von bitfabric.co: was der Name bedeutet, auf welchen Grundsätzen bit Fabric gebaut ist und wer es macht.</value>
+    </data>
+    <data name="SiteAboutCaption" xml:space="preserve">
+        <value>Warum es bit Fabric heißt</value>
+    </data>
+    <data name="SiteTermsTitle" xml:space="preserve">
+        <value>Nutzungsbedingungen</value>
+    </data>
+    <data name="SiteTermsDescription" xml:space="preserve">
+        <value>Die Datenschutzerklärung und Nutzungsbedingungen von bitfabric.co, dieselbe Seite unter /terms und /privacy-policy, in jeder Sprache auf Englisch.</value>
+    </data>
+    <data name="SiteTermsCaption" xml:space="preserve">
+        <value>Ihre Daten und Ihre Rechte</value>
+    </data>
+    <data name="SiteReleasesTitle" xml:space="preserve">
+        <value>Versionshinweise</value>
+    </data>
+    <data name="SiteReleasesDescription" xml:space="preserve">
+        <value>Die Seite /releases von bitfabric.co: jede Version, die neueste zuerst, und eine Seite für jede mit dem, was sie Ihnen bringt, mit Beispielhinweisen.</value>
+    </data>
+    <data name="SiteReleasesCaption" xml:space="preserve">
+        <value>Was jede Version Ihnen bringt</value>
+    </data>
+    <data name="SiteLicensesTitle" xml:space="preserve">
+        <value>Open-Source-Lizenzen</value>
+    </data>
+    <data name="SiteLicensesDescription" xml:space="preserve">
+        <value>Die Seite /about/licenses von bitfabric.co: die Open-Source-Software, mit der die Apps gebaut sind, und die Lizenz jeder einzelnen.</value>
+    </data>
+    <data name="SiteLicensesCaption" xml:space="preserve">
+        <value>Auf Open Source gebaut</value>
+    </data>
+    <data name="SiteNotFoundTitle" xml:space="preserve">
+        <value>Seite nicht gefunden</value>
+    </data>
+    <data name="SiteNotFoundDescription" xml:space="preserve">
+        <value>Die Seite von bitfabric.co für eine Adresse, die es nicht hat, mit dem Weg zurück zur Startseite.</value>
+    </data>
+    <data name="SiteNotFoundCaption" xml:space="preserve">
+        <value>Nichts hier, und der Weg zurück</value>
+    </data>
+    <data name="SiteContentsTitle" xml:space="preserve">
+        <value>Alles auf einer Seite</value>
+    </data>
+    <data name="SiteContentsDescription" xml:space="preserve">
+        <value>Die Seite /contents von bitfabric.co: die Startseite, wie sie war, mit jedem ihrer Abschnitte, in keinem Menü, für Suchmaschinen und für einen Link, den das Team weitergibt.</value>
+    </data>
+    <data name="SiteContentsCaption" xml:space="preserve">
+        <value>Alles über bit Fabric</value>
+    </data>
+    <data name="SiteSwitchPage" xml:space="preserve">
+        <value>Seite</value>
+    </data>
+    <data name="SiteCompareHub" xml:space="preserve">
+        <value>Alle Vergleiche</value>
+    </data>
+    <data name="SiteCompareLovable" xml:space="preserve">
+        <value>Lovable</value>
+    </data>
+    <data name="SiteCompareBolt" xml:space="preserve">
+        <value>Bolt</value>
+    </data>
+    <data name="SiteCompareBase44" xml:space="preserve">
+        <value>Base44</value>
+    </data>
+    <data name="SiteCompareReplit" xml:space="preserve">
+        <value>Replit</value>
+    </data>
+    <data name="SiteCompareV0" xml:space="preserve">
+        <value>v0</value>
+    </data>
+    <data name="SiteCompareEmptyProject" xml:space="preserve">
+        <value>Ein KI-Agent in einem leeren Projekt</value>
+    </data>
+    <data name="SiteCompareStarterKits" xml:space="preserve">
+        <value>Starter-Kits</value>
+    </data>
+    <data name="SiteForHub" xml:space="preserve">
+        <value>Alle Agenten</value>
+    </data>
+    <data name="SiteForCopilot" xml:space="preserve">
+        <value>GitHub Copilot</value>
+    </data>
+    <data name="SiteForCodex" xml:space="preserve">
+        <value>Codex</value>
+    </data>
+    <data name="SiteForClaudeCode" xml:space="preserve">
+        <value>Claude Code</value>
+    </data>
+    <data name="SiteForGeminiCli" xml:space="preserve">
+        <value>Gemini CLI</value>
+    </data>
+    <data name="SiteForAntigravity" xml:space="preserve">
+        <value>Antigravity</value>
+    </data>
+    <data name="SiteForCursor" xml:space="preserve">
+        <value>Cursor</value>
+    </data>
+    <data name="SiteForJunie" xml:space="preserve">
+        <value>Junie</value>
+    </data>
+    <data name="SiteForWindsurf" xml:space="preserve">
+        <value>Windsurf (Devin Desktop)</value>
+    </data>
+    <data name="SiteForLocalModels" xml:space="preserve">
+        <value>Lokale Modelle</value>
+    </data>
+    <data name="SiteForChineseModels" xml:space="preserve">
+        <value>Chinesische Modelle</value>
+    </data>
+    <data name="SiteReleasesEvery" xml:space="preserve">
+        <value>Alle Versionen</value>
+    </data>
+    <data name="SiteReleasesRelease" xml:space="preserve">
+        <value>Ein Release</value>
+    </data>
+    <data name="SiteReleasesPrerelease" xml:space="preserve">
+        <value>Eine Vorabversion</value>
+    </data>
 </root>

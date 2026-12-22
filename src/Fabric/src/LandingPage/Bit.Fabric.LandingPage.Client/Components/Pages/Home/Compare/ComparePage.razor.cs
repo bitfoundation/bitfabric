@@ -11,6 +11,9 @@ namespace Bit.Fabric.LandingPage.Client.Components.Pages.Home.Compare;
 /// </summary>
 public partial class ComparePage
 {
+    /// <summary>The address whose page to show, such as /compare/bolt, for a host that draws it away from that address; null reads the visitor's.</summary>
+    [Parameter] public string? Url { get; set; }
+
     private string? builtFor;
     private CompareSubject current = default!;
     private CompareSubject[] pages = [];
@@ -67,7 +70,7 @@ public partial class ComparePage
 
     private void Build()
     {
-        var path = PathOf(new Uri(NavigationManager.Uri));
+        var path = Url ?? PathOf(new Uri(NavigationManager.Uri));
         var key = $"{CultureInfo.CurrentUICulture.Name}{path}";
         if (key == builtFor)
             return;
