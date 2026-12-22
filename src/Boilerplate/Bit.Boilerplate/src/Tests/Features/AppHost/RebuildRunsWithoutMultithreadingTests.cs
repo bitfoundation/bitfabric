@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Boilerplate.Tests.Features.AppHost;
 
 /// <summary>
-/// Aspire 17 rebuilds a project with <c>-mt</c>, which the WebAssembly SDK can't build in (See SingleProcessBuildExtensions).
+/// Aspire 17 rebuilds a project with <c>-mt</c>, which the project can't build in (See SingleProcessBuildExtensions).
 /// Aspire's own callback adds it first; <c>WithSingleProcessRebuild</c> must take it off the builds of the project it is
 /// called on, and leave every other process's arguments alone.
 /// </summary>

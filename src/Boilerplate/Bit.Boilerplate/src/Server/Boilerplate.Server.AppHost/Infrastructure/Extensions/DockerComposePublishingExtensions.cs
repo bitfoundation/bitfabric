@@ -201,16 +201,6 @@ public static class DockerComposePublishingExtensions
                 var dashboardService = composeFile.Services[$"{compose.Resource.Name}-dashboard"];
                 dashboardService.Ports.Clear();
                 dashboardService.Ports.Add($"{loopback}:18888:18888");
-                //#if (redis == true)
-
-                // DbGate's integration always writes rediss:// for Redis, which is right in run mode, where Aspire serves Redis
-                // over TLS. The published Redis has no TLS.
-                if (composeFile.Services.TryGetValue("dbgate", out var dbGateService))
-                {
-                    foreach (var (name, value) in dbGateService.Environment.Where(variable => variable.Key.StartsWith("URL_")).ToArray())
-                        dbGateService.Environment[name] = value.Replace("rediss://", "redis://");
-                }
-                //#endif
 
                 //#if (database == "Sqlite" || filesStorage == "Local")
                 // The api keeps its SQLite database and its files under /container_volume/App_Data whenever that folder
