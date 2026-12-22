@@ -128,7 +128,7 @@ public static class CiCdTourFacts
         ],
         new("nocheck", "You opened a pull request and no check runs on it. What do you do?",
         [
-            new("bitcheck", "Nothing is wrong: run bit check yourself before asking for a review", true, "Pull requests start no workflow on purpose; the full suite runs in the next deployment's CI."),
+            new("bitcheck", "Nothing is wrong: run bit check yourself before asking for a review", true, "Pull requests start no workflow on purpose; every test but the Workbench's runs in the next deployment's CI."),
             new("enable", "Turn GitHub Actions on for pull requests", false, "That would spend the minutes the deployments need, on every push of every pull request."),
             new("broken", "The workflow file is broken: fix ci.yml", false, "ci.yml runs only when a CD calls it, or by hand.")
         ]));

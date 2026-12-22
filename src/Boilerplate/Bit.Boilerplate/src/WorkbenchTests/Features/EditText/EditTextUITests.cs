@@ -109,7 +109,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     {
         await EditText();
 
-        await Pick(Heading(WorkbenchStrings.ThemeHeading).First, WorkbenchStrings.ThemeHeading);
+        // The page's own: Glass keeps the bar's out of reach until the page scrolls.
+        await Pick(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First, WorkbenchStrings.ThemeHeading);
 
         await Expect(Key).ToHaveTextAsync(new Regex($"(?:{nameof(WorkbenchStrings.ThemeHeading)}|{nameof(WorkbenchStrings.ThemePageTitle)})$"));
 
