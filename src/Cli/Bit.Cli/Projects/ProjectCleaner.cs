@@ -62,6 +62,7 @@ public static class ProjectCleaner
     public static IReadOnlyList<BuildOutput> Find(string root)
     {
         var found = new List<BuildOutput>();
+        var repositories = new List<string>();
         var pending = new Stack<(DirectoryInfo Folder, bool InProject)>([(new DirectoryInfo(root), false)]);
 
         while (pending.TryPop(out var next))
@@ -99,6 +100,10 @@ public static class ProjectCleaner
                     {
                         pending.Push((directory, inProject));
                     }
+                    else if (ProjectContext.IsWorkingTree(directory.FullName))
+                    {
+                        repositories.Add(directory.FullName);
+                    }
                 }
                 else if (inProject && fileEndings.Any(ending => entry.Name.EndsWith(ending, StringComparison.OrdinalIgnoreCase)))
                 {
@@ -107,7 +112,7 @@ public static class ProjectCleaner
             }
         }
 
-        return found;
+        return [.. found.Where(output => repositories.Any(repository => ProjectProcesses.IsUnder(repository, output.Path)) is false)];
     }
 
     /// <summary>

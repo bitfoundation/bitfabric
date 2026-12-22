@@ -113,7 +113,7 @@ public class CleanTests
         using var identity = new GitIdentity(host.Root);
         var folder = Directory.CreateDirectory(Path.Combine(host.WorkingDirectory, "Shop")).FullName;
 
-        Write(folder, ".gitignore", "node_modules/\ndist/\ntarget/\n__pycache__/\nbin/\n*.css\n*.local.js\n/scratch/\n");
+        Write(folder, ".gitignore", "node_modules/\ndist/\nout/\ntarget/\n__pycache__/\nbin/\n*.css\n*.local.js\n/scratch/\n");
         Write(folder, "web/package.json", "{}");
         Write(folder, "build/release.sh", "");
         Write(folder, "apps/Contoso/Contoso.slnx", "<Solution />");
@@ -122,7 +122,7 @@ public class CleanTests
         await GitAsync(folder, "commit", "-m", "First");
 
         string[] gone = ["web/node_modules/react/index.js", "web/dist/index.html", "service/target/service.jar", "tools/__pycache__/seed.pyc", "build/tool/bin/tool.dll", "apps/Contoso/site.css", "scratch/app/node_modules/react/index.js"];
-        string[] kept = ["web/config.local.js", "web/brand.css", "build/release.sh", "web/new-page.js", "scratch/dist/notes.txt", "scratch/app/package.json"];
+        string[] kept = ["web/config.local.js", "web/brand.css", "build/release.sh", "web/new-page.js", "scratch/dist/notes.txt", "scratch/app/package.json", "out/clone/.git", "out/clone/new.cs"];
 
         foreach (var path in gone.Concat(kept))
         {
