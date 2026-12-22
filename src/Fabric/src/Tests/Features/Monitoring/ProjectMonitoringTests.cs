@@ -488,11 +488,11 @@ public partial class ProjectMonitoringTests
             // A deployment's scans start right away rather than a couple of minutes later.
             configuration["Monitoring:ScanAfterDeploymentDelay"] = "00:00:00";
             configuration["Monitoring:LighthouseUrl"] = FakeLighthouse.Address;
+            // As deployed: the tests read the status page's html.
+            configuration["WebAppRender:PrerenderEnabled"] = "true";
 
             if (cloudflare is not null)
             {
-                // As deployed: the tests read the status page's html.
-                configuration["WebAppRender:PrerenderEnabled"] = "true";
                 configuration["Cloudflare:ApiToken"] = "test-token";
                 configuration["Monitoring:StatusPageZoneId"] = "test-zone";
                 configuration["Monitoring:StatusPageCnameTarget"] = "pages.bitfabric.test";
