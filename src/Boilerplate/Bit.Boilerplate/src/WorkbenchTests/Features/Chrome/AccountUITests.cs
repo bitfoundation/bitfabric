@@ -255,6 +255,10 @@ public class AccountUITests : AppViewPageTest
         await Press(MenuItem(AppStrings.Tenant));
 
         await Expect(headOffice).ToBeCheckedAsync();
+
+        await Press(MenuItem(AppStrings.ManageMyTenants));
+
+        await ExpectTheViewOn("my-tenants");
     }
     //#endif
 

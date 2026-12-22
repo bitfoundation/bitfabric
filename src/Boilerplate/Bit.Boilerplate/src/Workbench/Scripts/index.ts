@@ -519,7 +519,9 @@ document.addEventListener('bit-theme-change', event => {
         const url = new URL(address);
         if (url.origin !== location.origin || !url.pathname.startsWith('/preview') || url.searchParams.has('theme')) return;
 
-        (frame.contentWindow as any)?.BitBlazorUI?.Theme?.set(theme);
+        // By the view's own names for them, as a landing page's themes aren't the app's.
+        const own = frame.contentDocument?.documentElement.getAttribute(theme.includes('dark') ? 'bit-theme-dark' : 'bit-theme-light');
+        (frame.contentWindow as any)?.BitBlazorUI?.Theme?.set(own || theme);
     });
 
     callShell('ShellThemeChanged', theme.includes('dark'));

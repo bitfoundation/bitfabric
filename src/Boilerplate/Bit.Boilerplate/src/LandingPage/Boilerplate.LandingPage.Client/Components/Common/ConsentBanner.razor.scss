@@ -3,8 +3,8 @@
 .lp-consent {
     position: fixed;
     z-index: 900;
-    inset-inline-start: max(16px, env(safe-area-inset-left, 0px));
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    inset-inline-start: max(16px, var(--lp-inset-left));
+    bottom: max(16px, var(--lp-inset-bottom));
     display: grid;
     gap: 12px;
     width: min(400px, calc(100% - 32px));

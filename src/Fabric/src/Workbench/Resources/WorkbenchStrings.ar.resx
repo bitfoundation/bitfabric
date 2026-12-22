@@ -5427,4 +5427,163 @@
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>نافذة حوار</value>
     </data>
+    <data name="SitePricingTitle" xml:space="preserve">
+        <value>الأسعار</value>
+    </data>
+    <data name="SitePricingDescription" xml:space="preserve">
+        <value>صفحة الأسعار في bitfabric.co: الخطط، وما يدفع المال مقابله، وأمثلة على من يدفع وكم، وما تدفعه لغيرنا، والأسئلة التي يطرحها الناس.</value>
+    </data>
+    <data name="SitePricingCaption" xml:space="preserve">
+        <value>ما تدفعه، ولمن</value>
+    </data>
+    <data name="SiteCompareTitle" xml:space="preserve">
+        <value>المقارنات</value>
+    </data>
+    <data name="SiteCompareDescription" xml:space="preserve">
+        <value>صفحة المقارنة في bitfabric.co وصفحتها لكل منتج يُقارَن به bit Fabric: الجواب أولًا، ثم جدول، والتكاليف، والأسئلة، والمصادر وراء كل رقم.</value>
+    </data>
+    <data name="SiteCompareCaption" xml:space="preserve">
+        <value>bit Fabric جنبًا إلى جنب</value>
+    </data>
+    <data name="SiteForTitle" xml:space="preserve">
+        <value>وكلاء الذكاء الاصطناعي</value>
+    </data>
+    <data name="SiteForDescription" xml:space="preserve">
+        <value>صفحة وكلاء الذكاء الاصطناعي في bitfabric.co وصفحتها لكل وكيل ونموذج يجهز له المشروع: ما يجده الوكيل في المشروع، وكيف تبدأ، وكم يكلّف، والمصادر.</value>
+    </data>
+    <data name="SiteForCaption" xml:space="preserve">
+        <value>جاهز للذكاء الاصطناعي الذي تستخدمه</value>
+    </data>
+    <data name="SiteTrustTitle" xml:space="preserve">
+        <value>الثقة</value>
+    </data>
+    <data name="SiteTrustDescription" xml:space="preserve">
+        <value>صفحة الثقة في bitfabric.co: من يصنع bit Fabric، وما الذي لا يصل إليه أبدًا من المشروع، وأين يبقى كل ما هو لك، وماذا يحدث إن توقف، وكيف تتحقق من كل ذلك.</value>
+    </data>
+    <data name="SiteTrustCaption" xml:space="preserve">
+        <value>ما لا نراه أبدًا</value>
+    </data>
+    <data name="SiteAboutTitle" xml:space="preserve">
+        <value>حول bit Fabric</value>
+    </data>
+    <data name="SiteAboutDescription" xml:space="preserve">
+        <value>صفحة «حول» في bitfabric.co: معنى الاسم، والمبادئ التي بُني عليها bit Fabric، ومن يصنعه.</value>
+    </data>
+    <data name="SiteAboutCaption" xml:space="preserve">
+        <value>لماذا اسمه bit Fabric</value>
+    </data>
+    <data name="SiteTermsTitle" xml:space="preserve">
+        <value>الشروط</value>
+    </data>
+    <data name="SiteTermsDescription" xml:space="preserve">
+        <value>إشعار الخصوصية وشروط الاستخدام في bitfabric.co، الصفحة نفسها على عنوانيها كليهما، بالإنجليزية في كل اللغات.</value>
+    </data>
+    <data name="SiteTermsCaption" xml:space="preserve">
+        <value>بياناتك وحقوقك</value>
+    </data>
+    <data name="SiteReleasesTitle" xml:space="preserve">
+        <value>ملاحظات الإصدار</value>
+    </data>
+    <data name="SiteReleasesDescription" xml:space="preserve">
+        <value>صفحة الإصدارات في bitfabric.co: كل الإصدارات، الأحدث أولًا، وصفحة لكل إصدار بما يقدّمه لك، على ملاحظات نموذجية.</value>
+    </data>
+    <data name="SiteReleasesCaption" xml:space="preserve">
+        <value>ما يقدّمه لك كل إصدار</value>
+    </data>
+    <data name="SiteLicensesTitle" xml:space="preserve">
+        <value>تراخيص البرمجيات مفتوحة المصدر</value>
+    </data>
+    <data name="SiteLicensesDescription" xml:space="preserve">
+        <value>صفحة التراخيص في bitfabric.co: البرمجيات مفتوحة المصدر التي صُنعت بها التطبيقات، وترخيص كل منها.</value>
+    </data>
+    <data name="SiteLicensesCaption" xml:space="preserve">
+        <value>مبني على البرمجيات مفتوحة المصدر</value>
+    </data>
+    <data name="SiteNotFoundTitle" xml:space="preserve">
+        <value>الصفحة غير موجودة</value>
+    </data>
+    <data name="SiteNotFoundDescription" xml:space="preserve">
+        <value>صفحة bitfabric.co لعنوان ليس لديه، مع طريق العودة إلى الصفحة الرئيسية.</value>
+    </data>
+    <data name="SiteNotFoundCaption" xml:space="preserve">
+        <value>لا شيء هنا، وهذا طريق العودة</value>
+    </data>
+    <data name="SiteContentsTitle" xml:space="preserve">
+        <value>كل شيء في صفحة واحدة</value>
+    </data>
+    <data name="SiteContentsDescription" xml:space="preserve">
+        <value>صفحة المحتويات في bitfabric.co: الصفحة الرئيسية كما كانت، بكل أقسامها، خارج كل قائمة، لمحركات البحث ولرابط يعطيه الفريق لأحدهم.</value>
+    </data>
+    <data name="SiteContentsCaption" xml:space="preserve">
+        <value>كل شيء عن bit Fabric</value>
+    </data>
+    <data name="SiteSwitchPage" xml:space="preserve">
+        <value>الصفحة</value>
+    </data>
+    <data name="SiteCompareHub" xml:space="preserve">
+        <value>كل المقارنات</value>
+    </data>
+    <data name="SiteCompareLovable" xml:space="preserve">
+        <value>Lovable</value>
+    </data>
+    <data name="SiteCompareBolt" xml:space="preserve">
+        <value>Bolt</value>
+    </data>
+    <data name="SiteCompareBase44" xml:space="preserve">
+        <value>Base44</value>
+    </data>
+    <data name="SiteCompareReplit" xml:space="preserve">
+        <value>Replit</value>
+    </data>
+    <data name="SiteCompareV0" xml:space="preserve">
+        <value>v0</value>
+    </data>
+    <data name="SiteCompareEmptyProject" xml:space="preserve">
+        <value>وكيل ذكاء اصطناعي على مشروع فارغ</value>
+    </data>
+    <data name="SiteCompareStarterKits" xml:space="preserve">
+        <value>حزم البداية</value>
+    </data>
+    <data name="SiteForHub" xml:space="preserve">
+        <value>كل الوكلاء</value>
+    </data>
+    <data name="SiteForCopilot" xml:space="preserve">
+        <value>GitHub Copilot</value>
+    </data>
+    <data name="SiteForCodex" xml:space="preserve">
+        <value>Codex</value>
+    </data>
+    <data name="SiteForClaudeCode" xml:space="preserve">
+        <value>Claude Code</value>
+    </data>
+    <data name="SiteForGeminiCli" xml:space="preserve">
+        <value>Gemini CLI</value>
+    </data>
+    <data name="SiteForAntigravity" xml:space="preserve">
+        <value>Antigravity</value>
+    </data>
+    <data name="SiteForCursor" xml:space="preserve">
+        <value>Cursor</value>
+    </data>
+    <data name="SiteForJunie" xml:space="preserve">
+        <value>Junie</value>
+    </data>
+    <data name="SiteForWindsurf" xml:space="preserve">
+        <value>Windsurf (Devin Desktop)</value>
+    </data>
+    <data name="SiteForLocalModels" xml:space="preserve">
+        <value>النماذج المحلية</value>
+    </data>
+    <data name="SiteForChineseModels" xml:space="preserve">
+        <value>النماذج الصينية</value>
+    </data>
+    <data name="SiteReleasesEvery" xml:space="preserve">
+        <value>كل الإصدارات</value>
+    </data>
+    <data name="SiteReleasesRelease" xml:space="preserve">
+        <value>إصدار نهائي</value>
+    </data>
+    <data name="SiteReleasesPrerelease" xml:space="preserve">
+        <value>إصدار أولي</value>
+    </data>
 </root>

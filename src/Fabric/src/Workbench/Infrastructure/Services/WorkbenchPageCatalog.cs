@@ -408,7 +408,8 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryAppPages),
             ["BitAccordion", "BitButton"],
             "What the server sees"),
-        // bitfabric.co's own pages: the app's home page, then the wizard it leads to, rendered from Client.Core (See SitePageHost).
+        // bitfabric.co's own pages, every page of the landing page but llms-full, which is plain text, each drawn from the
+        // landing page's own component (See SitePageHost).
         new(SitePageHost.HomeKey,
             "Home page",
             "The app's home page, bitfabric.co's: the hero, then seven bands that lead a visitor to start",
@@ -418,8 +419,7 @@ public static class WorkbenchPageCatalog
             ["BitButton", "BitModal", "BitAccordion", "BitToggle", "BitLink"],
             "Build with AI. Own everything."),
         // Everything every project comes with, each with its film, moved off the home page (bitfabric-internal/specs/home-page.md,
-        // 2026-11-18). /contents, the old home page whole, is the app's alone: it's for search engines and links the team hands
-        // out, not to design.
+        // 2026-11-18).
         new(SitePageHost.FeaturesKey,
             "Features",
             "The app's /features page, bitfabric.co's: everything every project comes with, band by band, each feature with its film",
@@ -491,6 +491,106 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.CategoryBitFabric),
             ["BitTextField", "BitChoiceGroup", "BitToggle", "BitMessage"],
             "Your project, on any computer"),
+        new(SitePageHost.PricingKey,
+            nameof(WorkbenchStrings.SitePricingTitle),
+            nameof(WorkbenchStrings.SitePricingDescription),
+            BitIconName.Savings,
+            typeof(PricingHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitAccordion", "BitTag", "BitIcon", "BitLink"],
+            nameof(WorkbenchStrings.SitePricingCaption)),
+        // The comparisons and the AI agents' pages: an entry for each hub and the pages under it, as one component draws them all,
+        // the Page switch picking the address.
+        new(SitePageHost.CompareKey,
+            nameof(WorkbenchStrings.SiteCompareTitle),
+            nameof(WorkbenchStrings.SiteCompareDescription),
+            BitIconName.BranchCompare,
+            typeof(CompareHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitAccordion", "BitIcon", "BitLink"],
+            nameof(WorkbenchStrings.SiteCompareCaption))
+        {
+            Switches = [new(SitePageHost.PageSwitch, nameof(WorkbenchStrings.SiteSwitchPage), [.. SitePageHost.ComparePages.Select(page => new WorkbenchPageSwitchOption(page.Value, page.TextKey))])]
+        },
+        new(SitePageHost.ForKey,
+            nameof(WorkbenchStrings.SiteForTitle),
+            nameof(WorkbenchStrings.SiteForDescription),
+            BitIconName.Robot,
+            typeof(ForHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitAccordion", "BitIcon", "BitLink"],
+            nameof(WorkbenchStrings.SiteForCaption))
+        {
+            Switches = [new(SitePageHost.PageSwitch, nameof(WorkbenchStrings.SiteSwitchPage), [.. SitePageHost.ForPages.Select(page => new WorkbenchPageSwitchOption(page.Value, page.TextKey))])]
+        },
+        new(SitePageHost.TrustKey,
+            nameof(WorkbenchStrings.SiteTrustTitle),
+            nameof(WorkbenchStrings.SiteTrustDescription),
+            BitIconName.Shield,
+            typeof(TrustHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitIcon", "BitLink"],
+            nameof(WorkbenchStrings.SiteTrustCaption)),
+        new(SitePageHost.AboutKey,
+            nameof(WorkbenchStrings.SiteAboutTitle),
+            nameof(WorkbenchStrings.SiteAboutDescription),
+            BitIconName.Info,
+            typeof(AboutHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitText"],
+            nameof(WorkbenchStrings.SiteAboutCaption)),
+        new(SitePageHost.ReleasesKey,
+            nameof(WorkbenchStrings.SiteReleasesTitle),
+            nameof(WorkbenchStrings.SiteReleasesDescription),
+            BitIconName.ProductRelease,
+            typeof(ReleasesHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitTag", "BitLink", "BitButton"],
+            nameof(WorkbenchStrings.SiteReleasesCaption))
+        {
+            Switches =
+            [
+                new(SitePageHost.PageSwitch, nameof(WorkbenchStrings.SiteSwitchPage),
+                [
+                    new(SitePageHost.EveryVersionPage, nameof(WorkbenchStrings.SiteReleasesEvery)),
+                    new(SitePageHost.ReleasePage, nameof(WorkbenchStrings.SiteReleasesRelease)),
+                    new(SitePageHost.PrereleasePage, nameof(WorkbenchStrings.SiteReleasesPrerelease))
+                ])
+            ]
+        },
+        new(SitePageHost.TermsKey,
+            nameof(WorkbenchStrings.SiteTermsTitle),
+            nameof(WorkbenchStrings.SiteTermsDescription),
+            BitIconName.EntityExtraction,
+            typeof(TermsHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitCard", "BitText", "BitLink"],
+            nameof(WorkbenchStrings.SiteTermsCaption)),
+        new(SitePageHost.OpenSourceLicensesKey,
+            nameof(WorkbenchStrings.SiteLicensesTitle),
+            nameof(WorkbenchStrings.SiteLicensesDescription),
+            BitIconName.OpenSource,
+            typeof(OpenSourceLicensesHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitCard", "BitTag", "BitLink"],
+            nameof(WorkbenchStrings.SiteLicensesCaption)),
+        new(SitePageHost.NotFoundKey,
+            nameof(WorkbenchStrings.SiteNotFoundTitle),
+            nameof(WorkbenchStrings.SiteNotFoundDescription),
+            BitIconName.Unknown,
+            typeof(SiteNotFoundHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton"],
+            nameof(WorkbenchStrings.SiteNotFoundCaption)),
+        // The old home page whole, in no menu: for search engines and a link the team hands out.
+        new(SitePageHost.ContentsKey,
+            nameof(WorkbenchStrings.SiteContentsTitle),
+            nameof(WorkbenchStrings.SiteContentsDescription),
+            BitIconName.PageList,
+            typeof(ContentsHost),
+            nameof(WorkbenchStrings.CategoryBitFabric),
+            ["BitButton", "BitModal", "BitAccordion", "BitLink"],
+            nameof(WorkbenchStrings.SiteContentsCaption)),
         // The app's growth page (bitfabric-internal/specs/growth.md), rendered from Client.Core on made-up sample worlds,
         // counted the way the server counts (Components/Pages/Growth/Data).
         new("growth",

@@ -14,7 +14,7 @@
         position: fixed;
         z-index: 600;
         inset-inline: 12px 84px;
-        bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        bottom: max(20px, var(--lp-inset-bottom));
         display: flex;
         align-items: center;
         justify-content: center;

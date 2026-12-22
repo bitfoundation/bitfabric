@@ -5,12 +5,12 @@
 %corner {
     position: fixed;
     z-index: 1000;
-    inset-inline-start: max(16px, env(safe-area-inset-left, 0px));
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    inset-inline-start: max(16px, var(--lp-inset-left));
+    bottom: max(16px, var(--lp-inset-bottom));
 
     // The start is the right edge in a right-to-left page, so the card clears that edge's safe area.
     &:dir(rtl) {
-        inset-inline-start: max(16px, env(safe-area-inset-right, 0px));
+        inset-inline-start: max(16px, var(--lp-inset-right));
     }
 }
 

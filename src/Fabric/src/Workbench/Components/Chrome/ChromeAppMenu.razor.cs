@@ -66,6 +66,14 @@ public partial class ChromeAppMenu
         NavigationManager.NavigateTo(Shell.PageUrl("settings", "#settings"));
     }
 
+    private void GoToMyTenants()
+    {
+        showTenants = false;
+        chromeStore.OpenMenu(false);
+
+        NavigationManager.NavigateTo(Shell.PageUrl("my-tenants", "#manage-my-tenants"));
+    }
+
     private void AskToSignOut()
     {
         chromeStore.OpenMenu(false);

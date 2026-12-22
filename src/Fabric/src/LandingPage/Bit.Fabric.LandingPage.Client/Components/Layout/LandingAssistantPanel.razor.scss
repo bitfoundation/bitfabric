@@ -20,7 +20,7 @@
         --bit-Button-icon-size: 1.5rem;
 
         @include lt-md {
-            bottom: 4rem;
+            bottom: calc(4rem + #{$bit-env-inset-bottom});
             inset-inline-end: 1rem;
         }
 

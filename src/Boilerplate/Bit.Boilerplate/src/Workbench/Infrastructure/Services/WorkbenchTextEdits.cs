@@ -3,19 +3,26 @@ using System.Security;
 using System.Globalization;
 using System.Resources;
 using System.Text.RegularExpressions;
+using Boilerplate.LandingPage.Client.Resources;
+using Boilerplate.LandingPage.Client.Components.Pages.Minimal;
 
 namespace Boilerplate.Workbench.Infrastructure.Services;
 
 /// <summary>
-/// Saves texts changed in Edit text mode into the WorkbenchStrings or AppStrings resx files of each culture, and keeps them
-/// in memory, so pages show them before a restart picks up the resx.
+/// Saves texts changed in Edit text mode into the resx files of each culture they come from (WorkbenchStrings, AppStrings or
+/// one of the landing page's), and keeps them in memory, so pages show them before a restart picks up the resx.
 /// </summary>
 public sealed partial class WorkbenchTextEdits
 {
-    private static readonly Dictionary<string, Type> resources = new()
+    private static readonly string landingPageFolder = Path.Combine("..", "LandingPage", "Boilerplate.LandingPage.Client");
+
+    // Each resource with its resx folder, from this project's folder
+    private static readonly Dictionary<string, (Type Type, string Folder)> resources = new()
     {
-        [nameof(WorkbenchStrings)] = typeof(WorkbenchStrings),
-        [nameof(AppStrings)] = typeof(AppStrings)
+        [nameof(WorkbenchStrings)] = (typeof(WorkbenchStrings), "Resources"),
+        [nameof(AppStrings)] = (typeof(AppStrings), Path.Combine("..", "Shared", "Resources")),
+        [nameof(LandingStrings)] = (typeof(LandingStrings), Path.Combine(landingPageFolder, "Resources")),
+        [nameof(MinimalStrings)] = (typeof(MinimalStrings), Path.Combine(landingPageFolder, "Components", "Pages", "Minimal"))
     };
 
     [AutoInject] private IConfiguration configuration = default!;
@@ -36,10 +43,10 @@ public sealed partial class WorkbenchTextEdits
     /// <summary>An entry's text in every supported culture, with the texts saved since startup.</summary>
     public WorkbenchTextTranslation[] Translations(string resource, string key)
     {
-        if (resources.TryGetValue(resource, out var type) is false)
+        if (resources.TryGetValue(resource, out var entry) is false)
             return [];
 
-        var manager = new ResourceManager(type);
+        var manager = new ResourceManager(entry.Type);
 
         return [.. CultureInfoManager.SupportedCultures.Select(supported =>
         {
@@ -58,7 +65,7 @@ public sealed partial class WorkbenchTextEdits
         var placeholders = PlaceholdersOf(value);
         var original = edited.TryGetValue((resource, CultureInfoManager.DefaultCulture.Name, key), out var edit)
             ? edit
-            : resources.TryGetValue(resource, out var type) ? new ResourceManager(type).GetString(key, CultureInfoManager.DefaultCulture) : null;
+            : resources.TryGetValue(resource, out var entry) ? new ResourceManager(entry.Type).GetString(key, CultureInfoManager.DefaultCulture) : null;
 
         if (original is null)
             return placeholders is not null;
@@ -119,12 +126,12 @@ public sealed partial class WorkbenchTextEdits
     /// <summary>The neutral resx that holds a resource's key, or that a new key goes into.</summary>
     private static string? NeutralFile(string projectFolder, string resource, string key)
     {
-        return resource switch
-        {
-            nameof(WorkbenchStrings) => Path.Combine(projectFolder, "Resources", $"{resource}.resx"),
-            nameof(AppStrings) => AppStringsFile(Path.GetFullPath(Path.Combine(projectFolder, "..", "Shared")), key),
-            _ => null
-        };
+        if (resources.TryGetValue(resource, out var entry) is false)
+            return null;
+
+        var folder = Path.GetFullPath(Path.Combine(projectFolder, entry.Folder));
+
+        return resource is nameof(AppStrings) ? AppStringsFile(Path.GetDirectoryName(folder)!, key) : Path.Combine(folder, $"{resource}.resx");
     }
 
     /// <summary>

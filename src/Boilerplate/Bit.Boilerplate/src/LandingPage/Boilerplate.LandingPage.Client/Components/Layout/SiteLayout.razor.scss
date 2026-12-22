@@ -4,7 +4,7 @@
     justify-content: space-between;
     gap: 16px;
     min-height: var(--lp-nav-height);
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: var(--lp-inset-top);
 }
 
 .site-brand {
@@ -32,7 +32,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px 24px;
-    padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px));
+    padding-block: 28px calc(28px + var(--lp-inset-bottom));
     border-top: 1px solid var(--lp-line);
     color: var(--lp-fg-muted);
     font-size: .875rem;

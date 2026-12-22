@@ -21,12 +21,14 @@ public static partial class Program
             // Wins over Client.Core's, which only tries to add one: a view's accent color comes from its own store, not the browser.
             services.AddSingleton(new BitAccentColorConfig { Persistence = BitAccentColorPersistence.None, FirstPaintStrategy = BitAccentColorFirstPaintStrategy.None });
             services.AddClientCoreProjectServices(configuration);
-            // Each view's own, as the sign-in page's switch picks whether Google's button draws (See SignInHost).
+            // Each view's own, as the sign-in page's switch picks whether Google's button draws (See SignInHost), and as the app's
+            // links to the site name the Workbench's address, so the view opens them on its own pages (See PreviewPage).
             services.AddScoped(sp =>
             {
                 ClientCoreSettings settings = new();
                 configuration.Bind(settings);
                 settings.GoogleClientId = WorkbenchOneTapSignIn.PlaceholderGoogleClientId;
+                settings.LandingPageUrl = new Uri(sp.GetRequiredService<NavigationManager>().BaseUri);
                 return settings;
             });
 

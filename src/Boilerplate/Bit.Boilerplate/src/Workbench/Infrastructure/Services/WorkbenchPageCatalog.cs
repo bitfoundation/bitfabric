@@ -526,7 +526,7 @@ public static class WorkbenchPageCatalog
             nameof(WorkbenchStrings.LandingMinimalTitle),
             nameof(WorkbenchStrings.LandingMinimalDescription),
             BitIconName.Globe,
-            typeof(MinimalLandingPage),
+            typeof(MinimalHost),
             nameof(WorkbenchStrings.CategoryLandingPages),
             ["BitTextField", "BitCheckbox", "BitPanel"],
             nameof(WorkbenchStrings.LandingMinimalCaption))
@@ -534,10 +534,10 @@ public static class WorkbenchPageCatalog
             HasAppShell = false,
             Switches =
             [
-                new("consent", nameof(WorkbenchStrings.LandingSwitchConsent),
+                new(WorkbenchLandingConsent.Switch, nameof(WorkbenchStrings.LandingSwitchConsent),
                 [
                     new("decided", nameof(WorkbenchStrings.LandingConsentDecided)),
-                    new("first-visit", nameof(WorkbenchStrings.LandingConsentFirstVisit))
+                    new(WorkbenchLandingConsent.FirstVisit, nameof(WorkbenchStrings.LandingConsentFirstVisit))
                 ])
             ]
         }

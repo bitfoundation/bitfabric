@@ -5427,4 +5427,163 @@
     <data name="SignInSurfaceDialog" xml:space="preserve">
         <value>پنجره</value>
     </data>
+    <data name="SitePricingTitle" xml:space="preserve">
+        <value>قیمت‌ها</value>
+    </data>
+    <data name="SitePricingDescription" xml:space="preserve">
+        <value>صفحهٔ قیمت‌های bitfabric.co: پلن‌ها، اینکه پول بابت چه چیزی است، نمونه‌هایی از اینکه چه کسی چه می‌پردازد، آنچه به دیگران می‌پردازید و سؤال‌هایی که مردم می‌پرسند.</value>
+    </data>
+    <data name="SitePricingCaption" xml:space="preserve">
+        <value>چه می‌پردازید، و به چه کسی</value>
+    </data>
+    <data name="SiteCompareTitle" xml:space="preserve">
+        <value>مقایسه‌ها</value>
+    </data>
+    <data name="SiteCompareDescription" xml:space="preserve">
+        <value>صفحهٔ مقایسهٔ bitfabric.co و صفحهٔ آن برای هر محصولی که bit Fabric با آن مقایسه می‌شود: اول جواب، بعد یک جدول، هزینه‌ها، سؤال‌ها و منبع پشت هر عدد.</value>
+    </data>
+    <data name="SiteCompareCaption" xml:space="preserve">
+        <value>bit Fabric، کنار بقیه</value>
+    </data>
+    <data name="SiteForTitle" xml:space="preserve">
+        <value>AI agentها</value>
+    </data>
+    <data name="SiteForDescription" xml:space="preserve">
+        <value>صفحهٔ AI agentهای bitfabric.co و صفحهٔ آن برای هر agent و مدلی که پروژه برایش آماده است: آنچه agent در پروژه پیدا می‌کند، چطور شروع کنید، چقدر هزینه دارد و منبع‌ها.</value>
+    </data>
+    <data name="SiteForCaption" xml:space="preserve">
+        <value>آماده برای AI شما</value>
+    </data>
+    <data name="SiteTrustTitle" xml:space="preserve">
+        <value>اعتماد</value>
+    </data>
+    <data name="SiteTrustDescription" xml:space="preserve">
+        <value>صفحهٔ اعتماد bitfabric.co: چه کسی bit Fabric را می‌سازد، چه چیزی از پروژه هرگز به آن نمی‌رسد، همه‌چیزِ شما کجا می‌ماند، اگر متوقف شود چه می‌شود و چطور همهٔ این‌ها را بررسی کنید.</value>
+    </data>
+    <data name="SiteTrustCaption" xml:space="preserve">
+        <value>آنچه هرگز نمی‌بینیم</value>
+    </data>
+    <data name="SiteAboutTitle" xml:space="preserve">
+        <value>دربارهٔ bit Fabric</value>
+    </data>
+    <data name="SiteAboutDescription" xml:space="preserve">
+        <value>صفحهٔ «درباره»ی bitfabric.co: معنای اسم، اصولی که bit Fabric بر آن‌ها ساخته شده و اینکه چه کسی آن را می‌سازد.</value>
+    </data>
+    <data name="SiteAboutCaption" xml:space="preserve">
+        <value>چرا اسمش bit Fabric است</value>
+    </data>
+    <data name="SiteTermsTitle" xml:space="preserve">
+        <value>شرایط</value>
+    </data>
+    <data name="SiteTermsDescription" xml:space="preserve">
+        <value>اطلاعیهٔ حریم خصوصی و شرایط استفادهٔ bitfabric.co، همان یک صفحه در هر دو نشانی‌اش، در همهٔ زبان‌ها به انگلیسی.</value>
+    </data>
+    <data name="SiteTermsCaption" xml:space="preserve">
+        <value>داده‌های شما و حقوق شما</value>
+    </data>
+    <data name="SiteReleasesTitle" xml:space="preserve">
+        <value>یادداشت‌های انتشار</value>
+    </data>
+    <data name="SiteReleasesDescription" xml:space="preserve">
+        <value>صفحهٔ نسخه‌های bitfabric.co: همهٔ نسخه‌ها، تازه‌ترین اول، و برای هر نسخه صفحه‌ای با آنچه برایتان دارد، روی یادداشت‌های نمونه.</value>
+    </data>
+    <data name="SiteReleasesCaption" xml:space="preserve">
+        <value>آنچه هر نسخه برایتان دارد</value>
+    </data>
+    <data name="SiteLicensesTitle" xml:space="preserve">
+        <value>مجوزهای open source</value>
+    </data>
+    <data name="SiteLicensesDescription" xml:space="preserve">
+        <value>صفحهٔ مجوزهای bitfabric.co: نرم‌افزارهای open source که اپ‌ها با آن‌ها ساخته شده‌اند و مجوز هر کدام.</value>
+    </data>
+    <data name="SiteLicensesCaption" xml:space="preserve">
+        <value>ساخته‌شده روی open source</value>
+    </data>
+    <data name="SiteNotFoundTitle" xml:space="preserve">
+        <value>صفحه پیدا نشد</value>
+    </data>
+    <data name="SiteNotFoundDescription" xml:space="preserve">
+        <value>صفحهٔ bitfabric.co برای نشانی‌ای که ندارد، با راه برگشت به صفحهٔ اصلی.</value>
+    </data>
+    <data name="SiteNotFoundCaption" xml:space="preserve">
+        <value>این‌جا چیزی نیست، و این راه برگشت است</value>
+    </data>
+    <data name="SiteContentsTitle" xml:space="preserve">
+        <value>همه‌چیز در یک صفحه</value>
+    </data>
+    <data name="SiteContentsDescription" xml:space="preserve">
+        <value>صفحهٔ فهرست مطالب bitfabric.co: صفحهٔ اصلی همان‌طور که بود، با همهٔ بخش‌هایش، در هیچ منویی، برای موتورهای جست‌وجو و برای لینکی که تیم به کسی می‌دهد.</value>
+    </data>
+    <data name="SiteContentsCaption" xml:space="preserve">
+        <value>همه‌چیز دربارهٔ bit Fabric</value>
+    </data>
+    <data name="SiteSwitchPage" xml:space="preserve">
+        <value>صفحه</value>
+    </data>
+    <data name="SiteCompareHub" xml:space="preserve">
+        <value>همهٔ مقایسه‌ها</value>
+    </data>
+    <data name="SiteCompareLovable" xml:space="preserve">
+        <value>Lovable</value>
+    </data>
+    <data name="SiteCompareBolt" xml:space="preserve">
+        <value>Bolt</value>
+    </data>
+    <data name="SiteCompareBase44" xml:space="preserve">
+        <value>Base44</value>
+    </data>
+    <data name="SiteCompareReplit" xml:space="preserve">
+        <value>Replit</value>
+    </data>
+    <data name="SiteCompareV0" xml:space="preserve">
+        <value>v0</value>
+    </data>
+    <data name="SiteCompareEmptyProject" xml:space="preserve">
+        <value>یک AI agent روی یک پروژهٔ خالی</value>
+    </data>
+    <data name="SiteCompareStarterKits" xml:space="preserve">
+        <value>starter kitها</value>
+    </data>
+    <data name="SiteForHub" xml:space="preserve">
+        <value>همهٔ agentها</value>
+    </data>
+    <data name="SiteForCopilot" xml:space="preserve">
+        <value>GitHub Copilot</value>
+    </data>
+    <data name="SiteForCodex" xml:space="preserve">
+        <value>Codex</value>
+    </data>
+    <data name="SiteForClaudeCode" xml:space="preserve">
+        <value>Claude Code</value>
+    </data>
+    <data name="SiteForGeminiCli" xml:space="preserve">
+        <value>Gemini CLI</value>
+    </data>
+    <data name="SiteForAntigravity" xml:space="preserve">
+        <value>Antigravity</value>
+    </data>
+    <data name="SiteForCursor" xml:space="preserve">
+        <value>Cursor</value>
+    </data>
+    <data name="SiteForJunie" xml:space="preserve">
+        <value>Junie</value>
+    </data>
+    <data name="SiteForWindsurf" xml:space="preserve">
+        <value>Windsurf (Devin Desktop)</value>
+    </data>
+    <data name="SiteForLocalModels" xml:space="preserve">
+        <value>مدل‌های محلی</value>
+    </data>
+    <data name="SiteForChineseModels" xml:space="preserve">
+        <value>مدل‌های چینی</value>
+    </data>
+    <data name="SiteReleasesEvery" xml:space="preserve">
+        <value>همهٔ نسخه‌ها</value>
+    </data>
+    <data name="SiteReleasesRelease" xml:space="preserve">
+        <value>یک نسخهٔ نهایی</value>
+    </data>
+    <data name="SiteReleasesPrerelease" xml:space="preserve">
+        <value>یک پیش‌انتشار</value>
+    </data>
 </root>

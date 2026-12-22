@@ -9,23 +9,28 @@
 @{
     var isPreview = HttpContext.Request.Path.StartsWithSegments("/preview");
     var scenario = isPreview ? WorkbenchScenario.Parse(HttpContext.Request.QueryString.Value) : null;
-    // By the preset's name: a plain "light" or "dark" is bit's own theme, not the project's.
+    // A landing page wears bit's own theme, a plain "light" or "dark", as its site does, and not the project's.
+    var hasAppTheme = isPreview is false || WorkbenchPageCatalog.Find(HttpContext.Request.Path.Value!.Split('/')[^1])?.HasAppShell is not false;
+    var (lightTheme, darkTheme) = hasAppTheme ? (AppThemePresets.Light, AppThemePresets.Dark) : (BitThemePresets.Light, BitThemePresets.Dark);
+    var designSystem = hasAppTheme ? scenario?.DesignSystem ?? AppDesignSystems.Current : null;
+    var pickedTheme = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
     var themePreference = scenario is not null
         ? scenario.Theme switch
         {
-            WorkbenchThemeMode.Light => AppThemePresets.Light,
-            WorkbenchThemeMode.Dark => AppThemePresets.Dark,
-            _ => HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName] ?? BitThemePresets.System
+            WorkbenchThemeMode.Light => lightTheme,
+            WorkbenchThemeMode.Dark => darkTheme,
+            _ when pickedTheme is null or BitThemePresets.System => BitThemePresets.System,
+            _ => pickedTheme.EndsWith("dark", StringComparison.OrdinalIgnoreCase) ? darkTheme : lightTheme
         }
-        : HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
+        : pickedTheme;
     var themeOptions = new BitThemeSsrOptions
     {
         Persist = isPreview is false,
         PersistCookie = isPreview is false,
         ViewTransition = isPreview is false,
         ThemeColorMeta = isPreview is false,
-        LightTheme = AppThemePresets.Light,
-        DarkTheme = AppThemePresets.Dark,
+        LightTheme = lightTheme,
+        DarkTheme = darkTheme,
         PersistedThemePair = isPreview ? null : HttpContext.Request.Cookies[BitThemeCookie.PairCookieName]
     };
     var rootAttributes = new Dictionary<string, object>(BitThemeSsr.BuildRootThemeAttributeMap(themePreference, themeOptions));
@@ -40,8 +45,8 @@
 <!DOCTYPE html>
 <html lang="@CultureInfo.CurrentUICulture.Name"
       dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : null)"
-      data-design-system="@((scenario?.DesignSystem ?? AppDesignSystems.Current).Key)"
-      bit-icons="@((scenario?.DesignSystem ?? AppDesignSystems.Current).IconSet)"
+      data-design-system="@designSystem?.Key"
+      bit-icons="@designSystem?.IconSet"
       style="@insetStyle"
       data-wb-motion="@(scenario?.ReducedMotion is true ? "reduce" : null)"
       data-wb-vision="@scenario?.Vision?.ToString().ToLowerInvariant()"

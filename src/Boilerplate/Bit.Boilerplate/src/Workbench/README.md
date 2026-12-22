@@ -7,10 +7,10 @@ data can be in. It also makes the screenshots the App Store, Google Play and the
 where an agent shows how its long tasks, like a first deployment or a new feature, are going and asks you what it needs.
 
 It starts with pages made by the bit platform team, such as an AI assistant and the Theme page with this app's design
-system, next to a copy of this app's own Settings page and of one of the landing page's samples, and fills up with this
-project's own pages as they are designed. Its demo, [workbench.bitfabric.co](https://workbench.bitfabric.co), shows more:
-every design system bit Boilerplate offers, side by side on the Theme page, pages and boards about made-up businesses,
-and sample Progress tasks.
+system, next to this app's own pages and one of the landing page's samples, and fills up with this project's own pages
+as they are designed. Its demo, [workbench.bitfabric.co](https://workbench.bitfabric.co), shows more: every design
+system bit Boilerplate offers, side by side on the Theme page, pages and boards about made-up businesses, and sample
+Progress tasks.
 
 ## Run it
 

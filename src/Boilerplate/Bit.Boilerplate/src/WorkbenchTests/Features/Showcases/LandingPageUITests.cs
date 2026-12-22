@@ -7,13 +7,13 @@ public class LandingPageUITests : ShowcaseUITest
     private const string PageKey = "landing-minimal";
     private const string Email = "ada@example.com";
 
-    private ILocator Heading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.NotchHeroTitle, Level = 1, Exact = true });
+    private ILocator Heading => View().GetByRole(AriaRole.Heading, new() { Name = MinimalStrings.HeroTitle, Level = 1, Exact = true });
 
-    private ILocator Submit => ViewButton(WorkbenchStrings.NotchJoinSubmit);
+    private ILocator Submit => ViewButton(MinimalStrings.JoinSubmit);
 
     private ILocator Consent => View().Locator(".lp-consent");
 
-    private ILocator Joined => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.LandingWaitlistDoneTitle, Exact = true });
+    private ILocator Joined => View().GetByRole(AriaRole.Heading, new() { Name = LandingStrings.WaitlistDoneTitle, Exact = true });
 
     [TestMethod]
     public async Task TheLandingPage_Should_OpenWithoutTheAppShellOrTheConsentBannerOnceDecided()
@@ -23,6 +23,23 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Heading).ToBeVisibleAsync();
         await Expect(View().Locator(".main-container, .nav-bar")).ToHaveCountAsync(0);
         await Expect(Consent).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task TheLandingPage_Should_WearItsSitesDarkThemeBelowTheDevicesStatusBar()
+    {
+        await OpenWorkbench(PageKey, "?theme=dark&culture=fa-IR");
+
+        var submit = View().GetByRole(AriaRole.Button, new() { Name = InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.JoinSubmit)), Exact = true });
+
+        // The site's dark text on its light button; the app's design system makes it white there.
+        await Expect(submit).ToHaveCSSAsync("color", "rgb(20, 20, 20)");
+        await Expect(View().Locator(".lp-lang-suggestion")).ToBeHiddenAsync();
+
+        var statusBar = await View().Locator(".status-bar").BoundingBoxAsync();
+        var brand = await View().Locator(".lp-nav-brand").BoundingBoxAsync();
+
+        Assert.IsGreaterThanOrEqualTo(statusBar!.Y + statusBar.Height, brand!.Y);
     }
 
     [TestMethod]
@@ -40,24 +57,29 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(footer).ToBeInViewportAsync();
         await Expect(View().Locator(".lp-nav")).ToBeInViewportAsync();
 
-        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.NotchNavJoin, Exact = true }));
+        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Link, new() { Name = MinimalStrings.NavJoin, Exact = true }));
 
-        await Expect(View().GetByLabel(AppStrings.Email)).ToBeInViewportAsync();
+        await Expect(View().GetByLabel(LandingStrings.WaitlistEmailLabel)).ToBeInViewportAsync();
     }
 
     [TestMethod]
-    public async Task JoiningTheWaitlist_Should_AskForAValidEmailAndThenConfirm()
+    public async Task JoiningTheWaitlist_Should_AskForAValidEmailThenConfirmAndOfferToShare()
     {
+        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
+
         await OpenWorkbench(PageKey);
 
         await Press(Submit);
-        await Expect(View().GetByText(WorkbenchStrings.LandingWaitlistInvalidEmail, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByText(LandingStrings.WaitlistInvalidEmail, new() { Exact = true })).ToBeVisibleAsync();
 
-        await View().GetByLabel(AppStrings.Email).FillAsync(Email);
+        await View().GetByLabel(LandingStrings.WaitlistEmailLabel).FillAsync(Email);
         await Press(Submit);
 
         await Expect(Joined).ToBeVisibleAsync();
         await Expect(View().GetByText(Email)).ToBeVisibleAsync();
+
+        await Press(ViewButton(LandingStrings.ShareCopyLink));
+        await Expect(ViewButton(LandingStrings.ShareLinkCopied)).ToBeVisibleAsync();
     }
 
     [TestMethod]
@@ -65,10 +87,10 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey, "?data=error");
 
-        await View().GetByLabel(AppStrings.Email).FillAsync(Email);
+        await View().GetByLabel(LandingStrings.WaitlistEmailLabel).FillAsync(Email);
         await Press(Submit);
 
-        await Expect(View().GetByText(AppStrings.SomethingWentWrong, new() { Exact = true }).Filter(new() { Visible = true })).ToBeVisibleAsync();
+        await Expect(View().GetByText(LandingStrings.WaitlistFailed, new() { Exact = true }).Filter(new() { Visible = true })).ToBeVisibleAsync();
 
         await Press(Submit);
 
@@ -76,19 +98,19 @@ public class LandingPageUITests : ShowcaseUITest
     }
 
     [TestMethod]
-    public async Task TheDemosLine_Should_StayAfterAReload()
+    public async Task AQuestionInTheChat_Should_GetTheSampleAnswer()
     {
-        const string line = "Rain all day, and a good book.";
-
         await OpenWorkbench(PageKey);
 
-        await View().GetByLabel(WorkbenchStrings.NotchDemoFieldLabel).FillAsync(line);
-        await Press(ViewButton(WorkbenchStrings.NotchDemoSave));
-        await Expect(View().GetByText(WorkbenchStrings.NotchDemoSaved, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(ViewButton(LandingStrings.ChatOpen));
+        await View().GetByPlaceholder(LandingStrings.ChatPlaceholder).FillAsync("Does it work offline?");
+        await View().GetByPlaceholder(LandingStrings.ChatPlaceholder).PressAsync("Enter");
 
-        await ReloadTheView();
+        await Expect(View().GetByText(WorkbenchStrings.LandingChatSampleAnswer)).ToBeVisibleAsync();
+        await Expect(View().Locator(".lp-chat-bubble")).ToBeHiddenAsync();
 
-        await Expect(View().GetByText(line, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(ViewButton(LandingStrings.ChatClose));
+        await Expect(View().Locator(".lp-chat-bubble")).ToBeVisibleAsync();
     }
 
     [TestMethod]
@@ -96,11 +118,11 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey);
 
-        await Press(ViewButton(AppStrings.PrivacySettings));
+        await Press(ViewButton(LandingStrings.PrivacySettings));
 
-        await Expect(Consent.GetByText(WorkbenchStrings.LandingConsentAnalytics, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(Consent.GetByText(LandingStrings.ConsentAnalytics, new() { Exact = true })).ToBeVisibleAsync();
 
-        await Press(Consent.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.LandingConsentSave, Exact = true }));
+        await Press(Consent.GetByRole(AriaRole.Button, new() { Name = LandingStrings.ConsentSave, Exact = true }));
 
         await Expect(Consent).ToHaveCountAsync(0);
     }
@@ -110,7 +132,7 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey, "?sw-consent=first-visit");
 
-        await Press(Consent.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.LandingConsentAccept, Exact = true }));
+        await Press(Consent.GetByRole(AriaRole.Button, new() { Name = LandingStrings.ConsentAccept, Exact = true }));
 
         await Expect(Consent).ToHaveCountAsync(0);
     }
@@ -120,7 +142,7 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey);
 
-        await Press(View().Locator(".lp-footer").GetByRole(AriaRole.Link, new() { Name = AppStrings.Terms, Exact = true }));
+        await Press(View().Locator(".lp-footer").GetByRole(AriaRole.Link, new() { Name = LandingStrings.Terms, Exact = true }));
 
         await Expect(View().GetByText(WorkbenchStrings.LandingMissingPage, new() { Exact = true }).First).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"/pages/{PageKey}"));
@@ -132,12 +154,36 @@ public class LandingPageUITests : ShowcaseUITest
     {
         await OpenWorkbench(PageKey, "?device=desktop-1536");
 
-        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = "English US", Exact = true }));
+        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = "English", Exact = true }));
         await Press(View().GetByRole(AriaRole.Menuitem, new() { Name = "فارسی", Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex("culture=fa-IR"));
         await WaitForViews();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.NotchHeroTitle)), Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)), Level = 1, Exact = true })).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task TheLanguageButton_Should_GoBackToTheDefaultLanguage()
+    {
+        await OpenWorkbench(PageKey, "?device=desktop-1536&culture=fa-IR");
+
+        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = "فارسی", Exact = true }));
+        await Press(View().GetByRole(AriaRole.Menuitem, new() { Name = "English", Exact = true }));
+
+        await Expect(Page).Not.ToHaveURLAsync(new Regex("culture="));
+        await WaitForViews();
+        await Expect(Heading).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task TheThemeButton_Should_ChangeTheViewsTheme()
+    {
+        await OpenWorkbench(PageKey, "?device=desktop-1536&theme=light");
+
+        await Press(View().Locator(".lp-nav").GetByRole(AriaRole.Button, new() { Name = LandingStrings.SwitchToDark, Exact = true }));
+
+        await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark$"));
     }
 }

@@ -40,11 +40,11 @@
             <section class="nav-bar app-bottom-bar">
                 <BitNavBar FullWidth TItem="BitNavBarOption">
                     @* As the app's NavBar: what it costs, what a project comes with, and what bit Fabric promises *@
-                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@PageUrl("app-pricing", "#pricing")" />
+                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@PageUrl(SitePageHost.PricingKey, "#pricing")" />
 
                     <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Features)]" IconName="@BitIconName.Puzzle" Url="@PageUrl(SitePageHost.FeaturesKey, "#features")" />
 
-                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Trust)]" IconName="@BitIconName.Shield" Url="@PageUrl("app-trust", "#trust")" />
+                    <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Trust)]" IconName="@BitIconName.Shield" Url="@PageUrl(SitePageHost.TrustKey, "#trust")" />
                 </BitNavBar>
             </section>
         </main>

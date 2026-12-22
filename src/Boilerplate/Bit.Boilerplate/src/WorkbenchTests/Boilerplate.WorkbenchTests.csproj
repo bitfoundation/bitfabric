@@ -37,6 +37,8 @@
         <Using Include="Bit.Blex" />
         <Using Include="Bit.BlazorUI" />
         <Using Include="Boilerplate.Client.Core.Infrastructure.Services" />
+        <Using Include="Boilerplate.LandingPage.Client.Resources" />
+        <Using Include="Boilerplate.LandingPage.Client.Components.Pages.Minimal" />
         <Using Include="Boilerplate.Workbench.Resources" />
         <Using Include="Boilerplate.Workbench.Components.Shell" />
         <Using Include="Boilerplate.Workbench.Infrastructure.Models" />
