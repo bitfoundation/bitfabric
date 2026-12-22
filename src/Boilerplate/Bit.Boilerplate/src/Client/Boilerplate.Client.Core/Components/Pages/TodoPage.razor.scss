@@ -13,41 +13,25 @@ section {
         max-width: 45rem;
     }
 
-    .todo-header {
-        @include lt-sm {
-            gap: 0 !important;
-            position: relative;
-            align-items: flex-start !important;
-            flex-direction: column-reverse !important;
-        }
-    }
-
     .todo-search {
         width: 192px;
 
         @include lt-sm {
+            order: -1;
             width: 100%;
-        }
-    }
-
-    .todo-sort {
-        @include lt-sm {
-            bottom: 0;
-            position: absolute;
-            inset-inline-end: 0;
         }
     }
 
     .todo-list {
         background-color: $bit-color-background-secondary;
-        height: calc(#{$bit-env-height-available} - 14rem);
+        height: calc(#{$bit-env-height-available} - 14.5rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
 
         @include lt-md {
-            height: calc(#{$bit-env-height-available} - 17rem);
+            height: calc(#{$bit-env-height-available} - 19.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
         }
 
         @include lt-sm {
-            height: calc(#{$bit-env-height-available} - 18rem);
+            height: calc(#{$bit-env-height-available} - 22.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem));
         }
     }
 }

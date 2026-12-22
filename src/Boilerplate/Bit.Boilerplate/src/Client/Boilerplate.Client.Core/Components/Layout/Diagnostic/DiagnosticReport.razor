@@ -6,16 +6,19 @@
 
 @if (Embedded is false)
 {
-    @* PageTitle only: the heading below already says Diagnostic, and Title would put it in the header a second time. *@
-    <AppPageData PageTitle="@Localizer[nameof(AppStrings.DiagnosticPageTitle)]"
+    <AppPageData Title="@Localizer[nameof(AppStrings.DiagnosticPageTitle)]"
                  Description="@Localizer[nameof(AppStrings.DiagnosticPageDescription)]" />
 }
 
-<BitStack Gap="1rem" AutoHeight Padding="1rem" Style="max-width:60rem;margin-inline:auto">
+<BitStack Gap="1rem" AutoHeight Padding="@(Embedded ? "1rem" : null)" Style="max-width:60rem;margin-inline:auto">
 
     <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" Gap="0.5rem">
-        <BitIcon Size="BitSize.Large" Color="BitColor.Info" IconName="@BitIconName.DiagnosticDataViewerApp" />
-        <BitText Typography="BitTypography.H6">Diagnostic</BitText>
+        @* On its own page the header already says it. *@
+        @if (Embedded)
+        {
+            <BitIcon Size="BitSize.Large" Color="BitColor.Info" IconName="@BitIconName.DiagnosticDataViewerApp" />
+            <BitText Typography="BitTypography.H6">@Localizer[nameof(AppStrings.DiagnosticPageTitle)]</BitText>
+        }
         <BitSpacer />
         @*#if (signalR == true)*@
         @* The same report over the socket rather than http, replacing what is on screen: the two are near identical,

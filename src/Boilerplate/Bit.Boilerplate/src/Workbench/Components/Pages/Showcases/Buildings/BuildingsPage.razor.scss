@@ -31,7 +31,8 @@
     align-items: center;
 
     ::deep .search {
-        width: 16rem;
+        width: 20rem;
+        max-width: 100%;
     }
 }
 
@@ -53,7 +54,7 @@
         // A set height, so the list scrolls inside its pane and loads more rows as it does.
         .list-pane,
         .map-pane {
-            height: calc(#{$bit-env-height-available} - 18rem);
+            height: calc(#{$bit-env-height-available} - 18rem - var(--app-chat-button-room, 0rem));
         }
 
         .list-pane {
@@ -137,15 +138,18 @@
     flex-direction: column;
 
     .name {
-        overflow: hidden;
         font-weight: 600;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        white-space: normal;
     }
 
     .city {
         font-size: 12px;
         color: $bit-color-foreground-secondary;
+    }
+
+    .facts {
+        gap: 0.75rem;
+        display: flex;
     }
 }
 
@@ -223,10 +227,16 @@
     filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
 }
 
+// Leaflet's own white background is stronger than the map's.
+.map-pane ::deep .leaflet-control-attribution {
+    background-color: $bit-color-background-primary;
+}
+
 .map-hint {
     left: 0.75rem;
     right: 0.75rem;
-    bottom: 0.75rem;
+    // Above the map's credit.
+    bottom: 1.75rem;
     z-index: 500;
     gap: 0.5rem;
     display: flex;

@@ -147,13 +147,13 @@
     <value>هنگام ورود از طریق سرویس خارجی خطای ناشناخته رخ داده است</value>
   </data>
     <data name="UpdateConcurrencyException" xml:space="preserve">
-    <value>رکورد توسط یک کاربر دیگر پس از دریافت داده های اصلی تغییر یافته است. عملیات لغو شد.</value>
+    <value>رکورد توسط یک کاربر دیگر پس از دریافت داده‌های اصلی تغییر یافته است. عملیات لغو شد.</value>
   </data>
     <data name="ResourceNotFoundException" xml:space="preserve">
     <value>منبع یافت نشد</value>
   </data>
     <data name="TooManyRequestsException" xml:space="preserve">
-    <value>درخواست های بیش از حد</value>
+    <value>درخواست‌های بیش از حد</value>
   </data>
     <data name="TransientException" xml:space="preserve">
     <value>قادر به اتصال به سرور نیست.</value>
@@ -237,7 +237,7 @@
     <value>رمز عبور</value>
   </data>
     <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>پسورد را وارد کنید</value>
+    <value>رمز عبور را وارد کنید</value>
   </data>
     <data name="Error" xml:space="preserve">
     <value>خطا</value>
@@ -258,7 +258,7 @@
     <value>توضیحات</value>
   </data>
     <data name="Price" xml:space="preserve">
-    <value>قيمت</value>
+    <value>قیمت</value>
   </data>
     <data name="EitherProvideEmailOrPhoneNumber" xml:space="preserve">
     <value>یا ایمیل یا شماره تلفن را وارد کنید.</value>
@@ -288,7 +288,7 @@
     <value>کاربر قفل شده است. دوباره امتحان کنید در {0}</value>
   </data>
     <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>حساب خود را تایید نکرده اید</value>
+    <value>حساب خود را تایید نکرده‌اید</value>
   </data>
     <data name="Add" xml:space="preserve">
     <value>اضافه کردن</value>
@@ -372,7 +372,7 @@
     <value>خروج از سیستم</value>
   </data>
     <data name="SignOutPrompt" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید خارج شوید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید خارج شوید؟</value>
   </data>
     <data name="SignUp" xml:space="preserve">
     <value>ثبت نام</value>
@@ -408,7 +408,7 @@
     <value>ورود به سیستم به عنوان کاربر متفاوت</value>
   </data>
     <data name="YouAreSignedInAs" xml:space="preserve">
-    <value>شما به سیستم وارد شده اید با</value>
+    <value>شما به سیستم وارد شده‌اید با</value>
   </data>
     <data name="Copy" xml:space="preserve">
     <value>کپی</value>
@@ -449,6 +449,12 @@
     <data name="TryAgain" xml:space="preserve">
     <value>تلاش مجدد</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>این بخش بارگذاری نشد</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>صفحه‌های اصلی</value>
+  </data>
     <data name="Clear" xml:space="preserve">
     <value>پاک کردن</value>
   </data>
@@ -483,7 +489,7 @@
     <value>مدیریت</value>
   </data>
     <data name="UserGroups" xml:space="preserve">
-    <value>گروههای کاربری</value>
+    <value>گروه‌های کاربری</value>
   </data>
     <data name="NewRoleName" xml:space="preserve">
     <value>نام گروه کاربری جدید</value>
@@ -573,7 +579,7 @@
     <value>تغییر به پوسته روشن</value>
   </data>
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
     <data name="Tenant" xml:space="preserve">
     <value>تیم</value>

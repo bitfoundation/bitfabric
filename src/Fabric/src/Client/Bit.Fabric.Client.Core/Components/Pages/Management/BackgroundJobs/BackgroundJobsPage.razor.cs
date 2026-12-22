@@ -19,6 +19,7 @@ public partial class BackgroundJobsPage
 
     private BackgroundJobsOverviewDto? overview;
     private BackgroundJobsHistoryDto? history;
+    private bool recurringFailed;
     private List<RecurringJobDto>? recurring;
     private bool overviewFailed;
     private DateTimeOffset? updatedAt;
@@ -28,6 +29,7 @@ public partial class BackgroundJobsPage
     private BackgroundJobsPeriod period = BackgroundJobsPeriod.Day;
     private bool autoRefresh = true;
 
+    private bool jobsFailed;
     private BitDataGrid<BackgroundJobDto>? jobsGrid;
     private IReadOnlyList<BackgroundJobDto> selectedJobs = [];
     private string? openJobId;
@@ -148,10 +150,11 @@ public partial class BackgroundJobsPage
         try
         {
             recurring = await backgroundJobsController.GetRecurringJobs(CurrentCancellationToken);
+            recurringFailed = false;
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
-            recurring ??= [];
+            recurringFailed = recurring is null;
             ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
         }
     }
@@ -168,13 +171,24 @@ public partial class BackgroundJobsPage
             // Rows that left the list since they were selected can no longer be acted on here.
             selectedJobs = [.. selectedJobs.Where(job => page.Items.Any(item => item.Id == job.Id))];
 
+            jobsFailed = false;
+
             return new BitDataGridReadResult<BackgroundJobDto>(page.Items, (int)page.TotalCount);
+        }
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
+        {
+            return new([], 0);
         }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
+            jobsFailed = true;
             ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
 
             return new BitDataGridReadResult<BackgroundJobDto>([], 0);
+        }
+        finally
+        {
+            StateHasChanged();
         }
     }
 

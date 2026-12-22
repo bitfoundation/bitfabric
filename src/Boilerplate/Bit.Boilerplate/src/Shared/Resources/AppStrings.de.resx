@@ -487,6 +487,21 @@
     <data name="TryAgain" xml:space="preserve">
     <value>Erneut versuchen</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Das konnte nicht geladen werden</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Hauptseiten</value>
+  </data>
+  <data name="NavMenuMain" xml:space="preserve">
+    <value>Hauptmenü</value>
+  </data>
+  <data name="NavMenuSearch" xml:space="preserve">
+    <value>Menü durchsuchen</value>
+  </data>
+  <data name="NavMenuToggle" xml:space="preserve">
+    <value>Menü ein- oder ausklappen</value>
+  </data>
   <!--#if (module == "Admin") -->
   <data name="AdminPanel" xml:space="preserve">
     <value>Admin-Panel</value>
@@ -649,7 +664,7 @@
   </data>
   <!--#if (signalR == true) -->
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
   <!--#endif -->
   <!--#if (multitenant == true) -->
@@ -1734,9 +1749,6 @@
   <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
-    <data name="NavMenuMain" xml:space="preserve">
-    <value>Hauptmenü</value>
-  </data>
     <data name="NavMenuSoon" xml:space="preserve">
     <value>Bald</value>
   </data>

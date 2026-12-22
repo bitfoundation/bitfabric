@@ -23,6 +23,34 @@
     --bit-Button-text-active-background: #{fluent2(colorSubtleBackgroundPressed)};
     --bit-Button-text-active-color: var(--bit-clr-fg-sec-active);
 
+    --bit-ButtonGroup-outline-background: var(--bit-clr-bg-pri);
+    --bit-ButtonGroup-outline-border-color: var(--bit-clr-brd-sec);
+    --bit-ButtonGroup-outline-color: var(--bit-clr-fg-pri);
+    --bit-ButtonGroup-outline-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-ButtonGroup-outline-hover-color: var(--bit-clr-fg-pri);
+    --bit-ButtonGroup-outline-active-background: var(--bit-clr-bg-pri-active);
+    --bit-ButtonGroup-outline-disabled-background: var(--bit-clr-bg-dis);
+    --bit-ButtonGroup-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    // The group's own border is outside its buttons.
+    --bit-ButtonGroup-min-height: calc(#{$bit-size-control-md} - 2px);
+
+    --bit-ToggleButton-icon-size: #{$bit-size-icon-md};
+    --bit-ToggleButton-outline-background: var(--bit-clr-bg-pri);
+    --bit-ToggleButton-outline-border-color: var(--bit-clr-brd-sec);
+    --bit-ToggleButton-outline-color: var(--bit-clr-fg-pri);
+    --bit-ToggleButton-outline-hover-background: var(--bit-clr-bg-pri-hover);
+    --bit-ToggleButton-outline-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-ToggleButton-outline-hover-color: var(--bit-clr-fg-pri);
+    --bit-ToggleButton-outline-active-background: var(--bit-clr-bg-pri-active);
+    --bit-ToggleButton-outline-active-border-color: var(--bit-clr-brd-sec-active);
+    --bit-ToggleButton-outline-active-color: var(--bit-clr-fg-pri);
+    --bit-ToggleButton-outline-disabled-background: var(--bit-clr-bg-dis);
+    --bit-ToggleButton-outline-disabled-border-color: var(--bit-clr-brd-dis);
+    --bit-ToggleButton-text-color: var(--bit-clr-fg-sec);
+    --bit-ToggleButton-text-hover-background: #{fluent2(colorSubtleBackgroundHover)};
+    --bit-ToggleButton-text-hover-color: var(--bit-clr-fg-sec-hover);
+    --bit-ToggleButton-text-active-background: #{fluent2(colorSubtleBackgroundPressed)};
+    --bit-ToggleButton-text-active-color: var(--bit-clr-fg-sec-active);
     --bit-ToggleButton-checked-background: #{fluent2(colorNeutralBackground1Selected)};
     --bit-ToggleButton-checked-border-color: var(--bit-clr-brd-sec);
     --bit-ToggleButton-checked-color: var(--bit-clr-fg-pri);
@@ -88,11 +116,14 @@
     --bit-TextField-hover-border-color: var(--bit-clr-brd-sec-hover);
     --bit-TextField-focus-border-color: var(--bit-clr-brd-sec-active);
     --bit-TextField-invalid-border-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-TextField-error-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-TextField-disabled-background: transparent;
     --bit-TextField-disabled-border-color: var(--bit-clr-brd-dis);
     --bit-TextField-disabled-color: var(--bit-clr-fg-dis);
     --bit-TextField-label-color: var(--bit-clr-fg-pri);
     --bit-TextField-line-height: 1.25rem;
+    --bit-TextField-footer-font-size: 0.75rem;
+    --bit-TextField-button-color: var(--bit-clr-fg-ter);
     --bit-SearchBox-background: var(--bit-clr-bg-pri);
     --bit-SearchBox-color: var(--bit-clr-fg-pri);
     --bit-SearchBox-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -113,6 +144,7 @@
     --bit-NumberField-disabled-background: transparent;
     --bit-NumberField-disabled-color: var(--bit-clr-fg-dis);
     --bit-NumberField-label-color: var(--bit-clr-fg-pri);
+    --bit-NumberField-description-font-size: 0.75rem;
     --bit-Dropdown-background: var(--bit-clr-bg-pri);
     --bit-Dropdown-color: var(--bit-clr-fg-pri);
     --bit-Dropdown-placeholder-color: #{fluent2(colorNeutralForeground4)};
@@ -124,6 +156,7 @@
     --bit-Dropdown-disabled-color: var(--bit-clr-fg-dis);
     --bit-Dropdown-icon-color: var(--bit-clr-fg-ter);
     --bit-Dropdown-label-color: var(--bit-clr-fg-pri);
+    --bit-Dropdown-description-font-size: 0.75rem;
     --bit-Dropdown-callout-background: var(--bit-clr-bg-pri);
     --bit-Dropdown-item-color: var(--bit-clr-fg-pri);
     --bit-Dropdown-item-hover-background: var(--bit-clr-bg-pri-hover);
@@ -135,17 +168,37 @@
     --bit-DatePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-DatePicker-icon-color: var(--bit-clr-fg-ter);
     --bit-DatePicker-label-color: var(--bit-clr-fg-pri);
+    --bit-DatePicker-description-font-size: 0.75rem;
     --bit-DatePicker-callout-background: var(--bit-clr-bg-pri);
     --bit-DatePicker-day-size: 1.5rem;
     --bit-DatePicker-selected-background: #{fluent2(colorBrandBackgroundInvertedSelected)};
     --bit-DatePicker-selected-color: #{fluent2(colorNeutralForeground1Static)};
     --bit-DatePicker-selected-border-color: var(--bit-clr-pri);
+    --bit-DateRangePicker-input-border-color: var(--bit-clr-brd-sec);
+    --bit-DateRangePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-DateRangePicker-icon-color: var(--bit-clr-fg-ter);
+    --bit-DateRangePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-TimePicker-border-color: var(--bit-clr-brd-sec);
+    --bit-TimePicker-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-TimePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-TimePicker-icon-color: var(--bit-clr-fg-ter);
+    --bit-TimePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-CircularTimePicker-border-color: var(--bit-clr-brd-sec);
+    --bit-CircularTimePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-CircularTimePicker-icon-color: var(--bit-clr-fg-ter);
+    --bit-CircularTimePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-CircularTimePicker-disabled-background: transparent;
+    --bit-TagsInput-border-color: var(--bit-clr-brd-sec);
+    --bit-TagsInput-hover-border-color: var(--bit-clr-brd-sec-hover);
+    --bit-TagsInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
+    --bit-TagsInput-invalid-color: #{fluent2(colorPaletteRedBorder2)};
 
     --bit-Label-color: var(--bit-clr-fg-pri);
 
     --bit-Checkbox-border-color: var(--bit-clr-brd-pri);
     --bit-Checkbox-hover-border-color: var(--bit-clr-brd-pri-hover);
     --bit-Checkbox-check-color: var(--bit-clr-pri-text);
+    --bit-ChoiceGroup-padding: 0;
     --bit-ChoiceGroup-circle-color: var(--bit-clr-brd-pri);
     --bit-ChoiceGroup-circle-hover-color: var(--bit-clr-brd-pri-hover);
     --bit-ChoiceGroup-dot-hover-color: transparent;
@@ -153,12 +206,17 @@
     --bit-ChoiceGroup-item-checked-color: var(--bit-clr-fg-pri);
     --bit-ChoiceGroup-item-checked-font-weight: 400;
     --bit-ChoiceGroup-disabled-color: var(--bit-clr-brd-dis);
+    --bit-ChoiceGroup-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-Rating-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+    --bit-Toggle-error-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-Toggle-track-border-color: var(--bit-clr-brd-pri);
     --bit-Toggle-hover-track-border-color: var(--bit-clr-brd-pri-hover);
     --bit-Toggle-thumb-color: var(--bit-clr-brd-pri);
     --bit-Toggle-hover-thumb-color: var(--bit-clr-brd-pri-hover);
     --bit-Toggle-checked-thumb-color: var(--bit-clr-pri-text);
     --bit-Toggle-thumb-size: 1.125rem;
+    --bit-Slider-rail-color: #{fluent2(colorNeutralStrokeAccessible)};
+    --bit-Slider-disabled-color: #{fluent2(colorNeutralForegroundDisabled)};
 
     --bit-Pivot-item-color: var(--bit-clr-fg-sec);
     --bit-Pivot-item-hover-color: var(--bit-clr-fg-sec-hover);
@@ -183,9 +241,12 @@
     --bit-Nav-indicator-color: transparent;
     --bit-Nav-item-min-height: 2.5rem;
     --bit-Nav-item-radius: #{$bit-shape-radius-sm};
+    --bit-NavPanel-toggled-width: 6.375rem;
 
     --bit-Card-background: var(--bit-clr-bg-pri);
-    --bit-Card-border-color: var(--bit-clr-brd-sec);
+    // A card has the page's own color, so its edge is what shows one without a shadow.
+    --bit-Card-border-width: 1px;
+    --bit-Card-border-color: var(--bit-clr-brd-ter);
     --bit-Card-hover-background: var(--bit-clr-bg-pri-hover);
     --bit-Card-active-background: var(--bit-clr-bg-pri-active);
     --bit-Card-skeleton-background: #{fluent2(colorNeutralStencil1)};
@@ -196,6 +257,11 @@
 
     --bit-Message-icon-size: 1.25rem;
     --bit-Message-title-font-weight: 600;
+
+    // Only the current page is filled: the library fills every page of a Fill pagination in the brand.
+    --bit-Pagination-fill-button-background: var(--bit-clr-bg-ter);
+    --bit-Pagination-fill-button-border-color: transparent;
+    --bit-Pagination-fill-button-color: var(--bit-clr-fg-pri);
 
     --bit-SnackBar-text-background: var(--bit-clr-bg-pri);
     --bit-SnackBar-padding: 0.75rem;
@@ -223,6 +289,7 @@
     --bit-Tooltip-font-weight: 400;
     --bit-Tooltip-line-height: 1rem;
 
+    --bit-Dialog-margin: 1rem;
     --bit-Dialog-background: var(--bit-clr-bg-pri);
     --bit-Dialog-message-color: var(--bit-clr-fg-pri);
     --bit-Dialog-cancel-button-background: var(--bit-clr-bg-pri);
@@ -274,6 +341,7 @@
     --bit-AccordionList-gap: 0px;
 
     // Fluent's dialog and drawer: a 20px semibold title, and in a message box an 8px gap and the body in regular body text.
+    --bit-Modal-border-width: 0;
     --bit-Modal-header-font-size: 1.25rem;
     --bit-Panel-header-font-size: 1.25rem;
     --bit-MessageBox-gap: 0.5rem;
@@ -304,6 +372,7 @@
     --bit-PullToRefresh-refreshing-background: var(--bit-clr-bg-pri);
 
     // Each code cell is a Fluent input: its strokes and underline are drawn by .fluent2-input, so no ring.
+    --bit-OtpInput-label-font-size: 0.875rem;
     --bit-OtpInput-border-color: var(--bit-clr-brd-sec);
     --bit-OtpInput-hover-border-color: var(--bit-clr-brd-sec-hover);
     --bit-OtpInput-focus-border-color: var(--bit-clr-brd-sec-active);
@@ -384,17 +453,23 @@
     --bit-PhoneInput-placeholder-color: #{fluent2(colorNeutralForeground4)};
     --bit-PhoneInput-invalid-color: #{fluent2(colorPaletteRedBorder2)};
     --bit-PhoneInput-disabled-background: transparent;
+    --bit-PhoneInput-footer-font-size: 0.75rem;
     --bit-PhoneInput-dropdown-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-PhoneInput-button-hover-background: #{fluent2(colorSubtleBackgroundHover)};
     --bit-PhoneInput-callout-border-color: transparent;
     --bit-PhoneInput-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
-    --bit-TimeZonePicker-border-color: var(--bit-clr-brd-sec);
-    --bit-TimeZonePicker-hover-border-color: var(--bit-clr-brd-sec-hover);
-    --bit-TimeZonePicker-placeholder-color: #{fluent2(colorNeutralForeground4)};
-    --bit-TimeZonePicker-invalid-color: #{fluent2(colorPaletteRedBorder2)};
-    --bit-TimeZonePicker-disabled-background: transparent;
-    --bit-TimeZonePicker-callout-border-color: transparent;
-    --bit-TimeZonePicker-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
+    @each $picker in TimeZonePicker, CountryPicker {
+        --bit-#{$picker}-border-color: var(--bit-clr-brd-sec);
+        --bit-#{$picker}-hover-border-color: var(--bit-clr-brd-sec-hover);
+        --bit-#{$picker}-placeholder-color: #{fluent2(colorNeutralForeground4)};
+        --bit-#{$picker}-invalid-color: #{fluent2(colorPaletteRedBorder2)};
+        --bit-#{$picker}-disabled-background: transparent;
+        --bit-#{$picker}-footer-font-size: 0.75rem;
+        --bit-#{$picker}-callout-border-color: transparent;
+        --bit-#{$picker}-item-selected-background: #{fluent2(colorNeutralBackground1Selected)};
+    }
+
+    --bit-CodeEditor-border-color: var(--bit-clr-brd-sec);
 
     // Fluent's textarea under a toolbar of subtle buttons, a toggled one on the subtle selected surface in the brand.
     --bit-MarkdownEditor-border-color: var(--bit-clr-brd-sec);
@@ -482,11 +557,30 @@
         --bit-Badge-fill-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-Badge-fill-active-background: var(--bit-clr-pri-dark-active);
         --bit-Badge-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ButtonGroup-fill-background: var(--bit-clr-pri-dark);
+        --bit-ButtonGroup-fill-border-color: var(--bit-clr-pri-dark);
+        --bit-ButtonGroup-fill-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-ButtonGroup-fill-active-background: var(--bit-clr-pri-dark-active);
+        --bit-ButtonGroup-fill-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ButtonGroup-fill-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ButtonGroup-selected-background: var(--bit-clr-pri-dark-hover);
         --bit-ButtonGroup-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-ScrollToTop-background: var(--bit-clr-pri-dark);
+        --bit-ScrollToTop-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-ScrollToTop-active-background: var(--bit-clr-pri-dark-active);
+        --bit-ScrollToTop-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-Calendar-today-background: var(--bit-clr-pri-dark);
+        --bit-Calendar-today-hover-background: var(--bit-clr-pri-dark-hover);
+        --bit-Calendar-today-active-background: var(--bit-clr-pri-dark-active);
+        --bit-Calendar-today-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-DateRangePicker-color: var(--bit-clr-pri-dark);
+        --bit-DateRangePicker-hover-color: var(--bit-clr-pri-dark-hover);
+        --bit-DateRangePicker-active-color: var(--bit-clr-pri-dark-active);
+        --bit-DateRangePicker-text-color: #{fluent2(colorNeutralForegroundOnBrand)};
+        --bit-FullCalendar-accent-color: var(--bit-clr-pri-dark);
+        --bit-FullCalendar-accent-hover-color: var(--bit-clr-pri-dark-hover);
+        --bit-FullCalendar-accent-text-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Pagination-selected-color: #{fluent2(colorNeutralForegroundOnBrand)};
-        --bit-Pagination-fill-button-background: var(--bit-clr-pri-dark);
-        --bit-Pagination-fill-button-border-color: var(--bit-clr-pri-dark);
-        --bit-Pagination-fill-button-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Pagination-button-hover-background: var(--bit-clr-pri-dark-hover);
         --bit-Pagination-button-hover-color: #{fluent2(colorNeutralForegroundOnBrand)};
         --bit-Pagination-button-active-background: var(--bit-clr-pri-dark-active);
@@ -559,9 +653,25 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         border-bottom-color: var(--bit-clr-brd-pri-hover);
     }
 
-    // Fluent's disabled field keeps one #E0E0E0 edge all round, where some components draw none or their text color.
+    // Fluent's disabled field keeps one #E0E0E0 edge all round and no fill, where some components draw none or their text color.
     .fluent2-field:has(input:disabled) {
-        border-color: fluent2(colorNeutralStrokeDisabled);
+        --bit-clr-bg-dis: transparent;
+        border: 1px solid fluent2(colorNeutralStrokeDisabled);
+    }
+
+    .fluent2-slider:has(input:disabled) {
+        --bit-Slider-rail-color: #{fluent2(colorNeutralBackgroundDisabled)};
+    }
+
+    // A month's name is wider than a day.
+    .fluent2-month {
+        flex: 1;
+        max-width: none;
+        font-size: 0.75rem;
+    }
+
+    .fluent2-field-message {
+        font-size: 0.75rem;
     }
 
     // An open date picker draws its field's sides and icon in the brand; Fluent keeps them as at rest.
@@ -577,6 +687,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // Fluent's field fills nothing behind its buttons until they are hovered.
     .fluent2-date-clear:not(:hover) {
         background-color: transparent;
+    }
+
+    // The editor's underline marks its focus.
+    .fluent2-editor-input:focus-visible {
+        outline: none;
     }
 
     // An editor's invalid frame weighs no more than .fluent2-field, so its content's aria-invalid marks it.
@@ -602,6 +717,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
         background-position: bottom;
         background-size: 100% 1px;
         background-repeat: no-repeat;
+    }
+
+    .fluent2-input[aria-invalid="true"]:focus {
+        border-color: fluent2(colorPaletteRedBorder2);
+        background-image: linear-gradient(fluent2(colorPaletteRedBorder2), fluent2(colorPaletteRedBorder2));
     }
 
     // Fluent's color thumbs: a foreground4 edge and a 2px ring of the surface inside, which turns into the focus
@@ -790,7 +910,6 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     // A tinted bar: the status color only in the icon, a light border of it, and neutral text.
     .fluent2-message {
         border-color: color-mix(in srgb, currentColor var(--fluent2-message-border-strength), transparent);
-        padding-inline-start: 0.75rem;
     }
 
     // Fluent's message bars and toasts keep the status color in the icon alone.
@@ -800,6 +919,14 @@ $fluent2-scope: '[data-design-system="fluent2"]';
 
     .fluent2-status-dismiss {
         color: var(--bit-clr-fg-sec);
+    }
+
+    // A loader in a line of text takes the text's size, not the page spinner's.
+    .fluent2-inline-loading {
+        --bit-Loading-size: initial;
+        --bit-Loading-thickness: initial;
+        --bit-Loading-label-font-size: initial;
+        --bit-Loading-label-font-weight: initial;
     }
 
     // Buttons a component colors for what they mean, like a chat's suggestions or a risky Allow, keep their own colors.
@@ -845,6 +972,11 @@ $fluent2-scope: '[data-design-system="fluent2"]';
             border-color: var(--bit-clr-brd-sec-active);
         }
     }
+}
+
+// The account menu's card fills the menu, which has the edge.
+#{$fluent2-scope} .app-menu-card {
+    --bit-Card-border-width: 0;
 }
 
 // The bottom bar's More (See app.scss): a tab like the bar's, with their neutral line while hovered or pressed, and the pages
@@ -922,4 +1054,19 @@ $fluent2-scope: '[data-design-system="fluent2"]';
     border-left-color: var(--bit-clr-brd-sec-active);
     border-right-color: var(--bit-clr-brd-sec-active);
     border-bottom-color: var(--bit-clr-brd-pri-active);
+
+    &:is([aria-invalid="true"], :has([aria-invalid="true"])) {
+        box-shadow: none;
+        border-color: fluent2(colorPaletteRedBorder2);
+
+        &::after {
+            border-bottom-color: fluent2(colorPaletteRedBorder2);
+        }
+    }
+}
+
+@include gt-xs {
+    #{$fluent2-scope} {
+        --bit-SnackBar-min-width: 18.25rem;
+    }
 }

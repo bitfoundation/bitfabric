@@ -16,7 +16,7 @@
                 @Localizer[nameof(AppStrings.TfaConfigureAutAppSubtitle)]
             </BitText>
 
-            <ol style="padding-inline-start: 1rem;">
+            <ol style="padding-inline-start:1rem;max-width:100%">
                 <li>
                     @(new MarkupString(Localizer[nameof(AppStrings.TfaConfigureAutAppStep1),
                         "<a href=\"https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&amp;hl=en\">Android</a>",
@@ -54,20 +54,17 @@
                     </BitStack>
                 </li>
                 <li>
-                    @Localizer[nameof(AppStrings.TfaConfigureAutAppStep3)]
-                    <br />
-                    <br />
-                    <div>
+                    <BitStack>
+                        @Localizer[nameof(AppStrings.TfaConfigureAutAppStep3)]
                         <BitOtpInput @bind-Value="verificationCode"
                                      Loading="isWaiting"
                                      AutoFocus
                                      OnFill="WrapHandled(EnableTwoFactorAuth)"
                                      Label="@Localizer[nameof(AppStrings.TfaConfigureAutAppVerificationCodeLabel)]" />
-                        <br />
                         <BitButton AutoLoading OnClick="WrapHandled(EnableTwoFactorAuth)">
                             @Localizer[nameof(AppStrings.TfaConfigureAutAppVerifyButtonText)]
                         </BitButton>
-                    </div>
+                    </BitStack>
                 </li>
             </ol>
         }

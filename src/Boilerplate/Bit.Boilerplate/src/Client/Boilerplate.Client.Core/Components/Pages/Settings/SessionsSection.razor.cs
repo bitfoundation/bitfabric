@@ -8,6 +8,8 @@ public partial class SessionsSection
     /// </summary>
     [CascadingParameter(Name = Parameters.IsOnline)] public bool? IsOnline { get; set; }
 
+    [CascadingParameter(Name = BitAppShell.Container)] public ElementReference? PageScroller { get; set; }
+
     private bool isLoading;
     private Guid? currentSessionId;
     private UserSessionDto? currentSession;

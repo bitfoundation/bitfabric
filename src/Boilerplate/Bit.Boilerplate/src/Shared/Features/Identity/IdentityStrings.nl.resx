@@ -1043,6 +1043,9 @@ Na het bereiken van {0} zullen extra aanmeldingen verminderde functies hebben.</
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>actieve toekenningen</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>actieve toekenning</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Stuurt gebruikers terug naar:</value>
   </data>

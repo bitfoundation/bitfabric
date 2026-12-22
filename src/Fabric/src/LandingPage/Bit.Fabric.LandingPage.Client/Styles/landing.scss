@@ -32,6 +32,20 @@ html, body, #app-container {
     }
 }
 
+:root {
+    // Nothing scrolls behind the bars of a phone's safe areas, so what dims the page dims them too.
+    --bit-AppShell-inset-background: transparent;
+}
+
+// The room the end of a page leaves under it for the AI chat's button (See SiteLayout.razor.scss).
+:root:has(.open-panel-button) {
+    --app-chat-button-room: 4rem;
+
+    @include lt-md {
+        --app-chat-button-room: 3rem;
+    }
+}
+
 h1, h2, h3, h4, h5 {
     margin: 0;
 }

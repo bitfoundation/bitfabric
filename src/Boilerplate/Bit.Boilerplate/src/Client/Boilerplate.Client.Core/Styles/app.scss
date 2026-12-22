@@ -79,6 +79,8 @@ html, body, #app-container {
 :root {
     timeline-scope: --app-scroll, --app-page-title;
     --app-bottom-bar-range: 0 10rem;
+    // Nothing scrolls behind the bars of a phone's safe areas, so what dims the page dims them too.
+    --bit-AppShell-inset-background: transparent;
 }
 
 @include lt-md {
@@ -87,6 +89,17 @@ html, body, #app-container {
         --app-bottom-bar-lift: 3rem;
     }
 }
+//#if (signalR == true)
+
+// The room the end of a page leaves under it for the AI chat's button (See AppShell.razor.scss).
+:root:has(.open-panel-button) {
+    --app-chat-button-room: 4rem;
+
+    @include lt-md {
+        --app-chat-button-room: 3rem;
+    }
+}
+//#endif
 
 // A page's own bar along the bottom of a phone's screen, such as a product's Buy, marks it app-bottom-dock: edge to edge with
 // the page's background, just above the bottom bar while that is there, and down to the screen's edge with it. Its buttons
@@ -273,6 +286,51 @@ p {
 
 .max-width {
     width: min(25rem, 100%);
+}
+
+.validation-message {
+    font-size: 12px;
+    text-align: start;
+    line-height: 16px;
+    // Clear of the ring around the field that has the focus.
+    margin-top: 0.25rem;
+    color: $bit-color-error-foreground;
+}
+
+// A form's fields under each other: a field's message stands by its field, not halfway to the next one.
+.app-fields > .validation-message {
+    margin-top: -0.75rem;
+}
+
+// The system a session signed in from, on its persona: the drawing in the coin's own text color, which reads on every coin.
+.session-os {
+    width: 50%;
+    height: 50%;
+    background-color: currentColor;
+    -webkit-mask: var(--session-os) center / contain no-repeat;
+    mask: var(--session-os) center / contain no-repeat;
+}
+
+// The button of a dialog that deletes or revokes. The dialog's Color would paint its Cancel red too.
+.app-danger-button {
+    --bit-Dialog-ok-button-color: #{$bit-color-error-text};
+    --bit-Dialog-ok-button-background: #{$bit-color-error};
+    --bit-Dialog-ok-button-hover-background: #{$bit-color-error-hover};
+    --bit-Dialog-ok-button-active-background: #{$bit-color-error-active};
+}
+
+// What an account is reached through - sign-in, on its page and in its dialog, sign-up, confirm, forgot and reset password:
+// one column, whose fields, Email/Phone switch and buttons share the design system's large control height.
+.identity-form {
+    --bit-Pivot-item-height: #{$bit-size-control-lg};
+    --bit-Button-min-height: #{$bit-size-control-lg};
+    --bit-TextField-min-height: #{$bit-size-control-lg};
+    --bit-PhoneInput-min-height: #{$bit-size-control-lg};
+
+    form, .identity-column {
+        width: 304px;
+        max-width: 100%;
+    }
 }
 
 .modal {

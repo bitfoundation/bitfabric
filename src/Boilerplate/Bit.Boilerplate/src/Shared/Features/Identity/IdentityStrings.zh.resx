@@ -1043,6 +1043,9 @@
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>个有效授权</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>个有效授权</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>将用户送回至：</value>
   </data>

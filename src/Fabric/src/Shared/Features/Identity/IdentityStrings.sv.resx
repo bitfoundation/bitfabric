@@ -980,6 +980,9 @@ Efter att ha nått {0} kommer extra inloggningar att ha reducerade funktioner.</
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktiva behörigheter</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktiv behörighet</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Skickar tillbaka användare till:</value>
   </data>

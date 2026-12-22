@@ -47,7 +47,7 @@
 
                             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.75rem">
                                 <BitStack Gap="0.15rem" FillContent>
-                                    <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0.5rem">
+                                    <BitStack Horizontal Wrap VerticalAlign="BitAlignment.Center" Gap="0.25rem 0.5rem">
                                         <BitText Typography="BitTypography.Subtitle1">@client.ClientName</BitText>
                                         <BitTag Color="@KindColor(client.Kind)" Size="BitSize.Small">@KindLabel(client.Kind)</BitTag>
                                     </BitStack>
@@ -56,10 +56,10 @@
                                     </BitText>
                                 </BitStack>
 
-                                <BitStack HorizontalAlign="BitAlignment.End" Gap="0.15rem">
+                                <BitStack FitWidth NoShrink HorizontalAlign="BitAlignment.End" Gap="0.15rem">
                                     <BitText Typography="BitTypography.H6">@client.ActiveGrants.ToString("N0")</BitText>
                                     <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">
-                                        @Localizer[nameof(AppStrings.OAuthClientActiveGrants)]
+                                        @(client.ActiveGrants is 1 ? Localizer[nameof(AppStrings.OAuthClientActiveGrant)] : Localizer[nameof(AppStrings.OAuthClientActiveGrants)])
                                     </BitText>
                                 </BitStack>
                             </BitStack>
@@ -70,9 +70,11 @@
 
                             @if (client.RedirectUris.Any())
                             {
-                                <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line">
-                                    @Localizer[nameof(AppStrings.OAuthClientRedirectUris)] <span class="app-latin-digits">@string.Join(" · ", client.RedirectUris)</span>
-                                </BitText>
+                                var redirectUris = string.Join(" · ", client.RedirectUris);
+                                <BitStack Horizontal Wrap Gap="0 0.25rem">
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap>@Localizer[nameof(AppStrings.OAuthClientRedirectUris)]</BitText>
+                                    <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground" NoWrap Monospace Dir="BitDir.Ltr" Class="one-line app-latin-digits" title="@redirectUris">@redirectUris</BitText>
+                                </BitStack>
                             }
 
                             <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="1rem">
@@ -99,6 +101,7 @@
            @bind-IsOpen="isRevokeDialogOpen"
            OkText="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.OAuthClientRevokeAccess)]"
            Message="@Localizer[nameof(AppStrings.OAuthClientRevokeConfirmMessage),
                               pendingClient?.ClientName ?? "", (pendingClient?.ActiveGrants ?? 0).ToString("N0")]" />

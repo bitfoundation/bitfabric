@@ -13,6 +13,12 @@
     white-space: nowrap;
 }
 
+.value,
+.chunk {
+    direction: ltr;
+    text-align: left;
+}
+
 .value {
     font-family: $bit-typography-font-family-mono;
     overflow-wrap: anywhere;

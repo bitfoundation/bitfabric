@@ -6,6 +6,7 @@ header {
     padding: 1rem;
     position: absolute;
     z-index: $bit-zindex-base;
+    --bit-Dropdown-min-height: #{$bit-size-control-md};
 }
 
 :root[bit-theme$="dark"] header ::deep .to-dark-theme,

@@ -1,0 +1,8 @@
+@inherits AppComponentBase
+
+<BitEmptyState IconName="@BitIconName.Error"
+               Title="@Localizer[nameof(AppStrings.LoadFailed)]"
+               Description="@Localizer[nameof(AppStrings.AuditCheckConnection)]"
+               Style="@Style">
+    <BitButton AutoLoading IconName="@BitIconName.Refresh" OnClick="WrapHandled(OnRetry.InvokeAsync)">@Localizer[nameof(AppStrings.TryAgain)]</BitButton>
+</BitEmptyState>

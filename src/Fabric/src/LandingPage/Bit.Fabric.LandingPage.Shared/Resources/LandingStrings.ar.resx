@@ -7712,6 +7712,9 @@
     <data name="ReconnectReload" xml:space="preserve">
         <value>إعادة التحميل</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>الصفحات الرئيسية</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>استئناف</value>
     </data>

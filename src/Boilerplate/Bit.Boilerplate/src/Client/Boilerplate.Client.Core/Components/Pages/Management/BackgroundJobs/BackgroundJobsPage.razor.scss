@@ -23,6 +23,10 @@
     align-items: center;
 }
 
+::deep .auto-refresh {
+    --bit-Toggle-label-font-size: #{$bit-typography-caption1-font-size};
+}
+
 .live-dot {
     width: 0.5rem;
     height: 0.5rem;
@@ -260,6 +264,11 @@
     min-width: 0;
     overflow-x: auto;
 
+    // Without its toolbar the grid's first row is its header, which paints its square corners over the grid's round ones.
+    ::deep .jobs-grid {
+        overflow: clip;
+    }
+
     ::deep .selected-row > * {
         color: var(--bit-DataGrid-selected-color, inherit);
         background-color: var(--bit-DataGrid-selected-background, #{$bit-color-primary-tint});
@@ -291,7 +300,11 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: $bit-color-error;
+    color: $bit-color-error-foreground;
+}
+
+[dir="rtl"] .job-error-text {
+    text-align: right;
 }
 
 .last-run {

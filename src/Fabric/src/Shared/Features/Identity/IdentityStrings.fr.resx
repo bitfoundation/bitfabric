@@ -663,7 +663,7 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
     <value>Envoyer OTP</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>Envoyer le lien magique et OTP</value>
+    <value>Envoyer le lien et le code</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>Par mot de passe</value>
@@ -979,6 +979,9 @@ Après avoir atteint {0}, les connexions supplémentaires auront des fonctions r
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>autorisations actives</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>autorisation active</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Renvoie les utilisateurs vers :</value>

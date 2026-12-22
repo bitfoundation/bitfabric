@@ -18,6 +18,7 @@ public partial class RevenueWidget
             },
             Scales =
             {
+                ["x"] = new BitChartScaleOptions { Id = "x", Type = BitChartScaleType.Category, Ticks = new() { MaxRotation = 0 } },
                 ["y"] = new BitChartScaleOptions
                 {
                     Id = "y",

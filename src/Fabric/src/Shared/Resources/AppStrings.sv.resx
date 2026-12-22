@@ -449,6 +449,12 @@
     <data name="TryAgain" xml:space="preserve">
     <value>Försök igen</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Det här kunde inte läsas in</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Huvudsidor</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Rensa</value>
   </data>
@@ -573,7 +579,7 @@
     <value>Byt till ljust tema</value>
   </data>
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
     <data name="Tenant" xml:space="preserve">
     <value>Team</value>

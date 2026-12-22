@@ -980,6 +980,9 @@
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>تصاريح نشطة</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>تصريح نشط</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>يعيد المستخدمين إلى:</value>
   </data>

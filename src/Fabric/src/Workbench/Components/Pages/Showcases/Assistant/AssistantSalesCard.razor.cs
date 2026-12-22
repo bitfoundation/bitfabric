@@ -10,7 +10,11 @@ public partial class AssistantSalesCard
     {
         MaintainAspectRatio = false,
         Plugins = new() { Legend = new() { Display = false } },
-        Scales = new() { ["y"] = new() { BeginAtZero = true } }
+        Scales = new()
+        {
+            ["x"] = new() { Id = "x", Type = BitChartScaleType.Category, Ticks = new() { MaxRotation = 0 } },
+            ["y"] = new() { BeginAtZero = true }
+        }
     };
 
     private BitChartData data = new();

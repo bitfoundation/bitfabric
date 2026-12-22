@@ -36,7 +36,7 @@
         <AuthorizeView Policy="@AppFeatures.Management.AppSettings_Manage">
             <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">
                 @Localizer[nameof(AppStrings.TenantMoreSettingsHint)]
-                <BitLink Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.AppSettings)">@Localizer[nameof(AppStrings.AppSettingsTitle)]</BitLink>
+                <BitLink Underlined Href="@CultureInfoManager.GetCurrentCultureUrl(PageUrls.AppSettings)">@Localizer[nameof(AppStrings.AppSettingsTitle)]</BitLink>
             </BitText>
         </AuthorizeView>
 
@@ -170,7 +170,7 @@
                                     <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@tenant.Name</BitText>
                                     @if (string.IsNullOrWhiteSpace(tenant.Domain) is false)
                                     {
-                                        <BitText Typography="BitTypography.Caption2" Color="@(tenant.DomainVerifiedOn is null ? BitColor.Warning : BitColor.SecondaryForeground)">
+                                        <BitText Typography="BitTypography.Caption1" Color="@(tenant.DomainVerifiedOn is null ? BitColor.Warning : BitColor.SecondaryForeground)">
                                             @(tenant.DomainVerifiedOn is null ? Localizer[nameof(AppStrings.TenantDomainNotVerified), tenant.Domain] : tenant.Domain)
                                         </BitText>
                                     }

@@ -2,6 +2,8 @@ namespace Bit.Fabric.Client.Core.Components.Pages.Management;
 
 public partial class UsersPage
 {
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
     private UserDto? selectedUser;
     private int? onlineUsersCount;
     private bool isIdCopied;
@@ -16,6 +18,7 @@ public partial class UsersPage
     private UserSessionDto? applicationToRevoke;
     private bool isRevokeApplicationDialogOpen;
     private string? searchText;
+    private bool loadFailed;
     private long? usersCount;
     private BitSearchBox searchBox = default!;
     private BitVirtualize<UserDto> usersList = default!;
@@ -74,13 +77,20 @@ public partial class UsersPage
             var query = UserDto.ListQuery(searchText, request.StartIndex, request.Count);
             var page = await userManagementController.WithQuery(query).GetUsers(request.CancellationToken);
 
+            loadFailed = false;
             usersCount = page.TotalCount;
 
             return new(page.Items, (int)page.TotalCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = true;
+            usersCount = null;
+            ExceptionHandler.Handle(exp, ExceptionDisplayKind.None);
             return new([], 0);
         }
         finally

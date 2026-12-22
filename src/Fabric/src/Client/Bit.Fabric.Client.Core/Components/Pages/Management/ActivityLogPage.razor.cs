@@ -134,6 +134,10 @@ public partial class ActivityLogPage
 
             return new BitDataGridReadResult<AuditEntryDto>(page.Items, (int)page.TotalCount);
         }
+        catch (Exception) when (request.CancellationToken.IsCancellationRequested) // A newer read took its place
+        {
+            return new([], 0);
+        }
         catch (Exception exp) when (exp is not OperationCanceledException)
         {
             ExceptionHandler.Handle(exp, request.Take is null ? ExceptionDisplayKind.Default : ExceptionDisplayKind.None);

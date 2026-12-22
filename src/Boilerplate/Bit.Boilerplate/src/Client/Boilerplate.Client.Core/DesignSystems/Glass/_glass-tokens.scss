@@ -96,9 +96,9 @@
         --glass-elevated: #FFFFFF;
         --glass-sidebar: #FAFAFA;
         --glass-segment-selected: #FFFFFF;
-        // A field on its own, as macOS 27 draws it.
+        // A field on its own, as macOS 27 draws it, its line opaque so it shows on a white card too.
         --glass-field: #FFFFFF;
-        --glass-field-border: rgb(0 0 0 / 0.05);
+        --glass-field-border: var(--glass-separator-opaque);
     }
     @else {
         --glass-bg: #000000;

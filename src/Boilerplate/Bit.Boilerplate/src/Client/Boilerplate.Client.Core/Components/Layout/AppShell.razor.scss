@@ -24,7 +24,7 @@ main {
         // The bar is above the page rather than beside it (AppTopBar)
         width: 100%;
         //#else
-        width: calc(100% - 280px);
+        width: calc(100% - 300px);
 
         @include lt-md {
             width: 100%;
@@ -103,31 +103,25 @@ main {
             width: 100%;
             height: 100%;
             padding: 1rem;
+            padding-bottom: calc(1rem + var(--app-chat-button-room, 0rem));
             background-color: $bit-color-background-primary;
 
             @include lt-md {
                 height: unset;
-                padding-bottom: 4.5rem;
+                padding-bottom: calc(4.5rem + var(--app-chat-button-room, 0rem));
             }
         }
     }
 }
 
 ::deep {
-    .validation-message {
-        font-size: 12px;
-        text-align: start;
-        line-height: 16px;
-        color: $bit-color-error;
-    }
-
     //#if (module != "Sales")
     // The nav panel AppNavPanel draws
     .nav-panel {
-        --bit-NavPanel-width: 280px;
+        --bit-NavPanel-width: 300px;
 
         @include lt-md {
-            --bit-NavPanel-width: 210px;
+            --bit-NavPanel-width: min(20rem, 85vw);
         }
     }
 
@@ -143,7 +137,7 @@ main {
 
     //#if (multitenant == true)
     .current-tenant {
-        max-width: 60%;
+        max-width: 75%;
         position: absolute;
         inset-block-end: 0;
         inset-inline-start: 0;

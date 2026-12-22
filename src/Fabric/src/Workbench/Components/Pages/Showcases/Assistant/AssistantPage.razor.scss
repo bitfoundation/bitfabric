@@ -6,10 +6,10 @@
     display: flex;
     min-height: 26rem;
     // Fills the height the app's chrome leaves, so the messages scroll instead of the page.
-    height: calc(#{$bit-env-height-available} - 5.75rem);
+    height: calc(#{$bit-env-height-available} - 9rem - var(--app-chat-button-room, 0rem));
 
     @include lt-md {
-        height: calc(#{$bit-env-height-available} - 9.25rem);
+        height: calc(#{$bit-env-height-available} - 12.25rem - var(--app-chat-button-room, 0rem));
     }
 
     &.bare {

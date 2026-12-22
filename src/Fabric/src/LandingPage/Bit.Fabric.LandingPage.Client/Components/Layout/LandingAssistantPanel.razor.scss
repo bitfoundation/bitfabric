@@ -53,7 +53,9 @@
     .panel-cnt {
         top: $bit-env-inset-top;
         bottom: $bit-env-inset-bottom;
-        height: $bit-env-height-available;
+        // Placed between the insets, so not padded by them a second time.
+        height: auto;
+        padding-block: 0;
     }
 
     .panel-cnt.maximized {

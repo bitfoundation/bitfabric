@@ -119,7 +119,7 @@
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
   <data name="SystemPromptsSubTitle" xml:space="preserve">
-    <value>این‌جا میتونید پرامپت‌های سیستمی مورد استفاده چت بات رو مشاهده کنید</value>
+    <value>این‌جا می‌تونید پرامپت‌های سیستمی مورد استفاده چت‌بات رو مشاهده کنید</value>
   </data>
   <data name="PromptKindSupport" xml:space="preserve">
     <value>پشتیبانی</value>
@@ -251,10 +251,10 @@
     <value>سلام{0}! من اینجا هستم تا تجربه اپلیکیشن شما رو فوق‌العاده کنم! سؤالی دارید یا به کمک نیاز دارید؟</value>
   </data>
   <data name="AiChatPanelPrompt1" xml:space="preserve">
-    <value>صفحه ریست کردن پسورد رو باز کن و بگو چطوری کار میکنه</value>
+    <value>صفحه ریست کردن رمز عبور رو باز کن و بگو چطوری کار می‌کنه</value>
   </data>
   <data name="AiChatPanelPrompt2" xml:space="preserve">
-    <value>چگونه میتوانم نسخه PWA برنامه رو نصب کنم؟</value>
+    <value>چگونه می‌توانم نسخه PWA برنامه رو نصب کنم؟</value>
   </data>
   <data name="AiChatPanelPlaceholder" xml:space="preserve">
     <value>پیامی را وارد کنید...</value>

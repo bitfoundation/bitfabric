@@ -77,14 +77,14 @@
 
                 @if (string.IsNullOrEmpty(job.LoadError) is false)
                 {
-                    <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline">
+                    <BitMessage Multiline Color="BitColor.Warning" Variant="BitVariant.Outline">
                         @Localizer[nameof(AppStrings.BackgroundJobsLoadError), job.LoadError]
                     </BitMessage>
                 }
 
                 @if (LastFailure is { } failure)
                 {
-                    <BitMessage Color="BitColor.Error" Variant="BitVariant.Outline" Class="failure">
+                    <BitMessage Multiline Color="BitColor.Error" Variant="BitVariant.Outline" Class="failure app-latin-digits">
                         <bdi dir="ltr" class="failure-type">@Data(failure, "ExceptionType")</bdi>
                         <bdi dir="ltr" class="failure-message">@Data(failure, "ExceptionMessage")</bdi>
                     </BitMessage>
@@ -131,7 +131,7 @@
                                         </div>
                                         @if (string.IsNullOrEmpty(change.Reason) is false)
                                         {
-                                            <span class="change-reason"><bdi>@change.Reason</bdi></span>
+                                            <span class="change-reason app-latin-digits"><bdi>@change.Reason</bdi></span>
                                         }
                                         @foreach (var (label, value) in Facts(change))
                                         {

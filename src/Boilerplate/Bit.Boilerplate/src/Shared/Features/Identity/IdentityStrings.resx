@@ -1043,6 +1043,9 @@ After reaching {0}, extra sign-ins will have reduced functions.</value>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>active grants</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>active grant</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Sends users back to:</value>
   </data>

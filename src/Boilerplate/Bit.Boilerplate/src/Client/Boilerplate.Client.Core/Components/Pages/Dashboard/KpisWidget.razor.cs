@@ -17,7 +17,8 @@ public partial class KpisWidget
 
     private static string Percent(double change) => change.ToString("+0.0%;-0.0%", DashboardSampleData.Currency);
 
-    private string Points(double change) => Localizer[nameof(AppStrings.DashboardPoints), (change * 100).ToString("+0.0;-0.0", DashboardSampleData.Currency)];
+    // Isolated as left to right, or a right to left sentence moves the sign to the number's other side.
+    private string Points(double change) => Localizer[nameof(AppStrings.DashboardPoints), $"\u2066{(change * 100).ToString("+0.0;-0.0", DashboardSampleData.Currency)}\u2069"];
 
     private record KpiTile(string Label, string Value, string Change, bool IsUp, string IconName);
 }

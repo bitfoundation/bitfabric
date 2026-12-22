@@ -38,7 +38,7 @@
 
             @* Bottom bar for phone widths *@
             <section class="nav-bar app-bottom-bar">
-                <BitNavBar FullWidth TItem="BitNavBarOption">
+                <BitNavBar FullWidth TItem="BitNavBarOption" AriaLabel="@AppLocalizer[nameof(AppStrings.MainPages)]">
                     @* As the app's NavBar: what it costs, what a project comes with, and what bit Fabric promises *@
                     <BitNavBarOption Text="@AppLocalizer[nameof(AppStrings.Pricing)]" IconName="@BitIconName.Savings" Url="@PageUrl(SitePageHost.PricingKey, "#pricing")" />
 

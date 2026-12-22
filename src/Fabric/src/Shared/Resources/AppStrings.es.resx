@@ -449,6 +449,12 @@
     <data name="TryAgain" xml:space="preserve">
     <value>Intentar de nuevo</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>No se pudo cargar</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Páginas principales</value>
+  </data>
   <data name="Clear" xml:space="preserve">
     <value>Limpiar</value>
   </data>
@@ -573,7 +579,7 @@
     <value>Cambiar al tema claro</value>
   </data>
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
     <data name="Tenant" xml:space="preserve">
     <value>Equipo</value>

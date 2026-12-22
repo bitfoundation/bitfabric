@@ -206,7 +206,7 @@
     }
 
     .bad {
-        color: $bit-color-error;
+        color: $bit-color-error-foreground;
         font-weight: $bit-typography-fw-semibold;
     }
 }
@@ -229,7 +229,7 @@
     background-color: $bit-color-background-secondary;
 
     &.is-applied {
-        color: $bit-color-error;
+        color: $bit-color-error-foreground;
         font-weight: $bit-typography-fw-semibold;
         background-color: color-mix(in srgb, #{$bit-color-error} 10%, transparent);
     }

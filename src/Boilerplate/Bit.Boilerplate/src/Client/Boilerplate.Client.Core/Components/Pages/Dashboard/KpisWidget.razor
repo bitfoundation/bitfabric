@@ -1,5 +1,14 @@
 @inherits DashboardWidgetBase<DashboardKpis>
 
+@if (LoadFailed)
+{
+    <BitCard FullSize>
+        <LoadFailedMessage OnRetry="WrapHandled(GetData)" />
+    </BitCard>
+
+    return;
+}
+
 <div class="kpis" role="list" aria-label="@Localizer[nameof(AppStrings.DashboardKeyFigures)]">
     @if (Data is null)
     {
@@ -33,7 +42,7 @@
                                     Variant="BitVariant.Outline"
                                     Color="@(tile.IsUp ? BitColor.Success : BitColor.Error)"
                                     IconName="@(tile.IsUp ? BitIconName.StockUp : BitIconName.StockDown)">
-                                <bdi dir="ltr">@tile.Change</bdi>
+                                <bdi>@tile.Change</bdi>
                             </BitTag>
                             <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@Localizer[nameof(AppStrings.DashboardVsThe30DaysBefore)]</BitText>
                         </BitStack>

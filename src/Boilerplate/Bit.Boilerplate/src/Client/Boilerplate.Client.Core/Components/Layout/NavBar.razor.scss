@@ -13,9 +13,9 @@ section {
     max-width: $bit-env-width-available;
     background-color: $bit-color-background-primary;
     border-top: 1px solid $bit-color-border-tertiary;
-    // How far it goes to leave the screen: its height and the safe area under it. A design system whose bar floats higher
-    // or casts a shadow sets its own.
-    --app-bottom-bar-away: calc(100% + #{$bit-env-inset-bottom});
+    // How far it goes to leave the screen: its height, what its tabs stand out of it and the safe area under it. A design
+    // system whose bar floats higher or casts a shadow sets its own.
+    --app-bottom-bar-away: calc(100% + 0.5rem + #{$bit-env-inset-bottom});
 
     @include gt-sm {
         display: none;

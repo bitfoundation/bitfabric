@@ -2,6 +2,8 @@
 
 <DashboardCard Title="@Localizer[nameof(AppStrings.DashboardRevenueByMonth)]"
                Subtitle="@Localizer[nameof(AppStrings.DashboardRevenueByMonthSubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
                IsLoading="Data is null">
     <BitChart Config="config"
               Height="18rem"

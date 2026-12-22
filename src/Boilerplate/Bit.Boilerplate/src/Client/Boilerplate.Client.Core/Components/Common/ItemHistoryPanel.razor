@@ -6,7 +6,7 @@
           Size="420" ShowCloseButton ModeFull CloseButtonTitle="@Localizer[nameof(AppStrings.Close)]">
     <Header>
         <div class="panel-header">
-            <BitText Typography="BitTypography.Inherit" Element="h2">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
+            <BitText Typography="BitTypography.Inherit" Element="h2" Class="app-latin-digits">@Localizer[nameof(AppStrings.AuditHistoryOf), ItemTitle ?? string.Empty]</BitText>
             @if (status is AuditListStatus.Ready)
             {
                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
@@ -47,7 +47,7 @@
                                 <BitText Typography="BitTypography.Body2">@before<b>@Text.WhoName(entry)</b>@after</BitText>
                                 <AuditChanges Changes="entry.Changes" />
                                 <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="app-latin-digits">
-                                    @Text.Day(entry.At), @Text.Time(entry.At)@if (string.IsNullOrEmpty(entry.Device) is false)
+                                    @Text.Day(entry.At) @Text.Time(entry.At)@if (string.IsNullOrEmpty(entry.Device) is false)
                                     {
                                         <text> · </text><bdi>@entry.Device</bdi>
                                     }

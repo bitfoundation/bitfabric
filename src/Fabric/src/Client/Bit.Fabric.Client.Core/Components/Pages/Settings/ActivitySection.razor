@@ -89,9 +89,10 @@
                                             <AuditChanges Changes="entry.Changes" />
                                         }
                                         <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary" Class="meta app-latin-digits">
-                                            @Text.Time(entry.At)@foreach (var part in MetaParts(entry, byName, isSignIn))
+                                            <span>@Text.Time(entry.At)</span>
+                                            @foreach (var part in MetaParts(entry, byName, isSignIn))
                                             {
-                                                <span> · <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi></span>
+                                                <bdi dir="@(part == entry.Ip ? "ltr" : "auto")">@part</bdi>
                                             }
                                         </BitText>
                                         @if (entry.Alerted)

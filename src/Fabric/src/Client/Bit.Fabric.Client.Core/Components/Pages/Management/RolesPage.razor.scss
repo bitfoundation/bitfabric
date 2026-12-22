@@ -5,14 +5,14 @@
     gap: 1rem;
     width: 100%;
     display: flex;
-    height: calc(#{$bit-env-height-available} - 10rem);
+    height: calc(#{$bit-env-height-available} - 9rem - var(--app-chat-button-room, 0rem));
 
     @include lt-md {
-        height: calc(#{$bit-env-height-available} - 10.5rem);
+        height: calc(#{$bit-env-height-available} - 12.25rem - var(--app-chat-button-room, 0rem));
     }
 
     @include lt-sm {
-        height: calc(#{$bit-env-height-available} - 9.5rem);
+        height: calc(#{$bit-env-height-available} - 12rem - var(--app-chat-button-room, 0rem));
     }
 }
 
@@ -57,7 +57,6 @@
 
     .row-placeholder {
         height: 100%;
-        padding-inline: 0.5rem;
     }
 
     .details-pane {
@@ -68,6 +67,7 @@
 
     .no-selection {
         height: 100%;
+        justify-content: center;
     }
 
     .back-button {

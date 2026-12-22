@@ -2,6 +2,8 @@
 
 <DashboardCard Title="@Localizer[nameof(AppStrings.DashboardTopModels)]"
                Subtitle="@Localizer[nameof(AppStrings.DashboardTopModelsSubtitle)]"
+               LoadFailed="LoadFailed"
+               OnRetry="WrapHandled(GetData)"
                IsLoading="Data is null">
     <Placeholder>
         <BitStack Gap="1rem">
@@ -26,7 +28,7 @@
                     <BitStack Gap="0.375rem" Grows Shrinkable HorizontalAlign="BitAlignment.Stretch">
                         <BitStack Horizontal AutoHeight HorizontalAlign="BitAlignment.SpaceBetween" VerticalAlign="BitAlignment.Center" Gap="0.5rem">
                             <BitStack Gap="0" AutoWidth Shrinkable>
-                                <BitText Typography="BitTypography.Body1" NoWrap>@model.Name</BitText>
+                                <BitText Typography="BitTypography.Body1" NoWrap Class="app-latin-digits">@model.Name</BitText>
                                 <BitText Typography="BitTypography.Caption1" Color="BitColor.SecondaryForeground">@model.Brand</BitText>
                             </BitStack>
                             <BitStack Gap="0" AutoWidth HorizontalAlign="BitAlignment.End">

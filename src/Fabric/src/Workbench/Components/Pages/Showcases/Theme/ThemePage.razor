@@ -53,6 +53,7 @@
     <BitDialog @bind-IsOpen="isDialogOpen"
                Title="@Localizer[nameof(WorkbenchStrings.ThemeDialogTitle)]"
                Message="@Localizer[nameof(WorkbenchStrings.ThemeDialogMessage)]"
+               Classes="@(new() { OkButton = "app-danger-button" })"
                OkText="@AppLocalizer[nameof(AppStrings.Delete)]"
                CancelText="@AppLocalizer[nameof(AppStrings.Cancel)]" />
 
@@ -71,7 +72,7 @@
         </Footer>
     </BitModal>
 
-    <BitPanel @bind-IsOpen="isPanelOpen" HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeOverlayPanel)]" ShowCloseButton>
+    <BitPanel @bind-IsOpen="isPanelOpen" ModeFull HeaderText="@Localizer[nameof(WorkbenchStrings.ThemeOverlayPanel)]" ShowCloseButton>
         <div class="overlay-body">
             <BitText Typography="BitTypography.Body2">@SampleText</BitText>
             <BitTextField Label="@NameLabel" Placeholder="@NamePlaceholder" />

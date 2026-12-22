@@ -91,20 +91,21 @@ public static class LandingCultures
 
         Get_CalendarField(culture) = new PersianCalendar();
 
+        string[] dayNames = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
         // The empty 13th name fills the slot 13-month calendars reserve; it must exist even when unused
         string[] monthNames = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند", ""];
 
         culture.DateTimeFormat.AMDesignator = "ق.ظ";
         culture.DateTimeFormat.PMDesignator = "ب.ظ";
         culture.DateTimeFormat.ShortDatePattern = "yyyy/MM/dd";
-        culture.DateTimeFormat.LongDatePattern = "d MMMM yyyy";
+        culture.DateTimeFormat.LongDatePattern = "dddd d MMMM yyyy";
         culture.DateTimeFormat.MonthNames = monthNames;
         culture.DateTimeFormat.MonthGenitiveNames = monthNames;
         culture.DateTimeFormat.AbbreviatedMonthNames = monthNames;
         culture.DateTimeFormat.AbbreviatedMonthGenitiveNames = monthNames;
-        culture.DateTimeFormat.AbbreviatedDayNames = ["ی", "د", "س", "چ", "پ", "ج", "ش"];
+        culture.DateTimeFormat.DayNames = dayNames;
+        culture.DateTimeFormat.AbbreviatedDayNames = dayNames;
         culture.DateTimeFormat.ShortestDayNames = ["ی", "د", "س", "چ", "پ", "ج", "ش"];
-        culture.DateTimeFormat.DayNames = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
 
         return culture;
     }

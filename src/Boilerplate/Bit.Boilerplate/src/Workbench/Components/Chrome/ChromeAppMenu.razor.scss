@@ -21,6 +21,7 @@
     .app-menu-callout {
         @include lt-sm {
             height: unset;
+            overflow-y: auto;
             box-shadow: none;
             width: min(20rem, 75vw);
             top: $bit-env-inset-top !important;
@@ -29,8 +30,16 @@
         }
     }
 
+    .app-menu-overlay {
+        @include lt-sm {
+            --bit-DropMenu-overlay-background: #{$bit-color-background-overlay};
+        }
+    }
+
     .app-menu-card {
         @include lt-sm {
+            height: auto;
+            min-height: 100%;
             box-shadow: none;
         }
     }
@@ -62,7 +71,17 @@
 
     .time-zone-row {
         width: 100%;
-        padding-inline-start: 8px;
+        padding-inline-start: $bit-size-control-padding-x-sm;
+        // The picker as one more of the menu's rows, which are action buttons.
+        --bit-Icon-color: var(--bit-ActionButton-icon-color, #{$bit-color-primary});
+        --bit-TimeZonePicker-padding: 0 0.5rem;
+        --bit-TimeZonePicker-border-width: 0;
+        --bit-TimeZonePicker-min-height: #{$bit-size-control-md};
+        --bit-TimeZonePicker-font-size: var(--bit-ActionButton-font-size, #{$bit-typography-fs-sm});
+    }
+
+    .sign-out {
+        --bit-ActionButton-color: #{$bit-color-error-foreground};
     }
 
     .time-zone-picker {

@@ -11,6 +11,9 @@ public abstract class DashboardWidgetBase<TData> : AppComponentBase
     /// <summary>Null until the first load ends.</summary>
     protected TData? Data { get; private set; }
 
+    /// <summary>Whether there is nothing to show because the load failed; a failed refresh keeps what is shown.</summary>
+    protected bool LoadFailed { get; private set; }
+
     protected abstract Task<TData> Load(CancellationToken cancellationToken);
 
     protected virtual void OnDataLoaded(TData data) { }
@@ -27,12 +30,21 @@ public abstract class DashboardWidgetBase<TData> : AppComponentBase
         await GetData();
     }
 
-    private async Task GetData()
+    protected async Task GetData()
     {
-        var data = await Load(CurrentCancellationToken);
+        try
+        {
+            var data = await Load(CurrentCancellationToken);
 
-        OnDataLoaded(data);
-        Data = data;
+            OnDataLoaded(data);
+            Data = data;
+            LoadFailed = false;
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            LoadFailed = Data is null;
+            ExceptionHandler.Handle(exp, LoadFailed ? ExceptionDisplayKind.None : ExceptionDisplayKind.Default);
+        }
 
         StateHasChanged();
     }

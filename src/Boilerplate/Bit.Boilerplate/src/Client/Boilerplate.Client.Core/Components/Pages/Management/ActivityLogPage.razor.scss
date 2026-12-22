@@ -53,8 +53,19 @@
 .from,
 .item-text {
     display: flex;
+    min-width: 0;
     line-height: 1.25;
     flex-direction: column;
+
+    span,
+    small {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    [dir="rtl"] & :is(span, small) {
+        text-align: right;
+    }
 
     small {
         color: $bit-color-foreground-secondary;
@@ -71,6 +82,7 @@
 
 .item {
     gap: 0.5rem;
+    min-width: 0;
     display: flex;
     align-items: center;
 
@@ -81,7 +93,6 @@
 
 .item-title {
     font-weight: 600;
-    unicode-bidi: plaintext;
 }
 
 .summary {
@@ -89,6 +100,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+    unicode-bidi: plaintext;
 }
 
 .more {

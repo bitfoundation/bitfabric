@@ -121,11 +121,7 @@ public partial class CultureInfoManager
         cultureInfo.DateTimeFormat.AMDesignator = "ق.ظ";
         cultureInfo.DateTimeFormat.PMDesignator = "ب.ظ";
         cultureInfo.DateTimeFormat.ShortDatePattern = "yyyy/MM/dd";
-        cultureInfo.DateTimeFormat.LongDatePattern = "yyyy MMMM d، dddd";
-        cultureInfo.DateTimeFormat.AbbreviatedDayNames =
-        [
-            "ی", "د", "س", "چ", "پ", "ج", "ش"
-        ];
+        cultureInfo.DateTimeFormat.LongDatePattern = "dddd d MMMM yyyy";
         cultureInfo.DateTimeFormat.ShortestDayNames =
         [
             "ی", "د", "س", "چ", "پ", "ج", "ش"
@@ -140,10 +136,12 @@ public partial class CultureInfoManager
         cultureInfo.DateTimeFormat.MonthGenitiveNames = monthNames;
         cultureInfo.DateTimeFormat.AbbreviatedMonthNames = monthNames;
         cultureInfo.DateTimeFormat.AbbreviatedMonthGenitiveNames = monthNames;
-        cultureInfo.DateTimeFormat.DayNames =
+        string[] dayNames =
         [
             "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"
         ];
+        cultureInfo.DateTimeFormat.DayNames = dayNames;
+        cultureInfo.DateTimeFormat.AbbreviatedDayNames = dayNames;
 
         return cultureInfo;
     }

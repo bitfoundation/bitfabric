@@ -33,7 +33,7 @@
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>
-                <BitStack Horizontal Alignment="BitAlignment.Center">
+                <BitStack Horizontal Alignment="BitAlignment.Center" Gap="0.5rem">
                     <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(AppStrings.AiChatPanelTitle)]</BitText>
                     @if (isLoading)
                     {

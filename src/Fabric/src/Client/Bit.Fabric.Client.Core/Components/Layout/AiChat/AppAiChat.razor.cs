@@ -103,6 +103,7 @@ public partial class AppAiChat : IAppAiChat
             new BitAiToolApprovalParams { DetailTemplate = ApprovalDetails },
             // A step's title already says what it called, in the user's language; the tags would repeat it by the tool's name
             new BitAiAgentRunViewParams { Classes = new() { Step = new() { ToolCalls = "step-tool-calls" } } },
+            new BitAiJsonViewParams { Dir = BitDir.Ltr },
             // A line the size of a tool call's rather than a box: an answer that reasons between its calls shows several
             new BitAiReasoningPartViewParams
             {

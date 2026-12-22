@@ -1,3 +1,20 @@
+@import '../../Styles/abstracts/_media-queries.scss';
+@import '../../Styles/abstracts/_bit-css-variables.scss';
+
 section {
     width: 100%;
+}
+
+::deep .prompt-editor {
+    --bit-MarkdownEditor-height: max(20rem, calc(#{$bit-env-height-available} - 18.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem)));
+
+    @include lt-md {
+        --bit-MarkdownEditor-height: max(20rem, calc(#{$bit-env-height-available} - 27.25rem - var(--app-chat-button-room, 0rem) - var(--app-taller-chrome, 0rem)));
+    }
+}
+
+// A prompt reads in its own language's direction, not the page's.
+::deep .prompt-text,
+::deep .prompt-text :is(p, li, h1, h2, h3, h4, h5, h6, td, th) {
+    unicode-bidi: plaintext;
 }

@@ -111,7 +111,7 @@
                 }
                 else if (overview.Servers.Count is 0)
                 {
-                    <BitMessage Color="BitColor.Warning" Variant="BitVariant.Outline">
+                    <BitMessage Multiline Color="BitColor.Warning" Variant="BitVariant.Outline">
                         @Localizer[nameof(AppStrings.BackgroundJobsNoServer)]
                     </BitMessage>
                 }
@@ -124,7 +124,7 @@
                             <li @key="server.Name" class="server">
                                 <span class="server-dot @(isStale ? "stale" : null)" aria-hidden="true"></span>
                                 <div class="server-text">
-                                    <bdi class="server-name" dir="ltr">@server.Name</bdi>
+                                    <bdi class="server-name app-latin-digits" dir="ltr">@server.Name</bdi>
                                     <small class="app-latin-digits">
                                         @Localizer[nameof(AppStrings.BackgroundJobsServerFacts), server.Workers, Text.Relative(server.StartedAt), Text.Relative(server.Heartbeat)]
                                     </small>
@@ -160,8 +160,12 @@
                     </div>
                 </div>
 
-                <div class="grid-container">
-                    <BitDataGrid TItem="RecurringJobDto" Items="recurring" Loading="recurring is null" KeyField="r => r.Id"
+                @if (recurringFailed)
+                {
+                    <LoadFailedMessage OnRetry="WrapHandled(LoadRecurring)" />
+                }
+                <div class="grid-container" hidden="@recurringFailed">
+                    <BitDataGrid TItem="RecurringJobDto" Class="jobs-grid" Items="recurring" Loading="recurring is null" KeyField="r => r.Id"
                                  Pageable="false" Filterable="false" Striped="false" Resizable="false" Reorderable="false"
                                  ShowToolbar="false" ShowColumnChooser="false" ShowCsvExport="false" ShowExcelExport="false"
                                  AriaLabel="@Localizer[nameof(AppStrings.BackgroundJobsRecurringJobs)]">
@@ -252,9 +256,14 @@
                     }
                 </div>
 
-                <div class="grid-container">
+                @if (jobsFailed)
+                {
+                    <LoadFailedMessage OnRetry="WrapHandled(() => jobsGrid!.RefreshAsync())" />
+                }
+                <div class="grid-container" hidden="@jobsFailed">
                     <BitDataGrid @ref="jobsGrid"
                                  TItem="BackgroundJobDto"
+                                 Class="jobs-grid"
                                  OnRead="LoadJobs"
                                  KeyField="j => j.Id"
                                  PageSize="20"
@@ -312,7 +321,7 @@
                             {
                                 <BitDataGridColumn ColumnId="@nameof(BackgroundJobDto.Error)" Title="@Localizer[nameof(AppStrings.Error)]" Sortable="false">
                                     <Template Context="job">
-                                        <span class="job-error-text" title="@job.Error"><bdi dir="ltr">@job.Error</bdi></span>
+                                        <span class="job-error-text app-latin-digits" dir="ltr" title="@job.Error">@job.Error</span>
                                     </Template>
                                 </BitDataGridColumn>
                             }
@@ -332,5 +341,6 @@
            @bind-IsOpen="isDeleteDialogOpen"
            OkText="@Localizer[nameof(AppStrings.Delete)]"
            CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.BackgroundJobsDeleteTitle)]"
            Message="@(pendingDelete.Length == 1 ? Localizer[nameof(AppStrings.BackgroundJobsDeleteOne), pendingDelete[0]] : Localizer[nameof(AppStrings.BackgroundJobsDeleteMany), pendingDelete.Length])" />

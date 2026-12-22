@@ -111,7 +111,7 @@
                     <div class="item">
                         <BitIcon IconName="@AuditText.KindIcon(entry.ItemType)" Class="item-icon" />
                         <div class="item-text">
-                            <span class="item-title">@Text.ItemTitle(entry)</span>
+                            <span dir="auto" class="item-title app-latin-digits" title="@Text.ItemTitle(entry)">@Text.ItemTitle(entry)</span>
                             <small>@Text.KindLabel(entry.ItemType)</small>
                         </div>
                     </div>
@@ -136,8 +136,8 @@
                                ExportValue="@(e => string.Join(" ", new[] { e.Device, e.Ip }.Where(part => string.IsNullOrEmpty(part) is false)))">
                 <Template Context="entry">
                     <div class="from app-latin-digits">
-                        <span><bdi>@entry.Device</bdi></span>
-                        <small><bdi dir="ltr">@entry.Ip</bdi></small>
+                        <span dir="auto" title="@entry.Device">@entry.Device</span>
+                        <small dir="ltr" title="@entry.Ip">@entry.Ip</small>
                     </div>
                 </Template>
             </BitDataGridColumn>

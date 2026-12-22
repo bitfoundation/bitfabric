@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.AspNetCore.Components.Rendering;
 
 namespace Bit.Fabric.Client.Core.Components;
 
@@ -16,6 +17,8 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
     static extern void SetOtherPropertyDisplayName(CompareAttribute valAttribute, string name);
 
     private bool disposed;
+    private bool focusInvalidField;
+    private readonly string markerId = $"validator-{Guid.NewGuid():N}";
     private ValidationMessageStore validationMessageStore = default!;
 
     [AutoInject] private SnackBarService snackbarService = default!;
@@ -35,6 +38,26 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         EditContext.OnValidationRequested += OnValidationRequested;
 
         validationMessageStore = new ValidationMessageStore(EditContext);
+    }
+
+    // Tells FocusInvalidField which form it's in.
+    protected override void BuildRenderTree(RenderTreeBuilder builder)
+    {
+        builder.OpenElement(0, "span");
+        builder.AddAttribute(1, "id", markerId);
+        builder.AddAttribute(2, "hidden", true);
+        builder.CloseElement();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await base.OnAfterRenderAsync(firstRender);
+
+        if (focusInvalidField is false) return;
+
+        focusInvalidField = false;
+
+        await WrapHandled(FocusInvalidField)();
     }
 
     private void OnFieldChanged(object? sender, FieldChangedEventArgs eventArgs)
@@ -196,6 +219,8 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         }
 
         EditContext.NotifyValidationStateChanged();
+
+        RequestFocusOnInvalidField();
     }
 
     public void DisplayErrors(ResourceValidationException exception)
@@ -214,6 +239,50 @@ public partial class AppDataAnnotationsValidator : AppComponentBase
         }
 
         EditContext.NotifyValidationStateChanged();
+
+        RequestFocusOnInvalidField();
+    }
+
+    /// <summary>
+    /// For a field that only one of the form's buttons needs, so its DTO can't mark it as required.
+    /// </summary>
+    public bool Require(string fieldName, string? value, string displayName)
+    {
+        validationMessageStore.Clear(EditContext.Field(fieldName));
+
+        if (string.IsNullOrWhiteSpace(value) is false) return true;
+
+        DisplayErrors(new((fieldName, [Localizer[nameof(AppStrings.RequiredAttribute_ValidationError), displayName]])));
+
+        return false;
+    }
+
+    /// <summary>
+    /// A form that didn't pass takes the user to its first invalid field, which can be off the screen, once the fields have rendered as invalid.
+    /// </summary>
+    private void RequestFocusOnInvalidField()
+    {
+        if (EditContext.GetValidationMessages().Any() is false) return;
+
+        focusInvalidField = true;
+        StateHasChanged();
+    }
+
+    private async Task FocusInvalidField()
+    {
+        string[] fields = ["input", "textarea", "button", "[tabindex]", "[contenteditable]"];
+
+        // A group of choices is marked invalid as a whole, so the focus goes to the first of them.
+        // Neither :has() nor :is(), which the oldest web views the apps run on don't have.
+        string[] places = [$"#{markerId} ~ ", $"#{markerId} ~ * "];
+        var selector = string.Join(", ", places.SelectMany(place => fields.SelectMany(field => new[] { $"{place}{field}[aria-invalid=true]", $"{place}[aria-invalid=true] {field}" })));
+
+        await using var field = await JSRuntime.InvokeAsync<IJSObjectReference?>("document.querySelector", selector);
+
+        if (field is not null)
+        {
+            await field.InvokeVoidAsync("focus");
+        }
     }
 
     public void ClearErrors()

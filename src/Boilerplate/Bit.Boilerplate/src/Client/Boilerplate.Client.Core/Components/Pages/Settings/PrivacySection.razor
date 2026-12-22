@@ -8,7 +8,7 @@
         {
             <BitText Typography="BitTypography.H6" Element="h3">@Localizer[nameof(AppStrings.PrivacyChoicesTitle)]</BitText>
 
-            <BitStack Gap="0.5rem">
+            <BitStack Gap="1.25rem">
                 @foreach (var category in ConsentService.AskableCategories)
                 {
                     var isGranted = consents.GetValueOrDefault(category);

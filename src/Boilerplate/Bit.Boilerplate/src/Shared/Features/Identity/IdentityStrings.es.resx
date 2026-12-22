@@ -1043,6 +1043,9 @@ Después de alcanzar {0}, los inicios de sesión adicionales tendrán funciones 
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>concesiones activas</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>concesión activa</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Devuelve a los usuarios a:</value>
   </data>

@@ -70,12 +70,12 @@
 
 @mixin material-bit-colors {
     // Color=Secondary is M3's tonal pair (https://github.com/bitfoundation/bitplatform/issues/15827), whose text uses keep
-    // the secondary role; a status color's text and tint are its
-    // on-container and container roles, the pair M3 draws a message in.
+    // the secondary role; a status color's text and tint are its on-container and container roles, the pair M3 draws a
+    // message in, except the error's, whose text M3 draws in the error role.
     @include material-bit-color-family(pri, md(primary), md(on-primary), md(primary), md(primary-container));
     @include material-bit-color-family(sec, md(secondary-container), md(on-secondary-container), md(secondary), md(secondary-container));
     @include material-bit-color-family(ter, md(tertiary), md(on-tertiary), md(tertiary), md(tertiary-container));
-    @include material-bit-color-family(err, md(error), md(on-error), md(on-error-container), md(error-container));
+    @include material-bit-color-family(err, md(error), md(on-error), md(error), md(error-container));
     @include material-bit-color-family(suc, md-custom(success), md-custom(on-success), md-custom(on-success-container), md-custom(success-container));
     @include material-bit-color-family(wrn, md-custom(warning), md-custom(on-warning), md-custom(on-warning-container), md-custom(warning-container));
     @include material-bit-color-family(swr, md-custom(severe), md-custom(on-severe), md-custom(on-severe-container), md-custom(severe-container));
@@ -84,7 +84,7 @@
 
     @include material-bit-neutral(fg-pri, md(on-surface), md(on-surface), md(on-surface));
     @include material-bit-neutral(fg-sec, md(on-surface-variant), md(on-surface), md(on-surface));
-    @include material-bit-neutral(fg-ter, md(outline), md(on-surface-variant), md(on-surface-variant));
+    @include material-bit-neutral(fg-ter, md(on-surface-variant), md(on-surface), md(on-surface));
     --bit-clr-fg-dis: #{md-on-surface(38%)} !important;
 
     @include material-bit-neutral(bg-pri, md(surface), md-layer(md(on-surface), md(surface), 8%), md-layer(md(on-surface), md(surface), 10%));

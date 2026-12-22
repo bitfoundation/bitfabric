@@ -1043,6 +1043,9 @@ Når du har nået {0}, vil yderligere log-ind have begrænsede funktioner.</valu
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktive tilladelser</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktiv tilladelse</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Sender brugere tilbage til:</value>
   </data>

@@ -13,9 +13,13 @@
             @Actions
         </BitStack>
 
-        @if (IsLoading)
+        @if (LoadFailed)
         {
-            <div aria-busy="true" aria-label="@Localizer[nameof(AppStrings.Loading)]">
+            <LoadFailedMessage OnRetry="OnRetry" Style="min-height:18rem;justify-content:center" />
+        }
+        else if (IsLoading)
+        {
+            <div role="status" aria-busy="true" aria-label="@Localizer[nameof(AppStrings.Loading)]">
                 @if (Placeholder is not null)
                 {
                     @Placeholder

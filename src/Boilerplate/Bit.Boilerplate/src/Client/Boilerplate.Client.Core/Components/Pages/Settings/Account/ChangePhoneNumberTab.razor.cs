@@ -10,6 +10,8 @@ public partial class ChangePhoneNumberTab
     [Parameter, SupplyParameterFromQuery(Name = "phoneToken")]
     public string? PhoneNumberTokenQueryString { get; set; }
 
+    [CascadingParameter] public BitDir? CurrentDir { get; set; }
+
     [CascadingParameter] public UserDto? CurrentUser { get; set; }
 
 

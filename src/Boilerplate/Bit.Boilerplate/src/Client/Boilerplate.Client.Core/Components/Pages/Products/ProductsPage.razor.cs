@@ -6,6 +6,7 @@ namespace Boilerplate.Client.Core.Components.Pages.Products;
 public partial class ProductsPage
 {
     private bool isLoading;
+    private bool loadFailed;
     private bool canManage;
     private bool canSeeHistory;
     private bool isSmallScreen;
@@ -59,11 +60,18 @@ public partial class ProductsPage
                         ? queriedRequest.GetProducts(req.CancellationToken)
                         : queriedRequest.SearchProducts(req.Search, req.CancellationToken));
 
+            loadFailed = false;
+
             return new BitDataGridReadResult<ProductDto>(data!.Items!, (int)data!.TotalCount);
         }
-        catch (Exception exp)
+        catch (Exception) when (req.CancellationToken.IsCancellationRequested) // A newer read took its place
         {
-            ExceptionHandler.Handle(exp);
+            return new([], 0);
+        }
+        catch (Exception exp) when (exp is not OperationCanceledException)
+        {
+            loadFailed = req.Take is not null; // A failed export leaves the rows shown
+            ExceptionHandler.Handle(exp, loadFailed ? ExceptionDisplayKind.None : ExceptionDisplayKind.Default);
             return new BitDataGridReadResult<ProductDto>([], 0);
         }
         finally

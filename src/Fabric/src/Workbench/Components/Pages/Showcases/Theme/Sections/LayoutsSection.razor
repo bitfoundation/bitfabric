@@ -31,8 +31,10 @@
             <BitFooter>
                 <BitText Typography="BitTypography.Caption1">© 2026 Bit Bakery</BitText>
                 <BitSpacer />
-                <BitLink Href="#">@Localizer[nameof(WorkbenchStrings.ThemeLayoutsPrivacy)]</BitLink>
-                <BitLink Href="#">@Localizer[nameof(WorkbenchStrings.LandingContact)]</BitLink>
+                <BitStack Horizontal AutoSize Gap="1rem">
+                    <BitLink Href="#">@Localizer[nameof(WorkbenchStrings.ThemeLayoutsPrivacy)]</BitLink>
+                    <BitLink Href="#">@Localizer[nameof(WorkbenchStrings.LandingContact)]</BitLink>
+                </BitStack>
             </BitFooter>
         </StateSample>
         <StateSample Name="@Localizer[nameof(WorkbenchStrings.ThemeLayoutsBorderedAndElevated)]">

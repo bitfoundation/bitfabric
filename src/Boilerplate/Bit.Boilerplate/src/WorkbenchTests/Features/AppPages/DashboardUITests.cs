@@ -22,7 +22,7 @@ public class DashboardUITests : AppViewPageTest
 
     private ILocator RecentOrders => Widgets.Filter(new() { HasText = AppStrings.DashboardRecentOrders });
 
-    private ILocator Unreachable => View().GetByText(AppStrings.TransientException, new() { Exact = true }).First;
+    private ILocator Unreachable => View().GetByText(AppStrings.LoadFailed, new() { Exact = true }).First;
 
     /// <summary>A widget's place in the layout the page keeps on the device, as the view saves it: its id, span and whether it's hidden.</summary>
     private static string SavedLayout(string widget, int span, bool hidden) => $"{widget}:{span}:{hidden}";

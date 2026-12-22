@@ -18,6 +18,9 @@ $glass-chrome: ':root#{$glass-scope}';
 }
 
 #{$glass-chrome} {
+    // What the header and the page's bottom padding take beyond the other design systems', for the pages that fill the screen.
+    --app-taller-chrome: 2.75rem;
+
     .app-header {
         min-height: $glass-bar-height;
         padding: 0.3125rem 1rem;
@@ -94,6 +97,7 @@ $glass-chrome: ':root#{$glass-scope}';
         min-height: 2.75rem;
         padding-inline: 0.25rem;
         border-radius: 9999px;
+        --bit-DropMenu-border-width: 0;
     }
 
     // A page with a large title of its own leaves the bar's title to it (See app-page-title in app.scss).
@@ -109,6 +113,9 @@ $glass-chrome: ':root#{$glass-scope}';
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            // Room for the letters of Persian and Arabic that go below the line's box.
+            padding-bottom: 0.375rem;
+            margin-bottom: -0.375rem;
         }
     }
 
@@ -191,6 +198,7 @@ $glass-chrome: ':root#{$glass-scope}';
         --bit-NavPanel-container-padding: 0.75rem;
         --bit-NavPanel-border-width: 1px;
         --bit-NavPanel-border-color: #{glass(separator)};
+        --bit-NavPanel-toggled-width: 4.6875rem;
     }
 }
 
@@ -198,8 +206,10 @@ $glass-chrome: ':root#{$glass-scope}';
 // (See app.scss).
 @include lt-md {
     #{$glass-chrome} {
+        --app-taller-chrome: 5rem;
+
         .main-body > .body {
-            padding-bottom: $glass-above-tab-bar;
+            padding-bottom: calc(#{$glass-above-tab-bar} + var(--app-chat-button-room, 0rem));
         }
     }
 

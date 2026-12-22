@@ -3,11 +3,6 @@
 section {
     width: 100%;
     height: 100%;
-    // The fields, the Email/Phone switch and every button share the design system's large control height.
-    --bit-TextField-min-height: #{$bit-size-control-lg};
-    --bit-PhoneInput-min-height: #{$bit-size-control-lg};
-    --bit-Pivot-item-height: #{$bit-size-control-lg};
-    --bit-Button-min-height: #{$bit-size-control-lg};
 }
 
 // Remember me and the link beside it read at one size, on one line height: a script whose fallback font stands taller,
@@ -21,4 +16,25 @@ section {
     line-height: inherit;
     // Where both don't fit on one line, the line breaks between them rather than inside either.
     white-space: nowrap;
+}
+
+// Set at the line's top, and out of the line by the same on both sides, so the line keeps its own height and the icon sits at the text's middle.
+::deep .sign-in-info {
+    vertical-align: top;
+    margin-block: calc((#{$bit-typography-subtitle1-font-size} * #{$bit-typography-subtitle1-line-height} - #{$bit-size-control-sm}) / 2);
+}
+
+::deep .sign-in-password {
+    position: relative;
+
+    .forgot-password {
+        top: 0;
+        width: auto;
+        position: absolute;
+        inset-inline-end: 0;
+        // The label's own size and box, so both stand on one line.
+        line-height: 1.25rem;
+        padding-block: 0.3125rem;
+        font-size: var(--bit-TextField-label-font-size, #{$bit-typography-body2-font-size});
+    }
 }

@@ -7,7 +7,6 @@
         {
             <BitShimmer Height="4.5rem" Circle Background="BitColor.PrimaryBackground" />
             <BitShimmer Height="1.5rem" Width="12.5rem" Background="BitColor.PrimaryBackground" />
-            <br />
             <BitShimmer Height="1.5rem" Width="25rem" Background="BitColor.PrimaryBackground" />
             <BitShimmer Height="1.5rem" Width="25rem" Background="BitColor.PrimaryBackground" />
             <BitShimmer Height="1.5rem" Width="25rem" Background="BitColor.PrimaryBackground" />
@@ -59,11 +58,11 @@
                     @Localizer[nameof(AppStrings.Remove)]
                 </BitButton>
             }
-            <br />
+
             <EditForm Model="editUserDto" OnValidSubmit="WrapHandled(SaveProfile)" novalidate class="max-width">
                 <AppDataAnnotationsValidator />
 
-                <BitStack FillContent>
+                <BitStack FillContent Class="app-fields">
                     <BitTextField @bind-Value="editUserDto.FullName"
                                   AutoComplete="@BitAutoCompleteValue.Name"
                                   Label="@Localizer[nameof(AppStrings.FullName)]"
@@ -98,6 +97,5 @@
                 </BitStack>
             </EditForm>
         }
-        <br />
     </BitStack>
 </section>

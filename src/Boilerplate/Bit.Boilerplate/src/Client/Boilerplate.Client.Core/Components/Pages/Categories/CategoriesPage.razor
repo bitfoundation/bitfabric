@@ -25,7 +25,11 @@
             </BitStack>
         </AuthorizeView>
         <BitStack Gap="0" FillContent>
-            <div class="grid-container">
+            @if (loadFailed)
+            {
+                <LoadFailedMessage OnRetry="WrapHandled(RefreshData)" />
+            }
+            <div class="grid-container" hidden="@loadFailed">
                 <BitDataGrid @ref="dataGrid"
                              TItem="CategoryDto"
                              Class="categories-grid"
@@ -48,7 +52,7 @@
                                        Sortable="false"
                                        Filterable="false">
                         <Template Context="category">
-                            <span class="color-box" style="--data-color:@(category.Color)"></span>
+                            <span class="color-box" role="img" aria-label="@category.Color" style="--data-color:@(category.Color)"></span>
                         </Template>
                     </BitDataGridColumn>
 
@@ -56,19 +60,20 @@
                         <BitDataGridColumn Title="@Localizer[nameof(AppStrings.Action)]"
                                            Align="BitTextAlign.Center"
                                            Width="110px"
+                                           FrozenEnd
                                            Sortable="false"
                                            Filterable="false">
                             <Template Context="category">
                                 <BitButton Variant="BitVariant.Text"
                                            IconName="@BitIconName.Edit"
                                            Title="@Localizer[(nameof(AppStrings.Edit))]"
-                                           AriaLabel="@Localizer[(nameof(AppStrings.Edit))]"
+                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Edit)]}: {category.Name}")"
                                            OnClick="WrapHandled(() => EditCategory(category))" />
                                 <BitButton Color="BitColor.Error"
                                            Variant="BitVariant.Text"
                                            IconName="@BitIconName.Delete"
                                            Title="@Localizer[(nameof(AppStrings.Delete))]"
-                                           AriaLabel="@Localizer[(nameof(AppStrings.Delete))]"
+                                           AriaLabel="@($"{Localizer[nameof(AppStrings.Delete)]}: {category.Name}")"
                                            OnClick="WrapHandled(() => { isDeleteDialogOpen = true; deletingCategory = category; })" />
                             </Template>
                         </BitDataGridColumn>
@@ -81,6 +86,9 @@
 
 <BitDialog OnOk="WrapHandled(DeleteCategory)"
            @bind-IsOpen="isDeleteDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.DeleteCategory)]"
            Message="@Localizer[nameof(AppStrings.AreYouSureWannaDeleteCategory), deletingCategory?.Name ?? ""]" />
 

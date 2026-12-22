@@ -980,6 +980,9 @@ Nach Erreichen von {0} haben zusätzliche Anmeldungen reduzierte Funktionen.</va
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>aktive Berechtigungen</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>aktive Berechtigung</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>Schickt Benutzer zurück an:</value>
   </data>

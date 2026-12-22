@@ -329,31 +329,7 @@ public partial class SignInPanel
 
             CleanModel();
 
-            if (model.Email is null && model.PhoneNumber is null)
-            {
-                SnackBarService.Error(string.Format(AppStrings.RequiredAttribute_ValidationError, currentTab is SignInPanelTab.Email ? AppStrings.Email : AppStrings.PhoneNumber));
-                if (currentTab is SignInPanelTab.Email && emailField is not null)
-                {
-                    await emailField.FocusAsync();
-                }
-                else if (phoneField is not null)
-                {
-                    await phoneField.FocusAsync();
-                }
-                return;
-            }
-
-            if (model.Email is not null && new EmailAddressAttribute().IsValid(model.Email) is false)
-            {
-                SnackBarService.Error(string.Format(AppStrings.EmailAddressAttribute_ValidationError, AppStrings.Email));
-                return;
-            }
-
-            if (model.PhoneNumber is not null && new PhoneAttribute().IsValid(model.PhoneNumber) is false)
-            {
-                SnackBarService.Error(string.Format(AppStrings.PhoneAttribute_ValidationError, AppStrings.PhoneNumber));
-                return;
-            }
+            if (validatorRef is not null && await IsIdentifierValid(validatorRef) is false) return;
 
             var request = new IdentityRequestDto { Email = model.Email, PhoneNumber = model.PhoneNumber };
 
@@ -379,6 +355,35 @@ public partial class SignInPanel
         {
             isWaiting = false;
         }
+    }
+
+    /// <summary>
+    /// Says what is wrong with the email or the phone number under its own field, and puts the cursor there.
+    /// </summary>
+    private async Task<bool> IsIdentifierValid(AppDataAnnotationsValidator validator)
+    {
+        var isEmail = currentTab is SignInPanelTab.Email;
+
+        if (isEmail
+            ? validator.Require(nameof(SignInRequestDto.Email), model.Email, AppStrings.Email) is false
+            : validator.Require(nameof(SignInRequestDto.PhoneNumber), model.PhoneNumber, AppStrings.PhoneNumber) is false) return false;
+
+        var field = validator.EditContext.Field(isEmail ? nameof(SignInRequestDto.Email) : nameof(SignInRequestDto.PhoneNumber));
+
+        validator.EditContext.NotifyFieldChanged(field);
+
+        if (validator.EditContext.IsValid(field)) return true;
+
+        if (isEmail && emailField is not null)
+        {
+            await emailField.FocusAsync();
+        }
+        else if (phoneField is not null)
+        {
+            await phoneField.FocusAsync();
+        }
+
+        return false;
     }
 
     private async Task SendTfaToken()

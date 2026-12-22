@@ -102,6 +102,13 @@
     color: $bit-color-foreground-secondary;
 }
 
+// A gap rather than a dot, which reads as a zero beside Persian digits.
+::deep .meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+}
+
 ::deep .more {
     align-self: center;
 }

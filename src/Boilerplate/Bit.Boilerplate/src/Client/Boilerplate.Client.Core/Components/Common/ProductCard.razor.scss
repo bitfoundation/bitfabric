@@ -17,6 +17,10 @@
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+    // A Latin name that ends in a sign, such as EQS 450+, keeps it at its end in a right-to-left page too.
+    unicode-bidi: plaintext;
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
 }
 
 ::deep .price {

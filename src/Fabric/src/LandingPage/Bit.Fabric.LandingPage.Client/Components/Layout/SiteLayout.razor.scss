@@ -21,6 +21,7 @@ main {
     width: 100%;
     height: 100%;
     padding: 1rem;
+    padding-bottom: calc(1rem + var(--app-chat-button-room, 0rem));
     background-color: $bit-color-background-primary;
 
     @include gt-sm {
@@ -29,6 +30,6 @@ main {
 
     @include lt-md {
         height: unset;
-        padding-bottom: 4.5rem;
+        padding-bottom: calc(4.5rem + var(--app-chat-button-room, 0rem));
     }
 }

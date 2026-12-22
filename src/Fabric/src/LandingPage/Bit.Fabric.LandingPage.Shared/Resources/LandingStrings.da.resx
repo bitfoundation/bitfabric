@@ -7712,6 +7712,9 @@ På under 250 ord: hvad der holder, og hvad der ikke gør, for hver af de tre, o
     <data name="ReconnectReload" xml:space="preserve">
         <value>Genindlæs</value>
     </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Hovedsider</value>
+  </data>
     <data name="ReconnectResume" xml:space="preserve">
         <value>Genoptag</value>
     </data>

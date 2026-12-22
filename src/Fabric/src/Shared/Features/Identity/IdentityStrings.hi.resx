@@ -980,6 +980,9 @@
   <data name="OAuthClientActiveGrants" xml:space="preserve">
     <value>सक्रिय अनुमतियाँ</value>
   </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
+    <value>सक्रिय अनुमति</value>
+  </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">
     <value>उपयोगकर्ताओं को वापस भेजता है:</value>
   </data>

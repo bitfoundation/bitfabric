@@ -9,17 +9,19 @@
         <BitText Typography="BitTypography.Body1" Align="BitTextAlign.Center">
             @Localizer[nameof(AppStrings.DeleteAccountPrompt)]
         </BitText>
-        <br />
+
         <BitButton Color="BitColor.Error"
                    Variant="BitVariant.Outline"
                    OnClick="() => isDialogOpen = true">
             @Localizer[nameof(AppStrings.DeleteAccount)]
         </BitButton>
-        <br />
     </BitStack>
 </section>
 
 <BitDialog OnOk="WrapHandled(DeleteAccount)"
            @bind-IsOpen="isDialogOpen"
+           OkText="@Localizer[nameof(AppStrings.Delete)]"
+           CancelText="@Localizer[nameof(AppStrings.Cancel)]"
+           Classes="@(new() { OkButton = "app-danger-button" })"
            Title="@Localizer[nameof(AppStrings.DeleteAccount)]"
            Message="@Localizer[nameof(AppStrings.DeleteAccountPrompt)]" />

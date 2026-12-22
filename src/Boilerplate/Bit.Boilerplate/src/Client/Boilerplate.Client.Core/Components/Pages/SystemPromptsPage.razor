@@ -30,8 +30,7 @@
                         </BitButton>
                     </BitSticky>
 
-                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown"
-                                       Height="max(20rem, calc(var(--bit-env-height-avl) - 15rem))" />
+                    <BitMarkdownEditor @bind-Value="systemPrompt.Markdown" Class="prompt-editor" Classes="@(new() { TextArea = "prompt-text", Preview = "prompt-text" })" />
                 </BitPivotItem>
             }
 

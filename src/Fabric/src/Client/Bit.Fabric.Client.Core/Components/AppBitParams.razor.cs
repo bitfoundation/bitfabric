@@ -38,10 +38,13 @@ public partial class AppBitParams
                 SearchButtonAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSearchButtonAriaLabel)],
                 SuggestItemsAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.SearchBoxSuggestItemsAriaLabel)]
             }),
+            // A dial code reads left to right, its plus first, in Persian and Arabic too
             new BitDeferredParams(BitPhoneInputParams.ParamName, () => new BitPhoneInputParams
             {
                 FullWidth = true,
-                DefaultCountry = BitCountries.Current
+                Class = "app-latin-digits",
+                DefaultCountry = BitCountries.Current,
+                Styles = new() { DropdownText = "direction:ltr", ItemCode = "direction:ltr" }
             }),
             new BitDeferredParams(BitMarkdownViewerParams.ParamName, () => new BitMarkdownViewerParams
             {
@@ -128,8 +131,20 @@ public partial class AppBitParams
             {
                 AutoFocusButton = BitDialogButton.Cancel,
                 OkText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
-                CancelText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)]
+                CancelText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)],
+                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)]
             }),
+            new BitDeferredParams(BitMessageBoxParams.ParamName, () => new BitMessageBoxParams
+            {
+                OkText = bitBlazorUILocalizer[nameof(AppStrings.Ok)],
+                CancelText = bitBlazorUILocalizer[nameof(AppStrings.Cancel)],
+                YesText = bitBlazorUILocalizer[nameof(AppStrings.DialogOkText)],
+                NoText = bitBlazorUILocalizer[nameof(AppStrings.DialogCancelText)],
+                CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)]
+            }),
+            new BitDeferredParams(BitModalParams.ParamName, () => new BitModalParams { ModeFull = true, NoBorder = true, CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
+            new BitDeferredParams(BitPanelParams.ParamName, () => new BitPanelParams { CloseButtonTitle = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
+            new BitDeferredParams(BitSnackBarParams.ParamName, () => new BitSnackBarParams { DismissAriaLabel = bitBlazorUILocalizer[nameof(AppStrings.Close)] }),
             new BitDeferredParams(BitDataGridParams.ParamName, () => new BitDataGridParams
             {
                 Pageable = true,

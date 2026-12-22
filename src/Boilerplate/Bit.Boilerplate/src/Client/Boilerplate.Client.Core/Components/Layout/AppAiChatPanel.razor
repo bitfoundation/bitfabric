@@ -12,7 +12,7 @@
                FloatOffset="2rem"
                OnClick="WrapHandled(Open)"
                FloatPosition="BitPosition.BottomEnd"
-               Color="@(status.IsInVoiceCall ? BitColor.Error : BitColor.Primary)"
+               Color="@(status.IsInVoiceCall ? BitColor.Error : null)"
                IconName="@(status.IsInVoiceCall ? BitIconName.Phone : BitIconName.ChatBot)"
                Class="@($"open-panel-button{(status.IsInVoiceCall ? " in-call" : null)}{(status.NeedsAnswer ? " needs-answer" : null)}")"
                Title="@(status.IsInVoiceCall ? Localizer[nameof(AppStrings.AiChatPanelBackToVoiceCall)] : Localizer[nameof(AppStrings.AiChatPanelTitle)])"
@@ -31,7 +31,7 @@
                   OnDismiss="WrapHandled(HandleOnDismissPanel)"
                   Classes="@(new() { Container = $"panel-cnt{(isMaximized ? " maximized" : null)}", Body = "panel-body" })">
             <Header>
-                <BitStack Horizontal Alignment="BitAlignment.Center">
+                <BitStack Horizontal Alignment="BitAlignment.Center" Gap="0.5rem">
                     <BitText Id="ai-chat-panel-title" Typography="BitTypography.H5">@Localizer[nameof(AppStrings.AiChatPanelTitle)]</BitText>
                     @if (isLoading)
                     {

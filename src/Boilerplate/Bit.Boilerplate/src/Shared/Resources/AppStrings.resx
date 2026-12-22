@@ -487,6 +487,21 @@
     <data name="TryAgain" xml:space="preserve">
     <value>Try again</value>
   </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>This couldn't be loaded</value>
+  </data>
+  <data name="MainPages" xml:space="preserve">
+    <value>Main pages</value>
+  </data>
+  <data name="NavMenuMain" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="NavMenuSearch" xml:space="preserve">
+    <value>Search the menu</value>
+  </data>
+  <data name="NavMenuToggle" xml:space="preserve">
+    <value>Expand or collapse the menu</value>
+  </data>
     <!--#if (module == "Admin") -->
     <data name="AdminPanel" xml:space="preserve">
     <value>Admin panel</value>
@@ -609,7 +624,7 @@
     <value>Privileged</value>
   </data>
     <data name="RenewedOn" xml:space="preserve">
-    <value>RenewedOn</value>
+    <value>Renewed on</value>
   </data>
     <data name="OnlineUsers" xml:space="preserve">
     <value>Online users: {0}</value>
@@ -649,7 +664,7 @@
   </data>
   <!--#if (signalR == true) -->
   <data name="SignalRConnectionId" xml:space="preserve">
-    <value>SignalRConnectionId</value>
+    <value>SignalR connection ID</value>
   </data>
   <!--#endif -->
   <!--#if (multitenant == true) -->
@@ -1734,9 +1749,6 @@
   <!--#endif -->
     <!--#if (module == "Sales") -->
     <!-- The Sales menu (MainLayout.razor) and the page its coming soon items open (ComingSoonPage) -->
-    <data name="NavMenuMain" xml:space="preserve">
-    <value>Main menu</value>
-  </data>
     <data name="NavMenuSoon" xml:space="preserve">
     <value>Soon</value>
   </data>

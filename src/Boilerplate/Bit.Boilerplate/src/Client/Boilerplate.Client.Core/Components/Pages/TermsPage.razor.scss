@@ -3,7 +3,7 @@ article {
        rhythm lives here rather than in <br /> tags, which cannot be adjusted and double up around headings. */
 
     ul {
-        margin: 0.25rem 0 0;
+        margin: 0.25rem 0 1rem;
         padding-inline-start: 1.5rem;
     }
 
@@ -16,7 +16,7 @@ article {
     }
 
     ::deep {
-        .bit-txt {
+        .bit-txt:not(h3, h5) {
             line-height: 1.75;
         }
 

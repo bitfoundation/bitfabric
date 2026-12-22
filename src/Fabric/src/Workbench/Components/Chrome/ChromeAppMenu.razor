@@ -9,7 +9,7 @@
                  MaxWidth="calc(100vw - 1rem)"
                  OnDismiss="ResetMenu"
                  AriaLabel="@AccountMenuLabel"
-                 Classes="@(new() { Callout = "app-menu-callout" })">
+                 Classes="@(new() { Callout = "app-menu-callout", Overlay = "app-menu-overlay" })">
         @* The menu's button: the user's name and photo, or a contact icon when signed out *@
         <Template>
             <BitIcon IconName="@BitIconName.ChevronDown" Size="BitSize.Small" Color="BitColor.SecondaryForeground" Class="menu-chevron" />
@@ -153,12 +153,13 @@
                         }
 
                         <BitStack Horizontal VerticalAlign="BitAlignment.Center" Gap="0" Class="time-zone-row">
-                            <BitIcon IconName="@BitIconName.WorldClock" Color="BitColor.Primary" />
+                            <BitIcon IconName="@BitIconName.WorldClock" />
                             <BitTimeZonePicker TValue="string"
                                                Responsive
                                                NoBorder
                                                Background="BitColorKind.Transparent"
                                                Class="time-zone-picker"
+                                               Styles="@(new() { Field = "min-height:var(--bit-TimeZonePicker-min-height)" })"
                                                Value="@(chromeStore.TimeZoneId ?? TimeZoneInfo.Local.Id)"
                                                ValueChanged="(string? timeZoneId) => chromeStore.PickTimeZone(timeZoneId)"
                                                Title="@AppLocalizer[nameof(AppStrings.TimeZone)]"
@@ -194,7 +195,7 @@
                                 @AppLocalizer[nameof(AppStrings.Lock)]
                             </BitActionButton>
 
-                            <BitActionButton FullWidth Color="BitColor.Error" IconName="@BitIconName.SignOut" OnClick="AskToSignOut">
+                            <BitActionButton FullWidth Class="sign-out" Color="BitColor.Error" IconName="@BitIconName.SignOut" OnClick="AskToSignOut">
                                 @AppLocalizer[nameof(AppStrings.SignOut)]
                             </BitActionButton>
                         }

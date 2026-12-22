@@ -70,7 +70,13 @@
                                         <span class="name-text">
                                             <span class="name">@building.Name</span>
                                             <span class="city">@building.City · @Localizer[$"Province{building.Province}"]</span>
-                                            <span class="city">@Localizer[$"BuildingType{building.Type}"]@(building.Year is { } year ? $" · {year}" : null)</span>
+                                            <span class="city facts">
+                                                <span>@Localizer[$"BuildingType{building.Type}"]</span>
+                                                @if (building.Year is not null)
+                                                {
+                                                    <span>@building.Year</span>
+                                                }
+                                            </span>
                                         </span>
                                     </button>
                                     @if (canManage)
@@ -95,6 +101,7 @@
                                  LoadMoreBatchSize="20"
                                  KeyField="b => b.Id"
                                  Height="100%"
+                                 Bordered="false"
                                  Class="buildings-grid"
                                  SelectionMode="BitSelectionMode.Single"
                                  SelectedItems="selectedItems"

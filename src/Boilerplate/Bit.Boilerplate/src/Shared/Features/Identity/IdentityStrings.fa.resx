@@ -147,7 +147,7 @@
     <comment>Error for invalid role names</comment>
   </data>
   <data name="InvalidUserName" xml:space="preserve">
-    <value>نام کاربری '{0}' نامعتبر است، فقط می تواند حاوی حروف یا ارقام باشد.</value>
+    <value>نام کاربری '{0}' نامعتبر است، فقط می‌تواند حاوی حروف یا ارقام باشد.</value>
     <comment>User names can only contain letters or digits</comment>
   </data>
   <data name="LoginAlreadyAssociated" xml:space="preserve">
@@ -206,7 +206,7 @@
     <value>تنظیمات</value>
   </data>
   <data name="ProfileSubtitle" xml:space="preserve">
-    <value>داده های پروفایل خود را تغییر دهید</value>
+    <value>داده‌های پروفایل خود را تغییر دهید</value>
   </data>
   <data name="SuccessfulSendChangeEmailTokenMessage" xml:space="preserve">
     <value>توکن تغییر ایمیل برای شما ارسال شد</value>
@@ -221,7 +221,7 @@
     <value>نشست‌ها</value>
   </data>
   <data name="SessionsSubtitle" xml:space="preserve">
-    <value>نشست‌های فعال شما در دستگاههای مختلف</value>
+    <value>نشست‌های فعال شما در دستگاه‌های مختلف</value>
   </data>
   <data name="CurrentSession" xml:space="preserve">
     <value>نشست جاری</value>
@@ -273,7 +273,7 @@
     <value>شماره تلفن جدید را وارد کنید</value>
   </data>
   <data name="PasswordPlaceholder" xml:space="preserve">
-    <value>پسورد را وارد کنید</value>
+    <value>رمز عبور را وارد کنید</value>
   </data>
   <data name="BirthDateInFuture" xml:space="preserve">
     <value>تاریخ تولد نمی‌تواند در آینده باشد.</value>
@@ -288,7 +288,7 @@
     <value>کاربر قفل شده است. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="UserIsNotConfirmed" xml:space="preserve">
-    <value>حساب خود را تایید نکرده اید</value>
+    <value>حساب خود را تایید نکرده‌اید</value>
   </data>
   <data name="UserNotFound" xml:space="preserve">
     <value>کاربر وجود ندارد.</value>
@@ -297,7 +297,7 @@
     <value>این ایمیل یا شماره تلفن قبلا گرفته شده است.</value>
   </data>
   <data name="DisposableEmailNotAllowed" xml:space="preserve">
-    <value>نشانی‌های سرویس‌های ایمیل یکبارمصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
+    <value>نشانی‌های سرویس‌های ایمیل یک‌بار مصرف پذیرفته نمی‌شوند. لطفاً نشانی ایمیلی را به کار ببرید که نگهش می‌دارید.</value>
   </data>
   <data name="InvalidToken" xml:space="preserve">
     <value>توکن معتبر نیست.</value>
@@ -315,7 +315,7 @@
     <value>آدرس ایمیل</value>
   </data>
   <data name="ConfirmEmailSubtitle" xml:space="preserve">
-    <value>ما یک توکن به آدرس ایمیل شما ارسال کرده ایم.</value>
+    <value>ما یک توکن به آدرس ایمیل شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ConfirmPageTitle" xml:space="preserve">
     <value>تایید</value>
@@ -336,13 +336,13 @@
     <value>آدرس ایمیل شما ({0}) تایید شد.</value>
   </data>
   <data name="EmailConfirmationSuccessMessage" xml:space="preserve">
-    <value>اکنون می توانید با حساب کاربری خود وارد شوید.</value>
+    <value>اکنون می‌توانید با حساب کاربری خود وارد شوید.</value>
   </data>
   <data name="ConfirmPhoneHeaderText" xml:space="preserve">
     <value>شماره تلفن</value>
   </data>
   <data name="ConfirmPhoneSubtitle" xml:space="preserve">
-    <value>ما یک توکن به تلفن شما ارسال کرده ایم.</value>
+    <value>ما یک توکن به تلفن شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ConfirmPhoneMessage" xml:space="preserve">
     <value>لطفاً شماره تلفن خود را با تایپ توکن در اینجا تأیید کنید.</value>
@@ -354,7 +354,7 @@
     <value>تایید شماره تلفن</value>
   </data>
   <data name="NotReceivedPhoneMessage" xml:space="preserve">
-    <value>آیا توکن تلفن خود را دریافت نکرده اید؟</value>
+    <value>آیا توکن تلفن خود را دریافت نکرده‌اید؟</value>
   </data>
   <data name="ResendPhoneTokenButtonText" xml:space="preserve">
     <value>ارسال دوباره توکن تلفن</value>
@@ -363,28 +363,28 @@
     <value>شماره تلفن شما ({0}) تایید شد.</value>
   </data>
   <data name="PhoneConfirmationSuccessMessage" xml:space="preserve">
-    <value>اکنون می توانید با حساب کاربری خود وارد شوید.</value>
+    <value>اکنون می‌توانید با حساب کاربری خود وارد شوید.</value>
   </data>
   <data name="AccountTitle" xml:space="preserve">
     <value>حساب کاربری</value>
   </data>
   <data name="AccountSubtitle" xml:space="preserve">
-    <value>ایمیل، شماره تلفن یا تنظیمات بی رمز حساب کاربری خود را تغییر دهید</value>
+    <value>ایمیل، شماره تلفن یا تنظیمات بی‌رمز حساب کاربری خود را تغییر دهید</value>
   </data>
   <data name="DeleteAccount" xml:space="preserve">
     <value>حذف حساب</value>
   </data>
   <data name="DeleteAccountPrompt" xml:space="preserve">
-    <value>آیا مطمئن هستید که می خواهید حساب خود را حذف کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید حساب خود را حذف کنید؟</value>
   </data>
   <data name="ForgotPasswordPageTitle" xml:space="preserve">
-    <value>فراموشی رمزعبور</value>
+    <value>فراموشی رمز عبور</value>
   </data>
   <data name="ForgotPasswordTitle" xml:space="preserve">
-    <value>رمزعبور را فراموش کردم</value>
+    <value>رمز عبور را فراموش کردم</value>
   </data>
   <data name="ForgotPasswordMessage" xml:space="preserve">
-    <value>لطفا آدرس ایمیل یا شماره تلفن خود را وارد کنید تا بتوانیم توکن بازنشانی رمزعبور را برای شما ارسال کنیم.</value>
+    <value>لطفا آدرس ایمیل یا شماره تلفن خود را وارد کنید تا بتوانیم توکن بازنشانی رمز عبور را برای شما ارسال کنیم.</value>
   </data>
   <data name="GenderMale" xml:space="preserve">
     <value>مرد</value>
@@ -402,7 +402,7 @@
     <value>رمز عبور قبلی</value>
   </data>
   <data name="NotReceivedEmailMessage" xml:space="preserve">
-    <value>ایمیلی دریافت نکرده اید؟</value>
+    <value>ایمیلی دریافت نکرده‌اید؟</value>
   </data>
   <data name="ResendEmailTokenButtonText" xml:space="preserve">
     <value>ارسال دوباره ایمیل</value>
@@ -417,22 +417,22 @@
     <value>ریست رمز عبور</value>
   </data>
   <data name="ResetPasswordSubtitle" xml:space="preserve">
-    <value>ما یک توکن به تلفن یا ایمیل شما ارسال کرده ایم.</value>
+    <value>ما یک توکن به تلفن یا ایمیل شما ارسال کرده‌ایم.</value>
   </data>
   <data name="ResetPasswordMessage" xml:space="preserve">
     <value>لطفا توکن را همراه با رمز عبور جدید خود در اینجا ارسال کنید.</value>
   </data>
   <data name="ResetPasswordButtonText" xml:space="preserve">
-    <value>تغییر پسورد</value>
+    <value>تغییر رمز عبور</value>
   </data>
   <data name="ResetPasswordSuccessTitle" xml:space="preserve">
-    <value>رمزعبور شما بازنشانی شد.</value>
+    <value>رمز عبور شما بازنشانی شد.</value>
   </data>
   <data name="ResetPasswordSuccessBody" xml:space="preserve">
-    <value>اکنون می توانید با رمزعبور خود وارد شوید.</value>
+    <value>اکنون می‌توانید با رمز عبور خود وارد شوید.</value>
   </data>
   <data name="ResetPasswordMessageInForgot" xml:space="preserve">
-    <value>از قبل یک توکن بازنشانی رمزعبور دارید?</value>
+    <value>از قبل یک توکن بازنشانی رمز عبور دارید؟</value>
   </data>
   <data name="SignInPageTitle" xml:space="preserve">
     <value>ورود به برنامه</value>
@@ -501,7 +501,7 @@
     <value>اگر ایمیل را در Inbox نیافتید، فولدر اسپم / Junk خود را بررسی کنید</value>
   </data>
   <data name="ForgotPasswordLink" xml:space="preserve">
-    <value>رمز عبور را فراموش کرده اید؟</value>
+    <value>رمز عبور را فراموش کرده‌اید؟</value>
   </data>
   <data name="GenderFemale" xml:space="preserve">
     <value>زن</value>
@@ -528,7 +528,7 @@
     <value>راه دیگری را آزمایش کنید</value>
   </data>
   <data name="TfaPanelAnotherWaySubtitle" xml:space="preserve">
-    <value>شما میتوانید یک کد جدید در ایمیل یا تلفن خود دریافت کنید.</value>
+    <value>شما می‌توانید یک کد جدید در ایمیل یا تلفن خود دریافت کنید.</value>
   </data>
   <data name="TfaPanelAnotherWayGetCode" xml:space="preserve">
     <value>دریافت کد</value>
@@ -549,22 +549,22 @@
     <value>برای استفاده از برنامه احراز هویت مراحل زیر را طی کنید:</value>
   </data>
   <data name="TfaConfigureAutAppStep1" xml:space="preserve">
-    <value>دانلود یک برنامه احراز هویت دو مرحله ای مانند Google Authenticator برای {0} و {1}.</value>
+    <value>دانلود یک برنامه احراز هویت دو مرحله‌ای مانند Google Authenticator برای {0} و {1}.</value>
   </data>
   <data name="TfaConfigureAutAppStep2" xml:space="preserve">
     <value>کد QR را اسکن یا کلیک کنید یا کلید زیر را در برنامه احراز هویت دو عاملی خود وارد کنید (فضاها و بدنه مهم نیستند):</value>
   </data>
   <data name="TfaConfigureAutAppStep3" xml:space="preserve">
-    <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت دو عاملی شما یک کد منحصر به فرد را در اختیار شما قرار می دهد. کد را در کادر تایید زیر وارد کنید.</value>
+    <value>هنگامی که کد QR را اسکن کردید یا کلید بالا را وارد کردید، برنامه احراز هویت دو عاملی شما یک کد منحصر به فرد را در اختیار شما قرار می‌دهد. کد را در کادر تایید زیر وارد کنید.</value>
   </data>
   <data name="SignOutOfAllDevicesWarningMessage" xml:space="preserve">
     <value>به‌دلیل مسائل امنیتی، طی چند دقیقه‌ی آینده از همه‌ی دستگاه‌های شما، از جمله همین دستگاه، خارج خواهید شد. لطفاً دوباره وارد شوید.</value>
   </data>
   <data name="ChangePasswordButtonText" xml:space="preserve">
-    <value>تغییر گذرواژه</value>
+    <value>تغییر رمز عبور</value>
   </data>
   <data name="PasswordChangedSuccessfullyMessage" xml:space="preserve">
-    <value>گذرواژه‌ی شما با موفقیت تغییر کرد.</value>
+    <value>رمز عبور شما با موفقیت تغییر کرد.</value>
   </data>
   <data name="TwoFactorAuthenticationEnabled" xml:space="preserve">
     <value>احراز هویت دو مرحله‌ای فعال شد.</value>
@@ -594,7 +594,7 @@
     <value>شما 1 کد بازیابی باقی مانده است.</value>
   </data>
   <data name="TfaRecoveryCodesOneLeftSubtitle" xml:space="preserve">
-    <value>می توانید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
+    <value>می‌توانید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
   </data>
   <data name="TfaRecoveryCodesThreeLeftTitle" xml:space="preserve">
     <value>شما {0} کد بازیابی باقی مانده است.</value>
@@ -603,7 +603,7 @@
     <value>شما باید مجموعه جدیدی از کدهای بازیابی را ایجاد کنید.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateWraning" xml:space="preserve">
-    <value>ایجاد کدهای بازیابی جدید، کلیدهای مورد استفاده در برنامه های احراز هویت را تغییر نمی دهد. اگر می خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در تب بعدی بازنشانی کنید.</value>
+    <value>ایجاد کدهای بازیابی جدید، کلیدهای مورد استفاده در برنامه‌های احراز هویت را تغییر نمی‌دهد. اگر می‌خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در تب بعدی بازنشانی کنید.</value>
   </data>
   <data name="TfaRecoveryCodesGenerateButtonText" xml:space="preserve">
     <value>کدهای بازیابی را ایجاد کنید</value>
@@ -624,19 +624,19 @@
     <value>اگر کلید احراز هویت خود را بازنشانی کنید، برنامه احراز هویت شما تا زمانی که آن را دوباره پیکربندی نکنید، کار نخواهد کرد.</value>
   </data>
   <data name="TfaAuthAppWarning" xml:space="preserve">
-    <value>این فرآیند تا زمانی که برنامه احراز هویت خود را تأیید نکنید، 2FA را غیرفعال می کند. اگر پیکربندی برنامه authenticator خود را کامل نکنید، ممکن است دسترسی به حساب خود را از دست بدهید.</value>
+    <value>این فرآیند تا زمانی که برنامه احراز هویت خود را تأیید نکنید، 2FA را غیرفعال می‌کند. اگر پیکربندی برنامه authenticator خود را کامل نکنید، ممکن است دسترسی به حساب خود را از دست بدهید.</value>
   </data>
   <data name="TfaAuthAppResetKeyButtonText" xml:space="preserve">
     <value>کلید احراز هویت را بازنشانی کنید</value>
   </data>
   <data name="TfaDisable2faHeader" xml:space="preserve">
-    <value>غیرفعالسازی</value>
+    <value>غیرفعال‌سازی</value>
   </data>
   <data name="TfaDisable2faWarningTitle" xml:space="preserve">
-    <value>این عمل فقط 2FA را غیرفعال می کند.</value>
+    <value>این عمل فقط 2FA را غیرفعال می‌کند.</value>
   </data>
   <data name="TfaDisable2faWarning" xml:space="preserve">
-    <value>غیرفعال کردن 2FA کلیدهای مورد استفاده در برنامه های احراز هویت را تغییر نمی دهد. اگر می خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در برگه قبلی بازنشانی کنید.</value>
+    <value>غیرفعال کردن 2FA کلیدهای مورد استفاده در برنامه‌های احراز هویت را تغییر نمی‌دهد. اگر می‌خواهید کلید مورد استفاده در یک برنامه احراز هویت را تغییر دهید، باید کلیدهای احراز هویت خود را در برگه قبلی بازنشانی کنید.</value>
   </data>
   <data name="TfaDisable2faButtonText" xml:space="preserve">
     <value>2FA را غیرفعال کنید</value>
@@ -648,19 +648,19 @@
     <value>{0} کد شماست در Boilerplate</value>
   </data>
   <data name="WaitForEmailTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا ایمیل تایید را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+    <value>شما قبلا ایمیل تایید را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="WaitForPhoneNumberTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا پیامک تایید را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+    <value>شما قبلا پیامک تایید را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="WaitForResetPasswordTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا توکن تغییر رمز‌عبور را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+    <value>شما قبلا توکن تغییر رمز عبور را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="WaitForOtpRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا رمز عبور یک‌بار مصرف را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+    <value>شما قبلا رمز عبور یک‌بار مصرف را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="WaitForElevatedAccessTokenRequestResendDelay" xml:space="preserve">
-    <value>شما قبلا توکن دسترسی ویژه را درخواست کرده اید. دوباره امتحان کنید در {0}</value>
+    <value>شما قبلا توکن دسترسی ویژه را درخواست کرده‌اید. دوباره امتحان کنید در {0}</value>
   </data>
   <data name="Otp" xml:space="preserve">
     <value>رمز یک‌بار مصرف</value>
@@ -672,22 +672,22 @@
     <value>{0} خود را با ورود کد ارسال شده به {1} تایید کنید</value>
   </data>
   <data name="OtpResendMessage" xml:space="preserve">
-    <value>آیا کدی دریافت نکردید?</value>
+    <value>آیا کدی دریافت نکردید؟</value>
   </data>
   <data name="Resend" xml:space="preserve">
     <value>ارسال دوباره</value>
   </data>
   <data name="SendOtpButtonText" xml:space="preserve">
-    <value>ارسال رمز یکبار مصرف</value>
+    <value>ارسال رمز یک‌بار مصرف</value>
   </data>
   <data name="SendMagicLinkButtonText" xml:space="preserve">
-    <value>ارسال رمز یکبار مصرف و لینک جادویی</value>
+    <value>ارسال کد و لینک ورود</value>
   </data>
   <data name="SignInByPassword" xml:space="preserve">
     <value>استفاده از رمز</value>
   </data>
   <data name="SignInByOtp" xml:space="preserve">
-    <value>استفاده از رمز یکبار مصرف</value>
+    <value>استفاده از رمز یک‌بار مصرف</value>
   </data>
   <data name="EitherProvidePasswordOrOtp" xml:space="preserve">
     <value>رمز عبور اصلی یا یک‌بار مصرف را وارد کنید</value>
@@ -717,22 +717,22 @@
     <value>شما باید چالش گوگل ریکپچا را به سرانجام برسانید.</value>
   </data>
   <data name="Passwordless" xml:space="preserve">
-    <value>بی رمز</value>
+    <value>بی‌رمز</value>
   </data>
   <data name="PasswordlessTitle" xml:space="preserve">
-    <value>ورود بی رمز</value>
+    <value>ورود بی‌رمز</value>
   </data>
   <data name="EnablePasswordless" xml:space="preserve">
-    <value>فعالسازی ورود بی رمز</value>
+    <value>فعال‌سازی ورود بی‌رمز</value>
   </data>
   <data name="EnablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>ورود بی رمز با موفقیت فعال شد</value>
+    <value>ورود بی‌رمز با موفقیت فعال شد</value>
   </data>
   <data name="DisablePasswordless" xml:space="preserve">
-    <value>غیرفعالسازی ورود بی رمز</value>
+    <value>غیرفعال‌سازی ورود بی‌رمز</value>
   </data>
   <data name="DisablePasswordlessSuccessMessage" xml:space="preserve">
-    <value>ورود بی رمز با موفقیت غیرفعال شد</value>
+    <value>ورود بی‌رمز با موفقیت غیرفعال شد</value>
   </data>
   <data name="Upgrade" xml:space="preserve">
     <value>ارتقاء</value>
@@ -756,7 +756,7 @@
     <value>مشکلی برای مشاهده تبلیغ دارید؟</value>
   </data>
   <data name="RolesPageTitle" xml:space="preserve">
-    <value>مدیریت گروههای کاربری</value>
+    <value>مدیریت گروه‌های کاربری</value>
   </data>
   <data name="NoRoleMessage" xml:space="preserve">
     <value>گروه کاربری وجود ندارد</value>
@@ -810,25 +810,25 @@
     <value>آیا برای حذف تمام نشست‌های کاربر {0} مطمئن هستید؟ برنامه‌های مجاز شده حذف نمی‌شوند.</value>
   </data>
   <data name="UserCantUnassignAllGlobalAdminsErrorMessage" xml:space="preserve">
-    <value>شما نمیتوانید گروه کاربری مدیر کل را از این کاربر بگیرید</value>
+    <value>شما نمی‌توانید گروه کاربری مدیر کل را از این کاربر بگیرید</value>
   </data>
   <data name="UserCantChangeSuperAdminRoleClaimsErrorMessage" xml:space="preserve">
     <value>دسترسی‌های گروه کاربری SuperAdmin قابل ویرایش نیست</value>
   </data>
   <data name="CanNotChangeBuiltInRole" xml:space="preserve">
-    <value>شما نمیتوانید تغییری در گروه کاربری {0} ایجاد کنید</value>
+    <value>شما نمی‌توانید تغییری در گروه کاربری {0} ایجاد کنید</value>
   </data>
   <data name="UserCantRemoveItselfErrorMessage" xml:space="preserve">
-    <value>شما نمیتوانید کاربر خود را حذف کنید</value>
+    <value>شما نمی‌توانید کاربر خود را حذف کنید</value>
   </data>
   <data name="UserCantRemoveGlobalAdminErrorMessage" xml:space="preserve">
-    <value>شما نمیتوانید این کاربر مدیر کل را حذف کنید</value>
+    <value>شما نمی‌توانید این کاربر مدیر کل را حذف کنید</value>
   </data>
   <data name="UserCantRevokeGlobalAdminSessionsErrorMessage" xml:space="preserve">
     <value>شما نمی‌توانید نشست‌های این کاربر مدیر کل را باطل کنید</value>
   </data>
   <data name="UserCantRemoveItsCurrentSessionsErrorMessage" xml:space="preserve">
-    <value>شما نمیتوانید نشست جاری خود را حذف کنید</value>
+    <value>شما نمی‌توانید نشست جاری خود را حذف کنید</value>
   </data>
   <data name="SearchRolesPlaceholder" xml:space="preserve">
     <value>جستجوی گروه‌های کاربری</value>
@@ -846,7 +846,7 @@
     <value>حذف تمام کاربران از گروه کاربران</value>
   </data>
   <data name="RemoveRoleFromAllUsersConfrimMessage" xml:space="preserve">
-    <value>آیا برای حذف گروه کاربری {0} از تمام کاربران مطمئن هستید?</value>
+    <value>آیا برای حذف گروه کاربری {0} از تمام کاربران مطمئن هستید؟</value>
   </data>
   <data name="RoleNotificationPageUrlLabel" xml:space="preserve">
     <value>نشانی صفحه</value>
@@ -1041,6 +1041,9 @@
     <value>به محض اینکه کسی به برنامه‌ای اجازه بدهد اینجا ظاهر می‌شود؛ لازم نیست چیزی از قبل ثبت شود.</value>
   </data>
   <data name="OAuthClientActiveGrants" xml:space="preserve">
+    <value>اجازه فعال</value>
+  </data>
+  <data name="OAuthClientActiveGrant" xml:space="preserve">
     <value>اجازه فعال</value>
   </data>
   <data name="OAuthClientRedirectUris" xml:space="preserve">

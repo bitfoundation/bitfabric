@@ -126,7 +126,7 @@
                                 @foreach (var covered in ScopeCoverage(scope))
                                 {
                                     <BitStack Horizontal VerticalAlign="BitAlignment.Start" Gap="0.5rem">
-                                        <BitIcon IconName="@BitIconName.CircleFill" Size="BitSize.Small" Color="BitColor.SecondaryForeground" />
+                                        <BitText Element="span" Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground" aria-hidden="true">•</BitText>
                                         <BitText Typography="BitTypography.Body2" Color="BitColor.SecondaryForeground">@covered</BitText>
                                     </BitStack>
                                 }
@@ -152,7 +152,6 @@
                 <BitStack Horizontal FillContent Gap="1rem">
                     <BitButton FullWidth
                                Variant="BitVariant.Outline"
-                               Color="BitColor.SecondaryBackground"
                                Disabled="isSubmitting"
                                OnClick="WrapHandled(Deny)">
                         @Localizer[nameof(AppStrings.Cancel)]

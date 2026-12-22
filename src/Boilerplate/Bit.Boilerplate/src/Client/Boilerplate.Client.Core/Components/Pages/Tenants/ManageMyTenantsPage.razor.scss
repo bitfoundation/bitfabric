@@ -16,6 +16,7 @@ section {
 
     .tenant-card {
         padding: 1.5rem;
+        margin-bottom: 1rem;
 
         @include lt-sm {
             padding: 1rem;
