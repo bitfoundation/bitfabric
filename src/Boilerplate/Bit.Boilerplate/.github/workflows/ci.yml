@@ -69,3 +69,7 @@ jobs:
         name: tests-artifact
         path: ./src/Tests/TestResults
         retention-days: 14
+
+    - name: Test the landing page
+      run: cd src/LandingPage/Boilerplate.LandingPage.Tests && dotnet test
+      timeout-minutes: 15

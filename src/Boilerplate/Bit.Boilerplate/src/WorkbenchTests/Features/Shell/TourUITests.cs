@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>The tour of what the home page promises, which shows each feature for real in the views and then puts them back.</summary>
@@ -12,18 +13,20 @@ public class TourUITests : WorkbenchPageTest
 
     private ILocator Mode(string name) => Page.Locator(".modes").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
-    /// <summary>The example board whose flow the Boards step shows.</summary>
-    private static readonly Regex onTheBoard = new("/boards/add-building$");
+    private static readonly Regex onTheBoards = new("/boards");
 
     /// <summary>The steps up to and including the Boards one, after the first.</summary>
     private static readonly string[] stepsToBoards = [WorkbenchStrings.HomeWhyHeadStartTitle, WorkbenchStrings.HomeWhyDevicesTitle, WorkbenchStrings.HomeWhyStatesTitle, WorkbenchStrings.HomeWhyStoresTitle, WorkbenchStrings.HomeWhyRealTitle, WorkbenchStrings.HomeWhyLiveTitle, WorkbenchStrings.HomeWhyProgressTitle, WorkbenchStrings.HomeBigBoardsTitle];
 
-    /// <summary>The Boards step: the example board, its flow's three live screens in sight.</summary>
+    /// <summary>The Boards step, on the Boards section; in the template, on the example board, its flow's three live screens in sight.</summary>
     private async Task ExpectTheBoardsFlow()
     {
-        await Expect(Page).ToHaveURLAsync(onTheBoard);
+        await Expect(Page).ToHaveURLAsync(onTheBoards);
+        //#if (IsInsideProjectTemplate == true)
+        await Expect(Page).ToHaveURLAsync(new Regex("/boards/add-building$"));
         await Expect(Page.Locator(".board-flow")).ToBeVisibleAsync();
         await Expect(Page.Locator(".board-flow .screen-card")).ToHaveCountAsync(3);
+        //#endif
     }
 
     private async Task Advance(string nextTitle)
@@ -56,8 +59,10 @@ public class TourUITests : WorkbenchPageTest
 
         await Advance(WorkbenchStrings.HomeWhyRealTitle);
         await Expect(Mode(WorkbenchStrings.ModeInspect)).ToHaveAttributeAsync("aria-pressed", "true");
+        //#if (IsInsideProjectTemplate == true)
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
         await Expect(View().Locator(".shifts")).ToBeVisibleAsync();
+        //#endif
 
         await Advance(WorkbenchStrings.HomeWhyLiveTitle);
         await Expect(Page.Locator("#wb-tab-review")).ToHaveAttributeAsync("aria-selected", "true");
@@ -90,24 +95,24 @@ public class TourUITests : WorkbenchPageTest
     [TestMethod]
     public async Task LeavingTheTourOnAnotherPage_Should_GoBackToThePageAndTheTabItStartedFrom()
     {
-        await OpenWorkbench("buildings", "?device=desktop-1536");
+        await OpenWorkbench("theme", "?device=desktop-1536");
 
         await Press(Page.Locator("#wb-tab-checks"));
         await Expect(Page.Locator("#wb-tab-checks")).ToHaveAttributeAsync("aria-selected", "true");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
-        foreach (var title in new[] { WorkbenchStrings.HomeWhyHeadStartTitle, WorkbenchStrings.HomeWhyDevicesTitle, WorkbenchStrings.HomeWhyStatesTitle, WorkbenchStrings.HomeWhyStoresTitle, WorkbenchStrings.HomeWhyRealTitle })
+        foreach (var title in (string[])[.. stepsToBoards, WorkbenchStrings.HomeWhyManyAppsTitle])
         {
             await Advance(title);
         }
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
 
         await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings.*device=desktop-1536"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme.*device=desktop-1536"));
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
     }
@@ -115,7 +120,7 @@ public class TourUITests : WorkbenchPageTest
     [TestMethod]
     public async Task TheBackButtonAndLeavingTheTourOnABoard_Should_KeepTheStepsAndBringBackTheViewsItStartedFrom()
     {
-        await OpenWorkbench("shifts", "?device=desktop-1536&theme=dark");
+        await OpenWorkbench("theme", "?device=desktop-1536&theme=dark");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
@@ -145,7 +150,7 @@ public class TourUITests : WorkbenchPageTest
 
         await Expect(Popover).ToHaveCountAsync(0);
         await Expect(Views).ToHaveCountAsync(1);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts.*theme=dark.*device=desktop-1536"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme.*theme=dark.*device=desktop-1536"));
     }
 
     private async Task ExpectAboveTheCard(ILocator target)
@@ -197,7 +202,9 @@ public class TourUITests : WorkbenchPageTest
         await Expect(Mode(WorkbenchStrings.ModeInspect)).ToHaveAttributeAsync("aria-pressed", "true");
         await ExpectAboveTheCard(Page.Locator(".modes"));
         await ExpectAboveTheCard(Page.Locator("#wb-inspector"));
+        //#if (IsInsideProjectTemplate == true)
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+        //#endif
 
         await Advance(WorkbenchStrings.HomeWhyLiveTitle);
         await ExpectAboveTheCard(Page.Locator("#wb-inspector"));
@@ -209,7 +216,9 @@ public class TourUITests : WorkbenchPageTest
 
         await Advance(WorkbenchStrings.HomeBigBoardsTitle);
         await ExpectTheBoardsFlow();
+        //#if (IsInsideProjectTemplate == true)
         await ExpectAboveTheCard(Page.Locator(".board-flow .flow-bar"));
+        //#endif
 
         await Advance(WorkbenchStrings.HomeWhyManyAppsTitle);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
@@ -238,7 +247,7 @@ public class TourUITests : WorkbenchPageTest
             await Advance(title);
         }
 
-        await Expect(Page).ToHaveURLAsync(onTheBoard);
+        await Expect(Page).ToHaveURLAsync(onTheBoards);
 
         await Page.GoBackAsync();
 

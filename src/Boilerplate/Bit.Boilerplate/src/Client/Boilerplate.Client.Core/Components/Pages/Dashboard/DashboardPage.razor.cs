@@ -5,6 +5,7 @@ public partial class DashboardPage
     private const string StorageKey = "dashboard-widgets";
 
     private bool isEditing;
+    private bool isOneColumn;
     private bool canCustomize;
     private IList<DashboardWidget> widgets = [];
 

@@ -123,6 +123,9 @@ ships, and section 8 has nothing to rebuild. What follows is for a page whose da
   the Workbench, and its tests check that every entry's texts are there.
 - A package the page needs goes into the Workbench's project only, never into Client.Core: the app's size must not grow
   for a page that is only being designed.
+- A test of what a Workbench page or the Workbench itself does goes in `src/WorkbenchTests/Features`, next to those of
+  the same part. Run its class with `dotnet test --filter "FullyQualifiedName~<ClassName>"` in `src/WorkbenchTests`;
+  the whole run takes about half an hour.
 
 ## 3. A page the app already has
 

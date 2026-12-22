@@ -27,10 +27,10 @@ public class ServiceTests
     [TestMethod]
     public async Task TheRating_Should_BeLookedUpOnlyForTheSamplesOwnApps()
     {
-        using var unknown = await client.GetAsync("api/store-listing/1234567890");
+        using var unknown = await client.GetAsync("api/store-listing/9876543210");
 
         Assert.AreEqual(HttpStatusCode.NotFound, unknown.StatusCode);
-        Assert.DoesNotContain(uri => uri.Query.Contains("1234567890", StringComparison.Ordinal), appStore.Requests, "An id no sample has never reaches Apple.");
+        Assert.DoesNotContain(uri => uri.Query.Contains("9876543210", StringComparison.Ordinal), appStore.Requests, "An id no sample has never reaches Apple.");
 
         if (LandingSites.All.Select(site => site.AppleAppId).FirstOrDefault(id => id is not null) is not { } appleAppId)
         {

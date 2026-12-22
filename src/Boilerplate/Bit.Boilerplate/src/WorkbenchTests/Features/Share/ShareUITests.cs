@@ -43,7 +43,7 @@ public class ShareUITests : WorkbenchPageTest
     public async Task TheLink_Should_ArriveForTheAddressesTheUserWrote(WorkbenchSurface surface)
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         await Expect(ShareButton).ToBeEnabledAsync();
         await Press(ShareButton);
@@ -78,10 +78,10 @@ public class ShareUITests : WorkbenchPageTest
         Assert.IsTrue(await Server.Agent.CompleteShare(AgentName, link.Id, "https://calm-river.trycloudflare.com", null, CancellationToken.None));
 
         await Expect(Dialog.Locator("img.share-qr")).ToBeInViewportAsync();
-        await Expect(LinkField).ToHaveValueAsync(new Regex($@"^https://calm-river\.trycloudflare\.com/pages/shifts\?{WorkbenchReviewers.QueryName}=\S+$"));
+        await Expect(LinkField).ToHaveValueAsync(new Regex($@"^https://calm-river\.trycloudflare\.com/pages/theme\?{WorkbenchReviewers.QueryName}=\S+$"));
 
         await Press(Access(WorkbenchStrings.ShareViewOnly));
-        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/shifts");
+        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/theme");
         await Expect(Dialog).ToContainTextAsync("alice@example.com");
         await Expect(Dialog).ToContainTextAsync("*@contoso.com");
         await Expect(Page.Locator(".share-button.live")).ToHaveCountAsync(1);
@@ -103,7 +103,7 @@ public class ShareUITests : WorkbenchPageTest
     public async Task ALinkToProgress_Should_AlwaysCarryTheInvite()
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await Press(ShareButton);
         await Who.FillAsync("alice@example.com");
         await Press(Access(WorkbenchStrings.ShareViewOnly));
@@ -113,7 +113,7 @@ public class ShareUITests : WorkbenchPageTest
 
         Assert.IsTrue(await Server.Agent.ClaimShare(AgentName, link.Id, CancellationToken.None));
         Assert.IsTrue(await Server.Agent.CompleteShare(AgentName, link.Id, "https://calm-river.trycloudflare.com", null, CancellationToken.None));
-        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/shifts");
+        await Expect(LinkField).ToHaveValueAsync("https://calm-river.trycloudflare.com/pages/theme");
 
         await Page.GotoAsync(new Uri(Server.Address, "progress").ToString());
         await WaitUntilInteractive();
@@ -133,7 +133,7 @@ public class ShareUITests : WorkbenchPageTest
     public async Task AWindowOpenedWhileTheLinkWaits_Should_StillSayWhenItWaitsTooLong(WorkbenchSurface surface)
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await Press(ShareButton);
         await Who.FillAsync("alice@example.com");
         await Press(DialogButton(WorkbenchStrings.ShareMake));
@@ -143,7 +143,7 @@ public class ShareUITests : WorkbenchPageTest
         // Another window, which neither asked nor stopped, opens the dialog a little before the wait counts as long; nothing
         // in the document changes after that.
         await Backdate("requestedAt", TimeSpan.FromSeconds(25));
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await Press(ShareButton);
 
         await Expect(Dialog).ToContainTextAsync(WorkbenchStrings.ShareAsking);
@@ -155,7 +155,7 @@ public class ShareUITests : WorkbenchPageTest
         await Expect(Dialog).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ShareStopping, AgentName));
 
         await Backdate("at", TimeSpan.FromSeconds(25));
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await Press(ShareButton);
 
         await Expect(DialogButton(WorkbenchStrings.ShareForget)).ToBeVisibleAsync();
@@ -164,7 +164,7 @@ public class ShareUITests : WorkbenchPageTest
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task TheButton_Should_SayWhyItIsDisabledWithoutAnAgent(WorkbenchSurface surface)
     {
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         await Expect(ShareButton).ToBeDisabledAsync();
         await Expect(ShareButton).ToHaveAttributeAsync("aria-label", WorkbenchStrings.ShareNeedsAgent);

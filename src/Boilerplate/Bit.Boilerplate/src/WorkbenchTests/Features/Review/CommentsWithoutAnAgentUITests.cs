@@ -6,24 +6,24 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
 {
     private const string AgentName = "Claude Code";
 
-    private ILocator ShiftsHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading });
+    private ILocator ThemeHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First;
 
     private ILocator AutoReply(string text) => ThreadWith(text).Locator(".message.auto-reply");
 
-    private async Task OpenShiftsWithNoAgent()
+    private async Task OpenThemeWithNoAgent()
     {
-        await ClearComments("shifts");
+        await ClearComments("theme");
         await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
     }
 
     [TestMethod]
     public async Task AComment_Should_SayItWaitsUntilAnAgentConnectsOrAnswers()
     {
-        await OpenShiftsWithNoAgent();
+        await OpenThemeWithNoAgent();
 
         var text = Unique("Make the heading bolder");
-        var id = await LeaveAComment(ShiftsHeading, text);
+        var id = await LeaveAComment(ThemeHeading, text);
 
         await Expect(AutoReply(text)).ToContainTextAsync(WorkbenchStrings.CommentWaitsForAgent);
 
@@ -47,10 +47,10 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task TheAgentThatConnectsLater_Should_FindTheComment(WorkbenchSurface surface)
     {
-        await OpenShiftsWithNoAgent();
+        await OpenThemeWithNoAgent();
 
         var text = Unique("Left before the agent was running");
-        var id = await LeaveAComment(ShiftsHeading, text);
+        var id = await LeaveAComment(ThemeHeading, text);
 
         var thread = (await Server.Agent.GetThreads(CancellationToken.None)).Single(t => t.Id == id);
 

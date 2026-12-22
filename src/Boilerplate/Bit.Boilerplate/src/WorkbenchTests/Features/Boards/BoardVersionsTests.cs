@@ -40,7 +40,7 @@ public class BoardVersionsTests
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var board = WorkbenchBoardCatalog.Find("payments")! with
+        var board = WorkbenchBoardCatalog.Find("deploy")! with
         {
             Id = $"test-{Guid.NewGuid():N}",
             Versions = [new(1, "2026-11-25T10:00:00+01:00", "نسخهٔ نخست"), new(2, "2026-12-01T12:30:00+01:00", "ماشین‌حساب تازه")]

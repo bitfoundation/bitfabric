@@ -27,6 +27,9 @@ public sealed class LandingTestServer : IAsyncDisposable
 
         builder.WebHost.UseUrls(Address.ToString());
 
+        // The user secrets can hold the key of a paid model.
+        builder.Configuration["AI:OpenAI:ChatApiKey"] = null;
+
         before?.Invoke(builder);
 
         builder.AddLandingPageServices();

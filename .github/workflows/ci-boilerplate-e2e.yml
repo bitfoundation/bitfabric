@@ -331,10 +331,11 @@ jobs:
     # "Globalization Invariant Mode is not supported." out of SqlConnection.Open, so the whole assembly aborts in
     # its initializer before a single browser starts. The PostgreSQL job above covers that configuration.
 
-  # The template's own tree, not a project made from it: the Workbench's and the landing page's tests, which never ship
-  # to a project, and the template's checks that start the test server, with every option's code in at once.
+  # The template's own tree, not a project made from it: the Workbench's tests with those of the Workbench demo's own
+  # samples, which never ship to a project, and the template's checks that start the test server, with every option's
+  # code in at once.
   test_boilerplate_workbench:
-    name: test the template's own tree - its workbench, landing page and server checks
+    name: test the template's own tree - its workbench and server checks
     needs: test_boilerplate_mssql
     if: ${{ !cancelled() && inputs.boilerplate_workbench }}
     runs-on: ubuntu-26.04
@@ -364,18 +365,6 @@ jobs:
     - name: Set up and build Boilerplate with bit setup
       run: bit setup src/Boilerplate/Bit.Boilerplate --yes
       timeout-minutes: 20
-
-    - name: Run landing page tests
-      if: ${{ !cancelled() }}
-      working-directory: src/Boilerplate/Bit.Boilerplate/src/LandingPage/Boilerplate.LandingPage.Tests
-      run: dotnet test
-      timeout-minutes: 15
-
-    - name: Run landing page tests (InvariantGlobalization)
-      if: ${{ !cancelled() }}
-      working-directory: src/Boilerplate/Bit.Boilerplate/src/LandingPage/Boilerplate.LandingPage.Tests
-      run: dotnet test -p:InvariantGlobalization=true
-      timeout-minutes: 15
 
     # On an in-process test server, with the containers of every database and service the template's tree has at once.
     - name: Run the template's server checks
@@ -407,9 +396,64 @@ jobs:
         path: ./src/Boilerplate/Bit.Boilerplate/src/WorkbenchTests/TestResults
         retention-days: 14
 
+  # The Workbench's and the landing page's tests as a project made with the defaults gets them.
+  test_boilerplate_defaults:
+    name: create project with bit new with the defaults and test its workbench and landing page
+    needs: test_boilerplate_workbench
+    if: ${{ !cancelled() && inputs.boilerplate_workbench }}
+    runs-on: ubuntu-26.04
+
+    steps:
+    - name: Checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+          persist-credentials: false
+
+    - name: Setup .NET 11
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: src/global.json
+
+    - name: Use prerelease packages
+      if: inputs.prerelease_packages
+      uses: ./.github/actions/use-prerelease-packages
+      with:
+        project-folder: src/Boilerplate/Bit.Boilerplate
+
+    - name: Setup bit CLI
+      uses: ./.github/actions/setup-bit-cli
+
+    - name: Create project with bit new
+      run: bit new TestDefaults --template-package "$BIT_TEMPLATE_PACKAGE" --yes --no-trust
+
+    - name: Run landing page tests
+      working-directory: TestDefaults/src/LandingPage/TestDefaults.LandingPage.Tests
+      run: dotnet test
+      timeout-minutes: 15
+
+    - name: Run landing page tests (InvariantGlobalization)
+      if: ${{ !cancelled() }}
+      working-directory: TestDefaults/src/LandingPage/TestDefaults.LandingPage.Tests
+      run: dotnet test -p:InvariantGlobalization=true
+      timeout-minutes: 15
+
+    - name: Run Workbench tests
+      id: test-defaults-workbench
+      if: ${{ !cancelled() }}
+      working-directory: TestDefaults/src/WorkbenchTests
+      run: dotnet test
+
+    - name: Upload Workbench test results on failure
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: ${{ !cancelled() && steps.test-defaults-workbench.outcome == 'failure' }}
+      with:
+        name: defaults-tests-workbench
+        path: ./TestDefaults/src/WorkbenchTests/TestResults
+        retention-days: 14
+
   build_boilerplate_configurations:
     name: create several projects with bit new and build them
-    needs: test_boilerplate_workbench
+    needs: test_boilerplate_defaults
     if: ${{ !cancelled() && inputs.boilerplate_configurations }}
     runs-on: ubuntu-26.04
 

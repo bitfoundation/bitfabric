@@ -97,7 +97,7 @@ When a change touches sign-in, permissions, user input, uploaded files or data t
 - [ ] Registered in the matching source-generated context: `AppJsonContext.cs`, `IdentityJsonContext.cs` for identity DTOs, or `ServerJsonContext.cs` for server-only types
 
 ### Tests
-- [ ] A new feature or a change in behavior comes with tests under `src/Tests`, and a bug fix with a test that fails without it
+- [ ] A new feature or a change in behavior comes with tests under `src/Tests` (`src/WorkbenchTests` for the Workbench, `src/LandingPage/Boilerplate.LandingPage.Tests` for the landing page), and a bug fix with a test that fails without it
 
 ## Report
 

@@ -81,11 +81,16 @@ public class SignInStateUITests : AppViewPageTest
     [TestMethod]
     public async Task TheUserPicker_Should_SignTheViewInAsThatUserWithTheirPermissions()
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("theme");
 
-        var add = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+        await OpenSideMenu();
 
-        await Expect(add).ToBeVisibleAsync();
+        await Expect(SideMenuGroup(AppStrings.Management)).ToHaveCountAsync(1);
+
+        // The view remembers whether its side menu is open, so the user's reload waits until the menu's closing is saved after its opening.
+        await WaitUntilSaved("\"IsNavPanelOpen\":true");
+        await CloseSideMenu();
+        await WaitUntilSaved("\"IsNavPanelOpen\":false");
 
         await OpenTools();
 
@@ -100,7 +105,6 @@ public class SignInStateUITests : AppViewPageTest
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?user=2$"));
         await WaitForTheViewToReloadWith("user=2");
         await Expect(AccountButton(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
-        await Expect(add).ToHaveCountAsync(0);
 
         await OpenSideMenu();
 

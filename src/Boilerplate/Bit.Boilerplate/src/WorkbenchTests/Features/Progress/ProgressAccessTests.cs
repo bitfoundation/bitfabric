@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using System.Text.Encodings.Web;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -47,9 +48,10 @@ public class ProgressAccessTests
         await using var visitor = await WorkbenchTestReviewer.Open(server, isLocal: false, name: "Visitor");
 
         Assert.IsFalse(visitor.Session.CanSeeTasks);
-        Assert.IsTrue(visitor.Session.ShowsSampleTasks);
         Assert.IsTrue(visitor.Session.ShownTasks.All(t => t.IsSample));
         Assert.AreEqual(0, visitor.Session.NeedsYouCount);
+        //#if (IsInsideProjectTemplate == true)
+        Assert.IsTrue(visitor.Session.ShowsSampleTasks);
 
         var sample = visitor.Session.ShownTasks.Single(t => t.Id == WorkbenchSampleTasks.DeployId);
         var ask = sample.OpenAsks.First(a => a.Kind is WorkbenchProgressAskKind.Choice);
@@ -58,6 +60,7 @@ public class ProgressAccessTests
 
         Assert.IsFalse(visitor.Session.ShownTasks.Single(t => t.Id == sample.Id).Asks.Single(a => a.Id == ask.Id).IsOpen, "A sample takes the answer, in this circuit only.");
         Assert.IsNull(await agent.GetTask(sample.Id, TestContext.CancellationToken), "No sample reaches the review.");
+        //#endif
 
         var real = (await agent.GetTask(id!, TestContext.CancellationToken))!;
 
@@ -123,6 +126,7 @@ public class ProgressAccessTests
         Assert.IsNotNull(await invited.Change(session => session.StoreSecret(task!, task!.Asks.Single(), "from afar", "Sarah", TestContext.CancellationToken)));
         Assert.IsFalse(File.Exists(WorkbenchSecrets.FilePath(id!, "token")));
         Assert.IsTrue((await agent.GetTask(id!, TestContext.CancellationToken))!.Asks.Single().IsOpen);
+        //#if (IsInsideProjectTemplate == true)
 
         await using var visitor = await WorkbenchTestReviewer.Open(server, isLocal: false, name: "Visitor");
 
@@ -132,5 +136,6 @@ public class ProgressAccessTests
         Assert.IsNull(await visitor.Change(session => session.StoreSecret(sample, sampleSecret, "a real key by mistake", "Visitor", TestContext.CancellationToken)));
         Assert.IsFalse(visitor.Session.ShownTasks.Single(t => t.Id == sample.Id).Asks.Single(a => a.Id == sampleSecret.Id).IsOpen, "A sample takes it, and keeps nothing of it.");
         Assert.IsFalse(File.Exists(WorkbenchSecrets.FilePath(sample.Id, sampleSecret.Id)));
+        //#endif
     }
 }

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
 /// <summary>What every showcase page does alike in a view: it still scrolls without the app shell, and it turns right to left and dark and still fits the screen.</summary>
@@ -8,9 +9,11 @@ public class EveryShowcaseUITests : ShowcaseUITest
     private static readonly (string Key, string TextKey)[] pages =
     [
         ("theme", nameof(WorkbenchStrings.ThemeHeading)),
+        //#if (IsInsideProjectTemplate == true)
         ("buildings", nameof(WorkbenchStrings.BuildingsHeading)),
-        ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
         ("shifts", nameof(WorkbenchStrings.ShiftsHeading)),
+        //#endif
+        ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
         ("landing-minimal", nameof(WorkbenchStrings.NotchHeroTitle))
     ];
 

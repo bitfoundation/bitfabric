@@ -5,7 +5,7 @@ namespace Boilerplate.WorkbenchTests.Features.AppPages;
 public class AccountSectionUITests : SettingsPageTest
 {
     private const string NewEmail = "new.address@bitfabric.co";
-    private const string NewPhone = "+31612345678";
+    private const string NewPhone = "+31687654321";
 
     private ILocator Account => Section(AppStrings.AccountTitle);
 
@@ -118,7 +118,7 @@ public class AccountSectionUITests : SettingsPageTest
     [TestMethod]
     public async Task ThePasswordTabsForgotPasswordLink_Should_BeWhatAClickOnItReachesInEveryDesignSystem()
     {
-        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
             await OpenSection(AppStrings.AccountTitle, $"?design={design}");
             await OpenTab(AppStrings.Password);

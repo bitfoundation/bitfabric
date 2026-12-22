@@ -12,7 +12,7 @@ public class ReviewPanelTests
 {
     private static readonly WorkbenchReviewAnchor anchor = new("main .card button", "BitButton", "Save", 0.5, 0.5);
 
-    private readonly WorkbenchPageInfo page = WorkbenchPageCatalog.Find("buildings")! with { Key = $"bunit-{Guid.NewGuid():N}" };
+    private readonly WorkbenchPageInfo page = WorkbenchPageCatalog.Find("theme")! with { Key = $"bunit-{Guid.NewGuid():N}" };
 
     private static async Task<WorkbenchReviewSession> OpenSession(BunitContext ctx)
     {

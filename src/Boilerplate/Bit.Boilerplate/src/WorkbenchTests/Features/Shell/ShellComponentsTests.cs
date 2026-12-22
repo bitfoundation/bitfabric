@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Bunit;
 
 namespace Boilerplate.WorkbenchTests.Features.Shell;
@@ -15,9 +16,9 @@ public class ShellComponentsTests
         await using var ctx = WorkbenchBunit.Create();
 
         var store = ctx.Services.GetRequiredService<WorkbenchStore>();
-        store.ChangeScenario(new WorkbenchScenario { Theme = WorkbenchThemeMode.Dark, Variant = "cards" }.WithSwitch("amount", "few"));
+        store.ChangeScenario(new WorkbenchScenario { Theme = WorkbenchThemeMode.Dark, Variant = "cards" }.WithSwitch("density", "compact"));
 
-        var cut = ctx.Render<PageNavigator>(p => p.Add(x => x.CurrentKey, "buildings").Add(x => x.Query, store.QueryString));
+        var cut = ctx.Render<PageNavigator>(p => p.Add(x => x.CurrentKey, "theme").Add(x => x.Query, store.QueryString));
 
         // A long group shows its first few pages until it is opened.
         while (cut.FindAll(".show-all[aria-expanded='false']") is { Count: > 0 } folded)
@@ -28,14 +29,14 @@ public class ShellComponentsTests
         var links = PageLinks(cut);
 
         Assert.HasCount(WorkbenchPageCatalog.Pages.Count, links);
-        Assert.Contains("/pages/buildings?theme=dark&variant=cards&sw-amount=few", links, "The current page keeps its design option and switches.");
-        Assert.Contains("/pages/theme?theme=dark", links, "Another page gets the same views without them.");
+        Assert.Contains("/pages/theme?theme=dark&variant=cards&sw-density=compact", links, "The current page keeps its design option and switches.");
+        Assert.Contains("/pages/assistant?theme=dark", links, "Another page gets the same views without them.");
         Assert.AreEqual("page", cut.Find("a.item.active").GetAttribute("aria-current"));
     }
 
     [TestMethod]
     [DataRow("BitAiChat", "assistant")]
-    [DataRow("MAP", "buildings")]
+    [DataRow("TIMELINE", "background-jobs")]
     [DataRow("Theme and", "theme")]
     public async Task SearchingThePageList_Should_MatchTitlesDescriptionsAndComponents(string search, string expected)
     {
@@ -61,7 +62,7 @@ public class ShellComponentsTests
 
         WorkbenchScenario? changed = null;
         var cut = ctx.Render<ScenarioInspector>(p => p
-            .Add(x => x.Page, WorkbenchPageCatalog.Find("buildings"))
+            .Add(x => x.Page, WorkbenchPageCatalog.Find("theme"))
             .Add(x => x.Value, new WorkbenchScenario())
             .Add(x => x.ValueChanged, (WorkbenchScenario scenario) => changed = scenario));
 
@@ -80,11 +81,15 @@ public class ShellComponentsTests
         ButtonNamed(cut, "130%").Click();
         Assert.AreEqual(130, changed!.TextScale);
 
+        ButtonNamed(cut, WorkbenchStrings.ThemeDensityCompact).Click();
+        Assert.AreEqual("compact", changed!.GetSwitch("density"));
+        //#if (IsInsideProjectTemplate == true)
+
+        // Only the buildings sample has design options.
+        cut.Render(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("buildings")));
         ButtonNamed(cut, WorkbenchStrings.BuildingsVariantCards).Click();
         Assert.AreEqual("cards", changed!.Variant);
-
-        ButtonNamed(cut, WorkbenchStrings.BuildingsAmountFew).Click();
-        Assert.AreEqual("few", changed!.GetSwitch("amount"));
+        //#endif
     }
 
     [TestMethod]

@@ -115,11 +115,11 @@ public class HomePageUITests : WorkbenchPageTest
 
         await Expect(cards).ToHaveCountAsync(WorkbenchPageCatalog.Pages.Count);
 
-        await Press(cards.Filter(new() { HasText = WorkbenchStrings.BuildingsTitle }));
+        await Press(cards.Filter(new() { HasText = WorkbenchStrings.AssistantTitle }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await WaitForViews();
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.AssistantNewChat })).ToBeVisibleAsync();
 
         await OpenHome();
         await Press(Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.HomeCtaOpen, Exact = true }));
@@ -128,9 +128,9 @@ public class HomePageUITests : WorkbenchPageTest
         await WaitForViews();
 
         await OpenHome();
-        await Press(Page.Locator("footer.home-footer").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle, Exact = true }));
+        await Press(Page.Locator("footer.home-footer").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.BackgroundJobsTitle, Exact = true }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts$"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/background-jobs$"));
         await WaitForViews();
     }
 

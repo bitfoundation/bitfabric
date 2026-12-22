@@ -1,5 +1,8 @@
+//+:cnd:noEmit
+//#if (IsInsideProjectTemplate == true)
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme;
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme.DesignSystems;
+//#endif
 
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
@@ -53,7 +56,7 @@ public class ThemePageUITests : ShowcaseUITest
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ASearchBoxsText_Should_SitInTheMiddleOfItsFieldInEveryDesignSystem(WorkbenchSurface surface)
     {
-        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
             await OpenPreview(PageKey, $"?sw-section=inputs&design={design}&theme=light");
 
@@ -75,7 +78,10 @@ public class ThemePageUITests : ShowcaseUITest
 
         await WorkbenchTestReviewer.WaitFor(() => colors.Locator(".value").AllInnerTextsAsync(), values => values.Count > 0 && values.All(value => value.Length > 0));
 
+        //#if (theme != "Material" && theme != "Glass")
+        // Material and Glass keep their seed's scheme for a color the accent switcher doesn't offer.
         await Expect(Swatch("--bit-clr-pri").Locator(".value")).ToHaveTextAsync(new Regex("^#ff0000|^rgb\\(255, 0, 0\\)", RegexOptions.IgnoreCase));
+        //#endif
 
         var light = await ValueOf("--bit-clr-bg-pri");
 
@@ -141,23 +147,24 @@ public class ThemePageUITests : ShowcaseUITest
     [TestMethod]
     public async Task TheDensitySwitch_Should_ScaleTheSizes()
     {
-        const string height = "--bit-siz-ctrl-md";
+        const string size = "--bit-siz-sel-md"; // Glass keeps a control's height whatever the density.
 
         var sizes = Section(WorkbenchStrings.ThemeSizes);
 
-        async Task<double> ControlHeight() => double.Parse((await sizes.Locator(".size-row").Filter(new() { HasText = height["--bit-".Length..] }).Locator(".value").InnerTextAsync()).TrimEnd('p', 'x'), CultureInfo.InvariantCulture);
+        async Task<double> Size() => double.Parse((await sizes.Locator(".size-row").Filter(new() { HasText = size["--bit-".Length..] }).Locator(".value").InnerTextAsync()).TrimEnd('p', 'x'), CultureInfo.InvariantCulture);
 
         await OpenWorkbench(PageKey, "?sw-section=sizes");
 
         await WorkbenchTestReviewer.WaitFor(() => sizes.Locator(".value").First.InnerTextAsync(), value => value.Length > 0);
-        var normal = await ControlHeight();
+        var normal = await Size();
 
         await OpenWorkbench(PageKey, "?sw-section=sizes&sw-density=compact");
 
         await WorkbenchTestReviewer.WaitFor(() => sizes.Locator(".value").First.InnerTextAsync(), value => value.Length > 0);
-        Assert.IsLessThan(normal, await ControlHeight());
+        Assert.IsLessThan(normal, await Size());
     }
 
+    //#if (IsInsideProjectTemplate == true)
     [TestMethod]
     public async Task TheDesignSystemsTab_Should_FitAndWriteTheirNamesInLatinDigitsInPersian()
     {
@@ -210,6 +217,7 @@ public class ThemePageUITests : ShowcaseUITest
             }
         }
     }
+    //#endif
 
     [TestMethod]
     public async Task EveryForcedState_Should_ReachItsComponentAndChangeItsLook()

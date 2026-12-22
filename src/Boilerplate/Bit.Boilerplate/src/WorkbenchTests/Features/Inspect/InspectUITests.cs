@@ -220,10 +220,11 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Expect(variables.Locator(".group-title ~ .variable .variable-name").Filter(new() { HasTextRegex = new Regex("^clr-") }).First).ToBeVisibleAsync();
         await Expect(variables.GetByText(WorkbenchStrings.ComponentVariablesHint)).ToBeVisibleAsync();
 
-        var value = await IconButton.EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-btn-sbg').trim()");
+        // Its text color is a plain one in every design system; Material's state background is a color-mix(), which no picker takes.
+        var value = await IconButton.EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-btn-sfg').trim()");
 
-        await Expect(Variable("btn-sbg").GetByRole(AriaRole.Textbox, new() { Name = "--bit-btn-sbg", Exact = true })).ToHaveValueAsync(value);
-        await Expect(Variable("btn-sbg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true })).ToBeVisibleAsync();
+        await Expect(Variable("btn-sfg").GetByRole(AriaRole.Textbox, new() { Name = "--bit-btn-sfg", Exact = true })).ToHaveValueAsync(value);
+        await Expect(Variable("btn-sfg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true })).ToBeVisibleAsync();
         await Expect(Variable("btn-radius").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow })).ToBeVisibleAsync();
 
         var filter = Panel.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.ComponentFilter });
@@ -398,23 +399,24 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
     [TestMethod]
     public async Task APress_Should_PickInsteadOfActingOnThePage()
     {
-        await Inspect("buildings", "?device=desktop-1536");
+        await Inspect("theme", "?device=desktop-1536&sw-section=surfaces");
 
-        var add = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+        var open = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeOverlayModal, Exact = true });
+        var modal = View().GetByRole(AriaRole.Dialog);
 
-        await Press(add);
+        await Press(open);
         await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitButton));
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+        await Expect(modal).ToHaveCountAsync(0);
 
-        await add.FocusAsync();
-        await add.PressAsync("Enter");
-        await add.PressAsync(" ");
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+        await open.FocusAsync();
+        await open.PressAsync("Enter");
+        await open.PressAsync(" ");
+        await Expect(modal).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeBrowse, null);
 
-        await Press(add);
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(open);
+        await Expect(modal).ToBeVisibleAsync();
     }
 
     [TestMethod]
@@ -439,11 +441,11 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
     {
         await PickTheIconButton();
 
-        await Press(Page.Locator(".navigator-column").GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.ShiftsTitle }));
+        await Press(Page.Locator(".navigator-column").GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.AssistantTitle }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await WaitForViews();
-        await Expect(View().Locator(".shifts")).ToBeVisibleAsync();
+        await Expect(View().Locator(".assistant")).ToBeVisibleAsync();
         await Expect(Mode(WorkbenchStrings.ModeInspect)).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(Panel.GetByText(WorkbenchStrings.ComponentPanelHint)).ToBeVisibleAsync();
         await Expect(Panel.Locator(".component-name")).ToHaveCountAsync(0);
@@ -455,10 +457,11 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
     [TestMethod]
     public async Task AStoreView_Should_BeInspectedAndCommentedInTheScreenItShows()
     {
-        await Inspect("buildings", StoreView);
+        await Inspect("theme", $"{StoreView}&sw-section=surfaces");
 
         var screen = View().FrameLocator("iframe.screen-frame");
-        var add = screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+        var add = screen.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeOverlayModal, Exact = true });
+        var modal = screen.GetByRole(AriaRole.Dialog);
 
         await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "inspect");
 
@@ -469,7 +472,7 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
 
         await Expect(Panel.Locator(".component-name")).ToHaveTextAsync(nameof(BitButton));
         await Expect(Panel.Locator(".parameter").First).ToBeVisibleAsync();
-        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+        await Expect(modal).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeComment, "comment");
         await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "comment");
@@ -477,13 +480,13 @@ public class InspectUITests : WorkbenchCodeCopyPageTest
         await Press(add);
 
         await Expect(Page.Locator(".composer")).ToContainTextAsync(nameof(BitButton));
-        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+        await Expect(modal).ToHaveCountAsync(0);
 
         await SetMode(WorkbenchStrings.ModeBrowse, null);
         await Expect(screen.Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
 
         await Press(add);
-        await Expect(screen.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(modal).ToBeVisibleAsync();
     }
 
     [TestMethod]

@@ -81,9 +81,9 @@ public class ReplyAlertsUITests : ReviewPageTest
         await CountAlertsAnswering("default");
 
         var text = Unique("Waiting for a reply");
-        var id = await SeedComment("shifts", text);
+        var id = await SeedComment("theme", text);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
         await OpenThread(text);
 
@@ -112,7 +112,7 @@ public class ReplyAlertsUITests : ReviewPageTest
     {
         await CountAlertsAnswering("default");
 
-        var id = await OpenACommentOn("shifts");
+        var id = await OpenACommentOn("theme");
 
         await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "false");
 
@@ -153,7 +153,7 @@ public class ReplyAlertsUITests : ReviewPageTest
     {
         await CountAlertsAnswering("granted");
 
-        var id = await OpenACommentOn("shifts");
+        var id = await OpenACommentOn("theme");
 
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
 
@@ -176,7 +176,7 @@ public class ReplyAlertsUITests : ReviewPageTest
         var notified = (await WaitForAlerts(a => a.Notifications.Length > 0)).Notifications.Single();
 
         Assert.AreEqual(answer, notified.Body);
-        Assert.AreEqual(WorkbenchUrls.Page("shifts"), notified.Data);
+        Assert.AreEqual(WorkbenchUrls.Page("theme"), notified.Data);
         Assert.IsFalse(notified.Silent);
 
         await Press(SoundButton);
@@ -203,12 +203,12 @@ public class ReplyAlertsUITests : ReviewPageTest
     public async Task NotifyMe_Should_SaySoWhenTheBrowserRefuses()
     {
         await CountAlertsAnswering("denied");
-        await ClearComments("shifts");
+        await ClearComments("theme");
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         // A first comment doesn't ask a browser that already refused.
-        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }), Unique("My first"));
+        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First, Unique("My first"));
 
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
         await Expect(Tools.GetByText(WorkbenchStrings.NotificationsBlocked)).ToHaveCountAsync(0);
@@ -225,11 +225,11 @@ public class ReplyAlertsUITests : ReviewPageTest
     public async Task TheFirstComment_Should_OfferNotificationsOnce()
     {
         await CountAlertsAnswering("granted");
-        await ClearComments("shifts");
+        await ClearComments("theme");
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
-        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }), Unique("My first"));
+        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First, Unique("My first"));
 
         await WaitForAlerts(a => a.Asked == 1);
         await Expect(NotifySwitch).ToBeCheckedAsync();
@@ -237,7 +237,7 @@ public class ReplyAlertsUITests : ReviewPageTest
         await Press(NotifySwitch);
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
 
-        await LeaveAComment(View().Locator(".filters"), Unique("My second"));
+        await LeaveAComment(View().GetByText(WorkbenchStrings.ThemeSubtitle), Unique("My second"));
 
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
 
@@ -249,7 +249,7 @@ public class ReplyAlertsUITests : ReviewPageTest
     {
         await CountAlertsAnswering("default");
 
-        var id = await SeedComment("shifts", Unique("Waiting on another page"));
+        var id = await SeedComment("theme", Unique("Waiting on another page"));
 
         await Page.GotoAsync(new Uri(Server.Address, WorkbenchUrls.Boards.TrimStart('/')).ToString());
 
@@ -268,7 +268,7 @@ public class ReplyAlertsUITests : ReviewPageTest
     {
         await CountAlertsAnswering("granted");
 
-        var id = await OpenACommentOn("shifts");
+        var id = await OpenACommentOn("theme");
 
         await Expect(NotifySwitch).ToHaveCountAsync(0);
         await Expect(SoundButton).ToHaveCountAsync(0);

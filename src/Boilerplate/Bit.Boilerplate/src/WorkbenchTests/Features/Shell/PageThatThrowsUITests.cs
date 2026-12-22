@@ -7,8 +7,8 @@ namespace Boilerplate.WorkbenchTests.Features.Shell;
 public class PageThatThrowsUITests : ShellPageTest
 {
     private static readonly Lazy<Task<WorkbenchTestServer>> server = new(() => new WorkbenchTestServer().Start(services => services.AddTransient<IStringLocalizer<WorkbenchStrings>, ThrowingStrings>(), isDevMode: true));
-    // The shifts page's shell fails for whoever opens it, which this class's tests do only to see the way out of it.
-    private static readonly ConcurrentDictionary<string, (string Key, string Path)> breakdowns = new() { [string.Empty] = (nameof(WorkbenchStrings.ShiftsTitle), "/pages/shifts") };
+    // The background jobs page's shell fails for whoever opens it, which this class's tests do only to see the way out of it.
+    private static readonly ConcurrentDictionary<string, (string Key, string Path)> breakdowns = new() { [string.Empty] = (nameof(WorkbenchStrings.BackgroundJobsTitle), "/pages/background-jobs") };
 
     protected override Task<WorkbenchTestServer> ServerToTest => server.Value;
 
@@ -77,15 +77,15 @@ public class PageThatThrowsUITests : ShellPageTest
     [TestMethod]
     public async Task ResetThisView_Should_BringThePageBackWithoutWhatWasDoneOnIt()
     {
-        var broken = Break(nameof(WorkbenchStrings.BuildingsHeading), "/not-yet/");
+        var broken = Break(nameof(WorkbenchStrings.AssistantDisclaimer), "/not-yet/");
 
-        await OpenWorkbench("buildings", broken);
+        await OpenWorkbench("assistant", broken);
 
-        await BuildingsSearch().FillAsync("Rotterdam");
+        await AssistantPrompt().FillAsync("Rotterdam");
         await WaitUntilSaved("Rotterdam");
 
         // A page that fails on what the browser saved fails again on every reload.
-        Break(broken, nameof(WorkbenchStrings.BuildingsHeading), "/preview/");
+        Break(broken, nameof(WorkbenchStrings.AssistantDisclaimer), "/preview/");
 
         await Page.ReloadAsync();
         await WaitForViews();
@@ -97,14 +97,14 @@ public class PageThatThrowsUITests : ShellPageTest
         await Press(ResetThisView);
 
         await Expect(ViewError).ToHaveCountAsync(0);
-        await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
+        await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
 
         await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Rotterdam", StringComparison.Ordinal) is false);
 
         await Page.ReloadAsync();
         await WaitForViews();
 
-        await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
+        await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
     }
 
     [TestMethod]
@@ -179,7 +179,7 @@ public class PageThatThrowsUITests : ShellPageTest
         var error = Page.GetByRole(AriaRole.Alert).Filter(new() { HasText = WorkbenchStrings.PageFailed });
         var headline = Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 });
 
-        await Press(Page.Locator("a.page-card").Filter(new() { HasText = WorkbenchStrings.ShiftsDescription }));
+        await Press(Page.Locator("a.page-card").Filter(new() { HasText = WorkbenchStrings.BackgroundJobsDescription }));
 
         await Expect(error).ToBeVisibleAsync();
         await Expect(headline).ToHaveCountAsync(0);

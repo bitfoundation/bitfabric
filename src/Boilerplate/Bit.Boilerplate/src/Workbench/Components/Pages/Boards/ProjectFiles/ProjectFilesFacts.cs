@@ -327,8 +327,10 @@ public static class ProjectFilesFacts
         new("Client.Linux", "Client", false, false),
         new("Shared", "Shared", true, true),
         new("Tests", "Tests", true, false),
+        new("WorkbenchTests", "Tests", true, false),
         new("LandingPage.Client", "Landing page", true, false),
         new("LandingPage.Server", "Landing page", true, false),
+        new("LandingPage.Tests", "Landing page", true, false),
         new("Workbench", "Workbench", true, false)
     ];
 

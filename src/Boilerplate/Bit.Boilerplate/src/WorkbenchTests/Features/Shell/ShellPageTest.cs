@@ -1,13 +1,13 @@
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>
-/// What the shell's browser tests share: a view's real size, the buildings page's search, what the browser saved and a drag. A
+/// What the shell's browser tests share: a view's real size, the assistant page's prompt, what the browser saved and a drag. A
 /// view's settings work the same with an agent or without one, so a test runs on a desktop with an agent, and on a phone too
 /// where the phone's shell does something its own way, such as its Tools panel or its page list over the page.
 /// </summary>
 public abstract class ShellPageTest : WorkbenchPageTest
 {
-    protected ILocator BuildingsSearch(string paneId = "1") => View(paneId).GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.BuildingsSearch });
+    protected ILocator AssistantPrompt(string paneId = "1") => View(paneId).GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.AssistantPromptPlaceholder });
 
     /// <summary>The ids of the views on the canvas, in their order on screen.</summary>
     protected Task<string[]> PaneIds() => Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");

@@ -65,12 +65,12 @@ public class CatalogApiTests
 
         var boards = await Read(client, "api/boards", "fa-IR");
         var persian = CultureInfo.GetCultureInfo("fa-IR");
-        var payments = boards.Single(b => (string?)b!["id"] == "payments")!;
+        var deploy = boards.Single(b => (string?)b!["id"] == "deploy")!;
 
-        Assert.AreEqual(Text(nameof(WorkbenchStrings.PaymentsBoardTitle), persian), (string?)payments["title"]);
-        Assert.AreNotEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.PaymentsBoardTitle), CultureInfoManager.DefaultCulture), (string?)payments["title"]);
-        Assert.AreEqual(Text(nameof(WorkbenchStrings.PaymentsBoardSummary), persian), (string?)payments["summary"]);
-        Assert.AreEqual(Text(WorkbenchBoardCatalog.Find("payments")!.Version!.NoteKey, persian), (string?)payments["version"]!["note"]);
+        Assert.AreEqual(Text(nameof(WorkbenchStrings.DeployBoardTitle), persian), (string?)deploy["title"]);
+        Assert.AreNotEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.DeployBoardTitle), CultureInfoManager.DefaultCulture), (string?)deploy["title"]);
+        Assert.AreEqual(Text(nameof(WorkbenchStrings.DeployBoardSummary), persian), (string?)deploy["summary"]);
+        Assert.AreEqual(Text(WorkbenchBoardCatalog.Find("deploy")!.Version!.NoteKey, persian), (string?)deploy["version"]!["note"]);
     }
 
     [TestMethod]
@@ -96,11 +96,11 @@ public class CatalogApiTests
             Assert.IsNull(listed["status"], "A page nobody has set a status on has none.");
         }
 
-        (await client.PostAsJsonAsync("api/review/pages/buildings/status", new { status = "inreview", agent = "Claude Code" }, TestContext.CancellationToken)).EnsureSuccessStatusCode();
+        (await client.PostAsJsonAsync("api/review/pages/theme/status", new { status = "inreview", agent = "Claude Code" }, TestContext.CancellationToken)).EnsureSuccessStatusCode();
 
         pages = await Read(client, "api/pages");
 
-        Assert.AreEqual("inreview", (string?)pages.Single(p => (string?)p!["key"] == "buildings")!["status"]);
+        Assert.AreEqual("inreview", (string?)pages.Single(p => (string?)p!["key"] == "theme")!["status"]);
         Assert.HasCount(1, pages.Where(p => p!["status"] is not null));
     }
 }

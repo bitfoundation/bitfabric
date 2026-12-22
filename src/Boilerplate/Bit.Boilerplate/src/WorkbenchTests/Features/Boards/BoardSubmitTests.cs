@@ -14,7 +14,7 @@ public class BoardSubmitTests
 {
     public Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext { get; set; } = default!;
 
-    private readonly WorkbenchBoard board = WorkbenchBoardCatalog.Find("payments")! with { Id = $"test-{Guid.NewGuid():N}" };
+    private readonly WorkbenchBoard board = WorkbenchBoardCatalog.Find("deploy")! with { Id = $"test-{Guid.NewGuid():N}" };
 
     [TestCleanup]
     public void Cleanup()

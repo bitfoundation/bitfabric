@@ -157,8 +157,11 @@ public abstract class AppViewPageTest : WorkbenchPageTest
         })
         """);
 
-    /// <summary>Moves a finger over the screen at a finger's pace from one point to another, after holding it down as long as the gesture needs.</summary>
-    protected async Task SwipeWithAFinger((double X, double Y) from, (double X, double Y) to, int holdMilliseconds = 0)
+    /// <summary>
+    /// Moves a finger over the screen at a finger's pace from one point to another, after holding it down as long as the gesture
+    /// needs, and lifts it once <paramref name="beforeLifting"/>, when given, is done.
+    /// </summary>
+    protected async Task SwipeWithAFinger((double X, double Y) from, (double X, double Y) to, int holdMilliseconds = 0, Func<Task>? beforeLifting = null)
     {
         var cdp = await Context.NewCDPSessionAsync(Page);
 
@@ -179,6 +182,11 @@ public abstract class AppViewPageTest : WorkbenchPageTest
         {
             await Touch("touchMove", (from.X + (to.X - from.X) * step / 10, from.Y + (to.Y - from.Y) * step / 10));
             await Page.WaitForTimeoutAsync(16);
+        }
+
+        if (beforeLifting is not null)
+        {
+            await beforeLifting();
         }
 
         await Touch("touchEnd");

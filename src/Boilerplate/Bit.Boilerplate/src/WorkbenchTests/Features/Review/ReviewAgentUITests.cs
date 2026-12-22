@@ -6,14 +6,14 @@ public class ReviewAgentUITests : ReviewPageTest
 {
     private const string AgentName = "Claude Code";
 
-    private ILocator ShiftsHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading });
+    private ILocator ThemeHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First;
 
     private ILocator PlanOf(string text) => ThreadWith(text).GetByRole(AriaRole.List, new() { Name = WorkbenchStrings.AgentTasks });
 
     private static string Formatted(string format, params object[] values) => string.Format(CultureInfo.InvariantCulture, format, values);
 
     /// <summary>Opens the review of a page on which a comment waits for the agent, with its thread open.</summary>
-    private async Task<(string Id, string Text)> OpenACommentForTheAgent(string pageKey = "shifts")
+    private async Task<(string Id, string Text)> OpenACommentForTheAgent(string pageKey = "theme")
     {
         var text = Unique("Is the week right?");
         var id = await SeedComment(pageKey, text);
@@ -30,9 +30,9 @@ public class ReviewAgentUITests : ReviewPageTest
     public async Task AClosedThread_Should_ShowTheAgentsLatestReplyAndStayClosed()
     {
         var closed = Unique("Waiting closed");
-        var closedId = await SeedComment("shifts", closed);
+        var closedId = await SeedComment("theme", closed);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
 
         await Expect(ThreadWith(closed)).ToBeVisibleAsync();
@@ -52,13 +52,13 @@ public class ReviewAgentUITests : ReviewPageTest
     {
         var text = Unique("From the other browser");
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
         await MarkThePage();
 
         await using var reviewer = await WorkbenchTestReviewer.Open(Server, name: "Someone else");
 
-        await reviewer.Comment(Server, "shifts", text);
+        await reviewer.Comment(Server, "theme", text);
 
         await Expect(ThreadWith(text)).ToBeVisibleAsync();
         await ExpectNoReload();
@@ -68,11 +68,11 @@ public class ReviewAgentUITests : ReviewPageTest
     public async Task TheAgentLine_Should_SayWhatTheAgentDoesAndGoIdleOnceItStopsCalling()
     {
         var text = Unique("For the agent line");
-        var id = await SeedComment("shifts", text);
+        var id = await SeedComment("theme", text);
 
         await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddMinutes(-10));
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
 
         await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
@@ -100,14 +100,14 @@ public class ReviewAgentUITests : ReviewPageTest
     [TestMethod, OnADesktopAndAPhone]
     public async Task ACommentAndAReply_Should_WakeTheWaitingAgent(WorkbenchSurface surface)
     {
-        await ClearComments("shifts");
-        await OpenWorkbench("shifts");
+        await ClearComments("theme");
+        await OpenWorkbench("theme");
 
         var cursor = (await Server.Agent.GetThreads(CancellationToken.None)).Select(t => t.Sequence).DefaultIfEmpty(0).Max();
         var text = Unique("Wake up");
         var waiting = WaitFor(cursor, t => t.Messages[0].Text == text);
 
-        var id = await LeaveAComment(ShiftsHeading, text);
+        var id = await LeaveAComment(ThemeHeading, text);
 
         var (next, threads) = await waiting;
 
@@ -187,7 +187,7 @@ public class ReviewAgentUITests : ReviewPageTest
         await Expect(ListButton(WorkbenchStrings.DoneComments)).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(ThreadWith(text).Locator(".thread-status")).ToHaveTextAsync(WorkbenchStrings.ReviewStatusDone);
 
-        (await client.PostAsJsonAsync("api/review/pages/shifts/status", new { status = "inreview", agent = "Http Agent" })).EnsureSuccessStatusCode();
+        (await client.PostAsJsonAsync("api/review/pages/theme/status", new { status = "inreview", agent = "Http Agent" })).EnsureSuccessStatusCode();
 
         await Expect(ToolsButton(WorkbenchStrings.PageStatusInReview)).ToHaveAttributeAsync("aria-pressed", "true");
         await ExpectNoReload();

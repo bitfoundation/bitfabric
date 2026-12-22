@@ -1,5 +1,4 @@
 //+:cnd:noEmit
-//#if (module == "Admin")
 using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
@@ -55,4 +54,3 @@ public class ForbiddenUITests : AppViewPageTest
         await Expect(Forbidden).ToHaveCountAsync(0);
     }
 }
-//#endif

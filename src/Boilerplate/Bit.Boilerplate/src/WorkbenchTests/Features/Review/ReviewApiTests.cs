@@ -39,13 +39,13 @@ public class ReviewApiTests
     [TestMethod]
     public async Task TheReview_Should_DescribeEachCommentsElementViewAndLinks()
     {
-        var id = await reviewer.Comment(server, "buildings", "Make the header sticky", query: "?theme=dark&device=ipad-mini");
+        var id = await reviewer.Comment(server, "assistant", "Make the header sticky", query: "?theme=dark&device=ipad-mini");
 
         var review = await GetReview();
         var comment = CommentOf(review, id)!;
 
         Assert.IsNotNull(comment);
-        Assert.AreEqual("buildings", (string?)comment["page"]);
+        Assert.AreEqual("assistant", (string?)comment["page"]);
         Assert.AreEqual("open", (string?)comment["status"]);
         Assert.AreEqual("BitButton", (string?)comment["element"]!["component"]);
         Assert.AreEqual("Save", (string?)comment["element"]!["text"]);
@@ -74,8 +74,8 @@ public class ReviewApiTests
     [TestMethod]
     public async Task ACommentThatIsDone_Should_OnlyBeListedWhenAskedFor()
     {
-        var open = await reviewer.Comment(server, "shifts", "Open one");
-        var done = await reviewer.Comment(server, "shifts", "Done one");
+        var open = await reviewer.Comment(server, "theme", "Open one");
+        var done = await reviewer.Comment(server, "theme", "Done one");
 
         await reviewer.Change(session => session.SetStatus(done, WorkbenchReviewStatus.Done));
 
@@ -178,11 +178,11 @@ public class ReviewApiTests
     [TestMethod]
     public async Task APageStatus_Should_BeSetOnlyForAPageTheWorkbenchHas()
     {
-        var response = await client.PostAsJsonAsync("api/review/pages/shifts/status", new { status = "inreview", agent = "Junie" }, TestContext.CancellationToken);
+        var response = await client.PostAsJsonAsync("api/review/pages/theme/status", new { status = "inreview", agent = "Junie" }, TestContext.CancellationToken);
 
         Assert.IsTrue(response.IsSuccessStatusCode);
 
-        var page = (await GetReview())["pages"]!.AsArray().Single(p => (string?)p!["page"] == "shifts")!;
+        var page = (await GetReview())["pages"]!.AsArray().Single(p => (string?)p!["page"] == "theme")!;
 
         Assert.AreEqual(("inreview", "Junie"), ((string?)page["status"], (string?)page["by"]));
         Assert.IsFalse((await client.PostAsJsonAsync("api/review/pages/missing/status", new { status = "approved" }, TestContext.CancellationToken)).IsSuccessStatusCode);
@@ -192,15 +192,15 @@ public class ReviewApiTests
     public async Task AChat_Should_HearOnlyAboutThePagesItListensFor()
     {
         var cursor = (long)(await GetReview())["cursor"]!;
-        var others = await reviewer.Comment(server, "shifts", "For the chat that designs shifts");
-        var mine = await reviewer.Comment(server, "buildings", "For the chat that designs buildings");
+        var others = await reviewer.Comment(server, "theme", "For the chat that designs the theme");
+        var mine = await reviewer.Comment(server, "assistant", "For the chat that designs the assistant");
 
-        var answer = JsonNode.Parse(await client.GetStringAsync($"api/review/wait?cursor={cursor}&agent=Codex&pages=buildings,theme", TestContext.CancellationToken))!;
+        var answer = JsonNode.Parse(await client.GetStringAsync($"api/review/wait?cursor={cursor}&agent=Codex&pages=assistant,settings", TestContext.CancellationToken))!;
 
         Assert.Contains(mine, CommentsIn(answer));
         Assert.DoesNotContain(others, CommentsIn(answer));
 
-        var listed = CommentsIn(JsonNode.Parse(await client.GetStringAsync("api/review?pages=buildings", TestContext.CancellationToken))!);
+        var listed = CommentsIn(JsonNode.Parse(await client.GetStringAsync("api/review?pages=assistant", TestContext.CancellationToken))!);
 
         Assert.Contains(mine, listed);
         Assert.DoesNotContain(others, listed);

@@ -9,7 +9,9 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
 {
     private ILocator Popover => Page.Locator(".bit-bonboarding-popover");
 
-    private ILocator Add => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+    private const string Surfaces = "?sw-section=surfaces";
+
+    private ILocator OpenModal => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeOverlayModal, Exact = true });
 
     private ILocator Mode(string name) => Page.Locator(".modes").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
@@ -19,9 +21,9 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await WaitForViews();
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
 
-        await Press(Add);
+        await Press(OpenModal);
 
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
     }
 
     private async Task StartTheTour()
@@ -46,7 +48,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     {
         var size = Page.ViewportSize!;
 
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("theme", Surfaces);
 
         await Page.SetViewportSizeAsync(size.Height, size.Width);
         await Expect(Page.Locator(".modes")).ToBeVisibleAsync();
@@ -63,7 +65,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task LeavingTheTourOnItsInspectStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("theme", Surfaces);
 
         await StartTheTour();
         await AdvanceTo(WorkbenchStrings.HomeWhyRealTitle);
@@ -80,7 +82,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task LeavingTheTourOnItsCommentStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("theme", Surfaces);
 
         await StartTheTour();
         await AdvanceTo(WorkbenchStrings.HomeWhyLiveTitle);
@@ -113,7 +115,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
     {
         var size = Page.ViewportSize!;
 
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("theme", Surfaces);
 
         await Page.SetViewportSizeAsync(size.Height, size.Width);
         await Expect(Page.Locator(".modes")).ToBeVisibleAsync();

@@ -7,9 +7,9 @@ public class HeaderUITests : AppViewPageTest
     [TestMethod]
     public async Task TheHeader_Should_NameThePageAndTheUserBesideThePictureInAWideView()
     {
-        await OpenWorkbench("shifts", "?user=2");
+        await OpenWorkbench("assistant", "?user=2");
 
-        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.ShiftsTitle);
+        await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.AssistantTitle);
         await Expect(AccountButton(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
 
         await OpenWorkbench("theme", "?device=desktop-1536&user=1");

@@ -8,7 +8,7 @@ public class ChromeHitTargetsUITests : AppViewPageTest
     [TestMethod]
     public async Task EveryLinkAndButtonOfTheNavPanelAndTheAccountMenu_Should_BeWhatAClickOnItReaches()
     {
-        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
             foreach (var auth in new[] { "", "&auth=signedout" })
             {

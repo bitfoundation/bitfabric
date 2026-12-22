@@ -30,7 +30,7 @@ public static class CiCdTourFacts
             new("debug", "Test needs -c Debug", false, "Debug means Development. Test is a Release build with -p:Environment=Test.")
         ]));
 
-    public static readonly GuideStop Workflows = new("workflows", "Workflows", BitIconName.Flow, "Four workflows, one shared set of jobs",
+    public static readonly GuideStop Workflows = new("workflows", "Workflows", BitIconName.Flow, "Five workflows, one shared set of jobs",
         "A tag starts a deployment, and cd-template.yml runs the jobs both environments share, CI first.",
         [
             new GuideTable(["Workflow", "What it does, and what runs it"],
@@ -38,7 +38,8 @@ public static class CiCdTourFacts
                 ["`cd-test.yml`", "Deploys a commit to the Test environment. Runs on the tag `test-<short commit id>` pushed on the commit to try, or by hand on such a tag to go back to it."],
                 ["`cd-production.yml`", "Deploys a version to the Production environment. Runs on the tag `v<Version>` pushed on a commit of `main`, or by hand on such a tag to roll back."],
                 ["`cd-template.yml`", "The jobs both deployments share, with `ENV_NAME` naming the environment. Called by the two above."],
-                ["`ci.yml`", "Checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs every test. Called by `cd-template.yml` before every deployment; by hand only when truly needed."]
+                ["`ci.yml`", "Checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs the tests, but the Workbench's. Called by `cd-template.yml` before every deployment; by hand only when truly needed."],
+                ["`ci-workbench.yml`", "Runs the Workbench's tests, which no deployment waits on. By hand only: `gh workflow run ci-workbench.yml --ref <branch>`."]
             ]),
             new GuideVisual(CiCdVisuals.Pipeline),
             new GuideText("The two CD workflows only check their tag, then call `cd-template.yml` with `ENV_NAME` set to `Test` or `Production`. So a job you add, or one you turn on, goes in `cd-template.yml`, and both environments get it; an `if:` on `inputs.ENV_NAME` keeps it to one."),
@@ -113,7 +114,7 @@ public static class CiCdTourFacts
         ]));
 
     public static readonly GuideStop Ci = new("ci", "CI in CD", BitIconName.Build, "CI runs inside each deployment",
-        "No workflow runs on a pull request: you run bit check before it, and the whole suite runs in the next deployment.",
+        "No workflow runs on a pull request: you run bit check before it, and every test but the Workbench's runs in the next deployment.",
         [
             new GuideText("A private repository's Actions minutes are limited, so CI never runs on its own, only on GitHub as part of each CD: a pull request or a merge starts no workflow, and only a `test-` or a version tag starts one by itself."),
             new GuideCode(CiCdFacts.CiSteps),
@@ -121,13 +122,13 @@ public static class CiCdTourFacts
             new GuideCode(CiCdFacts.Check),
             new GuideText("`bit check` checks the code style of the changed C# files and the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
             new GuideList(
-                "The whole suite then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
+                "Every test but the Workbench's then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
                 "To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`, since it spends the minutes the deployments need.",
                 "In a public repository, every build also gets a signed attestation of the commit and the run that made it, which `gh attestation verify` checks, and the About page links to them.")
         ],
         new("nocheck", "You opened a pull request and no check runs on it. What do you do?",
         [
-            new("bitcheck", "Nothing is wrong: run bit check yourself before asking for a review", true, "Pull requests start no workflow on purpose; the full suite runs in the next deployment's CI."),
+            new("bitcheck", "Nothing is wrong: run bit check yourself before asking for a review", true, "Pull requests start no workflow on purpose; every test but the Workbench's runs in the next deployment's CI."),
             new("enable", "Turn GitHub Actions on for pull requests", false, "That would spend the minutes the deployments need, on every push of every pull request."),
             new("broken", "The workflow file is broken: fix ci.yml", false, "ci.yml runs only when a CD calls it, or by hand.")
         ]));
@@ -348,7 +349,7 @@ public static class CiCdTourFacts
         new(BitIconName.Flow, "A tag starts cd-test.yml or cd-production.yml; both call cd-template.yml, where the jobs live."),
         new(BitIconName.TestBeaker, "A branch off main reaches Test through a test-<commit id> tag; Test runs the tag deployed last."),
         new(BitIconName.Rocket, "Production: raise <Version> and run bit api release in a pull request, merge, tag v<Version> on main."),
-        new(BitIconName.Build, "No workflow runs on a pull request: run bit check; the whole suite runs in the next deployment's CI."),
+        new(BitIconName.Build, "No workflow runs on a pull request: run bit check; every test but the Workbench's runs in the next deployment's CI."),
         //#if (aspire == true)
         new(BitIconName.Server, "The server's images build on GitHub; your server's runner pulls them and swaps the containers with no downtime."),
         new(BitIconName.DatabaseSync, "The old version runs on the new database for a while: a new required column is optional in one release, required in the next."),

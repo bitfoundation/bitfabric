@@ -311,11 +311,12 @@ public class ComponentPanelChangesUITests : WorkbenchCodeCopyPageTest
         await Type(Variable("btn-pad-ntx").GetByRole(AriaRole.Textbox), "3px");
         await IconButtonTag(Has("Style=\"--bit-btn-pad-ntx: 3px;"));
 
-        await Type(Variable("btn-sbg").GetByRole(AriaRole.Textbox), "#00ff00");
+        // Its text color is a plain one in every design system; Material's state background is a color-mix(), which shows no swatch.
+        await Type(Variable("btn-sfg").GetByRole(AriaRole.Textbox), "#00ff00");
 
-        await IconButtonTag(tag => tag.Contains("--bit-btn-sbg: #00ff00;", StringComparison.Ordinal) && tag.Contains("--bit-btn-pad-ntx: 3px;", StringComparison.Ordinal));
+        await IconButtonTag(tag => tag.Contains("--bit-btn-sfg: #00ff00;", StringComparison.Ordinal) && tag.Contains("--bit-btn-pad-ntx: 3px;", StringComparison.Ordinal));
         await ExpectSaved();
-        await Expect(Variable("btn-sbg").Locator(".swatch")).ToHaveCSSAsync("background-color", "rgb(0, 255, 0)");
+        await Expect(Variable("btn-sfg").Locator(".swatch")).ToHaveCSSAsync("background-color", "rgb(0, 255, 0)");
 
         var radius = Variable("btn-radius");
 
@@ -327,7 +328,7 @@ public class ComponentPanelChangesUITests : WorkbenchCodeCopyPageTest
 
         await Type(Variable("btn-pad-ntx").GetByRole(AriaRole.Textbox), string.Empty);
 
-        await IconButtonTag(tag => tag.Contains("--bit-btn-sbg: #00ff00;", StringComparison.Ordinal) && tag.Contains("--bit-btn-radius: 0.5rem;", StringComparison.Ordinal) && tag.Contains("btn-pad-ntx", StringComparison.Ordinal) is false);
+        await IconButtonTag(tag => tag.Contains("--bit-btn-sfg: #00ff00;", StringComparison.Ordinal) && tag.Contains("--bit-btn-radius: 0.5rem;", StringComparison.Ordinal) && tag.Contains("btn-pad-ntx", StringComparison.Ordinal) is false);
     }
 
     [TestMethod]

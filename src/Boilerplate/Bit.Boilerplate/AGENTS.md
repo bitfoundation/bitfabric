@@ -48,7 +48,7 @@ The solution is organized into the following projects. Understand their roles to
 *   **Boilerplate.Server.AppHost**: Manages the .NET Aspire configuration and orchestration.
 <!--#endif-->
 *   **Boilerplate.Shared**: Contains shared DTOs, enums, custom exceptions, shared services, and `.resx` resource files.
-*   **Boilerplate.Tests**: Contains all UI and integration tests.
+*   **Boilerplate.Tests**: Contains the app's UI and integration tests; the Workbench's are in **Boilerplate.WorkbenchTests** and the landing page's in **Boilerplate.LandingPage.Tests**.
 *   **Boilerplate.Client.Core**: The heart of the client application. Contains all shared Blazor components, pages, layouts, client-side services, and the primary `App.ts` and `App.scss` files.
 *   **Boilerplate.Client.Web**: The Blazor WebAssembly (WASM) standalone project.
 *   **Boilerplate.Client.Maui**: The .NET MAUI Blazor Hybrid project for native mobile and desktop apps.
@@ -110,14 +110,14 @@ Before implementing any changes, you **MUST** complete the following:
 <!--#endif-->
 -   **Run the landing page**: Run `dotnet watch` in src/LandingPage/Boilerplate.LandingPage.Server, on its own and never from Aspire.
 -   **Assume hot reload is working**: `.cs`, `.razor`, `.scss` and `.ts` changes are picked up automatically by the running app, so after an edit do NOT rebuild the project and do NOT reload/refresh the web app. Only rebuild or refresh if you can't see what you were expecting after your change.
--   **Run tests**: Run `dotnet test` in the src/Tests directory; `dotnet test --filter TestCategory=FastTest` runs only the tests that start no server, in seconds.
+-   **Run tests**: Run `dotnet test` in the src/Tests directory; `dotnet test --filter TestCategory=FastTest` runs only the tests that start no server, in seconds. The Workbench's tests are in src/WorkbenchTests and the landing page's in src/LandingPage/Boilerplate.LandingPage.Tests, each run with `dotnet test` in its own folder.
 <!--#if (offlineDb == true)-->
 -   **Add new migrations**: Run `bit migration add <MigrationName>` in any folder of the project, with `--offline` for the offline database.
 <!--#else-->
 -   **Add new migrations**: Run `bit migration add <MigrationName>` in any folder of the project.
 <!--#endif-->
 -   **Check before committing**: Run `bit check` in the project: the code style of the C# files you changed, the formatting, `bit api check` and the tests that cover the change, as CI checks them. `bit check --fix` fixes the code style and formats the code.
--   **CI runs in CD, on GitHub**: a private repository's Actions minutes are limited, so a pull request starts no workflow and CI never runs on its own; each CD runs `.github/workflows/ci.yml` first and deploys nothing until it passes. Before a pull request, and after each round of changes, run `bit check`. Run CI alone on GitHub (`gh workflow run ci.yml --ref <branch>`) only when it is truly needed.
+-   **CI runs in CD, on GitHub**: a private repository's Actions minutes are limited, so a pull request starts no workflow and CI never runs on its own; each CD runs `.github/workflows/ci.yml` first and deploys nothing until it passes. Before a pull request, and after each round of changes, run `bit check`. Run CI alone on GitHub (`gh workflow run ci.yml --ref <branch>`) only when it is truly needed. No CD runs the Workbench's tests: `gh workflow run ci-workbench.yml --ref <branch>` runs them on GitHub.
 -   **Issues, pull requests and commits**: an issue describes the problem. A pull request describes the solution: its title is a plain sentence and its body starts with `closes #<issue>`. Its squash commit's message is a Conventional Commit, `<feat|fix>(<scope>): <title> #<issue> (#<pr>)`, such as `fix(identity): Keep the session after a password reset #12 (#15)`. The scope is the feature it changes, named as its folder under `Features` in lower case, or `deps` (a dependency update), `actions` (the workflows) or `infra` (more than one area, or none).
 -   **Production publishes a version**: `main` is where finished work comes together, and a merge into it deploys nothing. When the user asks for a release, the agent raises `<Version>` in `src/Directory.Build.props` in a pull request, merges it and pushes the tag `v<Version>` on `main`, which deploys it to Production (the `deploy` skill).
 -   **Generate Resx C# code**: Run `dotnet build -t:PrepareResources` in the src/Shared directory.

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
 /// <summary>
@@ -94,6 +95,7 @@ public class GlassUITests : ShowcaseUITest
         Assert.AreEqual("rgb(255, 255, 255) | none", await Page.Locator(".app-bottom-bar .glass-tab-bar").EvaluateAsync<string>(Material));
     }
 
+    //#if (IsInsideProjectTemplate == true)
     /// <summary>
     /// GlassDesignSystem's classes reach only the dropdowns of string values, so the Buildings editor's Province list, of an
     /// enum, lists on opaque glass, the card color Reduce Transparency draws a menu on, instead of over the form's fields.
@@ -112,6 +114,7 @@ public class GlassUITests : ShowcaseUITest
         Assert.AreEqual("rgb(28, 28, 30) | none", await list.EvaluateAsync<string>(Material));
         Assert.AreEqual("32px", await list.EvaluateAsync<string>("list => getComputedStyle(list).borderTopLeftRadius"));
     }
+    //#endif
 
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ANumberFieldACheckboxAndARadio_Should_BeAStepperAndMarksInTheTint(WorkbenchSurface surface)

@@ -1,13 +1,20 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
 /// <summary>The activity log and a product's history in every design system: the panel a row or a product's history opens, and the row a panel is open on.</summary>
 [TestClass, TestCategory("UITest")]
 public class AuditPagesUITests : WorkbenchPageTest
 {
-    private static readonly string[] designs = ["fluent2", "material", "glass", "basic"];
+    private static readonly string[] designs = [.. AppDesignSystems.All.Select(designSystem => designSystem.Key)];
 
     /// <summary>The activity log with its newest row open, and the Products page with Model 3's history open.</summary>
-    private static readonly (string PageKey, string Query)[] openPanels = [("activity-log", "sw-row=open"), ("product-history", "sw-history=open")];
+    private static readonly (string PageKey, string Query)[] openPanels =
+    [
+        ("activity-log", "sw-row=open"),
+        //#if (module == "Admin")
+        ("product-history", "sw-history=open")
+        //#endif
+    ];
 
     private ILocator OpenPanel => Page.GetByRole(AriaRole.Dialog).Filter(new() { Has = Page.GetByRole(AriaRole.Heading, new() { Level = 2 }) });
 
@@ -40,10 +47,12 @@ public class AuditPagesUITests : WorkbenchPageTest
         {
             await OpenPreview("activity-log", $"?design={design}");
             await ExpectTheRowMarked(Page.GetByRole(AriaRole.Table, new() { Name = AppStrings.AuditLogTitle, Exact = true }).GetByRole(AriaRole.Cell).First, design, "the activity log");
+            //#if (module == "Admin")
 
             // The second row, as the products' grid stripes every other row.
             await OpenPreview("product-history", $"?design={design}");
             await ExpectTheRowMarked(Page.GetByTitle(AppStrings.AuditHistory, new() { Exact = true }).Nth(1), design, "the products' grid");
+            //#endif
         }
     }
 

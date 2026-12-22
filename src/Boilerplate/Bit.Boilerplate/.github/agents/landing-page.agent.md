@@ -51,6 +51,8 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   up in `Infrastructure/LandingCultures.cs`, where one is added or dropped, and switched from the navigation's language
   menu. `bit translate` fills in its resx files with the app's (`Bit.ResxTranslator.json`). The project's `InvariantGlobalization` switch
   (`src/Directory.Build.props`) leaves it English only, like the app.
+- **The tests** are in `src/LandingPage/Boilerplate.LandingPage.Tests`, on a test server of their own; run them with
+  `dotnet test` in that folder. CI runs them after `src/Tests`.
 
 ## 2. Ground rules
 
@@ -106,7 +108,7 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
    (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`, `Components/Chat/LandingChatSamples`
    and the `Gallery` handling in `LandingChatSurface`) and its tour: `Components/Tour/`,
    `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and the
-   `Bit.Bonboarding` and `TourStrings` lines in the client's project file.
+   `Bit.Bonboarding` and `TourStrings` lines in the client's project file. The tests of what is deleted go with it.
 4. Replace the sample's name, logo, texts, images (its link preview included), company details, store links and chat
    facts with the product's, in every language, and give it the product's brand, or the look of a site the user points
    to, through the palette, fonts and shapes in its `Styles/sites/_<sample>.scss`.
