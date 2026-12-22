@@ -3,7 +3,7 @@ using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>Every page of the app the catalog lists opens in a view on the stand-ins of its server, without an error.</summary>
+/// <summary>Every page of the app the catalog lists opens in a view on the stand-ins of its server, without an error and within a phone's width.</summary>
 [TestClass, TestCategory("UITest")]
 public class EveryAppPageUITests : AppViewPageTest
 {
@@ -12,24 +12,15 @@ public class EveryAppPageUITests : AppViewPageTest
     private ILocator ErrorSnacks => View().Locator(".bit-snb-itm");
 
     [TestMethod]
-    public async Task EveryPageOfTheApp_Should_OpenWithoutAnError()
-    {
-        foreach (var page in WorkbenchPageCatalog.Pages.Where(page => page.AppPageType is not null))
-        {
-            await OpenWorkbench(page.Key);
-
-            Assert.IsTrue(await View().Locator("html").EvaluateAsync<bool>("() => window.__workbenchReady === true"), $"{page.Key} didn't settle.");
-            await Expect(Errors).ToHaveCountAsync(0, new() { Timeout = 1_000 });
-            await Expect(ErrorSnacks).ToHaveCountAsync(0, new() { Timeout = 1_000 });
-        }
-    }
-
-    [TestMethod]
-    public async Task EveryPageOfTheApp_Should_FitAPhonesWidth()
+    public async Task EveryPageOfTheApp_Should_OpenWithoutAnErrorAndFitAPhonesWidth()
     {
         foreach (var page in WorkbenchPageCatalog.Pages.Where(page => page.AppPageType is not null))
         {
             await OpenWorkbench(page.Key, "?device=iphone-se");
+
+            Assert.IsTrue(await View().Locator("html").EvaluateAsync<bool>("() => window.__workbenchReady === true"), $"{page.Key} didn't settle.");
+            await Expect(Errors).ToHaveCountAsync(0, new() { Timeout = 1_000 });
+            await Expect(ErrorSnacks).ToHaveCountAsync(0, new() { Timeout = 1_000 });
 
             // The page and the app shell's scroller: a grid or a shelf scrolls sideways inside itself on purpose.
             var overflow = await View().Locator("html").EvaluateAsync<int>("html => Math.max(...[html, document.getElementById('BitAppShell-container')].filter(e => e).map(e => e.scrollWidth - e.clientWidth))");

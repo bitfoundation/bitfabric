@@ -218,15 +218,6 @@ public static class DockerComposePublishingExtensions
                 dashboardService.Ports.Clear();
                 dashboardService.Ports.Add($"{loopback}:18888:18888");
 
-                // DbGate's integration always writes rediss:// for Redis, which is right in run mode, where Aspire serves Redis
-                // over TLS. The published Redis has no TLS.
-                if (composeFile.Services.TryGetValue("dbgate", out var dbGateService))
-                {
-                    foreach (var (name, value) in dbGateService.Environment.Where(variable => variable.Key.StartsWith("URL_")).ToArray())
-                        dbGateService.Environment[name] = value.Replace("rediss://", "redis://");
-                }
-
-
                 // The database migrations: a one-shot `migrations` service that runs the api's own image - the same build,
                 // with the same settings - with MigrateDatabaseAndExit=true. The deploy job runs it on its own before
                 // `docker compose up`, so a failed migration stops the deployment while the running version is left

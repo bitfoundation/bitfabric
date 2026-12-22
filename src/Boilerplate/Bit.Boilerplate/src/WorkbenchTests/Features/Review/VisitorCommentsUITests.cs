@@ -9,8 +9,6 @@ public class VisitorCommentsUITests : ReviewPageTest
 {
     private const string AgentName = "Claude Code";
 
-    private ILocator ShiftsHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading });
-
     public override BrowserNewContextOptions ContextOptions()
     {
         var options = base.ContextOptions();
@@ -29,15 +27,20 @@ public class VisitorCommentsUITests : ReviewPageTest
         await Expect(thread.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DeleteComment })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod, OnDesktops]
     public async Task AVisitorsComment_Should_StayInTheirTabAndSaySo(WorkbenchSurface surface)
     {
-        await ClearComments("shifts");
-        await OpenWorkbench("shifts");
+        await ClearComments("buildings");
+        await OpenWorkbench("buildings");
+
+        var editor = View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true });
+
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
+        await Expect(editor).ToBeVisibleAsync();
 
         var text = Unique("Seen only by this visitor");
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(editor);
         await Composer.FillAsync(text);
         await Press(ToolsButton(WorkbenchStrings.Send));
 
@@ -53,56 +56,54 @@ public class VisitorCommentsUITests : ReviewPageTest
 
         await Expect(ThreadWith(text)).ToContainTextAsync(reply);
 
-        var delete = ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DeleteComment });
+        await Button(WorkbenchStrings.ModeBrowse).ClickAsync();
 
-        await Press(delete);
-        await Expect(delete).ToContainTextAsync(WorkbenchStrings.DeleteCommentConfirm);
-        await Press(delete);
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
+        await Expect(editor).ToHaveCountAsync(0);
 
-        await Expect(ThreadWith(text)).ToHaveCountAsync(0);
-    }
+        await Press(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView }));
 
-    [TestMethod, EverySurface]
-    public async Task AVisitorsTab_Should_NotSeeAnotherVisitorsComment(WorkbenchSurface surface)
-    {
-        await ClearComments("shifts");
-        await OpenWorkbench("shifts");
+        await WaitForViews();
+        await Expect(editor).ToBeVisibleAsync();
 
-        var text = Unique("Seen only by the first tab");
-
-        await PickSpot(ShiftsHeading);
-        await Composer.FillAsync(text);
-        await Press(ToolsButton(WorkbenchStrings.Send));
-        await Expect(ThreadWith(text)).ToBeVisibleAsync();
-
+        // Another tab, as this one is after a reload, doesn't see it.
         await Page.ReloadAsync();
         await WaitForViews();
         await OpenReview();
-        await OpenToolsIfClosed();
 
         await Expect(AgentLine).ToBeVisibleAsync();
         await Expect(ThreadWith(text)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheMachinesComments_Should_ShowWithNoWayToChangeThem(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheMachinesComments_Should_ShowLiveWithNoWayToChangeThem()
     {
         await ClearComments("shifts");
 
         var text = Unique("Left by the owner");
         var answer = Unique("Answered by the agent");
+        var unanswered = Unique("Left by the owner, not answered yet");
+        var done = Unique("Finished before this copy was published");
         var id = await SeedComment("shifts", text);
+        var unansweredId = await SeedComment("shifts", unanswered);
+        var doneId = await SeedComment("shifts", done);
 
         await Server.Agent.SetTasks(AgentName, id, [new("Read it", true), new("Answer it", false)], CancellationToken.None);
         await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
+        await Server.Agent.SetStatus(AgentName, doneId, WorkbenchReviewStatus.Done, CancellationToken.None);
 
         await OpenWorkbench("shifts");
         await OpenReview();
 
-        var thread = ThreadWith(answer);
+        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
+        await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.AgentOffline);
+        await Expect(ToolsButton(WorkbenchStrings.PageStatusApproved)).ToHaveCountAsync(0);
+        await Expect(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReplyNotifications })).ToHaveCountAsync(0);
 
-        await Expect(thread).ToBeVisibleAsync();
-        await Expect(thread.Locator(".message.from-agent .message-author")).ToContainTextAsync(AgentName);
+        await Expect(ThreadWith(unanswered)).ToBeVisibleAsync();
+        await Expect(ThreadWith(unanswered).Locator(".message.auto-reply")).ToHaveCountAsync(0);
+
+        var thread = ThreadWith(answer);
 
         await Press(thread.Locator("button.thread-head"));
 
@@ -112,86 +113,17 @@ public class VisitorCommentsUITests : ReviewPageTest
 
         await ExpectNoWayToChangeTheThread(thread);
 
-        await Expect(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReplyNotifications })).ToHaveCountAsync(0);
-    }
+        var liveAnswer = Unique("Answered while they watch");
 
-    [TestMethod, EverySurface]
-    public async Task TheMachinesUnansweredComment_Should_NotBeToldItStaysInTheTab(WorkbenchSurface surface)
-    {
-        await ClearComments("shifts");
+        await Server.Agent.Reply(AgentName, unansweredId, liveAnswer, CancellationToken.None);
 
-        var text = Unique("Left by the owner, not answered yet");
+        await Expect(Tools.Locator(".message.from-agent").Filter(new() { HasText = liveAnswer })).ToBeVisibleAsync();
 
-        await SeedComment("shifts", text);
-
-        await OpenWorkbench("shifts");
-        await OpenReview();
-
-        await Expect(ThreadWith(text)).ToBeVisibleAsync();
-        await Expect(ThreadWith(text).Locator(".message.auto-reply")).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ShowTheView_Should_BringBackThePageStateOfAVisitorsComment(WorkbenchSurface surface)
-    {
-        await ClearComments("buildings");
-        await OpenWorkbench("buildings");
-
-        var editor = View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true });
-
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
-        await Expect(editor).ToBeVisibleAsync();
-
-        var text = Unique("About the editor");
-
-        await PickSpot(editor);
-        await Composer.FillAsync(text);
-        await Press(ToolsButton(WorkbenchStrings.Send));
-        await Expect(ThreadWith(text)).ToBeVisibleAsync();
-
-        await CloseTools();
-
-        if (IsPhone is false)
-        {
-            await Button(WorkbenchStrings.ModeBrowse).ClickAsync();
-        }
-
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
-        await Expect(editor).ToHaveCountAsync(0);
-
-        await OpenReview();
-        await OpenThread(text);
-        await Press(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView }));
-
-        await WaitForViews();
-        await Expect(editor).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ADoneComment_Should_HaveNoReopen(WorkbenchSurface surface)
-    {
-        await ClearComments("shifts");
-
-        var text = Unique("Finished before this copy was published");
-        var id = await SeedComment("shifts", text);
-
-        await Server.Agent.SetStatus(AgentName, id, WorkbenchReviewStatus.Done, CancellationToken.None);
-
-        await OpenWorkbench("shifts");
-        await OpenReview();
         await Press(ListButton(WorkbenchStrings.DoneComments));
-        await OpenThread(text);
+        await OpenThread(done);
 
-        await Expect(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView })).ToBeVisibleAsync();
+        await Expect(ThreadWith(done).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView })).ToBeVisibleAsync();
 
-        await ExpectNoWayToChangeTheThread(ThreadWith(text));
-    }
-
-    private async Task OpenToolsIfClosed()
-    {
-        if (IsPhone && await Page.Locator(".tools-header").CountAsync() == 0)
-        {
-            await OpenTools();
-        }
+        await ExpectNoWayToChangeTheThread(ThreadWith(done));
     }
 }

@@ -5,7 +5,8 @@ namespace Boilerplate.Tests.Internal.Features.Identity;
 /// closes it and leaves the user on the sign in form - not on the previous page, and not out of a hybrid app.
 /// <para>
 /// The global admin's second factor is an authenticator app, so the password step mails nothing and, left unanswered,
-/// signs nothing in. The Web, Windows and Android classes deriving from this decide what "back" is.
+/// signs nothing in. The classes deriving from this decide what "back" is: in a browser it is src/Tests'
+/// TwoFactorSignInInTheBrowser.
 /// </para>
 /// </summary>
 public abstract class TwoFactorBackNavigationTestsBase : AppTestBase

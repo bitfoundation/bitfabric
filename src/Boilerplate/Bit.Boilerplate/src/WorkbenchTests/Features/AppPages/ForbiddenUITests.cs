@@ -8,16 +8,15 @@ namespace Boilerplate.WorkbenchTests.Features.AppPages;
 [TestClass, TestCategory("UITest")]
 public class ForbiddenUITests : AppViewPageTest
 {
-    private static readonly Lazy<Task<WorkbenchTestServer>> withAgent = new(() => StartServer(isDevMode: true));
-    private static readonly Lazy<Task<WorkbenchTestServer>> withoutAgent = new(() => StartServer(isDevMode: false));
+    private static readonly Lazy<Task<WorkbenchTestServer>> server = new(StartServer);
 
     private ILocator Forbidden => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.ForbiddenException, Exact = true });
 
     private ILocator Figures => View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.DashboardRevenueByMonth, Exact = true });
 
-    protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? withAgent.Value : withoutAgent.Value;
+    protected override Task<WorkbenchTestServer> ServerToTest => server.Value;
 
-    private static Task<WorkbenchTestServer> StartServer(bool isDevMode)
+    private static Task<WorkbenchTestServer> StartServer()
     {
         return new WorkbenchTestServer().Start(services => services.AddAuthorizationCore(options =>
         {
@@ -25,61 +24,31 @@ public class ForbiddenUITests : AppViewPageTest
             //#if (multitenant == true)
             options.AddPolicy(AuthPolicies.TENANT_SELECTED, policy => policy.RequireAssertion(context => context.User.IsInRole(AppRoles.Members) is false));
             //#endif
-        }), isDevMode);
+        }));
     }
 
     [ClassCleanup]
-    public static async Task StopServers()
+    public static async Task StopServer()
     {
-        foreach (var server in new[] { withAgent, withoutAgent }.Where(server => server.IsValueCreated))
+        if (server.IsValueCreated)
         {
             await (await server.Value).DisposeAsync();
         }
     }
 
-    [TestMethod, EverySurface]
-    public async Task AUserWithoutPermission_Should_SeeWhoTheyAreAndNotThePage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AUserWithoutPermission_Should_SeeWhoTheyAreAndNotThePageAndBeOfferedToSignInAsSomeoneElse()
     {
         await OpenWorkbench("dashboard", "?user=2");
 
         await Expect(Forbidden).ToBeVisibleAsync();
         await Expect(View().GetByText(AppStrings.YouAreSignedInAs)).ToContainTextAsync(WorkbenchDemoUsers.All[2].Email);
         await Expect(Figures).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task SignInAsDifferentUser_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("dashboard", "?user=2");
 
         await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.SignInAsDifferentUser, Exact = true }));
 
         await Expect(View().GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = AppStrings.SendMagicLinkButtonText, Exact = true })).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task AMissingPrivilege_Should_OfferRemovingOtherSessions(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("dashboard", "?user=2");
-
-        await Expect(Forbidden).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Link, new() { Name = AppStrings.TryRemovingOtherSessions, Exact = true })).ToBeVisibleAsync();
-    }
-
-    //#if (multitenant == true)
-    [TestMethod, EverySurface]
-    public async Task AMissingTenant_Should_OfferManagingTenants(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("dashboard", "?user=2");
-
-        await Expect(View().GetByText(AppStrings.SelectTenantMessage)).ToBeVisibleAsync();
-        await Expect(View().GetByRole(AriaRole.Link, new() { Name = AppStrings.ManageMyTenants, Exact = true })).ToBeVisibleAsync();
-    }
-    //#endif
-
-    [TestMethod, EverySurface]
-    public async Task AUserWithPermission_Should_NotSeeIt(WorkbenchSurface surface)
-    {
         await OpenWorkbench("dashboard", "?user=1");
 
         await Expect(Figures).ToBeVisibleAsync();

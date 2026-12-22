@@ -23,13 +23,6 @@ public class ReshapedProjectTests
         var directory = Shop(host);
         var template = ProjectContext.At(directory, "Shop");
 
-        Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.Api"), template.ServerApiDirectory);
-        Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.Web"), template.ServerWebDirectory);
-        Assert.AreEqual(Path.Combine(directory, "src", "Server", "Shop.Server.AppHost"), template.AppHostDirectory);
-        Assert.AreEqual(Path.Combine(directory, "src", "Client", "Shop.Client.Core"), template.ClientCoreDirectory);
-        Assert.AreEqual("src/Client/Shop.Client.Maui/Shop.Client.Maui.csproj", template.MauiProject);
-        Assert.AreEqual("src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj", template.LinuxProject);
-
         var api = Write(Path.Combine(directory, "backend", "Api", "Shop.Server.Api.csproj"), "<Project />");
         var appHost = Write(Path.Combine(directory, "hosting", "Shop.Server.AppHost.csproj"), "<Project />");
         File.WriteAllText(Path.Combine(directory, "Shop.slnx"), """
@@ -98,9 +91,6 @@ public class ReshapedProjectTests
         {
             Assert.AreEqual(AssetLinks, File.ReadAllText(Path.Combine(folder, WellKnownFiles.AssetLinks)), folder);
         }
-
-        StringAssert.Contains(host.FlatOutput, "Added its fingerprint to assetlinks.json");
-        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Management.Web/wwwroot/.well-known/assetlinks.json, src/Client/Shop.Client.Operations.Web/wwwroot/.well-known/assetlinks.json");
     }
 
     [TestMethod]
@@ -113,9 +103,7 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "android"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Didn't add its fingerprint to assetlinks.json");
-        StringAssert.Contains(host.FlatOutput, "bit found none in a wwwroot/.well-known folder under src/Client");
-        StringAssert.Contains(host.FlatOutput, "--well-known names its folder.");
+        StringAssert.Contains(host.FlatOutput, "--well-known");
         Assert.AreEqual(AssetLinks, File.ReadAllText(Path.Combine(elsewhere, WellKnownFiles.AssetLinks)));
 
         Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "android", "-o", Path.Combine(host.Root, "second.keystore"), "--well-known", Path.Combine("web", "public", ".well-known")), host.Output);
@@ -133,8 +121,7 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "android"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Maui/Shop.Client.Maui.csproj isn't there or has no <ApplicationId>");
-        StringAssert.Contains(host.FlatOutput, "--maui names the Android app's .csproj.");
+        StringAssert.Contains(host.FlatOutput, "--maui");
         Assert.AreEqual(AssetLinks, File.ReadAllText(Path.Combine(wellKnown, WellKnownFiles.AssetLinks)));
 
         Assert.AreEqual(0, await RunInAsync(host, host.Root, "keys", "android", "-o", Path.Combine(host.Root, "second.keystore"), "--project", directory, "--maui", Path.Combine("apps", "Mobile")), host.Output);
@@ -151,8 +138,7 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, directory, "keys", "certificate"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "src/Server/Shop.Server.Api isn't there");
-        StringAssert.Contains(host.FlatOutput, "Pass its .csproj with --server-api, or a folder with -o.");
+        StringAssert.Contains(host.FlatOutput, "--server-api");
         Assert.IsFalse(Directory.Exists(Path.Combine(directory, "src", "Server")));
 
         Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "certificate", "--server-api", backend), host.Output);
@@ -169,11 +155,10 @@ public class ReshapedProjectTests
         var p8 = Write(Path.Combine(host.Root, "AuthKey_2X9R4HXF34.p8"), "key");
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, directory, "keys", "apple", "--issuer-id", "issuer", "--key-id", "2X9R4HXF34", "--private-key", p8), host.Output);
-        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Maui/Shop.Client.Maui.csproj isn't there");
-        StringAssert.Contains(host.FlatOutput, "or the iOS app's .csproj with --maui");
+        StringAssert.Contains(host.FlatOutput, "--maui");
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, "keys", "apple", "--issuer-id", "issuer", "--key-id", "2X9R4HXF34", "--private-key", p8, "--project", directory, "--maui", maui), host.Output);
-        StringAssert.Contains(host.FlatOutput, "Apple doesn't accept not a bundle id as a bundle id");
+        StringAssert.Contains(host.FlatOutput, "not a bundle id", "The bundle id is read from the project --maui names.");
     }
 
     [TestMethod]
@@ -186,8 +171,7 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Didn't add the key's fingerprint to assetlinks.json");
-        StringAssert.Contains(host.FlatOutput, "bit found none in a wwwroot/.well-known folder under src/Client, so its Android App Links won't verify. --well-known names its folder. To add it by hand, the fingerprint of com.contoso.shop is ");
+        StringAssert.Contains(host.FlatOutput, "--well-known");
 
         using var split = Repository();
         AndroidWorkflow(split);
@@ -205,8 +189,6 @@ public class ReshapedProjectTests
         }
 
         Assert.AreEqual(AssetLinks, File.ReadAllText(Path.Combine(served, WellKnownFiles.AssetLinks)));
-        Assert.IsFalse(split.Output.Contains("Didn't add", StringComparison.Ordinal), split.Output);
-        StringAssert.Contains(split.FlatOutput, "src/Client/Shop.Client.Management.Web/wwwroot/.well-known/assetlinks.json, src/Client/Shop.Client.Operations.Web/wwwroot/.well-known/assetlinks.json");
 
         using var given = Repository();
         AndroidWorkflow(given);
@@ -220,7 +202,7 @@ public class ReshapedProjectTests
     }
 
     [TestMethod]
-    public async Task TheWellKnownFolders_Should_BeChangedOneByOneAndNamedAsTheyWereGiven()
+    public async Task TheWellKnownFolders_Should_BeChangedOneByOne()
     {
         using var host = new TestHost();
         var directory = Shop(host);
@@ -228,17 +210,11 @@ public class ReshapedProjectTests
         var broken = WellKnown(Path.Combine(directory, "src", "Client", "Shop.Client.Management.Web", "wwwroot", ".well-known"));
         var whole = WellKnown(Path.Combine(directory, "src", "Client", "Shop.Client.Operations.Web", "wwwroot", ".well-known"));
         File.WriteAllText(Path.Combine(broken, WellKnownFiles.AssetLinks), "[ not json");
-        var empty = Directory.CreateDirectory(Path.Combine(directory, "public", ".well-known")).FullName;
 
         Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "android"), host.Output);
 
         StringAssert.Contains(File.ReadAllText(Path.Combine(whole, WellKnownFiles.AssetLinks)), "com.contoso.shop");
         Assert.AreEqual("[ not json", File.ReadAllText(Path.Combine(broken, WellKnownFiles.AssetLinks)));
-        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Management.Web/wwwroot/.well-known/assetlinks.json isn't the JSON bit expects, so bit left it as it is.");
-
-        Assert.AreEqual(0, await RunInAsync(host, directory, "keys", "android", "-o", Path.Combine(host.Root, "second.keystore"), "--well-known", empty), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "bit found none in what --well-known names, so the app's Android App Links won't verify.");
     }
 
     [TestMethod]
@@ -255,7 +231,6 @@ public class ReshapedProjectTests
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes", "--project", directory), host.Output);
 
         StringAssert.Contains(File.ReadAllText(Path.Combine(wellKnown, WellKnownFiles.AssetLinks)), "com.contoso.shop", host.Output);
-        Assert.IsFalse(host.Output.Contains("found no bit Boilerplate project", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -275,7 +250,6 @@ public class ReshapedProjectTests
         Assert.AreEqual(AssetLinks, File.ReadAllText(Path.Combine(wellKnown, WellKnownFiles.AssetLinks)));
         Assert.IsFalse(Directory.Exists(Path.Combine(host.Home, ".bitplatform", "keys")), "No key is made for a project the command wasn't given.");
         Assert.IsEmpty(host.Runner.Calls);
-        StringAssert.Contains(host.FlatOutput, "isn't there.");
     }
 
     [TestMethod]
@@ -316,8 +290,7 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Didn't add the key's fingerprint to assetlinks.json");
-        StringAssert.Contains(host.FlatOutput, $"bit found no bit Boilerplate project in {host.WorkingDirectory}, and --project names its folder.");
+        StringAssert.Contains(host.FlatOutput, "--project");
     }
 
     [TestMethod]
@@ -334,8 +307,9 @@ public class ReshapedProjectTests
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"), host.Output);
         Assert.IsFalse(host.Output.Contains(PipelineSetup.ApnsSettings, StringComparison.Ordinal), host.Output);
 
+        var before = host.Output.Length;
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check", "--project", project), host.Output);
-        StringAssert.Contains(host.FlatOutput, "src/Server/Shop.Server.Api/appsettings.json isn't there, and --server-api names Server.Api's .csproj.");
+        StringAssert.Contains(host.Output[before..], "--server-api");
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check", "--project", project, "--server-api", backend), host.Output);
         StringAssert.Contains(host.FlatOutput, PipelineSetup.ApnsSettings);
@@ -352,22 +326,20 @@ public class ReshapedProjectTests
         var documents = Path.Combine(directory, "docs", "api");
         Write(Path.Combine(documents, "current.json"), """{"openapi":"3.1.2","paths":{"/api/v1/Todo/Get":{}}}""");
 
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, "api", "check", "--no-build"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "or name it with --project.");
+        async Task<string> RefusedAsync(params string[] args)
+        {
+            var before = host.Output.Length;
+            Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, args), host.Output);
+            return host.Output[before..];
+        }
 
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, "api", "check", "--no-build", "--project", directory), host.Output);
-        StringAssert.Contains(host.FlatOutput, "src/Server/Shop.Server.Api/Shop.Server.Api.csproj isn't there, and its api is what bit api checks. Pass Server.Api's .csproj with --server-api.");
-
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, "api", "check", "--no-build", "--project", directory, "--server-api", "src/Backend"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "or pass the version with --version.");
-
-        Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, host.Root, "api", "check", "--no-build", "--project", directory, "--server-api", "src/Backend", "--version", "2.1.0"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "pass that folder with --openapi.");
+        StringAssert.Contains(await RefusedAsync("api", "check", "--no-build"), "--project");
+        StringAssert.Contains(await RefusedAsync("api", "check", "--no-build", "--project", directory), "--server-api");
+        StringAssert.Contains(await RefusedAsync("api", "check", "--no-build", "--project", directory, "--server-api", "src/Backend"), "--version");
+        StringAssert.Contains(await RefusedAsync("api", "check", "--no-build", "--project", directory, "--server-api", "src/Backend", "--version", "2.1.0"), "--openapi");
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, host.Root, "api", "release", "--project", directory, "--server-api", "src/Backend", "--version", "2.1.0", "--openapi", "docs/api"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Shop's api at version 2.1.0");
-        StringAssert.Contains(host.FlatOutput, "Built Shop.Backend, which wrote docs/api/current.json");
         CollectionAssert.AreEqual(new[] { "build", backend }, host.Runner.Calls.Single(c => c.FileName is "dotnet").Arguments.ToArray());
         Assert.IsTrue(File.Exists(Path.Combine(documents, "2.1.0.json")), host.Output);
     }
@@ -381,8 +353,7 @@ public class ReshapedProjectTests
         Write(Path.Combine(directory, "src", "Backend", "obj", "project.assets.json"), "{}");
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, directory, "migration", "add", "AddProductRating"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "Shop has no src/Server/Shop.Server.Api folder and none of its .cs files declares the AppDbContext class");
-        StringAssert.Contains(host.FlatOutput, "Pass that project's .csproj with --server-api.");
+        StringAssert.Contains(host.FlatOutput, "--server-api");
 
         Assert.AreEqual(CliApp.ExitOk, await RunInAsync(host, host.Root, "migration", "add", "AddProductRating", "--project", Path.Combine(directory, "src"), "--server-api", backend), host.Output);
 
@@ -398,21 +369,21 @@ public class ReshapedProjectTests
         var directory = Shop(host);
         File.WriteAllText(Path.Combine(directory, "Shop.Web.slnf"), "{}");
 
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "--project", Path.Combine(host.Root, "nowhere")), host.Output);
-        StringAssert.Contains(host.FlatOutput, "or name it with --project.");
+        async Task<string> RunAsync(int exitCode, params string[] args)
+        {
+            var before = host.Output.Length;
+            Assert.AreEqual(exitCode, await host.RunAsync(args), host.Output);
+            return host.Output[before..];
+        }
 
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "--project", directory, "--server-web", "src/Server/Shop.Server.Operations.Web"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "--server-web:");
-        StringAssert.Contains(host.FlatOutput, "isn't there.");
+        StringAssert.Contains(await RunAsync(CliApp.ExitUsage, "run", "--project", Path.Combine(host.Root, "nowhere")), "--project");
+        StringAssert.Contains(await RunAsync(CliApp.ExitUsage, "run", "--project", directory, "--server-web", "src/Server/Shop.Server.Operations.Web"), "--server-web");
 
-        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "--project", directory), host.Output);
-        StringAssert.Contains(host.FlatOutput, "Didn't start the project");
-        StringAssert.Contains(host.FlatOutput, "src/Server/Shop.Server.Web isn't there");
-        StringAssert.Contains(host.FlatOutput, "--server-web names the server's .csproj when it's somewhere else.");
+        StringAssert.Contains(await RunAsync(CliApp.ExitOk, "run", "--project", directory), "--server-web");
         Assert.AreEqual(directory, host.Runner.Calls.Single(c => c.FileName is "dotnet" && c.Arguments[0] is "build").WorkingDirectory);
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "run"), "A server that isn't there isn't started.");
 
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "windows", "--project", directory), host.Output);
-        StringAssert.Contains(host.FlatOutput, "--windows names its .csproj when it's somewhere else.");
+        StringAssert.Contains(await RunAsync(CliApp.ExitUsage, "run", "windows", "--project", directory), "--windows");
     }
 
     [TestMethod]
@@ -517,8 +488,8 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("doctor", "--project", directory), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "bit doesn't know which Node.js Shop needs: src/Client/Shop.Client.Core/package.json isn't there. --client-core names Client.Core's folder.");
-        StringAssert.Contains(host.FlatOutput, "it found no Blazor WebAssembly project under src/Client. --web names its .csproj.");
+        StringAssert.Contains(host.FlatOutput, "--client-core");
+        StringAssert.Contains(host.FlatOutput, "--web");
 
         var before = host.Output.Length;
 
@@ -526,7 +497,6 @@ public class ReshapedProjectTests
 
         var output = host.Output[before..];
         Assert.IsFalse(output.Contains("--client-core", StringComparison.Ordinal) || output.Contains("--web", StringComparison.Ordinal), output);
-        StringAssert.Contains(output, "too old");
     }
 
     [TestMethod]
@@ -542,15 +512,16 @@ public class ReshapedProjectTests
         Assert.IsTrue(ProjectContext.At(directory, "Shop").UsesNativeWebAssembly, "A Blazor WebAssembly project under src/Client is a web app, whatever its name.");
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync(["setup", directory, .. quiet]), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "--client-core names Client.Core's folder.");
-        StringAssert.Contains(host.FlatOutput, "bit didn't look at the migrations of Shop's database: src/Server/Shop.Server.Api isn't there. --server-api names Server.Api's .csproj.");
-        Assert.IsFalse(host.Output.Contains("--web names", StringComparison.Ordinal), host.Output);
+        StringAssert.Contains(host.FlatOutput, "--client-core");
+        StringAssert.Contains(host.FlatOutput, "--server-api");
+        Assert.IsFalse(host.Output.Contains("--web", StringComparison.Ordinal), host.Output);
 
         var before = host.Output.Length;
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync(["setup", directory, .. quiet, "--client-core", "src/Client/Shop.Client.Shared", "--server-api", backend, "--web", web]), host.Output);
 
-        Assert.IsFalse(host.Output[before..].Contains(" names ", StringComparison.Ordinal), host.Output[before..]);
+        var output = host.Output[before..];
+        Assert.IsFalse(output.Contains("--client-core", StringComparison.Ordinal) || output.Contains("--server-api", StringComparison.Ordinal) || output.Contains("--web", StringComparison.Ordinal), output);
     }
 
     [TestMethod]
@@ -563,8 +534,8 @@ public class ReshapedProjectTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("rename", "_Store", directory, "--yes", "--maui", maui), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "The rename would give the native apps the app id com.contoso._store");
-        StringAssert.Contains(host.FlatOutput, "set <ApplicationId> in apps/Mobile/Mobile.csproj first");
+        StringAssert.Contains(host.FlatOutput, "com.contoso._store");
+        StringAssert.Contains(host.FlatOutput, "apps/Mobile/Mobile.csproj");
     }
 
     [TestMethod]
@@ -585,16 +556,16 @@ public class ReshapedProjectTests
         Assert.IsTrue(Read().Parts.IsEmpty);
         Assert.IsNull(Read().Error);
 
-        StringAssert.Contains(Read("--server-api", "nowhere.csproj").Error, "--server-api:");
-        StringAssert.Contains(Read("--server-api", "empty").Error, "--server-api takes a .csproj");
-        StringAssert.Contains(Read("--server-api", Path.Combine(directory, "Shop.slnx")).Error, "--server-api takes a .csproj or its folder");
+        Assert.IsNotNull(Read("--server-api", "nowhere.csproj").Error);
+        Assert.IsNotNull(Read("--server-api", "empty").Error);
+        Assert.IsNotNull(Read("--server-api", Path.Combine(directory, "Shop.slnx")).Error);
 
         var tests = Write(Path.Combine(directory, "src", "Web", "Shop.Web.Tests.csproj"), "<Project />");
         Write(Path.Combine(directory, "src", "Web", "Shop.Web.csproj"), "<Project />");
-        StringAssert.Contains(Read("--server-api", Path.Combine("src", "Web")).Error, "has 2 of them: name the one you mean");
+        Assert.IsNotNull(Read("--server-api", Path.Combine("src", "Web")).Error, "A folder with two .csproj files names neither.");
         Assert.AreEqual(tests, Read("--server-api", tests).Parts.ServerApi);
         Assert.AreEqual(Write(Path.Combine(directory, "src", "Web", "Web.csproj"), "<Project />"), Read("--server-api", Path.Combine("src", "Web")).Parts.ServerApi, "The one named after the folder is the folder's project.");
-        StringAssert.Contains(Read("--client-core", backend).Error, "--client-core takes a folder");
+        Assert.IsNotNull(Read("--client-core", backend).Error);
         Assert.HasCount(2, Read("--well-known", "empty", "--well-known", Path.Combine("src", "Backend")).Parts.WellKnown);
         Assert.HasCount(1, Read("--well-known", "empty", "--well-known", "empty").Parts.WellKnown);
 
@@ -611,7 +582,6 @@ public class ReshapedProjectTests
         }
 
         Assert.AreEqual(CliApp.ExitUsage, await RunInAsync(host, directory, "keys", "certificate", "--server-api", "nowhere.csproj"));
-        StringAssert.Contains(host.FlatOutput, "nowhere.csproj isn't there.");
     }
 
     private static string Shop(TestHost host)

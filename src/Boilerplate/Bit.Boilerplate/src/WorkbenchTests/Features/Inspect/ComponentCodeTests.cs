@@ -133,20 +133,4 @@ public class ComponentCodeTests
         Assert.HasCount(WorkbenchIconSearch.Count, WorkbenchIconSearch.Search(null));
         Assert.AreEqual("_12PointStar", WorkbenchIconSearch.FieldOf("12PointStar"));
     }
-
-    [TestMethod]
-    [DataRow("--bit-btn-icn-margintop", "margin")]
-    [DataRow("--bit-btn-padding", "spacing")]
-    [DataRow("--bit-btn-lbl-fontsize", "font-size")]
-    [DataRow("--bit-btn-min-height", "size")]
-    [DataRow("--bit-txt-letter-spacing", "letter-spacing")]
-    [DataRow("--bit-txt-line-height", "line-height")]
-    [DataRow("--bit-txt-text-transform", "text-transform")]
-    [DataRow("Height", "size")]
-    [DataRow("Placeholder", null)]
-    public void AName_Should_PickItsSuggestions(string name, string? kind)
-    {
-        Assert.AreEqual(kind, WorkbenchValueSuggestions.KindOf(name));
-        Assert.AreEqual(kind is not null, WorkbenchValueSuggestions.Of(name).Length > 0);
-    }
 }

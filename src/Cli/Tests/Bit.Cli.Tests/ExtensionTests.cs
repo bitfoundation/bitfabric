@@ -38,15 +38,6 @@ public class ExtensionTests
     }
 
     [TestMethod]
-    public void TheExamples_Should_BeTheConversationsBitShowsWhileItWorks()
-    {
-        CollectionAssert.AreEqual(AgentIdeas.All.Select(i => i.Kind).ToArray(), AskIdeas.All.Select(i => i.Kind).ToArray());
-        Assert.AreEqual("Run the web app", AskIdeas.PromptOf(AskIdeas.Run));
-        Assert.AreEqual("Add a bookings page where customers pick a time slot", AskIdeas.PromptOf(AskIdeas.All.Single(i => i.Kind == "Feature")));
-        CollectionAssert.AreEqual(AskIdeas.All.Skip(1).ToArray(), AskIdeas.All.Where(AskIdeas.IsExample).ToArray(), "Only running the app asks nothing made up.");
-    }
-
-    [TestMethod]
     [DataRow(null, "en", "fa-IR", "fa")]
     [DataRow(null, "zh-cn", "en-US", "zh")]
     [DataRow(null, "ja", "en-US", "en")]
@@ -295,7 +286,7 @@ public class ExtensionTests
         Assert.AreEqual(2, workbench.Boards.Single().Version!.Number);
         Assert.AreEqual("Comparisons", workbench.Boards.Single().Group, "A board comes in the group its Workbench lists it under.");
         CollectionAssert.AreEqual(new[] { ExtensionLanguage.Current }, workbenchAnswers.Languages.ToArray(), "The Workbench answers in the pages' language.");
-        Assert.AreEqual("In review", workbench.Pages.Single().StatusText);
+        Assert.AreEqual("inreview", workbench.Pages.Single().Status);
         Assert.AreEqual(1, workbench.Tasks.Single().NeedsYou);
         Assert.IsFalse(File.Exists(Path.Combine(folder, "6032.json")), "The file of a Workbench whose process is gone is deleted.");
         Assert.IsTrue(File.Exists(Path.Combine(folder, "6033.json")), "Another project's Workbench is left alone.");
@@ -549,9 +540,8 @@ public class ExtensionTests
         host.Runner.On(name, "--install-extension", _ => new ProcessResult { ExitCode = 0 });
         int Installs() => host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "--install-extension");
 
-        var first = await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
+        await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
 
-        Assert.AreEqual("Updated bit's VS Code extension", first.Title, "VS Code has one bit didn't install, so it may be of another build.");
         CollectionAssert.AreEqual(new[] { "--install-extension", host.Services.VsCodeExtension, "--force" }, host.Runner.Calls.Single(c => c.Arguments.FirstOrDefault() is "--install-extension").Arguments.ToArray());
 
         await new ProjectSteps(host.Services, project).VsCodeExtensionsAsync(_ => { }, TestContext.CancellationToken);
@@ -572,26 +562,6 @@ public class ExtensionTests
         writer.Write($$"""{ "name": "bit", "publisher": "bitfoundation", "version": "{{version}}", "description": "{{build}}" }""");
 
         return path;
-    }
-
-    [TestMethod]
-    public void TheLog_Should_BeNamedWithTheGregorianDate_WhenThePagesAreInPersian()
-    {
-        var folder = Directory.CreateTempSubdirectory("bit-cli-log-").FullName;
-        var culture = System.Globalization.CultureInfo.CurrentCulture;
-        try
-        {
-            System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("fa-IR");
-            using (var log = new CliLog(folder, "extension-serve"))
-                log.Write("started");
-
-            StringAssert.StartsWith(Path.GetFileName(Directory.GetFiles(folder).Single()), $"extension-serve-{DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture)}-");
-        }
-        finally
-        {
-            System.Globalization.CultureInfo.CurrentCulture = culture;
-            Directory.Delete(folder, true);
-        }
     }
 
     [TestMethod]

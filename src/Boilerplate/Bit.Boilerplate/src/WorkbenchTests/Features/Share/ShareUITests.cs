@@ -39,7 +39,7 @@ public class ShareUITests : WorkbenchPageTest
         Server.ReviewHost.EditAsync(WorkbenchReviewDocument.Id, document =>
             document.GetMap(WorkbenchShareDocument.MapName).Set(time, (DateTimeOffset.UtcNow - ago).ToString("O", CultureInfo.InvariantCulture)));
 
-    [TestMethod, WithAnAgent]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task TheLink_Should_ArriveForTheAddressesTheUserWrote(WorkbenchSurface surface)
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
@@ -99,8 +99,8 @@ public class ShareUITests : WorkbenchPageTest
     }
 
     /// <summary>Only an invited browser sees the agents' tasks, so a link without the invite would open on none.</summary>
-    [TestMethod, WithAnAgent]
-    public async Task ALinkToProgress_Should_AlwaysCarryTheInvite(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ALinkToProgress_Should_AlwaysCarryTheInvite()
     {
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
         await OpenWorkbench("shifts");

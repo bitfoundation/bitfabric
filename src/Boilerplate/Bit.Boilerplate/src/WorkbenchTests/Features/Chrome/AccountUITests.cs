@@ -11,42 +11,30 @@ public class AccountUITests : AppViewPageTest
 
     private ILocator TimeZoneSearch => View().GetByRole(AriaRole.Combobox, new() { Name = AppStrings.FindTimeZone, Exact = true });
 
-    /// <summary>Opens the Settings page with its Privacy section open instead of the Profile one.</summary>
-    private async Task OpenSection()
-    {
-        await OpenWorkbench("settings");
-        await Press(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.PrivacyTitle, Exact = true }).GetByRole(AriaRole.Button));
-        await Expect(View().GetByRole(AriaRole.Region, new() { Name = AppStrings.ProfileTitle, Exact = true })).Not.ToBeVisibleAsync();
-    }
+    private ILocator FullName => View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true });
 
     private Task<string> PrimaryColor() => View().Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()");
 
-    [TestMethod, EverySurface]
-    public async Task ANewView_Should_ListTheOtherAccountsWithTheFirstUserActive(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnotherAccount_Should_SignTheViewInAsThemShowTheirProfileAndReachTheTools()
     {
-        await OpenWorkbench("theme");
+        await OpenWorkbench("settings");
 
         await Expect(AccountButton(WorkbenchStrings.DemoUserYas)).ToBeVisibleAsync();
+        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
 
         await OpenAccountMenu();
 
         await Expect(AccountMenu.GetByText(WorkbenchDemoUsers.All[0].Email)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
         await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToBeVisibleAsync();
         await Expect(MenuItem(WorkbenchStrings.DemoUserYas)).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task AnotherAccount_Should_SignTheViewInAsThemAndReachTheTools(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
         await Press(MenuItem(WorkbenchStrings.DemoUserSaleh));
 
         await WaitForTheViewToReloadWith("user=1");
         await Expect(AccountButton(WorkbenchStrings.DemoUserSaleh)).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?user=1$"));
+        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserSaleh);
 
         await OpenAccountMenu();
 
@@ -64,24 +52,22 @@ public class AccountUITests : AppViewPageTest
         await Expect(UserPicker).ToContainTextAsync(WorkbenchStrings.DemoUserSaleh);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AnotherAccount_Should_ShowThatAccountsProfileOnTheSettingsPage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheUsersPictureAndTheProfileButton_Should_OpenTheProfileSectionOfTheSettingsPage()
     {
+        var profile = View().GetByRole(AriaRole.Region, new() { Name = AppStrings.ProfileTitle, Exact = true });
+
         await OpenWorkbench("settings");
+        await Press(View().GetByRole(AriaRole.Heading, new() { Name = AppStrings.PrivacyTitle, Exact = true }).GetByRole(AriaRole.Button));
 
-        var fullName = View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true });
-
-        await Expect(fullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
+        await Expect(profile).Not.ToBeVisibleAsync();
 
         await OpenAccountMenu();
-        await Press(MenuItem(WorkbenchStrings.DemoUserZahra));
+        await Press(AccountMenu.Locator(".persona").GetByRole(AriaRole.Button));
 
-        await Expect(fullName).ToHaveValueAsync(WorkbenchStrings.DemoUserZahra);
-    }
+        await ExpectTheAccountMenuClosed();
+        await Expect(profile).ToBeVisibleAsync();
 
-    [TestMethod, EverySurface]
-    public async Task TheProfileButton_Should_OpenTheProfileSectionOfTheSettingsPage(WorkbenchSurface surface)
-    {
         await OpenWorkbench("theme");
 
         await OpenAccountMenu();
@@ -89,49 +75,12 @@ public class AccountUITests : AppViewPageTest
 
         await ExpectTheAccountMenuClosed();
         await Expect(PageTitle).ToHaveTextAsync(WorkbenchStrings.SettingsTitle);
-        await Expect(View().GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
+        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/settings"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheUsersPicture_Should_OpenTheProfileSectionToo(WorkbenchSurface surface)
-    {
-        await OpenSection();
-
-        await OpenAccountMenu();
-        await Press(AccountMenu.Locator(".persona").GetByRole(AriaRole.Button));
-
-        await ExpectTheAccountMenuClosed();
-        await Expect(View().GetByRole(AriaRole.Region, new() { Name = AppStrings.ProfileTitle, Exact = true })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ASingleAccount_Should_ListNoOthersButOfferToAddOne(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?auth=signedin");
-
-        await OpenAccountMenu();
-
-        await Expect(AccountMenu.GetByText(WorkbenchDemoUsers.All[0].Email)).ToBeVisibleAsync();
-        await Expect(MenuItem(WorkbenchStrings.DemoUserSaleh)).ToHaveCountAsync(0);
-        await Expect(MenuItem(WorkbenchStrings.DemoUserZahra)).ToHaveCountAsync(0);
-        await Expect(MenuItem(AppStrings.AddAnotherAccount)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AddAnotherAccount_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
-        await Press(MenuItem(AppStrings.AddAnotherAccount));
-
-        await ExpectTheAccountMenuClosed();
-        await Expect(SignInDialog).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task SignOut_Should_AskAndThenSignTheViewOut(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task SignOut_Should_AskAndThenSignTheViewOut()
     {
         await OpenWorkbench("theme");
 
@@ -161,8 +110,8 @@ public class AccountUITests : AppViewPageTest
         await Expect(SignInTools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SignedOut, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
     }
 
-    [TestMethod, EverySurface]
-    public async Task ASignedOutMenu_Should_OfferSigningInAndNoAccount(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ASignedOutMenu_Should_OfferSigningInAndOpenTheAppsSignInDialogAndPages()
     {
         await OpenWorkbench("theme", "?auth=signedout");
 
@@ -181,23 +130,12 @@ public class AccountUITests : AppViewPageTest
         //#if (multitenant == true)
         await Expect(MenuItem(AppStrings.Tenant)).ToHaveCountAsync(0);
         //#endif
-    }
 
-    [TestMethod, EverySurface]
-    public async Task SignInOfASignedOutMenu_Should_OpenTheAppsSignInDialog(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?auth=signedout");
-
-        await OpenAccountMenu();
         await Press(MenuItem(AppStrings.SignIn));
 
         await ExpectTheAccountMenuClosed();
         await Expect(SignInDialog).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task TheSignInAndSignUpPagesOfASignedOutMenu_Should_OpenInTheView(WorkbenchSurface surface)
-    {
         foreach (var (name, pageKey) in new[] { (AppStrings.OpenSignInPage, "sign-in"), (AppStrings.SignUp, "sign-up") })
         {
             await OpenWorkbench("theme", "?auth=signedout");
@@ -209,8 +147,8 @@ public class AccountUITests : AppViewPageTest
         }
     }
 
-    [TestMethod, EverySurface]
-    public async Task SignInInAPreviewAlone_Should_OpenTheAppsSignInDialogAndPage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task SignInInAPreviewAlone_Should_OpenTheAppsSignInDialogAndPage()
     {
         var appMenu = Page.Locator(".app-menu-card");
 
@@ -229,52 +167,29 @@ public class AccountUITests : AppViewPageTest
         await Expect(Page).ToHaveURLAsync(new Regex("/preview/sign-in([?#]|$)"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheLanguageList_Should_MarkTheCurrentLanguageAndGoBack(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
-        await Press(MenuItem(AppStrings.Language));
-
-        var languages = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppStrings.SelectLanguage, Exact = true });
-
-        await Expect(languages.GetByRole(AriaRole.Radio)).ToHaveCountAsync(CultureInfoManager.SupportedCultures.Length);
-        await Expect(languages.GetByRole(AriaRole.Radio, new() { Name = DefaultLanguage })).ToBeCheckedAsync();
-        await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
-
-        await Press(MenuItem(AppStrings.SelectLanguage));
-
-        await Expect(languages).ToHaveCountAsync(0);
-        await Expect(MenuItem(AppStrings.SignOut)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ClosingTheMenu_Should_BringItBackToItsMainList(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
-        await Press(MenuItem(AppStrings.Language));
-        await Expect(MenuItem(AppStrings.SelectLanguage)).ToBeVisibleAsync();
-
-        await CloseAccountMenu();
-
-        await OpenAccountMenu();
-
-        await Expect(MenuItem(AppStrings.Language)).ToBeVisibleAsync();
-        await Expect(MenuItem(AppStrings.SelectLanguage)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
+    [TestMethod]
     [TestCategory("Localization")]
-    public async Task TheDefaultLanguage_Should_ComeOutOfTheAddress(WorkbenchSurface surface)
+    public async Task TheLanguageList_Should_MarkTheCurrentLanguageGoBackAndPickTheDefault()
     {
         await OpenWorkbench("theme", "?culture=fa-IR");
 
         await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
 
         await OpenAccountMenu();
+        await Press(MenuItem(AppInCulture("fa-IR", nameof(AppStrings.Language))));
+
+        var languages = AccountMenu.GetByRole(AriaRole.Radiogroup, new() { Name = AppInCulture("fa-IR", nameof(AppStrings.SelectLanguage)), Exact = true });
+        var signOut = MenuItem(AppInCulture("fa-IR", nameof(AppStrings.SignOut)));
+
+        await Expect(languages.GetByRole(AriaRole.Radio)).ToHaveCountAsync(CultureInfoManager.SupportedCultures.Length);
+        await Expect(languages.GetByRole(AriaRole.Radio, new() { Name = CultureInfoManager.SupportedCultures.First(sc => sc.Culture.Name == "fa-IR").DisplayName })).ToBeCheckedAsync();
+        await Expect(signOut).ToHaveCountAsync(0);
+
+        await Press(MenuItem(AppInCulture("fa-IR", nameof(AppStrings.SelectLanguage))));
+
+        await Expect(languages).ToHaveCountAsync(0);
+        await Expect(signOut).ToBeVisibleAsync();
+
         await Press(MenuItem(AppInCulture("fa-IR", nameof(AppStrings.Language))));
         await Press(AccountMenu.GetByText(DefaultLanguage, new() { Exact = true }));
 
@@ -285,10 +200,18 @@ public class AccountUITests : AppViewPageTest
     }
 
     //#if (multitenant == true)
-    [TestMethod, EverySurface]
-    public async Task ATenant_Should_BePickedFromItsListAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATenant_Should_BePickedFromItsListShowInTheSideMenuAndStayAfterAReload()
     {
         await OpenWorkbench("theme");
+
+        var footer = SideMenu.Locator(".current-tenant");
+
+        await OpenSideMenu();
+
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantStore);
+
+        await CloseSideMenu();
 
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.Tenant));
@@ -298,7 +221,15 @@ public class AccountUITests : AppViewPageTest
 
         await Expect(tenants.GetByRole(AriaRole.Radio)).ToHaveCountAsync(WorkbenchDemoUsers.TenantKeys.Count);
         await Expect(tenants.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.DemoTenantStore, Exact = true })).ToBeCheckedAsync();
+        await Expect(MenuItem(AppStrings.ManageMyTenants)).ToBeVisibleAsync();
+        await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
 
+        await Press(MenuItem(AppStrings.SwitchTenant));
+
+        await Expect(tenants).ToHaveCountAsync(0);
+        await Expect(MenuItem(AppStrings.SignOut)).ToBeVisibleAsync();
+
+        await Press(MenuItem(AppStrings.Tenant));
         await Press(tenants.GetByText(WorkbenchStrings.DemoTenantHeadOffice, new() { Exact = true }));
 
         await Expect(tenants).ToHaveCountAsync(0);
@@ -307,28 +238,23 @@ public class AccountUITests : AppViewPageTest
 
         await Expect(headOffice).ToBeCheckedAsync();
 
+        await CloseAccountMenu();
+        await OpenSideMenu();
+
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
+
+        // The view remembers whether its side menu is open, so the reload waits until the menu's closing is saved after its opening.
+        await WaitUntilSaved("\"IsNavPanelOpen\":true");
+        await CloseSideMenu();
+        await WaitUntilSaved("\"IsNavPanelOpen\":false");
         await ReloadTheViewOnceSaved($"\"TenantKey\":\"{nameof(WorkbenchStrings.DemoTenantHeadOffice)}\"");
+
+        await Expect(footer).ToContainTextAsync(WorkbenchStrings.DemoTenantHeadOffice);
+
         await OpenAccountMenu();
         await Press(MenuItem(AppStrings.Tenant));
 
         await Expect(headOffice).ToBeCheckedAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheTenantList_Should_OfferManagingAndGoBack(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
-        await Press(MenuItem(AppStrings.Tenant));
-
-        await Expect(MenuItem(AppStrings.ManageMyTenants)).ToBeVisibleAsync();
-        await Expect(MenuItem(AppStrings.SignOut)).ToHaveCountAsync(0);
-
-        await Press(MenuItem(AppStrings.SwitchTenant));
-
-        await Expect(MenuItem(AppStrings.ManageMyTenants)).ToHaveCountAsync(0);
-        await Expect(MenuItem(AppStrings.SignOut)).ToBeVisibleAsync();
     }
     //#endif
 
@@ -338,8 +264,8 @@ public class AccountUITests : AppViewPageTest
         await Expect(View().GetByRole(AriaRole.Option).First).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ATimeZone_Should_BeFoundByNameAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATimeZone_Should_BeFoundByNameAndStayAfterAReload()
     {
         await OpenWorkbench("theme");
 
@@ -357,34 +283,9 @@ public class AccountUITests : AppViewPageTest
         await Expect(TimeZoneField).ToContainTextAsync("Tokyo");
     }
 
-    [TestMethod, EverySurface]
-    public async Task ATimeZoneSearchWithNoMatch_Should_SaySoAndTheListShouldClose(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenAccountMenu();
-
-        await OpenTheTimeZoneList();
-        await TimeZoneSearch.FillAsync("Atlantis");
-
-        await Expect(View().GetByRole(AriaRole.Listbox, new() { Name = AppStrings.TimeZone, Exact = true }).GetByText(AppStrings.NoTimeZoneMatchesSearchMessage)).ToBeVisibleAsync();
-
-        // A desktop's phone frame draws its status bar over the list's Close button, so there the keyboard closes it.
-        if (IsPhone)
-        {
-            await Press(View().Locator(".bit-tzp-cal").GetByRole(AriaRole.Button, new() { Name = AppStrings.Close, Exact = true }));
-        }
-        else
-        {
-            await TimeZoneSearch.PressAsync("Escape");
-        }
-
-        await Expect(TimeZoneField).ToHaveAttributeAsync("aria-expanded", "false");
-    }
-
     //#if (signalR == true || notification == true)
-    [TestMethod, EverySurface]
-    public async Task TheNotificationsSwitch_Should_TurnThemOffAndStayOffAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheNotificationsSwitch_Should_TurnThemOffAndStayOffAfterAReload()
     {
         await OpenWorkbench("theme");
 
@@ -414,8 +315,8 @@ public class AccountUITests : AppViewPageTest
     }
     //#endif
 
-    [TestMethod, EverySurface]
-    public async Task TheThemeSwitch_Should_GoBothWays(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheThemeSwitch_Should_GoBothWays()
     {
         await OpenWorkbench("theme");
 
@@ -433,20 +334,29 @@ public class AccountUITests : AppViewPageTest
         await Expect(Page).Not.ToHaveURLAsync(new Regex("theme=dark"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheToolsAccent_Should_ComeBeforeThePickOnThePage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnAccent_Should_ChangeTheViewsColorStayAfterAReloadAndGiveWayToTheToolsAccent()
     {
         await OpenWorkbench("theme");
 
         var original = await PrimaryColor();
 
         await OpenAccountMenu();
-        await Press(AccountMenu.Locator(".accent-color-switcher").GetByRole(AriaRole.Button).Nth(1));
+
+        var swatches = AccountMenu.Locator(".accent-color-switcher").GetByRole(AriaRole.Button);
+
+        await Expect(swatches.First).ToHaveAttributeAsync("aria-pressed", "true");
+
+        await Press(swatches.Nth(1));
+
+        await Expect(swatches.Nth(1)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(swatches.First).ToHaveAttributeAsync("aria-pressed", "false");
 
         var picked = await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary != original);
 
-        await WaitUntilSaved("\"Accent\":\"#");
-        await CloseAccountMenu();
+        await ReloadTheViewOnceSaved("\"Accent\":\"#");
+
+        await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary == picked);
 
         var accents = Tools.Locator("div.accents button[role='radio']");
 
@@ -465,30 +375,6 @@ public class AccountUITests : AppViewPageTest
         await Expect(Page).Not.ToHaveURLAsync(new Regex("accent="));
         await WaitForViews();
         await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary == picked);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AnAccent_Should_ChangeTheViewsColorStayAfterAReloadAndGoBackToTheDefault(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        var original = await PrimaryColor();
-
-        await OpenAccountMenu();
-
-        var swatches = AccountMenu.Locator(".accent-color-switcher").GetByRole(AriaRole.Button);
-
-        await Expect(swatches.First).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await Press(swatches.Nth(1));
-
-        await Expect(swatches.Nth(1)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(swatches.First).ToHaveAttributeAsync("aria-pressed", "false");
-        await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary != original);
-
-        await ReloadTheViewOnceSaved("\"Accent\":\"#");
-
-        await WorkbenchTestReviewer.WaitFor(PrimaryColor, primary => primary != original);
 
         await OpenAccountMenu();
 

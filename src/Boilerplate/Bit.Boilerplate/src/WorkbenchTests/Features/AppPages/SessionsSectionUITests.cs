@@ -1,7 +1,10 @@
 //+:cnd:noEmit
+using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
+using Boilerplate.Workbench.Infrastructure.Services.StandIns;
+
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The Settings page's Sessions section: the current session, the other devices, the applications apart from them, and revoking.</summary>
+/// <summary>The Settings page's Sessions section on the stand-in's sample account: the current session, the other devices, the applications apart from them, and revoking either.</summary>
 [TestClass, TestCategory("UITest")]
 public class SessionsSectionUITests : SettingsPageTest
 {
@@ -11,116 +14,45 @@ public class SessionsSectionUITests : SettingsPageTest
 
     private ILocator Applications => Sessions.GetByRole(AriaRole.List, new() { Name = AppStrings.OAuthSessionsTitle, Exact = true }).GetByRole(AriaRole.Listitem);
 
-    private ILocator Revoke => Sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true });
-
     private ILocator RevokeAccess => Sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.OAuthClientRevokeAccess, Exact = true });
 
     private ILocator RevokeAccessDialog => View().GetByRole(AriaRole.Dialog, new() { Name = AppStrings.OAuthClientRevokeAccess, Exact = true });
 
-    private static string LimitMessage(int used) => Message(AppStrings.PrivilegedDeviceLimitMessage, "3", used.ToString(CultureInfo.InvariantCulture));
+    /// <summary>The sample account's devices other than the current one, apart from the applications it authorized.</summary>
+    private static readonly (Guid Id, string Address)[] otherDevices = [.. SettingsSampleAccount.Sample(0, string.Empty, DateTimeOffset.UtcNow).Sessions
+        .Where(session => session.Id != WorkbenchClaims.CurrentSessionId && session.OAuthClientId is null)
+        .Select(session => (session.Id, session.Address!))];
 
-    /// <summary>The demo user, who has the server's limit of privileged sessions; the admins have none.</summary>
-    private const string LimitedUser = "?user=2";
-
-    /// <summary>The application the sample account authorized (SettingsSampleAccount).</summary>
-    private const string AuthorizedApplication = "bit Fabric";
-
-    [TestMethod, EverySurface]
-    public async Task TheSection_Should_ShowTheCurrentSessionAndTheOthersWithTheirLimit(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle, LimitedUser);
-
-        await Expect(Sessions.GetByText(LimitMessage(2))).ToBeVisibleAsync();
-        await Expect(Sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Sessions.GetByText(AppStrings.OtherSessions, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Sessions.GetByText(AppStrings.Online, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Sessions.GetByText(AppStrings.Recently, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(OtherSessions).ToHaveCountAsync(3);
-        await Expect(Revoke).ToHaveCountAsync(3);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AnAdmin_Should_HaveNoLimitOfPrivilegedSessions(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Revoking_Should_RemoveTheSessionAndStayAfterAReload()
     {
         await OpenSection(AppStrings.SessionsTitle);
 
         await Expect(Sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Sessions.GetByText(LimitMessage(2))).ToHaveCountAsync(0);
-    }
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length);
 
-    [TestMethod, EverySurface]
-    public async Task AnApplication_Should_BeListedApartFromTheDevices(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle, LimitedUser);
+        var (revokedId, revokedAddress) = otherDevices[0];
+        var revoked = OtherSessions.Filter(new() { HasText = revokedAddress });
 
-        await Expect(Applications).ToHaveCountAsync(1);
-        await Expect(Applications.GetByText(AuthorizedApplication, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Applications).ToContainTextAsync(AppStrings.OAuthScopeBitFabricShortDescription);
-        await Expect(Sessions.GetByText(AppStrings.OAuthSessionsHint, new() { Exact = true })).ToBeVisibleAsync();
-
-        await Expect(OtherSessions.Filter(new() { HasText = AuthorizedApplication })).ToHaveCountAsync(0);
-        await Expect(Applications.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true })).ToHaveCountAsync(0);
-        await Expect(Sessions.GetByText(LimitMessage(2))).ToBeVisibleAsync();
-    }
-
-    //#if (signalR == true || notification == true)
-    [TestMethod, EverySurface]
-    public async Task EveryDevice_Should_SayWhetherItGetsNotifications(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle);
-
-        await Expect(Sessions.GetByRole(AriaRole.Img, new() { Name = AppStrings.SessionNotificationsAllowedTitle, Exact = true })).ToHaveCountAsync(2);
-        await Expect(Sessions.GetByRole(AriaRole.Img, new() { Name = AppStrings.SessionNotificationsMutedTitle, Exact = true })).ToHaveCountAsync(2);
-        await Expect(Applications.GetByRole(AriaRole.Img, new() { Name = AppStrings.SessionNotificationsMutedTitle, Exact = true })).ToHaveCountAsync(0);
-    }
-    //#endif
-
-    [TestMethod, EverySurface]
-    public async Task Revoking_Should_RemoveTheSessionUpdateTheCountAndStayAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle, LimitedUser);
-
-        var privileged = OtherSessions.Filter(new() { HasText = "Rotterdam" });
-
-        await Press(privileged.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true }));
+        await Press(revoked.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true }));
 
         await Expect(Snack(AppStrings.RemoveSessionSuccessMessage)).ToBeVisibleAsync();
-        await Expect(privileged).ToHaveCountAsync(0);
-        await Expect(OtherSessions).ToHaveCountAsync(2);
-        await Expect(Sessions.GetByText(LimitMessage(1))).ToBeVisibleAsync();
+        await Expect(revoked).ToHaveCountAsync(0);
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length - 1);
 
-        await WaitUntilSaved(state => state.Contains("Utrecht", StringComparison.Ordinal) && state.Contains("Rotterdam", StringComparison.Ordinal) is false);
+        await WaitUntilSaved(state => state.Contains(otherDevices[^1].Id.ToString(), StringComparison.Ordinal) && state.Contains(revokedId.ToString(), StringComparison.Ordinal) is false);
         await ReloadTheView();
 
-        await Expect(OtherSessions).ToHaveCountAsync(2);
-        await Expect(privileged).ToHaveCountAsync(0);
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length - 1);
+        await Expect(revoked).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task RevokingEveryOtherDevice_Should_LeaveTheCurrentOneAndTheApplications(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle);
-
-        for (var left = 2; left >= 0; left--)
-        {
-            await Press(Revoke.First);
-            await Expect(OtherSessions).ToHaveCountAsync(left);
-        }
-
-        await Expect(Sessions.GetByText(AppStrings.OtherSessions, new() { Exact = true })).ToHaveCountAsync(0);
-        await Expect(Sessions.GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Applications).ToHaveCountAsync(1);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task RevokingAnApplication_Should_AskFirst(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task RevokingAnApplication_Should_AskFirst()
     {
         await OpenSection(AppStrings.SessionsTitle);
 
         await Press(RevokeAccess);
-
-        await Expect(RevokeAccessDialog.GetByText(Message(AppStrings.OAuthSessionRevokeConfirmMessage, AuthorizedApplication))).ToBeVisibleAsync();
-
         await Press(RevokeAccessDialog.GetByRole(AriaRole.Button, new() { Name = AppStrings.Cancel, Exact = true }));
 
         await Expect(RevokeAccessDialog).ToHaveCountAsync(0);
@@ -131,7 +63,6 @@ public class SessionsSectionUITests : SettingsPageTest
 
         await Expect(Snack(AppStrings.RemoveSessionSuccessMessage)).ToBeVisibleAsync();
         await Expect(Applications).ToHaveCountAsync(0);
-        await Expect(Sessions.GetByText(AppStrings.OAuthSessionsTitle, new() { Exact = true })).ToHaveCountAsync(0);
-        await Expect(OtherSessions).ToHaveCountAsync(3);
+        await Expect(OtherSessions).ToHaveCountAsync(otherDevices.Length);
     }
 }

@@ -13,8 +13,8 @@ public class SettingsStatesUITests : SettingsPageTest
 
     private ILocator FullName => Section(AppStrings.ProfileTitle).GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task Loading_Should_KeepThePlaceholdersOfEverySection(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Loading_Should_KeepThePlaceholdersOfEverySection()
     {
         await OpenWorkbench("settings");
 
@@ -38,8 +38,8 @@ public class SettingsStatesUITests : SettingsPageTest
         await Expect(Section(AppStrings.SessionsTitle).GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task Empty_Should_ShowAProfileWithNothingFilledIn(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Empty_Should_ShowAProfileWithNothingFilledInAndOnlyTheCurrentSession()
     {
         await OpenWorkbench("settings");
 
@@ -47,14 +47,9 @@ public class SettingsStatesUITests : SettingsPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=empty$"));
         await Expect(FullName).ToHaveValueAsync(string.Empty);
-        await Expect(Section(AppStrings.ProfileTitle).GetByRole(AriaRole.Combobox, new() { Name = AppStrings.BirthDate, Exact = true })).ToHaveValueAsync(string.Empty);
         await Expect(Section(AppStrings.ProfileTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.Remove, Exact = true })).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task Empty_Should_LeaveOnlyTheCurrentSession(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle, "?data=empty");
+        await Press(SectionHeader(AppStrings.SessionsTitle));
 
         var sessions = Section(AppStrings.SessionsTitle);
 
@@ -63,8 +58,8 @@ public class SettingsStatesUITests : SettingsPageTest
         await Expect(sessions.GetByRole(AriaRole.Button, new() { Name = AppStrings.RevokeSessionTitle, Exact = true })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task Error_Should_SayTheServerCantBeReachedAndLeaveTheProfileOnItsPlaceholder(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Error_Should_LeaveEverySectionOnItsPlaceholderUntilTheDataIsBack()
     {
         await OpenWorkbench("settings");
 
@@ -74,30 +69,26 @@ public class SettingsStatesUITests : SettingsPageTest
         await Expect(Unreachable).ToBeVisibleAsync();
         await Expect(Shimmers(AppStrings.ProfileTitle).First).ToBeVisibleAsync();
         await Expect(FullName).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task Error_Should_LeaveTheTwoFactorSectionOnItsPlaceholder(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.TfaTitle, "?data=error");
+        await Press(SectionHeader(AppStrings.TfaTitle));
 
-        await Expect(Unreachable).ToBeVisibleAsync();
         await Expect(Shimmers(AppStrings.TfaTitle).First).ToBeVisibleAsync();
         await Expect(Section(AppStrings.TfaTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppVerifyButtonText, Exact = true })).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task Error_Should_ListNoSessions(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.SessionsTitle, "?data=error");
+        await Press(SectionHeader(AppStrings.SessionsTitle));
 
-        await Expect(Unreachable).ToBeVisibleAsync();
+        await Expect(Shimmers(AppStrings.SessionsTitle).First).ToBeVisibleAsync();
         await Expect(Section(AppStrings.SessionsTitle).GetByText(AppStrings.CurrentSession, new() { Exact = true })).ToHaveCountAsync(0);
         await Expect(Section(AppStrings.SessionsTitle).GetByRole(AriaRole.Listitem)).ToHaveCountAsync(0);
+
+        await PressInTheTools(WorkbenchStrings.DataLive);
+
+        await Expect(Page).Not.ToHaveURLAsync(new Regex("data="));
+        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
     }
 
-    [TestMethod, EverySurface]
-    public async Task Slow_Should_ShowPlaceholdersFirstAndTheDataAfterAWhile(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Slow_Should_ShowPlaceholdersFirstAndTheDataAfterAWhile()
     {
         await PlaceholderTimer.Watch(Page, "[role='region'] .bit-smr", "[role='region'] input.bit-tfl-inp");
 
@@ -109,8 +100,8 @@ public class SettingsStatesUITests : SettingsPageTest
         Assert.IsGreaterThanOrEqualTo(PlaceholderTimer.SlowLoad, await PlaceholderTimer.Read(Page), "The profile came as fast as without the slow state.");
     }
 
-    [TestMethod, EverySurface]
-    public async Task Mixed_Should_GiveEachSectionAStateOfItsOwnInTheOrderTheyOpen(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Mixed_Should_GiveEachSectionAStateOfItsOwnInTheOrderTheyOpen()
     {
         await OpenWorkbench("settings", "?data=mixed");
 
@@ -128,18 +119,5 @@ public class SettingsStatesUITests : SettingsPageTest
         await Press(SectionHeader(AppStrings.TfaTitle));
 
         await Expect(Section(AppStrings.TfaTitle).GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaConfigureAutAppVerifyButtonText, Exact = true })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task BackToTheData_Should_ShowThePageAsItWas(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("settings", "?data=error");
-
-        await Expect(Unreachable).ToBeVisibleAsync();
-
-        await PressInTheTools(WorkbenchStrings.DataLive);
-
-        await Expect(Page).Not.ToHaveURLAsync(new Regex("data="));
-        await Expect(FullName).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
     }
 }

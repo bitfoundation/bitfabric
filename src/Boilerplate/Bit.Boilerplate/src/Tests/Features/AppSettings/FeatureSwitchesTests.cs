@@ -14,21 +14,20 @@ public class FeatureSwitchesTests
 {
     public TestContext TestContext { get; set; } = default!;
 
-    /// <summary>Each switch offers only the states that make sense for it, and a state it doesn't offer is never applied, whoever saves it.</summary>
-    [TestMethod]
+    //#if (signalR == true)
+    /// <summary>
+    /// A switch offers only the states that make sense for it, and a state it doesn't offer is never applied, whoever saves
+    /// it: voice calls, billed by the minute, are never open to visitors.
+    /// </summary>
+    [TestMethod, TestCategory("FastTest")]
     public void ASwitchOffersOnlyItsOwnStates()
     {
         var settings = AppSettingsCatalog.ToDtos(typeof(SharedSettings), new ConfigurationBuilder().Build());
 
-        Assert.IsTrue(settings.Where(s => s.Key.StartsWith($"{nameof(SharedSettings.FeatureSwitches)}:", StringComparison.Ordinal)).All(s => s.Group is AppSettingGroup.Features));
-        //#if (signalR == true)
-
-        Assert.AreSequenceEqual(["Off", "SignedIn", "Everyone"], settings.Single(s => s.Key == "FeatureSwitches:AiChat").Choices);
         Assert.AreSequenceEqual(["Off", "SignedIn"], settings.Single(s => s.Key == "FeatureSwitches:VoiceCalls").Choices, "A visitor who isn't signed in can't be offered a paid call.");
         Assert.IsEmpty(AppSettingsCatalog.Filter(typeof(SharedSettings), [new("FeatureSwitches:VoiceCalls", "Everyone")]));
-        //#endif
     }
-    //#if (signalR == true)
+
     /// <summary>A chat that is off takes no image either, whatever an older app still sends.</summary>
     [TestMethod]
     public async Task ATurnedOffChatTakesNoImage()

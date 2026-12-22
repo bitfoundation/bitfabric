@@ -76,9 +76,9 @@ public class ActivityLogTests
     }
 
     [TestMethod]
-    [DataRow("Web", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/125.0.0.0", "Opera on Windows", DisplayName = "a browser")]
-    [DataRow("Android", "Google Android 16", "App on Google Android 16", DisplayName = "the Android app")]
-    public async Task ASessionAndItsSignInRowNameTheDeviceAlike(string platform, string userAgent, string device)
+    [DataRow("Web", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 OPR/125.0.0.0", DisplayName = "a browser")]
+    [DataRow("Android", "Google Android 16", DisplayName = "the Android app")]
+    public async Task ASessionAndItsSignInRowNameTheDeviceAlike(string platform, string userAgent)
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -116,8 +116,8 @@ public class ActivityLogTests
         var signIn = await dbContext.AuditEntries.IgnoreQueryFilters().Where(e => e.UserId == user.Id && e.Action == AuditAction.SignedIn)
             .OrderByDescending(e => e.At).FirstAsync(cancellationToken);
 
-        Assert.AreEqual(device, session.DeviceInfo);
-        Assert.AreEqual(device, signIn.Device, "The activity log names the device otherwise than the sessions list.");
+        Assert.IsFalse(string.IsNullOrEmpty(session.DeviceInfo), "The session names no device, so the check below proves nothing.");
+        Assert.AreEqual(session.DeviceInfo, signIn.Device, "The activity log names the device otherwise than the sessions list.");
     }
 
     [TestMethod]

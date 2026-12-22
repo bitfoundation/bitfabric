@@ -31,9 +31,9 @@ public partial class ClientIpForwardingTests : AppTestBase
     protected override IAppOpener AppOpener => new WebAppOpener();
 
     /// <summary>
-    /// The ip reported back to the browser, first over http then over the websocket the same page holds open - once
-    /// anonymous, once signed in (who the caller is, over each way in, is src/Tests' DiagnosticsAreSafe). The page shows one report at a time, so the assertions run twice against
-    /// what is on screen.
+    /// The ip reported back to the browser, first over http then over the websocket the same page holds open (who the
+    /// caller is, over each way in, is src/Tests' DiagnosticsAreSafe). The page shows one report at a time, so the
+    /// assertions run twice against what is on screen.
     /// <para>
     /// On Blazor Server and on WebAssembly, since each reaches the api another way: Server.Web calls it, and holds the
     /// socket, on the browser's behalf, while WebAssembly calls it from the browser itself.
@@ -45,30 +45,18 @@ public partial class ClientIpForwardingTests : AppTestBase
     /// </para>
     /// </summary>
     [TestMethod, TestCategory(TestCategories.Web)]
-    [DataRow(false, "Server", DisplayName = "Anonymous, Blazor Server")]
-    [DataRow(false, "WebAssembly", DisplayName = "Anonymous, WebAssembly")]
-    [DataRow(true, "Server", DisplayName = "Authenticated, Blazor Server")]
-    [DataRow(true, "WebAssembly", DisplayName = "Authenticated, WebAssembly")]
-    public async Task DiagnosticPage_Should_ReportTheClientsPublicIpAndIdentity_OverHttpAndOverTheSocket(bool signedIn, string renderer)
+    [DataRow("Server", DisplayName = "Blazor Server")]
+    [DataRow("WebAssembly", DisplayName = "WebAssembly")]
+    public async Task DiagnosticPage_Should_ReportTheClientsPublicIp_OverHttpAndOverTheSocket(string renderer)
     {
         if (PlaywrightSettingsProvider.BrowserName is Microsoft.Playwright.BrowserType.Webkit)
             Assert.Inconclusive("Playwright's webkit freezes on /diagnostic, real Safari does not (See the summary).");
-
-        // The session is deleted at cleanup through the database.
-        if (signedIn)
-            await SkipWithoutGlobalAdminCredentials();
 
         var page = await OpenApp(App.AdminPanel);
 
         // The browser's, which is not this machine's when the browser runs on another one.
         var publicIps = await PublicIpProvider.ResolveFromBrowser(page.Context);
         var serverIps = await PublicIpProvider.ResolveThisMachine(TestContext.CancellationToken);
-
-        if (signedIn)
-        {
-            await WaitUntilInteractive(page);
-            await SignIn(page, StoreUser.Email, StoreUser.Password);
-        }
 
         // Blazor Auto starts a load on WebAssembly once the browser holds the WebAssembly app, which it marks with keys
         // starting with blazor-resource-hash, and on the server otherwise. Waited for first in both cases, so a download
@@ -80,7 +68,7 @@ public partial class ClientIpForwardingTests : AppTestBase
             await page.EvaluateAsync("() => Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash')).forEach(k => localStorage.removeItem(k))");
         }
 
-        // A full load, so both the http client and the hub's handshake start from the stored token.
+        // A full load, so the page starts on the renderer chosen above.
         await page.GotoAsync(new Uri(new Uri(DeployedApps.AdminPanel), "diagnostic").ToString());
 
         var report = page.Locator(".report");

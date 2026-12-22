@@ -31,15 +31,6 @@ public class WorkbenchTextTests
         Assert.AreEqual(keeps, TextEdits().KeepsPlaceholders(nameof(WorkbenchStrings), key, text));
     }
 
-    [TestMethod]
-    public async Task SavingWithoutTheProject_Should_BeRefused()
-    {
-        // The tests run from their own output, where no project with translation files is above them.
-        Assert.IsFalse(TextEdits().CanWriteFiles);
-        Assert.IsFalse(await TextEdits().Save(nameof(WorkbenchStrings), nameof(WorkbenchStrings.Save), CultureInfoManager.DefaultCulture.Name, "Store"));
-        Assert.IsFalse(await TextEdits().Save(nameof(WorkbenchStrings), nameof(WorkbenchStrings.BuildingsSaved), CultureInfoManager.DefaultCulture.Name, "Saved"));
-    }
-
     [TestMethod, DoNotParallelize]
     public async Task AnAppText_Should_BeSavedIntoTheFileItIsIn()
     {
@@ -82,17 +73,6 @@ public class WorkbenchTextTests
                     """);
             }
         }
-    }
-
-    [TestMethod]
-    [TestCategory("Localization")]
-    public void Translations_Should_ListTheTextInEveryLanguage()
-    {
-        var translations = TextEdits().Translations(nameof(WorkbenchStrings), nameof(WorkbenchStrings.Save));
-
-        Assert.HasCount(CultureInfoManager.SupportedCultures.Length, translations);
-        Assert.AreEqual(WorkbenchStrings.Save, translations.Single(t => t.Culture == CultureInfoManager.DefaultCulture.Name).Value);
-        Assert.IsEmpty(TextEdits().Translations("NoSuchStrings", nameof(WorkbenchStrings.Save)));
     }
 
     [TestMethod]

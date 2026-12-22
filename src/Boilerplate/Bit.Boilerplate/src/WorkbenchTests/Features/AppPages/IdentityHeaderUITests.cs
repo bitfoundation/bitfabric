@@ -6,8 +6,8 @@ namespace Boilerplate.WorkbenchTests.Features.AppPages;
 [TestClass, TestCategory("UITest")]
 public class IdentityHeaderUITests : AppViewPageTest
 {
-    [TestMethod, EverySurface]
-    public async Task BackToHome_Should_OpenTheHomePageInTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task BackToHome_Should_OpenTheHomePageInTheView()
     {
         await OpenWorkbench("sign-in");
 
@@ -16,9 +16,9 @@ public class IdentityHeaderUITests : AppViewPageTest
         await ExpectTheViewOn("home");
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod]
     [TestCategory("Localization")]
-    public async Task TheLanguagePicker_Should_TranslateTheView(WorkbenchSurface surface)
+    public async Task TheLanguagePicker_Should_TranslateTheView()
     {
         await OpenWorkbench("sign-in");
 

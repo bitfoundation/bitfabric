@@ -26,17 +26,14 @@ public class SurfacesAttribute(params WorkbenchSurface[] surfaces) : Attribute, 
     public string? GetDisplayName(MethodInfo methodInfo, object?[]? data) => $"{methodInfo.Name} ({data?[0]})";
 }
 
-/// <summary>A feature every surface has.</summary>
-public sealed class EverySurfaceAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.DesktopWithoutAgent, WorkbenchSurface.PhoneWithAgent, WorkbenchSurface.PhoneWithoutAgent);
-
 /// <summary>A feature only a desktop screen offers, with an agent or without one.</summary>
 public sealed class OnDesktopsAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.DesktopWithoutAgent);
 
 /// <summary>A feature only a phone screen offers, with an agent or without one.</summary>
 public sealed class OnPhonesAttribute() : SurfacesAttribute(WorkbenchSurface.PhoneWithAgent, WorkbenchSurface.PhoneWithoutAgent);
 
-/// <summary>A feature only dev mode has, on either screen.</summary>
-public sealed class WithAnAgentAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.PhoneWithAgent);
-
-/// <summary>What a copy without an agent does instead, on either screen.</summary>
-public sealed class WithoutAnAgentAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithoutAgent, WorkbenchSurface.PhoneWithoutAgent);
+/// <summary>
+/// What a finger or a phone's shell does differently from a mouse and a desktop's, like a double tap, a drag on a map or the Tools
+/// panel. Both with an agent, which some of these features need, like a comment that reaches it.
+/// </summary>
+public sealed class OnADesktopAndAPhoneAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.PhoneWithAgent);

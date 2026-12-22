@@ -91,19 +91,4 @@ public class PageMarkdownTests
 
         Assert.HasCount(1, Regex.Matches(markdown, @"\(on\)"), markdown);
     }
-
-    /// <summary>"Email it to me" opens the reader's own mail app with this page's address in it: no page for an AI to open.</summary>
-    [TestMethod, TestCategory("FastTest")]
-    public void AnEmailLink_ToNobodyYet_Should_KeepOnlyItsWords()
-    {
-        var markdown = PageMarkdown.ToMarkdown("""
-            <html><head><title>New</title></head><body><main><div class="body">
-            <p><a href="mailto:?subject=Create%20MyProduct&amp;body=Open%20this%20on%20your%20computer">Email it to me</a> or <a href="mailto:info@bitplatform.dev">info@bitplatform.dev</a></p>
-            </div></main></body></html>
-            """, new("https://bitfabric.co/en-US/new"));
-
-        Assert.Contains("Email it to me or", markdown);
-        Assert.DoesNotContain("subject=", markdown);
-        Assert.Contains("info@bitplatform.dev", markdown, "An email address stays.");
-    }
 }

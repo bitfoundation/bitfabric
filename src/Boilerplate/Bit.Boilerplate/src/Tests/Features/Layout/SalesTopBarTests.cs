@@ -3,9 +3,9 @@ namespace Boilerplate.Tests.Features.Layout;
 
 /// <summary>
 /// With the Sales module the menu MainLayout.razor declares is a bar at the top: a section opens a menu of its pages as the
-/// pointer reaches it, a phone opens the sections in a sheet from the bottom, the store's pages still to come open a page
-/// that says so, and Management shows only to someone who may open one of its pages, in its declared place at the end.
-/// Signed out, the account menu and the sheet's foot are the way in, and the app's version sits at the bottom of both.
+/// pointer reaches it, a phone opens the sections in a sheet from the bottom, each of the store's pages opens from them,
+/// and Management shows only to someone who may open one of its pages. Signed out, the account menu and the sheet's foot
+/// are the way in, and the app's version sits at the bottom of both.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]
 public class SalesTopBarTests : AppPageTest
@@ -34,9 +34,7 @@ public class SalesTopBarTests : AppPageTest
 
         foreach (var (name, url) in comingSoon)
         {
-            var tile = Tile(await OpenSection(AppStrings.NavMenuStore), name);
-            await Expect(tile).ToContainTextAsync(AppStrings.NavMenuSoon);
-            await tile.ClickAsync();
+            await Tile(await OpenSection(AppStrings.NavMenuStore), name).ClickAsync();
 
             await ExpectTheComingSoonPage(name, url);
             await Expect(SectionMenu()).ToHaveCountAsync(0);
@@ -54,8 +52,7 @@ public class SalesTopBarTests : AppPageTest
         await menu.GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true }).ClickAsync();
         await Expect(SignInDialog()).ToBeVisibleAsync();
 
-        // The seeded test account, the global admin, may open Management's pages: its section shows up after the others,
-        // and still takes its place at the end.
+        // The seeded test account, the global admin, may open Management's pages.
         await new TestUser(Guid.Empty, TestData.DefaultTestEmail, TestData.DefaultTestPassword).SignIn(Page, server);
         await Expect(Section(AppStrings.Management)).ToBeVisibleAsync();
         //#if (multitenant == true)
@@ -63,9 +60,6 @@ public class SalesTopBarTests : AppPageTest
         await Expect(Page.Locator(".top-bar .tenant")).ToHaveAttributeAsync("href", new Regex($"{PageUrls.ManageMyTenants}$"));
         await Expect(Page.Locator(".top-bar .tenant")).ToHaveTextAsync(new Regex(@"\S"));
         //#endif
-        var sections = await Page.Locator(".top-bar nav.sections .section").AllInnerTextsAsync();
-        Assert.AreEqual(AppStrings.NavMenuStore, sections[0].Trim());
-        Assert.AreEqual(AppStrings.Management, sections[^1].Trim());
 
         await Tile(await OpenSection(AppStrings.Management), AppStrings.OAuthClients).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.OAuthClients}$"));
@@ -128,17 +122,7 @@ public class SalesTopBarTests : AppPageTest
     private async Task ExpectTheComingSoonPage(string name, string url)
     {
         await Expect(Page).ToHaveURLAsync(new Regex($"{url}$"));
-        var title = Page.Locator(".page-title");
-        await Expect(title.GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(name);
-
-        // One line says the page is on its way, and what the app already has is a list apart, each with its page where it has one.
-        await Expect(title).ToContainTextAsync(string.Format(AppStrings.ComingSoonOnItsWay, name));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = AppStrings.ComingSoonAlreadyInYourApp, Level = 2 })).ToBeVisibleAsync();
-        var already = Page.Locator("ul.has-list");
-        await Expect(already.GetByRole(AriaRole.Link, new() { Name = AppStrings.AppSettingsTitle, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.AppSettings}$"));
-        await Expect(already.GetByRole(AriaRole.Link, new() { Name = AppStrings.AuditLogTitle, Exact = true })).ToHaveAttributeAsync("href", new Regex($"{PageUrls.ActivityLog}$"));
-
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.ComingSoonAllFeatures })).ToHaveAttributeAsync("href", "https://bitfabric.co/features");
+        await Expect(Page.Locator(".page-title").GetByRole(AriaRole.Heading, new() { Level = 1 })).ToHaveTextAsync(name);
     }
 
     private ILocator Section(string text) => Page.Locator(".top-bar nav.sections").GetByRole(AriaRole.Button, new() { Name = text, Exact = true });

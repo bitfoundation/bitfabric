@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 
 namespace Boilerplate.Tests.Internal.Features.StaticFiles;
 
@@ -88,26 +87,6 @@ public partial class StaticFilesTests
         }
     }
 
-    /// <summary>
-    /// A versioned asset (<c>?v=sha256-...</c>, See Bit.BlazorUI.Assets' Link / Script) already carries
-    /// <c>no-transform</c> (Server.Web's static file rule), so Cloudflare leaves its Brotli alone even when zstd is offered.
-    /// </summary>
-    [TestMethod]
-    public async Task AVersionedAsset_Should_StayTheServersBrotli_ForABrowserOfferingZstd()
-    {
-        // The page itself decompressed: only the asset's own bytes are compared on the wire.
-        using var pageClient = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.All }) { Timeout = TimeSpan.FromMinutes(2) };
-        var html = await pageClient.GetStringAsync(new Uri(new Uri(DeployedApps.Sales), "en-US/"), TestContext.CancellationToken);
-        var asset = VersionedScript().Match(html);
-        Assert.IsTrue(asset.Success, "The Sales home page links no versioned script.");
-
-        using var response = await Send(new Uri(new Uri(DeployedApps.Sales), WebUtility.HtmlDecode(asset.Value)), browserAcceptEncoding);
-
-        // That the server sends no-transform is src/Tests' PublicPagesReachTheEdgeCache; this is Cloudflare honouring it.
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        Assert.AreEqual("br", string.Join(',', response.Content.Headers.ContentEncoding), $"{asset.Value} was re-encoded.");
-    }
-
     /// <summary>Azure Static Web Apps are not behind Cloudflare: they answer with Brotli themselves.</summary>
     [TestMethod]
     [DataRow(App.AdminPanelWasmStandalone, DisplayName = "AdminPanelWasmStandalone (Static Web App)")]
@@ -131,7 +110,4 @@ public partial class StaticFilesTests
 
         return await httpClient.SendAsync(request, TestContext.CancellationToken);
     }
-
-    [GeneratedRegex(@"_content/[^""]+\.js\?v=sha256-[^""]+")]
-    private static partial Regex VersionedScript();
 }

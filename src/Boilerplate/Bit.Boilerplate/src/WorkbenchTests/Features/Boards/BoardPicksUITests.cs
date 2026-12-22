@@ -24,8 +24,8 @@ public class BoardPicksUITests : WorkbenchPageTest
 
     private static string? Providers(JsonNode? state) => state?["Providers"]?.ToJsonString();
 
-    [TestMethod, WithAnAgent]
-    public async Task ThePicks_Should_ReachTheBoardsFileAsTheyAreMadeAndStayAsSubmitted(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePicks_Should_ReachTheBoardsFileAsTheyAreMadeAndStayAsSubmitted()
     {
         if (System.IO.File.Exists(FilePath))
         {

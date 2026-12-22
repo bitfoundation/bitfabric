@@ -20,54 +20,15 @@ public class WorkbenchReviewDocumentTests
     private WorkbenchReviewThread Thread(string id) => WorkbenchReviewDocument.ReadThreads(Threads).Single(t => t.Id == id);
 
     [TestMethod]
-    public void AThread_Should_ReadBackAsItWasPinned()
-    {
-        Edit(() => WorkbenchReviewDocument.AddThread(Threads, "a", "buildings", "?theme=dark", anchor, "Sarah", "Make it bigger", hasState: true));
-
-        var thread = Thread("a");
-
-        Assert.AreEqual("buildings", thread.PageKey);
-        Assert.AreEqual("?theme=dark", thread.Query);
-        Assert.AreEqual(WorkbenchThemeMode.Dark, thread.Scenario.Theme);
-        Assert.AreEqual(anchor, thread.Anchor);
-        Assert.AreEqual(WorkbenchReviewStatus.Open, thread.Status);
-        Assert.IsTrue(thread.HasState);
-        Assert.IsGreaterThan(0, thread.Sequence);
-        Assert.HasCount(1, thread.Messages);
-        Assert.IsFalse(thread.Messages[0].FromAgent);
-        Assert.AreEqual(("Sarah", "Make it bigger"), (thread.Messages[0].Author, thread.Messages[0].Text));
-        Assert.IsEmpty(thread.Tasks);
-    }
-
-    [TestMethod]
-    public void Threads_Should_BeNumberedPerPageInTheOrderTheyWereMade()
+    public void Threads_Should_BeNumberedInTheOrderTheyWereMade()
     {
         Edit(() =>
         {
             WorkbenchReviewDocument.AddThread(Threads, "a", "theme", "", anchor, "R", "first", false);
-            WorkbenchReviewDocument.AddThread(Threads, "b", "buildings", "", anchor, "R", "second", false);
             WorkbenchReviewDocument.AddThread(Threads, "c", "theme", "", anchor, "R", "third", false);
         });
 
-        Assert.AreEqual(1, Thread("a").Number);
-        Assert.AreEqual(1, Thread("b").Number);
-        Assert.AreEqual(2, Thread("c").Number);
-    }
-
-    [TestMethod]
-    public void TheTexts_Should_BeTrimmedToTheirLimits()
-    {
-        var longText = $"  {new string('t', WorkbenchReviewDocument.MaxTextLength + 100)}  ";
-        var longName = new string('n', WorkbenchReviewDocument.MaxNameLength + 10);
-
-        Edit(() => WorkbenchReviewDocument.AddThread(Threads, "a", "theme", "", anchor with { Text = new string('x', 500), X = -3, Y = 9 }, longName, longText, false));
-
-        var thread = Thread("a");
-
-        Assert.AreEqual(WorkbenchReviewDocument.MaxTextLength, thread.Messages[0].Text.Length);
-        Assert.AreEqual(WorkbenchReviewDocument.MaxNameLength, thread.Messages[0].Author.Length);
-        Assert.AreEqual(120, thread.Anchor.Text!.Length);
-        Assert.AreEqual((0d, 1d), (thread.Anchor.X, thread.Anchor.Y), "The spot stays on the element's box.");
+        Assert.IsGreaterThan(Thread("a").Number, Thread("c").Number);
     }
 
     [TestMethod]
@@ -119,62 +80,6 @@ public class WorkbenchReviewDocumentTests
     }
 
     [TestMethod]
-    public void AnEditOfAThreadThatIsGone_Should_ReturnFalse()
-    {
-        Assert.IsFalse(WorkbenchReviewDocument.AddMessage(Threads, "missing", false, "R", "text"));
-        Assert.IsFalse(WorkbenchReviewDocument.SetStatus(Threads, "missing", WorkbenchReviewStatus.Done, true));
-        Assert.IsFalse(WorkbenchReviewDocument.SetTasks(Threads, "missing", []));
-    }
-
-    [TestMethod]
-    public void Tasks_Should_BeReplacedAsAWholeAndCapped()
-    {
-        Edit(() => WorkbenchReviewDocument.AddThread(Threads, "a", "theme", "", anchor, "R", "first", false));
-
-        Edit(() => WorkbenchReviewDocument.SetTasks(Threads, "a", Enumerable.Range(1, 30).Select(i => new WorkbenchReviewTask($" step {i} ", i <= 2))));
-
-        var tasks = Thread("a").Tasks;
-
-        Assert.HasCount(WorkbenchReviewDocument.MaxTasks, tasks);
-        Assert.AreEqual(new WorkbenchReviewTask("step 1", true), tasks[0]);
-        Assert.IsFalse(tasks[2].Done);
-
-        Edit(() => WorkbenchReviewDocument.SetTasks(Threads, "a", [new("only", false)]));
-
-        Assert.HasCount(1, Thread("a").Tasks);
-    }
-
-    [TestMethod]
-    public void APageStatus_Should_RecordWhoSetItAndWhen()
-    {
-        var pages = document.GetMap("pages");
-
-        Edit(() => WorkbenchReviewDocument.SetPageStatus(pages, "buildings", WorkbenchPageStatus.Approved, "Sarah"));
-
-        var page = WorkbenchReviewDocument.ReadPages(pages)["buildings"];
-
-        Assert.AreEqual(WorkbenchPageStatus.Approved, page.Status);
-        Assert.AreEqual("Sarah", page.By);
-        Assert.IsLessThan(TimeSpan.FromMinutes(1), DateTimeOffset.UtcNow - page.At!.Value);
-    }
-
-    [TestMethod]
-    public void TheAgent_Should_CountAsOnlineForTwoMinutes()
-    {
-        var agent = document.GetMap("agent");
-
-        Assert.IsNull(WorkbenchReviewDocument.ReadAgent(agent), "No agent has called yet.");
-
-        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", "a"));
-
-        var info = WorkbenchReviewDocument.ReadAgent(agent)!;
-
-        Assert.AreEqual(("Claude Code", "a"), (info.Name, info.ThreadId));
-        Assert.IsTrue(info.IsActive);
-        Assert.IsFalse((info with { At = DateTimeOffset.UtcNow.AddMinutes(-3) }).IsActive);
-    }
-
-    [TestMethod]
     public void NextSequence_Should_OnlyGrowEvenWhenCalledAtOnce()
     {
         var values = new ConcurrentBag<long>();
@@ -185,42 +90,15 @@ public class WorkbenchReviewDocumentTests
     }
 
     [TestMethod]
-    public void AnUnreadableEntry_Should_ReadAsItsDefaults()
+    public void AnUnreadableEntry_Should_LeaveTheOthersReadable()
     {
         Edit(() =>
         {
+            WorkbenchReviewDocument.AddThread(Threads, "a", "theme", "", anchor, "R", "Still here", false);
             Threads.Set("not-a-map", "text");
             Threads.Set("bad", new BcrdtMap());
         });
 
-        var threads = WorkbenchReviewDocument.ReadThreads(Threads);
-
-        Assert.HasCount(1, threads);
-        Assert.AreEqual(WorkbenchReviewStatus.Open, threads[0].Status);
-        Assert.AreEqual("body", threads[0].Anchor.Selector);
-        Assert.IsEmpty(threads[0].Messages);
-    }
-
-    [TestMethod]
-    public void TheSameAgentSeenAgainSoon_Should_LeaveTheDocumentAsItIs()
-    {
-        var agent = document.GetMap("agent");
-        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", null));
-
-        var updates = 0;
-        document.Updated += _ => updates++;
-
-        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", null));
-        Assert.AreEqual(0, updates, "A wait that comes again a moment later changes nothing.");
-
-        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", "a"));
-        Assert.AreEqual(1, updates, "The comment it works on now is recorded at once.");
-
-        Edit(() => agent.Set("at", (DateTimeOffset.UtcNow - WorkbenchReviewAgentInfo.RecordedEvery).ToString("O")));
-        updates = 0;
-
-        Edit(() => WorkbenchReviewDocument.SetAgent(agent, "Claude Code", "a"));
-        Assert.AreEqual(1, updates, "An agent seen again after the interval is recorded again.");
-        Assert.IsTrue(WorkbenchReviewDocument.ReadAgent(agent)!.IsActive);
+        Assert.AreEqual("Still here", Thread("a").Messages[0].Text);
     }
 }

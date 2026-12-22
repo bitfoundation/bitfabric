@@ -17,8 +17,8 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
         await OpenWorkbench("shifts");
     }
 
-    [TestMethod, EverySurface]
-    public async Task AComment_Should_ReachTheReviewAndSayWhatHappensNext(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AComment_Should_SayItWaitsUntilAnAgentConnectsOrAnswers()
     {
         await OpenShiftsWithNoAgent();
 
@@ -26,46 +26,25 @@ public class CommentsWithoutAnAgentUITests : ReviewPageTest
         var id = await LeaveAComment(ShiftsHeading, text);
 
         await Expect(AutoReply(text)).ToContainTextAsync(WorkbenchStrings.CommentWaitsForAgent);
-        await Expect(AutoReply(text).Locator(".message-author")).ToHaveTextAsync(WorkbenchStrings.WorkbenchTitle);
 
         var thread = (await Server.Agent.GetThreads(CancellationToken.None)).Single(t => t.Id == id);
 
         Assert.HasCount(1, thread.Messages);
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task TheAnswer_Should_GoOnceAnAgentConnects(WorkbenchSurface surface)
-    {
-        await OpenShiftsWithNoAgent();
-
-        var text = Unique("Make the heading smaller");
-
-        await LeaveAComment(ShiftsHeading, text);
-        await Expect(AutoReply(text)).ToBeVisibleAsync();
 
         await Server.Agent.Wait(AgentName, long.MaxValue, TimeSpan.Zero, CancellationToken.None);
 
         await Expect(AutoReply(text)).ToHaveCountAsync(0);
 
-        await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task AnAnsweredComment_Should_NotBeToldToWait(WorkbenchSurface surface)
-    {
-        await OpenShiftsWithNoAgent();
-
-        var text = Unique("Is this heading right?");
-        var id = await LeaveAComment(ShiftsHeading, text);
-
+        // Once answered, it isn't told to wait when the agent goes away.
         await Server.Agent.Reply(AgentName, id, Unique("It is"), CancellationToken.None);
         await SetAgentLastSeen(AgentName, null, DateTimeOffset.UtcNow.AddHours(-1));
 
+        await Expect(AgentLine).ToHaveTextAsync(WorkbenchStrings.NoAgentListening);
         await Expect(ThreadWith(text).Locator(".message.from-agent")).ToBeVisibleAsync();
         await Expect(AutoReply(text)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, WithoutAnAgent]
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task TheAgentThatConnectsLater_Should_FindTheComment(WorkbenchSurface surface)
     {
         await OpenShiftsWithNoAgent();

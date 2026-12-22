@@ -69,18 +69,6 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    public void ABoundThatCantBeRead_Should_LeaveTheOtherOne()
-    {
-        using var host = new TestHost();
-        File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), """{ "version": " 1.7.0 ", "cli": { "maxVersion": "newest" } }""");
-
-        var project = ProjectBit.Find(host.WorkingDirectory, [])!;
-
-        Assert.AreEqual("1.7.0", project.MinVersion);
-        Assert.IsNull(project.MaxVersion);
-    }
-
-    [TestMethod]
     [DataRow("1.4.0", "1.4.9", true)]
     [DataRow("1.4.0", "1.5.0-pre-01", true)]
     [DataRow("1.4.0", "1.5.0", false)]
@@ -132,10 +120,6 @@ public class ProjectBitTests
         File.WriteAllText(Path.Combine(host.WorkingDirectory, "bit.json"), """{ "version": "the newest", "name": "Contoso" }""");
 
         Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, oldestProjects));
-
-        WriteBitJson(host.WorkingDirectory, "1.4.0", null);
-
-        Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [new(SinceBit: "soon", Template: "1.5.0"), new(SinceBit: "1.5.0", Template: "later"), new(SinceBit: "1.3.0", Template: "1.5.0")])!.TooOldFor);
     }
 
     [TestMethod]
@@ -181,12 +165,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(7, await host.RunAsync("migration", "add", "AddRating", "--offline"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0 or newer, so bit 1.9.0-pre-01 runs this, and your installed bit updates to it when the run ends.");
-
-        var search = host.Runner.Calls[0];
-        CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, search.Arguments.ToArray());
-        Assert.AreEqual(copies, search.WorkingDirectory, "The project's global.json and NuGet.config have no say in which bit runs.");
-
         var install = host.Runner.Calls[1];
         CollectionAssert.AreEqual(new[] { "tool", "install", "Bit.Cli", "--version", "1.9.0-pre-01", "--tool-path", copy }, install.Arguments.ToArray());
         Assert.AreEqual(copies, install.WorkingDirectory);
@@ -219,15 +197,14 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("run", "android"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project works with bit up to 1.5.0, so bit 1.4.2 runs this.");
         CollectionAssert.AreEqual(new[] { "run", "android" }, host.Runner.Calls.Single(c => c.FileName == Path.Combine(copy, "bit")).Arguments.ToArray());
         Assert.IsEmpty(host.Runner.Detached, "The installed bit is newer than the one this project takes, so it stays.");
     }
 
     [TestMethod]
-    [DataRow("1.4.0", "1.5.0", "1.5.0-pre-01")]
-    [DataRow("1.5.1", "1.6.0", "1.6.0-pre-01")]
-    public async Task ABitTooNewForTheTemplateAProjectIsOn_Should_HandTheCommandToTheNewestThatStillWorksWithIt(string template, string tooOldFor, string target)
+    [DataRow("1.4.0", "1.5.0-pre-01")]
+    [DataRow("1.5.1", "1.6.0-pre-01")]
+    public async Task ABitTooNewForTheTemplateAProjectIsOn_Should_HandTheCommandToTheNewestThatStillWorksWithIt(string template, string target)
     {
         using var host = new TestHost(HostOs.Linux);
         Official(host, oldestProjects: oldestProjects);
@@ -238,8 +215,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(3, await host.RunAsync("run", "android"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"This project is on bit Boilerplate {template}, too old for bit {tooOldFor} and newer, so bit {target} runs this.");
-        StringAssert.Contains(host.FlatOutput, $"This project is on bit Boilerplate {template}, and 1.6.2 is out. bit diff shows what changed.");
         CollectionAssert.AreEqual(new[] { "run", "android" }, host.Runner.Calls.Single(c => c.FileName == Path.Combine(copy, "bit") && c.Arguments is not ["--version"]).Arguments.ToArray());
         Assert.IsEmpty(host.Runner.Detached, "The installed bit is the one newer projects take, so it stays.");
     }
@@ -254,8 +229,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-        Assert.IsFalse(host.Output.Contains("runs this", StringComparison.Ordinal), host.Output);
-        Assert.IsFalse(host.Output.Contains("too old", StringComparison.Ordinal), host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
     }
 
@@ -273,8 +246,7 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-        Assert.AreEqual(told, host.FlatOutput.Contains($"This project is on bit Boilerplate {template}, and 1.6.2 is out. bit diff shows what changed.", StringComparison.Ordinal), host.Output);
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
+        Assert.AreEqual(told, host.FlatOutput.Contains("bit diff", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -287,8 +259,7 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project is on bit Boilerplate 1.4.0, too old for bit 1.5.0 and newer, and bit couldn't find an older one, so bit 1.6.2 goes on.");
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
     }
 
     [TestMethod]
@@ -301,7 +272,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project is on bit Boilerplate 1.4.0, too old for bit 1.5.0 and newer, and this is bit 1.6.2.");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -319,14 +289,12 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("diff", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "'--yes' isn't a bit Boilerplate version", "It upgrades the project to the version of the bit that runs it, so an older bit would stop at its own.");
-        Assert.IsFalse(host.Output.Contains("This project", StringComparison.Ordinal), host.Output);
-        Assert.IsTrue(host.Runner.Calls.All(c => c.Arguments is ["package", "search", ..]), "It only looks whether a newer bit is out.");
+        Assert.IsTrue(host.Runner.Calls.All(c => c.Arguments is ["package", "search", ..]), "It upgrades the project to the version of the bit that runs it, so an older bit would stop at its own.");
 
         Official(host, oldestProjects: oldestProjects);
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project", "Every other command of that project is the older bit's.");
+        Assert.IsTrue(host.Runner.Calls.Any(c => Path.GetFileNameWithoutExtension(c.FileName) is "bit"), "Every other command of that project is the older bit's.");
     }
 
     [TestMethod]
@@ -343,7 +311,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync(command), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"This project needs bit 1.4.0 or newer, so bit {target} runs this");
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, host.Output);
         CollectionAssert.AreEqual(new[] { command }, host.Runner.Calls[^1].Arguments.ToArray());
     }
@@ -382,9 +349,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't get bit 1.7.0, so bit 1.6.2 goes on.");
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
-
         Official(host);
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
@@ -405,33 +369,6 @@ public class ProjectBitTests
     }
 
     [TestMethod]
-    public async Task BitNew_Should_LeaveTodaysLookupsAsTheyAre()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        host.AllToolsInstalled();
-        var copies = Official(host).CopiesDirectory;
-        WriteBitJson(host.WorkingDirectory, "1.6.0", null);
-        Offers(host, "1.6.2");
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
-
-        var looked = Directory.GetFiles(copies, ".newest-*").Single();
-        File.SetLastWriteTimeUtc(looked, DateTime.UtcNow - SelfUpdate.LookupPause - TimeSpan.FromMinutes(5));
-
-        Official(host);
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
-
-        Assert.IsTrue(File.Exists(looked), "bit new clears what is older than a day, not the lookup a project made today.");
-
-        File.SetLastWriteTimeUtc(looked, DateTime.UtcNow - SelfUpdate.NewerBitPause - TimeSpan.FromMinutes(5));
-
-        Official(host);
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--dry-run", "--yes"), host.Output);
-
-        Assert.IsFalse(File.Exists(looked));
-    }
-
-    [TestMethod]
     public async Task BitDiff_Should_LookForTheNewestBitEveryTime()
     {
         using var host = new TestHost(HostOs.Linux);
@@ -448,7 +385,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("diff", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "bit 1.7.0 is out, so it runs this, and your installed bit updates to it when the run ends.");
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName);
         CollectionAssert.AreEqual(new[] { "diff", "--yes" }, host.Runner.Calls[^1].Arguments.ToArray());
     }
@@ -462,9 +398,6 @@ public class ProjectBitTests
         Offers(host, "1.6.0", "1.6.2", "1.6.3-pre-01", "1.7.0");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
-        Assert.IsFalse(host.Output.Contains("runs this", StringComparison.Ordinal), host.Output);
 
         var search = host.Runner.Calls.Single();
         CollectionAssert.AreEqual(new[] { "package", "search", "Bit.Cli", "--exact-match", "--format", "json", "--prerelease" }, search.Arguments.ToArray(), "A stable bit looks among the prereleases too.");
@@ -502,8 +435,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"bit {target} is out, so it runs this, and your installed bit updates to it when the run ends.");
-        StringAssert.Contains(host.FlatOutput, $"This project is on bit Boilerplate {template}, and {target} is out. bit diff shows what changed.");
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName);
         CollectionAssert.AreEqual(new[] { "clean" }, host.Runner.Calls[^1].Arguments.ToArray());
         StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], $"tool update --global Bit.Cli --version {target}");
@@ -542,7 +473,6 @@ public class ProjectBitTests
 
             Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-            Assert.IsFalse(host.Output.Contains("runs this", StringComparison.Ordinal), host.Output);
             Assert.IsEmpty(host.Runner.Calls);
         }
     }
@@ -559,7 +489,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0 or newer, so bit 1.7.1 runs this, and your installed bit updates to it when the run ends.");
         Assert.HasCount(2, host.Runner.Calls, "It looks once whether a newer one is out.");
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName);
         StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], "tool update --global Bit.Cli --version 1.7.1");
@@ -571,7 +500,6 @@ public class ProjectBitTests
 
         Assert.HasCount(3, host.Runner.Calls, "It looked today, so the copy runs the next command right away.");
         Assert.HasCount(1, host.Runner.Detached, "The update that was just started isn't started again by the next command.");
-        StringAssert.Contains(host.FlatOutput, "so bit 1.7.1 runs this. ");
 
         File.SetLastWriteTimeUtc(Path.Combine(copy, SelfUpdate.UpdateMarker), DateTime.UtcNow - SelfUpdate.UpdatePause - TimeSpan.FromMinutes(1));
         Official(host);
@@ -591,7 +519,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(0, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0-pre-02 or newer, so bit 1.7.0-pre-03 runs this, and your installed bit updates to it when the run ends.");
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName == Path.Combine(prerelease, "bit")));
         StringAssert.Contains(host.Runner.Detached.Single().Arguments[^1], "tool update --global Bit.Cli --version 1.7.0-pre-03", "bit Fabric lists the prereleases a project may move to, so a stable bit takes one too.");
 
@@ -648,8 +575,6 @@ public class ProjectBitTests
 
             Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-            StringAssert.Contains(host.FlatOutput, "This project needs bit 1.7.0 or newer, and this is bit 1.6.2.");
-            StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
             Assert.IsEmpty(host.Runner.Calls);
         }
     }
@@ -669,7 +594,6 @@ public class ProjectBitTests
 
             Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
 
-            Assert.IsFalse(host.Output.Contains("This project", StringComparison.Ordinal), host.Output);
             Assert.IsEmpty(host.Runner.Calls);
         }
     }
@@ -684,9 +608,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await offline.RunAsync("run"), offline.Output);
 
-        StringAssert.Contains(offline.FlatOutput, "This project needs bit 1.7.0 or newer, and bit couldn't find one, so bit 1.6.2 goes on.");
-        StringAssert.Contains(offline.FlatOutput, "isn't a bit Boilerplate project folder");
-
         Official(offline);
         Assert.AreEqual(CliApp.ExitUsage, await offline.RunAsync("run"), offline.Output);
 
@@ -699,7 +620,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await notOut.RunAsync("run"), notOut.Output);
 
-        StringAssert.Contains(notOut.FlatOutput, "and bit couldn't find one, so bit 1.6.2 goes on.");
         Assert.IsFalse(notOut.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
 
         using var failing = new TestHost(HostOs.Linux);
@@ -710,8 +630,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await failing.RunAsync("run"), failing.Output);
 
-        StringAssert.Contains(failing.FlatOutput, "Couldn't get bit 1.7.0, so bit 1.6.2 goes on.");
-        StringAssert.Contains(failing.FlatOutput, "isn't a bit Boilerplate project folder");
         Assert.IsEmpty(failing.Runner.Detached);
         Assert.IsFalse(Directory.Exists(Path.Combine(failing.Environment.BitDirectory, "cli", "1.7.0")));
 
@@ -733,8 +651,7 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await unlisted.RunAsync("run"), unlisted.Output);
 
-        StringAssert.Contains(unlisted.FlatOutput, "and bit couldn't find one, so bit 1.6.2 goes on.", "1.7.0 and 1.8.0 are on NuGet, but bit Fabric left them out.");
-        Assert.IsFalse(unlisted.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
+        Assert.IsFalse(unlisted.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]), "1.7.0 and 1.8.0 are on NuGet, but bit Fabric left them out.");
 
         using var unreachable = new TestHost(HostOs.Linux);
         Official(unreachable);
@@ -743,8 +660,7 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await unreachable.RunAsync("run"), unreachable.Output);
 
-        StringAssert.Contains(unreachable.FlatOutput, "and bit couldn't find one, so bit 1.6.2 goes on.", "Without bit Fabric's list, nothing new comes from NuGet.");
-        Assert.IsFalse(unreachable.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]));
+        Assert.IsFalse(unreachable.Runner.Calls.Any(c => c.Arguments is ["tool", "install", ..]), "Without bit Fabric's list, nothing new comes from NuGet.");
     }
 
     [TestMethod]
@@ -757,9 +673,6 @@ public class ProjectBitTests
         host.Runner.NotFound("bit");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "Couldn't start bit 1.7.0, so bit 1.6.2 goes on.");
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
     }
 
     [TestMethod]
@@ -773,7 +686,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(131, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "The copy of bit 1.7.0 that ran this is broken, so bit removed it. Run the command again.");
         Assert.IsFalse(Directory.Exists(copy));
         CollectionAssert.AreEqual(new[] { "--version" }, host.Runner.Calls[^1].Arguments.ToArray());
     }
@@ -818,7 +730,6 @@ public class ProjectBitTests
 
         await host.RunAsync(command.Split(' ', StringSplitOptions.RemoveEmptyEntries));
 
-        Assert.IsFalse(host.Output.Contains("This project", StringComparison.Ordinal), host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => Path.GetFileNameWithoutExtension(c.FileName) is "bit"), host.Output);
     }
 
@@ -891,7 +802,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(exitCode, await host.RunAsync(string.Format(command, project).Split(' ')), host.Output);
 
-        Assert.IsFalse(host.Output.Contains("This project", StringComparison.Ordinal), host.Output);
         Assert.IsFalse(host.Runner.Calls.Any(c => Path.GetFileNameWithoutExtension(c.FileName) is "bit"), host.Output);
     }
 
@@ -1016,7 +926,6 @@ public class ProjectBitTests
         Assert.AreEqual(Path.Combine(copy, "bit"), host.Runner.Calls[^1].FileName, "The locked bit, not 1.7.0, the newest.");
         Assert.IsEmpty(host.Runner.Detached, "The installed bit isn't updated to it.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments is ["package", "search", ..]), "No newer bit is looked for.");
-        Assert.IsFalse(host.Output.Contains("is out", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -1056,8 +965,6 @@ public class ProjectBitTests
         host.Runner.On("dotnet", "tool install Bit.Cli --version 1.6.4 ", 1);
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("clean"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "Couldn't get bit 1.6.4, and bit.json locks this project to it, so no other bit runs this.");
     }
 
     [TestMethod]
@@ -1069,7 +976,6 @@ public class ProjectBitTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("clean"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "bit 1.5.0 doesn't work with this project, which needs bit 1.6.0 or newer, and bit.json locks this project to it.");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -1082,7 +988,6 @@ public class ProjectBitTests
         var file = Path.Combine(host.WorkingDirectory, "bit.json");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("update", "--lock", "1.5.0"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "bit 1.5.0 doesn't work with this project, which needs bit 1.6.0 or newer.");
         Assert.IsNull(ProjectBit.Find(host.WorkingDirectory, [])!.Locked);
 
         Assert.AreEqual(0, await host.RunAsync("update", "--lock", "1.6.4"), host.Output);

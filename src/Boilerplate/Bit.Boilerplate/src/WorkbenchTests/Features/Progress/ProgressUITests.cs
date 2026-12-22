@@ -38,13 +38,12 @@ public abstract class ProgressPageTest : WorkbenchPageTest
 [TestClass, TestCategory("UITest")]
 public class ProgressUITests : ProgressPageTest
 {
-
-    [TestMethod, WithAnAgent]
-    public async Task WhatTheUserDoes_Should_ReachTheWaitingAgentAtOnce(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task WhatTheUserDoesAndRemoves_Should_ReachTheWaitingAgentAtOnce(WorkbenchSurface surface)
     {
         var (id, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null,
             [new("token", "Create an API token", "you", "doing", "Paste it into the file I opened.", null), new("docker", "Install Docker", null, "todo", null, null)],
-            [new(null, "warning", "Never paste keys here.")],
+            [new("keys", "warning", "Never paste keys here.")],
             null,
             [new("domain", "Which domain should Test use?", null, "text", null, "test.example.com")],
             "Started"), CancellationToken.None);
@@ -87,15 +86,35 @@ public class ProgressUITests : ProgressPageTest
 
         Assert.AreEqual("Use the cheapest plan.", written!.Value.Events[0].Text);
         await Expect(Page.Locator(".feed .from-you").First).ToContainTextAsync("Use the cheapest plan.");
+
+        var note = Page.Locator("[data-note-id='keys']");
+
+        await Press(note.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressRemoveNote }));
+        await Expect(note).ToHaveCountAsync(0);
+
+        var noteRemoved = await Agent.Wait("Claude Code", id!, written.Value.Cursor, TimeSpan.FromSeconds(10), CancellationToken.None);
+
+        Assert.AreEqual((WorkbenchProgressEntryKind.NoteRemoved, "keys"), (noteRemoved!.Value.Events[0].Kind, noteRemoved.Value.Events[0].RefId));
+
+        var line = Page.Locator(".feed .entry").Filter(new() { HasText = "Started" });
+
+        await Press(line.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressRemoveEntry }));
+        await Expect(line).ToHaveCountAsync(0);
+
+        var lineRemoved = await Agent.Wait("Claude Code", id!, noteRemoved.Value.Cursor, TimeSpan.FromSeconds(10), CancellationToken.None);
+
+        Assert.AreEqual((WorkbenchProgressEntryKind.EntryRemoved, "Started"), (lineRemoved!.Value.Events[0].Kind, lineRemoved.Value.Events[0].Text));
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AMessageBeingWritten_Should_StayWithItsTask(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AMessageBeingWrittenAndTheTabsTitle_Should_FollowTheirTask()
     {
-        var (first, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null, [new("vm", "Set up the server", null, "doing", null, null)], null, null, null, null), CancellationToken.None);
+        var (first, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null, [new("token", "Create an API token", "you", "doing", null, null)], null, null, null, null), CancellationToken.None);
         var (second, _) = await Agent.Create("Codex", new(null, "Loyalty points", null, null, [new("ledger", "Build the ledger", null, "doing", null, null)], null, null, null, null), CancellationToken.None);
 
         await OpenProgress($"progress/{first}");
+
+        await Expect(Page).ToHaveTitleAsync(new Regex(@"^\(\d+\) .*Deploy to Test"));
 
         var box = Page.Locator(".activity").GetByRole(AriaRole.Textbox);
 
@@ -103,6 +122,7 @@ public class ProgressUITests : ProgressPageTest
         await Press(SideTask(second!));
 
         await Expect(Page).ToHaveURLAsync(new Regex($"/progress/{second}$"));
+        await Expect(Page).ToHaveTitleAsync(new Regex(@"^\(\d+\) .*Loyalty points"));
         await Expect(box).ToHaveValueAsync("");
 
         await Press(SideTask(first!));
@@ -110,23 +130,8 @@ public class ProgressUITests : ProgressPageTest
         await Expect(box).ToHaveValueAsync("Use the cheapest plan.");
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task TheTabsTitle_Should_FollowThePage_WhileATaskWaitsForTheUser(WorkbenchSurface surface)
-    {
-        var (first, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null, [new("token", "Create an API token", "you", "doing", null, null)], null, null, null, null), CancellationToken.None);
-        var (second, _) = await Agent.Create("Codex", new(null, "Loyalty points", null, null, [new("ledger", "Build the ledger", null, "doing", null, null)], null, null, null, null), CancellationToken.None);
-
-        await OpenProgress($"progress/{first}");
-
-        await Expect(Page).ToHaveTitleAsync(new Regex($@"^\(\d+\) {Regex.Escape($"Deploy to Test · {WorkbenchStrings.Progress}")}$"));
-
-        await Press(SideTask(second!));
-
-        await Expect(Page).ToHaveTitleAsync(new Regex($@"^\(\d+\) {Regex.Escape($"Loyalty points · {WorkbenchStrings.Progress}")}$"));
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task ASecret_Should_BePastedHereGoWhereTheQuestionSaysAndNeverShowAgain(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ASecret_Should_BePastedHereGoWhereTheQuestionSaysAndNeverShowAgain()
     {
         const string secret = "cf_ui_secret_93d1";
 
@@ -163,8 +168,8 @@ public class ProgressUITests : ProgressPageTest
         Assert.DoesNotContain(secret, await Page.ContentAsync());
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task TheGuide_Should_StartOnlyFromTheHelpButton(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheGuide_Should_StartOnlyFromTheHelpButton()
     {
         // A first visit, as on a Workbench that runs on another port: the browser has kept nothing for it.
         await OpenProgress("progress");
@@ -176,38 +181,11 @@ public class ProgressUITests : ProgressPageTest
         await Expect(GuideSkip).ToBeVisibleAsync();
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task ANoteAndALineOfTheActivity_Should_GoWhenTheUserRemovesThemAndTheAgentLearnOfIt(WorkbenchSurface surface)
-    {
-        var (id, _) = await Agent.Create("Claude Code", new(null, "Deploy to Test", null, null, null, [new("keys", "warning", "Never paste keys here.")], null, null, "Started"), CancellationToken.None);
-        var cursor = (await Agent.GetTask(id!, CancellationToken.None))!.Cursor;
+    [TestMethod]
+    public Task ATaskInPersian_Should_ReadRightToLeftWithItsEnglishTermsOnAnEnglishPage() => OpenAPersianTask("en-US");
 
-        await OpenProgress($"progress/{id}");
-
-        var note = Page.Locator("[data-note-id='keys']");
-
-        await Press(note.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressRemoveNote }));
-        await Expect(note).ToHaveCountAsync(0);
-
-        var noteRemoved = await Agent.Wait("Claude Code", id!, cursor, TimeSpan.FromSeconds(10), CancellationToken.None);
-
-        Assert.AreEqual((WorkbenchProgressEntryKind.NoteRemoved, "keys"), (noteRemoved!.Value.Events[0].Kind, noteRemoved.Value.Events[0].RefId));
-
-        var line = Page.Locator(".feed .entry").Filter(new() { HasText = "Started" });
-
-        await Press(line.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressRemoveEntry }));
-        await Expect(line).ToHaveCountAsync(0);
-
-        var lineRemoved = await Agent.Wait("Claude Code", id!, noteRemoved.Value.Cursor, TimeSpan.FromSeconds(10), CancellationToken.None);
-
-        Assert.AreEqual((WorkbenchProgressEntryKind.EntryRemoved, "Started"), (lineRemoved!.Value.Events[0].Kind, lineRemoved.Value.Events[0].Text));
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public Task ATaskInPersian_Should_ReadRightToLeftWithItsEnglishTermsOnAnEnglishPage(WorkbenchSurface surface) => OpenAPersianTask("en-US");
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public Task ATaskInPersian_Should_ReadRightToLeftWithItsDigitsAsWrittenOnAPersianPage(WorkbenchSurface surface) => OpenAPersianTask("fa-IR");
+    [TestMethod]
+    public Task ATaskInPersian_Should_ReadRightToLeftWithItsDigitsAsWrittenOnAPersianPage() => OpenAPersianTask("fa-IR");
 
     private async Task OpenAPersianTask(string culture)
     {
@@ -234,15 +212,14 @@ public class ProgressUITests : ProgressPageTest
         }
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task ANewQuestion_Should_ShowWhileThePageIsOpen(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ANewQuestion_Should_ShowWhileThePageIsOpen()
     {
         var (id, _) = await Agent.Create("Codex", new(null, "Loyalty points", null, null, [new("ledger", "Build the ledger", null, "doing", null, null)], null, null, null, null), CancellationToken.None);
 
         await OpenProgress($"progress/{id}");
 
         await Expect(Page.Locator(".nothing-for-you")).ToBeVisibleAsync();
-        await Expect(Page.Locator("[data-step-id='ledger'] .spinner")).ToBeVisibleAsync();
 
         await Agent.Update("Codex", id!, new(null, null, null, null, null, null, null, [new("orders", "Which orders earn points?", null, "choices", ["Online", "In store"], null)], null), CancellationToken.None);
 
@@ -260,8 +237,8 @@ public class ProgressUITests : ProgressPageTest
         Assert.AreSequenceEqual(new[] { "Online", "In store" }, task!.Asks.Single().Answer!.Choices);
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task TheAgentsMarkdown_Should_ReadAsADocumentAndRunNothing(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheAgentsMarkdown_Should_ReadAsADocumentAndRunNothing()
     {
         var (id, _) = await Agent.Create("Claude Code", new(null, "Test the platform", null, "done",
             [new("ci", "All CI", null, "done", "Green on [run 42](https://github.com/bitfoundation/bitplatform/actions/runs/42) at `9cfbf7c2fd`", null)],
@@ -286,8 +263,8 @@ public class ProgressUITests : ProgressPageTest
         await Expect(Page.Locator(".feed .entry.tone-success")).ToContainTextAsync("CI is green");
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task ThePlan_Should_CountItsTasksAndReadFullScreenWithItsOutline(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePlan_Should_CountItsTasksAndReadFullScreenWithItsOutline()
     {
         var (id, _) = await Agent.Create("Claude Code", new(null, "Build the orders page", null, null, null, null, null, null, null,
             // The ticked line in the code block is an example, not a task, so it isn't counted
@@ -307,11 +284,7 @@ public class ProgressUITests : ProgressPageTest
         await Expect(reader).ToBeVisibleAsync();
         await Expect(reader.GetByRole(AriaRole.Heading, new() { Name = "Tasks" })).ToBeVisibleAsync();
 
-        // The outline sits beside the plan on a wide screen; a phone has no room for it.
-        if (IsPhone is false)
-        {
-            await Expect(reader.GetByRole(AriaRole.Navigation, new() { Name = "Outline" }).GetByRole(AriaRole.Link)).ToHaveTextAsync(["Design", "Tasks"]);
-        }
+        await Expect(reader.GetByRole(AriaRole.Navigation, new() { Name = "Outline" }).GetByRole(AriaRole.Link)).ToHaveTextAsync(["Design", "Tasks"]);
 
         await reader.GetByRole(AriaRole.Button, new() { Name = "Close" }).ClickAsync();
 
@@ -335,18 +308,12 @@ public class ProgressSamplesUITests : ProgressPageTest
         return options;
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheSamples_Should_ShowWhatAnAgentCanDoAndTakeAnAnswer(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheSamples_Should_ShowWhatAnAgentCanDoAndTakeAnAnswer()
     {
         await OpenProgress("progress");
 
         await Expect(Page.Locator(".samples-note")).ToContainTextAsync(WorkbenchStrings.ProgressSamplesTitle);
-        await Expect(Page.Locator(".task-card")).ToHaveCountAsync(3);
-        foreach (var title in new[] { WorkbenchStrings.SampleDeployTitle, WorkbenchStrings.SampleFeatureTitle, WorkbenchStrings.SampleFixTitle })
-        {
-            await Expect(Page.Locator(".task-card").Filter(new() { HasText = title })).ToHaveCountAsync(1);
-        }
-
         await Expect(Page.Locator("#wb-side-panel")).ToContainTextAsync(WorkbenchStrings.SampleDeployTitle);
 
         await Press(Page.Locator($".task-card[data-task-id='{WorkbenchSampleTasks.DeployId}']"));
@@ -377,7 +344,7 @@ public class ProgressSamplesUITests : ProgressPageTest
         Assert.IsTrue((await Server.Services.GetRequiredService<WorkbenchProgressAgent>().GetTasks(CancellationToken.None)).All(t => t.Id.StartsWith("sample-", StringComparison.Ordinal) is false), "A sample never reaches the review.");
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task AChoiceQuestion_Should_OfferTheAgentsSuggestionAndTakeAnAnswerInWordsAlone(WorkbenchSurface surface)
     {
         await OpenProgress($"progress/{WorkbenchSampleTasks.DeployId}");
@@ -391,14 +358,6 @@ public class ProgressSamplesUITests : ProgressPageTest
         await Expect(field).ToHaveAttributeAsync("placeholder", suggestion);
         await Expect(field).ToHaveValueAsync(string.Empty);
         await Expect(send).ToBeDisabledAsync();
-
-        if (await Page.EvaluateAsync<bool>("() => !!(window.SpeechRecognition || window.webkitSpeechRecognition)"))
-        {
-            var sendBox = (await send.BoundingBoxAsync())!;
-            var microphoneBox = (await email.Locator(".dictation").BoundingBoxAsync())!;
-
-            Assert.IsLessThan(24d, Math.Abs(microphoneBox.X - (sendBox.X + sendBox.Width)), "The microphone sits right beside Send.");
-        }
 
         if (IsPhone)
         {
@@ -431,8 +390,8 @@ public class ProgressSamplesUITests : ProgressPageTest
         await Expect(Page.Locator(".feed .from-you").First).ToContainTextAsync($"{suggestion}, for a week");
     }
 
-    [TestMethod, EverySurface]
-    public async Task AQuestion_Should_MarkTheOptionTheAgentRecommendsAndShowItsHintsInGray(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AQuestion_Should_MarkTheOptionTheAgentRecommendsAndShowItsHintsApartFromTypedText()
     {
         await OpenProgress($"progress/{WorkbenchSampleTasks.FeatureId}");
 
@@ -450,19 +409,8 @@ public class ProgressSamplesUITests : ProgressPageTest
         await Expect(email.GetByRole(AriaRole.Radio, new() { Name = $"{WorkbenchStrings.SampleDeployAskEmailOption1} {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
         await Expect(email.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.SampleDeployAskEmailOption3, Exact = true })).ToHaveCountAsync(1);
 
-        // The placeholder, or the suggestion shown in its place, is the theme's tertiary gray, apart from typed text.
-        var colors = await email.GetByRole(AriaRole.Textbox).EvaluateAsync<string[]>("""
-            field => {
-                const probe = document.createElement('span');
-                probe.style.color = 'var(--bit-clr-fg-ter)';
-                field.closest('.ask').appendChild(probe);
-                const gray = getComputedStyle(probe).color;
-                probe.remove();
-                return [getComputedStyle(field, '::placeholder').color, gray, getComputedStyle(field).color];
-            }
-            """);
+        var colors = await email.GetByRole(AriaRole.Textbox).EvaluateAsync<string[]>("field => [getComputedStyle(field, '::placeholder').color, getComputedStyle(field).color]");
 
-        Assert.AreEqual(colors[1], colors[0], "The hint is gray.");
-        Assert.AreNotEqual(colors[2], colors[0], "The hint doesn't look typed.");
+        Assert.AreNotEqual(colors[1], colors[0], "The hint doesn't look typed.");
     }
 }

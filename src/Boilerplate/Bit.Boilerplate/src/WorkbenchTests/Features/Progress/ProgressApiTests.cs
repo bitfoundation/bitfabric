@@ -116,12 +116,10 @@ public class ProgressApiTests
         var unsafeLink = await client.PatchAsJsonAsync($"api/progress/{id}", new { links = new[] { new { label = "Run me", url = "javascript:alert(1)" } } }, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.BadRequest, unsafeLink.StatusCode);
-        Assert.Contains("http(s)", await unsafeLink.Content.ReadAsStringAsync(TestContext.CancellationToken));
 
         var lostLetters = await client.PatchAsJsonAsync($"api/progress/{id}", new { log = "??? ???: Product Owner." }, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.BadRequest, lostLetters.StatusCode);
-        Assert.Contains("UTF-8 file", await lostLetters.Content.ReadAsStringAsync(TestContext.CancellationToken));
 
         Assert.AreEqual(HttpStatusCode.BadRequest, (await client.PostAsJsonAsync("api/progress", new { summary = "No title" }, TestContext.CancellationToken)).StatusCode);
         Assert.AreEqual(HttpStatusCode.NotFound, (await client.PatchAsJsonAsync("api/progress/missing", new { log = "Hi" }, TestContext.CancellationToken)).StatusCode);

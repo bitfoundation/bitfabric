@@ -5,8 +5,8 @@ namespace Boilerplate.WorkbenchTests.Features.Chrome;
 [TestClass, TestCategory("UITest")]
 public class ChromeHitTargetsUITests : AppViewPageTest
 {
-    [TestMethod, OnDesktops]
-    public async Task EveryLinkAndButtonOfTheNavPanelAndTheAccountMenu_Should_BeWhatAClickOnItReaches(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task EveryLinkAndButtonOfTheNavPanelAndTheAccountMenu_Should_BeWhatAClickOnItReaches()
     {
         foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
         {

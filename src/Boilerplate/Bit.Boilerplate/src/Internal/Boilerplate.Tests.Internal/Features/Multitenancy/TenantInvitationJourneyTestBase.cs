@@ -5,8 +5,9 @@ using Boilerplate.Server.Api.Resources;
 namespace Boilerplate.Tests.Internal.Features.Multitenancy;
 
 /// <summary>
-/// The invitation journey against the AdminPanel deployment, run once per platform the invitee can be on. The only
-/// thing that differs between them is how the invitee's app receives the mailed link.
+/// The mailed invitation against the AdminPanel deployment, run once per platform the invitee can be on: how the
+/// invitee's app receives the link is what differs between them. The rest of the journey - the mail in the invitee's
+/// language, the dashboard it opens, leaving - is src/Tests' TenantInvitation.
 /// </summary>
 public abstract class TenantInvitationJourneyTestBase : AppTestBase
 {
@@ -21,7 +22,7 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
     protected abstract Task OpenInvitationLink(IPage page, string invitationLink);
 
     [TestMethod]
-    public async Task InvitedUser_Should_JoinE2ETenantFromPersianInvitation_ThenLeave()
+    public async Task InvitedUser_Should_JoinTheTenantFromTheMailedLink()
     {
         var globalApiClient = await DeployedApiClientProvider.GetGlobalApiClient(TestContext.CancellationToken);
         var mcp = globalApiClient.McpClient!;
@@ -61,15 +62,9 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
 
             var invitation = await mcp.WaitForHangfireJob(aUserToBeInvitedEmail, hangfireJobIdsRelatedToInviteesEmailAddress, TestContext.CancellationToken);
 
-            var body = invitation.DecodedArguments();
-            Assert.Contains(AppStrings.ResourceManager.GetString(nameof(AppStrings.Invite), faCulture)!, body, "The Hangfire job for the invitation must carry the Persian copy.");
-            Assert.Contains("lang=\"fa-IR\"", body, "The invitation must declare fa-IR.");
             var invitationButton = ApiStrings.ResourceManager.GetString(nameof(ApiStrings.TenantInvitationButton), faCulture)!;
-            Assert.Contains(invitationButton, body, "The invitation body must be rendered in the recipient's Persian session culture.");
-
             var invitationLink = invitation.LinkOf(invitationButton);
             Assert.IsNotNull(invitationLink, "The invitation has no button.");
-            Assert.AreEqual(PageUrls.ManageMyTenants, new Uri(invitationLink).AbsolutePath, "The invitation has to lead to the page that accepts it, not to the home page.");
 
             // Parked off the route the link opens, so that the link being what opened the app stays observable.
             await adminPanelAppForToBeInvitedUser.GoToInApp(PageUrls.Settings);
@@ -77,15 +72,7 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
             await OpenInvitationLink(adminPanelAppForToBeInvitedUser, invitationLink);
             await AcceptInvitation(adminPanelAppForToBeInvitedUser, e2eTenantName, tenantDisplayName, faCulture);
 
-            await AssertUserInTenantUsersList(tenantAdminBrowser, aUserToBeInvitedEmail, shouldExist: true);
-
-            await AssertDashboardAccessible(adminPanelAppForToBeInvitedUser, accessible: true, faCulture);
-
-            await LeaveTenant(adminPanelAppForToBeInvitedUser, aUserToBeInvitedEmail, faCulture, mcp);
-
-            await AssertDashboardAccessible(adminPanelAppForToBeInvitedUser, accessible: false, faCulture);
-
-            await AssertUserInTenantUsersList(tenantAdminBrowser, aUserToBeInvitedEmail, shouldExist: false);
+            await AssertUserInTenantUsersList(tenantAdminBrowser, aUserToBeInvitedEmail);
         }
         finally
         {
@@ -161,49 +148,14 @@ public abstract class TenantInvitationJourneyTestBase : AppTestBase
             .ToHaveCountAsync(0);
     }
 
-    private async Task LeaveTenant(IPage page, string email, CultureInfo faCulture, McpClient mcp)
-    {
-        await page.GoToInApp(PageUrls.ManageMyTenants, "fa-IR");
-
-        var leave = Localized(nameof(AppStrings.LeaveTenant), faCulture);
-        var yes = AppStrings.ResourceManager.GetString(nameof(AppStrings.DialogOkText), faCulture)!;
-        await page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(leave, AppStrings.LeaveTenant) }).ClickAsync();
-
-        var mailedBefore = await mcp.HangfireJobIds(email, TestContext.CancellationToken);
-        await page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(yes, AppStrings.DialogOkText) }).ClickAsync();
-        await FillElevatedAccessIfPrompted(page, email, mailedBefore, mcp);
-
-        var accept = Localized(nameof(AppStrings.AcceptInvitation), faCulture);
-        await Expect(page.GetByRole(AriaRole.Button, new() { NameRegex = LocalizedButton(accept, AppStrings.AcceptInvitation) }))
-            .ToBeVisibleAsync();
-    }
-
-    private async Task AssertUserInTenantUsersList(IPage page, string email, bool shouldExist)
+    private async Task AssertUserInTenantUsersList(IPage page, string email)
     {
         await page.GoToInApp(PageUrls.Users);
         await page.GetByPlaceholder(AppStrings.SearchUsersPlaceholder).FillAsync(email);
 
         await page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Refresh, Exact = true }).ClickAsync();
 
-        var userItem = page.GetByRole(AriaRole.Option).Filter(new() { HasText = email });
-        if (shouldExist)
-        {
-            await Expect(userItem.First).ToBeVisibleAsync();
-        }
-        else
-        {
-            await Expect(page.GetByText(string.Format(AppStrings.NothingMatchesSearch, email))).ToBeVisibleAsync();
-            await Expect(userItem).ToHaveCountAsync(0);
-        }
-    }
-
-    private async Task AssertDashboardAccessible(IPage page, bool accessible, CultureInfo faCulture)
-    {
-        await page.GoToInApp(PageUrls.Dashboard, "fa-IR");
-
-        var expected = Localized(accessible ? nameof(AppStrings.DashboardPageTitle) : nameof(AppStrings.NotAuthorizedPageTitle), faCulture);
-        var english = accessible ? AppStrings.DashboardPageTitle : AppStrings.NotAuthorizedPageTitle;
-        await Expect(page).ToHaveTitleAsync(new Regex($"{Regex.Escape(expected)}|{Regex.Escape(english)}"));
+        await Expect(page.GetByRole(AriaRole.Option).Filter(new() { HasText = email }).First).ToBeVisibleAsync();
     }
 
     /// <summary>

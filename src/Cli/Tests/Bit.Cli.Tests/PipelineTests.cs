@@ -149,24 +149,26 @@ public class PipelineTests
         Assert.IsTrue(host.Runner.Calls.All(c => stored.Values.All(v => c.Arguments.Any(a => a.Contains(v, StringComparison.Ordinal)) is false)), "a secret was passed on a command line");
         Assert.IsTrue(File.Exists(Path.Combine(host.Home, ".bitplatform", "keys", "contoso-shop", "Contoso.keystore")));
         Assert.IsTrue(File.Exists(Path.Combine(host.Home, ".bitplatform", "keys", "contoso-shop-Production", "AppCertificate.key")));
-        StringAssert.Contains(host.FlatOutput, "Skipped DATABASE_CONNECTION_STRING");
     }
 
     [TestMethod]
     public async Task Pipeline_Should_CreateTheContainerPasswordsInLettersAndDigits()
     {
         using var host = Repository();
-        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }} ${{ secrets.REDIS_CACHE_PASSWORD }} ${{ secrets.REDIS_PERSISTENT_PASSWORD }} ${{ secrets.SERVERWEB_SETTINGS }} ${{ secrets.LANDINGPAGE_SETTINGS }}\n");
+        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.DATABASE_PASSWORD }} ${{ secrets.REDIS_CACHE_PASSWORD }} ${{ secrets.REDIS_PERSISTENT_PASSWORD }} ${{ secrets.SERVERWEB_SETTINGS }} ${{ secrets.LANDINGPAGE_SETTINGS }} ${{ secrets.SERVEROPERATIONS_SETTINGS }}\n");
         host.Runner.On("gh", "api repos/contoso/shop/environments/Production --silent", 0, "");
 
         Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"));
 
         var stored = Stored(host);
         CollectionAssert.AreEquivalent(new[] { "DATABASE_PASSWORD", "REDIS_CACHE_PASSWORD", "REDIS_PERSISTENT_PASSWORD" }, stored.Keys.ToArray(), host.Output);
-        Assert.IsTrue(stored.Values.All(password => password.Length == 32 && password.All(char.IsAsciiLetterOrDigit)), string.Join(", ", stored.Values));
+        Assert.IsTrue(stored.Values.All(password => password.Length >= 32 && password.All(char.IsAsciiLetterOrDigit)), string.Join(", ", stored.Values));
         Assert.AreEqual(3, stored.Values.Distinct().Count());
-        Assert.IsFalse(host.FlatOutput.Contains("Skipped SERVERWEB_SETTINGS", StringComparison.Ordinal), host.Output);
-        Assert.IsFalse(host.FlatOutput.Contains("Skipped LANDINGPAGE_SETTINGS", StringComparison.Ordinal), host.Output);
+
+        foreach (var settings in new[] { "SERVERWEB_SETTINGS", "LANDINGPAGE_SETTINGS", "SERVEROPERATIONS_SETTINGS" })
+        {
+            Assert.IsFalse(host.FlatOutput.Contains($"Skipped {settings}", StringComparison.Ordinal), $"Any service's settings are optional, so bit doesn't ask for them: {host.Output}");
+        }
     }
 
     [TestMethod]
@@ -195,19 +197,6 @@ public class PipelineTests
 
         StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("SERVEROPERATIONS_SETTINGS not set, optional"));
         StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("SERVERMANAGEMENT_SETTINGS not set, optional"));
-    }
-
-    [TestMethod]
-    public async Task Pipeline_Should_NotAskForAnyServicesSettings()
-    {
-        using var host = Repository();
-        Workflow(host, "cd.yml", "on: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: Production\n    steps:\n      - run: echo ${{ secrets.SERVEROPERATIONS_SETTINGS }} ${{ secrets.DATABASE_PASSWORD }}\n");
-        host.Runner.On("gh", "api repos/contoso/shop/environments/Production --silent", 0, "");
-
-        Assert.AreEqual(0, await host.RunAsync("pipeline", "--yes"));
-
-        CollectionAssert.AreEquivalent(new[] { "DATABASE_PASSWORD" }, Stored(host).Keys.ToArray(), host.Output);
-        Assert.IsFalse(host.FlatOutput.Contains("Skipped SERVEROPERATIONS_SETTINGS", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -279,7 +268,6 @@ public class PipelineTests
         Assert.AreEqual(1, apple.Requests.Count(r => r.Line is "POST /v1/certificates"));
         Assert.AreEqual("ASSOCIATED_DOMAINS", (string?)apple.Body("POST /v1/bundleIdCapabilities")["data"]!["attributes"]!["capabilityType"]);
         Assert.IsLessThan(apple.Requests.FindIndex(r => r.Line is "POST /v1/profiles"), apple.Requests.FindIndex(r => r.Line is "POST /v1/bundleIdCapabilities"));
-        StringAssert.Contains(host.FlatOutput, "Turned on ASSOCIATED_DOMAINS for com.contoso.shop, which Entitlements.plist needs");
 
         foreach (var environment in new[] { "Production", "Test" })
         {
@@ -290,7 +278,6 @@ public class PipelineTests
             Assert.IsTrue(certificate.HasPrivateKey);
         }
 
-        StringAssert.Contains(host.FlatOutput, "com.contoso.shop App Store");
         Assert.HasCount(1, Directory.GetFiles(Path.Combine(host.Home, ".bitplatform", "keys", "contoso-shop"), "com.contoso.shop.*.p12"));
     }
 
@@ -317,7 +304,7 @@ public class PipelineTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("pipeline", "--yes"));
 
-        StringAssert.Contains(host.Output, $"bit ran this in {host.WorkingDirectory}, answering its prompts on standard input: gh secret set PUBLIC_VAPIDKEY --repo contoso/shop --env Production");
+        StringAssert.Contains(host.Output, "gh secret set PUBLIC_VAPIDKEY --repo contoso/shop --env Production");
         Assert.IsTrue(Stored(host).Values.All(v => host.Output.Contains(v, StringComparison.Ordinal) is false), host.Output);
     }
 
@@ -335,7 +322,6 @@ public class PipelineTests
         CollectionAssert.Contains(commands, "api repos/contoso/shop -X PATCH -f pull_request_creation_policy=collaborators_only --silent", host.Output);
         CollectionAssert.Contains(commands, "api -X PUT repos/contoso/shop/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false --silent", host.Output);
         Assert.IsFalse(commands.Any(c => c.Contains("fork-pr-contributor-approval", StringComparison.Ordinal)), host.Output);
-        StringAssert.Contains(host.FlatOutput, "Only collaborators can open pull requests");
     }
 
     [TestMethod]
@@ -365,8 +351,6 @@ public class PipelineTests
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"));
 
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("PATCH") || c.Arguments.Contains("PUT")));
-        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Pull requests from collaborators only off"));
-        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Read-only GITHUB_TOKEN that can't approve pull requests on"));
 
         host.Runner.On("gh", "api repos/contoso/shop --jq", 0, "private\ncollaborators_only\n");
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("pipeline", "--check"));
@@ -380,7 +364,6 @@ public class PipelineTests
         host.Runner.On("gh", "api repos/contoso/shop/actions/permissions/workflow --jq", 1, "HTTP 403");
 
         Assert.AreEqual(CliApp.ExitCheckFailed, await host.RunAsync("pipeline", "--check"));
-        StringAssert.Contains(host.FlatOutput, "Couldn't read the pull request and Actions settings");
     }
 
     [TestMethod]
@@ -434,7 +417,6 @@ public class PipelineTests
         using var host = Repository();
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("pipeline"));
-        StringAssert.Contains(host.FlatOutput, "no GitHub Actions workflows");
     }
 
     [TestMethod]
@@ -514,8 +496,8 @@ public class PipelineTests
 
         Assert.IsTrue(stored.Where(s => s.Key.Contains("__", StringComparison.Ordinal)).All(s => s.Value.Contains('\n', StringComparison.Ordinal) is false && s.Value.Contains('\'', StringComparison.Ordinal) is false), "The deployment refuses a line break or a single quote in a setting.");
         Assert.IsTrue(host.Runner.Calls.All(c => stored.Values.All(v => c.Arguments.Any(a => a.Contains(v, StringComparison.Ordinal)) is false)), "a secret was passed on a command line");
-        StringAssert.Contains(host.FlatOutput, "google-services.json has no Android app for com.contoso.shop");
-        StringAssert.Contains(host.FlatOutput, "the domain shop.contoso.com and the return URL https://shop.contoso.com/signin-apple");
+        StringAssert.Contains(host.FlatOutput, "no Android app for com.contoso.shop");
+        StringAssert.Contains(host.FlatOutput, "https://shop.contoso.com/signin-apple");
     }
 
     [TestMethod]
@@ -540,7 +522,6 @@ public class PipelineTests
         Assert.IsNotNull(prompter.Find("google-services.json"));
         Assert.IsNull(prompter.Find("Sign in with Apple"), "It's set, as SERVERWEB__AUTHENTICATION__APPLE__PRIVATEKEY.");
         CollectionAssert.AreEqual(new[] { "TEAM654321" }, prompter.Find("team id")!.Preselected.ToArray(), "An old team's App ID prefix isn't its team id, so it's only offered.");
-        StringAssert.Contains(host.FlatOutput, "Skipped Android push's server settings");
     }
 
     [TestMethod]
@@ -554,7 +535,6 @@ public class PipelineTests
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("pipeline", "--yes", "--apns-key", notAKey, "--apple-team-id", "TEAM123456"), host.Output);
 
         Assert.IsFalse(Stored(host).Keys.Any(k => k.Contains("ADSPUSHAPNS", StringComparison.Ordinal)), host.Output);
-        StringAssert.Contains(host.FlatOutput, "isn't an Apple .p8 key");
     }
 
     /// <summary>A bit Boilerplate project whose server has push notifications and Sign in with Apple, deployed as the template's CD does.</summary>

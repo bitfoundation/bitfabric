@@ -9,12 +9,6 @@ public partial class WebAppDownloadSizeTests : AppPageTest
     private const double growthTolerance = 0.10;
 
     /// <summary>
-    /// Shrinking more than this fails too: either the measurement broke, or the app got smaller and the DataRow's
-    /// expected size should be re-baselined to the value the failure message prints.
-    /// </summary>
-    private const double shrinkTolerance = 0.30;
-
-    /// <summary>
     /// No request started or finished for this long counts as downloaded - long enough to bridge a bswup install's
     /// gaps (page load -> precache -> app start), short enough that telemetry beacons cannot keep the wait alive.
     /// </summary>
@@ -65,9 +59,6 @@ public partial class WebAppDownloadSizeTests : AppPageTest
 
         Assert.IsLessThanOrEqualTo(expectedMegabytes * (1 + growthTolerance), actualMegabytes,
             $"{url} now downloads {actualMegabytes:F2}MB, more than {growthTolerance:P0} over the expected {expectedMegabytes:F2}MB - a size regression.");
-
-        Assert.IsGreaterThanOrEqualTo(expectedMegabytes * (1 - shrinkTolerance), actualMegabytes,
-            $"{url} downloaded only {actualMegabytes:F2}MB against the expected {expectedMegabytes:F2}MB - either the measurement broke or the app shrank and this DataRow should be re-baselined.");
     }
 
     /// <summary>

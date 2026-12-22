@@ -11,31 +11,20 @@ public class ReviewInviteTests
     public TestContext TestContext { get; set; } = default!;
 
     [TestMethod]
-    public async Task TheInvite_Should_GiveThisMachineTheKeysQueryString()
-    {
-        var server = await WorkbenchTestsInitializer.SharedServer;
-        using var client = server.CreateClient();
-
-        var invite = await client.GetFromJsonAsync<JsonObject>("api/review/invite", TestContext.CancellationToken);
-
-        Assert.IsNotNull(invite);
-
-        var query = invite["query"];
-
-        Assert.IsNotNull(query);
-        Assert.AreEqual($"{WorkbenchReviewers.QueryName}={WorkbenchReviewers.Key}", query.GetValue<string>());
-    }
-
-    [TestMethod]
     [DataRow(true)]
     [DataRow(false)]
     public async Task AnInviteLink_Should_LeaveTheAddressAndSetTheCookieOnlyForTheRightKey(bool isRightKey)
     {
         var server = await WorkbenchTestsInitializer.SharedServer;
+        using var local = server.CreateClient();
         using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false }) { BaseAddress = server.Address };
 
-        var key = isRightKey ? WorkbenchReviewers.Key : new string('0', 48);
-        using var request = WorkbenchTestServer.Remote(HttpMethod.Get, $"pages/buildings?{WorkbenchReviewers.QueryName}={key}&theme=dark");
+        // The right key's query is the one this machine hands out for the link.
+        var invite = isRightKey
+            ? (await local.GetFromJsonAsync<JsonObject>("api/review/invite", TestContext.CancellationToken))!["query"]!.GetValue<string>()
+            : $"{WorkbenchReviewers.QueryName}={new string('0', 48)}";
+
+        using var request = WorkbenchTestServer.Remote(HttpMethod.Get, $"pages/buildings?{invite}&theme=dark");
         using var response = await client.SendAsync(request, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
@@ -113,16 +102,5 @@ public class ReviewInviteTests
         var pages = await server.Agent.GetPages(TestContext.CancellationToken);
 
         Assert.AreNotEqual<WorkbenchPageStatus?>(WorkbenchPageStatus.Built, pages.TryGetValue("assistant", out var page) ? page.Status : null);
-    }
-
-    [TestMethod]
-    public async Task AVisitorWithoutAnInvite_Should_StillKeepTheirCommentsInTheirTab()
-    {
-        var server = await WorkbenchTestsInitializer.SharedServer;
-
-        await using var visitor = await WorkbenchTestReviewer.Open(server, isLocal: false, name: "Visitor");
-
-        Assert.IsFalse(visitor.Session.SavesComments);
-        Assert.IsFalse(visitor.Session.IsInvitedReviewer);
     }
 }

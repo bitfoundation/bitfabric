@@ -167,25 +167,7 @@ public class WaitlistTests
 
     /// <summary>
     /// On Blazor Server, which runs a first visit under Blazor Auto, the form calls the service itself rather than the
-    /// endpoints, and gets the same allowance.
-    /// </summary>
-    [TestMethod]
-    public async Task OneVisitor_OnBlazorServer_Should_GetFiveTriesInTenMinutes()
-    {
-        await using var scope = server.Services.CreateAsyncScope();
-        var form = DirectForm(scope, NextVisitor());
-
-        for (var i = 0; i < 5; i++)
-        {
-            await form.JoinAsync(new() { Site = site!.Key, Email = $"circuit{i}@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default);
-        }
-
-        var refused = await Assert.ThrowsExactlyAsync<WaitlistException>(() => form.JoinAsync(new() { Site = site!.Key, Email = "circuit5@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default));
-        Assert.AreEqual(LandingStrings.WaitlistTooManyRequests, refused.Message);
-    }
-
-    /// <summary>
-    /// The endpoints and Blazor Server take from one allowance: an address that uses both still gets five tries.
+    /// endpoints, and both take from one allowance: an address that uses both still gets five tries.
     /// </summary>
     [TestMethod]
     public async Task OneVisitor_OnBothPaths_Should_GetFiveTriesInTenMinutes()
@@ -206,7 +188,8 @@ public class WaitlistTests
             await form.JoinAsync(new() { Site = site!.Key, Email = $"both{i}@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default);
         }
 
-        await Assert.ThrowsExactlyAsync<WaitlistException>(() => form.JoinAsync(new() { Site = site!.Key, Email = "both5@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default));
+        var refusedOnTheCircuit = await Assert.ThrowsExactlyAsync<WaitlistException>(() => form.JoinAsync(new() { Site = site!.Key, Email = "both5@example.com", Culture = "en-US", ElapsedMilliseconds = 4000 }, default));
+        Assert.AreEqual(LandingStrings.WaitlistTooManyRequests, refusedOnTheCircuit.Message);
 
         using var refused = await Join("both6@example.com", visitor);
         Assert.AreEqual(HttpStatusCode.TooManyRequests, refused.StatusCode);

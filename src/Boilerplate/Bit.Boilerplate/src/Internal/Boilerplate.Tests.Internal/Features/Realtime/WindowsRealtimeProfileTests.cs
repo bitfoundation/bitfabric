@@ -3,9 +3,8 @@ using Boilerplate.Tests.Internal.Infrastructure.Services;
 namespace Boilerplate.Tests.Internal.Features.Realtime;
 
 /// <summary>
-/// The Windows app and a browser session of the same user, in both directions: whichever of them uploads, the other's
-/// header has to change with no reload. Not parallelized: every Client.Windows app answers on the same CDP port (See
-/// WindowsSmokeTests).
+/// The Windows app and a browser session of the same user: the app uploads, and the browser's header has to change with
+/// no reload. Not parallelized: every Client.Windows app answers on the same CDP port (See WindowsSmokeTests).
 /// </summary>
 [TestClass, TestCategory(TestCategories.Windows), DoNotParallelize, Retry(2)]
 public partial class WindowsRealtimeProfileTests : RealtimeProfileTestsBase
@@ -16,17 +15,8 @@ public partial class WindowsRealtimeProfileTests : RealtimeProfileTestsBase
     [DataRow(App.Todo, DisplayName = "Todo")]
     [DataRow(App.AdminPanel, DisplayName = "AdminPanel")]
     [DataRow(App.Sales, DisplayName = "Sales")]
-    public async Task AProfileImageChangedInTheBrowser_Should_ShowInTheWindowsAppAtOnce(App app)
-    {
-        await AProfileImageChange_Should_ReachTheUsersOtherSession(app, theAppUploads: false);
-    }
-
-    [TestMethod]
-    [DataRow(App.Todo, DisplayName = "Todo")]
-    [DataRow(App.AdminPanel, DisplayName = "AdminPanel")]
-    [DataRow(App.Sales, DisplayName = "Sales")]
     public async Task AProfileImageChangedInTheWindowsApp_Should_ShowInTheBrowserAtOnce(App app)
     {
-        await AProfileImageChange_Should_ReachTheUsersOtherSession(app, theAppUploads: true);
+        await AProfileImageChangedInTheApp_Should_ReachTheUsersBrowserSession(app);
     }
 }

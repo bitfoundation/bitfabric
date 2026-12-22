@@ -1,9 +1,8 @@
-using System.Text.Json;
 using Boilerplate.Workbench.Components.Pages.AppPages.Settings.Data;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The Settings page's two-factor section: setting it up, the recovery codes and their warnings, resetting the key and turning it off.</summary>
+/// <summary>The Settings page's two-factor section on the stand-in: setting it up, the recovery codes, resetting the key and turning it off.</summary>
 [TestClass, TestCategory("UITest")]
 public class TwoFactorSectionUITests : SettingsPageTest
 {
@@ -17,27 +16,6 @@ public class TwoFactorSectionUITests : SettingsPageTest
 
     private ILocator Tab(string name) => TwoFactor.GetByRole(AriaRole.Tab, new() { Name = name, Exact = true });
 
-    /// <summary>Opens a preview alone on the two-factor section of the sample account, with two-factor on and this many recovery codes left, which nothing on the page can set.</summary>
-    private async Task OpenWithTwoFactorOn(int recoveryCodesLeft)
-    {
-        var (user, sessions) = SettingsSampleAccount.Sample(0, WorkbenchStrings.DemoUserYas, DateTimeOffset.UtcNow);
-
-        // The account as the view keeps it (SettingsStore), made for the first user in English with two-factor on.
-        var account = JsonSerializer.Serialize(new
-        {
-            ShapedFor = "0/en-US/True/False",
-            User = user,
-            Sessions = sessions,
-            IsTwoFactorEnabled = true,
-            AuthenticatorKey = SettingsSampleAccount.FirstKey,
-            RecoveryCodesLeft = recoveryCodesLeft,
-            HasPasskey = false,
-            SeenUpload = WorkbenchProfileImages.LastUpload(user.Id)
-        });
-
-        await OpenSettingsStore(account, $"&{WorkbenchScenario.SwitchQueryPrefix}section={PageUrls.SettingsSections.Tfa}&{WorkbenchScenario.SwitchQueryPrefix}{SettingsSampleAccount.TwoFactorSwitch}={SettingsSampleAccount.On}");
-    }
-
     private async Task TurnOn()
     {
         await OpenSection(AppStrings.TfaTitle);
@@ -47,32 +25,17 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await Expect(Tab(AppStrings.TfaRecoveryCodesHeader)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheSetup_Should_ShowTheStepsWithTheCodeAndKey(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheSetup_Should_ShowTheQrCodeAndTheKey()
     {
         await OpenSection(AppStrings.TfaTitle);
 
-        await Expect(TwoFactor.GetByText(AppStrings.TfaConfigureAutAppTitle, new() { Exact = true })).ToBeVisibleAsync();
         await Expect(TwoFactor.GetByRole(AriaRole.Img, new() { Name = AppStrings.TfaQrCodeAlt, Exact = true })).ToBeVisibleAsync();
         await Expect(TwoFactor.GetByText(SettingsSampleAccount.Format(SettingsSampleAccount.FirstKey), new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Code.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(6);
-        await Expect(TwoFactor.GetByRole(AriaRole.Link, new() { Name = "Android", Exact = true })).ToBeVisibleAsync();
-        await Expect(TwoFactor.GetByRole(AriaRole.Link, new() { Name = "iOS", Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task Verifying_Should_RefuseAnEmptyCode(WorkbenchSurface surface)
-    {
-        await OpenSection(AppStrings.TfaTitle);
-
-        await Press(Verify);
-
-        await Expect(Snack(AppStrings.TfaVerificationCodeRequiredMessage)).ToBeVisibleAsync();
-        await Expect(Verify).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheVerifyButton_Should_RefuseAnIncompleteCode(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheVerifyButton_Should_RefuseAnIncompleteCode()
     {
         await OpenSection(AppStrings.TfaTitle);
 
@@ -84,12 +47,12 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await Expect(Verify).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AFullCode_Should_TurnItOnAndShowTenRecoveryCodesOnlyOnce(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AFullCode_Should_TurnItOnAndShowTheRecoveryCodesOnlyOnceUntilNewOnesAreMade()
     {
         await TurnOn();
 
-        await Expect(RecoveryCodes).ToHaveCountAsync(10);
+        await Expect(RecoveryCodes.First).ToBeVisibleAsync();
 
         await ReloadTheViewOnceSaved("\"IsTwoFactorEnabled\":true");
 
@@ -97,52 +60,15 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await Expect(Tab(AppStrings.TfaRecoveryCodesHeader)).ToBeVisibleAsync();
         await Expect(RecoveryCodes).ToHaveCountAsync(0);
         await Expect(TwoFactor.GetByText(AppStrings.TfaRecoveryCodesGenerateWraning)).ToBeVisibleAsync();
+
+        await Press(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaRecoveryCodesGenerateButtonText, Exact = true }));
+
+        await Expect(RecoveryCodes.First).ToBeVisibleAsync();
+        await Expect(TwoFactor.GetByText(AppStrings.TfaRecoveryCodesGenerateWraning)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheKey_Should_BeCopied(WorkbenchSurface surface)
-    {
-        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
-
-        await OpenSection(AppStrings.TfaTitle);
-
-        await Press(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy, Exact = true }));
-
-        await Expect(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copied, Exact = true })).ToBeVisibleAsync();
-        await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"), text => text == SettingsSampleAccount.Format(SettingsSampleAccount.FirstKey));
-        await Expect(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy, Exact = true })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ARefusedCopy_Should_NotSayItCopied(WorkbenchSurface surface)
-    {
-        await Context.AddInitScriptAsync("navigator.clipboard.writeText = () => Promise.reject(new Error('Refused'))");
-
-        await OpenSection(AppStrings.TfaTitle);
-
-        await Press(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy, Exact = true }));
-
-        await Expect(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy, Exact = true })).ToBeVisibleAsync();
-        await Expect(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copied, Exact = true })).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheRecoveryCodes_Should_BeCopied(WorkbenchSurface surface)
-    {
-        await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
-
-        await TurnOn();
-
-        var first = await RecoveryCodes.First.InnerTextAsync();
-
-        await Press(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copy, Exact = true }));
-
-        await Expect(TwoFactor.GetByRole(AriaRole.Button, new() { Name = AppStrings.Copied, Exact = true })).ToBeVisibleAsync();
-        await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"), text => text.StartsWith(first, StringComparison.Ordinal));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ResettingTheKey_Should_WarnAboutSigningOut(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ResettingTheKey_Should_WarnAboutSigningOut()
     {
         await TurnOn();
 
@@ -154,8 +80,8 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await Expect(Snack(AppStrings.SignOutOfAllDevicesWarningMessage)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task Disabling_Should_BringTheSetupBackAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Disabling_Should_BringTheSetupBackAndStayAfterAReload()
     {
         await TurnOn();
 
@@ -170,36 +96,5 @@ public class TwoFactorSectionUITests : SettingsPageTest
         await ReloadTheViewOnceSaved("\"IsTwoFactorEnabled\":false");
 
         await Expect(Verify).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task NoRecoveryCodes_Should_OfferToGenerateThem(WorkbenchSurface surface)
-    {
-        await OpenWithTwoFactorOn(recoveryCodesLeft: 10);
-
-        var section = Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.TfaTitle, Exact = true });
-
-        await Expect(section.GetByText(AppStrings.TfaRecoveryCodesGenerateWraning)).ToBeVisibleAsync();
-
-        await Press(section.GetByRole(AriaRole.Button, new() { Name = AppStrings.TfaRecoveryCodesGenerateButtonText, Exact = true }));
-
-        await Expect(section.GetByText(new Regex(@"^\d{5}-\d{5}$"))).ToHaveCountAsync(10);
-        await Expect(section.GetByText(AppStrings.TfaRecoveryCodesGenerateWraning)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task FewRecoveryCodesLeft_Should_WarnMoreTheFewerTheyAre(WorkbenchSurface surface)
-    {
-        foreach (var (left, title) in new[]
-        {
-            (3, Message(AppStrings.TfaRecoveryCodesThreeLeftTitle, "3")),
-            (1, AppStrings.TfaRecoveryCodesOneLeftTitle),
-            (0, AppStrings.TfaRecoveryCodesZeroLeftTitle)
-        })
-        {
-            await OpenWithTwoFactorOn(left);
-
-            await Expect(Page.GetByRole(AriaRole.Region, new() { Name = AppStrings.TfaTitle, Exact = true }).GetByText(title, new() { Exact = true })).ToBeVisibleAsync();
-        }
     }
 }

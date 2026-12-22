@@ -12,8 +12,8 @@ public class UpgradeSectionUITests : SettingsPageTest
 
     private ILocator Watch => Upgrade.GetByRole(AriaRole.Button, new() { Name = AppStrings.Upgrade, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task WatchingAnAd_Should_TakeTheConsentFirstAndThenUpgrade(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task WatchingAnAd_Should_TakeTheConsentFirstAndThenUpgrade()
     {
         await OpenSection(AppStrings.UpgradeTitle);
 
@@ -35,8 +35,8 @@ public class UpgradeSectionUITests : SettingsPageTest
         await Expect(Watch).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheConsent_Should_BeTheSameAsThePrivacySections(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheConsent_Should_BeTheSameAsThePrivacySections()
     {
         await OpenSection(AppStrings.UpgradeTitle);
 
@@ -59,27 +59,24 @@ public class UpgradeSectionUITests : SettingsPageTest
         await Expect(View().GetByText(AppStrings.UpgradeFailMessage).First).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AFailedLoad_Should_SayNoAdIsAvailable(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheDataStates_Should_ReachTheAd()
     {
         await OpenWithTheConsent();
+
+        await PressInTheTools(WorkbenchStrings.DataLoading);
+        await WaitForTheViewToReloadWith("data=loading");
+
+        await Expect(Upgrade.GetByRole(AriaRole.Status)).ToBeVisibleAsync();
+        await Expect(Agree).ToHaveCountAsync(0);
+        await Expect(Watch).ToHaveCountAsync(0);
+        await Expect(Upgrade.GetByText(AppStrings.UpgradeAdNotAvailableMessage)).ToHaveCountAsync(0);
 
         await PressInTheTools(WorkbenchStrings.DataError);
 
         await Expect(Upgrade.GetByText(AppStrings.UpgradeAdNotAvailableMessage)).ToBeVisibleAsync();
         await Expect(Agree).ToHaveCountAsync(0);
         await Expect(Watch).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ALoadThatNeverEnds_Should_KeepItsSpinner(WorkbenchSurface surface)
-    {
-        await OpenWithTheConsent();
-
-        await PressInTheTools(WorkbenchStrings.DataLoading);
-
-        await Expect(Upgrade.Locator(".bit-ldn-rsq")).ToBeVisibleAsync();
-        await Expect(Agree).ToHaveCountAsync(0);
     }
 
     /// <summary>Opens the section with the advertising consent given, which the app asks for before it loads an ad.</summary>

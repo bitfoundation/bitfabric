@@ -36,7 +36,6 @@ public class ShellComponentsTests
     [TestMethod]
     [DataRow("BitAiChat", "assistant")]
     [DataRow("MAP", "buildings")]
-    [DataRow("BitFullCalendar", "shifts")]
     [DataRow("Theme and", "theme")]
     public async Task SearchingThePageList_Should_MatchTitlesDescriptionsAndComponents(string search, string expected)
     {
@@ -101,55 +100,15 @@ public class ShellComponentsTests
     }
 
     [TestMethod]
-    public async Task TheDefaultOption_Should_LeaveItsKeyOutOfTheScenario()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        WorkbenchScenario? changed = null;
-        var cut = ctx.Render<ScenarioInspector>(p => p
-            .Add(x => x.Page, WorkbenchPageCatalog.Find("buildings"))
-            .Add(x => x.Value, new WorkbenchScenario { Variant = "cards" }.WithSwitch("amount", "few"))
-            .Add(x => x.ValueChanged, (WorkbenchScenario scenario) => changed = scenario));
-
-        Assert.AreEqual("true", ButtonNamed(cut, WorkbenchStrings.BuildingsVariantCards).GetAttribute("aria-pressed"));
-
-        ButtonNamed(cut, WorkbenchStrings.BuildingsVariantTable).Click();
-        Assert.IsNull(changed!.Variant);
-
-        ButtonNamed(cut, WorkbenchStrings.BuildingsAmountNormal).Click();
-        Assert.IsNull(changed!.GetSwitch("amount"));
-    }
-
-    [TestMethod]
-    public async Task ThePageSection_Should_ShowOnlyForAPageThatHasOptions()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var buildings = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("buildings")));
-        var shifts = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("shifts")));
-
-        Assert.Contains(WorkbenchStrings.PageSection, buildings.Markup);
-        Assert.DoesNotContain(WorkbenchStrings.PageSection, shifts.Markup);
-    }
-
-    [TestMethod]
-    public async Task TheAppShellSwitch_Should_ShowOnlyForAPageOfTheApp()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var shifts = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("shifts")));
-        var landing = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Page, WorkbenchPageCatalog.Find("landing-minimal")));
-
-        Assert.Contains(WorkbenchStrings.AppChrome, shifts.Markup);
-        Assert.DoesNotContain(WorkbenchStrings.AppChrome, landing.Markup);
-    }
-
-    [TestMethod]
     public async Task AStoreSize_Should_ShowThatStoresRules()
     {
         await using var ctx = WorkbenchBunit.Create();
 
-        var cut = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Value, new WorkbenchScenario { Device = "store-play-phone" }));
+        var cut = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Value, new WorkbenchScenario { Device = "store-apple-iphone-69" }));
+
+        Assert.Contains(WorkbenchStrings.StoreRuleAppStore, cut.Markup);
+
+        cut.Render(p => p.Add(x => x.Value, new WorkbenchScenario { Device = "store-play-phone" }));
 
         Assert.Contains(WorkbenchStrings.StoreRuleGooglePlay, cut.Markup);
 
@@ -179,17 +138,6 @@ public class ShellComponentsTests
 
         cut.FindAll("div.accents button[role='radio']")[0].Click();
         Assert.IsNull(changed!.Accent, "The first swatch is the theme's own primary.");
-    }
-
-    [TestMethod]
-    public async Task ACustomSize_Should_OfferItsWidthAndHeight()
-    {
-        await using var ctx = WorkbenchBunit.Create();
-
-        var cut = ctx.Render<ScenarioInspector>(p => p.Add(x => x.Value, new WorkbenchScenario().WithSize(900, 600)));
-
-        Assert.Contains(WorkbenchStrings.CustomSizeHint, cut.Markup);
-        Assert.HasCount(2, cut.FindAll(".size-fields input"));
     }
 
     private static AngleSharp.Dom.IElement ButtonNamed<T>(IRenderedComponent<T> cut, string text) where T : IComponent

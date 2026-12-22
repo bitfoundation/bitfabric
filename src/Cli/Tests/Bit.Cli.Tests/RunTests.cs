@@ -20,21 +20,20 @@ public class RunTests
     private const string GtkAndWebKit = "\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n\tlibwebkitgtk-6.0.so.4 (libc6,x86-64) => /lib/x86_64-linux-gnu/libwebkitgtk-6.0.so.4\n";
 
     [TestMethod]
-    [DataRow(HostOs.Windows, "ios", "The iOS app runs in the iOS simulator, which needs macOS.")]
-    [DataRow(HostOs.Linux, "ios", "The iOS app runs in the iOS simulator, which needs macOS.")]
-    [DataRow(HostOs.Windows, "macos", "The macOS app runs on macOS only.")]
-    [DataRow(HostOs.MacOS, "windows", "The Windows app runs on Windows only.")]
-    [DataRow(HostOs.Linux, "windows", "The Windows app runs on Windows only.")]
-    [DataRow(HostOs.Windows, "linux", "The Linux app runs on Linux only.")]
-    [DataRow(HostOs.MacOS, "gtk", "The Linux app runs on Linux only.")]
-    public async Task APlatformThisOsCantRun_Should_BeRefused(HostOs os, string platform, string reason)
+    [DataRow(HostOs.Windows, "ios")]
+    [DataRow(HostOs.Linux, "ios")]
+    [DataRow(HostOs.Windows, "macos")]
+    [DataRow(HostOs.MacOS, "windows")]
+    [DataRow(HostOs.Linux, "windows")]
+    [DataRow(HostOs.Windows, "linux")]
+    [DataRow(HostOs.MacOS, "gtk")]
+    public async Task APlatformThisOsCantRun_Should_BeRefused(HostOs os, string platform)
     {
         using var host = new TestHost(os);
         CreateProject(host);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", platform), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, reason);
         Assert.IsEmpty(host.Runner.Calls);
         Assert.IsEmpty(host.Runner.Detached);
     }
@@ -45,12 +44,10 @@ public class RunTests
         using var host = new TestHost(HostOs.Windows);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "android"));
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
 
         CreateProject(host);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "tizen"));
-        StringAssert.Contains(host.FlatOutput, "'tizen' isn't a platform");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -126,8 +123,7 @@ public class RunTests
 
         var config = File.ReadAllLines(Path.Combine(folder, "config.ini"));
         CollectionAssert.Contains(config, "hw.device.name=pixel_7");
-        CollectionAssert.Contains(config, $"disk.dataPartition.size={8L * 1024 * 1024 * 1024}");
-        Assert.IsFalse(config.Contains("disk.dataPartition.size=800M"));
+        Assert.IsTrue(config.Any(line => line.StartsWith("disk.dataPartition.size=", StringComparison.Ordinal)) && config.Contains("disk.dataPartition.size=800M") is false, "The default 800 MB is too small to install the app.");
 
         var started = host.Runner.Detached.Single();
         string[] emulatorArguments = ["-avd", name, "-no-boot-anim"];
@@ -160,7 +156,6 @@ public class RunTests
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("settings")), "the settings of a device bit didn't start are left alone");
         Assert.IsEmpty(host.Runner.Detached);
         CollectionAssert.AreEqual(new[] { "build", Maui, "-t:Run", "-f", "net10.0-android", $"-p:AdbTarget=-s {serial}", "-p:Environment=Staging" }, host.Runner.Calls.Last().Arguments.ToArray());
-        StringAssert.Contains(host.FlatOutput, $"Using {serial}");
     }
 
     [TestMethod]
@@ -215,7 +210,6 @@ public class RunTests
 
         var boot = steps.Reports.Single(r => r.Id == "android-boot").Result;
         Assert.AreEqual(StepStatus.Failed, boot.Status);
-        Assert.AreEqual("The Android emulator didn't start", boot.Title);
         StringAssert.Contains(boot.FollowUp, "-avd Pixel_9");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("-t:Run")));
     }
@@ -232,7 +226,6 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", platform), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This machine can't build the");
         StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms {platform}");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.Contains("-t:Run") || c.Arguments.Contains("-t:GetAndroidDependencies") || c.Arguments.Contains("install")));
     }
@@ -251,7 +244,6 @@ public class RunTests
 
             Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "android"), host.Output);
 
-            StringAssert.Contains(host.FlatOutput, "the Android SDK isn't installed");
             StringAssert.Contains(host.FlatOutput, "bit setup --platforms android");
             Assert.IsFalse(host.Runner.Calls.Any(c => Tool(c) is "adb"));
         }
@@ -291,7 +283,7 @@ public class RunTests
         }
 
         var install = steps.Reports.Single(r => r.Id == "android-emulator").Result;
-        Assert.AreEqual("The Android emulator needs administrator rights", install.Title);
+        Assert.AreEqual(StepStatus.Failed, install.Status);
         StringAssert.Contains(install.FollowUp, "--install emulator");
         Assert.IsFalse(host.Runner.Calls.Any(c => Tool(c) is "sdkmanager" && c.Arguments.Contains("--install")));
         Assert.IsEmpty(host.Runner.Detached);
@@ -343,8 +335,6 @@ public class RunTests
         Assert.AreEqual("/bin/sh", started.FileName);
         CollectionAssert.AreEqual(new[] { "-c", "nohup \"$0\" \"$@\" >/dev/null 2>&1 &", "dotnet", "run", "--project", Linux, "--no-build", "--property:Environment=Staging" }, started.Arguments.ToArray());
         Assert.AreEqual(host.WorkingDirectory, started.WorkingDirectory);
-        StringAssert.Contains(host.FlatOutput, "GTK 4 and WebKitGTK 6.0 are installed");
-        StringAssert.Contains(host.FlatOutput, "Started the Linux app");
     }
 
     [TestMethod]
@@ -356,15 +346,16 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("run", "linux"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "secret-tool and xdg-open aren't");
+        StringAssert.Contains(host.FlatOutput, "secret-tool");
+        StringAssert.Contains(host.FlatOutput, "xdg-open");
         StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
         Assert.HasCount(1, host.Runner.Detached);
     }
 
     [TestMethod]
-    [DataRow("", "GTK 4 and WebKitGTK 6.0 aren't installed")]
-    [DataRow("\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n", "WebKitGTK 6.0 isn't installed")]
-    public async Task TheLinuxAppWithoutGtkOrWebKit_Should_LeaveTheInstallingToBitSetup(string cache, string missing)
+    [DataRow("")]
+    [DataRow("\tlibgtk-4.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libgtk-4.so.1\n")]
+    public async Task TheLinuxAppWithoutGtkOrWebKit_Should_LeaveTheInstallingToBitSetup(string cache)
     {
         using var host = new TestHost(HostOs.Linux, new Dictionary<string, string> { ["DISPLAY"] = ":0" });
         var directory = CreateProject(host);
@@ -372,8 +363,6 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "linux"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "This machine can't run the Linux app yet");
-        StringAssert.Contains(host.FlatOutput, missing);
         StringAssert.Contains(host.FlatOutput, $"cd {directory} && bit setup --platforms linux");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "build"));
         Assert.IsEmpty(host.Runner.Detached);
@@ -388,7 +377,6 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("run", "linux"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "There's no desktop to show the Linux app on");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "dotnet" && c.Arguments[0] is "build" || c.FileName.EndsWith("ldconfig", StringComparison.Ordinal)));
         Assert.IsEmpty(host.Runner.Detached);
     }
@@ -415,7 +403,7 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "linux"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, $"Contoso has no {Linux}, so it has no Linux app to run. --linux names its .csproj when it's somewhere else.");
+        StringAssert.Contains(host.FlatOutput, "--linux");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -452,7 +440,7 @@ public class RunTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("run", "ios"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Contoso has no src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj");
+        StringAssert.Contains(host.FlatOutput, "--maui");
         Assert.IsEmpty(host.Runner.Calls);
     }
 

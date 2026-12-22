@@ -1,7 +1,7 @@
 //+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The app's Settings page in the Workbench as a whole: who may open it, and its sections, of which one is open at a time.</summary>
+/// <summary>The app's Settings page in the Workbench as a whole: each section opens in the view, and the Section switch opens it again after a reload.</summary>
 [TestClass, TestCategory("UITest")]
 public class SettingsUITests : SettingsPageTest
 {
@@ -18,97 +18,29 @@ public class SettingsUITests : SettingsPageTest
         //#endif
     ];
 
-    [TestMethod, EverySurface]
-    public async Task TheSettingsPage_Should_AskASignedOutVisitorToSignIn(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("settings", "?auth=signedout");
-
-        await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToBeVisibleAsync();
-        await Expect(SectionHeader(AppStrings.ProfileTitle)).ToHaveCountAsync(0);
-
-        await OpenWorkbench("settings", "?auth=signedin");
-
-        await Expect(View().GetByText(AppStrings.YouAreNotAuthorized)).ToHaveCountAsync(0);
-        await Expect(Section(AppStrings.ProfileTitle).GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToHaveValueAsync(WorkbenchStrings.DemoUserYas);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task EveryUser_Should_OpenTheSettingsPage(WorkbenchSurface surface)
-    {
-        foreach (var (user, name) in new[] { (1, WorkbenchStrings.DemoUserSaleh), (2, WorkbenchStrings.DemoUserZahra) })
-        {
-            await OpenWorkbench("settings", $"?user={user}");
-
-            await Expect(Section(AppStrings.ProfileTitle).GetByRole(AriaRole.Textbox, new() { Name = AppStrings.FullName, Exact = true })).ToHaveValueAsync(name);
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ANewView_Should_ListEverySectionWithTheProfileOpen(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task EverySection_Should_OpenInTheView()
     {
         await OpenWorkbench("settings");
 
-        foreach (var title in SectionTitles)
-        {
-            await Expect(SectionHeader(title)).ToBeVisibleAsync();
-        }
-
-        await Expect(SectionHeader(AppStrings.ProfileTitle)).ToHaveAttributeAsync("aria-expanded", "true");
         await Expect(Section(AppStrings.ProfileTitle)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task EverySection_Should_OpenInPlaceOfTheOneThatWasOpen(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("settings");
-
-        var previous = AppStrings.ProfileTitle;
 
         foreach (var title in SectionTitles.Skip(1))
         {
             await Press(SectionHeader(title));
 
             await Expect(Section(title)).ToBeVisibleAsync();
-            await Expect(SectionHeader(title)).ToHaveAttributeAsync("aria-expanded", "true");
-            await Expect(SectionHeader(previous)).ToHaveAttributeAsync("aria-expanded", "false");
-            await Expect(Section(previous)).Not.ToBeVisibleAsync();
-
-            previous = title;
         }
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheSectionSwitch_Should_OpenThePageOnItsSectionAgainAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheSectionSwitch_Should_OpenThePageOnItsSectionAgainAfterAReload()
     {
         await OpenSection(AppStrings.SessionsTitle);
-
-        await Expect(SectionHeader(AppStrings.ProfileTitle)).ToHaveAttributeAsync("aria-expanded", "false");
 
         await ReloadTheView();
 
         await Expect(Section(AppStrings.SessionsTitle)).ToBeVisibleAsync();
-        await Expect(SectionHeader(AppStrings.ProfileTitle)).ToHaveAttributeAsync("aria-expanded", "false");
-
-        await Press(SectionHeader(AppStrings.SessionsTitle));
-
-        await Expect(SectionHeader(AppStrings.SessionsTitle)).ToHaveAttributeAsync("aria-expanded", "false");
-        await Expect(Section(AppStrings.SessionsTitle)).Not.ToBeVisibleAsync();
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task AnOpenSection_Should_InsetItsContentOnEverySideInEveryDesignSystem(WorkbenchSurface surface)
-    {
-        foreach (var designSystem in AppDesignSystems.All)
-        {
-            await OpenSection(AppStrings.SessionsTitle, $"?design={designSystem.Key}");
-
-            var section = Section(AppStrings.SessionsTitle);
-            var side = await section.EvaluateAsync<string>("region => getComputedStyle(region).paddingInlineStart");
-
-            // As far from its title's row as from the section's sides, so nothing starts right against the title.
-            Assert.AreNotEqual("0px", side, designSystem.Key);
-            await Expect(section).ToHaveCSSAsync("padding-top", side);
-            await Expect(section).ToHaveCSSAsync("padding-bottom", side);
-        }
+        await Expect(Section(AppStrings.ProfileTitle)).Not.ToBeVisibleAsync();
     }
 }

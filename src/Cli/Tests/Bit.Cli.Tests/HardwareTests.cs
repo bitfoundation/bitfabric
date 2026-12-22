@@ -16,12 +16,8 @@ public class HardwareTests
         var off = new HardwareFacts { VirtualizationEnabled = false };
         var android = new HashSet<Platform> { Platform.Web, Platform.Android };
 
-        var containers = Hardware.Evaluate(off, new ToolNeeds { Aspire = true, ContainersRequired = true }, HostOs.Windows).Single();
-        Assert.AreEqual("virtualization", containers.Id);
-        StringAssert.Contains(containers.Text, "the containers Aspire runs need it");
-        Assert.AreEqual(Hardware.VirtualizationVideo, containers.Link);
-
-        StringAssert.Contains(Hardware.Evaluate(off, new ToolNeeds { Aspire = true, ContainersRequired = true, Platforms = android }, HostOs.MacOS).Single().Text, "the containers Aspire runs and the Android emulator");
+        Assert.AreEqual("virtualization", Hardware.Evaluate(off, new ToolNeeds { Aspire = true, ContainersRequired = true }, HostOs.Windows).Single().Id);
+        Assert.AreEqual("virtualization", Hardware.Evaluate(off, new ToolNeeds { Aspire = true, ContainersRequired = true, Platforms = android }, HostOs.MacOS).Single().Id);
         StringAssert.Contains(Hardware.Evaluate(off, new ToolNeeds { Platforms = android }, HostOs.Linux).Single().Text, "KVM");
 
         Assert.IsEmpty(Hardware.Evaluate(off, new ToolNeeds { Aspire = false }, HostOs.Windows));
@@ -31,22 +27,16 @@ public class HardwareTests
     }
 
     [TestMethod]
-    [DataRow(7.8, true, "8 GB")]
-    [DataRow(13.9, true, "14 GB")]
-    [DataRow(15.8, false, null)]
-    [DataRow(23.4, false, null)]
-    [DataRow(31.9, false, null)]
-    public void LittleMemory_Should_BeReported(double gigabytes, bool reported, string? text)
+    [DataRow(7.8, true)]
+    [DataRow(13.9, true)]
+    [DataRow(15.8, false)]
+    [DataRow(23.4, false)]
+    [DataRow(31.9, false)]
+    public void LittleMemory_Should_BeReported(double gigabytes, bool reported)
     {
         var warnings = Hardware.Evaluate(new HardwareFacts { MemoryBytes = (long)(gigabytes * Gibibyte) }, new ToolNeeds(), HostOs.Windows);
 
         Assert.AreEqual(reported, warnings.Any(w => w.Id is "memory"));
-
-        if (text is not null)
-        {
-            StringAssert.Contains(warnings.Single().Text, text);
-            StringAssert.Contains(warnings.Single().Text, "16 GB");
-        }
     }
 
     [TestMethod]

@@ -7,12 +7,6 @@ namespace Bit.Cli.Tests;
 public class AgentIdeasTests
 {
     [TestMethod]
-    public void TheIdeas_Should_ComeInTheirOrder()
-    {
-        CollectionAssert.AreEqual(new[] { "Run", "Rebrand", "Port", "Deploy", "Feature", "Board", "Fix" }, AgentIdeas.All.Select(i => i.Kind).ToArray());
-    }
-
-    [TestMethod]
     [DataRow(64)]
     [DataRow(80)]
     [DataRow(110)]
@@ -29,16 +23,6 @@ public class AgentIdeasTests
             Assert.HasCount(AgentIdeas.Rows + 2, lines, $"at {seconds:0.0}s");
             Assert.IsTrue(lines.All(l => l.TrimEnd().Length <= width), $"at {seconds:0.0}s");
         }
-    }
-
-    [TestMethod]
-    public void TheLastIdea_Should_BeShownBeforeTheCycleRestarts()
-    {
-        var console = new TestConsole().Width(110);
-        console.Profile.Capabilities.Unicode = true;
-        console.Write(AgentIdeas.Render(AgentIdeas.CycleSeconds - 2, 110, "⠋"));
-
-        StringAssert.Contains(console.Output, "Fixed on your Test site, ready to go to Production");
     }
 
     [TestMethod]

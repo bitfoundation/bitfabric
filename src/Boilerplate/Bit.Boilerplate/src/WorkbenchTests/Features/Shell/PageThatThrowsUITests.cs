@@ -6,22 +6,16 @@ namespace Boilerplate.WorkbenchTests.Features.Shell;
 [TestClass, TestCategory("UITest")]
 public class PageThatThrowsUITests : ShellPageTest
 {
-    private static readonly Lazy<Task<WorkbenchTestServer>> withAgent = new(() => StartServer(isDevMode: true));
-    private static readonly Lazy<Task<WorkbenchTestServer>> withoutAgent = new(() => StartServer(isDevMode: false));
+    private static readonly Lazy<Task<WorkbenchTestServer>> server = new(() => new WorkbenchTestServer().Start(services => services.AddTransient<IStringLocalizer<WorkbenchStrings>, ThrowingStrings>(), isDevMode: true));
     // The shifts page's shell fails for whoever opens it, which this class's tests do only to see the way out of it.
     private static readonly ConcurrentDictionary<string, (string Key, string Path)> breakdowns = new() { [string.Empty] = (nameof(WorkbenchStrings.ShiftsTitle), "/pages/shifts") };
 
-    protected override Task<WorkbenchTestServer> ServerToTest => HasAgent ? withAgent.Value : withoutAgent.Value;
-
-    private static Task<WorkbenchTestServer> StartServer(bool isDevMode)
-    {
-        return new WorkbenchTestServer().Start(services => services.AddTransient<IStringLocalizer<WorkbenchStrings>, ThrowingStrings>(), isDevMode);
-    }
+    protected override Task<WorkbenchTestServer> ServerToTest => server.Value;
 
     [ClassCleanup]
-    public static async Task StopServers()
+    public static async Task StopServer()
     {
-        foreach (var server in new[] { withAgent, withoutAgent }.Where(server => server.IsValueCreated))
+        if (server.IsValueCreated)
         {
             await (await server.Value).DisposeAsync();
         }
@@ -57,8 +51,8 @@ public class PageThatThrowsUITests : ShellPageTest
 
     private ILocator ThemeHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First;
 
-    [TestMethod, EverySurface]
-    public async Task APageThatThrows_Should_SaySoInItsViewAndLeaveTheShellToUse(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APageThatThrows_Should_SaySoInItsViewAndLeaveTheShellToUse()
     {
         var broken = Break(nameof(WorkbenchStrings.ThemeHeading), "/preview/");
 
@@ -80,8 +74,8 @@ public class PageThatThrowsUITests : ShellPageTest
         await Expect(ViewError).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ResetThisView_Should_BringThePageBackWithoutWhatWasDoneOnIt(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ResetThisView_Should_BringThePageBackWithoutWhatWasDoneOnIt()
     {
         var broken = Break(nameof(WorkbenchStrings.BuildingsHeading), "/not-yet/");
 
@@ -113,8 +107,8 @@ public class PageThatThrowsUITests : ShellPageTest
         await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AViewThatThrowsOutsideItsPage_Should_OfferAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AViewThatThrowsOutsideItsPage_Should_OfferAReload()
     {
         var broken = Break(nameof(WorkbenchStrings.ThemePageTitle), "/preview/");
 
@@ -136,8 +130,8 @@ public class PageThatThrowsUITests : ShellPageTest
         await Expect(error).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AShellThatThrows_Should_OfferAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AShellOrAHomePageThatThrows_Should_OfferAReload()
     {
         var broken = Break(nameof(WorkbenchStrings.ThemePageTitle), "/pages/");
 
@@ -157,32 +151,27 @@ public class PageThatThrowsUITests : ShellPageTest
         await WaitForViews();
         await Expect(ThemeHeading).ToBeVisibleAsync();
         await Expect(error).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task AHomePageThatThrows_Should_OfferAReload(WorkbenchSurface surface)
-    {
-        var broken = Break(nameof(WorkbenchStrings.HomeAgentHeadline), "/");
+        var home = Break(nameof(WorkbenchStrings.HomeAgentHeadline), "/");
+        var headline = Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 });
 
-        await Page.GotoAsync(new Uri(Server.Address, broken).ToString());
-
-        var error = Page.GetByRole(AriaRole.Alert).Filter(new() { HasText = WorkbenchStrings.PageFailed });
+        await Page.GotoAsync(new Uri(Server.Address, home).ToString());
 
         await Expect(error).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 })).ToHaveCountAsync(0);
+        await Expect(headline).ToHaveCountAsync(0);
 
         await WaitUntilInteractive();
 
-        await HealOnReload(broken, "/");
+        await HealOnReload(home, "/");
 
         await Press(error.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ReloadPage, Exact = true }));
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 })).ToBeVisibleAsync();
+        await Expect(headline).ToBeVisibleAsync();
         await Expect(error).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AnError_Should_LastOnlyUntilAnotherPageOpens(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnError_Should_LastOnlyUntilAnotherPageOpens()
     {
         await Page.GotoAsync(Server.Address.ToString());
         await WaitUntilInteractive();

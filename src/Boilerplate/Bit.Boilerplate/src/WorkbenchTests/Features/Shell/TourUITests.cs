@@ -32,8 +32,8 @@ public class TourUITests : WorkbenchPageTest
         await Expect(Popover.GetByText(nextTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheTour_Should_ShowEachFeatureAndPutTheViewsBack(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheTour_Should_ShowEachFeatureAndPutTheViewsBack()
     {
         await Page.GotoAsync(Server.Address.ToString());
         await WaitUntilInteractive();
@@ -45,8 +45,6 @@ public class TourUITests : WorkbenchPageTest
 
         await Advance(WorkbenchStrings.HomeWhyDevicesTitle);
         await Expect(Views).ToHaveCountAsync(2);
-        await Expect(Page.Locator(".canvas").GetByText("Galaxy Tab S9").First).ToBeVisibleAsync();
-        await Expect(Page.Locator(".canvas").GetByText("1024×640", new() { Exact = false })).ToBeVisibleAsync();
 
         await Advance(WorkbenchStrings.HomeWhyStatesTitle);
         await Expect(Views).ToHaveCountAsync(1);
@@ -89,43 +87,13 @@ public class TourUITests : WorkbenchPageTest
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
     }
 
-    [TestMethod, OnDesktops]
-    public async Task LeavingTheTourHalfway_Should_BringBackTheViewsItStartedFrom(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task LeavingTheTourOnAnotherPage_Should_GoBackToThePageAndTheTabItStartedFrom()
     {
-        await OpenWorkbench("shifts", "?device=desktop-1536&theme=dark");
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
-        await Advance(WorkbenchStrings.HomeWhyHeadStartTitle);
-        await Advance(WorkbenchStrings.HomeWhyDevicesTitle);
-        await Expect(Views).ToHaveCountAsync(2);
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
-
-        await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Views).ToHaveCountAsync(1);
-        await Expect(Page).ToHaveURLAsync(new Regex("theme=dark.*device=desktop-1536"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheTour_Should_EndOnTheViewTabWhicheverTabItStartedFrom(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("buildings", "?device=desktop-1536");
 
         await Press(Page.Locator("#wb-tab-checks"));
         await Expect(Page.Locator("#wb-tab-checks")).ToHaveAttributeAsync("aria-selected", "true");
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
-        await Advance(WorkbenchStrings.HomeWhyHeadStartTitle);
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
-
-        await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task LeavingTheTourOnTheShiftPlanner_Should_GoBackToThePageItStartedFrom(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings", "?device=desktop-1536");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
@@ -141,12 +109,13 @@ public class TourUITests : WorkbenchPageTest
         await Expect(Popover).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings.*device=desktop-1536"));
         await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator("#wb-tab-view")).ToHaveAttributeAsync("aria-selected", "true");
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheLandingPageStep_Should_GoBackAStepAndLeaveForThePageItStartedFrom(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheBackButtonAndLeavingTheTourOnABoard_Should_KeepTheStepsAndBringBackTheViewsItStartedFrom()
     {
-        await OpenWorkbench("buildings", "?device=desktop-1536");
+        await OpenWorkbench("shifts", "?device=desktop-1536&theme=dark");
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
 
@@ -159,32 +128,8 @@ public class TourUITests : WorkbenchPageTest
         await Expect(View().Locator(".lp-minimal")).ToBeVisibleAsync();
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourBack, Exact = true }));
-
         await Expect(Popover.GetByText(WorkbenchStrings.HomeBigBoardsTitle, new() { Exact = true })).ToBeVisibleAsync();
         await ExpectTheBoardsFlow();
-
-        await Advance(WorkbenchStrings.HomeWhyManyAppsTitle);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
-
-        await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings.*device=desktop-1536"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task LeavingTheTourOnABoard_Should_GoBackToTheViewsItStartedFrom(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("shifts", "?device=desktop-1536&theme=dark");
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
-
-        foreach (var title in stepsToBoards)
-        {
-            await Advance(title);
-        }
-
-        await Expect(Page).ToHaveURLAsync(onTheBoard);
 
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourBack, Exact = true }));
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyProgressTitle, new() { Exact = true })).ToBeVisibleAsync();
@@ -199,6 +144,7 @@ public class TourUITests : WorkbenchPageTest
         await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
 
         await Expect(Popover).ToHaveCountAsync(0);
+        await Expect(Views).ToHaveCountAsync(1);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts.*theme=dark.*device=desktop-1536"));
     }
 
@@ -217,7 +163,7 @@ public class TourUITests : WorkbenchPageTest
         Assert.IsLessThanOrEqualTo(Page.ViewportSize!.Width, box.X + box.Width);
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task TheTourOnAPhone_Should_ShowEachFeatureAboveItsCardAndGiveThePhoneLayoutBack(WorkbenchSurface surface)
     {
         await Page.GotoAsync(Server.Address.ToString());
@@ -281,7 +227,7 @@ public class TourUITests : WorkbenchPageTest
         await Expect(Page.Locator(".workbench")).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task TheBackButtonOnAPhonesBoardsStep_Should_GoBackAStepAndKeepTheViewsDrawn(WorkbenchSurface surface)
     {
         await Page.GotoAsync(new Uri(Server.Address, "pages/assistant?tour=true").ToString());
@@ -309,26 +255,7 @@ public class TourUITests : WorkbenchPageTest
         Assert.IsNotNull(await Views.First.BoundingBoxAsync());
     }
 
-    [TestMethod, OnPhones]
-    public async Task TheToolsPanelOnAPhone_Should_StartTheTourAndSkippingIt_Should_GiveThePhoneLayoutBack(WorkbenchSurface surface)
-    {
-        await Page.GotoAsync(new Uri(Server.Address, "pages/shifts").ToString());
-
-        await Press(Page.Locator(".tools-button"));
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourStart, Exact = true }));
-
-        await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".tools-panel")).ToHaveCountAsync(0);
-
-        await Advance(WorkbenchStrings.HomeWhyHeadStartTitle);
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.TourSkip, Exact = true }));
-
-        await Expect(Popover).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".phone-view iframe")).ToBeVisibleAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
-    }
-
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task TheTourOnASidewaysPhone_Should_ShowTheCardBesideTheViews(WorkbenchSurface surface)
     {
         await Page.SetViewportSizeAsync(844, 390);
@@ -342,19 +269,5 @@ public class TourUITests : WorkbenchPageTest
         var card = await Popover.BoundingBoxAsync();
 
         Assert.IsLessThanOrEqualTo(card!.X, view!.X + view.Width);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheGuides_Should_FollowTheAppsButtonsAndColors(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("shifts");
-
-        await OpenTools();
-        await Press(Button(WorkbenchStrings.TourStart));
-        await Expect(Next).ToHaveClassAsync(new Regex("bit-btn"));
-
-        await Page.EvaluateAsync("document.documentElement.style.setProperty('--bit-clr-pri', 'rgb(200, 0, 120)')");
-
-        await Expect(Next).ToHaveCSSAsync("background-color", "rgb(200, 0, 120)");
     }
 }

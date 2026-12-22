@@ -1,8 +1,10 @@
 //+:cnd:noEmit
 using Boilerplate.Server.Api;
+using Boilerplate.Server.Api.Features.Audit;
 using Boilerplate.Server.Api.Features.Identity;
 using Boilerplate.Server.Api.Features.Identity.OAuth;
 using Boilerplate.Server.Api.Features.Identity.OAuth.Models;
+using Boilerplate.Shared.Features.Audit;
 //#if (notification == true)
 using Boilerplate.Server.Api.Features.PushNotification;
 using Boilerplate.Shared.Features.PushNotification;
@@ -28,9 +30,9 @@ public class RetentionJobsTests
 
     /// <summary>
     /// The retention jobs are all that remove what the privacy notice promises not to keep - accounts nobody confirmed,
-    /// spent OAuth codes, old sessions with their ip and city, expired push subscriptions, the pictures sent to the chatbot -
-    /// and a job that never runs, or deletes too much, shows nowhere. Every one is scheduled on the started host, and one run
-    /// of each removes what expired and leaves what is still in use.
+    /// spent OAuth codes, old sessions with their ip and city, the activity log's rows past their year, expired push
+    /// subscriptions, the pictures sent to the chatbot - and a job that never runs, or deletes too much, shows nowhere.
+    /// Every one is scheduled on the started host, and one run of each removes what expired and leaves what is still in use.
     /// </summary>
     [TestMethod]
     public async Task RetentionJobs()
@@ -43,6 +45,7 @@ public class RetentionJobsTests
             UserSessionsRetentionJobRunner.RecurringJobId,
             UnconfirmedUsersRetentionJobRunner.RecurringJobId,
             OAuthRetentionJobRunner.RecurringJobId,
+            AuditEntriesRetentionJobRunner.RecurringJobId,
             //#if (notification == true)
             PushSubscriptionsRetentionJobRunner.RecurringJobId,
             //#endif
@@ -96,6 +99,21 @@ public class RetentionJobsTests
         {
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await dbContext.OAuthAuthorizationCodes.AddRangeAsync([expiredCode, liveCode], TestContext.CancellationToken);
+            await dbContext.SaveChangesAsync(TestContext.CancellationToken);
+        }
+
+        // An activity log row goes once its retention is up; a younger one stays. Written straight to the database, since
+        // nothing made through the endpoints can be made in the past.
+        AuditEntry expiredAuditRow, keptAuditRow;
+
+        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
+        {
+            var auditRetention = scope.ServiceProvider.GetRequiredService<ServerApiSettings>().AuditRetention;
+            expiredAuditRow = NewAuditRow(at: now - auditRetention - TimeSpan.FromDays(1));
+            keptAuditRow = NewAuditRow(at: now - auditRetention + TimeSpan.FromDays(1));
+
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await dbContext.AuditEntries.AddRangeAsync([expiredAuditRow, keptAuditRow], TestContext.CancellationToken);
             await dbContext.SaveChangesAsync(TestContext.CancellationToken);
         }
         //#if (notification == true)
@@ -154,6 +172,9 @@ public class RetentionJobsTests
 
             Assert.IsFalse(await dbContext.OAuthAuthorizationCodes.AnyAsync(code => code.Id == expiredCode.Id, TestContext.CancellationToken), "A spent OAuth code is kept forever.");
             Assert.IsTrue(await dbContext.OAuthAuthorizationCodes.AnyAsync(code => code.Id == liveCode.Id, TestContext.CancellationToken), "An OAuth code is swept before its client could exchange it.");
+
+            Assert.IsFalse(await dbContext.AuditEntries.AnyAsync(entry => entry.Id == expiredAuditRow.Id, TestContext.CancellationToken), "An activity log row past its retention is kept.");
+            Assert.IsTrue(await dbContext.AuditEntries.AnyAsync(entry => entry.Id == keptAuditRow.Id, TestContext.CancellationToken), "An activity log row inside its retention is deleted.");
             //#if (notification == true)
 
             Assert.IsFalse(await dbContext.PushNotificationSubscriptions.AnyAsync(sub => sub.DeviceId == expiredDeviceId, TestContext.CancellationToken), "An expired push subscription is kept.");
@@ -180,6 +201,7 @@ public class RetentionJobsTests
 
             // By client id: MySQL's provider can map neither a collection parameter nor an inlined constant list.
             await dbContext.OAuthAuthorizationCodes.Where(code => code.ClientId == RetentionTestClientId).ExecuteDeleteAsync(CancellationToken.None);
+            await dbContext.AuditEntries.Where(entry => entry.Id == expiredAuditRow.Id || entry.Id == keptAuditRow.Id).ExecuteDeleteAsync(CancellationToken.None);
 
             foreach (var userId in new[] { recentUnconfirmed, oldConfirmed, externalLoginUser })
             {
@@ -248,6 +270,16 @@ public class RetentionJobsTests
         CodeChallenge = "retention-test-challenge",
         UserId = userId,
         ExpiresOn = expiresOn
+    };
+
+    private static AuditEntry NewAuditRow(DateTimeOffset at) => new()
+    {
+        Id = Guid.CreateVersion7(),
+        At = at,
+        Action = AuditAction.Updated,
+        ItemType = AuditItemType.Setting,
+        ItemId = "audit-retention-test",
+        ItemTitle = "Audit retention test"
     };
     //#if (signalR == true)
 
