@@ -20,7 +20,6 @@
     }
     // Nothing of the page is produced on the server, so the scripts are the only thing that can ever fill it in.
     var noPrerenderedContent = renderMode is not null && (serverWebSettings.WebAppRender.PrerenderEnabled is false || noPrerender);
-    var isPrerenderStreamed = renderMode is not null && noPrerenderedContent is false && HttpContext.Request.IsStreamPrerenderingSuppressed() is false;
     var themePreference = HttpContext.Request.Cookies[BitThemeCookie.PreferenceCookieName];
     var themeOptions = new BitThemeSsrOptions
     {
@@ -174,11 +173,8 @@
                             try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
                         };
                         const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
-                        @if (isPrerenderStreamed)
-                        {
-                            @* A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See specs/workarounds.md). *@
-                            @((MarkupString)"document.querySelector('blazor-ssr template[type=not-found]')?.remove();")
-                        }
+                        @* A page that calls NotFound() after its html started streaming leaves this message, on which Blazor.start fails (See specs/workarounds.md). *@
+                        document.querySelector('blazor-ssr template[type="not-found"]')?.remove();
                         return start(culture ? {
                             ...options,
                             circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl(`_blazor?culture=${culture}`); } },
