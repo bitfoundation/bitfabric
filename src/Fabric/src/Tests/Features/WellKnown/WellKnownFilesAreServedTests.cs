@@ -9,7 +9,7 @@ public class WellKnownFilesAreServedTests
     /// The files under <c>/.well-known/</c> that make links to the site open the installed apps: Android's
     /// <c>assetlinks.json</c>, and Apple's association, which iOS ignores unless it comes as json, and which keeps the
     /// server's own addresses - the api, the jobs dashboard, these files - in the browser. Neither may be a redirect, which
-    /// the phones don't follow. The repository's files name no app: each deployment names its own (See AppLinkFilesTests).
+    /// the phones don't follow. Each deployment names only its own apps (See the E2E suite's WellKnownTests).
     /// bit Fabric's <c>security.txt</c> is a file of its own, which <c>HomePageSeoTests</c> reads.
     /// </summary>
     [TestMethod]
