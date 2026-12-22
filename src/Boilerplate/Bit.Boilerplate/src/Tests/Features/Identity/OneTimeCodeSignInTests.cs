@@ -95,7 +95,7 @@ public class OneTimeCodeSignInTests
             await linkRefused.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken);
             unsubscribe();
 
-            cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SignInByPassword).Click();
+            await cut.FindAll("button").Single(button => button.TextContent.Trim() == AppStrings.SignInByPassword).ClickAsync(new());
             cut.Find($"input[placeholder='{AppStrings.PasswordPlaceholder}']").Change(userWithAPassword.Password);
             cut.Find("form").Submit();
 
