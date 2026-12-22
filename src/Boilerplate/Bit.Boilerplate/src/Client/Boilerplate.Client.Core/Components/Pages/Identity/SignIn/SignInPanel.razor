@@ -26,9 +26,11 @@
                                     {
                                         @Localizer[nameof(AppStrings.SignInOrCreateAccount)]
                                         @* Kept until a tap elsewhere on a phone: the sentence takes longer to read than a touch's tooltip stays. *@
-                                        <BitTooltip ShowOnClick TouchHideDelay="0" Placement="BitPlacement.Bottom" MaxWidth="16rem"
+                                        @* At the line's top and at the icon's own height: the baseline and the middle move as the fonts load (specs/workarounds.md). *@
+                                        <BitTooltip ShowOnClick TouchHideDelay="0" Placement="BitPlacement.Bottom" MaxWidth="16rem" Style="vertical-align:top"
                                                     Text="@Localizer[nameof(AppStrings.SignInCreatesAccountHint)]">
                                             <BitButton IconOnly Variant="BitVariant.Text" Color="BitColor.Tertiary" Size="BitSize.Small" ButtonType="BitButtonType.Button"
+                                                       Styles="@(new() { Icon = "height:1em" })"
                                                        IconName="@BitIconName.Info" AriaLabel="@Localizer[nameof(AppStrings.HowToCreateAccount)]" />
                                         </BitTooltip>
                                     }
