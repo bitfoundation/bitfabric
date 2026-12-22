@@ -141,6 +141,39 @@ public class ChecksUITests : WorkbenchPageTest
         await Expect(finding.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.LearnMore })).ToHaveAttributeAsync("href", new Regex("non-text-contrast"));
     }
 
+    /// <summary>
+    /// axe-core leaves text whose background it can't tell for a person to review, as it does the items of a list with no
+    /// background drawn over a form's labels: that is the Workbench's own finding. Text on a background that hides what is
+    /// under it, or on glass that blurs it, isn't counted.
+    /// </summary>
+    [TestMethod]
+    public async Task TextDrawnOverOtherText_Should_BeFound()
+    {
+        await OpenChecks();
+
+        // Both texts let taps through, as a field's label does.
+        await AddToTheView("""
+            <style>
+                .overlap { position: relative; height: 3rem; }
+                .overlap > div { position: absolute; inset: 0; pointer-events: none; }
+            </style>
+            <div class='overlap'><div>Beneath the list</div><div>Over it</div></div>
+            <div class='overlap'><div>Beneath the list</div><div style='background: var(--bit-clr-bg-pri)'>Over it</div></div>
+            <div class='overlap'><div>Beneath the list</div><div style='backdrop-filter: blur(8px)'>Over it</div></div>
+            """);
+
+        // Only text in sight is measured, as what is drawn over what is found where it is drawn.
+        await View().Locator(".overlap").Nth(1).EvaluateAsync("overlap => overlap.scrollIntoView({ block: 'center', behavior: 'instant' })");
+
+        await RunTheChecks();
+
+        var finding = Panel.Locator(".finding").Filter(new() { HasText = "Text must not be drawn over other text" });
+
+        await Expect(finding.Locator(".impact")).ToHaveTextAsync(WorkbenchStrings.ImpactSerious);
+        await Expect(finding.Locator(".count")).ToHaveTextAsync("× 1");
+        await Expect(finding.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.LearnMore })).ToHaveAttributeAsync("href", new Regex("contrast-minimum"));
+    }
+
     [TestMethod]
     public async Task AColorOutsideTheTheme_Should_BeFoundWithWhereItIsButNotAComponentsOrTheThemesOrData()
     {
