@@ -114,7 +114,7 @@ public static class CiCdTourFacts
         ]));
 
     public static readonly GuideStop Ci = new("ci", "CI in CD", BitIconName.Build, "CI runs inside each deployment",
-        "No workflow runs on a pull request: you run bit check before it, and the whole suite runs in the next deployment.",
+        "No workflow runs on a pull request: you run bit check before it, and every test but the Workbench's runs in the next deployment.",
         [
             new GuideText("A private repository's Actions minutes are limited, so CI never runs on its own, only on GitHub as part of each CD: a pull request or a merge starts no workflow, and only a `test-` or a version tag starts one by itself."),
             new GuideCode(CiCdFacts.CiSteps),
@@ -122,7 +122,7 @@ public static class CiCdTourFacts
             new GuideCode(CiCdFacts.Check),
             new GuideText("`bit check` checks the code style of the changed C# files and the formatting, runs `bit api check`, and runs the tests that cover the change in each test project, found by the types and components the changed files declare."),
             new GuideList(
-                "The whole suite then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
+                "Every test but the Workbench's then runs in the CI of the next deployment, the Test CD of the branch's commit included, which deploys nothing until it passes.",
                 "To run CI on GitHub without deploying, only when it is truly needed: `gh workflow run ci.yml --ref <branch>`, since it spends the minutes the deployments need.",
                 "In a public repository, every build also gets a signed attestation of the commit and the run that made it, which `gh attestation verify` checks, and the About page links to them.")
         ],
@@ -349,7 +349,7 @@ public static class CiCdTourFacts
         new(BitIconName.Flow, "A tag starts cd-test.yml or cd-production.yml; both call cd-template.yml, where the jobs live."),
         new(BitIconName.TestBeaker, "A branch off main reaches Test through a test-<commit id> tag; Test runs the tag deployed last."),
         new(BitIconName.Rocket, "Production: raise <Version> and run bit api release in a pull request, merge, tag v<Version> on main."),
-        new(BitIconName.Build, "No workflow runs on a pull request: run bit check; the whole suite runs in the next deployment's CI."),
+        new(BitIconName.Build, "No workflow runs on a pull request: run bit check; every test but the Workbench's runs in the next deployment's CI."),
         //#if (aspire == true)
         new(BitIconName.Server, "The server's images build on GitHub; your server's runner pulls them and swaps the containers with no downtime."),
         new(BitIconName.DatabaseSync, "The old version runs on the new database for a while: a new required column is optional in one release, required in the next."),

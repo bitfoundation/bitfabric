@@ -16,7 +16,8 @@ checks what users get rather than a mock of it, and fakes only what it has to.
   outputs the tests need.
 - Run the tests of the area you change on the code as it is before you change anything, and keep the list of what
   fails. A failure afterwards is then either on that list or yours, and one you brought in looks exactly like one you
-  inherited. The whole suite isn't yours to run: CI runs it in each CD before it deploys.
+  inherited. The whole suite isn't yours to run: CI runs it in each CD before it deploys, but the
+  Workbench's tests (section 4).
 
 ## 2. Which test
 

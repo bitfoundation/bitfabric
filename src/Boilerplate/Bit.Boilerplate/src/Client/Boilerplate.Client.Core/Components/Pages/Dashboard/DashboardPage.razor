@@ -12,6 +12,8 @@
              SubTitle="@Localizer[nameof(AppStrings.DashboardSubtitle)]"
              PageTitle="@Localizer[nameof(AppStrings.DashboardPageTitle)]" />
 
+<BitMediaQuery ScreenQuery="BitScreenQuery.LtMd" OnChange="isMatched => isOneColumn = isMatched" />
+
 <section>
     <BitStack Gap="1rem">
         <BitStack Horizontal AutoHeight VerticalAlign="BitAlignment.Center" HorizontalAlign="BitAlignment.SpaceBetween">
@@ -39,7 +41,7 @@
                      @bind-Items="widgets"
                      @bind-Items:after="SaveWidgets"
                      Disabled="isEditing is false"
-                     Direction="BitSortableDirection.Horizontal"
+                     Direction="@(isOneColumn ? BitSortableDirection.Vertical : BitSortableDirection.Horizontal)"
                      AriaLabel="@Localizer[nameof(AppStrings.Dashboard)]"
                      Class="@(isEditing ? "widgets editing" : "widgets")"
                      ItemClass="@(w => w.Hidden ? $"span-{w.Span} hidden-widget" : $"span-{w.Span}")">
