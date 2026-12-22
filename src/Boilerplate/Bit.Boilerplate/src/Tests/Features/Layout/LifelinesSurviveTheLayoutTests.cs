@@ -56,6 +56,8 @@ public class LifelinesSurviveTheLayoutTests : AppPageTest
 
             // Support walks a user into the dev tools with seven taps on the header's empty space; six open nothing.
             await page.GoToInApp(PageUrls.Home);
+            // The sign-in page's header outlives its page for a moment, and a tap on it counts there.
+            await Expect(page.GetByText(AppStrings.BackToHome, new() { Exact = true })).ToHaveCountAsync(0);
             var devTools = page.Locator("button[title='Throw test error']");
             var headersEmptySpace = page.Locator("header .bit-spc").First;
 
