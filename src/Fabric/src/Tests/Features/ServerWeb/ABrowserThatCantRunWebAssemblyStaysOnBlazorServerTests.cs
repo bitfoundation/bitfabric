@@ -7,7 +7,7 @@ namespace Bit.Fabric.Tests.Features.ServerWeb;
 
 /// <summary>
 /// Under Blazor Auto, a browser without a WebAssembly feature .NET's runtime needs, such as Safari 17 or Chrome 109, stays on
-/// Blazor Server (See blazorStart.ts, and the landing page's App.razor), where every visit after the first would otherwise start WebAssembly, fail and leave a
+/// Blazor Server (See blazorStart.ts, and the landing page's landing.js), where every visit after the first would otherwise start WebAssembly, fail and leave a
 /// page that answers nothing. The browser here has every feature and is made to say it has none.
 /// </summary>
 [TestClass, TestCategory("UITest"), Retry(2)]

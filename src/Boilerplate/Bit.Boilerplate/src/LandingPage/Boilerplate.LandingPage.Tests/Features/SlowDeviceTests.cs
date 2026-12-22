@@ -5,7 +5,7 @@ namespace Boilerplate.LandingPage.Tests.Features;
 
 /// <summary>
 /// Under Blazor Auto, a device whose scripts take 50 ms or more of long animation frames to start a page stays on Blazor
-/// Server (See LandingClientCoordinator and App.razor), though the WebAssembly download Auto runs on each of its visits
+/// Server (See LandingClientCoordinator and landing.js), though the WebAssembly download Auto runs on each of its visits
 /// writes blazor-resource-hash back. Chromium's CPU is slowed down twentyfold, so the measure doesn't depend on the machine
 /// running the test.
 /// </summary>
@@ -47,7 +47,7 @@ public class SlowDeviceTests
 
     /// <summary>
     /// A browser without a WebAssembly feature .NET's runtime needs, such as Safari 17 or Chrome 109, stays on Blazor Server too
-    /// (See App.razor). This one has every feature and is made to say it has none.
+    /// (See landing.js). This one has every feature and is made to say it has none.
     /// </summary>
     [TestMethod]
     public async Task ABrowserThatCantRunWebAssembly_Should_StayOnBlazorServer()
@@ -76,7 +76,7 @@ public class SlowDeviceTests
 
     /// <summary>
     /// A device kept on Blazor Server whose circuit can't start, as when the server is out of reach, gets the error card. Its
-    /// Reload puts the keys App.razor set aside back and removes the device's mark, and the page starts on WebAssembly, which
+    /// Reload puts the keys landing.js set aside back and removes the device's mark, and the page starts on WebAssembly, which
     /// needs no circuit (See landing.js). The test refuses every connection of a circuit; only its negotiation reaches the server.
     /// </summary>
     [TestMethod]
@@ -119,7 +119,7 @@ public class SlowDeviceTests
 
         await page.ReloadAsync();
         await errorCard.WaitForAsync();
-        Assert.IsTrue(await page.EvaluateAsync<bool>(resourceHashSetAside), "App.razor set the keys aside rather than removing them.");
+        Assert.IsTrue(await page.EvaluateAsync<bool>(resourceHashSetAside), "landing.js set the keys aside rather than removing them.");
 
         // A circuit that couldn't start isn't tried again, so any circuit from here on is the next load's
         circuitTried = false;

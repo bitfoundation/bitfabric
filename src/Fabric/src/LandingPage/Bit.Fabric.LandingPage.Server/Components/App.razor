@@ -111,31 +111,6 @@
                 };
             })();
         </script>
-        if (renderMode is InteractiveAutoRenderMode)
-        {
-            @* [mirror] which visits of Blazor Auto stay on Blazor Server - keep in sync with: src/Client/Bit.Fabric.Client.Core/Scripts/blazorStart.ts
-               Without its blazor-resource-hash keys, Blazor Auto runs a visit on Blazor Server. Before every start of a device
-               LandingClientCoordinator found too slow for WebAssembly, or whose browser can't run it, they are set aside under
-               the same names with .bak, since the download Auto still runs on such a visit writes them back. The error card's
-               Reload puts them back and removes the device's mark, so the load it asks for starts on WebAssembly (See landing.js). *@
-            <script>
-                (() => {
-                    const start = Blazor.start;
-                    @* Whether the browser has the exception handling .NET's WebAssembly runtime needs *@
-                    const canRunWebAssembly = () => typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob('AGFzbQEAAAABBAFgAAADAgEAChABDgACaR9AAQMAAAsACxoL'), c => c.charCodeAt(0)));
-
-                    Blazor.start = options => {
-                        if (localStorage.getItem('@LandingClientCoordinator.StayOnBlazorServerKey') || canRunWebAssembly() === false) {
-                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
-                                localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
-                                localStorage.removeItem(k);
-                            });
-                        }
-                        return start(options);
-                    };
-                })();
-            </script>
-        }
         <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="service-worker.js" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="600" updateOnVisibility="true"></Script>
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>
         <Script Src="_content/Bit.BlazorUI/scripts/bit.blazorui.js"></Script>

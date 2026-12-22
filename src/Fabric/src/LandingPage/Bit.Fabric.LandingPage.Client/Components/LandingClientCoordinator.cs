@@ -4,7 +4,7 @@ namespace Bit.Fabric.LandingPage.Client.Components;
 
 /// <summary>
 /// Measures, once a visit, how long the page's scripts kept the browser busy while it started, and marks a device too slow
-/// to boot Blazor WebAssembly quickly, which App.razor then keeps on Blazor Server under Blazor Auto. Routes renders it.
+/// to boot Blazor WebAssembly quickly, which landing.js then keeps on Blazor Server under Blazor Auto. Routes renders it.
 /// </summary>
 public partial class LandingClientCoordinator : LandingComponentBase
 {
@@ -12,7 +12,7 @@ public partial class LandingClientCoordinator : LandingComponentBase
     [AutoInject] private LocalStorage localStorage = default!;
 
     /// <summary>
-    /// Set on a device too slow to boot Blazor WebAssembly quickly. App.razor reads it before Blazor Auto picks where a visit runs.
+    /// Set on a device too slow to boot Blazor WebAssembly quickly. landing.js reads it before Blazor Auto picks where a visit runs.
     /// </summary>
     public const string StayOnBlazorServerKey = "stay-on-blazor-server";
 

@@ -1,5 +1,5 @@
 // [mirror] which visits of Blazor Auto stay on Blazor Server - keep in sync with:
-// - src/LandingPage/Bit.Fabric.LandingPage.Server/Components/App.razor
+// - src/LandingPage/Bit.Fabric.LandingPage.Client/wwwroot/scripts/landing.js
 /// <reference path="typings.d.ts" />
 
 import { setAsideSuffix, stayOnBlazorServerKey } from './reconnect';
