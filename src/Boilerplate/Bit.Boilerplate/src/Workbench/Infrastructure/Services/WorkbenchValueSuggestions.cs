@@ -34,9 +34,6 @@ public static class WorkbenchValueSuggestions
         ("target", ["target"], ["_self", "_blank", "_parent", "_top"])
     ];
 
-    /// <summary>The kind whose words a name contains; null when none does.</summary>
-    public static string? KindOf(string name) => Find(name).Kind;
-
     /// <summary>The values to suggest for a name; none when no kind's words are in it.</summary>
     public static string[] Of(string name) => Find(name).Values ?? [];
 

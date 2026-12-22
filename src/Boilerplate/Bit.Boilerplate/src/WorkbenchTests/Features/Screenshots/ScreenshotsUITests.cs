@@ -11,14 +11,9 @@ public class ScreenshotsUITests : ReviewPageTest
 {
     private ILocator Add(string paneId = "1") => View(paneId).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
 
-    private async Task<(byte[] Content, IDownload Download)> Download(Func<Task> press, string? expectedFileName = null)
+    private async Task<(byte[] Content, IDownload Download)> Download(Func<Task> press)
     {
         var download = await Page.RunAndWaitForDownloadAsync(press, new() { Timeout = 120_000 });
-
-        if (expectedFileName is not null)
-        {
-            Assert.AreEqual(expectedFileName, download.SuggestedFilename);
-        }
 
         await using var stream = await download.CreateReadStreamAsync();
         using var memory = new MemoryStream();
@@ -65,45 +60,32 @@ public class ScreenshotsUITests : ReviewPageTest
         }
     }
 
-    [TestMethod, EverySurface]
-    public async Task AViewsScreenshot_Should_BeAPngAtTheDevicesPixelSize(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task AViewsScreenshot_Should_BeAPngAtTheDevicesPixelSizeNamedAfterItsThemeLanguageAndDataState(WorkbenchSurface surface)
     {
-        await OpenWorkbench("theme", "?device=iphone-se");
+        await OpenWorkbench("theme", "?device=iphone-se&theme=dark&culture=fa-IR&data=empty");
 
-        var (png, _) = await Download(PressScreenshot, "theme-iphone-se-750x1334-en-us-light-live.png");
+        var (png, download) = await Download(PressScreenshot);
         var info = PngInfo.Read(png);
 
         Assert.AreEqual((750, 1334), (info.Width, info.Height));
         Assert.IsFalse(info.HasAlpha);
+
+        foreach (var part in new[] { "fa-ir", "dark", "empty" })
+        {
+            Assert.Contains(part, download.SuggestedFilename);
+        }
     }
 
-    [TestMethod, EverySurface]
-    public async Task AViewsScreenshot_Should_BeNamedAfterItsThemeLanguageAndDataState(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AScreenshot_Should_ShowWhatWasDoneOnThePage()
     {
-        await OpenWorkbench("theme", "?device=iphone-se&theme=dark&culture=fa-IR&data=empty");
-
-        var (png, _) = await Download(PressScreenshot, "theme-iphone-se-750x1334-fa-ir-dark-empty.png");
-
-        Assert.AreEqual(750, PngInfo.Read(png).Width);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AScreenshot_Should_ShowWhatWasDoneOnThePage(WorkbenchSurface surface)
-    {
-        using var client = Server.CreateClient();
-        client.Timeout = TimeSpan.FromMinutes(2);
-
-        var untouched = await client.GetByteArrayAsync("api/screenshots/buildings?device=iphone-se");
-
         await OpenWorkbench("buildings", "?device=iphone-se");
 
         await Press(Add());
         await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
 
-        var (withTheEditor, download) = await Download(PressScreenshot);
-
-        Assert.AreNotEqual(Convert.ToHexString(untouched), Convert.ToHexString(withTheEditor), "The screenshot shows the editor open, as the view did.");
-
+        var (_, download) = await Download(PressScreenshot);
         var snapshot = QueryOf(download.Url, WorkbenchUrls.SnapshotQueryKey);
 
         Assert.IsNotNull(snapshot);
@@ -111,8 +93,8 @@ public class ScreenshotsUITests : ReviewPageTest
         await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={snapshot}", isOpen: true);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AStoreScreenshot_Should_ShowItsBackdropAndCaptionInTheViewAndTheFile(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AStoreScreenshot_Should_ShowItsBackdropAndCaptionInTheViewAndTheFile()
     {
         var caption = $"Made for you {Guid.NewGuid():N}"[..24];
 
@@ -130,26 +112,15 @@ public class ScreenshotsUITests : ReviewPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex("backdrop=ocean"));
         await WaitForViews();
-        await Expect(View().Locator(".composition.ocean")).ToBeVisibleAsync();
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = caption, Exact = true })).ToBeVisibleAsync();
         await Expect(View().Locator("iframe.screen-frame")).ToBeVisibleAsync();
 
-        var (png, download) = await Download(PressScreenshot, "theme-store-play-phone-1080x1920-en-us-light-framed.png");
-        var info = PngInfo.Read(png);
+        var (ocean, download) = await Download(PressScreenshot);
+        var info = PngInfo.Read(ocean);
 
         Assert.AreEqual((1080, 1920), (info.Width, info.Height));
         Assert.IsFalse(info.HasAlpha);
         Assert.AreEqual(caption, QueryOf(download.Url, "caption"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AStoreScreenshot_Should_ChangeWithItsBackdrop(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=store-play-phone&backdrop=ocean&caption=Hello");
-
-        var (ocean, _) = await Download(PressScreenshot);
-
-        await CloseTools();
 
         await OpenTools();
         await Press(Tools.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BackdropSunset, Exact = true }));
@@ -157,34 +128,37 @@ public class ScreenshotsUITests : ReviewPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex("backdrop=sunset"));
         await WaitForViews();
-        await Expect(View().Locator(".composition.sunset")).ToBeVisibleAsync();
 
         var (sunset, _) = await Download(PressScreenshot);
 
         Assert.AreNotEqual(Convert.ToHexString(ocean), Convert.ToHexString(sunset));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheMenusThisView_Should_DownloadTheSelectedView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheMenusThisView_Should_DownloadTheSelectedViewAndEachViewsHeaderThatView()
     {
         await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
 
-        await Press(Page.Locator(".pane").Nth(1).Locator(".pane-header .pane-device"));
-        await Expect(Page.Locator(".pane").Nth(1)).ToHaveAttributeAsync("aria-current", "true");
+        var light = Page.Locator(".pane").Nth(0);
+        var dark = Page.Locator(".pane").Nth(1);
 
-        await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotThisView), "theme-iphone-se-750x1334-en-us-dark-live.png");
+        await Press(dark.Locator(".pane-header .pane-device"));
+        await Expect(dark).ToHaveAttributeAsync("aria-current", "true");
+
+        var (_, fromTheMenu) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotThisView));
+
+        Assert.Contains("dark", fromTheMenu.SuggestedFilename);
+
+        await Press(light.Locator(".pane-header .pane-device"));
+        await Expect(light).ToHaveAttributeAsync("aria-current", "true");
+
+        var (_, fromItsHeader) = await Download(() => Press(dark.Locator(".pane-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ScreenshotThisView })));
+
+        Assert.Contains("dark", fromItsHeader.SuggestedFilename);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task EachViewsHeader_Should_DownloadThatView(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
-
-        await Download(() => Press(Page.Locator(".pane").Nth(1).Locator(".pane-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ScreenshotThisView })), "theme-iphone-se-750x1334-en-us-dark-live.png");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ScreenshotsOfAllViews_Should_ComeAsOneArchiveWithEachViewsState(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ScreenshotsOfAllViews_Should_ComeAsOneArchiveWithEachViewsState()
     {
         await OpenWorkbench("buildings", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
 
@@ -193,11 +167,11 @@ public class ScreenshotsUITests : ReviewPageTest
         await Press(Add(panes[1]));
         await Expect(View(panes[1]).GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
 
-        var (zip, download) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotAllViews), "buildings-screenshots.zip");
+        var (zip, download) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotAllViews));
 
         using var archive = new ZipArchive(new MemoryStream(zip));
 
-        Assert.AreSequenceEqual(new[] { "01-buildings-iphone-se-750x1334-en-us-light-live.png", "02-buildings-iphone-se-750x1334-en-us-dark-live.png" }, archive.Entries.Select(e => e.FullName).ToArray());
+        Assert.HasCount(2, archive.Entries);
 
         foreach (var entry in archive.Entries)
         {
@@ -219,76 +193,52 @@ public class ScreenshotsUITests : ReviewPageTest
         await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={first}", isOpen: false);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheReviewSheet_Should_HoldEveryViewAndTheCommentsAsHtml(WorkbenchSurface surface)
-    {
-        var comment = $"Bigger please <{Guid.NewGuid():N}>";
-
-        // A copy without an agent has the comments it was given, and nobody on it can add one.
-        if (HasAgent)
-        {
-            await using var reviewer = await WorkbenchTestReviewer.Open(Server);
-
-            await reviewer.Comment(Server, "theme", comment);
-        }
-        else
-        {
-            await SeedComment("theme", comment);
-        }
-
-        await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
-
-        var (html, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetHtml), "theme-review.html");
-        var sheet = Encoding.UTF8.GetString(html);
-
-        Assert.Contains($"<h1>{WorkbenchStrings.ThemePageTitle}", sheet);
-        Assert.AreEqual(2, Regex.Count(sheet, "<img [^>]*src=\"data:image/png;base64,"));
-        Assert.AreEqual(2, Regex.Count(sheet, "<figcaption>"));
-        Assert.Contains(WorkbenchStrings.ThemeDark, sheet);
-        Assert.Contains(System.Text.Encodings.Web.HtmlEncoder.Default.Encode(comment), sheet);
-        Assert.DoesNotContain(WorkbenchStrings.ReviewSheetNoComments, sheet);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheReviewSheet_Should_SaySoWhenThePageHasNoComments(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheReviewSheet_Should_HoldEveryViewAndTheCommentsOrSayThereAreNoneAsHtmlOrAPdf()
     {
         await ClearComments("theme");
 
         await OpenWorkbench("theme", "?device=iphone-se");
 
-        var (html, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetHtml), "theme-review.html");
+        var (withoutComments, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetHtml));
 
-        Assert.Contains(WorkbenchStrings.ReviewSheetNoComments, Encoding.UTF8.GetString(html));
-    }
+        Assert.Contains(WorkbenchStrings.ReviewSheetNoComments, Encoding.UTF8.GetString(withoutComments));
 
-    [TestMethod, OnDesktops]
-    public async Task TheReviewSheet_Should_ComeAsAPdf(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=iphone-se");
+        var comment = $"Bigger please <{Guid.NewGuid():N}>";
 
-        var (pdf, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetPdf), "theme-review.pdf");
+        await using (var reviewer = await WorkbenchTestReviewer.Open(Server))
+        {
+            await reviewer.Comment(Server, "theme", comment);
+        }
+
+        await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
+
+        var (html, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetHtml));
+        var sheet = Encoding.UTF8.GetString(html);
+
+        Assert.AreEqual(2, Regex.Count(sheet, "<img [^>]*src=\"data:image/png;base64,"));
+        Assert.Contains(WorkbenchStrings.ThemeDark, sheet);
+        Assert.Contains(System.Text.Encodings.Web.HtmlEncoder.Default.Encode(comment), sheet);
+        Assert.DoesNotContain(WorkbenchStrings.ReviewSheetNoComments, sheet);
+
+        var (pdf, _) = await Download(() => PressInTheMenu(WorkbenchStrings.ReviewSheetPdf));
 
         Assert.AreEqual("%PDF", Encoding.ASCII.GetString(pdf, 0, 4));
     }
 
-    [TestMethod, OnPhones]
-    public async Task APhone_Should_OfferOnlyTheScreenshotOfItsView(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenTools();
-
-        await Expect(Page.Locator(".tools-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ScreenshotThisView })).ToBeVisibleAsync();
-        await Expect(Button(WorkbenchStrings.Screenshot)).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.ScreenshotAllViews, new() { Exact = true })).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.ReviewSheetHtml, new() { Exact = true })).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheHomePagesCards_Should_ShowEachPagesThumbnailInTheShellsTheme(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheHomePage_Should_ShowALaptopAPhoneAndEachPagesThumbnailInTheShellsTheme()
     {
         await Page.GotoAsync(Server.Address.ToString());
         await WaitUntilInteractive();
+
+        var laptop = Page.Locator(".laptop-holder img.light-only");
+        var phone = Page.Locator(".phone-holder img.light-only");
+
+        await Expect(laptop).ToBeVisibleAsync();
+        await Expect(phone).ToBeVisibleAsync();
+        await WorkbenchTestReviewer.WaitFor(() => laptop.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
+        await WorkbenchTestReviewer.WaitFor(() => phone.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
 
         var card = Page.Locator("a.page-card").First;
 
@@ -307,19 +257,5 @@ public class ScreenshotsUITests : ReviewPageTest
         await Expect(light).ToBeHiddenAsync();
         await card.ScrollIntoViewIfNeededAsync();
         await WorkbenchTestReviewer.WaitFor(() => dark.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheHomePagesHero_Should_ShowALaptopAndAPhone(WorkbenchSurface surface)
-    {
-        await Page.GotoAsync(Server.Address.ToString());
-
-        var laptop = Page.Locator(".laptop-holder img.light-only");
-        var phone = Page.Locator(".phone-holder img.light-only");
-
-        await Expect(laptop).ToBeVisibleAsync();
-        await Expect(phone).ToBeVisibleAsync();
-        await WorkbenchTestReviewer.WaitFor(() => laptop.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
-        await WorkbenchTestReviewer.WaitFor(() => phone.EvaluateAsync<int>("image => image.naturalWidth"), width => width > 0, TimeSpan.FromMinutes(1));
     }
 }

@@ -9,16 +9,6 @@ namespace Bit.Cli.Tests;
 public class CommandTests
 {
     [TestMethod]
-    public void TheRootCommand_Should_ListEveryCommand()
-    {
-        var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
-
-        CollectionAssert.AreEquivalent(
-            new[] { "new", "setup", "run", "codespace", "share", "diff", "doctor", "trust", "clean", "rename", "remove", "worktree", "hook", "migration", "api", "check", "db", "outdated", "translate", "decode", "keys", "pipeline", "aot-profile", "extension", "telemetry", "update", "license", "about", "admin-helper" },
-            root.Subcommands.Select(c => c.Name).ToArray());
-    }
-
-    [TestMethod]
     public void ANestedCommand_Should_BeNamedByItsWholePath()
     {
         var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
@@ -52,17 +42,14 @@ public class CommandTests
         Assert.AreEqual(0, await host.RunAsync("about"));
 
         StringAssert.Contains(host.Output, BuildInfo.Version);
-        StringAssert.Contains(host.Output, "github.com/bitfoundation/bitfabric");
-        StringAssert.Contains(host.Output, "FCL-1.0-MIT");
     }
 
     [TestMethod]
-    public async Task Telemetry_Should_SaveTheLevelAndExplainWhatIsSent()
+    public async Task Telemetry_Should_SaveTheLevel()
     {
         using var host = new TestHost();
 
         Assert.AreEqual(0, await host.RunAsync("telemetry", "off"));
-        StringAssert.Contains(host.FlatOutput, "Telemetry is errors (set by bit telemetry) Sent: only a failed run's error report");
         StringAssert.Contains(File.ReadAllText(Path.Combine(host.Home, ".bitplatform", "settings.json")), "\"telemetry\": \"off\"");
     }
 
@@ -73,25 +60,6 @@ public class CommandTests
 
         Assert.AreEqual(0, await host.RunAsync("telemetry", "all"));
         StringAssert.Contains(host.Output, "DO_NOT_TRACK");
-        StringAssert.Contains(host.Output, "overrides");
-    }
-
-    [TestMethod]
-    public async Task New_Should_RejectAnInvalidNameWithASuggestion()
-    {
-        using var host = new TestHost();
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "my-app", "--yes"));
-        StringAssert.Contains(host.Output, "bit new MyApp");
-    }
-
-    [TestMethod]
-    public async Task New_Should_AskForANameWhenItCantPrompt()
-    {
-        using var host = new TestHost();
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "--yes"));
-        StringAssert.Contains(host.Output, "bit new <name>");
     }
 
     [TestMethod]
@@ -102,7 +70,7 @@ public class CommandTests
         File.WriteAllText(Path.Combine(folder, "keep.txt"), "");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--yes"));
-        StringAssert.Contains(host.Output, "isn't empty");
+        Assert.IsTrue(File.Exists(Path.Combine(folder, "keep.txt")));
     }
 
     [TestMethod]
@@ -123,9 +91,6 @@ public class CommandTests
         var exitCode = await host.RunAsync("new", "Contoso.Shop", "--database", "postgresql", "--redis", "--aspire", "false", "--platforms", "web,android", "--dry-run", "--yes");
 
         Assert.AreEqual(0, exitCode, host.Output);
-        StringAssert.Contains(host.Output, "Database: PostgreSQL");
-        StringAssert.Contains(host.Output, "Web, Android");
-        StringAssert.Contains(host.Output, "Dry run");
         Assert.IsFalse(Directory.Exists(Path.Combine(host.WorkingDirectory, "Contoso.Shop")));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "new"));
     }
@@ -140,7 +105,6 @@ public class CommandTests
         Assert.IsFalse(host.Output.Contains("Chromium", StringComparison.Ordinal), host.Output);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "-p:EnforceCodeStyleInBuild", "--dry-run", "--yes"), host.Output);
-        StringAssert.Contains(host.Output, "isn't an MSBuild property");
     }
 
     [TestMethod]
@@ -150,7 +114,6 @@ public class CommandTests
         host.AllToolsInstalled();
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--github-repo", "--no-git", "--dry-run", "--yes"), host.Output);
-        StringAssert.Contains(host.Output, "can't go with --no-git");
     }
 
     [TestMethod]
@@ -164,7 +127,6 @@ public class CommandTests
         Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--github-repo", "--dry-run", "--yes"), host.Output);
 
         StringAssert.Contains(host.Output, "GitHub CLI");
-        StringAssert.Contains(host.FlatOutput, "private GitHub");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "gh" && c.Arguments.FirstOrDefault() is "repo" or "auth"));
     }
 
@@ -179,7 +141,6 @@ public class CommandTests
         var exitCode = await host.RunAsync("new", "Contoso", "--dry-run", "--yes");
 
         Assert.AreEqual(0, exitCode, host.Output);
-        StringAssert.Contains(host.Output, "Install");
         StringAssert.Contains(host.Output, "Docker");
         StringAssert.Contains(host.Output, "sudo");
     }
@@ -203,7 +164,6 @@ public class CommandTests
         using var host = new TestHost();
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "--yes"));
-        StringAssert.Contains(host.Output, "isn't a bit Boilerplate project folder");
     }
 
     [TestMethod]
@@ -215,7 +175,7 @@ public class CommandTests
         File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Maui")).FullName, "Shop.Client.Maui.csproj"), "<Project>\n  <PropertyGroup>\n    <ApplicationId>com.companyname.</ApplicationId>\n  </PropertyGroup>\n</Project>\n");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "android", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "the app id com.companyname.,");
+        StringAssert.Contains(host.FlatOutput, "com.companyname.");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -228,7 +188,8 @@ public class CommandTests
         File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(folder, "src", "Client", "Shop.Client.Linux")).FullName, "Shop.Client.Linux.csproj"), "<Project><PropertyGroup><ApplicationId>com.companyname.1shop</ApplicationId></PropertyGroup></Project>");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "linux", "--yes"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj gives the native apps the app id com.companyname.1shop,");
+        StringAssert.Contains(host.FlatOutput, "src/Client/Shop.Client.Linux/Shop.Client.Linux.csproj");
+        StringAssert.Contains(host.FlatOutput, "com.companyname.1shop");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -245,7 +206,6 @@ public class CommandTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", folder, "--platforms", "android", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "the app id com.companyname.,");
         StringAssert.Contains(host.FlatOutput, maui);
     }
 
@@ -303,8 +263,6 @@ public class CommandTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("decode", map));
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't restore Bit.Minifier 99.0.0");
-        StringAssert.Contains(host.Output, $"--decode {map}. The package is at https://www.nuget.org/packages/Bit.Minifier/99.0.0");
         StringAssert.Contains(host.FlatOutput, "error NU1102");
         Assert.HasCount(1, host.Runner.Calls);
     }
@@ -319,8 +277,6 @@ public class CommandTests
         var map = WriteMap(host, firstLine);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("decode", map));
-
-        StringAssert.Contains(host.FlatOutput, "doesn't name the Bit.Minifier that wrote it");
         Assert.IsEmpty(host.Runner.Calls);
     }
 

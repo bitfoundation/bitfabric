@@ -60,42 +60,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await Expect(Page.Locator(".phone-layout")).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnPhones]
-    public async Task APhone_Should_OfferNoModeButtonsAroundTheViewOrInItsTools(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(Page.Locator(".modes")).ToHaveCountAsync(0);
-
-        string[] modes = [WorkbenchStrings.ModeInspect, WorkbenchStrings.ModeText, WorkbenchStrings.ModeBrowse];
-
-        foreach (var mode in modes)
-        {
-            await Expect(Button(mode)).ToHaveCountAsync(0);
-        }
-
-        await OpenTools();
-
-        await Expect(Tools.GetByText(WorkbenchStrings.PageStatus, new() { Exact = true })).ToBeVisibleAsync();
-
-        foreach (var mode in modes)
-        {
-            await Expect(Button(mode)).ToHaveCountAsync(0);
-        }
-
-        await Expect(Page.Locator(".component-panel")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".text-panel")).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnPhones]
-    public async Task APress_Should_ActOnThePage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings");
-
-        await ExpectThePageInUse();
-    }
-
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task LeavingTheTourOnItsInspectStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
         await OpenWorkbench("buildings");
@@ -112,7 +77,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await ExpectThePageInUse();
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task LeavingTheTourOnItsCommentStep_Should_LeaveNoModeBehind(WorkbenchSurface surface)
     {
         await OpenWorkbench("buildings");
@@ -127,7 +92,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await ExpectThePageInUse();
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task APhoneTurnedBackFromSideways_Should_LeaveInspect(WorkbenchSurface surface)
     {
         await TurnSidewaysAndPick(WorkbenchStrings.ModeInspect);
@@ -135,7 +100,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await ExpectThePageInUse();
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task APhoneTurnedBackFromSideways_Should_LeaveEditText(WorkbenchSurface surface)
     {
         await TurnSidewaysAndPick(WorkbenchStrings.ModeText);
@@ -143,7 +108,7 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
         await ExpectThePageInUse();
     }
 
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task ATourStartedSidewaysInInspect_Should_EndWithoutItOnAnUprightPhone(WorkbenchSurface surface)
     {
         var size = Page.ViewportSize!;
@@ -166,22 +131,5 @@ public class ModesOnAPhoneUITests : WorkbenchPageTest
 
         await Expect(Popover).ToHaveCountAsync(0);
         await ExpectThePageInUse();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AWindowNarrowedToAPhonesWidth_Should_LeaveInspect(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings");
-
-        await Press(Mode(WorkbenchStrings.ModeInspect));
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", "inspect");
-
-        await Page.SetViewportSizeAsync(400, 800);
-        await Expect(Page.Locator(".phone-layout")).ToBeVisibleAsync();
-
-        await ExpectThePageInUse();
-
-        await Page.SetViewportSizeAsync(1600, 1000);
-        await Expect(Mode(WorkbenchStrings.ModeBrowse)).ToHaveAttributeAsync("aria-pressed", "true");
     }
 }

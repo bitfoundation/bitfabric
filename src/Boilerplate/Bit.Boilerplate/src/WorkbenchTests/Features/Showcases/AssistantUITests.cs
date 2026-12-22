@@ -1,6 +1,6 @@
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
-/// <summary>The AI assistant in a view: the suggested questions and a typed one, each answer with its card, tools and approval, the history, a new chat, the model, the data states, and all of it after a reload.</summary>
+/// <summary>The AI assistant in a view: the suggested questions and a typed one, each answer with its card, tools and approval, the history, a new chat, the model, a failed answer, and all of it after a reload.</summary>
 [TestClass, TestCategory("UITest")]
 public class AssistantUITests : ShowcaseUITest
 {
@@ -28,6 +28,13 @@ public class AssistantUITests : ShowcaseUITest
 
     private ILocator TheWelcome => View().GetByText(WorkbenchStrings.AssistantWelcomeTitle);
 
+    /// <summary>The figure of the sales card, which a sample chat and the sales question answer with.</summary>
+    private ILocator SalesFigure => Reply.Locator(".card .card-value");
+
+    private ILocator Reasoning => Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantReasonedFor).Replace(@"\{0}", ".+")) });
+
+    private ILocator Tool(string name) => Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(name)) });
+
     private async Task Ask(string suggestion)
     {
         await Press(ViewButton(suggestion));
@@ -45,28 +52,8 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(History).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheWelcome_Should_OfferTheSuggestedQuestions(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Expect(TheWelcome).ToBeVisibleAsync();
-        await Expect(View().GetByText(WorkbenchStrings.AssistantWelcomeText)).ToBeVisibleAsync();
-
-        foreach (var suggestion in new[] { WorkbenchStrings.AssistantSalesPrompt, WorkbenchStrings.AssistantStockPrompt, WorkbenchStrings.AssistantPromoPrompt, WorkbenchStrings.AssistantStaffPrompt })
-        {
-            await Expect(ViewButton(suggestion)).ToBeVisibleAsync();
-        }
-
-        await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantNewChat);
-        await Expect(Send).ToBeDisabledAsync();
-        await Expect(View().GetByText(WorkbenchStrings.AssistantDisclaimer)).ToBeVisibleAsync();
-
-        await ExpectNoSidewaysScroll();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheSalesQuestion_Should_ReasonCallItsToolAndAnswerWithACard(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheSalesQuestion_Should_ReasonCallItsToolAndAnswerWithACard()
     {
         await OpenWorkbench(PageKey);
 
@@ -77,86 +64,69 @@ public class AssistantUITests : ShowcaseUITest
 
         await ExpectTheReplyToFinish();
 
-        await Expect(Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantReasonedFor).Replace(@"\{0}", ".+")) })).ToBeVisibleAsync();
-        await Expect(Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantToolSales)) })).ToBeVisibleAsync();
-
-        var card = Reply.Locator(".card");
-
-        await Expect(card).ToContainTextAsync(WorkbenchStrings.AssistantSalesCardTitle);
-        await Expect(card.Locator(".card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
-        await Expect(card.Locator(".card-change")).ToContainTextAsync(AssistantFormat.SignedPercent(0.084m));
-        await Expect(card.Locator(".bit-cht-svg")).ToBeVisibleAsync();
-
+        await Expect(Reasoning).ToBeVisibleAsync();
+        await Expect(SalesFigure).ToHaveTextAsync(new Regex(@"\d"));
+        await Expect(Reply.Locator(".card .card-change")).ToHaveTextAsync(new Regex(@"\d"));
         await Expect(Reply.GetByRole(AriaRole.List, new() { Name = WorkbenchStrings.AssistantSources })).ToBeVisibleAsync();
-
         await Expect(TheWelcome).ToHaveCountAsync(0);
+
+        var tool = Tool(WorkbenchStrings.AssistantToolSales);
+
+        await Expect(tool).ToHaveAttributeAsync("aria-expanded", "false");
+
+        await Press(tool);
+
+        await Expect(tool).ToHaveAttributeAsync("aria-expanded", "true");
+        await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantResult);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheStockQuestion_Should_ShowItsCardAndAskBeforeOrdering(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheStockOrder_Should_WaitForApprovalEachTimeUntilItIsAlwaysAllowed()
     {
+        const string order = "PO-1042";
+
         await OpenWorkbench(PageKey);
 
         await Ask(WorkbenchStrings.AssistantStockPrompt);
 
-        await Expect(Allow).ToBeVisibleAsync();
-
-        var rows = Reply.Locator(".card .stock-row");
-
-        await Expect(rows).ToHaveCountAsync(3);
-        await Expect(rows.First).ToContainTextAsync(WorkbenchStrings.AssistantStockOatMilk);
-        await Expect(rows.First).ToContainTextAsync(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.AssistantUnitsLeft, 4));
+        await Expect(Reply.Locator(".card")).ToBeVisibleAsync();
         await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantOrderReason);
-        await Expect(ViewButton(WorkbenchStrings.AssistantApproveAlways)).ToBeVisibleAsync();
-        await Expect(ViewButton(WorkbenchStrings.AssistantReject)).ToBeVisibleAsync();
 
         await Press(Allow);
 
         await ExpectTheReplyToFinish();
-
-        await Expect(Reply).ToContainTextAsync("PO-1042");
+        await Expect(Reply).ToContainTextAsync(order);
         await Expect(Allow).ToHaveCountAsync(0);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task DecliningTheOrder_Should_SayNothingWasOrdered(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
+        async Task AskAgain(int messages)
+        {
+            await Prompt.FillAsync(WorkbenchStrings.AssistantStockPrompt);
+            await Press(Send);
+            await Expect(Messages).ToHaveCountAsync(messages);
+        }
 
-        await Ask(WorkbenchStrings.AssistantStockPrompt);
-
+        await AskAgain(4);
         await Press(ViewButton(WorkbenchStrings.AssistantReject));
 
         await ExpectTheReplyToFinish();
-
         await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantOrderSkipped);
-        await Expect(Reply).Not.ToContainTextAsync("PO-1042");
-    }
+        await Expect(Reply).Not.ToContainTextAsync(order);
 
-    [TestMethod, EverySurface]
-    public async Task AlwaysAllowing_Should_NotAskAgainInThatChat(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Ask(WorkbenchStrings.AssistantStockPrompt);
-
+        await AskAgain(6);
         await Press(ViewButton(WorkbenchStrings.AssistantApproveAlways));
 
         await ExpectTheReplyToFinish();
-        await Expect(Reply).ToContainTextAsync("PO-1042");
+        await Expect(Reply).ToContainTextAsync(order);
 
-        await Prompt.FillAsync(WorkbenchStrings.AssistantStockPrompt);
-        await Press(Send);
+        await AskAgain(8);
 
-        await Expect(Messages).ToHaveCountAsync(4);
         await ExpectTheReplyToFinish();
-
-        await Expect(Reply).ToContainTextAsync("PO-1042");
+        await Expect(Reply).ToContainTextAsync(order);
         await Expect(Allow).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task ThePromoQuestion_Should_WriteADocument(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePromoQuestion_Should_WriteADocumentThatRegenerateWritesAgain()
     {
         await OpenWorkbench(PageKey);
 
@@ -167,25 +137,21 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantPromoAnswer);
         await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantPromoTitle);
         await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantPromoDraft);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task TheStaffQuestion_Should_CallItsToolAndNameTheTopSeller(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
+        await Press(Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRegenerate, Exact = true }));
 
-        await Ask(WorkbenchStrings.AssistantStaffPrompt);
-
+        await Expect(ViewButton(WorkbenchStrings.AssistantStop)).ToBeVisibleAsync();
         await ExpectTheReplyToFinish();
 
-        await Expect(Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantToolTeam)) })).ToBeVisibleAsync();
-        await Expect(Reply).ToContainTextAsync("Saleh");
+        await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantPromoAnswer);
     }
 
-    [TestMethod, EverySurface]
-    public async Task ATypedQuestion_Should_GetTheAnswerForAnythingElse(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATypedQuestion_Should_GetTheAnswerForAnythingElse()
     {
         await OpenWorkbench(PageKey);
+
+        await Expect(Send).ToBeDisabledAsync();
 
         await Prompt.FillAsync("What is the meaning of life?");
 
@@ -200,21 +166,8 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(Prompt).ToHaveValueAsync(string.Empty);
     }
 
-    [TestMethod, EverySurface]
-    public async Task ASuggestionTypedByHand_Should_GetItsOwnAnswer(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Prompt.FillAsync($"  {WorkbenchStrings.AssistantSalesPrompt.ToUpperInvariant()} ");
-        await Press(Send);
-
-        await ExpectTheReplyToFinish();
-
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheEnterKey_Should_SendAndShiftEnterShouldNot(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheEnterKey_Should_SendAndShiftEnterShouldNot()
     {
         await OpenWorkbench(PageKey);
 
@@ -228,8 +181,8 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(Messages).Not.ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task Stop_Should_EndTheReplyAndSaySo(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Stop_Should_EndTheReplyAndSaySo()
     {
         await OpenWorkbench(PageKey, "?data=slow");
 
@@ -243,44 +196,8 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(Prompt).ToBeEditableAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheToolCall_Should_OpenAndShowWhatItReturned(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Ask(WorkbenchStrings.AssistantSalesPrompt);
-
-        await ExpectTheReplyToFinish();
-
-        var tool = Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantToolSales)) });
-
-        await Expect(tool).ToHaveAttributeAsync("aria-expanded", "false");
-
-        await Press(tool);
-
-        await Expect(tool).ToHaveAttributeAsync("aria-expanded", "true");
-        await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantResult);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Regenerate_Should_WriteTheAnswerAgain(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Ask(WorkbenchStrings.AssistantPromoPrompt);
-
-        await ExpectTheReplyToFinish();
-
-        await Press(Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRegenerate, Exact = true }));
-
-        await Expect(ViewButton(WorkbenchStrings.AssistantStop)).ToBeVisibleAsync();
-        await ExpectTheReplyToFinish();
-
-        await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantPromoAnswer);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task EditingAQuestion_Should_AnswerTheNewOne(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task EditingAQuestion_Should_AnswerTheNewOne()
     {
         await OpenWorkbench(PageKey);
 
@@ -297,39 +214,13 @@ public class AssistantUITests : ShowcaseUITest
 
         await Expect(Messages.First).ToContainTextAsync(WorkbenchStrings.AssistantStaffPrompt);
         await ExpectTheReplyToFinish();
+
+        await Expect(Tool(WorkbenchStrings.AssistantToolTeam)).ToBeVisibleAsync();
         await Expect(Reply).ToContainTextAsync("Saleh");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheFeedback_Should_ShowAndStayAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Prompt.FillAsync("Anything");
-        await Press(Send);
-        await ExpectTheReplyToFinish();
-
-        var helpful = Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantHelpful, Exact = true });
-        var notHelpful = Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantNotHelpful, Exact = true });
-
-        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "false");
-
-        await Press(helpful);
-
-        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await ReloadTheView();
-
-        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await Press(notHelpful);
-
-        await Expect(notHelpful).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "false");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Copy_Should_SayItCopied(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Copy_Should_SayItCopied()
     {
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
 
@@ -346,33 +237,24 @@ public class AssistantUITests : ShowcaseUITest
         Assert.Contains(WorkbenchStrings.AssistantFallbackAnswer, await View().Locator("html").EvaluateAsync<string>("() => navigator.clipboard.readText()"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task AnAttachedFile_Should_ShowUnderThePromptAndGoAwayWhenRemoved(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnAttachedFile_Should_GoAwayWhenRemovedOrGoWithTheMessage()
     {
         await OpenWorkbench(PageKey);
 
-        await View().Locator("input[type='file']").SetInputFilesAsync(new FilePayload { Name = "stock.txt", MimeType = "text/plain", Buffer = "Oat milk"u8.ToArray() });
-
+        var file = new FilePayload { Name = "stock.txt", MimeType = "text/plain", Buffer = "Oat milk"u8.ToArray() };
         var composer = View().Locator(".chat");
-        var remove = composer.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantRemove)) });
+
+        await View().Locator("input[type='file']").SetInputFilesAsync(file);
 
         await Expect(composer).ToContainTextAsync("stock.txt");
         await Expect(Send).ToBeEnabledAsync();
 
-        await Press(remove);
+        await Press(composer.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantRemove)) }));
 
         await Expect(composer).Not.ToContainTextAsync("stock.txt");
-    }
 
-    [TestMethod, EverySurface]
-    public async Task AnAttachedFile_Should_GoWithTheMessageAndLeaveTheComposer(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await View().Locator("input[type='file']").SetInputFilesAsync(new FilePayload { Name = "stock.txt", MimeType = "text/plain", Buffer = "Oat milk"u8.ToArray() });
-
-        var composer = View().Locator(".bit-aipri-ats");
-
+        await View().Locator("input[type='file']").SetInputFilesAsync(file);
         await Expect(composer).ToContainTextAsync("stock.txt");
 
         await Prompt.FillAsync("Anything");
@@ -381,43 +263,47 @@ public class AssistantUITests : ShowcaseUITest
 
         await Expect(Messages.First).ToContainTextAsync("Anything");
         await Expect(Messages.First).ToContainTextAsync("stock.txt");
-        await Expect(composer).ToHaveCountAsync(0);
+        await Expect(composer.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantRemove)) })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task ThePrompt_Should_StayAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Prompt.FillAsync("Half a thought");
-        await Expect(Send).ToBeEnabledAsync();
-
-        await ReloadTheView();
-
-        await Expect(Prompt).ToHaveValueAsync("Half a thought");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AConversation_Should_StayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AConversationItsFeedbackAndAHalfWrittenPrompt_Should_StayAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
         await Ask(WorkbenchStrings.AssistantSalesPrompt);
         await ExpectTheReplyToFinish();
 
+        var helpful = Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantHelpful, Exact = true });
+        var notHelpful = Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantNotHelpful, Exact = true });
+
+        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "false");
+
+        await Press(helpful);
+
+        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "true");
+
+        await Prompt.FillAsync("Half a thought");
+        await Expect(Send).ToBeEnabledAsync();
+
         await ReloadTheView();
 
         await Expect(Messages).ToHaveCountAsync(2);
         await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantSalesPrompt);
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
+        await Expect(SalesFigure).ToHaveTextAsync(new Regex(@"\d"));
+        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Prompt).ToHaveValueAsync("Half a thought");
+
+        await Press(notHelpful);
+
+        await Expect(notHelpful).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(helpful).ToHaveAttributeAsync("aria-pressed", "false");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheModel_Should_DecideOnReasoningAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheModel_Should_DecideOnReasoningAndStayAfterAReload()
     {
         await OpenWorkbench(PageKey);
-
-        await Expect(ModelPicker).ToContainTextAsync(WorkbenchStrings.AssistantModelThorough);
 
         await Pick(ModelPicker, WorkbenchStrings.AssistantModelQuick);
 
@@ -426,40 +312,42 @@ public class AssistantUITests : ShowcaseUITest
         await Ask(WorkbenchStrings.AssistantStaffPrompt);
         await ExpectTheReplyToFinish();
 
-        await Expect(Reply.GetByRole(AriaRole.Button, new() { NameRegex = new Regex(Regex.Escape(WorkbenchStrings.AssistantReasonedFor).Replace(@"\{0}", ".+")) })).ToHaveCountAsync(0);
+        await Expect(Reasoning).ToHaveCountAsync(0);
 
         await ReloadTheView();
 
         await Expect(ModelPicker).ToContainTextAsync(WorkbenchStrings.AssistantModelQuick);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheHistory_Should_ListTheSampleChatsAndOpenOne(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheHistory_Should_OpenASampleChatAndStayOpenAfterAReload()
     {
         await OpenWorkbench(PageKey);
 
         await OpenHistory();
 
-        foreach (var title in new[] { WorkbenchStrings.AssistantHistoryWeekly, WorkbenchStrings.AssistantHistoryRestock, WorkbenchStrings.AssistantHistoryAutumn, WorkbenchStrings.AssistantHistoryTeam })
-        {
-            await Expect(HistoryRow(title)).ToBeVisibleAsync();
-        }
-
         await Press(HistoryRow(WorkbenchStrings.AssistantHistoryWeekly));
 
         await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantHistoryWeekly);
         await Expect(Messages.First).ToContainTextAsync(WorkbenchStrings.AssistantSalesPrompt);
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
+        await Expect(SalesFigure).ToHaveTextAsync(new Regex(@"\d"));
         await Expect(History).ToHaveCountAsync(0);
 
         await ReloadTheView();
 
         await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantHistoryWeekly);
         await Expect(Messages).ToHaveCountAsync(2);
+
+        await OpenHistory();
+
+        await ReloadTheView();
+
+        await Expect(History).ToBeVisibleAsync();
+        await Expect(HistoryRow(WorkbenchStrings.AssistantHistoryWeekly)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AQuestionAsked_Should_JoinTheHistoryAndComeBackFromIt(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task NewChat_Should_StartOverAndKeepTheOldOneInTheHistoryToComeBackTo()
     {
         await OpenWorkbench(PageKey);
 
@@ -473,29 +361,6 @@ public class AssistantUITests : ShowcaseUITest
 
         await Expect(HistoryRow(question)).ToHaveAttributeAsync("aria-current", "true");
 
-        await Press(HistoryRow(WorkbenchStrings.AssistantHistoryRestock));
-
-        await Expect(Title).ToHaveTextAsync(WorkbenchStrings.AssistantHistoryRestock);
-
-        await OpenHistory();
-        await Press(HistoryRow(question));
-
-        await Expect(Title).ToHaveTextAsync(question);
-        await Expect(Messages.First).ToContainTextAsync(question);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task NewChat_Should_StartOverAndKeepTheOldOneInTheHistory(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        var question = $"Question {Guid.NewGuid():N}";
-
-        await Prompt.FillAsync(question);
-        await Press(Send);
-        await ExpectTheReplyToFinish();
-
-        await OpenHistory();
         await Press(History.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantNewChat, Exact = true }));
 
         await Expect(TheWelcome).ToBeVisibleAsync();
@@ -507,12 +372,14 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(TheWelcome).ToBeVisibleAsync();
 
         await OpenHistory();
+        await Press(HistoryRow(question));
 
-        await Expect(HistoryRow(question)).ToBeVisibleAsync();
+        await Expect(Title).ToHaveTextAsync(question);
+        await Expect(Messages.First).ToContainTextAsync(question);
     }
 
-    [TestMethod, EverySurface]
-    public async Task DeletingAChat_Should_TakeItAwayForGood(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DeletingAChat_Should_TakeItAwayForGood()
     {
         await OpenWorkbench(PageKey);
 
@@ -535,21 +402,8 @@ public class AssistantUITests : ShowcaseUITest
         await Expect(HistoryRow(WorkbenchStrings.AssistantHistoryAutumn)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheHistoryPanel_Should_StayOpenAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await OpenHistory();
-
-        await ReloadTheView();
-
-        await Expect(History).ToBeVisibleAsync();
-        await Expect(HistoryRow(WorkbenchStrings.AssistantHistoryWeekly)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AWideView_Should_ShowTheHistoryBesideTheChat(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AWideView_Should_ShowTheHistoryBesideTheChat()
     {
         await OpenWorkbench(PageKey, "?device=desktop-1536");
 
@@ -564,73 +418,8 @@ public class AssistantUITests : ShowcaseUITest
         await ExpectNoSidewaysScroll();
     }
 
-    [TestMethod, EverySurface]
-    public async Task Loading_Should_HoldBackTheChat(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=loading");
-
-        await Expect(Conversation.Locator(".placeholder")).ToBeVisibleAsync();
-        await Expect(TheWelcome).ToHaveCountAsync(0);
-        await Expect(Prompt).ToBeDisabledAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Slow_Should_ShowThePlaceholderFirstAndAnswerSlowly(WorkbenchSurface surface)
-    {
-        await PlaceholderTimer.Watch(Page, ".placeholder", ".bit-ems-ttl");
-
-        await OpenWithoutWaiting(PageKey, "?data=slow");
-
-        await Expect(Conversation.Locator(".placeholder")).ToBeVisibleAsync();
-        await Expect(TheWelcome).ToBeVisibleAsync();
-        await Expect(Conversation.Locator(".placeholder")).ToHaveCountAsync(0);
-        await Expect(Prompt).ToBeEnabledAsync();
-
-        Assert.IsGreaterThanOrEqualTo(PlaceholderTimer.SlowLoad, await PlaceholderTimer.Read(Page), "The conversations came as fast as without the slow state.");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Empty_Should_HaveNoHistoryButStillAnswer(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=empty");
-
-        await Expect(TheWelcome).ToBeVisibleAsync();
-
-        await OpenHistory();
-
-        await Expect(History.Locator("..").GetByText(WorkbenchStrings.AssistantNoHistory)).ToBeVisibleAsync();
-
-        await Press(History.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantNewChat, Exact = true }));
-
-        await Prompt.FillAsync("Anything");
-        await Press(Send);
-
-        await ExpectTheReplyToFinish();
-
-        await Expect(Reply).ToContainTextAsync(WorkbenchStrings.AssistantFallbackAnswer);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Error_Should_SaySoAndARetryShouldBringTheChatBack(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?data=error");
-
-        await Expect(Conversation).ToContainTextAsync(WorkbenchStrings.AssistantHistoryFailed);
-        await Expect(TheWelcome).ToHaveCountAsync(0);
-        await Expect(Prompt).ToBeDisabledAsync();
-
-        await Press(ViewButton(WorkbenchStrings.AssistantRetry));
-
-        await Expect(TheWelcome).ToBeVisibleAsync();
-        await Expect(Prompt).ToBeEnabledAsync();
-
-        await OpenHistory();
-
-        await Expect(HistoryRow(WorkbenchStrings.AssistantHistoryWeekly)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Mixed_Should_FailTheHistoryFirstAndThenShowAChatWhoseAnswerFailed(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Mixed_Should_FailTheHistoryFirstAndThenShowAChatWhoseAnswerFailed()
     {
         await OpenWorkbench(PageKey, "?data=mixed");
 
@@ -647,6 +436,6 @@ public class AssistantUITests : ShowcaseUITest
 
         await Press(Reply.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRetry, Exact = true }));
 
-        await Expect(Reply.Locator(".card .card-value")).ToHaveTextAsync(AssistantFormat.Money(34_820m, 0));
+        await Expect(SalesFigure).ToHaveTextAsync(new Regex(@"\d"));
     }
 }

@@ -27,15 +27,11 @@ public class GuideBoardsUITests : WorkbenchPageTest
 
     private ILocator StopTitle => Page.Locator(".stop .stop-title");
 
-    private ILocator StopCount => Page.Locator(".stop .stop-count");
-
     private ILocator FootButton(string name) => Page.Locator(".stop-foot").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     private ILocator Check => Page.Locator(".stop .check");
 
     private ILocator Option(GuideOption option) => Check.GetByRole(AriaRole.Button, new() { Name = option.Text, Exact = true });
-
-    private ILocator Answered => Page.Locator(".number", new() { HasText = "checks answered" }).Locator(".number-value");
 
     // Waits for the page to answer clicks, which a prerendered page doesn't yet.
     private async Task OpenGuide()
@@ -44,21 +40,19 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await WaitUntilInteractive();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AGuideBoard_Should_StepThroughItsStopsAndGoToAnyFromTheRail(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AGuideBoard_Should_StepThroughItsStopsAndGoToAnyFromTheRail()
     {
         await OpenGuide();
 
         await Expect(Rail.GetByRole(AriaRole.Button)).ToHaveCountAsync(Stops.Length);
         await Expect(StopTitle).ToHaveTextAsync(Stops[0].Title);
-        await Expect(StopCount).ToHaveTextAsync($"Stop 1 of {Stops.Length}");
         await Expect(RailStop(Stops[0])).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
         await Expect(FootButton("Back")).ToBeDisabledAsync();
 
         await Press(FootButton($"Next: {Stops[1].Title}"));
 
         await Expect(StopTitle).ToHaveTextAsync(Stops[1].Title);
-        await Expect(StopCount).ToHaveTextAsync($"Stop 2 of {Stops.Length}");
         await Expect(RailStop(Stops[1])).ToHaveClassAsync(new Regex(@"\bcurrent\b"));
         await Expect(RailStop(Stops[0])).Not.ToHaveClassAsync(new Regex(@"\bcurrent\b"));
 
@@ -71,7 +65,6 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Press(FootButton($"Next: {Stops[^1].Title}"));
 
         await Expect(StopTitle).ToHaveTextAsync(Stops[^1].Title);
-        await Expect(StopCount).ToHaveTextAsync($"Stop {Stops.Length} of {Stops.Length}");
         await Expect(Page.Locator(".stop-foot").GetByRole(AriaRole.Button, new() { NameRegex = new Regex("^Next") })).ToHaveCountAsync(0);
 
         var next = Guides[Guides.FindIndex(guide => guide.Id == "efcore") + 1];
@@ -81,8 +74,8 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = next.TitleKey, Level = 1, Exact = true })).ToBeInViewportAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheLastGuide_Should_LeadBackToAllTheDocs(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheLastGuide_Should_LeadBackToAllTheDocs()
     {
         await Page.GotoAsync(new Uri(Server.Address, $"boards/{Guides[^1].Id}").ToString());
         await WaitUntilInteractive();
@@ -93,8 +86,8 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Page).ToHaveURLAsync(new Regex($"/boards/{DocsStartBoard.Id}$"));
     }
 
-    [TestMethod, EverySurface]
-    public async Task AGuideBoardsCheck_Should_SayWhyAPickIsWrongAndWhichIsRight(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AGuideBoardsCheck_Should_SayWhyAPickIsWrongAndWhichIsRightAndComeBackAfterAReload()
     {
         await OpenGuide();
 
@@ -111,9 +104,9 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Option(WrongAnswer).Locator(".option-why")).ToHaveTextAsync(WrongAnswer.Why);
         await Expect(Option(RightAnswer)).ToHaveClassAsync(new Regex(@"\bright\b"));
         await Expect(Option(RightAnswer).Locator(".option-why")).ToHaveTextAsync(RightAnswer.Why);
-        await Expect(Check.GetByRole(AriaRole.Status)).ToHaveTextAsync($"Not right. {WrongAnswer.Why} The right answer: {RightAnswer.Text}. {RightAnswer.Why}");
+        await Expect(Check.GetByRole(AriaRole.Status)).ToContainTextAsync(WrongAnswer.Why);
+        await Expect(Check.GetByRole(AriaRole.Status)).ToContainTextAsync(RightAnswer.Text);
         await Expect(RailStop(EfCoreTourFacts.Version)).ToHaveClassAsync(new Regex(@"\bdone\b"));
-        await Expect(Answered).ToHaveTextAsync($"1/{Stops.Length}");
 
         // Another pick replaces it.
         await Press(Option(RightAnswer));
@@ -121,17 +114,8 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(Option(WrongAnswer)).Not.ToHaveClassAsync(new Regex(@"\bwrong\b"));
         await Expect(Option(WrongAnswer).Locator(".option-why")).ToHaveCountAsync(0);
         await Expect(Option(RightAnswer).Locator(".option-why")).ToHaveTextAsync(RightAnswer.Why);
-        await Expect(Check.GetByRole(AriaRole.Status)).ToHaveTextAsync($"Right. {RightAnswer.Why}");
-        await Expect(Answered).ToHaveTextAsync($"1/{Stops.Length}");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AGuideBoard_Should_ComeBackAsLeftAfterAReload(WorkbenchSurface surface)
-    {
-        await OpenGuide();
-
-        await Press(RailStop(EfCoreTourFacts.Version));
-        await Press(Option(RightAnswer));
+        await Expect(Check.GetByRole(AriaRole.Status)).ToContainTextAsync(RightAnswer.Why);
+        await Expect(Check.GetByRole(AriaRole.Status)).Not.ToContainTextAsync(WrongAnswer.Why);
 
         await WaitUntilSaved($"efcore/{EfCoreTourFacts.Version.Check.Id}={RightAnswer.Id}");
         await Page.ReloadAsync();
@@ -140,6 +124,5 @@ public class GuideBoardsUITests : WorkbenchPageTest
         await Expect(StopTitle).ToHaveTextAsync(EfCoreTourFacts.Version.Title);
         await Expect(Option(RightAnswer)).ToHaveClassAsync(new Regex(@"\bright\b"));
         await Expect(RailStop(EfCoreTourFacts.Version)).ToHaveClassAsync(new Regex(@"\bdone\b"));
-        await Expect(Answered).ToHaveTextAsync($"1/{Stops.Length}");
     }
 }

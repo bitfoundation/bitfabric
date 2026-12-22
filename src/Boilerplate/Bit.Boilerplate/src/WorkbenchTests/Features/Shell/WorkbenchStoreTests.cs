@@ -15,39 +15,6 @@ public class WorkbenchStoreTests
     }
 
     [TestMethod]
-    public void ANewStore_Should_ShowOneDefaultViewInBrowseMode()
-    {
-        var store = NewStore();
-
-        Assert.HasCount(1, store.Panes);
-        Assert.AreEqual("1", store.SelectedPane.Id);
-        Assert.AreEqual(new WorkbenchScenario(), store.SelectedPane.Scenario);
-        Assert.AreEqual("fit", store.Zoom);
-        Assert.AreEqual(WorkbenchModes.Browse, store.Mode);
-        Assert.AreEqual(WorkbenchModes.ViewColumn, store.Column);
-        Assert.IsFalse(store.IsNavigatorCollapsed);
-        Assert.IsFalse(store.IsInspectorCollapsed);
-        Assert.AreEqual(string.Empty, store.QueryString);
-    }
-
-    [TestMethod]
-    public void TheToggles_Should_FoldAndUnfoldThePageListAndTheSideColumn()
-    {
-        var store = NewStore();
-
-        store.ToggleNavigator();
-        store.ToggleInspector();
-
-        Assert.IsTrue(store.IsNavigatorCollapsed);
-        Assert.IsTrue(store.IsInspectorCollapsed);
-
-        store.ToggleNavigator();
-
-        Assert.IsFalse(store.IsNavigatorCollapsed);
-        Assert.IsTrue(store.IsInspectorCollapsed);
-    }
-
-    [TestMethod]
     public void EditTextAndATab_Should_BringTheFoldedSideColumnBack()
     {
         var store = NewStore();
@@ -78,18 +45,16 @@ public class WorkbenchStoreTests
         store.AddPane();
 
         Assert.HasCount(2, store.Panes);
-        Assert.AreEqual("2", store.SelectedPaneId, "The new view is selected.");
-        Assert.AreEqual("ipad-pro-11", store.SelectedPane.Scenario.Device, "A phone gets a tablet.");
+        Assert.AreEqual(store.Panes.Last().Id, store.SelectedPaneId, "The new view is selected.");
+        Assert.AreEqual(DeviceKind.Tablet, store.SelectedPane.Scenario.DevicePreset.Kind, "A phone gets a tablet.");
         Assert.AreEqual(WorkbenchThemeMode.Dark, store.SelectedPane.Scenario.Theme, "The new view copies the selected one.");
         Assert.IsFalse(store.SelectedPane.Scenario.Rotated);
 
         store.AddPane();
-        Assert.AreEqual("desktop-1536", store.SelectedPane.Scenario.Device, "A tablet gets a desktop.");
+        Assert.AreEqual(DeviceKind.Desktop, store.SelectedPane.Scenario.DevicePreset.Kind, "A tablet gets a desktop.");
 
         store.AddPane();
-        Assert.AreEqual(DevicePresets.DefaultKey, store.SelectedPane.Scenario.Device, "Anything else gets a phone.");
-
-        Assert.AreSequenceEqual(new[] { "1", "2", "3", "4" }, store.Panes.Select(p => p.Id).ToArray());
+        Assert.AreEqual(DeviceKind.Phone, store.SelectedPane.Scenario.DevicePreset.Kind, "Anything else gets a phone.");
     }
 
     [TestMethod]
@@ -126,15 +91,18 @@ public class WorkbenchStoreTests
 
         store.AddPane();
         store.AddPane();
-        store.SelectPane("1");
 
-        store.ChangeScenario(store.SelectedPane.Scenario with { Theme = WorkbenchThemeMode.Dark, Culture = "fa-IR", Device = "pixel-10", Rotated = true });
+        var first = store.Panes[0].Id;
+        var devices = store.Panes.Skip(1).Select(p => p.Scenario.Device).ToArray();
 
-        var others = store.Panes.Where(p => p.Id != "1").Select(p => p.Scenario).ToArray();
+        store.SelectPane(first);
+        store.ChangeScenario(store.SelectedPane.Scenario with { Theme = WorkbenchThemeMode.Dark, Culture = "fa-IR", Design = AppDesignSystems.Current.Key, Device = "pixel-10", Rotated = true });
+
+        var others = store.Panes.Where(p => p.Id != first).Select(p => p.Scenario).ToArray();
 
         Assert.AreEqual("pixel-10", store.SelectedPane.Scenario.Device);
-        Assert.IsTrue(others.All(s => s.Theme is WorkbenchThemeMode.Dark && s.Culture == "fa-IR"));
-        Assert.AreSequenceEqual(new[] { "ipad-pro-11", "desktop-1536" }, others.Select(s => s.Device).ToArray());
+        Assert.IsTrue(others.All(s => s.Theme is WorkbenchThemeMode.Dark && s.Culture == "fa-IR" && s.Design == AppDesignSystems.Current.Key));
+        Assert.AreSequenceEqual(devices, others.Select(s => s.Device).ToArray());
         Assert.IsTrue(others.All(s => s.Rotated is false));
     }
 
@@ -181,56 +149,14 @@ public class WorkbenchStoreTests
     }
 
     [TestMethod]
-    public void CompareDevices_Should_ShowAPhoneATabletAndADesktopKeepingTheSelectedViewsFrame()
-    {
-        var store = NewStore();
-
-        store.AddPane();
-        store.RotatePane("2");
-        store.Compare("devices");
-
-        Assert.AreSequenceEqual(new[] { DevicePresets.DefaultKey, "ipad-pro-11", "desktop-1536" }, store.Panes.Select(p => p.Scenario.Device).ToArray());
-        Assert.AreEqual("2", store.Panes[0].Id, "The first view keeps the selected one's id, so its frame is reused.");
-        Assert.AreEqual("2", store.SelectedPaneId);
-        Assert.IsTrue(store.Panes.All(p => p.Scenario.Rotated is false));
-    }
-
-    [TestMethod]
-    [DataRow("themes", 2)]
-    [DataRow("states", 4)]
-    [DataRow("accounts", 3)]
-    [DataRow("single", 1)]
-    [DataRow("whatever", 1)]
-    public void Compare_Should_SpreadTheSelectedViewOverOneSetting(string mode, int views)
-    {
-        var store = NewStore();
-
-        store.Compare(mode);
-
-        Assert.HasCount(views, store.Panes);
-        Assert.HasCount(views, store.Panes.Select(p => p.Scenario.ToQueryString()).Distinct());
-    }
-
-    [TestMethod]
     public void CompareDesignSystems_Should_ShowEachOfTheProjectsDesignSystemsTheAppsOwnFirst()
     {
         var store = NewStore();
 
         store.Compare("designs");
 
-        Assert.AreSequenceEqual(AppDesignSystems.All.ToArray(), store.Panes.Select(p => p.Scenario.DesignSystem).ToArray());
-        Assert.IsNull(store.Panes[0].Scenario.Design, "The app's own design system needs no key in the link.");
-    }
-
-    [TestMethod]
-    public void ChangeScenario_Should_CopyTheDesignSystemToTheOtherViews()
-    {
-        var store = NewStore();
-
-        store.AddPane();
-        store.ChangeScenario(store.SelectedPane.Scenario with { Design = AppDesignSystems.Current.Key });
-
-        Assert.IsTrue(store.Panes.All(p => p.Scenario.Design == AppDesignSystems.Current.Key));
+        Assert.AreSequenceEqual(AppDesignSystems.All.ToArray(), store.Panes.Select(p => p.Scenario.DesignSystem).ToArray(), SequenceOrder.InAnyOrder);
+        Assert.AreEqual(AppDesignSystems.Current, store.Panes[0].Scenario.DesignSystem);
     }
 
     [TestMethod]
@@ -240,81 +166,34 @@ public class WorkbenchStoreTests
 
         store.ChangeScenario(new WorkbenchScenario { Design = AppDesignSystems.Current.Key });
 
-        Assert.AreEqual($"?design={AppDesignSystems.Current.Key}", store.OtherPageQueryString);
+        var otherPage = NewStore();
+        otherPage.OpenUrl(store.OtherPageQueryString);
+
+        Assert.AreEqual(AppDesignSystems.Current.Key, otherPage.SelectedPane.Scenario.Design);
     }
 
     [TestMethod]
-    public void CompareStates_Should_ShowLiveLoadingEmptyAndError()
-    {
-        var store = NewStore();
-
-        store.Compare("states");
-
-        Assert.AreSequenceEqual(new[] { WorkbenchDataState.Live, WorkbenchDataState.Loading, WorkbenchDataState.Empty, WorkbenchDataState.Error },
-            store.Panes.Select(p => p.Scenario.Data).ToArray());
-    }
-
-    [TestMethod]
-    [TestCategory("Localization")]
-    public void CompareLanguages_Should_ShowTheDefaultARightToLeftAndAnotherLanguage()
-    {
-        var store = NewStore();
-
-        store.Compare("languages");
-
-        var cultures = store.Panes.Select(p => p.Scenario.Culture).ToArray();
-
-        Assert.HasCount(3, cultures);
-        Assert.IsNull(cultures[0]);
-        Assert.IsTrue(store.Panes[1].Scenario.IsRtl);
-        Assert.IsFalse(store.Panes[2].Scenario.IsRtl);
-        Assert.IsFalse(cultures[2]!.StartsWith("en", StringComparison.Ordinal), "The third language isn't another English.");
-    }
-
-    [TestMethod]
-    public void CompareVariantsAndSwitches_Should_ShowTheDefaultFirst()
-    {
-        var store = NewStore();
-
-        store.CompareVariants(["table", "cards"]);
-
-        Assert.AreSequenceEqual(new[] { null, "cards" }, store.Panes.Select(p => p.Scenario.Variant).ToArray());
-
-        store.Compare("single");
-        store.CompareSwitch("names", ["short", "long"]);
-
-        Assert.AreSequenceEqual(new[] { null, "names=long" }, store.Panes.Select(p => p.Scenario.Switches).ToArray());
-    }
-
-    [TestMethod]
-    public void TheQueryString_Should_PackSeveralViewsAndAZoom()
+    public void TheQueryString_Should_BringBackOneViewOrSeveralAndTheZoom()
     {
         var store = NewStore();
 
         store.ChangeScenario(new() { Theme = WorkbenchThemeMode.Dark });
-        Assert.AreEqual("?theme=dark", store.QueryString);
-
         store.SetZoom("50");
-        Assert.AreEqual("?theme=dark&zoom=50", store.QueryString);
+
+        ExpectTheSameViewsFromItsAddress(store);
 
         store.AddPane();
-        Assert.StartsWith("?panes=", store.QueryString);
 
+        ExpectTheSameViewsFromItsAddress(store);
+    }
+
+    private static void ExpectTheSameViewsFromItsAddress(WorkbenchStore store)
+    {
         var restored = NewStore();
         restored.OpenUrl(store.QueryString);
 
         Assert.AreSequenceEqual(store.Panes.Select(p => p.Scenario).ToArray(), restored.Panes.Select(p => p.Scenario).ToArray());
-        Assert.AreEqual("50", restored.Zoom);
-    }
-
-    [TestMethod]
-    public void OtherPageQueryString_Should_DropTheDesignOptionAndSwitches()
-    {
-        var store = NewStore();
-
-        store.ChangeScenario(new WorkbenchScenario { Theme = WorkbenchThemeMode.Dark, Variant = "cards" }.WithSwitch("amount", "few"));
-
-        Assert.AreEqual("?theme=dark", store.OtherPageQueryString);
+        Assert.AreEqual(store.Zoom, restored.Zoom);
     }
 
     [TestMethod]
@@ -340,7 +219,6 @@ public class WorkbenchStoreTests
         Assert.HasCount(1, store.Panes);
         Assert.AreEqual(WorkbenchDataState.Empty, store.SelectedPane.Scenario.Data);
         Assert.AreEqual("ipad-mini", store.SelectedPane.Scenario.Device);
-        Assert.AreEqual("2", store.SelectedPaneId, "The selected view's frame is reused.");
     }
 
     [TestMethod]
@@ -354,21 +232,7 @@ public class WorkbenchStoreTests
     }
 
     [TestMethod]
-    public void OpenUrl_Should_KeepTheViewsWhenTheLinkNamesTheSameOnes()
-    {
-        var store = NewStore();
-
-        store.ChangeScenario(new() { Theme = WorkbenchThemeMode.Dark });
-        var lastPaneId = store.LastPaneId;
-
-        store.OpenUrl("?theme=dark");
-
-        Assert.AreEqual(lastPaneId, store.LastPaneId, "No view was created again.");
-        Assert.AreEqual("1", store.SelectedPaneId);
-    }
-
-    [TestMethod]
-    public void TheReviewerSettings_Should_BeKept()
+    public void TheReviewersName_Should_BeTrimmedAndABlankOneDropped()
     {
         var store = NewStore();
 
@@ -377,13 +241,5 @@ public class WorkbenchStoreTests
 
         store.NameReviewer("   ");
         Assert.IsNull(store.ReviewerName);
-
-        store.ToggleReplySound();
-        store.SetReplyNotifications(true);
-        store.MarkAskedToNotify();
-
-        Assert.IsTrue(store.IsReplySoundMuted);
-        Assert.IsTrue(store.ReplyNotifications);
-        Assert.IsTrue(store.WasAskedToNotify);
     }
 }

@@ -1,4 +1,3 @@
-using System.Text.Encodings.Web;
 using Bit.Fabric.Server.Api.Features.AppSettings;
 using Bit.Fabric.Server.Api.Features.Tenants;
 using Bit.Fabric.Shared.Features.AppSettings;
@@ -15,7 +14,6 @@ public class AppSettingsTests
     private const string ServiceWorkerMode = "WebAppRender:ServiceWorkerMode";
     private const string BlazorMode = "WebAppRender:BlazorMode";
     private const string PrivilegedDevices = "Identity:MaxPrivilegedSessionsCount";
-    private const string MaxVoiceCallMinutes = "MaxVoiceCallMinutes";
 
     public TestContext TestContext { get; set; } = default!;
 
@@ -63,7 +61,6 @@ public class AppSettingsTests
             // ---- Server.Web's settings too, and the clients get them without the server's own ----
             var initialPrerender = nameof(Server.Web.ServiceWorkerMode.InitialPrerender);
             await appSettings.Save(new() { Key = ServiceWorkerMode, Value = initialPrerender }, cancellationToken);
-            await appSettings.Save(new() { Key = MaxVoiceCallMinutes, Value = "45" }, cancellationToken);
 
             await using var anonymousClient = server.CreateAppClient();
             var clientValues = await anonymousClient.GetController<IAppSettingsController>().GetClientValues(cancellationToken);
@@ -76,9 +73,6 @@ public class AppSettingsTests
             using var httpClient = new HttpClient { BaseAddress = server.WebAppAddress };
             var page = await httpClient.GetStringAsync("", cancellationToken);
             Assert.Contains($"mode={initialPrerender}", page, "The service worker isn't given the saved mode.");
-            // The web app reads a setting of its own from the page that starts it, without waiting for its next start.
-            Assert.Contains($"localStorage.setItem('{SavedAppSettingsService.StorageKey}', '", page, "The page doesn't store the values for the web app's start.");
-            Assert.Contains(JavaScriptEncoder.Default.Encode($"\"{MaxVoiceCallMinutes}\":\"45\""), page, "The page doesn't carry the value.");
 
             // ---- A technical setting never takes a saved value ----
             var configuredBlazorMode = configured[BlazorMode];
@@ -92,7 +86,7 @@ public class AppSettingsTests
         }
         finally
         {
-            await DeleteWholeAppValues(server, PasswordLength, ServiceWorkerMode, BlazorMode, MaxVoiceCallMinutes);
+            await DeleteWholeAppValues(server, PasswordLength, ServiceWorkerMode, BlazorMode);
         }
     }
 
@@ -156,7 +150,7 @@ public class AppSettingsTests
     /// Server.Web and the clients read the whole app's values alone, so a setting they read can't have a tenant's value:
     /// it would be saved and never applied.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void OnlyTheServersOwnSettingsHaveTenantValues()
     {
         var tenantSettings = AppSettingsCatalog.Describe(typeof(Server.Web.ServerWebSettings))

@@ -36,6 +36,11 @@ public class TourCommentUITests : ReviewPageTest
 
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyAgentsTitle, new() { Exact = true })).ToBeVisibleAsync();
 
+        if (IsPhone)
+        {
+            await Expect(Page.Locator(".tools-panel")).ToHaveCountAsync(0);
+        }
+
         foreach (var title in new[] { WorkbenchStrings.HomeWhyHeadStartTitle, WorkbenchStrings.HomeWhyDevicesTitle, WorkbenchStrings.HomeWhyStatesTitle, WorkbenchStrings.HomeWhyStoresTitle, WorkbenchStrings.HomeWhyRealTitle, WorkbenchStrings.HomeWhyLiveTitle })
         {
             await Press(Button(WorkbenchStrings.TourNext));
@@ -53,22 +58,15 @@ public class TourCommentUITests : ReviewPageTest
         Assert.IsTrue(isReachable, "The tour covers this element.");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheStep_Should_LightUpTheCommentButtonAndTheReviewTab(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task TheStep_Should_LightUpTheReviewAndTakeACommentAndSayWhatHappensNext(WorkbenchSurface surface)
     {
         await ReachTheLiveReviewStep();
 
         await Expect(CommentMode).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(Page.Locator("#wb-tab-review")).ToHaveAttributeAsync("aria-selected", "true");
-
         await ExpectNotBlocked(CommentMode);
         await ExpectNotBlocked(Page.Locator("#wb-tab-review"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheStep_Should_TakeACommentAndSayWhatHappensNext(WorkbenchSurface surface)
-    {
-        await ReachTheLiveReviewStep();
 
         var text = Unique("Tried during the tour");
 
@@ -97,19 +95,27 @@ public class TourCommentUITests : ReviewPageTest
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyProgressTitle, new() { Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APressOnThePage_Should_PinTheCommentThere(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APressOnThePage_Should_PinTheCommentThereEvenAfterACancel()
     {
         await ReachTheLiveReviewStep();
 
+        await Expect(TourComposer).ToBeVisibleAsync();
+
+        await Press(Inspector.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
+
+        await Expect(TourComposer).ToHaveCountAsync(0);
+        await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyLiveTitle, new() { Exact = true })).ToBeVisibleAsync();
+
         await View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }).ClickAsync();
 
-        await Expect(Inspector.Locator(".composer")).ToContainTextAsync($"“{WorkbenchStrings.ShiftsHeading}”");
+        await Expect(TourComposer).ToBeVisibleAsync();
+        await Expect(Inspector.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ShiftsHeading);
         await Expect(DraftPin).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task APageStillLoadingFromTheStepBefore_Should_NotTakeOverTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APageStillLoadingFromTheStepBefore_Should_NotTakeOverTheView()
     {
         await Context.RouteAsync(url => url.Contains("/preview/shifts", StringComparison.Ordinal), async route =>
         {
@@ -125,28 +131,8 @@ public class TourCommentUITests : ReviewPageTest
         await Expect(View().GetByText(WorkbenchStrings.BuildingsAdd, new() { Exact = true })).ToBeAttachedAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task Cancel_Should_CloseTheComposerWithoutLeavingTheStep(WorkbenchSurface surface)
-    {
-        await ReachTheLiveReviewStep();
-
-        await Expect(TourComposer).ToBeVisibleAsync();
-
-        await Press(Inspector.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
-
-        await Expect(TourComposer).ToHaveCountAsync(0);
-        await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyLiveTitle, new() { Exact = true })).ToBeVisibleAsync();
-
-        if (IsPhone is false)
-        {
-            await View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }).ClickAsync();
-
-            await Expect(TourComposer).ToBeVisibleAsync();
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AThreadOpenBeforeTheTour_Should_NotHideTheComposer(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AThreadOpenBeforeTheTour_Should_NotHideTheComposer()
     {
         await ClearComments("shifts");
 
@@ -164,8 +150,8 @@ public class TourCommentUITests : ReviewPageTest
         await Expect(TourComposer).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task LeavingTheStep_Should_TakeTheComposerAway(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task LeavingTheStep_Should_TakeTheComposerAwayAndGiveTheViewBack(WorkbenchSurface surface)
     {
         await ReachTheLiveReviewStep();
 
@@ -175,5 +161,11 @@ public class TourCommentUITests : ReviewPageTest
 
         await Expect(Popover).ToHaveCountAsync(0);
         await Expect(Page.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.NewComment, Exact = true })).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+
+        if (IsPhone)
+        {
+            await Expect(Page.Locator(".phone-view iframe")).ToBeVisibleAsync();
+        }
     }
 }

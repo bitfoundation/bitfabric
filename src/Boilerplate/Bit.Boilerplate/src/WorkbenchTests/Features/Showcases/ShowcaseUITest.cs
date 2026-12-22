@@ -38,9 +38,6 @@ public abstract class ShowcaseUITest : WorkbenchPageTest
         await WaitForViews();
     }
 
-    /// <summary>Opens a page without waiting for it to settle, to see what it shows until then.</summary>
-    protected Task OpenWithoutWaiting(string pageKey, string query) => Page.GotoAsync(new Uri(Server.Address, $"pages/{pageKey}{query}").ToString());
-
     /// <summary>Presses a button of the selected view's settings, which reloads the view.</summary>
     protected async Task UseTheTools(string button)
     {
@@ -48,26 +45,6 @@ public abstract class ShowcaseUITest : WorkbenchPageTest
         await Press(Tools.GetByRole(AriaRole.Button, new() { Name = button, Exact = true }));
         await CloseTools();
         await WaitForViews();
-    }
-
-    /// <summary>Brings an element into sight and waits for the page's smooth scroll to end, as a popup opened on a moving page closes again.</summary>
-    protected async Task ScrollToAndWaitUntilStill(ILocator element)
-    {
-        await element.ScrollIntoViewIfNeededAsync();
-
-        await element.EvaluateAsync("""
-            element => new Promise(resolve => {
-                let last = element.getBoundingClientRect().top;
-                let stillFrames = 0;
-                const check = () => {
-                    const now = element.getBoundingClientRect().top;
-                    stillFrames = now === last ? stillFrames + 1 : 0;
-                    last = now;
-                    stillFrames >= 10 ? resolve() : requestAnimationFrame(check);
-                };
-                requestAnimationFrame(check);
-            })
-            """);
     }
 
     /// <summary>Picks an option from a dropdown of the view, in its list or its phone panel.</summary>

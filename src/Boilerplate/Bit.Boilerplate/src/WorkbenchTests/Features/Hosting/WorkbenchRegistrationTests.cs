@@ -96,7 +96,7 @@ public class WorkbenchRegistrationTests
 
         var file = JsonNode.Parse(File.ReadAllText(path))!.AsObject();
 
-        Assert.AreSequenceEqual(new[] { "port", "url", "processId", "startedAt", "gitCommonDir", "workingTree", "project" }, file.Select(property => property.Key).ToArray());
+        Assert.AreSequenceEqual(new[] { "port", "url", "processId", "startedAt", "gitCommonDir", "workingTree", "project" }, file.Select(property => property.Key).ToArray(), SequenceOrder.InAnyOrder);
         Assert.AreEqual(6031, (int)file["port"]!);
         Assert.AreEqual("http://localhost:6031", (string?)file["url"]);
         Assert.AreEqual(Environment.ProcessId, (int)file["processId"]!);

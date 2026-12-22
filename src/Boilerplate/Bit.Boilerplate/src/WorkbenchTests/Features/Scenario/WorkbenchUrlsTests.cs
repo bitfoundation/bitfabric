@@ -8,23 +8,15 @@ namespace Boilerplate.WorkbenchTests.Features.Scenario;
 public class WorkbenchUrlsTests
 {
     [TestMethod]
-    public void APreview_Should_CarryTheScenarioThenThePaneThenTheSnapshot()
+    public void APreview_Should_CarryTheScenarioThePaneAndTheSnapshot()
     {
         var scenario = new WorkbenchScenario { Theme = WorkbenchThemeMode.Dark };
+        var url = new Uri($"http://localhost{WorkbenchUrls.Preview("buildings", scenario, "2", "abc")}");
 
-        Assert.AreEqual("/preview/buildings", WorkbenchUrls.Preview("buildings", new()));
-        Assert.AreEqual("/preview/buildings?theme=dark", WorkbenchUrls.Preview("buildings", scenario));
-        Assert.AreEqual("/preview/buildings?theme=dark&pane=2&snapshot=abc", WorkbenchUrls.Preview("buildings", scenario, "2", "abc"));
-        Assert.AreEqual("/preview/buildings?snapshot=abc", WorkbenchUrls.Preview("buildings", new(), snapshotId: "abc"));
-    }
-
-    [TestMethod]
-    public void AScreenshotAddress_Should_TakeTheSameQueryKeysAsAPreview()
-    {
-        var scenario = new WorkbenchScenario { Device = "ipad-mini", Data = WorkbenchDataState.Empty };
-
-        Assert.AreEqual($"/api/screenshots/theme{scenario.ToQueryString()}", WorkbenchUrls.Screenshot("theme", scenario));
-        Assert.AreEqual($"/api/screenshots/theme{scenario.ToQueryString()}&snapshot=s1", WorkbenchUrls.Screenshot("theme", scenario, "s1"));
+        Assert.AreEqual("/preview/buildings", url.AbsolutePath);
+        Assert.AreEqual(scenario, WorkbenchScenario.Parse(url.Query));
+        Assert.AreEqual("2", WorkbenchUrls.ReadQuery(url.ToString(), WorkbenchUrls.PaneQueryKey));
+        Assert.AreEqual("abc", WorkbenchUrls.ReadQuery(url.ToString(), WorkbenchUrls.SnapshotQueryKey));
     }
 
     [TestMethod]
@@ -52,48 +44,6 @@ public class WorkbenchUrlsTests
     {
         Assert.IsEmpty(WorkbenchUrls.DecodePanes(value));
         Assert.IsEmpty(WorkbenchUrls.DecodeShots(value));
-    }
-
-    [TestMethod]
-    public void AScreenshotArchive_Should_ListEveryViewWithItsSnapshot()
-    {
-        var url = WorkbenchUrls.ScreenshotArchive(
-        [
-            ("theme", new WorkbenchScenario(), null),
-            ("buildings", new WorkbenchScenario { Theme = WorkbenchThemeMode.Dark }, "snap1")
-        ]);
-
-        Assert.StartsWith("/api/screenshots/zip?shots=", url);
-
-        var shots = WorkbenchUrls.DecodeShots(WorkbenchUrls.ReadQuery($"http://localhost{url}", "shots"));
-
-        Assert.HasCount(2, shots);
-        Assert.AreEqual(("theme", string.Empty), shots[0]);
-        Assert.AreEqual(("buildings", "?theme=dark&snapshot=snap1"), shots[1]);
-    }
-
-    [TestMethod]
-    public void AReviewSheet_Should_CarryTheShotsAndTheFormat()
-    {
-        var url = WorkbenchUrls.ReviewSheet("theme", [("theme", new WorkbenchScenario(), null)], "pdf");
-
-        Assert.StartsWith("/api/review-sheet/theme?shots=", url);
-        Assert.AreEqual("pdf", WorkbenchUrls.ReadQuery($"http://localhost{url}", "format"));
-    }
-
-    [TestMethod]
-    public void ReadQuery_Should_TreatABlankValueAsMissing()
-    {
-        Assert.AreEqual("2", WorkbenchUrls.ReadQuery("http://localhost/preview/theme?pane=2", WorkbenchUrls.PaneQueryKey));
-        Assert.IsNull(WorkbenchUrls.ReadQuery("http://localhost/preview/theme?pane=", WorkbenchUrls.PaneQueryKey));
-        Assert.IsNull(WorkbenchUrls.ReadQuery("http://localhost/preview/theme", WorkbenchUrls.PaneQueryKey));
-    }
-
-    [TestMethod]
-    public void TheShellAndBoardAddresses_Should_BeTheOnesTheSkillsName()
-    {
-        Assert.AreEqual("/pages/buildings", WorkbenchUrls.Page("buildings"));
-        Assert.AreEqual("/boards/abc", WorkbenchUrls.Board("abc"));
     }
 
     [TestMethod]

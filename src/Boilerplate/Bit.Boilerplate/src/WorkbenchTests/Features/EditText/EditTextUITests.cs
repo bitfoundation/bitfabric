@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using Boilerplate.WorkbenchTests.Features.Inspect;
 
 namespace Boilerplate.WorkbenchTests.Features.EditText;
@@ -26,9 +27,18 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
     private static string Language(string culture) => CultureInfoManager.SupportedCultures.Single(supported => supported.Culture.Name == culture).DisplayName;
 
-    private static string Quoted(string text) => $"“{text}”";
-
-    private static string Entry(string path, string key) => Regex.Match(ReadTheCopy(path), $"<data name=\"{key}\"[^>]*>\\s*<value>(.*?)</value>", RegexOptions.Singleline).Groups[1].Value;
+    /// <summary>An entry's text in a file of the copy, or null while the Workbench is still writing it.</summary>
+    private static string? Entry(string path, string key)
+    {
+        try
+        {
+            return XDocument.Parse(ReadTheCopy(path)).Root?.Elements("data").FirstOrDefault(data => (string?)data.Attribute("name") == key)?.Element("value")?.Value;
+        }
+        catch (System.Xml.XmlException)
+        {
+            return null;
+        }
+    }
 
     private async Task EditText(string pageKey = "theme", string query = "")
     {
@@ -38,48 +48,36 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-mode", "text");
     }
 
+    /// <summary>
+    /// Picks a text and waits until the panel shows it with nothing but what isn't a letter around it, like its quotes. Matched here, as
+    /// Playwright sends an expression to the browser without the u flag, so a \W there takes a Persian letter for something else.
+    /// </summary>
     private async Task Pick(ILocator text, string expected)
     {
+        var shown = new Regex($@"^\P{{L}}*{Regex.Escape(expected)}\P{{L}}*$");
+
         await Press(text);
-        await Expect(Panel.Locator(".picked")).ToHaveTextAsync(Quoted(expected));
+        await WorkbenchTestReviewer.WaitFor(() => Panel.Locator(".picked").InnerTextAsync(), shown.IsMatch);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task EditText_Should_AskForATextInTheSideColumn(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
+    private Task ExpectEntry(string key) => Expect(Key).ToHaveTextAsync(new Regex($@"\b{Regex.Escape(key)}$"));
 
-        await Press(Button(WorkbenchStrings.Tools));
-        await Expect(Page.Locator(".workbench")).ToHaveClassAsync(new Regex("inspector-collapsed"));
-
-        await Press(ModeButton(WorkbenchStrings.ModeText));
-
-        await Expect(ModeButton(WorkbenchStrings.ModeText)).ToHaveAttributeAsync("aria-pressed", "true");
-        await Expect(Page.Locator(".workbench")).Not.ToHaveClassAsync(new Regex("inspector-collapsed"));
-        await Expect(Panel.GetByText(WorkbenchStrings.EditTextHint)).ToBeVisibleAsync();
-        await Expect(Panel.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task EditText_Should_TakeTheColumnOverFromAnyTab(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task EditText_Should_TakeTheSideColumnUntilATabIsPressed()
     {
         await OpenWorkbench("theme");
         await OpenTab(WorkbenchModes.ChecksColumn);
 
+        await Press(Button(WorkbenchStrings.Tools));
+        await Expect(Button(WorkbenchStrings.Tools)).ToHaveAttributeAsync("aria-expanded", "false");
+
         await Press(ModeButton(WorkbenchStrings.ModeText));
 
+        await Expect(ModeButton(WorkbenchStrings.ModeText)).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Button(WorkbenchStrings.Tools)).ToHaveAttributeAsync("aria-expanded", "true");
         await Expect(Panel.GetByText(WorkbenchStrings.EditTextHint)).ToBeVisibleAsync();
+        await Expect(Panel.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(0);
         await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.RunChecks })).ToHaveCountAsync(0);
-
-        await Press(ModeButton(WorkbenchStrings.ModeBrowse));
-
-        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.RunChecks })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ATabPressed_Should_ShowThatTabAndLeaveEditText(WorkbenchSurface surface)
-    {
-        await EditText();
 
         await OpenTab(WorkbenchModes.ChecksColumn);
 
@@ -89,15 +87,15 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", new Regex("."));
     }
 
-    [TestMethod, OnDesktops]
+    [TestMethod]
     [TestCategory("Localization")]
-    public async Task APickedText_Should_ShowItsEntryInEveryLanguage(WorkbenchSurface surface)
+    public async Task APickedText_Should_ShowItsEntryInEveryLanguage()
     {
         await EditText("shifts");
 
         await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ShiftsHeading)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ShiftsHeading));
         await Expect(Panel.GetByRole(AriaRole.Combobox)).ToHaveCountAsync(0);
 
         foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
@@ -106,57 +104,25 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         }
     }
 
-    [TestMethod, OnDesktops]
-    [TestCategory("Localization")]
-    public async Task TheViewsLanguage_Should_ComeFirstAndEachLanguageRunItsOwnWay(WorkbenchSurface surface)
-    {
-        var heading = InCulture("fa-IR", nameof(WorkbenchStrings.ShiftsHeading));
-
-        await EditText("shifts", "?culture=fa-IR");
-
-        await Pick(Heading(heading), heading);
-
-        await Expect(Panel.GetByRole(AriaRole.Textbox).First).ToHaveAccessibleNameAsync(Language("fa-IR"));
-        await Expect(Field(Language("fa-IR"))).ToHaveValueAsync(heading);
-
-        Assert.AreEqual("rtl", await Field(Language("fa-IR")).EvaluateAsync<string>("e => getComputedStyle(e).direction"));
-        Assert.AreEqual("ltr", await Field(defaultLanguage).EvaluateAsync<string>("e => getComputedStyle(e).direction"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ALongText_Should_GetAFieldOfSeveralLines(WorkbenchSurface surface)
-    {
-        Assert.IsGreaterThan(60, WorkbenchStrings.ThemeSubtitle.Length);
-
-        await EditText();
-
-        await Pick(View().GetByText(WorkbenchStrings.ThemeSubtitle), WorkbenchStrings.ThemeSubtitle);
-
-        Assert.AreEqual("TEXTAREA", await Field(defaultLanguage).EvaluateAsync<string>("e => e.tagName"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ATextOfSeveralEntries_Should_OfferAChoiceOfThem(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATextOfSeveralEntries_Should_OfferAChoiceOfThem()
     {
         await EditText();
 
         await Pick(Heading(WorkbenchStrings.ThemeHeading).First, WorkbenchStrings.ThemeHeading);
 
-        var choice = Panel.GetByRole(AriaRole.Combobox);
-
-        await Expect(choice).ToHaveAccessibleNameAsync(new Regex($"^{WorkbenchStrings.TextKey}"));
-        await Expect(Key).ToHaveTextAsync(new Regex($"^{nameof(WorkbenchStrings)} · (?:{nameof(WorkbenchStrings.ThemeHeading)}|{nameof(WorkbenchStrings.ThemePageTitle)})$"));
+        await Expect(Key).ToHaveTextAsync(new Regex($"(?:{nameof(WorkbenchStrings.ThemeHeading)}|{nameof(WorkbenchStrings.ThemePageTitle)})$"));
 
         var other = (await Key.InnerTextAsync()).EndsWith(nameof(WorkbenchStrings.ThemeHeading), StringComparison.Ordinal) ? nameof(WorkbenchStrings.ThemePageTitle) : nameof(WorkbenchStrings.ThemeHeading);
 
-        await Press(choice);
-        await Press(Page.GetByRole(AriaRole.Option, new() { Name = $"{other} · {WorkbenchStrings.ThemeHeading}", Exact = true }));
+        await Press(Panel.GetByRole(AriaRole.Combobox));
+        await Press(Page.GetByRole(AriaRole.Option).Filter(new() { HasText = other }));
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {other}");
+        await ExpectEntry(other);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AFormattedText_Should_LeadToItsEntryWithThePlaceholders(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AFormattedTextAPlaceholderAndAButtonsName_Should_LeadToTheirEntries()
     {
         var shown = string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ThemeMessage, nameof(BitColor.Warning));
 
@@ -164,13 +130,9 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Pick(View().GetByText(shown).First, shown);
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ThemeMessage)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ThemeMessage));
         await Expect(Field(defaultLanguage)).ToHaveValueAsync(WorkbenchStrings.ThemeMessage);
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task APlaceholderOrAButtonsName_Should_BePickedToo(WorkbenchSurface surface)
-    {
         await EditText(query: "?sw-section=inputs");
 
         await Pick(View().GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.ThemeSearch }).First, WorkbenchStrings.ThemeSearch);
@@ -180,21 +142,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Pick(View().GetByLabel(WorkbenchStrings.ThemeIconButton, new() { Exact = true }), WorkbenchStrings.ThemeIconButton);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ASpotWithoutText_Should_AskForATextAgain(WorkbenchSurface surface)
-    {
-        await EditText(query: "?sw-section=shape");
-
-        await Pick(Heading(WorkbenchStrings.ThemeShape), WorkbenchStrings.ThemeShape);
-
-        await Press(View().Locator(".radius-box").First);
-
-        await Expect(Panel.GetByText(WorkbenchStrings.EditTextHint)).ToBeVisibleAsync();
-        await Expect(Panel.Locator(".picked")).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AStoreView_Should_LetItsPageAndItsCaptionBePicked(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AStoreView_Should_LetItsPageAndItsCaptionBePicked()
     {
         await EditText("theme", "?device=store-play-phone&backdrop=ocean&sw-section=buttons");
 
@@ -203,14 +152,14 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(screen.Locator("html")).ToHaveAttributeAsync("data-wb-mode", "text");
 
         await Pick(screen.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeButtons, Exact = true }), WorkbenchStrings.ThemeButtons);
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ThemeButtons)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ThemeButtons));
 
         await Pick(View().Locator("h1.caption"), WorkbenchStrings.ThemePageCaption);
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ThemePageCaption)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ThemePageCaption));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AnotherPage_Should_ForgetThePickedText(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AnotherPage_Should_ForgetThePickedText()
     {
         await EditText(query: "?sw-section=buttons");
 
@@ -226,8 +175,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(Panel.Locator(".picked")).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APress_Should_PickInsteadOfActingOnThePage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APress_Should_PickInsteadOfActingOnThePage()
     {
         await EditText("buildings", "?device=desktop-1536");
 
@@ -236,8 +185,9 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task APickInAView_Should_SelectThatViewAndPutItsLanguageFirst(WorkbenchSurface surface)
+    [TestMethod]
+    [TestCategory("Localization")]
+    public async Task APickInAView_Should_SelectThatViewAndPutItsLanguageFirstRunningItsOwnWay()
     {
         await OpenWorkbench("shifts", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Culture = "fa-IR" }])}");
 
@@ -251,10 +201,14 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Expect(Page.Locator(".pane").Nth(1)).ToHaveAttributeAsync("aria-current", "true");
         await Expect(Panel.GetByRole(AriaRole.Textbox).First).ToHaveAccessibleNameAsync(Language("fa-IR"));
+        await Expect(Field(Language("fa-IR"))).ToHaveValueAsync(heading);
+
+        Assert.AreEqual("rtl", await Field(Language("fa-IR")).EvaluateAsync<string>("e => getComputedStyle(e).direction"));
+        Assert.AreEqual("ltr", await Field(defaultLanguage).EvaluateAsync<string>("e => getComputedStyle(e).direction"));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ATextNotInTheTranslationFiles_Should_SaySoAndGoToTheAgentWhenThereIsOne(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ATextNotInTheTranslationFiles_Should_SaySoAndGoToTheAgent()
     {
         await EditText(query: "?sw-section=typography");
 
@@ -266,25 +220,21 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(Key).ToHaveCountAsync(0);
         await Expect(Panel.GetByRole(AriaRole.Textbox)).ToHaveCountAsync(0);
 
-        if (HasAgent is false)
-        {
-            await Expect(Panel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-            return;
-        }
+        var before = (await Server.Agent.GetThreads(CancellationToken.None)).Select(t => t.Id).ToHashSet();
 
-        var request = string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.MoveTextRequest, text);
+        bool IsTheRequest(WorkbenchReviewThread thread) => before.Contains(thread.Id) is false && thread.Messages[0].Text.Contains(text, StringComparison.Ordinal);
 
         await Press(AskButton);
 
-        var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages[0].Text == request));
+        var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(IsTheRequest));
 
-        Assert.AreEqual("theme", threads.First(t => t.Messages[0].Text == request).PageKey);
+        Assert.AreEqual("theme", threads.First(IsTheRequest).PageKey);
         await Expect(Page.Locator("#wb-tab-review")).ToHaveAttributeAsync("aria-selected", "true");
         await Expect(ModeButton(WorkbenchStrings.ModeComment)).ToHaveAttributeAsync("aria-pressed", "true");
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AskTheAgent_Should_SendOnlyWhatChangedAsACommentOnTheText(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AskTheAgent_Should_SendOnlyWhatChangedAsACommentOnTheText()
     {
         await EditText("shifts");
 
@@ -301,10 +251,14 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages[0].Text.Contains(text, StringComparison.Ordinal)));
         var request = threads.Single(t => t.Messages[0].Text.Contains(text, StringComparison.Ordinal));
+        var message = request.Messages[0].Text;
 
         Assert.AreEqual("shifts", request.PageKey);
         Assert.AreEqual(WorkbenchStrings.ShiftsHeading, request.Anchor.Text);
-        Assert.AreEqual($"{string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ChangeTextRequest, nameof(WorkbenchStrings), nameof(WorkbenchStrings.ShiftsHeading))}\n{defaultLanguage}: “{WorkbenchStrings.ShiftsHeading}” → “{text}”", request.Messages[0].Text);
+        Assert.Contains(nameof(WorkbenchStrings.ShiftsHeading), message);
+        Assert.Contains(WorkbenchStrings.ShiftsHeading, message);
+        Assert.Contains(defaultLanguage, message);
+        Assert.DoesNotContain(Language("fa-IR"), message);
 
         await Expect(Page.Locator("#wb-tab-review")).ToHaveAttributeAsync("aria-selected", "true");
         await Expect(ModeButton(WorkbenchStrings.ModeComment)).ToHaveAttributeAsync("aria-pressed", "true");
@@ -312,13 +266,13 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(Tools.GetByText(text)).ToBeVisibleAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task Save_Should_WriteEachChangedLanguageAndReloadTheViews(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Save_Should_WriteEachChangedLanguageAndReloadTheViews()
     {
         var projectFile = Path.Combine(ProjectSource, WorkbenchTexts.Replace('/', Path.DirectorySeparatorChar));
         var before = File.ReadAllText(projectFile);
         var german = ReadTheCopy("Workbench/Resources/WorkbenchStrings.de.resx");
-        var english = $"Rounded corners {Guid.NewGuid():N}";
+        var english = $"Rounded & <corners> {Guid.NewGuid():N}";
         var persian = $"گوشه‌ها {Guid.NewGuid():N}";
 
         await EditText(query: "?sw-section=shape");
@@ -326,7 +280,6 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Pick(Heading(WorkbenchStrings.ThemeShape), WorkbenchStrings.ThemeShape);
 
         await Expect(SaveButton).ToBeDisabledAsync();
-        await Expect(Panel.GetByText(WorkbenchStrings.SaveTranslationsHint)).ToBeVisibleAsync();
 
         await Field(defaultLanguage).FillAsync(english);
         await Field(Language("fa-IR")).FillAsync(persian);
@@ -345,25 +298,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         Assert.AreEqual(before, File.ReadAllText(projectFile));
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task Save_Should_KeepMarkupSafeInTheFile(WorkbenchSurface surface)
-    {
-        var text = $"Sizes & <shapes> {Guid.NewGuid():N}";
-
-        await EditText(query: "?sw-section=inputs");
-
-        await Pick(Heading(WorkbenchStrings.ThemeInputs), WorkbenchStrings.ThemeInputs);
-
-        await Field(defaultLanguage).FillAsync(text);
-        await Press(SaveButton);
-
-        await Expect(Heading(text)).ToBeVisibleAsync();
-
-        Assert.AreEqual(text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;"), Entry(WorkbenchTexts, nameof(WorkbenchStrings.ThemeInputs)));
-    }
-
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task Save_Should_WriteTheAppsOwnTextsIntoTheirFile(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Save_Should_WriteTheAppsOwnTextsIntoTheirFile()
     {
         var text = $"Your details {Guid.NewGuid():N}";
 
@@ -371,7 +307,7 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Pick(View().GetByText(AppStrings.ProfileTitle, new() { Exact = true }).First, AppStrings.ProfileTitle);
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(AppStrings)} · {nameof(AppStrings.ProfileTitle)}");
+        await ExpectEntry(nameof(AppStrings.ProfileTitle));
 
         await Field(defaultLanguage).FillAsync(text);
         await Press(SaveButton);
@@ -380,9 +316,9 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(View().GetByText(text, new() { Exact = true }).First).ToBeVisibleAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
+    [TestMethod]
     [TestCategory("Localization")]
-    public async Task EveryLanguagesField_Should_BeSaved(WorkbenchSurface surface)
+    public async Task EveryLanguagesField_Should_BeSaved()
     {
         await EditText(query: "?sw-section=navs");
 
@@ -401,9 +337,9 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         }
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
+    [TestMethod]
     [TestCategory("Localization")]
-    public async Task EnglishUK_Should_ShareTheFileOfTheDefaultLanguage(WorkbenchSurface surface)
+    public async Task EnglishUK_Should_ShareTheFileOfTheDefaultLanguage()
     {
         var text = $"Forms {Guid.NewGuid():N}";
 
@@ -422,8 +358,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         Assert.AreEqual(text, Entry(WorkbenchTexts, nameof(WorkbenchStrings.ThemePickers)));
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AChangeThatLosesAPlaceholder_Should_BeRefusedWithTheEditKept(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AChangeThatLosesAPlaceholder_Should_BeRefusedWithTheEditKept()
     {
         var shown = string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.ThemeTab, 1);
 
@@ -431,7 +367,7 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Pick(View().GetByText(shown, new() { Exact = true }).First, shown);
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ThemeTab)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ThemeTab));
 
         await Field(defaultLanguage).FillAsync("A tab");
         await Press(SaveButton);
@@ -450,8 +386,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         Assert.AreEqual(kept, Entry(WorkbenchTexts, nameof(WorkbenchStrings.ThemeTab)));
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task AFileThatIsGone_Should_SayTheTextsWereNotSavedWithTheEditKept(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AFileThatIsGone_Should_SayTheTextsWereNotSavedWithTheEditKept()
     {
         File.Delete(InTheCopy("Workbench/Resources/WorkbenchStrings.de.resx"));
 
@@ -467,8 +403,8 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         await Expect(SaveButton).ToBeEnabledAsync();
     }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithAgent)]
-    public async Task DevModeWithoutTheProject_Should_OnlyAskTheAgent(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DevModeWithoutTheProject_Should_OnlyAskTheAgent()
     {
         LeaveTheProject();
 
@@ -478,7 +414,6 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Expect(Field(defaultLanguage)).ToBeEditableAsync();
         await Expect(SaveButton).ToHaveCountAsync(0);
-        await Expect(Panel.GetByText(WorkbenchStrings.SaveTranslationsHint)).ToHaveCountAsync(0);
         await Expect(AskButton).ToBeVisibleAsync();
     }
 
@@ -489,7 +424,7 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
 
-        await Expect(Key).ToHaveTextAsync($"{nameof(WorkbenchStrings)} · {nameof(WorkbenchStrings.ShiftsHeading)}");
+        await ExpectEntry(nameof(WorkbenchStrings.ShiftsHeading));
 
         foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
         {
@@ -498,13 +433,18 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         }
 
         await Expect(Panel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-        await Expect(Panel.GetByText(WorkbenchStrings.SaveTranslationsHint)).ToHaveCountAsync(0);
-        await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();
-    }
 
-    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
-    public async Task APublishedCopy_Should_ShowEveryLanguageWithoutLettingItChange(WorkbenchSurface surface)
-    {
+        // A text that isn't in the translation files has nowhere to go either.
+        await EditText(query: "?sw-section=typography");
+
+        var text = await View().Locator(".type-name").First.InnerTextAsync();
+
+        await Pick(View().Locator(".type-name").First, text);
+
+        await Expect(Panel.GetByText(WorkbenchStrings.TextNotTranslated)).ToBeVisibleAsync();
+        await Expect(Panel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
+
+        // A published copy has no project, and shows the texts it was built with.
         LeaveTheProject();
 
         await EditText("shifts");

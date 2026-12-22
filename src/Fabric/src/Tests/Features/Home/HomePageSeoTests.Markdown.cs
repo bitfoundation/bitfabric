@@ -22,9 +22,15 @@ public partial class HomePageSeoTests
     /// </summary>
     private const int LlmsFullMaxBytes = 240 * 1024;
 
+    /// <summary>
+    /// /llms.txt, /llms-full.txt and /evaluate.txt end their heads with the day the server made them, so an AI with no date of
+    /// its own reads the dates they cite as past. /llms-full.txt gives a part several pages share once, such as the stories the
+    /// home page and /new both show, and every source's address stands apart from its name and the day it was read.
+    /// </summary>
     [TestMethod]
     public async Task EveryPage_Should_HaveACleanMarkdownCopy_AndLlmsFullAllOfThem()
     {
+        var before = DateTimeOffset.UtcNow;
         await using var server = await StartPrerenderingServer();
 
         using var client = new HttpClient { BaseAddress = server.Address };
@@ -85,24 +91,24 @@ public partial class HomePageSeoTests
         var llms = await client.GetStringAsync("/llms.txt", TestContext.CancellationToken);
         Assert.Contains($"{origin}/llms-full.txt", llms, "llms.txt leads to the whole site in one file.");
         Assert.Contains(PublicMcp.Address(server.AppServer.ApiAppAddress), llms, "llms.txt sends an evaluating AI to bit Fabric's public MCP server.");
-    }
 
-    /// <summary>
-    /// /llms.txt, /llms-full.txt and /evaluate.txt end their heads with the day the server made them, so an AI with no date of
-    /// its own reads the dates they cite as past (bitfabric-internal/specs/home-page.md, 2026-12-07; bitfoundation/bitfabric#425).
-    /// </summary>
-    [TestMethod]
-    public async Task TheAiFiles_Should_SayInTheirHeads_TheDayTheyWereMade()
-    {
-        await using var server = await StartPrerenderingServer();
-        using var client = NoRedirectClient(server);
-
-        foreach (var url in new[] { "/llms.txt", "/llms-full.txt", EvaluationBrief.MarkdownUrl })
+        var highlights = ReleaseNotesCatalog.All.SelectMany(notes => notes.Highlights).Select(highlight => highlight.Text.En).ToHashSet(StringComparer.Ordinal);
+        foreach (var story in ReleaseStoriesCatalog.Stories.Stories)
         {
-            var before = DateTimeOffset.UtcNow;
-            var text = await client.GetStringAsync(url, TestContext.CancellationToken);
-            var after = DateTimeOffset.UtcNow;
+            Assert.Contains(story.Text.En, full, $"/llms-full.txt gives the story \"{story.Title.En}\".");
 
+            if (highlights.Contains(story.Text.En) is false)
+                Assert.HasCount(1, Regex.Matches(full, Regex.Escape(story.Text.En)), $"\"{story.Title.En}\" is read once.");
+        }
+
+        Assert.DoesNotMatchRegex(@"\SRead on \d", full, "A source's address doesn't run into the day it was read.");
+        Assert.DoesNotMatchRegex(@"[a-z]https?://", full, "Nor into its name.");
+
+        var evaluate = await client.GetStringAsync(EvaluationBrief.MarkdownUrl, TestContext.CancellationToken);
+        var after = DateTimeOffset.UtcNow;
+
+        foreach (var (url, text) in new[] { ("/llms.txt", llms), ("/llms-full.txt", full), (EvaluationBrief.MarkdownUrl, evaluate) })
+        {
             var head = text.Split('\n').Skip(1).SkipWhile(string.IsNullOrEmpty).TakeWhile(line => line.StartsWith('>')).ToArray();
             Assert.IsNotEmpty(head, $"{url} has a head under its title.");
             Assert.IsTrue(head[^1] == $"> {EvaluationBrief.MadeOnLine(before)}" || head[^1] == $"> {EvaluationBrief.MadeOnLine(after)}",
@@ -146,36 +152,6 @@ public partial class HomePageSeoTests
                 Assert.Contains($"### {step.Title}\n\n   {step.Text}", part, $"{page} keeps the step \"{step.Title}\".");
             }
         }
-    }
-
-    /// <summary>
-    /// /llms-full.txt gives a part several pages share once, whatever Markdown marks it as (bitfoundation/bitfabric#522): the
-    /// stories, which the home page and /new both show, are read once. And every source's address stands apart from its name
-    /// and the day it was read, so an AI can open it.
-    /// </summary>
-    [TestMethod]
-    public async Task LlmsFull_Should_GiveTheStoriesOnce_AndEverySourcesAddressApart()
-    {
-        await using var server = await StartPrerenderingServer();
-        using var client = new HttpClient { BaseAddress = server.Address };
-
-        var full = await client.GetStringAsync("/llms-full.txt", TestContext.CancellationToken);
-
-        var highlights = ReleaseNotesCatalog.All.SelectMany(notes => notes.Highlights).Select(highlight => highlight.Text.En).ToHashSet(StringComparer.Ordinal);
-        foreach (var story in ReleaseStoriesCatalog.Stories.Stories)
-        {
-            Assert.Contains(story.Text.En, full, $"/llms-full.txt gives the story \"{story.Title.En}\".");
-        }
-
-        var ownWords = ReleaseStoriesCatalog.Stories.Stories.Where(story => highlights.Contains(story.Text.En) is false).ToArray();
-        Assert.IsNotEmpty(ownWords, "Some stories have words of their own, not a version's.");
-        foreach (var story in ownWords)
-        {
-            Assert.HasCount(1, Regex.Matches(full, Regex.Escape(story.Text.En)), $"\"{story.Title.En}\" is read once.");
-        }
-
-        Assert.DoesNotMatchRegex(@"\SRead on \d", full, "A source's address doesn't run into the day it was read.");
-        Assert.DoesNotMatchRegex(@"[a-z]https?://", full, "Nor into its name.");
     }
 
     /// <summary>

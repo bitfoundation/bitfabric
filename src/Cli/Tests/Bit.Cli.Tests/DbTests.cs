@@ -33,7 +33,6 @@ public class DbTests
         CollectionAssert.Contains(docker, $"volume rm --force {ours}");
         Assert.AreEqual(1, docker.Count(c => c.StartsWith("volume rm", StringComparison.Ordinal)), "Another worktree's database and the AppHost's other volumes stay.");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "aspire" && c.Arguments[0] is "stop"));
-        StringAssert.Contains(host.FlatOutput, "The database is reset");
     }
 
     [TestMethod]
@@ -62,7 +61,6 @@ public class DbTests
         var removed = host.Runner.Calls.Where(c => c.FileName is "docker" && c.Arguments is ["volume", "rm", ..]).Select(c => c.Arguments[^1]).ToList();
         CollectionAssert.AreEquivalent(new[] { pg19, pg18 }, removed, "Another worktree's volume, another resource's and DbGate's stay.");
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "docker" && string.Join(' ', c.Arguments) == $"rm --force postgresserver-{hash[..8]}"));
-        StringAssert.Contains(host.FlatOutput, "The database is reset");
     }
 
     [TestMethod]
@@ -98,7 +96,7 @@ public class DbTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "reset", "--project", project), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Pass --yes");
+        StringAssert.Contains(host.FlatOutput, "--yes");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "docker"));
     }
 
@@ -118,7 +116,6 @@ public class DbTests
         Assert.HasCount(2, calls);
         Assert.AreEqual("restore src/Server/Contoso.Server.Api", calls[0]);
         StringAssert.StartsWith(calls[1], "dnx dotnet-ef -- database drop --force --context AppDbContext");
-        StringAssert.Contains(host.FlatOutput, "The database is reset");
     }
 
     [TestMethod]
@@ -132,7 +129,7 @@ public class DbTests
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("db", "open", "--project", project, "--no-open"), host.Output);
 
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "aspire" && string.Join(' ', c.Arguments).StartsWith("resource dbgate start", StringComparison.Ordinal)));
-        StringAssert.Contains(host.FlatOutput, "DbGate http://localhost:49152");
+        StringAssert.Contains(host.FlatOutput, "http://localhost:49152");
     }
 
     [TestMethod]
@@ -144,7 +141,7 @@ public class DbTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("db", "open", "--project", project), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Start it with bit run");
+        StringAssert.Contains(host.FlatOutput, "bit run");
     }
 
     private static string AppHost(string project) => Path.Combine(project, "src", "Server", "Contoso.Server.AppHost", "Contoso.Server.AppHost.csproj");

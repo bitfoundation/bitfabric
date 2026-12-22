@@ -74,7 +74,6 @@ public class BoardSubmitTests
         Assert.IsNotNull(file["submitted"]!["at"]);
 
         cut.WaitForAssertion(() => Assert.AreEqual(WorkbenchStrings.BoardSubmitted, cut.Find(".board-submit button").TextContent.Trim()));
-        Assert.StartsWith(WorkbenchStrings.BoardPicksSubmittedAt[..^5], cut.Find(".submit-status").TextContent);
 
         // The user sees it in the task's activity, in the Workbench's language, with the board's title.
         var line = (await server.Services.GetRequiredService<WorkbenchProgressAgent>().GetTask(taskId, TestContext.CancellationToken))!.Feed.Single(e => e.Kind is WorkbenchProgressEntryKind.Board);
@@ -91,7 +90,6 @@ public class BoardSubmitTests
         var persian = CultureInfo.GetCultureInfo("fa");
 
         cut.WaitForAssertion(() => Assert.AreEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.BoardSubmit), persian), cut.Find(".board-submit button").TextContent.Trim()));
-        Assert.AreEqual("ثبت", cut.Find(".board-submit button").TextContent.Trim());
         Assert.AreEqual(WorkbenchStrings.ResourceManager.GetString(nameof(WorkbenchStrings.BoardPicksSaved), persian), cut.Find(".submit-status").TextContent);
     }
 

@@ -17,9 +17,6 @@ public class AppSettingsTests
     private const string LlmsTxtSummary = "LlmsTxt:Summary";
     private const string BlazorMode = "WebAppRender:BlazorMode";
     private const string PrivilegedDevices = "Identity:MaxPrivilegedSessionsCount";
-    //#if (signalR == true)
-    private const string MaxVoiceCallMinutes = "MaxVoiceCallMinutes";
-    //#endif
 
     public TestContext TestContext { get; set; } = default!;
 
@@ -67,9 +64,6 @@ public class AppSettingsTests
             // ---- Server.Web's settings too, and the clients get them without the server's own ----
             var summary = $"Rents bikes by the hour, {Guid.NewGuid():N}.";
             await appSettings.Save(new() { Key = LlmsTxtSummary, Value = summary }, cancellationToken);
-            //#if (signalR == true)
-            await appSettings.Save(new() { Key = MaxVoiceCallMinutes, Value = "45" }, cancellationToken);
-            //#endif
 
             await using var anonymousClient = server.CreateAppClient();
             var clientValues = await anonymousClient.GetController<IAppSettingsController>().GetClientValues(cancellationToken);
@@ -83,13 +77,6 @@ public class AppSettingsTests
 
             using var httpClient = new HttpClient { BaseAddress = server.WebAppAddress };
             Assert.Contains(summary, await httpClient.GetStringAsync("llms.txt", cancellationToken), "llms.txt still shows the cached or the old summary.");
-            //#if (signalR == true)
-
-            // The web app reads a setting of its own from the page that starts it, without waiting for its next start.
-            var page = await httpClient.GetStringAsync("", cancellationToken);
-            Assert.Contains($"localStorage.setItem('{SavedAppSettingsService.StorageKey}', '", page, "The page doesn't store the values for the web app's start.");
-            Assert.Contains(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode($"\"{MaxVoiceCallMinutes}\":\"45\""), page, "The page doesn't carry the value.");
-            //#endif
 
             // ---- A technical setting never takes a saved value ----
             var configuredBlazorMode = configured[BlazorMode];
@@ -103,11 +90,7 @@ public class AppSettingsTests
         }
         finally
         {
-            await DeleteWholeAppValues(server, PasswordLength, LlmsTxtSummary, BlazorMode
-                //#if (signalR == true)
-                , MaxVoiceCallMinutes
-                //#endif
-                );
+            await DeleteWholeAppValues(server, PasswordLength, LlmsTxtSummary, BlazorMode);
         }
     }
 
@@ -172,7 +155,7 @@ public class AppSettingsTests
     /// Server.Web and the clients read the whole app's values alone, so a setting they read can't have a tenant's value:
     /// it would be saved and never applied.
     /// </summary>
-    [TestMethod]
+    [TestMethod, TestCategory("FastTest")]
     public void OnlyTheServersOwnSettingsHaveTenantValues()
     {
         var tenantSettings = AppSettingsCatalog.Describe(typeof(Server.Web.ServerWebSettings))

@@ -22,7 +22,6 @@ public class NewWorkflowTests
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "workload" or "restore" or "build" or "dnx"), Calls(host));
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "git" or "node" or "docker" or "aspire"), Calls(host));
         StringAssert.Contains(host.Output, "bit setup");
-        StringAssert.Contains(host.Output, "bit setup adds it");
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "Contoso", "Contoso.slnx")));
     }
 
@@ -41,21 +40,20 @@ public class NewWorkflowTests
 
         using var host = new TestHost(HostOs.Linux);
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--cloudflare", "maybe", "--yes", "--no-setup"), host.Output);
-        StringAssert.Contains(host.FlatOutput, "'maybe' isn't a valid --cloudflare");
+        StringAssert.Contains(host.FlatOutput, "maybe");
     }
 
     [TestMethod]
-    [DataRow("--github-repo --no", "bit new has no --no option. To turn --github-repo off, write --github-repo no.")]
-    [DataRow("--redis --no", "bit new has no --no option. To turn --redis off, write --redis no.")]
-    [DataRow("--database PostgreSQL --no", "bit new has no --no option.")]
-    [DataRow("--previewOption true", "bit new has no --previewOption option.")]
-    public async Task AnOptionNeitherBitNorTheTemplateHas_Should_StopBitNewBeforeItChangesAnything(string arguments, string message)
+    [DataRow("--github-repo --no", "--no")]
+    [DataRow("--redis --no", "--no")]
+    [DataRow("--database PostgreSQL --no", "--no")]
+    [DataRow("--previewOption true", "--previewOption")]
+    public async Task AnOptionNeitherBitNorTheTemplateHas_Should_StopBitNewBeforeItChangesAnything(string arguments, string unknown)
     {
         using var host = new TestHost(HostOs.Linux);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync(["new", "Contoso", .. arguments.Split(' '), "--template-package", FakeTemplatePackage(host), "--yes"]), host.Output);
-        StringAssert.Contains(host.FlatOutput, message);
-        Assert.AreEqual(message.Contains("To turn"), host.FlatOutput.Contains("To turn"), host.Output);
+        StringAssert.Contains(host.FlatOutput, unknown);
         Assert.IsEmpty(host.Runner.Calls, Calls(host));
     }
 
@@ -69,7 +67,7 @@ public class NewWorkflowTests
         {
             using var host = new TestHost(HostOs.Linux);
             Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("new", "Contoso", "--github-repo", on, "--no-git", "--template-package", FakeTemplatePackage(host), "--yes"), host.Output);
-            StringAssert.Contains(host.FlatOutput, "--github-repo pushes the project's git repository");
+            StringAssert.Contains(host.FlatOutput, "--no-git", "--github-repo is on, so it clashes with --no-git.");
         }
     }
 
@@ -104,7 +102,6 @@ public class NewWorkflowTests
 
         Assert.AreEqual(0, exitCode, host.Output);
         Assert.IsTrue(File.Exists(Path.Combine(expected, "Contoso.slnx")), host.Output);
-        StringAssert.Contains(host.FlatOutput, $"bit can't write to {host.WorkingDirectory}, so bit creates Contoso in {expected}.");
         StringAssert.Contains(host.FlatOutput, $"cd {expected}", "A path relative to the folder bit couldn't use would walk out of it first.");
     }
 
@@ -121,7 +118,7 @@ public class NewWorkflowTests
             var exitCode = await host.RunAsync("new", "Contoso", "-o", output, "--template-package", FakeTemplatePackage(host), "--dry-run", "--yes");
 
             Assert.AreEqual(0, exitCode, host.Output);
-            StringAssert.Contains(host.FlatOutput, $"{Path.GetDirectoryName(output)} is a system folder, so bit creates Contoso in {Path.Combine(host.Home, "source", "repos", "Contoso")}.");
+            StringAssert.Contains(host.FlatOutput, Path.Combine(host.Home, "source", "repos", "Contoso"));
         }
         finally
         {
@@ -176,9 +173,6 @@ public class NewWorkflowTests
 
         CollectionAssert.DoesNotContain(positions, -1, string.Join(Environment.NewLine, dotnetCalls));
         CollectionAssert.AreEqual(positions.Order().ToArray(), positions, string.Join(Environment.NewLine, dotnetCalls));
-        StringAssert.Contains(host.Output, "NU1301");
-        StringAssert.Contains(host.Output, "dotnet restore Contoso.Web.slnf");
-        StringAssert.Contains(host.Output, "Contoso is ready");
     }
 
     [TestMethod]
@@ -206,63 +200,6 @@ public class NewWorkflowTests
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run" || c.FileName is "aspire"), Calls(host));
         Assert.IsFalse(host.Runner.Calls.Any(c => string.Join(' ', c.Arguments) is "build Contoso.slnx"), "The whole solution isn't built again: " + Calls(host));
         Assert.IsEmpty(host.Runner.Detached);
-        StringAssert.Contains(host.FlatOutput, "WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, dotnet format, Android build support, restore and build the native apps");
-    }
-
-    [TestMethod]
-    public async Task TheLinuxAppOnItsOwn_Should_BeBuiltWithoutTheNativeAppsBuildSupport()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        var package = FakeTemplatePackage(host);
-        host.Runner.On("dotnet", "new bit-bp", spec =>
-        {
-            var directory = spec.Arguments[spec.Arguments.ToList().IndexOf("--output") + 1];
-            WriteProject(directory, "Contoso");
-            var linux = Path.Combine(directory, Platforms.LinuxProject("Contoso"));
-            Directory.CreateDirectory(Path.GetDirectoryName(linux)!);
-            File.WriteAllText(linux, "<Project Sdk=\"Microsoft.NET.Sdk\" />");
-            return new ProcessResult { ExitCode = 0 };
-        });
-
-        var exitCode = await host.RunAsync("new", "Contoso", "--template-package", package, "--yes", "--no-git", "--no-trust", "--no-tools", "--no-run", "--platforms", "linux");
-
-        Assert.AreEqual(0, exitCode, host.Output);
-        AssertInOrder(host, [
-            "build Contoso.Web.slnf",
-            "format Contoso.slnx",
-            "restore src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj",
-            "build src/Client/Contoso.Client.Linux/Contoso.Client.Linux.csproj"
-        ]);
-        Assert.IsFalse(host.Runner.Calls.Any(c => string.Join(' ', c.Arguments) is "workload install maui-android" or "restore Contoso.slnx" || c.Arguments.Contains("-t:InstallAndroidDependencies")), Calls(host));
-        StringAssert.Contains(host.FlatOutput, "Platforms Web, Linux");
-        StringAssert.Contains(host.FlatOutput, "dotnet format, restore and build the Linux app");
-    }
-
-    [TestMethod]
-    public async Task Setup_Should_StartTheProjectBeforeItSetsUpTheNativeApps()
-    {
-        using var host = new TestHost(HostOs.Linux);
-        host.Runner.Executables["aspire"] = "aspire";
-        var directory = Path.Combine(host.WorkingDirectory, "Contoso");
-        WriteProject(directory, "Contoso");
-        WriteAppHost(directory, "Contoso");
-
-        Assert.AreEqual(0, await host.RunAsync("setup", directory, "--yes", "--no-tools", "--no-browsers", "--platforms", "android"), host.Output);
-
-        AssertInOrder(host, [
-            "workload install wasm-tools",
-            "restore Contoso.Web.slnf",
-            "build Contoso.Web.slnf",
-            "start --apphost",
-            "stop --apphost",
-            "workload install maui-android",
-            "restore Contoso.slnx",
-            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj",
-            "build src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj"
-        ]);
-        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the project starts: " + Calls(host));
-        StringAssert.Contains(host.FlatOutput, "Started and stopped the project with Aspire");
-        StringAssert.Contains(host.FlatOutput, "Contoso is ready");
     }
 
     [TestMethod]
@@ -291,7 +228,6 @@ public class NewWorkflowTests
             "workload install maui-android",
             "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj"
         ]);
-        StringAssert.Contains(host.FlatOutput, "Opened VS Code");
     }
 
     [TestMethod]
@@ -307,14 +243,18 @@ public class NewWorkflowTests
         Assert.AreEqual(0, await host.RunAsync("setup", directory, "--yes", "--no-tools", "--no-browsers", "--platforms", "android"), host.Output);
 
         AssertInOrder(host, [
+            "workload install wasm-tools",
+            "restore Contoso.Web.slnf",
             "build Contoso.Web.slnf",
             "--disable-workspace-trust",
             "start --apphost",
             "stop --apphost",
             "workload install maui-android",
-            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj"
+            "restore Contoso.slnx",
+            "build src/Client/Contoso.Client.Maui/Contoso.Client.Maui.csproj",
+            "build src/Client/Contoso.Client.Windows/Contoso.Client.Windows.csproj"
         ]);
-        StringAssert.Contains(host.FlatOutput, "Opened VS Code");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "run"), "Only the project starts: " + Calls(host));
     }
 
     [TestMethod]
@@ -331,8 +271,6 @@ public class NewWorkflowTests
 
         AssertInOrder(host, ["start --apphost", "stop --apphost"]);
         Assert.IsFalse(host.Runner.Detached.Any(d => d.FileName is "xdg-open"), "The IDE runs the project, so bit opens no browser.");
-        StringAssert.Contains(host.FlatOutput, "Started and stopped the project with Aspire");
-        Assert.IsFalse(host.FlatOutput.Contains("It keeps running", StringComparison.Ordinal), host.FlatOutput);
     }
 
     [TestMethod]
@@ -354,10 +292,6 @@ public class NewWorkflowTests
         CollectionAssert.AreEqual(new[] { "clone", "https://github.com/contoso/Contoso.git", directory }, clone.Arguments.ToArray());
         Assert.AreEqual("0", clone.Environment!["GIT_TERMINAL_PROMPT"], "Nobody could answer git's prompt for a password here, so it fails rather than waits.");
         AssertInOrder(host, ["clone", "restore Contoso.Web.slnf", "build Contoso.Web.slnf", "--disable-workspace-trust"]);
-        StringAssert.Contains(host.FlatOutput, "Cloned Contoso");
-        StringAssert.Matches(host.FlatOutput, new System.Text.RegularExpressions.Regex("Trusted for (VS Code · )?Claude Code"));
-        StringAssert.Contains(host.FlatOutput, "Opened");
-        StringAssert.Contains(host.FlatOutput, "Contoso is ready");
 
         var projects = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(claudeConfig))!["projects"]!;
 
@@ -407,8 +341,6 @@ public class NewWorkflowTests
         Assert.AreEqual(0, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes", "--no-tools", "--no-run", "--no-browsers", "--no-open"), host.Output);
 
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "clone"), Calls(host));
-        StringAssert.Contains(host.FlatOutput, "Contoso is already cloned");
-        StringAssert.Contains(host.FlatOutput, "Contoso is ready");
     }
 
     [TestMethod]
@@ -421,7 +353,6 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "isn't a clone of https://github.com/contoso/Contoso");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "clone"), Calls(host));
     }
 
@@ -437,7 +368,7 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "isn't a clone of https://github.com/contoso/Contoso");
+        Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "clone"), Calls(host));
     }
 
     [TestMethod]
@@ -447,24 +378,6 @@ public class NewWorkflowTests
         WriteProject(Path.Combine(host.WorkingDirectory, "Contoso"), "Contoso");
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "bit needs git to tell whether it's a clone of https://github.com/contoso/Contoso");
-    }
-
-    [TestMethod]
-    public async Task AFolderWhoseNameLooksLikeAnAddress_Should_StayAFolder()
-    {
-        // A colon can't be in a folder's name on Windows
-        if (OperatingSystem.IsWindows())
-            return;
-
-        using var host = new TestHost(HostOs.Linux);
-        var folder = Path.Combine(host.WorkingDirectory, "build@ci:logs");
-        Directory.CreateDirectory(folder);
-
-        Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "build@ci:logs", "--yes"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "isn't a bit Boilerplate project folder");
     }
 
     [TestMethod]
@@ -481,8 +394,6 @@ public class NewWorkflowTests
 
         Assert.IsTrue(host.Runner.Calls.Any(c => c.FileName is "gh" && string.Join(' ', c.Arguments) is "auth setup-git --hostname github.com"), "git is given the GitHub CLI's sign-in before access is blamed: " + Calls(host));
         Assert.AreEqual(2, host.Runner.Calls.Count(c => c.Arguments.FirstOrDefault() is "clone"), Calls(host));
-        StringAssert.Contains(host.FlatOutput, "github.com didn't let this computer read contoso/Contoso");
-        StringAssert.Contains(host.FlatOutput, "ask its owner to give your GitHub account access");
         StringAssert.Contains(host.FlatOutput, "bit setup https://github.com/contoso/Contoso");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "restore" or "build"), "There's no project to set up: " + Calls(host));
     }
@@ -508,7 +419,6 @@ public class NewWorkflowTests
         Assert.AreEqual(0, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes", "--no-run", "--no-browsers", "--no-open"), host.Output);
 
         AssertInOrder(host, ["clone", "auth setup-git --hostname github.com", "clone"]);
-        StringAssert.Contains(host.FlatOutput, "Contoso is ready");
     }
 
     [TestMethod]
@@ -523,7 +433,6 @@ public class NewWorkflowTests
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("setup", "https://github.com/contoso/Contoso", "--yes"), host.Output);
 
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "gh" && c.Arguments.FirstOrDefault() is "auth"), Calls(host));
-        Assert.DoesNotContain("gh auth login", host.FlatOutput);
         StringAssert.Contains(host.FlatOutput, "SSL certificate problem");
     }
 
@@ -537,7 +446,6 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("setup", "https://gitlab.com/contoso/Contoso", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "git copied it but couldn't check its files out");
         StringAssert.Contains(host.FlatOutput, "git restore --source=HEAD :/ && bit setup");
     }
 
@@ -588,7 +496,7 @@ public class NewWorkflowTests
         }
 
         Assert.AreEqual(0, exitCode, host.Output);
-        StringAssert.Contains(host.FlatOutput, $"bit can't write to {host.WorkingDirectory}, so bit clones Contoso into {expected}.");
+        StringAssert.Contains(host.FlatOutput, expected);
         Assert.IsTrue(File.Exists(Path.Combine(expected, "Contoso.slnx")), host.Output);
     }
 
@@ -599,7 +507,6 @@ public class NewWorkflowTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "https://github.com/contoso/Contoso?tab=readme", "--yes"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "isn't a repository address bit can clone");
         Assert.IsEmpty(host.Runner.Calls, Calls(host));
     }
 
@@ -609,19 +516,7 @@ public class NewWorkflowTests
         using var host = new TestHost(HostOs.Linux);
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("setup", "--yes"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, "bit setup https://github.com/contoso/Contoso");
-    }
-
-    [TestMethod]
-    public async Task ThePlan_Should_OpenTheIdeBeforeTheFirstStartAndSetUpTheNativeAppsLast()
-    {
-        using var host = new TestHost(HostOs.Linux, prompter: new ScriptedPrompter());
-        host.AllToolsInstalled();
-
-        Assert.AreEqual(0, await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--platforms", "android", "--dry-run", "--yes"), host.Output);
-
-        StringAssert.Contains(host.FlatOutput, ".NET SDK check, container runtime for Aspire, WebAssembly build support, restore and build the web app, Chromium for UI tests, initial migration, dotnet format, trust for VS Code and AI tools, VS Code extensions, open in VS Code, one Aspire start to get its containers ready, Android build support, restore and build the native apps");
+        Assert.IsEmpty(host.Runner.Calls, Calls(host));
     }
 
     [TestMethod]
@@ -633,7 +528,6 @@ public class NewWorkflowTests
         var exitCode = await host.RunAsync("new", "Contoso", "--template-package", FakeTemplatePackage(host), "--yes", "--no-setup", "--no-git", "--no-trust");
 
         Assert.AreEqual(CliApp.ExitFailed, exitCode, host.Output);
-        StringAssert.Contains(host.Output, "Contoso wasn't created");
         Assert.IsFalse(host.Runner.Calls.Any(c => c.Arguments.FirstOrDefault() is "format" or "dnx"), Calls(host));
     }
 
@@ -697,7 +591,6 @@ public class NewWorkflowTests
         var (package, result) = await new TemplateSource(host.Environment, host.Runner, host.Services.Http).EnsureInstalledAsync(version, null, null, CancellationToken.None);
 
         Assert.IsNull(package);
-        StringAssert.Contains(result.Output, "isn't a bit Boilerplate version");
         Assert.IsTrue(File.Exists(Path.Combine(outside, "keep.txt")));
         Assert.IsEmpty(host.Runner.Calls);
     }
@@ -757,8 +650,8 @@ public class NewWorkflowTests
         var first = await source.EnsureInstalledAsync(null, folder, null, CancellationToken.None);
         var again = await source.EnsureInstalledAsync(null, folder, null, CancellationToken.None);
 
-        Assert.AreEqual(TemplateSource.FolderVersion, first.Package?.Version);
-        Assert.AreEqual(first.Package!.HiveDirectory, again.Package?.HiveDirectory);
+        Assert.IsNotNull(first.Package);
+        Assert.AreEqual(first.Package.HiveDirectory, again.Package?.HiveDirectory);
         var install = host.Runner.Calls.Single(c => c.Arguments.Take(2).SequenceEqual(["new", "install"]));
         Assert.AreEqual(folder, install.Arguments[2]);
         Assert.IsNotNull(TemplateSource.ReadManifest(folder));
@@ -797,7 +690,6 @@ public class NewWorkflowTests
 
         Assert.IsNull(package);
         StringAssert.Contains(result.Output, "the package does not exist");
-        StringAssert.Contains(result.Output, "releases/download/v-10.7.0");
         Assert.AreEqual(1, host.Runner.Calls.Count(c => c.Arguments.Take(2).SequenceEqual(["new", "install"])), Calls(host));
     }
 

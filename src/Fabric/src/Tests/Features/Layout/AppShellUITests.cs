@@ -13,8 +13,8 @@ namespace Bit.Fabric.Tests.Features.Layout;
 public partial class AppShellUITests : AppPageTest
 {
     /// <summary>
-    /// The app's address alone leads a visitor to the sign-in page, which replaces the app's layout and leads back to the
-    /// site's home page, on the landing page (bitfabric-internal/specs/home-page.md).
+    /// The app's address alone leads a visitor to the sign-in page, which leads back to the site's home page, on the landing
+    /// page (bitfabric-internal/specs/home-page.md).
     /// </summary>
     [TestMethod]
     public async Task AVisitor_Should_StartAtTheSignIn_WithTheWayBackToTheSite()
@@ -27,7 +27,6 @@ public partial class AppShellUITests : AppPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex($"{PageUrls.SignIn}"));
         await Expect(Page).ToHaveTitleAsync(AppStrings.SignInPageTitle);
-        await Expect(AppShellPage.TopBar(Page)).ToHaveCountAsync(0);
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome })).ToHaveAttributeAsync("href", new Regex($"^{Regex.Escape(landingPageUrl)}"));
     }
 

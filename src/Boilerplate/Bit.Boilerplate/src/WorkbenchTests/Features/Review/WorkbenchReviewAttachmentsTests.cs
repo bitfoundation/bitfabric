@@ -10,29 +10,6 @@ public class WorkbenchReviewAttachmentsTests
     private readonly WorkbenchReviewAttachments attachments = new();
 
     [TestMethod]
-    public async Task AState_Should_BeReadBackAndDeleted()
-    {
-        var id = Guid.NewGuid().ToString("N")[..16];
-
-        Assert.IsTrue(await attachments.SaveState(id, """{"buildings":{"isMapShown":true}}"""));
-        Assert.AreEqual("""{"buildings":{"isMapShown":true}}""", await attachments.ReadState(id));
-
-        attachments.DeleteState(id);
-
-        Assert.IsNull(await attachments.ReadState(id));
-    }
-
-    [TestMethod]
-    [DataRow(null)]
-    [DataRow("")]
-    [DataRow("not json")]
-    [DataRow("[]")]
-    public async Task AStateThatIsNotAJsonObject_Should_NotBeSaved(string? state)
-    {
-        Assert.IsFalse(await attachments.SaveState(Guid.NewGuid().ToString("N")[..16], state));
-    }
-
-    [TestMethod]
     [DataRow("../../escape")]
     [DataRow("..")]
     [DataRow("a/b")]

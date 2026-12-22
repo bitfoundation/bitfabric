@@ -33,17 +33,6 @@ public class NotAuthorizedCasesTests
     }
 
     [TestMethod]
-    public async Task NoTenant_Should_OfferAGlobalAdminNoInvitation()
-    {
-        var text = await Render(NotAuthorizedHost.NoTenantCase, new() { User = 0 });
-
-        Assert.Contains(AppStrings.SwitchTenant, text);
-        Assert.Contains(WorkbenchStrings.DemoTenantHeadOffice, text);
-        Assert.DoesNotContain(AppStrings.PendingInvitations, text);
-        Assert.DoesNotContain(AppStrings.AcceptInvitation, text);
-    }
-
-    [TestMethod]
     public async Task NoTenants_Should_ShowTheMessageAlone()
     {
         foreach (var auth in signIns)

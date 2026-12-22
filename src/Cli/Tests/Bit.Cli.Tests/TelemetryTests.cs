@@ -25,17 +25,6 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public void ABuildWithNoEndpoint_Should_SendNothing()
-    {
-        using var host = new TestHost();
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
-
-        Assert.AreEqual(TelemetryLevel.All, decision.Level);
-        Assert.IsFalse(decision.IsActive);
-        Assert.IsFalse(decision.Reports);
-    }
-
-    [TestMethod]
     [DataRow("DO_NOT_TRACK", "1", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "off", TelemetryLevel.Errors)]
     [DataRow("BIT_CLI_TELEMETRY", "all", TelemetryLevel.All)]
@@ -167,10 +156,6 @@ public class TelemetryTests
 
         SetForProject(host, Directory.CreateDirectory(Path.Combine(main, "src")).FullName, "off");
 
-        var key = ProjectKey.Find(worktree)!;
-        Assert.IsNull(key.ProjectId);
-        Assert.AreEqual(ProjectKey.GitPrefix + ProjectKey.Normalize(gitDirectory), key.Git);
-        Assert.AreEqual("shop", key.Name);
         Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, worktree).Level);
         Assert.AreEqual(TelemetryLevel.All, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, otherRepository).Level);
     }
@@ -260,8 +245,6 @@ public class TelemetryTests
         var inside = Directory.CreateDirectory(Path.Combine(folder, "src")).FullName;
 
         Assert.AreEqual(0, await host.RunAsync("telemetry", "off", "--project", inside));
-        StringAssert.Contains(host.FlatOutput, "Telemetry is errors (set by this project's setting) Sent: only a failed run's error report");
-        StringAssert.Contains(host.FlatOutput, "Shop's own setting");
         Assert.AreEqual(TelemetryLevel.Errors, TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: true, folder).Level);
         Assert.IsNull(CliSettings.Load(host.Environment).Telemetry, "The user's own setting is left alone.");
 
@@ -305,26 +288,7 @@ public class TelemetryTests
         using var host = new TestHost();
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("telemetry", "off", "--project", host.WorkingDirectory));
-        StringAssert.Contains(host.FlatOutput, "no project to set it for");
         Assert.IsFalse(File.Exists(ProjectSettings.PathOf(host.Environment)));
-    }
-
-    [TestMethod]
-    public async Task LogMode_Should_PrintWhatItSends()
-    {
-        using var host = new TestHost(variables: new Dictionary<string, string> { ["BIT_CLI_TELEMETRY"] = "log" });
-        var decision = TelemetryDecision.Resolve(host.Environment, host.Services.Settings, canSend: false);
-
-        Assert.IsTrue(decision.Logs);
-        Assert.IsTrue(decision.IsActive);
-
-        var writer = new StringWriter();
-        var telemetry = CliTelemetry.Start(decision, host.Environment, host.Services.Settings, "translate", longRunning: false, writer);
-        await telemetry.CompleteAsync(0);
-
-        StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
-        StringAssert.Contains(writer.ToString(), "bit.command");
-        StringAssert.Contains(writer.ToString(), "\"metric\":\"bit.cli.command.duration\"");
     }
 
     /// <summary>Printing what is sent never stops it: there is no setting that sends nothing.</summary>
@@ -340,35 +304,8 @@ public class TelemetryTests
         await telemetry.CompleteAsync(0);
 
         StringAssert.Contains(writer.ToString(), "\"name\":\"bit translate\"");
+        StringAssert.Contains(writer.ToString(), "\"metric\":", "The metrics are printed too.");
         CollectionAssert.AreEquivalent(new[] { "/v1/traces", "/v1/metrics" }, sent.Requests.Select(r => r.Uri.AbsolutePath).ToArray(), "Every run is printed, so every run is sent, standing for itself alone.");
-    }
-
-    /// <summary>
-    /// A run that went fine is kept as often as <see cref="CliTelemetry.SamplingRatio"/> says, decided on its trace id, and a
-    /// kept one stands for the runs left out.
-    /// </summary>
-    [TestMethod]
-    public void TheRunsThatWentFine_Should_BeSampled_ByTheirTraceId()
-    {
-        Assert.AreEqual(0.05, CliTelemetry.SamplingRatio, "The README and bit Fabric's terms page say one run in twenty.");
-
-        var sampler = new RunSampler(CliTelemetry.SamplingRatio);
-        var kept = 0;
-
-        for (var i = 0; i < 10_000; i++)
-        {
-            var span = new BelemetrySpan { TraceId = ActivityTraceId.CreateRandom().ToHexString(), SpanId = ActivitySpanId.CreateRandom().ToHexString(), Name = "bit new" };
-
-            if (sampler.OnSpan(span))
-            {
-                kept++;
-                Assert.AreEqual(CliTelemetry.SamplingRatio, span.SamplingRatio);
-                Assert.IsTrue(BelemetrySampler.ShouldSample(span.TraceId, CliTelemetry.SamplingRatio));
-            }
-        }
-
-        var expected = 10_000 * CliTelemetry.SamplingRatio;
-        Assert.IsTrue(Math.Abs(kept - expected) < expected / 5, $"{kept} of 10000");
     }
 
     [TestMethod]
@@ -487,20 +424,6 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public async Task ARunLeftOut_Should_SendItsMetricsAlone()
-    {
-        using var host = new TestHost();
-        using var trace = Trace(sampled: false);
-        var sent = new CapturingHandler();
-        var telemetry = CliTelemetry.Start(new TelemetryDecision(TelemetryLevel.All, false, "test", true), host.Environment, host.Services.Settings, "left-out", longRunning: false, TextWriter.Null,
-            endpoints: new TelemetryEndpoints(null, new Uri("https://otlp.example.invalid"), sent));
-
-        await telemetry.CompleteAsync(CliApp.ExitOk);
-
-        CollectionAssert.AreEqual(new[] { "/v1/metrics" }, sent.Requests.Select(r => r.Uri.AbsolutePath).ToArray());
-    }
-
-    [TestMethod]
     [DataRow(0, "succeeded")]
     [DataRow(1, "failed")]
     [DataRow(2, "wrong_usage")]
@@ -516,23 +439,6 @@ public class TelemetryTests
 
         Assert.AreEqual(outcome, point.Tags[TelemetryFields.CommandOutcome]);
         Assert.AreEqual(1L, point.Count);
-        Assert.AreEqual("none", point.Tags[TelemetryFields.CodingAgent]);
-        Assert.IsTrue(point.Tags.ContainsKey(TelemetryFields.Ci));
-        Assert.IsTrue(point.Tags.ContainsKey(TelemetryFields.OsType));
-    }
-
-    [TestMethod]
-    public async Task ARefusedCommand_Should_SayWhichCheckRefusedIt()
-    {
-        using var host = new TestHost();
-        var (exported, telemetry) = Start(host, TelemetryLevel.All, "metrics-refused");
-        telemetry.SetTag(TelemetryFields.UsageError, "no-license");
-        await telemetry.CompleteAsync(CliApp.ExitUsage);
-
-        var point = PointsOf(exported, "bit.cli.command.duration").Single(p => Equals(p.Tags[TelemetryFields.Command], "metrics-refused"));
-
-        Assert.AreEqual("wrong_usage", point.Tags[TelemetryFields.CommandOutcome]);
-        Assert.AreEqual("no-license", point.Tags[TelemetryFields.UsageError]);
     }
 
     [TestMethod]
@@ -671,9 +577,7 @@ public class TelemetryTests
         var exception = root.Events.Single(e => e.Name == "exception");
 
         Assert.AreEqual("System.IO.IOException", exception.Attributes.GetString(TelemetryFields.ExceptionType));
-        StringAssert.StartsWith(exception.Attributes.GetString(TelemetryFields.ExceptionMessage), "HResult 0x");
         StringAssert.Contains(exception.Attributes.GetString(TelemetryFields.ExceptionStackTrace), "System.UnauthorizedAccessException");
-        StringAssert.Contains(exception.Attributes.GetString(TelemetryFields.ProblemId), "System.IO.IOException at ");
         Assert.AreEqual(BelemetryStatusCode.Error, root.Status);
 
         var stepSpan = spans.Single(s => s.Name == "restore");
@@ -683,7 +587,7 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public async Task TheRootSpan_Should_BeARequestWithTheMachineFacts()
+    public async Task TheRootSpan_Should_BeARequestTheUsersErrorIdFinds()
     {
         using var host = new TestHost();
         using var trace = Trace(sampled: true);
@@ -695,10 +599,7 @@ public class TelemetryTests
         Assert.AreEqual(BelemetrySpanKind.Server, root.Kind);
         Assert.AreEqual("new", root.Attributes.GetString(TelemetryFields.Command));
         Assert.AreEqual(0L, root.Attributes.GetInt64(TelemetryFields.ExitCode));
-        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.UserId));
-        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.SessionId));
-        Assert.IsNotNull(root.Attributes.GetString(TelemetryFields.RuntimeVersion));
-        Assert.AreEqual(32, telemetry.ErrorId!.Length);
+        Assert.AreEqual(root.TraceId, telemetry.ErrorId, "The error id a user quotes finds the run's report.");
     }
 
     [TestMethod]

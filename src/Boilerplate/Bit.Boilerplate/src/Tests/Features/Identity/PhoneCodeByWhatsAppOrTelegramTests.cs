@@ -134,8 +134,8 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["whatsapp"].Status, report.Entries["whatsapp"].Description);
         Assert.AreEqual(HealthStatus.Healthy, report.Entries["telegram"].Status, report.Entries["telegram"].Description);
 
-        // On the page, 3 seconds after the text both links show, disabled and counting down from 20, then a tap sends the
-        // code and says where it went.
+        // On the page, a few seconds after the text both links show, disabled and counting down, then a tap sends the code
+        // and says where it went.
         var pageNumber = NewNumber();
         await Assert.ThrowsExactlyAsync<BadRequestException>(() => identityController.SendOtp(new() { PhoneNumber = pageNumber }, null, cancellationToken));
         var pageCode = await TextedCode(server, pageNumber, cancellationToken);
@@ -152,8 +152,9 @@ public class PhoneCodeByWhatsAppOrTelegramTests
         await Eventually(() => clock.Countdowns > 0, "The page never started its countdown.");
         Assert.IsEmpty(Links(cut), "The links showed before the SMS had its chance.");
 
-        clock.Advance(TimeSpan.FromSeconds(3));
-        await cut.WaitForAssertionAsync(() => AssertLinks(cut, disabled: true, string.Format(AppStrings.SendPhoneCodeByWhatsAppCountdown, 20), string.Format(AppStrings.SendPhoneCodeByTelegramCountdown, 20)), timeout: TimeSpan.FromSeconds(30));
+        var countDownFrom = (int)PhoneCodeChannels.CountDownFrom.TotalSeconds;
+        clock.Advance(PhoneCodeChannels.ShowAfter);
+        await cut.WaitForAssertionAsync(() => AssertLinks(cut, disabled: true, string.Format(AppStrings.SendPhoneCodeByWhatsAppCountdown, countDownFrom), string.Format(AppStrings.SendPhoneCodeByTelegramCountdown, countDownFrom)), timeout: TimeSpan.FromSeconds(30));
 
         clock.Advance(PhoneCodeChannels.CountDownFrom - TimeSpan.FromSeconds(1));
         await cut.WaitForAssertionAsync(() => AssertLinks(cut, disabled: true, string.Format(AppStrings.SendPhoneCodeByWhatsAppCountdown, 1), string.Format(AppStrings.SendPhoneCodeByTelegramCountdown, 1)), timeout: TimeSpan.FromSeconds(30));

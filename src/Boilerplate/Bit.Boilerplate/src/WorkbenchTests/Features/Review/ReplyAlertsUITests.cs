@@ -37,7 +37,7 @@ public class ReplyAlertsUITests : ReviewPageTest
                 }
 
                 constructor(title, options) {
-                    alerts.notifications.push({ title, body: options?.body, tag: options?.tag, data: options?.data, silent: options?.silent === true });
+                    alerts.notifications.push({ body: options?.body, data: options?.data, silent: options?.silent === true });
                 }
             };
         })();
@@ -45,20 +45,9 @@ public class ReplyAlertsUITests : ReviewPageTest
 
     private sealed record Alerts(int Tones, int Vibrations, int Asked, Notified[] Notifications);
 
-    private sealed record Notified(string Title, string? Body, string? Tag, string? Data, bool Silent);
+    private sealed record Notified(string? Body, string? Data, bool Silent);
 
     private ILocator SoundButton => Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.MuteReplySound, Exact = true });
-
-    /// <summary>Presses the header's sound switch, which a phone's tools cover while they are open.</summary>
-    private async Task PressSoundButton()
-    {
-        if (IsPhone && await Page.Locator(".tools-header").IsVisibleAsync())
-        {
-            await CloseTools();
-        }
-
-        await Press(SoundButton);
-    }
 
     private ILocator NotifySwitch => Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReplyNotifications });
 
@@ -86,24 +75,8 @@ public class ReplyAlertsUITests : ReviewPageTest
         return id;
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task AnAgentsReply_Should_PlayAToneAndVibrateOnce(WorkbenchSurface surface)
-    {
-        await CountAlertsAnswering("default");
-
-        var id = await OpenACommentOn("shifts");
-
-        await Server.Agent.Reply(AgentName, id, Unique("An answer"), CancellationToken.None);
-
-        var alerts = await WaitForAlerts(a => a.Tones > 0 && a.Vibrations > 0);
-
-        Assert.AreEqual(1, alerts.Tones);
-        Assert.AreEqual(1, alerts.Vibrations);
-        Assert.IsEmpty(alerts.Notifications, "Notifications are off until they are turned on.");
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task AReviewersReply_Should_NotBeAnnounced(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task OnlyTheAgentsReply_Should_PlayAToneAndVibrate()
     {
         await CountAlertsAnswering("default");
 
@@ -121,17 +94,21 @@ public class ReplyAlertsUITests : ReviewPageTest
 
         await Expect(ThreadWith(text)).ToContainTextAsync(reply);
 
-        var marker = Unique("From the agent");
+        var answer = Unique("From the agent");
 
-        await Server.Agent.Reply(AgentName, id, marker, CancellationToken.None);
+        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
 
-        await Expect(ThreadWith(text)).ToContainTextAsync(marker);
+        await Expect(ThreadWith(text)).ToContainTextAsync(answer);
 
-        Assert.AreEqual(1, (await WaitForAlerts(a => a.Tones > 0)).Tones, "Only the agent's reply played the tone.");
+        var alerts = await WaitForAlerts(a => a.Tones > 0 && a.Vibrations > 0);
+
+        Assert.AreEqual(1, alerts.Tones, "Only the agent's reply played the tone.");
+        Assert.AreEqual(1, alerts.Vibrations);
+        Assert.IsEmpty(alerts.Notifications, "Notifications are off until they are turned on.");
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task TheSoundToggle_Should_MuteTheToneAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheSoundToggle_Should_MuteTheToneAndStayAfterAReloadThatAnnouncesNoOlderReply()
     {
         await CountAlertsAnswering("default");
 
@@ -139,7 +116,7 @@ public class ReplyAlertsUITests : ReviewPageTest
 
         await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "false");
 
-        await PressSoundButton();
+        await Press(SoundButton);
 
         await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "true");
 
@@ -154,17 +131,25 @@ public class ReplyAlertsUITests : ReviewPageTest
 
         await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "true");
 
-        await PressSoundButton();
+        await Press(SoundButton);
 
         await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "false");
 
-        await Server.Agent.Reply(AgentName, id, Unique("Heard again"), CancellationToken.None);
+        var answer = Unique("Heard after the reload");
 
-        await WaitForAlerts(a => a.Tones > 0);
+        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
+
+        await OpenReview();
+        await Expect(Tools.Locator(".message.from-agent").Filter(new() { HasText = answer })).ToBeVisibleAsync();
+
+        alerts = await WaitForAlerts(a => a.Tones > 0 && a.Vibrations > 0);
+
+        Assert.AreEqual(1, alerts.Tones, "Only the reply after the reload was announced.");
+        Assert.AreEqual(1, alerts.Vibrations, "Only the reply after the reload was announced.");
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task NotifyMe_Should_ShowANotificationForTheAgentsReply(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task NotifyMe_Should_ShowTheAgentsRepliesQuietlyWhenMutedUntilItIsTurnedOff()
     {
         await CountAlertsAnswering("granted");
 
@@ -176,53 +161,7 @@ public class ReplyAlertsUITests : ReviewPageTest
 
         await Expect(NotifySwitch).ToBeCheckedAsync();
 
-        var worker = await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<string?>("async () => (await navigator.serviceWorker.getRegistration())?.active?.scriptURL ?? null"), url => url is not null);
-
-        Assert.EndsWith("/workbench-sw.js", worker!);
-
-        var answer = Unique("An answer");
-
-        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
-
-        var notified = (await WaitForAlerts(a => a.Notifications.Length > 0)).Notifications.Single();
-
-        Assert.AreEqual(string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.AgentRepliedOn, AgentName, WorkbenchStrings.ShiftsTitle), notified.Title);
-        Assert.AreEqual(answer, notified.Body);
-        Assert.AreEqual(id, notified.Tag);
-        Assert.AreEqual("/pages/shifts", notified.Data);
-        Assert.IsFalse(notified.Silent);
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task AMutedNotification_Should_BeSilent(WorkbenchSurface surface)
-    {
-        await CountAlertsAnswering("granted");
-
-        var id = await OpenACommentOn("shifts");
-
-        await Press(NotifySwitch);
-        await Expect(NotifySwitch).ToBeCheckedAsync();
-
-        await PressSoundButton();
-        await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await Server.Agent.Reply(AgentName, id, Unique("Quietly"), CancellationToken.None);
-
-        var alerts = await WaitForAlerts(a => a.Notifications.Length > 0);
-
-        Assert.IsTrue(alerts.Notifications.Single().Silent);
-        Assert.AreEqual(0, alerts.Tones);
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task NotifyMe_Should_StayAfterAReloadAndTurnOff(WorkbenchSurface surface)
-    {
-        await CountAlertsAnswering("granted");
-
-        var id = await OpenACommentOn("shifts");
-
-        await Press(NotifySwitch);
-        await Expect(NotifySwitch).ToBeCheckedAsync();
+        await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<bool>("async () => !!(await navigator.serviceWorker.getRegistration())?.active"), isActive => isActive);
 
         await Page.ReloadAsync();
         await WaitForViews();
@@ -230,24 +169,51 @@ public class ReplyAlertsUITests : ReviewPageTest
 
         await Expect(NotifySwitch).ToBeCheckedAsync();
 
+        var answer = Unique("An answer");
+
+        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
+
+        var notified = (await WaitForAlerts(a => a.Notifications.Length > 0)).Notifications.Single();
+
+        Assert.AreEqual(answer, notified.Body);
+        Assert.AreEqual(WorkbenchUrls.Page("shifts"), notified.Data);
+        Assert.IsFalse(notified.Silent);
+
+        await Press(SoundButton);
+        await Expect(SoundButton).ToHaveAttributeAsync("aria-pressed", "true");
+
+        await Server.Agent.Reply(AgentName, id, Unique("Quietly"), CancellationToken.None);
+
+        var alerts = await WaitForAlerts(a => a.Notifications.Length > 1);
+
+        Assert.IsTrue(alerts.Notifications[1].Silent);
+        Assert.AreEqual(1, alerts.Tones);
+
         await Press(NotifySwitch);
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
 
         await Server.Agent.Reply(AgentName, id, Unique("Not shown"), CancellationToken.None);
 
-        var alerts = await WaitForAlerts(a => a.Tones > 0);
+        alerts = await WaitForAlerts(a => a.Vibrations > 2);
 
-        Assert.IsEmpty(alerts.Notifications);
+        Assert.HasCount(2, alerts.Notifications);
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task NotifyMe_Should_SaySoWhenTheBrowserRefuses(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task NotifyMe_Should_SaySoWhenTheBrowserRefuses()
     {
         await CountAlertsAnswering("denied");
+        await ClearComments("shifts");
 
-        await OpenACommentOn("shifts");
+        await OpenWorkbench("shifts");
 
+        // A first comment doesn't ask a browser that already refused.
+        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }), Unique("My first"));
+
+        await Expect(NotifySwitch).Not.ToBeCheckedAsync();
         await Expect(Tools.GetByText(WorkbenchStrings.NotificationsBlocked)).ToHaveCountAsync(0);
+
+        Assert.AreEqual(0, (await ReadAlerts()).Asked);
 
         await Press(NotifySwitch);
 
@@ -255,8 +221,8 @@ public class ReplyAlertsUITests : ReviewPageTest
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task TheFirstComment_Should_OfferNotificationsOnce(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheFirstComment_Should_OfferNotificationsOnce()
     {
         await CountAlertsAnswering("granted");
         await ClearComments("shifts");
@@ -271,8 +237,6 @@ public class ReplyAlertsUITests : ReviewPageTest
         await Press(NotifySwitch);
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
 
-        await CloseTools();
-
         await LeaveAComment(View().Locator(".filters"), Unique("My second"));
 
         await Expect(NotifySwitch).Not.ToBeCheckedAsync();
@@ -280,48 +244,8 @@ public class ReplyAlertsUITests : ReviewPageTest
         Assert.AreEqual(1, (await ReadAlerts()).Asked);
     }
 
-    [TestMethod, WithAnAgent]
-    public async Task AFirstComment_Should_AskNothingWhenTheBrowserAlreadyRefused(WorkbenchSurface surface)
-    {
-        await CountAlertsAnswering("denied");
-        await ClearComments("shifts");
-
-        await OpenWorkbench("shifts");
-
-        await LeaveAComment(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }), Unique("My first"));
-
-        await Expect(NotifySwitch).Not.ToBeCheckedAsync();
-        await Expect(Tools.GetByText(WorkbenchStrings.NotificationsBlocked)).ToHaveCountAsync(0);
-
-        Assert.AreEqual(0, (await ReadAlerts()).Asked);
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task AReload_Should_NotAnnounceOlderReplies(WorkbenchSurface surface)
-    {
-        await CountAlertsAnswering("granted");
-
-        var id = await OpenACommentOn("shifts");
-
-        await Server.Agent.Reply(AgentName, id, Unique("Already heard"), CancellationToken.None);
-
-        await WaitForAlerts(a => a.Tones == 1);
-
-        await Page.ReloadAsync();
-        await WaitForViews();
-        await OpenReview();
-
-        var answer = Unique("Heard after the reload");
-
-        await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
-
-        await Expect(Tools.Locator(".message.from-agent").Filter(new() { HasText = answer })).ToBeVisibleAsync();
-
-        Assert.AreEqual(1, (await WaitForAlerts(a => a.Tones > 0)).Tones, "Only the reply after the reload played the tone.");
-    }
-
-    [TestMethod, WithAnAgent]
-    public async Task TheBoards_Should_AnnounceRepliesAndOfferTheSoundToggleToo(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheBoards_Should_AnnounceRepliesAndOfferTheSoundToggleToo()
     {
         await CountAlertsAnswering("default");
 
@@ -339,7 +263,7 @@ public class ReplyAlertsUITests : ReviewPageTest
         await WaitForAlerts(a => a.Tones == 1 && a.Vibrations == 1);
     }
 
-    [TestMethod, WithoutAnAgent]
+    [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task WithoutAnAgent_Should_BeNoAlertsNorAWayToSetThem(WorkbenchSurface surface)
     {
         await CountAlertsAnswering("granted");

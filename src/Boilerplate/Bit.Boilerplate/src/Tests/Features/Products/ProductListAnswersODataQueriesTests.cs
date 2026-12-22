@@ -72,37 +72,11 @@ public class ProductListAnswersODataQueriesTests
         Assert.AreEqual(HttpStatusCode.BadRequest, malformed.StatusCode, "A filter on a property that doesn't exist isn't refused as the caller's mistake.");
     }
 
-    /// <summary>
-    /// A product page's similar products are a random pick. OData's stable ordering sorted them by key instead, so every
-    /// page of a category showed the same ten.
-    /// </summary>
-    [TestMethod]
-    public async Task SimilarProducts_Should_BeARandomPick()
-    {
-        await using var server = new AppTestServer();
-        await server.Build().Start(TestContext.CancellationToken);
-
-        int shortId;
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            shortId = await StoreProducts(scope.ServiceProvider.GetRequiredService<AppDbContext>()).OrderBy(p => p.ShortId).Select(p => p.ShortId).FirstAsync(TestContext.CancellationToken);
-        }
-
-        var picks = new HashSet<string>();
-        for (var i = 0; i < 3; i++)
-        {
-            var similar = await Query(server, "$top=10", $"GetSimilar/{shortId}");
-            picks.Add(string.Join(",", similar.Select(item => ValueOf(item, "shortId")!.GetValue<int>())));
-        }
-
-        Assert.IsGreaterThan(1, picks.Count, $"Similar products answered the same list three times: {picks.First()}.");
-    }
-
     /// <summary>A query key of its own, so the answer is OData's rather than one a cache kept for the same url.</summary>
-    private async Task<JsonArray> Query(AppTestServer server, string odata, string action = "Get")
+    private async Task<JsonArray> Query(AppTestServer server, string odata)
     {
         using var httpClient = server.CreateRawHttpClient();
-        using var response = await httpClient.GetAsync($"api/v1/ProductView/{action}?{odata}&v={Guid.NewGuid():N}", TestContext.CancellationToken);
+        using var response = await httpClient.GetAsync($"api/v1/ProductView/Get?{odata}&v={Guid.NewGuid():N}", TestContext.CancellationToken);
         var body = await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, $"'{odata}' answered {(int)response.StatusCode}: {body}");

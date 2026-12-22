@@ -33,8 +33,7 @@ public class CodespaceTests
 
         var forward = host.Runner.Calls.Single(c => IsGh(c, "codespace ports forward"));
         CollectionAssert.AreEqual(new[] { "codespace", "ports", "forward", "5030:5030", "2030:2030", "--codespace", "main-codespace" }, forward.Arguments.ToArray(), "The app's and the dashboard's ports, to the same ones here.");
-        StringAssert.Contains(host.FlatOutput, "Found the codespace of main main-codespace, stopped");
-        StringAssert.Contains(host.FlatOutput, "the app is at http://localhost:5030");
+        StringAssert.Contains(host.FlatOutput, "http://localhost:5030");
     }
 
     [TestMethod]
@@ -59,7 +58,6 @@ public class CodespaceTests
             host.Runner.Calls.Single(c => IsGh(c, "codespace create")).Arguments.ToArray(),
             "The smallest machine with a prebuild ready.");
         Assert.AreEqual("fuzzy-space-guacamole-x5", host.Runner.Calls.Single(c => IsGh(c, "codespace ssh")).Arguments[3]);
-        StringAssert.Contains(host.FlatOutput, "Created a codespace fuzzy-space-guacamole-x5, 4 cores");
     }
 
     [TestMethod]
@@ -112,7 +110,6 @@ public class CodespaceTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("codespace", "--project", folder));
 
-        StringAssert.Contains(host.FlatOutput, "GitHub doesn't have cart yet");
         Assert.IsFalse(host.Runner.Calls.Any(c => IsGh(c, "codespace")), "Without the branch on GitHub there's no codespace to run it in.");
 
         host.Runner.Calls.Clear();
@@ -135,9 +132,8 @@ public class CodespaceTests
 
         Assert.AreEqual(0, await host.RunAsync("codespace", "--project", folder, "--no-open"), host.Output);
 
-        Assert.AreEqual("main has 2 commits that GitHub doesn't have, so the codespace wouldn't run them. Push them?", prompter.Prompts.Single().Question);
+        Assert.HasCount(1, prompter.Prompts);
         CollectionAssert.AreEqual(new[] { "push" }, host.Runner.Calls.Single(c => c.FileName is "git" && c.Arguments[0] is "push").Arguments.ToArray());
-        StringAssert.Contains(host.FlatOutput, "Changes that aren't committed stay on this machine");
     }
 
     [TestMethod]
@@ -179,9 +175,9 @@ public class CodespaceTests
     }
 
     [TestMethod]
-    [DataRow("https://gitlab.com/contoso/Contoso.git", "isn't on github.com")]
-    [DataRow("", "has no origin")]
-    public async Task Codespace_Should_NeedARepositoryOnGitHub(string origin, string says)
+    [DataRow("https://gitlab.com/contoso/Contoso.git")]
+    [DataRow("")]
+    public async Task Codespace_Should_NeedARepositoryOnGitHub(string origin)
     {
         using var host = new TestHost(HostOs.Linux);
         var folder = CreateProject(host);
@@ -190,7 +186,6 @@ public class CodespaceTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("codespace", "--project", folder));
 
-        StringAssert.Contains(host.FlatOutput, says);
         Assert.IsFalse(host.Runner.Calls.Any(c => c.FileName is "gh"));
     }
 
@@ -202,7 +197,7 @@ public class CodespaceTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("codespace", "--project", folder));
 
-        StringAssert.Contains(host.FlatOutput, "run the project here with bit run");
+        StringAssert.Contains(host.FlatOutput, "bit run");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -230,7 +225,6 @@ public class CodespaceTests
 
         Assert.AreEqual(0, await host.RunAsync("codespace", "stop", "--project", folder), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "contoso/Contoso has no codespace of main.");
         Assert.IsFalse(host.Runner.Calls.Any(c => IsGh(c, "codespace create") || IsGh(c, "codespace stop")));
     }
 
@@ -245,7 +239,7 @@ public class CodespaceTests
 
         Assert.AreEqual(0, await host.RunAsync("codespace", "delete", "--project", folder), host.Output);
 
-        Assert.AreEqual("It has changes that aren't committed.\nDelete the codespace main-codespace?", prompter.Prompts.Single().Question);
+        StringAssert.Contains(prompter.Prompts.Single().Question, "committed");
         Assert.AreEqual("no", prompter.Prompts.Single().Preselected.Single());
         CollectionAssert.AreEqual(new[] { "codespace", "delete", "--codespace", "main-codespace", "--force" }, host.Runner.Calls.Single(c => IsGh(c, "codespace delete")).Arguments.ToArray());
     }

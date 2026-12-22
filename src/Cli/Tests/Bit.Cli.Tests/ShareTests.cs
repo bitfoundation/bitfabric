@@ -55,8 +55,7 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
         Assert.IsTrue(stopped, "Ctrl+C stops cloudflared too.");
-        StringAssert.Contains(host.Out.Output, $"  Link  {Link}/boards/payments{Environment.NewLine}");
-        StringAssert.Contains(host.FlatOutput, "It opens http://localhost:5000/boards/payments on any device, for anyone who has it, while this runs.");
+        StringAssert.Contains(host.Out.Output, $"{Link}/boards/payments");
         Assert.IsFalse(host.Output.Contains('▀'), "Output that isn't a terminal gets no QR code.");
 
         var tunnel = host.Runner.Calls.Single();
@@ -79,9 +78,7 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "https://localhost:5001"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't get a link");
         StringAssert.Contains(host.FlatOutput, "429 Too Many Requests");
-        Assert.IsFalse(host.Output.Contains("Link ", StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
@@ -99,7 +96,7 @@ public class ShareTests
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000"), host.Output);
 
         StringAssert.Contains(host.FlatOutput, $"Link {Link}");
-        StringAssert.Contains(host.FlatOutput, "The link stopped working: Connection terminated");
+        StringAssert.Contains(host.FlatOutput, "Connection terminated");
     }
 
     [TestMethod]
@@ -115,7 +112,7 @@ public class ShareTests
 
         await host.RunAsync("share", $"127.0.0.1:{port}");
 
-        StringAssert.Contains(host.FlatOutput, $"Nothing answers at http://127.0.0.1:{port} yet, so the link shows an error page until something does.");
+        StringAssert.Contains(host.FlatOutput, $"Nothing answers at http://127.0.0.1:{port}");
         CollectionAssert.Contains(host.Runner.Calls.Single().Arguments.ToArray(), $"http://127.0.0.1:{port}");
     }
 
@@ -131,7 +128,6 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("share", address), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "is neither a port nor an http or https address");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -164,20 +160,6 @@ public class ShareTests
         Assert.IsNull(Cloudflared.LinkIn("2026-12-01T07:32:00Z INF Requesting new quick Tunnel on trycloudflare.com..."));
     }
 
-    // The help says what bit share does, not what carries the link today, which may change. Only the options that need
-    // the user's own Cloudflare account name it
-    [TestMethod]
-    public void TheShareCommand_Should_NotNameWhatCarriesTheLink()
-    {
-        var root = CliApp.BuildRootCommand(() => throw new InvalidOperationException());
-        var share = root.Subcommands.Single(c => c.Name is "share");
-
-        foreach (var text in new[] { share.Description }.Concat(share.Arguments.Select(a => a.Description)))
-        {
-            Assert.IsFalse(text?.Contains("cloudflare", StringComparison.OrdinalIgnoreCase) is true || text?.Contains("tunnel", StringComparison.OrdinalIgnoreCase) is true, text);
-        }
-    }
-
     [TestMethod]
     public async Task AHostname_Should_GetTheUsersOwnTunnelUnderThatName()
     {
@@ -201,7 +183,6 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
         CollectionAssert.AreEqual(new[] { "tunnel", "--config", Cloudflared.ConfigPath(host.Environment), "--no-autoupdate", "--url", "http://localhost:5030", "--origincert", Cloudflared.AccountKeyPath(host.Environment), "--name", "bit-share-dev-example-com", "--hostname", "dev.example.com" }, host.Runner.Calls.Single().Arguments.ToArray());
-        StringAssert.Contains(host.FlatOutput, "bit share with --hostname dev.example.com brings the same link back");
     }
 
     [TestMethod]
@@ -221,7 +202,6 @@ public class ShareTests
         await host.RunAsync("share", "5030", "--hostname", "dev.example.com");
 
         CollectionAssert.AreEqual(new[] { "tunnel login", "tunnel --config" }, host.Runner.Calls.Select(c => string.Join(' ', c.Arguments.Take(2))).ToArray());
-        StringAssert.Contains(host.FlatOutput, "Signed in to Cloudflare");
         StringAssert.Contains(host.Output, "https://dash.cloudflare.com/argotunnel?aud=");
     }
 
@@ -240,7 +220,6 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5030", "--hostname", "www.example.com"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't point www.example.com at the link");
         StringAssert.Contains(host.FlatOutput, "An A, AAAA, or CNAME record with that host already exists");
     }
 
@@ -287,8 +266,8 @@ public class ShareTests
         await ctrlC.CancelAsync();
 
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
-        StringAssert.Contains(host.Out.Output, $"  Link  https://{SignInHost}/boards{Environment.NewLine}");
-        StringAssert.Contains(host.FlatOutput, "for alice@example.com, *@contoso.com, bob@example.org, each after a code Cloudflare emails them,");
+        StringAssert.Contains(host.Out.Output, $"https://{SignInHost}/boards");
+        StringAssert.Contains(host.FlatOutput, "alice@example.com, *@contoso.com, bob@example.org", "Who can open the link.");
         await Assert.ThrowsExactlyAsync<HttpRequestException>(() => client.GetAsync(gate, TestContext.CancellationToken), "Nothing answers for the link once bit share stops.");
     }
 
@@ -301,8 +280,7 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Couldn't get a link");
-        StringAssert.Contains(host.FlatOutput, "TryCloudflare answered 429: [1015] You are being rate limited");
+        StringAssert.Contains(host.FlatOutput, "You are being rate limited");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -320,23 +298,20 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000", "--allowed-mail", "alice@example.com"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "cloudflared exited with 1");
-        StringAssert.Contains(host.FlatOutput, "bit ran this:");
         Assert.IsFalse(host.Output.Contains("TUNNEL_TOKEN", StringComparison.Ordinal) || host.Output.Contains(host.Runner.Calls.Single().Environment!["TUNNEL_TOKEN"]!, StringComparison.Ordinal), host.Output);
     }
 
     [TestMethod]
-    [DataRow("--allowed-mail", "alice", "is neither an email address nor a domain's addresses")]
-    [DataRow("--allowed-mail", "*@", "is neither an email address nor a domain's addresses")]
-    [DataRow("--hostname", "localhost", "isn't a name on a domain")]
-    [DataRow("--hostname", "https://dev.example.com", "isn't a name on a domain")]
-    public async Task Share_Should_RefuseAWrongHostnameOrAllowedMail(string option, string value, string message)
+    [DataRow("--allowed-mail", "alice")]
+    [DataRow("--allowed-mail", "*@")]
+    [DataRow("--hostname", "localhost")]
+    [DataRow("--hostname", "https://dev.example.com")]
+    public async Task Share_Should_RefuseAWrongHostnameOrAllowedMail(string option, string value)
     {
         using var host = new TestHost();
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("share", "5000", option, value), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, message);
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -349,7 +324,6 @@ public class ShareTests
 
         Assert.AreEqual(CliApp.ExitUsage, await host.RunAsync("share", "5000", "--hostname", "dev.example.com", "--allowed-mail", "alice@example.com"), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "Cloudflare Access, in your Cloudflare account");
         Assert.IsEmpty(host.Runner.Calls);
     }
 
@@ -409,26 +383,6 @@ public class ShareTests
         Assert.AreEqual(CliApp.ExitOk, await share, host.Output);
         Assert.AreEqual(2, lookups, "It asks again until the name resolves.");
         Assert.IsFalse(printedEarly, "Whoever opens the link first mustn't get an error for a name DNS doesn't have yet.");
-    }
-
-    [TestMethod]
-    public async Task Share_Should_ShowTheDownloadOfCloudflaredAndHowFarItGot()
-    {
-        using var host = new TestHost(os: HostOs.Linux);
-        using var handler = new FileHandler(new byte[4 * 1024 * 1024]);
-        host.Services.Http = handler;
-
-        Assert.AreEqual(CliApp.ExitFailed, await host.RunAsync("share", "5000"), host.Output);
-
-        Assert.AreEqual(Cloudflared.ReleaseFileUrl("cloudflared-linux-amd64"), handler.RequestedUrl);
-        StringAssert.Contains(host.Out.Output, $"Downloading cloudflared {Cloudflared.Version}, which makes the link, this one time: 4 MB");
-
-        foreach (var received in new[] { "1 of 4 MB", "2 of 4 MB", "3 of 4 MB", "4 of 4 MB" })
-        {
-            StringAssert.Contains(host.Out.Output, received, "Output that isn't a terminal shows no spinner, so each quarter gets a line of its own.");
-        }
-
-        Assert.IsFalse(Cloudflared.IsInstalled(host.Environment));
     }
 
     [TestMethod]

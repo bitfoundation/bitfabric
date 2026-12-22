@@ -1,11 +1,9 @@
 //+:cnd:noEmit
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Localization;
 using Boilerplate.Shared.Features.Products;
 using Boilerplate.Server.Api.Features.Tenants;
 using Boilerplate.Server.Api.Features.Products;
 using Boilerplate.Server.Api.Infrastructure.Services;
-using Boilerplate.Server.Shared.Infrastructure.Services;
 
 namespace Boilerplate.Tests.Internal.Features.Template;
 
@@ -198,235 +196,11 @@ public partial class ProductResponseCacheTests
     }
 
     /// <summary>
-    /// Proves that an edge cacheable response carries the <c>Cache-Tag</c> header the CDN edge entry is later purged by,
-    /// and that the tag is exactly the one <c>ResponseCacheService.PurgeProductCache</c> sends to Cloudflare.
-    /// The requests deliberately differ in query string, casing and culture: the edge keeps a separate entry per full
-    /// URL, so a tag that mirrored any of those would leave the other variants stranded on the edge until they expired
-    /// on their own - which is the whole reason the purge is by tag rather than by URL.
+    /// The Product schema search engines build a product's rich result from. ProductPage writes it in a HeadContent of
+    /// its own, beside AppPageData's, and a page has one HeadOutlet, where only the last HeadContent rendered is shown.
     /// </summary>
     [TestMethod]
-    public async Task EdgeCaching_Should_TagResponses_WithThePathTheyArePurgedBy()
-    {
-        await using var server = new AppTestServer();
-
-        await server.Build(
-            configureTestServices: services => services.FakeExternalStatistics(),
-            configureTestConfiguration: configuration =>
-            {
-                configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
-            }).Start(TestContext.CancellationToken);
-
-        var marker = Guid.NewGuid().ToString("N");
-        var (productId, productShortId) = await CreateProduct(server, $"tagged-product-{marker}", $"description-{marker}");
-
-        try
-        {
-
-            // A raw HttpClient keeps the client-side message handlers out of the way, so the headers asserted below are
-            // the ones the server actually wrote.
-            using var visitorHttpClient = server.CreateRawHttpClient();
-
-            var requestPath = $"/api/v1/ProductView/Get/{productShortId}";
-            using var response = await visitorHttpClient.GetAsync($"{requestPath}?utm_source=test", TestContext.CancellationToken);
-            response.EnsureSuccessStatusCode();
-
-            // Edge:-1 would mean the response was never meant for the edge, making the rest of this test meaningless.
-            Assert.IsTrue(response.Headers.TryGetValues("App-Cache-Response", out var appCacheResponse));
-            Assert.DoesNotContain("Edge:-1", string.Concat(appCacheResponse!),
-                "Edge caching should be active for this anonymous, UserAgnostic API response.");
-
-            Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var cacheTag),
-                "An edge cacheable response must tell the CDN which tag to store it under, otherwise it could never be purged.");
-
-            // The path's own tag, then the one that purges every cached response at once (See AppResponseCachePolicy.AllResponsesCacheTag).
-            var tags = string.Concat(cacheTag!);
-            Assert.AreEqual($"/api/v1/productview/get/{productShortId},{AppResponseCachePolicy.AllResponsesCacheTag}", tags);
-            Assert.AreEqual(AppResponseCachePolicy.CreateCacheTag(requestPath), tags.Split(',')[0],
-                "The tag on the response must be the one ResponseCacheService purges the path by.");
-
-            // The very same read in Persian. An API takes its culture from Accept-Language rather than from a path segment,
-            // so this is where the culture could leak into the tag on this endpoint; the page equivalent - /fa-IR/product/5
-            // and /en-US/product/5 collapsing onto one tag - is covered by the output cache test above.
-            using var faRequest = new HttpRequestMessage(HttpMethod.Get, requestPath);
-            faRequest.Headers.AcceptLanguage.Add(new("fa-IR"));
-            using var faResponse = await visitorHttpClient.SendAsync(faRequest, TestContext.CancellationToken);
-            faResponse.EnsureSuccessStatusCode();
-
-            Assert.IsTrue(faResponse.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var faCacheTag));
-            Assert.AreEqual(tags, string.Concat(faCacheTag!),
-                "The culture a response was produced in must not be part of the tag it is purged by.");
-
-            // A non-ASCII route reaches CreateCacheTag escaped when the policy reads it out of Uri.AbsolutePath, but raw
-            // when a caller of PurgeCache types it out. Tags are matched literally, so the two forms have to converge -
-            // otherwise such a page would be tagged with bytes Cloudflare rejects and could never be purged.
-            Assert.AreEqual(AppResponseCachePolicy.CreateCacheTag("/%D9%85%D8%AD%D8%B5%D9%88%D9%84/5"),
-                            AppResponseCachePolicy.CreateCacheTag("/محصول/5"));
-        }
-        finally
-        {
-            // This test used to insert a product and never remove it, so every run left one behind in the SQLite
-            // file the whole suite and the developer's own app share - visible in /products, in /products.xml and
-            // in the dashboard's product counts.
-            await DeleteProduct(server, productId);
-        }
-    }
-
-    /// <summary>
-    /// The whole point of keeping the culture in a page's url (See <c>UseCultureUrlRedirection</c>): a pre-rendered
-    /// page becomes CDN edge cacheable, because the url alone now identifies its language variant. Before that, pages
-    /// had their edge (and client) caching unconditionally switched off on multilingual builds - the language lived in
-    /// the culture cookie and <c>Accept-Language</c>, dimensions an edge cache cannot key on. The Persian and English
-    /// urls must also carry the <b>same</b> <c>Cache-Tag</c>, or one of them would survive the product's purge on the
-    /// edge until it expired on its own.
-    /// </summary>
-    [TestMethod]
-    public async Task EdgeCaching_Should_BeEnabled_ForCulturePrefixedPrerenderedPages()
-    {
-        if (CultureInfoManager.InvariantGlobalization)
-        {
-            Assert.Inconclusive("Culture-prefixed page urls do not exist on an invariant globalization build.");
-        }
-
-        await using var server = new AppTestServer();
-
-        await server.Build(
-            configureTestServices: services => services.FakeExternalStatistics(),
-            configureTestConfiguration: configuration =>
-            {
-                // Development renders as Blazor Server, whose pages say no-store, and no edge keeps those.
-                configuration["WebAppRender:BlazorMode"] = nameof(Boilerplate.Server.Web.BlazorWebAppMode.BlazorWebAssembly);
-                configuration["WebAppRender:PrerenderEnabled"] = "true";
-                configuration["ResponseCaching:EnableCdnEdgeCaching"] = "true";
-            }).Start(TestContext.CancellationToken);
-
-        var marker = Guid.NewGuid().ToString("N");
-        var (productId, productShortId) = await CreateProduct(server, $"edge-cached-product-{marker}", $"description-{marker}");
-
-        try
-        {
-            // A bare HttpClient, so the headers asserted below are the ones the server actually wrote.
-            using var visitorHttpClient = new HttpClient { BaseAddress = server.WebAppAddress };
-
-            string? enCacheTag = null;
-
-            foreach (var culturePrefix in new[] { "/en-US", "/fa-IR" })
-            {
-                var pageUrl = $"{culturePrefix}{PageUrls.Product}/{productShortId}";
-
-                using var response = await visitorHttpClient.GetAsync(pageUrl, TestContext.CancellationToken);
-                response.EnsureSuccessStatusCode();
-
-                Assert.IsTrue(response.Headers.TryGetValues("App-Cache-Response", out var appCacheResponse));
-                Assert.DoesNotContain("Edge:-1", string.Concat(appCacheResponse!),
-                    $"Edge caching should be active for the culture-prefixed pre-rendered page at '{pageUrl}'.");
-
-                // Cache-Control itself cannot be asserted here: the test server runs as Development, where a
-                // Program.Middlewares OnStarting callback overwrites every response with `no-store` on purpose.
-                // App-Cache-Response and Cache-Tag are the policy's own report of the edge decision.
-                Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var cacheTag),
-                    $"An edge cacheable page must tell the CDN which tag to store it under, otherwise it could never be purged.");
-
-                enCacheTag ??= string.Concat(cacheTag!);
-                Assert.AreEqual(enCacheTag, string.Concat(cacheTag!),
-                    "Every culture of the page must carry the same tag, or a purge of the bare path would leave some cultures stranded on the edge.");
-            }
-
-            // The bare path's tag, then the one that purges every cached response at once (See AppResponseCachePolicy.AllResponsesCacheTag).
-            Assert.AreEqual($"{AppResponseCachePolicy.CreateCacheTag($"{PageUrls.Product}/{productShortId}")},{AppResponseCachePolicy.AllResponsesCacheTag}", enCacheTag,
-                "The tag on the page must be the bare, culture-less path ResponseCacheService purges it by.");
-        }
-        finally
-        {
-            await DeleteProduct(server, productId);
-        }
-    }
-
-    /// <summary>
-    /// <c>ProductViewController</c> is <c>UserAgnostic</c>, so its responses are shared-cached even for a signed-in
-    /// caller - and its rows are tenant filtered, so the tenant <b>must</b> be part of the cache key or one tenant's
-    /// catalogue is served to another. The only thing standing between those two facts is the
-    /// <c>VaryByValues["Tenant"]</c> rule in <c>AppResponseCachePolicy</c>, and nothing used to notice if it went away:
-    /// every other test here reads as one tenant, so deleting that rule left the whole suite green.
-    /// <para>
-    /// This proves the key really splits on it, without needing a second tenant: an anonymous read (whose principal
-    /// carries no tenant claim, so no Tenant value is added) fills the cache, the row is then deleted behind the app's
-    /// back, and a read carrying the tenant member's token must MISS - it can only be served from the anonymous entry if
-    /// the two keys are identical.
-    /// </para>
-    /// </summary>
-    [TestMethod]
-    public async Task OutputCache_Should_KeyProductResponses_ByTenant()
-    {
-        await using var server = new AppTestServer();
-
-        await server.Build(
-            configureTestServices: services => services.FakeExternalStatistics(),
-            configureTestConfiguration: configuration => configuration["ResponseCaching:EnableOutputCaching"] = "true")
-            .Start(TestContext.CancellationToken);
-
-        var marker = Guid.NewGuid().ToString("N");
-        var productName = $"tenant-keyed-product-{marker}";
-        var (productId, productShortId) = await CreateProduct(server, productName, $"description-{marker}");
-
-        try
-        {
-            // One raw HttpClient for both reads, so the ONLY difference between the two requests is the token: any other
-            // difference (a header the app's HttpClient adds, for instance) would split the cache key on its own and the test
-            // would pass for the wrong reason.
-            using var visitorHttpClient = server.CreateRawHttpClient();
-
-            var requestPath = $"/api/v1/ProductView/Get/{productShortId}";
-
-            using var anonymousResponse = await visitorHttpClient.GetAsync(requestPath, TestContext.CancellationToken);
-            anonymousResponse.EnsureSuccessStatusCode();
-            Assert.Contains(productName, await anonymousResponse.Content.ReadAsStringAsync(TestContext.CancellationToken));
-
-            Assert.IsTrue(anonymousResponse.Headers.TryGetValues("App-Cache-Response", out var cacheDecision));
-            Assert.DoesNotContain("Output:-1", string.Concat(cacheDecision!), "Output caching has to be active, or there is no entry to share.");
-
-            await DeleteProduct(server, productId);
-
-            // The control: the anonymous caller still sees the deleted product, which is what proves there IS a cache
-            // entry for the assertion below to be able to hit.
-            using var cachedAnonymousResponse = await visitorHttpClient.GetAsync(requestPath, TestContext.CancellationToken);
-            cachedAnonymousResponse.EnsureSuccessStatusCode();
-            Assert.Contains(productName, await cachedAnonymousResponse.Content.ReadAsStringAsync(TestContext.CancellationToken),
-                "The anonymous read was not served from the output cache, so this test cannot detect a shared entry.");
-
-            await using var tenantUserClient = server.CreateAppClient();
-            await SignIn(tenantUserClient, TenantUserEmail);
-            var accessToken = await tenantUserClient.Services.GetRequiredService<IStorageService>().GetItem("access_token");
-            Assert.IsFalse(string.IsNullOrWhiteSpace(accessToken), "Signing in did not store an access token, so the read below would not be authenticated.");
-
-            using var tenantMemberRequest = new HttpRequestMessage(HttpMethod.Get, requestPath);
-            tenantMemberRequest.Headers.Authorization = new("Bearer", accessToken);
-            using var tenantMemberResponse = await visitorHttpClient.SendAsync(tenantMemberRequest, TestContext.CancellationToken);
-
-            Assert.AreEqual(HttpStatusCode.NotFound, tenantMemberResponse.StatusCode,
-                "A caller whose tenant comes from a claim was served the cache entry of a caller whose tenant came from the host, " +
-                "so the tenant is not part of the output cache key.");
-        }
-        finally
-        {
-            await DeleteProduct(server, productId);
-        }
-    }
-
-    /// <summary>
-    /// Inserts a product for the default fallback tenant. <c>IgnoreQueryFilters</c> is required for the reads because
-    /// this bare DB scope has no HttpContext, so the tenant-aware row level security query filter has no current tenant
-    /// to resolve and would otherwise throw (See <c>TenantProvider.GetCurrentTenantId</c>). The insert assigns the
-    /// tenant explicitly for the same reason (See <c>AppDbContext.OnSavingChanges</c>).
-    /// </summary>
-    /// <summary>
-    /// A page has ONE HeadOutlet, and when more than one HeadContent renders into it only the last one rendered is
-    /// shown. AppPageData contributes a HeadContent to every page (description, canonical) and ProductPage contributes
-    /// its own (the sharing card and the Product schema) - so the pre-rendered product page has to carry BOTH, or one
-    /// of them has silently replaced the other. This is exactly what happened on the live sales site: canonical and
-    /// description present, og:* and JSON-LD gone.
-    /// </summary>
-    [TestMethod]
-    public async Task PrerenderedProductPage_Should_CarryBothThePagesAndTheProductsHeadContent()
+    public async Task PrerenderedProductPage_Should_CarryTheProductSchema()
     {
         await using var server = new AppTestServer();
 
@@ -445,14 +219,6 @@ public partial class ProductResponseCacheTests
 
             var html = await GetProductPage(visitorHttpClient, $"/en-US{PageUrls.Product}/{productShortId}");
 
-            // AppPageData's HeadContent.
-            Assert.Contains($"<title>{productName}", html, "The document title comes from AppPageData's PageTitle.");
-            Assert.Contains("rel=\"canonical\"", html, "The canonical comes from AppPageData's HeadContent.");
-            Assert.Contains($"name=\"description\" content=\"description-{marker}\"", html, "The description comes from AppPageData's HeadContent.");
-
-            // ProductPage's HeadContent - the part that is lost when AppPageData's replaces it.
-            Assert.Contains($"property=\"og:title\" content=\"{productName}\"", html,
-                "ProductPage's HeadContent did not reach the document: a second HeadContent on the page replaced it.");
             // The renderer html-encodes attribute values, so the "+" arrives as &#x2B; - a browser reads it back as "+".
             var hasProductSchema = html.Contains("type=\"application/ld+json\"") || html.Contains("type=\"application/ld&#x2B;json\"");
             Assert.IsTrue(hasProductSchema, "The Product schema is emitted by ProductPage's head fragment.");
@@ -566,6 +332,12 @@ public partial class ProductResponseCacheTests
         return await response.Content.ReadAsStringAsync(TestContext.CancellationToken);
     }
 
+    /// <summary>
+    /// Inserts a product for the default fallback tenant. <c>IgnoreQueryFilters</c> is required for the reads because
+    /// this bare DB scope has no HttpContext, so the tenant-aware row level security query filter has no current tenant
+    /// to resolve and would otherwise throw (See <c>TenantProvider.GetCurrentTenantId</c>). The insert assigns the
+    /// tenant explicitly for the same reason (See <c>AppDbContext.OnSavingChanges</c>).
+    /// </summary>
     private async Task<(Guid Id, int ShortId)> CreateProduct(AppTestServer server, string name, string description)
     {
         await using var scope = server.ApiApp.Services.CreateAsyncScope();

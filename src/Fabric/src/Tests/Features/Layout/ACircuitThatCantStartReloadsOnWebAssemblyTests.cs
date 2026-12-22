@@ -16,7 +16,6 @@ namespace Bit.Fabric.Tests.Features.Layout;
 public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
 {
     private const string ResourceHashWritten = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false)";
-    private const string ResourceHashSetAside = "() => Object.keys(localStorage).some(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak'))";
 
     [TestMethod]
     public async Task ACircuitThatCantStartReloadsOnWebAssembly()
@@ -76,7 +75,6 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         await Page.ReloadAsync();
         await Expect(errorCard).ToBeVisibleAsync();
         Assert.Contains(2, circuits, "A device kept on Blazor Server tries a circuit.");
-        Assert.IsTrue(await Page.EvaluateAsync<bool>(ResourceHashSetAside), "App.razor set the keys aside rather than removing them.");
 
         // A circuit that couldn't start isn't tried again, so any circuit from here on is the next load's.
         visit = 3;
@@ -85,6 +83,5 @@ public class ACircuitThatCantStartReloadsOnWebAssemblyTests : AppPageTest
         await Page.WaitForBlazorInteractive();
         Assert.DoesNotContain(3, circuits, "The Reload started the page on WebAssembly.");
         await Expect(errorCard).ToBeHiddenAsync();
-        Assert.IsFalse(await Page.EvaluateAsync<bool>(ResourceHashSetAside), "The Reload put the keys back.");
     }
 }

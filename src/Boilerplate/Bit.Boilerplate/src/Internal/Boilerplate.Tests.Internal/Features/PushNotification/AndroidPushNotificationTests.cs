@@ -57,7 +57,7 @@ public class AndroidPushNotificationTests : AppTestBase
         var notifications = await WaitForNotification(applicationId, AppStrings.TestPushNotificationTitle);
 
         Assert.Contains(AppStrings.TestPushNotificationTitle, notifications, StringComparison.Ordinal,
-            $"Android is holding no notification titled '{AppStrings.TestPushNotificationTitle}' for {applicationId} within {deliveryDeadline}. Everything up to the push service is covered by PushNotificationSubscriptionTests, so what did not happen here is the delivery itself.");
+            $"Android is holding no notification titled '{AppStrings.TestPushNotificationTitle}' for {applicationId} within {deliveryDeadline}. Everything up to the push service is covered in process, so what did not happen here is the delivery itself.");
     }
 
     /// <summary>

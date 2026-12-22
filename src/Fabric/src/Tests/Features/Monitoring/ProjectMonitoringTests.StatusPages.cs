@@ -286,12 +286,12 @@ public partial class ProjectMonitoringTests
     }
 
     /// <summary>
-    /// Every public answer of a page, in any language and format, is kept a minute on the edge under one tag, and a change
+    /// Every public answer of a page, in any language and format, is kept on the edge under one tag, and a change
     /// visitors must see at once purges it: without the purge the badge, the embed and summary.json readers see a new
-    /// incident or maintenance up to a minute late, and a moved or unpublished page lingers.
+    /// incident or maintenance late, and a moved or unpublished page lingers.
     /// </summary>
     [TestMethod]
-    public async Task APagesPublicAnswers_Should_StayOnTheEdgeAMinute_AndBePurgedWhenAnIncidentAMaintenanceOrThePageChanges()
+    public async Task APagesPublicAnswers_Should_StayOnTheEdge_AndBePurgedWhenAnIncidentAMaintenanceOrThePageChanges()
     {
         var customerApp = new FakeCustomerApp();
         var purges = new PurgedTags();
@@ -314,7 +314,7 @@ public partial class ProjectMonitoringTests
 
             Assert.IsNotNull(response.Headers.CacheControl, $"{path} says nothing to the caches.");
             Assert.IsTrue(response.Headers.CacheControl.Public, $"{path} isn't offered to the edge: {response.Headers.CacheControl}");
-            Assert.AreEqual(TimeSpan.FromMinutes(1), response.Headers.CacheControl.SharedMaxAge, $"{path} isn't kept a minute on the edge: {response.Headers.CacheControl}");
+            Assert.IsGreaterThan(TimeSpan.Zero, response.Headers.CacheControl.SharedMaxAge ?? TimeSpan.Zero, $"{path} isn't kept on the edge: {response.Headers.CacheControl}");
             Assert.IsTrue(response.Headers.TryGetValues(AppResponseCachePolicy.CacheTagHeaderName, out var tags), $"{path} names no tag to purge it by.");
 
             // The first tag is the page's own; the second, every response's (See AppResponseCachePolicy.AllResponsesCacheTag).

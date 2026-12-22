@@ -50,9 +50,6 @@ public abstract class SettingsPageTest : AppViewPageTest
         await OpenPreview("settings", $"?snapshot={snapshot}{query}");
     }
 
-    /// <summary>A field's validation message: the format with the field's name in it.</summary>
-    protected static string Message(string format, params string[] arguments) => string.Format(CultureInfo.InvariantCulture, format, arguments);
-
     /// <summary>
     /// Enters a code into a BitOtpInput the way a person does: from its first box, one digit at a time into the box that has
     /// the focus. The component moves the focus from the server, as it shows and after each digit, so a box filled before

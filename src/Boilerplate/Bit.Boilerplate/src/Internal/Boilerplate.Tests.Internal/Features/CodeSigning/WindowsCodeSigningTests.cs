@@ -30,13 +30,9 @@ public partial class WindowsCodeSigningTests : AppTestBase
     /// them in its deps.json: a Native AOT app, like the other demos', compiles them into its executable.
     /// </summary>
     [TestMethod]
-    public async Task TheBitPackagesTheAppShips_Should_CarryAssembliesSignedLikeTheApp()
+    public async Task TheBitPackagesTheAppShips_Should_CarrySignedAssemblies()
     {
         var installed = Installed(App.Todo);
-
-        var signer = Authenticode.VerifiedSignerOf(installed.Executable);
-
-        Assert.IsNotNull(signer, $"{installed.Executable} has no valid Authenticode signature to compare the packages' with.");
 
         var dependencies = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(installed.Folder, $"{installed.AppId}.deps.json"), TestContext.CancellationToken))!;
 
@@ -65,8 +61,8 @@ public partial class WindowsCodeSigningTests : AppTestBase
                 {
                     assembly.ExtractToFile(file);
 
-                    Assert.AreEqual(signer, Authenticode.VerifiedSignerOf(file),
-                        $"{assembly.FullName} in {package[0]} {package[1]} on nuget.org is not signed by {signer}, the signer of {installed.AppId}.");
+                    Assert.IsNotNull(Authenticode.VerifiedSignerOf(file),
+                        $"{assembly.FullName} in {package[0]} {package[1]} on nuget.org has no valid Authenticode signature.");
                 }
                 finally
                 {

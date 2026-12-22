@@ -1,6 +1,10 @@
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
-/// <summary>What the shell's browser tests share: a view's real size, the buildings page's search, what the browser saved and a drag.</summary>
+/// <summary>
+/// What the shell's browser tests share: a view's real size, the buildings page's search, what the browser saved and a drag. A
+/// view's settings work the same with an agent or without one, so a test runs on a desktop with an agent, and on a phone too
+/// where the phone's shell does something its own way, such as its Tools panel or its page list over the page.
+/// </summary>
 public abstract class ShellPageTest : WorkbenchPageTest
 {
     protected ILocator BuildingsSearch(string paneId = "1") => View(paneId).GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.BuildingsSearch });
@@ -39,6 +43,9 @@ public abstract class ShellPageTest : WorkbenchPageTest
             return (0, 0);
         }
     }
+
+    /// <summary>A setting as the saved state holds it, which is JSON inside a string.</summary>
+    protected static string Saved(string key, string value) => $"{key}\\\":\\\"{value}\\\"";
 
     /// <summary>Everything the browser saved for the shell and the views.</summary>
     protected Task<string> SavedState() => Page.EvaluateAsync<string>("""

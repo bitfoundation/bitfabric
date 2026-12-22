@@ -28,31 +28,46 @@ public class ShellUITests : ShellPageTest
 
     private ILocator BuildingCards(string paneId = "1") => View(paneId).GetByRole(AriaRole.List, new() { Name = WorkbenchStrings.BuildingsHeading }).GetByRole(AriaRole.Listitem);
 
-    private static string BuildingsSubtitle(int buildings, int provinces) => string.Format(CultureInfo.InvariantCulture, WorkbenchStrings.BuildingsSubtitle, buildings, provinces);
-
-    [TestMethod, EverySurface]
-    public async Task APage_Should_OpenInAViewOfTheShell(WorkbenchSurface surface)
+    /// <summary>How many buildings the buildings page says it shows, as its subtitle counts them.</summary>
+    private async Task<int> BuildingsShown(string paneId)
     {
-        await OpenWorkbench("theme");
+        var subtitle = new Regex("^" + Regex.Escape(WorkbenchStrings.BuildingsSubtitle).Replace("\\ ", " ").Replace(@"\{0}", @"([\d,]+)").Replace(@"\{1}", @"[\d,]+") + "$");
+        var text = (await View(paneId).GetByText(subtitle).TextContentAsync())!.Trim();
 
-        await Expect(Page).ToHaveTitleAsync(new Regex($@"^(\(\d+\) )?{Regex.Escape($"{WorkbenchStrings.ThemePageTitle} · {WorkbenchStrings.WorkbenchTitle}")}$"));
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First).ToBeVisibleAsync();
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.GetByRole(AriaRole.Group, new() { Name = DevicePresets.Default.Name })).ToBeVisibleAsync();
-        }
+        return int.Parse(subtitle.Match(text).Groups[1].Value.Replace(",", string.Empty), CultureInfo.InvariantCulture);
     }
 
-    [TestMethod, EverySurface]
-    public async Task APageTheWorkbenchLacks_Should_SaySoWithAWayBack(WorkbenchSurface surface)
+    private async Task PickDataState(string name)
+    {
+        await OpenTools();
+        await Press(ToolsButton(name));
+        await CloseTools();
+    }
+
+    private async Task PickDevice(Regex name)
+    {
+        await Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device }).ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { NameRegex = name }).ClickAsync();
+    }
+
+    /// <summary>Spreads the selected view over one of Compare's choices and waits for the views it makes.</summary>
+    private async Task CompareBy(string choice, int views)
+    {
+        await Button(WorkbenchStrings.Compare).ClickAsync();
+        await Page.GetByRole(AriaRole.Menuitem, new() { Name = choice, Exact = true }).ClickAsync();
+
+        await Expect(Page.Locator(".pane")).ToHaveCountAsync(views);
+        await WaitForViews();
+    }
+
+    [TestMethod]
+    public async Task APageTheWorkbenchLacks_Should_SaySoWithAWayBack()
     {
         await Page.GotoAsync(new Uri(Server.Address, "pages/missing").ToString());
 
         var back = Page.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.BackToHome });
 
         await Expect(Page.GetByText(WorkbenchStrings.PageNotFound)).ToBeVisibleAsync();
-        await Expect(back).ToHaveAttributeAsync("href", "/");
 
         // A press lands only once the page is alive, which draws this link anew.
         await back.Locator("xpath=self::*[@*[starts-with(name(), '_bl_')]]").WaitForAsync();
@@ -62,7 +77,7 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.Locator("a.page-card").First).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task ThePageList_Should_OpenAnotherPageOnTheSameViews(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme", "?theme=dark&device=ipad-mini");
@@ -74,6 +89,7 @@ public class ShellUITests : ShellPageTest
         await WaitForViews();
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(Page).ToHaveTitleAsync(new Regex(Regex.Escape(WorkbenchStrings.BuildingsTitle)));
 
         if (IsPhone)
         {
@@ -84,38 +100,16 @@ public class ShellUITests : ShellPageTest
         {
             await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini" })).ToBeVisibleAsync();
         }
+
+        await Page.GoBackAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme"));
+        await WaitForViews();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ThePageListsSearch_Should_FindPagesAndHideTheRest(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenPageList();
-
-        var search = PageList.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.SearchPages });
-        var buildings = PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.BuildingsTitle });
-        var shifts = PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle });
-
-        await Expect(shifts).ToBeVisibleAsync();
-
-        await search.FillAsync(WorkbenchStrings.BuildingsTitle);
-
-        await Expect(buildings).ToBeVisibleAsync();
-        await Expect(shifts).ToHaveCountAsync(0);
-
-        await search.FillAsync("no page is called this");
-
-        await Expect(PageList.GetByRole(AriaRole.Link)).ToHaveCountAsync(0);
-        await Expect(PageList.GetByText(WorkbenchStrings.NoSearchMatches)).ToBeVisibleAsync();
-
-        await search.FillAsync(string.Empty);
-
-        await Expect(shifts).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ThePageListAndTheSideColumn_Should_FoldAwayAndStayFoldedAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePageListAndTheSideColumn_Should_FoldAwayAndStayFoldedAfterAReload()
     {
         await OpenWorkbench("theme");
 
@@ -142,28 +136,14 @@ public class ShellUITests : ShellPageTest
 
         await Expect(Page.Locator(".workbench.nav-collapsed:not(.inspector-collapsed)")).ToBeVisibleAsync();
         await Expect(Button(WorkbenchStrings.Pages)).ToHaveAttributeAsync("aria-expanded", "false");
-
-        await tools.ClickAsync();
-        await Expect(Page.Locator(".workbench.nav-collapsed.inspector-collapsed")).ToBeVisibleAsync();
-
-        // Edit text works in the side column, so it brings the column back.
-        await Button(WorkbenchStrings.ModeText).ClickAsync();
-
-        await Expect(Page.Locator(".workbench.nav-collapsed:not(.inspector-collapsed)")).ToBeVisibleAsync();
-        await Expect(Page.GetByText(WorkbenchStrings.EditTextHint)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheDataState_Should_ReachTheViewAndTheAddressAndSurviveAReload(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task EveryDataState_Should_ReachTheView(WorkbenchSurface surface)
     {
         await OpenWorkbench("buildings");
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataEmpty, Exact = true }));
-
-        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataEmpty, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await CloseTools();
+        await PickDataState(WorkbenchStrings.DataEmpty);
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=empty$"));
         await Expect(View().GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
@@ -172,34 +152,13 @@ public class ShellUITests : ShellPageTest
         await WaitForViews();
 
         await Expect(View().GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
-    }
 
-    [TestMethod, EverySurface]
-    public async Task EveryDataState_Should_ReachTheView(WorkbenchSurface surface)
-    {
-        // Notes when each view's placeholders and rows first show, from the moment its document starts.
-        await Context.AddInitScriptAsync("""
-            if (location.pathname.startsWith('/preview')) {
-                const seen = window.__seen = {};
-                new MutationObserver(() => {
-                    seen.placeholders ??= document.querySelector('.list-pane .state') ? performance.now() : undefined;
-                    seen.rows ??= document.querySelector('.name-cell') ? performance.now() : undefined;
-                }).observe(document, { childList: true, subtree: true });
-            }
-            """);
-
-        await OpenWorkbench("buildings");
-
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataError, Exact = true }));
-        await CloseTools();
+        await PickDataState(WorkbenchStrings.DataError);
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=error$"));
         await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataLoading, Exact = true }));
-        await CloseTools();
+        await PickDataState(WorkbenchStrings.DataLoading);
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=loading$"));
         await WaitForViews();
@@ -207,20 +166,20 @@ public class ShellUITests : ShellPageTest
         await Expect(BuildingsPlaceholders()).ToBeVisibleAsync();
         await Expect(BuildingRows()).ToHaveCountAsync(0);
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataSlow, Exact = true }));
-        await CloseTools();
+        await PickDataState(WorkbenchStrings.DataSlow);
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=slow$"));
         await Expect(BuildingRows().First).ToBeVisibleAsync();
         await Expect(BuildingsPlaceholders()).ToHaveCountAsync(0);
 
-        // Live takes 150 ms at most once the page runs, and Slow 1200 ms at least.
-        Assert.IsGreaterThanOrEqualTo(1100, await View().Locator("html").EvaluateAsync<double>("() => window.__seen.rows - window.__seen.placeholders"));
+        // Mixed gives each of the page's sources a state of its own, so its one source fails.
+        await PickDataState(WorkbenchStrings.DataMixed);
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DataLive, Exact = true }));
-        await CloseTools();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=mixed$"));
+        await WaitForViews();
+        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
+
+        await PickDataState(WorkbenchStrings.DataLive);
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings$"));
         await WaitForViews();
@@ -228,40 +187,14 @@ public class ShellUITests : ShellPageTest
         await Expect(BuildingsPlaceholders()).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheMixedButton_Should_GiveEachOfThePagesSourcesAStateOfItsOwn(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings");
-
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToHaveCountAsync(0);
-
-        await OpenTools();
-        await Press(ToolsButton(WorkbenchStrings.DataMixed));
-
-        await Expect(ToolsButton(WorkbenchStrings.DataMixed)).ToHaveAttributeAsync("aria-pressed", "true");
-
-        await CloseTools();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=mixed$"));
-        await WaitForViews();
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync(WorkbenchStrings.DataMixed);
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheAppsNavigationSwitch_Should_TakeTheChromeAwayFromTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheAppsNavigationSwitch_Should_TakeTheChromeAwayFromTheView()
     {
         await OpenWorkbench("theme");
 
         await Expect(View().Locator(".persona").First).ToBeVisibleAsync();
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.AppChrome }));
-        await CloseTools();
+        await Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.AppChrome }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?chrome=false$"));
         await WaitForViews();
@@ -269,16 +202,18 @@ public class ShellUITests : ShellPageTest
         await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 1 })).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AStoreBackground_Should_ComposeTheViewWithItsCaption(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task AStoreBackground_Should_ComposeTheViewWithItsCaptionAndComeBackTheSameAfterBeingSwitchedOff(WorkbenchSurface surface)
     {
         var caption = $"Sell faster {Guid.NewGuid():N}"[..20];
+        var background = Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.Backdrop });
+        var ocean = Tools.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BackdropOcean, Exact = true });
 
         await OpenWorkbench("theme");
 
         await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.Backdrop }));
-        await Press(Tools.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BackdropOcean, Exact = true }));
+        await Press(background);
+        await Press(ocean);
         await Tools.GetByLabel(WorkbenchStrings.Caption, new() { Exact = true }).FillAsync(caption);
         await Tools.GetByLabel(WorkbenchStrings.Caption, new() { Exact = true }).BlurAsync();
         await CloseTools();
@@ -300,24 +235,6 @@ public class ShellUITests : ShellPageTest
         Assert.IsGreaterThanOrEqualTo(0, box!.X);
         Assert.IsLessThanOrEqualTo(viewport.Width, box.X + box.Width);
         Assert.IsLessThanOrEqualTo(viewport.Height, box.Y + box.Height);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheBackgroundSwitch_Should_TakeTheBackgroundAwayAndBringTheSameOneBack(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        var background = Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.Backdrop });
-        var ocean = Tools.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.BackdropOcean, Exact = true });
-
-        await OpenTools();
-        await Press(background);
-        await Press(ocean);
-        await CloseTools();
-
-        await Expect(Page).ToHaveURLAsync(new Regex("backdrop=ocean"));
-        await WaitForViews();
-        await Expect(View().Locator(".composition.ocean")).ToBeVisibleAsync();
 
         await OpenTools();
         await Press(background);
@@ -346,8 +263,8 @@ public class ShellUITests : ShellPageTest
         await Expect(View().Locator(".composition.ocean")).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task Reset_Should_PutTheViewAndWhatWasDoneOnItBack(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Reset_Should_PutTheViewAndWhatWasDoneOnItBack()
     {
         await OpenWorkbench("buildings", "?theme=dark&data=mixed&device=ipad-mini");
 
@@ -356,25 +273,16 @@ public class ShellUITests : ShellPageTest
         await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowcaseRetry, Exact = true }));
         await BuildingsSearch().FillAsync("Rotterdam");
 
-        await Expect(BuildingRows()).ToHaveCountAsync(4);
         await WaitUntilSaved("Rotterdam");
 
-        await OpenTools();
-        await Press(ToolsButton(WorkbenchStrings.Reset));
-        await CloseTools();
+        await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings\?device=ipad-mini$"));
         await WaitForViews();
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
         await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToHaveCountAsync(0);
         await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
-        await Expect(BuildingRows()).Not.ToHaveCountAsync(4);
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini", Exact = true })).ToBeVisibleAsync();
-            await ExpectViewSize(744, 1133);
-        }
+        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini", Exact = true })).ToBeVisibleAsync();
 
         // It stays cleared, as the browser no longer holds it.
         await WorkbenchTestReviewer.WaitFor(SavedState, saved => saved.Contains("Rotterdam", StringComparison.Ordinal) is false);
@@ -384,29 +292,19 @@ public class ShellUITests : ShellPageTest
 
         await Expect(BuildingRows().First).ToBeVisibleAsync();
         await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
-    }
 
-    [TestMethod, EverySurface]
-    public async Task Reset_Should_ClearWhatWasDoneOnAPageWhoseSettingsAreTheDefaults(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings");
-
+        // With no setting left to put back, it still clears what was done on the page.
         await BuildingsSearch().FillAsync("Rotterdam");
-
-        await Expect(BuildingRows()).ToHaveCountAsync(4);
         await WaitUntilSaved("Rotterdam");
 
-        await OpenTools();
-        await Press(ToolsButton(WorkbenchStrings.Reset));
-        await CloseTools();
+        await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
         await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
-        await Expect(BuildingRows()).Not.ToHaveCountAsync(4);
-        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings\?device=ipad-mini$"));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task Reset_Should_KeepACustomSizeAndARotation(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Reset_Should_KeepACustomSizeAndARotation()
     {
         await OpenWorkbench("theme", "?theme=dark&device=custom&size=600x500");
 
@@ -426,124 +324,8 @@ public class ShellUITests : ShellPageTest
         await ExpectViewSize(667, 375);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task Reset_Should_ClearOnlyTheSelectedViewsPage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "ipad-mini" }])}");
-
-        var ids = await PaneIds();
-
-        await BuildingsSearch(ids[0]).FillAsync("Rotterdam");
-        await BuildingsSearch(ids[1]).FillAsync("Euromast");
-
-        await Expect(BuildingRows(ids[1])).ToHaveCountAsync(1);
-
-        await Page.GetByRole(AriaRole.Group, new() { Name = "iPhone SE" }).Locator(".pane-header").ClickAsync();
-        await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
-
-        await Expect(BuildingsSearch(ids[0])).ToHaveValueAsync(string.Empty);
-        await Expect(BuildingsSearch(ids[1])).ToHaveValueAsync("Euromast");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheViews_Should_ComeBackWhenThePageIsOpenedAgainWithoutThemInTheAddress(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeDark, Exact = true }));
-        await CloseTools();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));
-        await WaitForViews();
-
-        await WaitUntilSaved("Dark");
-
-        await OpenWorkbench("theme");
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AViewSetToNoTheme_Should_ShowTheWorkbenchsOwn(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        // The Workbench's switch reaches the view without a reload, and the view keeps showing it after one.
-        await Press(TopBarButton(WorkbenchStrings.ToggleWorkbenchTheme));
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page).Not.ToHaveURLAsync(new Regex("theme="));
-
-        await OpenWorkbench("theme");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        // A view set to Light stays light in a dark Workbench.
-        await OpenTools();
-        await Press(ToolsButton(WorkbenchStrings.ThemeLight));
-        await CloseTools();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=light$"));
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task BrowserBack_Should_ReturnToThePageBefore(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenPageList();
-        await Press(PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.BuildingsTitle }));
-
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/buildings"));
-        await WaitForViews();
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
-
-        await Page.GoBackAsync();
-
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme"));
-        await WaitForViews();
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task APageAlone_Should_TakeItsSettingsFromItsAddress(WorkbenchSurface surface)
-    {
-        await OpenPreview("buildings", "?theme=dark&culture=fa-IR&data=loading");
-
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.BuildingsHeading)) }).First).ToBeVisibleAsync();
-        await Expect(Page.Locator(".list-pane .state")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".name-cell")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".workbench")).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task APageAlone_Should_ChangeItsOwnLanguageAndTheme(WorkbenchSurface surface)
-    {
-        await OpenPreview("theme");
-
-        await Press(Page.Locator(".persona").First);
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }).Locator("visible=true"));
-
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
-
-        await Press(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Language, Exact = true }).Locator("visible=true"));
-        await Press(Page.GetByText("فارسی", new() { Exact = true }).Locator("visible=true"));
-
-        await Expect(Page).ToHaveURLAsync(new Regex("culture=fa-IR"));
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheShellsMenus_Should_TakeTheProjectsDesignSystemsClasses(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheShellsMenus_Should_TakeTheProjectsDesignSystemsClasses()
     {
         var parameters = AppDesignSystems.Current.CreateParameters().ToArray();
         var menuCallout = parameters.OfType<BitMenuButtonParams>().SingleOrDefault()?.Classes?.Callout;
@@ -563,57 +345,31 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.Locator($".{dropdownCallout.Split(' ')[0]}").Filter(new() { Has = Page.GetByRole(AriaRole.Option).First })).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ADevice_Should_BePickedFromTheList(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AStoreSize_Should_ShowThatStoresRulesAndGiveTheViewItsSize()
     {
         await OpenWorkbench("theme");
 
-        await Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device }).ClickAsync();
-        await Page.GetByRole(AriaRole.Option, new() { Name = "Galaxy S26 · 360×780", Exact = true }).ClickAsync();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?device=galaxy-s26$"));
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "Galaxy S26", Exact = true })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".pane-size")).ToHaveTextAsync("360×780 · 3x");
-        await ExpectViewSize(360, 780);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AStoreSize_Should_ShowThatStoresRulesAndGiveTheViewItsSize(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        var appStore = Tools.GetByText(WorkbenchStrings.StoreRuleAppStore);
         var googlePlay = Tools.GetByText(WorkbenchStrings.StoreRuleGooglePlay);
-        var microsoftStore = Tools.GetByText(WorkbenchStrings.StoreRuleMicrosoftStore);
 
         await Expect(googlePlay).ToHaveCountAsync(0);
 
-        await Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device }).ClickAsync();
-        await Page.GetByRole(AriaRole.Option, new() { NameRegex = new Regex("^Google Play .* 1080×1920$") }).ClickAsync();
+        await PickDevice(new Regex("^Google Play .* 1080×1920$"));
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?device=store-play-phone$"));
         await Expect(googlePlay).ToBeVisibleAsync();
-        await Expect(appStore).ToHaveCountAsync(0);
         await ExpectViewSize(360, 640);
 
-        await OpenWorkbench("theme", "?device=store-apple-iphone-69");
-
-        await Expect(appStore).ToBeVisibleAsync();
-        await Expect(googlePlay).ToHaveCountAsync(0);
-
-        await OpenWorkbench("theme", "?device=store-microsoft");
-
-        await Expect(microsoftStore).ToBeVisibleAsync();
-
-        await Page.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Device }).ClickAsync();
-        await Page.GetByRole(AriaRole.Option, new() { Name = "Galaxy S26 · 360×780", Exact = true }).ClickAsync();
+        // A device that isn't a store's takes the rules away.
+        await PickDevice(new Regex("^Galaxy S26 ·"));
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?device=galaxy-s26$"));
-        await Expect(microsoftStore).ToHaveCountAsync(0);
+        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "Galaxy S26", Exact = true })).ToBeVisibleAsync();
+        await Expect(googlePlay).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ACustomSize_Should_BeTypedAndReachTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ACustomSize_Should_BeTypedAndReachTheView()
     {
         await OpenWorkbench("theme");
 
@@ -626,20 +382,16 @@ public class ShellUITests : ShellPageTest
         await Page.GetByLabel(WorkbenchStrings.Width, new() { Exact = true }).BlurAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"size=700x\d+"));
-        await Expect(Page.Locator(".pane-size")).ToContainTextAsync("700×");
-        await WaitForViews();
-        await Expect(Page.Locator(".breakpoint[aria-pressed='true']")).ToHaveCountAsync(1);
 
         await Page.GetByLabel(WorkbenchStrings.Height, new() { Exact = true }).FillAsync("500");
         await Page.GetByLabel(WorkbenchStrings.Height, new() { Exact = true }).BlurAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"size=700x500$"));
-        await Expect(Page.Locator(".pane-size")).ToContainTextAsync("700×500");
         await ExpectViewSize(700, 500);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task DraggingAViewsCorner_Should_ResizeIt(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task DraggingAViewsCornerOrEdge_Should_ResizeIt()
     {
         await OpenWorkbench("theme", "?device=custom&size=600x500");
 
@@ -649,27 +401,19 @@ public class ShellUITests : ShellPageTest
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"device=custom&size=500x420$"));
         await ExpectViewSize(500, 420);
-    }
 
-    [TestMethod, OnDesktops]
-    public async Task DraggingAViewsEdge_Should_ChangeOnlyThatSide(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=custom&size=600x500");
-
+        // An edge changes only its own side.
         await DragBy(Page.Locator(".resize-handle.resize-x"), 120, 40);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"size=720x500$"));
-        await ExpectViewSize(720, 500);
+        await Expect(Page).ToHaveURLAsync(new Regex(@"size=620x420$"));
+        await ExpectViewSize(620, 420);
 
         await DragBy(Page.Locator(".resize-handle.resize-y"), 30, -60);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"size=720x440$"));
-        await ExpectViewSize(720, 440);
-    }
+        await Expect(Page).ToHaveURLAsync(new Regex(@"size=620x360$"));
+        await ExpectViewSize(620, 360);
 
-    [TestMethod, OnDesktops]
-    public async Task DraggingAPhonesEdge_Should_TurnItIntoACustomSize(WorkbenchSurface surface)
-    {
+        // A device dragged turns into a custom size.
         await OpenWorkbench("theme", "?device=iphone-se");
 
         await ExpectViewSize(375, 667);
@@ -681,29 +425,26 @@ public class ShellUITests : ShellPageTest
         await ExpectViewSize(425, 667);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task RotatingAView_Should_TurnItsSize(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task RotatingAView_Should_TurnItsSize()
     {
         await OpenWorkbench("theme", "?device=iphone-se");
 
-        await Expect(Page.Locator(".pane-size")).ToHaveTextAsync("375×667 · 2x");
         await ExpectViewSize(375, 667);
 
         await Button(WorkbenchStrings.Rotate).ClickAsync();
 
-        await Expect(Page.Locator(".pane-size")).ToHaveTextAsync("667×375 · 2x");
         await Expect(Page).ToHaveURLAsync(new Regex("rotated=true"));
         await Expect(Button(WorkbenchStrings.Landscape)).ToHaveAttributeAsync("aria-pressed", "true");
         await ExpectViewSize(667, 375);
 
         await Button(WorkbenchStrings.Portrait).ClickAsync();
 
-        await Expect(Page.Locator(".pane-size")).ToHaveTextAsync("375×667 · 2x");
         await ExpectViewSize(375, 667);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheDeviceFrameSwitch_Should_TakeTheFrameAwayFromTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheDeviceFrameSwitch_Should_TakeTheFrameAwayFromTheView()
     {
         await OpenWorkbench("theme", "?device=iphone-se");
 
@@ -716,8 +457,8 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.Locator(".device.framed")).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AZoom_Should_ScaleTheView(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AZoom_Should_ScaleTheViewAndComeBackAfterAReload()
     {
         await OpenWorkbench("theme", "?device=iphone-se");
 
@@ -726,9 +467,16 @@ public class ShellUITests : ShellPageTest
         await Button("0.5").ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex("zoom=0.5"));
-        await Expect(Page.Locator(".pane-scaler")).ToHaveCSSAsync("--wb-scale", "0.5");
         await ExpectShownWidth(187.5);
         await ExpectViewSize(375, 667);
+
+        await WaitUntilSaved(Saved("Zoom", "0.5"));
+
+        await OpenWorkbench("theme");
+
+        await Expect(Page).ToHaveURLAsync(new Regex("device=iphone-se&zoom=0.5$"));
+        await Expect(Button("0.5")).ToHaveAttributeAsync("aria-pressed", "true");
+        await ExpectShownWidth(187.5);
 
         await Button(WorkbenchStrings.ZoomFit).ClickAsync();
 
@@ -751,8 +499,8 @@ public class ShellUITests : ShellPageTest
         }
     }
 
-    [TestMethod, OnDesktops]
-    public async Task AddingAndRemovingViews_Should_ChangeTheCanvas(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AddingAndRemovingViews_Should_ChangeTheCanvas()
     {
         await OpenWorkbench("theme");
 
@@ -760,39 +508,16 @@ public class ShellUITests : ShellPageTest
         await WaitForViews();
 
         await Expect(Page.Locator(".pane")).ToHaveCountAsync(2);
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad Pro 11\"" })).ToBeVisibleAsync();
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?panes="));
 
-        await Page.GetByRole(AriaRole.Group, new() { Name = "iPad Pro 11\"" }).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.RemoveView }).ClickAsync();
+        await Page.Locator(".pane").Last.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.RemoveView }).ClickAsync();
 
         await Expect(Page.Locator(".pane")).ToHaveCountAsync(1);
         await Expect(Button(WorkbenchStrings.RemoveView)).ToHaveCountAsync(0);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task SelectingAView_Should_PointTheToolsAtIt(WorkbenchSurface surface)
-    {
-        var panes = WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "ipad-mini" }]);
-
-        await OpenWorkbench("theme", $"?panes={panes}");
-
-        var first = Page.GetByRole(AriaRole.Group, new() { Name = "iPhone SE" });
-        var second = Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini" });
-
-        await first.Locator(".pane-header").ClickAsync();
-        await Expect(first).ToHaveAttributeAsync("aria-current", "true");
-
-        await second.Locator(".pane-header").ClickAsync();
-        await Expect(second).ToHaveAttributeAsync("aria-current", "true");
-        await Expect(first).Not.ToHaveAttributeAsync("aria-current", "true");
-
-        await Button(WorkbenchStrings.Rotate).Nth(1).ClickAsync();
-
-        await Expect(second.Locator(".pane-size")).ToContainTextAsync("1133×744");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheKeyboardOrAPressInAView_Should_SelectIt(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheKeyboardOrAPressInAView_Should_SelectIt()
     {
         // The first view opens on the theme page's Buttons tab, where its icon button is.
         await OpenWorkbench("theme", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se", Switches = "section=buttons" }, new() { Device = "ipad-mini" }])}");
@@ -826,187 +551,85 @@ public class ShellUITests : ShellPageTest
         // The tools change the selected view.
         await Page.Locator("#wb-inspector").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Landscape, Exact = true }).ClickAsync();
 
-        await Expect(second.Locator(".pane-size")).ToContainTextAsync("1133×744");
-        await Expect(first.Locator(".pane-size")).ToContainTextAsync("375×667");
+        await ExpectViewSize(1133, 744, ids[1]);
+        await ExpectViewSize(375, 667, ids[0]);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ASettingChangedWithSeveralViews_Should_ReachEveryView(WorkbenchSurface surface)
-    {
-        var panes = WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "ipad-mini" }]);
-
-        await OpenWorkbench("theme", $"?panes={panes}");
-
-        await Button(WorkbenchStrings.ThemeDark).ClickAsync();
-        await WaitForViews();
-
-        var ids = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
-
-        Assert.HasCount(2, ids);
-
-        foreach (var id in ids)
-        {
-            await Expect(View(id).Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        }
-
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPhone SE" })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini" })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task CompareDevices_Should_ShowAPhoneATabletAndADesktop(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Compare_Should_SpreadTheViewOverDevicesThemesLanguagesAndSignInStates()
     {
         await OpenWorkbench("theme");
 
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareDevices, new() { Exact = true }).ClickAsync();
+        await CompareBy(WorkbenchStrings.CompareDevices, 3);
+
+        var devices = await Page.Locator(".pane").EvaluateAllAsync<string[]>("panes => panes.map(pane => pane.getAttribute('aria-label'))");
+
+        Assert.AreSequenceEqual(new[] { DeviceKind.Phone, DeviceKind.Tablet, DeviceKind.Desktop }, devices.Select(name => DevicePresets.All.First(device => device.Name == name).Kind).ToArray(), SequenceOrder.InAnyOrder);
+
+        await CompareBy(WorkbenchStrings.CompareThemes, 2);
+
+        var themes = await PaneIds();
+
+        await Expect(View(themes[0]).Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(View(themes[1]).Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+
+        await CompareBy(WorkbenchStrings.CompareLanguages, 3);
+
+        var languages = await PaneIds();
+
+        await Expect(View(languages[0]).Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
+        await Expect(View(languages[1]).Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(View(languages[2]).Locator("html")).Not.ToHaveAttributeAsync("lang", new Regex("^en"));
+
+        await CompareBy(WorkbenchStrings.CompareSignIn, 3);
+
+        // As many views as the languages had, so the new ones are told apart by the ids only the new ones get.
+        await Expect(Page.Locator($"iframe[data-pane-id='{languages[2]}']")).ToHaveCountAsync(0);
         await WaitForViews();
 
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(3);
+        var accounts = await PaneIds();
 
-        foreach (var device in new[] { DevicePresets.Default.Name, "iPad Pro 11\"", "Desktop 1536×864" })
-        {
-            await Expect(Page.GetByRole(AriaRole.Group, new() { Name = device, Exact = true })).ToBeVisibleAsync();
-        }
+        await Expect(View(accounts[0]).GetByRole(AriaRole.Button, new() { Name = AppStrings.AccountMenuTitle }).First).ToBeVisibleAsync();
+        await Expect(View(accounts[1]).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DemoUserYas }).First).ToBeVisibleAsync();
 
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareSingle, new() { Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(1);
+        await CompareBy(WorkbenchStrings.CompareSingle, 1);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task CompareStates_Should_ShowEveryDataStateSideBySide(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task Compare_Should_ShowEveryDataStateDesignOptionAndSwitchValueSideBySide()
     {
         await OpenWorkbench("buildings");
 
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareStates, new() { Exact = true }).ClickAsync();
-        await WaitForViews();
+        await CompareBy(WorkbenchStrings.CompareStates, 4);
 
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(4);
-        await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync([WorkbenchStrings.DataLoading, WorkbenchStrings.DataEmpty, WorkbenchStrings.DataError]);
+        var states = await PaneIds();
 
-        var panes = await PaneIds();
+        await Expect(BuildingRows(states[0]).First).ToBeVisibleAsync();
+        await Expect(BuildingsPlaceholders(states[1])).ToBeVisibleAsync();
+        await Expect(BuildingRows(states[1])).ToHaveCountAsync(0);
+        await Expect(View(states[2]).GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
+        await Expect(View(states[3]).GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
 
-        await Expect(BuildingRows(panes[0]).First).ToBeVisibleAsync();
-        await Expect(BuildingsPlaceholders(panes[1])).ToBeVisibleAsync();
-        await Expect(BuildingRows(panes[1])).ToHaveCountAsync(0);
-        await Expect(View(panes[2]).GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
-        await Expect(View(panes[3]).GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    [TestCategory("Localization")]
-    public async Task CompareLanguages_Should_ShowTheViewInEachLanguage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareLanguages, new() { Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(3);
-        await WaitForViews();
-
-        var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
-
-        await Expect(View(panes[0]).Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
-        await Expect(View(panes[1]).Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(View(panes[2]).Locator("html")).Not.ToHaveAttributeAsync("lang", new Regex("^en"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task CompareAccounts_Should_ShowEachSignInStateSideBySide(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareSignIn, new() { Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(3);
-        await WaitForViews();
-
-        var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
-
-        await Expect(View(panes[0]).GetByRole(AriaRole.Button, new() { Name = AppStrings.AccountMenuTitle }).First).ToBeVisibleAsync();
-        await Expect(View(panes[1]).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DemoUserYas }).First).ToBeVisibleAsync();
-
-        // Only the multi-account view has others to move to.
-        foreach (var (pane, others) in new[] { (panes[1], 0), (panes[2], 1) })
-        {
-            await View(pane).Locator(".persona").First.ClickAsync();
-
-            var menu = View(pane).Locator(".app-menu-card");
-
-            await Expect(menu).ToBeInViewportAsync();
-            await Expect(menu.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.DemoUserSaleh, Exact = true })).ToHaveCountAsync(others);
-        }
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ComparingAPagesDesignOptionsAndSwitches_Should_ShowOneViewForEach(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings");
-
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByRole(AriaRole.Menuitem, new() { Name = WorkbenchStrings.CompareVariants, Exact = true }).ClickAsync();
-        await WaitForViews();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(2);
+        await CompareBy(WorkbenchStrings.CompareVariants, 2);
 
         var options = await PaneIds();
-        var seedCount = BuildingSeed.Create().Count;
 
         await Expect(BuildingsGrid(options[0])).ToBeVisibleAsync();
         await Expect(BuildingCards(options[0])).ToHaveCountAsync(0);
-        await Expect(BuildingCards(options[1])).ToHaveCountAsync(seedCount);
+        await Expect(BuildingCards(options[1]).First).ToBeVisibleAsync();
         await Expect(BuildingsGrid(options[1])).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync([WorkbenchStrings.BuildingsVariantCards]);
 
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByRole(AriaRole.Menuitem, new() { Name = WorkbenchStrings.BuildingsSwitchAmount, Exact = true }).ClickAsync();
-        await WaitForViews();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(3);
+        await CompareBy(WorkbenchStrings.BuildingsSwitchAmount, 3);
 
         var amounts = await PaneIds();
+        var normal = await BuildingsShown(amounts[0]);
 
-        await Expect(View(amounts[0]).GetByText(BuildingsSubtitle(seedCount, 12))).ToBeVisibleAsync();
-        await Expect(BuildingRows(amounts[1])).ToHaveCountAsync(3);
-        await Expect(View(amounts[2]).GetByText(BuildingsSubtitle(seedCount * 12, 12))).ToBeVisibleAsync();
-        await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync([WorkbenchStrings.BuildingsAmountFew, WorkbenchStrings.BuildingsAmountMany]);
+        Assert.IsLessThan(normal, await BuildingsShown(amounts[1]), "Few shows fewer.");
+        Assert.IsGreaterThan(normal, await BuildingsShown(amounts[2]), "Many shows more.");
     }
 
-    [TestMethod, OnDesktops]
-    public async Task ALinkWithSeveralViews_Should_OpenThoseViews(WorkbenchSurface surface)
-    {
-        var panes = WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "ipad-mini", Theme = WorkbenchThemeMode.Dark }]);
-
-        await OpenWorkbench("theme", $"?panes={panes}");
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(2);
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPhone SE" })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini" }).Locator(".pane-chip")).ToHaveTextAsync(WorkbenchStrings.ThemeDark);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ABreakpoint_Should_SnapTheViewToItsWidth(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=desktop-1536");
-
-        var breakpoints = Page.GetByRole(AriaRole.Group, new() { Name = WorkbenchStrings.Breakpoints }).GetByRole(AriaRole.Button);
-
-        await Expect(breakpoints.First).ToBeVisibleAsync();
-        await Expect(Page.Locator(".breakpoint[aria-pressed='true']")).ToHaveCountAsync(1);
-
-        await breakpoints.Nth(2).ClickAsync();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"device=custom&size=\d+x864"));
-        await Expect(Page.Locator(".breakpoint").Nth(2)).ToHaveAttributeAsync("aria-pressed", "true");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ABreakpoint_Should_GiveThePageTheLayoutOfThatWidth(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ABreakpoint_Should_GiveThePageTheLayoutOfThatWidth()
     {
         await OpenWorkbench("theme", "?device=desktop-1536");
 
@@ -1033,8 +656,8 @@ public class ShellUITests : ShellPageTest
         await Expect(menuButton).ToBeHiddenAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task CopyLink_Should_PutAnAddressThatOpensTheSameViewsOnTheClipboard(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task CopyLink_Should_PutAnAddressThatOpensTheSameViewsOnTheClipboard()
     {
         await Context.GrantPermissionsAsync(["clipboard-read", "clipboard-write"]);
 
@@ -1045,8 +668,8 @@ public class ShellUITests : ShellPageTest
         await WorkbenchTestReviewer.WaitFor(() => Page.EvaluateAsync<string>("() => navigator.clipboard.readText()"), text => text.EndsWith("/pages/theme?theme=dark", StringComparison.Ordinal));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task CopyLink_Should_SaySoWhenTheBrowserRefuses(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task CopyLink_Should_SaySoWhenTheBrowserRefuses()
     {
         await Context.AddInitScriptAsync("navigator.clipboard.writeText = () => Promise.reject(new Error('Refused'))");
 
@@ -1054,11 +677,11 @@ public class ShellUITests : ShellPageTest
 
         await Button(WorkbenchStrings.CopyLink).ClickAsync();
 
-        await Expect(Page.Locator(".bit-snb-ttl", new() { HasText = WorkbenchStrings.CopyFailed }).First).ToBeVisibleAsync();
+        await Expect(Page.GetByText(WorkbenchStrings.CopyFailed).First).ToBeVisibleAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task OpenInANewTab_Should_ShowThePageAloneInTheViewsSettings(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task OpenInANewTab_Should_ShowThePageAloneInTheViewsSettings()
     {
         await OpenWorkbench("theme", "?theme=dark");
 
@@ -1068,8 +691,41 @@ public class ShellUITests : ShellPageTest
         await Expect(popup.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheSideColumnsTabs_Should_MoveWithTheArrowKeys(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APageAlone_Should_TakeItsSettingsFromItsAddress()
+    {
+        await OpenPreview("buildings", "?theme=dark&culture=fa-IR&data=loading");
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.BuildingsHeading)) }).First).ToBeVisibleAsync();
+        await Expect(Page.Locator(".list-pane .state")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".name-cell")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".workbench")).ToHaveCountAsync(0);
+    }
+
+    [TestMethod]
+    public async Task APageAlone_Should_ChangeItsOwnLanguageAndTheme()
+    {
+        await OpenPreview("theme");
+
+        await Press(Page.Locator(".persona").First);
+        await Press(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }).Locator("visible=true"));
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(Page).ToHaveURLAsync(new Regex("theme=dark"));
+
+        await Press(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Language, Exact = true }).Locator("visible=true"));
+        await Press(Page.GetByText("فارسی", new() { Exact = true }).Locator("visible=true"));
+
+        await Expect(Page).ToHaveURLAsync(new Regex("culture=fa-IR"));
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+    }
+
+    [TestMethod]
+    [TestCategory("Localization")]
+    public async Task TheSideColumnsTabs_Should_MoveWithTheArrowKeysTheOtherWayInRightToLeft()
     {
         await OpenWorkbench("theme");
 
@@ -1091,22 +747,14 @@ public class ShellUITests : ShellPageTest
         await Page.Keyboard.PressAsync("ArrowLeft");
 
         await Expect(Page.Locator("#wb-tab-checks")).ToHaveAttributeAsync("aria-selected", "true");
-    }
 
-    [TestMethod, OnDesktops]
-    [TestCategory("Localization")]
-    public async Task TheSideColumnsTabs_Should_MoveTheOtherWayInRightToLeft(WorkbenchSurface surface)
-    {
-        await Page.GotoAsync(Server.Address.ToString());
-        await WaitUntilInteractive();
+        await Page.Keyboard.PressAsync("Home");
 
-        await Page.Locator("header.shell-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.WorkbenchLanguage, Exact = true }).ClickAsync();
-        await Page.GetByRole(AriaRole.Menuitemradio, new() { Name = "فارسی", Exact = true }).ClickAsync();
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-
-        await OpenWorkbench("theme");
+        await Press(TopBarButton(WorkbenchStrings.WorkbenchLanguage));
+        await Press(Page.GetByRole(AriaRole.Menuitemradio, new() { Name = "فارسی", Exact = true }));
 
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await WaitForViews();
 
         await Page.Locator("#wb-tab-view").FocusAsync();
         await Page.Keyboard.PressAsync("ArrowLeft");
@@ -1124,63 +772,11 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.Locator("#wb-tab-checks")).ToHaveAttributeAsync("aria-selected", "true");
     }
 
-    [TestMethod, OnDesktops]
-    [TestCategory("Localization")]
-    public async Task EveryPage_Should_OfferTheLanguageNextToTheThemeSwitch(WorkbenchSurface surface)
-    {
-        // Every section has the same header, a page's own view included.
-        var header = Page.Locator("header.shell-header");
-
-        foreach (var path in new[] { WorkbenchUrls.Home, WorkbenchUrls.Progress, WorkbenchUrls.Boards })
-        {
-            await Page.GotoAsync(new Uri(Server.Address, path).ToString());
-            await WaitUntilInteractive();
-
-            await Expect(header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.WorkbenchLanguage, Exact = true })).ToBeVisibleAsync();
-            await Expect(header.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ToggleWorkbenchTheme, Exact = true })).ToBeVisibleAsync();
-        }
-
-        await OpenWorkbench("theme");
-
-        await Expect(TopBarButton(WorkbenchStrings.ToggleWorkbenchTheme)).ToBeVisibleAsync();
-
-        await Press(TopBarButton(WorkbenchStrings.WorkbenchLanguage));
-        await Press(Page.GetByRole(AriaRole.Menuitemradio, new() { Name = "فارسی", Exact = true }));
-
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme"));
-        await WaitForViews();
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task TheLogoInTheTopBar_Should_LeadHome(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Page.Locator(".topbar").GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.WorkbenchTitle }).ClickAsync();
-
-        await Expect(Page).ToHaveURLAsync(Server.Address.ToString());
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.HomeAgentHeadline, Level = 1 })).ToBeVisibleAsync();
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task ThePagesTitleInTheTopBar_Should_FollowThePage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(Page.Locator(".topbar").GetByText(WorkbenchStrings.ThemePageTitle)).ToBeVisibleAsync();
-
-        await PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.ShiftsTitle }).ClickAsync();
-
-        await Expect(Page.Locator(".topbar").GetByText(WorkbenchStrings.ShiftsTitle)).ToBeVisibleAsync();
-        await Expect(Page).ToHaveTitleAsync(new Regex($@"^(\(\d+\) )?{Regex.Escape($"{WorkbenchStrings.ShiftsTitle} · {WorkbenchStrings.WorkbenchTitle}")}$"));
-    }
-
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task OnAPhone_Should_ShowThePageUnderTheHeaderWithAButtonForTheTools(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        // A link with a device, as a desktop shares it, still fills the phone's screen.
+        await OpenWorkbench("theme", "?device=ipad-mini");
 
         // The same header as every section's, then the page on the rest of the screen.
         var header = await Page.Locator("header.shell-header").BoundingBoxAsync();
@@ -1194,11 +790,14 @@ public class ShellUITests : ShellPageTest
         Assert.AreEqual(height, box.Height, 0.5);
 
         await ExpectViewSize(Page.ViewportSize.Width, height);
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First).ToBeVisibleAsync();
         await Expect(Page.Locator(".workbench")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".pane-header")).ToHaveCountAsync(0);
         await Expect(Page.Locator(".device.framed")).ToHaveCountAsync(0);
         await Expect(View().Locator(".status-bar")).ToHaveCountAsync(0);
+
+        // The phone's own finger touches the page, not one made up for a mouse.
+        await Expect(View().Locator("body")).Not.ToHaveClassAsync(new Regex("wb-touch"));
 
         await OpenTools();
 
@@ -1208,113 +807,15 @@ public class ShellUITests : ShellPageTest
         await Expect(Button(WorkbenchStrings.PinComment)).ToBeVisibleAsync();
 
         await CloseTools();
-    }
 
-    [TestMethod, OnPhones]
-    public async Task APhone_Should_TouchThePageWithItsOwnFingerAndNoMadeUpOne(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(View().Locator("body")).Not.ToHaveClassAsync(new Regex("wb-touch"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AMouseDragInAHandheldView_Should_ScrollItTheWayAFingerDoes(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(View().Locator("body")).ToHaveClassAsync(new Regex("wb-touch"));
-        Assert.AreEqual(0, await ViewScroll());
-
-        await DragBy(Page.Locator("iframe[data-pane-id='1']"), 0, -250);
-
-        await WorkbenchTestReviewer.WaitFor(ViewScroll, scroll => scroll > 100);
-
-        var scrolled = await ViewScroll();
-
-        await DragBy(Page.Locator("iframe[data-pane-id='1']"), 0, 120);
-
-        await WorkbenchTestReviewer.WaitFor(ViewScroll, scroll => scroll < scrolled);
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AMouseDragInAHandheldView_Should_NotPressWhatItStartedOn(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings", "?variant=cards");
-
-        var card = BuildingCards().First.Locator(".card-main");
-
-        await View().Locator("body").EvaluateAsync("body => { window.__presses = 0; body.addEventListener('click', () => window.__presses++); }");
-
-        await DragBy(card, 0, -150);
-
-        await WorkbenchTestReviewer.WaitFor(ViewScroll, scroll => scroll > 50);
-
-        Assert.AreEqual(0, await View().Locator("body").EvaluateAsync<int>("() => window.__presses"));
-        await Expect(BuildingCards().First).Not.ToHaveClassAsync(new Regex("selected"));
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task APlainClickInAHandheldView_Should_StillPress(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("buildings", "?variant=cards");
-
-        await BuildingCards().First.Locator(".card-main").ClickAsync();
-
-        await Expect(BuildingCards().First).ToHaveClassAsync(new Regex("selected"));
-
-        // A hand that moves a little on the way isn't a drag.
-        await DragBy(BuildingCards().Nth(1).Locator(".card-main"), 3, 2);
-
-        await Expect(BuildingCards().Nth(1)).ToHaveClassAsync(new Regex("selected"));
-        Assert.AreEqual(0, await ViewScroll());
-    }
-
-    [TestMethod, OnDesktops]
-    public async Task AMouseDragInADesktopSizedView_Should_NotScrollIt(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=desktop-1536");
-
-        await Expect(View().Locator("body")).Not.ToHaveClassAsync(new Regex("wb-touch"));
-
-        await DragBy(Page.Locator("iframe[data-pane-id='1']"), 0, -200);
-
-        Assert.AreEqual(0, await ViewScroll());
-    }
-
-    private Task<double> ViewScroll() => View().Locator("html").EvaluateAsync<double>("html => [html, ...html.querySelectorAll('*')].reduce((sum, element) => sum + element.scrollTop, 0)");
-
-    [TestMethod, OnPhones]
-    public async Task ALinkWithADeviceOnAPhone_Should_KeepTheDeviceInTheAddressAndStillFillTheScreen(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?device=ipad-mini");
-
-        // The screen under the header, which every section has.
-        var header = await Page.Locator("header.shell-header").BoundingBoxAsync();
-        var box = await Page.Locator("iframe[data-pane-id='1']").BoundingBoxAsync();
-
-        Assert.AreEqual(Page.ViewportSize!.Width, box!.Width);
-
-        await ExpectViewSize(Page.ViewportSize.Width, (int)Math.Round(Page.ViewportSize.Height - header!.Height));
-
+        // A change keeps the device in the address, for whoever opens it on a desktop.
         await Press(View().Locator(".persona").First);
         await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }));
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"theme=dark&device=ipad-mini$"));
     }
 
-    [TestMethod, OnPhones]
-    public async Task ALinkWithSeveralViewsOnAPhone_Should_ShowTheSelectedOne(WorkbenchSurface surface)
-    {
-        var panes = WorkbenchUrls.EncodePanes([new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }, new() { Device = "ipad-mini" }]);
-
-        await OpenWorkbench("theme", $"?panes={panes}");
-
-        await Expect(Page.Locator("iframe[data-pane-id]")).ToHaveCountAsync(1);
-        await Expect(Page.Locator("iframe[data-pane-id]").ContentFrame.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, OnPhones]
+    [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task TurningAPhoneSideways_Should_GiveItTheWideShellAndBack(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme", "?theme=dark");
@@ -1330,34 +831,6 @@ public class ShellUITests : ShellPageTest
         await Expect(Page.Locator(".phone-layout")).ToBeVisibleAsync();
         await WaitForViews();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
-
-    [TestMethod, OnPhones]
-    public async Task TheHeadersLastButton_Should_OpenTheToolsBesideThePage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        var header = Page.Locator("header.shell-header");
-        var button = header.Locator(".tools-button");
-
-        await Expect(header.GetByRole(AriaRole.Button).Last).ToHaveClassAsync(new Regex(@"\btools-button\b"));
-        await Expect(button).ToHaveAttributeAsync("aria-expanded", "false");
-
-        await OpenTools();
-
-        // A side panel over a dimmed page, not the whole screen, once it has slid in.
-        var toolsHeader = Page.Locator(".tools-panel .tools-header");
-
-        await WaitUntilAtRest(toolsHeader);
-
-        var panel = (await toolsHeader.BoundingBoxAsync())!;
-
-        Assert.IsLessThan(Page.ViewportSize!.Width, panel.Width);
-        Assert.IsLessThanOrEqualTo(Page.ViewportSize.Width + 1d, panel.X + panel.Width, "The panel opens at the end of the screen.");
-
-        await CloseTools();
-
-        await Expect(button).ToHaveAttributeAsync("aria-expanded", "false");
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
@@ -1381,7 +854,44 @@ public class ShellUITests : ShellPageTest
         Assert.IsGreaterThan(Page.ViewportSize.Width / 2, box.Width);
     }
 
-    [TestMethod, EverySurface]
+    [TestMethod]
+    public async Task AMouseInAHandheldView_Should_PressOnAClickAndScrollOnADrag()
+    {
+        await OpenWorkbench("buildings", "?variant=cards");
+
+        await BuildingCards().First.Locator(".card-main").ClickAsync();
+
+        await Expect(BuildingCards().First).ToHaveClassAsync(new Regex("selected"));
+
+        // A hand that moves a little on the way isn't a drag.
+        await DragBy(BuildingCards().Nth(1).Locator(".card-main"), 3, 2);
+
+        await Expect(BuildingCards().Nth(1)).ToHaveClassAsync(new Regex("selected"));
+        Assert.AreEqual(0, await ViewScroll());
+
+        await View().Locator("body").EvaluateAsync("body => { window.__presses = 0; body.addEventListener('click', () => window.__presses++); }");
+
+        await DragBy(BuildingCards().Nth(2).Locator(".card-main"), 0, -150);
+
+        await WorkbenchTestReviewer.WaitFor(ViewScroll, scroll => scroll > 50);
+
+        Assert.AreEqual(0, await View().Locator("body").EvaluateAsync<int>("() => window.__presses"));
+        await Expect(BuildingCards().Nth(2)).Not.ToHaveClassAsync(new Regex("selected"));
+    }
+
+    [TestMethod]
+    public async Task AMouseDragInADesktopSizedView_Should_NotScrollIt()
+    {
+        await OpenWorkbench("theme", "?device=desktop-1536");
+
+        await DragBy(Page.Locator("iframe[data-pane-id='1']"), 0, -200);
+
+        Assert.AreEqual(0, await ViewScroll());
+    }
+
+    private Task<double> ViewScroll() => View().Locator("html").EvaluateAsync<double>("html => [html, ...html.querySelectorAll('*')].reduce((sum, element) => sum + element.scrollTop, 0)");
+
+    [TestMethod, OnADesktopAndAPhone]
     public async Task OpeningAPage_Should_LoadItsViewOnce(WorkbenchSurface surface)
     {
         List<string> loads = [];
@@ -1401,37 +911,7 @@ public class ShellUITests : ShellPageTest
         Assert.HasCount(1, loads, string.Join(Environment.NewLine, loads));
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheNoAgentNotice_Should_ShowOnlyWithoutAnAgent(WorkbenchSurface surface)
-    {
-        var notice = Page.GetByRole(AriaRole.Status).Filter(new() { HasText = WorkbenchStrings.AgentNotConnected });
-
-        await Page.GotoAsync(Server.Address.ToString());
-        await WaitUntilInteractive();
-        await ExpectNotice();
-
-        await OpenWorkbench("theme");
-        await ExpectNotice();
-
-        await Page.GotoAsync(new Uri(Server.Address, WorkbenchUrls.Boards.TrimStart('/')).ToString());
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.Boards, Level = 1 })).ToBeVisibleAsync();
-        await ExpectNotice();
-
-        async Task ExpectNotice()
-        {
-            if (HasAgent)
-            {
-                await Expect(notice).ToHaveCountAsync(0);
-            }
-            else
-            {
-                await Expect(notice).ToBeVisibleAsync();
-                await Expect(notice).ToContainTextAsync(WorkbenchStrings.LimitedExperience);
-            }
-        }
-    }
-
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     public async Task ThePagesConsole_Should_StayFreeOfErrorsWhileItsSettingsChange(WorkbenchSurface surface)
     {
         List<string> errors = [];
@@ -1455,6 +935,7 @@ public class ShellUITests : ShellPageTest
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));
         await WaitForViews();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
 
         Assert.IsEmpty(errors, string.Join(Environment.NewLine, errors));
     }

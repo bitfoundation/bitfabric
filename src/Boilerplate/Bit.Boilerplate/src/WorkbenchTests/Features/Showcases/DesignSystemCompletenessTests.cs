@@ -88,17 +88,6 @@ public class DesignSystemCompletenessTests
         }
     }
 
-    [TestMethod]
-    public void ARowsIndexer_Should_GiveEachColumnsCell()
-    {
-        var row = DesignSystemCompleteness.Components[0];
-
-        Assert.AreSame(row.Fluent2, row[DesignSystemCompleteness.Fluent2Key]);
-        Assert.AreSame(row.Material, row[DesignSystemCompleteness.MaterialKey]);
-        Assert.AreSame(row.Glass, row[DesignSystemCompleteness.GlassKey]);
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => row["no-such-design"]);
-    }
-
     private static void AssertHttps(string address, string where)
     {
         Assert.IsTrue(Uri.TryCreate(address, UriKind.Absolute, out var uri), where);

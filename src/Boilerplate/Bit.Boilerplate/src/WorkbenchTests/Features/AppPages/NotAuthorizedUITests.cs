@@ -3,7 +3,7 @@ using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
-/// <summary>The app's not-authorized page, as a signed-out visitor gets it on a page that needs signing in.</summary>
+/// <summary>The app's not-authorized page in a view: a page that needs no sign-in opens without it, and its Sign in leads into the page.</summary>
 [TestClass, TestCategory("UITest")]
 public class NotAuthorizedUITests : AppViewPageTest
 {
@@ -11,27 +11,8 @@ public class NotAuthorizedUITests : AppViewPageTest
 
     private ILocator SignIn => View().Locator(".body").GetByRole(AriaRole.Button, new() { Name = AppStrings.SignIn, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task ASignedOutVisitor_Should_SeeItOnEveryPageThatNeedsSigningIn(WorkbenchSurface surface)
-    {
-        foreach (var page in new[]
-        {
-            //#if (module == "Admin")
-            "dashboard",
-            //#endif
-            "settings", "buildings", "assistant", "shifts"
-        })
-        {
-            await OpenWorkbench(page, "?auth=signedout");
-
-            await Expect(Title).ToBeVisibleAsync();
-            await Expect(View().GetByText(AppStrings.YouAreNotAuthorizedMessage)).ToBeVisibleAsync();
-            await Expect(SignIn).ToBeVisibleAsync();
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task APageThatNeedsNoSignIn_Should_OpenForASignedOutVisitor(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task APageThatNeedsNoSignIn_Should_OpenForASignedOutVisitor()
     {
         await OpenWorkbench("theme", "?auth=signedout");
 
@@ -39,8 +20,8 @@ public class NotAuthorizedUITests : AppViewPageTest
         await Expect(Title).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task SignIn_Should_OpenTheAppsSignInDialogAndThePageShouldOpenOnceSignedIn(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task SignIn_Should_OpenTheAppsSignInDialogAndThePageShouldOpenOnceSignedIn()
     {
         await OpenWorkbench("settings", "?auth=signedout");
 

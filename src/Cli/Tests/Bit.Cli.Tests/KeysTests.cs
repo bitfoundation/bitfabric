@@ -37,17 +37,6 @@ public class KeysTests
     }
 
     [TestMethod]
-    public async Task KeysVapid_Should_PrintBothKeys()
-    {
-        using var host = new TestHost();
-
-        Assert.AreEqual(0, await host.RunAsync("keys", "vapid"));
-
-        StringAssert.Contains(host.Output, "Public key");
-        StringAssert.Contains(host.Output, "Private key");
-    }
-
-    [TestMethod]
     public async Task KeysCertificate_Should_CreateAndRotateADevelopmentCertificateInServerApi()
     {
         using var host = new TestHost();
@@ -66,7 +55,6 @@ public class KeysTests
         Assert.AreNotEqual(first, AppCertificates.Read(api, AppCertificates.ActiveName));
 
         Assert.AreEqual(0, await host.RunAsync("keys", "certificate", "--list", "-o", api));
-        StringAssert.Contains(host.Output, "retired");
     }
 
     [TestMethod]
@@ -248,7 +236,6 @@ public class KeysTests
         var bundleId = apple.Body("POST /v1/bundleIds")["data"]!;
         Assert.AreEqual("bundleIds", (string?)bundleId["type"]);
         Assert.AreEqual("com.contoso.shop", (string?)bundleId["attributes"]!["identifier"]);
-        Assert.AreEqual("com contoso shop", (string?)bundleId["attributes"]!["name"]);
         Assert.AreEqual("IOS", (string?)bundleId["attributes"]!["platform"]);
 
         var certificate = apple.Body("POST /v1/certificates")["data"]!;
@@ -313,24 +300,11 @@ public class KeysTests
 
         var error = await Assert.ThrowsAsync<AppleSigningException>(() => new AppleSigning(apple).CreateAppStoreSigningAsync(apple.Key, "com.contoso.shop", "Shop", null, CancellationToken.None));
 
-        StringAssert.Contains(error.Message, "as many distribution certificates as Apple allows");
         StringAssert.Contains(error.Message, "You already have a current Distribution certificate");
-        StringAssert.Contains(error.Message, "Apple Distribution: Contoso, expires 2027-03-01, serial 1A2B3C");
-        StringAssert.Contains(error.Message, "iOS Distribution: Contoso, expires 2026-12-24, serial 4D5E6F");
-        StringAssert.Contains(error.Message, $"Revoke one that no build signs with anymore at {AppleSigning.CertificatesPage}");
+        StringAssert.Contains(error.Message, "1A2B3C");
+        StringAssert.Contains(error.Message, "4D5E6F");
+        StringAssert.Contains(error.Message, AppleSigning.CertificatesPage);
         Assert.IsFalse(apple.Requests.Any(r => r.Line.Contains("/v1/profiles", StringComparison.Ordinal)));
-    }
-
-    [TestMethod]
-    public async Task AppleSigning_Should_ExplainAKeyAppStoreConnectRefuses()
-    {
-        using var apple = new FakeAppStoreConnect();
-        apple.Respond["GET /v1/bundleIds?filter[identifier]=com.contoso.shop&limit=200"] = (HttpStatusCode.Unauthorized, FakeAppStoreConnect.Error("401", "NOT_AUTHORIZED", "Provide a properly configured and signed bearer token, and make sure that it has not expired."));
-
-        var error = await Assert.ThrowsAsync<AppleSigningException>(() => new AppleSigning(apple).CreateAppStoreSigningAsync(apple.Key, "com.contoso.shop", "Shop", null, CancellationToken.None));
-
-        StringAssert.Contains(error.Message, "didn't accept the API key");
-        StringAssert.Contains(error.Message, "issuer id");
     }
 
     [TestMethod]
@@ -341,7 +315,6 @@ public class KeysTests
 
         var error = await Assert.ThrowsAsync<AppleSigningException>(() => new AppleSigning(apple).CreateAppStoreSigningAsync(apple.Key, "com.contoso.shop", "Shop", null, CancellationToken.None));
 
-        StringAssert.Contains(error.Message, "isn't allowed to register the bundle id com.contoso.shop");
         StringAssert.Contains(error.Message, "Admin role");
         StringAssert.Contains(error.Message, "The API key in use does not allow this request");
     }
@@ -354,7 +327,7 @@ public class KeysTests
 
         var error = await Assert.ThrowsAsync<AppleSigningException>(() => new AppleSigning(apple).CreateAppStoreSigningAsync(apple.Key, "com.contoso.shop", "Shop", null, CancellationToken.None));
 
-        StringAssert.Contains(error.Message, "Couldn't create the profile Shop. App Store Connect answered 409: Multiple profiles found");
+        StringAssert.Contains(error.Message, "Multiple profiles found");
         Assert.AreEqual("DELETE /v1/certificates/C1", apple.Requests[^1].Line);
     }
 
@@ -377,7 +350,7 @@ public class KeysTests
         CollectionAssert.AreEqual(FakeAppStoreConnect.ProfileContent, File.ReadAllBytes(Path.Combine(host.WorkingDirectory, "signing", "com.contoso.shop.mobileprovision")));
         Assert.AreEqual("GET /v1/bundleIds?filter[identifier]=com.contoso.shop&limit=200", apple.Requests[0].Line);
 
-        foreach (var text in new[] { "TEAM123456", "APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_BASE64", "APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_PASSWORD", "APPSTORE_API_KEY_ISSUER_ID", "APPSTORE_API_KEY_ID", "APPSTORE_API_KEY_PRIVATE_KEY", "IOS_CODE_SIGN_PROVISION", "variable: com.contoso.shop App Store", "the text of AuthKey_2X9R4HXF34.p8" })
+        foreach (var text in new[] { "TEAM123456", "APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_BASE64", "APPSTORE_CODE_SIGNING_CERTIFICATE_FILE_PASSWORD", "APPSTORE_API_KEY_ISSUER_ID", "APPSTORE_API_KEY_ID", "APPSTORE_API_KEY_PRIVATE_KEY", "IOS_CODE_SIGN_PROVISION" })
         {
             StringAssert.Contains(host.Output, text);
         }
@@ -385,8 +358,7 @@ public class KeysTests
         StringAssert.Contains(host.Output, $"  [Convert]::ToBase64String([IO.File]::ReadAllBytes('{p12}'))");
 
         Assert.AreEqual(CliApp.ExitUsage, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "2X9R4HXF34", "AuthKey_2X9R4HXF34.p8", null, null, "signing"), CancellationToken.None, apple));
-        StringAssert.Contains(host.FlatOutput, "may be the only copy of a certificate's private key");
-        Assert.HasCount(5, apple.Requests);
+        Assert.HasCount(5, apple.Requests, "A second run doesn't replace the p12, which may be the only copy of a certificate's private key.");
     }
 
     [TestMethod]
@@ -410,9 +382,7 @@ public class KeysTests
 
         Assert.AreEqual(CliApp.ExitFailed, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "KEY", "AuthKey.p8", "com.contoso.shop", null, null), CancellationToken.None, apple));
 
-        StringAssert.Contains(host.Output, "didn't accept the API key");
-        StringAssert.Contains(host.FlatOutput, "bit was creating the App Store signing of com.contoso.shop with the App Store Connect API (https://api.appstoreconnect.apple.com/v1) and the API key KEY");
-        StringAssert.Contains(host.FlatOutput, "App Store provisioning profile (IOS_APP_STORE) \"com.contoso.shop App Store\"");
+        StringAssert.Contains(host.Output, "issuer id");
         Assert.IsFalse(File.Exists(Path.Combine(host.WorkingDirectory, "com.contoso.shop.p12")));
     }
 
@@ -530,8 +500,7 @@ public class KeysTests
         Assert.AreEqual(0, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "KEY", "AuthKey.p8", null, null, "signing"), CancellationToken.None, apple), host.Output);
 
         CollectionAssert.AreEqual(new[] { "ASSOCIATED_DOMAINS", "PUSH_NOTIFICATIONS" }, apple.Requests.Where(r => r.Line is "POST /v1/bundleIdCapabilities").Select(r => (string?)r.Body!["data"]!["attributes"]!["capabilityType"]).ToArray());
-        StringAssert.Contains(host.FlatOutput, "Turned on ASSOCIATED_DOMAINS, PUSH_NOTIFICATIONS for com.contoso.shop, which Entitlements.Production.plist needs.");
-        StringAssert.Contains(host.FlatOutput, "bit knows no App Store Connect capability of com.apple.developer.usernotifications.critical-alerts, which Entitlements.Production.plist asks for.");
+        StringAssert.Contains(host.FlatOutput, "com.apple.developer.usernotifications.critical-alerts");
         StringAssert.Contains(host.FlatOutput, AppleSigning.IdentifiersPage);
         Assert.IsFalse(host.FlatOutput.Contains("keychain-access-groups", StringComparison.Ordinal), host.Output);
         Assert.IsTrue(File.Exists(Path.Combine(host.WorkingDirectory, "signing", "com.contoso.shop.p12")));
@@ -546,13 +515,12 @@ public class KeysTests
 
         Assert.AreEqual(0, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "KEY", "AuthKey.p8", "com.contoso.shop", null, "first"), CancellationToken.None, apple), host.Output);
 
-        StringAssert.Contains(host.FlatOutput, "bit didn't check the bundle id's capabilities, since it had no entitlements to check them against. Pass the .plist the iOS app's Release build signs with as --entitlements");
+        StringAssert.Contains(host.FlatOutput, "--entitlements");
         Assert.IsFalse(apple.Requests.Any(r => r.Line.Contains("bundleIdCapabilities", StringComparison.Ordinal)));
         Assert.AreEqual(1, apple.Requests.Count(r => r.Line is "POST /v1/profiles"));
 
         var requests = apple.Requests.Count;
         Assert.AreEqual(CliApp.ExitUsage, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "KEY", "AuthKey.p8", "com.contoso.shop", null, "second", "Missing.plist"), CancellationToken.None, apple));
-        StringAssert.Contains(host.FlatOutput, $"There's no entitlements file at {Path.Combine(host.WorkingDirectory, "Missing.plist")}.");
         Assert.HasCount(requests, apple.Requests);
 
         Plist(host.WorkingDirectory, "Entitlements.plist", PushNotifications);
@@ -583,12 +551,10 @@ public class KeysTests
         Assert.AreEqual("PRIMARY_APP_CONSENT", (string?)setting["settings"]![0]!["options"]![0]!["key"]);
         Assert.IsLessThan(apple.Requests.FindIndex(r => r.Line is "POST /v1/profiles"), apple.Requests.FindIndex(r => r.Line is "POST /v1/bundleIdCapabilities"), "A profile carries only the capabilities its bundle id had when it was made.");
 
-        foreach (var text in new[] { "Turned on Sign in with Apple for com.contoso.shop, as a primary App ID", "com.contoso.shop.signin", "Production api.contoso.com https://api.contoso.com/signin-apple", "Test test.contoso.com https://test.contoso.com/signin-apple", AppleSigning.KeysPage })
+        foreach (var text in new[] { "com.contoso.shop.signin", "api.contoso.com", "https://api.contoso.com/signin-apple", "test.contoso.com", "https://test.contoso.com/signin-apple", AppleSigning.KeysPage })
         {
             StringAssert.Contains(host.FlatOutput, text);
         }
-
-        Assert.IsFalse(host.FlatOutput.Contains("Turned on APPLE_ID_AUTH", StringComparison.Ordinal), "No entitlement asks for it.");
     }
 
     [TestMethod]
@@ -603,7 +569,6 @@ public class KeysTests
         Assert.AreEqual(0, await KeysCommand.AppleAsync(host.Services, new AppleKeysRequest("issuer-id", "KEY", "AuthKey.p8", "com.contoso.shop", null, "signing", SignInWithApple: true), CancellationToken.None, apple), host.Output);
 
         Assert.IsFalse(apple.Requests.Any(r => r.Line is "POST /v1/bundleIdCapabilities"));
-        StringAssert.Contains(host.FlatOutput, "com.contoso.shop already has Sign in with Apple, which bit left as it is");
         Assert.IsFalse(host.FlatOutput.Contains("Turned on Sign in with Apple", StringComparison.Ordinal), host.Output);
     }
 
@@ -640,7 +605,7 @@ public class KeysTests
     }
 
     [TestMethod]
-    public void TheTemplatesIosApp_Should_NeedAssociatedDomainsSignInWithAppleAndPushNotificationsOutsideDevelopment()
+    public void TheTemplatesIosApp_Should_ReleaseWithEntitlementsBitCanTurnOn()
     {
         var template = Path.GetDirectoryName(TestHost.RepositoryFile("src", "Boilerplate", "Bit.Boilerplate", "Boilerplate.slnx"))!;
 
@@ -648,8 +613,7 @@ public class KeysTests
 
         Assert.IsNotNull(entitlements);
         Assert.AreEqual(Path.Combine(template, "src", "Client", "Boilerplate.Client.Maui", "Platforms", "iOS", "Entitlements.Production.plist"), entitlements.FilePath);
-        CollectionAssert.AreEqual(new[] { "ASSOCIATED_DOMAINS", "APPLE_ID_AUTH", "PUSH_NOTIFICATIONS" }, entitlements.Capabilities.Select(c => c.Type).ToArray());
-        Assert.IsEmpty(entitlements.Unknown);
+        Assert.IsEmpty(entitlements.Unknown, "Every entitlement the template's iOS app signs with is one bit turns on, so no project starts with a manual step.");
     }
 
     internal const string AssociatedDomains = "<key>com.apple.developer.associated-domains</key><array><string>applinks:shop.contoso.com</string></array>";

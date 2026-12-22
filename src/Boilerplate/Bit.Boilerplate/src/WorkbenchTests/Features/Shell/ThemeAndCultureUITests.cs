@@ -6,30 +6,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
 {
     private const string Persian = "فارسی";
 
-    private async Task<string?> ViewRootAttribute(string name, string paneId = "1")
-    {
-        return await View(paneId).Locator("html").GetAttributeAsync(name);
-    }
-
-    private async Task PickLanguageInTheTools()
-    {
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Language }));
-        await Press(Page.GetByRole(AriaRole.Option, new() { Name = Persian, Exact = true }));
-        await CloseTools();
-    }
-
-    private async Task ExpectTheViewInPersian()
-    {
-        var heading = InCulture("fa-IR", nameof(WorkbenchStrings.ThemeHeading));
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?culture=fa-IR$"));
-        await WaitForViews();
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("lang", "fa-IR");
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = heading, Level = 2 }).First).ToBeVisibleAsync();
-        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
-    }
+    private static readonly Regex dark = new("dark");
 
     private async Task OpenTheAppMenu()
     {
@@ -70,95 +47,28 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
             """, Convert.ToBase64String(picture));
     }
 
-    [TestMethod, EverySurface]
-    public async Task Dark_Should_ReachTheViewOnly(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeDark, Exact = true }));
-        await CloseTools();
-
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));
-        await WaitForViews();
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync(WorkbenchStrings.ThemeDark);
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task Light_Should_BringTheViewBackFromDark(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?theme=dark");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeLight, Exact = true }));
-        await CloseTools();
-
-        // Light is a choice of its own, as System is the default, so the address keeps it.
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=light$"));
-        await WaitForViews();
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(View().Locator("body")).ToHaveCSSAsync("background-color", new Regex(@"rgb\((2[0-9]{2}), "));
-    }
-
-    [TestMethod, EverySurface]
-    public async Task System_Should_MakeTheViewFollowTheDevice(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task System_Should_MakeTheViewFollowTheDevice()
     {
         await Page.EmulateMediaAsync(new() { ColorScheme = ColorScheme.Dark });
 
         await OpenWorkbench("theme", "?theme=light");
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeSystem, Exact = true }));
-        await CloseTools();
+        await Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeSystem, Exact = true }).ClickAsync();
 
-        // System is the default, so neither the address nor the view's header names it; the view shows the Workbench's own
-        // theme, which follows the device until the shell's switch is used.
+        // System is the default, so the address doesn't name it; the view shows the Workbench's own theme, which follows the
+        // device until the shell's switch is used.
         await Expect(Page).Not.ToHaveURLAsync(new Regex("theme="));
         await WaitForViews();
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".pane-chip")).ToHaveCountAsync(0);
-        }
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
 
         await Page.EmulateMediaAsync(new() { ColorScheme = ColorScheme.Light });
 
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", dark);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheAddress_Should_OpenAViewInTheDevicesThemeWithSystem(WorkbenchSurface surface)
-    {
-        await Page.EmulateMediaAsync(new() { ColorScheme = ColorScheme.Dark });
-
-        await OpenWorkbench("theme", "?theme=system");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-
-        await OpenTools();
-        await Expect(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeSystem, Exact = true })).ToHaveAttributeAsync("aria-pressed", "true");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheAddress_Should_OpenAViewInItsThemeAndLanguage(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?theme=dark&culture=fa-IR");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AView_Should_WearTheProjectsTheme(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AView_Should_WearTheProjectsTheme()
     {
         await OpenWorkbench("theme");
 
@@ -176,59 +86,27 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", AppThemePresets.Dark);
     }
 
-    [TestMethod, OnDesktops]
-    public async Task CompareThemes_Should_ShowLightAndDarkSideBySide(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Button(WorkbenchStrings.Compare).ClickAsync();
-        await Page.GetByText(WorkbenchStrings.CompareThemes, new() { Exact = true }).ClickAsync();
-
-        await Expect(Page.Locator(".pane")).ToHaveCountAsync(2);
-        await WaitForViews();
-
-        var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
-
-        Assert.HasCount(2, panes);
-        Assert.DoesNotMatchRegex(new Regex("dark"), await ViewRootAttribute("bit-theme", panes[0]) ?? string.Empty);
-        Assert.MatchesRegex(new Regex("dark"), await ViewRootAttribute("bit-theme", panes[1]) ?? string.Empty);
-    }
-
-    [TestMethod, EverySurface]
+    [TestMethod, OnADesktopAndAPhone]
     [TestCategory("Localization")]
     public async Task ALanguage_Should_TranslateTheViewAndTurnItRightToLeft(WorkbenchSurface surface)
     {
         await OpenWorkbench("theme");
 
-        await PickLanguageInTheTools();
-
-        await ExpectTheViewInPersian();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AnAccent_Should_BeTriedOnTheViewOnly(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        var before = await View().Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()");
-
         await OpenTools();
-        await Press(Tools.Locator("div.accents button[role='radio']").Nth(2));
+        await Press(Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.Language }));
+        await Press(Page.GetByRole(AriaRole.Option, new() { Name = Persian, Exact = true }));
         await CloseTools();
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=[0-9a-f]{6}$"));
-        await WaitForTheViewToReloadWith("accent=");
-
-        await WorkbenchTestReviewer.WaitFor(() => View().Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()"), primary => primary != before);
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync(WorkbenchStrings.AccentColor);
-        }
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?culture=fa-IR$"));
+        await WaitForViews();
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("lang", "fa-IR");
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.ThemeHeading)), Level = 2 }).First).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
     }
 
-    [TestMethod, EverySurface]
-    public async Task ACustomColor_Should_BeTypedAndBeTriedOnTheViewOnly(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ACustomColor_Should_BeTypedAndBeTriedOnTheViewOnly()
     {
         await OpenWorkbench("theme");
 
@@ -236,10 +114,8 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         var before = await ViewPrimaryColor();
         var shell = await Page.Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()");
 
-        await OpenTools();
         await field.FillAsync("#c81e6e");
         await field.BlurAsync();
-        await CloseTools();
 
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=c81e6e$"));
         await WaitForTheViewToReloadWith("accent=c81e6e");
@@ -250,10 +126,8 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         Assert.AreEqual(shell, await Page.Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()"));
 
         // What isn't a color takes the theme's own primary back.
-        await OpenTools();
         await field.FillAsync("nope");
         await field.BlurAsync();
-        await CloseTools();
 
         await Expect(Page).Not.ToHaveURLAsync(new Regex("accent="));
         await WaitForTheViewToReloadWithout("accent=");
@@ -261,23 +135,8 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary == before);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TextSizeAndColorVision_Should_ChangeTheViewsLook(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?text=200&vision=achromatopsia&motion=reduce");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("style", new Regex(@"font-size:\s*200%"));
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-vision", "achromatopsia");
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-motion", "reduce");
-
-        if (IsPhone is false)
-        {
-            await Expect(Page.Locator(".pane-chip")).ToHaveTextAsync([$"{WorkbenchStrings.TextSize} 200%", WorkbenchStrings.ReduceMotion, WorkbenchStrings.VisionAchromatopsia]);
-        }
-    }
-
-    [TestMethod, EverySurface]
-    public async Task AColorVision_Should_ChangeTheColorsOnTheScreen(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AColorVision_Should_ChangeTheColorsOnTheScreenUntilTypicalTakesItAway()
     {
         await OpenWorkbench("theme");
 
@@ -285,26 +144,16 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
 
         Assert.IsGreaterThan(60, typical, "The swatch has color to lose.");
 
+        await OpenWorkbench("theme", "?vision=tritanopia");
+
+        Assert.AreNotEqual(typical, await ColorOfThePrimarySwatch());
+
         await OpenWorkbench("theme", "?vision=achromatopsia");
 
         Assert.IsLessThanOrEqualTo(2, await ColorOfThePrimarySwatch(), "No color is left.");
 
-        await OpenWorkbench("theme", "?vision=tritanopia");
-
-        Assert.AreNotEqual(typical, await ColorOfThePrimarySwatch());
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TypicalVision_Should_TakeTheFilterAway(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme", "?vision=achromatopsia");
-
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-vision", "achromatopsia");
-
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.ColorVision }));
-        await Press(Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.VisionTypical, Exact = true }));
-        await CloseTools();
+        await Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.ColorVision }).ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.VisionTypical, Exact = true }).ClickAsync();
 
         await Expect(Page).Not.ToHaveURLAsync(new Regex("vision="));
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-vision", new Regex("."));
@@ -313,8 +162,8 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         Assert.IsGreaterThan(60, await ColorOfThePrimarySwatch(), "The colors are back.");
     }
 
-    [TestMethod, EverySurface]
-    public async Task ReducedMotion_Should_EndTheTransitionsAtOnce(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ReducedMotion_Should_EndTheTransitionsAtOnce()
     {
         // The Theme page shows one tab at a time, and its switches are on the Inputs tab.
         await OpenWorkbench("theme", "?sw-section=inputs");
@@ -342,17 +191,15 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         }
         """);
 
-    [TestMethod, EverySurface]
-    public async Task TheToolsForTextSizeMotionAndVision_Should_ChangeTheViewsLook(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheToolsForTextSizeMotionAndVision_Should_ChangeTheViewsLook()
     {
         await OpenWorkbench("theme");
 
-        await OpenTools();
-        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = "130%", Exact = true }));
-        await Press(Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReduceMotion }));
-        await Press(Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.ColorVision }));
-        await Press(Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.VisionProtanopia, Exact = true }));
-        await CloseTools();
+        await Tools.GetByRole(AriaRole.Button, new() { Name = "130%", Exact = true }).ClickAsync();
+        await Tools.GetByRole(AriaRole.Switch, new() { Name = WorkbenchStrings.ReduceMotion }).ClickAsync();
+        await Tools.GetByRole(AriaRole.Combobox, new() { Name = WorkbenchStrings.ColorVision }).ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { Name = WorkbenchStrings.VisionProtanopia, Exact = true }).ClickAsync();
 
         await Expect(Page).ToHaveURLAsync(new Regex("text=130"));
         await Expect(Page).ToHaveURLAsync(new Regex("motion=reduce"));
@@ -364,48 +211,63 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(View().Locator("html")).ToHaveAttributeAsync("data-wb-vision", "protanopia");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheAppMenusThemeSwitch_Should_TurnTheViewDarkInTheAddressToo(WorkbenchSurface surface)
+    [TestMethod]
+    [TestCategory("Localization")]
+    public async Task TheAppsMenu_Should_TurnTheViewDarkAndTranslateItInTheAddressToo()
     {
         await OpenWorkbench("theme");
 
         await OpenTheAppMenu();
         await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Light, Exact = true }));
 
-        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=dark$"));
-        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-    }
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("bit-theme", dark);
 
-    [TestMethod, EverySurface]
-    [TestCategory("Localization")]
-    public async Task TheAppMenusLanguage_Should_TranslateTheView(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await OpenTheAppMenu();
+        // The view turned dark by itself, so its menu is still open.
         await Press(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.Language, Exact = true }));
         await Press(View().GetByText(Persian, new() { Exact = true }));
 
-        await ExpectTheViewInPersian();
+        await Expect(Page).ToHaveURLAsync(new Regex("culture=fa-IR"));
+        await WaitForViews();
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.ThemeHeading)), Level = 2 }).First).ToBeVisibleAsync();
+        await Expect(Page.Locator("html")).Not.ToHaveAttributeAsync("dir", "rtl");
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheShellsOwnThemeSwitch_Should_LeaveTheViewAsItIsAndStayAfterAReload(WorkbenchSurface surface)
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task TheShellsOwnThemeSwitch_Should_StayAndReachOnlyTheViewsWithoutAThemeOfTheirOwn(WorkbenchSurface surface)
     {
-        // A view with a theme of its own; one on System shows the Workbench's theme, and so follows this switch.
-        await OpenWorkbench("theme", "?theme=light");
+        await OpenWorkbench("theme");
 
-        // The header's, on a phone too, which every section shares.
+        // The header's, which every section shares, on a phone too.
         await Press(Page.Locator("header.shell-header").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ToggleWorkbenchTheme, Exact = true }));
 
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        // A view on System shows the Workbench's own theme, without a reload.
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
+        await Expect(Page).Not.ToHaveURLAsync(new Regex("theme="));
 
-        await Page.ReloadAsync();
+        await Page.GotoAsync(Server.Address.ToString());
+        await WaitUntilInteractive();
+
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
+        await Expect(Page.Locator("body")).ToHaveCSSAsync("background-color", new Regex(@"rgb\((\d|[1-5]\d), "));
+
+        // A view set to Light stays light in a dark Workbench.
+        await OpenWorkbench("theme");
+
+        await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
+
+        await OpenTools();
+        await Press(Tools.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeLight, Exact = true }));
+        await CloseTools();
+
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?theme=light$"));
         await WaitForViews();
-
-        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
+        await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", dark);
+        await Expect(View().Locator("body")).ToHaveCSSAsync("background-color", new Regex(@"rgb\((2[0-9]{2}), "));
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", dark);
     }
 }

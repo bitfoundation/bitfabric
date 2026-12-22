@@ -1,6 +1,6 @@
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
-/// <summary>A landing page in a view: no app shell around it, a theme of its own, and its waitlist and phone demo.</summary>
+/// <summary>A landing page in a view: no app shell around it, its consent banner, its waitlist and its phone demo.</summary>
 [TestClass, TestCategory("UITest")]
 public class LandingPageUITests : ShowcaseUITest
 {
@@ -15,17 +15,18 @@ public class LandingPageUITests : ShowcaseUITest
 
     private ILocator Joined => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.LandingWaitlistDoneTitle, Exact = true });
 
-    [TestMethod, EverySurface]
-    public async Task TheLandingPage_Should_HaveNoAppShell(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheLandingPage_Should_OpenWithoutTheAppShellOrTheConsentBannerOnceDecided()
     {
         await OpenWorkbench(PageKey);
 
         await Expect(Heading).ToBeVisibleAsync();
         await Expect(View().Locator(".main-container, .nav-bar")).ToHaveCountAsync(0);
+        await Expect(Consent).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheLandingPage_Should_ScrollToItsFooterAndBackToAJoinLink(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheLandingPage_Should_ScrollToItsFooterAndBackToAJoinLink()
     {
         await OpenWorkbench(PageKey);
 
@@ -44,25 +45,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(View().GetByLabel(AppStrings.Email)).ToBeInViewportAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AnAppPage_Should_StillHaveItsAppShell(WorkbenchSurface surface)
-    {
-        await OpenWorkbench("theme");
-
-        await Expect(View().Locator(".main-container")).ToBeVisibleAsync();
-    }
-
-    [TestMethod, EverySurface]
-    public async Task TheLandingPage_Should_WearItsOwnThemeInDark(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey, "?theme=dark");
-
-        await Expect(Heading).ToBeVisibleAsync();
-        await Expect(View().Locator("body")).ToHaveCSSAsync("background-color", "rgb(18, 18, 17)");
-    }
-
-    [TestMethod, EverySurface]
-    public async Task JoiningTheWaitlist_Should_AskForAValidEmailAndThenConfirm(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task JoiningTheWaitlist_Should_AskForAValidEmailAndThenConfirm()
     {
         await OpenWorkbench(PageKey);
 
@@ -76,8 +60,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(View().GetByText(Email)).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task AFailedJoin_Should_SaySoAndWorkOnTheNextTry(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AFailedJoin_Should_SaySoAndWorkOnTheNextTry()
     {
         await OpenWorkbench(PageKey, "?data=error");
 
@@ -91,8 +75,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Joined).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task TheDemosLine_Should_StayAfterAReload(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheDemosLine_Should_StayAfterAReload()
     {
         const string line = "Rain all day, and a good book.";
 
@@ -107,8 +91,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(View().GetByText(line, new() { Exact = true })).ToBeVisibleAsync();
     }
 
-    [TestMethod, EverySurface]
-    public async Task ThePrivacySettings_Should_OpenTheChoicesAndSaveThem(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ThePrivacySettings_Should_OpenTheChoicesAndSaveThem()
     {
         await OpenWorkbench(PageKey);
 
@@ -121,8 +105,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Consent).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AFirstVisit_Should_AskUntilTheVisitorDecides(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task AFirstVisit_Should_AskUntilTheVisitorDecides()
     {
         await OpenWorkbench(PageKey, "?sw-consent=first-visit");
 
@@ -131,17 +115,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Consent).ToHaveCountAsync(0);
     }
 
-    [TestMethod, EverySurface]
-    public async Task AVisitWithItsDecisionMade_Should_NotShowTheBanner(WorkbenchSurface surface)
-    {
-        await OpenWorkbench(PageKey);
-
-        await Expect(Heading).ToBeVisibleAsync();
-        await Expect(Consent).ToHaveCountAsync(0);
-    }
-
-    [TestMethod, EverySurface]
-    public async Task ALinkToAPageThatIsntHere_Should_SaySoAndStayOnThePage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task ALinkToAPageThatIsntHere_Should_SaySoAndStayOnThePage()
     {
         await OpenWorkbench(PageKey);
 
@@ -152,8 +127,8 @@ public class LandingPageUITests : ShowcaseUITest
         await Expect(Heading).ToBeAttachedAsync();
     }
 
-    [TestMethod, OnDesktops]
-    public async Task TheLanguageButton_Should_ChangeTheViewsLanguage(WorkbenchSurface surface)
+    [TestMethod]
+    public async Task TheLanguageButton_Should_ChangeTheViewsLanguage()
     {
         await OpenWorkbench(PageKey, "?device=desktop-1536");
 

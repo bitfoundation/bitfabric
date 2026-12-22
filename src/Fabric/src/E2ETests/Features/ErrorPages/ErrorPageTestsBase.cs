@@ -1,8 +1,8 @@
 namespace Bit.Fabric.E2ETests.Features.ErrorPages;
 
 /// <summary>
-/// NotFoundPage and NotAuthorizedPage as the app reaches them from inside, by its own navigation; the Web, Windows and
-/// Android classes deriving from this decide where it runs.
+/// NotFoundPage and NotAuthorizedPage as the installed app reaches them by its own navigation; the Windows and Android
+/// classes deriving from this decide where it runs.
 /// </summary>
 public abstract class ErrorPageTestsBase : AppTestBase
 {

@@ -14,7 +14,7 @@ namespace Boilerplate.Tests.Features.Products;
 public class ProductPageTests : AppPageTest
 {
     [TestMethod]
-    public async Task ProductPage_Should_ShowTheServersProduct_AndLeadToSimilarProducts()
+    public async Task ProductPage_Should_ShowTheServersProduct_LeadToSimilarOnes_AndKeepBuyInReach()
     {
         var cancellationToken = TestContext.CancellationToken;
 
@@ -57,22 +57,16 @@ public class ProductPageTests : AppPageTest
         }
 
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = similarName, Level = 2, Exact = true })).ToBeVisibleAsync();
-    }
 
-    /// <summary>
-    /// On a phone Buy stays at the bottom of the screen, clear of the bottom bar and the AI chat's button, wherever the
-    /// page is scrolled to: a shopper reading the reviews buys without scrolling back up.
-    /// </summary>
-    [TestMethod]
-    public async Task Buy_Should_StayInReach_OnAPhone()
-    {
-        var cancellationToken = TestContext.CancellationToken;
+        // ---- A number no product has shows the not-found page, without Buy ----
+        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(777777)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
+        await Page.WaitForBlazorInteractive();
 
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(cancellationToken);
+        await Expect(Page.GetByText(AppStrings.NotFoundText)).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true })).ToHaveCountAsync(0);
 
-        var (product, _) = await AddProductWithAPicture(server);
-
+        // ---- On a phone Buy stays in view, clear of the bottom bar and the AI chat's button, wherever the page is scrolled to ----
         await Page.SetViewportSizeAsync(390, 844);
         await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(product.ShortId)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
         await Page.WaitForBlazorInteractive();
@@ -140,63 +134,6 @@ public class ProductPageTests : AppPageTest
     //#endif
 
     /// <summary>
-    /// In Persian the app draws 0-9 as Persian digits (See _rtl-fonts.scss), which suits a price but not a name the store
-    /// typed: "BMW X3 SAV" read "BMW X۳ SAV" on its page.
-    /// </summary>
-    [TestMethod]
-    public async Task TheProductsName_Should_KeepTheDigitsItWasTypedWith_InPersian()
-    {
-        if (CultureInfoManager.InvariantGlobalization)
-        {
-            Assert.Inconclusive("The app runs in one language only.");
-        }
-
-        var cancellationToken = TestContext.CancellationToken;
-        const string name = "BMW X3 SAV";
-
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(cancellationToken);
-
-        int shortId;
-        await using (var scope = server.ApiApp.Services.CreateAsyncScope())
-        {
-            shortId = await scope.ServiceProvider.GetRequiredService<AppDbContext>().Products.IgnoreQueryFilters()
-                //#if (multitenant == true)
-                .Where(p => p.TenantId == TenantConfiguration.FallbackTenantId)
-                //#endif
-                .Where(p => p.Name == name)
-                .Select(p => p.ShortId)
-                .FirstAsync(cancellationToken);
-        }
-
-        await Page.GotoAsync(new Uri(server.WebAppAddress, $"fa-IR{PageUrls.Product}/{shortId}").ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        var heading = Page.GetByRole(AriaRole.Heading, new() { Name = name, Level = 2, Exact = true });
-        await Expect(heading).ToBeVisibleAsync();
-
-        Assert.IsTrue(await heading.EvaluateAsync<bool>("element => element.closest('.app-latin-digits') !== null"), "The product's name isn't in app-latin-digits.");
-        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(heading), "The product's name is drawn with Persian digits.");
-        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.GetByRole(AriaRole.Heading, new() { Level = 1 }).First), "The page's title draws the name with Persian digits.");
-        Assert.AreNotEqual(PersianDigitsFont, await FirstFont(Page.Locator(".top-bar .app-bar-title").First), "The top bar's title, which shows the name once it scrolls away, draws it with Persian digits.");
-        Assert.AreEqual(PersianDigitsFont, await FirstFont(Page.Locator(".info .price")), "The price no longer shows the page's own digits, so the page proves nothing.");
-    }
-
-    [TestMethod]
-    public async Task AnUnknownProduct_Should_ShowTheNotFoundPage()
-    {
-        await using var server = new AppTestServer(Context);
-        await server.Build().Start(TestContext.CancellationToken);
-
-        await Page.GotoAsync(new Uri(server.WebAppAddress, ProductUrl(777777)).ToString(), new() { WaitUntil = WaitUntilState.NetworkIdle });
-        await Page.WaitForBlazorInteractive();
-
-        await Expect(Page.GetByText(AppStrings.NotFoundText)).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = AppStrings.BackToHome })).ToBeVisibleAsync();
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = AppStrings.Buy, Exact = true })).ToHaveCountAsync(0);
-    }
-
-    /// <summary>
     /// A product of its own, in the sample catalogue's first category, so it has products of its category and similar ones.
     /// Its price and alt text are its own too: the other tests' products show up in its lists.
     /// </summary>
@@ -242,10 +179,4 @@ public class ProductPageTests : AppPageTest
     }
 
     private static string ProductUrl(int shortId) => CultureInfoManager.InvariantGlobalization ? $"{PageUrls.Product}/{shortId}" : $"en-US{PageUrls.Product}/{shortId}";
-
-    private const string PersianDigitsFont = "Vazirmatn FD Digits";
-
-    /// <summary>The first font of the element's font-family, which draws 0-9 whenever it has them.</summary>
-    private static async Task<string> FirstFont(ILocator element) =>
-        (await element.EvaluateAsync<string>("element => getComputedStyle(element).fontFamily")).Split(',')[0].Trim().Trim('"', '\'');
 }
