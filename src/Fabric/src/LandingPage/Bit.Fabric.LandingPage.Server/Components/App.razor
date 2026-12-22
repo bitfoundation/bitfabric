@@ -114,14 +114,22 @@
         if (renderMode is InteractiveAutoRenderMode)
         {
             @* Without its blazor-resource-hash keys, Blazor Auto runs a visit on Blazor Server. Before every start of a device
-               LandingClientCoordinator found too slow for WebAssembly they are set aside under the same names with .bak, since
-               the download Auto still runs on such a visit writes them back. The error card's Reload puts them back and
-               removes the device's mark, so the load it asks for starts on WebAssembly (See landing.js). *@
+               LandingClientCoordinator found too slow for WebAssembly, or whose browser can't run it, they are set aside under
+               the same names with .bak, since the download Auto still runs on such a visit writes them back. The error card's
+               Reload puts them back and removes the device's mark, so the load it asks for starts on WebAssembly (See landing.js). *@
             <script>
                 (() => {
                     const start = Blazor.start;
+                    @* What .NET's WebAssembly runtime needs of a browser, asked with the same small modules as its own dotnet.js *@
+                    const canRunWebAssembly = () => typeof WebAssembly === 'object' && [
+                        @* SIMD *@
+                        [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11],
+                        @* Exception handling with exnref: Chrome and Edge 137, Firefox 131, Safari 18.4 *@
+                        [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 16, 1, 14, 0, 2, 105, 31, 64, 1, 3, 0, 0, 11, 0, 11, 26, 11],
+                    ].every(module => WebAssembly.validate(new Uint8Array(module)));
+
                     Blazor.start = options => {
-                        if (localStorage.getItem('@LandingClientCoordinator.StayOnBlazorServerKey')) {
+                        if (localStorage.getItem('@LandingClientCoordinator.StayOnBlazorServerKey') || canRunWebAssembly() === false) {
                             Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
                                 localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
                                 localStorage.removeItem(k);

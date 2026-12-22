@@ -46,6 +46,35 @@ public class SlowDeviceTests
     }
 
     /// <summary>
+    /// A browser without a WebAssembly feature .NET's runtime needs, such as Safari 17 or Chrome 109, stays on Blazor Server too
+    /// (See App.razor). This one has every feature and is made to say it has none.
+    /// </summary>
+    [TestMethod]
+    public async Task ABrowserThatCantRunWebAssembly_Should_StayOnBlazorServer()
+    {
+        using var circuits = new SemaphoreSlim(0);
+        await using var landing = await new LandingTestServer().Start(
+            before: builder => builder.Configuration["WebAppRender:BlazorMode"] = "BlazorAuto",
+            after: services => services.AddSingleton<CircuitHandler>(new CircuitCounter(circuits)));
+
+        using var playwright = await Microsoft.Playwright.Playwright.CreateAsync();
+        await using var chromium = await playwright.Chromium.LaunchAsync();
+        var page = await chromium.NewPageAsync();
+        await page.AddInitScriptAsync("WebAssembly.validate = () => false;");
+
+        foreach (var visit in new[] { 1, 2, 3 })
+        {
+            await page.GotoAsync(new Uri(landing.Address, LandingSites.All[0].Path).ToString());
+            Assert.IsTrue(await circuits.WaitAsync(TimeSpan.FromMinutes(1), TestContext.CancellationToken), $"Visit {visit} runs on a circuit.");
+            await page.WaitForFunctionAsync("() => localStorage.getItem('blazor-resource-hash') !== null", null,
+                new Microsoft.Playwright.PageWaitForFunctionOptions { Timeout = (float)TimeSpan.FromMinutes(2).TotalMilliseconds });
+
+            // The mark of a slow device keeps it on Blazor Server too, and the machine running the test can be that slow.
+            await page.EvaluateAsync($"() => localStorage.removeItem('{LandingClientCoordinator.StayOnBlazorServerKey}')");
+        }
+    }
+
+    /// <summary>
     /// A device kept on Blazor Server whose circuit can't start, as when the server is out of reach, gets the error card. Its
     /// Reload puts the keys App.razor set aside back and removes the device's mark, and the page starts on WebAssembly, which
     /// needs no circuit (See landing.js). The test refuses every connection of a circuit; only its negotiation reaches the server.

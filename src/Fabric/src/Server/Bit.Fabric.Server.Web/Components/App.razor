@@ -146,59 +146,6 @@
             <AppReconnectIndicator />
         }
         <Script Src="_framework/bit.blazor.web.es2019.js" autostart="false"></Script>
-        if (CultureInfoManager.InvariantGlobalization is false)
-        {
-            @* [mirror] the culture the app starts in - keep in sync with: src/Client/Bit.Fabric.Client.Web/wwwroot/index.html
-               Bswup calls Blazor.start itself, so the culture is added to its options here, and the browser downloads only
-               that culture's ICU data (See CultureService.IsCultureDataLoaded). It is read from the address and the culture
-               cookie the way Client.Web's Program.cs reads it, rather than rendered here, since the service worker and a
-               shared cache serve this page whichever culture it was rendered in.
-               A circuit is told the same culture: its WebSocket request carries no culture in its path and no Referer, and
-               would run in whatever the culture cookie or the browser languages say, which a page served for a shared cache
-               never sets. QueryStringRequestCultureProvider reads it (See UseLocalization). *@
-            <Script>
-                (() => {
-                    const start = Blazor.start;
-                    const cultures = [@((MarkupString)string.Join(", ", CultureInfoManager.SupportedCultures.Select(sc => $"'{sc.Culture.Name}'")))];
-                    const supported = name => cultures.find(c => c.toLowerCase() === name?.toLowerCase());
-                    Blazor.start = options => {
-                        const url = new URL(location.href);
-                        const fromCookie = () => {
-                            const cookie = document.cookie.split('; ').find(c => c.startsWith('.AspNetCore.Culture='));
-                            try { return decodeURIComponent(cookie?.slice(cookie.indexOf('=') + 1) ?? '').split('|uic=')[1]; } catch { }
-                        };
-                        const culture = supported(url.searchParams.get('culture')) ?? supported(url.pathname.split('/')[1]) ?? supported(fromCookie());
-                        return start(culture ? {
-                            ...options,
-                            circuit: { ...options?.circuit, configureSignalR: builder => { options?.circuit?.configureSignalR?.(builder); builder.withUrl(`_blazor?culture=${culture}`); } },
-                            webAssembly: { ...options?.webAssembly, applicationCulture: culture }
-                        } : options);
-                    };
-                })();
-            </Script>
-        }
-        if (renderMode is InteractiveAutoRenderMode)
-        {
-            @* Without its blazor-resource-hash keys (blazor-resource-hash and blazor-resource-hash:<assembly>), Blazor Auto runs a
-               visit on Blazor Server. Before every start of a device AppClientCoordinator found too slow for WebAssembly they are
-               set aside under the same names with .bak, since the download Auto still runs on such a visit writes them back.
-               The error card's Reload puts them back and removes the device's mark, so the load it asks for starts on
-               WebAssembly, as the circuit couldn't start (See reconnect.ts). *@
-            <Script>
-                (() => {
-                    const start = Blazor.start;
-                    Blazor.start = options => {
-                        if (localStorage.getItem('@AppClientCoordinator.StayOnBlazorServerKey')) {
-                            Object.keys(localStorage).filter(k => k.startsWith('blazor-resource-hash') && k.endsWith('.bak') === false).forEach(k => {
-                                localStorage.setItem(`${k}.bak`, localStorage.getItem(k));
-                                localStorage.removeItem(k);
-                            });
-                        }
-                        return start(options);
-                    };
-                })();
-            </Script>
-        }
         @* The values saved on the App settings page, which the WebAssembly app reads as it starts (See SavedAppSettingsService.Load). *@
         <Script>@((MarkupString)SavedClientValuesScript())</Script>
         <Script Src="_content/Bit.Bswup/bit-bswup.js" sw="@($"service-worker.js?host=server-web-project&mode={serverWebSettings.WebAppRender.ServiceWorkerMode}")" blazorScript="_framework/bit.blazor.web.es2019.js" updateInterval="60" updateOnVisibility="true"></Script>
@@ -206,7 +153,8 @@
         <AppBswupProgressBar />
         <Script Src="_content/Bit.Butil/bit-butil.js"></Script>
         <Script Src="_content/Bit.BlazorUI/scripts/bit.blazorui.js"></Script>
-        <Script Src="_content/Bit.Fabric.Client.Core/scripts/app.js"></Script>
+        @* Its blazorStart.ts sets the culture the app starts in and keeps a visit Blazor Auto shouldn't run on WebAssembly on Blazor Server. *@
+        <Script Src="_content/Bit.Fabric.Client.Core/scripts/app.js" data-cultures="@(CultureInfoManager.InvariantGlobalization ? null : string.Join(',', CultureInfoManager.SupportedCultures.Select(sc => sc.Culture.Name)))" data-blazor-auto="@(renderMode is InteractiveAutoRenderMode)"></Script>
         <Script Src="_content/Bit.BlazorUI.Extras/scripts/bit.blazorui.extras.js"></Script>
         <Script Src="_content/Bit.BlazorUI.AI/scripts/bit.blazorui.ai.js"></Script>
         @* Blazor Auto's download on a first visit leaves out these, which only starting WebAssembly fetches. Prefetched under the

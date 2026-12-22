@@ -6,7 +6,7 @@
         <InvariantTimezone>false</InvariantTimezone>
         <BlazorWebAssemblyPreserveCollationData>false</BlazorWebAssemblyPreserveCollationData>
         <!-- The browser downloads only the ICU data of the culture the app starts in (icudt_EFIGS.dat, icudt_CJK.dat or icudt_no_CJK.dat),
-             which App.razor and index.html pass to Blazor.start (See CultureService.IsCultureDataLoaded) -->
+             which blazorStart.ts passes to Blazor.start (See CultureService.IsCultureDataLoaded) -->
         <BlazorWebAssemblyLoadAllGlobalizationData>false</BlazorWebAssemblyLoadAllGlobalizationData>
         <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
         <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>

@@ -284,8 +284,8 @@ deployment; the response cache isn't, so settle it here even when prerendering s
 <!--#endif-->
 - The landing page (`src/LandingPage`), when the user deploys it, runs as Blazor Auto (`WebAppRender:BlazorMode` in its
   settings): a first visit runs on a Blazor Server circuit while the browser downloads the site, and later visits run
-  in the browser, except on a device too slow for WebAssembly, which stays on the server. It is always prerendered,
-  since being found is what it is for. The keys its circuits start with are on a volume of its own, so a deployment
+  in the browser, except on a device too slow for WebAssembly or in a browser that can't run it, where they stay on the
+  server. It is always prerendered, since being found is what it is for. The keys its circuits start with are on a volume of its own, so a deployment
   keeps them.
 <!--#if (cloudflare == true)-->
   Its pages set no cookies and a short shared cache lifetime, so the cache rule of section 8 serves them from the edge.

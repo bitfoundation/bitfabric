@@ -161,11 +161,11 @@ document.addEventListener('components-reconnect-state-changed', event => {
     }
 }, true);
 
-/** AppClientCoordinator.StayOnBlazorServerKey, the mark of a device too slow for WebAssembly, which App.razor reads before each start. */
-const stayOnBlazorServerKey = 'stay-on-blazor-server';
+/** AppClientCoordinator.StayOnBlazorServerKey, the mark of a device too slow for WebAssembly, which blazorStart.ts reads before each start. */
+export const stayOnBlazorServerKey = 'stay-on-blazor-server';
 
-/** What App.razor adds to the blazor-resource-hash keys it sets aside on a device kept on Blazor Server. */
-const setAsideSuffix = '.bak';
+/** What blazorStart.ts adds to the blazor-resource-hash keys it sets aside on a device kept on Blazor Server. */
+export const setAsideSuffix = '.bak';
 
 /**
  * The error card's Reload, for a page whose circuit can't start: the server is out of reach, or the page the service
@@ -177,7 +177,7 @@ const setAsideSuffix = '.bak';
  * read it, and StatusPageNotice, which asks the app's status page on another server, can tell them about the outage.
  *
  * Blazor Auto starts WebAssembly when the browser holds the app's hash under keys starting with blazor-resource-hash,
- * which App.razor sets aside on a device kept on Blazor Server: this puts them back and removes the device's mark, which
+ * which blazorStart.ts sets aside on a device kept on Blazor Server: this puts them back and removes the device's mark, which
  * AppClientCoordinator sets again on that load if the device is still too slow. Without any key, the browser has never
  * downloaded the WebAssembly app, and it only reloads.
  */
