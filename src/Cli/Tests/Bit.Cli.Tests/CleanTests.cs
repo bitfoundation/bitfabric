@@ -122,7 +122,7 @@ public class CleanTests
         await GitAsync(folder, "commit", "-m", "First");
 
         string[] gone = ["web/node_modules/react/index.js", "web/dist/index.html", "service/target/service.jar", "tools/__pycache__/seed.pyc", "build/tool/bin/tool.dll", "apps/Contoso/site.css", "scratch/app/node_modules/react/index.js"];
-        string[] kept = ["web/config.local.js", "web/brand.css", "build/release.sh", "web/new-page.js", "scratch/dist/notes.txt", "scratch/app/package.json", "out/clone/.git", "out/clone/new.cs"];
+        string[] kept = ["web/config.local.js", "web/brand.css", "build/release.sh", "web/new-page.js", "scratch/dist/notes.txt", "scratch/app/package.json", "out/clone/.git", "out/clone/new.cs", "docs/dist/.git", "docs/dist/index.html"];
 
         foreach (var path in gone.Concat(kept))
         {
@@ -130,11 +130,29 @@ public class CleanTests
         }
 
         Directory.CreateDirectory(Path.Combine(folder, "web", "empty", "deeper"));
+        Directory.CreateDirectory(Path.Combine(folder, "libs", "theme"));
+        await GitAsync(folder, "update-index", "--add", "--cacheinfo", "160000,1234567890123456789012345678901234567890,libs/theme");
 
         Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
 
         CollectionAssert.AreEqual(Array.Empty<string>(), gone.Append("web/empty").Append("service").Where(path => Path.Exists(Path.Combine(folder, path))).ToArray(), "Still there.");
-        CollectionAssert.AreEqual(Array.Empty<string>(), kept.Where(path => Path.Exists(Path.Combine(folder, path)) is false).ToArray(), "Deleted.");
+        CollectionAssert.AreEqual(Array.Empty<string>(), kept.Append("libs/theme").Where(path => Path.Exists(Path.Combine(folder, path)) is false).ToArray(), "Deleted.");
+    }
+
+    [TestMethod]
+    public async Task Clean_Should_DeleteNothingInARepositoryWhereGitDoesntAnswer()
+    {
+        using var host = new TestHost(HostOs.Linux);
+        var folder = CreateProject(host);
+        Write(folder, ".git/HEAD", "ref: refs/heads/main");
+        Write(folder, "web/package.json", "{}");
+        Write(folder, "web/node_modules/react/index.js", "");
+        host.Runner.On("git", "check-ignore", 128, "");
+
+        Assert.AreEqual(CliApp.ExitOk, await host.RunAsync("clean", folder), host.Output);
+
+        Assert.IsTrue(File.Exists(Path.Combine(folder, "web", "node_modules", "react", "index.js")));
+        StringAssert.Contains(host.FlatOutput, "git didn't answer");
     }
 
     [TestMethod]

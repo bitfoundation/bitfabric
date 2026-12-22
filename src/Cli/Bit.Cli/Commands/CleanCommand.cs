@@ -39,7 +39,7 @@ public static class CleanCommand
             var stoppedBuilds = await ProjectProcesses.StopAsync(cli, steps, folder, "the folder's files", cancellationToken);
 
             var found = ProjectCleaner.Find(folder);
-            var (outputs, inGit, gitSaid) = await ProjectCleaner.ChooseAsync(cli, folder, found, cancellationToken);
+            var (outputs, submodules, gitSaid) = await ProjectCleaner.ChooseAsync(cli, folder, found, cancellationToken);
 
             if (gitSaid is not null && outputs.Count < found.Count)
             {
@@ -67,7 +67,7 @@ public static class CleanCommand
                     }
                 }
 
-                var emptyFolders = inGit ? ProjectCleaner.DeleteEmptyFolders(folder) : 0;
+                var emptyFolders = submodules is null ? 0 : ProjectCleaner.DeleteEmptyFolders(folder, submodules);
                 var done = deletion.Deleted.Count == 0 && emptyFolders == 0 ? null : $"{ProjectCleaner.Size(deletion.Bytes)}: {ProjectCleaner.Describe(deletion.Deleted, emptyFolders)}";
 
                 return Task.FromResult(deletion.Failures.Count == 0
