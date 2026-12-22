@@ -458,9 +458,11 @@ public class PageTests
         foreach (var file in new[] { "robots.txt", "sitemap.xml", "llms.txt" })
         {
             using var first = await GetFrom(cachedClient, "one.example.com", file);
+            using var second = await GetFrom(cachedClient, "one.example.com", file);
             using var otherHost = await GetFrom(cachedClient, "two.example.com", file);
 
             Assert.AreEqual(HttpStatusCode.OK, first.StatusCode);
+            Assert.IsTrue(second.Headers.Age.HasValue, $"{file} should come from the output cache the second time, or nothing here is tested.");
             Assert.Contains("two.example.com", await otherHost.Content.ReadAsStringAsync(), file);
         }
     }

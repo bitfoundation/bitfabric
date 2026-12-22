@@ -587,7 +587,7 @@ public class TelemetryTests
     }
 
     [TestMethod]
-    public async Task TheRootSpan_Should_BeARequestWithTheMachineFacts()
+    public async Task TheRootSpan_Should_BeARequestTheUsersErrorIdFinds()
     {
         using var host = new TestHost();
         using var trace = Trace(sampled: true);

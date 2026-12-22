@@ -420,7 +420,8 @@ public class ProjectStepTests
 
         Assert.AreEqual(StepStatus.Succeeded, result.Status, result.Detail);
         var aspire = host.Runner.Calls.Where(c => c.FileName is "aspire").Select(c => string.Join(' ', c.Arguments.Take(2))).ToList();
-        CollectionAssert.IsSubsetOf(new[] { "start --apphost", "wait serverweb", "wait serverapi" }, aspire, string.Join(Environment.NewLine, aspire));
+        CollectionAssert.AreEqual(new[] { "start --apphost", "wait serverweb", "wait serverapi", "stop --apphost" },
+            aspire.Where(call => call is "start --apphost" or "wait serverweb" or "wait serverapi" or "stop --apphost").ToArray(), string.Join(Environment.NewLine, aspire));
         Assert.AreEqual("stop --apphost", aspire[^1]);
     }
 

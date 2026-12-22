@@ -42,7 +42,7 @@ public partial class ProjectMonitoringTests
         var name = rename.Changes.Single();
         Assert.AreEqual(("Name", "Customer app", "Contoso"), (name.Field, name.Before, name.After));
 
-        Assert.DoesNotContain(row => row.ItemType is AuditItemType.AlertRoute && row.Action is AuditAction.Updated && row.ItemId != webhookRoute.Id.ToString(), mine, "A route nobody touched wrote a row.");
+        Assert.DoesNotContain(row => row.ItemType is AuditItemType.AlertRoute && row.Action is not AuditAction.Created && row.ItemId != webhookRoute.Id.ToString(), mine, "A route nobody touched wrote a row past its creation.");
 
         var webhook = mine.Where(row => row.ItemType is AuditItemType.AlertRoute && row.ItemId == webhookRoute.Id.ToString()).ToArray();
         Assert.AreSequenceEqual(new[] { AuditAction.Updated, AuditAction.Created }, webhook.Select(row => row.Action).ToArray());
