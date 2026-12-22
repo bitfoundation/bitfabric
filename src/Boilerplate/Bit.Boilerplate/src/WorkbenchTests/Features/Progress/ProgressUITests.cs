@@ -1,4 +1,3 @@
-using Boilerplate.WorkbenchTests.Features.Showcases;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.DependencyInjection;
 

@@ -1,5 +1,4 @@
 using Boilerplate.WorkbenchTests.Features.Review;
-using Boilerplate.WorkbenchTests.Features.Showcases;
 
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 

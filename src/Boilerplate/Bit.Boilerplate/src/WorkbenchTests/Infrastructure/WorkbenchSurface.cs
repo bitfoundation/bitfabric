@@ -38,5 +38,8 @@ public sealed class OnPhonesAttribute() : SurfacesAttribute(WorkbenchSurface.Pho
 /// <summary>A feature only dev mode has, on either screen.</summary>
 public sealed class WithAnAgentAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.PhoneWithAgent);
 
+/// <summary>What a finger or a phone's shell does differently from a mouse and a desktop's, like a double tap or a drag on a map.</summary>
+public sealed class OnADesktopAndAPhoneAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.PhoneWithAgent);
+
 /// <summary>What a copy without an agent does instead, on either screen.</summary>
 public sealed class WithoutAnAgentAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithoutAgent, WorkbenchSurface.PhoneWithoutAgent);

@@ -1,11 +1,5 @@
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
-/// <summary>
-/// What a finger does differently from a mouse, like a double tap or a drag on a map. A showcase draws the same with an agent or
-/// without one, so the rest of its tests run once, on a desktop with an agent.
-/// </summary>
-public sealed class OnADesktopAndAPhoneAttribute() : SurfacesAttribute(WorkbenchSurface.DesktopWithAgent, WorkbenchSurface.PhoneWithAgent);
-
 /// <summary>What the tests of the showcase pages share: a reload of the view, the tools, the view's own controls and a drag.</summary>
 public abstract class ShowcaseUITest : WorkbenchPageTest
 {
