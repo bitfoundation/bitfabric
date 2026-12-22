@@ -5,16 +5,16 @@ namespace Boilerplate.WorkbenchTests.Features.Showcases;
 [TestClass, TestCategory("UITest")]
 public class EveryShowcaseUITests : ShowcaseUITest
 {
-    /// <summary>Each page with the resource key of a text that shows when it has opened.</summary>
-    private static readonly (string Key, string TextKey)[] pages =
+    /// <summary>Each page with a Persian text that shows when it has opened.</summary>
+    private static readonly (string Key, string Text)[] pages =
     [
-        ("theme", nameof(WorkbenchStrings.ThemeHeading)),
+        ("theme", InCulture("fa-IR", nameof(WorkbenchStrings.ThemeHeading))),
         //#if (IsInsideProjectTemplate == true)
-        ("buildings", nameof(WorkbenchStrings.BuildingsHeading)),
-        ("shifts", nameof(WorkbenchStrings.ShiftsHeading)),
+        ("buildings", InCulture("fa-IR", nameof(WorkbenchStrings.BuildingsHeading))),
+        ("shifts", InCulture("fa-IR", nameof(WorkbenchStrings.ShiftsHeading))),
         //#endif
-        ("assistant", nameof(WorkbenchStrings.AssistantWelcomeTitle)),
-        ("landing-minimal", nameof(WorkbenchStrings.NotchHeroTitle))
+        ("assistant", InCulture("fa-IR", nameof(WorkbenchStrings.AssistantWelcomeTitle))),
+        ("landing-minimal", InCulture<MinimalStrings>("fa-IR", nameof(MinimalStrings.HeroTitle)))
     ];
 
     [TestMethod]
@@ -36,13 +36,13 @@ public class EveryShowcaseUITests : ShowcaseUITest
     [TestCategory("Localization")]
     public async Task EveryPage_Should_TurnRightToLeftAndDarkAndStillFit()
     {
-        foreach (var (page, textKey) in pages)
+        foreach (var (page, text) in pages)
         {
             await OpenWorkbench(page, "?culture=fa-IR&theme=dark");
 
             await Expect(View().Locator("html")).ToHaveAttributeAsync("dir", "rtl");
             await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-            await Expect(View().GetByText(InCulture("fa-IR", textKey)).Locator("visible=true").First).ToBeVisibleAsync();
+            await Expect(View().GetByText(text).Locator("visible=true").First).ToBeVisibleAsync();
 
             await ExpectNoSidewaysScroll();
         }

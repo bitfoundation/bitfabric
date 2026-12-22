@@ -4,7 +4,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: var(--lp-inset-top);
     background: color-mix(in oklab, var(--lp-bg) 86%, transparent);
     border-bottom: 1px solid color-mix(in oklab, var(--lp-line) 70%, transparent);
     backdrop-filter: saturate(1.4) blur(14px);

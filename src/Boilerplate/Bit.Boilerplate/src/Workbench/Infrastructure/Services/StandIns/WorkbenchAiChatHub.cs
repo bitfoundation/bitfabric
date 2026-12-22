@@ -23,14 +23,9 @@ public class WorkbenchAiChatHub(IStringLocalizer<WorkbenchStrings> localizer, IS
 
         yield return new BitAiMessageStartedEvent();
 
-        await Task.Delay(700, cancellationToken);
-
-        for (var index = 0; index < answer.Length;)
+        await foreach (var piece in WorkbenchSampleAnswer.Stream(answer, cancellationToken))
         {
-            var length = Math.Min(answer.Length - index, Random.Shared.Next(2, 7));
-            yield return new BitAiTextDeltaEvent(answer.Substring(index, length));
-            index += length;
-            await Task.Delay(Random.Shared.Next(10, 28), cancellationToken);
+            yield return piece;
         }
 
         yield return new BitAiFollowUpsEvent(followUps);

@@ -2734,164 +2734,11 @@
     <data name="TourCaption" xml:space="preserve">
         <value>Hvert salg, live</value>
     </data>
-    <data name="NotchNavJoin" xml:space="preserve">
-        <value>Skriv dig på ventelisten</value>
-    </data>
-    <data name="NotchHeroKicker" xml:space="preserve">
-        <value>Foråret 2027, på iPhone og Android</value>
-    </data>
-    <data name="NotchHeroTitle" xml:space="preserve">
-        <value>Én linje om dagen. Et år, du kan læse på et minut.</value>
-    </data>
-    <data name="NotchHeroLede" xml:space="preserve">
-        <value>Notch er en dagbog med én regel: en enkelt linje hver dag, højst 140 tegn. Ingen spørgsmål at besvare, ingen streak at holde i live. Kun linjen og den dato, den hører til.</value>
-    </data>
-    <data name="NotchJoinSubmit" xml:space="preserve">
-        <value>Hold en plads til mig</value>
-    </data>
-    <data name="NotchJoinNote" xml:space="preserve">
-        <value>Vi skriver én gang, når Notch er klar. Det er det hele.</value>
-    </data>
-    <data name="NotchDemoLabel" xml:space="preserve">
-        <value>En forhåndsvisning af Notch-appen: dagens linje, denne uge og samme dag i tidligere år</value>
-    </data>
-    <data name="NotchDemoFieldLabel" xml:space="preserve">
-        <value>Dagens linje</value>
-    </data>
-    <data name="NotchDemoPlaceholder" xml:space="preserve">
-        <value>Hvad skal dagen i dag huskes for?</value>
-    </data>
-    <data name="NotchDemoLeft" xml:space="preserve">
-        <value>{0} tilbage</value>
-    </data>
-    <data name="NotchDemoSave" xml:space="preserve">
-        <value>Gem linjen</value>
-    </data>
-    <data name="NotchDemoSaved" xml:space="preserve">
-        <value>Gemt. Morgendagens linje åbner ved midnat.</value>
-    </data>
     <data name="NotchDemoWeek" xml:space="preserve">
         <value>Denne uge</value>
     </data>
-    <data name="NotchDemoWeekCount" xml:space="preserve">
-        <value>{0} af 7 dage</value>
-    </data>
-    <data name="NotchDemoThisDay" xml:space="preserve">
-        <value>På denne dag</value>
-    </data>
-    <data name="NotchDemoPast1" xml:space="preserve">
-        <value>Første frost på cyklen. Handskerne bliver i tasken fra nu af.</value>
-    </data>
-    <data name="NotchDemoPast2" xml:space="preserve">
-        <value>Mia læste en hel side højt uden at stoppe én eneste gang.</value>
-    </data>
-    <data name="NotchFeaturesTitle" xml:space="preserve">
-        <value>Tre regler, og det er hele appen</value>
-    </data>
-    <data name="NotchFeature1Title" xml:space="preserve">
-        <value>Én linje, hver dag</value>
-    </data>
-    <data name="NotchFeature1Body" xml:space="preserve">
-        <value>Højst 140 tegn. Kort nok til at skrive i kaffekøen, langt nok til at huske dagen.</value>
-    </data>
-    <data name="NotchFeature2Title" xml:space="preserve">
-        <value>Samme dag, med års mellemrum</value>
-    </data>
-    <data name="NotchFeature2Body" xml:space="preserve">
-        <value>Åbn i dag, og læs, hvad du skrev på denne dato sidste år og året før. Det er her, en linje om dagen begynder at betale sig.</value>
-    </data>
-    <data name="NotchFeature3Title" xml:space="preserve">
-        <value>Kun du kan læse den</value>
-    </data>
-    <data name="NotchFeature3Body" xml:space="preserve">
-        <value>Linjerne krypteres på din telefon, før de forlader den. Intet feed, ingen likes, ingen følgere og eksport som ren tekst, når du vil.</value>
-    </data>
-    <data name="NotchFooterTagline" xml:space="preserve">
-        <value>Én linje om dagen, gemt for altid.</value>
-    </data>
-    <data name="NotchRouteTitle" xml:space="preserve">
-        <value>Hvor dine linjer ender</value>
-    </data>
-    <data name="NotchRoutePhoneTitle" xml:space="preserve">
-        <value>Din telefon</value>
-    </data>
-    <data name="NotchRoutePhoneBody" xml:space="preserve">
-        <value>Hver linje skrives og gemmes her, krypteret med en nøgle, der aldrig forlader telefonen.</value>
-    </data>
-    <data name="NotchRouteBackupTitle" xml:space="preserve">
-        <value>Sikkerhedskopi</value>
-    </data>
-    <data name="NotchRouteBackupBody" xml:space="preserve">
-        <value>Slået fra, indtil du slår den til. Så bringer en krypteret kopi hver linje tilbage til en ny telefon.</value>
-    </data>
-    <data name="NotchRouteServerTitle" xml:space="preserve">
-        <value>Vores server</value>
-    </data>
-    <data name="NotchRouteServerBody" xml:space="preserve">
-        <value>Opbevarer kopien i Helsinki. Vi kan se dens størrelse og dato, men intet af indholdet.</value>
-    </data>
-    <data name="NotchRouteNeverTitle" xml:space="preserve">
-        <value>Annoncører og datamæglere</value>
-    </data>
-    <data name="NotchRouteNeverBody" xml:space="preserve">
-        <value>Får intet. Der er intet at sælge til dem.</value>
-    </data>
-    <data name="NotchRouteOptional" xml:space="preserve">
-        <value>Hvis du vil</value>
-    </data>
-    <data name="NotchRouteNever" xml:space="preserve">
-        <value>Aldrig</value>
-    </data>
-    <data name="LandingSkipToContent" xml:space="preserve">
-        <value>Spring til indholdet</value>
-    </data>
-    <data name="LandingFooterCompany" xml:space="preserve">
-        <value>Virksomhed</value>
-    </data>
     <data name="LandingContact" xml:space="preserve">
         <value>Kontakt</value>
-    </data>
-    <data name="LandingFooterLegal" xml:space="preserve">
-        <value>Juridisk</value>
-    </data>
-    <data name="LandingCookies" xml:space="preserve">
-        <value>Cookies</value>
-    </data>
-    <data name="LandingImprint" xml:space="preserve">
-        <value>Virksomhedsoplysninger</value>
-    </data>
-    <data name="LandingAccessibility" xml:space="preserve">
-        <value>Tilgængelighed</value>
-    </data>
-    <data name="LandingCopyright" xml:space="preserve">
-        <value>© {0} {1}. Alle rettigheder forbeholdes.</value>
-    </data>
-    <data name="LandingSampleSite" xml:space="preserve">
-        <value>Dette er et eksempelwebsted. Virksomheden, personerne og tallene på det er opdigtede.</value>
-    </data>
-    <data name="LandingWaitlistSubmitting" xml:space="preserve">
-        <value>Tilføjer dig…</value>
-    </data>
-    <data name="LandingWaitlistPlatforms" xml:space="preserve">
-        <value>Giv mig besked, når den kommer til</value>
-    </data>
-    <data name="LandingPlatformIos" xml:space="preserve">
-        <value>iPhone og iPad</value>
-    </data>
-    <data name="LandingPlatformAndroid" xml:space="preserve">
-        <value>Android</value>
-    </data>
-    <data name="LandingWaitlistPromise" xml:space="preserve">
-        <value>Én e-mail, når den lanceres. Ingen spam, og du kan melde dig fra når som helst.</value>
-    </data>
-    <data name="LandingWaitlistDoneTitle" xml:space="preserve">
-        <value>Tjek din indbakke</value>
-    </data>
-    <data name="LandingWaitlistDoneBody" xml:space="preserve">
-        <value>Vi har sendt et bekræftelseslink til {0}. Åbn det for at beholde din plads: nummer {1}.</value>
-    </data>
-    <data name="LandingWaitlistInvalidEmail" xml:space="preserve">
-        <value>Den e-mailadresse ser ikke rigtig ud.</value>
     </data>
     <data name="CategoryLandingPages" xml:space="preserve">
         <value>Landingssider</value>
@@ -2911,29 +2758,11 @@
     <data name="HomeWhyManyAppsText" xml:space="preserve">
         <value>Tilføj dine forskellige apps her, hver med sit eget tema, sådan som denne arbejdsbænk har en landingsside med sit eget udseende ved siden af appens sider.</value>
     </data>
-    <data name="LandingConsentTitle" xml:space="preserve">
-        <value>Dit privatliv</value>
-    </data>
-    <data name="LandingConsentBody" xml:space="preserve">
-        <value>Vi vil gerne se, hvordan dette websted bruges, så vi kan gøre det bedre. Intet af det indsamles, før du siger ja, og vi bruger ingen cookies. Hvor hurtigt siderne indlæses, og de fejl, besøgende støder på, rapporteres under alle omstændigheder, uden at det fremgår, hvem du er.</value>
-    </data>
-    <data name="LandingConsentAnalytics" xml:space="preserve">
-        <value>Brugsstatistik</value>
-    </data>
-    <data name="LandingConsentAnalyticsHint" xml:space="preserve">
-        <value>Hvilke sider der læses, og hvilke knapper der trykkes på, uden at det fremgår, hvem du er.</value>
-    </data>
-    <data name="LandingConsentSave" xml:space="preserve">
-        <value>Gem mine valg</value>
-    </data>
-    <data name="LandingConsentAccept" xml:space="preserve">
-        <value>Acceptér</value>
-    </data>
-    <data name="LandingConsentReject" xml:space="preserve">
-        <value>Nej tak</value>
-    </data>
     <data name="LandingMissingPage" xml:space="preserve">
         <value>Denne side er ikke i arbejdsbænken. Bed din agent om at bringe den hertil.</value>
+    </data>
+    <data name="LandingChatSampleAnswer" xml:space="preserve">
+        <value>Dette er et eksempel på et svar. På landingssiden kommer svaret fra din servers AI-model, som kender fakta om dette produkt.</value>
     </data>
     <data name="LandingSwitchConsent" xml:space="preserve">
         <value>Samtykkebanner</value>

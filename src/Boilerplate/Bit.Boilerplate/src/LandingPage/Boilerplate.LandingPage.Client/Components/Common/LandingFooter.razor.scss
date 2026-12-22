@@ -1,7 +1,7 @@
 @import '../../Styles/tokens';
 
 .lp-footer {
-    padding-block: 64px calc(32px + env(safe-area-inset-bottom, 0px));
+    padding-block: 64px calc(32px + var(--lp-inset-bottom));
     border-top: 1px solid var(--lp-line);
     background: var(--lp-bg-alt);
     color: var(--lp-fg);

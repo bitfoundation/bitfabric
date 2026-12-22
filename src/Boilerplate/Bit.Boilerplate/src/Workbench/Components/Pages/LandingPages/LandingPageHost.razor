@@ -1,0 +1,11 @@
+@inherits WorkbenchComponentBase
+
+@* In the body rather than in a HeadContent, as only the last one counts, which is the page's own LandingHead. *@
+<link rel="stylesheet" href="@Assets["styles/landing.css"]" />
+
+@* Without the defaults of the app and its design system, which the landing page doesn't have. *@
+<BitParams Isolated>
+    <LayoutView Layout="Site.Layout">
+        @ChildContent
+    </LayoutView>
+</BitParams>

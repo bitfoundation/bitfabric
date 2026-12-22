@@ -1,5 +1,4 @@
 @import '../../Client/Boilerplate.Client.Core/Styles/abstracts/_media-queries.scss';
-@import '../Components/Pages/LandingPages/Minimal/minimal-site';
 
 html,
 body {
@@ -15,6 +14,20 @@ body {
 // The app's styles stop the document scrolling at phone widths for its app shell, so without the shell the body scrolls.
 .wb-preview-body:has(.wb-no-shell) {
     overflow-y: auto;
+}
+
+// The body is what scrolls here, unlike on the landing page's own site, so a link to a section stops below its navigation there.
+.wb-preview-body:has(.lp-site) {
+    --lp-inset-top: var(--bit-env-inset-top);
+    --lp-inset-bottom: var(--bit-env-inset-bottom);
+    --lp-inset-left: var(--bit-env-inset-left);
+    --lp-inset-right: var(--bit-env-inset-right);
+    scroll-padding-top: calc(var(--lp-nav-height) + var(--lp-inset-top) + 16px);
+}
+
+// The view's language is picked in the Workbench, so the landing page doesn't offer the browser's.
+.wb-preview-body .lp-site .lp-lang-suggestion {
+    display: none;
 }
 
 // Panels and snack bars read the browser's own insets, which a view's device doesn't change, so they get the device's here.

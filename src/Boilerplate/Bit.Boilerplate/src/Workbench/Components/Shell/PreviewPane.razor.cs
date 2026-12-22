@@ -153,7 +153,7 @@ public partial class PreviewPane
         if (scenario.Theme is not WorkbenchThemeMode.System)
             yield return (Localizer[$"Theme{scenario.Theme}"], false);
 
-        if (scenario.DesignSystem != AppDesignSystems.Current)
+        if (scenario.DesignSystem != AppDesignSystems.Current && Page.HasAppShell)
             yield return (scenario.DesignSystem.Name, true);
 
         if (scenario.Culture is not null)

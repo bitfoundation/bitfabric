@@ -168,7 +168,7 @@
             }
         </div>
 
-        @if (AppDesignSystems.All.Count > 1)
+        @if (AppDesignSystems.All.Count > 1 && Page?.HasAppShell is not false)
         {
             <BitText Typography="BitTypography.Caption1" Foreground="BitColorKind.Secondary">@Localizer[nameof(WorkbenchStrings.CategoryDesignSystem)]</BitText>
             <div class="segments @SegmentsOf(AppDesignSystems.All.Count)">

@@ -3,8 +3,8 @@
 .lp-chat-bubble-root {
     position: fixed;
     z-index: 700;
-    inset-inline-end: max(20px, env(safe-area-inset-right, 0px));
-    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    inset-inline-end: max(20px, var(--lp-inset-right));
+    bottom: max(20px, var(--lp-inset-bottom));
     display: grid;
     justify-items: end;
     gap: 12px;
@@ -53,6 +53,13 @@
     }
 }
 
+// The open chat fills a phone's screen and has a close button of its own, and the bubble would cover its Send button.
+.lp-chat-bubble-root:has(.lp-chat-card) ::deep .lp-chat-bubble {
+    @include lt-sm {
+        display: none;
+    }
+}
+
 .lp-chat-bubble-root ::deep .lp-chat-bubble-label {
     @include lt-sm {
         display: none;
@@ -78,7 +85,7 @@
         width: auto;
         height: auto;
         border-radius: 0;
-        padding-top: env(safe-area-inset-top, 0px);
+        padding-top: var(--lp-inset-top);
     }
 }
 
@@ -155,8 +162,8 @@
 
     @include lt-sm {
         top: auto;
-        right: max(16px, env(safe-area-inset-right, 0px));
-        bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        right: max(16px, var(--lp-inset-right));
+        bottom: max(20px, var(--lp-inset-bottom));
         --bit-Button-padding: 12px 14px;
         --bit-Button-radius: 999px;
         writing-mode: horizontal-tb;
@@ -164,7 +171,7 @@
 
         &:dir(rtl) {
             right: auto;
-            left: max(16px, env(safe-area-inset-left, 0px));
+            left: max(16px, var(--lp-inset-left));
             transform: none;
         }
     }

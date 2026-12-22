@@ -1,7 +1,10 @@
 //+:cnd:noEmit
 using Bit.Bonboarding;
 using Bit.Bcrdt;
+using Bit.Belemetry;
 using Microsoft.Extensions.Localization;
+using Microsoft.AspNetCore.Components.WebAssembly.Services;
+using Boilerplate.LandingPage.Client.Infrastructure.Services;
 using Boilerplate.Shared.Features.Identity;
 using Boilerplate.Shared.Features.Attachments;
 using Boilerplate.Shared.Features.Audit;
@@ -103,6 +106,13 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddScoped<IOAuthController, WorkbenchOAuthController>();
             services.AddScoped<IDiagnosticController, WorkbenchDiagnosticController>();
 
+            // The landing page's own pages, on stand-ins of its server.
+            services.AddScoped<LandingConsentPrompt>();
+            services.AddScoped<LazyAssemblyLoader>();
+            services.AddScoped<IWaitlistClient, WorkbenchWaitlistClient>();
+            services.AddScoped<ILandingChatBackend, WorkbenchLandingChat>();
+            services.AddScoped<IBelemetryConsent, WorkbenchLandingConsent>();
+
             // The assistant page's chat runs on the sample replies of AssistantService.
             services.AddBitBlazorUIAIServices(ai =>
             {
@@ -125,7 +135,6 @@ public static class IWorkbenchServiceCollectionExtensions
             services.AddBitBlexServices(options => options.DevToolsName = "bit Workbench");
             services.AddBitBlexStore<WorkbenchStore>();
             services.AddBitBlexStore<ChromeStore>();
-            services.AddBitBlexStore<MinimalLandingStore>();
             services.AddBitBlexStore<AssistantStore>();
             services.AddBitBlexStore<SettingsStore>();
             //#if (IsInsideProjectTemplate == true)

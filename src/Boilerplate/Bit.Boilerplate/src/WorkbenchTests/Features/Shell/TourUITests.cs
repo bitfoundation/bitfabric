@@ -77,7 +77,7 @@ public class TourUITests : WorkbenchPageTest
 
         await Advance(WorkbenchStrings.HomeWhyManyAppsTitle);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/landing-minimal"));
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.NotchHeroTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = MinimalStrings.HeroTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
 
         await Advance(WorkbenchStrings.HomeWhySafeTitle);
         await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));

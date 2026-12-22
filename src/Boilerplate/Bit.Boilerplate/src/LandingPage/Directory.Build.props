@@ -14,5 +14,6 @@
         <Using Remove="Boilerplate.Shared.Infrastructure.Attributes" />
         <Using Remove="Boilerplate.Shared.Infrastructure.Services.Contracts" />
         <Using Remove="Microsoft.Extensions.Caching.Memory" />
+        <Compile Include="$(MSBuildThisFileDirectory)AutoInjectAttribute.cs" Link="Infrastructure\AutoInjectAttribute.cs" />
     </ItemGroup>
 </Project>

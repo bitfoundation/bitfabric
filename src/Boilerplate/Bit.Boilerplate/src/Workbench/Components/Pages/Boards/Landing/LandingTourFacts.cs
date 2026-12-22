@@ -217,7 +217,7 @@ public static class LandingTourFacts
             new GuideText("Your AI agent knows the landing page through its `landing-page` skill (`.github/agents/landing-page.agent.md`): ask it to make a sample your home page, to change its texts, look or pages, or to launch it. Here are the steps, worked once:"),
             new GuideList(
                 "Keep the sample whose layout comes closest to your product, and bring the pages or sections you want from others into it.",
-                "Delete the gallery, with its chat and its tour, and the other samples, with their styles, images and chat facts. Notch also has a copy among the Workbench's pages (`src/Workbench/Components/Pages/LandingPages/Minimal`), which goes with it.",
+                "Delete the gallery, with its chat and its tour, and the other samples, with their styles, images and chat facts. The Workbench shows Notch among its pages (`src/Workbench/Components/Pages/LandingPages/MinimalHost.razor`): show the sample you keep there instead.",
                 "Make it home: give it an empty `Path` in its `<Sample>Site.cs`, and give its home page the routes the gallery had, `/` and `/{culture:nonfile}` (a first segment that isn't a file name, such as `fa-IR`). Its other pages then answer at `/about`, `/fa-IR/about` and so on.",
                 "Brand it: the sample's palette, fonts and shapes are in `Styles/sites/_<sample>.scss`, and the `rebrand` skill re-skins it together with the app.",
                 "Replace the fictional parts: the samples' companies, people, ratings and quotes are made up. Before you launch, the sample you keep needs your real company details, legal texts, reviews and links.",

@@ -20,8 +20,15 @@ public partial class ShareButtons
     {
         if (firstRender)
         {
-            canShare = await navigator.CanShare(new ShareData { Title = Title, Url = Url });
-            StateHasChanged();
+            try
+            {
+                canShare = await navigator.CanShare(new ShareData { Title = Title, Url = Url });
+                StateHasChanged();
+            }
+            catch (JSException)
+            {
+                // Butil calls navigator.canShare even in a browser without it, such as Firefox on a desktop: no share button there.
+            }
         }
 
         await base.OnAfterRenderAsync(firstRender);

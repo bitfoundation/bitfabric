@@ -56,8 +56,9 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
 
 ## 2. Ground rules
 
-- **In the Workbench, without the app shell.** When the user wants one of its pages in the Workbench, it comes over as
-  the **workbench** skill's section 3 says (`.github/agents/workbench.agent.md`), with no app shell around it.
+- **In the Workbench, as it is.** The Workbench shows the Minimal sample's home page from this project, in every theme,
+  language and device. To show another page there, give it a host the way the **workbench** skill's section 3 says
+  (`.github/agents/workbench.agent.md`).
 - **Its own conventions** where `AGENTS.md` section 5 names the app's types: components inherit
   `LandingComponentBase` and pages `LandingPageBase`, and text goes into resx keys, read through `nameof`: a
   sample's own text into its `<Sample>Strings`, shared text into `LandingStrings`, in every language the site has, in
@@ -102,13 +103,15 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
    Gallery page has (`/` and `/{culture:nonfile}`) instead of the ones built from `Path`. Its other pages then answer
    at `/about`, `/fa-IR/about` and so on.
 3. Delete `Components/Pages/Gallery/`, every other sample's folder, styles, images and chat facts, and their entries
-   in `LandingSites.cs` and the project file. A deleted sample's copy in the Workbench goes with it, with its catalog
-   entry, its import in `src/Workbench/Styles/workbench.scss` and its strings. `Components/Layout/SiteLayout.razor` and
-   the gallery's texts in `LandingStrings` go with the gallery when nothing else uses them, and so does its chat
-   (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`, `Components/Chat/LandingChatSamples`
-   and the `Gallery` handling in `LandingChatSurface`) and its tour: `Components/Tour/`,
-   `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and the
-   `Bit.Bonboarding` and `TourStrings` lines in the client's project file. The tests of what is deleted go with it.
+   in `LandingSites.cs` and the project file. When Minimal is one of them, give its host in the Workbench
+   (`src/Workbench/Components/Pages/LandingPages/MinimalHost.razor`) the sample you keep instead, with its catalog
+   entry and its strings in `WorkbenchTextEdits`. `Components/Layout/SiteLayout.razor` and the gallery's texts in
+   `LandingStrings` go with the gallery when nothing else uses them, and so does its chat
+   (`LandingChatPrompts.GetGallery`, the `ShowSamples` tool in `LandingChatService`,
+   `Components/Chat/LandingChatSamples` and the `Gallery` handling in `LandingChatSurface`) and its tour:
+   `Components/Tour/`, `<LandingTour />` in `Components/Routes.razor`, `LandingTourLauncher` and its registration, and
+   the `Bit.Bonboarding` and `TourStrings` lines in the client's project file. The tests of what is deleted go with
+   it.
 4. Replace the sample's name, logo, texts, images (its link preview included), company details, store links and chat
    facts with the product's, in every language, and give it the product's brand, or the look of a site the user points
    to, through the palette, fonts and shapes in its `Styles/sites/_<sample>.scss`.

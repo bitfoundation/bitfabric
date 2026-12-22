@@ -266,5 +266,7 @@ public class WorkbenchPageTest : PageTest
         """), saved => saved.Contains(text, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>The same text in another language.</summary>
-    protected static string InCulture(string culture, string key) => new System.Resources.ResourceManager(typeof(WorkbenchStrings)).GetString(key, CultureInfo.GetCultureInfo(culture))!;
+    protected static string InCulture(string culture, string key) => InCulture<WorkbenchStrings>(culture, key);
+
+    protected static string InCulture<TStrings>(string culture, string key) => new System.Resources.ResourceManager(typeof(TStrings)).GetString(key, CultureInfo.GetCultureInfo(culture))!;
 }
