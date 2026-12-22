@@ -1,10 +1,9 @@
 namespace Bit.Fabric.Workbench.Components.Pages.Monitoring;
 
 /// <summary>
-/// Hosts the app's public status page, which the app serves as a plain server-rendered page on the customer's own host name:
-/// the project the Project switch picks, in the view's language, and following it by push in the case the Following switch
-/// picks. The page's one script is stood in for by the Workbench's (See Scripts/statusFollow.ts), which a press of the
-/// page's own buttons brings into that case. Empty is an address with no status page.
+/// Hosts the app's public status page, which has nothing of the app around it: the project the Project switch picks, in the
+/// view's language, and following it by push in the case the Following switch picks, which a press of the page's own buttons
+/// brings about. Empty is an address with no status page.
 /// </summary>
 public partial class StatusPageHost
 {
@@ -14,7 +13,15 @@ public partial class StatusPageHost
 
     public const string DefaultProject = "yourapp";
 
+    [AutoInject] private WorkbenchPushNotificationService pushNotificationService = default!;
+
     private string Slug => (World.Find(Scenario.GetSwitch(ProjectSwitch) ?? DefaultProject) ?? World.Find(DefaultProject))!.StatusPage.Slug!;
+
+    protected override Task OnBeforeAppPage()
+    {
+        pushNotificationService.IsBlocked = Scenario.GetSwitch(FollowSwitch) is "denied";
+        return Task.CompletedTask;
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -27,12 +34,12 @@ public partial class StatusPageHost
 
         switch (Scenario.GetSwitch(FollowSwitch))
         {
-            case "following" or "denied" or "ios":
-                await Press("[data-follow]");
+            case "following" or "denied":
+                await Press(".follow");
                 break;
             case "unfollowed":
-                await Press("[data-follow]");
-                await Press("[data-unfollow]:not([hidden])");
+                await Press(".follow");
+                await Press(".unfollow");
                 break;
         }
     }

@@ -81,14 +81,11 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
         }
     }
 
-    /// <summary>What a link of the app means here: a monitoring page in the view's settings, or another language.</summary>
+    /// <summary>What a link of the app means here: a monitoring page in the view's settings.</summary>
     private Func<Task>? TranslateAppLink(Uri target)
     {
         var path = CultureSegmentRegex().Replace(target.AbsolutePath, "/").TrimEnd('/');
         var query = QueryHelpers.ParseQuery(target.Query).ToDictionary(pair => pair.Key, pair => pair.Value.ToString());
-
-        if (StatusLinkRegex().Match(target.AbsolutePath) is { Success: true } statusLink)
-            return () => ReportScenario(Scenario with { Culture = statusLink.Groups["culture"].Value }, isApplied: false);
 
         if (path == PageUrls.Projects)
             return Go("projects", [], []);
@@ -151,8 +148,4 @@ public abstract partial class MonitoringHost : WorkbenchComponentBase
     /// <summary>The culture segment the app's routes may start with, such as /fa-IR/projects.</summary>
     [GeneratedRegex("^/[a-z]{2}-[A-Z]{2}(?=/)")]
     private static partial Regex CultureSegmentRegex();
-
-    /// <summary>The public status page in another language, as its language links name it.</summary>
-    [GeneratedRegex("^/(?<culture>[a-z]{2}-[A-Z]{2})/status/[^/]+$")]
-    private static partial Regex StatusLinkRegex();
 }

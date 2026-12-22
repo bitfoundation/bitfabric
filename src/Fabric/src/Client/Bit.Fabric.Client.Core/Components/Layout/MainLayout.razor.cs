@@ -1,4 +1,5 @@
 using Bit.BevTools;
+using Bit.Fabric.Client.Core.Components.Pages.Status;
 using Bit.Fabric.Shared.Features.Tenants;
 using Bit.Fabric.Shared.Features.Tenants.Dtos;
 
@@ -36,6 +37,8 @@ public partial class MainLayout : IAsyncDisposable
 
     private BitDir? currentDir;
     private bool? isIdentityPage;
+    /// <summary>A customer's public status page, which has nothing of bit Fabric's own around it.</summary>
+    private bool isStatusPage;
     private UserDto? currentUser;
     private TenantDto? currentTenant;
     private AppThemeType? currentTheme;
@@ -69,7 +72,7 @@ public partial class MainLayout : IAsyncDisposable
     /// </summary>
     protected override bool ShouldRender()
     {
-        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, menuSections, partsDeferred);
+        object state = (Body, currentTenant, currentDir, currentUser, currentUserVersion, currentTheme, currentRouteData, IsOnline, isIdentityPage, isStatusPage, menuSections, partsDeferred);
 
         if (Equals(state, renderedState))
             return false;
@@ -359,6 +362,8 @@ public partial class MainLayout : IAsyncDisposable
 
     private void SetRouteData()
     {
+        isStatusPage = currentRouteData?.PageType == typeof(StatusPublicPage);
+
         if (currentRouteData is null)
         {
             isIdentityPage = false;

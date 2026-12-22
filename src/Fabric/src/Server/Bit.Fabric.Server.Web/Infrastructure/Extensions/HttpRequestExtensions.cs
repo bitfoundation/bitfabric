@@ -11,7 +11,7 @@ public static partial class HttpRequestExtensions
 
             // A team's own host name: the head names the team only once the status page's data is in, and a streamed
             // first part would name bit Fabric.
-            if (request.HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.RewrittenKey))
+            if (request.HttpContext.Items.ContainsKey(Microsoft.AspNetCore.Builder.StatusPageHostNamesExtensions.StatusPageHostKey))
                 return true;
 
             // Both predicates, because App.razor omits the scripts for both - and everything streaming defers is

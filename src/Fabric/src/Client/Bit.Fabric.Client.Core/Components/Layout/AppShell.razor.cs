@@ -5,6 +5,8 @@ namespace Bit.Fabric.Client.Core.Components.Layout;
 public partial class AppShell
 {
     [Parameter] public bool? IsIdentityPage { get; set; }
+    /// <summary>The top and bottom bars. Without them, the page takes the whole window.</summary>
+    [Parameter] public bool ShowBars { get; set; } = true;
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public AppMenuSection[] MenuSections { get; set; } = [];
 
@@ -17,11 +19,12 @@ public partial class AppShell
     /// life (a soft restart creates a new one), so ChildContent must not show anything that depends on MainLayout's state.
     /// </summary>
     protected override object? GetParametersRenderKey()
-        => (IsIdentityPage, ChildContent, MenuSections, AuthenticationStateTask);
+        => (IsIdentityPage, ShowBars, ChildContent, MenuSections, AuthenticationStateTask);
 
     private string GetMainCssClass()
     {
-        return IsIdentityPage is true ? "identity"
+        return ShowBars is false ? "bare"
+             : IsIdentityPage is true ? "identity"
              : IsIdentityPage is false ? "non-identity"
              : string.Empty;
     }

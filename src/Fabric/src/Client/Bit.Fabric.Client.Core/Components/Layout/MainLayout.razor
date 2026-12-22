@@ -15,12 +15,15 @@
                         }
 
                         @* Only @Body goes inside: AppShell skips the renders whose parameters didn't change (See AppShell.GetParametersRenderKey). *@
-                        <AppShell MenuSections="menuSections" IsIdentityPage="isIdentityPage">
+                        <AppShell MenuSections="menuSections" IsIdentityPage="isIdentityPage" ShowBars="isStatusPage is false">
                             @Body
                         </AppShell>
 
                         <ForceUpdateSnackBar />
-                        <StatusPageNotice />
+                        @if (isStatusPage is false)
+                        {
+                            <StatusPageNotice />
+                        }
                         @if (partsDeferred is false)
                         {
                             <AppSnackBar />
@@ -32,11 +35,14 @@
                         {
                             <AppFileSaveAnchor />
                         }
-                        <AppConsentBanner />
+                        @if (isStatusPage is false)
+                        {
+                            <AppConsentBanner />
 
-                        <FeatureView Access="FeatureSwitches.AiChat">
-                            <AppAiChatPanel />
-                        </FeatureView>
+                            <FeatureView Access="FeatureSwitches.AiChat">
+                                <AppAiChatPanel />
+                            </FeatureView>
+                        }
 
                     </CascadingValue>
                 </CascadingValue>

@@ -61,7 +61,7 @@ public sealed class WorkbenchPushNotificationService : IPushNotificationService
     public Task RequestPermission(CancellationToken cancellationToken) => Task.CompletedTask;
 
     public Task<Bit.Fabric.Shared.Features.PushNotification.PushNotificationSubscriptionDto?> GetSubscription(CancellationToken cancellationToken)
-        => Task.FromResult<Bit.Fabric.Shared.Features.PushNotification.PushNotificationSubscriptionDto?>(null);
+        => Task.FromResult<Bit.Fabric.Shared.Features.PushNotification.PushNotificationSubscriptionDto?>(IsBlocked ? null : new() { Endpoint = "https://push.example/sample", P256dh = "sample", Auth = "sample" });
 
     public Task Subscribe(CancellationToken cancellationToken) => Task.CompletedTask;
 

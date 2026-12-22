@@ -115,7 +115,6 @@ self.serverHandledUrls = [
 
 // Pages only the server renders ([ExcludeFromInteractiveRouting]): opening one goes to the server, not to the cached app.
 self.serverRenderedUrls = [
-    /\/status\/[^/?#]+(\?|$)/,
     /\/llms-full(\?|$)/
 ];
 

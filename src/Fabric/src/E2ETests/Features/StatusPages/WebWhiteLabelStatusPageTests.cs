@@ -33,7 +33,7 @@ public partial class WebWhiteLabelStatusPageTests : AppPageTest
 
         Assert.Contains("--bit-clr-pri:#", html, $"{address} doesn't carry the team's color.");
 
-        foreach (var mark in new[] { "https://bitfabric.co", "favicon.ico", "manifest.json", "content=\"bit Fabric\"", "bit-bswup", "bit.blazor.web", "bit-belemetry" })
+        foreach (var mark in new[] { "https://bitfabric.co", "favicon.ico", "manifest.json", "content=\"bit Fabric\"" })
         {
             Assert.DoesNotContain(mark, html, $"{address} carries bit Fabric's {mark}.");
         }
@@ -48,8 +48,5 @@ public partial class WebWhiteLabelStatusPageTests : AppPageTest
         var logo = Page.Locator(".team-logo img");
         await Assertions.Expect(logo).ToBeVisibleAsync();
         Assert.IsGreaterThan(0, await logo.EvaluateAsync<int>("img => img.naturalWidth"), "The team's logo doesn't load.");
-
-        var registrations = await Page.EvaluateAsync<int>("() => navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(r => r.length) : 0");
-        Assert.AreEqual(0, registrations, "A service worker installed on the team's host name.");
     }
 }
