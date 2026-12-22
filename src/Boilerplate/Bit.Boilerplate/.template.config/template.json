@@ -1158,7 +1158,8 @@
                 {
                     "condition": "(redis == false)",
                     "exclude": [
-                        "src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppRedisCacheConfigurator.cs"
+                        "src/Server/Boilerplate.Server.Shared/Infrastructure/Services/AppRedisCacheConfigurator.cs",
+                        "src/Tests/Features/AppHost/PublishedDbGateReachesRedisTests.cs"
                     ]
                 },
                 {

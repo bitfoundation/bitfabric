@@ -80,12 +80,6 @@ public static class IDistributedApplicationBuilderExtensions
                 .WithDataVolume()
                 .WithExplicitStart();
 
-            // In run mode Aspire serves Redis over TLS with the developer certificate, which DbGate doesn't trust (See
-            // bitfabric-internal/specs/workarounds.md). It only reaches the containers on this machine, so it skips the
-            // check there.
-            if (builder.ExecutionContext.IsRunMode)
-                builder.CreateResourceBuilder(dbGate).WithEnvironment("NODE_TLS_REJECT_UNAUTHORIZED", "0");
-
             return builder;
         }
 

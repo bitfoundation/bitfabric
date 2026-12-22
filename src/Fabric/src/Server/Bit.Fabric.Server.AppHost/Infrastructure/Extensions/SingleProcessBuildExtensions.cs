@@ -4,11 +4,10 @@ namespace Aspire.Hosting.ApplicationModel;
 
 /// <summary>
 /// Aspire 17 builds a project in MSBuild's multithreaded mode (<c>-mt</c>) in the dashboard's Rebuild, and in the build it
-/// runs before starting the projects added with <c>AddDotnetProject</c>. The WebAssembly SDK's <c>ReadWasmProps</c> task
-/// can't run in that mode, so a project with a WebAssembly client fails to build
-/// (https://github.com/microsoft/aspire/issues/20709). Remove this once the SDK's WebAssembly pack carries
-/// https://github.com/dotnet/runtime/pull/137426, or once Aspire's <c>Aspire:Dotnet:DisableMultithreadedBuild</c> setting
-/// is out (17.1). See bitfabric-internal/specs/workarounds.md.
+/// runs before starting the projects added with <c>AddDotnetProject</c>. MSBuild 18.12, which SDK 11.0.101 ships, can't run
+/// the <c>MergeStringsParts</c> inline task of Strings.targets in that mode (https://github.com/dotnet/msbuild/issues/15213),
+/// and neither can the WebAssembly SDK of .NET 11.0.0 its <c>ReadWasmProps</c> task
+/// (https://github.com/microsoft/aspire/issues/20709). See bitfabric-internal/specs/workarounds.md.
 /// </summary>
 public static class SingleProcessBuildExtensions
 {
@@ -102,7 +101,7 @@ public static class SingleProcessBuildExtensions
 
         if (removed)
         {
-            context.Logger.LogInformation("{Build} builds without -mt, which the WebAssembly SDK can't run in (microsoft/aspire#20709).", buildName);
+            context.Logger.LogInformation("{Build} builds without -mt, which the inline task of Strings.targets can't run in (dotnet/msbuild#15213).", buildName);
         }
 
         return Task.CompletedTask;
