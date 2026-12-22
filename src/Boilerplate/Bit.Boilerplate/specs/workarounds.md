@@ -19,7 +19,7 @@ Code that works around a defect in a library, a tool or the platform this app bu
 - **Cause:** `Blazor.start` of .NET 10 and 11 handles the streamed not-found message before it attaches enhanced navigation, which that message needs.
 - **Workaround:** the script after `bit.blazor.web.es2019.js` in `src/Server/Boilerplate.Server.Web/Components/App.razor` removes that message before the start, so the app starts and shows not-found itself.
 - **Upstream:** fixed for .NET 12 by https://github.com/dotnet/aspnetcore/pull/70526, and not in 10.0.16 or 11.0.1.
-- **Remove when:** the project moves to .NET 12, or a release of its .NET version attaches enhanced navigation first. To check, remove the script, turn the shared response cache off and open such a page several times, for an item that doesn't exist: not-found must show every time.
+- **Remove when:** the project moves to .NET 12, or a release of its .NET version attaches enhanced navigation first. To check, remove the script, turn the shared response cache off and open such a page for an item that doesn't exist, with a Playwright route that holds `bit-bswup.js` back for two seconds, so the html is complete before `Blazor.start` runs: not-found must still show.
 
 <!--#if (aspire == true && redis == true)-->
 
