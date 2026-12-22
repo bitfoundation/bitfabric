@@ -30,7 +30,7 @@ public static class CiCdTourFacts
             new("debug", "Test needs -c Debug", false, "Debug means Development. Test is a Release build with -p:Environment=Test.")
         ]));
 
-    public static readonly GuideStop Workflows = new("workflows", "Workflows", BitIconName.Flow, "Four workflows, one shared set of jobs",
+    public static readonly GuideStop Workflows = new("workflows", "Workflows", BitIconName.Flow, "Five workflows, one shared set of jobs",
         "A tag starts a deployment, and cd-template.yml runs the jobs both environments share, CI first.",
         [
             new GuideTable(["Workflow", "What it does, and what runs it"],
@@ -38,7 +38,8 @@ public static class CiCdTourFacts
                 ["`cd-test.yml`", "Deploys a commit to the Test environment. Runs on the tag `test-<short commit id>` pushed on the commit to try, or by hand on such a tag to go back to it."],
                 ["`cd-production.yml`", "Deploys a version to the Production environment. Runs on the tag `v<Version>` pushed on a commit of `main`, or by hand on such a tag to roll back."],
                 ["`cd-template.yml`", "The jobs both deployments share, with `ENV_NAME` naming the environment. Called by the two above."],
-                ["`ci.yml`", "Checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs every test. Called by `cd-template.yml` before every deployment; by hand only when truly needed."]
+                ["`ci.yml`", "Checks the formatting, builds the whole solution with the code style enforced, checks the api's compatibility and runs the tests, but the Workbench's. Called by `cd-template.yml` before every deployment; by hand only when truly needed."],
+                ["`ci-workbench.yml`", "Runs the Workbench's tests, which no deployment waits on. By hand only: `gh workflow run ci-workbench.yml --ref <branch>`."]
             ]),
             new GuideVisual(CiCdVisuals.Pipeline),
             new GuideText("The two CD workflows only check their tag, then call `cd-template.yml` with `ENV_NAME` set to `Test` or `Production`. So a job you add, or one you turn on, goes in `cd-template.yml`, and both environments get it; an `if:` on `inputs.ENV_NAME` keeps it to one."),

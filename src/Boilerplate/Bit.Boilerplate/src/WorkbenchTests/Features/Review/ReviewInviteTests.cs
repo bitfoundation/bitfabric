@@ -24,12 +24,12 @@ public class ReviewInviteTests
             ? (await local.GetFromJsonAsync<JsonObject>("api/review/invite", TestContext.CancellationToken))!["query"]!.GetValue<string>()
             : $"{WorkbenchReviewers.QueryName}={new string('0', 48)}";
 
-        using var request = WorkbenchTestServer.Remote(HttpMethod.Get, $"pages/buildings?{invite}&theme=dark");
+        using var request = WorkbenchTestServer.Remote(HttpMethod.Get, $"pages/assistant?{invite}&theme=dark");
         using var response = await client.SendAsync(request, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.Redirect, response.StatusCode);
         Assert.IsNotNull(response.Headers.Location);
-        Assert.AreEqual("/pages/buildings?theme=dark", response.Headers.Location.OriginalString);
+        Assert.AreEqual("/pages/assistant?theme=dark", response.Headers.Location.OriginalString);
 
         var cookie = response.Headers.TryGetValues("Set-Cookie", out var values)
             ? values.SingleOrDefault(v => v.StartsWith($"{WorkbenchReviewers.CookieName}=", StringComparison.Ordinal))

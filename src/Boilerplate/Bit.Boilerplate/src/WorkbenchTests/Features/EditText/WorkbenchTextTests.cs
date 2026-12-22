@@ -19,11 +19,11 @@ public class WorkbenchTextTests
     }
 
     [TestMethod]
-    [DataRow(nameof(WorkbenchStrings.BuildingsSaved), "{0} was saved", true)]
-    [DataRow(nameof(WorkbenchStrings.BuildingsSaved), "{0}, {0} again", true)]
-    [DataRow(nameof(WorkbenchStrings.BuildingsSaved), "Saved", false)]
-    [DataRow(nameof(WorkbenchStrings.BuildingsSaved), "{1} was saved", false)]
-    [DataRow(nameof(WorkbenchStrings.BuildingsSaved), "{0} was {saved", false)]
+    [DataRow(nameof(WorkbenchStrings.ThemeTab), "{0} was saved", true)]
+    [DataRow(nameof(WorkbenchStrings.ThemeTab), "{0}, {0} again", true)]
+    [DataRow(nameof(WorkbenchStrings.ThemeTab), "Saved", false)]
+    [DataRow(nameof(WorkbenchStrings.ThemeTab), "{1} was saved", false)]
+    [DataRow(nameof(WorkbenchStrings.ThemeTab), "{0} was {saved", false)]
     [DataRow(nameof(WorkbenchStrings.Save), "Store", true)]
     [DataRow(nameof(WorkbenchStrings.Save), "Store {0}", false)]
     public void ANewText_Should_KeepThePlaceholdersOfTheOriginal(string key, string text, bool keeps)
@@ -81,14 +81,14 @@ public class WorkbenchTextTests
         var recorder = new WorkbenchTextRecorder();
         var culture = CultureInfo.CurrentUICulture.Name;
 
-        recorder.Record(nameof(WorkbenchStrings), nameof(WorkbenchStrings.BuildingsSaved), "{0} is saved", "Rijksmuseum is saved");
+        recorder.Record(nameof(WorkbenchStrings), nameof(WorkbenchStrings.ThemeTab), "Tab {0}", "Tab 1");
         recorder.Record(nameof(WorkbenchStrings), nameof(WorkbenchStrings.Save), "Save", "Save");
 
-        Assert.AreEqual(nameof(WorkbenchStrings.BuildingsSaved), recorder.Find("Rijksmuseum is saved", culture).Single().Key);
-        Assert.AreEqual(nameof(WorkbenchStrings.BuildingsSaved), recorder.Find("Euromast is saved", culture).Single().Key, "A format matches with any value.");
+        Assert.AreEqual(nameof(WorkbenchStrings.ThemeTab), recorder.Find("Tab 1", culture).Single().Key);
+        Assert.AreEqual(nameof(WorkbenchStrings.ThemeTab), recorder.Find("Tab 7", culture).Single().Key, "A format matches with any value.");
         Assert.AreEqual(nameof(WorkbenchStrings.Save), recorder.Find("  Save \n", culture).Single().Key, "Whitespace doesn't count.");
         Assert.AreEqual(nameof(WorkbenchStrings.Save), recorder.Find("Save changes", culture).Single().Key, "A text that contains an entry's leads to it.");
-        Assert.IsEmpty(recorder.Find("Rijksmuseum is saved", "xx-XX"));
+        Assert.IsEmpty(recorder.Find("Tab 1", "xx-XX"));
         Assert.IsEmpty(recorder.Find("   ", culture));
     }
 }

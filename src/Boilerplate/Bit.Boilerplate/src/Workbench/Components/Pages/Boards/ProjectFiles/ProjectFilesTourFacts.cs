@@ -270,14 +270,15 @@ public static class ProjectFilesTourFacts
         ]));
 
     public static readonly GuideStop Workflows = new("workflows", "Workflows", BitIconName.BuildQueue, ".github/workflows: CI and the deployments",
-        "Four GitHub Actions workflows build, test and deploy the project; a tag starts each deployment.",
+        "Five GitHub Actions workflows build, test and deploy the project; a tag starts each deployment.",
         [
             new GuideTable(["Workflow", "What starts it", "What it does"],
             [
                 ["`ci.yml`", "each CD runs it first; by hand only when truly needed", "builds, checks the formatting and the api, runs the tests"],
                 ["`cd-test.yml`", "the tag `test-<short commit id>`, on a commit to try before it reaches `main`; by hand on such a tag to go back to it", "deploys to Test"],
                 ["`cd-production.yml`", "the tag `v<Version>`, the `Version` of `src/Directory.Build.props`, on a commit of `main`; by hand on such a tag to roll back", "deploys to Production"],
-                ["`cd-template.yml`", "the two CD workflows above, with the environment's name", "the deployment itself, the same for every environment"]
+                ["`cd-template.yml`", "the two CD workflows above, with the environment's name", "the deployment itself, the same for every environment"],
+                ["`ci-workbench.yml`", "by hand only, since no deployment waits on it", "runs the Workbench's tests"]
             ]),
             //#if (aspire == true)
             new GuideText("A deployment has two phases. The images are built on a GitHub-hosted runner, which has the SDKs; a self-hosted runner on your server, labeled with the environment's name, then pulls and runs them. The server needs no SDK and no source code."),

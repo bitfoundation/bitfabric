@@ -48,12 +48,12 @@ public class RememberedViewsUITests : ShellPageTest
     [TestMethod]
     public async Task EachView_Should_RememberWhatWasDoneOnItsOwnPage()
     {
-        await OpenWorkbench("buildings", $"?panes={twoViews}");
+        await OpenWorkbench("assistant", $"?panes={twoViews}");
 
         var ids = await PaneIds();
 
-        await BuildingsSearch(ids[0]).FillAsync("Rotterdam");
-        await BuildingsSearch(ids[1]).FillAsync("Euromast");
+        await AssistantPrompt(ids[0]).FillAsync("Rotterdam");
+        await AssistantPrompt(ids[1]).FillAsync("Euromast");
 
         await WaitUntilSaved("Rotterdam");
         await WaitUntilSaved("Euromast");
@@ -61,15 +61,15 @@ public class RememberedViewsUITests : ShellPageTest
         await Page.ReloadAsync();
         await WaitForViews();
 
-        await Expect(BuildingsSearch(ids[0])).ToHaveValueAsync("Rotterdam");
-        await Expect(BuildingsSearch(ids[1])).ToHaveValueAsync("Euromast");
+        await Expect(AssistantPrompt(ids[0])).ToHaveValueAsync("Rotterdam");
+        await Expect(AssistantPrompt(ids[1])).ToHaveValueAsync("Euromast");
 
         // Reset clears only the selected view's page.
         await IPhoneSE.Locator(".pane-header").ClickAsync();
         await Page.Locator("#wb-inspector").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Reset, Exact = true }).ClickAsync();
 
-        await Expect(BuildingsSearch(ids[0])).ToHaveValueAsync(string.Empty);
-        await Expect(BuildingsSearch(ids[1])).ToHaveValueAsync("Euromast");
+        await Expect(AssistantPrompt(ids[0])).ToHaveValueAsync(string.Empty);
+        await Expect(AssistantPrompt(ids[1])).ToHaveValueAsync("Euromast");
     }
 
     [TestMethod]

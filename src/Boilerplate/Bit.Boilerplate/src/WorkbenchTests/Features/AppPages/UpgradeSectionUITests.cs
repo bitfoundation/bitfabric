@@ -1,5 +1,3 @@
-//+:cnd:noEmit
-//#if (ads == true)
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
 
 /// <summary>The Settings page's Upgrade section: the consent to ads, watching one, and what its data states show.</summary>
@@ -89,4 +87,3 @@ public class UpgradeSectionUITests : SettingsPageTest
         await WaitUntilSaved("Advertising=1");
     }
 }
-//#endif

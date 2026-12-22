@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>A view's theme, language and look, whichever way they are changed: from the tools, the shell's own switch or the app's menu in the view.</summary>
@@ -120,9 +121,12 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(Page).ToHaveURLAsync(new Regex(@"\?accent=c81e6e$"));
         await WaitForTheViewToReloadWith("accent=c81e6e");
 
+        //#if (theme != "Material" && theme != "Glass")
+        // Material and Glass keep their seed's scheme for a color the accent switcher doesn't offer.
         await WorkbenchTestReviewer.WaitFor(ViewPrimaryColor, primary => primary != before);
 
         Assert.MatchesRegex(new Regex("(?i)c81e6e|rgb\\(200, 30, 110\\)"), await ViewPrimaryColor());
+        //#endif
         Assert.AreEqual(shell, await Page.Locator("body").EvaluateAsync<string>("e => getComputedStyle(e).getPropertyValue('--bit-clr-pri').trim()"));
 
         // What isn't a color takes the theme's own primary back.
@@ -142,7 +146,8 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
 
         var typical = await ColorOfThePrimarySwatch();
 
-        Assert.IsGreaterThan(60, typical, "The swatch has color to lose.");
+        // Material's primary, #37618E, the least colorful of the design systems' own, reaches 45.
+        Assert.IsGreaterThan(40, typical, "The swatch has color to lose.");
 
         await OpenWorkbench("theme", "?vision=tritanopia");
 
@@ -159,7 +164,7 @@ public class ThemeAndCultureUITests : WorkbenchPageTest
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-vision", new Regex("."));
         await WaitForViews();
 
-        Assert.IsGreaterThan(60, await ColorOfThePrimarySwatch(), "The colors are back.");
+        Assert.IsGreaterThan(40, await ColorOfThePrimarySwatch(), "The colors are back.");
     }
 
     [TestMethod]

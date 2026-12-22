@@ -7,32 +7,32 @@ namespace Boilerplate.WorkbenchTests.Features.Review;
 [TestClass, TestCategory("UITest")]
 public class ReviewUITests : ReviewPageTest
 {
-    private static readonly WorkbenchReviewAnchor headingSpot = new("h2", null, WorkbenchStrings.ShiftsHeading, 0.5, 0.5);
+    private static readonly WorkbenchReviewAnchor headingSpot = new("h2", null, WorkbenchStrings.ThemeHeading, 0.5, 0.5);
 
-    // A dialog this button opens, in the page's own state, which tells a press that reached the page from one that didn't.
-    private const string OpenEditorState = """{"buildings":{"Draft":{"id":"d98de887-43b0-49c3-8b78-fd6161c7337d","name":"","city":"","province":"Groningen","type":"Museum","year":2026,"height":null,"floors":null,"latitude":52.2,"longitude":5.3},"IsDraftNew":true}}""";
+    // A panel this button opens, in the page's own state, which tells a press that reached the page from one that didn't.
+    private const string OpenHistoryState = """{"assistant":{"IsHistoryOpen":true}}""";
 
-    private ILocator ShiftsHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading });
+    private ILocator ThemeHeading => View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First;
 
-    private ILocator AddBuilding => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+    private ILocator OpenHistory => View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantConversations, Exact = true });
 
-    private ILocator BuildingEditor => View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true });
+    private ILocator History => View().Locator(".history-sheet");
 
-    /// <summary>Opens the shifts page without comments, as a press where a pin is opens that pin's thread.</summary>
-    private async Task OpenShiftsWithNoPins(string query = "")
+    /// <summary>Opens the theme page without comments, as a press where a pin is opens that pin's thread.</summary>
+    private async Task OpenThemeWithNoPins(string query = "")
     {
-        await ClearComments("shifts");
-        await OpenWorkbench("shifts", query);
+        await ClearComments("theme");
+        await OpenWorkbench("theme", query);
     }
 
     [TestMethod, OnADesktopAndAPhone]
     public async Task AComment_Should_BePinnedOnTheSpotItWasLeftOnAndReachTheAgent(WorkbenchSurface surface)
     {
-        await OpenShiftsWithNoPins("?theme=dark");
+        await OpenThemeWithNoPins("?theme=dark");
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
 
-        await Expect(Tools.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ShiftsHeading);
+        await Expect(Tools.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ThemeHeading);
 
         var text = Unique("Make the heading bolder");
 
@@ -45,28 +45,28 @@ public class ReviewUITests : ReviewPageTest
         var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages.FirstOrDefault()?.Text == text));
         var thread = threads.Single(t => t.Messages[0].Text == text);
 
-        Assert.AreEqual("shifts", thread.PageKey);
+        Assert.AreEqual("theme", thread.PageKey);
         Assert.AreEqual("?theme=dark", thread.Query);
-        Assert.AreEqual(WorkbenchStrings.ShiftsHeading, thread.Anchor.Text);
+        Assert.AreEqual(WorkbenchStrings.ThemeHeading, thread.Anchor.Text);
         Assert.IsTrue(thread.HasState, "The view's page state was saved with the comment.");
 
         await CloseTools();
 
         await Expect(Pin(thread.Id)).ToBeVisibleAsync();
         await Expect(Pin(thread.Id)).ToHaveTextAsync(thread.Number.ToString(CultureInfo.InvariantCulture));
-        await ExpectPinOn(Pin(thread.Id), ShiftsHeading);
+        await ExpectPinOn(Pin(thread.Id), ThemeHeading);
     }
 
     [TestMethod]
     public async Task PickingALink_Should_NotLeaveThePage()
     {
-        await OpenShiftsWithNoPins();
+        await OpenThemeWithNoPins();
 
         var url = Page.Url;
 
         await PickSpot(View().Locator("a[href]:visible").Last);
 
-        await Expect(ShiftsHeading).ToBeVisibleAsync();
+        await Expect(ThemeHeading).ToBeVisibleAsync();
 
         Assert.AreEqual(url, Page.Url);
     }
@@ -74,12 +74,12 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task CommentMode_Should_OpenTheToolsWhenTheyAreFoldedAway()
     {
-        await OpenShiftsWithNoPins();
+        await OpenThemeWithNoPins();
 
         await Button(WorkbenchStrings.Tools).ClickAsync();
         await Expect(Button(WorkbenchStrings.Tools)).ToHaveAttributeAsync("aria-expanded", "false");
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
 
         await Expect(Button(WorkbenchStrings.Tools)).ToHaveAttributeAsync("aria-expanded", "true");
         await Expect(Composer).ToBeInViewportAsync();
@@ -88,37 +88,37 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task UseThePage_Should_LeaveCommentModeAndGiveThePageBack()
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant");
         await StartPicking();
 
         // While picking, a page's button neither acts on a key nor on a click: the click picks it.
-        await AddBuilding.FocusAsync();
-        await AddBuilding.PressAsync("Enter");
-        await AddBuilding.PressAsync("Space");
-        await Press(AddBuilding);
+        await OpenHistory.FocusAsync();
+        await OpenHistory.PressAsync("Enter");
+        await OpenHistory.PressAsync("Space");
+        await Press(OpenHistory);
 
         await Expect(Composer).ToBeVisibleAsync();
 
         await Press(ToolsButton(WorkbenchStrings.Cancel));
 
-        await Expect(BuildingEditor).ToHaveCountAsync(0);
+        await Expect(History).ToBeHiddenAsync();
 
         await Button(WorkbenchStrings.ModeBrowse).ClickAsync();
 
         await Expect(Button(WorkbenchStrings.ModeComment)).ToHaveAttributeAsync("aria-pressed", "false");
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", WorkbenchModes.Comment);
-        await Expect(BuildingEditor).ToHaveCountAsync(0);
+        await Expect(History).ToBeHiddenAsync();
 
-        await AddBuilding.ClickAsync();
+        await OpenHistory.ClickAsync();
 
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Expect(History).ToBeVisibleAsync();
         await Expect(Composer).ToHaveCountAsync(0);
     }
 
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task TheBannersCancel_Should_LeavePickingAndGiveThePageBack(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant");
         await StartPicking();
 
         await Press(PickBanner.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
@@ -126,9 +126,9 @@ public class ReviewUITests : ReviewPageTest
         await Expect(PickBanner).ToHaveCountAsync(0);
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", WorkbenchModes.Comment);
 
-        await Press(AddBuilding);
+        await Press(OpenHistory);
 
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Expect(History).ToBeVisibleAsync();
         await Expect(Composer).ToHaveCountAsync(0);
         await Expect(Tools).ToHaveAttributeAsync("inert", string.Empty);
     }
@@ -136,7 +136,7 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod, Surfaces(WorkbenchSurface.PhoneWithAgent)]
     public async Task ATapOnThePage_Should_OpenTheToolsWithTheDraftAndEndPicking(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant");
         await StartPicking();
 
         // A look at the tools doesn't end picking.
@@ -146,7 +146,7 @@ public class ReviewUITests : ReviewPageTest
 
         await Expect(PickBanner).ToBeVisibleAsync();
 
-        await Press(AddBuilding);
+        await Press(OpenHistory);
 
         await ExpectToolsOpen();
         await Expect(Composer).ToBeVisibleAsync();
@@ -161,7 +161,7 @@ public class ReviewUITests : ReviewPageTest
 
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("data-wb-mode", WorkbenchModes.Comment);
         await Expect(DraftPin).ToBeVisibleAsync();
-        await Expect(BuildingEditor).ToHaveCountAsync(0);
+        await Expect(History).ToBeHiddenAsync();
 
         await Press(DraftPin);
 
@@ -169,9 +169,9 @@ public class ReviewUITests : ReviewPageTest
         await Expect(Composer).ToHaveValueAsync(text);
 
         await CloseTools();
-        await Press(AddBuilding);
+        await Press(OpenHistory);
 
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Expect(History).ToBeVisibleAsync();
         await Expect(Tools).ToHaveAttributeAsync("inert", string.Empty);
 
         await OpenTools();
@@ -202,9 +202,9 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task TheComposersCancel_Should_DropTheDraftAndItsPin()
     {
-        await OpenShiftsWithNoPins();
+        await OpenThemeWithNoPins();
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
 
         var text = Unique("Not worth saying");
 
@@ -217,7 +217,7 @@ public class ReviewUITests : ReviewPageTest
 
         Assert.DoesNotContain(t => t.Messages[0].Text == text, await Server.Agent.GetThreads(CancellationToken.None));
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
 
         await Expect(Composer).ToHaveValueAsync(string.Empty);
     }
@@ -228,10 +228,10 @@ public class ReviewUITests : ReviewPageTest
         var name = $"Nora {Guid.NewGuid().ToString("N")[..6]}";
         var text = Unique("Signed");
 
-        await ClearPageStatus("shifts");
-        await OpenShiftsWithNoPins();
+        await ClearPageStatus("theme");
+        await OpenThemeWithNoPins();
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
 
         var nameField = Tools.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.YourName, Exact = true });
 
@@ -247,9 +247,9 @@ public class ReviewUITests : ReviewPageTest
 
         await Expect(SetByLine).ToContainTextAsync(name);
 
-        var pages = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetPages(CancellationToken.None), all => all.GetValueOrDefault("shifts")?.Status is WorkbenchPageStatus.Approved);
+        var pages = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetPages(CancellationToken.None), all => all.GetValueOrDefault("theme")?.Status is WorkbenchPageStatus.Approved);
 
-        Assert.AreEqual(name, pages["shifts"].By);
+        Assert.AreEqual(name, pages["theme"].By);
 
         await Page.ReloadAsync();
         await WaitForViews();
@@ -258,7 +258,7 @@ public class ReviewUITests : ReviewPageTest
         await Expect(ToolsButton(WorkbenchStrings.PageStatusApproved)).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(SetByLine).ToContainTextAsync(name);
 
-        await PickSpot(View().Locator(".filters"));
+        await PickSpot(View().GetByText(WorkbenchStrings.ThemeSubtitle));
 
         await Expect(nameField).ToHaveValueAsync(name);
     }
@@ -317,11 +317,11 @@ public class ReviewUITests : ReviewPageTest
     {
         var text = Unique("Never mind");
         var other = Unique("Another comment");
-        var id = await SeedComment("shifts", text, anchor: headingSpot);
+        var id = await SeedComment("theme", text, anchor: headingSpot);
 
-        await SeedComment("shifts", other);
+        await SeedComment("theme", other);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
         await OpenThread(text);
 
@@ -376,13 +376,13 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod, OnADesktopAndAPhone]
     public async Task ShowTheView_Should_PutTheViewInTheCommentsScenarioAndState(WorkbenchSurface surface)
     {
-        var text = Unique("About the editor in dark");
+        var text = Unique("About the history in dark");
 
-        await SeedComment("buildings", text, "?theme=dark", OpenEditorState);
+        await SeedComment("assistant", text, "?theme=dark", OpenHistoryState);
 
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant");
 
-        await Expect(BuildingEditor).ToHaveCountAsync(0);
+        await Expect(History).ToBeHiddenAsync();
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
 
         await OpenReview();
@@ -397,7 +397,7 @@ public class ReviewUITests : ReviewPageTest
         await WaitForViews();
 
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Expect(History).ToBeVisibleAsync();
 
         if (IsPhone)
         {
@@ -408,25 +408,25 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task ShowTheView_Should_BringBackThePageAsItWasWhenTheCommentWasLeft()
     {
-        var text = Unique("About the editor");
+        var text = Unique("About the history");
 
-        await ClearComments("buildings");
-        await OpenWorkbench("buildings");
+        await ClearComments("assistant");
+        await OpenWorkbench("assistant");
 
-        await Press(AddBuilding);
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Press(OpenHistory);
+        await Expect(History).ToBeVisibleAsync();
 
-        await LeaveAComment(BuildingEditor, text);
+        await LeaveAComment(History, text);
 
         await Button(WorkbenchStrings.ModeBrowse).ClickAsync();
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
-        await Expect(BuildingEditor).ToHaveCountAsync(0);
+        await Press(History.GetByText(WorkbenchStrings.AssistantHistoryWeekly));
+        await Expect(History).ToBeHiddenAsync();
 
         await Press(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView }));
 
         await WaitForViews();
-        await Expect(BuildingEditor).ToBeVisibleAsync();
+        await Expect(History).ToBeVisibleAsync();
     }
 
     [TestMethod, OnADesktopAndAPhone]
@@ -434,11 +434,11 @@ public class ReviewUITests : ReviewPageTest
     {
         var text = Unique("Pinned");
         var other = Unique("Pinned as well");
-        var id = await SeedComment("shifts", text, anchor: headingSpot);
+        var id = await SeedComment("theme", text, anchor: headingSpot);
 
-        await SeedComment("shifts", other, anchor: headingSpot with { X = 0.2 });
+        await SeedComment("theme", other, anchor: headingSpot with { X = 0.2 });
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await StartPicking();
 
         await Expect(Pin(id)).ToBeVisibleAsync();
@@ -455,9 +455,9 @@ public class ReviewUITests : ReviewPageTest
     public async Task ASelectedPin_Should_OpenItsThreadOutsideCommentModeToo()
     {
         var text = Unique("Selected");
-        var id = await SeedComment("shifts", text, anchor: headingSpot);
+        var id = await SeedComment("theme", text, anchor: headingSpot);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         await Expect(Pin(id)).ToHaveCountAsync(0);
 
@@ -482,12 +482,12 @@ public class ReviewUITests : ReviewPageTest
         var replyText = Unique("A reply half typed");
         var thread = Unique("To be answered");
 
-        await ClearComments("shifts");
-        await SeedComment("shifts", thread);
+        await ClearComments("theme");
+        await SeedComment("theme", thread);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
         await Composer.FillAsync(commentText);
 
         await LeaveTheToolsAndComeBack();
@@ -513,25 +513,25 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task AnotherPage_Should_ListItsOwnCommentsAndNotInheritTheDraft()
     {
-        var text = Unique("About the shifts");
-        var onTheme = Unique("On the theme page");
+        var text = Unique("About the theme");
+        var onTheAssistant = Unique("On the assistant page");
 
-        await SeedComment("theme", onTheme);
+        await SeedComment("assistant", onTheAssistant);
 
-        await OpenShiftsWithNoPins();
+        await OpenThemeWithNoPins();
 
-        await PickSpot(ShiftsHeading);
+        await PickSpot(ThemeHeading);
         await Composer.FillAsync(text);
 
-        await Expect(ThreadWith(onTheme)).ToHaveCountAsync(0);
+        await Expect(ThreadWith(onTheAssistant)).ToHaveCountAsync(0);
 
-        await Press(Page.GetByRole(AriaRole.Navigation, new() { Name = WorkbenchStrings.Pages }).GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.ThemePageTitle }));
+        await Press(Page.GetByRole(AriaRole.Navigation, new() { Name = WorkbenchStrings.Pages }).GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.AssistantTitle }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await WaitForViews();
         await OpenReview();
 
-        await Expect(ThreadWith(onTheme)).ToBeVisibleAsync();
+        await Expect(ThreadWith(onTheAssistant)).ToBeVisibleAsync();
         await Expect(Composer).ToHaveCountAsync(0);
         await Expect(DraftPin).ToHaveCountAsync(0);
     }
@@ -540,9 +540,9 @@ public class ReviewUITests : ReviewPageTest
     public async Task ADoneCommentsPin_Should_LeaveAndShowOnlyWhileItsThreadIsOpen()
     {
         var text = Unique("Finished and looked at again");
-        var id = await SeedComment("shifts", text, anchor: headingSpot);
+        var id = await SeedComment("theme", text, anchor: headingSpot);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await StartPicking();
 
         await Expect(Pin(id)).ToBeVisibleAsync();
@@ -587,7 +587,7 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod]
     public async Task ACommentInOneOfSeveralViews_Should_BeLeftOnThatView()
     {
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         await Button(WorkbenchStrings.Compare).ClickAsync();
         await Page.GetByText(WorkbenchStrings.CompareThemes, new() { Exact = true }).ClickAsync();
@@ -599,7 +599,7 @@ public class ReviewUITests : ReviewPageTest
         var text = Unique("Only in the dark");
 
         await StartPickingInEveryView();
-        await View(panes[1]).GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }).ClickAsync();
+        await View(panes[1]).GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First.ClickAsync();
         await Composer.FillAsync(text);
 
         await Expect(View(panes[1]).Locator(".wb-pin[data-id='draft']")).ToBeVisibleAsync();
@@ -615,17 +615,17 @@ public class ReviewUITests : ReviewPageTest
     [TestMethod, OnDesktops]
     public async Task TheReviewTab_Should_StartACommentOnTheInspectedComponent(WorkbenchSurface surface)
     {
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
 
         await Button(WorkbenchStrings.ModeInspect).ClickAsync();
-        await ShiftsHeading.ClickAsync();
+        await ThemeHeading.ClickAsync();
 
         await Expect(Page.Locator(".component-panel .parameter").First).ToBeVisibleAsync();
 
         await OpenReview();
 
         await Expect(Composer).ToBeVisibleAsync();
-        await Expect(Tools.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ShiftsHeading);
+        await Expect(Tools.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ThemeHeading);
 
         await Press(ToolsButton(WorkbenchStrings.Cancel));
 

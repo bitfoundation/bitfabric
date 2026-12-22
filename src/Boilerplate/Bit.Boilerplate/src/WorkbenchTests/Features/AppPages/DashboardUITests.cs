@@ -1,5 +1,3 @@
-//+:cnd:noEmit
-//#if (module == "Admin")
 using Boilerplate.WorkbenchTests.Features.Chrome;
 
 namespace Boilerplate.WorkbenchTests.Features.AppPages;
@@ -113,7 +111,8 @@ public class DashboardUITests : AppViewPageTest
 
         await Press(EditButton);
 
-        await Drag(RevenueChart.GetByRole(AriaRole.Heading), Kpis);
+        // A user lets go once the list shows the move: until the server has taken it up, which takes longer in Material, a drop puts the widget back.
+        await Drag(RevenueChart.GetByRole(AriaRole.Heading), Kpis, () => Expect(Widgets.First).ToContainTextAsync(AppStrings.DashboardRevenueByMonth));
 
         await Expect(Widgets.First).ToContainTextAsync(AppStrings.DashboardRevenueByMonth);
         await Expect(Widgets.Nth(1).GetByRole(AriaRole.List, new() { Name = AppStrings.DashboardKeyFigures, Exact = true })).ToBeVisibleAsync();
@@ -149,8 +148,9 @@ public class DashboardUITests : AppViewPageTest
     /// <summary>
     /// Drags with the mouse, or a finger held long enough for a drag on a phone, and lets go over the part of the target in sight
     /// under the app's header: let go over the header, the widget moves only if the server took up the drag before the pointer left the list.
+    /// It lets go once <paramref name="beforeLettingGo"/>, when given, is done.
     /// </summary>
-    private async Task Drag(ILocator from, ILocator to)
+    private async Task Drag(ILocator from, ILocator to, Func<Task>? beforeLettingGo = null)
     {
         await from.ScrollIntoViewIfNeededAsync();
 
@@ -167,11 +167,16 @@ public class DashboardUITests : AppViewPageTest
             await Page.Mouse.MoveAsync(startX, startY);
             await Page.Mouse.DownAsync();
             await Page.Mouse.MoveAsync(target.X + target.Width / 4, endY, new() { Steps = 12 });
+
+            if (beforeLettingGo is not null)
+            {
+                await beforeLettingGo();
+            }
+
             await Page.Mouse.UpAsync();
             return;
         }
 
-        await SwipeWithAFinger((startX, startY), (target.X + target.Width / 2, endY), holdMilliseconds: 300);
+        await SwipeWithAFinger((startX, startY), (target.X + target.Width / 2, endY), holdMilliseconds: 300, beforeLettingGo);
     }
 }
-//#endif

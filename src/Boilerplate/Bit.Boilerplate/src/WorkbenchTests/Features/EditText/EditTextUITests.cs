@@ -91,16 +91,16 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     [TestCategory("Localization")]
     public async Task APickedText_Should_ShowItsEntryInEveryLanguage()
     {
-        await EditText("shifts");
+        await EditText("assistant");
 
-        await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
+        await Pick(Heading(WorkbenchStrings.AssistantNewChat), WorkbenchStrings.AssistantNewChat);
 
-        await ExpectEntry(nameof(WorkbenchStrings.ShiftsHeading));
+        await ExpectEntry(nameof(WorkbenchStrings.AssistantNewChat));
         await Expect(Panel.GetByRole(AriaRole.Combobox)).ToHaveCountAsync(0);
 
         foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
         {
-            await Expect(Field(displayName)).ToHaveValueAsync(InCulture(culture.Name, nameof(WorkbenchStrings.ShiftsHeading)));
+            await Expect(Field(displayName)).ToHaveValueAsync(InCulture(culture.Name, nameof(WorkbenchStrings.AssistantNewChat)));
         }
     }
 
@@ -165,11 +165,11 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
 
         await Pick(Heading(WorkbenchStrings.ThemeButtons), WorkbenchStrings.ThemeButtons);
 
-        await Press(Page.Locator(".navigator-column").GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.ShiftsTitle }));
+        await Press(Page.Locator(".navigator-column").GetByRole(AriaRole.Link).Filter(new() { HasText = WorkbenchStrings.AssistantTitle }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/assistant"));
         await WaitForViews();
-        await Expect(View().Locator(".shifts")).ToBeVisibleAsync();
+        await Expect(View().Locator(".assistant")).ToBeVisibleAsync();
         await Expect(ModeButton(WorkbenchStrings.ModeText)).ToHaveAttributeAsync("aria-pressed", "true");
         await Expect(Panel.GetByText(WorkbenchStrings.EditTextHint)).ToBeVisibleAsync();
         await Expect(Panel.Locator(".picked")).ToHaveCountAsync(0);
@@ -178,21 +178,21 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     [TestMethod]
     public async Task APress_Should_PickInsteadOfActingOnThePage()
     {
-        await EditText("buildings", "?device=desktop-1536");
+        await EditText(query: "?device=desktop-1536&sw-section=surfaces");
 
-        await Pick(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }), WorkbenchStrings.BuildingsAdd);
+        await Pick(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeOverlayModal, Exact = true }), WorkbenchStrings.ThemeOverlayModal);
 
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+        await Expect(View().GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
     }
 
     [TestMethod]
     [TestCategory("Localization")]
     public async Task APickInAView_Should_SelectThatViewAndPutItsLanguageFirstRunningItsOwnWay()
     {
-        await OpenWorkbench("shifts", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Culture = "fa-IR" }])}");
+        await OpenWorkbench("assistant", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Culture = "fa-IR" }])}");
 
         var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
-        var heading = InCulture("fa-IR", nameof(WorkbenchStrings.ShiftsHeading));
+        var heading = InCulture("fa-IR", nameof(WorkbenchStrings.AssistantNewChat));
 
         await Press(ModeButton(WorkbenchStrings.ModeText));
         await Expect(View(panes[1]).Locator("html")).ToHaveAttributeAsync("data-wb-mode", "text");
@@ -236,13 +236,13 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     [TestMethod]
     public async Task AskTheAgent_Should_SendOnlyWhatChangedAsACommentOnTheText()
     {
-        await EditText("shifts");
+        await EditText("assistant");
 
-        await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
+        await Pick(Heading(WorkbenchStrings.AssistantNewChat), WorkbenchStrings.AssistantNewChat);
 
         await Expect(AskButton).ToBeDisabledAsync();
 
-        var text = $"Weekly schedule {Guid.NewGuid():N}";
+        var text = $"Start a chat {Guid.NewGuid():N}";
 
         await Field(defaultLanguage).FillAsync(text);
 
@@ -253,10 +253,10 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         var request = threads.Single(t => t.Messages[0].Text.Contains(text, StringComparison.Ordinal));
         var message = request.Messages[0].Text;
 
-        Assert.AreEqual("shifts", request.PageKey);
-        Assert.AreEqual(WorkbenchStrings.ShiftsHeading, request.Anchor.Text);
-        Assert.Contains(nameof(WorkbenchStrings.ShiftsHeading), message);
-        Assert.Contains(WorkbenchStrings.ShiftsHeading, message);
+        Assert.AreEqual("assistant", request.PageKey);
+        Assert.AreEqual(WorkbenchStrings.AssistantNewChat, request.Anchor.Text);
+        Assert.Contains(nameof(WorkbenchStrings.AssistantNewChat), message);
+        Assert.Contains(WorkbenchStrings.AssistantNewChat, message);
         Assert.Contains(defaultLanguage, message);
         Assert.DoesNotContain(Language("fa-IR"), message);
 
@@ -408,9 +408,9 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     {
         LeaveTheProject();
 
-        await EditText("shifts");
+        await EditText("assistant");
 
-        await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
+        await Pick(Heading(WorkbenchStrings.AssistantNewChat), WorkbenchStrings.AssistantNewChat);
 
         await Expect(Field(defaultLanguage)).ToBeEditableAsync();
         await Expect(SaveButton).ToHaveCountAsync(0);
@@ -420,15 +420,15 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task WithoutAnAgent_Should_ShowEveryLanguageWithoutLettingItChange(WorkbenchSurface surface)
     {
-        await EditText("shifts");
+        await EditText("assistant");
 
-        await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
+        await Pick(Heading(WorkbenchStrings.AssistantNewChat), WorkbenchStrings.AssistantNewChat);
 
-        await ExpectEntry(nameof(WorkbenchStrings.ShiftsHeading));
+        await ExpectEntry(nameof(WorkbenchStrings.AssistantNewChat));
 
         foreach (var (displayName, culture) in CultureInfoManager.SupportedCultures)
         {
-            await Expect(Field(displayName)).ToHaveValueAsync(InCulture(culture.Name, nameof(WorkbenchStrings.ShiftsHeading)));
+            await Expect(Field(displayName)).ToHaveValueAsync(InCulture(culture.Name, nameof(WorkbenchStrings.AssistantNewChat)));
             await Expect(Field(displayName)).Not.ToBeEditableAsync();
         }
 
@@ -447,11 +447,11 @@ public class EditTextUITests : WorkbenchCodeCopyPageTest
         // A published copy has no project, and shows the texts it was built with.
         LeaveTheProject();
 
-        await EditText("shifts");
+        await EditText("assistant");
 
-        await Pick(Heading(WorkbenchStrings.ShiftsHeading), WorkbenchStrings.ShiftsHeading);
+        await Pick(Heading(WorkbenchStrings.AssistantNewChat), WorkbenchStrings.AssistantNewChat);
 
-        await Expect(Field(defaultLanguage)).ToHaveValueAsync(WorkbenchStrings.ShiftsHeading);
+        await Expect(Field(defaultLanguage)).ToHaveValueAsync(WorkbenchStrings.AssistantNewChat);
         await Expect(Field(defaultLanguage)).Not.ToBeEditableAsync();
         await Expect(Panel.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
     }

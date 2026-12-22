@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Boilerplate.WorkbenchTests.Features.Review;
 
 namespace Boilerplate.WorkbenchTests.Features.Shell;
@@ -14,7 +15,7 @@ public class TourCommentUITests : ReviewPageTest
 
     private ILocator CommentMode => Page.Locator(".modes").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ModeComment, Exact = true });
 
-    private async Task ReachTheLiveReviewStep(string pageKey = "shifts")
+    private async Task ReachTheLiveReviewStep(string pageKey = "theme")
     {
         await ClearComments(pageKey);
         await SetAgentLastSeen("Claude Code", null, DateTimeOffset.UtcNow.AddHours(-1));
@@ -89,7 +90,7 @@ public class TourCommentUITests : ReviewPageTest
 
         var threads = await WorkbenchTestReviewer.WaitFor(() => Server.Agent.GetThreads(CancellationToken.None), all => all.Any(t => t.Messages.FirstOrDefault()?.Text == text));
 
-        Assert.AreEqual("shifts", threads.Single(t => t.Messages[0].Text == text).PageKey);
+        Assert.AreEqual("theme", threads.Single(t => t.Messages[0].Text == text).PageKey);
 
         await Press(Button(WorkbenchStrings.TourNext));
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyProgressTitle, new() { Exact = true })).ToBeVisibleAsync();
@@ -107,13 +108,15 @@ public class TourCommentUITests : ReviewPageTest
         await Expect(TourComposer).ToHaveCountAsync(0);
         await Expect(Popover.GetByText(WorkbenchStrings.HomeWhyLiveTitle, new() { Exact = true })).ToBeVisibleAsync();
 
-        await View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ShiftsHeading }).ClickAsync();
+        await View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.ThemeHeading, Level = 2 }).First.ClickAsync();
 
         await Expect(TourComposer).ToBeVisibleAsync();
-        await Expect(Inspector.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ShiftsHeading);
+        await Expect(Inspector.Locator(".composer")).ToContainTextAsync(WorkbenchStrings.ThemeHeading);
         await Expect(DraftPin).ToBeVisibleAsync();
     }
 
+    //#if (IsInsideProjectTemplate == true)
+    // Only the template's tour opens another page, the shifts sample, on the step before.
     [TestMethod]
     public async Task APageStillLoadingFromTheStepBefore_Should_NotTakeOverTheView()
     {
@@ -130,17 +133,18 @@ public class TourCommentUITests : ReviewPageTest
         await Expect(View().Locator(".shifts")).ToHaveCountAsync(0);
         await Expect(View().GetByText(WorkbenchStrings.BuildingsAdd, new() { Exact = true })).ToBeAttachedAsync();
     }
+    //#endif
 
     [TestMethod]
     public async Task AThreadOpenBeforeTheTour_Should_NotHideTheComposer()
     {
-        await ClearComments("shifts");
+        await ClearComments("theme");
 
         var text = Unique("Open when the tour starts");
 
-        await SeedComment("shifts", text);
+        await SeedComment("theme", text);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
         await OpenThread(text);
         await CloseTools();
@@ -161,7 +165,7 @@ public class TourCommentUITests : ReviewPageTest
 
         await Expect(Popover).ToHaveCountAsync(0);
         await Expect(Page.GetByRole(AriaRole.Textbox, new() { Name = WorkbenchStrings.NewComment, Exact = true })).ToHaveCountAsync(0);
-        await Expect(Page).ToHaveURLAsync(new Regex("/pages/shifts"));
+        await Expect(Page).ToHaveURLAsync(new Regex("/pages/theme"));
 
         if (IsPhone)
         {

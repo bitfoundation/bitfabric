@@ -1,3 +1,6 @@
+//+:cnd:noEmit
+using Boilerplate.Workbench.Components.Pages.AppPages.Audit;
+
 namespace Boilerplate.WorkbenchTests.Features.Shell;
 
 /// <summary>The shell around a view: opening a page in it, the page list, the view's settings and what the address and the browser remember of them.</summary>
@@ -20,9 +23,18 @@ public class ShellUITests : ShellPageTest
 
     private ILocator TopBarButton(string name) => Page.Locator(".topbar").GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
-    private ILocator BuildingRows(string paneId = "1") => View(paneId).Locator(".name-cell .name");
+    /// <summary>A screen wide enough for the assistant page's history, which shows each data state beside the chat.</summary>
+    private const string WideScreen = "?device=desktop-1536";
 
-    private ILocator BuildingsPlaceholders(string paneId = "1") => View(paneId).Locator(".list-pane .state");
+    /// <summary>The assistant's history: beside the chat, or on a phone, which shows the view at its own width, in the panel its Conversations button opens.</summary>
+    private ILocator AssistantHistory(string paneId = "1") => View(paneId).Locator(IsPhone ? ".history-sheet" : "aside.history");
+
+    private ILocator Conversations(string paneId = "1") => AssistantHistory(paneId).GetByText(WorkbenchStrings.AssistantHistoryWeekly);
+
+    private ILocator HistoryPlaceholders(string paneId = "1") => AssistantHistory(paneId).Locator(".placeholder");
+
+    private ILocator HistoryFailed(string paneId = "1") => View(paneId).GetByText(WorkbenchStrings.AssistantHistoryFailed).First;
+    //#if (IsInsideProjectTemplate == true)
 
     private ILocator BuildingsGrid(string paneId = "1") => View(paneId).GetByRole(AriaRole.Grid, new() { Name = WorkbenchStrings.BuildingsHeading });
 
@@ -36,6 +48,7 @@ public class ShellUITests : ShellPageTest
 
         return int.Parse(subtitle.Match(text).Groups[1].Value.Replace(",", string.Empty), CultureInfo.InvariantCulture);
     }
+    //#endif
 
     private async Task PickDataState(string name)
     {
@@ -83,13 +96,13 @@ public class ShellUITests : ShellPageTest
         await OpenWorkbench("theme", "?theme=dark&device=ipad-mini");
 
         await OpenPageList();
-        await Press(PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.BuildingsTitle }));
+        await Press(PageList.GetByRole(AriaRole.Link, new() { Name = WorkbenchStrings.AssistantTitle }));
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings\?theme=dark&device=ipad-mini$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/assistant\?theme=dark&device=ipad-mini$"));
         await WaitForViews();
-        await Expect(View().GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.BuildingsHeading })).ToBeVisibleAsync();
+        await Expect(View().GetByText(WorkbenchStrings.AssistantWelcomeTitle)).ToBeVisibleAsync();
         await Expect(View().Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(Page).ToHaveTitleAsync(new Regex(Regex.Escape(WorkbenchStrings.BuildingsTitle)));
+        await Expect(Page).ToHaveTitleAsync(new Regex(Regex.Escape(WorkbenchStrings.AssistantTitle)));
 
         if (IsPhone)
         {
@@ -141,50 +154,56 @@ public class ShellUITests : ShellPageTest
     [TestMethod, OnADesktopAndAPhone]
     public async Task EveryDataState_Should_ReachTheView(WorkbenchSurface surface)
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant", WideScreen);
+
+        if (IsPhone)
+        {
+            await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantConversations, Exact = true }));
+            await WaitUntilSaved("""IsHistoryOpen\":true""");
+        }
 
         await PickDataState(WorkbenchStrings.DataEmpty);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=empty$"));
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=empty&device=desktop-1536$"));
+        await Expect(AssistantHistory().GetByText(WorkbenchStrings.AssistantNoHistory)).ToBeVisibleAsync();
 
         await Page.ReloadAsync();
         await WaitForViews();
 
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
+        await Expect(AssistantHistory().GetByText(WorkbenchStrings.AssistantNoHistory)).ToBeVisibleAsync();
 
         await PickDataState(WorkbenchStrings.DataError);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=error$"));
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=error&device=desktop-1536$"));
+        await Expect(HistoryFailed()).ToBeVisibleAsync();
 
         await PickDataState(WorkbenchStrings.DataLoading);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=loading$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=loading&device=desktop-1536$"));
         await WaitForViews();
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToHaveCountAsync(0);
-        await Expect(BuildingsPlaceholders()).ToBeVisibleAsync();
-        await Expect(BuildingRows()).ToHaveCountAsync(0);
+        await Expect(View().GetByText(WorkbenchStrings.AssistantHistoryFailed)).ToHaveCountAsync(0);
+        await Expect(HistoryPlaceholders()).ToBeVisibleAsync();
+        await Expect(Conversations()).ToHaveCountAsync(0);
 
         await PickDataState(WorkbenchStrings.DataSlow);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=slow$"));
-        await Expect(BuildingRows().First).ToBeVisibleAsync();
-        await Expect(BuildingsPlaceholders()).ToHaveCountAsync(0);
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=slow&device=desktop-1536$"));
+        await Expect(Conversations().First).ToBeVisibleAsync();
+        await Expect(HistoryPlaceholders()).ToHaveCountAsync(0);
 
         // Mixed gives each of the page's sources a state of its own, so its one source fails.
         await PickDataState(WorkbenchStrings.DataMixed);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=mixed$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"\?data=mixed&device=desktop-1536$"));
         await WaitForViews();
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
+        await Expect(HistoryFailed()).ToBeVisibleAsync();
 
         await PickDataState(WorkbenchStrings.DataLive);
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/assistant\?device=desktop-1536$"));
         await WaitForViews();
-        await Expect(BuildingRows().First).ToBeVisibleAsync();
-        await Expect(BuildingsPlaceholders()).ToHaveCountAsync(0);
+        await Expect(Conversations().First).ToBeVisibleAsync();
+        await Expect(HistoryPlaceholders()).ToHaveCountAsync(0);
     }
 
     [TestMethod]
@@ -266,22 +285,22 @@ public class ShellUITests : ShellPageTest
     [TestMethod]
     public async Task Reset_Should_PutTheViewAndWhatWasDoneOnItBack()
     {
-        await OpenWorkbench("buildings", "?theme=dark&data=mixed&device=ipad-mini");
+        await OpenWorkbench("assistant", "?theme=dark&data=mixed&device=ipad-mini");
 
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
+        await Expect(HistoryFailed()).ToBeVisibleAsync();
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowcaseRetry, Exact = true }));
-        await BuildingsSearch().FillAsync("Rotterdam");
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantRetry, Exact = true }));
+        await AssistantPrompt().FillAsync("Rotterdam");
 
         await WaitUntilSaved("Rotterdam");
 
         await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
-        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings\?device=ipad-mini$"));
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/assistant\?device=ipad-mini$"));
         await WaitForViews();
         await Expect(View().Locator("html")).Not.ToHaveAttributeAsync("bit-theme", new Regex("dark"));
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToHaveCountAsync(0);
-        await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
+        await Expect(View().GetByText(WorkbenchStrings.AssistantHistoryFailed)).ToHaveCountAsync(0);
+        await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
         await Expect(Page.GetByRole(AriaRole.Group, new() { Name = "iPad mini", Exact = true })).ToBeVisibleAsync();
 
         // It stays cleared, as the browser no longer holds it.
@@ -290,17 +309,17 @@ public class ShellUITests : ShellPageTest
         await Page.ReloadAsync();
         await WaitForViews();
 
-        await Expect(BuildingRows().First).ToBeVisibleAsync();
-        await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
+        await Expect(View().GetByText(WorkbenchStrings.AssistantWelcomeTitle)).ToBeVisibleAsync();
+        await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
 
         // With no setting left to put back, it still clears what was done on the page.
-        await BuildingsSearch().FillAsync("Rotterdam");
+        await AssistantPrompt().FillAsync("Rotterdam");
         await WaitUntilSaved("Rotterdam");
 
         await ToolsButton(WorkbenchStrings.Reset).ClickAsync();
 
-        await Expect(BuildingsSearch()).ToHaveValueAsync(string.Empty);
-        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/buildings\?device=ipad-mini$"));
+        await Expect(AssistantPrompt()).ToHaveValueAsync(string.Empty);
+        await Expect(Page).ToHaveURLAsync(new Regex(@"/pages/assistant\?device=ipad-mini$"));
     }
 
     [TestMethod]
@@ -598,17 +617,30 @@ public class ShellUITests : ShellPageTest
     [TestMethod]
     public async Task Compare_Should_ShowEveryDataStateDesignOptionAndSwitchValueSideBySide()
     {
-        await OpenWorkbench("buildings");
+        await OpenWorkbench("assistant", WideScreen);
 
         await CompareBy(WorkbenchStrings.CompareStates, 4);
 
         var states = await PaneIds();
 
-        await Expect(BuildingRows(states[0]).First).ToBeVisibleAsync();
-        await Expect(BuildingsPlaceholders(states[1])).ToBeVisibleAsync();
-        await Expect(BuildingRows(states[1])).ToHaveCountAsync(0);
-        await Expect(View(states[2]).GetByText(WorkbenchStrings.BuildingsEmptyTitle)).ToBeVisibleAsync();
-        await Expect(View(states[3]).GetByText(WorkbenchStrings.BuildingsFailedTitle)).ToBeVisibleAsync();
+        await Expect(Conversations(states[0]).First).ToBeVisibleAsync();
+        await Expect(HistoryPlaceholders(states[1])).ToBeVisibleAsync();
+        await Expect(Conversations(states[1])).ToHaveCountAsync(0);
+        await Expect(AssistantHistory(states[2]).GetByText(WorkbenchStrings.AssistantNoHistory)).ToBeVisibleAsync();
+        await Expect(HistoryFailed(states[3])).ToBeVisibleAsync();
+
+        await OpenWorkbench(ActivityLogHost.PageKey);
+
+        await CompareBy(WorkbenchStrings.ActivityLogRow, 2);
+
+        var rows = await PaneIds();
+
+        await Expect(View(rows[0]).GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
+        await Expect(View(rows[1]).GetByRole(AriaRole.Dialog)).ToBeVisibleAsync();
+        //#if (IsInsideProjectTemplate == true)
+
+        // Only the buildings sample has design options.
+        await OpenWorkbench("buildings");
 
         await CompareBy(WorkbenchStrings.CompareVariants, 2);
 
@@ -626,6 +658,7 @@ public class ShellUITests : ShellPageTest
 
         Assert.IsLessThan(normal, await BuildingsShown(amounts[1]), "Few shows fewer.");
         Assert.IsGreaterThan(normal, await BuildingsShown(amounts[2]), "Many shows more.");
+        //#endif
     }
 
     [TestMethod]
@@ -694,13 +727,13 @@ public class ShellUITests : ShellPageTest
     [TestMethod]
     public async Task APageAlone_Should_TakeItsSettingsFromItsAddress()
     {
-        await OpenPreview("buildings", "?theme=dark&culture=fa-IR&data=loading");
+        await OpenPreview("assistant", "?theme=dark&culture=fa-IR&data=loading");
 
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("bit-theme", new Regex("dark"));
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.BuildingsHeading)) }).First).ToBeVisibleAsync();
-        await Expect(Page.Locator(".list-pane .state")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".name-cell")).ToHaveCountAsync(0);
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = InCulture("fa-IR", nameof(WorkbenchStrings.AssistantNewChat)) }).First).ToBeVisibleAsync();
+        await Expect(Page.Locator("aside.history .placeholder")).ToBeVisibleAsync();
+        await Expect(Page.GetByText(InCulture("fa-IR", nameof(WorkbenchStrings.AssistantHistoryWeekly)))).ToHaveCountAsync(0);
         await Expect(Page.Locator(".workbench")).ToHaveCountAsync(0);
     }
 
@@ -857,26 +890,31 @@ public class ShellUITests : ShellPageTest
     [TestMethod]
     public async Task AMouseInAHandheldView_Should_PressOnAClickAndScrollOnADrag()
     {
-        await OpenWorkbench("buildings", "?variant=cards");
+        await OpenWorkbench("theme", "?sw-section=surfaces");
 
-        await BuildingCards().First.Locator(".card-main").ClickAsync();
+        var showMore = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeSurfacesShowMore, Exact = true });
+        var showLess = View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ThemeSurfacesShowLess, Exact = true });
 
-        await Expect(BuildingCards().First).ToHaveClassAsync(new Regex("selected"));
+        await showMore.ClickAsync();
+
+        await Expect(showLess).ToBeVisibleAsync();
+
+        var scroll = await ViewScroll();
 
         // A hand that moves a little on the way isn't a drag.
-        await DragBy(BuildingCards().Nth(1).Locator(".card-main"), 3, 2);
+        await DragBy(showLess, 3, 2);
 
-        await Expect(BuildingCards().Nth(1)).ToHaveClassAsync(new Regex("selected"));
-        Assert.AreEqual(0, await ViewScroll());
+        await Expect(showMore).ToBeVisibleAsync();
+        Assert.AreEqual(scroll, await ViewScroll());
 
         await View().Locator("body").EvaluateAsync("body => { window.__presses = 0; body.addEventListener('click', () => window.__presses++); }");
 
-        await DragBy(BuildingCards().Nth(2).Locator(".card-main"), 0, -150);
+        await DragBy(showMore, 0, -150);
 
-        await WorkbenchTestReviewer.WaitFor(ViewScroll, scroll => scroll > 50);
+        await WorkbenchTestReviewer.WaitFor(ViewScroll, scrolled => scrolled > scroll + 50);
 
         Assert.AreEqual(0, await View().Locator("body").EvaluateAsync<int>("() => window.__presses"));
-        await Expect(BuildingCards().Nth(2)).Not.ToHaveClassAsync(new Regex("selected"));
+        await Expect(showMore).ToBeVisibleAsync();
     }
 
     [TestMethod]

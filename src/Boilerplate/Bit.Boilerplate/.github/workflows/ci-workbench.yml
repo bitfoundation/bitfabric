@@ -1,0 +1,53 @@
+name: Boilerplate Workbench Tests
+
+# https://bitfabric.co
+
+# The Workbench's tests, apart from ci.yml so that no deployment waits on them. Like ci.yml, they never run on a pull
+# request or a push, since a private repository's GitHub Actions minutes are limited: start them by hand
+# (`gh workflow run ci-workbench.yml --ref <branch>`) when a change to the Workbench is to be checked on GitHub.
+on:
+  workflow_dispatch:
+
+env:
+  DOTNET_SYSTEM_CONSOLE_ALLOW_ANSI_COLOR_REDIRECTION: true
+
+permissions:
+  contents: read
+
+jobs:
+
+  test_workbench:
+    name: test the workbench
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+
+    steps:
+
+    - name: Checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+          persist-credentials: false
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        global-json-file: global.json
+
+    # It builds the web app, the Workbench among it, and installs Playwright's browsers.
+    - name: Set up and build with bit setup
+      uses: bitfoundation/bitfabric/.github/actions/bit-bp/bit-setup@v-11.3.0-pre-01
+      timeout-minutes: 25
+
+    - name: Test the Workbench
+      id: test
+      run: cd src/WorkbenchTests && dotnet test
+      timeout-minutes: 90
+
+    - name: Upload Workbench Tests Artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: ${{ failure() && steps.test.conclusion == 'failure' }}
+      timeout-minutes: 10
+      with:
+        name: workbench-tests-artifact
+        path: ./src/WorkbenchTests/TestResults
+        retention-days: 14

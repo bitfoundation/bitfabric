@@ -36,8 +36,9 @@ Paths that don't start with `src/` are relative to `src/Client/Boilerplate.Clien
 - **Unchanged unless the request says otherwise**: what existing pages, menu items and actions do, the routes,
   validation, every existing user-visible string, and the markup of the identity flows under
   `Components/Pages/Identity/`, which you restyle through tokens and scoped SCSS only. New text goes through
-  `Localizer["..."]` literals. The UI tests in `src/Tests` find elements by title, placeholder, accessible name, text
-  and some class names: search them before you restructure any markup, and keep every selector they use working.
+  `Localizer["..."]` literals. The UI tests in `src/Tests` and `src/WorkbenchTests` find elements by title, placeholder,
+  accessible name, text and some class names: search them before you restructure any markup, and keep every selector
+  they use working.
 - **Decide; don't interview.** Write each open decision down with a one-line reason and move on. Ask only when the
   reference itself is out of reach (a private Figma file, a dead link), and never rebuild a brand from memory and
   present it as the reference.

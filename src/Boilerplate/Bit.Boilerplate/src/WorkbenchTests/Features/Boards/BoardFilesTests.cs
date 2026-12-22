@@ -84,10 +84,10 @@ public class BoardFilesTests
     [TestMethod]
     public void OnlyTheStoreOfABoardTheCatalogHas_Should_GetAFile()
     {
-        Assert.AreEqual("payments", WorkbenchBoardFiles.BoardOf("blex:board-payments"));
+        Assert.AreEqual("deploy", WorkbenchBoardFiles.BoardOf("blex:board-deploy"));
         Assert.IsNull(WorkbenchBoardFiles.BoardOf("blex:board-nothing-here"), "No board has this id.");
         Assert.IsNull(WorkbenchBoardFiles.BoardOf("blex:workbench"), "Not a board's store.");
-        Assert.IsNull(WorkbenchBoardFiles.BoardOf("blex:board-payments:2"), "Another instance of a scoped store.");
+        Assert.IsNull(WorkbenchBoardFiles.BoardOf("blex:board-deploy:2"), "Another instance of a scoped store.");
     }
 
     [TestMethod]

@@ -1,3 +1,4 @@
+//+:cnd:noEmit
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -263,6 +264,87 @@ public class ProgressUITests : ProgressPageTest
         await Expect(Page.Locator(".feed .entry.tone-success")).ToContainTextAsync("CI is green");
     }
 
+    private const string EmailSuggestion = "Mailgun, with the domain we own";
+
+    /// <summary>A task asking a question of each kind of choice, each with the option the agent recommends.</summary>
+    private async Task<string> StartTaskWithChoices()
+    {
+        var (id, _) = await Agent.Create("Claude Code", new(null, "Send the app's emails", null, null, null, null, null,
+        [
+            new("email", "Which service should send the app's emails?", null, "choice", ["Mailgun", "SendGrid", "Amazon SES"], null, Suggestion: EmailSuggestion, Recommended: "Mailgun"),
+            new("orders", "Which orders earn points?", null, "choices", ["Online", "In store"], null, Recommended: "Online")
+        ], null), CancellationToken.None);
+
+        return id!;
+    }
+
+    [TestMethod, OnADesktopAndAPhone]
+    public async Task AChoiceQuestion_Should_OfferTheAgentsSuggestionAndTakeAnAnswerInWordsAlone(WorkbenchSurface surface)
+    {
+        await OpenProgress($"progress/{await StartTaskWithChoices()}");
+
+        var email = Ask("email");
+        var field = email.GetByRole(AriaRole.Textbox);
+        var send = email.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressSendAnswer });
+        var useSuggestion = email.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressUseSuggestion });
+        var suggestion = EmailSuggestion;
+
+        await Expect(field).ToHaveAttributeAsync("placeholder", suggestion);
+        await Expect(field).ToHaveValueAsync(string.Empty);
+        await Expect(send).ToBeDisabledAsync();
+
+        if (IsPhone)
+        {
+            await Press(useSuggestion);
+        }
+        else
+        {
+            await field.FocusAsync();
+            await Page.Keyboard.PressAsync("Tab");
+
+            await Expect(field).ToBeFocusedAsync();
+        }
+
+        await Expect(field).ToHaveValueAsync(suggestion);
+        await Expect(useSuggestion).ToHaveCountAsync(0);
+        await Expect(send).ToBeEnabledAsync();
+
+        if (IsPhone is false)
+        {
+            await Page.Keyboard.PressAsync("Tab");
+
+            await Expect(field).Not.ToBeFocusedAsync();
+        }
+
+        await field.FillAsync($"{suggestion}, for a week");
+        await Press(send);
+
+        await Expect(email).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".feed .from-you").First).ToContainTextAsync($"{suggestion}, for a week");
+    }
+
+    [TestMethod]
+    public async Task AQuestion_Should_MarkTheOptionTheAgentRecommendsAndShowItsHintsApartFromTypedText()
+    {
+        await OpenProgress($"progress/{await StartTaskWithChoices()}");
+
+        var orders = Ask("orders");
+
+        await Expect(orders.Locator(".ask-recommended")).ToHaveCountAsync(1);
+        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = $"Online {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
+        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = "In store", Exact = true })).ToHaveCountAsync(1);
+
+        var email = Ask("email");
+
+        await Expect(email.Locator(".ask-recommended")).ToHaveCountAsync(1);
+        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = $"Mailgun {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
+        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = "Amazon SES", Exact = true })).ToHaveCountAsync(1);
+
+        var colors = await email.GetByRole(AriaRole.Textbox).EvaluateAsync<string[]>("field => [getComputedStyle(field, '::placeholder').color, getComputedStyle(field).color]");
+
+        Assert.AreNotEqual(colors[1], colors[0], "The hint doesn't look typed.");
+    }
+
     [TestMethod]
     public async Task ThePlan_Should_CountItsTasksAndReadFullScreenWithItsOutline()
     {
@@ -292,6 +374,7 @@ public class ProgressUITests : ProgressPageTest
     }
 }
 
+//#if (IsInsideProjectTemplate == true)
 /// <summary>
 /// The Progress page from elsewhere, like a published demo or a tunnel: three sample tasks show what an agent can put there, and
 /// what the visitor does on them stays in their tab.
@@ -343,74 +426,5 @@ public class ProgressSamplesUITests : ProgressPageTest
 
         Assert.IsTrue((await Server.Services.GetRequiredService<WorkbenchProgressAgent>().GetTasks(CancellationToken.None)).All(t => t.Id.StartsWith("sample-", StringComparison.Ordinal) is false), "A sample never reaches the review.");
     }
-
-    [TestMethod, OnADesktopAndAPhone]
-    public async Task AChoiceQuestion_Should_OfferTheAgentsSuggestionAndTakeAnAnswerInWordsAlone(WorkbenchSurface surface)
-    {
-        await OpenProgress($"progress/{WorkbenchSampleTasks.DeployId}");
-
-        var email = Ask("email");
-        var field = email.GetByRole(AriaRole.Textbox);
-        var send = email.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressSendAnswer });
-        var useSuggestion = email.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ProgressUseSuggestion });
-        var suggestion = WorkbenchStrings.SampleDeployAskEmailSuggestion;
-
-        await Expect(field).ToHaveAttributeAsync("placeholder", suggestion);
-        await Expect(field).ToHaveValueAsync(string.Empty);
-        await Expect(send).ToBeDisabledAsync();
-
-        if (IsPhone)
-        {
-            await Press(useSuggestion);
-        }
-        else
-        {
-            await field.FocusAsync();
-            await Page.Keyboard.PressAsync("Tab");
-
-            await Expect(field).ToBeFocusedAsync();
-        }
-
-        await Expect(field).ToHaveValueAsync(suggestion);
-        await Expect(useSuggestion).ToHaveCountAsync(0);
-        await Expect(send).ToBeEnabledAsync();
-
-        if (IsPhone is false)
-        {
-            await Page.Keyboard.PressAsync("Tab");
-
-            await Expect(field).Not.ToBeFocusedAsync();
-        }
-
-        await field.FillAsync($"{suggestion}, for a week");
-        await Press(send);
-
-        await Expect(Page.GetByText(WorkbenchStrings.ProgressSampleSentTitle, new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(email).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".feed .from-you").First).ToContainTextAsync($"{suggestion}, for a week");
-    }
-
-    [TestMethod]
-    public async Task AQuestion_Should_MarkTheOptionTheAgentRecommendsAndShowItsHintsApartFromTypedText()
-    {
-        await OpenProgress($"progress/{WorkbenchSampleTasks.FeatureId}");
-
-        var orders = Ask("orders");
-
-        await Expect(orders.Locator(".ask-recommended")).ToHaveCountAsync(1);
-        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = $"{WorkbenchStrings.SampleFeatureAskOrdersOption1} {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
-        await Expect(orders.GetByRole(AriaRole.Checkbox, new() { Name = WorkbenchStrings.SampleFeatureAskOrdersOption2, Exact = true })).ToHaveCountAsync(1);
-
-        await OpenProgress($"progress/{WorkbenchSampleTasks.DeployId}");
-
-        var email = Ask("email");
-
-        await Expect(email.Locator(".ask-recommended")).ToHaveCountAsync(1);
-        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = $"{WorkbenchStrings.SampleDeployAskEmailOption1} {WorkbenchStrings.ProgressRecommended}", Exact = true })).ToHaveCountAsync(1);
-        await Expect(email.GetByRole(AriaRole.Radio, new() { Name = WorkbenchStrings.SampleDeployAskEmailOption3, Exact = true })).ToHaveCountAsync(1);
-
-        var colors = await email.GetByRole(AriaRole.Textbox).EvaluateAsync<string[]>("field => [getComputedStyle(field, '::placeholder').color, getComputedStyle(field).color]");
-
-        Assert.AreNotEqual(colors[1], colors[0], "The hint doesn't look typed.");
-    }
 }
+//#endif

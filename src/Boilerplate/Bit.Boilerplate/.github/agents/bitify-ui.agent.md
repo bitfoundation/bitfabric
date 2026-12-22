@@ -30,7 +30,8 @@ Read the `.razor`, `.razor.cs`, and `.razor.scss` files in parallel. Identify:
 - Event handlers and data-bound fields
 - Every attribute that carries behavior rather than looks: an `id` or class that JavaScript or a test finds the element
   by, `name` and `@formname` on a statically rendered form, `autocomplete`, `aria-*`, `title`, `tabindex`, `data-*`.
-  The UI tests in `src/Tests` find elements by title, placeholder, accessible name and text, so search them too
+  The UI tests in `src/Tests` and `src/WorkbenchTests` find elements by title, placeholder, accessible name and text,
+  so search them too
 
 ### Step 2: Find the Replacement for Each Element
 

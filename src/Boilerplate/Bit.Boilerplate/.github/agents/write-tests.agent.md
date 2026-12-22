@@ -44,6 +44,9 @@ checks what users get rather than a mock of it, and fakes only what it has to.
 
 - **Where, and its name**: next to the tests of the same area in `src/Tests/Features`, one class per journey a user
   depends on, named after it, as `UserEnumerationTests.UserEnumeration` is.
+- **A Workbench page or the landing page** has a test project of its own, with its own test server:
+  `src/WorkbenchTests/Features` and `src/LandingPage/Boilerplate.LandingPage.Tests/Features`, next to the tests of the
+  same part.
 - **Its category**: a test that builds no `AppTestServer` gets `[TestCategory("FastTest")]`, a Playwright test
   `UITest`.
 - **The server**: `await using var server = new AppTestServer();`, then
@@ -77,11 +80,13 @@ checks what users get rather than a mock of it, and fakes only what it has to.
   `AppTestServer`, in seconds, since the database and what it runs on start only when the first test builds one,
   `--filter "TestCategory=UITest"` the Playwright ones, `--filter "FullyQualifiedName~<ClassName>"` one class, and
   `bit check` the ones that cover the change. Cap the run the way `AGENTS.md` section 6 says.
+- `dotnet test` in `src/WorkbenchTests` or `src/LandingPage/Boilerplate.LandingPage.Tests` runs theirs, with the same
+  filters. The Workbench's whole run takes about half an hour, so run the classes the change touches.
 - A failure's message and stack trace are in the output and in the trx report under `src/Tests/TestResults`, and a UI
   test that failed on a retry leaves a video of it there.
 - A test that fails only now and then has a cause too: find what it races with rather than adding a delay.
-- CI runs the whole suite on GitHub, in each CD before it deploys. Before a pull request, run the tests that cover the
-  change here.
+- CI runs the whole suite on GitHub, in each CD before it deploys, but the Workbench's tests, which
+  `ci-workbench.yml` runs by hand. Before a pull request, run the tests that cover the change here.
 
 ## 5. When the user wants to skip tests
 

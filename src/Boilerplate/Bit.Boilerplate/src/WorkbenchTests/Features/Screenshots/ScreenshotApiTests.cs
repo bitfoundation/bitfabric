@@ -205,18 +205,18 @@ public class ScreenshotApiTests
     {
         var snapshots = server.Services.GetRequiredService<WorkbenchSnapshots>();
 
-        var plain = await client.GetByteArrayAsync("api/screenshots/shifts?device=iphone-se", TestContext.CancellationToken);
-        var again = await client.GetByteArrayAsync("api/screenshots/shifts?device=iphone-se", TestContext.CancellationToken);
+        var plain = await client.GetByteArrayAsync("api/screenshots/assistant?device=iphone-se", TestContext.CancellationToken);
+        var again = await client.GetByteArrayAsync("api/screenshots/assistant?device=iphone-se", TestContext.CancellationToken);
 
         Assert.AreSequenceEqual(plain, again, "The same view captures the same image.");
 
-        var store = new ShiftsStore();
+        var store = new AssistantStore();
         new BlexManager().Register(store);
-        store.Show(BitFullCalendarView.Month);
+        store.ShowHistory(true);
 
-        var month = snapshots.Add(new JsonObject { [store.Name] = store.SerializeState() }.ToJsonString());
-        var shown = await client.GetByteArrayAsync($"api/screenshots/shifts?device=iphone-se&snapshot={month}", TestContext.CancellationToken);
+        var history = snapshots.Add(new JsonObject { [store.Name] = store.SerializeState() }.ToJsonString());
+        var shown = await client.GetByteArrayAsync($"api/screenshots/assistant?device=iphone-se&snapshot={history}", TestContext.CancellationToken);
 
-        Assert.AreNotEqual(Convert.ToHexString(plain), Convert.ToHexString(shown), "The snapshot opened the planner on its month.");
+        Assert.AreNotEqual(Convert.ToHexString(plain), Convert.ToHexString(shown), "The snapshot opened the assistant's history.");
     }
 }

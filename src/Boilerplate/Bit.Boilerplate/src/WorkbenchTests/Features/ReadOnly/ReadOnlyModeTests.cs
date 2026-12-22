@@ -42,12 +42,12 @@ public class ReadOnlyModeTests
         var server = await WorkbenchTestsInitializer.ReadOnlyServer;
         using var client = server.CreateClient();
 
-        Assert.DoesNotContain(WorkbenchStrings.AgentNotConnected, await client.GetStringAsync("preview/shifts", TestContext.CancellationToken));
+        Assert.DoesNotContain(WorkbenchStrings.AgentNotConnected, await client.GetStringAsync("preview/theme", TestContext.CancellationToken));
     }
 
     [TestMethod]
     [DataRow("")]
-    [DataRow("pages/shifts")]
+    [DataRow("pages/theme")]
     [DataRow("boards")]
     public async Task DevMode_Should_ShowNoNotice(string url)
     {
@@ -63,7 +63,7 @@ public class ReadOnlyModeTests
         var server = await WorkbenchTestsInitializer.ReadOnlyServer;
         using var client = server.CreateClient();
 
-        using var screenshotRequest = WorkbenchTestServer.Remote(HttpMethod.Get, "api/screenshots/shifts");
+        using var screenshotRequest = WorkbenchTestServer.Remote(HttpMethod.Get, "api/screenshots/assistant");
         using var screenshot = await client.SendAsync(screenshotRequest, TestContext.CancellationToken);
 
         var contentType = screenshot.Content.Headers.ContentType;
@@ -72,7 +72,7 @@ public class ReadOnlyModeTests
         Assert.IsNotNull(contentType);
         Assert.AreEqual("image/png", contentType.MediaType);
 
-        using var checksRequest = WorkbenchTestServer.Remote(HttpMethod.Get, "api/checks/shifts");
+        using var checksRequest = WorkbenchTestServer.Remote(HttpMethod.Get, "api/checks/assistant");
         using var checks = await client.SendAsync(checksRequest, TestContext.CancellationToken);
 
         Assert.AreEqual(HttpStatusCode.OK, checks.StatusCode);

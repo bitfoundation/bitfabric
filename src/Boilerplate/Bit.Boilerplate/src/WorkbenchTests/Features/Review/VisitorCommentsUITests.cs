@@ -30,17 +30,17 @@ public class VisitorCommentsUITests : ReviewPageTest
     [TestMethod, OnDesktops]
     public async Task AVisitorsComment_Should_StayInTheirTabAndSaySo(WorkbenchSurface surface)
     {
-        await ClearComments("buildings");
-        await OpenWorkbench("buildings");
+        await ClearComments("assistant");
+        await OpenWorkbench("assistant");
 
-        var editor = View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true });
+        var history = View().Locator(".history-sheet");
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true }));
-        await Expect(editor).ToBeVisibleAsync();
+        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantConversations, Exact = true }));
+        await Expect(history).ToBeVisibleAsync();
 
         var text = Unique("Seen only by this visitor");
 
-        await PickSpot(editor);
+        await PickSpot(history);
         await Composer.FillAsync(text);
         await Press(ToolsButton(WorkbenchStrings.Send));
 
@@ -58,13 +58,13 @@ public class VisitorCommentsUITests : ReviewPageTest
 
         await Button(WorkbenchStrings.ModeBrowse).ClickAsync();
 
-        await Press(View().GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.Cancel, Exact = true }));
-        await Expect(editor).ToHaveCountAsync(0);
+        await Press(history.GetByText(WorkbenchStrings.AssistantHistoryWeekly));
+        await Expect(history).ToBeHiddenAsync();
 
         await Press(ThreadWith(text).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ShowView }));
 
         await WaitForViews();
-        await Expect(editor).ToBeVisibleAsync();
+        await Expect(history).ToBeVisibleAsync();
 
         // Another tab, as this one is after a reload, doesn't see it.
         await Page.ReloadAsync();
@@ -78,21 +78,21 @@ public class VisitorCommentsUITests : ReviewPageTest
     [TestMethod]
     public async Task TheMachinesComments_Should_ShowLiveWithNoWayToChangeThem()
     {
-        await ClearComments("shifts");
+        await ClearComments("theme");
 
         var text = Unique("Left by the owner");
         var answer = Unique("Answered by the agent");
         var unanswered = Unique("Left by the owner, not answered yet");
         var done = Unique("Finished before this copy was published");
-        var id = await SeedComment("shifts", text);
-        var unansweredId = await SeedComment("shifts", unanswered);
-        var doneId = await SeedComment("shifts", done);
+        var id = await SeedComment("theme", text);
+        var unansweredId = await SeedComment("theme", unanswered);
+        var doneId = await SeedComment("theme", done);
 
         await Server.Agent.SetTasks(AgentName, id, [new("Read it", true), new("Answer it", false)], CancellationToken.None);
         await Server.Agent.Reply(AgentName, id, answer, CancellationToken.None);
         await Server.Agent.SetStatus(AgentName, doneId, WorkbenchReviewStatus.Done, CancellationToken.None);
 
-        await OpenWorkbench("shifts");
+        await OpenWorkbench("theme");
         await OpenReview();
 
         await Expect(Page.GetByText(WorkbenchStrings.AgentNotConnected)).ToBeVisibleAsync();

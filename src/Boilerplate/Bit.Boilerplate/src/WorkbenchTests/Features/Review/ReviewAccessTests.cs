@@ -43,8 +43,8 @@ public class ReviewAccessTests
 
     [TestMethod]
     [DataRow("")]
-    [DataRow("pages/buildings")]
-    [DataRow("preview/buildings")]
+    [DataRow("pages/assistant")]
+    [DataRow("preview/assistant")]
     [DataRow("boards")]
     public async Task ThePages_Should_StillOpenForARemoteRequest(string url)
     {

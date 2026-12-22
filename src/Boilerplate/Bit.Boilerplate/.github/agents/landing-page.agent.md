@@ -51,6 +51,8 @@ Paths below are relative to `src/LandingPage/Boilerplate.LandingPage.Client/` un
   up in `Infrastructure/LandingCultures.cs`, where one is added or dropped, and switched from the navigation's language
   menu. `bit translate` fills in its resx files with the app's (`Bit.ResxTranslator.json`). The project's `InvariantGlobalization` switch
   (`src/Directory.Build.props`) leaves it English only, like the app.
+- **The tests** are in `src/LandingPage/Boilerplate.LandingPage.Tests/Features`, on a test server of their own; run
+  them with `dotnet test` in that folder. CI runs them after `src/Tests`.
 
 ## 2. Ground rules
 

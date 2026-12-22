@@ -1,5 +1,8 @@
+//+:cnd:noEmit
 using Bit.Bcrdt;
+//#if (IsInsideProjectTemplate == true)
 using Microsoft.Extensions.DependencyInjection;
+//#endif
 
 namespace Boilerplate.WorkbenchTests.Features.Progress;
 
@@ -491,6 +494,7 @@ public class WorkbenchProgressDocumentTests
         Assert.AreEqual($"line {WorkbenchProgressDocument.MaxFeed + 24}", feed[^1].Text);
     }
 
+    //#if (IsInsideProjectTemplate == true)
     [TestMethod]
     public async Task TheSamples_Should_ShowADeploymentWaitingForTheUserAFeatureAtWorkAndAFinishedFix()
     {
@@ -515,6 +519,7 @@ public class WorkbenchProgressDocumentTests
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Links).All(link => WorkbenchProgressDocument.IsSafeUrl(link.Url)));
         Assert.IsTrue(new[] { deploy, feature, fix }.SelectMany(t => t.Asks).Where(a => a.Kind is WorkbenchProgressAskKind.Choice or WorkbenchProgressAskKind.Choices).All(a => a.Options.Length >= 2));
     }
+    //#endif
 
     [TestMethod]
     public void AWaitThatComesAgainSoon_Should_LeaveTheDocumentAsItIs()

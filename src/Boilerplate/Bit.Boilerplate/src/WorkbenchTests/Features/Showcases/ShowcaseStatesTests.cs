@@ -23,20 +23,26 @@ public class ShowcaseStatesTests
 
     private static readonly TimeSpan timeout = TimeSpan.FromSeconds(10);
 
+    //#if (IsInsideProjectTemplate == true)
     /// <summary>The buildings list's placeholders while it loads; its empty and error messages are centered instead.</summary>
     private const string BuildingsPlaceholders = ".list-pane .state:not(.center)";
+    //#endif
 
     /// <summary>Something of each showcase's sample data, which it shows only once the data has come.</summary>
     private static string SampleOf(string pageKey) => pageKey switch
     {
+        //#if (IsInsideProjectTemplate == true)
         "buildings" => "Rijksmuseum",
         "shifts" => WorkbenchStrings.ShiftsOpening,
+        //#endif
         _ => WorkbenchStrings.AssistantHistoryWeekly
     };
 
     [TestMethod]
+    //#if (IsInsideProjectTemplate == true)
     [DataRow("buildings", nameof(WorkbenchStrings.BuildingsFailedTitle))]
     [DataRow("shifts", nameof(WorkbenchStrings.LoadFailed))]
+    //#endif
     [DataRow("assistant", nameof(WorkbenchStrings.AssistantHistoryFailed))]
     public async Task Error_Should_ShowAMessageWithARetryThatWorks(string pageKey, string messageKey)
     {
@@ -59,8 +65,10 @@ public class ShowcaseStatesTests
     }
 
     [TestMethod]
+    //#if (IsInsideProjectTemplate == true)
     [DataRow("buildings", nameof(WorkbenchStrings.BuildingsEmptyTitle))]
     [DataRow("shifts", nameof(WorkbenchStrings.ShiftsEmpty))]
+    //#endif
     [DataRow("assistant", nameof(WorkbenchStrings.AssistantNoHistory))]
     public async Task Empty_Should_SayThereIsNothingYet(string pageKey, string messageKey)
     {
@@ -72,8 +80,10 @@ public class ShowcaseStatesTests
     }
 
     [TestMethod]
+    //#if (IsInsideProjectTemplate == true)
     [DataRow("buildings", BuildingsPlaceholders, nameof(WorkbenchStrings.BuildingsFailedTitle))]
     [DataRow("shifts", "[aria-busy='true']", nameof(WorkbenchStrings.LoadFailed))]
+    //#endif
     [DataRow("assistant", ".placeholder", nameof(WorkbenchStrings.AssistantHistoryFailed))]
     public async Task Loading_Should_ShowPlaceholdersAndNeverFinish(string pageKey, string placeholders, string failedKey)
     {
@@ -91,8 +101,10 @@ public class ShowcaseStatesTests
     }
 
     [TestMethod]
+    //#if (IsInsideProjectTemplate == true)
     [DataRow("buildings", BuildingsPlaceholders, nameof(WorkbenchStrings.BuildingsFailedTitle))]
     [DataRow("shifts", "[aria-busy='true']", nameof(WorkbenchStrings.LoadFailed))]
+    //#endif
     [DataRow("assistant", ".placeholder", nameof(WorkbenchStrings.AssistantHistoryFailed))]
     public async Task Slow_Should_ShowPlaceholdersFirstAndTheDataAfterAWhile(string pageKey, string placeholders, string failedKey)
     {
@@ -111,9 +123,11 @@ public class ShowcaseStatesTests
 
     [TestMethod]
     [DataRow("settings")]
-    [DataRow("buildings")]
     [DataRow("assistant")]
+    //#if (IsInsideProjectTemplate == true)
+    [DataRow("buildings")]
     [DataRow("shifts")]
+    //#endif
     //#if (module == "Admin")
     [DataRow("dashboard")]
     //#endif
@@ -126,6 +140,7 @@ public class ShowcaseStatesTests
         cut.WaitForAssertion(() => Assert.Contains(AppStrings.YouAreNotAuthorized, cut.Markup), timeout);
     }
 
+    //#if (IsInsideProjectTemplate == true)
     [TestMethod]
     [DataRow(0, true)]
     [DataRow(1, true)]
@@ -140,6 +155,7 @@ public class ShowcaseStatesTests
 
         Assert.AreEqual(canAdd, cut.FindAll("button").Any(b => b.TextContent.Trim() == WorkbenchStrings.BuildingsAdd));
     }
+    //#endif
 
     private static int Count(string markup, string text) => Regex.Matches(markup, Regex.Escape(text)).Count;
 }

@@ -1,5 +1,8 @@
+//+:cnd:noEmit
+//#if (IsInsideProjectTemplate == true)
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme;
 using Boilerplate.Workbench.Components.Pages.Showcases.Theme.DesignSystems;
+//#endif
 
 namespace Boilerplate.WorkbenchTests.Features.Showcases;
 
@@ -53,7 +56,7 @@ public class ThemePageUITests : ShowcaseUITest
     [TestMethod, Surfaces(WorkbenchSurface.DesktopWithoutAgent)]
     public async Task ASearchBoxsText_Should_SitInTheMiddleOfItsFieldInEveryDesignSystem(WorkbenchSurface surface)
     {
-        foreach (var design in new[] { "fluent2", "material", "glass", "basic" })
+        foreach (var design in AppDesignSystems.All.Select(designSystem => designSystem.Key))
         {
             await OpenPreview(PageKey, $"?sw-section=inputs&design={design}&theme=light");
 
@@ -75,7 +78,10 @@ public class ThemePageUITests : ShowcaseUITest
 
         await WorkbenchTestReviewer.WaitFor(() => colors.Locator(".value").AllInnerTextsAsync(), values => values.Count > 0 && values.All(value => value.Length > 0));
 
+        //#if (theme != "Material" && theme != "Glass")
+        // Material and Glass keep their seed's scheme for a color the accent switcher doesn't offer.
         await Expect(Swatch("--bit-clr-pri").Locator(".value")).ToHaveTextAsync(new Regex("^#ff0000|^rgb\\(255, 0, 0\\)", RegexOptions.IgnoreCase));
+        //#endif
 
         var light = await ValueOf("--bit-clr-bg-pri");
 
@@ -158,6 +164,7 @@ public class ThemePageUITests : ShowcaseUITest
         Assert.IsLessThan(normal, await ControlHeight());
     }
 
+    //#if (IsInsideProjectTemplate == true)
     [TestMethod]
     public async Task TheDesignSystemsTab_Should_FitAndWriteTheirNamesInLatinDigitsInPersian()
     {
@@ -210,6 +217,7 @@ public class ThemePageUITests : ShowcaseUITest
             }
         }
     }
+    //#endif
 
     [TestMethod]
     public async Task EveryForcedState_Should_ReachItsComponentAndChangeItsLook()

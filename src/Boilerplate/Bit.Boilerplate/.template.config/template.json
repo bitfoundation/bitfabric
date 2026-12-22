@@ -817,10 +817,6 @@
                         // The tests that never ship: those against the deployed demo apps, which only exist for this
                         // repository, and those that only mean something inside the template's own tree.
                         "src/Internal/**",
-                        // They test the template's own Workbench and landing page across every option, and run
-                        // from the template's tree in its CI, not in a generated project.
-                        "src/WorkbenchTests/**",
-                        "src/LandingPage/Boilerplate.LandingPage.Tests/**",
                         // The activity log's design board, kept for the template's own Workbench.
                         "src/Workbench/Components/Pages/Boards/AuditLog/**",
                         // How complete the template's design systems are, which a project with one design system has no use for.
@@ -831,7 +827,13 @@
                         "src/Workbench/Components/Pages/Boards/AddBuilding/**",
                         "src/Workbench/Components/Pages/Boards/Payments/**",
                         "src/Workbench/Infrastructure/Services/WorkbenchSampleTasks.cs",
-                        "src/Workbench/Infrastructure/Services/WorkbenchPolicies.cs"
+                        "src/Workbench/Infrastructure/Services/WorkbenchPolicies.cs",
+                        // The tests of those samples and of the design systems' showcase.
+                        "src/WorkbenchTests/Features/Showcases/BuildingsUITests.cs",
+                        "src/WorkbenchTests/Features/Showcases/ShiftsUITests.cs",
+                        "src/WorkbenchTests/Features/Showcases/ShowcaseDataTests.cs",
+                        "src/WorkbenchTests/Features/Showcases/DesignSystemCompletenessTests.cs",
+                        "src/WorkbenchTests/Features/Boards/BoardPicksUITests.cs"
                     ]
                 },
                 {
@@ -848,6 +850,8 @@
                         "src/Workbench/Components/Pages/AppPages/Dashboard/**",
                         "src/Workbench/Components/Pages/AppPages/Products/**",
                         "src/Workbench/Components/Pages/AppPages/Categories/**",
+                        "src/WorkbenchTests/Features/AppPages/DashboardUITests.cs",
+                        "src/WorkbenchTests/Features/AppPages/ForbiddenUITests.cs",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Categories/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Products/**",
                         // Drive ProductController / CategoryController, which this same rule removes.
@@ -1060,6 +1064,7 @@
                         "src/Client/Boilerplate.Client.Core/Components/Layout/AiChat/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/SystemPromptsPage.*",
                         "src/Workbench/Components/Pages/AppPages/Chatbot/**",
+                        "src/WorkbenchTests/Features/Chrome/AiChatPanelUITests.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/SignalRInfiniteRetryPolicy.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AppHubConnection.cs"
                     ]
@@ -1180,6 +1185,7 @@
                         "src/Tests/Features/Ads/**",
                         "src/Client/Boilerplate.Client.Core/Components/Pages/Settings/UpgradeAccountSection*.*",
                         "src/Workbench/Components/Pages/AppPages/Settings/Data/WorkbenchAdsService.cs",
+                        "src/WorkbenchTests/Features/AppPages/UpgradeSectionUITests.cs",
                         "src/Client/Boilerplate.Client.Core/Scripts/Ads.ts",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/Contracts/IAdsService.cs",
                         "src/Client/Boilerplate.Client.Core/Infrastructure/Services/AdsService.cs"
@@ -1188,19 +1194,22 @@
                 {
                     "condition": "(theme != Fluent2)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/DesignSystems/Fluent2/**"
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Fluent2/**",
+                        "src/WorkbenchTests/Features/Showcases/Fluent2UITests.cs"
                     ]
                 },
                 {
                     "condition": "(theme != Material)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**"
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Material/**",
+                        "src/WorkbenchTests/Features/Showcases/MaterialUITests.cs"
                     ]
                 },
                 {
                     "condition": "(theme != Glass)",
                     "exclude": [
-                        "src/Client/Boilerplate.Client.Core/DesignSystems/Glass/**"
+                        "src/Client/Boilerplate.Client.Core/DesignSystems/Glass/**",
+                        "src/WorkbenchTests/Features/Showcases/GlassUITests.cs"
                     ]
                 },
                 {

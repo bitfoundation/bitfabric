@@ -71,8 +71,8 @@ public class TunnelVisitorUITests : WorkbenchCodeCopyPageTest
             Parameter(nameof(BitButton.Target)).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow }),
             Parameter("Styles").GetByRole(AriaRole.Textbox, new() { Name = nameof(BitButtonClassStyles.Root), Exact = true }),
             Parameter(nameof(BitComponentBase.Style)).GetByRole(AriaRole.Textbox),
-            Variable("btn-sbg").GetByRole(AriaRole.Textbox),
-            Variable("btn-sbg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true }),
+            Variable("btn-sfg").GetByRole(AriaRole.Textbox),
+            Variable("btn-sfg").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.ColorPick, Exact = true }),
             Variable("btn-radius").GetByRole(AriaRole.Textbox),
             Variable("btn-radius").GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.SuggestShow })
         ];

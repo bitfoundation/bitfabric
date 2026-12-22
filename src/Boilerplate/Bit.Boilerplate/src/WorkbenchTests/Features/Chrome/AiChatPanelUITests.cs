@@ -1,5 +1,3 @@
-//+:cnd:noEmit
-//#if (signalR == true)
 namespace Boilerplate.WorkbenchTests.Features.Chrome;
 
 /// <summary>The app's AI chat panel over a view, which answers from the Workbench's sample hub as it would from the app's server.</summary>
@@ -21,4 +19,3 @@ public class AiChatPanelUITests : AppViewPageTest
         await Expect(View().GetByRole(AriaRole.Button, new() { Name = AppStrings.AiChatPanelPrompt2, Exact = true })).ToBeVisibleAsync();
     }
 }
-//#endif

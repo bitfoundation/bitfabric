@@ -9,7 +9,9 @@ namespace Boilerplate.WorkbenchTests.Features.Screenshots;
 [TestClass, TestCategory("UITest"), DoNotParallelize]
 public class ScreenshotsUITests : ReviewPageTest
 {
-    private ILocator Add(string paneId = "1") => View(paneId).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true });
+    private ILocator OpenHistory(string paneId = "1") => View(paneId).GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.AssistantConversations, Exact = true });
+
+    private ILocator History(string paneId = "1") => View(paneId).Locator(".history-sheet");
 
     private async Task<(byte[] Content, IDownload Download)> Download(Func<Task> press)
     {
@@ -44,19 +46,19 @@ public class ScreenshotsUITests : ReviewPageTest
 
     private static string? QueryOf(string url, string key) => WorkbenchUrls.ReadQuery(new Uri(new("http://localhost/"), url).ToString(), key);
 
-    /// <summary>Opens the address a snapshot id restores and says whether the buildings page came back with its editor open.</summary>
-    private async Task ExpectTheSnapshotToShowTheEditor(string query, bool isOpen)
+    /// <summary>Opens the address a snapshot id restores and says whether the assistant page came back with its history open.</summary>
+    private async Task ExpectTheSnapshotToShowTheHistory(string query, bool isOpen)
     {
-        await OpenPreview("buildings", query);
+        await OpenPreview("assistant", query);
 
         if (isOpen)
         {
-            await Expect(Page.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+            await Expect(Page.Locator(".history-sheet")).ToBeVisibleAsync();
         }
         else
         {
-            await Expect(Page.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.BuildingsAdd, Exact = true })).ToBeVisibleAsync();
-            await Expect(Page.GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToHaveCountAsync(0);
+            await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.AssistantNewChat, Level = 2 })).ToBeVisibleAsync();
+            await Expect(Page.Locator(".history-sheet")).ToBeHiddenAsync();
         }
     }
 
@@ -80,17 +82,17 @@ public class ScreenshotsUITests : ReviewPageTest
     [TestMethod]
     public async Task AScreenshot_Should_ShowWhatWasDoneOnThePage()
     {
-        await OpenWorkbench("buildings", "?device=iphone-se");
+        await OpenWorkbench("assistant", "?device=iphone-se");
 
-        await Press(Add());
-        await Expect(View().GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(OpenHistory());
+        await Expect(History()).ToBeVisibleAsync();
 
         var (_, download) = await Download(PressScreenshot);
         var snapshot = QueryOf(download.Url, WorkbenchUrls.SnapshotQueryKey);
 
         Assert.IsNotNull(snapshot);
 
-        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={snapshot}", isOpen: true);
+        await ExpectTheSnapshotToShowTheHistory($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={snapshot}", isOpen: true);
     }
 
     [TestMethod]
@@ -160,12 +162,12 @@ public class ScreenshotsUITests : ReviewPageTest
     [TestMethod]
     public async Task ScreenshotsOfAllViews_Should_ComeAsOneArchiveWithEachViewsState()
     {
-        await OpenWorkbench("buildings", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
+        await OpenWorkbench("assistant", $"?panes={WorkbenchUrls.EncodePanes([new() { Device = "iphone-se" }, new() { Device = "iphone-se", Theme = WorkbenchThemeMode.Dark }])}");
 
         var panes = await Page.Locator("iframe[data-pane-id]").EvaluateAllAsync<string[]>("frames => frames.map(f => f.dataset.paneId)");
 
-        await Press(Add(panes[1]));
-        await Expect(View(panes[1]).GetByText(WorkbenchStrings.BuildingsAddTitle, new() { Exact = true })).ToBeVisibleAsync();
+        await Press(OpenHistory(panes[1]));
+        await Expect(History(panes[1])).ToBeVisibleAsync();
 
         var (zip, download) = await Download(() => PressInTheMenu(WorkbenchStrings.ScreenshotAllViews));
 
@@ -189,8 +191,8 @@ public class ScreenshotsUITests : ReviewPageTest
         var first = QueryHelpers.ParseQuery(shots[0].Query)[WorkbenchUrls.SnapshotQueryKey].ToString();
         var second = QueryHelpers.ParseQuery(shots[1].Query)[WorkbenchUrls.SnapshotQueryKey].ToString();
 
-        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={second}", isOpen: true);
-        await ExpectTheSnapshotToShowTheEditor($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={first}", isOpen: false);
+        await ExpectTheSnapshotToShowTheHistory($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={second}", isOpen: true);
+        await ExpectTheSnapshotToShowTheHistory($"?device=iphone-se&{WorkbenchUrls.SnapshotQueryKey}={first}", isOpen: false);
     }
 
     [TestMethod]

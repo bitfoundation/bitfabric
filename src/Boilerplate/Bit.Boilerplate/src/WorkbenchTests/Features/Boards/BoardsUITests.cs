@@ -1,17 +1,17 @@
+//+:cnd:noEmit
 namespace Boilerplate.WorkbenchTests.Features.Boards;
 
 /// <summary>
-/// The boards an agent builds instead of a long answer in the chat, through the three that ship as examples: the section's own
-/// board lists them with the project's guide boards, each opens on its own address with every board in the side panel, whose search reads what they
-/// say, what the reader changes on one works without the page jumping, a block of any height shows its content once it
-/// scrolls into view, even while the Workbench is disconnected, a flow of live screens joined by labeled arrows shows them one at a time and goes full screen, a board
-/// reads in its own language whatever the Workbench's, and the home page leads to them.
+/// The boards an agent builds instead of a long answer in the chat, through the deploy board and the guide boards a project
+/// ships with: the section's own board lists them, each opens on its own address with every board in the side panel, whose search reads what they
+/// say, a block of any height shows its content once it scrolls into view, even while the Workbench is disconnected, a board
+/// reads in its own language whatever the Workbench's, and the home page leads to them. In the template, its example boards
+/// show what the reader changes on one works without the page jumping, and a flow of live screens joined by labeled arrows
+/// shows them one at a time and goes full screen.
 /// </summary>
 [TestClass, TestCategory("UITest")]
 public class BoardsUITests : WorkbenchPageTest
 {
-    private ILocator Summary => Page.Locator(".calculator-summary");
-
     // Waits for the page to answer clicks, which a prerendered page doesn't yet.
     private async Task OpenBoards(string path = "")
     {
@@ -28,19 +28,8 @@ public class BoardsUITests : WorkbenchPageTest
     /// <summary>The side panel's list of boards.</summary>
     private ILocator SideList => Page.GetByRole(AriaRole.Navigation, new() { Name = WorkbenchStrings.Boards, Exact = true });
 
-    /// <summary>The add-building board's flow, its bar and a screen's live page, by the screen's id.</summary>
-    private ILocator Flow => Page.Locator(".board-flow");
-
-    private ILocator FlowBar => Flow.Locator(".flow-bar");
-
-    private IFrameLocator Screen(string screenId) => Page.FrameLocator($"iframe[data-screen-id='{screenId}']");
-
     /// <summary>The guides' first board, on who they are for, and a guide board per topic; the semantic search one only with the options it's about.</summary>
     private static int Guides => WorkbenchBoardCatalog.Boards.Count(board => board.Kind is WorkbenchBoardKind.Guide);
-
-    private static string PaymentsTitle => WorkbenchStrings.ResourceManager.GetString(WorkbenchBoardCatalog.Find("payments")!.TitleKey, CultureInfo.InvariantCulture)!;
-
-    private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     [TestMethod]
     public async Task TheBoards_Should_ListEveryBoardAndOpenOne()
@@ -78,14 +67,14 @@ public class BoardsUITests : WorkbenchPageTest
         await OpenBoards("/deploy");
 
         await Expect(SideList).ToContainTextAsync(WorkbenchStrings.BoardKindHowItWorks);
-        await Expect(SideList).ToContainTextAsync(WorkbenchStrings.BoardKindComparison);
+        await Expect(SideList).ToContainTextAsync(WorkbenchStrings.BoardKindGuide);
         await Expect(SideList.Locator("[aria-current='page']")).ToHaveAttributeAsync("href", "/boards/deploy");
 
-        await Press(SideList.Locator("a[href='/boards/payments']"));
+        await Press(SideList.Locator("a[href='/boards/docs-start']"));
 
-        await Expect(Page).ToHaveURLAsync(new Regex("/boards/payments$"));
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = PaymentsTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
-        await Expect(SideList.Locator("[aria-current='page']")).ToHaveAttributeAsync("href", "/boards/payments");
+        await Expect(Page).ToHaveURLAsync(new Regex("/boards/docs-start$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.DocsStartBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(SideList.Locator("[aria-current='page']")).ToHaveAttributeAsync("href", "/boards/docs-start");
     }
 
     // A phone keeps the list of boards folded behind the header's button.
@@ -138,11 +127,11 @@ public class BoardsUITests : WorkbenchPageTest
 
         var search = SideList.GetByRole(AriaRole.Searchbox, new() { Name = WorkbenchStrings.SearchBoards });
 
-        // Only the payments board names Mollie, and only in its content, not its title or summary.
-        await search.FillAsync("Mollie");
+        // Only the deploy board says this, and only in its content, not its title or summary.
+        await search.FillAsync("no Mac needed");
 
         await Expect(SideList.Locator("a.item")).ToHaveCountAsync(1);
-        await Expect(SideList.Locator("a.item")).ToHaveAttributeAsync("href", "/boards/payments");
+        await Expect(SideList.Locator("a.item")).ToHaveAttributeAsync("href", "/boards/deploy");
 
         await search.FillAsync("no board says this");
 
@@ -153,7 +142,7 @@ public class BoardsUITests : WorkbenchPageTest
     [TestMethod]
     public async Task TheSidePanel_Should_FoldTheGuides_FindTheOtherSections_AndLeaveDeletingToTheAgent()
     {
-        await OpenBoards("/payments");
+        await OpenBoards("/deploy");
 
         var rows = SideList.Locator(".item-row");
 
@@ -164,11 +153,11 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(rows).ToHaveCountAsync(WorkbenchBoardCatalog.Boards.Count);
 
         await Expect(SideList.Locator(".item-row:has(a[href='/boards/efcore']) .item-delete")).ToHaveCountAsync(0);
-        await Press(SideList.Locator(".item-row:has(a[href='/boards/payments']) .item-delete"));
+        await Press(SideList.Locator(".item-row:has(a[href='/boards/deploy']) .item-delete"));
 
         var dialog = Page.GetByRole(AriaRole.Dialog);
         await Expect(dialog).ToContainTextAsync(WorkbenchStrings.DeleteByAiTitle);
-        await Expect(dialog.Locator(".delete-prompt")).ToContainTextAsync(PaymentsTitle);
+        await Expect(dialog.Locator(".delete-prompt")).ToContainTextAsync(WorkbenchStrings.DeployBoardTitle);
         await Press(dialog.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.GotIt }));
         await Expect(dialog).ToBeHiddenAsync();
 
@@ -186,6 +175,16 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(Page.GetByText(WorkbenchStrings.BoardNotFound)).ToBeVisibleAsync();
         await Expect(Page.Locator(".missing a[href='/boards']")).ToBeVisibleAsync();
     }
+
+    //#if (IsInsideProjectTemplate == true)
+    /// <summary>The add-building board's flow, its bar and a screen's live page, by the screen's id.</summary>
+    private ILocator Flow => Page.Locator(".board-flow");
+
+    private ILocator FlowBar => Flow.Locator(".flow-bar");
+
+    private IFrameLocator Screen(string screenId) => Page.FrameLocator($"iframe[data-screen-id='{screenId}']");
+
+    private ILocator FlowButton(string name) => FlowBar.GetByRole(AriaRole.Button, new() { Name = name, Exact = true });
 
     [TestMethod]
     public async Task TheAddBuildingBoard_Should_JoinItsScreensWithLabeledArrowsAndShowThemOneByOne()
@@ -231,6 +230,7 @@ public class BoardsUITests : WorkbenchPageTest
 
         await Expect(Flow.GetByRole(AriaRole.Button, new() { Name = WorkbenchStrings.FullScreen, Exact = true })).ToBeVisibleAsync();
     }
+    //#endif
 
     [TestMethod]
     public async Task TheDeployBoard_Should_DrawThisProjectsWayToItsUsers()
@@ -246,12 +246,15 @@ public class BoardsUITests : WorkbenchPageTest
         await Expect(Page.Locator(".setting").First).ToBeAttachedAsync();
     }
 
+    //#if (IsInsideProjectTemplate == true)
+    private ILocator Summary => Page.Locator(".calculator-summary");
+
     [TestMethod]
     public async Task ThePaymentsBoard_Should_AnswerItsPicksAndKeepTheStoreTermsOneSize()
     {
         await OpenBoards("/payments");
 
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = PaymentsTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = WorkbenchStrings.PaymentsBoardTitle, Level = 1, Exact = true })).ToBeVisibleAsync();
         await Expect(Summary).Not.ToBeEmptyAsync();
 
         var summary = await Summary.InnerTextAsync();
@@ -291,11 +294,12 @@ public class BoardsUITests : WorkbenchPageTest
             Assert.AreEqual(size, await height(), 0.5, "The terms keep their size from one region to the next.");
         }
     }
+    //#endif
 
     [TestMethod]
     public async Task ABlockOfAnyHeight_Should_ShowItsContentOnceItScrollsIntoView_WhileTheWorkbenchIsDisconnected()
     {
-        await OpenBoards("/payments");
+        await OpenBoards("/deploy");
 
         var block = Page.Locator("article.board section.block").Last;
         var body = block.Locator(".block-body");
@@ -318,15 +322,11 @@ public class BoardsUITests : WorkbenchPageTest
     {
         await UseCulture("fa-IR");
 
-        // Written in English, the payments board stays English and left to right.
-        await OpenBoards("/payments");
+        // Written in English, a guide board stays English and left to right, and its code keeps its monospace font.
+        await OpenBoards("/efcore");
 
         await Expect(Page.Locator("article.board")).ToHaveAttributeAsync("lang", "en");
         await Expect(Page.Locator("article.board")).ToHaveCSSAsync("direction", "ltr");
-
-        // An English board's code keeps its monospace font there too.
-        await OpenBoards("/efcore");
-
         await Expect(Page.Locator("article.board pre").First).ToHaveCSSAsync("font-family", new Regex("monospace$"));
 
         // The deploy board's words are the Workbench's own, so it reads in Persian, right to left.

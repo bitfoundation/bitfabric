@@ -41,10 +41,12 @@
         <Using Include="Boilerplate.Workbench.Components.Shell" />
         <Using Include="Boilerplate.Workbench.Infrastructure.Models" />
         <Using Include="Boilerplate.Workbench.Infrastructure.Services" />
+        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
+        <!--#if (IsInsideProjectTemplate == true)-->
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Buildings.Data" />
-        <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Assistant" />
         <Using Include="Boilerplate.Workbench.Components.Pages.Showcases.Shifts" />
+        <!--#endif-->
         <Using Include="Boilerplate.WorkbenchTests.Infrastructure" />
     </ItemGroup>
 

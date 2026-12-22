@@ -31,7 +31,7 @@ public static class TestingTourFacts
         ]));
 
     public static readonly GuideStop Layout = new("layout", "The project", BitIconName.FabricFolder, "Where the tests live",
-        "One test project, src/Tests: the infrastructure every test shares, and the tests by feature.",
+        "src/Tests: the infrastructure every test shares, and the tests by feature.",
         [
             new GuideTable(["Where", "What it is"],
             [
@@ -45,6 +45,7 @@ public static class TestingTourFacts
                 ["`Features/<Feature>/`", "the tests, by feature: `Identity/` has the unit, bUnit, integration and Playwright examples and `TestData.cs`, `Culture/` the rule"],
                 ["`.runsettings`, `MSTestSettings.cs`", "the run's environment variables, and how many tests run at once"]
             ]),
+            new GuideText("The Workbench and the landing page have test projects of their own, each with its own test server: a test of a Workbench page goes in `src/WorkbenchTests`, and one of the landing page in `src/LandingPage/Boilerplate.LandingPage.Tests`."),
             new GuideTable(["Package", "What it gives the tests"],
             [
                 ["`MSTest` (v4)", "the test framework, run on Microsoft.Testing.Platform, which `global.json` selects"],
